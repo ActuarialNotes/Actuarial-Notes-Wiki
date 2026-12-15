@@ -3,7 +3,7 @@
 // and a task's concept chips. Drawn in Ink like the rest of Apply: outlines on
 // the ground, one filled shape for what is chosen or done.
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { LevelSquare } from '@/components/LevelSquare'
@@ -11,8 +11,8 @@ import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import {
-  daysBetween, localDay, milestoneDate, relativeDays, timelineClusters, timelineMonths,
-  type Progress, type TeamMilestone, type TermTimeline,
+  daysBetween, localDay, milestoneDate, relativeDays,
+  type Progress, type TermTimeline,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import type { TeamPhoto } from '@/lib/teamProjects'
@@ -39,148 +39,93 @@ export function ProgressBar({ progress, label, className }: { progress: Progress
 }
 
 /**
- * The term as one line, a segment a week: the weeks gone filled, this week
- * half filled, today a mark across it. Over the line each milestone is a mark
- * placed by its date (filled once passed; milestones too close to tell apart
- * share one mark with their count), under it the term's first day, each
- * month and its last day. A mark and a row of the list under the card are the
- * same milestone: tapping either selects both, and the selected mark is
- * joined to the line by a stem. Before the term starts there is no today
- * mark: the headline says how far off it is.
+ * The term in three facts: where it stands (the headline, with its dates
+ * beside it), one line from its first day to its last with a dot a milestone
+ * (the part gone filled, the next milestone's dot the large one), and the next
+ * milestone in words. Every other milestone is folded under one row. Nothing
+ * is said twice: the next milestone's countdown is left out when the headline
+ * already counts down to the same day.
  */
-export function TermLine({ timeline, upcoming, headline, starts, ends }: {
+export function TermLine({ timeline, headline, starts, ends }: {
   timeline: TermTimeline
-  upcoming: TeamMilestone[]
-  /** "Starts Jan 11 · in 27 days", "Week 6 of 16" (`termHeadline`). */
+  /** "Starts in 27 days", "Week 6 of 16" (`termHeadline`). */
   headline: string
   starts: string
   ends: string
 }) {
-  const clusters = useMemo(() => timelineClusters(timeline.points), [timeline.points])
-  const clusterOf = (id: string) => clusters.findIndex(c => c.points.some(i => timeline.points[i].milestone.id === id))
-  const firstAhead = clusters.findIndex(c => !c.passed)
-  const [picked, setPicked] = useState<number | null>(null)
-  const selected = picked ?? (upcoming[0] ? clusterOf(upcoming[0].id) : firstAhead)
-  const selectedIds = new Set((clusters[selected]?.points ?? []).map(i => timeline.points[i].milestone.id))
-  const pastPicked = (clusters[selected]?.points ?? [])
-    .map(i => timeline.points[i])
-    .filter(p => !upcoming.some(m => m.id === p.milestone.id))
+  const [open, setOpen] = useState(false)
   const today = localDay(Date.now())
-
-  const span = Math.max(1, daysBetween(timeline.start, timeline.end) + 1)
-  const weekDays = Array.from({ length: timeline.weeks }, (_, i) => Math.max(1, Math.min(7, span - 7 * i)))
-  const months = timelineMonths(timeline).filter(m => m.pct > 14 && m.pct < 84)
-  const passedCount = timeline.points.filter(p => p.passed).length
+  const { points } = timeline
+  const nextIndex = points.findIndex(p => p.milestone.date >= today)
+  const next = nextIndex < 0 ? null : points[nextIndex].milestone
+  const gone = timeline.phase === 'after' ? 100 : timeline.phase === 'during' ? timeline.todayPct : 0
+  // Before the term, the headline counts down to its first day already.
+  const countdown = next && !(timeline.phase === 'before' && next.date === timeline.start)
+    ? relativeDays(daysBetween(today, next.date))
+    : null
 
   return (
-    <div className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5')} data-testid="team-timeline">
+    <div className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5')} data-testid="team-timeline">
       <div className="flex items-baseline justify-between gap-3">
-        <SectionLabel>Term</SectionLabel>
-        <span className="text-[13px] tabular-nums">
-          {timeline.phase === 'during' ? `${passedCount} of ${timeline.points.length} milestones` : `${timeline.weeks} weeks`}
-        </span>
-      </div>
-      <p className="text-xl font-bold leading-tight" data-testid="team-term-headline">{headline}</p>
-
-      <div className="relative mt-2 h-12" aria-label={`${headline}. ${passedCount} of ${timeline.points.length} milestones passed.`} role="group">
-        {/* The weeks */}
-        <div className="absolute inset-x-0 top-8 flex h-2 gap-[3px]" aria-hidden="true">
-          {weekDays.map((days, i) => {
-            const n = i + 1
-            const tone = timeline.phase === 'after' || (timeline.phase === 'during' && n < timeline.week)
-              ? 'bg-foreground'
-              : timeline.phase === 'during' && n === timeline.week ? 'bg-foreground/45' : 'bg-border'
-            return <span key={i} className={cn('h-2 rounded-[2px]', tone)} style={{ flexGrow: days, flexBasis: 0 }} />
-          })}
-        </div>
-        {/* The selected milestone's stem */}
-        {clusters[selected] && (
-          <span
-            className="absolute top-4 h-4 w-0.5 -translate-x-1/2 bg-foreground"
-            style={{ left: `${clusters[selected].pct}%` }}
-            aria-hidden="true"
-          />
-        )}
-        {/* The milestones */}
-        {clusters.map((c, ci) => {
-          const first = timeline.points[c.points[0]].milestone
-          const many = c.points.length > 1
-          const on = ci === selected
-          const label = c.points.map(i => {
-            const m = timeline.points[i].milestone
-            return `${milestoneDate(m)}: ${m.title}`
-          }).join('; ')
-          return (
-            <button
-              key={first.id}
-              type="button"
-              onClick={() => setPicked(ci)}
-              aria-pressed={on}
-              aria-label={label}
-              title={label}
-              data-pick-slide="none"
-              className={cn(
-                'absolute top-0 grid -translate-x-1/2 place-items-center rounded-full border-2 border-foreground text-[11px] font-bold leading-none tabular-nums',
-                many ? 'h-5 min-w-5 px-1' : on ? 'h-5 w-5' : 'h-4 w-4 mt-0.5',
-                c.passed || on ? 'bg-foreground text-background' : 'bg-ground text-foreground',
-                on && 'ring-2 ring-foreground ring-offset-2 ring-offset-ground',
-                FOCUS,
-              )}
-              style={{ left: `${c.pct}%` }}
-            >
-              {many ? c.points.length : null}
-            </button>
-          )
-        })}
-        {/* Today */}
-        {timeline.phase === 'during' && (
-          <span
-            className="absolute top-6 h-6 w-[3px] -translate-x-1/2 rounded-full bg-foreground ring-2 ring-ground"
-            style={{ left: `${timeline.todayPct}%` }}
-            data-testid="team-today"
-            aria-hidden="true"
-          />
-        )}
+        <p className="text-xl font-bold leading-tight" data-testid="team-term-headline">{headline}</p>
+        <span className="shrink-0 text-[13px] tabular-nums">{starts} to {ends}</span>
       </div>
 
-      <div className="relative h-4 text-[13px]" aria-hidden="true">
-        <span className="absolute left-0">{starts}</span>
-        {months.map(m => (
-          <span key={m.label} className="absolute -translate-x-1/2 text-muted-foreground" style={{ left: `${m.pct}%` }}>{m.label}</span>
+      <div className="relative mx-1.5 h-3" aria-hidden="true">
+        <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-border" />
+        <span
+          className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground"
+          style={{ width: `${gone}%` }}
+          data-testid="team-today"
+        />
+        {points.map((p, i) => (
+          <span
+            key={p.milestone.id}
+            className={cn(
+              'absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-foreground',
+              i === nextIndex ? 'h-3 w-3 bg-foreground ring-2 ring-ground' : 'h-2 w-2',
+              i !== nextIndex && (p.passed ? 'bg-foreground' : 'bg-ground'),
+            )}
+            style={{ left: `${p.pct}%` }}
+          />
         ))}
-        <span className="absolute right-0">{ends}</span>
       </div>
 
-      {(pastPicked.length > 0 || upcoming.length > 0) && (
-        <ul className="mt-1 flex flex-col" aria-label="Milestones">
-          {pastPicked.map(p => (
-            <li key={p.milestone.id} className="flex gap-3 border-t border-border py-2.5 text-sm font-bold">
-              <span className="w-28 shrink-0">{milestoneDate(p.milestone)}</span>
-              <span className="min-w-0 flex-1">{p.milestone.title}</span>
-              <span className="shrink-0 text-[13px] font-normal">{relativeDays(daysBetween(today, p.milestone.date))}</span>
-            </li>
-          ))}
-          {upcoming.map(m => {
-            const on = selectedIds.has(m.id)
-            return (
-              <li key={m.id} className="border-t border-border">
-                <button
-                  type="button"
-                  onClick={() => setPicked(clusterOf(m.id))}
-                  aria-pressed={on}
-                  data-pick-slide="none"
-                  className={cn('flex w-full gap-3 py-2.5 text-left text-sm', on && 'font-bold', FOCUS)}
+      {next && (
+        <div className="flex items-baseline gap-3 text-sm" data-testid="team-next-milestone">
+          <p className="min-w-0 flex-1">
+            <span className="font-bold">{next.title}{next.tentative ? ' (tentative)' : ''}</span>
+            <span className="block">{milestoneDate(next)}</span>
+          </p>
+          {countdown && <span className="shrink-0 text-[13px] font-semibold tabular-nums">{countdown}</span>}
+        </div>
+      )}
+
+      {points.length > (next ? 1 : 0) && (
+        <div className="-mb-2 border-t border-border">
+          <button
+            type="button"
+            onClick={() => setOpen(o => !o)}
+            aria-expanded={open}
+            className={cn('flex w-full items-center justify-between gap-3 py-2.5 text-left text-sm font-semibold', FOCUS)}
+          >
+            All {points.length} milestones
+            <Chevron className={cn('transition-transform', open && 'rotate-90')} />
+          </button>
+          {open && (
+            <ul className="flex flex-col pb-1" aria-label="Milestones">
+              {points.map((p, i) => (
+                <li
+                  key={p.milestone.id}
+                  className={cn('flex gap-3 py-1.5 text-sm', i === nextIndex && 'font-bold', p.passed && 'text-muted-foreground line-through')}
                 >
-                  <span className="w-28 shrink-0">{milestoneDate(m)}</span>
-                  <span className="min-w-0 flex-1">{m.title}{m.tentative ? ' (tentative)' : ''}</span>
-                  <span className={cn('shrink-0 text-[13px]', on ? 'font-semibold' : 'font-normal text-muted-foreground')}>
-                    {relativeDays(daysBetween(today, m.date))}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+                  <span className="w-28 shrink-0">{milestoneDate(p.milestone)}</span>
+                  <span className="min-w-0 flex-1">{p.milestone.title}{p.milestone.tentative ? ' (tentative)' : ''}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
     </div>
   )

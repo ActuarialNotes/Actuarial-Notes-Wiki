@@ -19,7 +19,7 @@ card on Apply, no cohort, no project.
 | Apply, `TeamProjectsCard` | Only for a member: the cohort, the reader's project, its next milestone and progress. |
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…&as=…` | Joining, in three steps: who the reader is joining as, the invite code (prefilled from the link the lead mentor sends), then their contact details. Signs in before the last step if needed. See "Joining". |
-| `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
+| `/apply/team/<cohort>` | The term as a headline, one line with a dot a milestone, and the next milestone (the rest folded under one row), the reader's project first, the others tagged *Read only*. |
 | `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: **Brief** (where the project stands, then every part of the brief as a folded card in PCPA's order: `briefSections`), **Tasks**, Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). Overview was a view until 2026-12-15 (Deliverables until 2026-12-14); `?view=deliverables` opens the Brief at that card (`teamSection`), and `?view=overview` opens the Brief. Tasks was folded into the Brief on 2026-12-15 and given its tab back the same day. One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,

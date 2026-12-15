@@ -669,56 +669,16 @@ export function termTimeline(cohort: TeamCohort, milestones: TeamMilestone[], no
   }
 }
 
-/** Milestones close enough on the line to draw as one mark: their place, and which points. */
-export interface TimelineCluster {
-  pct: number
-  /** Indexes into `TermTimeline.points`, in date order. */
-  points: number[]
-  passed: boolean
-}
-
-/**
- * The points as marks that can be told apart: a point within `gap` (percent of
- * the line) of the cluster before it joins that cluster, drawn at its first
- * point. A cluster is passed only when every point in it is.
- */
-export function timelineClusters(points: TimelinePoint[], gap = 4): TimelineCluster[] {
-  const out: TimelineCluster[] = []
-  points.forEach((p, i) => {
-    const last = out[out.length - 1]
-    if (last && p.pct - last.pct < gap) {
-      last.points.push(i)
-      last.passed = last.passed && p.passed
-    } else out.push({ pct: p.pct, points: [i], passed: p.passed })
-  })
-  return out
-}
-
-/** The first of each month inside the term, placed along the line: "Feb" at 19. */
-export function timelineMonths(timeline: Pick<TermTimeline, 'start' | 'end'>): { label: string; pct: number }[] {
-  const span = Math.max(1, daysBetween(timeline.start, timeline.end))
-  const [y0, m0] = timeline.start.split('-').map(Number)
-  const out: { label: string; pct: number }[] = []
-  for (let i = 1; ; i++) {
-    const y = y0 + Math.floor((m0 - 1 + i) / 12)
-    const m = ((m0 - 1 + i) % 12) + 1
-    const iso = `${y}-${String(m).padStart(2, '0')}-01`
-    if (iso > timeline.end) break
-    out.push({ label: MONTHS[m - 1], pct: (100 * daysBetween(timeline.start, iso)) / span })
-  }
-  return out
-}
-
 /** A cohort's name as the reader knows it: "CARE Winter 2027". */
 export function cohortName(cohort: Pick<TeamCohort, 'term'>, program?: Pick<TeamProgram, 'name'>): string {
   return program ? `${program.name} ${cohort.term}` : cohort.term
 }
 
-/** Where the term stands, in one line: "Starts Jan 11 · in 27 days", "Week 6 of 16", "The term is over". */
+/** Where the term stands, in one line: "Starts in 27 days", "Week 6 of 16", "The term is over". */
 export function termHeadline(timeline: TermTimeline, cohort: Pick<TeamCohort, 'startsOn'>, now: number): string {
   if (timeline.phase === 'after') return 'The term is over'
   if (timeline.phase === 'during') return `Week ${timeline.week} of ${timeline.weeks}`
-  return `Starts ${milestoneDate({ date: cohort.startsOn })} · ${relativeDays(daysBetween(localDay(now), cohort.startsOn))}`
+  return `Starts ${relativeDays(daysBetween(localDay(now), cohort.startsOn))}`
 }
 
 /** The first milestone on or after today, and how far off it is. */

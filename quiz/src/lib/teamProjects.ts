@@ -555,6 +555,9 @@ export interface TermTimeline {
   week: number
   weeks: number
   phase: 'before' | 'during' | 'after'
+  /** The term's first day and its last (the later of its end and its last milestone), ISO. */
+  start: string
+  end: string
 }
 
 /** The term as one line: every milestone placed by its date, today marked. */
@@ -571,7 +574,49 @@ export function termTimeline(cohort: TeamCohort, milestones: TeamMilestone[], no
     week: sinceStart < 0 ? 0 : Math.floor(sinceStart / 7) + 1,
     weeks: Math.ceil((span + 1) / 7),
     phase: today < start ? 'before' : today > end ? 'after' : 'during',
+    start,
+    end,
   }
+}
+
+/** Milestones close enough on the line to draw as one mark: their place, and which points. */
+export interface TimelineCluster {
+  pct: number
+  /** Indexes into `TermTimeline.points`, in date order. */
+  points: number[]
+  passed: boolean
+}
+
+/**
+ * The points as marks that can be told apart: a point within `gap` (percent of
+ * the line) of the cluster before it joins that cluster, drawn at its first
+ * point. A cluster is passed only when every point in it is.
+ */
+export function timelineClusters(points: TimelinePoint[], gap = 4): TimelineCluster[] {
+  const out: TimelineCluster[] = []
+  points.forEach((p, i) => {
+    const last = out[out.length - 1]
+    if (last && p.pct - last.pct < gap) {
+      last.points.push(i)
+      last.passed = last.passed && p.passed
+    } else out.push({ pct: p.pct, points: [i], passed: p.passed })
+  })
+  return out
+}
+
+/** The first of each month inside the term, placed along the line: "Feb" at 19. */
+export function timelineMonths(timeline: Pick<TermTimeline, 'start' | 'end'>): { label: string; pct: number }[] {
+  const span = Math.max(1, daysBetween(timeline.start, timeline.end))
+  const [y0, m0] = timeline.start.split('-').map(Number)
+  const out: { label: string; pct: number }[] = []
+  for (let i = 1; ; i++) {
+    const y = y0 + Math.floor((m0 - 1 + i) / 12)
+    const m = ((m0 - 1 + i) % 12) + 1
+    const iso = `${y}-${String(m).padStart(2, '0')}-01`
+    if (iso > timeline.end) break
+    out.push({ label: MONTHS[m - 1], pct: (100 * daysBetween(timeline.start, iso)) / span })
+  }
+  return out
 }
 
 /** A cohort's name as the reader knows it: "CARE Winter 2027". */

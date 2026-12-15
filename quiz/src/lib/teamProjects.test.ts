@@ -5,7 +5,7 @@ import {
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
-  teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
+  teamProjectRoute, termTimeline, termHeadline, timelineClusters, timelineMonths, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
 
@@ -159,6 +159,22 @@ describe('the term', () => {
   it('puts today at the start before the term begins', () => {
     const t = termTimeline(COHORT, milestones, at('2026-12-14'))
     expect(t).toMatchObject({ phase: 'before', week: 0, todayPct: 0 })
+  })
+
+  it('joins milestones too close to tell apart into one mark', () => {
+    const pt = (pct: number, passed = false) => ({ milestone: milestones[0], pct, passed })
+    const c = timelineClusters([pt(0, true), pt(2, true), pt(30, true), pt(80), pt(83), pt(100)])
+    expect(c.map(x => x.points)).toEqual([[0, 1], [2], [3, 4], [5]])
+    expect(c.map(x => x.pct)).toEqual([0, 30, 80, 100])
+    expect(c.map(x => x.passed)).toEqual([true, true, false, false])
+    expect(timelineClusters([pt(10, true), pt(12)])[0].passed).toBe(false)
+  })
+
+  it('places the first of each month inside the term', () => {
+    const m = timelineMonths({ start: '2027-01-11', end: '2027-04-30' })
+    expect(m.map(x => x.label)).toEqual(['Feb', 'Mar', 'Apr'])
+    expect(m[0].pct).toBeCloseTo((100 * 21) / 109)
+    expect(timelineMonths({ start: '2027-11-20', end: '2028-01-15' }).map(x => x.label)).toEqual(['Dec', 'Jan'])
   })
 
   it('says where the term stands in one line', () => {

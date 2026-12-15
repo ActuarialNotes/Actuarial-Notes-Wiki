@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Download, Eraser, Loader2, Play, RotateCcw, Save, Square, Trash2 } from 'lucide-react'
 import { useProjectRuntime, type ConsoleEntry, type RuntimeStatus } from '@/hooks/useProjectRuntime'
 import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
@@ -6,6 +6,9 @@ import { downloadBlob } from '@/lib/xlsx'
 import { LANGUAGE_LABEL, type RuntimeLanguage } from '@/lib/project/runtimeTypes'
 import { ANSWER_FILL, ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
+import { useCoarsePointer } from '@/hooks/useCoarsePointer'
+import { applyEdit, straightenPunctuation, type Edit } from '@/lib/project/codeKeys'
+import { CodeKeyboard, type CodeTarget } from './CodeKeyboard'
 
 // A session that started or failed to is answer-like (style guide §13.3):
 // green and red. Starting and running are the text colour, pulsing; off is an
@@ -37,7 +40,9 @@ const LINE_CLASS: Record<ConsoleEntry['kind'], string> = {
 /**
  * The console for one language: everything a run printed, in order, and a
  * prompt to type at — Enter runs the line, ↑/↓ walk the history, as at any R
- * or Python prompt.
+ * or Python prompt; Shift+Enter (or the code keyboard's new line) starts a
+ * second line. On a phone the prompt is 16px, so iOS doesn't zoom into it,
+ * and the code keyboard sits above it while it has the focus.
  */
 export function ConsolePanel({ language }: { language: RuntimeLanguage }) {
   const state = useProjectRuntime(s => s[language])
@@ -49,6 +54,35 @@ export function ConsolePanel({ language }: { language: RuntimeLanguage }) {
   const history = useRef<string[]>([])
   const cursor = useRef(-1)
   const end = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLTextAreaElement>(null)
+  const pendingSelection = useRef<[number, number] | null>(null)
+  const coarse = useCoarsePointer()
+  const [focused, setFocused] = useState(false)
+
+  // A key typed by the code keyboard sets the caret once React has drawn the text.
+  useLayoutEffect(() => {
+    const sel = pendingSelection.current
+    if (!sel || !field.current) return
+    pendingSelection.current = null
+    field.current.setSelectionRange(sel[0], sel[1])
+  }, [input])
+
+  const target = useMemo<CodeTarget>(() => ({
+    read: () => {
+      const el = field.current
+      return { value: el?.value ?? '', start: el?.selectionStart ?? 0, end: el?.selectionEnd ?? 0 }
+    },
+    apply: (edit: Edit) => {
+      const el = field.current
+      if (!el) return
+      const next = applyEdit({ value: el.value, start: el.selectionStart, end: el.selectionEnd }, edit)
+      pendingSelection.current = [next.start, next.end]
+      if (next.value === el.value) {
+        el.setSelectionRange(next.start, next.end)
+        pendingSelection.current = null
+      } else setInput(next.value)
+    },
+  }), [])
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
@@ -95,20 +129,28 @@ export function ConsolePanel({ language }: { language: RuntimeLanguage }) {
         ))}
         <div ref={end} />
       </div>
+      {coarse && focused && <CodeKeyboard language={language} target={target} placement="inline" onRun={submit} />}
       <form
         onSubmit={e => { e.preventDefault(); submit() }}
-        className="flex shrink-0 items-center gap-2 border-t border-border px-3 py-1.5 font-mono text-[13px]"
+        className={cn('flex shrink-0 items-start gap-2 border-t border-border px-3 py-1.5 font-mono', coarse ? 'text-[16px]' : 'text-[13px]')}
       >
-        <span className="font-bold" aria-hidden>{language === 'r' ? '>' : '>>>'}</span>
-        <input
+        <span className="py-0.5 font-bold" aria-hidden>{language === 'r' ? '>' : '>>>'}</span>
+        <textarea
+          ref={field}
           value={input}
-          onChange={e => setInput(e.target.value)}
+          rows={Math.min(6, input.split('\n').length)}
+          onChange={e => setInput(straightenPunctuation(e.target.value))}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           onKeyDown={e => {
-            if (e.key === 'ArrowUp' && history.current.length) {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault()
+              submit()
+            } else if (e.key === 'ArrowUp' && history.current.length && !input.includes('\n')) {
               e.preventDefault()
               cursor.current = Math.min(history.current.length - 1, cursor.current + 1)
               setInput(history.current[cursor.current])
-            } else if (e.key === 'ArrowDown') {
+            } else if (e.key === 'ArrowDown' && !input.includes('\n')) {
               e.preventDefault()
               cursor.current = Math.max(-1, cursor.current - 1)
               setInput(cursor.current < 0 ? '' : history.current[cursor.current])
@@ -116,12 +158,14 @@ export function ConsolePanel({ language }: { language: RuntimeLanguage }) {
           }}
           placeholder={busy ? 'Running…' : `Type ${LANGUAGE_LABEL[language]} and press Enter`}
           aria-label={`${LANGUAGE_LABEL[language]} prompt`}
+          enterKeyHint="go"
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
-          className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-foreground/60"
+          autoComplete="off"
+          className="min-w-0 flex-1 resize-none bg-transparent py-0.5 leading-snug outline-none placeholder:text-foreground/60"
         />
-        {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
+        {busy && <Loader2 className="mt-1.5 h-3.5 w-3.5 animate-spin" aria-hidden />}
       </form>
     </div>
   )

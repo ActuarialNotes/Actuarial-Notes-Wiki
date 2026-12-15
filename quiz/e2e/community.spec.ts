@@ -382,6 +382,25 @@ test.describe('community', () => {
     await expect(page.getByRole('dialog', { name: 'Volcanic risk' }).getByTestId('community-media-body')).toContainText('Second paragraph.')
     await page.keyboard.press('Escape')
 
+    // The search and the Source filter narrow the list, and both ride the address.
+    await filter.getByRole('radio', { name: /^All/ }).click()
+    const search = page.getByTestId('community-media-search')
+    await search.fill('volcanic')
+    await expect(page.getByTestId('community-media')).toHaveCount(1)
+    await expect(page).toHaveURL(/q=volcanic/)
+    await search.fill('zzzz')
+    await expect(page.getByTestId('community-media-none')).toContainText('Nothing matches “zzzz”.')
+    await page.getByRole('button', { name: 'Clear the search and filters' }).click()
+    await expect(page.getByTestId('community-media')).toHaveCount(3)
+    const source = page.getByTestId('community-media-source')
+    await source.getByRole('button', { name: 'Source' }).click()
+    await source.getByRole('button', { name: /SOA Podcasts/ }).click()
+    await expect(page).toHaveURL(/source=soa-podcasts/)
+    await expect(page.getByTestId('community-media')).toHaveCount(1)
+    await expect(filter.getByRole('radio', { name: /^Videos/ })).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await page.goto('/community?tab=media')
+
     // A group that publishes a feed lists its latest.
     await page.getByRole('tab', { name: 'Groups' }).click()
     await page.getByTestId('community-group').filter({ hasText: 'Society of Actuaries' }).first().click()

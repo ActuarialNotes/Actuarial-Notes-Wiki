@@ -827,7 +827,7 @@ before touching that area**:
   `quiz/api/community-media.js` (`MEDIA_FEEDS`, each with the page it was found on) and played,
   embedded (youtube-nocookie, playing muted as soon as its popup opens, YouTube's controls off and the popup's own Sound on and pause buttons over it) or read in a popup
   (`components/community/Media.tsx` over `lib/community/media.ts`); a group with a feed lists its
-  latest in its popup. Events and Groups open on a
+  latest in its popup; the tab has a search field and a **Source** filter beside its kind chips (`searchMedia`, `fromSources`; the address carries `q` and `source`). Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
   city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is

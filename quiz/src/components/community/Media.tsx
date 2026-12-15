@@ -9,9 +9,10 @@
 // Every word is the feed's own (lib/community/media.ts); the foot of a popup
 // says which feed, found on which page, and when it was read.
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useDeferredValue, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Check, Copy, ExternalLink, Headphones, Newspaper, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { LoadingMark } from '@/components/LoadingMark'
+import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { ShowMore } from '@/components/ShowMore'
 import { ListPanel } from '@/components/ui/ListPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -24,10 +25,14 @@ import { agoLabel } from '@/lib/community/feed'
 import {
   durationLabel,
   filterMedia,
+  fromSources,
   hostOf,
   mediaFilterOptions,
   mediaMeta,
+  mediaSourceOptions,
+  mediaSourcesParam,
   readYoutubeInfo,
+  searchMedia,
   youtubeEmbedUrl,
   youtubeMessage,
   YOUTUBE_LISTEN,
@@ -367,38 +372,116 @@ export function GroupMedia({ items, feeds, now, onOpen }: { items: readonly Medi
   )
 }
 
-/** The tab: a kind filter, every item newest first a page at a time, then where they come from. */
+/** The tab: a search, the Source and kind filters, the items newest first a page at a time, then where they come from. */
 export function MediaTab({
   media,
   status,
   filter,
+  query,
+  sources,
   now,
   onFilter,
+  onQuery,
+  onSources,
   onOpen,
   chipRow,
 }: {
   media: CommunityMedia
   status: MediaStatus
   filter: MediaFilter
+  /** The search, as the address holds it. */
+  query: string
+  /** The feeds chosen in Source; none is every feed. */
+  sources: ReadonlySet<string>
   now: Date
   onFilter: (f: MediaFilter) => void
+  /** Writes the search to the address. */
+  onQuery: (q: string) => void
+  onSources: (s: ReadonlySet<string>) => void
   onOpen: (id: string) => void
   chipRow: (props: { label: string; options: { value: MediaFilter; label: string; count?: number }[]; value: MediaFilter; onChoose: (v: MediaFilter) => void; testId?: string }) => ReactNode
 }) {
-  const items = filterMedia(media.items, filter)
-  const paged = usePagedList(items, `community-media:${filter}`)
+  // The field is the tab's own state, so typing never waits on the address, which follows after a pause.
+  const [typed, setTyped] = useState(query)
+  const q = useDeferredValue(typed)
+  // The newest writer, so a filter chosen during the pause isn't written over by an older address.
+  const writeQuery = useRef(onQuery)
+  writeQuery.current = onQuery
+  useEffect(() => {
+    if (typed.trim() === query) return
+    const t = window.setTimeout(() => writeQuery.current(typed.trim()), 300)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typed])
+
+  // Each filter counts what choosing it would leave, the others applied.
+  const found = searchMedia(media.items, media.feeds, q)
+  const inSources = fromSources(found, sources)
+  const inKind = filterMedia(found, filter)
+  const items = filterMedia(inSources, filter)
+  const sourceCount = new Map<string, number>()
+  for (const i of inKind) sourceCount.set(i.feed, (sourceCount.get(i.feed) ?? 0) + 1)
+  const narrowed = !!q.trim() || sources.size > 0 || filter !== 'all'
+  const paged = usePagedList(items, `community-media:${filter}:${mediaSourcesParam(sources) ?? ''}:${q.trim()}`)
   const feedById = new Map(media.feeds.map(f => [f.id, f]))
   if (status === 'loading' || status === 'idle') return <LoadingMark className="flex justify-center py-12" />
   if (status === 'unavailable') return <p className="text-[15px] leading-normal">The feeds couldn’t be read just now. Try again in a while.</p>
   return (
     <>
-      {chipRow({ label: 'Kind of media', options: mediaFilterOptions(media.items), value: filter, onChoose: onFilter, testId: 'community-media-filter' })}
+      <div className="flex items-center gap-2">
+        <label className="block min-w-0 flex-1">
+          <span className="sr-only">Search media</span>
+          <input
+            type="search"
+            value={typed}
+            onChange={e => setTyped(e.target.value)}
+            placeholder="Search media"
+            data-testid="community-media-search"
+            className="h-12 w-full rounded-full border-[1.5px] border-border bg-ground px-4 text-base text-foreground placeholder:text-foreground/60 focus-visible:border-foreground focus-visible:outline-none"
+          />
+        </label>
+        <div data-testid="community-media-source">
+          <MultiSelectDropdown
+            label="Source"
+            shape="pill"
+            options={mediaSourceOptions(media.feeds, media.items)}
+            selected={sources}
+            getCount={id => sourceCount.get(id) ?? 0}
+            onToggle={id => {
+              const next = new Set(sources)
+              if (!next.delete(id)) next.add(id)
+              onSources(next)
+            }}
+          />
+        </div>
+      </div>
+      {chipRow({ label: 'Kind of media', options: mediaFilterOptions(inSources), value: filter, onChoose: onFilter, testId: 'community-media-filter' })}
       <section className="flex flex-col gap-2" aria-label="Latest">
-        <ListPanel>
-          {paged.shown.map(i => (
-            <MediaRow key={i.id} item={i} feed={feedById.get(i.feed)} now={now} onOpen={() => onOpen(i.id)} />
-          ))}
-        </ListPanel>
+        {items.length > 0 ? (
+          <ListPanel>
+            {paged.shown.map(i => (
+              <MediaRow key={i.id} item={i} feed={feedById.get(i.feed)} now={now} onOpen={() => onOpen(i.id)} />
+            ))}
+          </ListPanel>
+        ) : (
+          <p className="text-[15px] leading-normal" data-testid="community-media-none">
+            {q.trim() ? `Nothing matches “${q.trim()}”.` : 'Nothing here.'}{' '}
+            {narrowed && (
+              <button
+                type="button"
+                className="font-bold underline underline-offset-2"
+                onClick={() => {
+                  setTyped('')
+                  onQuery('')
+                  onSources(new Set())
+                  onFilter('all')
+                }}
+              >
+                Clear the search and filters
+              </button>
+            )}
+          </p>
+        )}
         <ShowMore nextSize={paged.nextSize} remaining={paged.remaining} noun="items" onShowMore={paged.showMore} auto />
       </section>
       <section className="flex flex-col gap-2" aria-label="Where these come from">

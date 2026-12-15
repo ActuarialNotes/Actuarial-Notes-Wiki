@@ -305,6 +305,15 @@ answer again field by field (`parseMedia`).
 To add a feed: find it linked on the publisher's own page, add it to `MEDIA_FEEDS` with `source` and
 `checked`, and give it the `place` of its group (add the group first if it isn't in the catalogue).
 
+**Search and filters** (2026-12-15). Above the kind chips is one row: a **Search media** field and a
+**Source** dropdown (`MultiSelectDropdown`, the question lists' and Resources shelf's control), the
+feeds grouped Podcasts / YouTube channels / Magazines. The search is the app's own ranking
+(`rankMatch` in `lib/appSearch.ts`) on an item's title, its feed's name and its own words, and the
+list stays newest first. Each filter counts what choosing it would leave with the others applied.
+All of it rides the address (`?media=episode&source=soa-podcasts&q=alm`); the field is the tab's own
+state and the address follows after a pause. `searchMedia`, `fromSources`, `mediaSourceOptions` and
+`resolveMediaSources` in `lib/community/media.ts`.
+
 ## Photos
 
 An event's popup and a group's popup open on a photo of the place. It shows the venue when the

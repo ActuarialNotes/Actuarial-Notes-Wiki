@@ -5,6 +5,7 @@ import {
   eventsByDay,
   inRsvpFilter,
   monthEvents,
+  eventsFromMonth,
   monthLabel,
   monthWeeks,
   nextEventMonth,
@@ -126,6 +127,13 @@ describe('the month', () => {
     expect([...jan.keys()]).toEqual(['2027-01-30', '2027-01-31'])
     expect([...eventsByDay(EVENTS, '2027-02').keys()]).toEqual(['2027-02-01', '2027-02-02'])
     expect(monthEvents(EVENTS, '2027-02').map(e => e.id)).toEqual(['b'])
+  })
+
+  it('lists the events from a month on, soonest first', () => {
+    expect(eventsFromMonth(EVENTS, '2027-01').map(e => e.id)).toEqual(['b', 'd'])
+    expect(eventsFromMonth(EVENTS, '2027-02').map(e => e.id)).toEqual(['b', 'd'])
+    expect(eventsFromMonth(EVENTS, '2026-11').map(e => e.id)).toEqual(['c', 'a', 'b', 'd'])
+    expect(eventsFromMonth(EVENTS, '2027-04')).toEqual([])
   })
 
   it('marks a day by its strongest reply', () => {

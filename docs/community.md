@@ -206,9 +206,9 @@ heading carries the map's tile when the day or month listed has an event in pers
 - **It opens** on this month while the calendar has something in it, else the month of the next
   event, else the last one held (`openingMonth`). The arrows step a month. Past months still show
   what was held, while the catalogue keeps it.
-- **Under the month** are its events (*In December*), or a tapped day's (its date, with *Whole
-  month* to go back), each row saying the reader's reply, then *Add these N to your calendar*: one
-  .ics file. An empty month offers a jump to the next (or last) month with an event.
+- **Under the month** are its events and every one after it, soonest first (*From December*,
+  `eventsFromMonth`), or a tapped day's (its date, with *From this month* to go back), each row saying the reader's reply, then *Add these N to your calendar*: one
+  .ics file. When nothing is on from that month on, it offers a jump to the last month with an event.
 
 ## The feed
 

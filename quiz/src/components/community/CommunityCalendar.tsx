@@ -16,7 +16,7 @@ import {
   dayMark,
   eventsByDay,
   inRsvpFilter,
-  monthEvents,
+  eventsFromMonth,
   monthLabel,
   monthWeeks,
   nextEventMonth,
@@ -75,7 +75,7 @@ export function CommunityCalendar({
   const [month, setMonth] = useState(() => openingMonth(shown, today))
   const [day, setDay] = useState<string | null>(null)
   const byDay = useMemo(() => eventsByDay(shown, month), [shown, month])
-  const listed = day ? byDay.get(day) ?? [] : monthEvents(shown, month)
+  const listed = day ? byDay.get(day) ?? [] : eventsFromMonth(shown, month)
   const nextMonth = nextEventMonth(shown, month, 1)
   const prevMonth = nextEventMonth(shown, month, -1)
   const map = mapFor?.(listed) ?? null
@@ -92,7 +92,7 @@ export function CommunityCalendar({
         ? 'No event on this calendar has that reply.'
         : day
           ? 'Nothing on this day.'
-          : 'Nothing this month.'
+          : 'Nothing this month or after.'
 
   return (
     <div className="flex flex-col gap-5" data-testid="community-calendar">
@@ -149,12 +149,12 @@ export function CommunityCalendar({
       <section className="flex flex-col gap-2" aria-label={day ? dayLabel(day) : monthLabel(month)}>
         <div className="flex items-end justify-between gap-3">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <h2 className="text-[17px] font-bold">{day ? dayLabel(day) : `In ${monthLabel(month).split(' ')[0]}`}</h2>
+            <h2 className="text-[17px] font-bold">{day ? dayLabel(day) : `From ${monthLabel(month).split(' ')[0]}`}</h2>
             <p className="flex items-baseline gap-3 text-[15px] font-semibold tabular-nums">
               {listed.length} {listed.length === 1 ? 'event' : 'events'}
               {day && (
                 <button type="button" onClick={() => setDay(null)} className="underline underline-offset-2">
-                  Whole month
+                  From this month
                 </button>
               )}
             </p>
@@ -180,7 +180,7 @@ export function CommunityCalendar({
             })}
             <button
               type="button"
-              onClick={() => downloadIcs(listed, `${source.kind === 'mine' ? 'My actuarial events' : sourceName}, ${day ? dayLabel(day) : monthLabel(month)}`)}
+              onClick={() => downloadIcs(listed, `${source.kind === 'mine' ? 'My actuarial events' : sourceName}, ${day ? dayLabel(day) : `from ${monthLabel(month)}`}`)}
               data-testid="community-calendar-add"
               className="relative flex min-h-[56px] w-full items-center gap-3 py-2 pl-4 pr-3 text-left text-base font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-['']"
             >

@@ -141,22 +141,31 @@ test.describe('team projects', () => {
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await expect(page).toHaveURL(/\?view=tasks$/)
     await expect(page.getByTestId('team-tasks')).toBeVisible()
-    // Each task is one line: its short title, no status word; the next one outlined.
+    // Each task is one row: its ring and its short title. Nothing is suggested.
     const rows = page.getByTestId('team-task')
     await expect(rows.first()).toHaveAttribute('data-status', 'done')
     await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Count the floods/)
-    await expect(page.getByTestId('team-pips').first()).toHaveAttribute('aria-label', '1 of 3 done')
-    await expect(rows.nth(1)).toHaveAttribute('data-up-next', 'true')
-    // A task past its milestone says so; one waiting on the partner's data is blocked and never up next.
+    await expect(page.getByTestId('team-objective-count').first()).toContainText('1 of 3 done')
+    await expect(page.getByTestId('team-up-next')).toHaveCount(0)
+    // A task past its milestone says so; one waiting on the partner's data says what it waits on.
     await expect(rows.nth(1).getByTestId('team-task-flag')).toHaveText('Due Steering Committee 1 · 10 days late')
     await expect(rows.nth(2)).toHaveAttribute('data-blocked', 'true')
     await expect(rows.nth(2).getByTestId('team-task-flag')).toHaveText('Waiting on Flood calls')
-    await expect(page.getByTestId('team-up-next')).toContainText('Cost a flood')
+    // The filters: the reader's own task, then the open ones no one is on.
+    const filters = page.getByTestId('team-task-filters')
+    await filters.getByRole('radio', { name: 'Mine' }).click()
+    await expect(rows).toHaveCount(1)
+    await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Count the floods/)
+    await filters.getByRole('radio', { name: 'No one on it' }).click()
+    await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Cost a flood/)
+    await filters.getByRole('radio', { name: 'All' }).click()
     // Opened, it says the rest: the full title and the concepts by name.
     await expect(page.getByTestId('team-concept')).toHaveCount(0)
     await rows.first().getByTestId('team-task-open').click()
-    await expect(page.getByTestId('team-task-detail')).toContainText('from the flood-call records')
+    await expect(page.getByTestId('team-task-sheet')).toContainText('from the flood-call records')
     await expect(page.getByTestId('team-concept').first()).toContainText('Pure Premium')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('team-task-sheet')).toHaveCount(0)
 
     // The team's code: a script comes straight in, data needs its public source.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Code', exact: true }).click()
@@ -201,10 +210,11 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-deliverable').getByRole('link')).toHaveCount(0)
     await expect(page.getByTestId('team-deliverable-edit')).toHaveCount(0)
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await expect(page.getByTestId('team-task-ring')).toHaveCount(0)
     await page.getByTestId('team-task-open').first().click()
-    await expect(page.getByTestId('team-task-detail')).toBeVisible()
-    await expect(page.getByTestId('team-task-edit')).toHaveCount(0)
-    await expect(page.getByTestId('team-up-next')).toHaveCount(0)
+    await expect(page.getByTestId('team-task-sheet')).toBeVisible()
+    await expect(page.getByTestId('team-task-sheet').getByRole('radio')).toHaveCount(0)
+    await page.keyboard.press('Escape')
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
     await expect(page.getByTestId('team-update-open')).toHaveCount(0)
 
@@ -263,27 +273,27 @@ test.describe('team projects', () => {
     await page.getByTestId('team-project-card').first().click()
     await expect(page.getByTestId('team-brief-view')).toBeVisible()
 
-    // A task: Start, at the Brief's foot, puts the next one under way with the reader on it, and opens it in Tasks.
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
-    // The standing card's first row and the foot name the same task.
+    // The Brief's standing card names the task up next; tapped, it opens in Tasks.
     await expect(page.getByTestId('team-next-action')).toContainText('Cost a flood')
-    await expect(page.getByTestId('team-up-next')).toContainText('Cost a flood')
-    await page.getByTestId('team-start').click()
+    await page.getByTestId('team-next-action').click()
     await expect(page.getByTestId('team-tasks-view')).toBeVisible()
-    await expect(page.getByTestId('team-task-detail')).toBeVisible()
+    await expect(page.getByTestId('team-task-sheet')).toContainText('Cost a flood')
+    await page.keyboard.press('Escape')
+    // A task: its ring puts it under way, with the reader on a task no one had.
+    await page.getByTestId('team-task').nth(1).getByTestId('team-task-ring').click()
     await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'in-progress')
-    expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })
-    await expect(page.getByTestId('team-start')).toHaveText('Open')
+    await expect.poll(() => sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })
 
-    // Its status and who is on it, edited from the open task.
-    await page.getByTestId('team-task').nth(1).getByTestId('team-task-edit').click()
+    // Its status and who is on it, changed in the task's popup: each tap is saved.
+    await page.getByTestId('team-task').nth(1).getByTestId('team-task-open').click()
     const task = page.getByTestId('team-task-sheet')
+    await expect(task.getByTestId('team-task-people').getByRole('button', { name: 'Me' })).toHaveAttribute('aria-pressed', 'true')
     await task.getByRole('radio', { name: 'Done' }).click()
-    await task.getByRole('button', { name: 'Save' }).click()
-    await expect(task).toHaveCount(0)
+    await expect(task.getByRole('radio', { name: 'Done' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'done')
-    expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'done', assignees: [USER_ID] })
-    await expect(page.getByTestId('team-up-next')).toHaveCount(0)
+    await expect.poll(() => sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'done', assignees: [USER_ID] })
+    await page.keyboard.press('Escape')
+    await expect(task).toHaveCount(0)
 
     // This week's update: posted once, then edited.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()

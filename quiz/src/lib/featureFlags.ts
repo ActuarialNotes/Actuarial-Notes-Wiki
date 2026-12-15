@@ -240,7 +240,7 @@ export const TOOLS_LISTED: boolean = import.meta.env.VITE_TOOLS_PREVIEW === 'on'
  * most, schedules each concept's next check, and reads the record for what is
  * confusing. Purely algorithmic: no model is called. ON, for Exam 5, and only
  * for the accounts its rollout stage admits (`TUTOR_STAGE` and
- * `TUTOR_APPROVED_EMAILS` in `lib/tutor/access.ts` — Preview: one account).
+ * `TUTOR_APPROVED_EMAILS` in `lib/tutor/access.ts` — Preview: no account since 2026-12-15).
  * Off, the Tutor is gone for everyone; its code is a lazy chunk either way, so it
  * never weighs on anyone's first paint.
  */

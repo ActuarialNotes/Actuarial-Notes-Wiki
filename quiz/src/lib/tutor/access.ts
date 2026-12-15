@@ -15,11 +15,10 @@ export const TUTOR_STAGE: TutorStage = 'preview'
 
 /**
  * The accounts the Tutor is open to in Preview (and still in Beta), by sign-in
- * email, compared case-insensitively.
+ * email, compared case-insensitively. Empty for now (2026-12-15): the Tutor is
+ * off for every account. Put an email back to open it again.
  */
-export const TUTOR_APPROVED_EMAILS: readonly string[] = [
-  'jordan@actuarialnotes.com',
-]
+export const TUTOR_APPROVED_EMAILS: readonly string[] = []
 
 export interface TutorViewer {
   signedIn: boolean
@@ -29,10 +28,13 @@ export interface TutorViewer {
   isPro?: boolean
 }
 
-export function isTutorApproved(email: string | null | undefined): boolean {
+export function isTutorApproved(
+  email: string | null | undefined,
+  approved: readonly string[] = TUTOR_APPROVED_EMAILS,
+): boolean {
   if (!email) return false
   const normalized = email.trim().toLowerCase()
-  return TUTOR_APPROVED_EMAILS.some(e => e.toLowerCase() === normalized)
+  return approved.some(e => e.toLowerCase() === normalized)
 }
 
 /**
@@ -40,9 +42,13 @@ export function isTutorApproved(email: string | null | undefined): boolean {
  * only: everything it does is about one candidate's record, and a signed-out
  * reader has none worth scheduling.
  */
-export function canUseTutor(viewer: TutorViewer, stage: TutorStage = TUTOR_STAGE): boolean {
+export function canUseTutor(
+  viewer: TutorViewer,
+  stage: TutorStage = TUTOR_STAGE,
+  approved: readonly string[] = TUTOR_APPROVED_EMAILS,
+): boolean {
   if (!viewer.signedIn) return false
-  if (isTutorApproved(viewer.email)) return true
+  if (isTutorApproved(viewer.email, approved)) return true
   if (stage === 'beta') return viewer.isPro === true
   return stage === 'open'
 }

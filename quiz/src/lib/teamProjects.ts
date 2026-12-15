@@ -67,12 +67,21 @@ export interface TeamTask {
   concepts: string[]
   /** For a stretch or cut-first task: when it goes ahead, or goes. */
   gate?: string
+  /**
+   * The milestone the task feeds (a cohort or brief milestone's id): its due
+   * date. A task without one takes its objective's.
+   */
+  dueAt?: string
+  /** What the task waits on: other tasks' ids, or data sources' ids. */
+  needs?: string[]
 }
 
 export interface TeamObjective {
   id: string
   title: string
   question?: string
+  /** The milestone the objective's tasks feed, unless a task names its own. */
+  dueAt?: string
   tasks: TeamTask[]
 }
 
@@ -208,6 +217,8 @@ export interface TaskState {
   taskId: string
   status: TaskStatus
   assignees: string[]
+  /** When the row last changed (ISO), for the weekly update's draft. */
+  updatedAt?: string
 }
 
 export interface MilestoneState {
@@ -270,23 +281,21 @@ export function cohortRoute(cohortId: string): string {
   return `${TEAM_HOME}/${encodeURIComponent(cohortId)}`
 }
 
-export type TeamView = 'overview' | 'tasks' | 'data' | 'code' | 'team'
+export type TeamView = 'brief' | 'data' | 'code' | 'team'
 
 /**
- * A part of a view a link can open on: the brief folded at the foot of the
- * overview, the deliverables at the foot of the tasks. Both were views of their
- * own until 2026-12-14, and their old `?view=` links still land here.
+ * A part of the Brief a link can open on: the tasks, or the deliverables at
+ * their foot. Overview and Tasks were views of their own until 2026-12-15 (and
+ * Deliverables until 2026-12-14); their old `?view=` links land here.
  */
-export type TeamSection = 'brief' | 'deliverables'
-
-const SECTION_VIEW: Record<TeamSection, TeamView> = { brief: 'overview', deliverables: 'tasks' }
+export type TeamSection = 'tasks' | 'deliverables'
 
 /**
- * The project's views, in the order of the work: where it stands and what it
- * asks, the tasks and what they hand in, the data, the code, and the people
- * with their weekly updates.
+ * The project's views, in the order of the work: the brief (where it stands,
+ * what it asks and the tasks that answer it), the data, the code, and the
+ * people with their weekly updates.
  */
-export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'data', 'code', 'team']
+export const TEAM_VIEWS: readonly TeamView[] = ['brief', 'data', 'code', 'team']
 
 /**
  * The views a reader has. **Code**, the team's R, Python and spreadsheet
@@ -298,29 +307,26 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
 }
 
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
-  overview: 'Overview',
-  tasks: 'Tasks',
+  brief: 'Brief',
   data: 'Data',
   code: 'Code',
   team: 'Team',
 }
 
-/** A project's workspace, opened on `view` when it isn't the overview. */
+/** A project's workspace, opened on `view` when it isn't the brief. */
 export function teamProjectRoute(cohortId: string, projectId: string, view?: TeamView | TeamSection): string {
   const base = `${cohortRoute(cohortId)}/${encodeURIComponent(projectId)}`
-  return view && view !== 'overview' ? `${base}?view=${view}` : base
+  return view && view !== 'brief' ? `${base}?view=${view}` : base
 }
 
-/** The view a `?view=` opens; anything else, or a view the reader doesn't have, opens the overview. */
+/** The view a `?view=` opens; a section opens the brief, and anything else, or a view the reader doesn't have, opens the brief too. */
 export function resolveTeamView(requested: string | null, canEdit = true): TeamView {
-  const section = teamSection(requested)
-  if (section) return SECTION_VIEW[section]
-  return teamViewsFor(canEdit).find(v => v === requested) ?? 'overview'
+  return teamViewsFor(canEdit).find(v => v === requested) ?? 'brief'
 }
 
 /** The section a `?view=` asks to open on, if it names one. */
 export function teamSection(requested: string | null): TeamSection | null {
-  return requested === 'brief' || requested === 'deliverables' ? requested : null
+  return requested === 'tasks' || requested === 'deliverables' ? requested : null
 }
 
 // ---------------------------------------------------------------------------
@@ -375,9 +381,13 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
     const tasks = arr(r.tasks).map(t => {
       const tt = obj(t)
       const kind = TASK_KINDS.find(k => k === tt.kind) ?? 'core'
-      return { id: str(tt.id), title: str(tt.title), short: optStr(tt.short), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate) }
+      const needs = strs(tt.needs)
+      return {
+        id: str(tt.id), title: str(tt.title), short: optStr(tt.short), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate),
+        dueAt: optStr(tt.dueAt) ?? optStr(r.dueAt), needs: needs.length ? needs : undefined,
+      }
     }).filter(t => t.id && t.title)
-    return { id: str(r.id), title: str(r.title), question: optStr(r.question), tasks }
+    return { id: str(r.id), title: str(r.title), question: optStr(r.question), dueAt: optStr(r.dueAt), tasks }
   }).filter(o => o.id && o.title)
   if (objectives.length === 0) return null
   return {
@@ -694,15 +704,133 @@ export function objectivePips(project: TeamProject, state: TeamState, objective:
  * started, in brief order. A stretch or cut-first task waits until every core
  * task is done or dropped. Null once nothing is left.
  */
-export function upNextTask(project: TeamProject, state: TeamState): TeamTask | null {
+export function upNextTask(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): TeamTask | null {
   const tasks = project.brief.objectives.flatMap(o => o.tasks)
   const open = (t: TeamTask) => {
     const s = taskStatus(state, project.id, t.id)
-    return s === 'not-started' || s === 'in-progress'
+    return (s === 'not-started' || s === 'in-progress') && taskBlockers(project, state, t).length === 0
   }
   const core = tasks.filter(t => t.kind === 'core' && open(t))
   const pool = core.length ? core : tasks.filter(open)
-  return pool.find(t => taskStatus(state, project.id, t.id) === 'in-progress') ?? pool[0] ?? null
+  const under = pool.find(t => taskStatus(state, project.id, t.id) === 'in-progress')
+  if (under) return under
+  // The earliest due first; a task with no due date keeps its place after them.
+  const dueDay = (t: TeamTask) => taskDue(t, milestones)?.date ?? '9999-12-31'
+  return [...pool].sort((x, y) => dueDay(x).localeCompare(dueDay(y)))[0] ?? null
+}
+
+// ---------------------------------------------------------------------------
+// Due dates and what a task waits on
+
+/** The milestone a task is due at, if its brief names one that exists. */
+export function taskDue(task: TeamTask, milestones: TeamMilestone[]): TeamMilestone | null {
+  return task.dueAt ? milestones.find(m => m.id === task.dueAt) ?? null : null
+}
+
+export type DueState = 'none' | 'upcoming' | 'soon' | 'late'
+
+/** Days before a due date when an open task is flagged as due soon. */
+export const DUE_SOON_DAYS = 7
+
+/**
+ * Where an open task stands against its due date: `late` once the milestone's
+ * day (or its week) has passed, `soon` within a week of it, else `upcoming`.
+ * A done or dropped task, or one with no due date, is `none`.
+ */
+export function taskDueState(task: TeamTask, status: TaskStatus, milestones: TeamMilestone[], now: number): { state: DueState; milestone: TeamMilestone | null; days: number } {
+  const milestone = taskDue(task, milestones)
+  if (!milestone || status === 'done' || status === 'dropped') return { state: 'none', milestone, days: 0 }
+  const last = milestone.week ? 6 : 0
+  const days = daysBetween(localDay(now), milestone.date)
+  if (days + last < 0) return { state: 'late', milestone, days: days + last }
+  return { state: days <= DUE_SOON_DAYS ? 'soon' : 'upcoming', milestone, days }
+}
+
+/** "Due Steering Committee 1 · in 4 days", "… · 2 days late", or the date when it is further off. */
+export function dueLine(due: ReturnType<typeof taskDueState>): string | null {
+  if (!due.milestone) return null
+  const head = `Due ${due.milestone.title}`
+  if (due.state === 'late') return `${head} · ${-due.days === 1 ? '1 day' : `${-due.days} days`} late`
+  if (due.state === 'soon') return `${head} · ${relativeDays(due.days)}`
+  return `${head} · ${milestoneDate(due.milestone)}`
+}
+
+/**
+ * What an open task still waits on, by name: each task it needs that isn't done
+ * or dropped, and each data source it needs that is shared, from the City or to
+ * be confirmed, and not yet received. A public source never blocks. A name the
+ * brief doesn't define is left out.
+ */
+export function taskBlockers(project: TeamProject, state: TeamState, task: TeamTask): string[] {
+  if (!task.needs?.length) return []
+  const tasks = project.brief.objectives.flatMap(o => o.tasks)
+  const out: string[] = []
+  for (const id of task.needs) {
+    const other = tasks.find(t => t.id === id)
+    if (other) {
+      const st = taskStatus(state, project.id, other.id)
+      if (st !== 'done' && st !== 'dropped') out.push(taskName(other))
+      continue
+    }
+    const source = project.brief.dataSources.find(d => d.id === id)
+    if (!source || source.tier === 'public') continue
+    const status = dataRequest(state, project.id, source.id)?.status
+    if (status !== 'received' && status !== 'deleted') {
+      out.push(source.neededBy ? `${source.name} (needed by ${milestoneDate({ date: source.neededBy })})` : source.name)
+    }
+  }
+  return out
+}
+
+/** "Waiting on Flood calls (needed by Feb 1)", for an open task that is blocked. */
+export function blockedLine(blockers: string[]): string | null {
+  return blockers.length ? `Waiting on ${blockers.join('; ')}` : null
+}
+
+/**
+ * This week's update, drafted from the record for its author to correct:
+ * Done, the tasks finished since Monday; Next, the tasks under way and the one
+ * up next, with their due dates; Blockers, the blocked tasks, the late ones and
+ * the data past its needed-by date. Lines are one to a row.
+ */
+export function draftUpdate(project: TeamProject, state: TeamState, milestones: TeamMilestone[], names: Map<string, string>, now: number): { done: string; next: string; blockers: string } {
+  const week = weekStart(now)
+  const tasks = project.brief.objectives.flatMap(o => o.tasks)
+  const who = (t: TeamTask) => {
+    const people = taskAssignees(state, project.id, t.id).map(id => names.get(id)).filter((n): n is string => !!n)
+    return people.length ? ` (${people.join(', ')})` : ''
+  }
+  const record = (t: TeamTask) => state.tasks.find(r => r.projectId === project.id && r.taskId === t.id)
+  const done = tasks.filter(t => {
+    const r = record(t)
+    return r?.status === 'done' && !!r.updatedAt && localDay(new Date(r.updatedAt).getTime()) >= week
+  }).map(t => `${taskName(t)}${who(t)}`)
+
+  const upNext = upNextTask(project, state, milestones)
+  const nextTasks = tasks.filter(t => taskStatus(state, project.id, t.id) === 'in-progress' && taskBlockers(project, state, t).length === 0)
+  if (upNext && !nextTasks.includes(upNext)) nextTasks.push(upNext)
+  const next = nextTasks.map(t => {
+    const due = taskDueState(t, taskStatus(state, project.id, t.id), milestones, now)
+    return `${taskName(t)}${who(t)}${due.milestone ? ` · due ${due.milestone.title}, ${milestoneDate(due.milestone)}` : ''}`
+  })
+
+  const blockers: string[] = []
+  for (const t of tasks) {
+    const st = taskStatus(state, project.id, t.id)
+    if (st !== 'not-started' && st !== 'in-progress') continue
+    const waits = taskBlockers(project, state, t)
+    const due = taskDueState(t, st, milestones, now)
+    if (waits.length) blockers.push(`${taskName(t)}: waiting on ${waits.join('; ')}`)
+    else if (due.state === 'late' && due.milestone && t.kind === 'core') {
+      blockers.push(`${taskName(t)}: ${-due.days === 1 ? '1 day' : `${-due.days} days`} past ${due.milestone.title}`)
+    }
+  }
+  for (const source of project.brief.dataSources) {
+    if (dataSourceTone(source, dataRequest(state, project.id, source.id), now) !== 'late') continue
+    const line = `${source.name}: needed by ${milestoneDate({ date: source.neededBy! })}, not in yet`
+    if (!blockers.some(b => b.includes(source.name))) blockers.push(line)
+  }
+  return { done: done.join('\n'), next: next.join('\n'), blockers: blockers.join('\n') }
 }
 
 /** A member's initials for their face on a task's row: "Ada Lovelace" → "AL". */
@@ -816,30 +944,31 @@ export function updatesNewestFirst(state: TeamState, projectId: string): TeamUpd
 }
 
 // ---------------------------------------------------------------------------
-// The overview: one row per view, each saying where the project stands there
+// The brief's status rows: one per part of the project, each saying where it stands there
+
+/** The deliverables that count (none optional), and how many are releasable. */
+export function deliverablesTally(project: TeamProject, state: TeamState): Progress {
+  const counted = project.brief.deliverables.filter(d => !d.optional)
+  const done = counted.filter(d => deliverableState(state, project.id, d.id)?.status === 'releasable').length
+  return { done, total: counted.length }
+}
 
 export interface OverviewRow {
-  /** Where the row opens: a view, or a section of one. */
-  view: TeamView | TeamSection
+  /** Where the row opens: another view. */
+  view: TeamView
   title: string
   value: string
   body: string
 }
 
+/**
+ * The Brief's status rows: what stands elsewhere in the project (the newest
+ * blocker, the data, the handover). The tasks and deliverables are sections of
+ * the Brief itself, so they carry their counts in their own headings
+ * (`deliverablesTally`, `projectProgress`) rather than a row pointing down.
+ */
 export function overviewRows(project: TeamProject, state: TeamState): OverviewRow[] {
   const rows: OverviewRow[] = []
-  const progress = objectiveProgress(project, state)
-  const total = projectProgress(project, state)
-  const working = progress.filter(o => o.progress.done < o.progress.total && o.progress.total > 0)
-  rows.push({
-    view: 'tasks',
-    title: 'Tasks',
-    value: `${total.done} of ${total.total}`,
-    body: total.total > 0 && total.done === total.total
-      ? 'Every task is done.'
-      : working.length ? `Next: ${working[0].objective.title}.` : 'No tasks yet.',
-  })
-
   const latest = updatesNewestFirst(state, project.id)[0]
   if (latest?.blockers.trim()) {
     rows.push({ view: 'team', title: 'Blockers', value: milestoneDate({ date: latest.weekOf, week: true }), body: latest.blockers.trim() })
@@ -859,18 +988,6 @@ export function overviewRows(project: TeamProject, state: TeamState): OverviewRo
       body: waiting.length
         ? `Waiting on ${waiting.map(s => s.name).join('; ')}.`
         : 'Everything requested has arrived.',
-    })
-  }
-
-  const counted = project.brief.deliverables.filter(d => !d.optional)
-  if (counted.length) {
-    const releasable = counted.filter(d => deliverableState(state, project.id, d.id)?.status === 'releasable').length
-    const linked = counted.filter(d => deliverableState(state, project.id, d.id)?.url).length
-    rows.push({
-      view: 'deliverables',
-      title: 'Deliverables',
-      value: `${releasable} of ${counted.length}`,
-      body: linked ? `${linked} linked, ${releasable} releasable.` : 'Nothing linked yet.',
     })
   }
 

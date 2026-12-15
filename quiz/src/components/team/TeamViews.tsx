@@ -1,5 +1,6 @@
-// A team project's views (docs/team-projects.md): Overview (with the brief
-// folded at its foot), Tasks (with the deliverables at theirs), Data and Team. Each is read from the brief and the team's
+// A team project's views (docs/team-projects.md): Brief (where the project
+// stands, its tasks and deliverables, the milestones and the partner's brief
+// folded at its foot), Data and Team. Each is read from the brief and the team's
 // state through lib/teamProjects.ts; none accepts a file, and shared data is a
 // name and a status, never a link. A public source with a vault page opens it
 // in the reader. With an `editor` (a viewer who may change
@@ -15,7 +16,7 @@ import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
-  canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
+  blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
   briefGroups, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type BriefPart, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
@@ -60,6 +61,16 @@ function RuleNote({ title, children, testId }: { title: string; children: ReactN
   )
 }
 
+/** A section's heading with its count at the end, e.g. TASKS … 1 of 3 done. */
+function CountedLabel({ label, count }: { label: string; count?: string }) {
+  return (
+    <span className="flex items-baseline justify-between gap-3 px-1">
+      <SectionLabel>{label}</SectionLabel>
+      {count && <span className="text-[13px] font-semibold tabular-nums">{count}</span>}
+    </span>
+  )
+}
+
 /** Each tone's ink: the text, and a pill's outline and soft fill (`StatusTone`). */
 const TONE_TEXT: Record<StatusTone, string> = {
   todo: 'text-foreground',
@@ -76,15 +87,16 @@ const TONE_PILL: Record<StatusTone, string> = {
   late: 'border-status-late bg-status-late/10 text-status-late',
 }
 
-function StatusDot({ status }: { status: TaskStatus }) {
+function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean }) {
   if (status === 'done') return <CheckMark className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', TONE_TEXT.done)} />
   return (
     <span
       role="img"
-      aria-label={TASK_STATUS_LABEL[status]}
+      aria-label={blocked ? `${TASK_STATUS_LABEL[status]}, blocked` : TASK_STATUS_LABEL[status]}
       className={cn(
         'mt-0.5 box-border h-[18px] w-[18px] shrink-0 rounded-full border-2',
-        status === 'in-progress' ? 'border-status-active bg-[linear-gradient(90deg,hsl(var(--status-active))_50%,transparent_50%)]' : 'border-foreground',
+        blocked ? 'border-dashed border-status-review'
+          : status === 'in-progress' ? 'border-status-active bg-[linear-gradient(90deg,hsl(var(--status-active))_50%,transparent_50%)]' : 'border-foreground',
         status === 'dropped' && 'opacity-50',
         status === 'dropped' && 'border-dashed',
       )}
@@ -92,10 +104,10 @@ function StatusDot({ status }: { status: TaskStatus }) {
   )
 }
 
-// ── Overview ────────────────────────────────────────────────────────────────
+// ── Brief ────────────────────────────────────────────────────────────────
 
-export function OverviewView({
-  project, state, milestones, now, onOpen, editor, names,
+export function BriefView({
+  project, state, milestones, now, onOpen, editor, names, own,
 }: {
   project: TeamProject
   state: TeamState
@@ -104,27 +116,41 @@ export function OverviewView({
   onOpen: (view: TeamView | TeamSection) => void
   editor: TeamEditor | null
   names: Map<string, string>
+  own: boolean
 }) {
   const next = nextMilestone(milestones, now)
   const rows = overviewRows(project, state)
   const [open, setOpen] = useState<TeamMilestone | null>(null)
+  const [openTask, setOpenTask] = useState<string | null>(null)
+  const showTask = (taskId: string) => {
+    setOpenTask(taskId)
+    requestAnimationFrame(() => document.querySelector(`[data-task="${taskId}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
+  }
   return (
-    <div className={PAGE} data-testid="team-overview">
+    <>
+    <div className={PAGE} data-testid="team-brief-view">
       <ProjectPhotos project={project} />
       <ProjectHero project={project} />
       {next && (
-        <div className="flex items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5" data-testid="team-next-milestone">
+        <button
+          type="button"
+          onClick={() => document.querySelector('[data-section="milestones"]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+          className={cn('flex w-full items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5 text-left', FOCUS)}
+          aria-label={`Next milestone: ${next.milestone.title}, ${milestoneDate(next.milestone)}. Show every milestone`}
+          data-testid="team-next-milestone"
+        >
           <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
             <Flag className="h-5 w-5" strokeWidth={2} />
           </span>
-          <span className="flex min-w-0 flex-col gap-1">
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
             <SectionLabel>Next milestone · {relativeDays(next.days)}</SectionLabel>
             <span className="text-lg font-bold leading-snug">{next.milestone.title} · {milestoneDate(next.milestone)}</span>
             {next.milestone.reviews && <span className="text-sm">{next.milestone.reviews}</span>}
           </span>
-        </div>
+          <Chevron />
+        </button>
       )}
-      <ul className="flex flex-col gap-2.5">
+      {rows.length > 0 && <ul className="flex flex-col gap-2.5">
         {rows.map(row => (
           <li key={row.title}>
             <button
@@ -143,10 +169,12 @@ export function OverviewView({
             </button>
           </li>
         ))}
-      </ul>
+      </ul>}
+      <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} />
+      <DeliverablesSection project={project} state={state} own={own} editor={editor} />
       {milestones.length > 0 && (
-        <section className="flex flex-col gap-2">
-          <SectionLabel>Milestones</SectionLabel>
+        <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="milestones" data-testid="team-milestones">
+          <CountedLabel label="Milestones" />
           <ul className={cn(OUTLINE_CARD, 'px-4')}>
             {milestones.map(m => {
               const status = milestoneState(state, project.id, m.id)?.status ?? 'upcoming'
@@ -183,15 +211,15 @@ export function OverviewView({
         />
       )}
     </div>
+    {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
+    </>
   )
 }
 
-/** Each overview row's icon, by its title (`overviewRows`). */
+/** Each status row's icon, by its title (`overviewRows`). */
 const OVERVIEW_ICON: Record<string, TeamIcon> = {
-  Tasks: 'objective',
   Blockers: 'risk',
   Data: 'data',
-  Deliverables: 'report',
   Handover: 'gap',
 }
 
@@ -270,31 +298,55 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
-export function TasksView({ project, state, names, editor, own }: { project: TeamProject; state: TeamState; names: Map<string, string>; editor: TeamEditor | null; own: boolean }) {
-  const [open, setOpen] = useState<string | null>(null)
-  const [editing, setEditing] = useState<TeamTask | null>(null)
+/**
+ * The task up next for those who may change the project, held at the foot of
+ * the Brief: Start puts the team member on it and the task under way, Open
+ * opens it in the list.
+ */
+function UpNextFoot({ project, state, milestones, editor, onShow }: { project: TeamProject; state: TeamState; milestones: TeamMilestone[]; editor: TeamEditor; onShow: (taskId: string) => void }) {
   const [starting, setStarting] = useState(false)
-  const next = upNextTask(project, state)
-  const nextStatus = next ? taskStatus(state, project.id, next.id) : null
-
-  const show = (taskId: string) => {
-    setOpen(taskId)
-    requestAnimationFrame(() => document.querySelector(`[data-task="${taskId}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
-  }
-  // Start: the team member is on it, and the task is under way.
+  const next = upNextTask(project, state, milestones)
+  if (!next) return null
+  const nextStatus = taskStatus(state, project.id, next.id)
   const start = async (task: TeamTask) => {
-    if (!editor) return
     setStarting(true)
     const who = taskAssignees(state, project.id, task.id)
     const me = editor.team.some(m => m.userId === editor.userId) && !who.includes(editor.userId) ? [editor.userId] : []
     await teamWrites.saveTask(project.id, task.id, 'in-progress', [...who, ...me])
     setStarting(false)
-    show(task.id)
+    onShow(task.id)
   }
-
   return (
-    <>
-      <div className={PAGE} data-testid="team-tasks">
+    <StickyFoot innerClassName="max-w-2xl flex-row items-center gap-3" testId="team-up-next">
+      <span className="min-w-0 flex-1 truncate text-[15px]">Up next: <b>{taskName(next)}</b></span>
+      {nextStatus === 'not-started' ? (
+        <Button size="main" className="shrink-0" disabled={starting} onClick={() => void start(next)} data-testid="team-start">Start</Button>
+      ) : (
+        <Button size="main" className="shrink-0" onClick={() => onShow(next.id)} data-testid="team-start">Open</Button>
+      )}
+    </StickyFoot>
+  )
+}
+
+/** The tasks, under each objective's title and its pips, in the Brief after its status rows. */
+function TasksSection({ project, state, names, editor, milestones, now, open, setOpen }: {
+  project: TeamProject
+  state: TeamState
+  names: Map<string, string>
+  editor: TeamEditor | null
+  milestones: TeamMilestone[]
+  now: number
+  open: string | null
+  setOpen: (update: (open: string | null) => string | null) => void
+}) {
+  const [editing, setEditing] = useState<TeamTask | null>(null)
+  const next = upNextTask(project, state, milestones)
+  const total = projectProgress(project, state)
+
+  if (project.brief.objectives.length === 0) return null
+  return (
+      <section className="flex scroll-mt-4 flex-col gap-4 pt-2" data-section="tasks" data-testid="team-tasks">
+        <CountedLabel label="Tasks" count={total.total ? `${total.done} of ${total.total} done` : undefined} />
         {project.brief.objectives.map((objective, i) => {
           const pips = objectivePips(project, state, objective)
           const done = pips.filter(s => s === 'done').length
@@ -325,6 +377,8 @@ export function TasksView({ project, state, names, editor, own }: { project: Tea
                     key={task.id}
                     task={task}
                     status={taskStatus(state, project.id, task.id)}
+                    due={taskDueState(task, taskStatus(state, project.id, task.id), milestones, now)}
+                    blockers={taskBlockers(project, state, task)}
                     who={taskAssignees(state, project.id, task.id).map(id => names.get(id) ?? 'A member')}
                     upNext={next?.id === task.id}
                     open={open === task.id}
@@ -347,19 +401,7 @@ export function TasksView({ project, state, names, editor, own }: { project: Tea
             onClose={() => setEditing(null)}
           />
         )}
-        <DeliverablesSection project={project} state={state} own={own} editor={editor} />
-      </div>
-      {editor && next && (
-        <StickyFoot innerClassName="max-w-2xl flex-row items-center gap-3" testId="team-up-next">
-          <span className="min-w-0 flex-1 truncate text-[15px]">Up next: <b>{taskName(next)}</b></span>
-          {nextStatus === 'not-started' ? (
-            <Button size="main" className="shrink-0" disabled={starting} onClick={() => void start(next)} data-testid="team-start">Start</Button>
-          ) : (
-            <Button size="main" className="shrink-0" onClick={() => show(next.id)} data-testid="team-start">Open</Button>
-          )}
-        </StickyFoot>
-      )}
-    </>
+      </section>
   )
 }
 
@@ -368,9 +410,11 @@ export function TasksView({ project, state, names, editor, own }: { project: Tea
  * first tag, a level square per concept and who is on it. Tapped, it opens in
  * place: the full title, the gate, the concepts by name, and Edit.
  */
-function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
+function TaskRow({ task, status, due, blockers, who, upNext, open, onToggle, onEdit }: {
   task: TeamTask
   status: TaskStatus
+  due: ReturnType<typeof taskDueState>
+  blockers: string[]
   who: string[]
   upNext: boolean
   open: boolean
@@ -380,8 +424,14 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
   const { levelOf } = useConceptLevels()
   const dropped = status === 'dropped'
   const full = task.short && task.short !== task.title ? task.title : null
+  const live = status === 'not-started' || status === 'in-progress'
+  const blocked = live && blockers.length > 0
+  // The row says only what needs attention: blocked, due within a week, or late.
+  const flag = blocked ? { tone: 'review' as const, text: blockedLine(blockers)! }
+    : due.state === 'late' || due.state === 'soon' ? { tone: due.state === 'late' ? 'late' as const : 'todo' as const, text: dueLine(due)! }
+    : null
   return (
-    <li className={cn('rounded-[14px] border-[1.5px]', upNext ? 'border-foreground' : 'border-transparent')} data-testid="team-task" data-task={task.id} data-status={status} data-up-next={upNext || undefined}>
+    <li className={cn('rounded-[14px] border-[1.5px]', upNext ? 'border-foreground' : 'border-transparent')} data-testid="team-task" data-task={task.id} data-status={status} data-up-next={upNext || undefined} data-blocked={blocked || undefined} data-due={due.state}>
       <button
         type="button"
         onClick={onToggle}
@@ -389,9 +439,12 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
         className={cn('flex min-h-12 w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-left hover:bg-muted/60', FOCUS)}
         data-testid="team-task-open"
       >
-        <StatusDot status={status} />
-        <span className={cn('min-w-0 flex-1 text-[15px] font-semibold leading-snug', (dropped || status === 'done') && 'line-through', status === 'done' && 'text-muted-foreground')}>
-          {taskName(task)}
+        <StatusDot status={status} blocked={blocked} />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className={cn('text-[15px] font-semibold leading-snug', (dropped || status === 'done') && 'line-through', status === 'done' && 'text-muted-foreground')}>
+            {taskName(task)}
+          </span>
+          {flag && <span className={cn('text-[13px] font-semibold leading-snug', TONE_TEXT[flag.tone])} data-testid="team-task-flag">{flag.text}</span>}
         </span>
         {task.kind !== 'core' && (
           <span className="shrink-0 rounded-full border-[1.5px] border-dashed border-foreground px-2 text-xs font-bold">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
@@ -412,6 +465,7 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
         <div className="flex flex-col gap-2.5 pb-3 pl-[2.6rem] pr-3 pt-0.5" data-testid="team-task-detail">
           {full && <p className="text-sm leading-snug">{full}</p>}
           {status !== 'not-started' && <p className={cn('text-[13px] font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</p>}
+          {due.milestone && !flag?.text.startsWith('Due') && <p className="text-[13px] leading-snug">Due {due.milestone.title}, {milestoneDate(due.milestone)}</p>}
           {task.gate && <p className="text-[13px] leading-snug">{task.gate}</p>}
           <ConceptFigures names={task.concepts} />
           <ConceptChips names={task.concepts} />
@@ -573,14 +627,15 @@ function SourceStatus({ source, request, now }: { source: TeamDataSource; reques
 
 // ── Deliverables ────────────────────────────────────────────────────────────
 
-/** What the tasks hand in, at the foot of Tasks: each deliverable, its link and its review. */
+/** What the tasks hand in, under them in the Brief: each deliverable, its link and its review. */
 function DeliverablesSection({ project, state, own, editor }: { project: TeamProject; state: TeamState; own: boolean; editor: TeamEditor | null }) {
   const restricted = project.releaseLevel === 'restricted' && !own
   const [open, setOpen] = useState<TeamDeliverable | null>(null)
+  const tally = deliverablesTally(project, state)
   if (project.brief.deliverables.length === 0) return null
   return (
     <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="deliverables" data-testid="team-deliverables">
-      <SectionLabel>Deliverables</SectionLabel>
+      <CountedLabel label="Deliverables" count={tally.total ? `${tally.done} of ${tally.total} releasable` : undefined} />
       {project.brief.release && <RuleNote title="Release rule." testId="team-release-rule">{project.brief.release}</RuleNote>}
       {project.brief.wording.length > 0 && (
         <ul className="flex list-disc flex-col gap-1 pl-5 text-sm leading-snug">
@@ -659,9 +714,11 @@ function PeopleList({ label, people, org }: { label: string; people: { name: str
   )
 }
 
-export function TeamMembersView({ project, state, members, mentors, editor, now }: {
+export function TeamMembersView({ project, state, members, mentors, editor, now, milestones, names }: {
   project: TeamProject
   state: TeamState
+  milestones: TeamMilestone[]
+  names: Map<string, string>
   members: TeamMembership[]
   mentors: TeamMembership[]
   editor: TeamEditor | null
@@ -697,16 +754,16 @@ export function TeamMembersView({ project, state, members, mentors, editor, now 
             {updates.map(u => (
               <li key={u.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-1 px-4 py-3 text-sm leading-snug')} data-testid="team-update">
                 <span className="font-bold">{milestoneDate({ date: u.weekOf, week: true })}{u.author ? ` · ${u.author}` : ''}</span>
-                {u.done && <span><b>Done:</b> {u.done}</span>}
-                {u.next && <span><b>Next:</b> {u.next}</span>}
-                {u.blockers && <span><b>Blockers:</b> {u.blockers}</span>}
+                {u.done && <span className="whitespace-pre-line"><b>Done:</b> {u.done}</span>}
+                {u.next && <span className="whitespace-pre-line"><b>Next:</b> {u.next}</span>}
+                {u.blockers && <span className="whitespace-pre-line"><b>Blockers:</b> {u.blockers}</span>}
               </li>
             ))}
           </ul>
         )}
       </section>
       {writing && editor && (
-        <UpdateSheet projectId={project.id} existing={current} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
+        <UpdateSheet projectId={project.id} existing={current} draft={current ? undefined : draftUpdate(project, state, milestones, names, now)} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
       )}
     </div>
   )
@@ -763,6 +820,7 @@ function BriefPartBody({ part }: { part: BriefPart }) {
           {part.risks.map(r => (
             <li key={r.id} className="flex flex-col gap-0.5 text-sm leading-snug">
               <span className="text-[15px] font-semibold">{r.risk}</span>
+              {r.trigger && <span><b>Watch for:</b> {r.trigger}</span>}
               <span>{r.mitigation}</span>
               <span className="text-[13px]">Owner: {r.owner}</span>
             </li>
@@ -773,18 +831,18 @@ function BriefPartBody({ part }: { part: BriefPart }) {
 }
 
 /**
- * The brief, at the foot of the overview, in the order a student needs it
- * (`briefGroups`): what is asked, the background, the boundaries, the risks.
- * The problem is open; everything else is folded so the project's state stays
- * on top. The research question is the overview's first line, so it isn't
- * repeated here.
+ * The partner's brief in full, at the foot of the Brief, in the order a
+ * student needs it (`briefGroups`): what is asked, the background, the
+ * boundaries, the risks. The problem is open; everything else is folded so the
+ * project's state stays on top. The research question is the view's first
+ * line, so it isn't repeated here.
  */
 function BriefSection({ project }: { project: TeamProject }) {
   const b = project.brief
   const groups = briefGroups(b)
   return (
-    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief" data-testid="team-brief">
-      <SectionLabel>The brief</SectionLabel>
+    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief-in-full" data-testid="team-brief">
+      <SectionLabel>The brief in full</SectionLabel>
       {groups.map(group => (
         <div key={group.id} className="flex flex-col gap-1.5" data-testid="team-brief-group" data-group={group.id}>
           <h3 className="pt-1 text-[15px] font-semibold">{group.title}</h3>

@@ -20,22 +20,40 @@ card on Apply, no cohort, no project.
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…` | The invite code (prefilled from the link the lead mentor sends); signs in first if needed. |
 | `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
-| `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: Overview (the brief folded at its foot, in four groups a student reads in order — What you are asked, Background, Boundaries, Risks: `briefGroups`), Tasks (the deliverables at theirs), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). `?view=brief` and `?view=deliverables`, views of their own until 2026-12-14, open their section (`teamSection`). One history entry, so Back leaves the project. |
+| `/apply/team/<cohort>/<project>?view=…` | A project's four views, in the order of the work: **Brief** (where the project stands, then its tasks, their deliverables, the milestones and the partner's brief folded at the foot, in four groups a student reads in order — What you are asked, Background, Boundaries, Risks: `briefGroups`), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). Overview and Tasks were two views until 2026-12-15 (Deliverables and Brief until 2026-12-14); `?view=tasks` and `?view=deliverables` open the Brief at their section (`teamSection`), and `?view=overview` opens the Brief. One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);
 reads are `hooks/useTeamProjects.ts`.
 
-**Tasks** is a list of one-line rows under each objective's title and its pips (one square
+The **Brief** opens on where the project stands: the research question, the next milestone
+(tapped, it scrolls to the milestone list) and status rows only for what lives in another view
+(the newest blocker, the data, the handover: `overviewRows`). The tasks and the deliverables are
+sections of the Brief itself, so their counts sit in their own headings (`projectProgress`,
+`deliverablesTally`) rather than in a row pointing down the page.
+
+The **tasks**, in the Brief under its status rows, are a list of one-line rows under each objective's title and its pips (one square
 per task, filled when done, half filled while under way, a dropped task left out). A row is
 the task's ring (its status, with no word beside it), its name, a dashed Stretch or Cut first
 tag, a level square per concept and the initials of who is on it. The name is the brief's
 `short` for the task (two to four words) where it has one, else its `title`. Tapped, the row
 opens in place: the full title, the status while it isn't Not started, the gate, the concepts
 as chips and, for the team, **Edit** (the task's popup). The task to do next (`upNextTask`: the
-first core task under way, else the first not started; stretch and cut-first tasks only once
-the core is done) is outlined, and the team's held foot names it: **Start** marks it In progress
-with the reader on it, **Open** opens it once it is under way.
+first core task under way, else the open core task due soonest, then in the brief's order;
+stretch and cut-first tasks only once the core is done; a blocked task never) is outlined, and
+the team's held foot names it: **Start** marks it In progress with the reader on it, **Open**
+opens it once it is under way.
+
+**Due dates and blockers** (2026-12-15, from the project-management review). The brief may give
+an objective or a task `dueAt`, a milestone's id (the cohort's or the brief's own; a task's wins
+over its objective's), and a task `needs`, the ids of tasks or data sources it waits on. Nothing
+is stored: `taskDueState` reads the date off the milestone (a week milestone is due at the end of
+its week), and `taskBlockers` lists what an open task still waits on — a task not done or dropped,
+or a shared, City or to-confirm source not yet received (a public source never blocks). A row
+says only what needs attention, under its name: *Waiting on Flood calls* in amber with a dashed
+ring, *Due Steering Committee 1 · in 4 days* within a week (`DUE_SOON_DAYS`), or *… · 2 days late*
+in red; the open task gives the due date always. `team-seed.mjs` refuses a `dueAt` that names no
+milestone and a `needs` that names no task or source.
 
 A task's concepts are chips that open the concept page over the project, with the
 reader's level square, so the project leads back into Learn.
@@ -81,12 +99,12 @@ team's project draws no edit control at all.
 
 | Record | Where | Who writes it |
 | --- | --- | --- |
-| A task's status and who is on it | Tasks, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
-| This week's update (Done, Next, Blockers) | Team, *Post this week's update* | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
-| A deliverable's link | Tasks, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
+| A task's status and who is on it | Brief, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
+| This week's update (Done, Next, Blockers) | Team, *Post this week's update*, which opens drafted from the record (`draftUpdate`: tasks done since Monday, those under way and up next with their due dates, blocked and late core tasks, late data) for its author to correct | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
+| A deliverable's link | Brief, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
 | A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |
 | A shared source's dates | Data, the source's row | The team: requested, received, working copies deleted, in that order. The status is read off the dates. |
-| A milestone's status | Overview, *Milestones* | The team marks one ready for review. Only the lead mentor (or a program admin) records the partner's review, with an optional link to its notes, and only they take it back. |
+| A milestone's status | Brief, *Milestones* | The team marks one ready for review. Only the lead mentor (or a program admin) records the partner's review, with an optional link to its notes, and only they take it back. |
 
 The rules are `supabase/migrations/20261216_team_projects_edits.sql`: triggers
 that stamp who changed a task and who recorded a review, keep an update's week
@@ -104,7 +122,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
 
 - **The project's picture** is a concept's generated figure (`Media/Figures`): the
   concept whose name shares most words with the project's title, else the first of
-  its tasks' concepts with a figure (`projectFigure`). It heads the overview beside
+  its tasks' concepts with a figure (`projectFigure`). It heads the Brief beside
   the research question (a tap opens the concept) and leads the project's card on
   the cohort page.
 - **The project's photos**, when the brief names any, are real photographs of the
@@ -116,7 +134,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   on the cohort page, where the reader's own project heads the page with the photo
   across its top and the credit on it, and on Apply's card, which is titled with
   the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
-  project's overview (the first again when there is one, `overviewPhoto`), with
+  project's Brief (the first again when there is one, `overviewPhoto`), with
   every photo's credit under it linked to its source page and marked cropped, as
   a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
@@ -124,7 +142,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   shows its tier's icon (agreement, City, public, to confirm).
 - **Icons:** an objective's icon is read off its title (`iconFor`: premium,
   storms, affordability, who bears the loss, a home…), with its number on the
-  tile's corner; each overview row, deliverable (`deliverableIcon`), part of the
+  tile's corner; each status row, deliverable (`deliverableIcon`), part of the
   brief (`BRIEF_ICON`) and the next milestone has one; people are initials in a
   disc, the partner's in an outline.
 
@@ -136,7 +154,7 @@ project chunk. A picture that fails to load is left out, never drawn broken.
 
 Every status in a project is drawn in one of five tones (`StatusTone` in `lib/teamProjects.ts`,
 the `--status-*` tokens in `index.css`): **to do** in ink, **under way** blue (a task in progress,
-a draft deliverable), **waiting on a review** amber (a milestone marked Ready for review, a
+a draft deliverable), **waiting on a review** amber (a task blocked on another task or on data, a milestone marked Ready for review, a
 deliverable reviewed by the mentor or the partner, data requested), **done** green (a task done, a
 milestone reviewed, a deliverable releasable, data received) and **late** red (a milestone still
 Upcoming after its day, or its week, has passed, whose pill then reads *Overdue*; data not in by

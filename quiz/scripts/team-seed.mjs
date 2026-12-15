@@ -47,6 +47,22 @@ function check() {
   for (const p of seed.projects ?? []) {
     if (!cohorts.has(p.cohort_id)) problems.push(`project ${p.id}: no cohort ${p.cohort_id}`)
     if (!Array.isArray(p.brief?.objectives) || p.brief.objectives.length === 0) problems.push(`project ${p.id}: a brief needs objectives`)
+    // A task's due milestone and what it needs must each name something the seed defines.
+    const cohort = (seed.cohorts ?? []).find(c => c.id === p.cohort_id)
+    const milestoneIds = new Set([...(cohort?.milestones ?? []), ...(p.brief?.milestones ?? [])].map(m => m.id))
+    const objectives = Array.isArray(p.brief?.objectives) ? p.brief.objectives : []
+    const taskIds = new Set(objectives.flatMap(o => (o.tasks ?? []).map(t => t.id)))
+    const sourceIds = new Set((p.brief?.dataSources ?? []).map(d => d.id))
+    for (const o of objectives) {
+      if (o.dueAt && !milestoneIds.has(o.dueAt)) problems.push(`project ${p.id}: objective ${o.id} is due at ${o.dueAt}, which is no milestone`)
+      for (const t of o.tasks ?? []) {
+        if (t.dueAt && !milestoneIds.has(t.dueAt)) problems.push(`project ${p.id}: task ${t.id} is due at ${t.dueAt}, which is no milestone`)
+        for (const n of t.needs ?? []) {
+          if (n === t.id) problems.push(`project ${p.id}: task ${t.id} needs itself`)
+          else if (!taskIds.has(n) && !sourceIds.has(n)) problems.push(`project ${p.id}: task ${t.id} needs ${n}, which is no task or data source`)
+        }
+      }
+    }
     for (const d of p.brief?.dataSources ?? []) {
       if (d.tier !== 'public' && d.url) problems.push(`project ${p.id}: ${d.id} is not public and must carry no link`)
       if (d.page && d.tier !== 'public') problems.push(`project ${p.id}: ${d.id} is not public and must name no vault page`)

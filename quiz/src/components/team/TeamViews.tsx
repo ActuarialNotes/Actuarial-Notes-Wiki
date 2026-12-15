@@ -33,7 +33,7 @@ import { ConceptChips, SectionLabel } from './TeamParts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
 import { IconTile, PersonDisc, ProjectPhoto, VaultPicture } from './TeamMedia'
-import { coverUrl, figureUrl, useTeamFigures } from './teamPictures'
+import { coverUrl, figureUrl, sourcePage, useTeamFigures } from './teamPictures'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { teamWrites } from '@/hooks/useTeamProjects'
@@ -886,7 +886,8 @@ function ConceptFigures({ names }: { names: string[] }) {
  */
 function openVaultPage(source: TeamDataSource, sources: TeamDataSource[]) {
   const withPages = sources.flatMap(s => {
-    const ref = s.page ? pathToEntryRef(s.page) : null
+    const page = sourcePage(s)
+    const ref = page ? pathToEntryRef(page) : null
     return ref ? [{ id: s.id, ref }] : []
   })
   openPagesOverlay(withPages.map(p => p.ref), Math.max(0, withPages.findIndex(p => p.id === source.id)))
@@ -904,7 +905,7 @@ const TIER_ICON: Record<DataTier, LucideIcon> = {
 
 /** A source's picture: its vault page's cover, else its tier's icon in a tile. */
 function SourceThumb({ source }: { source: TeamDataSource }) {
-  const cover = coverUrl(source.page)
+  const cover = coverUrl(sourcePage(source))
   if (cover) {
     return (
       <span className="grid h-12 w-10 shrink-0 place-items-center overflow-hidden rounded-[6px] border border-border bg-ground" data-testid="team-source-cover">
@@ -941,7 +942,7 @@ export function DataView({ project, state, editor, now }: { project: TeamProject
               {items.map(source => (
                 <li key={source.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 items-center gap-3 py-2.5 text-[15px]')} data-testid="team-source" data-tier={tier}>
                   <SourceThumb source={source} />
-                  {source.page && pathToEntryRef(source.page) ? (
+                  {pathToEntryRef(sourcePage(source) ?? '') ? (
                     <button
                       type="button"
                       onClick={() => openVaultPage(source, items)}

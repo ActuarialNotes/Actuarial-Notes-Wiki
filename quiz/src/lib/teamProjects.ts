@@ -18,7 +18,7 @@
 // ---------------------------------------------------------------------------
 // The records
 
-export type TeamRole = 'student' | 'team-mentor' | 'lead-mentor' | 'faculty-lead' | 'program-admin'
+export type TeamRole = 'student' | 'team-mentor' | 'lead-mentor' | 'faculty-lead' | 'program-admin' | 'steering-committee'
 
 export interface TeamProgram {
   id: string
@@ -128,6 +128,17 @@ export interface TeamContact {
   role: string
   org: string
   provides?: string
+  /** How to reach them, when the partner gave it for the team (the brief is read only by the cohort). */
+  email?: string
+  phone?: string
+}
+
+/** What a member chose to give their cohort to reach them by. Each field is optional. */
+export interface ContactDetails {
+  email?: string
+  phone?: string
+  /** An https page: LinkedIn, a website. */
+  link?: string
 }
 
 /** A heading and its text, for what one project has and others don't (the representative homes). */
@@ -203,6 +214,8 @@ export interface TeamMembership {
   isProjectLead: boolean
   isDataLead: boolean
   displayName: string
+  /** The contact details they gave the cohort (`set_team_contact`). */
+  contact: ContactDetails
 }
 
 // The team's state, which changes every week.
@@ -428,7 +441,13 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
     }).filter(r => r.id && r.risk),
     contacts: arr(b.contacts).map(d => {
       const r = obj(d)
-      return { name: str(r.name), role: str(r.role), org: str(r.org), provides: optStr(r.provides) }
+      const email = optStr(r.email)?.trim()
+      const phone = optStr(r.phone)?.trim()
+      return {
+        name: str(r.name), role: str(r.role), org: str(r.org), provides: optStr(r.provides),
+        email: email && isEmail(email) ? email : undefined,
+        phone: phone && isPhone(phone) ? phone : undefined,
+      }
     }).filter(c => c.name && c.role),
   }
 }
@@ -728,7 +747,7 @@ export function ownProjectId(memberships: TeamMembership[], userId: string, coho
   return membershipsIn(memberships, userId, cohortId).find(m => m.projectId)?.projectId ?? null
 }
 
-const COHORT_WIDE: readonly TeamRole[] = ['lead-mentor', 'faculty-lead', 'program-admin']
+const COHORT_WIDE: readonly TeamRole[] = ['lead-mentor', 'faculty-lead', 'program-admin', 'steering-committee']
 
 /** Whether the viewer sees a cohort as a whole (no project of their own to put first). */
 export function isCohortWide(memberships: TeamMembership[], userId: string, cohortId: string): boolean {
@@ -763,6 +782,7 @@ export const TEAM_ROLE_LABEL: Record<TeamRole, string> = {
   'lead-mentor': 'Lead mentor',
   'faculty-lead': 'Faculty lead',
   'program-admin': 'Program admin',
+  'steering-committee': 'Steering committee',
 }
 
 /** What one member is on the team: "Project lead", "Data lead", "Student", "Team mentor". */
@@ -1242,4 +1262,111 @@ export function milestoneMoves(current: MilestoneStatus, canEdit: boolean, admin
   if (admin) return (['upcoming', 'ready', 'reviewed'] as MilestoneStatus[]).filter(s => s !== current)
   if (!canEdit || current === 'reviewed') return []
   return current === 'ready' ? ['upcoming'] : ['ready']
+}
+
+// ---------------------------------------------------------------------------
+// Joining as someone (20261219_team_roles_and_contacts.sql)
+
+/** What a reader may join a cohort as. The code decides whether it is allowed. */
+export type JoinRole = 'student' | 'team-mentor' | 'steering-committee'
+
+/** The first choice on the join screen: a student, or a volunteer of one kind or the other. */
+export type JoinKind = 'student' | 'volunteer'
+
+export const JOIN_KIND: Record<JoinKind, { label: string; line: string }> = {
+  student: { label: 'Student', line: 'You work on a project team for the term.' },
+  volunteer: { label: 'Volunteer', line: 'You mentor a team or sit on the steering committee.' },
+}
+
+export const VOLUNTEER_ROLES: readonly JoinRole[] = ['team-mentor', 'steering-committee']
+
+export const VOLUNTEER_ROLE: Record<'team-mentor' | 'steering-committee', { label: string; line: string }> = {
+  'team-mentor': { label: 'Mentor', line: 'You guide one team through its project and review its work.' },
+  'steering-committee': { label: 'Steering committee member', line: 'You follow every project and review it at the steering committee meetings.' },
+}
+
+/** The role a join link names (`?as=student`, `?as=mentor`, `?as=steering-committee`), if any. */
+export function joinRoleFromParam(value: string | null): JoinRole | null {
+  switch ((value ?? '').trim().toLowerCase()) {
+    case 'student': return 'student'
+    case 'mentor': case 'team-mentor': return 'team-mentor'
+    case 'steering-committee': case 'steering': return 'steering-committee'
+    default: return null
+  }
+}
+
+/** The value a join link carries for a role: the inverse of `joinRoleFromParam`. */
+export function joinRoleParam(role: JoinRole): string {
+  return role === 'team-mentor' ? 'mentor' : role
+}
+
+export const joinKindOf = (role: JoinRole): JoinKind => (role === 'student' ? 'student' : 'volunteer')
+
+/** The words for a role someone is joining as. */
+export function joinRoleLabel(role: JoinRole): string {
+  return role === 'student' ? JOIN_KIND.student.label : VOLUNTEER_ROLE[role].label
+}
+
+// ---------------------------------------------------------------------------
+// Contact details
+
+export function isEmail(value: string): boolean {
+  const v = value.trim()
+  return v.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
+}
+
+export function isPhone(value: string): boolean {
+  const v = value.trim()
+  return v.length <= 40 && /^[0-9+().\s-]+$/.test(v) && (v.match(/\d/g)?.length ?? 0) >= 7
+}
+
+/** What is wrong with the details a member typed, in a sentence, or null. Blank fields are fine. */
+export function contactError(details: ContactDetails): string | null {
+  const email = details.email?.trim() ?? ''
+  const phone = details.phone?.trim() ?? ''
+  const link = details.link?.trim() ?? ''
+  if (email && !isEmail(email)) return 'That email address doesn\'t look right.'
+  if (phone && !isPhone(phone)) return 'A phone number is digits, spaces and + ( ) - only.'
+  if (link && (!isLink(link) || link.length > 300)) return 'A link starts with https://.'
+  return null
+}
+
+/** The details as the database keeps them: trimmed, a blank left out. */
+export function cleanContact(details: ContactDetails): ContactDetails {
+  const out: ContactDetails = {}
+  const email = details.email?.trim().toLowerCase()
+  const phone = details.phone?.trim()
+  const link = details.link?.trim()
+  if (email) out.email = email
+  if (phone) out.phone = phone
+  if (link) out.link = link
+  return out
+}
+
+export const hasContact = (details: ContactDetails | undefined): boolean =>
+  !!(details && (details.email || details.phone || details.link))
+
+/** A mailto: link to one address or several, with a subject. */
+export function mailtoHref(emails: string[], subject?: string): string {
+  const to = [...new Set(emails.map(e => e.trim()).filter(Boolean))].map(encodeURIComponent).join(',')
+  return `mailto:${to}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
+}
+
+/** A tel: link: the digits and a leading +. */
+export function telHref(phone: string): string {
+  const t = phone.trim()
+  return `tel:${t.startsWith('+') ? '+' : ''}${t.replace(/\D/g, '')}`
+}
+
+/** A link's name on a row: "LinkedIn" for a LinkedIn profile, else its host. */
+export function linkName(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '')
+    return /(^|\.)linkedin\.com$/.test(host) ? 'LinkedIn' : host
+  } catch { return url }
+}
+
+/** The addresses an "Email the team" link writes to: every teammate with an email but the sender. */
+export function teamEmails(people: { userId?: string; contact?: ContactDetails }[], senderId?: string): string[] {
+  return [...new Set(people.filter(p => !senderId || p.userId !== senderId).map(p => p.contact?.email).filter((e): e is string => !!e))]
 }

@@ -182,3 +182,49 @@ INSERT INTO team_cohorts (id, program_id, term, starts_on, ends_on) VALUES ('dem
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', :'adm', false) \gset
 SELECT test.ok((SELECT count(*) FROM team_memberships WHERE user_id = auth.uid() AND cohort_id = 'demo-f' AND role = 'program-admin') = 1, 'a new cohort makes the admin its program admin');
+
+-- Who someone joins as, and their contact details (20261219). A student's code
+-- admits a student only; a volunteer's admits a mentor or the steering
+-- committee, as the reader chooses. Contact details are the member's own.
+RESET ROLE;
+\set vic '00000000-0000-0000-0000-0000000000f1'
+\set sue '00000000-0000-0000-0000-0000000000f2'
+\set stu '00000000-0000-0000-0000-0000000000f3'
+INSERT INTO auth.users (id, email) VALUES (:'vic', 'vic@example.com'), (:'sue', 'sue@example.com'), (:'stu', 'stu@example.com');
+INSERT INTO team_invites (code, cohort_id, role, expires_at, uses_left) VALUES
+  ('HELPUS', 'demo-w', 'volunteer', now() + interval '7 days', 5),
+  ('STUDENT', 'demo-w', 'student', now() + interval '7 days', 5);
+SET ROLE authenticated;
+
+SELECT set_config('request.jwt.claim.sub', :'stu', false) \gset
+SELECT test.fails($$SELECT redeem_team_invite('STUDENT', 'team-mentor')$$, 'a student''s code refuses a mentor');
+SELECT test.fails($$SELECT redeem_team_invite('STUDENT', 'lead-mentor')$$, 'and any role but a student');
+SELECT test.ok(redeem_team_invite('student', 'student') = 'demo-w', 'and admits a student');
+SELECT test.fails($$SELECT redeem_team_invite('HELPUS', 'student')$$, 'a volunteer''s code refuses a student');
+SELECT test.ok(redeem_team_invite('HELPUS') IS NULL, 'and joins nobody without a choice');
+
+SELECT set_config('request.jwt.claim.sub', :'vic', false) \gset
+SELECT test.fails($$SELECT redeem_team_invite('HELPUS', 'program-admin')$$, 'a volunteer can''t choose to be an admin');
+SELECT test.ok(redeem_team_invite('HELPUS', 'team-mentor') = 'demo-w', 'a volunteer joins as a mentor');
+SELECT test.ok((SELECT role FROM team_memberships WHERE user_id = auth.uid()) = 'team-mentor' AND (SELECT project_id FROM team_memberships WHERE user_id = auth.uid()) IS NULL, 'with no team until the lead mentor gives one');
+
+SELECT set_config('request.jwt.claim.sub', :'sue', false) \gset
+SELECT test.ok(redeem_team_invite('HELPUS', 'steering-committee') = 'demo-w', 'or on the steering committee');
+SELECT test.ok(team_can_see_deliverables('three'), 'the steering committee reads a restricted project''s deliverables');
+SELECT test.fails($$INSERT INTO team_task_state (project_id, task_id, status) VALUES ('one', 't9', 'done')$$, 'and changes nothing');
+
+SELECT test.ok(set_team_contact('demo-w', ' Sue@Example.com ', '+1 905 555 0100', 'https://www.linkedin.com/in/sue'), 'a member gives the cohort their details');
+SELECT test.ok((SELECT contact_email FROM team_memberships WHERE user_id = auth.uid()) = 'sue@example.com', 'kept trimmed and lower-case');
+SELECT test.fails($$SELECT set_team_contact('demo-w', 'not-an-email', '', '')$$, 'a bad email is refused');
+SELECT test.fails($$SELECT set_team_contact('demo-w', '', '', 'http://example.com')$$, 'a link that isn''t https is refused');
+SELECT test.ok(set_team_contact('demo-w', '', '', ''), 'a member clears their details');
+SELECT test.ok((SELECT contact_link IS NULL FROM team_memberships WHERE user_id = auth.uid()), 'a blank clears a field');
+SELECT test.ok(set_team_contact('demo-w', 'sue@example.com', '', ''), 'set again');
+SELECT test.ok((SELECT contact_email FROM team_memberships WHERE user_id = :'vic') IS NULL, 'and nobody else''s details change');
+UPDATE team_memberships SET contact_email = 'x@example.com' WHERE user_id = :'vic';
+SELECT test.ok((SELECT contact_email FROM team_memberships WHERE user_id = :'vic') IS NULL, 'nor can a member write another''s directly');
+
+SELECT set_config('request.jwt.claim.sub', :'ada', false) \gset
+SELECT test.ok((SELECT contact_email FROM team_memberships WHERE user_id = :'sue') = 'sue@example.com', 'the cohort reads a member''s details');
+SELECT set_config('request.jwt.claim.sub', :'cat', false) \gset
+SELECT test.ok((SELECT count(*) FROM team_memberships WHERE contact_email IS NOT NULL) = 0, 'someone outside it reads none');

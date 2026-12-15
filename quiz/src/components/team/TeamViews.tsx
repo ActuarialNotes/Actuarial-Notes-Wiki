@@ -9,15 +9,18 @@
 // view is read only.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { BookOpenText, Building2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
+import { BookOpenText, Building2, Mail, Phone, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/buttonVariants'
+import { Notice } from '@/components/ui/Notice'
+import { ContactEditSheet, PersonSheet, type Person } from './TeamContact'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -1059,7 +1062,7 @@ function DeliverablesSection({ project, state, own, editor }: { project: TeamPro
 
 // ── Team ────────────────────────────────────────────────────────────────────
 
-function PeopleList({ label, people, org }: { label: string; people: { name: string; role: string }[]; org?: boolean }) {
+function PeopleList({ label, people, org, onOpen }: { label: string; people: Person[]; org?: boolean; onOpen: (p: Person) => void }) {
   if (people.length === 0) return null
   return (
     <section className="flex flex-col gap-2">
@@ -1068,30 +1071,62 @@ function PeopleList({ label, people, org }: { label: string; people: { name: str
         {label}
       </SectionLabel>
       <ul className={cn(OUTLINE_CARD, 'px-4')}>
-        {people.map((p, i) => (
-          <li key={`${p.name}-${i}`} className={cn(OUTLINE_ROW_RULE, 'flex items-center gap-3 py-2.5')}>
-            <PersonDisc initials={initials(p.name)} className={org ? 'border-[1.5px] border-foreground bg-ground text-foreground' : undefined} />
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-[15px] font-semibold">{p.name}</span>
-              <span className="text-[13px]">{p.role}</span>
-            </span>
-          </li>
-        ))}
+        {people.map((p, i) => {
+          const ways = [p.contact.email && Mail, p.contact.phone && Phone, p.contact.link && Globe].filter((w): w is LucideIcon => !!w)
+          return (
+            <li key={`${p.name}-${i}`} className={OUTLINE_ROW_RULE}>
+              <button
+                type="button"
+                onClick={() => onOpen(p)}
+                className={cn(FOCUS, 'flex w-full items-center gap-3 py-2.5 text-left')}
+                data-testid="team-person"
+                data-reachable={hasContact(p.contact) ? 'true' : undefined}
+              >
+                <PersonDisc initials={initials(p.name)} className={org ? 'border-[1.5px] border-foreground bg-ground text-foreground' : undefined} />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-[15px] font-semibold">{p.name}{p.self && <span className="font-normal"> (you)</span>}</span>
+                  <span className="text-[13px]">{p.note ? `${p.role}. ${p.note}` : p.role}</span>
+                </span>
+                {ways.length > 0 ? (
+                  <span className="flex shrink-0 items-center gap-1.5" aria-label={`Reach by ${[p.contact.email && 'email', p.contact.phone && 'phone', p.contact.link && 'link'].filter(Boolean).join(', ')}`}>
+                    {ways.map((Icon, k) => <Icon key={k} className="h-4 w-4" strokeWidth={2} aria-hidden />)}
+                  </span>
+                ) : p.self ? <span className="shrink-0 text-[13px] font-semibold underline">Add yours</span> : null}
+                <Chevron />
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
 }
 
-export function TeamMembersView({ project, state, members, mentors, editor, now, milestones, names }: {
+const asPerson = (m: TeamMembership, userId: string, fallback: string): Person => ({
+  name: m.displayName || fallback,
+  role: memberRole(m),
+  contact: m.contact,
+  self: m.userId === userId || undefined,
+})
+
+export function TeamMembersView({ project, state, members, mentors, steering, editor, now, milestones, names, userId }: {
   project: TeamProject
   state: TeamState
   milestones: TeamMilestone[]
   names: Map<string, string>
   members: TeamMembership[]
   mentors: TeamMembership[]
+  steering: TeamMembership[]
   editor: TeamEditor | null
   now: number
+  userId: string
 }) {
+  const [person, setPerson] = useState<Person | null>(null)
+  const [editing, setEditing] = useState(false)
+  const team = members.map(m => asPerson(m, userId, 'A member'))
+  const own = [...members, ...mentors, ...steering].find(m => m.userId === userId)
+  const teamTo = teamEmails(members, userId)
+  const everyoneTo = teamEmails([...members, ...mentors], userId)
   const updates = updatesNewestFirst(state, project.id)
   const current = thisWeeksUpdate(state, project.id, now)
   // One update a week: post it, edit your own, or read a teammate's.
@@ -1100,16 +1135,34 @@ export function TeamMembersView({ project, state, members, mentors, editor, now,
   const orgs = [...new Set(project.brief.contacts.map(c => c.org))]
   return (
     <div className={PAGE} data-testid="team-team">
-      <PeopleList label="Team" people={members.map(m => ({ name: m.displayName || 'A member', role: memberRole(m) }))} />
-      <PeopleList label="Mentors" people={mentors.map(m => ({ name: m.displayName || 'A mentor', role: memberRole(m) }))} />
+      {(teamTo.length > 0 || everyoneTo.length > teamTo.length) && (
+        <div className="grid grid-cols-2 gap-2" data-testid="team-email-all">
+          {teamTo.length > 0 && (
+            <a href={mailtoHref(teamTo, project.title)} className={cn(buttonVariants({ variant: 'edge' }), 'gap-2 px-3', everyoneTo.length <= teamTo.length && 'col-span-2')} data-testid="team-email-team"><Mail className="h-4 w-4" aria-hidden /> Email the team</a>
+          )}
+          {everyoneTo.length > teamTo.length && (
+            <a href={mailtoHref(everyoneTo, project.title)} className={cn(buttonVariants({ variant: 'edge' }), 'px-3', teamTo.length === 0 && 'col-span-2')} data-testid="team-email-mentors">Team and mentors</a>
+          )}
+        </div>
+      )}
+      <PeopleList label="Team" people={team} onOpen={setPerson} />
+      <PeopleList label="Mentors" people={mentors.map(m => asPerson(m, userId, 'A mentor'))} onOpen={setPerson} />
+      <PeopleList label="Steering committee" people={steering.map(m => asPerson(m, userId, 'A member'))} onOpen={setPerson} />
       {orgs.map(org => (
         <PeopleList
           key={org}
           label={org}
           org
-          people={project.brief.contacts.filter(c => c.org === org).map(c => ({ name: c.name, role: c.provides ? `${c.role}. ${c.provides}` : c.role }))}
+          onOpen={setPerson}
+          people={project.brief.contacts.filter(c => c.org === org).map(c => ({ name: c.name, role: c.role, note: c.provides, org: true, contact: { email: c.email, phone: c.phone } }))}
         />
       ))}
+      {own && !hasContact(own.contact) && (
+        <Notice
+          title="Add your contact details so your team and mentors can reach you."
+          actions={<Button variant="edge" onClick={() => setEditing(true)} data-testid="team-contact-add">Add yours</Button>}
+        />
+      )}
       <section className="flex flex-col gap-2">
         <SectionLabel>Weekly updates</SectionLabel>
         {action && (
@@ -1130,6 +1183,15 @@ export function TeamMembersView({ project, state, members, mentors, editor, now,
           </ul>
         )}
       </section>
+      {person && (
+        <PersonSheet
+          person={person}
+          subject={project.title}
+          onClose={() => setPerson(null)}
+          onEdit={person.self && own ? () => { setPerson(null); setEditing(true) } : undefined}
+        />
+      )}
+      {editing && own && <ContactEditSheet cohortId={project.cohortId} userId={userId} current={own.contact} onClose={() => setEditing(false)} />}
       {writing && editor && (
         <UpdateSheet projectId={project.id} existing={current} draft={current ? undefined : draftUpdate(project, state, milestones, names, now)} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
       )}

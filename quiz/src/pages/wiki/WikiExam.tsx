@@ -72,6 +72,12 @@ const EXAM_LIST_ONLY: BackOptions = { only: path => path.split(/[?#]/)[0] === '/
 /** Which objective was open on an exam's page, so Back from a concept returns to it. */
 const OPEN_OBJECTIVE_KEY = 'wiki:exam-objective:'
 
+/** Two names that say the same thing, case, spacing and punctuation aside. */
+function sameWords(a: string, b: string): boolean {
+  const fold = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  return fold(a) !== '' && fold(a) === fold(b)
+}
+
 function readOpenObjective(file: string): number | null {
   try {
     const raw = sessionStorage.getItem(OPEN_OBJECTIVE_KEY + file)
@@ -221,7 +227,10 @@ function WikiExamPage() {
   // 3 hours") where the pace table holds it.
   const bankLabel = examQuizTopic(examFileName)
   const pace = paceForExam(bankLabel)
-  const subjectLine = syllabus?.examTopic ?? ''
+  // A requirement that isn't an exam (ACIA Module 1, a VEE) often has no topic
+  // of its own: its "topic" is its name again, which the title already says.
+  const topic = syllabus?.examTopic ?? ''
+  const subjectLine = sameWords(topic, title) || sameWords(topic, examFileName) ? '' : topic
   const sizeLine = pace ? [formatExamUnits(pace), formatExamLength(pace.minutes)].join(' · ') : ''
 
   // ── The objectives ────────────────────────────────────────────────────────

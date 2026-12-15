@@ -279,6 +279,29 @@ answer again field by field (`parseMedia`).
 To add a feed: find it linked on the publisher's own page, add it to `MEDIA_FEEDS` with `source` and
 `checked`, and give it the `place` of its group (add the group first if it isn't in the catalogue).
 
+## Photos
+
+An event's popup and a group's popup open on a photo of the place. It shows the venue when the
+venue has a Wikipedia article with a photo (Le Centre Sheraton, the Connecticut Convention Center),
+and otherwise the city the event is in or the group meets in. An event held online, and a group with
+no city, get no photo. A photo shows the place, never the event: no picture of a meeting is ever
+implied, and the caption names the city whenever the photo is of the city rather than the venue.
+
+Every photo is the lead image of the place's own English Wikipedia article. It is kept only if the
+file is on Wikimedia Commons under a free licence (CC BY, CC BY-SA, CC0 or public domain), is copied
+into `quiz/public/community-photos/` (never hotlinked, 960 px wide, metadata stripped), and is
+credited under the photo with its author and licence, linked to its file page. The rule is the
+catalogue's own: the photo, its author and its licence are read from Commons, never chosen by eye
+and labelled after the fact.
+
+`quiz/scripts/community-photos.mjs` does all of it and writes `src/data/communityPhotos.json`
+(never hand-edit it). Its two tables, `VENUES` (the catalogue's venue spelling → article) and
+`CITIES` (`city|country` → article), are the only things to edit. A new event in a city not in
+`CITIES` fails `lib/community/photos.test.ts`, which holds every in-person event and located group
+to a photo, every file to its recorded sha256 and every licence to the free list. `lib/community/photos.ts`
+(`eventPhoto`, `placePhoto`) is the lookup; `PlacePhoto` in `components/community/CommunityPopups.tsx`
+draws it.
+
 ## Group figures
 
 A group's row ends with one figure, set off on the right: its **members**, or, for a group that

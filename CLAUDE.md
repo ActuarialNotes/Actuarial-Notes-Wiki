@@ -815,7 +815,7 @@ before touching that area**:
   groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
-  popup whose one filled button goes out (`components/community/`). An event is replied to (Going,
+  popup whose one filled button goes out (`components/community/`). An event's and a group's popup open on a **photo** of the venue or the city (2026-12-15): freely licensed Wikimedia Commons files, copied locally and credited, written by `quiz/scripts/community-photos.mjs` into `data/communityPhotos.json` (`lib/community/photos.ts`; never hand-edit it). An event is replied to (Going,
   Interested, Not going) and a group followed from their popups, listed on Events and Groups under
   **Following** (after *Near <city>*), and an event goes on the reader's calendar (Google, Outlook, or an .ics file:
   `lib/community/calendar.ts`, all-day entries). The **Calendar** tab

@@ -13,6 +13,7 @@
 // computed cell is shaded and bold. The two must never look alike — a grid
 // that is half input and half answer has to say which half is which.
 
+import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { ArrowDownToLine, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ClipboardPaste, Eraser, Minus, Plus, X } from 'lucide-react'
 import { formatValue, readNumber, toolById, type NumberUnit, type ResultTable, type TableField } from '@/lib/tools'
@@ -337,18 +338,6 @@ const SHADED = 'z-[1] bg-ground font-semibold'
 /** The first pinned column's edge, a hairline in the text colour, so the scrolled cells read as passing under it. */
 const EDGE = 'shadow-[inset_1.5px_0_0_hsl(var(--foreground))]'
 
-/** Whether the main pointer is a finger: a number cell then opens the stepper, not the keyboard. */
-function useCoarsePointer(): boolean {
-  const [coarse, setCoarse] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches)
-  useEffect(() => {
-    const mq = window.matchMedia?.('(pointer: coarse)')
-    if (!mq) return
-    const on = () => setCoarse(mq.matches)
-    mq.addEventListener?.('change', on)
-    return () => mq.removeEventListener?.('change', on)
-  }, [])
-  return coarse
-}
 
 /**
  * One cell. While it has focus it shows what was typed; once it loses focus,

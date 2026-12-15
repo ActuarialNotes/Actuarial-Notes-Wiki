@@ -42,6 +42,7 @@ const VENUES = {
   'Omni Shoreham': 'Omni Shoreham Hotel',
   'ICC Sydney': 'International Convention Centre Sydney',
   'Westin Bonaventure Hotel & Suites': 'Westin Bonaventure Hotel',
+  'Staple Inn': 'Staple Inn',
 }
 
 /** A city, as `city|country` in the catalogue → its Wikipedia article. */
@@ -84,6 +85,13 @@ const CITIES = {
   'St. Louis|US': 'St. Louis',
   'Vancouver|CA': 'Vancouver',
   'Waterloo|CA': 'Waterloo, Ontario',
+  'Boston|US': 'Boston',
+  'Ottawa|CA': 'Ottawa',
+  'Iowa City|US': 'Iowa City, Iowa',
+  'Storrs|US': 'Storrs, Connecticut',
+  'Guelph|CA': 'Guelph',
+  'Brussels|BE': 'Brussels',
+  'Rome|IT': 'Rome',
 }
 
 /** A credit Commons writes as a paragraph, cut to the photographer's name as the file page gives it. */

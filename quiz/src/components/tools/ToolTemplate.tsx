@@ -91,6 +91,8 @@ import { GivesTo, TakesFrom } from './ToolNeighbours'
 import { CapitalCard, ChainStrip, DataSourceLine } from './LedgerParts'
 import { ChoiceSheet, NumberSheet, Symbol } from './ValueSheet'
 import { useToolCard, type ToolCardModel } from './useToolCard'
+import { SimpleTool } from './SimpleTool'
+import { isSimpleTool } from '@/lib/toolSimple'
 
 /** What the page's title strip shows once the answer card has scrolled away. */
 export interface PinnedAnswer {
@@ -118,7 +120,18 @@ type Note = { key: string; kind: 'figure' | 'link' | 'list' } | null
 /** The words a figure that matches the answer gives for having no Use button. */
 const COMPARISON_ONLY = 'For comparison only: no input of this tool takes it.'
 
-export function ToolTemplate({
+type ToolTemplateProps = Parameters<typeof FullToolTemplate>[0]
+
+/** A tool's page: the simple card for a tool `lib/toolSimple.ts` names, the template otherwise. */
+export function ToolTemplate(props: ToolTemplateProps) {
+  if (isSimpleTool(props.spec.id)) {
+    const { spec, initialInput, sender, onOpenMethod, persist } = props
+    return <SimpleTool spec={spec} initialInput={initialInput} sender={sender} onOpenMethod={onOpenMethod} persist={persist} />
+  }
+  return <FullToolTemplate {...props} />
+}
+
+function FullToolTemplate({
   spec,
   initialInput,
   sender,

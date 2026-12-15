@@ -1,15 +1,15 @@
 // A team project's views (docs/team-projects.md): Brief (where the project
-// stands, its tasks and deliverables, the milestones and the partner's brief
-// folded at its foot), Data and Team. Each is read from the brief and the team's
-// state through lib/teamProjects.ts; none accepts a file, and shared data is a
-// name and a status, never a link. A public source with a vault page opens it
-// in the reader. With an `editor` (a viewer who may change
-// the project), a task, a milestone, a deliverable, a shared source and this
-// week's update each open their popup in TeamEdits.tsx; without one the view
-// is read only.
+// stands, then the partner's brief as folded cards in PCPA's order, the
+// deliverables and milestones among them), Tasks, Data and Team. Each is read
+// from the brief and the team's state through lib/teamProjects.ts; none accepts
+// a file, and shared data is a name and a status, never a link. A public source
+// with a vault page opens it in the reader. With an `editor` (a viewer who may
+// change the project), a task, a milestone, a deliverable, a shared source and
+// this week's update each open their popup in TeamEdits.tsx; without one the
+// view is read only.
 
-import { useState, type ReactNode } from 'react'
-import { Building2, ChevronDown, ExternalLink, Flag, Globe, Handshake, HelpCircle, Landmark, type LucideIcon } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { BookOpenText, Building2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
@@ -17,18 +17,19 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  briefGroups, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
-  type BriefPart, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
+  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
 import { pathToEntryRef } from '@/lib/wikiRoutes'
+import { activeSectionIndex } from '@/lib/scrollSpy'
 import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { LevelSquares } from '@/components/LevelSquare'
-import { BRIEF_ICON, deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
-import { IconTile, PersonDisc, ProjectPhoto, TeamIconGlyph, VaultPicture } from './TeamMedia'
+import { deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
+import { IconTile, PersonDisc, ProjectPhoto, VaultPicture } from './TeamMedia'
 import { coverUrl, figureUrl, useTeamFigures } from './teamPictures'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
@@ -106,8 +107,35 @@ function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean 
 
 // ── Brief ────────────────────────────────────────────────────────────────
 
+/** Open sections per project, for the session: switching views keeps the brief as it was. */
+const openByProject = new Map<string, Set<BriefSectionId>>()
+
+/** Open objectives per project, for the session: switching views keeps the tasks as they were. */
+const openObjectivesByProject = new Map<string, Set<string>>()
+
+/** A task the Brief's foot asked the Tasks view to show, once it opens. */
+let pendingTask: string | null = null
+
+/** The nearest ancestor that scrolls: the project page's view pane. */
+function scrollParent(el: HTMLElement | null): HTMLElement | null {
+  for (let node = el?.parentElement ?? null; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node)
+    if (overflowY === 'auto' || overflowY === 'scroll') return node
+  }
+  return null
+}
+
+/**
+ * The Brief, laid out as PCPA's project materials are (`components/project/BriefView.tsx`):
+ * where the project stands in two lines at the top, then every part of the
+ * brief as a folded card that names it and says in a line what is inside. An
+ * outline of chips stays at the top while the brief scrolls, marks the part
+ * being read and opens the one chosen. Every card starts folded. The tasks
+ * are a view of their own (`TasksView`); the foot names the one up next and
+ * opens it there.
+ */
 export function BriefView({
-  project, state, milestones, now, onOpen, editor, names, own,
+  project, state, milestones, now, onOpen, editor, names, own, section,
 }: {
   project: TeamProject
   state: TeamState
@@ -117,102 +145,366 @@ export function BriefView({
   editor: TeamEditor | null
   names: Map<string, string>
   own: boolean
+  /** A part a link asked to open on (`?view=deliverables`). */
+  section?: TeamSection | null
 }) {
   const next = nextMilestone(milestones, now)
   const rows = overviewRows(project, state)
-  const [open, setOpen] = useState<TeamMilestone | null>(null)
-  const [openTask, setOpenTask] = useState<string | null>(null)
-  const showTask = (taskId: string) => {
-    setOpenTask(taskId)
-    requestAnimationFrame(() => document.querySelector(`[data-task="${taskId}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
+  const sections = briefSections(project, state, milestones)
+  const [openMilestone, setOpenMilestone] = useState<TeamMilestone | null>(null)
+  const [open, setOpen] = useState<Set<BriefSectionId>>(() => new Set(openByProject.get(project.id) ?? []))
+  const [active, setActive] = useState<BriefSectionId | null>(sections[0]?.id ?? null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const chipsRef = useRef<HTMLElement>(null)
+  const sectionEls = useRef(new Map<BriefSectionId, HTMLElement>())
+  const pendingScroll = useRef<BriefSectionId | null>(null)
+  const holdUntil = useRef(0)
+
+  useEffect(() => { openByProject.set(project.id, open) }, [project.id, open])
+
+  // Follow the scroll: the outline marks the section being read.
+  useEffect(() => {
+    const scroller = scrollParent(rootRef.current)
+    if (!scroller) return
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      if (Date.now() < holdUntil.current) return
+      const top = scroller.getBoundingClientRect().top
+      const ids = sections.map(x => x.id)
+      const tops = ids.map(id => (sectionEls.current.get(id)?.getBoundingClientRect().top ?? Infinity) - top)
+      const index = activeSectionIndex({ tops, anchor: Math.min(140, scroller.clientHeight * 0.25), scrollTop: scroller.scrollTop, clientHeight: scroller.clientHeight, scrollHeight: scroller.scrollHeight })
+      if (index >= 0) setActive(ids[index])
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure) }
+    scroller.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      scroller.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+    // The sections are fixed for a project.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project.id])
+
+  // Bring what was chosen into view once it has opened.
+  useLayoutEffect(() => {
+    const target = pendingScroll.current
+    if (!target) return
+    pendingScroll.current = null
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    sectionEls.current.get(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }, [open, active])
+
+  // Keep the current chip in view.
+  useEffect(() => {
+    const row = chipsRef.current
+    const chip = row?.querySelector<HTMLElement>(`[data-chip="${active}"]`)
+    if (!row || !chip) return
+    row.scrollTo?.({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
+  }, [active])
+
+  const goTo = (id: BriefSectionId) => {
+    holdUntil.current = Date.now() + 700
+    pendingScroll.current = id
+    setActive(id)
+    setOpen(prev => (prev.has(id) ? new Set(prev) : new Set(prev).add(id)))
   }
+
+  // A link to a part opens the brief on it.
+  useEffect(() => {
+    if (section && sections.some(x => x.id === section)) goTo(section)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [section])
+
+  const toggle = (id: BriefSectionId) => {
+    setOpen(prev => {
+      const nextSet = new Set(prev)
+      if (nextSet.has(id)) nextSet.delete(id)
+      else nextSet.add(id)
+      return nextSet
+    })
+    setActive(id)
+  }
+  const showTask = (taskId: string) => {
+    pendingTask = taskId
+    onOpen('tasks')
+  }
+  const allOpen = sections.length > 0 && sections.every(x => open.has(x.id))
+  const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(x => x.id)))
+  const setRef = (id: BriefSectionId) => (el: HTMLElement | null) => {
+    if (el) sectionEls.current.set(id, el)
+    else sectionEls.current.delete(id)
+  }
+  const groups = briefGroups(project.brief)
+  const parts = (id: BriefGroup['id']) => groups.find(g => g.id === id)?.parts ?? []
+
+  const body = (id: BriefSectionId): ReactNode => {
+    switch (id) {
+      case 'problem':
+        return (
+          <>
+            <ProjectHero project={project} />
+            {parts('ask').map(part => <BriefPart key={part.title} part={part} />)}
+            <ProjectPhotos project={project} />
+          </>
+        )
+      case 'background':
+        return parts('background').map(part => <BriefPart key={part.title} part={part} />)
+      case 'scope':
+        return parts('boundaries').map(part => <BriefPart key={part.title} part={part} />)
+      case 'data':
+        return <DataSummary project={project} state={state} onOpen={() => onOpen('data')} />
+      case 'deliverables':
+        return (
+          <>
+            <DeliverablesSection project={project} state={state} own={own} editor={editor} />
+            <MilestonesList project={project} state={state} milestones={milestones} now={now} onEdit={editor ? setOpenMilestone : undefined} />
+          </>
+        )
+      case 'risks':
+        return (
+          <>
+            {parts('risks').map(part => <BriefPart key={part.title} part={part} />)}
+            <AgreementLink project={project} />
+          </>
+        )
+    }
+  }
+
   return (
     <>
-    <div className={PAGE} data-testid="team-brief-view">
-      <ProjectPhotos project={project} />
-      <ProjectHero project={project} />
-      {next && (
-        <button
-          type="button"
-          onClick={() => document.querySelector('[data-section="milestones"]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
-          className={cn('flex w-full items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5 text-left', FOCUS)}
-          aria-label={`Next milestone: ${next.milestone.title}, ${milestoneDate(next.milestone)}. Show every milestone`}
-          data-testid="team-next-milestone"
-        >
-          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
-            <Flag className="h-5 w-5" strokeWidth={2} />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <SectionLabel>Next milestone · {relativeDays(next.days)}</SectionLabel>
-            <span className="text-lg font-bold leading-snug">{next.milestone.title} · {milestoneDate(next.milestone)}</span>
-            {next.milestone.reviews && <span className="text-sm">{next.milestone.reviews}</span>}
-          </span>
-          <Chevron />
-        </button>
-      )}
-      {rows.length > 0 && <ul className="flex flex-col gap-2.5">
-        {rows.map(row => (
-          <li key={row.title}>
+    <div ref={rootRef} className={PAGE} data-testid="team-brief-view">
+      {(next || rows.length > 0) && (
+        <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
+          {next && (
             <button
               type="button"
+              onClick={() => goTo('deliverables')}
+              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
+              aria-label={`Next milestone: ${next.milestone.title}, ${milestoneDate(next.milestone)}. Show every milestone`}
+              data-testid="team-next-milestone"
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
+                <Flag className="h-4 w-4" strokeWidth={2} />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-[15px] font-bold leading-snug">{next.milestone.title}</span>
+                <span className="text-[13px]">{milestoneDate(next.milestone)} · {relativeDays(next.days)}</span>
+              </span>
+              <Chevron />
+            </button>
+          )}
+          {rows.map(row => (
+            <button
+              key={row.title}
+              type="button"
               onClick={() => onOpen(row.view)}
-              className={cn(OUTLINE_TILE, 'flex w-full flex-col gap-1.5 px-4 py-3.5 text-left hover:border-foreground', FOCUS)}
+              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
               data-testid={`team-row-${row.title.toLowerCase()}`}
             >
-              <span className="flex w-full items-center gap-3">
-                <IconTile icon={OVERVIEW_ICON[row.title] ?? 'objective'} size="sm" />
-                <span className="flex-1 text-base font-bold">{row.title}</span>
-                <span className="text-sm font-semibold tabular-nums">{row.value}</span>
-                <Chevron />
+              <IconTile icon={OVERVIEW_ICON[row.title] ?? 'objective'} size="sm" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="text-[15px] font-bold">{row.title}</span>
+                  <span className="text-[13px] font-semibold tabular-nums">{row.value}</span>
+                </span>
+                <span className="truncate text-[13px]">{row.body}</span>
               </span>
-              <span className="pl-10 text-sm leading-snug">{row.body}</span>
+              <Chevron />
             </button>
-          </li>
-        ))}
-      </ul>}
-      <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} />
-      <DeliverablesSection project={project} state={state} own={own} editor={editor} />
-      {milestones.length > 0 && (
-        <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="milestones" data-testid="team-milestones">
-          <CountedLabel label="Milestones" />
-          <ul className={cn(OUTLINE_CARD, 'px-4')}>
-            {milestones.map(m => {
-              const status = milestoneState(state, project.id, m.id)?.status ?? 'upcoming'
-              const pill = milestonePill(m, status, now)
-              const inner = (
-                <>
-                  <span className="w-24 shrink-0 text-[13px]">{milestoneDate(m)}</span>
-                  <span className="min-w-0 flex-1 text-[15px]">{m.title}{m.tentative ? ' (tentative)' : ''}</span>
-                  <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
-                </>
-              )
-              return (
-                <li key={m.id} className={OUTLINE_ROW_RULE} data-testid="team-milestone" data-status={status}>
-                  {editor ? (
-                    <button type="button" onClick={() => setOpen(m)} className={cn('flex min-h-12 w-full items-center gap-3 py-2.5 text-left', FOCUS)}>{inner}</button>
-                  ) : <span className="flex min-h-12 items-center gap-3 py-2.5">{inner}</span>}
-                </li>
-              )
-            })}
-          </ul>
-        </section>
+          ))}
+        </div>
       )}
-      <BriefSection project={project} />
-      {open && editor && (
+
+      {sections.length > 1 && (
+        <nav
+          ref={chipsRef}
+          aria-label="Brief outline"
+          className="sticky top-0 z-10 -mx-4 -my-2 flex gap-2 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6"
+          data-testid="team-brief-outline"
+        >
+          {sections.map(x => (
+            <button
+              key={x.id}
+              type="button"
+              data-chip={x.id}
+              onClick={() => goTo(x.id)}
+              aria-current={x.id === active ? 'location' : undefined}
+              className={cn(
+                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
+                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+                FOCUS,
+              )}
+              data-testid={`team-brief-chip-${x.id}`}
+            >
+              {x.short}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={toggleAll}
+            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
+            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
+          >
+            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
+          </button>
+        </nav>
+      )}
+
+      <div className="flex flex-col gap-3">
+        {sections.map(x => (
+          <BriefFold key={x.id} spec={x} open={open.has(x.id)} onToggle={() => toggle(x.id)} sectionRef={setRef(x.id)}>
+            {body(x.id)}
+          </BriefFold>
+        ))}
+      </div>
+
+      {openMilestone && editor && (
         <MilestoneSheet
           projectId={project.id}
-          milestone={open}
-          record={milestoneState(state, project.id, open.id)}
+          milestone={openMilestone}
+          record={milestoneState(state, project.id, openMilestone.id)}
           canEdit
           admin={editor.admin}
           names={names}
           userId={editor.userId}
-          onClose={() => setOpen(null)}
+          onClose={() => setOpenMilestone(null)}
         />
       )}
     </div>
     {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
     </>
+  )
+}
+
+const SECTION_ICON: Record<BriefSectionId, LucideIcon> = {
+  problem: FileText,
+  background: BookOpenText,
+  scope: Crosshair,
+  data: Database,
+  deliverables: Send,
+  risks: ShieldAlert,
+}
+
+/** One part of the brief as PCPA draws it: a card naming it and saying in a line what is inside, opened in place. */
+function BriefFold({ spec, open, onToggle, sectionRef, children }: {
+  spec: BriefSectionSpec
+  open: boolean
+  onToggle: () => void
+  sectionRef: (el: HTMLElement | null) => void
+  children: ReactNode
+}) {
+  const Icon = SECTION_ICON[spec.id]
+  const bodyId = `team-brief-${spec.id}-body`
+  return (
+    <section ref={sectionRef} className="scroll-mt-14" data-section={spec.id} data-testid={`team-brief-${spec.id}`} data-open={open || undefined}>
+      <div className={cn(OUTLINE_TILE, 'overflow-hidden')}>
+        <h2>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={bodyId}
+            className="flex min-h-14 w-full items-center gap-3.5 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >
+            <Icon className="h-[22px] w-[22px] shrink-0" strokeWidth={2} aria-hidden />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[17px] font-semibold">{spec.title}</span>
+              {!open && spec.summary && <span className="mt-0.5 block truncate text-sm font-normal">{spec.summary}</span>}
+            </span>
+            <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform duration-200', open && 'rotate-180')} strokeWidth={2.5} aria-hidden />
+          </button>
+        </h2>
+        {open && (
+          <div id={bodyId} className="flex flex-col gap-4 border-t border-border p-4 text-[15px] leading-relaxed sm:p-5">
+            {children}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/** One part of the partner's brief, under its own small heading. */
+function BriefPart({ part }: { part: BriefPartData }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <h3 className="text-[13px] font-bold uppercase tracking-[0.04em]">{part.title}</h3>
+      <BriefPartBody part={part} />
+    </div>
+  )
+}
+
+/** The data sets, as a list of names with where each stands, and the way to the Data view. */
+function DataSummary({ project, state, onOpen }: { project: TeamProject; state: TeamState; onOpen: () => void }) {
+  return (
+    <>
+      <ul className="flex flex-col">
+        {project.brief.dataSources.map(source => {
+          const asked = source.tier === 'shared-agreement' || source.tier === 'city'
+          return (
+            <li key={source.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-11 items-center gap-3 py-2')}>
+              <span className="min-w-0 flex-1">{source.name}</span>
+              <span className="shrink-0 text-[13px] font-semibold">{asked ? dataSourceStatus(source, dataRequest(state, project.id, source.id)) : DATA_TIER_LABEL[source.tier]}</span>
+            </li>
+          )
+        })}
+      </ul>
+      <Button variant="edge" size="sm" className="self-start" onClick={onOpen} data-testid="team-brief-open-data">Open Data</Button>
+    </>
+  )
+}
+
+/** Every milestone of the term, each with where it stands. */
+function MilestonesList({ project, state, milestones, now, onEdit }: {
+  project: TeamProject
+  state: TeamState
+  milestones: TeamMilestone[]
+  now: number
+  onEdit?: (m: TeamMilestone) => void
+}) {
+  if (milestones.length === 0) return null
+  return (
+    <section className="flex flex-col gap-2.5" data-testid="team-milestones">
+      <CountedLabel label="Milestones" />
+      <ul className={cn(OUTLINE_CARD, 'px-4')}>
+        {milestones.map(m => {
+          const status = milestoneState(state, project.id, m.id)?.status ?? 'upcoming'
+          const pill = milestonePill(m, status, now)
+          const inner = (
+            <>
+              <span className="w-24 shrink-0 text-[13px]">{milestoneDate(m)}</span>
+              <span className="min-w-0 flex-1 text-[15px]">{m.title}{m.tentative ? ' (tentative)' : ''}</span>
+              <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
+            </>
+          )
+          return (
+            <li key={m.id} className={OUTLINE_ROW_RULE} data-testid="team-milestone" data-status={status}>
+              {onEdit ? (
+                <button type="button" onClick={() => onEdit(m)} className={cn('flex min-h-12 w-full items-center gap-3 py-2.5 text-left', FOCUS)}>{inner}</button>
+              ) : <span className="flex min-h-12 items-center gap-3 py-2.5">{inner}</span>}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function AgreementLink({ project }: { project: TeamProject }) {
+  const b = project.brief
+  if (!b.agreementUrl) return null
+  return (
+    <a
+      href={b.agreementUrl}
+      target="_blank"
+      rel="noreferrer"
+      className={cn('inline-flex h-11 items-center gap-2 self-start rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold', FOCUS)}
+      data-testid="team-agreement"
+    >
+      Open the agreement{b.agreementVersion ? ` (${b.agreementVersion})` : ''}
+      <ExternalLink className="h-4 w-4" aria-hidden />
+    </a>
   )
 }
 
@@ -239,7 +531,7 @@ function ProjectPhotos({ project }: { project: TeamProject }) {
   if (!lead) return null
   return (
     <figure className={cn(OUTLINE_CARD, 'm-0 overflow-hidden')} data-testid="team-overview-photo">
-      <ProjectPhoto photo={lead} credit={false} className="h-48 sm:h-60" />
+      <ProjectPhoto photo={lead} credit={false} className="h-40 sm:h-52" />
       <figcaption className="flex flex-col gap-0.5 border-t border-border px-4 py-2.5 text-[12px]">
         {photos.map(p => (
           <span key={p.url}>
@@ -299,6 +591,70 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
 /**
+ * The Tasks view: each objective's tasks, folded under its title and its pips,
+ * opening on the objective holding the task up next, with that task held at
+ * the foot for those who may change the project.
+ */
+export function TasksView({ project, state, milestones, now, editor, names }: {
+  project: TeamProject
+  state: TeamState
+  milestones: TeamMilestone[]
+  now: number
+  editor: TeamEditor | null
+  names: Map<string, string>
+}) {
+  const [openTask, setOpenTask] = useState<string | null>(null)
+  const [objectives, setObjectives] = useState<Set<string>>(() => {
+    const kept = openObjectivesByProject.get(project.id)
+    if (kept) return new Set(kept)
+    const current = currentObjectiveId(project, state, milestones)
+    return new Set(current ? [current] : [])
+  })
+  const scrollTo = useRef<string | null>(null)
+  useEffect(() => { openObjectivesByProject.set(project.id, objectives) }, [project.id, objectives])
+
+  const showTask = (taskId: string) => {
+    const objective = objectiveOfTask(project, taskId)
+    scrollTo.current = taskId
+    if (objective) setObjectives(prev => new Set(prev).add(objective))
+    setOpenTask(taskId)
+  }
+  // Arriving from the Brief's foot: show the task it named.
+  useEffect(() => {
+    if (!pendingTask) return
+    const task = pendingTask
+    pendingTask = null
+    showTask(task)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useLayoutEffect(() => {
+    const id = scrollTo.current
+    if (!id) return
+    scrollTo.current = null
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    document.querySelector(`[data-task="${id}"]`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+  }, [objectives, openTask])
+
+  const toggleObjective = (id: string) => setObjectives(prev => {
+    const nextSet = new Set(prev)
+    if (nextSet.has(id)) nextSet.delete(id)
+    else nextSet.add(id)
+    return nextSet
+  })
+  return (
+    <>
+      <div className={PAGE} data-testid="team-tasks-view">
+        {project.brief.objectives.length === 0
+          ? <p className="text-[15px]">This brief lists no tasks yet.</p>
+          : <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} objectives={objectives} onToggleObjective={toggleObjective} />}
+      </div>
+      {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
+    </>
+  )
+}
+
+
+/**
  * The task up next for those who may change the project, held at the foot of
  * the Brief: Start puts the team member on it and the task under way, Open
  * opens it in the list.
@@ -328,8 +684,8 @@ function UpNextFoot({ project, state, milestones, editor, onShow }: { project: T
   )
 }
 
-/** The tasks, under each objective's title and its pips, in the Brief after its status rows. */
-function TasksSection({ project, state, names, editor, milestones, now, open, setOpen }: {
+/** The tasks, under each objective's title and its pips; an objective opens to its tasks. */
+function TasksSection({ project, state, names, editor, milestones, now, open, setOpen, objectives, onToggleObjective }: {
   project: TeamProject
   state: TeamState
   names: Map<string, string>
@@ -338,6 +694,8 @@ function TasksSection({ project, state, names, editor, milestones, now, open, se
   now: number
   open: string | null
   setOpen: (update: (open: string | null) => string | null) => void
+  objectives: Set<string>
+  onToggleObjective: (id: string) => void
 }) {
   const [editing, setEditing] = useState<TeamTask | null>(null)
   const next = upNextTask(project, state, milestones)
@@ -345,14 +703,22 @@ function TasksSection({ project, state, names, editor, milestones, now, open, se
 
   if (project.brief.objectives.length === 0) return null
   return (
-      <section className="flex scroll-mt-4 flex-col gap-4 pt-2" data-section="tasks" data-testid="team-tasks">
-        <CountedLabel label="Tasks" count={total.total ? `${total.done} of ${total.total} done` : undefined} />
+      <div className="flex flex-col gap-2" data-testid="team-tasks">
+        {total.total > 0 && <CountedLabel label="Tasks" count={`${total.done} of ${total.total} done`} />}
         {project.brief.objectives.map((objective, i) => {
           const pips = objectivePips(project, state, objective)
           const done = pips.filter(s => s === 'done').length
+          const expanded = objectives.has(objective.id)
           return (
-            <section key={objective.id} className="flex flex-col gap-1">
-              <h2 className="flex items-center gap-3 px-1 pb-1 text-[15px] font-bold leading-snug">
+            <section key={objective.id} className="flex flex-col gap-1" data-testid="team-objective" data-open={expanded || undefined}>
+              <h3>
+              <button
+                type="button"
+                onClick={() => onToggleObjective(objective.id)}
+                aria-expanded={expanded}
+                className={cn('flex min-h-12 w-full items-center gap-3 rounded-[12px] px-2 py-1.5 text-left text-[15px] font-bold leading-snug hover:bg-muted/60', FOCUS)}
+                data-testid="team-objective-toggle"
+              >
                 <span className="relative shrink-0">
                   <IconTile icon={iconFor(objective.title)} />
                   <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-foreground px-1 text-[11px] font-extrabold tabular-nums text-background">{i + 1}</span>
@@ -370,8 +736,10 @@ function TasksSection({ project, state, names, editor, milestones, now, open, se
                     />
                   ))}
                 </span>
-              </h2>
-              <ul className="flex flex-col gap-1">
+                <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform duration-200', expanded && 'rotate-180')} strokeWidth={2.5} aria-hidden />
+              </button>
+              </h3>
+              {expanded && <ul className="flex flex-col gap-1">
                 {objective.tasks.map(task => (
                   <TaskRow
                     key={task.id}
@@ -386,7 +754,7 @@ function TasksSection({ project, state, names, editor, milestones, now, open, se
                     onEdit={editor ? () => setEditing(task) : undefined}
                   />
                 ))}
-              </ul>
+              </ul>}
             </section>
           )
         })}
@@ -401,7 +769,7 @@ function TasksSection({ project, state, names, editor, milestones, now, open, se
             onClose={() => setEditing(null)}
           />
         )}
-      </section>
+      </div>
   )
 }
 
@@ -634,7 +1002,7 @@ function DeliverablesSection({ project, state, own, editor }: { project: TeamPro
   const tally = deliverablesTally(project, state)
   if (project.brief.deliverables.length === 0) return null
   return (
-    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="deliverables" data-testid="team-deliverables">
+    <section className="flex flex-col gap-2.5" data-testid="team-deliverables">
       <CountedLabel label="Deliverables" count={tally.total ? `${tally.done} of ${tally.total} releasable` : undefined} />
       {project.brief.release && <RuleNote title="Release rule." testId="team-release-rule">{project.brief.release}</RuleNote>}
       {project.brief.wording.length > 0 && (
@@ -771,23 +1139,8 @@ export function TeamMembersView({ project, state, members, mentors, editor, now,
 
 // ── Brief ───────────────────────────────────────────────────────────────────
 
-/** One part of the brief, folded under its title. */
-function Fold({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
-  const icon = BRIEF_ICON[title] ?? 'book'
-  return (
-    <details open={open} className={cn(OUTLINE_ROW_RULE, 'group')}>
-      <summary className={cn('flex min-h-12 cursor-pointer list-none items-center gap-3 py-2.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden', FOCUS)}>
-        <TeamIconGlyph icon={icon} />
-        <span className="flex-1">{title}</span>
-        <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="pb-3.5 text-[15px] leading-relaxed">{children}</div>
-    </details>
-  )
-}
-
 /** What one part of the brief holds, drawn by its kind. */
-function BriefPartBody({ part }: { part: BriefPart }) {
+function BriefPartBody({ part }: { part: BriefPartData }) {
   switch (part.kind) {
     case 'text':
       return <p className="whitespace-pre-line">{part.body}</p>
@@ -828,45 +1181,4 @@ function BriefPartBody({ part }: { part: BriefPart }) {
         </ul>
       )
   }
-}
-
-/**
- * The partner's brief in full, at the foot of the Brief, in the order a
- * student needs it (`briefGroups`): what is asked, the background, the
- * boundaries, the risks. The problem is open; everything else is folded so the
- * project's state stays on top. The research question is the view's first
- * line, so it isn't repeated here.
- */
-function BriefSection({ project }: { project: TeamProject }) {
-  const b = project.brief
-  const groups = briefGroups(b)
-  return (
-    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief-in-full" data-testid="team-brief">
-      <SectionLabel>The brief in full</SectionLabel>
-      {groups.map(group => (
-        <div key={group.id} className="flex flex-col gap-1.5" data-testid="team-brief-group" data-group={group.id}>
-          <h3 className="pt-1 text-[15px] font-semibold">{group.title}</h3>
-          <div className={cn(OUTLINE_CARD, 'px-4')}>
-            {group.parts.map((part, i) => (
-              <Fold key={part.title} title={part.title} open={group.id === 'ask' && i === 0}>
-                <BriefPartBody part={part} />
-              </Fold>
-            ))}
-          </div>
-        </div>
-      ))}
-      {b.agreementUrl && (
-        <a
-          href={b.agreementUrl}
-          target="_blank"
-          rel="noreferrer"
-          className={cn('inline-flex h-11 items-center gap-2 self-start rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold', FOCUS)}
-          data-testid="team-agreement"
-        >
-          Open the agreement{b.agreementVersion ? ` (${b.agreementVersion})` : ''}
-          <ExternalLink className="h-4 w-4" aria-hidden />
-        </a>
-      )}
-    </section>
-  )
 }

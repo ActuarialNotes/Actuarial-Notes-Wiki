@@ -1,9 +1,10 @@
-import { ClipboardList, Code2, Database, Users, type LucideIcon } from 'lucide-react'
+import { ClipboardList, Code2, Database, ListChecks, Users, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TEAM_VIEW_LABEL, teamViewsFor, type TeamView } from '@/lib/teamProjects'
 
 const VIEW_ICON: Record<TeamView, LucideIcon> = {
   brief: ClipboardList,
+  tasks: ListChecks,
   data: Database,
   code: Code2,
   team: Users,
@@ -11,7 +12,7 @@ const VIEW_ICON: Record<TeamView, LucideIcon> = {
 
 /**
  * A team project's views, as their own row under the top bar: each a large
- * icon over its name, in the order of the work. Four at most, so the row fits a
+ * icon over its name, in the order of the work. Five at most, so the row fits a
  * phone without scrolling; each takes an equal share of the width there, and
  * sits at its own width in the middle of a wide screen.
  */

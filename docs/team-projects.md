@@ -27,16 +27,16 @@ the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (
 reads are `hooks/useTeamProjects.ts`.
 
 The **Brief** is laid out as PCPA's project materials are (`components/project/BriefView.tsx`,
-since 2026-12-15): the **lead**, never folded (`BriefLead`, `briefLead`): the project's picture and
+since 2026-12-15): a sticky row of outline chips at the very top, each named as its card is, that marks the part
+being read and opens the one chosen; the **lead**, never folded (`BriefLead`, `briefLead`): the project's picture and
 under it the research question, or the first sentence of the problem when the brief asks none;
 then one card of where the project stands — the next milestone (tapped, it opens
-*What to hand in*) and status rows only for what lives in another view (the newest blocker, the
-data, the handover: `overviewRows`) — then a sticky row of outline chips that marks the part
-being read and opens the one chosen, then each part of the brief as a **folded card** that names
-it and says in one line what is inside (`briefSections`, in PCPA's order): What you are asked (the
+*Deliverables*) and status rows only for what lives in another view (the newest blocker, the
+data, the handover: `overviewRows`) — then each part of the brief as a **folded card** that names
+it and says in one line what is inside (`briefSections`, in PCPA's order): Ask (the
 problem in full, objectives, what success looks like, the photos' credits: `askParts`),
-Background, Scope, Data sets (each source's status and Open Data), What to hand in (the
-deliverables and the milestones) and Risks and agreement. Every card starts folded; what is open
+Background, Scope, Data (each source's status and Open Data), Deliverables (the
+deliverables and the milestones) and Risks (with the agreement). Every card starts folded; what is open
 is kept per project for the session. `?view=deliverables` opens its card (`BriefView`'s
 `section`). The foot names the task up next; Start or Open goes to the **Tasks** view on it.
 
@@ -186,7 +186,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   across its top and the credit on it, and on Apply's card, which is titled with
   the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
   Brief, its credit on it (the first again when there is one, `overviewPhoto`);
-  every photo's credit is listed in *What you are asked*, linked to its source page
+  every photo's credit is listed in *Ask*, linked to its source page
   and marked cropped, as a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
 - **A public source** with a vault page shows the page's cover; any other source

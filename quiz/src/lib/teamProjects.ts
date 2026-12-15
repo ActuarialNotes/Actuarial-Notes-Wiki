@@ -529,7 +529,7 @@ export function briefLead(b: TeamProjectBrief): { label: string; lines: string[]
 }
 
 /**
- * What the *What you are asked* card holds: the problem in full, the
+ * What the *Ask* card holds: the problem in full, the
  * objectives and what success looks like. A problem the lead already printed
  * whole is not printed again.
  */
@@ -550,9 +550,8 @@ export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'deli
 
 export interface BriefSectionSpec {
   id: BriefSectionId
+  /** Its name, on its card and on its chip in the outline. */
   title: string
-  /** The outline's name for it. */
-  short: string
   /** One line of what the folded card holds. */
   summary: string
 }
@@ -565,12 +564,12 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
   const ask = askParts(b)
   if (ask.length) {
     const names = ask.map(part => (part.kind === 'objectives' ? plural(part.items.length, 'objective') : part.title))
-    out.push({ id: 'problem', title: 'What you are asked', short: 'Ask', summary: names.join(' · ') })
+    out.push({ id: 'problem', title: 'Ask', summary: names.join(' · ') })
   }
   const background = [b.context && 'Context', b.useOfResults && 'Who uses the results', ...b.extra.filter(e => e.body).map(e => e.title)].filter(Boolean) as string[]
-  if (background.length) out.push({ id: 'background', title: 'Background', short: 'Background', summary: background.join(' · ') })
+  if (background.length) out.push({ id: 'background', title: 'Background', summary: background.join(' · ') })
   if (b.inScope || b.outOfScope || b.release) {
-    out.push({ id: 'scope', title: 'Scope', short: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
+    out.push({ id: 'scope', title: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
   }
   if (b.dataSources.length) {
     const requested = b.dataSources.filter(s => s.tier === 'shared-agreement' || s.tier === 'city')
@@ -579,17 +578,17 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
       return st === 'received' || st === 'deleted'
     }).length
     out.push({
-      id: 'data', title: 'Data sets', short: 'Data',
+      id: 'data', title: 'Data',
       summary: requested.length ? `${plural(b.dataSources.length, 'source')} · ${received} of ${requested.length} requested in` : plural(b.dataSources.length, 'source'),
     })
   }
   if (b.deliverables.length || milestones.length) {
     const t = deliverablesTally(project, state)
     const parts = [b.deliverables.length && `${plural(b.deliverables.length, 'deliverable')}, ${t.done} releasable`, milestones.length && plural(milestones.length, 'milestone')].filter(Boolean)
-    out.push({ id: 'deliverables', title: 'What to hand in', short: 'Deliverables', summary: parts.join(' · ') })
+    out.push({ id: 'deliverables', title: 'Deliverables', summary: parts.join(' · ') })
   }
   if (b.risks.length || b.agreementUrl) {
-    out.push({ id: 'risks', title: 'Risks and agreement', short: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
+    out.push({ id: 'risks', title: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
   }
   return out
 }

@@ -130,7 +130,8 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
 
 /**
  * The Brief, laid out as PCPA's project materials are (`components/project/BriefView.tsx`):
- * the project's picture and the question it asks (`BriefLead`), where the
+ * an outline of chips held at the top, the project's picture and the question
+ * it asks (`BriefLead`), where the
  * project stands in two lines, then every other part of the
  * brief as a folded card that names it and says in a line what is inside. An
  * outline of chips stays at the top while the brief scrolls, marks the part
@@ -277,6 +278,41 @@ export function BriefView({
   return (
     <>
     <div ref={rootRef} className={PAGE} data-testid="team-brief-view">
+      {sections.length > 1 && (
+        <nav
+          ref={chipsRef}
+          aria-label="Brief outline"
+          className="sticky top-0 z-10 -mx-4 -mb-2 -mt-5 flex gap-2 overflow-x-auto bg-ground px-4 pb-2 pt-3 [scrollbar-width:none] sm:-mx-6 sm:px-6"
+          data-testid="team-brief-outline"
+        >
+          {sections.map(x => (
+            <button
+              key={x.id}
+              type="button"
+              data-chip={x.id}
+              onClick={() => goTo(x.id)}
+              aria-current={x.id === active ? 'location' : undefined}
+              className={cn(
+                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
+                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+                FOCUS,
+              )}
+              data-testid={`team-brief-chip-${x.id}`}
+            >
+              {x.title}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={toggleAll}
+            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
+            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
+          >
+            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
+          </button>
+        </nav>
+      )}
+
       <BriefLead project={project} />
       {(next || rows.length > 0) && (
         <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
@@ -318,41 +354,6 @@ export function BriefView({
             </button>
           ))}
         </div>
-      )}
-
-      {sections.length > 1 && (
-        <nav
-          ref={chipsRef}
-          aria-label="Brief outline"
-          className="sticky top-0 z-10 -mx-4 -my-2 flex gap-2 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6"
-          data-testid="team-brief-outline"
-        >
-          {sections.map(x => (
-            <button
-              key={x.id}
-              type="button"
-              data-chip={x.id}
-              onClick={() => goTo(x.id)}
-              aria-current={x.id === active ? 'location' : undefined}
-              className={cn(
-                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
-                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
-                FOCUS,
-              )}
-              data-testid={`team-brief-chip-${x.id}`}
-            >
-              {x.short}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={toggleAll}
-            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
-            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
-          >
-            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
-          </button>
-        </nav>
       )}
 
       <div className="flex flex-col gap-3">

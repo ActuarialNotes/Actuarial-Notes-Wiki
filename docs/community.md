@@ -132,6 +132,9 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **No colour.** One text colour on the ground, outlined lists, nothing under 13px, at most one
   filled button on screen. The topic hues, the gradient hero, each author's colour, the flame and
   the Live dot were removed with the redesign.
+  **Reversed 2026-12-15 by the maintainer:** Community will use colour and pictures again, with
+  intention (`community-makeover.md` §2: colour carries identity, never a verdict). Until that is
+  built, the kind colours below are the only colour on the screen.
 - **Topics are not followed.** Following a topic fed a For you list that *Your exams* replaces,
   and it was removed, as was the screen's own search box (R18, one search) and each topic's page:
   `/community/topic/<id>` opens Posts on that topic. Events and groups are followed (below).

@@ -339,8 +339,8 @@ export function ToolFigure({
     }
     case 'quadrant': {
       // Two by two: the run's kind filled, the others outlined, the ratings' point on top.
-      const left = compact ? pad.l : pad.l + 12
-      const bottom = compact ? pad.b : 14
+      const left = compact || !figure.yLabel ? pad.l : pad.l + 12
+      const bottom = compact || !figure.xLabel ? pad.b : 14
       const top = compact ? pad.t : 4
       const cw = (W - left - pad.r) / 2
       const ch = (H - top - bottom) / 2
@@ -370,7 +370,7 @@ export function ToolFigure({
           {figure.point && (
             <circle cx={left + 4 + figure.point.x * (2 * cw - 8)} cy={top + 4 + (1 - figure.point.y) * (2 * ch - 8)} r={compact ? 1.5 : 4} fill="hsl(var(--background))" stroke="currentColor" strokeWidth={1.5} />
           )}
-          {!compact && (
+          {!compact && figure.xLabel && figure.yLabel && (
             <>
               <text x={left + cw} y={H - 2} textAnchor="middle" fontSize={9} fill="currentColor" fillOpacity={0.6}>{figure.xLabel}</text>
               <text x={pad.l + 6} y={top + ch} textAnchor="middle" fontSize={9} fill="currentColor" fillOpacity={0.6} transform={`rotate(-90 ${pad.l + 6} ${top + ch})`}>{figure.yLabel}</text>

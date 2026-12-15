@@ -70,8 +70,9 @@ export type FigureSpec =
       active: number
       center?: string
       point?: Point
-      xLabel: string
-      yLabel: string
+      /** Axis captions, where the two-by-two has axes (Cynefin's domains have none). */
+      xLabel?: string
+      yLabel?: string
     }
   | { kind: 'flows'; items: { t: number; amount: number; pv: number }[] }
   | {
@@ -258,8 +259,6 @@ const BUILDERS: Record<string, Builder> = {
     cells: ['Complex', 'Complicated', 'Chaotic', 'Clear'],
     active: num(r.values.quadrant),
     center: 'Disorder',
-    xLabel: 'Cause and effect easier to see →',
-    yLabel: 'Under control ↑',
   }),
   'thinking.hard_choice_model': r => ({
     kind: 'quadrant',

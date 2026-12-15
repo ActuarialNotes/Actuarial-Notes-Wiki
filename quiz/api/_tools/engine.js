@@ -5513,11 +5513,11 @@ var CYNEFIN_DOMAINS = [
   { name: "Disorder", response: "Find the domain first", advice: "Split the problem into parts and place each part in a domain." }
 ];
 var CAUSE2 = [
-  { value: "obvious", label: "It is obvious", domain: 3 },
-  { value: "analysis", label: "Analysis or an expert would find it", domain: 1 },
-  { value: "hindsight", label: "Only in hindsight", domain: 0 },
-  { value: "none", label: "There is no telling", domain: 2 },
-  { value: "unsure", label: "I can't say", domain: 4 }
+  { value: "obvious", label: "Obvious", domain: 3 },
+  { value: "analysis", label: "By analysis", domain: 1 },
+  { value: "hindsight", label: "In hindsight", domain: 0 },
+  { value: "none", label: "Not at all", domain: 2 },
+  { value: "unsure", label: "Can't say", domain: 4 }
 ];
 var cynefinFramework = {
   id: "thinking.cynefin_framework",

@@ -7,6 +7,7 @@
 // through; nothing here rewrites them. A field that isn't the expected shape is
 // dropped, and an item missing what makes it one is dropped whole.
 
+import { foldText, rankMatch } from '../appSearch'
 import { agoLabel } from './feed'
 
 export const MEDIA_ENDPOINT = '/api/community-media'
@@ -167,6 +168,48 @@ export function mediaFilterOptions(items: readonly MediaItem[]): { value: MediaF
 
 export function filterMedia(items: readonly MediaItem[], filter: MediaFilter): MediaItem[] {
   return filter === 'all' ? [...items] : items.filter(i => i.kind === filter)
+}
+
+/** The Source filter's heading for each kind of feed. */
+const SOURCE_GROUP: Record<MediaFeedKind, string> = { podcast: 'Podcasts', video: 'YouTube channels', article: 'Magazines' }
+
+/** The feeds chosen in the Source filter, from the address (`?source=a,b`); a feed the answer doesn't hold is dropped. */
+export function resolveMediaSources(raw: string | null, feeds: readonly MediaFeed[]): Set<string> {
+  const known = new Set(feeds.map(f => f.id))
+  return new Set((raw ?? '').split(',').filter(id => known.has(id)))
+}
+
+/** The address's value for the chosen feeds; null for none. */
+export function mediaSourcesParam(sources: ReadonlySet<string>): string | null {
+  return sources.size ? [...sources].sort().join(',') : null
+}
+
+/** The Source filter's options: each feed with an item, podcasts, then channels, then magazines, by name. */
+export function mediaSourceOptions(feeds: readonly MediaFeed[], items: readonly MediaItem[]): { value: string; label: string; group: string }[] {
+  const held = new Set(items.map(i => i.feed))
+  return FEED_KINDS.flatMap(kind =>
+    feeds
+      .filter(f => f.kind === kind && held.has(f.id))
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map(f => ({ value: f.id, label: f.title, group: SOURCE_GROUP[kind] })),
+  )
+}
+
+/**
+ * The items a search keeps, still newest first: the query is matched on an
+ * item's title, its feed's name and its own words, by the app's one ranking
+ * (lib/appSearch.ts). An empty query keeps everything.
+ */
+export function searchMedia(items: readonly MediaItem[], feeds: readonly MediaFeed[], query: string): MediaItem[] {
+  const q = foldText(query)
+  if (!q) return [...items]
+  const feedTitle = new Map(feeds.map(f => [f.id, f.title]))
+  return items.filter(i => [i.title, feedTitle.get(i.feed), i.excerpt, i.body.join(' ')].some(part => !!part && rankMatch(part, q) !== null))
+}
+
+/** The items in the chosen feeds; none chosen keeps everything. */
+export function fromSources(items: readonly MediaItem[], sources: ReadonlySet<string>): MediaItem[] {
+  return sources.size ? items.filter(i => sources.has(i.feed)) : [...items]
 }
 
 /** "15 min", "1 h 02 min", "45 s". */

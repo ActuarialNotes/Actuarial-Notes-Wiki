@@ -46,7 +46,7 @@ import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
 import { useCommunityFeed } from '@/hooks/useCommunityFeed'
 import { useCommunityMedia } from '@/hooks/useCommunityMedia'
-import { mediaForPlace, placesWithMedia, resolveMediaFilter } from '@/lib/community/media'
+import { mediaForPlace, mediaSourcesParam, placesWithMedia, resolveMediaFilter, resolveMediaSources } from '@/lib/community/media'
 import { useCommunityFollowSync } from '@/hooks/useCommunityFollowSync'
 import { useCommunityPeople, useIsCommunityModerator, useOwnCommunityProfile, useReaderPiles } from '@/hooks/useCommunityProfile'
 import { useAuth } from '@/hooks/useAuth'
@@ -486,8 +486,12 @@ export default function Community() {
               media={media}
               status={media.status}
               filter={mediaFilter}
+              query={params.get('q') ?? ''}
+              sources={resolveMediaSources(params.get('source'), media.feeds)}
               now={now}
               onFilter={f => set({ media: f === 'all' ? null : f })}
+              onQuery={q => set({ q: q || null })}
+              onSources={s => set({ source: mediaSourcesParam(s) })}
               onOpen={id => setOpen({ kind: 'media', id })}
               chipRow={props => <ChipRow {...props} />}
             />

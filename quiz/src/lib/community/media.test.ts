@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   durationLabel,
   filterMedia,
+  fromSources,
   mediaFilterOptions,
+  mediaSourceOptions,
+  mediaSourcesParam,
+  resolveMediaSources,
+  searchMedia,
   mediaForPlace,
   mediaMeta,
   parseMedia,
@@ -72,6 +77,29 @@ describe('the filter', () => {
   it('filters by kind', () => {
     expect(filterMedia(m.items, 'video').map(i => i.id)).toEqual(['cas-youtube:b'])
     expect(filterMedia(m.items, 'all')).toHaveLength(3)
+  })
+  it('searches titles, feed names and the item’s own words, newest first', () => {
+    expect(searchMedia(m.items, m.feeds, '')).toHaveLength(3)
+    expect(searchMedia(m.items, m.feeds, 'volcano').map(i => i.id)).toEqual(['ar:c'])
+    expect(searchMedia(m.items, m.feeds, 'about alm').map(i => i.id)).toEqual(['soa-podcasts:a'])
+    expect(searchMedia(m.items, m.feeds, m.feeds[0].title).map(i => i.feed)).toEqual([m.feeds[0].id])
+    expect(searchMedia(m.items, m.feeds, 'zzzz')).toEqual([])
+  })
+  it('narrows to the chosen feeds, read from the address', () => {
+    const chosen = resolveMediaSources('ar,elsewhere,cas-youtube', m.feeds)
+    expect([...chosen].sort()).toEqual(['ar', 'cas-youtube'])
+    expect(mediaSourcesParam(chosen)).toBe('ar,cas-youtube')
+    expect(mediaSourcesParam(new Set())).toBeNull()
+    expect(fromSources(m.items, chosen).map(i => i.id)).toEqual(['cas-youtube:b', 'ar:c'])
+    expect(fromSources(m.items, new Set())).toHaveLength(3)
+  })
+  it('offers each feed with an item, podcasts first', () => {
+    expect(mediaSourceOptions(m.feeds, m.items).map(o => [o.value, o.group])).toEqual([
+      ['soa-podcasts', 'Podcasts'],
+      ['cas-youtube', 'YouTube channels'],
+      ['ar', 'Magazines'],
+    ])
+    expect(mediaSourceOptions(m.feeds, m.items.filter(i => i.kind === 'video')).map(o => o.value)).toEqual(['cas-youtube'])
   })
   it('resolves the address, then the last choice, then All', () => {
     expect(resolveMediaFilter('video', null)).toBe('video')

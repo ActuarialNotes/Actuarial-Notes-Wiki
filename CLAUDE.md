@@ -836,7 +836,7 @@ before touching that area**:
   **Live profiles** (roadmap X18, Phase 1, `docs/community-makeover.md` §4.1, guidelines
   `docs/community-content-policy.md`): off by default; a reader 18 or older who accepts the
   guidelines goes live with a handle, their Gem Shop character (never a photo) and the details
-  they switch on, and shows on the **People** tab and in face piles (three readers up). Another
+  they switch on, and shows on the **People** tab (off the tab row since 2026-12-15, `PEOPLE_TAB_SHOWN` in `lib/community/screen.ts`) and in face piles (three readers up). Another
   reader is read only through the functions in `20261218_community_profiles.sql` (tested by
   `supabase/tests/community_profiles.sql`); replies and group follows sync to the account
   (`lib/community/followSync.ts`); reports go to `/community/moderate`, the maintainer's alone. Read before touching

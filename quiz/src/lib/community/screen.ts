@@ -28,7 +28,14 @@ import { ROOT_TOPICS, isTopicId, type TopicId } from './topics'
 
 export type CommunityTab = 'events' | 'people' | 'groups' | 'calendar' | 'media' | 'posts'
 
-export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = [
+/**
+ * People is off the tab row for now (2026-12-15): its screen, the profile
+ * sheet and the functions behind them are all still here, and `true` puts the
+ * tab back. While it is off, `?tab=people` opens Events.
+ */
+export const PEOPLE_TAB_SHOWN: boolean = false
+
+const ALL_TABS: readonly { value: CommunityTab; label: string }[] = [
   { value: 'events', label: 'Events' },
   { value: 'people', label: 'People' },
   { value: 'groups', label: 'Groups' },
@@ -36,6 +43,10 @@ export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] =
   { value: 'media', label: 'Media' },
   { value: 'posts', label: 'Posts' },
 ]
+
+export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = ALL_TABS.filter(
+  t => PEOPLE_TAB_SHOWN || t.value !== 'people',
+)
 
 function isTab(raw: unknown): raw is CommunityTab {
   return COMMUNITY_TABS.some(t => t.value === raw)

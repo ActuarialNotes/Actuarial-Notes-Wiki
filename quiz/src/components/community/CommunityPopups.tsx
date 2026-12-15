@@ -36,6 +36,7 @@ import {
   type CommunityPlace,
   type Home,
 } from '@/lib/community/places'
+import { eventPhoto, placePhoto, type CommunityPhoto } from '@/lib/community/photos'
 import { kindColour, kmLabel } from '@/lib/community/screen'
 import { KindDot } from './CommunityRows'
 import type { StudyLinks } from '@/lib/community/studyLinks'
@@ -46,6 +47,34 @@ import { cn } from '@/lib/utils'
 
 const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
 const FACT = 'flex min-h-[48px] w-full items-center justify-between gap-4 px-4 py-2.5 text-[15px]'
+
+/**
+ * A photo of the place, above the title: the venue, or the city when the venue
+ * has none (lib/community/photos.ts). The line under it credits the
+ * photographer and licence, linked to the file on Commons, and names the city
+ * when the photo is of the city rather than the venue.
+ */
+function PlacePhoto({ photo }: { photo: CommunityPhoto }) {
+  return (
+    <figure className="flex flex-col gap-1.5" data-testid="community-photo">
+      <img
+        src={photo.src}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.of === 'venue' ? photo.shows : `${photo.shows}, the city`}
+        loading="eager"
+        decoding="async"
+        className="aspect-[16/9] w-full rounded-[14px] border-[1.5px] border-foreground bg-foreground/5 object-cover"
+      />
+      <figcaption className="text-xs leading-snug">
+        {photo.of === 'city' && `${photo.shows} · `}
+        <a href={photo.file} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          Photo{photo.artist ? `: ${photo.artist}` : ''}, {photo.license}
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
 
 /** The facts: one outlined list, a label and its value on each row. */
 function Facts({ children }: { children: ReactNode }) {
@@ -229,8 +258,10 @@ export function EventPopup({
   const status = registrationStatus(event, today)
   // The one filled button goes where the reader signs up, while they still can.
   const register = reg?.url && status?.state !== 'closed' ? reg.url : null
+  const photo = eventPhoto(event)
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
+      {photo && <PlacePhoto photo={photo} />}
       <PopupTitle id={titleId}>{event.title}</PopupTitle>
       <Facts>
         <Fact label="When">{eventDateLabel(event.start, event.end)}</Fact>
@@ -368,8 +399,10 @@ export function GroupPopup({
   onClose: () => void
 }) {
   const titleId = useId()
+  const photo = placePhoto(place)
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
+      {photo && <PlacePhoto photo={photo} />}
       <PopupTitle id={titleId}>{place.name}</PopupTitle>
       <Facts>
         <Fact label="Kind">

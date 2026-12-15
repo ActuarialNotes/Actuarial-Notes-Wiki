@@ -4,6 +4,8 @@
 // appear in the notes (fractions, sums, sub/superscripts, function application,
 // Greek letters, operators), not a full LaTeX parser.
 
+import { expandAbbreviations, spokenAbbreviation } from './spokenWords'
+
 const GREEK: Record<string, string> = {
   alpha: 'alpha', beta: 'beta', gamma: 'gamma', delta: 'delta',
   epsilon: 'epsilon', varepsilon: 'epsilon', zeta: 'zeta', eta: 'eta',
@@ -741,12 +743,14 @@ class Parser {
 function textual(raw: string): string {
   const t = raw.trim()
   if (TEXT_WORDS[t]) return TEXT_WORDS[t]
+  const full = spokenAbbreviation(t)
+  if (full) return full
   if (/^[A-Z]{2,5}$/.test(t)) return t.split('').join(' ')
   // \text{-} styling and nested math inside text: read what a voice can.
-  return t
+  return expandAbbreviations(t
     .replace(/\$([^$]*)\$/g, (_, m: string) => latexToSpeech(m))
     .replace(/\\&/g, 'and').replace(/\\%/g, ' percent').replace(/\\\$/g, 'dollars').replace(/\\#/g, 'number')
-    .replace(/\\[A-Za-z]+\s*/g, '').replace(/\\(.)/g, '$1').replace(/[{}]/g, '')
+    .replace(/\\[A-Za-z]+\s*/g, '').replace(/\\(.)/g, '$1').replace(/[{}]/g, ''))
 }
 
 // Strip spacing / styling cruft that carries no spoken meaning.

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { usePodcast, podcastClock, type PodcastEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, clipTimingsFile, parseClipTimings, podcastBaseUrl, type ClipTimings } from '@/lib/podcast'
-import { blockStart, clipPieces, readAlong, readAlongTokenAt, type ReadAlongBlock } from '@/lib/podcastReadAlong'
+import { blockStart, clipPieces, formulaScrollLeft, readAlong, readAlongTokenAt, tokenProgress, type ReadAlongBlock } from '@/lib/podcastReadAlong'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath } from '@/lib/wikiRoutes'
 import { Block } from '@/components/wiki/ListenText'
@@ -96,10 +96,35 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
   useEffect(() => {
     textRef.current?.closest('[role="dialog"]')?.scrollTo({ top: 0 })
   }, [index])
+  // A formula is scrolled by the voice below, so only its box is brought into
+  // view: scrolling the token itself would pull the formula sideways too.
   useEffect(() => {
     if (active == null) return
-    textRef.current?.querySelector<HTMLElement>(`[data-tok="${active}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    const el = textRef.current?.querySelector<HTMLElement>(`[data-tok="${active}"]`)
+    const target = el?.closest<HTMLElement>('[data-read-formula]') ?? el
+    target?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
   }, [active])
+
+  // A formula wider than its box scrolls along as it is read, so the part
+  // being said is the part on screen.
+  const activeIsMath = active != null && words?.tokens.find(t => t.index === active)?.type === 'math'
+  useEffect(() => {
+    if (!activeIsMath || active == null || !words || !chapter || !entry) return
+    const el = textRef.current?.querySelector<HTMLElement>(`[data-tok="${active}"]`)
+    const scroller = el && formulaScroller(el)
+    if (!scroller) return
+    const place = () => {
+      const progress = tokenProgress(words.marks, active, podcastClock() - chapter.start, entry.seconds)
+      if (progress == null) return
+      scroller.scrollLeft = formulaScrollLeft(progress, scroller.scrollWidth - scroller.clientWidth)
+    }
+    place()
+    if (!playing) return
+    let frame = 0
+    const tick = () => { place(); frame = requestAnimationFrame(tick) }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [activeIsMath, active, words, chapter, entry, playing, time])
 
   const playFrom = (block: ReadAlongBlock) => {
     if (!words || !chapter) return
@@ -123,6 +148,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
           <div
             key={i}
             onClick={() => playFrom(block)}
+            data-read-formula={block.role === 'formula' || block.kind === 'math' ? '' : undefined}
             className={cn(
               'cursor-pointer',
               block.role === 'title' && 'text-[28px] font-bold leading-tight [&_p]:my-2',
@@ -137,4 +163,17 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
 
     </div>
   )
+}
+
+/** The box a formula scrolls in: the nearest element, from the token out to its block, wider inside than out. */
+function formulaScroller(token: HTMLElement): HTMLElement | null {
+  const inner = token.querySelector<HTMLElement>('.katex-display')
+  if (inner && inner.scrollWidth > inner.clientWidth) return inner
+  let el: HTMLElement | null = token
+  while (el && !el.classList.contains('class-board')) {
+    if (el.scrollWidth > el.clientWidth + 1) return el
+    if (el.hasAttribute('data-read-formula')) return null
+    el = el.parentElement
+  }
+  return null
 }

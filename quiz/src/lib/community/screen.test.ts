@@ -124,6 +124,15 @@ describe('eventLists', () => {
     expect(l.farther[0].km).toBeGreaterThan(600)
   })
 
+  it('lists the events near the reader soonest first, not nearest first', () => {
+    const near = [
+      event({ id: 'later-here', start: '2027-06-01' }),
+      event({ id: 'sooner-farther', start: '2027-01-15', location: { lat: HOME.lat + 1, lng: HOME.lng } }),
+    ]
+    const l = eventLists(near, '2026-11-30', HOME, 250)
+    expect(l.near.map(n => n.item.id)).toEqual(['sooner-farther', 'later-here'])
+  })
+
   it('puts everything in person under Farther, soonest first, with no city', () => {
     const l = eventLists(events, '2026-11-30', null, 250)
     expect(l.near).toEqual([])

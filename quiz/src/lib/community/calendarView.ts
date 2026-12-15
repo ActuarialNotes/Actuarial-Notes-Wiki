@@ -193,6 +193,14 @@ export function monthEvents(events: readonly CommunityEvent[], month: Month): Co
   return events.filter(e => monthOf(e.start) <= month && monthOf(e.end ?? e.start) >= month)
 }
 
+/**
+ * The events on in a month or any month after it (running into it, or starting
+ * later), soonest first: the list under the calendar when no day is picked.
+ */
+export function eventsFromMonth(events: readonly CommunityEvent[], month: Month): CommunityEvent[] {
+  return events.filter(e => monthOf(e.end ?? e.start) >= month).sort((a, b) => a.start.localeCompare(b.start))
+}
+
 /** How a day is marked: going on it, interested in it, or just an event on it. */
 export type DayMark = 'going' | 'interested' | 'event'
 

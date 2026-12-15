@@ -100,7 +100,7 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **Five tabs** (Calendar added 2026-12-14, between Groups and Posts; **People** 2026-12-15,
   after Events: readers with a live profile on the exam in focus — `community-makeover.md` §4.1), chosen as a solid pill. The address carries the tab (`?tab=`); with none, the
   screen opens on the tab last used, and on Events the first time (`resolveTab`).
-- **Events** lists *Near <city>* (in person within reach, nearest first), *Online* (online, or
+- **Events** lists *Near <city>* (in person within reach, soonest first), *Online* (online, or
   out of reach but joinable online) and *Farther away*, folded under one row with its count. With
   no city the tab first asks *Where are you?*, once.
 - **Groups** opens on a row of **kinds** (2026-12-14): All, Societies, Local clubs (with the CAS
@@ -206,9 +206,9 @@ heading carries the map's tile when the day or month listed has an event in pers
 - **It opens** on this month while the calendar has something in it, else the month of the next
   event, else the last one held (`openingMonth`). The arrows step a month. Past months still show
   what was held, while the catalogue keeps it.
-- **Under the month** are its events (*In December*), or a tapped day's (its date, with *Whole
-  month* to go back), each row saying the reader's reply, then *Add these N to your calendar*: one
-  .ics file. An empty month offers a jump to the next (or last) month with an event.
+- **Under the month** are its events and every one after it, soonest first (*From December*,
+  `eventsFromMonth`), or a tapped day's (its date, with *From this month* to go back), each row saying the reader's reply, then *Add these N to your calendar*: one
+  .ics file. When nothing is on from that month on, it offers a jump to the last month with an event.
 
 ## The feed
 

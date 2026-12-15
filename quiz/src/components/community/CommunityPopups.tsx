@@ -343,11 +343,14 @@ export function GroupPopup({
   onViewInMap,
   onViewCalendar,
   people,
+  media,
   onClose,
 }: {
   place: CommunityPlace
   /** The readers following, as a face pile, from three up. */
   people?: ReactNode
+  /** Its newest episodes, videos or articles, when it publishes a feed (components/community/Media.tsx). */
+  media?: ReactNode
   /** Opens the Calendar tab on this group's meetings. */
   onViewCalendar: () => void
   following: boolean
@@ -391,6 +394,7 @@ export function GroupPopup({
       {stats && <GroupFigures stats={stats} now={now} />}
       {people}
       <p className="text-base leading-normal">{place.description}</p>
+      {media}
       <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
       {place.eventsUrl && (
         <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY}>

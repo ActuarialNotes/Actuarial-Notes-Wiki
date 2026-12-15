@@ -53,6 +53,20 @@ const REPLIES = {
   ],
 }
 
+const MEDIA = {
+  asOf: new Date(now).toISOString(),
+  feeds: [
+    { id: 'soa-podcasts', title: 'SOA Podcasts', kind: 'podcast', place: 'soa', home: 'https://www.soa.org/resources/podcasts/', source: 'https://www.soa.org/resources/podcasts/', checked: '2026-12-15', feedUrl: 'https://soapodcasts.libsyn.com/rssfeed', ok: true },
+    { id: 'cas-youtube', title: 'Casualty Actuarial Society on YouTube', kind: 'video', place: 'cas', home: 'https://www.youtube.com/user/CASwebmaster', source: 'https://www.casact.org/', checked: '2026-12-15', feedUrl: null, ok: true },
+    { id: 'actuarial-review', title: 'Actuarial Review', kind: 'article', place: 'actuarial-review', home: 'https://ar.casact.org/', source: 'https://ar.casact.org/', checked: '2026-12-15', feedUrl: null, ok: true },
+  ],
+  items: [
+    { id: 'soa-podcasts:a', feed: 'soa-podcasts', kind: 'episode', title: 'Asset Liability Management', publishedAt: new Date(now - 3 * 86400_000).toISOString(), url: 'https://soapodcasts.libsyn.com/alm', image: null, seconds: 924, audio: { url: 'https://traffic.libsyn.com/secure/soapodcasts/alm.mp3', type: 'audio/mpeg' }, youtubeId: null, excerpt: 'About ALM.', body: ['About ALM.'] },
+    { id: 'cas-youtube:b', feed: 'cas-youtube', kind: 'video', title: 'Brand refresh', publishedAt: new Date(now - 4 * 86400_000).toISOString(), url: 'https://www.youtube.com/watch?v=N4tGrUJPOuc', image: null, seconds: null, audio: null, youtubeId: 'N4tGrUJPOuc', excerpt: null, body: [] },
+    { id: 'actuarial-review:c', feed: 'actuarial-review', kind: 'article', title: 'Volcanic risk', publishedAt: new Date(now - 9 * 86400_000).toISOString(), url: 'https://ar.casact.org/volcanic-risk/', image: null, seconds: null, audio: null, youtubeId: null, excerpt: 'First paragraph.', body: ['First paragraph.', 'Second paragraph.'] },
+  ],
+}
+
 async function stubFeed(page: Page) {
   await page.route('**/api/community-feed', route => route.fulfill({ json: FEED }))
   await page.route('**/api/community-replies*', route => route.fulfill({ json: REPLIES }))
@@ -290,5 +304,45 @@ test.describe('community', () => {
     await expect(page.getByTestId('community-people-signed-out').getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/auth')
     await page.getByRole('tab', { name: 'Posts' }).click()
     await expect(page.getByTestId('community-post').first().getByTestId('community-identicon')).toBeVisible()
+  })
+
+  test('Media plays an episode, embeds a video only when asked, reads an article, and a group lists its latest', async ({ page }) => {
+    await stubFeed(page)
+    await page.route('**/api/community-media', route => route.fulfill({ json: MEDIA }))
+    await page.goto('/community?tab=media')
+    await expect(page.getByRole('tab', { name: 'Media' })).toHaveAttribute('aria-selected', 'true')
+    const filter = page.getByTestId('community-media-filter')
+    await expect(filter.getByRole('radio', { name: /^All/ })).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('community-media')).toHaveCount(3)
+
+    // An episode plays in its popup, on the feed's own audio file.
+    await filter.getByRole('radio', { name: /^Podcasts/ }).click()
+    await expect(page).toHaveURL(/media=episode/)
+    await page.getByTestId('community-media').first().click()
+    const episode = page.getByRole('dialog', { name: 'Asset Liability Management' })
+    await expect(episode.locator('audio source')).toHaveAttribute('src', 'https://traffic.libsyn.com/secure/soapodcasts/alm.mp3')
+    await expect(episode.getByRole('link', { name: /Open the episode’s page/ })).toHaveAttribute('href', 'https://soapodcasts.libsyn.com/alm')
+    await page.keyboard.press('Escape')
+
+    // A video's player isn't loaded until the reader presses play.
+    await filter.getByRole('radio', { name: /^Videos/ }).click()
+    await page.getByTestId('community-media').first().click()
+    const video = page.getByRole('dialog', { name: 'Brand refresh' })
+    await expect(video.locator('iframe')).toHaveCount(0)
+    await video.getByTestId('community-media-play').click()
+    await expect(video.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?/)
+    await page.keyboard.press('Escape')
+
+    // An article is read in the app.
+    await filter.getByRole('radio', { name: /^Articles/ }).click()
+    await page.getByTestId('community-media').first().click()
+    await expect(page.getByRole('dialog', { name: 'Volcanic risk' }).getByTestId('community-media-body')).toContainText('Second paragraph.')
+    await page.keyboard.press('Escape')
+
+    // A group that publishes a feed lists its latest.
+    await page.getByRole('tab', { name: 'Groups' }).click()
+    await page.getByTestId('community-group').filter({ hasText: 'Society of Actuaries' }).first().click()
+    const group = page.getByRole('dialog', { name: 'Society of Actuaries' })
+    await expect(group.getByTestId('community-group-media').getByTestId('community-media')).toHaveCount(1)
   })
 })

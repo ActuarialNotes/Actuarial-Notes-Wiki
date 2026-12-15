@@ -1,0 +1,309 @@
+// The Community screen's **Media** tab (docs/community.md, "Media"): the newest
+// podcast episodes, videos and articles from the feeds the actuarial bodies
+// publish (`/api/community-media`), each opened in the app. An episode plays in
+// its popup, a video is embedded there (from YouTube's privacy-enhanced host,
+// and only once the reader presses play), and an article's words are read
+// there. The button out goes to where it lives.
+//
+// Every word is the feed's own (lib/community/media.ts); the foot of a popup
+// says which feed, found on which page, and when it was read.
+
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { Check, Copy, ExternalLink, Headphones, Newspaper, Play } from 'lucide-react'
+import { LoadingMark } from '@/components/LoadingMark'
+import { ShowMore } from '@/components/ShowMore'
+import { ListPanel } from '@/components/ui/ListPanel'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { buttonVariants } from '@/components/ui/buttonVariants'
+import { usePagedList } from '@/hooks/usePagedList'
+import { claimAudio, releaseAudio } from '@/lib/audioFocus'
+import { agoLabel } from '@/lib/community/feed'
+import {
+  durationLabel,
+  filterMedia,
+  hostOf,
+  mediaFilterOptions,
+  mediaMeta,
+  youtubeEmbedUrl,
+  type CommunityMedia,
+  type MediaFeed,
+  type MediaFilter,
+  type MediaItem,
+  type MediaKind,
+} from '@/lib/community/media'
+import type { MediaStatus } from '@/hooks/useCommunityMedia'
+import { kindColour } from '@/lib/community/screen'
+import { cn } from '@/lib/utils'
+import { Row, Tile } from './CommunityRows'
+
+const KIND_ICON: Record<MediaKind, typeof Play> = { episode: Headphones, video: Play, article: Newspaper }
+const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
+const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
+
+/** A row's picture: the episode's artwork, the video's frame, else the kind's icon. A small mark says which kind. */
+function MediaThumb({ item }: { item: MediaItem }) {
+  const Icon = KIND_ICON[item.kind]
+  if (!item.image) {
+    return (
+      <Tile colour={kindColour('media')}>
+        <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
+      </Tile>
+    )
+  }
+  return (
+    <span aria-hidden className="relative h-12 w-12 shrink-0">
+      <img src={item.image} alt="" loading="lazy" decoding="async" width={48} height={48} className="h-12 w-12 rounded-[14px] border-[1.5px] border-border bg-foreground/5 object-cover" />
+      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-ground bg-foreground text-ground">
+        <Icon className="h-3 w-3" strokeWidth={2.5} fill={item.kind === 'video' ? 'currentColor' : 'none'} />
+      </span>
+    </span>
+  )
+}
+
+export function MediaRow({ item, feed, now, onOpen }: { item: MediaItem; feed: MediaFeed | undefined; now: Date; onOpen: () => void }) {
+  return <Row testId="community-media" onClick={onOpen} leading={<MediaThumb item={item} />} title={item.title} meta={mediaMeta(item, feed, now)} />
+}
+
+/** A video, drawn as its frame with a play button until pressed; then YouTube's player in its place. */
+function VideoEmbed({ item }: { item: MediaItem }) {
+  const [playing, setPlaying] = useState(false)
+  if (!item.youtubeId) return null
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-[18px] border-[1.5px] border-foreground bg-black" data-testid="community-media-video">
+      {playing ? (
+        <iframe
+          src={youtubeEmbedUrl(item.youtubeId)}
+          title={item.title}
+          className="absolute inset-0 h-full w-full"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            releaseAudio('community')
+            claimAudio('community', () => {})
+            setPlaying(true)
+          }}
+          className="group absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          aria-label={`Play ${item.title}`}
+          data-testid="community-media-play"
+        >
+          {item.image && <img src={item.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform group-hover:scale-105">
+            <Play className="ml-1 h-7 w-7" strokeWidth={2.5} fill="currentColor" aria-hidden />
+          </span>
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** An episode: its artwork, and the browser's own player on the episode's audio file. */
+function EpisodePlayer({ item, feed }: { item: MediaItem; feed: MediaFeed | undefined }) {
+  const audio = useRef<HTMLAudioElement>(null)
+  // Whoever had the speaker (the daily podcast, a class) stops when this plays, and this when they do.
+  useEffect(() => () => releaseAudio('community'), [])
+  if (!item.audio) return null
+  return (
+    <div className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-foreground p-3" data-testid="community-media-audio">
+      <div className="flex items-center gap-3">
+        {item.image && <img src={item.image} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-[12px] border border-border object-cover" />}
+        <div className="min-w-0 text-sm font-semibold leading-snug">
+          <p className="truncate">{feed?.title}</p>
+          {durationLabel(item.seconds) && <p className="tabular-nums">{durationLabel(item.seconds)}</p>}
+        </div>
+      </div>
+      <audio
+        ref={audio}
+        controls
+        preload="none"
+        className="w-full"
+        onPlay={() => claimAudio('community', () => audio.current?.pause())}
+        onPause={() => releaseAudio('community')}
+        onEnded={() => releaseAudio('community')}
+      >
+        <source src={item.audio.url} type={item.audio.type} />
+      </audio>
+    </div>
+  )
+}
+
+/** The item's own words. An article is read whole; an episode's or video's notes fold past three paragraphs. */
+function Words({ item }: { item: MediaItem }) {
+  const fold = item.kind !== 'article' && item.body.length > 3
+  const [unfolded, setUnfolded] = useState(false)
+  if (!item.body.length) return null
+  const shown = fold && !unfolded ? item.body.slice(0, 3) : item.body
+  const cut = item.body[item.body.length - 1]?.endsWith('…')
+  return (
+    <div className="flex flex-col gap-3" data-testid="community-media-body">
+      {shown.map((p, i) => (
+        <p key={i} className="whitespace-pre-line text-base leading-relaxed">
+          {p}
+        </p>
+      ))}
+      {fold && (
+        <button type="button" aria-expanded={unfolded} onClick={() => setUnfolded(u => !u)} className="self-start text-[15px] font-bold underline underline-offset-2">
+          {unfolded ? 'Show less' : `Show all ${item.body.length} paragraphs`}
+        </button>
+      )}
+      {item.kind === 'article' && cut && <p className="text-sm">The rest is on {hostOf(item.url)}.</p>}
+    </div>
+  )
+}
+
+/** The feed's address, copied for a podcast app. */
+function CopyFeed({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      className={SECONDARY}
+      onClick={() => {
+        void navigator.clipboard?.writeText(url).then(() => setCopied(true), () => {})
+      }}
+    >
+      {copied ? <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden /> : <Copy className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
+      {copied ? 'Copied. Paste it into your podcast app' : 'Copy the feed for a podcast app'}
+    </button>
+  )
+}
+
+const OUT_WORDS: Record<MediaKind, (item: MediaItem) => string> = {
+  episode: () => 'Open the episode’s page',
+  video: () => 'Watch on YouTube',
+  article: item => `Read on ${hostOf(item.url)}`,
+}
+
+export function MediaPopup({
+  item,
+  feed,
+  now,
+  asOf,
+  placeName,
+  onOpenPlace,
+  onClose,
+}: {
+  item: MediaItem
+  feed: MediaFeed | undefined
+  now: Date
+  /** When the feeds were read. */
+  asOf: Date | null
+  /** The group that publishes it, when it is in the catalogue. */
+  placeName: string | null
+  onOpenPlace?: () => void
+  onClose: () => void
+}) {
+  const titleId = useId()
+  const byline = [feed?.title, agoLabel(item.publishedAt, now)].filter(Boolean).join(' · ')
+  return (
+    <Popup onClose={onClose} labelledBy={titleId}>
+      <div className="flex flex-col gap-1.5">
+        <p className="text-sm font-medium">{byline}</p>
+        <PopupTitle id={titleId}>{item.title}</PopupTitle>
+      </div>
+      {item.kind === 'video' && <VideoEmbed item={item} />}
+      {item.kind === 'episode' && <EpisodePlayer item={item} feed={feed} />}
+      <Words item={item} />
+      <a href={item.url} target="_blank" rel="noopener noreferrer" className={OUT_LINK}>
+        {OUT_WORDS[item.kind](item)}
+        <ExternalLink className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+      </a>
+      {feed?.kind === 'podcast' && feed.feedUrl && <CopyFeed url={feed.feedUrl} />}
+      {placeName && onOpenPlace && (
+        <button type="button" onClick={onOpenPlace} className={SECONDARY} data-testid="community-media-place">
+          About {placeName}
+        </button>
+      )}
+      {feed && (
+        <p className="text-sm">
+          From {feed.title}’s own feed, linked from{' '}
+          <a href={feed.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {hostOf(feed.source)}
+          </a>
+          {asOf ? `, read ${agoLabel(asOf, now) === 'now' ? 'just now' : `${agoLabel(asOf, now)} ago`}.` : '.'} Shown as the feed gives it.
+        </p>
+      )}
+    </Popup>
+  )
+}
+
+/** A group's newest items, for its popup: up to three rows that open them. */
+export function GroupMedia({ items, feeds, now, onOpen }: { items: readonly MediaItem[]; feeds: readonly MediaFeed[]; now: Date; onOpen: (id: string) => void }) {
+  if (!items.length) return null
+  const feedById = new Map(feeds.map(f => [f.id, f]))
+  return (
+    <section className="flex flex-col gap-2" aria-label="Latest from its feeds" data-testid="community-group-media">
+      <h3 className="text-[17px] font-bold">Latest</h3>
+      <ListPanel>
+        {items.map(i => (
+          <MediaRow key={i.id} item={i} feed={feedById.get(i.feed)} now={now} onOpen={() => onOpen(i.id)} />
+        ))}
+      </ListPanel>
+    </section>
+  )
+}
+
+/** The tab: a kind filter, every item newest first a page at a time, then where they come from. */
+export function MediaTab({
+  media,
+  status,
+  filter,
+  now,
+  onFilter,
+  onOpen,
+  chipRow,
+}: {
+  media: CommunityMedia
+  status: MediaStatus
+  filter: MediaFilter
+  now: Date
+  onFilter: (f: MediaFilter) => void
+  onOpen: (id: string) => void
+  chipRow: (props: { label: string; options: { value: MediaFilter; label: string; count?: number }[]; value: MediaFilter; onChoose: (v: MediaFilter) => void; testId?: string }) => ReactNode
+}) {
+  const items = filterMedia(media.items, filter)
+  const paged = usePagedList(items, `community-media:${filter}`)
+  const feedById = new Map(media.feeds.map(f => [f.id, f]))
+  if (status === 'loading' || status === 'idle') return <LoadingMark className="flex justify-center py-12" />
+  if (status === 'unavailable') return <p className="text-[15px] leading-normal">The feeds couldn’t be read just now. Try again in a while.</p>
+  return (
+    <>
+      {chipRow({ label: 'Kind of media', options: mediaFilterOptions(media.items), value: filter, onChoose: onFilter, testId: 'community-media-filter' })}
+      <section className="flex flex-col gap-2" aria-label="Latest">
+        <ListPanel>
+          {paged.shown.map(i => (
+            <MediaRow key={i.id} item={i} feed={feedById.get(i.feed)} now={now} onOpen={() => onOpen(i.id)} />
+          ))}
+        </ListPanel>
+        <ShowMore nextSize={paged.nextSize} remaining={paged.remaining} noun="items" onShowMore={paged.showMore} auto />
+      </section>
+      <section className="flex flex-col gap-2" aria-label="Where these come from">
+        <h2 className="text-[17px] font-bold">Where these come from</h2>
+        <ListPanel>
+          {media.feeds.map(f => (
+            <a
+              key={f.id}
+              href={f.home}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative flex min-h-[52px] w-full items-center gap-3 py-2 pl-4 pr-3 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-[''] first:before:hidden"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-base font-semibold">{f.title}</span>
+                <span className="block text-sm font-medium">{f.ok ? FEED_KIND_WORD[f.kind] : `${FEED_KIND_WORD[f.kind]} · couldn’t be read this time`}</span>
+              </span>
+              <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+            </a>
+          ))}
+        </ListPanel>
+        <p className="text-sm">Each feed is one its publisher links from its own site. Titles, dates and words are shown as the feed gives them.</p>
+      </section>
+    </>
+  )
+}
+
+const FEED_KIND_WORD: Record<MediaFeed['kind'], string> = { podcast: 'Podcast', video: 'YouTube channel', article: 'Magazine' }

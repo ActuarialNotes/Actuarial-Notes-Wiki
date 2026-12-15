@@ -15,7 +15,7 @@ import { kindColour, kmLabel } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
 import { AuthorPattern } from './People'
 
-function Row({
+export function Row({
   leading,
   title,
   detail,
@@ -64,7 +64,7 @@ function Row({
 }
 
 /** The 48px outlined tile a row leads with. A group with no logo is washed in its kind's colour. */
-function Tile({ children, solid = false, colour }: { children: ReactNode; solid?: boolean; colour?: string }) {
+export function Tile({ children, solid = false, colour }: { children: ReactNode; solid?: boolean; colour?: string }) {
   return (
     <span
       aria-hidden

@@ -1,8 +1,9 @@
-// Community (docs/community.md): where actuaries gather, as four tabs, one
+// Community (docs/community.md): where actuaries gather, as tabs, one
 // question each. Events: what is coming up. Groups: where to join. Calendar:
 // the reader's own calendar, the groups they follow, or one group's, as a
 // month (components/community/CommunityCalendar.tsx). Posts: what people are
-// saying on r/actuary. A screen of You, opened from its
+// saying on r/actuary. Media: the profession’s podcasts, videos and articles,
+// played and read in place (components/community/Media.tsx). A screen of You, opened from its
 // Community row; Preview, approved accounts (lib/community/access.ts).
 //
 // One city, in the top row, measures "near" for Events and Groups. Posts is
@@ -26,6 +27,7 @@ import { ProfileSheet, type ProfileSnapshot } from '@/components/community/Profi
 import { ReaderPopup } from '@/components/community/ReaderPopup'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
+import { GroupMedia, MediaPopup, MediaTab } from '@/components/community/Media'
 import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel } from '@/components/ui/ListPanel'
@@ -36,6 +38,8 @@ import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
 import { useCommunityFeed } from '@/hooks/useCommunityFeed'
+import { useCommunityMedia } from '@/hooks/useCommunityMedia'
+import { mediaForPlace, placesWithMedia, resolveMediaFilter } from '@/lib/community/media'
 import { useCommunityFollowSync } from '@/hooks/useCommunityFollowSync'
 import { useCommunityPeople, useIsCommunityModerator, useOwnCommunityProfile, useReaderPiles } from '@/hooks/useCommunityProfile'
 import { useAuth } from '@/hooks/useAuth'
@@ -84,7 +88,7 @@ import { cn } from '@/lib/utils'
 
 const HEAD: PageHead = {
   title: 'Community | Actuarial Notes',
-  description: 'Actuarial meetings near you, the groups you can join, and r/actuary’s latest posts.',
+  description: 'Actuarial meetings near you, the groups you can join, the profession’s podcasts, videos and articles, and r/actuary’s latest posts.',
   noindex: true,
 }
 
@@ -99,6 +103,7 @@ type Open =
   | { kind: 'event'; id: string }
   | { kind: 'group'; id: string }
   | { kind: 'post'; id: string }
+  | { kind: 'media'; id: string }
   | { kind: 'reader'; handle: string }
   | { kind: 'profile' }
   | { kind: 'city' }
@@ -144,6 +149,9 @@ export default function Community() {
   const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
   const groupFilter = resolveGroupFilter(params.get('kind'), store.kind)
   const sort = resolvePostSort(params.get('sort'))
+  const mediaFilter = resolveMediaFilter(params.get('media'), null)
+  // Read the first time the Media tab or a group's popup is open.
+  const media = useCommunityMedia(tab === 'media' || open?.kind === 'group' || open?.kind === 'media')
   const calSource = resolveSource(params.get('cal'), store.follows, COMMUNITY_PLACES)
   const calRsvp = resolveRsvpFilter(params.get('rsvp'))
   const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
@@ -182,6 +190,17 @@ export default function Community() {
   const openReader = (handle: string) => setOpen({ kind: 'reader', handle })
   const pileFor = (pile: (typeof eventPiles)[string] | undefined, verb: string) =>
     pile ? <FacePile pile={pile} verb={verb} selfHandle={own.profile?.live ? own.profile.handle : null} onOpenReader={openReader} /> : null
+
+  // Six tabs scroll sideways on a phone: the chosen one is brought into view.
+  const tabRow = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = tabRow.current
+    const on = box?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (!box || !on) return
+    const a = on.getBoundingClientRect()
+    const b = box.getBoundingClientRect()
+    if (a.left < b.left || a.right > b.right) box.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2)
+  }, [tab])
 
   // Scrolled once the map is drawn, which after a change of tab is the next render.
   useEffect(() => {
@@ -288,7 +307,7 @@ export default function Community() {
       }
     >
       <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
-        <div role="tablist" aria-label="Show" className="grid grid-cols-5 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
+        <div ref={tabRow} role="tablist" aria-label="Show" className="flex gap-1 overflow-x-auto rounded-3xl border-[1.5px] border-foreground p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe>
           {COMMUNITY_TABS.map(t => (
             <button
               key={t.value}
@@ -297,7 +316,7 @@ export default function Community() {
               aria-selected={t.value === tab}
               onClick={() => chooseTab(t.value)}
               className={cn(
-                'h-10 min-w-0 truncate rounded-[20px] px-0.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'h-10 min-w-fit flex-1 whitespace-nowrap rounded-[20px] px-2.5 text-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 t.value === tab ? 'bg-foreground font-bold text-ground' : 'font-semibold',
               )}
             >
@@ -405,6 +424,18 @@ export default function Community() {
             />
           )}
 
+          {tab === 'media' && (
+            <MediaTab
+              media={media}
+              status={media.status}
+              filter={mediaFilter}
+              now={now}
+              onFilter={f => set({ media: f === 'all' ? null : f })}
+              onOpen={id => setOpen({ kind: 'media', id })}
+              chipRow={props => <ChipRow {...props} />}
+            />
+          )}
+
           {tab === 'posts' && (
             <>
               <ChipRow label="Topic" options={postFilterOptions(mine)} value={filter} onChoose={chooseFilter} />
@@ -500,6 +531,11 @@ export default function Community() {
             onViewInMap={viewInMap(place.location, 'groups')}
             onViewCalendar={() => viewCalendar(place.id)}
             people={pileFor(groupPiles[place.id], 'following')}
+            media={
+              placesWithMedia(media.feeds).has(place.id) && (
+                <GroupMedia items={mediaForPlace(media, place.id)} feeds={media.feeds} now={now} onOpen={id => setOpen({ kind: 'media', id })} />
+              )
+            }
             onClose={() => setOpen(null)}
           />
         )
@@ -533,6 +569,24 @@ export default function Community() {
           onClose={() => setOpen(null)}
         />
       )}
+      {open?.kind === 'media' && (() => {
+        const item = media.items.find(i => i.id === open.id)
+        if (!item) return null
+        const feed = media.feeds.find(f => f.id === item.feed)
+        const place = feed?.place ? PLACE_BY_ID.get(feed.place) : undefined
+        return (
+          <MediaPopup
+            key={item.id}
+            item={item}
+            feed={feed}
+            now={now}
+            asOf={media.asOf}
+            placeName={place ? (place.short ?? place.name) : null}
+            onOpenPlace={place ? () => setOpen({ kind: 'group', id: place.id }) : undefined}
+            onClose={() => setOpen(null)}
+          />
+        )
+      })()}
       {open?.kind === 'post' && (() => {
         const post = feed.posts.find(p => p.id === open.id)
         if (!post) return null

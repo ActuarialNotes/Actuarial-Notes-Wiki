@@ -811,7 +811,7 @@ before touching that area**:
   the communities themselves (forums, the CAS regional affiliates, local clubs, student
   associations), transcribed from their own pages into `data/communityEvents.ts` /
   `data/communityPlaces.ts` with `source` and `checked`. Since 2026-11-30 it is tabs —
-  Events, Groups, **Calendar** (2026-12-14) and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
+  Events, Groups, **Calendar** (2026-12-14), **Media** (2026-12-15) and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
   groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
@@ -822,7 +822,12 @@ before touching that area**:
   (`components/community/CommunityCalendar.tsx` over `lib/community/calendarView.ts`) shows the
   reader's own calendar, the groups followed together, one group's or every event as a month, days
   with an event marked by the reply, filtered by reply. City,
-  radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
+  radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). **Media** is the
+  podcasts, YouTube videos and articles the bodies publish, read off their own RSS and Atom feeds by
+  `quiz/api/community-media.js` (`MEDIA_FEEDS`, each with the page it was found on) and played,
+  embedded (youtube-nocookie, only once play is pressed) or read in a popup
+  (`components/community/Media.tsx` over `lib/community/media.ts`); a group with a feed lists its
+  latest in its popup. Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
   city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is

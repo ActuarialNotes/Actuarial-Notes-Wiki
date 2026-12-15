@@ -183,6 +183,12 @@ export default function Community() {
   const pileFor = (pile: (typeof eventPiles)[string] | undefined, verb: string) =>
     pile ? <FacePile pile={pile} verb={verb} selfHandle={own.profile?.live ? own.profile.handle : null} onOpenReader={openReader} /> : null
 
+  // Scrolled once the map is drawn, which after a change of tab is the next render.
+  useEffect(() => {
+    if (!focusPlace || focusPlace.tab !== tab) return
+    document.querySelector('[data-testid="community-map"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [focusPlace, tab])
+
   // An old topic page's address opens Posts on that topic.
   if (topicId) {
     return <Navigate to={isTopicId(topicId) ? `/community?tab=posts&topic=${topicId}` : '/community'} replace />
@@ -237,13 +243,18 @@ export default function Community() {
       highlight={groupHighlight(stats.groups[item.id], now)}
       onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
-  // View in map: the popup closes and the map, scrolled into view, flies to the place.
-  const viewInMap = (loc: PlaceLocation | null) =>
+  // View in map: the popup closes and the map, scrolled into view, flies to the place. Calendar
+  // and Posts draw no map, so from there it goes to the tab that lists the place (`mapTab`).
+  const viewInMap = (loc: PlaceLocation | null, mapTab: 'events' | 'groups') =>
     loc
       ? () => {
           setOpen(null)
-          setFocusPlace({ lat: loc.lat, lng: loc.lng, label: loc.city, tab })
-          document.querySelector('[data-testid="community-map"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+          const on = tab === 'events' || tab === 'groups' ? tab : mapTab
+          if (on !== tab) {
+            store.setTab(on)
+            set({ tab: on })
+          }
+          setFocusPlace({ lat: loc.lat, lng: loc.lng, label: loc.city, tab: on })
         }
       : undefined
   const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
@@ -462,10 +473,11 @@ export default function Community() {
             host={host}
             home={home}
             km={km}
+            today={today}
             reply={store.follows.rsvp[event.id] ?? null}
             onReply={r => store.setRsvp(event.id, r)}
             onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
-            onViewInMap={event.virtual ? undefined : viewInMap(event.location)}
+            onViewInMap={event.virtual ? undefined : viewInMap(event.location, 'events')}
             people={pileFor(eventPiles[event.id], 'going')}
             onClose={() => setOpen(null)}
           />
@@ -485,7 +497,7 @@ export default function Community() {
             onFollow={() => store.toggleGroup(place.id)}
             meetings={groupEvents(place, COMMUNITY_EVENTS, today)}
             onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
-            onViewInMap={viewInMap(place.location)}
+            onViewInMap={viewInMap(place.location, 'groups')}
             onViewCalendar={() => viewCalendar(place.id)}
             people={pileFor(groupPiles[place.id], 'following')}
             onClose={() => setOpen(null)}

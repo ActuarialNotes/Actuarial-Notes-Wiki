@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import {
+  copySiteName,
   copySources,
   extractSyllabusAssignments,
   OUTLINE_ITEM_CLASS,
@@ -314,5 +315,17 @@ describe('copySources', () => {
   it('offers nothing for a malformed or missing ISBN', () => {
     expect(copySources('12345')).toEqual([])
     expect(copySources(undefined)).toEqual([])
+  })
+})
+
+describe('copySiteName', () => {
+  it("names a web page's site by its publisher when that is the address", () => {
+    const meta = parseResourceMeta('---\nTitle: IDF\nPublisher: "ClimateData.ca"\nAvailable from: "[climatedata.ca](https://climatedata.ca/resource/idf/)"\n---\nBody')
+    expect(copySiteName(meta)).toBe('ClimateData.ca')
+  })
+
+  it('names it by the address otherwise, without www', () => {
+    const meta = parseResourceMeta('---\nTitle: Report\nPublisher: "OSFI"\nAvailable from: "[OSFI](https://www.osfi-bsif.gc.ca/en/report)"\n---\nBody')
+    expect(copySiteName(meta)).toBe('osfi-bsif.gc.ca')
   })
 })

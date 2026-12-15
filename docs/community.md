@@ -130,6 +130,15 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
   *Read the thread on r/actuary*), and a line saying where it was read and when. An event's
   organiser, when it is a group in the catalogue, opens that group; a group's next meeting opens
   the event.
+- **Signing up** (2026-12-15): an event may carry `time`, `audience`, `cost`, `credits` and
+  `registration` (`how`, and the page's own `url`, `opens`, `closes`), each only where the
+  organiser's page states it, the long fee tables cut to their headline figures. The popup shows
+  the time under *When* and a *Signing up* section (Who can go, Cost, Credit, Registration, then
+  the steps); `registrationStatus` in `lib/community/places.ts` reads the dates against today
+  (Opens, Open until, Closed). With a registration page still open, the filled button is
+  *Register* and the organiser's page an outlined one. The time and the steps also go into the
+  calendar entry's description (`details` in `calendar.ts`); the entry stays all-day, since the
+  time is the page's words, not a parsed clock.
 - **No colour.** One text colour on the ground, outlined lists, nothing under 13px, at most one
   filled button on screen. The topic hues, the gradient hero, each author's colour, the flame and
   the Live dot were removed with the redesign.
@@ -292,6 +301,8 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
   into view and flies to that city (`placeView`, a span of `PLACE_SPAN`), pinned and named with the
   towns round it, whether or not a city is chosen (`data-view="place"`). *Back to <city>* (or
   *Back to the globe*) in the map's corner returns; changing the city, the reach or the tab does too.
+  Calendar and Posts draw no map, so from a popup opened there it first goes to Events (an event)
+  or Groups (a group) and shows the place on that tab's map.
 - Drawn on a canvas in the element's own two colours, so it follows the theme. Under reduced
   motion the globe holds still and a move is a cut. The frame loop stops while the map is off
   screen or the tab is hidden.

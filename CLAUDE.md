@@ -582,7 +582,8 @@ before touching that area**:
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
   sound buttons and its account menu; the ways in are the profile button on a phone, which opens
   the **account menu** (`components/nav/ProfileButton.tsx`: You, or Sign in for a visitor, then
-  Settings, the Store, Light / Dark and Sign out; 2026-12-02, replacing the Sign in pill beside it),
+  Settings, Community (for the accounts that have it), the Store, About, Send feedback, Light / Dark
+  and Sign out, each row led by the icon the app draws for it elsewhere; 2026-12-02, replacing the Sign in pill beside it),
   and the foot of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
   their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
   **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**

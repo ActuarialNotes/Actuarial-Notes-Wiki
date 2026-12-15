@@ -31,6 +31,7 @@ import {
   countryName,
   eventDateLabel,
   PLACE_KIND_LABEL,
+  registrationStatus,
   type CommunityEvent,
   type CommunityPlace,
   type Home,
@@ -51,7 +52,16 @@ function Facts({ children }: { children: ReactNode }) {
   return <dl className="flex flex-col divide-y divide-border overflow-hidden rounded-[18px] border border-border">{children}</dl>
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+/** A long value goes under its label rather than squeezed beside it. */
+function Fact({ label, children, stacked = false }: { label: string; children: ReactNode; stacked?: boolean }) {
+  if (stacked) {
+    return (
+      <div className="flex flex-col gap-0.5 px-4 py-2.5 text-[15px]">
+        <dt className="font-semibold">{label}</dt>
+        <dd>{children}</dd>
+      </div>
+    )
+  }
   return (
     <div className={FACT}>
       <dt className="shrink-0 font-semibold">{label}</dt>
@@ -79,6 +89,9 @@ function FactButton({ label, children, onClick, testId }: { label: string; child
     </div>
   )
 }
+
+/** Past this, a value reads better on a line of its own. */
+const isLong = (text: string) => text.length > 28
 
 const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
 
@@ -183,6 +196,7 @@ export function EventPopup({
   host,
   home,
   km,
+  today,
   reply,
   onReply,
   onOpenHost,
@@ -200,6 +214,8 @@ export function EventPopup({
   host: CommunityPlace | null
   home: Home | null
   km: number | null
+  /** YYYY-MM-DD, for where registration stands. */
+  today: string
   onOpenHost: () => void
   /** Shows the venue on the map; absent for an event held online. */
   onViewInMap?: () => void
@@ -209,11 +225,16 @@ export function EventPopup({
   const [calendars, setCalendars] = useState(false)
   const where = event.virtual || !event.location ? 'Online' : [event.venue, event.location.city].filter(Boolean).join(', ')
   const distance = home && !event.virtual ? kmLabel(km) : null
+  const reg = event.registration
+  const status = registrationStatus(event, today)
+  // The one filled button goes where the reader signs up, while they still can.
+  const register = reg?.url && status?.state !== 'closed' ? reg.url : null
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>{event.title}</PopupTitle>
       <Facts>
         <Fact label="When">{eventDateLabel(event.start, event.end)}</Fact>
+        {event.time && <Fact label="Time">{event.time}</Fact>}
         <Fact label="Where">
           {where}
           {event.hybrid && !event.virtual && <span className="block">or online</span>}
@@ -232,7 +253,37 @@ export function EventPopup({
       </Facts>
       {people}
       <p className="text-base leading-normal">{event.summary}</p>
-      <OutLink href={event.url}>Open the organiser’s page</OutLink>
+      {(event.audience || event.cost || event.credits || reg) && (
+        <section aria-labelledby={`${titleId}-signup`} className="flex flex-col gap-2" data-testid="community-event-signup">
+          <h3 id={`${titleId}-signup`} className="text-[17px] font-bold">Signing up</h3>
+          <Facts>
+            {event.audience && <Fact label="Who can go" stacked={isLong(event.audience)}>{event.audience}</Fact>}
+            {event.cost && <Fact label="Cost" stacked={isLong(event.cost)}>{event.cost}</Fact>}
+            {event.credits && <Fact label="Credit" stacked={isLong(event.credits)}>{event.credits}</Fact>}
+            {status && (
+              <Fact label="Registration">
+                <span data-testid="community-registration-status" className={cn(status.state === 'closed' && 'line-through')}>
+                  {status.label}
+                </span>
+              </Fact>
+            )}
+          </Facts>
+          {reg && <p className="text-base leading-normal">{reg.how}</p>}
+        </section>
+      )}
+      {register ? (
+        <>
+          <OutLink href={register}>Register</OutLink>
+          {register !== event.url && (
+            <a href={event.url} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
+              Open the organiser’s page
+              <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+            </a>
+          )}
+        </>
+      ) : (
+        <OutLink href={event.url}>Open the organiser’s page</OutLink>
+      )}
       {onViewInMap && !event.virtual && event.location && <ViewInMap onClick={onViewInMap} />}
       <RsvpChoice reply={reply} onReply={onReply} what={event.title} />
       <button type="button" aria-expanded={calendars} onClick={() => setCalendars(c => !c)} className={EDGE} data-testid="community-add-calendar">

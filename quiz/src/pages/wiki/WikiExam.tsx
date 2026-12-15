@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
 import { holdInPlace } from '@/lib/scrollAnchor'
+import { sessionStore, takeConceptReturn } from '@/lib/conceptReturn'
 import { fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
 import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
@@ -447,10 +448,25 @@ function WikiExamPage() {
     let frame = 0
     let tries = 0
     const look = () => {
-      const pill = document.querySelector(`[data-pill="${CSS.escape(reading)}"]`)
+      const pill = document.querySelector<HTMLElement>(`[data-pill="${CSS.escape(reading)}"]`)
       if (pill) {
         scrolledTo.current = target
         pill.scrollIntoView({ block: 'start', behavior: 'smooth' })
+        // A smooth scroll's end is fixed when it starts, at most the page's
+        // height then; on arrival the page is still growing (the objective
+        // opening, the reader's room at the foot), so it stopped short. Once
+        // the page has settled, the pill is checked and scrolled to again.
+        // The check outlives a re-run of this effect (the objective opening is
+        // one), and stands down once another concept is being shown.
+        for (const ms of [450, 1000]) {
+          window.setTimeout(() => {
+            if (!pill.isConnected || scrolledTo.current !== target) return
+            const margin = parseFloat(getComputedStyle(pill).scrollMarginTop) || 0
+            if (Math.abs(pill.getBoundingClientRect().top - margin) > 24) {
+              pill.scrollIntoView({ block: 'start', behavior: 'smooth' })
+            }
+          }, ms)
+        }
       } else if (++tries < 60) {
         frame = requestAnimationFrame(look)
       }
@@ -476,6 +492,23 @@ function WikiExamPage() {
     }
     openConcept({ kind: 'concept', name: conceptParam }, at >= 0 ? at : null)
   }, [conceptParam, page, examFileName, openConcept])
+
+  // Back from a concept's own page: the concept goes back in the reader over
+  // this page, its objective open and its pill lit (lib/conceptReturn.ts).
+  const { pathname, key: entryKey } = useLocation()
+  const returnTaken = useRef<string | null>(null)
+  useEffect(() => {
+    if (!page || returnTaken.current === entryKey) return
+    returnTaken.current = entryKey
+    const concept = takeConceptReturn(sessionStore(), pathname)
+    if (!concept || conceptParam) return
+    const at = objectiveOf(page.objectives, concept)
+    if (at < 0) return
+    popupOpenedRef.current = true
+    setOpenIndex(at)
+    saveOpenObjective(examFileName, at)
+    openConcept({ kind: 'concept', name: concept }, at)
+  }, [page, pathname, entryKey, conceptParam, examFileName, openConcept])
 
   // Likewise with `?resource=`: the reading opens in the reader over its study guide.
   useEffect(() => {

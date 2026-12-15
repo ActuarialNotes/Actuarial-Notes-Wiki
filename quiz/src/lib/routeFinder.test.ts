@@ -6,6 +6,7 @@ import {
   finderStart,
   questionSteps,
   rankRoutes,
+  reachableSteps,
   retiredOutcome,
   routeReason,
   stepsLeft,
@@ -170,5 +171,16 @@ describe('allPathways', () => {
     expect(list.find(p => p.id === 'cia-p2-acia-designation')?.fits).toBe(true)
     expect(list.find(p => p.id === 'fellow-CAS')?.fits).toBe(true)
     expect(list.find(p => p.id === 'cia-p3a-fcia')?.fits).toBe(false)
+  })
+})
+
+describe('reachableSteps', () => {
+  const flow = ['field', 'region', 'accredited'] as const
+  it('stops at the first question without an answer', () => {
+    expect([...reachableSteps(flow, s => s === 'field')]).toEqual(['field', 'region'])
+    expect([...reachableSteps(flow, () => false)]).toEqual(['field'])
+  })
+  it('opens the result once every question is answered', () => {
+    expect([...reachableSteps(flow, () => true)]).toEqual(['field', 'region', 'accredited', 'result'])
   })
 })

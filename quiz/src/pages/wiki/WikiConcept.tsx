@@ -31,7 +31,8 @@ import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useStandalonePage } from '@/hooks/useStandalonePage'
 import { StickyFoot } from '@/components/ui/StickyFoot'
-import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
+import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
+import { markConceptReturn, sessionStore } from '@/lib/conceptReturn'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { nextInObjective, parseExamPage, type ObjectivePill } from '@/lib/examPage'
 import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
@@ -147,7 +148,20 @@ export default function WikiConcept() {
   }, [pageRefs, fromExam, setExamId, setPageRefs, setGround])
 
   // Back to the page the reader came from; from outside the app, up to the exam.
-  const back = useBack({ to: guideRoute, label: guide?.label ?? 'Study Guides' })
+  // Going back to an exam's study guide puts this concept back in the reader
+  // over it, its pill scrolled to and lit (lib/conceptReturn.ts).
+  const trailBack = useBack({ to: guideRoute, label: guide?.label ?? 'Study Guides' })
+  const back = useMemo<Back>(() => {
+    const mark = () => markConceptReturn(sessionStore(), trailBack.to, conceptName)
+    return {
+      ...trailBack,
+      go: () => { mark(); trailBack.go() },
+      onLinkClick: e => {
+        if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) mark()
+        trailBack.onLinkClick(e)
+      },
+    }
+  }, [trailBack, conceptName])
   // On a phone it stands in the top row; on a wide screen, above the title.
   useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
 

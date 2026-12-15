@@ -27,12 +27,14 @@ the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (
 reads are `hooks/useTeamProjects.ts`.
 
 The **Brief** is laid out as PCPA's project materials are (`components/project/BriefView.tsx`,
-since 2026-12-15): one card of where the project stands — the next milestone (tapped, it opens
+since 2026-12-15): the **lead**, never folded (`BriefLead`, `briefLead`): the project's picture and
+under it the research question, or the first sentence of the problem when the brief asks none;
+then one card of where the project stands — the next milestone (tapped, it opens
 *What to hand in*) and status rows only for what lives in another view (the newest blocker, the
 data, the handover: `overviewRows`) — then a sticky row of outline chips that marks the part
 being read and opens the one chosen, then each part of the brief as a **folded card** that names
-it and says in one line what is inside (`briefSections`, in PCPA's order): The problem (the
-research question and figure, the problem, objectives, what success looks like, the photos),
+it and says in one line what is inside (`briefSections`, in PCPA's order): What you are asked (the
+problem in full, objectives, what success looks like, the photos' credits: `askParts`),
 Background, Scope, Data sets (each source's status and Open Data), What to hand in (the
 deliverables and the milestones) and Risks and agreement. Every card starts folded; what is open
 is kept per project for the session. `?view=deliverables` opens its card (`BriefView`'s
@@ -171,8 +173,8 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
 
 - **The project's picture** is a concept's generated figure (`Media/Figures`): the
   concept whose name shares most words with the project's title, else the first of
-  its tasks' concepts with a figure (`projectFigure`). It heads the Brief's *The problem* card beside
-  the research question (a tap opens the concept) and leads the project's card on
+  its tasks' concepts with a figure (`projectFigure`). It heads the Brief, above the research question, for a project
+  with no photo (a tap opens the concept) and leads the project's card on
   the cohort page.
 - **The project's photos**, when the brief names any, are real photographs of the
   project's place: `brief.photos` (and a single `brief.photo`, read first), each
@@ -183,9 +185,9 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   on the cohort page, where the reader's own project heads the page with the photo
   across its top and the credit on it, and on Apply's card, which is titled with
   the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
-  Brief's *The problem* card (the first again when there is one, `overviewPhoto`), with
-  every photo's credit under it linked to its source page and marked cropped, as
-  a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
+  Brief, its credit on it (the first again when there is one, `overviewPhoto`);
+  every photo's credit is listed in *What you are asked*, linked to its source page
+  and marked cropped, as a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
 - **A public source** with a vault page shows the page's cover; any other source
   shows its tier's icon (agreement, City, public, to confirm).

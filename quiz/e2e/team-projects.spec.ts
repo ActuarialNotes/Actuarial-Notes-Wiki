@@ -96,11 +96,11 @@ test.describe('team projects', () => {
     await expect(cards.first()).toContainText('Your project')
     await expect(cards.nth(1)).toContainText('Read only')
 
-    // The project: overview, then tasks with their concepts.
+    // The project opens on its brief: where it stands, then the tasks with their concepts.
     await cards.first().click()
-    await expect(page.getByTestId('team-overview')).toBeVisible()
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
-    await expect(page).toHaveURL(/view=tasks/)
+    await expect(page.getByTestId('team-brief-view')).toBeVisible()
+    await expect(page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true })).toHaveCount(0)
+    await expect(page.getByTestId('team-tasks')).toBeVisible()
     // Each task is one line: its short title, no status word; the next one outlined.
     const rows = page.getByTestId('team-task')
     await expect(rows.first()).toHaveAttribute('data-status', 'done')
@@ -150,11 +150,10 @@ test.describe('team projects', () => {
     await page.getByTestId('team-project-card').nth(1).click()
     await expect(page.getByText('You\'re reading another team\'s project.')).toBeVisible()
     await expect(page.getByTestId('team-view-nav').getByRole('button', { name: 'Code', exact: true })).toHaveCount(0)
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await expect(page.getByTestId('team-deliverable')).toContainText('Briefing memo')
     await expect(page.getByTestId('team-deliverable').getByRole('link')).toHaveCount(0)
     await expect(page.getByTestId('team-deliverable-edit')).toHaveCount(0)
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
     await page.getByTestId('team-task-open').first().click()
     await expect(page.getByTestId('team-task-detail')).toBeVisible()
     await expect(page.getByTestId('team-task-edit')).toHaveCount(0)
@@ -162,9 +161,9 @@ test.describe('team projects', () => {
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
     await expect(page.getByTestId('team-update-open')).toHaveCount(0)
 
-    // A link to its code opens the overview instead.
+    // A link to its code opens the brief instead.
     await page.goto(`/apply/team/${COHORT}/index?view=code`)
-    await expect(page.getByTestId('team-overview')).toBeVisible()
+    await expect(page.getByTestId('team-brief-view')).toBeVisible()
 
     // Apply now shows the team card.
     await page.goto('/apply')
@@ -177,10 +176,10 @@ test.describe('team projects', () => {
     await page.goto('/apply/team/join?code=DEMO-1234')
     await page.getByTestId('team-join-submit').click()
     await page.getByTestId('team-project-card').first().click()
-    await expect(page.getByTestId('team-overview')).toBeVisible()
+    await expect(page.getByTestId('team-brief-view')).toBeVisible()
 
     // A task: Start puts the next one under way, with the reader on it.
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
     await page.getByTestId('team-start').click()
     await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'in-progress')
     expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })
@@ -210,7 +209,7 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-update-open')).toHaveText('Edit this week\'s update')
 
     // A deliverable: a link, https only, and no status for a student to set.
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
     await page.getByTestId('team-deliverable-edit').click()
     const deliverable = page.getByTestId('team-deliverable-sheet')
     await expect(deliverable.getByRole('radiogroup', { name: 'Status' })).toHaveCount(0)
@@ -233,7 +232,7 @@ test.describe('team projects', () => {
     expect(sent('team_data_requests').at(-1)).toMatchObject({ source_id: 'calls', requested_on: term(-5), status: 'requested' })
 
     // A milestone: the team marks it ready; the review is the lead mentor's.
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Overview', exact: true }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
     await page.getByTestId('team-milestone').filter({ hasText: 'Steering Committee 2' }).getByRole('button').click()
     const milestone = page.getByTestId('team-milestone-sheet')
     await expect(milestone.getByTestId('team-milestone-record')).toHaveCount(0)
@@ -264,7 +263,7 @@ test.describe('team projects', () => {
 
     // The lead mentor moves a deliverable through review to release.
     await page.keyboard.press('Escape')
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
     await page.getByTestId('team-deliverable-edit').click()
     const deliverable = page.getByTestId('team-deliverable-sheet')
     await deliverable.getByRole('radio', { name: 'Releasable' }).click()

@@ -72,29 +72,30 @@ describe('routes', () => {
   it('places the cohort and the workspace under Apply', () => {
     expect(cohortRoute('demo-w27')).toBe('/apply/team/demo-w27')
     expect(teamProjectRoute('demo-w27', 'flood')).toBe('/apply/team/demo-w27/flood')
-    expect(teamProjectRoute('demo-w27', 'flood', 'overview')).toBe('/apply/team/demo-w27/flood')
+    expect(teamProjectRoute('demo-w27', 'flood', 'brief')).toBe('/apply/team/demo-w27/flood')
     expect(teamProjectRoute('demo-w27', 'flood', 'tasks')).toBe('/apply/team/demo-w27/flood?view=tasks')
   })
 
-  it('opens the overview for a missing or unknown view', () => {
-    expect(resolveTeamView(null)).toBe('overview')
-    expect(resolveTeamView('nonsense')).toBe('overview')
+  it('opens the brief for a missing or unknown view', () => {
+    expect(resolveTeamView(null)).toBe('brief')
+    expect(resolveTeamView('nonsense')).toBe('brief')
     expect(resolveTeamView('data')).toBe('data')
     expect(resolveTeamView('code')).toBe('code')
-    expect(resolveTeamView('code', false)).toBe('overview')
+    expect(resolveTeamView('code', false)).toBe('brief')
   })
 
-  it('has five views in the order of the work, Code only for the team', () => {
-    expect([...TEAM_VIEWS]).toEqual(['overview', 'tasks', 'data', 'code', 'team'])
-    expect(teamViewsFor(false)).toEqual(['overview', 'tasks', 'data', 'team'])
+  it('has four views in the order of the work, Code only for the team', () => {
+    expect([...TEAM_VIEWS]).toEqual(['brief', 'data', 'code', 'team'])
+    expect(teamViewsFor(false)).toEqual(['brief', 'data', 'team'])
   })
 
-  it('lands the old Brief and Deliverables links on their sections', () => {
-    expect(resolveTeamView('brief')).toBe('overview')
-    expect(resolveTeamView('deliverables', false)).toBe('tasks')
-    expect(teamSection('brief')).toBe('brief')
+  it('lands the old Overview, Tasks and Deliverables links on the brief', () => {
+    expect(resolveTeamView('overview')).toBe('brief')
+    expect(resolveTeamView('tasks')).toBe('brief')
+    expect(resolveTeamView('deliverables', false)).toBe('brief')
+    expect(teamSection('tasks')).toBe('tasks')
     expect(teamSection('deliverables')).toBe('deliverables')
-    expect(teamSection('tasks')).toBeNull()
+    expect(teamSection('overview')).toBeNull()
     expect(teamSection(null)).toBeNull()
   })
 })

@@ -270,23 +270,21 @@ export function cohortRoute(cohortId: string): string {
   return `${TEAM_HOME}/${encodeURIComponent(cohortId)}`
 }
 
-export type TeamView = 'overview' | 'tasks' | 'data' | 'code' | 'team'
+export type TeamView = 'brief' | 'data' | 'code' | 'team'
 
 /**
- * A part of a view a link can open on: the brief folded at the foot of the
- * overview, the deliverables at the foot of the tasks. Both were views of their
- * own until 2026-12-14, and their old `?view=` links still land here.
+ * A part of the Brief a link can open on: the tasks, or the deliverables at
+ * their foot. Overview and Tasks were views of their own until 2026-12-15 (and
+ * Deliverables until 2026-12-14); their old `?view=` links land here.
  */
-export type TeamSection = 'brief' | 'deliverables'
-
-const SECTION_VIEW: Record<TeamSection, TeamView> = { brief: 'overview', deliverables: 'tasks' }
+export type TeamSection = 'tasks' | 'deliverables'
 
 /**
- * The project's views, in the order of the work: where it stands and what it
- * asks, the tasks and what they hand in, the data, the code, and the people
- * with their weekly updates.
+ * The project's views, in the order of the work: the brief (where it stands,
+ * what it asks and the tasks that answer it), the data, the code, and the
+ * people with their weekly updates.
  */
-export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'data', 'code', 'team']
+export const TEAM_VIEWS: readonly TeamView[] = ['brief', 'data', 'code', 'team']
 
 /**
  * The views a reader has. **Code**, the team's R, Python and spreadsheet
@@ -298,29 +296,26 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
 }
 
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
-  overview: 'Overview',
-  tasks: 'Tasks',
+  brief: 'Brief',
   data: 'Data',
   code: 'Code',
   team: 'Team',
 }
 
-/** A project's workspace, opened on `view` when it isn't the overview. */
+/** A project's workspace, opened on `view` when it isn't the brief. */
 export function teamProjectRoute(cohortId: string, projectId: string, view?: TeamView | TeamSection): string {
   const base = `${cohortRoute(cohortId)}/${encodeURIComponent(projectId)}`
-  return view && view !== 'overview' ? `${base}?view=${view}` : base
+  return view && view !== 'brief' ? `${base}?view=${view}` : base
 }
 
-/** The view a `?view=` opens; anything else, or a view the reader doesn't have, opens the overview. */
+/** The view a `?view=` opens; a section opens the brief, and anything else, or a view the reader doesn't have, opens the brief too. */
 export function resolveTeamView(requested: string | null, canEdit = true): TeamView {
-  const section = teamSection(requested)
-  if (section) return SECTION_VIEW[section]
-  return teamViewsFor(canEdit).find(v => v === requested) ?? 'overview'
+  return teamViewsFor(canEdit).find(v => v === requested) ?? 'brief'
 }
 
 /** The section a `?view=` asks to open on, if it names one. */
 export function teamSection(requested: string | null): TeamSection | null {
-  return requested === 'brief' || requested === 'deliverables' ? requested : null
+  return requested === 'tasks' || requested === 'deliverables' ? requested : null
 }
 
 // ---------------------------------------------------------------------------
@@ -754,7 +749,7 @@ export function updatesNewestFirst(state: TeamState, projectId: string): TeamUpd
 }
 
 // ---------------------------------------------------------------------------
-// The overview: one row per view, each saying where the project stands there
+// The brief's status rows: one per part of the project, each saying where it stands there
 
 export interface OverviewRow {
   /** Where the row opens: a view, or a section of one. */

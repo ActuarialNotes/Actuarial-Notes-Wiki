@@ -20,13 +20,13 @@ card on Apply, no cohort, no project.
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…` | The invite code (prefilled from the link the lead mentor sends); signs in first if needed. |
 | `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
-| `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: Overview (the brief folded at its foot), Tasks (the deliverables at theirs), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). `?view=brief` and `?view=deliverables`, views of their own until 2026-12-14, open their section (`teamSection`). One history entry, so Back leaves the project. |
+| `/apply/team/<cohort>/<project>?view=…` | A project's four views, in the order of the work: **Brief** (where the project stands, then its tasks, their deliverables, the milestones and the partner's brief folded at the foot), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). Overview and Tasks were two views until 2026-12-15 (Deliverables and Brief until 2026-12-14); `?view=tasks` and `?view=deliverables` open the Brief at their section (`teamSection`), and `?view=overview` opens the Brief. One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);
 reads are `hooks/useTeamProjects.ts`.
 
-**Tasks** is a list of one-line rows under each objective's title and its pips (one square
+The **tasks**, in the Brief under its status rows, are a list of one-line rows under each objective's title and its pips (one square
 per task, filled when done, half filled while under way, a dropped task left out). A row is
 the task's ring (its status, with no word beside it), its name, a dashed Stretch or Cut first
 tag, a level square per concept and the initials of who is on it. The name is the brief's
@@ -81,12 +81,12 @@ team's project draws no edit control at all.
 
 | Record | Where | Who writes it |
 | --- | --- | --- |
-| A task's status and who is on it | Tasks, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
+| A task's status and who is on it | Brief, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
 | This week's update (Done, Next, Blockers) | Team, *Post this week's update* | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
-| A deliverable's link | Tasks, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
+| A deliverable's link | Brief, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
 | A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |
 | A shared source's dates | Data, the source's row | The team: requested, received, working copies deleted, in that order. The status is read off the dates. |
-| A milestone's status | Overview, *Milestones* | The team marks one ready for review. Only the lead mentor (or a program admin) records the partner's review, with an optional link to its notes, and only they take it back. |
+| A milestone's status | Brief, *Milestones* | The team marks one ready for review. Only the lead mentor (or a program admin) records the partner's review, with an optional link to its notes, and only they take it back. |
 
 The rules are `supabase/migrations/20261216_team_projects_edits.sql`: triggers
 that stamp who changed a task and who recorded a review, keep an update's week
@@ -104,7 +104,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
 
 - **The project's picture** is a concept's generated figure (`Media/Figures`): the
   concept whose name shares most words with the project's title, else the first of
-  its tasks' concepts with a figure (`projectFigure`). It heads the overview beside
+  its tasks' concepts with a figure (`projectFigure`). It heads the Brief beside
   the research question (a tap opens the concept) and leads the project's card on
   the cohort page.
 - **The project's photos**, when the brief names any, are real photographs of the
@@ -116,7 +116,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   on the cohort page, where the reader's own project heads the page with the photo
   across its top and the credit on it, and on Apply's card, which is titled with
   the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
-  project's overview (the first again when there is one, `overviewPhoto`), with
+  project's Brief (the first again when there is one, `overviewPhoto`), with
   every photo's credit under it linked to its source page and marked cropped, as
   a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
@@ -124,7 +124,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   shows its tier's icon (agreement, City, public, to confirm).
 - **Icons:** an objective's icon is read off its title (`iconFor`: premium,
   storms, affordability, who bears the loss, a home…), with its number on the
-  tile's corner; each overview row, deliverable (`deliverableIcon`), part of the
+  tile's corner; each status row, deliverable (`deliverableIcon`), part of the
   brief (`BRIEF_ICON`) and the next milestone has one; people are initials in a
   disc, the partner's in an outline.
 

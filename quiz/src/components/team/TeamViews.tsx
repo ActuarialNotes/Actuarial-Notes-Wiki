@@ -1,5 +1,6 @@
-// A team project's views (docs/team-projects.md): Overview (with the brief
-// folded at its foot), Tasks (with the deliverables at theirs), Data and Team. Each is read from the brief and the team's
+// A team project's views (docs/team-projects.md): Brief (where the project
+// stands, its tasks and deliverables, the milestones and the partner's brief
+// folded at its foot), Data and Team. Each is read from the brief and the team's
 // state through lib/teamProjects.ts; none accepts a file, and shared data is a
 // name and a status, never a link. A public source with a vault page opens it
 // in the reader. With an `editor` (a viewer who may change
@@ -92,10 +93,10 @@ function StatusDot({ status }: { status: TaskStatus }) {
   )
 }
 
-// ── Overview ────────────────────────────────────────────────────────────────
+// ── Brief ────────────────────────────────────────────────────────────────
 
-export function OverviewView({
-  project, state, milestones, now, onOpen, editor, names,
+export function BriefView({
+  project, state, milestones, now, onOpen, editor, names, own,
 }: {
   project: TeamProject
   state: TeamState
@@ -104,12 +105,19 @@ export function OverviewView({
   onOpen: (view: TeamView | TeamSection) => void
   editor: TeamEditor | null
   names: Map<string, string>
+  own: boolean
 }) {
   const next = nextMilestone(milestones, now)
   const rows = overviewRows(project, state)
   const [open, setOpen] = useState<TeamMilestone | null>(null)
+  const [openTask, setOpenTask] = useState<string | null>(null)
+  const showTask = (taskId: string) => {
+    setOpenTask(taskId)
+    requestAnimationFrame(() => document.querySelector(`[data-task="${taskId}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
+  }
   return (
-    <div className={PAGE} data-testid="team-overview">
+    <>
+    <div className={PAGE} data-testid="team-brief-view">
       <ProjectPhotos project={project} />
       <ProjectHero project={project} />
       {next && (
@@ -144,6 +152,8 @@ export function OverviewView({
           </li>
         ))}
       </ul>
+      <TasksSection project={project} state={state} names={names} editor={editor} open={openTask} setOpen={setOpenTask} />
+      <DeliverablesSection project={project} state={state} own={own} editor={editor} />
       {milestones.length > 0 && (
         <section className="flex flex-col gap-2">
           <SectionLabel>Milestones</SectionLabel>
@@ -183,10 +193,12 @@ export function OverviewView({
         />
       )}
     </div>
+    {editor && <UpNextFoot project={project} state={state} editor={editor} onShow={showTask} />}
+    </>
   )
 }
 
-/** Each overview row's icon, by its title (`overviewRows`). */
+/** Each status row's icon, by its title (`overviewRows`). */
 const OVERVIEW_ICON: Record<string, TeamIcon> = {
   Tasks: 'objective',
   Blockers: 'risk',
@@ -270,31 +282,52 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
-export function TasksView({ project, state, names, editor, own }: { project: TeamProject; state: TeamState; names: Map<string, string>; editor: TeamEditor | null; own: boolean }) {
-  const [open, setOpen] = useState<string | null>(null)
-  const [editing, setEditing] = useState<TeamTask | null>(null)
+/**
+ * The task up next for those who may change the project, held at the foot of
+ * the Brief: Start puts the team member on it and the task under way, Open
+ * opens it in the list.
+ */
+function UpNextFoot({ project, state, editor, onShow }: { project: TeamProject; state: TeamState; editor: TeamEditor; onShow: (taskId: string) => void }) {
   const [starting, setStarting] = useState(false)
   const next = upNextTask(project, state)
-  const nextStatus = next ? taskStatus(state, project.id, next.id) : null
-
-  const show = (taskId: string) => {
-    setOpen(taskId)
-    requestAnimationFrame(() => document.querySelector(`[data-task="${taskId}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
-  }
-  // Start: the team member is on it, and the task is under way.
+  if (!next) return null
+  const nextStatus = taskStatus(state, project.id, next.id)
   const start = async (task: TeamTask) => {
-    if (!editor) return
     setStarting(true)
     const who = taskAssignees(state, project.id, task.id)
     const me = editor.team.some(m => m.userId === editor.userId) && !who.includes(editor.userId) ? [editor.userId] : []
     await teamWrites.saveTask(project.id, task.id, 'in-progress', [...who, ...me])
     setStarting(false)
-    show(task.id)
+    onShow(task.id)
   }
-
   return (
-    <>
-      <div className={PAGE} data-testid="team-tasks">
+    <StickyFoot innerClassName="max-w-2xl flex-row items-center gap-3" testId="team-up-next">
+      <span className="min-w-0 flex-1 truncate text-[15px]">Up next: <b>{taskName(next)}</b></span>
+      {nextStatus === 'not-started' ? (
+        <Button size="main" className="shrink-0" disabled={starting} onClick={() => void start(next)} data-testid="team-start">Start</Button>
+      ) : (
+        <Button size="main" className="shrink-0" onClick={() => onShow(next.id)} data-testid="team-start">Open</Button>
+      )}
+    </StickyFoot>
+  )
+}
+
+/** The tasks, under each objective's title and its pips, in the Brief after its status rows. */
+function TasksSection({ project, state, names, editor, open, setOpen }: {
+  project: TeamProject
+  state: TeamState
+  names: Map<string, string>
+  editor: TeamEditor | null
+  open: string | null
+  setOpen: (update: (open: string | null) => string | null) => void
+}) {
+  const [editing, setEditing] = useState<TeamTask | null>(null)
+  const next = upNextTask(project, state)
+
+  if (project.brief.objectives.length === 0) return null
+  return (
+      <section className="flex scroll-mt-4 flex-col gap-4 pt-2" data-section="tasks" data-testid="team-tasks">
+        <SectionLabel>Tasks</SectionLabel>
         {project.brief.objectives.map((objective, i) => {
           const pips = objectivePips(project, state, objective)
           const done = pips.filter(s => s === 'done').length
@@ -347,19 +380,7 @@ export function TasksView({ project, state, names, editor, own }: { project: Tea
             onClose={() => setEditing(null)}
           />
         )}
-        <DeliverablesSection project={project} state={state} own={own} editor={editor} />
-      </div>
-      {editor && next && (
-        <StickyFoot innerClassName="max-w-2xl flex-row items-center gap-3" testId="team-up-next">
-          <span className="min-w-0 flex-1 truncate text-[15px]">Up next: <b>{taskName(next)}</b></span>
-          {nextStatus === 'not-started' ? (
-            <Button size="main" className="shrink-0" disabled={starting} onClick={() => void start(next)} data-testid="team-start">Start</Button>
-          ) : (
-            <Button size="main" className="shrink-0" onClick={() => show(next.id)} data-testid="team-start">Open</Button>
-          )}
-        </StickyFoot>
-      )}
-    </>
+      </section>
   )
 }
 
@@ -573,7 +594,7 @@ function SourceStatus({ source, request, now }: { source: TeamDataSource; reques
 
 // ── Deliverables ────────────────────────────────────────────────────────────
 
-/** What the tasks hand in, at the foot of Tasks: each deliverable, its link and its review. */
+/** What the tasks hand in, under them in the Brief: each deliverable, its link and its review. */
 function DeliverablesSection({ project, state, own, editor }: { project: TeamProject; state: TeamState; own: boolean; editor: TeamEditor | null }) {
   const restricted = project.releaseLevel === 'restricted' && !own
   const [open, setOpen] = useState<TeamDeliverable | null>(null)
@@ -730,9 +751,9 @@ function Fold({ title, children, open }: { title: string; children: ReactNode; o
 }
 
 /**
- * The brief, at the foot of the overview: what the partner asked for, each part
- * folded so the project's state stays on top. The research question is the
- * overview's first line, so it isn't repeated here.
+ * The partner's brief in full, at the foot of the Brief: what the partner asked
+ * for, each part folded so the project's state stays on top. The research
+ * question is the view's first line, so it isn't repeated here.
  */
 function BriefSection({ project }: { project: TeamProject }) {
   const b = project.brief
@@ -747,8 +768,8 @@ function BriefSection({ project }: { project: TeamProject }) {
     ['Release', b.release],
   ] as [string, string][]).filter(([, body]) => body)
   return (
-    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief" data-testid="team-brief">
-      <SectionLabel>The brief</SectionLabel>
+    <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="brief-in-full" data-testid="team-brief">
+      <SectionLabel>The brief in full</SectionLabel>
       <div className={cn(OUTLINE_CARD, 'px-4')}>
         {parts.map(([title, body]) => (
           <Fold key={title} title={title}><p className="whitespace-pre-line">{body}</p></Fold>

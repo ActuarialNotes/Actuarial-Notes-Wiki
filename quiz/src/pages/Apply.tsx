@@ -173,7 +173,7 @@ export default function Apply() {
   const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
-      <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10">
+      <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10" data-arrive="cascade">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
         {TEAM_PROJECTS_ENABLED && <TeamProjectsCard />}
         {activeKey && hasProject

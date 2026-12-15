@@ -17,6 +17,7 @@ import OverlaySound from '@/components/OverlaySound'
 import LoadingSound from '@/components/LoadingSound'
 import NewDaySound from '@/components/NewDaySound'
 import PickSlide from '@/components/PickSlide'
+import ArriveIn from '@/components/ArriveIn'
 import SwipeNav from '@/components/SwipeNav'
 import PaperRouter from '@/components/PaperRouter'
 import ImageFocus from '@/components/ImageFocus'
@@ -563,6 +564,7 @@ export default function App({ initialSession }: { initialSession: Session | null
       <NewDaySound />
       <OverlayExit />
       <PickSlide />
+      <ArriveIn />
       <AuthProvider initialSession={initialSession}>
         <FlashcardSync />
         <StickerSync />

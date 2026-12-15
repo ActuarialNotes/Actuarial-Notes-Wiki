@@ -676,6 +676,7 @@ export default function Dashboard() {
           className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-10"
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           data-testid="today"
+          data-arrive="cascade"
         >
           {/* The exam showing, and the reader. On a wide screen the rail
               carries both, so this row is the phone's alone. */}
@@ -705,15 +706,15 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">
-                {debrief && <div className="mb-2.5">{debrief}</div>}
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]" data-arrive="cascade">
+                {debrief && <div className="mb-2.5" data-arrive="cascade">{debrief}</div>}
                 {outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
                 {weekOutside}
                 {classRow}
               </div>
-              <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
+              <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)} data-arrive="cascade">
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
-                <div className="border-t border-border pt-7">
+                <div className="border-t border-border pt-7" data-arrive="cascade">
                   <SyllabusPanel
                     pct={syllabusPct}
                     gain={gain}
@@ -725,7 +726,7 @@ export default function Dashboard() {
                     examLabel={activeSyllabus?.examLabel ?? 'Exam'}
                   />
                 </div>
-                <div className="border-t border-border pt-7">
+                <div className="border-t border-border pt-7" data-arrive="cascade">
                   {subscriptionLoading ? null : !isPro ? (
                     <AnalyticsLockedPanel to={upgradePath('analytics')} />
                   ) : trends && answerRows && accuracyPct !== null && examLabel ? (
@@ -757,22 +758,22 @@ export default function Dashboard() {
                     <div className="max-w-[240px]">{analyticsTile}</div>
                   )}
                 </div>
-                <div className="border-t border-border pt-7">{historyCard('panel')}</div>
+                <div className="border-t border-border pt-7" data-arrive="cascade">{historyCard('panel')}</div>
               </section>
             </div>
           ) : (
             // Phone: everything down to Start on the first screen.
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
-              {debrief && <div className="pt-4">{debrief}</div>}
-              <div className="pt-4">{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
+              {debrief && <div className="pt-4" data-arrive="cascade">{debrief}</div>}
+              <div className="pt-4" data-arrive="cascade">{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
               {weekOutside}
               {classRow}
-              <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
+              <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)} data-arrive="cascade">
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
-              <div className={cn('mt-2.5', dim)}>{historyCard('tile')}</div>
+              <div className={cn('mt-2.5', dim)} data-arrive="cascade">{historyCard('tile')}</div>
             </>
           )}
 

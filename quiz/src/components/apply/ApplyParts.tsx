@@ -66,7 +66,9 @@ export function PlaceCard({
           {heading}
         </Link>
       )}
-      {children && <div className="mx-5 border-t border-border py-3.5">{children}</div>}
+      {/* What the card says below its heading is often read after the card is
+          drawn (levels, attempts, a recent quiz): it rises in when it comes. */}
+      {children && <div className="mx-5 border-t border-border py-3.5" data-arrive>{children}</div>}
     </section>
   )
 }

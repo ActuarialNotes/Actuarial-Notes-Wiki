@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ChevronDown,
   ChevronRight,
@@ -6,13 +6,13 @@ import {
   File,
   FileCode,
   FileImage,
-  FilePlus,
   FileSpreadsheet,
   FileText,
   Folder,
   Lock,
   MoreHorizontal,
   Pencil,
+  Plus,
   Sheet,
   Table2,
   Trash2,
@@ -21,6 +21,7 @@ import {
 import { fileKind, type FileKind } from '@/lib/pcpaAttempt'
 import type { WorkspaceFile } from '@/hooks/usePcpaWorkspace'
 import { PopMenu, type MenuItem } from './shared'
+import { INK_MENU, INK_MENU_ICON, PICK, inkMenuItem } from '@/components/ui/ink'
 import { cn } from '@/lib/utils'
 
 const KIND_ICON: Record<FileKind, typeof File> = {
@@ -66,7 +67,8 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
     return { folders, byFolder, root: byFolder.get('') ?? [] }
   }, [files])
 
-  const newItems: MenuItem[] = [
+  const addItems: MenuItem[] = [
+    { label: 'Upload files or data', icon: <Upload className="h-4 w-4" />, onSelect: () => upload.current?.click() },
     { label: 'R script', icon: <FileCode className="h-4 w-4" />, onSelect: () => onNew('r') },
     { label: 'Python script', icon: <FileCode className="h-4 w-4" />, onSelect: () => onNew('python') },
     { label: 'Spreadsheet', icon: <Sheet className="h-4 w-4" />, onSelect: () => onNew('sheet') },
@@ -113,30 +115,21 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center gap-1 border-b border-border px-2 py-1">
+    <div className="relative flex h-full min-h-0 flex-col">
+      <div className="flex shrink-0 items-center border-b border-border px-2 py-2.5">
         <span className="flex-1 px-1 text-[15px] font-bold">Files</span>
-        <PopMenu label="New file" trigger={<><FilePlus className="h-4 w-4" /> New</>} items={newItems} align="right" />
-        <button
-          type="button"
-          onClick={() => upload.current?.click()}
-          className="flex h-9 items-center gap-1 rounded-full px-2.5 text-[13px] font-medium hover:bg-foreground/5"
-          title="Upload files into the project"
-        >
-          <Upload className="h-4 w-4" />
-        </button>
-        <input
-          ref={upload}
-          type="file"
-          multiple
-          className="hidden"
-          onChange={e => {
-            if (e.target.files?.length) onUpload(e.target.files)
-            e.target.value = ''
-          }}
-        />
       </div>
-      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5" aria-label="Project files">
+      <input
+        ref={upload}
+        type="file"
+        multiple
+        className="hidden"
+        onChange={e => {
+          if (e.target.files?.length) onUpload(e.target.files)
+          e.target.value = ''
+        }}
+      />
+      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5 pb-24" aria-label="Project files">
         {groups.folders.map(folder => {
           const list = groups.byFolder.get(folder) ?? []
           const closed = collapsed[folder]
@@ -161,6 +154,59 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
         })}
         {groups.root.map(f => row(f, 0))}
       </nav>
+      <AddButton items={addItems} />
+    </div>
+  )
+}
+
+/**
+ * The pane's one filled button: a large + in its bottom corner that opens
+ * everything a file can come from — an upload, or a new script, spreadsheet or
+ * note. On a phone it stands to the left of the Tutor (`--tutor-clear`).
+ */
+function AddButton({ items }: { items: MenuItem[] }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  return (
+    <div ref={ref} className="file-add absolute bottom-4 z-30">
+      {open && (
+        <div role="menu" className={cn(INK_MENU, 'absolute bottom-full right-0 mb-2 min-w-[14rem]')}>
+          {items.map(item => (
+            <button
+              key={item.label}
+              type="button"
+              role="menuitem"
+              onClick={() => { setOpen(false); item.onSelect() }}
+              className={inkMenuItem()}
+            >
+              {item.icon && <span className={INK_MENU_ICON}>{item.icon}</span>}
+              <span className="whitespace-nowrap">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <button
+        type="button"
+        aria-label="Add a file"
+        title="Add a file"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+        className={cn(PICK, 'flex h-14 w-14 items-center justify-center rounded-full shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2')}
+      >
+        <Plus className={cn('h-7 w-7 transition-transform', open && 'rotate-45')} strokeWidth={2.25} aria-hidden />
+      </button>
     </div>
   )
 }

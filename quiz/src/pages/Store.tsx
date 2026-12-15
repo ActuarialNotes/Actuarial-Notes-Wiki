@@ -34,6 +34,10 @@ import {
   STORE_AISLES,
   aisleCounts,
   buildStoreItems,
+  examFilterOptions,
+  parseSocieties,
+  societyOptions,
+  type StoreBody,
   comparableExams,
   hasRefinement,
   makerOptions,
@@ -99,6 +103,7 @@ export default function Store() {
   const free = params.get('free') === '1'
   const prices = useMemo(() => parsePriceBands(params.getAll('price')), [params])
   const makers = useMemo(() => params.getAll('by'), [params])
+  const societies = useMemo(() => parseSocieties(params.getAll('society')), [params])
   const [comparing, setComparing] = useState<{ exam: string; kinds: StudyKind[] | null; title: string | null } | null>(null)
   const kitTicks = useStoreKit()
   const [today] = useState(() => isoDay(new Date()))
@@ -131,9 +136,10 @@ export default function Store() {
   const variant = variants && regionParam && variants.includes(regionParam)
     ? regionParam
     : variants && focusRegion && variants.includes(focusRegion) ? focusRegion : null
+  // The Society filter narrows the whole ladder; one exam chosen already names its society.
   const filter: ShelfFilter = useMemo(
-    () => ({ exam, aisle, free, prices, makers, variant, query }),
-    [exam, aisle, free, prices, makers, variant, query],
+    () => ({ exam, aisle, free, prices, makers, variant, query, bodies: exam ? [] : societies }),
+    [exam, aisle, free, prices, makers, variant, query, societies],
   )
   const refined = hasRefinement(filter)
   const shelf = useMemo(() => storeShelf(items, filter), [items, filter])
@@ -165,6 +171,8 @@ export default function Store() {
     else p.delete('exam')
     // A region is one exam's: another exam starts on all of its own.
     if (nextExam !== exam) p.delete('region')
+    // An exam names its society, so choosing one lets the Society filter go.
+    if (nextExam) p.delete('society')
     if (nextAisle) p.set('aisle', nextAisle)
     else p.delete('aisle')
     setParams(p, { replace: true })
@@ -172,9 +180,13 @@ export default function Store() {
 
   // The refinements: free, price bands and makers, each its own param
   // (`?free=1&price=under-100&by=ACTEX+Learning`), repeated for several.
-  function refine(next: { free?: boolean; prices?: readonly PriceBand[]; makers?: readonly string[]; query?: string }) {
+  function refine(next: { free?: boolean; prices?: readonly PriceBand[]; makers?: readonly string[]; query?: string; societies?: readonly StoreBody[] }) {
     const p = new URLSearchParams(params)
     if (next.query === '') p.delete('q')
+    if (next.societies) {
+      p.delete('society')
+      for (const body of next.societies) p.append('society', body)
+    }
     if (next.free !== undefined) {
       if (next.free) p.set('free', '1')
       else p.delete('free')
@@ -200,6 +212,8 @@ export default function Store() {
   const toggle = <T,>(list: readonly T[], value: T) => (list.includes(value) ? list.filter(v => v !== value) : [...list, value])
   const options = makerOptions(items, filter)
   const priceChoices = priceOptions(items, filter)
+  const societyChoices = societyOptions(items, filter)
+  const examChoices = examFilterOptions(items, filter)
   function openCompare() {
     const start = exam && comparable.some(e => e.key === exam) ? exam : [...studying].find(k => comparable.some(e => e.key === k)) ?? comparable[0]?.key ?? null
     if (start) setComparing({ exam: start, kinds: null, title: null })
@@ -287,10 +301,32 @@ export default function Store() {
         ) : (
           <>
             {/* The refinements: the filter row every list in the app carries
-                (Resources, the question search), Price then Publisher. Registration
-                is one fee per exam, nothing to narrow by price or maker, so it has none. */}
-            {aisle !== 'registration' && (
-              <div className="-mt-2 flex flex-wrap items-center gap-2" data-testid="store-filters">
+                (Resources, the question search): Society, Exam, Price, Publisher. */}
+            <div className="-mt-2 flex flex-wrap items-center gap-2" data-testid="store-filters">
+              {/* Society and Exam narrow every aisle, registration included. Society
+                  is offered only while no exam is chosen, and only the societies
+                  something on the shelf is for. */}
+              {!exam && (
+                <MultiSelectDropdown
+                  label="Society"
+                  options={societyChoices.map(o => ({ value: o.value, label: o.value }))}
+                  selected={new Set(societies)}
+                  onToggle={v => refine({ societies: toggle(societies, v as StoreBody) })}
+                  getCount={v => societyChoices.find(o => o.value === v)?.count ?? 0}
+                  emptyTitle="Nothing on this shelf is for a society's exams"
+                />
+              )}
+              <MultiSelectDropdown
+                label="Exam"
+                single
+                options={examChoices.map(o => ({ value: o.value, label: o.label, group: o.group }))}
+                selected={new Set(exam ? [exam] : [])}
+                onToggle={v => choose({ exam: v === exam ? null : v })}
+                getCount={v => examChoices.find(o => o.value === v)?.count ?? 0}
+                emptyTitle="Nothing on this shelf is for an exam"
+              />
+              {/* Registration is one fee per exam, nothing to narrow by price or maker. */}
+              {aisle !== 'registration' && (<>
                 <MultiSelectDropdown
                   label="Price"
                   options={priceChoices}
@@ -309,15 +345,15 @@ export default function Store() {
                   getCount={v => (options.publishers.find(([n]) => n === v) ?? options.authors.find(([n]) => n === v))?.[1] ?? 0}
                   emptyTitle="Nothing on this shelf names a publisher or author"
                 />
-              </div>
-            )}
+              </>)}
+            </div>
 
             {shelf.length === 0 ? (
               <EmptyAisle
                 examName={examName ?? null}
                 aisle={aisle}
                 refined={refined}
-                onReset={() => (refined ? refine({ free: false, prices: [], makers: [], query: '' }) : choose({ aisle: null }))}
+                onReset={() => (refined ? refine({ free: false, prices: [], makers: [], query: '', societies: [] }) : choose({ aisle: null }))}
               />
             ) : (
               <div ref={shelfRef} className="space-y-10">

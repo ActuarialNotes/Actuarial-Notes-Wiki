@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
+  examFilterOptions,
+  parseSocieties,
+  societyOptions,
   coverTitle,
   STORE_AISLES,
   STORE_EXAMS,
@@ -357,6 +360,32 @@ describe('body, region and search', () => {
     const cas = shown({ exam: null, aisle: null, body: 'CAS' })
     expect(cas).toContain('register-P')
     expect(cas).not.toContain('register-FAM')
+  })
+
+  it('filters by any of several societies, offering only those with something on the shelf', () => {
+    const cas = shown({ exam: null, aisle: null, bodies: ['CAS'] })
+    expect(cas).toContain('register-CAS-5')
+    expect(cas).not.toContain('register-FAM')
+    const both = shown({ exam: null, aisle: null, bodies: ['SOA', 'CAS'] })
+    expect(both).toContain('register-CAS-5')
+    expect(both).toContain('register-FAM')
+    expect(hasRefinement({ exam: null, aisle: null, bodies: ['SOA'] })).toBe(true)
+    // The CIA sets no exam the Store carries: no choice for it.
+    expect(societyOptions(items, { exam: null, aisle: null }).map(o => o.value)).toEqual(['SOA', 'CAS'])
+    expect(parseSocieties(['CIA', 'XYZ', 'SOA'])).toEqual(['SOA', 'CIA'])
+  })
+
+  it('lists the exams with something in the aisle, under the chosen societies', () => {
+    const all = examFilterOptions(items, { exam: null, aisle: 'registration' })
+    expect(all.find(o => o.value === 'P')).toMatchObject({ group: 'SOA', count: 1 })
+    expect(all.find(o => o.value === 'CAS-6')?.group).toBe('CAS')
+    const groups = all.map(o => o.group)
+    expect(groups).toEqual([...groups].sort((a, b) => ['SOA', 'CAS', 'CIA'].indexOf(a) - ['SOA', 'CAS', 'CIA'].indexOf(b)))
+    const cas = examFilterOptions(items, { exam: null, aisle: 'registration', bodies: ['CAS'] })
+    expect(cas.map(o => o.value)).toContain('P')
+    expect(cas.map(o => o.value)).not.toContain('FAM')
+    expect(cas.every(o => o.group === 'CAS')).toBe(true)
+    expect(examFilterOptions(items, { exam: null, aisle: 'textbooks' }).map(o => o.value).sort()).toEqual(['CAS-6', 'FAM'])
   })
 
   it('searches names, exams and sellers, and counts as a refinement', () => {

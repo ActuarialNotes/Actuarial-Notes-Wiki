@@ -16,7 +16,7 @@ import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
 import { useProjectRuntime } from '@/hooks/useProjectRuntime'
 import { redeemTeamInvite, useTeamProjects, type TeamData } from '@/hooks/useTeamProjects'
 import {
-  TEAM_JOIN, canEditProject, cohortRoute, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
+  TEAM_JOIN, canEditProject, cohortName, cohortRoute, milestoneDate, termHeadline, homeCohort, isCohortAdmin, isCohortWide, isOwnProject,
   isProjectMentor, membershipsIn, nextLine, projectTeam, updateLine, nextMilestone, orderProjects, ownProjectId, progressLabel,
   projectMilestones, projectProgress, resolveTeamView, teamProjectRoute, teamSection,
   termTimeline, type TeamProject, type TeamSection, type TeamView,
@@ -138,33 +138,47 @@ function CohortPage({ data, userId, cohortId }: { data: TeamData; userId: string
   // A mentor reads the cohort by its updates: each card says whether this week's is in.
   const wide = isCohortWide(data.memberships, userId, cohortId)
 
+  const card = (p: TeamProject) => {
+    const mineToo = p.id === own
+    const progress = projectProgress(p, data.state)
+    return (
+      <ProjectCardLink
+        key={p.id}
+        to={teamProjectRoute(cohortId, p.id)}
+        title={p.title}
+        partner={p.partner}
+        own={mineToo}
+        tag={mineToo ? 'Your project' : canEditProject(data.memberships, userId, p) ? undefined : 'Read only'}
+        line={mineToo ? nextLine(projectMilestones(cohort, p), now) : wide ? updateLine(data.state, p.id, now) : undefined}
+        progress={{ progress, label: progressLabel(progress) }}
+        photo={p.brief.photo}
+        concepts={[...new Set(p.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts)))]}
+        testId="team-project-card"
+      />
+    )
+  }
+  const ownProject = projects.find(p => p.id === own)
+  const others = projects.filter(p => p.id !== own)
+
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <ProjectTopBar backTo="/apply" backLabel="Apply" title={program ? `${program.name} ${cohort.term}` : cohort.term} subtitle={program?.host} />
-      <div className={PAGE} data-testid="team-cohort">
-        <TermLine timeline={timeline} upcoming={upcoming} />
+      <ProjectTopBar backTo="/apply" backLabel="Apply" title={cohortName(cohort, program)} subtitle={program?.host} />
+      <div className={PAGE} data-testid="team-cohort" data-arrive="cascade">
+        {ownProject && card(ownProject)}
         {waiting && <Notice title="Your lead mentor hasn't put you on a project yet. The projects below are read only until then." />}
-        <section className="flex flex-col gap-2.5">
-          <SectionLabel>Projects</SectionLabel>
-          {projects.map(p => {
-            const mineToo = p.id === own
-            const progress = projectProgress(p, data.state)
-            return (
-              <ProjectCardLink
-                key={p.id}
-                to={teamProjectRoute(cohortId, p.id)}
-                title={p.title}
-                partner={p.partner}
-                own={mineToo}
-                tag={mineToo ? 'Your project' : canEditProject(data.memberships, userId, p) ? undefined : 'Read only'}
-                line={mineToo ? nextLine(projectMilestones(cohort, p), now) : wide ? updateLine(data.state, p.id, now) : undefined}
-                progress={{ progress, label: progressLabel(progress) }}
-                concepts={[...new Set(p.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts)))]}
-                testId="team-project-card"
-              />
-            )
-          })}
-        </section>
+        <TermLine
+          timeline={timeline}
+          upcoming={upcoming}
+          headline={termHeadline(timeline, cohort, now)}
+          starts={milestoneDate({ date: cohort.startsOn })}
+          ends={milestoneDate({ date: timeline.points.reduce((end, p) => (p.milestone.date > end ? p.milestone.date : end), cohort.endsOn) })}
+        />
+        {others.length > 0 && (
+          <section className="flex flex-col gap-2.5">
+            <SectionLabel className="px-1">{ownProject ? 'Other projects' : 'Projects'}</SectionLabel>
+            {others.map(card)}
+          </section>
+        )}
       </div>
     </div>
   )

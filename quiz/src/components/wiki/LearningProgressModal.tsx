@@ -17,6 +17,9 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { dialogOpenOver } from '@/lib/layeredDialog'
+import { PracticeButton } from '@/components/learn/PracticeButton'
+import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -53,6 +56,8 @@ interface PanelProps {
   onLevelChange?: (level: MasteryState | null) => void
   /** The concept is in today's study plan: its current level square wears the plan's outline. */
   inPlan?: boolean
+  /** What the empty state says, in place of the default line. */
+  emptyNote?: string
 }
 
 export function LearningProgressPanel({ conceptName, ...props }: PanelProps & { conceptName: string }) {
@@ -71,6 +76,7 @@ export function LearningProgressPanelView({
   collapsible = false,
   onLevelChange,
   inPlan = false,
+  emptyNote = 'No answers on this concept yet.',
 }: PanelProps & { history: ConceptLearningHistory }) {
   const { levelEvents, attemptDots, questions, currentLevel, loading, error } = history
   const [hoveredLevel, setHoveredLevel] = useState<MasteryState | null>(null)
@@ -114,9 +120,7 @@ export function LearningProgressPanelView({
 
       {!isLoading && isEmpty && (
         <div className="py-8 text-center text-[15px] leading-relaxed">
-          No quiz attempts yet for this concept.
-          <br />
-          Complete a quiz to see your progress here.
+          {emptyNote}
         </div>
       )}
 
@@ -232,6 +236,9 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
   const attempts = history.attemptDots.length
   const right = history.attemptDots.filter(d => d.isCorrect).length
   const level = shownLevel ? levelFigure(shownLevel) : null
+  // Practice: the concept's questions, opened over the page once this sheet
+  // closes (the practice popup sits below this sheet's layer).
+  const questionCount = useConceptQuestionCount(conceptName)
 
   return (
     <ClosesForConcept.Provider value={onClose}>
@@ -260,7 +267,20 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
         history={history}
         showLevelRow={false}
         onLevelChange={setShownLevel}
+        emptyNote={questionCount === 0 ? 'No practice questions on this concept yet.' : undefined}
       />
+      {questionCount ? (
+        <PracticeButton
+          size="foot"
+          to={conceptPracticeUrl(conceptName)}
+          concept={conceptName}
+          aside={questionCountLabel(questionCount)}
+          onClick={onClose}
+          className="w-full shrink-0"
+        >
+          Practice
+        </PracticeButton>
+      ) : null}
     </InfoSheet>
     </ClosesForConcept.Provider>
   )

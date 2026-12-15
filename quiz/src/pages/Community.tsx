@@ -141,9 +141,14 @@ export default function Community() {
   // "Now" is read once per mount, so the lists don't re-sort under the reader's finger.
   const [now] = useState(() => new Date())
   const today = localDay(now)
-  const [open, setOpen] = useState<Open>(null)
-  // A place a popup's View in map put on the map, for the tab it was opened on.
-  const [focusPlace, setFocusPlace] = useState<(MapFocus & { tab: CommunityTab }) | null>(null)
+  // The popups open, the last on top. A row of the page opens one on its own
+  // (`setOpen`); a row inside a popup lays the next over it (`push`), and the
+  // one on top has a row back to the one under it, so nothing is lost on the way.
+  const [stack, setStack] = useState<NonNullable<Open>[]>([])
+  const open: Open = stack.length > 0 ? stack[stack.length - 1] : null
+  const setOpen = (o: Open) => setStack(o ? [o] : [])
+  const push = (o: NonNullable<Open>) => setStack(s => [...s, o])
+  const closeAll = () => setStack([])
 
   // The exam in focus first, then the reader's other exams.
   const mine = useMemo(() => {
@@ -166,12 +171,6 @@ export default function Community() {
   // The map opens grown above the lists until the reader shrinks it to its tile, and stays as they left it.
   const mapOpen = !store.mapShrunk
   const setMapOpen = (grown: boolean) => store.setMapShrunk(!grown)
-  // A new city or reach goes back to the city's view.
-  const homeKey = home ? `${home.lat},${home.lng},${radiusKm}` : ''
-  useEffect(() => {
-    setFocusPlace(null)
-  }, [homeKey])
-
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
   const groups = useMemo(
     () => groupLists(COMMUNITY_PLACES.filter(p => inGroupFilter(p, groupFilter)), home, radiusKm),
@@ -201,7 +200,7 @@ export default function Community() {
   )
   const openReader = (handle: string) => setOpen({ kind: 'reader', handle })
   const pileFor = (pile: (typeof eventPiles)[string] | undefined, verb: string) =>
-    pile ? <FacePile pile={pile} verb={verb} selfHandle={own.profile?.live ? own.profile.handle : null} onOpenReader={openReader} /> : null
+    pile ? <FacePile pile={pile} verb={verb} selfHandle={own.profile?.live ? own.profile.handle : null} onOpenReader={handle => push({ kind: 'reader', handle })} /> : null
 
   // Six tabs scroll sideways on a phone: the chosen one is brought into view.
   const tabRow = useRef<HTMLDivElement>(null)
@@ -213,12 +212,6 @@ export default function Community() {
     const b = box.getBoundingClientRect()
     if (a.left < b.left || a.right > b.right) box.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2)
   }, [tab])
-
-  // Scrolled once the map is drawn, which after a change of tab is the next render.
-  useEffect(() => {
-    if (!focusPlace || focusPlace.tab !== tab) return
-    document.querySelector('[data-testid="community-map"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [focusPlace, tab])
 
   // An old topic page's address opens Posts on that topic.
   if (topicId) {
@@ -235,7 +228,6 @@ export default function Community() {
   }
   const chooseTab = (t: CommunityTab) => {
     store.setTab(t)
-    setFocusPlace(null)
     set({ tab: t })
   }
   const chooseFilter = (f: string) => {
@@ -274,28 +266,25 @@ export default function Community() {
       highlight={groupHighlight(stats.groups[item.id], now)}
       onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
-  // View in map: the popup closes and the map, grown and scrolled into view, flies to the place.
-  // Posts draws no map, so from there it goes to the tab that lists the place (`mapTab`).
-  const viewInMap = (loc: PlaceLocation | null, mapTab: 'events' | 'groups') =>
-    loc
-      ? () => {
-          setOpen(null)
-          const on = tab === 'events' || tab === 'groups' || tab === 'calendar' ? tab : mapTab
-          if (on !== tab) {
-            store.setTab(on)
-            set({ tab: on })
-          }
-          setFocusPlace({ lat: loc.lat, lng: loc.lng, label: loc.city, tab: on })
-          setMapOpen(true)
-        }
-      : undefined
+  // A popup's map: the place pinned, inside the popup, so the reader stays where they were.
+  const popupMap = (loc: PlaceLocation | null, mapWhat: 'events' | 'groups') =>
+    loc ? (
+      <CommunityMap
+        cities={MAP_CITIES}
+        home={home}
+        radiusKm={radiusKm}
+        marks={[]}
+        what={mapWhat}
+        onPickCity={store.setHome}
+        focus={{ lat: loc.lat, lng: loc.lng, label: loc.city }}
+      />
+    ) : undefined
   // The map: a turning globe with no city, the city and what is in reach with one.
   const what = tab === 'events' ? 'events' : 'groups'
   const marks = tab === 'events'
     ? mapMarks(events.near.map(n => (n.item.virtual ? null : n.item.location)))
     : mapMarks(groups.near.map(n => n.item.location))
-  const mapFocus = focusPlace?.tab === tab ? focusPlace : null
-  const fullMap = (opts: { marks?: readonly MapMark[]; focus?: MapFocus | null; clear?: boolean; collapse?: boolean } = {}) => (
+  const fullMap = (opts: { marks?: readonly MapMark[]; focus?: MapFocus | null; collapse?: boolean } = {}) => (
     <CommunityMap
       cities={MAP_CITIES}
       home={home}
@@ -303,12 +292,8 @@ export default function Community() {
       marks={opts.marks ?? marks}
       what={what}
       onPickCity={store.setHome}
-      focus={opts.focus === undefined ? mapFocus : opts.focus}
-      onClearFocus={opts.clear === false ? undefined : () => setFocusPlace(null)}
-      onCollapse={opts.collapse === false ? undefined : () => {
-        setMapOpen(false)
-        setFocusPlace(null)
-      }}
+      focus={opts.focus ?? null}
+      onCollapse={opts.collapse === false ? undefined : () => setMapOpen(false)}
     />
   )
   const tile = (label: string, m: readonly MapMark[], f: MapFocus | null) => (
@@ -329,12 +314,21 @@ export default function Community() {
     if (!inPerson.length) return null
     const m = mapMarks(inPerson.map(e => e.location))
     const first = inPerson[0].location!
-    // A View in map's place, else the first event in person.
-    const f: MapFocus = mapFocus ?? { lat: first.lat, lng: first.lng, label: first.city }
+    const f: MapFocus = { lat: first.lat, lng: first.lng, label: first.city }
     return mapOpen
-      ? { open: fullMap({ marks: m, focus: f, clear: !!mapFocus }) }
+      ? { open: fullMap({ marks: m, focus: f }) }
       : { aside: tile(`Show ${inPerson.length === 1 ? 'this event' : `these ${inPerson.length} events`} on the map`, m, f) }
   }
+  // The row back to the popup under the one on top, named by its title.
+  const under = stack.length > 1 ? stack[stack.length - 2] : null
+  const underTitle = !under ? null
+    : under.kind === 'event' ? EVENT_BY_ID.get(under.id)?.title
+    : under.kind === 'group' ? PLACE_BY_ID.get(under.id)?.name
+    : under.kind === 'reader' ? under.handle
+    : under.kind === 'media' ? media.items.find(i => i.id === under.id)?.title
+    : under.kind === 'post' ? feed.posts.find(p => p.id === under.id)?.title
+    : null
+  const back = under ? { label: underTitle ?? 'Back', onBack: () => setStack(s => s.slice(0, -1)) } : undefined
   const nearHeading = home ? `Near ${home.label}` : ''
   // The city is changed where it is used: the Near heading is its button.
   const reach = radiusKm == null ? 'anywhere' : `within ${RADIUS_OPTIONS.find(o => o.km === radiusKm)?.label ?? `${radiusKm.toLocaleString('en-CA')} km`}`
@@ -570,10 +564,11 @@ export default function Community() {
             today={today}
             reply={store.follows.rsvp[event.id] ?? null}
             onReply={r => store.setRsvp(event.id, r)}
-            onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
-            onViewInMap={event.virtual ? undefined : viewInMap(event.location, 'events')}
+            onOpenHost={() => host && push({ kind: 'group', id: host.id })}
+            map={event.virtual ? undefined : popupMap(event.location, 'events')}
             people={pileFor(eventPiles[event.id], 'going')}
-            onClose={() => setOpen(null)}
+            back={back}
+            onClose={closeAll}
           />
         )
       })()}
@@ -590,16 +585,17 @@ export default function Community() {
             following={store.follows.groups.includes(place.id)}
             onFollow={() => store.toggleGroup(place.id)}
             meetings={groupEvents(place, COMMUNITY_EVENTS, today)}
-            onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
-            onViewInMap={viewInMap(place.location, 'groups')}
+            onOpenNext={() => next && push({ kind: 'event', id: next.id })}
+            map={popupMap(place.location, 'groups')}
             onViewCalendar={() => viewCalendar(place.id)}
             people={pileFor(groupPiles[place.id], 'following')}
             media={
               placesWithMedia(media.feeds).has(place.id) && (
-                <GroupMedia items={mediaForPlace(media, place.id)} feeds={media.feeds} now={now} onOpen={id => setOpen({ kind: 'media', id })} />
+                <GroupMedia items={mediaForPlace(media, place.id)} feeds={media.feeds} now={now} onOpen={id => push({ kind: 'media', id })} />
               )
             }
-            onClose={() => setOpen(null)}
+            back={back}
+            onClose={closeAll}
           />
         )
       })()}
@@ -610,11 +606,12 @@ export default function Community() {
           examName={examName}
           eventTitle={id => EVENT_BY_ID.get(id)?.title ?? null}
           groupName={id => PLACE_BY_ID.get(id)?.name ?? null}
-          onOpenEvent={id => setOpen({ kind: 'event', id })}
-          onOpenGroup={id => setOpen({ kind: 'group', id })}
+          onOpenEvent={id => push({ kind: 'event', id })}
+          onOpenGroup={id => push({ kind: 'group', id })}
           onEditOwn={() => setOpen({ kind: 'profile' })}
           onBlocked={people.reload}
-          onClose={() => setOpen(null)}
+          back={back}
+          onClose={closeAll}
         />
       )}
       {open?.kind === 'profile' && (
@@ -645,8 +642,9 @@ export default function Community() {
             now={now}
             asOf={media.asOf}
             placeName={place ? (place.short ?? place.name) : null}
-            onOpenPlace={place ? () => setOpen({ kind: 'group', id: place.id }) : undefined}
-            onClose={() => setOpen(null)}
+            onOpenPlace={place ? () => push({ kind: 'group', id: place.id }) : undefined}
+            back={back}
+            onClose={closeAll}
           />
         )
       })()}

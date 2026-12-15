@@ -147,7 +147,12 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
   list, the page's own words, one filled button out (*Open the organiser's page*, *Visit <group>*,
   *Read the thread on r/actuary*), and a line saying where it was read and when. An event's
   organiser, when it is a group in the catalogue, opens that group; a group's next meeting opens
-  the event.
+  the event. **A popup opened from a popup is laid over it** (2026-12-15): the page keeps a stack
+  (`stack` in `pages/Community.tsx`; `push` from inside a popup, `setOpen` from a row of the page),
+  and the popup on top leads with a row back to the one under it, named by its title (`Popup`'s
+  `back`, `components/ui/Popup.tsx`). Closing (Esc, the backdrop, pulling the sheet down) closes them
+  all. The same goes for a reader opened from a face pile, a group from a feed's popup and a feed item
+  from a group's Latest.
 - **Signing up** (2026-12-15): an event may carry `time`, `audience`, `cost`, `credits` and
   `registration` (`how`, and the page's own `url`, `opens`, `closes`), each only where the
   organiser's page states it, the long fee tables cut to their headline figures. The popup shows
@@ -389,8 +394,8 @@ month's events, the first in person pinned and the others as dots. Its shrink bu
 again; the choice is kept (`mapShrunk` in `hooks/useCommunity.ts`), so a reader who shrinks it finds it
 shrunk next time, and choosing a city leaves it as it is. The **full screen** button beside it lays the
 same map over the whole screen (Esc or
-the button again puts it back; `data-full`). A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
-another day moves the pin to that day's events.
+the button again puts it back; `data-full`). On Calendar, picking another day moves the pin to that
+day's events.
 
 - **No city chosen:** a globe turning slowly (`GLOBE_SPEED`, tilted north by `GLOBE_TILT`), every
   city in the catalogue a dot (`mapCities`), the busiest six with a pulsing ring and named where
@@ -400,20 +405,19 @@ another day moves the pin to that day's events.
   (`cityView`, `viewBetween` on the app's smear cut): the reach as a dashed circle, the city as a
   ringed pin, and a dot for each other city in reach with what the open tab lists
   (`mapMarks`). Anywhere shows a region about 3,000 km across.
-- **The flight** (2026-12-15): every move between views (a new city or reach, a View in map, back)
+- **The flight** (2026-12-15): every move between views (a new city or reach, back)
   is a flight (`flightBetween`, `flightMs` in `lib/community/map.ts`): the map climbs off the first
   place, crosses on the great circle and settles on the second, each eased in and out, climbing higher
   and taking longer the farther it goes (a hop about a second, across an ocean under three). A trip
   of 3° or more (`isLongFlight`) draws its trail, a moving dashed great circle running a little ahead
   of the map, then fades it while two rings spread from the landing (`drawTrail`). Under reduced motion
   a move is still a cut.
-- **View in map** (2026-12-14): an event's popup (not one held online) and a group's popup with a
-  city carry it as the secondary button under the way out. It closes the popup, scrolls the map
-  into view and flies to that city (`placeView`, a span of `PLACE_SPAN`), pinned and named with the
-  towns round it, whether or not a city is chosen (`data-view="place"`). *Back to <city>* (or
-  *Back to the globe*) in the map's corner returns; changing the city, the reach or the tab does too.
-  Posts draws no map, so from a popup opened there it first goes to Events (an event) or Groups
-  (a group) and shows the place on that tab's map.
+- **View in map** (2026-12-14; in the popup since 2026-12-15): an event's *Where* row (not one held
+  online) and a group's *View in map* button, for a group with a city, unfold a map **inside the
+  popup** (`popupMap` in `pages/Community.tsx`, `community-popup-map`), flown to that city
+  (`placeView`, a span of `PLACE_SPAN`), pinned and named with the towns round it
+  (`data-view="place"`). The popup stays open and the page's own map is left where it was; the row
+  again folds it away. It used to close the popup and fly the page's map, which lost the event.
 - **Zoom and move** (2026-12-15), in every view: **+** and **−** in the bottom corner (by twice, round
   the centre; − off on the whole globe), a double click or tap zooms in round that point, Ctrl or ⌘
   with the wheel (and a trackpad's pinch) zooms round the cursor, two fingers pinch and move it on a

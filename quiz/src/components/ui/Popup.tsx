@@ -10,6 +10,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { useDragToClose } from '@/hooks/useDragToClose'
 import { SheetHandle } from '@/components/ui/SheetHandle'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { ChevronLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const FOCUSABLE =
@@ -26,6 +27,7 @@ export function Popup({
   aboveReader = false,
   className,
   sound,
+  back,
 }: {
   onClose: () => void
   label?: string
@@ -52,6 +54,11 @@ export function Popup({
    * sheet (`open`, `close`), a More menu drawn as one is a `menu` (`lift`, `lay`).
    */
   sound?: 'sheet' | 'menu' | 'none'
+  /**
+   * The popup was opened from another one (an event's organiser, a group's next
+   * meeting): a row at its top goes back to it, named by its title.
+   */
+  back?: { label: string; onBack: () => void }
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -136,6 +143,18 @@ export function Popup({
           {/* The handle stays at the top while the sheet scrolls, so the title never
               slides up under the sheet's rounded edge and the handle is always there. */}
           {!full && <SheetHandle className="sticky -top-2.5 z-10 -mx-5 -mb-2 -mt-2.5 bg-ground sm:hidden" />}
+          {back && (
+            <button
+              type="button"
+              onClick={back.onBack}
+              data-testid="popup-back"
+              data-sound="back"
+              className="-ml-1.5 -mb-1.5 inline-flex min-w-0 max-w-full items-center gap-1 self-start rounded-full py-1 pl-0.5 pr-3 text-[15px] font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ChevronLeft className="h-5 w-5 shrink-0" strokeWidth={2.5} aria-hidden />
+              <span className="truncate">{back.label}</span>
+            </button>
+          )}
           {children}
         </div>
       </div>

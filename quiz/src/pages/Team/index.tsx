@@ -208,13 +208,8 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
     admin: isCohortAdmin(data.memberships, userId, project.cohortId),
   } : null
 
-  // A link to a section (the tasks, the deliverables) opens the brief scrolled to it.
-  useEffect(() => {
-    if (section) document.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: 'start' })
-  }, [section])
-
   // Views are one history entry: switching replaces it, so Back leaves the project.
-  // A section is in the brief, so a row opening one scrolls there now too.
+  // A section is a part of the brief, which opens it (`BriefView`'s `section`).
   const setView = (next: TeamView | TeamSection) => {
     setParams(p => {
       const q = new URLSearchParams(p)
@@ -222,9 +217,6 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
       else q.set('view', next)
       return q
     }, { replace: true })
-    if (next === 'tasks' || next === 'deliverables') {
-      document.querySelector(`[data-section="${next}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-    }
   }
 
   return (
@@ -240,7 +232,7 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
-          {view === 'brief' ? <BriefView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} editor={editor} names={names} own={own || canEdit} />
+          {view === 'brief' ? <BriefView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} editor={editor} names={names} own={own || canEdit} section={section} />
             : view === 'data' ? <DataView project={project} state={data.state} editor={editor} now={now} />
             : <TeamMembersView project={project} state={data.state} milestones={milestones} names={names} members={members} mentors={mentors} editor={editor} now={now} />}
         </div>

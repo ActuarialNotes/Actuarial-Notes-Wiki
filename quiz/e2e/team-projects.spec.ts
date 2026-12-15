@@ -155,6 +155,9 @@ test.describe('team projects', () => {
     await page.getByTestId('team-project-card').nth(1).click()
     await expect(page.getByText('You\'re reading another team\'s project.')).toBeVisible()
     await expect(page.getByTestId('team-view-nav').getByRole('button', { name: 'Code', exact: true })).toHaveCount(0)
+    // The brief opens folded but for its tasks; the outline opens a part.
+    await expect(page.getByTestId('team-deliverable')).toHaveCount(0)
+    await page.getByTestId('team-brief-chip-deliverables').click()
     await expect(page.getByTestId('team-deliverable')).toContainText('Briefing memo')
     await expect(page.getByTestId('team-deliverable').getByRole('link')).toHaveCount(0)
     await expect(page.getByTestId('team-deliverable-edit')).toHaveCount(0)
@@ -219,6 +222,7 @@ test.describe('team projects', () => {
 
     // A deliverable: a link, https only, and no status for a student to set.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
+    await page.getByTestId('team-brief-chip-deliverables').click()
     await page.getByTestId('team-deliverable-edit').click()
     const deliverable = page.getByTestId('team-deliverable-sheet')
     await expect(deliverable.getByRole('radiogroup', { name: 'Status' })).toHaveCount(0)
@@ -258,6 +262,7 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-project-card').first()).toContainText('No update this week')
 
     await page.getByTestId('team-project-card').filter({ hasText: 'Flood prices' }).click()
+    await page.getByTestId('team-brief-chip-deliverables').click()
     const row = page.getByTestId('team-milestone').filter({ hasText: 'Steering Committee 2' })
     await expect(row).toHaveAttribute('data-status', 'ready')
     await row.getByRole('button').click()

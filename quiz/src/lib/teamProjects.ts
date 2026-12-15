@@ -493,6 +493,79 @@ export function briefGroups(b: TeamProjectBrief): BriefGroup[] {
   return groups.filter(g => g.parts.length > 0)
 }
 
+/**
+ * The Brief's sections, in the order of PCPA's project materials
+ * (`components/project/BriefView.tsx`): the problem, what the partner says
+ * around it, the scope, the data, then the work (tasks), what is handed in,
+ * and the risks with the agreement. Each is a folded card that says in one
+ * line what is inside; a section with nothing in it is left out.
+ */
+export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'tasks' | 'deliverables' | 'risks'
+
+export interface BriefSectionSpec {
+  id: BriefSectionId
+  title: string
+  /** The outline's name for it. */
+  short: string
+  /** One line of what the folded card holds. */
+  summary: string
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+
+export function briefSections(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): BriefSectionSpec[] {
+  const b = project.brief
+  const out: BriefSectionSpec[] = []
+  const firstSentence = (text: string) => text.trim().split(/(?<=[.?!])\s/)[0] ?? ''
+  if (b.problem || b.researchQuestions.length || b.success) {
+    out.push({ id: 'problem', title: 'The problem', short: 'Problem', summary: b.researchQuestions[0] ?? firstSentence(b.problem) })
+  }
+  const background = [b.context && 'Context', b.useOfResults && 'Who uses the results', ...b.extra.filter(e => e.body).map(e => e.title)].filter(Boolean) as string[]
+  if (background.length) out.push({ id: 'background', title: 'Background', short: 'Background', summary: background.join(' · ') })
+  if (b.inScope || b.outOfScope || b.release) {
+    out.push({ id: 'scope', title: 'Scope', short: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
+  }
+  if (b.dataSources.length) {
+    const requested = b.dataSources.filter(s => s.tier === 'shared-agreement' || s.tier === 'city')
+    const received = requested.filter(s => {
+      const st = dataRequest(state, project.id, s.id)?.status
+      return st === 'received' || st === 'deleted'
+    }).length
+    out.push({
+      id: 'data', title: 'Data sets', short: 'Data',
+      summary: requested.length ? `${plural(b.dataSources.length, 'source')} · ${received} of ${requested.length} requested in` : plural(b.dataSources.length, 'source'),
+    })
+  }
+  if (b.objectives.length) {
+    const p = projectProgress(project, state)
+    out.push({ id: 'tasks', title: 'Tasks', short: 'Tasks', summary: `${plural(b.objectives.length, 'objective')} · ${p.done} of ${p.total} tasks done` })
+  }
+  if (b.deliverables.length || milestones.length) {
+    const t = deliverablesTally(project, state)
+    const parts = [b.deliverables.length && `${plural(b.deliverables.length, 'deliverable')}, ${t.done} releasable`, milestones.length && plural(milestones.length, 'milestone')].filter(Boolean)
+    out.push({ id: 'deliverables', title: 'What to hand in', short: 'Deliverables', summary: parts.join(' · ') })
+  }
+  if (b.risks.length || b.agreementUrl) {
+    out.push({ id: 'risks', title: 'Risks and agreement', short: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
+  }
+  return out
+}
+
+/** The objective the Tasks section opens on: the one holding the task up next, else the first not finished. */
+export function currentObjectiveId(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): string | null {
+  const next = upNextTask(project, state, milestones)
+  const objectives = project.brief.objectives
+  const holding = next && objectives.find(o => o.tasks.some(t => t.id === next.id))
+  if (holding) return holding.id
+  const unfinished = objectives.find(o => objectivePips(project, state, o).some(s => s !== 'done'))
+  return (unfinished ?? objectives[0])?.id ?? null
+}
+
+/** The objective a task sits under. */
+export function objectiveOfTask(project: TeamProject, taskId: string): string | null {
+  return project.brief.objectives.find(o => o.tasks.some(t => t.id === taskId))?.id ?? null
+}
+
 // ---------------------------------------------------------------------------
 // Dates
 

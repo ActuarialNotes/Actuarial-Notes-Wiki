@@ -65,6 +65,11 @@ export interface TeamTask {
   kind: TaskKind
   /** Concept pages the task relies on, by name: each a chip that opens the page. */
   concepts: string[]
+  /**
+   * Resource pages to read for the task, by vault path
+   * (`Resources/Regulation/….md`): each a row that opens the page in the reader.
+   */
+  readings?: string[]
   /** For a stretch or cut-first task: when it goes ahead, or goes. */
   gate?: string
   /**
@@ -105,6 +110,40 @@ export interface TeamDataSource {
 
 /** A vault page a public source may point at: a resource or concept page's path. */
 export const VAULT_PAGE_PATH = /^(Resources\/[^/]+|Concepts)\/[^/]+\.md$/
+
+/** A task's reading: a resource page's path, in any of the resource folders. */
+export const READING_PATH = /^Resources\/[^/]+\/[^/]+\.md$/
+
+/** A path a brief names, if it is one `pattern` allows and climbs out of nowhere. */
+function vaultPath(v: unknown, pattern: RegExp): string | undefined {
+  return typeof v === 'string' && pattern.test(v) && !v.split('/').includes('..') ? v : undefined
+}
+
+/** A reading's title: the page's file name. */
+export function readingTitle(path: string): string {
+  return path.slice(path.lastIndexOf('/') + 1).replace(/\.md$/, '')
+}
+
+/**
+ * What a brief names that the vault doesn't have: concepts with no page under
+ * `Concepts/` and readings or source pages that aren't files. `hasConcept` and
+ * `hasPage` are the vault's answers; an empty list means everything resolves.
+ */
+export function unresolvedInBrief(
+  brief: TeamProjectBrief,
+  hasConcept: (name: string) => boolean,
+  hasPage: (path: string) => boolean,
+): string[] {
+  const out: string[] = []
+  for (const o of brief.objectives) {
+    for (const t of o.tasks) {
+      for (const c of t.concepts) if (!hasConcept(c)) out.push(`task ${t.id}: no concept page "${c}"`)
+      for (const r of t.readings ?? []) if (!hasPage(r)) out.push(`task ${t.id}: no page ${r}`)
+    }
+  }
+  for (const d of brief.dataSources) if (d.page && !hasPage(d.page)) out.push(`source ${d.id}: no page ${d.page}`)
+  return out
+}
 
 export interface TeamDeliverable {
   id: string
@@ -384,9 +423,11 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
       const tt = obj(t)
       const kind = TASK_KINDS.find(k => k === tt.kind) ?? 'core'
       const needs = strs(tt.needs)
+      const readings = [...new Set(arr(tt.readings).map(x => vaultPath(x, READING_PATH)).filter((x): x is string => !!x))]
       return {
         id: str(tt.id), title: str(tt.title), short: optStr(tt.short), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate),
         dueAt: optStr(tt.dueAt) ?? optStr(r.dueAt), needs: needs.length ? needs : undefined,
+        readings: readings.length ? readings : undefined,
       }
     }).filter(t => t.id && t.title)
     return { id: str(r.id), title: str(r.title), question: optStr(r.question), dueAt: optStr(r.dueAt), tasks }
@@ -414,8 +455,7 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
       const tier = TIERS.find(t => t === r.tier) ?? 'public'
       // Shared data is never linked, whatever the file says.
       const url = tier === 'public' ? optStr(r.url) : undefined
-      const pagePath = tier === 'public' ? optStr(r.page) : undefined
-      const page = pagePath && VAULT_PAGE_PATH.test(pagePath) && !pagePath.split('/').includes('..') ? pagePath : undefined
+      const page = tier === 'public' ? vaultPath(r.page, VAULT_PAGE_PATH) : undefined
       return { id: str(r.id), name: str(r.name), tier, owner: optStr(r.owner), url, page, neededBy: ISO_DATE.test(str(r.neededBy)) ? str(r.neededBy) : undefined }
     }).filter(d => d.id && d.name),
     deliverables: arr(b.deliverables).map(d => {

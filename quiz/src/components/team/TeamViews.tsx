@@ -17,7 +17,7 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, readingTitle, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -837,6 +837,7 @@ function TaskRow({ task, status, due, blockers, who, upNext, open, onToggle, onE
           {task.gate && <p className="text-[13px] leading-snug">{task.gate}</p>}
           <ConceptFigures names={task.concepts} />
           <ConceptChips names={task.concepts} />
+          <TaskReadings paths={task.readings ?? []} />
           {onEdit && (
             <Button variant="edge" size="sm" className="self-start" onClick={onEdit} data-testid="team-task-edit">Edit</Button>
           )}
@@ -871,6 +872,48 @@ function ConceptFigures({ names }: { names: string[] }) {
           </button>
         </li>
       ))}
+    </ul>
+  )
+}
+
+/**
+ * The resource pages a task asks to be read, one row each with its cover. A
+ * tap opens the page in the reader, over the project; Previous and Next walk
+ * the task's other readings.
+ */
+function TaskReadings({ paths }: { paths: string[] }) {
+  const readings = paths.flatMap(path => {
+    const ref = pathToEntryRef(path)
+    return ref ? [{ path, ref }] : []
+  })
+  if (readings.length === 0) return null
+  return (
+    <ul className={cn(OUTLINE_CARD, 'px-3')} aria-label="Readings" data-testid="team-task-readings">
+      {readings.map((r, i) => {
+        const cover = coverUrl(r.path)
+        return (
+          <li key={r.path} className={OUTLINE_ROW_RULE}>
+            <button
+              type="button"
+              onClick={() => openPagesOverlay(readings.map(x => x.ref), i)}
+              className={cn(ROW_BUTTON, 'flex min-h-12 items-center gap-3 py-2 text-[13px] font-medium leading-snug')}
+              data-testid="team-task-reading"
+            >
+              {cover ? (
+                <span className="grid h-10 w-8 shrink-0 place-items-center overflow-hidden rounded-[5px] border border-border bg-ground">
+                  <VaultPicture src={cover} alt="" fit="cover" className="h-full w-full" />
+                </span>
+              ) : (
+                <span className="grid h-10 w-8 shrink-0 place-items-center rounded-[5px] border-[1.5px] border-foreground" aria-hidden>
+                  <FileText className="h-4 w-4" strokeWidth={1.75} />
+                </span>
+              )}
+              <span className="flex-1">{readingTitle(r.path)}</span>
+              <Chevron />
+            </button>
+          </li>
+        )
+      })}
     </ul>
   )
 }

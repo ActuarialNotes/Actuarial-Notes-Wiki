@@ -11,6 +11,9 @@
  *     "programs":  [{ "id", "name", "full_name", "host", "description" }],
  *     "cohorts":   [{ "id", "program_id", "term", "starts_on", "ends_on", "team_size", "hours_per_student", "milestones": [...] }],
  *     "projects":  [{ "id", "cohort_id", "title", "partner", "release_level", "sort", "brief": {...} }],
+ *
+ * (A brief's task may carry `readings`: resource pages' vault paths. Every
+ * concept and reading a task names is checked against the vault first.)
  *     "invites":   [{ "code", "cohort_id", "role", "expires_at", "uses_left" }],
  *     "members":   [{ "email", "cohort_id", "role", "project_id"?, "display_name"? }]
  *   }
@@ -28,6 +31,8 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const [file, ...flags] = process.argv.slice(2)
 const dryRun = flags.includes('--dry-run')
+const inVault = path => existsSync(new URL(`../../${path}`, import.meta.url))
+const READING_PATH = /^Resources\/[^/]+\/[^/]+\.md$/
 if (!file) {
   console.error('Usage: node quiz/scripts/team-seed.mjs <seed.json> [--dry-run]')
   process.exit(2)
@@ -56,6 +61,12 @@ function check() {
     for (const o of objectives) {
       if (o.dueAt && !milestoneIds.has(o.dueAt)) problems.push(`project ${p.id}: objective ${o.id} is due at ${o.dueAt}, which is no milestone`)
       for (const t of o.tasks ?? []) {
+        // A concept chip opens Concepts/<name>.md, and a reading a resource page: both must exist.
+        for (const c of t.concepts ?? []) if (!inVault(`Concepts/${c}.md`)) problems.push(`project ${p.id}: task ${t.id} names concept "${c}", which has no page`)
+        for (const r of t.readings ?? []) {
+          if (!READING_PATH.test(r) || r.split('/').includes('..')) problems.push(`project ${p.id}: task ${t.id} reading ${r} is not a resource page's path`)
+          else if (!inVault(r)) problems.push(`project ${p.id}: task ${t.id} reading ${r} is not in the vault`)
+        }
         if (t.dueAt && !milestoneIds.has(t.dueAt)) problems.push(`project ${p.id}: task ${t.id} is due at ${t.dueAt}, which is no milestone`)
         for (const n of t.needs ?? []) {
           if (n === t.id) problems.push(`project ${p.id}: task ${t.id} needs itself`)
@@ -67,7 +78,7 @@ function check() {
       if (d.tier !== 'public' && d.url) problems.push(`project ${p.id}: ${d.id} is not public and must carry no link`)
       if (d.page && d.tier !== 'public') problems.push(`project ${p.id}: ${d.id} is not public and must name no vault page`)
       // The page a public source opens in the reader: a vault file that exists.
-      if (d.page && !existsSync(new URL(`../../${d.page}`, import.meta.url))) problems.push(`project ${p.id}: ${d.id}'s page ${d.page} is not in the vault`)
+      if (d.page && !inVault(d.page)) problems.push(`project ${p.id}: ${d.id}'s page ${d.page} is not in the vault`)
     }
   }
   for (const i of seed.invites ?? []) if (!cohorts.has(i.cohort_id)) problems.push(`invite ${i.code}: no cohort ${i.cohort_id}`)

@@ -62,7 +62,11 @@ in red; the open task gives the due date always. `team-seed.mjs` refuses a `dueA
 milestone and a `needs` that names no task or source.
 
 A task's concepts are chips that open the concept page over the project, with the
-reader's level square, so the project leads back into Learn.
+reader's level square, so the project leads back into Learn. Under them are its
+**readings** (`readings`: resource pages' vault paths, `Resources/<folder>/….md`), a row
+each with the page's cover, which open the page in the reader; Previous / Next walk the
+task's other readings. Readings are chosen by hand for what the task does, never derived
+from a concept page's links (a link is a mention, not where a thing is taught).
 
 ## Who can do what
 
@@ -207,7 +211,8 @@ node quiz/scripts/team-seed.mjs <seed.json> --dry-run   # checks it, writes noth
 
 The script checks the seed first (every reference resolves, every brief has
 objectives, no non-public source carries a link or a vault page, every
-`page` is a vault file that exists), upserts every row, and adds
+`page` is a vault file that exists, and every task's concepts have a page under
+`Concepts/` and its readings are resource pages that exist), upserts every row, and adds
 mentors by email among existing accounts. A public source may name the vault
 page that describes it (`"page": "Resources/Data/….md"`): its row on the Data
 view then opens that page in the reader, over the project, instead of linking

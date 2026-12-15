@@ -22,7 +22,7 @@ const brief = (title: string) => ({
   release: 'Every price is labelled indicative.',
   objectives: [
     { id: 'o1', title: 'Price today', tasks: [
-      { id: 't1', title: 'Count the floods from the flood-call records', short: 'Count the floods', kind: 'core', concepts: ['Pure Premium'] },
+      { id: 't1', title: 'Count the floods from the flood-call records', short: 'Count the floods', kind: 'core', concepts: ['Pure Premium'], readings: ['Resources/Reports/Hamilton July 15 Storm November 2024 Update (City of Hamilton - 2024).md'] },
       { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [], dueAt: 'sc1' },
       { id: 't3', title: 'Price the homes', kind: 'core', concepts: [], needs: ['calls'] },
     ] },
@@ -120,6 +120,15 @@ test.describe('team projects', () => {
     await rows.first().getByTestId('team-task-open').click()
     await expect(page.getByTestId('team-task-detail')).toContainText('from the flood-call records')
     await expect(page.getByTestId('team-concept').first()).toContainText('Pure Premium')
+    // Its readings are rows under the concepts, and one opens in the reader over the project.
+    const reading = page.getByTestId('team-task-reading')
+    await expect(reading).toHaveCount(1)
+    await expect(reading).toContainText('Hamilton July 15 Storm November 2024 Update')
+    await reading.click()
+    const reader = page.getByRole('complementary', { name: /Hamilton July 15 Storm/ })
+    await expect(reader).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(reader).toHaveCount(0)
 
     // The team's code: a script comes straight in, data needs its public source.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Code', exact: true }).click()

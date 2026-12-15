@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, readingTitle, unresolvedInBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -132,6 +132,30 @@ describe('parseBrief', () => {
     expect(initials('Grace Brewster Hopper')).toBe('GH')
     expect(initials('ada')).toBe('AD')
     expect(initials('  ')).toBe('?')
+  })
+
+  it("keeps a task's readings only as resource-page paths, once each", () => {
+    const task = (readings: unknown) => parseBrief({ ...RAW_BRIEF, objectives: [{ id: 'o', title: 'O', tasks: [{ id: 't', title: 'T', readings }] }] })!.objectives[0].tasks[0]
+    const dfaa = 'Resources/Regulation/Guidelines for the Disaster Financial Assistance Arrangements (Public Safety Canada - 2025).md'
+    expect(task([dfaa, dfaa, 'Concepts/Flood Re.md', 'Resources/../x.md', 'https://example.com/a.md', 7]).readings).toEqual([dfaa])
+    expect(task(undefined).readings).toBeUndefined()
+    expect(task([]).readings).toBeUndefined()
+    expect(readingTitle(dfaa)).toBe('Guidelines for the Disaster Financial Assistance Arrangements (Public Safety Canada - 2025)')
+  })
+
+  it('lists what a brief names that the vault lacks', () => {
+    const b = parseBrief({
+      ...RAW_BRIEF,
+      objectives: [{ id: 'o', title: 'O', tasks: [{ id: 't', title: 'T', concepts: ['Flood Re', 'Flod Re'], readings: ['Resources/Data/Here.md', 'Resources/Data/Gone.md'] }] }],
+      dataSources: [{ id: 's', name: 'S', tier: 'public', page: 'Resources/Data/Gone.md' }],
+    })!
+    const have = new Set(['Resources/Data/Here.md'])
+    expect(unresolvedInBrief(b, c => c === 'Flood Re', p => have.has(p))).toEqual([
+      'task t: no concept page "Flod Re"',
+      'task t: no page Resources/Data/Gone.md',
+      'source s: no page Resources/Data/Gone.md',
+    ])
+    expect(unresolvedInBrief(b, () => true, () => true)).toEqual([])
   })
 
   it('refuses a brief with nothing to work', () => {

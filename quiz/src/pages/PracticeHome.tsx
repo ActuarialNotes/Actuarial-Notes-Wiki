@@ -135,7 +135,7 @@ function Home() {
 
   return (
     <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
-      <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8">
+      <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8" data-arrive="cascade">
         <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId="practice-exam" desk className={TOP_ROW_EDGES} />
         <h1 className="mt-5 text-[28px] font-bold tracking-tight">Practice</h1>
 
@@ -143,7 +143,7 @@ function Home() {
           <div className="mt-6"><AddExamPanel testId="practice-add-exam" /></div>
         ) : (
           <>
-            <div className="-mx-2 mt-5 flex flex-col gap-2.5">
+            <div className="-mx-2 mt-5 flex flex-col gap-2.5" data-arrive="cascade">
               <QuizCard topic={exam ? topic : ''} count={bankCount} />
               <FlashcardsCard examId={active?.examId ?? null} />
             </div>

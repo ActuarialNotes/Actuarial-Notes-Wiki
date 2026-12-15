@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, CheckCheck, Play, Plus, TrendingUp } from 'lucide-react'
+import { CheckCheck, Play, Plus, TrendingUp } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
-import { entryRefToRepoPath, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
+import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { filterQuestions } from '@/lib/parser'
 import { useFlashcards } from '@/hooks/useFlashcards'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
@@ -27,7 +27,9 @@ import { AddToProjectMenuItem } from '@/components/wiki/AddToProjectMenuItem'
 import { ConceptQuestionsModal } from '@/components/wiki/ConceptQuestionsModal'
 import { LearningProgressModal } from '@/components/wiki/LearningProgressModal'
 import { FACT_CHECK_UI_ENABLED, RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
-import { studyGuidesForResource } from '@/lib/examMenu'
+import { studyGuideChoices, type StudyGuideChoice } from '@/lib/examMenu'
+import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { ExamLogo } from '@/components/ExamLogo'
 import { loadParsedQuestions } from '@/lib/parsedQuestions'
 
 /**
@@ -132,19 +134,18 @@ export function ConceptActionMenu({
   const { records: masteryRecords } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
 
-  const isOnWiki = location.pathname.startsWith('/wiki/')
-  // Where a resource opens in its study guide: the exams whose Source Material
-  // lists it. The one already open wins, so the row never moves a reader between
-  // guides; none greys the row out.
-  const resourceGuide = useMemo(() => {
-    if (entry.kind !== 'resource') return null
-    const guides = studyGuidesForResource(syllabi, entry.name)
-    const routes = guides.map(s => wikiRoute({ kind: 'exam', name: s.fileName! }))
-    const open = routes.indexOf(location.pathname)
-    if (routes.length === 0) return null
-    // Opened at the reading, not the top of the guide (`?resource=`, WikiExam).
-    return `${routes[open >= 0 ? open : 0]!}?resource=${encodeURIComponent(entry.name)}`
-  }, [syllabi, entry.kind, entry.name, location.pathname])
+  const { active: focusExam, exams: readerExams } = useExamInFocus()
+  // Where the page opens in a study guide, the likeliest first (lib/examMenu.ts):
+  // the guide already open, the exam it is being read for (`?from=`), the exam
+  // in focus, then the reader's other exams.
+  const guideChoices = useMemo(() => studyGuideChoices(syllabi, entry, {
+    path: location.pathname,
+    preferred: [
+      new URLSearchParams(location.search).get('from'),
+      focusExam?.examId,
+      ...readerExams.map(e => e.examId),
+    ],
+  }), [syllabi, entry, location.pathname, location.search, focusExam, readerExams])
   const markdown = content ?? fetchedContent
   // The exam menu leads with a readiness bar and a countdown, so it is given a
   // little more width than the concept menu's list of short rows.
@@ -286,35 +287,13 @@ export function ConceptActionMenu({
               <span className={`${ACTION_MENU_VALUE} tabular-nums`}>{questionCount}</span>
             )}
           </button>
-          {entry.kind === 'concept' && (
-            <button
-              type="button"
-              disabled={isOnWiki}
-              onClick={() => { routerNavigate(wikiRoute(entry)); onClose() }}
-              className={`${ACTION_MENU_ROW_CLASS} disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent`}
-            >
-              <span className={ACTION_MENU_ICON}><BookOpen /></span>
-              Open in Study Guide
-            </button>
-          )}
-          {entry.kind === 'resource' && (
-            <button
-              type="button"
-              disabled={!resourceGuide}
-              title={resourceGuide ? undefined : 'Not a reading in any study guide'}
-              onClick={() => {
-                if (!resourceGuide) return
-                onClose()
-                closePopup()
-                routerNavigate(resourceGuide)
-              }}
-              className={`${ACTION_MENU_ROW_CLASS} disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent`}
-            >
-              <span className={ACTION_MENU_ICON}><BookOpen /></span>
-              Open in Study Guide
-            </button>
-          )}
 </>)}
+          {guideChoices.length > 0 && (
+            <StudyGuideRow
+              choices={guideChoices}
+              onOpen={href => { onClose(); closePopup(); routerNavigate(href) }}
+            />
+          )}
           {/* One row: adding is the row, and once added its end is a way to the deck. */}
           <div className={`flex items-center transition-colors ${INK_MENU_HOVER}`}>
             <button
@@ -432,3 +411,58 @@ export const ACTION_MENU_ICON = INK_MENU_ICON
 
 /** A setting or verdict at the end of a row, as plain text. */
 const ACTION_MENU_VALUE = INK_MENU_VALUE
+
+/** "Exam MAS-I" → "MAS-I", as a chip or a row's value names it; "Exam 5" stays whole. */
+function shortExam(label: string): string {
+  const rest = label.replace(/^Exam\s+/i, '')
+  return /^\d/.test(rest) ? label : rest
+}
+
+/**
+ * Open in Study Guide: the row opens the likeliest guide, its logo the row's
+ * icon and its name the row's value; a page on more than one exam lists the
+ * others under it, each opening its own guide.
+ */
+function StudyGuideRow({
+  choices,
+  onOpen,
+}: {
+  choices: StudyGuideChoice[]
+  onOpen: (href: string) => void
+}) {
+  const [first, ...rest] = choices
+  if (!first) return null
+  return (
+    <div role="group" aria-label="Open in Study Guide">
+      <button
+        type="button"
+        role="menuitem"
+        data-testid="open-in-study-guide"
+        aria-label={`Open in Study Guide: ${first.label}`}
+        onClick={() => onOpen(first.href)}
+        className={ACTION_MENU_ROW_CLASS}
+      >
+        <span className={ACTION_MENU_ICON}><ExamLogo examKey={first.examKey} size="xs" /></span>
+        <span className="flex-1 whitespace-nowrap text-left">Open in Study Guide</span>
+        {rest.length > 0 && <span className={ACTION_MENU_VALUE}>{shortExam(first.label)}</span>}
+      </button>
+      {rest.length > 0 && (
+        <div className="-mt-1 flex flex-wrap gap-2 pb-3 pl-12 pr-4">
+          {rest.map(c => (
+            <button
+              key={c.fileName}
+              type="button"
+              role="menuitem"
+              aria-label={`Open in Study Guide: ${c.label}`}
+              onClick={() => onOpen(c.href)}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-foreground/25 pl-1.5 pr-3 text-[15px] font-semibold transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ExamLogo examKey={c.examKey} size="xs" />
+              {shortExam(c.label)}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

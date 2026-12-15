@@ -10,6 +10,11 @@
 // (src/data/communityMapDetail.json), fetched once a city is chosen and faded
 // in as the map zooms.
 //
+// In every view the reader can zoom (the buttons, a double click, Ctrl or ⌘
+// with the wheel, a pinch) and drag the map; once they have moved off its own
+// view a button returns to it. Pointing at a city names it and says what it
+// holds.
+//
 // A popup's **View in map** hands the map one place (`focus`): it flies there,
 // pins it with its name, and a button in its corner goes back to the city or
 // the globe.
@@ -19,20 +24,26 @@
 // a move between views is a cut.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, LocateFixed, Minus, Plus } from 'lucide-react'
 import { geoCircle, geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
   cityView,
+  countLine,
   globeView,
   GLOBE_SPEED,
   hitTest,
   mapLabel,
+  MIN_SPAN,
+  panView,
   placeView,
   reachDegrees,
   ringsToGeometry,
+  sameView,
   viewBetween,
   viewScale,
+  wrapLng,
+  zoomAt,
   linesToGeometry,
   townsInView,
   type MapCity,
@@ -108,31 +119,59 @@ export interface MapFocus extends GeoPoint {
   label: string
 }
 
+/** Something on the map that names itself when pointed at or tapped. */
+interface Tip {
+  x: number
+  y: number
+  title: string
+  sub: string
+  /** A city on the globe: tapping it chooses it. */
+  pick?: Home
+}
+
+/** A zoom the reader asks for by button or key: twice as close, or twice as far. */
+const ZOOM_STEP = 2
+const ZOOM_MS = 380
+/** How far (px) an arrow key moves the map. */
+const KEY_PAN = 48
+
 export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, focus = null, onClearFocus, className }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
+  const [zoomedIn, setZoomedIn] = useState(false)
+  const [tip, setTip] = useState<Tip | null>(null)
+  const [hint, setHint] = useState(false)
+  // What the controls show: whether the reader has moved off the map's own view, and how far it can still zoom.
+  const [ui, setUi] = useState({ moved: false, atMin: false, atMax: !home && !focus })
   const graticule = useMemo(() => geoGraticule10(), [])
 
-  // Everything the frame loop reads, kept in a ref so the loop is started once.
+  // Everything the frame loop and the gestures read, kept in a ref so the loop is started once.
   const live = useRef({
     view: home ? cityView(home, radiusKm) : globeView(-40),
+    target: home ? cityView(home, radiusKm) : globeView(-40),
     from: null as MapView | null,
     to: null as MapView | null,
     moveStart: 0,
-    spinLng: home ? home.lng : -40,
-    drag: null as { x: number; y: number; lng: number; lat: number; moved: boolean } | null,
-    dragLat: null as number | null,
+    moveMs: MOVE_MS,
+    zoomOut: true,
+    pointers: new Map<number, { x: number; y: number }>(),
+    drag: null as { x: number; y: number; lastX: number; lastY: number; moved: boolean } | null,
+    pinch: null as { dist: number; mx: number; my: number } | null,
     pausedUntil: 0,
     visible: true,
-    hits: [] as ({ x: number; y: number } | null)[],
+    tips: [] as Tip[],
+    tipShown: false,
+    width: 0,
+    height: 0,
     still: false,
-    props: { cities, home, radiusKm, marks, onPickCity, focus, geo, detail, graticule },
+    props: { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, onPickCity, focus, geo, detail, graticule }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule }
   live.current.dirty = true
+  live.current.tipShown = tip !== null
 
   useEffect(() => {
     let alive = true
@@ -142,8 +181,8 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     }
   }, [])
 
-  // What only a city needs, the first time one is chosen.
-  const wantsDetail = home !== null || focus !== null
+  // What only a close view needs, the first time a city is chosen or the reader zooms in.
+  const wantsDetail = home !== null || focus !== null || zoomedIn
   useEffect(() => {
     if (!wantsDetail) return
     let alive = true
@@ -153,6 +192,22 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     }
   }, [wantsDetail])
 
+  /** The controls' state, read off the view; set only when it changes. */
+  const syncUi = () => {
+    const s = live.current
+    const onGlobe = !s.props.home && !s.props.focus
+    const v = s.to ?? s.view
+    const next = {
+      moved: onGlobe ? v.span < 89.9 : !sameView(v, s.target),
+      atMin: v.span <= MIN_SPAN * 1.001,
+      atMax: v.span >= 89.9,
+    }
+    if (v.span < 40) setZoomedIn(true)
+    setUi(u => (u.moved === next.moved && u.atMin === next.atMin && u.atMax === next.atMax ? u : next))
+  }
+  const syncRef = useRef(syncUi)
+  syncRef.current = syncUi
+
   // A new city or reach starts a move to its view; clearing the city flies back out to the globe.
   const homeKey = home ? `${home.lat},${home.lng}` : ''
   const focusKey = focus ? `${focus.lat},${focus.lng}` : ''
@@ -160,16 +215,21 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   useEffect(() => {
     const s = live.current
     const target = focus ? placeView(focus) : home ? cityView(home, radiusKm) : globeView(s.view.lng)
+    s.target = target
+    setTip(null)
     if (first.current) {
       first.current = false
       s.view = target
+      syncRef.current()
       return
     }
-    if (!home && !focus) s.spinLng = s.view.lng
     s.from = s.view
     s.to = target
     s.moveStart = performance.now()
+    s.moveMs = MOVE_MS
+    s.zoomOut = true
     s.dirty = true
+    syncRef.current()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [homeKey, radiusKm, focusKey])
 
@@ -184,17 +244,15 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     s.still = still
     let raf = 0
     let last = performance.now()
-    let width = 0
-    let height = 0
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = box.clientWidth
-      height = box.clientHeight
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
+      s.width = box.clientWidth
+      s.height = box.clientHeight
+      canvas.width = Math.round(s.width * dpr)
+      canvas.height = Math.round(s.height * dpr)
+      canvas.style.width = `${s.width}px`
+      canvas.style.height = `${s.height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       s.dirty = true
     }
@@ -217,68 +275,225 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
 
       // The view: a move in progress, else the spinning globe, else still.
       if (s.from && s.to) {
-        const t = still ? 1 : (now - s.moveStart) / MOVE_MS
-        s.view = viewBetween(s.from, s.to, smearAt(Math.min(1, t)))
+        const t = still ? 1 : (now - s.moveStart) / s.moveMs
+        s.view = viewBetween(s.from, s.to, s.zoomOut ? smearAt(Math.min(1, t)) : easeOut(Math.min(1, t)), s.zoomOut)
         if (t >= 1) {
           s.view = s.to
           s.from = s.to = null
-          s.spinLng = s.view.lng
+          syncRef.current()
         }
         s.dirty = true
-      } else if (!h && !f && !s.drag) {
+      } else if (!h && !f && !s.drag && !s.pinch && !s.tipShown && s.view.span >= 89.9) {
         if (!still && now > s.pausedUntil) {
-          s.spinLng += GLOBE_SPEED * dt
-          const lat = s.dragLat ?? s.view.lat
-          s.view = { ...globeView(s.spinLng), lat }
+          s.view = { ...s.view, lng: wrapLng(s.view.lng + GLOBE_SPEED * dt) }
           s.dirty = true
         }
       }
       if (!s.dirty) return
       s.dirty = false
-      draw(ctx, width, height, s)
+      draw(ctx, s.width, s.height, s)
     }
     raf = requestAnimationFrame(frame)
+
+    // Ctrl (or ⌘) and the wheel zoom, as does a trackpad's pinch; the wheel alone scrolls the page and says how.
+    let hintTimer = 0
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) {
+        setHint(true)
+        window.clearTimeout(hintTimer)
+        hintTimer = window.setTimeout(() => setHint(false), 1400)
+        return
+      }
+      e.preventDefault()
+      setHint(false)
+      const rect = canvas.getBoundingClientRect()
+      const delta = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY))
+      zoomBy(Math.exp(delta * 0.004), e.clientX - rect.left, e.clientY - rect.top, false)
+    }
+    // Two fingers are the map's: the page neither scrolls nor zooms under them.
+    const onTouch = (e: TouchEvent) => {
+      if (e.touches.length >= 2) e.preventDefault()
+    }
+    box.addEventListener('wheel', onWheel, { passive: false })
+    canvas.addEventListener('touchstart', onTouch, { passive: false })
+    canvas.addEventListener('touchmove', onTouch, { passive: false })
     return () => {
       cancelAnimationFrame(raf)
+      window.clearTimeout(hintTimer)
       ro?.disconnect()
       io?.disconnect()
+      box.removeEventListener('wheel', onWheel)
+      canvas.removeEventListener('touchstart', onTouch)
+      canvas.removeEventListener('touchmove', onTouch)
     }
+    // zoomBy reads only the ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Drag the globe round; a tap on a city chooses it.
+  const radiusPx = () => Math.min(live.current.width, live.current.height) / 2 - PAD
+  /** The place under a point of the canvas, or null off the globe. */
+  const pointAt = (x: number, y: number): GeoPoint | null => {
+    const s = live.current
+    const p = projectionFor(s.view, s.width, s.height).invert?.([x, y])
+    if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return null
+    if (geoDistance(p, [s.view.lng, s.view.lat]) > Math.PI / 2) return null
+    return { lng: p[0], lat: p[1] }
+  }
+  /** The reader took the map: any move to the map's own view stops where it is. */
+  const takeOver = () => {
+    const s = live.current
+    s.from = s.to = null
+    s.dirty = true
+    setTip(null)
+  }
+  /** Zoom by `factor` round a point of the canvas (the centre when none), animated or at once. */
+  function zoomBy(factor: number, x?: number, y?: number, animate = true) {
+    const s = live.current
+    const base = s.to ?? s.view
+    const anchor = x === undefined || y === undefined ? null : pointAt(x, y)
+    const next = zoomAt(base, factor, anchor)
+    takeOver()
+    if (animate && !s.still) {
+      s.from = s.view
+      s.to = next
+      s.moveStart = performance.now()
+      s.moveMs = ZOOM_MS
+      s.zoomOut = false
+    } else {
+      s.view = next
+    }
+    s.pausedUntil = performance.now() + 1500
+    syncRef.current()
+  }
+  const panBy = (dx: number, dy: number) => {
+    const s = live.current
+    takeOver()
+    s.view = panView(s.view, dx, dy, radiusPx())
+    s.pausedUntil = performance.now() + 1500
+    syncRef.current()
+  }
+  /** Back to the map's own view: the city and its reach, the place, or the whole globe. */
+  const recentre = () => {
+    const s = live.current
+    const target = s.props.focus || s.props.home ? s.target : globeView(s.view.lng)
+    takeOver()
+    s.from = s.view
+    s.to = target
+    s.moveStart = performance.now()
+    s.moveMs = MOVE_MS
+    s.zoomOut = true
+    syncRef.current()
+  }
+
+  const local = (e: React.PointerEvent) => {
+    const rect = canvasRef.current?.getBoundingClientRect()
+    return { x: e.clientX - (rect?.left ?? 0), y: e.clientY - (rect?.top ?? 0) }
+  }
+  const pinchOf = (s: typeof live.current) => {
+    const [a, b] = [...s.pointers.values()]
+    return { dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }
+  }
+
+  // One finger or the mouse drags the map; two fingers pinch it; a tap names a city, or on the globe chooses it.
   const onPointerDown = (e: React.PointerEvent) => {
     const s = live.current
-    if (s.props.home || s.props.focus || s.from) return
-    s.drag = { x: e.clientX, y: e.clientY, lng: s.view.lng, lat: s.view.lat, moved: false }
+    const p = local(e)
+    s.pointers.set(e.pointerId, p)
     ;(e.target as Element).setPointerCapture?.(e.pointerId)
+    if (s.pointers.size >= 2) {
+      s.drag = null
+      s.pinch = pinchOf(s)
+      takeOver()
+      return
+    }
+    s.drag = { x: p.x, y: p.y, lastX: p.x, lastY: p.y, moved: false }
   }
   const onPointerMove = (e: React.PointerEvent) => {
     const s = live.current
-    if (!s.drag) return
-    const dx = e.clientX - s.drag.x
-    const dy = e.clientY - s.drag.y
-    if (Math.hypot(dx, dy) > 4) s.drag.moved = true
-    if (!s.drag.moved) return
-    const per = 180 / Math.max(120, boxRef.current?.clientWidth ?? 300)
-    const lng = s.drag.lng - dx * per
-    const lat = Math.max(-60, Math.min(70, s.drag.lat + dy * per))
-    s.view = { lng, lat, span: 90 }
-    s.spinLng = lng
-    s.dragLat = lat
-    s.dirty = true
+    const p = local(e)
+    if (s.pointers.has(e.pointerId)) s.pointers.set(e.pointerId, p)
+    if (s.pinch && s.pointers.size >= 2) {
+      const now = pinchOf(s)
+      const anchor = pointAt(now.mx, now.my)
+      s.view = zoomAt(s.view, s.pinch.dist / now.dist, anchor)
+      s.view = panView(s.view, now.mx - s.pinch.mx, now.my - s.pinch.my, radiusPx())
+      s.pinch = now
+      s.dirty = true
+      syncRef.current()
+      return
+    }
+    if (s.drag) {
+      if (!s.drag.moved && Math.hypot(p.x - s.drag.x, p.y - s.drag.y) > 4) {
+        s.drag.moved = true
+        takeOver()
+      }
+      if (!s.drag.moved) return
+      s.view = panView(s.view, p.x - s.drag.lastX, p.y - s.drag.lastY, radiusPx())
+      s.drag.lastX = p.x
+      s.drag.lastY = p.y
+      s.dirty = true
+      syncRef.current()
+      return
+    }
+    // A mouse over a city names it (and holds the globe while it does).
+    if (e.pointerType === 'mouse') {
+      const i = hitTest(s.tips, p.x, p.y, 14)
+      const next = i >= 0 ? s.tips[i] : null
+      setTip(t => (t?.title === next?.title && t?.x === next?.x ? t : next))
+    }
   }
   const onPointerUp = (e: React.PointerEvent) => {
     const s = live.current
+    s.pointers.delete(e.pointerId)
+    s.pausedUntil = performance.now() + 1500
+    if (s.pinch) {
+      // One finger left after a pinch carries on as a drag, from where it is.
+      s.pinch = null
+      const rest = [...s.pointers.values()][0]
+      s.drag = rest ? { x: rest.x, y: rest.y, lastX: rest.x, lastY: rest.y, moved: true } : null
+      return
+    }
     const drag = s.drag
     s.drag = null
-    s.pausedUntil = performance.now() + 1500
-    if (s.props.home || s.props.focus) return
-    if (drag && drag.moved) return
-    const rect = canvasRef.current?.getBoundingClientRect()
-    if (!rect) return
-    const i = hitTest(s.hits, e.clientX - rect.left, e.clientY - rect.top, 22)
-    if (i >= 0) s.props.onPickCity(s.props.cities[i].home)
+    if (!drag || drag.moved) return
+    const p = local(e)
+    const i = hitTest(s.tips, p.x, p.y, 22)
+    if (i < 0) {
+      setTip(null)
+      return
+    }
+    const hit = s.tips[i]
+    if (hit.pick && !s.props.home && !s.props.focus) s.props.onPickCity(hit.pick)
+    else setTip(hit)
   }
+  const onPointerCancel = (e: React.PointerEvent) => {
+    const s = live.current
+    s.pointers.delete(e.pointerId)
+    s.drag = null
+    s.pinch = null
+  }
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.target !== e.currentTarget) return
+    const keys: Record<string, () => void> = {
+      '+': () => zoomBy(1 / ZOOM_STEP),
+      '=': () => zoomBy(1 / ZOOM_STEP),
+      '-': () => zoomBy(ZOOM_STEP),
+      _: () => zoomBy(ZOOM_STEP),
+      '0': recentre,
+      ArrowLeft: () => panBy(KEY_PAN, 0),
+      ArrowRight: () => panBy(-KEY_PAN, 0),
+      ArrowUp: () => panBy(0, KEY_PAN),
+      ArrowDown: () => panBy(0, -KEY_PAN),
+    }
+    const act = keys[e.key]
+    if (!act) return
+    e.preventDefault()
+    act()
+  }
+
+  const backTo = focus ? (home ? `Back to ${home.label.split(',')[0]}` : 'Back to the globe') : null
+  const recentreLabel = focus ? `Back to ${focus.label}` : home ? `Back to ${home.label.split(',')[0]}` : 'Zoom out to the globe'
+  const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
   return (
     <div
@@ -286,7 +501,17 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       data-testid="community-map"
       data-view={focus ? 'place' : home ? 'city' : 'globe'}
       data-no-swipe
-      className={cn('relative h-[240px] w-full scroll-mt-24 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground sm:h-[280px]', !home && !focus && 'cursor-grab active:cursor-grabbing', className)}
+      data-press="none"
+      role="group"
+      aria-label="Map. Plus and minus zoom, the arrows move it, 0 goes back."
+      aria-keyshortcuts="+ - 0 ArrowUp ArrowDown ArrowLeft ArrowRight"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      className={cn(
+        'relative h-[240px] w-full scroll-mt-24 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[280px]',
+        tip?.pick ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
+        className,
+      )}
     >
       <canvas
         ref={canvasRef}
@@ -296,11 +521,24 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={() => {
-          live.current.drag = null
+        onPointerCancel={onPointerCancel}
+        onPointerLeave={e => e.pointerType === 'mouse' && !live.current.drag && setTip(t => (t?.pick ? null : t))}
+        onDoubleClick={e => {
+          const rect = canvasRef.current?.getBoundingClientRect()
+          zoomBy(1 / ZOOM_STEP, e.clientX - (rect?.left ?? 0), e.clientY - (rect?.top ?? 0))
         }}
       />
-      {focus && onClearFocus && (
+      {tip && (
+        <div
+          data-testid="community-map-tip"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-[1.5px] border-foreground bg-background px-3 py-1.5 text-center leading-tight"
+          style={{ left: Math.max(70, Math.min(live.current.width - 70, tip.x)), top: tip.y > 64 ? tip.y - 58 : tip.y + 14 }}
+        >
+          <div className="text-sm font-bold">{tip.title}</div>
+          <div className="text-[13px] text-muted-foreground">{tip.sub}</div>
+        </div>
+      )}
+      {backTo && onClearFocus && (
         <button
           type="button"
           onClick={onClearFocus}
@@ -308,24 +546,91 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           className="absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-          {home ? `Back to ${home.label.split(',')[0]}` : 'Back to the globe'}
+          {backTo}
         </button>
       )}
+      <div className="absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2">
+        {ui.moved && (
+          <button
+            type="button"
+            onClick={recentre}
+            data-testid="community-map-recentre"
+            aria-label={recentreLabel}
+            title={recentreLabel}
+            className={MAP_BUTTON}
+          >
+            <LocateFixed className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
+          </button>
+        )}
+        <div className="flex flex-col overflow-hidden rounded-full border-[1.5px] border-foreground bg-background">
+          <button
+            type="button"
+            onClick={() => zoomBy(1 / ZOOM_STEP)}
+            disabled={ui.atMin}
+            data-testid="community-map-zoom-in"
+            aria-label="Zoom in"
+            title="Zoom in"
+            className={ZOOM_BUTTON}
+          >
+            <Plus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+          </button>
+          <span className="mx-2 h-px bg-border" aria-hidden />
+          <button
+            type="button"
+            onClick={() => zoomBy(ZOOM_STEP)}
+            disabled={ui.atMax}
+            data-testid="community-map-zoom-out"
+            aria-label="Zoom out"
+            title="Zoom out"
+            className={ZOOM_BUTTON}
+          >
+            <Minus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+          </button>
+        </div>
+      </div>
+      <div
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute inset-0 flex items-center justify-center bg-background/60 text-[15px] font-bold transition-opacity duration-200',
+          hint ? 'opacity-100' : 'opacity-0',
+        )}
+      >
+        {mac ? 'Hold ⌘ and scroll to zoom' : 'Hold Ctrl and scroll to zoom'}
+      </div>
       {!geo && <span className="sr-only">Loading the map</span>}
     </div>
   )
+}
+
+const MAP_BUTTON =
+  'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const ZOOM_BUTTON =
+  'inline-flex h-9 w-9 items-center justify-center hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30'
+
+function easeOut(t: number): number {
+  return 1 - Math.pow(1 - t, 3)
+}
+
+function projectionFor(view: MapView, width: number, height: number) {
+  const radius = Math.min(width, height) / 2 - PAD
+  return geoOrthographic()
+    .rotate([-view.lng, -view.lat])
+    .scale(viewScale(view, radius))
+    .translate([width / 2, height / 2])
+    .clipAngle(90)
 }
 
 type Live = {
   view: MapView
   dirty: boolean
   still: boolean
-  hits: ({ x: number; y: number } | null)[]
+  tips: Tip[]
   props: {
     cities: readonly MapCity[]
     home: Home | null
     radiusKm: number | null
     marks: readonly MapMark[]
+    what: 'events' | 'groups'
     focus: MapFocus | null
     geo: Geometry | null
     detail: Detail | null
@@ -334,20 +639,15 @@ type Live = {
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
-  const { cities, home, radiusKm, marks, focus, geo, detail, graticule } = s.props
+  const { cities, home, radiusKm, marks, what, focus, geo, detail, graticule } = s.props
   const canvas = ctx.canvas
   const style = getComputedStyle(canvas.parentElement ?? canvas)
   const ink = style.color
   const ground = style.backgroundColor
   const font = style.fontFamily
 
-  const radius = Math.min(width, height) / 2 - PAD
   const view = s.view
-  const projection = geoOrthographic()
-    .rotate([-view.lng, -view.lat])
-    .scale(viewScale(view, radius))
-    .translate([width / 2, height / 2])
-    .clipAngle(90)
+  const projection = projectionFor(view, width, height)
   const path = geoPath(projection, ctx)
   const centre: [number, number] = [view.lng, view.lat]
   const facing = (lng: number, lat: number) => geoDistance([lng, lat], centre) < Math.PI / 2 - 0.02
@@ -473,7 +773,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
 
   if (focus) {
     // One place: its pin and name first, then the towns round it for bearings.
-    s.hits = []
+    s.tips = []
     const p = projection([focus.lng, focus.lat])
     if (p) taken.push({ x0: p[0] - 12, x1: p[0] + 12, y0: p[1] - 12, y1: p[1] + 12 })
     if (p) place(focus.label, p[0], p[1], 16, 700, 15)
@@ -505,14 +805,19 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   }
 
   if (!home) {
-    // The globe: every city a dot, the busiest named, a ring round each that pulses.
+    // The globe: every city a dot, the busiest named, a ring round each that pulses. Zoomed in, more are named.
     const pulse = s.still ? 0 : (performance.now() % 2400) / 2400
-    s.hits = cities.map(c => {
+    const hits = cities.map(c => {
       if (!facing(c.home.lng, c.home.lat)) return null
       const p = projection([c.home.lng, c.home.lat])
       return p ? { x: p[0], y: p[1] } : null
     })
-    s.hits.forEach((p, i) => {
+    s.tips = []
+    hits.forEach((p, i) => {
+      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, 'both'), pick: cities[i].home })
+    })
+    const toName = view.span >= 60 ? NAMED_CITIES : view.span >= 25 ? 16 : 40
+    hits.forEach((p, i) => {
       if (!p) return
       const busy = i < NAMED_CITIES
       if (busy) {
@@ -527,10 +832,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       dot(p.x, p.y, busy ? 3.5 : 2.5)
     })
     // The busiest cities' dots are taken first, so no name covers one; then they are named, as many as fit.
-    s.hits.forEach((p, i) => p && i < NAMED_CITIES && taken.push({ x0: p.x - 4, x1: p.x + 4, y0: p.y - 4, y1: p.y + 4 }))
+    hits.forEach((p, i) => p && i < toName && taken.push({ x0: p.x - 4, x1: p.x + 4, y0: p.y - 4, y1: p.y + 4 }))
     let named = 0
-    s.hits.forEach((p, i) => {
-      if (!p || named >= NAMED_CITIES) return
+    hits.forEach((p, i) => {
+      if (!p || named >= toName) return
       if (place(cities[i].home.label.split(',')[0], p.x, p.y, 8, 600, 12)) named++
     })
     // Keep the pulse going while the globe is held (by a drag, or a pause after one).
@@ -538,7 +843,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     return
   }
 
-  s.hits = []
+  s.tips = []
   // The reach, as a dashed circle round the city.
   const reach = reachDegrees(radiusKm)
   if (reach !== null) {
@@ -568,7 +873,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     shown.push({ m, x: p[0], y: p[1] })
     taken.push({ x0: p[0] - 5, x1: p[0] + 5, y0: p[1] - 5, y1: p[1] + 5 })
   }
+  for (const { m, x, y } of shown) s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what) })
   if (homePt) {
+    const own = marks.find(m => Math.abs(m.lat - home.lat) < 0.05 && Math.abs(m.lng - home.lng) < 0.05)
+    s.tips.push({ x: homePt[0], y: homePt[1], title: homeCity, sub: own ? countLine(own.count, what) : `No ${what} here` })
     taken.push({ x0: homePt[0] - 10, x1: homePt[0] + 10, y0: homePt[1] - 10, y1: homePt[1] + 10 })
     place(homeCity, homePt[0], homePt[1], 14, 700, 14)
   }

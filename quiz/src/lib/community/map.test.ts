@@ -6,6 +6,11 @@ import detailData from '@/data/communityMapDetail.json'
 import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
+  countLine,
+  MIN_SPAN,
+  panView,
+  sameView,
+  zoomAt,
   cityView,
   placeView,
   PLACE_SPAN,
@@ -154,5 +159,50 @@ describe('a place opened from a popup', () => {
     const v = placeView({ lat: 45.5, lng: -73.57 })
     expect(v).toEqual({ lat: 45.5, lng: -73.57, span: PLACE_SPAN })
     expect(v.span).toBeLessThan(cityView({ lat: 45.5, lng: -73.57 }, null).span)
+  })
+})
+
+describe('zoom and pan', () => {
+  it('zooms in and out within its limits', () => {
+    const v = cityView(TORONTO, 100)
+    expect(zoomAt(v, 0.5).span).toBeCloseTo(v.span / 2)
+    expect(zoomAt(v, 0.0001).span).toBe(MIN_SPAN)
+    expect(zoomAt(globeView(0), 2).span).toBe(90)
+  })
+
+  it('keeps the anchor under the cursor as it zooms', () => {
+    const v = { lng: -79, lat: 43, span: 4 }
+    const anchor = { lng: -78, lat: 43 }
+    const before = angleBetween(v, anchor) / Math.sin((v.span * Math.PI) / 180)
+    const z = zoomAt(v, 0.5, anchor)
+    const after = angleBetween(z, anchor) / Math.sin((z.span * Math.PI) / 180)
+    // Its distance from the centre on screen (angle × scale) hardly changes.
+    expect(after).toBeCloseTo(before, 1)
+    expect(angleBetween(z, anchor)).toBeLessThan(angleBetween(v, anchor))
+  })
+
+  it('moves the land with the finger', () => {
+    const v = { lng: -79, lat: 43, span: 2 }
+    const right = panView(v, 50, 0, 100)
+    expect(right.lng).toBeLessThan(v.lng)
+    expect(right.lat).toBe(v.lat)
+    const down = panView(v, 0, 50, 100)
+    expect(down.lat).toBeGreaterThan(v.lat)
+    // Never over the pole.
+    expect(panView(globeView(0), 0, 10_000, 100).lat).toBeLessThanOrEqual(75)
+  })
+
+  it('zooms evenly with no lift', () => {
+    const a = { lng: 0, lat: 0, span: 8 }
+    const b = { lng: 0, lat: 0, span: 2 }
+    expect(viewBetween(a, b, 0.5, false).span).toBeCloseTo(4)
+  })
+
+  it('says what a city holds', () => {
+    expect(countLine(1, 'events')).toBe('1 event')
+    expect(countLine(3, 'groups')).toBe('3 groups')
+    expect(countLine(1, 'both')).toBe('1 group or event')
+    expect(countLine(4, 'both')).toBe('4 groups and events')
+    expect(sameView(cityView(TORONTO, 100), cityView(TORONTO, 100))).toBe(true)
   })
 })

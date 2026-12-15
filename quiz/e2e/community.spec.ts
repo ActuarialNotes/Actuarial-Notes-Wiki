@@ -117,6 +117,31 @@ test.describe('community', () => {
     await expect(map.getByTestId('community-map-back')).toHaveCount(0)
   })
 
+  test('zooms and moves the map, and goes back to the city', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=events')
+    // On the whole globe there is nothing further out.
+    await expect(page.getByTestId('community-map-zoom-out')).toBeDisabled()
+    await page.getByTestId('community-city-button').click()
+    await page.getByTestId('community-city-search').fill('Toronto')
+    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+    const map = page.getByTestId('community-map')
+    await expect(map).toHaveAttribute('data-view', 'city')
+    await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
+
+    await map.getByTestId('community-map-zoom-in').click()
+    await expect(map.getByTestId('community-map-recentre')).toBeVisible()
+    await map.getByTestId('community-map-recentre').click()
+    await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
+
+    // The keys work once the map has focus.
+    await map.focus()
+    await page.keyboard.press('ArrowLeft')
+    await expect(map.getByTestId('community-map-recentre')).toBeVisible()
+    await page.keyboard.press('0')
+    await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
+  })
+
   test('filters posts by topic and opens one', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=posts')

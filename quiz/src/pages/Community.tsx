@@ -387,6 +387,7 @@ export default function Community() {
             host={host}
             home={home}
             km={km}
+            today={today}
             reply={store.follows.rsvp[event.id] ?? null}
             onReply={r => store.setRsvp(event.id, r)}
             onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}

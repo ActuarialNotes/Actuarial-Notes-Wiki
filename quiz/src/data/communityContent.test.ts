@@ -80,5 +80,14 @@ describe('community events', () => {
     // An online-only event has no city; an in-person one has one.
     if (e.virtual) expect(e.location).toBeNull()
     else expect(e.location).not.toBeNull()
+    // Signing up: the page's words, its own link and its own dates.
+    for (const t of [e.time, e.audience, e.cost, e.credits]) if (t !== undefined) expect(t.trim()).not.toBe('')
+    if (e.registration) {
+      expect(e.registration.how.trim()).not.toBe('')
+      if (e.registration.url) expect(isHttps(e.registration.url)).toBe(true)
+      if (e.registration.opens) expect(e.registration.opens).toMatch(DAY)
+      if (e.registration.closes) expect(e.registration.closes).toMatch(DAY)
+      if (e.registration.opens && e.registration.closes) expect(e.registration.closes >= e.registration.opens).toBe(true)
+    }
   })
 })

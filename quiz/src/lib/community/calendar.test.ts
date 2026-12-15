@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   dayAfter,
+  details,
   eventLocation,
   eventsIcs,
   followedEvents,
@@ -146,5 +147,18 @@ describe('calendar', () => {
   it('makes a file name', () => {
     expect(icsFileName('Seminar on Reinsurance')).toBe('seminar-on-reinsurance.ics')
     expect(icsFileName('***')).toBe('events.ics')
+  })
+})
+
+describe('details', () => {
+  const base = {
+    id: 'x', title: 'Webcast', host: 'cia', start: '2027-01-13', end: null, venue: null, location: null,
+    virtual: true, hybrid: false, url: 'https://example.org/e', summary: 'A webcast.', source: 'https://example.org/e', checked: '2026-12-15',
+  }
+  it('adds the time and how to sign up only where the page states them', () => {
+    expect(details(base)).toBe("A webcast.\n\nCheck the dates on the organiser's page before you go: https://example.org/e")
+    const full = details({ ...base, time: '2 to 3 pm Eastern', registration: { how: 'Register online.', url: 'https://example.org/r' } })
+    expect(full).toContain('Time: 2 to 3 pm Eastern')
+    expect(full).toContain('Signing up: Register online. https://example.org/r')
   })
 })

@@ -351,13 +351,15 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
 - **Zoom and move** (2026-12-15), in every view: **+** and **−** in the bottom corner (by twice, round
   the centre; − off on the whole globe), a double click or tap zooms in round that point, Ctrl or ⌘
   with the wheel (and a trackpad's pinch) zooms round the cursor, two fingers pinch and move it on a
-  phone (one finger still scrolls the page up and down), and a drag moves it (`zoomAt`, which keeps
+  phone, and a drag (one finger on a phone) moves it (`zoomAt`, which keeps
   the point under the cursor where it is, `panView`; closest `MIN_SPAN`, about 100 km across). The
   wheel alone scrolls the page and says *Hold Ctrl and scroll to zoom*. With the map focused, + and −
   zoom, the arrows move it and 0 goes back. Once the reader has moved off the map's own view, a
   **recentre** button above the zoom returns to the city and its reach, the place, or the whole
   globe (`sameView`). Zooming in on the globe stops its spin and brings in the detail and more city
-  names; zooming back out to the whole globe starts it again.
+  names; zooming back out to the whole globe starts it again. Every touch on the map is the map's
+  (`touch-action: none`): sharing a vertical drag with the page's scroll cut the drag off halfway,
+  so the page scrolls from above or below the map.
 - **A city names itself** when pointed at (or tapped, on a zoomed city map): its name and what it
   holds (`countLine`, "2 events", "5 groups and events"). Pointing at a city on the globe holds the
   spin; clicking it still chooses it.

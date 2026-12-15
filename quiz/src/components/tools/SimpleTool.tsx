@@ -24,6 +24,8 @@ import { ToolFigure } from './ToolFigure'
 import { MenuHeader, Sym } from './ToolCard'
 import type { ToolMenuItem } from './ToolMenu'
 import { useToolCard } from './useToolCard'
+import { SwitchMark } from '@/components/you/rows'
+import { readSnap, snapUnit, snapValue, writeSnap } from '@/lib/toolSimple'
 
 const ICONS = { method: BookOpen, link: Link2, ai: Bot, json: Braces, download: Download, next: ArrowRight }
 
@@ -49,6 +51,15 @@ export function SimpleTool({
 }) {
   const m = useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded, persist, sender })
   const [more, setMore] = useState(false)
+  // Snapping (lib/toolSimple.ts): sliders and the dragged point land on round values.
+  const [snap, setSnapState] = useState(readSnap)
+  const setSnap = (on: boolean) => { setSnapState(on); writeSnap(on) }
+  const unitOf = (f: NumberField) => snapUnit(spec.id, f)
+  const dragTo = (key: string, value: number) => {
+    const f = spec.fields.find((x): x is NumberField => x.key === key && x.kind === 'number')
+    if (snap && f) m.set(key, snapValue(value, unitOf(f), f))
+    else m.dragTo(key, value)
+  }
   const choices = m.scalars.filter((f): f is ChoiceField => f.kind === 'choice')
   const sliders = m.scalars.filter((f): f is NumberField => f.kind === 'number')
   const warned = !m.stale && (m.result?.warnings.length ?? 0) > 0
@@ -84,7 +95,7 @@ export function SimpleTool({
 
       {m.figure && (
         <div className={cn('-mx-1', m.stale && 'opacity-50')} data-testid="tool-answer">
-          <ToolFigure figure={m.figure} onDrag={m.dragTo} height={200} />
+          <ToolFigure figure={m.figure} onDrag={dragTo} height={200} />
         </div>
       )}
 
@@ -96,6 +107,7 @@ export function SimpleTool({
             value={m.numberOf(f)}
             linked={linked?.has(f.key)}
             error={m.errorAt(f.key)}
+            snapTo={snap ? unitOf(f) : null}
             onChange={v => m.set(f.key, v)}
           />
         ))}
@@ -108,6 +120,9 @@ export function SimpleTool({
           result={m.stale ? null : m.result}
           notation={m.result ? spec.notation(m.result.input) : null}
           items={m.menu}
+          snap={snap}
+          onSnap={setSnap}
+          snapUnits={sliders.map(f => ({ symbol: f.symbol ?? f.label, unit: `${toDisplay(unitOf(f), f.unit).toLocaleString('en-US', { maximumFractionDigits: 4 })}${f.unit === 'percent' ? '%' : ''}` }))}
           onReset={m.reset}
           onClose={() => setMore(false)}
         />
@@ -142,12 +157,14 @@ function ChoiceLine({ field, value, linked = false, onChange }: { field: ChoiceF
 }
 
 /** One input: its name and value on one line, the slider under them. The value can be typed. */
-function Slider({ field, value, linked = false, error, onChange }: { field: NumberField; value: number; linked?: boolean; error: string | null; onChange: (v: number) => void }) {
+function Slider({ field, value, linked = false, error, snapTo, onChange }: { field: NumberField; value: number; linked?: boolean; error: string | null; /** The unit the slider snaps to, or null for the field's own step. */ snapTo: number | null; onChange: (v: number) => void }) {
   const [text, setText] = useState<string | null>(null)
   const shown = toDisplay(value, field.unit)
   const id = `simple-${field.key}`
   const sliderMax = Math.max(field.sliderMax ?? field.max, Math.min(value, field.max))
-  const sliderMin = Math.min(field.sliderMin ?? field.min, Math.max(value, field.min))
+  const rawMin = Math.min(field.sliderMin ?? field.min, Math.max(value, field.min))
+  // Snapping, the slider's stops are the unit's multiples, counted from a multiple.
+  const sliderMin = snapTo ? Math.floor(rawMin / snapTo) * snapTo : rawMin
   const fill = sliderMax > sliderMin ? Math.min(100, Math.max(0, ((value - sliderMin) / (sliderMax - sliderMin)) * 100)) : 0
   const printed = field.zeroLabel && value === 0 ? field.zeroLabel : formatValue(value, field.unit)
   return (
@@ -179,9 +196,9 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
         type="range"
         min={sliderMin}
         max={sliderMax}
-        step={field.step}
+        step={snapTo ?? field.step}
         value={value}
-        onChange={e => onChange(Number(e.target.value))}
+        onChange={e => onChange(snapTo ? snapValue(Number(e.target.value), snapTo, field) : Number(e.target.value))}
         className="sim-slider sim-slider-thick"
         style={{ '--sim-fill': `${fill}%` } as CSSProperties}
       />
@@ -196,6 +213,9 @@ function MoreSheet({
   result,
   notation,
   items,
+  snap,
+  onSnap,
+  snapUnits,
   onReset,
   onClose,
 }: {
@@ -203,6 +223,10 @@ function MoreSheet({
   result: ToolResult | null
   notation: string | null
   items: ToolMenuItem[]
+  snap: boolean
+  onSnap: (on: boolean) => void
+  /** Each slider and the unit it snaps to, said under the switch. */
+  snapUnits: { symbol: string; unit: string }[]
   onReset: () => void
   onClose: () => void
 }) {
@@ -264,6 +288,27 @@ function MoreSheet({
             ))}
           </Section>
         )}
+
+        <Section title="Sliders">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={snap}
+            onClick={() => onSnap(!snap)}
+            className="flex min-h-[60px] w-full items-center gap-3 py-2 text-left"
+            data-testid="tool-snap"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-[16px] font-medium">Snap to round values</span>
+              <span className="block text-[13px]">
+                {snapUnits.map((s, k) => (
+                  <span key={s.symbol}>{k ? ' · ' : ''}<Sym>{s.symbol}</Sym> by {s.unit}</span>
+                ))}
+              </span>
+            </span>
+            <SwitchMark on={snap} />
+          </button>
+        </Section>
 
         <div className="text-sm"><MenuHeader spec={spec} onRead={onClose} /></div>
 

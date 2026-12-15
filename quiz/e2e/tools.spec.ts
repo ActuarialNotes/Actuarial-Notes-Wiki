@@ -162,6 +162,30 @@ test.describe('tools', () => {
     await expect(sheet.getByRole('button', { name: 'Download .xlsx' })).toBeVisible()
   })
 
+  test('snaps a simple tool\'s sliders to round values, and lets them run free once switched off', async ({ page }) => {
+    await page.goto('/tools/limited-expected-value')
+    const card = page.getByTestId('tool-card')
+    const limit = card.locator('#simple-u')
+    const value = card.getByLabel('Limit value')
+    // A drag that ends between stops: the browser's own step rounding is skipped, so the card's snapping is what is tested.
+    const slideTo = (v: string) => limit.evaluate((el, v) => {
+      const input = el as HTMLInputElement
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, v)
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    }, v)
+    await slideTo('1460')
+    await expect(value).toHaveValue('1,500.00')
+    await card.getByTestId('tool-more').click()
+    const snap = page.getByTestId('tool-snap')
+    await expect(snap).toHaveAttribute('aria-checked', 'true')
+    await expect(snap).toContainText('u by 250')
+    await snap.click()
+    await expect(snap).toHaveAttribute('aria-checked', 'false')
+    await page.keyboard.press('Escape')
+    await slideTo('1460')
+    await expect(value).toHaveValue('1,460.00')
+  })
+
   test('draws a figure that follows the inputs, and sets an input when its point is dragged', async ({ page }) => {
     await page.goto('/tools/partial-credibility')
     const card = page.getByTestId('tool-card')

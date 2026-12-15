@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { NO_FOLLOWS, parseFollows, toggled, withRsvp, type Follows, type Rsvp } from '@/lib/community/calendar'
-import { parseHome, type Home } from '@/lib/community/places'
+import { DEFAULT_RADIUS_KM, parseHome, reachForCity, type Home } from '@/lib/community/places'
 
 /**
  * The reader's own corner of the Community screen: their city and how far
@@ -35,7 +35,7 @@ interface Persisted {
   follows: Follows
 }
 
-const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, kind: null, mapShrunk: false, follows: NO_FOLLOWS }
+const EMPTY: Persisted = { home: null, radiusKm: DEFAULT_RADIUS_KM, tab: null, topic: null, kind: null, mapShrunk: false, follows: NO_FOLLOWS }
 
 function load(): Persisted {
   try {
@@ -63,7 +63,11 @@ function persist(state: Persisted) {
 }
 
 interface CommunityState extends Persisted {
-  setHome: (home: Home | null) => void
+  /**
+   * Choose the city. The list refilters to it: a reach of Anywhere drops to the
+   * default (`reachForCity`) unless `keepReach` says the reader just chose it.
+   */
+  setHome: (home: Home | null, opts?: { keepReach?: boolean }) => void
   setRadius: (km: number | null) => void
   setTab: (tab: string) => void
   setTopic: (topic: string) => void
@@ -86,7 +90,8 @@ export const useCommunity = create<CommunityState>((set, get) => {
   }
   return {
     ...load(),
-    setHome: home => commit({ home }),
+    setHome: (home, opts) =>
+      commit(home ? { home, radiusKm: reachForCity(get().radiusKm, opts?.keepReach) } : { home }),
     setRadius: radiusKm => commit({ radiusKm }),
     setTab: tab => commit({ tab }),
     setTopic: topic => commit({ topic }),

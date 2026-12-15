@@ -111,6 +111,8 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
   button, a pin and a chevron, with the count and the reach under it ("21 events · within 250 km").
   With no city, the *Where are you?* card's Choose a city is the button. It opens the city popup:
   search, *Use my location*, the reach (50 km, 250 km, 1,000 km, Anywhere) and the list of cities.
+  Choosing a city refilters the lists to it: a reach left on Anywhere drops to 250 km
+  (`reachForCity` in `lib/community/places.ts`), unless Anywhere was tapped in the same popup.
 - **Five tabs** (Calendar added 2026-12-14, between Groups and Posts; **People** 2026-12-15,
   after Events: readers with a live profile on the exam in focus — `community-makeover.md` §4.1), drawn as a line of text tabs under the title, the chosen one bold and underlined, held at the top while the page scrolls, its end faded to say it scrolls (2026-12-15; it was a row of pills in an outlined capsule). The address carries the tab (`?tab=`); with none, the
   screen opens on the tab last used, and on Events the first time (`resolveTab`).

@@ -8,7 +8,7 @@
 // is read only.
 
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { Building2, ChevronDown, ExternalLink, Flag, Globe, Handshake, HelpCircle, Landmark, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
@@ -21,11 +21,14 @@ import {
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
-import { openPagesOverlay } from '@/hooks/useConceptPopup'
+import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
 import { pathToEntryRef } from '@/lib/wikiRoutes'
 import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { LevelSquares } from '@/components/LevelSquare'
+import { BRIEF_ICON, deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
+import { IconTile, PersonDisc, TeamIconGlyph, VaultPicture } from './TeamMedia'
+import { coverUrl, figureUrl, useTeamFigures } from './teamPictures'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { teamWrites } from '@/hooks/useTeamProjects'
@@ -107,17 +110,17 @@ export function OverviewView({
   const [open, setOpen] = useState<TeamMilestone | null>(null)
   return (
     <div className={PAGE} data-testid="team-overview">
-      {project.brief.researchQuestions.length > 0 && (
-        <section className="flex flex-col gap-2">
-          <SectionLabel>{project.brief.researchQuestions.length > 1 ? 'Research questions' : 'Research question'}</SectionLabel>
-          {project.brief.researchQuestions.map(q => <p key={q} className="text-[17px] font-medium leading-snug">{q}</p>)}
-        </section>
-      )}
+      <ProjectHero project={project} />
       {next && (
-        <div className="flex flex-col gap-1 rounded-[18px] border-2 border-foreground px-4 py-3.5" data-testid="team-next-milestone">
-          <SectionLabel>Next milestone · {relativeDays(next.days)}</SectionLabel>
-          <p className="text-lg font-bold">{next.milestone.title} · {milestoneDate(next.milestone)}</p>
-          {next.milestone.reviews && <p className="text-sm">{next.milestone.reviews}</p>}
+        <div className="flex items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5" data-testid="team-next-milestone">
+          <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
+            <Flag className="h-5 w-5" strokeWidth={2} />
+          </span>
+          <span className="flex min-w-0 flex-col gap-1">
+            <SectionLabel>Next milestone · {relativeDays(next.days)}</SectionLabel>
+            <span className="text-lg font-bold leading-snug">{next.milestone.title} · {milestoneDate(next.milestone)}</span>
+            {next.milestone.reviews && <span className="text-sm">{next.milestone.reviews}</span>}
+          </span>
         </div>
       )}
       <ul className="flex flex-col gap-2.5">
@@ -129,12 +132,13 @@ export function OverviewView({
               className={cn(OUTLINE_TILE, 'flex w-full flex-col gap-1.5 px-4 py-3.5 text-left hover:border-foreground', FOCUS)}
               data-testid={`team-row-${row.title.toLowerCase()}`}
             >
-              <span className="flex w-full items-center gap-2">
+              <span className="flex w-full items-center gap-3">
+                <IconTile icon={OVERVIEW_ICON[row.title] ?? 'objective'} size="sm" />
                 <span className="flex-1 text-base font-bold">{row.title}</span>
                 <span className="text-sm font-semibold tabular-nums">{row.value}</span>
                 <Chevron />
               </span>
-              <span className="text-sm leading-snug">{row.body}</span>
+              <span className="pl-10 text-sm leading-snug">{row.body}</span>
             </button>
           </li>
         ))}
@@ -181,6 +185,54 @@ export function OverviewView({
   )
 }
 
+/** Each overview row's icon, by its title (`overviewRows`). */
+const OVERVIEW_ICON: Record<string, TeamIcon> = {
+  Tasks: 'objective',
+  Blockers: 'risk',
+  Data: 'data',
+  Deliverables: 'report',
+  Handover: 'gap',
+}
+
+/** Every concept the tasks rely on, in the order of the work, once each. */
+function conceptsInOrder(project: TeamProject): string[] {
+  return [...new Set(project.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts)))]
+}
+
+/**
+ * The overview's head: the research question beside the figure of the first
+ * concept the work starts from, which opens that concept. A project whose
+ * concepts have no figure keeps the question alone.
+ */
+function ProjectHero({ project }: { project: TeamProject }) {
+  const figures = useTeamFigures()
+  const concepts = conceptsInOrder(project)
+  const fig = projectFigure(concepts, figures, project.title)
+  const qs = project.brief.researchQuestions
+  if (qs.length === 0 && !fig) return null
+  return (
+    <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden sm:flex-row')} data-testid="team-hero">
+      {fig && (
+        <button
+          type="button"
+          onClick={() => openConceptOverlay(concepts, concepts.indexOf(fig.concept))}
+          className={cn('flex shrink-0 items-center justify-center border-b border-border bg-ground p-4 sm:w-56 sm:border-b-0 sm:border-r', FOCUS)}
+          aria-label={`Read ${fig.concept}`}
+        >
+          <VaultPicture src={figureUrl(fig.concept) ?? ''} alt={fig.concept} className="h-36 w-full sm:h-40" />
+        </button>
+      )}
+      {qs.length > 0 && (
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 px-4 py-4">
+          <SectionLabel>{qs.length > 1 ? 'Research questions' : 'Research question'}</SectionLabel>
+          {qs.map(q => <p key={q} className="text-[17px] font-medium leading-snug">{q}</p>)}
+          {fig && <span className="text-[13px]">Starts from <b>{fig.concept}</b></span>}
+        </div>
+      )}
+    </section>
+  )
+}
+
 function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone }) {
   return (
     <span className={cn('shrink-0 rounded-full border-[1.5px] px-2.5 py-0.5 text-xs font-bold', TONE_PILL[tone])} data-tone={tone}>
@@ -221,8 +273,11 @@ export function TasksView({ project, state, names, editor, own }: { project: Tea
           const done = pips.filter(s => s === 'done').length
           return (
             <section key={objective.id} className="flex flex-col gap-1">
-              <h2 className="flex items-center gap-2.5 px-1 pb-1 text-[15px] font-bold leading-snug">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-[7px] border-[1.5px] border-foreground text-[13px] tabular-nums">{i + 1}</span>
+              <h2 className="flex items-center gap-3 px-1 pb-1 text-[15px] font-bold leading-snug">
+                <span className="relative shrink-0">
+                  <IconTile icon={iconFor(objective.title)} />
+                  <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-foreground px-1 text-[11px] font-extrabold tabular-nums text-background">{i + 1}</span>
+                </span>
                 <span className="min-w-0 flex-1">{objective.title}</span>
                 <span className="flex shrink-0 gap-[3px]" role="img" aria-label={`${done} of ${pips.length} done`} data-testid="team-pips">
                   {pips.map((st, k) => (
@@ -331,6 +386,7 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
           {full && <p className="text-sm leading-snug">{full}</p>}
           {status !== 'not-started' && <p className={cn('text-[13px] font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</p>}
           {task.gate && <p className="text-[13px] leading-snug">{task.gate}</p>}
+          <ConceptFigures names={task.concepts} />
           <ConceptChips names={task.concepts} />
           {onEdit && (
             <Button variant="edge" size="sm" className="self-start" onClick={onEdit} data-testid="team-task-edit">Edit</Button>
@@ -338,6 +394,35 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
         </div>
       )}
     </li>
+  )
+}
+
+/**
+ * The figures of a task's concepts, as a strip of small cards: what the task
+ * draws on, as the concept pages draw it. A tap opens the page. Concepts the
+ * vault has no figure for are left to their chips.
+ */
+function ConceptFigures({ names }: { names: string[] }) {
+  const pics = names.flatMap((name, i) => {
+    const src = figureUrl(name)
+    return src ? [{ name, i, src }] : []
+  })
+  if (pics.length === 0) return null
+  return (
+    <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Figures" data-testid="team-task-figures">
+      {pics.map(p => (
+        <li key={p.name} className="shrink-0">
+          <button
+            type="button"
+            onClick={() => openConceptOverlay(names, p.i)}
+            className={cn(OUTLINE_TILE, 'flex w-32 flex-col gap-1.5 p-2 text-left hover:border-foreground', FOCUS)}
+          >
+            <span className="grid h-20 place-items-center"><VaultPicture src={p.src} alt="" className="h-20 w-full" /></span>
+            <span className="line-clamp-2 text-[12px] font-semibold leading-tight">{p.name}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -357,6 +442,32 @@ function openVaultPage(source: TeamDataSource, sources: TeamDataSource[]) {
 
 const TIER_ORDER: readonly DataTier[] = ['shared-agreement', 'city', 'public', 'to-confirm']
 
+/** Where a tier's data comes from, as its icon. */
+const TIER_ICON: Record<DataTier, LucideIcon> = {
+  'shared-agreement': Handshake,
+  city: Landmark,
+  public: Globe,
+  'to-confirm': HelpCircle,
+}
+
+/** A source's picture: its vault page's cover, else its tier's icon in a tile. */
+function SourceThumb({ source }: { source: TeamDataSource }) {
+  const cover = coverUrl(source.page)
+  if (cover) {
+    return (
+      <span className="grid h-12 w-10 shrink-0 place-items-center overflow-hidden rounded-[6px] border border-border bg-ground" data-testid="team-source-cover">
+        <VaultPicture src={cover} alt="" fit="cover" className="h-full w-full" />
+      </span>
+    )
+  }
+  const Icon = TIER_ICON[source.tier]
+  return (
+    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] border-[1.5px] border-foreground" aria-hidden>
+      <Icon className="h-5 w-5" strokeWidth={1.75} />
+    </span>
+  )
+}
+
 export function DataView({ project, state, editor, now }: { project: TeamProject; state: TeamState; editor: TeamEditor | null; now: number }) {
   const sources = project.brief.dataSources
   const [open, setOpen] = useState<TeamDataSource | null>(null)
@@ -370,10 +481,14 @@ export function DataView({ project, state, editor, now }: { project: TeamProject
         if (items.length === 0) return null
         return (
           <section key={tier} className="flex flex-col gap-2">
-            <SectionLabel>{DATA_TIER_LABEL[tier]}</SectionLabel>
+            <SectionLabel className="flex items-center gap-2">
+              {(() => { const Icon = TIER_ICON[tier]; return <Icon className="h-4 w-4" strokeWidth={2} aria-hidden /> })()}
+              {DATA_TIER_LABEL[tier]}
+            </SectionLabel>
             <ul className={cn(OUTLINE_CARD, 'px-4')}>
               {items.map(source => (
-                <li key={source.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-12 items-center gap-3 py-2.5 text-[15px]')} data-testid="team-source" data-tier={tier}>
+                <li key={source.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 items-center gap-3 py-2.5 text-[15px]')} data-testid="team-source" data-tier={tier}>
+                  <SourceThumb source={source} />
                   {source.page && pathToEntryRef(source.page) ? (
                     <button
                       type="button"
@@ -452,6 +567,7 @@ function DeliverablesSection({ project, state, own, editor }: { project: TeamPro
           const meta = [d.optional && 'Optional', d.reviewer && `Reviewer: ${d.reviewer}`].filter(Boolean).join(' · ')
           return (
             <li key={d.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 items-center gap-3 py-2.5')} data-testid="team-deliverable">
+              <IconTile icon={deliverableIcon(d.title)} />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 {st?.url && !restricted ? (
                   <a href={st.url} target="_blank" rel="noreferrer" className={cn('flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline', FOCUS)}>
@@ -493,16 +609,22 @@ function DeliverablesSection({ project, state, own, editor }: { project: TeamPro
 
 // ── Team ────────────────────────────────────────────────────────────────────
 
-function PeopleList({ label, people }: { label: string; people: { name: string; role: string }[] }) {
+function PeopleList({ label, people, org }: { label: string; people: { name: string; role: string }[]; org?: boolean }) {
   if (people.length === 0) return null
   return (
     <section className="flex flex-col gap-2">
-      <SectionLabel>{label}</SectionLabel>
+      <SectionLabel className="flex items-center gap-2">
+        {org && <Building2 className="h-4 w-4" strokeWidth={2} aria-hidden />}
+        {label}
+      </SectionLabel>
       <ul className={cn(OUTLINE_CARD, 'px-4')}>
         {people.map((p, i) => (
-          <li key={`${p.name}-${i}`} className={cn(OUTLINE_ROW_RULE, 'flex flex-col gap-0.5 py-2.5')}>
-            <span className="text-[15px] font-semibold">{p.name}</span>
-            <span className="text-[13px]">{p.role}</span>
+          <li key={`${p.name}-${i}`} className={cn(OUTLINE_ROW_RULE, 'flex items-center gap-3 py-2.5')}>
+            <PersonDisc initials={initials(p.name)} className={org ? 'border-[1.5px] border-foreground bg-ground text-foreground' : undefined} />
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-[15px] font-semibold">{p.name}</span>
+              <span className="text-[13px]">{p.role}</span>
+            </span>
           </li>
         ))}
       </ul>
@@ -532,6 +654,7 @@ export function TeamMembersView({ project, state, members, mentors, editor, now 
         <PeopleList
           key={org}
           label={org}
+          org
           people={project.brief.contacts.filter(c => c.org === org).map(c => ({ name: c.name, role: c.provides ? `${c.role}. ${c.provides}` : c.role }))}
         />
       ))}
@@ -566,9 +689,11 @@ export function TeamMembersView({ project, state, members, mentors, editor, now 
 
 /** One part of the brief, folded under its title. */
 function Fold({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
+  const icon = BRIEF_ICON[title] ?? 'book'
   return (
     <details open={open} className={cn(OUTLINE_ROW_RULE, 'group')}>
       <summary className={cn('flex min-h-12 cursor-pointer list-none items-center gap-3 py-2.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden', FOCUS)}>
+        <TeamIconGlyph icon={icon} />
         <span className="flex-1">{title}</span>
         <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
       </summary>

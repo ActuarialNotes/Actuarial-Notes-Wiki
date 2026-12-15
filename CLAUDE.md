@@ -2555,6 +2555,8 @@ modules that read directly from the repo root:
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
 - `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
   each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
+- `virtual:team-media` — the concept figures' file names and each resource page's first picture,
+  for the Community Projects screens' pictures (`lib/teamMedia.ts`, read only by their lazy chunk)
 - `virtual:store-books` — the Store's textbook aisle: the `Resources/Books` textbooks with
   an ISBN that an exam assigns, with each exam's chapters (`lib/storeBooks.ts`, ~20 KB)
 - `virtual:seo-pages` — every exam, concept and resource page, described (`lib/seo.ts`).

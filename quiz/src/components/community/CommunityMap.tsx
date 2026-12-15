@@ -19,12 +19,17 @@
 // pins it with its name, and a button in its corner goes back to the city or
 // the globe.
 //
+// Once a city is chosen the lists are the point of the screen, so the map is
+// drawn `mini`: a small tile in the corner of the list, the city and what is in
+// reach as dots with no names and no controls, which the page grows in place
+// (and `onCollapse` shrinks again).
+//
 // Drawn on a canvas in the two colours of the page (read off the element, so
 // the theme is followed), and still under reduced motion: the globe holds and
 // a move between views is a cut.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, LocateFixed, Minus, Plus } from 'lucide-react'
+import { ArrowLeft, LocateFixed, Minimize2, Minus, Plus } from 'lucide-react'
 import { geoCircle, geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
@@ -110,6 +115,10 @@ export interface CommunityMapProps {
   focus?: MapFocus | null
   /** Back from the place to the city or the globe. */
   onClearFocus?: () => void
+  /** Shrink the map back to its tile (a button in its top right corner). */
+  onCollapse?: () => void
+  /** A small tile: no names, no controls, nothing to point at; the page wraps it in a button. */
+  mini?: boolean
   className?: string
 }
 
@@ -135,7 +144,7 @@ const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, focus = null, onClearFocus, className }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, focus = null, onClearFocus, onCollapse, mini = false, className }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -169,10 +178,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     width: 0,
     height: 0,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule },
+    props: { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule, mini },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule, mini }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -185,7 +194,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   }, [])
 
   // What only a close view needs, the first time a city is chosen or the reader zooms in.
-  const wantsDetail = home !== null || focus !== null || zoomedIn
+  const wantsDetail = !mini && (home !== null || focus !== null || zoomedIn)
   useEffect(() => {
     if (!wantsDetail) return
     let alive = true
@@ -301,6 +310,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     // Ctrl (or ⌘) and the wheel zoom, as does a trackpad's pinch; the wheel alone scrolls the page and says how.
     let hintTimer = 0
     const onWheel = (e: WheelEvent) => {
+      if (s.props.mini) return
       if (!e.ctrlKey && !e.metaKey) {
         setHint(true)
         window.clearTimeout(hintTimer)
@@ -514,6 +524,19 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   const recentreLabel = focus ? `Back to ${focus.label}` : home ? `Back to ${home.label.split(',')[0]}` : 'Zoom out to the globe'
   const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
+  if (mini) {
+    return (
+      <div
+        ref={boxRef}
+        data-testid="community-map-mini"
+        data-view={focus ? 'place' : home ? 'city' : 'globe'}
+        className={cn('pointer-events-none relative h-full w-full overflow-hidden bg-ground text-foreground', className)}
+      >
+        <canvas ref={canvasRef} aria-hidden className="block" />
+      </div>
+    )
+  }
+
   return (
     <div
       ref={boxRef}
@@ -567,6 +590,18 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
           {backTo}
+        </button>
+      )}
+      {onCollapse && (
+        <button
+          type="button"
+          onClick={onCollapse}
+          data-testid="community-map-collapse"
+          aria-label="Shrink the map"
+          title="Shrink the map"
+          className={cn(MAP_BUTTON, 'absolute right-2.5 top-2.5')}
+        >
+          <Minimize2 className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
         </button>
       )}
       <div className="absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2">
@@ -631,8 +666,8 @@ function easeOut(t: number): number {
   return 1 - Math.pow(1 - t, 3)
 }
 
-function projectionFor(view: MapView, width: number, height: number) {
-  const radius = Math.min(width, height) / 2 - PAD
+function projectionFor(view: MapView, width: number, height: number, pad = PAD) {
+  const radius = Math.min(width, height) / 2 - pad
   return geoOrthographic()
     .rotate([-view.lng, -view.lat])
     .scale(viewScale(view, radius))
@@ -655,11 +690,12 @@ type Live = {
     geo: Geometry | null
     detail: Detail | null
     graticule: GeoPermissibleObjects
+    mini: boolean
   }
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
-  const { cities, home, radiusKm, marks, what, focus, geo, detail, graticule } = s.props
+  const { cities, home, radiusKm, marks, what, focus, geo, detail, graticule, mini } = s.props
   const canvas = ctx.canvas
   const style = getComputedStyle(canvas.parentElement ?? canvas)
   const ink = style.color
@@ -667,7 +703,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const font = style.fontFamily
 
   const view = s.view
-  const projection = projectionFor(view, width, height)
+  const projection = projectionFor(view, width, height, mini ? 2 : PAD)
   const path = geoPath(projection, ctx)
   const centre: [number, number] = [view.lng, view.lat]
   const facing = (lng: number, lat: number) => geoDistance([lng, lat], centre) < Math.PI / 2 - 0.02
@@ -770,6 +806,8 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     b.x0 >= 2 && b.x1 <= width - 2 && b.y0 >= 2 && b.y1 <= height - 2 &&
     !taken.some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)
   const place = (text: string, x: number, y: number, gap: number, weight: number, size: number, alpha = 1): boolean => {
+    // A tile is too small to name anything.
+    if (mini) return false
     ctx.font = `${weight} ${size}px ${font}`
     const w = ctx.measureText(text).width
     const half = size * 0.65
@@ -797,6 +835,17 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     const p = projection([focus.lng, focus.lat])
     if (p) taken.push({ x0: p[0] - 12, x1: p[0] + 12, y0: p[1] - 12, y1: p[1] + 12 })
     if (p) place(focus.label, p[0], p[1], 16, 700, 15)
+    // The rest of what is listed, as dots beside the pin, named where they fit.
+    for (const m of marks) {
+      if (Math.abs(m.lat - focus.lat) < 0.05 && Math.abs(m.lng - focus.lng) < 0.05) continue
+      if (!facing(m.lng, m.lat)) continue
+      const q = projection([m.lng, m.lat])
+      if (!q) continue
+      s.tips.push({ x: q[0], y: q[1], title: m.label, sub: countLine(m.count, what) })
+      taken.push({ x0: q[0] - 5, x1: q[0] + 5, y0: q[1] - 5, y1: q[1] + 5 })
+      dot(q[0], q[1], mini ? 2.5 : 4)
+      place(m.label, q[0], q[1], 8, 600, 12)
+    }
     if (detail && near > 0) {
       let named = 0
       for (const t of townsInView(detail.towns, view, [focus])) {
@@ -901,7 +950,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     place(homeCity, homePt[0], homePt[1], 14, 700, 14)
   }
   for (const { m, x, y } of shown) {
-    dot(x, y, 4)
+    dot(x, y, mini ? 2.5 : 4)
     place(m.label, x, y, 8, 600, 12)
   }
 
@@ -925,10 +974,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
 
   if (homePt) {
     ctx.beginPath()
-    ctx.arc(homePt[0], homePt[1], 9, 0, Math.PI * 2)
+    ctx.arc(homePt[0], homePt[1], mini ? 6 : 9, 0, Math.PI * 2)
     ctx.strokeStyle = ink
     ctx.lineWidth = 2
     ctx.stroke()
-    dot(homePt[0], homePt[1], 5)
+    dot(homePt[0], homePt[1], mini ? 3.5 : 5)
   }
 }

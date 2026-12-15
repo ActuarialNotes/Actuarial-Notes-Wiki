@@ -187,7 +187,8 @@ events on their own calendar. The logic is `lib/community/calendar.ts` (pure, te
 ## The calendar
 
 Added 2026-12-14 (`lib/community/calendarView.ts`, `components/community/CommunityCalendar.tsx`).
-The Calendar tab shows one calendar as a month, Sunday first, with no map and no city button.
+The Calendar tab shows one calendar as a month, Sunday first, with no city button. Its list's
+heading carries the map's tile when the day or month listed has an event in person (see "The map").
 
 - **Which calendar** is the first chip row, on the address as `?cal=` (`resolveSource`): **Yours**
   (the default: every event replied to, and every meeting of a group followed), **Groups you
@@ -333,6 +334,14 @@ isn't in the catalogue.
 Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.tsx` over
 `lib/community/map.ts`), above the lists.
 
+**The map leads only while no city is chosen** (2026-12-15), when the globe is how a city is picked.
+With a city the lists are the screen and the map is a **tile** (`mini`: no names, no controls) in
+the corner of the *Near* heading; on Calendar, in the corner of the day's or month's heading, the
+first event in person pinned and the others as dots. Tapping the tile **grows the map in place**
+above the same list, so planning never leaves the screen; its shrink button (top right) puts the
+tile back. A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
+another day moves the pin to that day's events.
+
 - **No city chosen:** a globe turning slowly (`GLOBE_SPEED`, tilted north by `GLOBE_TILT`), every
   city in the catalogue a dot (`mapCities`), the busiest six with a pulsing ring and named where
   the name fits. Tapping a city chooses it; dragging turns the globe, which picks up its spin
@@ -346,8 +355,8 @@ Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.
   into view and flies to that city (`placeView`, a span of `PLACE_SPAN`), pinned and named with the
   towns round it, whether or not a city is chosen (`data-view="place"`). *Back to <city>* (or
   *Back to the globe*) in the map's corner returns; changing the city, the reach or the tab does too.
-  Calendar and Posts draw no map, so from a popup opened there it first goes to Events (an event)
-  or Groups (a group) and shows the place on that tab's map.
+  Posts draws no map, so from a popup opened there it first goes to Events (an event) or Groups
+  (a group) and shows the place on that tab's map.
 - **Zoom and move** (2026-12-15), in every view: **+** and **−** in the bottom corner (by twice, round
   the centre; − off on the whole globe), a double click or tap zooms in round that point, Ctrl or ⌘
   with the wheel (and a trackpad's pinch) zooms round the cursor, two fingers pinch and move it on a

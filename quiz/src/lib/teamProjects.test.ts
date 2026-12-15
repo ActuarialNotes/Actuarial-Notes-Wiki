@@ -46,8 +46,8 @@ const RAW_BRIEF = {
     { id: 'bad' },
   ],
   dataSources: [
-    { id: 'd1', name: 'Flood calls', tier: 'shared-agreement', neededBy: '2027-02-01', url: 'https://leak.example' },
-    { id: 'd2', name: 'Census', tier: 'public', url: 'https://census.example' },
+    { id: 'd1', name: 'Flood calls', tier: 'shared-agreement', neededBy: '2027-02-01', url: 'https://leak.example', page: 'Resources/Data/Leak.md' },
+    { id: 'd2', name: 'Census', tier: 'public', url: 'https://census.example', page: 'Resources/Data/Census Profile, 2021 Census of Population (Statistics Canada - 2022).md' },
     { id: 'd3', name: 'Exposure', tier: 'to-confirm' },
   ],
   deliverables: [
@@ -109,6 +109,15 @@ describe('parseBrief', () => {
   it('never links shared data, whatever the file says', () => {
     expect(brief.dataSources.find(d => d.id === 'd1')?.url).toBeUndefined()
     expect(brief.dataSources.find(d => d.id === 'd2')?.url).toBe('https://census.example')
+  })
+
+  it('keeps a vault page only for a public source, and only a vault path', () => {
+    expect(brief.dataSources.find(d => d.id === 'd1')?.page).toBeUndefined()
+    expect(brief.dataSources.find(d => d.id === 'd2')?.page).toBe('Resources/Data/Census Profile, 2021 Census of Population (Statistics Canada - 2022).md')
+    const odd = (page: string) => parseBrief({ ...RAW_BRIEF, dataSources: [{ id: 'p', name: 'P', tier: 'public', page }] })?.dataSources[0].page
+    expect(odd('https://example.com/x.md')).toBeUndefined()
+    expect(odd('Resources/../secret.md')).toBeUndefined()
+    expect(odd('Concepts/Stage-Damage Curve.md')).toBe('Concepts/Stage-Damage Curve.md')
   })
 
   it("names a task on its row by its short title, else its title", () => {

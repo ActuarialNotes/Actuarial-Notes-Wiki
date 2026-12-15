@@ -1,7 +1,8 @@
 // A team project's views (docs/team-projects.md): Overview (with the brief
 // folded at its foot), Tasks (with the deliverables at theirs), Data and Team. Each is read from the brief and the team's
 // state through lib/teamProjects.ts; none accepts a file, and shared data is a
-// name and a status, never a link. With an `editor` (a viewer who may change
+// name and a status, never a link. A public source with a vault page opens it
+// in the reader. With an `editor` (a viewer who may change
 // the project), a task, a milestone, a deliverable, a shared source and this
 // week's update each open their popup in TeamEdits.tsx; without one the view
 // is read only.
@@ -20,6 +21,8 @@ import {
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
+import { openPagesOverlay } from '@/hooks/useConceptPopup'
+import { pathToEntryRef } from '@/lib/wikiRoutes'
 import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { LevelSquares } from '@/components/LevelSquare'
@@ -340,6 +343,18 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
+/**
+ * A public source with a page in the vault opens it in the reader, over the
+ * project; Previous and Next walk the other sources that have one.
+ */
+function openVaultPage(source: TeamDataSource, sources: TeamDataSource[]) {
+  const withPages = sources.flatMap(s => {
+    const ref = s.page ? pathToEntryRef(s.page) : null
+    return ref ? [{ id: s.id, ref }] : []
+  })
+  openPagesOverlay(withPages.map(p => p.ref), Math.max(0, withPages.findIndex(p => p.id === source.id)))
+}
+
 const TIER_ORDER: readonly DataTier[] = ['shared-agreement', 'city', 'public', 'to-confirm']
 
 export function DataView({ project, state, editor, now }: { project: TeamProject; state: TeamState; editor: TeamEditor | null; now: number }) {
@@ -359,7 +374,17 @@ export function DataView({ project, state, editor, now }: { project: TeamProject
             <ul className={cn(OUTLINE_CARD, 'px-4')}>
               {items.map(source => (
                 <li key={source.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-12 items-center gap-3 py-2.5 text-[15px]')} data-testid="team-source" data-tier={tier}>
-                  {source.url ? (
+                  {source.page && pathToEntryRef(source.page) ? (
+                    <button
+                      type="button"
+                      onClick={() => openVaultPage(source, items)}
+                      className={cn(ROW_BUTTON, 'flex items-center gap-3')}
+                      data-testid="team-source-page"
+                    >
+                      <span className="flex-1">{source.name}</span>
+                      <Chevron />
+                    </button>
+                  ) : source.url ? (
                     <a href={source.url} target="_blank" rel="noreferrer" className={cn('flex flex-1 items-center gap-2 underline-offset-4 hover:underline', FOCUS)}>
                       <span className="flex-1">{source.name}</span>
                       <ExternalLink className="h-4 w-4 shrink-0" aria-label="Opens in a new tab" />

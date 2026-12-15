@@ -24,7 +24,7 @@
  * run this from your own machine, never from the app.
  */
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const [file, ...flags] = process.argv.slice(2)
 const dryRun = flags.includes('--dry-run')
@@ -49,6 +49,9 @@ function check() {
     if (!Array.isArray(p.brief?.objectives) || p.brief.objectives.length === 0) problems.push(`project ${p.id}: a brief needs objectives`)
     for (const d of p.brief?.dataSources ?? []) {
       if (d.tier !== 'public' && d.url) problems.push(`project ${p.id}: ${d.id} is not public and must carry no link`)
+      if (d.page && d.tier !== 'public') problems.push(`project ${p.id}: ${d.id} is not public and must name no vault page`)
+      // The page a public source opens in the reader: a vault file that exists.
+      if (d.page && !existsSync(new URL(`../../${d.page}`, import.meta.url))) problems.push(`project ${p.id}: ${d.id}'s page ${d.page} is not in the vault`)
     }
   }
   for (const i of seed.invites ?? []) if (!cohorts.has(i.cohort_id)) problems.push(`invite ${i.code}: no cohort ${i.cohort_id}`)

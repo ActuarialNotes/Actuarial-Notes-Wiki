@@ -332,18 +332,25 @@ export const useConceptPopup = create<ConceptPopupState>((set, get) => ({
  * the pane above an overlay the tap came from.
  */
 export function openConceptOverlay(names: string[], index = 0, options: { raised?: boolean } = {}): void {
-  if (names.length === 0) return
+  openPagesOverlay(names.map(name => ({ kind: 'concept' as const, name })), index, options)
+}
+
+/**
+ * `openConceptOverlay` for any vault page — a resource page as well as a
+ * concept (`pathToEntryRef` turns a vault path into one).
+ */
+export function openPagesOverlay(refs: WikiEntryRef[], index = 0, options: { raised?: boolean } = {}): void {
+  if (refs.length === 0) return
   const state = useConceptPopup.getState()
-  // The reader is already open: the concept stacks on the page being read,
+  // The reader is already open: the page stacks on the page being read,
   // like a link followed there, so closing it returns to that page.
   if (state.open) {
-    const name = names[Math.max(0, Math.min(index, names.length - 1))]
-    state.pushPage(state.pageIndex, { kind: 'concept', name })
+    state.pushPage(state.pageIndex, refs[Math.max(0, Math.min(index, refs.length - 1))])
     if (options.raised) useConceptPopup.setState({ raised: true })
     return
   }
   state.openAt(
-    names.map(name => ({ kind: 'concept' as const, name })),
+    refs,
     index,
     null,
     null,

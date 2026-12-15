@@ -85,8 +85,17 @@ export interface TeamDataSource {
   owner?: string
   /** A public source only: shared data is never linked. */
   url?: string
+  /**
+   * A public source only: the vault page that describes it
+   * (`Resources/Data/….md`), which the row opens in the reader instead of
+   * sending the reader out. The page's own Sources section carries the link.
+   */
+  page?: string
   neededBy?: string
 }
+
+/** A vault page a public source may point at: a resource or concept page's path. */
+export const VAULT_PAGE_PATH = /^(Resources\/[^/]+|Concepts)\/[^/]+\.md$/
 
 export interface TeamDeliverable {
   id: string
@@ -351,7 +360,9 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
       const tier = TIERS.find(t => t === r.tier) ?? 'public'
       // Shared data is never linked, whatever the file says.
       const url = tier === 'public' ? optStr(r.url) : undefined
-      return { id: str(r.id), name: str(r.name), tier, owner: optStr(r.owner), url, neededBy: ISO_DATE.test(str(r.neededBy)) ? str(r.neededBy) : undefined }
+      const pagePath = tier === 'public' ? optStr(r.page) : undefined
+      const page = pagePath && VAULT_PAGE_PATH.test(pagePath) && !pagePath.split('/').includes('..') ? pagePath : undefined
+      return { id: str(r.id), name: str(r.name), tier, owner: optStr(r.owner), url, page, neededBy: ISO_DATE.test(str(r.neededBy)) ? str(r.neededBy) : undefined }
     }).filter(d => d.id && d.name),
     deliverables: arr(b.deliverables).map(d => {
       const r = obj(d)

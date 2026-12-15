@@ -3,7 +3,7 @@ import { ExternalLink, FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { GetCopyMenu } from '@/components/wiki/GetCopyMenu'
-import { isPdfSource, type ResourceMeta } from '@/lib/resourceMeta'
+import { copySiteName, isPdfSource, type ResourceMeta } from '@/lib/resourceMeta'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 import type { WikiTitleAction } from '@/components/wiki/WikiArticle'
 
@@ -182,7 +182,9 @@ export function ResourceCopyAction({
   if (!meta.getCopyUrl) return null
   const className = main ? cn(MAIN_ACTION, given) : given
   const isPdf = isPdfSource(meta)
-  const copyLabel = isPdf ? 'Read PDF' : 'Get a copy'
+  // A link to a web page says where it goes: "View on ClimateData.ca".
+  const site = copySiteName(meta)
+  const copyLabel = isPdf ? 'Read PDF' : site ? `View on ${site}` : 'Get a copy'
   return (
     // A control, not fine print: getting hold of the source is the one
     // action this card offers, so it takes the same shape as every other
@@ -218,7 +220,7 @@ export function ResourceCopyAction({
         href={meta.getCopyUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Get a copy of ${meta.title ?? 'this resource'}`}
+        aria-label={site ? `View ${meta.title ?? 'this resource'} on ${site}` : `Get a copy of ${meta.title ?? 'this resource'}`}
         className={cn('inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
       >
         <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />

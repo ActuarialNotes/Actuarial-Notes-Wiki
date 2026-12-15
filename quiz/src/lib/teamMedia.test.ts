@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import media from 'virtual:team-media'
 import {
-  buildTeamMedia, conceptFigurePath, deliverableIcon, figureFileName, firstPicture, iconFor, projectFigure,
+  availableLinks, buildTeamMedia, conceptFigurePath, deliverableIcon, figureFileName, firstPicture, iconFor, linkKey, projectFigure, sourcePagePath,
 } from './teamMedia'
 
 describe('figures', () => {
@@ -57,5 +57,38 @@ describe('icons', () => {
     expect(deliverableIcon('Final presentation')).toBe('slides')
     expect(deliverableIcon('Code repository')).toBe('code')
     expect(deliverableIcon('Technical report')).toBe('report')
+  })
+})
+
+describe("a public source's page", () => {
+  const page = (link: string) => `---\nTitle: "T"\nAvailable from: "[site](${link})"\n---\nBody https://elsewhere.example/x`
+  it('reads one address two ways as one key', () => {
+    expect(linkKey('https://WWW.Example.ca/a/b/#top')).toBe('example.ca/a/b')
+    expect(linkKey('https://example.ca/a/b')).toBe('example.ca/a/b')
+    expect(linkKey('https://example.ca/a/?x=1')).toBe('example.ca/a?x=1')
+    expect(linkKey('http://example.ca/a')).toBeNull()
+  })
+  it("reads only the front matter's Available from line", () => {
+    expect(availableLinks(page('https://example.ca/doc.pdf'))).toEqual(['https://example.ca/doc.pdf'])
+    expect(availableLinks('Available from: https://example.ca/doc.pdf')).toEqual([])
+  })
+  it('finds the page by the link, the page the brief names first, and none for a shared link', () => {
+    const m = buildTeamMedia([], [
+      { path: 'Resources/Data/A.md', markdown: page('https://example.ca/a/') },
+      { path: 'Resources/Data/B.md', markdown: page('https://example.ca/hub') },
+      { path: 'Resources/Data/C.md', markdown: page('https://example.ca/hub') },
+    ])
+    expect(m.links).toEqual({ 'example.ca/a': 'Resources/Data/A.md' })
+    expect(sourcePagePath({ url: 'https://www.example.ca/a' }, m.links)).toBe('Resources/Data/A.md')
+    expect(sourcePagePath({ url: 'https://example.ca/a', page: 'Resources/Data/Z.md' }, m.links)).toBe('Resources/Data/Z.md')
+    expect(sourcePagePath({ url: 'https://example.ca/hub' }, m.links)).toBeUndefined()
+    expect(sourcePagePath({ url: 'https://example.ca/constructor' }, m.links)).toBeUndefined()
+    expect(sourcePagePath({}, m.links)).toBeUndefined()
+  })
+  it('carries the vault: a source linked to a document opens its resource page', () => {
+    expect(sourcePagePath({ url: 'https://climatedata.ca/resource/idf-data-and-climate-change/' }, media.links))
+      .toBe('Resources/Books/IDF Data and Climate Change (ClimateData.ca - 2025).md')
+    expect(sourcePagePath({ url: 'https://onlinelibrary.wiley.com/doi/10.1111/risa.70305' }, media.links))
+      .toBe('Resources/Papers/Designing Flood Insurance to Maximize Public Benefits in High-Risk Areas (Bourdeau-Brien et al. - 2026).md')
   })
 })

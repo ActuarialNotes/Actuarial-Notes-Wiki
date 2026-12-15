@@ -254,7 +254,11 @@ objectives, no non-public source carries a link or a vault page, every
 mentors by email among existing accounts. A public source may name the vault
 page that describes it (`"page": "Resources/Data/….md"`): its row on the Data
 view then opens that page in the reader, over the project, instead of linking
-out, and Previous / Next walk the other sources with a page. Tests use a made-up cohort
+out, and Previous / Next walk the other sources with a page. A source that names no
+page still opens one when a resource page gives the source's own link as its
+`Available from` (`sourcePagePath` in `lib/teamMedia.ts`, the links from
+`virtual:team-media`; a link two pages give matches neither). Only a source the
+vault has no page for links out. Tests use a made-up cohort
 (`lib/teamProjects.test.ts`, `e2e/team-projects.spec.ts`).
 
 ## Not built yet

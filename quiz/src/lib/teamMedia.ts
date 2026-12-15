@@ -11,9 +11,14 @@ export interface TeamMedia {
   figures: string[]
   /** A resource or concept page's path → the vault path of its first picture. */
   covers: Record<string, string>
+  /**
+   * The address a resource page says its document is available from (`linkKey`)
+   * → that page's path. An address two pages give is left out.
+   */
+  links: Record<string, string>
 }
 
-export const EMPTY_TEAM_MEDIA: TeamMedia = { figures: [], covers: {} }
+export const EMPTY_TEAM_MEDIA: TeamMedia = { figures: [], covers: {}, links: {} }
 
 const IMAGE_EXT = /\.(png|jpe?g|gif|svg|webp|avif)$/i
 
@@ -42,14 +47,51 @@ export function firstPicture(markdown: string): string | null {
   return path.startsWith('Media/') && !path.split('/').includes('..') ? path : null
 }
 
+/**
+ * An address as the key two spellings of it share: no scheme, `www.`, hash or
+ * trailing slash, the host in lower case. Null for anything but an https link.
+ */
+export function linkKey(url: string): string | null {
+  const m = /^https:\/\/([^/?#\s]+)([^#\s]*)/i.exec(url.trim())
+  if (!m) return null
+  return m[1].toLowerCase().replace(/^www\./, '') + m[2].replace(/\/+(?=\?|$)/, '')
+}
+
+/** The https links on a resource page's `Available from:` line, in its front matter. */
+export function availableLinks(markdown: string): string[] {
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)
+  const line = front && /^Available from:(.*)$/m.exec(front[1])
+  return line ? line[1].match(/https:\/\/[^\s)"'\]]+/g) ?? [] : []
+}
+
+/**
+ * The vault page a public source opens in the reader: the page the brief names,
+ * else the resource page that gives the source's own link as where its document
+ * is available from. Undefined when the vault has no page for it.
+ */
+export function sourcePagePath(source: { page?: string; url?: string }, links: Record<string, string>): string | undefined {
+  if (source.page) return source.page
+  const key = source.url ? linkKey(source.url) : null
+  return key && Object.prototype.hasOwnProperty.call(links, key) ? links[key] : undefined
+}
+
 /** The build's picture list from the figure files and the pages' text. */
 export function buildTeamMedia(figureFiles: string[], pages: { path: string; markdown: string }[]): TeamMedia {
   const covers: Record<string, string> = {}
+  const links: Record<string, string> = {}
+  const shared = new Set<string>()
   for (const page of pages) {
     const pic = firstPicture(page.markdown)
     if (pic) covers[page.path] = pic
+    for (const url of availableLinks(page.markdown)) {
+      const key = linkKey(url)
+      if (!key || links[key] === page.path) continue
+      if (key in links) shared.add(key)
+      else links[key] = page.path
+    }
   }
-  return { figures: figureFiles.filter(f => f.endsWith('.svg')).sort(), covers }
+  for (const key of shared) delete links[key]
+  return { figures: figureFiles.filter(f => f.endsWith('.svg')).sort(), covers, links }
 }
 
 // ---------------------------------------------------------------------------

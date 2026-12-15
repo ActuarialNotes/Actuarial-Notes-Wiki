@@ -8,7 +8,7 @@ import {
   CircleDot, SlidersHorizontal,
 } from 'lucide-react'
 import media from 'virtual:team-media'
-import { conceptFigurePath, type TeamIcon } from '@/lib/teamMedia'
+import { conceptFigurePath, sourcePagePath, type TeamIcon } from '@/lib/teamMedia'
 import { vaultMediaUrl } from '@/lib/vaultAssets'
 
 export const TEAM_ICON: Record<TeamIcon, LucideIcon> = {
@@ -46,6 +46,11 @@ export function coverUrl(pagePath: string | undefined): string | null {
   if (!pagePath) return null
   const pic = media.covers[pagePath]
   return pic ? vaultMediaUrl(pic) ?? null : null
+}
+
+/** The vault page a public source opens in the reader, or undefined (`sourcePagePath`). */
+export function sourcePage(source: { page?: string; url?: string }): string | undefined {
+  return sourcePagePath(source, media.links)
 }
 
 /** A concept's figure, as a URL the app serves, or null when the vault draws none. */

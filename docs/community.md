@@ -260,10 +260,15 @@ its title, and the show, when, and an episode's length. A row opens a popup:
   address.
 - **A video** plays as soon as its popup opens, muted (a browser starts a video on its own only
   without sound), in YouTube's player from the privacy-enhanced host (`youtube-nocookie.com`,
-  `youtubeEmbedUrl`: `autoplay=1&mute=1&playsinline=1`). The reader turns the sound on in the
-  player; reaching into it takes the speaker through `lib/audioFocus.ts` (the window's `blur` with
-  the frame focused), so the daily podcast or a class stops. Changed 2026-12-15: it was a frame with
-  a play button.
+  `youtubeEmbedUrl`: `autoplay=1&mute=1&controls=0&playsinline=1`, captions and cards off,
+  `enablejsapi=1`). **None of YouTube's own chrome shows**: the frame has no controls and takes no
+  taps (a layer over it takes them, since a tap on the player raises its title bar, big pause
+  button and logo). The popup draws its own two buttons in the corner, **Sound on** / **Mute** and
+  pause / play (a tap on the picture pauses or plays too), and drives the player by the IFrame
+  API's messages (`youtubeMessage`), reading back what it reports (`readYoutubeInfo`). Sound on
+  takes the speaker through `lib/audioFocus.ts`, so the daily podcast or a class stops, and anything
+  that takes it back pauses the video. Changed 2026-12-15: it was a frame with a play button, then
+  YouTube's own player with its overlay.
 - **An article** is read there: the feed's own words as paragraphs, cut at 12,000 characters, with
   *Read on <site>* for the rest.
 - Each ends with the one filled button out, *About <group>* when the publisher is in the catalogue,

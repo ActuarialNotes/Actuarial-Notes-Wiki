@@ -801,6 +801,7 @@ function BriefPartBody({ part }: { part: BriefPart }) {
           {part.risks.map(r => (
             <li key={r.id} className="flex flex-col gap-0.5 text-sm leading-snug">
               <span className="text-[15px] font-semibold">{r.risk}</span>
+              {r.trigger && <span><b>Watch for:</b> {r.trigger}</span>}
               <span>{r.mitigation}</span>
               <span className="text-[13px]">Owner: {r.owner}</span>
             </li>

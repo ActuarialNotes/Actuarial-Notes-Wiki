@@ -30,7 +30,7 @@ import { ExamSyllabusButton } from '@/components/wiki/ExamSyllabusButton'
 import { ExamSittingInfoButton } from '@/components/wiki/ExamSittingInfoButton'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { FloatingSearchBack } from '@/components/FloatingSearchBar'
-import { ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
+import { FOCUS_DIM, ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
@@ -570,6 +570,17 @@ function WikiExamPage() {
   useConceptHighlight(shelfRef, `${examFileName}.md`)
 
   const partOf = (i: number) => page?.objectives[i]?.part ?? null
+  // A pill of the open objective in the reader: everything but it and the
+  // line that names it dims, the exam's status line above the page too.
+  const focusing = !!reading && openIndex !== null
+    && !!page?.objectives[openIndex]?.concepts.some(p => p.name.toLowerCase() === reading.toLowerCase())
+  useEffect(() => {
+    if (!focusing) return
+    const root = document.documentElement
+    root.setAttribute('data-concept-focus', '')
+    return () => root.removeAttribute('data-concept-focus')
+  }, [focusing])
+  const dimmed = cn('transition-opacity', focusing && FOCUS_DIM)
   // Today's plan in this exam's colour, even for an exam visited out of focus
   // (the root's tint is the exam in focus's — components/PlanTint.tsx).
   const planColour = progressKey ? examAccentVivid(progressKey) : undefined
@@ -586,7 +597,7 @@ function WikiExamPage() {
 
       {page && (
         <>
-          <header className="flex flex-col gap-[18px] px-1">
+          <header className={cn('flex flex-col gap-[18px] px-1', dimmed)}>
             <div className="flex flex-col gap-1.5">
               <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
               {subjectLine && <p className="text-base">{subjectLine}</p>}
@@ -623,10 +634,12 @@ function WikiExamPage() {
             {page.objectives.map((objective, i) => (
               <div key={`${objective.name}-${i}`} className="contents">
                 {objective.part && objective.part !== partOf(i - 1) && (
-                  <h2 className="px-2 pt-3 text-base font-bold">{objective.part}</h2>
+                  <h2 className={cn('px-2 pt-3 text-base font-bold', dimmed)}>{objective.part}</h2>
                 )}
+                <div className={cn('flex flex-col', focusing && openIndex !== i && dimmed)}>
                 <ObjectiveCard
                   objective={objective}
+                  focusing={focusing && openIndex === i}
                   figures={figures?.[i] ?? null}
                   open={openIndex === i}
                   onToggle={e => {
@@ -640,11 +653,12 @@ function WikiExamPage() {
                   from={wikiExamId}
                   onOpenPill={onOpenPill}
                 />
+                </div>
               </div>
             ))}
           </div>
 
-          <div className={cn('mt-4 flex flex-col px-1', page.objectives.length === 0 && 'mt-6')}>
+          <div className={cn('mt-4 flex flex-col px-1', page.objectives.length === 0 && 'mt-6', dimmed)}>
             {sourceMaterial && sourceMaterial.entries.length > 0 && (
               <FootRow
                 label="Readings"

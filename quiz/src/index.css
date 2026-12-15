@@ -2830,3 +2830,8 @@ div.fc-mark { display: block; padding: 0.25em 0; }
   scroll-margin: 6rem;
 }
 tr.fc-current { outline-offset: -2px; }
+
+/* A concept from the exam page in the reader (pages/wiki/WikiExam.tsx): the
+   exam's status line above the page fades with the rest of it. */
+[data-dims-in-focus] { transition: opacity 200ms; }
+:root[data-concept-focus] [data-dims-in-focus] { opacity: 0.3; }

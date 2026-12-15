@@ -809,14 +809,18 @@ before touching that area**:
   Arctic Shift archive by `quiz/api/community-feed.js` and shown as posted; upcoming meetings and
   the communities themselves (forums, the CAS regional affiliates, local clubs, student
   associations), transcribed from their own pages into `data/communityEvents.ts` /
-  `data/communityPlaces.ts` with `source` and `checked`. Since 2026-11-30 it is **three tabs**,
-  Events, Groups and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
+  `data/communityPlaces.ts` with `source` and `checked`. Since 2026-11-30 it is tabs —
+  Events, Groups, **Calendar** (2026-12-14) and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
   groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
-  popup whose one filled button goes out (`components/community/`). Events and groups are followed from
-  their popups, leading Events and Groups under **Following**, and an event goes on the reader's calendar
-  (Google, Outlook, or an .ics file: `lib/community/calendar.ts`, all-day entries). City,
+  popup whose one filled button goes out (`components/community/`). An event is replied to (Going,
+  Interested, Not going) and a group followed from their popups, leading Events and Groups under
+  **Following**, and an event goes on the reader's calendar (Google, Outlook, or an .ics file:
+  `lib/community/calendar.ts`, all-day entries). The **Calendar** tab
+  (`components/community/CommunityCalendar.tsx` over `lib/community/calendarView.ts`) shows the
+  reader's own calendar, the groups followed together, one group's or every event as a month, days
+  with an event marked by the reply, filtered by reply. City,
   radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the

@@ -2,8 +2,9 @@
 // tabs, the one filter Posts carries, and what each tab lists under which
 // heading. Pure and tested; `pages/Community.tsx` draws it.
 //
-// Three tabs, one question each: Events (what is coming up), Groups (where to
-// join) and Posts (what people are saying). Posts has a topic filter, its
+// Four tabs, one question each: Events (what is coming up), Groups (where to
+// join), Calendar (when, on the reader's own calendar or a group's —
+// lib/community/calendarView.ts) and Posts (what people are saying). Posts has a topic filter, its
 // hundred posts being many; Groups has a kind filter, since the catalogue holds
 // societies, sections, clubs, affinity groups, webinars and volunteering side by
 // side. Events fit on a screen or two once sorted by distance.
@@ -23,11 +24,12 @@ import {
 } from './places'
 import { ROOT_TOPICS, isTopicId, type TopicId } from './topics'
 
-export type CommunityTab = 'events' | 'groups' | 'posts'
+export type CommunityTab = 'events' | 'groups' | 'calendar' | 'posts'
 
 export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = [
   { value: 'events', label: 'Events' },
   { value: 'groups', label: 'Groups' },
+  { value: 'calendar', label: 'Calendar' },
   { value: 'posts', label: 'Posts' },
 ]
 

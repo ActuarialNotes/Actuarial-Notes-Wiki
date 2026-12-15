@@ -3,7 +3,7 @@ import {
   EMPTY_TEAM_STATE, canEditProject, canEditUpdate, deliverableMoves, isCohortAdmin, isLink, isProjectMentor,
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
-  isOwnProject, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
+  initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
@@ -36,7 +36,7 @@ const RAW_BRIEF = {
   wording: ['Every price is labelled indicative.'],
   objectives: [
     { id: 'o1', title: 'Price today', tasks: [
-      { id: 't1', title: 'Count floods', kind: 'core', concepts: ['Pure Premium'] },
+      { id: 't1', title: 'Count floods from the flood-call records', short: 'Count floods', kind: 'core', concepts: ['Pure Premium'] },
       { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [] },
     ] },
     { id: 'o2', title: 'Price tomorrow', tasks: [
@@ -118,6 +118,19 @@ describe('parseBrief', () => {
     expect(odd('https://example.com/x.md')).toBeUndefined()
     expect(odd('Resources/../secret.md')).toBeUndefined()
     expect(odd('Concepts/Stage-Damage Curve.md')).toBe('Concepts/Stage-Damage Curve.md')
+  })
+
+  it("names a task on its row by its short title, else its title", () => {
+    expect(taskName(brief.objectives[0].tasks[0])).toBe('Count floods')
+    expect(brief.objectives[0].tasks[0].title).toBe('Count floods from the flood-call records')
+    expect(taskName(brief.objectives[0].tasks[1])).toBe('Cost a flood')
+  })
+
+  it("cuts a member's name to initials", () => {
+    expect(initials('Ada Lovelace')).toBe('AL')
+    expect(initials('Grace Brewster Hopper')).toBe('GH')
+    expect(initials('ada')).toBe('AD')
+    expect(initials('  ')).toBe('?')
   })
 
   it('refuses a brief with nothing to work', () => {
@@ -216,6 +229,21 @@ describe('progress and the overview', () => {
   it("counts this project's tasks, leaving a dropped one out", () => {
     expect(projectProgress(PROJECT, state)).toEqual({ done: 1, total: 3 })
     expect(objectiveProgress(PROJECT, state).map(o => o.progress)).toEqual([{ done: 1, total: 2 }, { done: 0, total: 1 }])
+  })
+
+  it("draws a section's tasks as pips, a dropped one left out", () => {
+    expect(objectivePips(PROJECT, state, brief.objectives[0])).toEqual(['done', 'not-started'])
+    expect(objectivePips(PROJECT, state, brief.objectives[1])).toEqual(['not-started'])
+  })
+
+  it('says what is next: core tasks first, one under way before one not started', () => {
+    expect(upNextTask(PROJECT, state)?.id).toBe('t2')
+    const going = { ...state, tasks: [...state.tasks, { projectId: 'flood', taskId: 't3', status: 'in-progress' as const, assignees: [] }] }
+    expect(upNextTask(PROJECT, going)?.id).toBe('t2')
+    const coreDone = { ...state, tasks: [...state.tasks, { projectId: 'flood', taskId: 't2', status: 'done' as const, assignees: [] }] }
+    expect(upNextTask(PROJECT, coreDone)?.id).toBe('t3')
+    const allDone = { ...coreDone, tasks: [...coreDone.tasks, { projectId: 'flood', taskId: 't3', status: 'dropped' as const, assignees: [] }] }
+    expect(upNextTask(PROJECT, allDone)).toBeNull()
   })
 
   it('says where each view stands, the newest blocker first and handover once data is in', () => {

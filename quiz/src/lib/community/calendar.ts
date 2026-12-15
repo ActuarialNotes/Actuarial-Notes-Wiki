@@ -12,20 +12,47 @@
 
 import { upcomingEvents, type CommunityEvent, type CommunityPlace } from './places'
 
-/** What the reader follows: event ids and group (place) ids, each once. */
+/**
+ * The reader's reply to an event: going, interested, or not going. No reply
+ * is the absence of one. A reply of going or interested puts the event on the
+ * Following list and the reader's own calendar; not going keeps it off the
+ * Following list even when its group is followed.
+ */
+export type Rsvp = 'going' | 'interested' | 'not-going'
+
+export const RSVPS: readonly { value: Rsvp; label: string }[] = [
+  { value: 'going', label: 'Going' },
+  { value: 'interested', label: 'Interested' },
+  { value: 'not-going', label: 'Not going' },
+]
+
+export function isRsvp(v: unknown): v is Rsvp {
+  return v === 'going' || v === 'interested' || v === 'not-going'
+}
+
+/** What the reader follows: their replies to events, by event id, and group (place) ids, each once. */
 export interface Follows {
-  events: string[]
+  rsvp: Readonly<Record<string, Rsvp>>
   groups: string[]
 }
 
-export const NO_FOLLOWS: Follows = { events: [], groups: [] }
+export const NO_FOLLOWS: Follows = { rsvp: {}, groups: [] }
 
-/** Read a stored value back, keeping only lists of strings. */
+/**
+ * Read a stored value back, keeping only replies and lists of strings. An
+ * event followed before replies existed (the old `events` list) reads as
+ * interested.
+ */
 export function parseFollows(raw: unknown): Follows {
   const ids = (v: unknown) => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string'))] : [])
   if (!raw || typeof raw !== 'object') return NO_FOLLOWS
   const r = raw as Record<string, unknown>
-  return { events: ids(r.events), groups: ids(r.groups) }
+  const rsvp: Record<string, Rsvp> = {}
+  for (const id of ids(r.events)) rsvp[id] = 'interested'
+  if (r.rsvp && typeof r.rsvp === 'object' && !Array.isArray(r.rsvp)) {
+    for (const [id, v] of Object.entries(r.rsvp as Record<string, unknown>)) if (isRsvp(v)) rsvp[id] = v
+  }
+  return { rsvp, groups: ids(r.groups) }
 }
 
 /** Follow or unfollow one id; a new follow goes first. */
@@ -33,8 +60,16 @@ export function toggled(list: readonly string[], id: string): string[] {
   return list.includes(id) ? list.filter(x => x !== id) : [id, ...list]
 }
 
-/** Why an event is on the Following list. */
-export type FollowReason = { kind: 'event' } | { kind: 'group'; group: CommunityPlace }
+/** Set a reply, or clear it with null (or by choosing the reply already given). */
+export function withRsvp(rsvp: Readonly<Record<string, Rsvp>>, id: string, reply: Rsvp | null): Record<string, Rsvp> {
+  const next = { ...rsvp }
+  if (reply === null || next[id] === reply) delete next[id]
+  else next[id] = reply
+  return next
+}
+
+/** Why an event is on the Following list: the reader's reply, or a group they follow. */
+export type FollowReason = { kind: 'event'; rsvp: Rsvp } | { kind: 'group'; group: CommunityPlace }
 
 export interface FollowedEvent {
   event: CommunityEvent
@@ -43,8 +78,9 @@ export interface FollowedEvent {
 
 /**
  * The events the reader follows, still to come, soonest first: every event
- * followed itself, and every meeting of a group followed. An event followed
- * both ways is listed once, as followed itself.
+ * they are going to or interested in, and every meeting of a group followed
+ * that they haven't said they'll miss. An event on both counts is listed
+ * once, by the reply.
  */
 export function followedEvents(
   follows: Follows,
@@ -55,7 +91,9 @@ export function followedEvents(
   const groups = new Map(places.filter(p => follows.groups.includes(p.id)).map(p => [p.id, p]))
   const out: FollowedEvent[] = []
   for (const event of upcomingEvents(events, today)) {
-    if (follows.events.includes(event.id)) out.push({ event, reason: { kind: 'event' } })
+    const reply = follows.rsvp[event.id]
+    if (reply === 'not-going') continue
+    if (reply) out.push({ event, reason: { kind: 'event', rsvp: reply } })
     else {
       const group = groups.get(event.host)
       if (group) out.push({ event, reason: { kind: 'group', group } })

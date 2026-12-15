@@ -22,7 +22,7 @@ const brief = (title: string) => ({
   release: 'Every price is labelled indicative.',
   objectives: [
     { id: 'o1', title: 'Price today', tasks: [
-      { id: 't1', title: 'Count the floods', kind: 'core', concepts: ['Pure Premium'] },
+      { id: 't1', title: 'Count the floods from the flood-call records', short: 'Count the floods', kind: 'core', concepts: ['Pure Premium'] },
       { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [] },
     ] },
   ],
@@ -101,7 +101,17 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-overview')).toBeVisible()
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await expect(page).toHaveURL(/view=tasks/)
-    await expect(page.getByTestId('team-task').first()).toHaveAttribute('data-status', 'done')
+    // Each task is one line: its short title, no status word; the next one outlined.
+    const rows = page.getByTestId('team-task')
+    await expect(rows.first()).toHaveAttribute('data-status', 'done')
+    await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Count the floods$/)
+    await expect(page.getByTestId('team-pips').first()).toHaveAttribute('aria-label', '1 of 2 done')
+    await expect(rows.nth(1)).toHaveAttribute('data-up-next', 'true')
+    await expect(page.getByTestId('team-up-next')).toContainText('Cost a flood')
+    // Opened, it says the rest: the full title and the concepts by name.
+    await expect(page.getByTestId('team-concept')).toHaveCount(0)
+    await rows.first().getByTestId('team-task-open').click()
+    await expect(page.getByTestId('team-task-detail')).toContainText('from the flood-call records')
     await expect(page.getByTestId('team-concept').first()).toContainText('Pure Premium')
 
     // The team's code: a script comes straight in, data needs its public source.
@@ -145,7 +155,10 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-deliverable').getByRole('link')).toHaveCount(0)
     await expect(page.getByTestId('team-deliverable-edit')).toHaveCount(0)
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await page.getByTestId('team-task-open').first().click()
+    await expect(page.getByTestId('team-task-detail')).toBeVisible()
     await expect(page.getByTestId('team-task-edit')).toHaveCount(0)
+    await expect(page.getByTestId('team-up-next')).toHaveCount(0)
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
     await expect(page.getByTestId('team-update-open')).toHaveCount(0)
 
@@ -166,16 +179,22 @@ test.describe('team projects', () => {
     await page.getByTestId('team-project-card').first().click()
     await expect(page.getByTestId('team-overview')).toBeVisible()
 
-    // A task: its status and who is on it.
+    // A task: Start puts the next one under way, with the reader on it.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
-    await page.getByTestId('team-task-edit').nth(1).click()
-    const task = page.getByTestId('team-task-sheet')
-    await task.getByRole('radio', { name: 'In progress' }).click()
-    await task.getByLabel('Ada (you)').check()
-    await task.getByRole('button', { name: 'Save' }).click()
-    await expect(task).toHaveCount(0)
+    await page.getByTestId('team-start').click()
     await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'in-progress')
     expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })
+    await expect(page.getByTestId('team-start')).toHaveText('Open')
+
+    // Its status and who is on it, edited from the open task.
+    await page.getByTestId('team-task').nth(1).getByTestId('team-task-edit').click()
+    const task = page.getByTestId('team-task-sheet')
+    await task.getByRole('radio', { name: 'Done' }).click()
+    await task.getByRole('button', { name: 'Save' }).click()
+    await expect(task).toHaveCount(0)
+    await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'done')
+    expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'done', assignees: [USER_ID] })
+    await expect(page.getByTestId('team-up-next')).toHaveCount(0)
 
     // This week's update: posted once, then edited.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()

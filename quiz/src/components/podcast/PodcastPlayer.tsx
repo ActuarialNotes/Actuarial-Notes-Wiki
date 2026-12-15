@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Gem, Headphones, Loader2, Maximize2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, Gem, Headphones, Loader2, Maximize2, X } from 'lucide-react'
 import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
 import { usePodcast, PODCAST_RATES, type PodcastEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, chapterLabel, clockLabel } from '@/lib/podcast'
@@ -59,6 +59,7 @@ function Pill({
 }) {
   const status = usePodcast(s => s.status)
   const time = usePodcast(s => s.time)
+  const stop = usePodcast(s => s.stop)
   const chapter = episode.chapters[chapterIndexAt(episode.chapters, time)]
 
   return (
@@ -70,10 +71,29 @@ function Pill({
         aria-expanded={expanded}
         aria-haspopup="dialog"
         aria-controls={expanded ? controls : undefined}
-        className="flex h-11 min-w-0 max-w-[16rem] items-center gap-3 rounded-full px-3.5 hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-11 min-w-0 max-w-[11rem] items-center gap-3 rounded-full px-3 hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:max-w-[16rem]"
       >
         <span className="truncate">{status === 'error' ? "Couldn't load the episode" : chapter ? chapterLabel(chapter) : "Today's episode"}</span>
         <span className="shrink-0 tabular-nums">{clockLabel(episode.seconds - time)}</span>
+      </button>
+      {/* The two ways out of the pill, spelled out: open the player, or end the episode. */}
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={expanded ? 'Minimise the player' : 'Open the player'}
+        title={expanded ? 'Minimise' : 'Open'}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {expanded ? <ChevronDown className="h-5 w-5" aria-hidden /> : <ChevronUp className="h-5 w-5" aria-hidden />}
+      </button>
+      <button
+        type="button"
+        onClick={stop}
+        aria-label="Stop and close the player"
+        title="End episode"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <X className="h-5 w-5" aria-hidden />
       </button>
     </div>
   )

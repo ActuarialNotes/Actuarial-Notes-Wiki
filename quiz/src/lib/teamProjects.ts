@@ -281,21 +281,22 @@ export function cohortRoute(cohortId: string): string {
   return `${TEAM_HOME}/${encodeURIComponent(cohortId)}`
 }
 
-export type TeamView = 'brief' | 'data' | 'code' | 'team'
+export type TeamView = 'brief' | 'tasks' | 'data' | 'code' | 'team'
 
 /**
- * A part of the Brief a link can open on: the tasks, or the deliverables at
- * their foot. Overview and Tasks were views of their own until 2026-12-15 (and
- * Deliverables until 2026-12-14); their old `?view=` links land here.
+ * A part of the Brief a link can open on: the deliverables. Overview was a
+ * view of its own until 2026-12-15 and Deliverables until 2026-12-14; their old
+ * `?view=` links land on the Brief. Tasks was folded into the Brief on
+ * 2026-12-15 and given its tab back the same day.
  */
-export type TeamSection = 'tasks' | 'deliverables'
+export type TeamSection = 'deliverables'
 
 /**
- * The project's views, in the order of the work: the brief (where it stands,
- * what it asks and the tasks that answer it), the data, the code, and the
+ * The project's views, in the order of the work: the brief (where it stands
+ * and what it asks), the tasks that answer it, the data, the code, and the
  * people with their weekly updates.
  */
-export const TEAM_VIEWS: readonly TeamView[] = ['brief', 'data', 'code', 'team']
+export const TEAM_VIEWS: readonly TeamView[] = ['brief', 'tasks', 'data', 'code', 'team']
 
 /**
  * The views a reader has. **Code**, the team's R, Python and spreadsheet
@@ -308,6 +309,7 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
 
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
   brief: 'Brief',
+  tasks: 'Tasks',
   data: 'Data',
   code: 'Code',
   team: 'Team',
@@ -326,7 +328,7 @@ export function resolveTeamView(requested: string | null, canEdit = true): TeamV
 
 /** The section a `?view=` asks to open on, if it names one. */
 export function teamSection(requested: string | null): TeamSection | null {
-  return requested === 'tasks' || requested === 'deliverables' ? requested : null
+  return requested === 'deliverables' ? requested : null
 }
 
 // ---------------------------------------------------------------------------
@@ -500,7 +502,7 @@ export function briefGroups(b: TeamProjectBrief): BriefGroup[] {
  * and the risks with the agreement. Each is a folded card that says in one
  * line what is inside; a section with nothing in it is left out.
  */
-export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'tasks' | 'deliverables' | 'risks'
+export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'deliverables' | 'risks'
 
 export interface BriefSectionSpec {
   id: BriefSectionId
@@ -536,10 +538,6 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
       summary: requested.length ? `${plural(b.dataSources.length, 'source')} · ${received} of ${requested.length} requested in` : plural(b.dataSources.length, 'source'),
     })
   }
-  if (b.objectives.length) {
-    const p = projectProgress(project, state)
-    out.push({ id: 'tasks', title: 'Tasks', short: 'Tasks', summary: `${plural(b.objectives.length, 'objective')} · ${p.done} of ${p.total} tasks done` })
-  }
   if (b.deliverables.length || milestones.length) {
     const t = deliverablesTally(project, state)
     const parts = [b.deliverables.length && `${plural(b.deliverables.length, 'deliverable')}, ${t.done} releasable`, milestones.length && plural(milestones.length, 'milestone')].filter(Boolean)
@@ -551,7 +549,7 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
   return out
 }
 
-/** The objective the Tasks section opens on: the one holding the task up next, else the first not finished. */
+/** The objective the Tasks view opens on: the one holding the task up next, else the first not finished. */
 export function currentObjectiveId(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): string | null {
   const next = upNextTask(project, state, milestones)
   const objectives = project.brief.objectives

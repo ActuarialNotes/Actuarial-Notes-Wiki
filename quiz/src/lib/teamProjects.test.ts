@@ -84,16 +84,16 @@ describe('routes', () => {
     expect(resolveTeamView('code', false)).toBe('brief')
   })
 
-  it('has four views in the order of the work, Code only for the team', () => {
-    expect([...TEAM_VIEWS]).toEqual(['brief', 'data', 'code', 'team'])
-    expect(teamViewsFor(false)).toEqual(['brief', 'data', 'team'])
+  it('has five views in the order of the work, Code only for the team', () => {
+    expect([...TEAM_VIEWS]).toEqual(['brief', 'tasks', 'data', 'code', 'team'])
+    expect(teamViewsFor(false)).toEqual(['brief', 'tasks', 'data', 'team'])
   })
 
-  it('lands the old Overview, Tasks and Deliverables links on the brief', () => {
+  it('lands the old Overview and Deliverables links on the brief, and Tasks on its tab', () => {
     expect(resolveTeamView('overview')).toBe('brief')
-    expect(resolveTeamView('tasks')).toBe('brief')
+    expect(resolveTeamView('tasks')).toBe('tasks')
     expect(resolveTeamView('deliverables', false)).toBe('brief')
-    expect(teamSection('tasks')).toBe('tasks')
+    expect(teamSection('tasks')).toBeNull()
     expect(teamSection('deliverables')).toBe('deliverables')
     expect(teamSection('overview')).toBeNull()
     expect(teamSection(null)).toBeNull()
@@ -521,7 +521,7 @@ describe('briefSections', () => {
     expect(bareIds).not.toContain('risks')
   })
 
-  it('opens Tasks on the objective holding the task up next', () => {
+  it('opens the Tasks view on the objective holding the task up next', () => {
     const first = PROJECT.brief.objectives[0]
     expect(currentObjectiveId(PROJECT, EMPTY_TEAM_STATE)).toBe(first.id)
     expect(objectiveOfTask(PROJECT, first.tasks[0].id)).toBe(first.id)
@@ -529,4 +529,4 @@ describe('briefSections', () => {
   })
 })
 
-const ORDER = ['problem', 'background', 'scope', 'data', 'tasks', 'deliverables', 'risks']
+const ORDER = ['problem', 'background', 'scope', 'data', 'deliverables', 'risks']

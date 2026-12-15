@@ -97,10 +97,12 @@ test.describe('team projects', () => {
     await expect(cards.first()).toContainText('Your project')
     await expect(cards.nth(1)).toContainText('Read only')
 
-    // The project opens on its brief: where it stands, then the tasks with their concepts.
+    // The project opens on its brief, every part folded; the tasks are a tab of their own.
     await cards.first().click()
     await expect(page.getByTestId('team-brief-view')).toBeVisible()
-    await expect(page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true })).toHaveCount(0)
+    await expect(page.getByTestId('team-tasks')).toHaveCount(0)
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
+    await expect(page).toHaveURL(/\?view=tasks$/)
     await expect(page.getByTestId('team-tasks')).toBeVisible()
     // Each task is one line: its short title, no status word; the next one outlined.
     const rows = page.getByTestId('team-task')
@@ -161,7 +163,7 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('team-deliverable')).toContainText('Briefing memo')
     await expect(page.getByTestId('team-deliverable').getByRole('link')).toHaveCount(0)
     await expect(page.getByTestId('team-deliverable-edit')).toHaveCount(0)
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await page.getByTestId('team-task-open').first().click()
     await expect(page.getByTestId('team-task-detail')).toBeVisible()
     await expect(page.getByTestId('team-task-edit')).toHaveCount(0)
@@ -186,9 +188,11 @@ test.describe('team projects', () => {
     await page.getByTestId('team-project-card').first().click()
     await expect(page.getByTestId('team-brief-view')).toBeVisible()
 
-    // A task: Start puts the next one under way, with the reader on it.
+    // A task: Start, at the Brief's foot, puts the next one under way with the reader on it, and opens it in Tasks.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Brief', exact: true }).click()
     await page.getByTestId('team-start').click()
+    await expect(page.getByTestId('team-tasks-view')).toBeVisible()
+    await expect(page.getByTestId('team-task-detail')).toBeVisible()
     await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'in-progress')
     expect(sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })
     await expect(page.getByTestId('team-start')).toHaveText('Open')

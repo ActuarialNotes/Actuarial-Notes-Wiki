@@ -1,15 +1,15 @@
 // A team project's views (docs/team-projects.md): Brief (where the project
-// stands, its tasks and deliverables, the milestones and the partner's brief
-// folded at its foot), Data and Team. Each is read from the brief and the team's
-// state through lib/teamProjects.ts; none accepts a file, and shared data is a
-// name and a status, never a link. A public source with a vault page opens it
-// in the reader. With an `editor` (a viewer who may change
-// the project), a task, a milestone, a deliverable, a shared source and this
-// week's update each open their popup in TeamEdits.tsx; without one the view
-// is read only.
+// stands, then the partner's brief as folded cards in PCPA's order, the
+// deliverables and milestones among them), Tasks, Data and Team. Each is read
+// from the brief and the team's state through lib/teamProjects.ts; none accepts
+// a file, and shared data is a name and a status, never a link. A public source
+// with a vault page opens it in the reader. With an `editor` (a viewer who may
+// change the project), a task, a milestone, a deliverable, a shared source and
+// this week's update each open their popup in TeamEdits.tsx; without one the
+// view is read only.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { BookOpenText, Building2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, ListChecks, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
+import { BookOpenText, Building2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
@@ -107,8 +107,14 @@ function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean 
 
 // ── Brief ────────────────────────────────────────────────────────────────
 
-/** Open sections and objectives per project, for the session: switching views keeps the brief as it was. */
-const openByProject = new Map<string, { sections: Set<BriefSectionId>; objectives: Set<string> }>()
+/** Open sections per project, for the session: switching views keeps the brief as it was. */
+const openByProject = new Map<string, Set<BriefSectionId>>()
+
+/** Open objectives per project, for the session: switching views keeps the tasks as they were. */
+const openObjectivesByProject = new Map<string, Set<string>>()
+
+/** A task the Brief's foot asked the Tasks view to show, once it opens. */
+let pendingTask: string | null = null
 
 /** The nearest ancestor that scrolls: the project page's view pane. */
 function scrollParent(el: HTMLElement | null): HTMLElement | null {
@@ -124,8 +130,9 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
  * where the project stands in two lines at the top, then every part of the
  * brief as a folded card that names it and says in a line what is inside. An
  * outline of chips stays at the top while the brief scrolls, marks the part
- * being read and opens the one chosen. Only Tasks starts open, on the
- * objective holding the task up next.
+ * being read and opens the one chosen. Every card starts folded. The tasks
+ * are a view of their own (`TasksView`); the foot names the one up next and
+ * opens it there.
  */
 export function BriefView({
   project, state, milestones, now, onOpen, editor, names, own, section,
@@ -138,29 +145,22 @@ export function BriefView({
   editor: TeamEditor | null
   names: Map<string, string>
   own: boolean
-  /** A part a link asked to open on (`?view=tasks`, `?view=deliverables`). */
+  /** A part a link asked to open on (`?view=deliverables`). */
   section?: TeamSection | null
 }) {
   const next = nextMilestone(milestones, now)
   const rows = overviewRows(project, state)
   const sections = briefSections(project, state, milestones)
   const [openMilestone, setOpenMilestone] = useState<TeamMilestone | null>(null)
-  const [openTask, setOpenTask] = useState<string | null>(null)
-  const [open, setOpen] = useState<Set<BriefSectionId>>(() => new Set(openByProject.get(project.id)?.sections ?? ['tasks']))
-  const [objectives, setObjectives] = useState<Set<string>>(() => {
-    const kept = openByProject.get(project.id)?.objectives
-    if (kept) return new Set(kept)
-    const current = currentObjectiveId(project, state, milestones)
-    return new Set(current ? [current] : [])
-  })
+  const [open, setOpen] = useState<Set<BriefSectionId>>(() => new Set(openByProject.get(project.id) ?? []))
   const [active, setActive] = useState<BriefSectionId | null>(sections[0]?.id ?? null)
   const rootRef = useRef<HTMLDivElement>(null)
   const chipsRef = useRef<HTMLElement>(null)
   const sectionEls = useRef(new Map<BriefSectionId, HTMLElement>())
-  const pendingScroll = useRef<string | null>(null)
+  const pendingScroll = useRef<BriefSectionId | null>(null)
   const holdUntil = useRef(0)
 
-  useEffect(() => { openByProject.set(project.id, { sections: open, objectives }) }, [project.id, open, objectives])
+  useEffect(() => { openByProject.set(project.id, open) }, [project.id, open])
 
   // Follow the scroll: the outline marks the section being read.
   useEffect(() => {
@@ -192,11 +192,8 @@ export function BriefView({
     if (!target) return
     pendingScroll.current = null
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const el = target.startsWith('task:')
-      ? document.querySelector(`[data-task="${target.slice(5)}"]`)
-      : sectionEls.current.get(target as BriefSectionId)
-    el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: target.startsWith('task:') ? 'center' : 'start' })
-  }, [open, objectives, openTask, active])
+    sectionEls.current.get(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }, [open, active])
 
   // Keep the current chip in view.
   useEffect(() => {
@@ -228,20 +225,9 @@ export function BriefView({
     })
     setActive(id)
   }
-  const toggleObjective = (id: string) => setObjectives(prev => {
-    const nextSet = new Set(prev)
-    if (nextSet.has(id)) nextSet.delete(id)
-    else nextSet.add(id)
-    return nextSet
-  })
   const showTask = (taskId: string) => {
-    const objective = objectiveOfTask(project, taskId)
-    holdUntil.current = Date.now() + 700
-    pendingScroll.current = `task:${taskId}`
-    setActive('tasks')
-    setOpen(prev => new Set(prev).add('tasks'))
-    if (objective) setObjectives(prev => new Set(prev).add(objective))
-    setOpenTask(taskId)
+    pendingTask = taskId
+    onOpen('tasks')
   }
   const allOpen = sections.length > 0 && sections.every(x => open.has(x.id))
   const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(x => x.id)))
@@ -268,8 +254,6 @@ export function BriefView({
         return parts('boundaries').map(part => <BriefPart key={part.title} part={part} />)
       case 'data':
         return <DataSummary project={project} state={state} onOpen={() => onOpen('data')} />
-      case 'tasks':
-        return <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} objectives={objectives} onToggleObjective={toggleObjective} />
       case 'deliverables':
         return (
           <>
@@ -398,7 +382,6 @@ const SECTION_ICON: Record<BriefSectionId, LucideIcon> = {
   background: BookOpenText,
   scope: Crosshair,
   data: Database,
-  tasks: ListChecks,
   deliverables: Send,
   risks: ShieldAlert,
 }
@@ -608,6 +591,70 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
 /**
+ * The Tasks view: each objective's tasks, folded under its title and its pips,
+ * opening on the objective holding the task up next, with that task held at
+ * the foot for those who may change the project.
+ */
+export function TasksView({ project, state, milestones, now, editor, names }: {
+  project: TeamProject
+  state: TeamState
+  milestones: TeamMilestone[]
+  now: number
+  editor: TeamEditor | null
+  names: Map<string, string>
+}) {
+  const [openTask, setOpenTask] = useState<string | null>(null)
+  const [objectives, setObjectives] = useState<Set<string>>(() => {
+    const kept = openObjectivesByProject.get(project.id)
+    if (kept) return new Set(kept)
+    const current = currentObjectiveId(project, state, milestones)
+    return new Set(current ? [current] : [])
+  })
+  const scrollTo = useRef<string | null>(null)
+  useEffect(() => { openObjectivesByProject.set(project.id, objectives) }, [project.id, objectives])
+
+  const showTask = (taskId: string) => {
+    const objective = objectiveOfTask(project, taskId)
+    scrollTo.current = taskId
+    if (objective) setObjectives(prev => new Set(prev).add(objective))
+    setOpenTask(taskId)
+  }
+  // Arriving from the Brief's foot: show the task it named.
+  useEffect(() => {
+    if (!pendingTask) return
+    const task = pendingTask
+    pendingTask = null
+    showTask(task)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useLayoutEffect(() => {
+    const id = scrollTo.current
+    if (!id) return
+    scrollTo.current = null
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    document.querySelector(`[data-task="${id}"]`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+  }, [objectives, openTask])
+
+  const toggleObjective = (id: string) => setObjectives(prev => {
+    const nextSet = new Set(prev)
+    if (nextSet.has(id)) nextSet.delete(id)
+    else nextSet.add(id)
+    return nextSet
+  })
+  return (
+    <>
+      <div className={PAGE} data-testid="team-tasks-view">
+        {project.brief.objectives.length === 0
+          ? <p className="text-[15px]">This brief lists no tasks yet.</p>
+          : <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} objectives={objectives} onToggleObjective={toggleObjective} />}
+      </div>
+      {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
+    </>
+  )
+}
+
+
+/**
  * The task up next for those who may change the project, held at the foot of
  * the Brief: Start puts the team member on it and the task under way, Open
  * opens it in the list.
@@ -656,8 +703,8 @@ function TasksSection({ project, state, names, editor, milestones, now, open, se
 
   if (project.brief.objectives.length === 0) return null
   return (
-      <div className="-mx-2 flex flex-col gap-2" data-testid="team-tasks">
-        {total.total > 0 && <span className="px-2 text-[13px] font-semibold tabular-nums">{total.done} of {total.total} done</span>}
+      <div className="flex flex-col gap-2" data-testid="team-tasks">
+        {total.total > 0 && <CountedLabel label="Tasks" count={`${total.done} of ${total.total} done`} />}
         {project.brief.objectives.map((objective, i) => {
           const pips = objectivePips(project, state, objective)
           const done = pips.filter(s => s === 'done').length

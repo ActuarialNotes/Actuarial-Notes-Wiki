@@ -9,7 +9,7 @@ import { TeamViewNav } from '@/components/team/TeamViewNav'
 import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ProjectCardLink, SectionLabel, TermLine } from '@/components/team/TeamParts'
 import {
-  BriefView, DataView, TeamMembersView, type TeamEditor,
+  BriefView, DataView, TasksView, TeamMembersView, type TeamEditor,
 } from '@/components/team/TeamViews'
 import { TeamImportDialog } from '@/components/team/TeamImportDialog'
 import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
@@ -233,6 +233,7 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
           {view === 'brief' ? <BriefView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} editor={editor} names={names} own={own || canEdit} section={section} />
+            : view === 'tasks' ? <TasksView project={project} state={data.state} milestones={milestones} now={now} editor={editor} names={names} />
             : view === 'data' ? <DataView project={project} state={data.state} editor={editor} now={now} />
             : <TeamMembersView project={project} state={data.state} milestones={milestones} names={names} members={members} mentors={mentors} editor={editor} now={now} />}
         </div>

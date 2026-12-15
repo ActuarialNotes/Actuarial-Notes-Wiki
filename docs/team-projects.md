@@ -20,7 +20,7 @@ card on Apply, no cohort, no project.
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…` | The invite code (prefilled from the link the lead mentor sends); signs in first if needed. |
 | `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
-| `/apply/team/<cohort>/<project>?view=…` | A project's four views, in the order of the work: **Brief** (where the project stands, then every part of the brief as a folded card in PCPA's order, Tasks open: `briefSections`), Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). Overview and Tasks were two views until 2026-12-15 (Deliverables and Brief until 2026-12-14); `?view=tasks` and `?view=deliverables` open the Brief at their section (`teamSection`), and `?view=overview` opens the Brief. One history entry, so Back leaves the project. |
+| `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: **Brief** (where the project stands, then every part of the brief as a folded card in PCPA's order: `briefSections`), **Tasks**, Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). Overview was a view until 2026-12-15 (Deliverables until 2026-12-14); `?view=deliverables` opens the Brief at that card (`teamSection`), and `?view=overview` opens the Brief. Tasks was folded into the Brief on 2026-12-15 and given its tab back the same day. One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);
@@ -33,13 +33,12 @@ data, the handover: `overviewRows`) — then a sticky row of outline chips that 
 being read and opens the one chosen, then each part of the brief as a **folded card** that names
 it and says in one line what is inside (`briefSections`, in PCPA's order): The problem (the
 research question and figure, the problem, objectives, what success looks like, the photos),
-Background, Scope, Data sets (each source's status and Open Data), **Tasks**, What to hand in
-(the deliverables and the milestones) and Risks and agreement. Only Tasks starts open, and on
-the objective holding the task up next (`currentObjectiveId`); every objective folds. What is
-open is kept per project for the session. `?view=tasks` and `?view=deliverables` open their card
-(`BriefView`'s `section`), and the foot's Open opens Tasks, the task's objective and the task.
+Background, Scope, Data sets (each source's status and Open Data), What to hand in (the
+deliverables and the milestones) and Risks and agreement. Every card starts folded; what is open
+is kept per project for the session. `?view=deliverables` opens its card (`BriefView`'s
+`section`). The foot names the task up next; Start or Open goes to the **Tasks** view on it.
 
-The **tasks**, in the Brief's Tasks card, are a list of one-line rows under each objective's title and its pips (one square
+The **tasks**, a view of their own (`TasksView`), are a list of one-line rows under each objective's title and its pips, every objective folding and the one holding the task up next open (`currentObjectiveId`) (one square
 per task, filled when done, half filled while under way, a dropped task left out). A row is
 the task's ring (its status, with no word beside it), its name, a dashed Stretch or Cut first
 tag, a level square per concept and the initials of who is on it. The name is the brief's

@@ -4,15 +4,15 @@
 // where the thing lives. An event's organiser and a group's next meeting are
 // rows of the list that open the other popup.
 //
-// Under the button out sit the reader's own: on an event, a **reply** (Going,
-// Interested, Not going — the first two put it on the Following list and the
-// reader's calendar) with the calendar button beside it, and nothing else: the
-// Where row opens the map and the organiser's page is the foot line's link,
-// so an event has two rows of buttons, not five; on a group, **Follow** (its meetings then join both) and
-// **View its calendar**; and on either, **Add to calendar**
-// (Google Calendar, Outlook, or an iCalendar file for Apple Calendar and the
-// rest — `lib/community/calendar.ts`). Both are outlined: the button out stays
-// the one filled button.
+// Under the button out sit the reader's own, on one row: on an event, a
+// **reply** (Going, Interested, Not going — the first two put it on the
+// Following list and the reader's calendar) with **Add to calendar** beside it
+// as an icon (Google Calendar, Outlook, or an iCalendar file for Apple Calendar
+// and the rest — `lib/community/calendar.ts`); on a group, **Follow** (its
+// meetings then join both) with its meetings' calendar file beside it. Nothing
+// else is a button: the Where / Meets in row opens the map, a group's Calendar
+// row its calendar, and the organiser's page or a group's events page is a
+// link in the foot line. The button out stays the one filled button.
 //
 // Every fact is the catalogue's or the feed's, as transcribed (the rule in
 // docs/community.md); the line at the foot says where it was read and when.
@@ -125,18 +125,6 @@ function FactButton({ label, children, onClick, testId, ariaLabel, icon }: { lab
 /** Past this, a value reads better on a line of its own. */
 const isLong = (text: string) => text.length > 28
 
-const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
-
-/** The secondary button: the place on the Community map, the popup closed. */
-function ViewInMap({ onClick }: { onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} data-testid="community-view-in-map" className={SECONDARY}>
-      <MapPin className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-      View in map
-    </button>
-  )
-}
-
 function OutLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={OUT_LINK}>
@@ -147,6 +135,10 @@ function OutLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const readOn = (day: string) => eventDateLabel(day, null)
+
+/** A square outlined button holding one icon, beside a wider control. */
+const ICON_BUTTON =
+  'inline-flex min-h-[48px] w-[50px] shrink-0 items-center justify-center rounded-3xl border-[1.5px] border-foreground hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 const EDGE = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2 px-4')
 
@@ -331,10 +323,7 @@ export function EventPopup({
           title="Add to calendar"
           onClick={() => setCalendars(c => !c)}
           data-testid="community-add-calendar"
-          className={cn(
-            'inline-flex w-[50px] shrink-0 items-center justify-center rounded-3xl border-[1.5px] border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            calendars ? 'bg-foreground text-ground' : 'hover:bg-foreground/5',
-          )}
+          className={cn(ICON_BUTTON, calendars && 'bg-foreground text-ground hover:bg-foreground')}
         >
           <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
         </button>
@@ -435,7 +424,20 @@ export function GroupPopup({
             {PLACE_KIND_LABEL[place.kind]}
           </span>
         </Fact>
-        {place.location && <Fact label="Meets in">{cityLabel(place.location)}</Fact>}
+        {place.location &&
+          (onViewInMap ? (
+            <FactButton
+              label="Meets in"
+              onClick={onViewInMap}
+              testId="community-view-in-map"
+              ariaLabel={`Meets in ${cityLabel(place.location)}. View in map`}
+              icon={<MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
+            >
+              {cityLabel(place.location)}
+            </FactButton>
+          ) : (
+            <Fact label="Meets in">{cityLabel(place.location)}</Fact>
+          ))}
         {place.covers && <Fact label="Serves">{place.covers}</Fact>}
         {!place.location && place.country && <Fact label="Country">{countryName(place.country)}</Fact>}
         {place.audience && <Fact label="For">{place.audience}</Fact>}
@@ -447,35 +449,50 @@ export function GroupPopup({
             {eventDateLabel(next.start, next.end)}
           </FactButton>
         )}
+        <FactButton
+          label="Calendar"
+          onClick={onViewCalendar}
+          testId="community-group-view-calendar"
+          ariaLabel="View its calendar"
+          icon={<CalendarDays className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
+        >
+          {meetings.length === 0 ? 'No meetings listed' : meetings.length === 1 ? '1 meeting' : `${meetings.length} meetings`}
+        </FactButton>
       </Facts>
       {stats && <GroupFigures stats={stats} now={now} />}
       {people}
       <p className="text-base leading-normal">{place.description}</p>
       {media}
       <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
-      {place.eventsUrl && (
-        <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-          Its events page
-          <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-        </a>
-      )}
-      {onViewInMap && place.location && <ViewInMap onClick={onViewInMap} />}
-      <button type="button" onClick={onViewCalendar} className={SECONDARY} data-testid="community-group-view-calendar">
-        <CalendarDays className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-        View its calendar
-      </button>
-      <div className={cn('grid gap-2', meetings.length > 0 && 'grid-cols-2')}>
-        <FollowButton following={following} onToggle={onFollow} what={place.name} />
+      <div className="flex gap-2">
+        <div className="min-w-0 flex-1">
+          <FollowButton following={following} onToggle={onFollow} what={place.name} />
+        </div>
         {meetings.length > 0 && (
-          <button type="button" onClick={() => downloadIcs(meetings, place.short ?? place.name)} className={EDGE} data-testid="community-group-calendar">
+          <button
+            type="button"
+            onClick={() => downloadIcs(meetings, place.short ?? place.name)}
+            aria-label={meetings.length === 1 ? 'Add its meeting to your calendar' : `Add its ${meetings.length} meetings to your calendar`}
+            title="Add to calendar"
+            className={ICON_BUTTON}
+            data-testid="community-group-calendar"
+          >
             <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
-            {meetings.length === 1 ? 'Add its meeting' : `Add ${meetings.length} meetings`}
           </button>
         )}
       </div>
       {following && <p className="text-sm">Its meetings are listed under Following on Events and on your calendar.</p>}
       <p className="text-sm">
-        From its own page, read {readOn(place.checked)}.
+        From its own page
+        {place.eventsUrl && (
+          <>
+            {' '}and{' '}
+            <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" data-testid="community-group-events-page">
+              its events page
+            </a>
+          </>
+        )}
+        , read {readOn(place.checked)}.
         {stats && (
           <>
             {' '}Figures from{' '}

@@ -45,9 +45,18 @@ import { cn } from '@/lib/utils'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { openResourcePage } from './openResource'
 import { useToolCard } from './useToolCard'
+import { SimpleTool } from './SimpleTool'
+import { isSimpleTool } from '@/lib/toolSimple'
 
 
-export function ToolCard({
+type ToolCardProps = Parameters<typeof FullToolCard>[0]
+
+/** A tool's card: the simple card (title, picture, sliders) for a tool `lib/toolSimple.ts` names, the full one otherwise. */
+export function ToolCard(props: ToolCardProps) {
+  return isSimpleTool(props.spec.id) ? <SimpleTool {...props} /> : <FullToolCard {...props} />
+}
+
+function FullToolCard({
   spec,
   initialInput,
   onOpenMethod,

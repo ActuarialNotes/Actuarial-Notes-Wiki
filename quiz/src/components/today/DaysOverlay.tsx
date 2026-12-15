@@ -1,5 +1,7 @@
 // **Days practised**, an overlay on Today opened from the debrief's circles:
-// the days of one exam's practice over 7, 30 or 90 days as shaded squares, a
+// the days of one exam's practice over 7, 30 or 90 days as circles, drawn as
+// the debrief draws its week (a ring for a day not practised, shaded by how
+// much was answered on a day that was), a
 // day opened into its questions (`DayView`). It was a section of Analytics.
 // Lazy, with the Analytics screen.
 
@@ -22,8 +24,14 @@ import { Popup } from '@/components/ui/Popup'
 import { DayView } from './AnalyticsViews'
 import { CloseButton } from './SyllabusPanel'
 
-/** The calendar's shades, no answers to the busiest day. */
-const CELL_SHADE = ['bg-border', 'bg-foreground/25', 'bg-foreground/50', 'bg-foreground/75', 'bg-foreground'] as const
+/** The calendar's shades, no answers (an empty ring) to the busiest day. */
+const CELL_SHADE = [
+  'border-border',
+  'border-transparent bg-foreground/25',
+  'border-transparent bg-foreground/50',
+  'border-transparent bg-foreground/75',
+  'border-foreground bg-foreground',
+] as const
 
 const dayOf = (iso: string) => localDayKey(new Date(iso))
 
@@ -137,12 +145,16 @@ function DaysBody({
 
       <p className="flex items-baseline gap-2">
         <span className="text-[34px] font-bold leading-none tabular-nums">{active}</span>
-        <span className="text-[15px]">of {cells.length}{pooled ? ` squares, ${cells[0].days} days each` : ' days'}</span>
+        <span className="text-[15px]">of {cells.length}{pooled ? ` circles, ${cells[0].days} days each` : ' days'}</span>
       </p>
 
       <div className={cn('grid gap-1.5', cells.length <= 7 ? 'grid-cols-7' : 'grid-cols-[repeat(10,minmax(0,1fr))] sm:grid-cols-[repeat(15,minmax(0,1fr))]')}>
         {cells.map((c, i) => {
-          const cls = cn('aspect-square w-full rounded-[6px]', CELL_SHADE[c.shade])
+          const cls = cn(
+            'aspect-square w-full rounded-full border-[1.5px]',
+            CELL_SHADE[c.shade],
+            i === cells.length - 1 && c.shade === 0 && 'border-foreground',
+          )
           const d = !pooled && c.answered > 0 ? trend.days.find(x => x.day === c.day) : undefined
           const cell = d ? (
             <button

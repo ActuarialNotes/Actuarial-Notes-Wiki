@@ -6,7 +6,9 @@
 //
 // Under the button out sit the reader's own: on an event, a **reply** (Going,
 // Interested, Not going — the first two put it on the Following list and the
-// reader's calendar); on a group, **Follow** (its meetings then join both) and
+// reader's calendar) with the calendar button beside it, and nothing else: the
+// Where row opens the map and the organiser's page is the foot line's link,
+// so an event has two rows of buttons, not five; on a group, **Follow** (its meetings then join both) and
 // **View its calendar**; and on either, **Add to calendar**
 // (Google Calendar, Outlook, or an iCalendar file for Apple Calendar and the
 // rest — `lib/community/calendar.ts`). Both are outlined: the button out stays
@@ -100,19 +102,20 @@ function Fact({ label, children, stacked = false }: { label: string; children: R
 }
 
 /** A fact that opens something: the other popup. */
-function FactButton({ label, children, onClick, testId }: { label: string; children: ReactNode; onClick: () => void; testId?: string }) {
+function FactButton({ label, children, onClick, testId, ariaLabel, icon }: { label: string; children: ReactNode; onClick: () => void; testId?: string; ariaLabel?: string; icon?: ReactNode }) {
   return (
     <div>
       <button
         type="button"
         onClick={onClick}
         data-testid={testId}
+        aria-label={ariaLabel}
         className={cn(FACT, 'text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
       >
         <dt className="shrink-0 font-semibold">{label}</dt>
         <dd className="flex items-center gap-1 text-right">
           {children}
-          <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+          {icon ?? <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
         </dd>
       </button>
     </div>
@@ -259,6 +262,8 @@ export function EventPopup({
   // The one filled button goes where the reader signs up, while they still can.
   const register = reg?.url && status?.state !== 'closed' ? reg.url : null
   const photo = eventPhoto(event)
+  // The venue's row opens the map, rather than a button of its own.
+  const mappable = !!onViewInMap && !event.virtual && !!event.location
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
       {photo && <PlacePhoto photo={photo} />}
@@ -266,10 +271,22 @@ export function EventPopup({
       <Facts>
         <Fact label="When">{eventDateLabel(event.start, event.end)}</Fact>
         {event.time && <Fact label="Time">{event.time}</Fact>}
-        <Fact label="Where">
-          {where}
-          {event.hybrid && !event.virtual && <span className="block">or online</span>}
-        </Fact>
+        {mappable ? (
+          <FactButton label="Where" onClick={onViewInMap!} testId="community-view-in-map"
+            ariaLabel={`${where}. View in map`}
+            icon={<MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
+          >
+            <span>
+              {where}
+              {event.hybrid && <span className="block">or online</span>}
+            </span>
+          </FactButton>
+        ) : (
+          <Fact label="Where">
+            {where}
+            {event.hybrid && !event.virtual && <span className="block">or online</span>}
+          </Fact>
+        )}
         {distance && <Fact label={`From ${home!.label}`}>{distance}</Fact>}
         {host ? (
           <FactButton label="Organiser" onClick={onOpenHost} testId="community-event-host">
@@ -302,27 +319,34 @@ export function EventPopup({
           {reg && <p className="text-base leading-normal">{reg.how}</p>}
         </section>
       )}
-      {register ? (
-        <>
-          <OutLink href={register}>Register</OutLink>
-          {register !== event.url && (
-            <a href={event.url} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-              Open the organiser’s page
-              <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-            </a>
+      <OutLink href={register ?? event.url}>{register ? 'Register' : 'Open the organiser’s page'}</OutLink>
+      <div className="flex gap-2">
+        <div className="min-w-0 flex-1">
+          <RsvpChoice reply={reply} onReply={onReply} what={event.title} />
+        </div>
+        <button
+          type="button"
+          aria-expanded={calendars}
+          aria-label="Add to calendar"
+          title="Add to calendar"
+          onClick={() => setCalendars(c => !c)}
+          data-testid="community-add-calendar"
+          className={cn(
+            'inline-flex w-[50px] shrink-0 items-center justify-center rounded-3xl border-[1.5px] border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            calendars ? 'bg-foreground text-ground' : 'hover:bg-foreground/5',
           )}
-        </>
-      ) : (
-        <OutLink href={event.url}>Open the organiser’s page</OutLink>
-      )}
-      {onViewInMap && !event.virtual && event.location && <ViewInMap onClick={onViewInMap} />}
-      <RsvpChoice reply={reply} onReply={onReply} what={event.title} />
-      <button type="button" aria-expanded={calendars} onClick={() => setCalendars(c => !c)} className={EDGE} data-testid="community-add-calendar">
-        <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
-        Add to calendar
-      </button>
+        >
+          <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+        </button>
+      </div>
       {calendars && <CalendarChoices event={event} />}
-      <p className="text-sm">From the organiser’s page, read {readOn(event.checked)}. Check the dates there before you go.</p>
+      <p className="text-sm">
+        From{' '}
+        <a href={event.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" data-testid="community-organiser-page">
+          the organiser’s page
+        </a>
+        , read {readOn(event.checked)}. Check the dates there before you go.
+      </p>
     </Popup>
   )
 }

@@ -100,7 +100,7 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
 - **Five tabs** (Calendar added 2026-12-14, between Groups and Posts; **People** 2026-12-15,
   after Events: readers with a live profile on the exam in focus — `community-makeover.md` §4.1), chosen as a solid pill. The address carries the tab (`?tab=`); with none, the
   screen opens on the tab last used, and on Events the first time (`resolveTab`).
-- **Events** lists *Near <city>* (in person within reach, nearest first), *Online* (online, or
+- **Events** lists *Near <city>* (in person within reach, soonest first), *Online* (online, or
   out of reach but joinable online) and *Farther away*, folded under one row with its count. With
   no city the tab first asks *Where are you?*, once.
 - **Groups** opens on a row of **kinds** (2026-12-14): All, Societies, Local clubs (with the CAS

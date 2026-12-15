@@ -335,9 +335,10 @@ isn't in the catalogue.
 Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.tsx` over
 `lib/community/map.ts`), above the lists.
 
-**The map leads only while no city is chosen** (2026-12-15), when the globe is how a city is picked.
-With a city the lists are the screen and the map is a **tile** (`mini`: no names, no controls) in
-the corner of the *Near* heading; on Calendar, in the corner of the day's or month's heading, the
+**The map is never open on arrival** (2026-12-15). With no city it is a small turning globe in the
+corner of the *Where are you?* card, grown above it by a tap. With a city the lists are the screen and
+the map is a **tile** (`mini`: no names, no controls) in the corner of the *Near* heading, and choosing
+a city shrinks a grown map back to it; on Calendar, in the corner of the day's or month's heading, the
 first event in person pinned and the others as dots. Tapping the tile **grows the map in place**
 above the same list, so planning never leaves the screen; its shrink button (top right) puts the
 tile back. A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking

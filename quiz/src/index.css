@@ -1878,6 +1878,22 @@ summary .katex-display,
   .sim-slider:active::-webkit-slider-thumb { transform: none; }
 }
 
+/* The simple tool's sliders (components/tools/SimpleTool.tsx): a thick bar,
+   filled up to the knob, and a big knob on a 56px row, so a thumb finds it at
+   once on a phone. */
+.sim-slider.sim-slider-thick { height: 56px; }
+.sim-slider.sim-slider-thick::-webkit-slider-runnable-track { height: 14px; }
+.sim-slider.sim-slider-thick::-webkit-slider-thumb {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+  /* Centre the 40px knob on the 14px track. */
+  margin-top: -13px;
+}
+.sim-slider.sim-slider-thick::-moz-range-track,
+.sim-slider.sim-slider-thick::-moz-range-progress { height: 14px; }
+.sim-slider.sim-slider-thick::-moz-range-thumb { width: 32px; height: 32px; border-width: 4px; }
+
 /* The distribution simulator's moments strip: three figures across, whose
    type is sized by the strip's own width (it sits in a page, the reader and the
    full-screen gallery), so a narrow phone shrinks the type before a figure has

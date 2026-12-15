@@ -9,7 +9,7 @@
 // It runs the same engine on the same draft as the full card (`useToolCard`),
 // so a tool moved here changes how it looks and nothing it computes.
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { AlertTriangle, ArrowRight, BookOpen, Bot, Braces, ChevronDown, Download, Link2, MoreHorizontal, RotateCcw } from 'lucide-react'
 import { formatValue, toolSlug, type ChoiceField, type NumberField, type ToolResult, type ToolSpec } from '@/lib/tools'
 import { fromDisplay, toDisplay } from '@/lib/tools/format'
@@ -73,12 +73,12 @@ export function SimpleTool({
           onClick={() => setMore(true)}
           aria-label="More"
           aria-haspopup="dialog"
-          className="relative -mr-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
+          className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground hover:bg-foreground/5"
           data-testid="tool-more"
         >
-          <MoreHorizontal className="h-5 w-5" aria-hidden />
+          <MoreHorizontal className="h-6 w-6" aria-hidden />
           {/* A warning is in the sheet; the dot says there is one to read. */}
-          {warned && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-foreground" aria-label="has a warning" />}
+          {warned && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 border-2 border-ground rounded-full bg-foreground" aria-label="has a warning" />}
         </button>
       </header>
 
@@ -88,7 +88,7 @@ export function SimpleTool({
         </div>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {sliders.map(f => (
           <Slider
             key={f.key}
@@ -124,10 +124,16 @@ export function SimpleTool({
 function ChoiceLine({ field, value, linked = false, onChange }: { field: ChoiceField; value: string; linked?: boolean; onChange: (v: string) => void }) {
   const shown = field.options.find(o => o.value === value)?.label ?? value
   return (
-    <label className={cn('relative mt-0.5 inline-flex items-center gap-1 text-[15px]', linked && 'rounded-full bg-pick px-2 text-pick-foreground')} data-field={field.key}>
+    <label
+      className={cn(
+        'relative mr-2 mt-2 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[16px] font-medium hover:bg-foreground/5',
+        linked && 'bg-pick text-pick-foreground',
+      )}
+      data-field={field.key}
+    >
       <span className="sr-only">{field.label}</span>
       <span aria-hidden>{shown}</span>
-      <ChevronDown className="h-4 w-4" aria-hidden />
+      <ChevronDown className="h-5 w-5" aria-hidden />
       <select value={value} onChange={e => onChange(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" aria-label={field.label}>
         {field.options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
@@ -142,11 +148,12 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
   const id = `simple-${field.key}`
   const sliderMax = Math.max(field.sliderMax ?? field.max, Math.min(value, field.max))
   const sliderMin = Math.min(field.sliderMin ?? field.min, Math.max(value, field.min))
+  const fill = sliderMax > sliderMin ? Math.min(100, Math.max(0, ((value - sliderMin) / (sliderMax - sliderMin)) * 100)) : 0
   const printed = field.zeroLabel && value === 0 ? field.zeroLabel : formatValue(value, field.unit)
   return (
     <div data-field={field.key} data-linked={linked || undefined}>
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[15px]">
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={id} className="py-2 text-[16px]">
           <Sym className="font-semibold">{field.symbol ?? ''}</Sym>
           {field.symbol ? ' ' : ''}{field.label}
         </label>
@@ -162,8 +169,8 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
           }}
           onBlur={() => setText(null)}
           className={cn(
-            'w-28 bg-transparent text-right text-[17px] font-semibold tabular-nums outline-none focus:underline',
-            linked && 'rounded-full bg-pick px-2 text-pick-foreground',
+            'h-11 w-32 rounded-full border-[1.5px] border-transparent bg-transparent px-3 text-right text-[18px] font-semibold tabular-nums outline-none hover:border-border focus:border-foreground',
+            linked && 'bg-pick text-pick-foreground',
           )}
         />
       </div>
@@ -175,7 +182,8 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
         step={field.step}
         value={value}
         onChange={e => onChange(Number(e.target.value))}
-        className="sim-slider"
+        className="sim-slider sim-slider-thick"
+        style={{ '--sim-fill': `${fill}%` } as CSSProperties}
       />
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     </div>
@@ -268,9 +276,9 @@ function MoreSheet({
                 type="button"
                 disabled={item.disabled}
                 onClick={() => void choose(item)}
-                className="flex w-full items-center gap-3 border-b border-border py-2.5 text-left text-[15px] last:border-0 disabled:opacity-40"
+                className="flex min-h-[52px] w-full items-center gap-3 border-b border-border text-left text-[16px] last:border-0 disabled:opacity-40"
               >
-                {copied === item.key ? <CheckMark className="h-4 w-4" /> : <Icon className="h-4 w-4" aria-hidden />}
+                {copied === item.key ? <CheckMark className="h-5 w-5" /> : <Icon className="h-5 w-5" aria-hidden />}
                 {copied === item.key ? 'Copied' : item.label}
               </button>
             )
@@ -278,9 +286,9 @@ function MoreSheet({
           <button
             type="button"
             onClick={() => { onReset(); onClose() }}
-            className="flex w-full items-center gap-3 py-2.5 text-left text-[15px]"
+            className="flex min-h-[52px] w-full items-center gap-3 text-left text-[16px]"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden /> Reset to the example
+            <RotateCcw className="h-5 w-5" aria-hidden /> Reset to the example
           </button>
         </Section>
       </div>

@@ -30,8 +30,9 @@ The **Brief** is laid out as PCPA's project materials are (`components/project/B
 since 2026-12-15): a sticky row of outline chips at the very top, each named as its card is, that marks the part
 being read and opens the one chosen; the **lead**, never folded (`BriefLead`, `briefLead`): the project's picture and
 under it the research question, or the first sentence of the problem when the brief asks none;
-then one card of where the project stands — the next milestone (tapped, it opens
-*Deliverables*) and status rows only for what lives in another view (the newest blocker, the
+then one card of where the project stands — the task up next with its due date
+(`upNextTask`; tapped, it opens that task's popup in Tasks; the next milestone, opening
+*Deliverables*, only once no task is left) and status rows only for what lives in another view (the newest blocker, the
 data, the handover: `overviewRows`) — then each part of the brief as a **folded card** that names
 it and says in one line what is inside (`briefSections`, in PCPA's order): Ask (the
 problem in full, objectives, what success looks like, the photos' credits: `askParts`),
@@ -54,8 +55,8 @@ on it. The rest of the row opens the task's popup (`TaskPopup`): the full title,
 due date and what it waits on, **Status** and **Who's on it** (anyone on the team can be put on
 or taken off, and each tap is saved at once: there is no Save), then the concepts it draws on.
 Anyone else reads the same popup with no controls. What a task waits on is a note and never a
-lock: a student may start early. There is no "up next" on screen and no foot; `upNextTask`
-remains only for the weekly update's draft. The team's data is read again when the reader
+lock: a student may start early. The Tasks view itself names no task up next and has no foot; `upNextTask`
+is read by the Brief's standing card and the weekly update's draft. The team's data is read again when the reader
 comes back to the tab (`sync` in `hooks/useTeamProjects.ts`), so teammates see each other's
 changes.
 

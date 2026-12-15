@@ -20,7 +20,7 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUSES, TASK_STATUS_LABEL,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  askParts, briefGroups, briefLead, briefSections, initials, nextTaskStatus, objectivePips, overviewRows, taskMatchesFilter, taskName, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
+  askParts, briefGroups, briefLead, briefSections, initials, nextTaskStatus, objectivePips, overviewRows, taskMatchesFilter, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TaskFilter, type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -109,6 +109,9 @@ function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean 
 
 // ── Brief ────────────────────────────────────────────────────────────────
 
+/** A task the Brief's card asked the Tasks view to open, once it shows. */
+let pendingTask: string | null = null
+
 /** Open sections per project, for the session: switching views keeps the brief as it was. */
 const openByProject = new Map<string, Set<BriefSectionId>>()
 
@@ -146,6 +149,9 @@ export function BriefView({
   section?: TeamSection | null
 }) {
   const next = nextMilestone(milestones, now)
+  // The card's first row names the task up next; tapped, it opens in Tasks.
+  const upNext = upNextTask(project, state, milestones)
+  const upNextDue = upNext ? dueLine(taskDueState(upNext, taskStatus(state, project.id, upNext.id), milestones, now)) : null
   const rows = overviewRows(project, state)
   const sections = briefSections(project, state, milestones)
   const [openMilestone, setOpenMilestone] = useState<TeamMilestone | null>(null)
@@ -221,6 +227,10 @@ export function BriefView({
       return nextSet
     })
     setActive(id)
+  }
+  const showTask = (taskId: string) => {
+    pendingTask = taskId
+    onOpen('tasks')
   }
   const allOpen = sections.length > 0 && sections.every(x => open.has(x.id))
   const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(x => x.id)))
@@ -302,9 +312,26 @@ export function BriefView({
       )}
 
       <BriefLead project={project} />
-      {(next || rows.length > 0) && (
+      {(upNext || next || rows.length > 0) && (
         <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
-          {next && (
+          {upNext ? (
+            <button
+              type="button"
+              onClick={() => showTask(upNext.id)}
+              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
+              aria-label={`Up next: ${taskName(upNext)}${upNextDue ? `. ${upNextDue}` : ''}. Open it in Tasks`}
+              data-testid="team-next-action"
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
+                <Flag className="h-4 w-4" strokeWidth={2} />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-[15px] font-bold leading-snug">{taskName(upNext)}</span>
+                <span className="truncate text-[13px]">{upNextDue ?? 'Up next'}</span>
+              </span>
+              <Chevron />
+            </button>
+          ) : next && (
             <button
               type="button"
               onClick={() => goTo('deliverables')}
@@ -595,7 +622,9 @@ export function TasksView({ project, state, milestones, now, editor, names }: {
   names: Map<string, string>
 }) {
   const [filter, setFilter] = useState<TaskFilter>('all')
-  const [openTask, setOpenTask] = useState<string | null>(null)
+  // Arriving from the Brief's card: the task it named opens.
+  const [openTask, setOpenTask] = useState<string | null>(() => pendingTask)
+  useEffect(() => { pendingTask = null }, [])
   const onTeam = !!editor && editor.team.some(m => m.userId === editor.userId)
   const filters: TaskFilter[] = onTeam ? ['all', 'mine', 'open'] : ['all', 'open']
   const total = projectProgress(project, state)

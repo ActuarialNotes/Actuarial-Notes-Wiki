@@ -273,8 +273,13 @@ test.describe('team projects', () => {
     await page.getByTestId('team-project-card').first().click()
     await expect(page.getByTestId('team-brief-view')).toBeVisible()
 
+    // The Brief's standing card names the task up next; tapped, it opens in Tasks.
+    await expect(page.getByTestId('team-next-action')).toContainText('Cost a flood')
+    await page.getByTestId('team-next-action').click()
+    await expect(page.getByTestId('team-tasks-view')).toBeVisible()
+    await expect(page.getByTestId('team-task-sheet')).toContainText('Cost a flood')
+    await page.keyboard.press('Escape')
     // A task: its ring puts it under way, with the reader on a task no one had.
-    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Tasks', exact: true }).click()
     await page.getByTestId('team-task').nth(1).getByTestId('team-task-ring').click()
     await expect(page.getByTestId('team-task').nth(1)).toHaveAttribute('data-status', 'in-progress')
     await expect.poll(() => sent('team_task_state').at(-1)).toMatchObject({ project_id: 'flood', task_id: 't2', status: 'in-progress', assignees: [USER_ID] })

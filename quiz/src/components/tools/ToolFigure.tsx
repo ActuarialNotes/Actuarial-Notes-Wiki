@@ -338,7 +338,7 @@ export function ToolFigure({
       break
     }
     case 'quadrant': {
-      // Two by two: the run's kind filled, the others outlined, the ratings' point on top.
+      // Two by two: the run's kind filled, the others outlined.
       const left = compact || !figure.yLabel ? pad.l : pad.l + 12
       const bottom = compact || !figure.xLabel ? pad.b : 14
       const top = compact ? pad.t : 4
@@ -359,17 +359,6 @@ export function ToolFigure({
               </g>
             )
           })}
-          {figure.center && (
-            <g {...name(figure.active === 4 ? `${figure.center}: this one` : figure.center)}>
-              <ellipse cx={left + cw} cy={top + ch} rx={compact ? 5 : 30} ry={compact ? 4 : 11} fill={figure.active === 4 ? 'hsl(var(--primary))' : 'hsl(var(--background))'} stroke="currentColor" strokeOpacity={0.35} />
-              {!compact && (
-                <text x={left + cw} y={top + ch + 3.5} textAnchor="middle" fontSize={9} fill={figure.active === 4 ? 'hsl(var(--primary-foreground))' : 'currentColor'} fillOpacity={0.85}>{figure.center}</text>
-              )}
-            </g>
-          )}
-          {figure.point && (
-            <circle cx={left + 4 + figure.point.x * (2 * cw - 8)} cy={top + 4 + (1 - figure.point.y) * (2 * ch - 8)} r={compact ? 1.5 : 4} fill="hsl(var(--background))" stroke="currentColor" strokeWidth={1.5} />
-          )}
           {!compact && figure.xLabel && figure.yLabel && (
             <>
               <text x={left + cw} y={H - 2} textAnchor="middle" fontSize={9} fill="currentColor" fillOpacity={0.6}>{figure.xLabel}</text>

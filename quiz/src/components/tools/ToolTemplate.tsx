@@ -449,7 +449,7 @@ export function ToolTemplate({
         <p className="px-1 text-[13px] text-foreground" data-testid="tool-after">
           Adapted from{' '}
           <a href={after.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2">{after.name}</a>
-          . Every rating is your judgment. The tool only works out what follows from it.
+          .
         </p>
       )}
       {tested > 0 && (

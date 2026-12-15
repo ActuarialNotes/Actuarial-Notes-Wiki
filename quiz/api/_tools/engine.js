@@ -4978,71 +4978,30 @@ var mctRatio = {
 
 // src/lib/tools/thinking/untools.ts
 var UNTOOLS = (slug) => ({ name: "Untools", url: `https://untools.co/${slug}/` });
-var LEVEL_WORDS = ["Very low", "Low", "Moderate", "High", "Very high"];
-var NIST_LEVEL = [
-  [0, 0, 0, 1, 1],
-  // very low likelihood
-  [0, 1, 1, 1, 2],
-  // low
-  [0, 1, 2, 2, 3],
-  // moderate
-  [0, 1, 2, 3, 4],
-  // high
-  [0, 1, 2, 3, 4]
-  // very high
-];
-function riskLevel(likelihood, impact) {
-  return NIST_LEVEL[likelihood - 1][impact - 1];
-}
-function rating(value, what, row2, fail) {
-  const n = Number(value);
-  if (!Number.isInteger(n) || n < 1 || n > 5) fail(`"${row2}": the ${what} must be a whole number from 1 to 5; got ${value}.`);
-  return n;
-}
+var rated = (key, label) => ({ key, label, kind: "number", unit: "count", judgment: true, placeholder: "1\u20135" });
 
 // src/lib/tools/thinking/decisionMatrix.ts
-var MAX_FACTORS = 6;
-var SCORE_KEYS = Array.from({ length: MAX_FACTORS }, (_, j) => `s${j + 1}`);
-var FACTOR = { key: "factor", label: "Factor", kind: "text" };
-var WEIGHT = { key: "weight", label: "Weight", kind: "number", unit: "plain", judgment: true };
-var OPTION = { key: "option", label: "Option", kind: "text" };
-var SCORES = SCORE_KEYS.map((key, j) => ({
-  key,
-  label: `Score ${j + 1}`,
-  kind: "number",
-  unit: "plain",
-  optional: true,
-  judgment: true,
-  placeholder: j === 0 ? "score" : void 0
-}));
+var KEYS2 = ["s1", "s2", "s3", "s4", "s5"];
 function weightedTotals(factors, options) {
-  return options.map((o) => {
-    const scores = factors.map((_, j) => Number(o[SCORE_KEYS[j]]) || 0);
-    const parts = factors.map((f, j) => Number(f.weight) * scores[j]);
-    return { option: String(o.option), total: parts.reduce((s, p2) => s + p2, 0), scores, parts };
-  }).sort((a, b) => b.total - a.total);
+  return options.map((o) => ({ option: String(o.option), total: factors.reduce((s, f, j) => s + Number(f.weight) * (Number(o[KEYS2[j]]) || 0), 0) })).sort((a, b) => b.total - a.total);
 }
 var decisionMatrix = {
   id: "thinking.decision_matrix",
-  version: "1.0.0",
+  version: "2.0.0",
   name: "Decision Matrix",
   area: "thinking",
-  answers: "Which option scores best once each factor is weighted, and how close is the call?",
-  aka: ["untools", "weighted scoring", "Pugh matrix", "multi-criteria decision"],
+  answers: "Which option scores best once each factor is weighted?",
+  aka: ["untools", "weighted scoring", "multi-criteria decision"],
   fields: [
     {
       kind: "table",
       key: "factors",
       label: "Factors",
       minRows: 1,
-      maxRows: MAX_FACTORS,
-      description: `The factors the decision turns on, in order, each with its weight (a judgment: how much it matters). Row n is scored in each option's "Score n" column.`,
-      columns: [FACTOR, WEIGHT],
-      default: [
-        { factor: "Cost", weight: 5 },
-        { factor: "Prototyping", weight: 4 },
-        { factor: "Collaboration", weight: 3 }
-      ]
+      maxRows: KEYS2.length,
+      description: "What the decision turns on, each with a weight. Factor n is scored in each option's column n.",
+      columns: [{ key: "factor", label: "Factor", kind: "text" }, { key: "weight", label: "Weight", kind: "number", unit: "plain", judgment: true }],
+      default: [{ factor: "Cost", weight: 5 }, { factor: "Prototyping", weight: 4 }, { factor: "Collaboration", weight: 3 }]
     },
     {
       kind: "table",
@@ -5050,113 +5009,35 @@ var decisionMatrix = {
       label: "Options",
       minRows: 2,
       maxRows: 10,
-      description: "Each option with its score on each factor, Score 1 for the first factor and so on (a judgment, from 1 for worst to the top of the scale for best). A blank counts as 0 and is named in a warning.",
-      columns: [OPTION, ...SCORES],
-      default: [
-        { option: "Sketch", s1: 4, s2: 2, s3: 3 },
-        { option: "Figma", s1: 3, s2: 3, s3: 5 },
-        { option: "Framer", s1: 3, s2: 5, s3: 3 }
-      ]
-    },
-    {
-      kind: "number",
-      key: "top",
-      label: "Top of the scale",
-      symbol: "smax",
-      unit: "count",
-      min: 1,
-      max: 100,
-      step: 1,
-      integer: true,
-      default: 5,
-      description: "The best score an option can get on a factor (Untools scores 1 to 5)."
+      description: "Each option, scored 1 to 5 on each factor in order.",
+      columns: [{ key: "option", label: "Option", kind: "text" }, ...KEYS2.map((key, j) => ({ key, label: `${j + 1}`, kind: "number", unit: "plain", optional: true, judgment: true }))],
+      default: [{ option: "Sketch", s1: 4, s2: 2, s3: 3 }, { option: "Figma", s1: 3, s2: 3, s3: 5 }, { option: "Framer", s1: 3, s2: 5, s3: 3 }]
     }
   ],
-  notation: () => "S = \u03A3 w\u2C7C \xB7 s\u2C7C",
-  view: "table",
-  resultLabel: "Weighted scores",
+  notation: () => "S = \u03A3 w \xB7 s",
+  view: "none",
   compute: (input) => {
-    const factors = input.factors;
-    const options = input.options;
-    const top = Number(input.top);
-    factors.forEach((f) => {
-      if (!String(f.factor)) throw new ToolInputError("factors", "Every factor needs a name.");
-      if (!(Number(f.weight) >= 0)) throw new ToolInputError("factors", `"${f.factor}" needs a weight of 0 or more.`);
-    });
-    const warnings = [];
-    for (const o of options) {
-      if (!String(o.option)) throw new ToolInputError("options", "Every option needs a name.");
-      factors.forEach((f, j) => {
-        const s = o[SCORE_KEYS[j]];
-        if (s == null) warnings.push(`${o.option} has no score for ${f.factor}, so it counts as 0.`);
-        else if (Number(s) < 0 || Number(s) > top) throw new ToolInputError("options", `"${o.option}": the score for ${f.factor} must be from 0 to ${top}; got ${s}.`);
-      });
-      SCORE_KEYS.slice(factors.length).forEach((k, j) => {
-        if (o[k] != null) warnings.push(`${o.option} has a Score ${factors.length + j + 1} but there is no factor ${factors.length + j + 1}, so it is left out.`);
-      });
-    }
-    const ranked = weightedTotals(factors, options);
-    const [best, second] = ranked;
-    const lead = best.total - second.total;
-    const weights = factors.map((f) => Number(f.weight));
-    const heaviest = Math.max(...weights);
-    const heavy = factors[weights.indexOf(heaviest)];
-    const flip = heaviest > 0 ? lead / heaviest : Infinity;
-    if (lead === 0) warnings.unshift(`${best.option} and ${second.option} tie at ${formatValue(best.total, "plain")}. The matrix can't choose between them.`);
-    else if (flip <= 1) warnings.unshift(`A change of ${formatValue(flip, "plain")} point${flip === 1 ? "" : "s"} in one score on ${heavy.factor} would put ${second.option} level with ${best.option}. The call is close: check that score before relying on it.`);
-    const possible = top * weights.reduce((s, w) => s + w, 0);
-    const columns = [
-      OPTION,
-      ...factors.map((f, j) => ({ key: `w${j + 1}`, label: `${f.factor} \xD7${formatValue(Number(f.weight), "plain")}`, kind: "number", unit: "plain", computed: true })),
-      { key: "total", label: "Total", kind: "number", unit: "plain", computed: true, formula: "\u03A3 weight \xD7 score" },
-      { key: "share", label: "Of best possible", kind: "number", unit: "percent", computed: true },
-      { key: "rank", label: "Rank", kind: "number", unit: "count", computed: true }
-    ];
-    const rows = ranked.map((r, k) => ({
-      option: r.option,
-      ...Object.fromEntries(r.parts.map((p2, j) => [`w${j + 1}`, p2])),
-      total: r.total,
-      share: possible > 0 ? r.total / possible : 0,
-      rank: k + 1
-    }));
+    const ranked = weightedTotals(input.factors, input.options);
     return {
       tiles: [
-        { symbol: "\u2605", label: "Best option", value: 0, unit: "plain", text: lead === 0 ? `${best.option} or ${second.option}` : best.option },
-        { symbol: "S", label: "Its score", value: best.total, unit: "plain" },
-        { symbol: "\u0394", label: `Lead over ${second.option}`, value: lead, unit: "plain" }
+        { symbol: "\u2605", label: "Best", value: ranked[0].total, unit: "plain", text: ranked[0].option },
+        { symbol: "S", label: "Score", value: ranked[0].total, unit: "plain" }
       ],
-      table: { columns, rows, highlight: 0 },
-      trace: ranked.map((r) => ({
-        label: r.option,
-        formula: factors.map((f, j) => `${formatValue(Number(f.weight), "plain")}\xD7${formatValue(r.scores[j], "plain")}`).join(" + "),
-        result: r.total,
-        unit: "plain"
-      })),
-      warnings,
-      values: {
-        best: best.option,
-        best_score: best.total,
-        runner_up: second.option,
-        lead,
-        points_to_flip: flip,
-        ranking: ranked.map((r) => ({ option: r.option, total: r.total }))
-      },
-      summary: lead === 0 ? `${best.option} and ${second.option} tie at ${formatValue(best.total, "plain")}.` : `${best.option} scores ${formatValue(best.total, "plain")}, ${formatValue(lead, "plain")} ahead of ${second.option}.`
+      trace: ranked.map((r) => ({ label: r.option, formula: "\u03A3 w \xB7 s", result: r.total, unit: "plain" })),
+      warnings: [],
+      values: { best: ranked[0].option, ranking: ranked },
+      summary: `${ranked[0].option} scores ${ranked[0].total}.`
     };
   },
-  method: {
-    concepts: ["Decision Analysis", "Decision Tree", "Decision-Making", "Risk-Informed Decision Making (RIDM)"],
-    readings: [],
-    after: UNTOOLS("decision-matrix")
-  }
+  method: { concepts: ["Decision Analysis", "Decision Tree"], readings: [], after: UNTOOLS("decision-matrix") }
 };
 
 // src/lib/tools/thinking/hardChoice.ts
 var HARD_CHOICE_KINDS = [
-  { name: "Hard choice", approach: "Weigh the factors, and test small first if you can", high: true, easy: false },
-  { name: "Big choice", approach: "Gather the facts and compare them carefully", high: true, easy: true },
-  { name: "Apples and oranges", approach: "Go with your priorities today", high: false, easy: false },
-  { name: "No-brainer", approach: "Decide now", high: false, easy: true }
+  { name: "Hard choice", approach: "Weigh it, test small" },
+  { name: "Big choice", approach: "Compare carefully" },
+  { name: "Apples and oranges", approach: "Follow your priorities" },
+  { name: "No-brainer", approach: "Decide now" }
 ];
 var scale = (key, label, symbol, description, value) => ({
   kind: "number",
@@ -5174,412 +5055,211 @@ var scale = (key, label, symbol, description, value) => ({
 });
 var hardChoiceModel = {
   id: "thinking.hard_choice_model",
-  version: "1.0.0",
+  version: "2.0.0",
   name: "Hard Choice Model",
   area: "thinking",
-  answers: "What kind of decision is this, and how much care does it deserve?",
+  answers: "What kind of decision is this?",
   aka: ["untools", "decision type", "impact and comparability"],
   fields: [
-    scale("impact", "Impact", "I", "How much the outcome matters, from 1 (little) to 5 (a great deal). A judgment.", 4),
-    scale("comparability", "Comparability", "C", "How easy the options are to compare, from 1 (they share no measure) to 5 (one number settles it). A judgment.", 2)
+    scale("impact", "Impact", "I", "How much the outcome matters, 1 to 5.", 4),
+    scale("comparability", "Comparability", "C", "How easy the options are to compare, 1 to 5.", 2)
   ],
-  notation: (input) => `I = ${input.impact},  C = ${input.comparability}`,
+  notation: () => "I \u2265 3: high,  C \u2265 3: easy",
   view: "none",
   compute: (input) => {
-    const I = Number(input.impact);
-    const C = Number(input.comparability);
-    if (!Number.isInteger(I) || !Number.isInteger(C)) throw new ToolInputError("impact", "Both ratings are whole numbers from 1 to 5.");
-    const high = I >= 3;
-    const easy = C >= 4;
-    const index = HARD_CHOICE_KINDS.findIndex((k) => k.high === high && k.easy === easy);
-    const kind = HARD_CHOICE_KINDS[index];
-    const warnings = [];
-    if (I === 3) warnings.push("An impact of 3 is on the line between low and high. It is read as high, so the decision gets the more careful treatment.");
-    if (C === 3) warnings.push("A comparability of 3 is on the line between hard and easy. It is read as hard, which asks you to weigh the factors rather than trust one figure.");
+    const index = (Number(input.impact) >= 3 ? 0 : 2) + (Number(input.comparability) >= 3 ? 1 : 0);
+    const k = HARD_CHOICE_KINDS[index];
     return {
       tiles: [
-        { symbol: "\u25C7", label: "Kind of decision", value: index, unit: "plain", text: kind.name },
-        { symbol: "\u2192", label: "What to do", value: index, unit: "plain", text: kind.approach }
+        { symbol: "\u25C7", label: "Kind", value: index, unit: "plain", text: k.name },
+        { symbol: "\u2192", label: "So", value: index, unit: "plain", text: k.approach }
       ],
-      trace: [
-        { label: "Impact", formula: `${I} of 5: ${high ? "high (3 or more)" : "low (below 3)"}`, result: I, unit: "plain" },
-        { label: "Comparability", formula: `${C} of 5: ${easy ? "easy to compare (4 or more)" : "hard to compare (below 4)"}`, result: C, unit: "plain" }
-      ],
-      warnings,
-      values: { kind: kind.name, approach: kind.approach, high_impact: high, easy_to_compare: easy, quadrant: index },
-      summary: `A ${kind.name.toLowerCase()} (impact ${I}, comparability ${C}): ${kind.approach.toLowerCase()}.`
+      trace: [],
+      warnings: [],
+      values: { kind: k.name, approach: k.approach, quadrant: index },
+      summary: `${k.name}: ${k.approach.toLowerCase()}.`
     };
   },
-  method: {
-    concepts: ["Decision-Making", "Decision Analysis", "Decision Tree", "Risk-Informed Decision Making (RIDM)"],
-    readings: [],
-    after: UNTOOLS("hard-choice-model")
-  },
+  method: { concepts: ["Decision-Making", "Decision Tree"], readings: [], after: UNTOOLS("hard-choice-model") },
   next: [{ tool: "thinking.decision_matrix", label: "Decision Matrix", build: () => ({}) }]
 };
 
 // src/lib/tools/thinking/secondOrder.ts
-var EFFECT = { key: "effect", label: "Effect", kind: "text" };
-var ORDER = { key: "order", label: "Order", kind: "number", unit: "count" };
-var SCORE = { key: "score", label: "Good or bad", kind: "number", unit: "plain", judgment: true, placeholder: "\u22125 to 5" };
-var CHANCE = { key: "chance", label: "Chance", kind: "number", unit: "percent", optional: true, judgment: true, placeholder: "100%" };
-var ORDINAL = ["1st", "2nd", "3rd", "4th", "5th"];
 var secondOrderThinking = {
   id: "thinking.second_order_thinking",
-  version: "1.0.0",
+  version: "2.0.0",
   name: "Second-Order Thinking",
   area: "thinking",
-  answers: "Does a decision still look good once its later consequences are counted?",
+  answers: "Is the decision still good once its later effects count?",
   aka: ["untools", "and then what", "consequences", "ripple effects"],
-  fields: [
-    {
-      kind: "table",
-      key: "effects",
-      label: "Consequences",
-      minRows: 1,
-      maxRows: 30,
-      description: "Each consequence of the decision: its order (1 for an immediate effect, 2 for what that leads to, and so on up to 5), how good or bad it is from \u22125 to 5, and its chance of happening (blank for certain). Scores and chances are judgments.",
-      columns: [EFFECT, ORDER, SCORE, CHANCE],
-      default: [
-        { effect: "A garden", order: 1, score: 2, chance: null },
-        { effect: "Grow your own herbs and vegetables", order: 2, score: 1, chance: 0.6 },
-        { effect: "More room for the family", order: 1, score: 3, chance: null },
-        { effect: "More rooms to clean", order: 2, score: -1, chance: null },
-        { effect: "More stress from an untidy home", order: 3, score: -2, chance: 0.5 },
-        { effect: "An hour from work", order: 1, score: -1, chance: null },
-        { effect: "Buy a car", order: 2, score: -2, chance: 0.9 },
-        { effect: "Two hours a day in the car", order: 3, score: -3, chance: 0.9 }
-      ]
-    }
-  ],
-  notation: () => "N\u2096 = \u03A3 p\u1D62 \xB7 v\u1D62 over the effects of order k",
-  view: "table",
-  grid: "effects",
+  fields: [{
+    kind: "table",
+    key: "effects",
+    label: "Effects",
+    minRows: 1,
+    maxRows: 30,
+    description: "Each effect of the decision: its order (1 now, 2 what that leads to, and so on) and how good or bad it is, from \u22125 to 5.",
+    columns: [
+      { key: "effect", label: "Effect", kind: "text" },
+      { key: "order", label: "Order", kind: "number", unit: "count" },
+      { key: "score", label: "Good or bad", kind: "number", unit: "plain", judgment: true, placeholder: "\u22125 to 5" }
+    ],
+    default: [
+      { effect: "A bigger house", order: 1, score: 3 },
+      { effect: "An hour from work", order: 1, score: -1 },
+      { effect: "Buy a car", order: 2, score: -2 },
+      { effect: "Two hours a day driving", order: 3, score: -3 }
+    ]
+  }],
+  notation: () => "N = \u03A3 v",
+  view: "none",
   compute: (input) => {
     const rows = input.effects;
-    const out = rows.map((r) => {
-      const order = Number(r.order);
-      if (!Number.isInteger(order) || order < 1 || order > 5) throw new ToolInputError("effects", `"${r.effect}": the order must be a whole number from 1 to 5; got ${r.order}.`);
-      const v = Number(r.score);
-      if (v < -5 || v > 5) throw new ToolInputError("effects", `"${r.effect}": the score must be from \u22125 (very bad) to 5 (very good); got ${r.score}.`);
-      const p2 = r.chance == null ? 1 : Number(r.chance);
-      if (p2 < 0 || p2 > 1) throw new ToolInputError("effects", `"${r.effect}": the chance must be from 0% to 100%.`);
-      return { ...r, order, expected: p2 * v };
-    });
-    const deepest = Math.max(...out.map((r) => r.order));
-    const byOrder = Array.from({ length: deepest }, (_, k) => out.filter((r) => r.order === k + 1).reduce((s, r) => s + r.expected, 0));
-    const first = byOrder[0];
-    const all = byOrder.reduce((s, n) => s + n, 0);
-    const weight = out.reduce((s, r) => s + Math.abs(r.expected), 0);
-    const later = weight > 0 ? out.filter((r) => r.order > 1).reduce((s, r) => s + Math.abs(r.expected), 0) / weight : 0;
-    const warnings = [];
-    if (!out.some((r) => r.order === 1)) warnings.push("No consequence is of the first order. Start with what the decision does straight away.");
-    for (let k = 2; k <= deepest; k++) {
-      if (!out.some((r) => r.order === k)) warnings.push(`There are effects of order ${deepest} but none of order ${k}. Each later effect follows from one before it.`);
-    }
-    if (deepest === 1) warnings.push('Every effect is of the first order. Ask "and then what?" of each one.');
-    if (first !== 0 && all !== 0 && Math.sign(first) !== Math.sign(all)) {
-      warnings.unshift(`The later effects turn the verdict around: ${first > 0 ? "good" : "bad"} at first (${formatValue(first, "plain")}), ${all > 0 ? "good" : "bad"} overall (${formatValue(all, "plain")}).`);
-    }
-    let running = 0;
-    const cumulative = byOrder.map((n) => running += n);
+    const sum = (f) => rows.filter(f).reduce((s, r) => s + Number(r.score), 0);
+    const first = sum((r) => Number(r.order) === 1);
+    const net = sum(() => true);
+    const deepest = Math.max(...rows.map((r) => Number(r.order)));
+    const cumulative = Array.from({ length: deepest }, (_, k) => sum((r) => Number(r.order) <= k + 1));
+    const flips = Math.sign(first) * Math.sign(net) < 0;
     return {
       tiles: [
-        { symbol: "N\u2081", label: "First-order net", value: first, unit: "plain" },
-        { symbol: "N", label: "Net, every order", value: all, unit: "plain" },
-        { symbol: "L", label: "Weight in later orders", value: later, unit: "percent" }
+        { symbol: "N\u2081", label: "At first", value: first, unit: "plain" },
+        { symbol: "N", label: "In the end", value: net, unit: "plain" }
       ],
-      table: {
-        columns: [
-          EFFECT,
-          ORDER,
-          SCORE,
-          CHANCE,
-          { key: "expected", label: "Expected", kind: "number", unit: "plain", computed: true, formula: "{chance} \xB7 {score}" }
-        ],
-        rows: out,
-        footer: { effect: "Net", order: null, score: null, chance: null, expected: all }
-      },
-      trace: byOrder.map((n, k) => ({ label: `${ORDINAL[k]} order`, formula: `\u03A3 p\xB7v = ${formatValue(n, "plain")}; running total ${formatValue(cumulative[k], "plain")}`, result: n, unit: "plain" })),
-      warnings,
-      values: { first_order: first, net: all, by_order: byOrder, cumulative, later_share: later, reverses: Math.sign(first) !== Math.sign(all) && first !== 0 && all !== 0 },
-      summary: `First-order net ${formatValue(first, "plain")}; net of every order ${formatValue(all, "plain")}, ${formatValue(later, "percent")} of it from later orders.`
+      trace: cumulative.map((n, k) => ({ label: `Through order ${k + 1}`, formula: "\u03A3 v", result: n, unit: "plain" })),
+      warnings: flips ? ["The later effects reverse the verdict."] : [],
+      values: { first_order: first, net, cumulative, reverses: flips },
+      summary: `${first} at first, ${net} in the end.`
     };
   },
-  method: {
-    concepts: ["Ripple Effect", "Stress Testing"],
-    readings: [],
-    after: UNTOOLS("second-order-thinking")
-  }
+  method: { concepts: ["Ripple Effect", "Stress Testing"], readings: [], after: UNTOOLS("second-order-thinking") }
 };
 
 // src/lib/tools/thinking/preMortem.ts
-var FAILURE = { key: "failure", label: "Why it failed", kind: "text" };
-var LIKELIHOOD = { key: "likelihood", label: "Likelihood", kind: "number", unit: "count", judgment: true, placeholder: "1\u20135" };
-var IMPACT = { key: "impact", label: "Impact", kind: "number", unit: "count", judgment: true, placeholder: "1\u20135" };
-var FIX = { key: "fix", label: "What would prevent it", kind: "text", placeholder: "a fix" };
-var AFTER = { key: "after", label: "Likelihood after", kind: "number", unit: "count", optional: true, judgment: true, placeholder: "same" };
 var preMortem = {
   id: "thinking.pre_mortem",
-  version: "1.0.0",
+  version: "2.0.0",
   name: "Pre-mortem",
   area: "thinking",
-  answers: "If the project has failed, which causes matter most, and how much would the fixes take off?",
-  aka: ["untools", "inversion", "premortem", "risk register", "likelihood and impact", "risk map"],
-  fields: [
-    {
-      kind: "table",
-      key: "failures",
-      label: "Ways it failed",
-      minRows: 1,
-      maxRows: 30,
-      description: "Imagine it is six months on and the project has failed. Each row is one reason why: its likelihood and impact from 1 (very low) to 5 (very high), a fix, and the likelihood once the fix is in place (blank if the fix changes nothing). Every rating is a judgment.",
-      columns: [FAILURE, LIKELIHOOD, IMPACT, FIX, AFTER],
-      default: [
-        { failure: "The data the new rating plan was fitted to was not representative", likelihood: 3, impact: 4, fix: "Hold out the latest year and test on it", after: 2 },
-        { failure: "Renewal customers left over large rate changes", likelihood: 4, impact: 3, fix: "Cap each policy's change at 10%", after: 2 },
-        { failure: "The regulator rejected the filing", likelihood: 2, impact: 5, fix: "Meet the regulator before filing", after: 1 },
-        { failure: "IT could not build the new variables in time", likelihood: 3, impact: 3, fix: "", after: null }
-      ]
-    }
-  ],
-  notation: () => "R = L \xD7 I,  R\u2032 = L\u2032 \xD7 I",
+  answers: "If the project failed, which cause matters most?",
+  aka: ["untools", "inversion", "premortem", "risk register", "likelihood and impact"],
+  fields: [{
+    kind: "table",
+    key: "failures",
+    label: "Why it failed",
+    minRows: 1,
+    maxRows: 30,
+    description: "Imagine the project has failed. Each reason why, rated 1\u20135 for likelihood and for impact.",
+    columns: [{ key: "failure", label: "Why it failed", kind: "text" }, rated("likelihood", "Likelihood"), rated("impact", "Impact")],
+    default: [
+      { failure: "The model was fitted to unrepresentative data", likelihood: 3, impact: 4 },
+      { failure: "Customers left over large rate changes", likelihood: 4, impact: 3 },
+      { failure: "The regulator rejected the filing", likelihood: 2, impact: 5 }
+    ]
+  }],
+  notation: () => "R = L \xD7 I",
   view: "table",
   grid: "failures",
   compute: (input) => {
-    const rows = input.failures;
-    const fail = (msg) => {
-      throw new ToolInputError("failures", msg);
-    };
-    const out = rows.map((r) => {
-      const name = String(r.failure) || "A row";
-      const L = rating(r.likelihood, "likelihood", name, fail);
-      const I = rating(r.impact, "impact", name, fail);
-      const La = r.after == null ? L : rating(r.after, "likelihood after the fix", name, fail);
-      return { failure: name, fix: String(r.fix), after: r.after, score: L * I, level: LEVEL_WORDS[riskLevel(L, I)], residual: La * I, level_after: LEVEL_WORDS[riskLevel(La, I)], L, I, La };
-    });
-    const ranked = [...out].sort((a, b) => b.score - a.score);
-    const before = out.reduce((s, r) => s + r.score, 0);
-    const after = out.reduce((s, r) => s + r.residual, 0);
-    const cut = before > 0 ? (before - after) / before : 0;
-    const warnings = [];
-    for (const r of out) {
-      if (r.La > r.L) warnings.push(`"${r.failure}": the likelihood after the fix is higher than before it.`);
-      if (r.I >= 4 && !String(r.fix)) warnings.push(`"${r.failure}" has a high impact and no fix yet.`);
-    }
-    const top = ranked[0];
-    if (top.residual >= 15) warnings.unshift(`"${top.failure}" is still ${top.level_after.toLowerCase()} after its fix (${top.residual} of 25).`);
-    if (out.length < 3) warnings.push("A pre-mortem usually finds more than two ways to fail. Ask each person on the team for theirs before you score them.");
+    const rows = input.failures.map((r) => ({ failure: String(r.failure), likelihood: Number(r.likelihood), impact: Number(r.impact), score: Number(r.likelihood) * Number(r.impact) })).sort((a, b) => b.score - a.score);
     return {
       tiles: [
-        { symbol: "R", label: "Total risk now", value: before, unit: "count" },
-        { symbol: "R\u2032", label: "After the fixes", value: after, unit: "count" },
-        { symbol: "\u0394", label: "Taken off", value: cut, unit: "percent" }
+        { symbol: "!", label: "Biggest risk", value: rows[0].score, unit: "count", text: String(rows[0].failure) },
+        { symbol: "R", label: "Its score of 25", value: rows[0].score, unit: "count" }
       ],
       table: {
-        columns: [
-          FAILURE,
-          LIKELIHOOD,
-          IMPACT,
-          { key: "score", label: "Score", kind: "number", unit: "count", computed: true, formula: "{likelihood} \xD7 {impact}" },
-          { key: "level", label: "Level", kind: "text", computed: true },
-          FIX,
-          AFTER,
-          { key: "residual", label: "Score after", kind: "number", unit: "count", computed: true, formula: "{after} \xD7 {impact}" },
-          { key: "level_after", label: "Level after", kind: "text", computed: true }
-        ],
-        rows: ranked.map((r) => ({ failure: r.failure, likelihood: r.L, impact: r.I, score: r.score, level: r.level, fix: r.fix, after: r.after, residual: r.residual, level_after: r.level_after })),
-        footer: { failure: "Total", likelihood: null, impact: null, score: before, level: "", fix: "", after: null, residual: after, level_after: "" },
+        columns: [{ key: "failure", label: "Why it failed", kind: "text" }, rated("likelihood", "Likelihood"), rated("impact", "Impact"), { key: "score", label: "Score", kind: "number", unit: "count", computed: true, formula: "{likelihood} \xD7 {impact}" }],
+        rows,
         highlight: 0
       },
-      trace: ranked.map((r) => ({ label: String(r.failure), formula: `${r.L} \xD7 ${r.I} \u2192 ${r.La} \xD7 ${r.I}`, result: r.residual, unit: "count" })),
-      warnings,
-      values: {
-        total: before,
-        total_after: after,
-        reduction: cut,
-        top: top.failure,
-        grid: out.map((r) => ({ likelihood: r.L, impact: r.I, likelihood_after: r.La }))
-      },
-      summary: `Total risk ${before} of ${25 * out.length}, ${after} after the fixes (${formatValue(cut, "percent")} taken off). The biggest: ${top.failure} (${top.score}, ${top.level.toLowerCase()}).`
+      trace: rows.map((r) => ({ label: String(r.failure), formula: `${r.likelihood} \xD7 ${r.impact}`, result: r.score, unit: "count" })),
+      warnings: [],
+      values: { top: rows[0].failure, scores: rows.map((r) => ({ failure: r.failure, score: r.score })), grid: rows.map((r) => ({ likelihood: Number(r.likelihood), impact: Number(r.impact) })) },
+      summary: `Biggest risk: ${rows[0].failure} (${rows[0].score} of 25).`
     };
   },
-  method: {
-    concepts: ["Risk Identification", "Reverse Stress Testing", "Qualitative Risk Analysis", "Risk Assessment", "Cognitive Bias"],
-    readings: [],
-    after: UNTOOLS("inversion")
-  }
+  method: { concepts: ["Risk Identification", "Reverse Stress Testing", "Risk Assessment"], readings: [], after: UNTOOLS("inversion") }
 };
 
 // src/lib/tools/thinking/ishikawa.ts
-var ISHIKAWA_CATEGORIES = ["People", "Methods", "Equipment", "Materials", "Measurement", "Environment"];
-var CATEGORY = { key: "category", label: "Category", kind: "text", placeholder: "People, Methods\u2026" };
-var CAUSE = { key: "cause", label: "Possible cause", kind: "text" };
-var BELIEF = { key: "belief", label: "Chance it is a root cause", kind: "number", unit: "percent", judgment: true };
-var COST = { key: "cost", label: "Effort to test", kind: "number", unit: "count", judgment: true, placeholder: "1\u20135" };
 var ishikawaDiagram = {
   id: "thinking.ishikawa_diagram",
-  version: "1.0.0",
+  version: "2.0.0",
   name: "Ishikawa Diagram",
   area: "thinking",
-  answers: "Of the possible causes of a problem, which should be tested first?",
-  aka: ["untools", "fishbone", "cause and effect", "root cause analysis", "five whys"],
-  fields: [
-    {
-      kind: "table",
-      key: "causes",
-      label: "Possible causes",
-      minRows: 1,
-      maxRows: 40,
-      description: "Each possible cause of the problem under its category (a bone of the fishbone: People, Methods, Equipment, Materials, Measurement, Environment, or your own), with the chance you give it of being a root cause and the effort of testing it from 1 (a quick check) to 5 (a study). Both are judgments.",
-      columns: [CATEGORY, CAUSE, BELIEF, COST],
-      default: [
-        { category: "Methods", cause: "Case reserving practice changed", belief: 0.4, cost: 2 },
-        { category: "Measurement", cause: "The claims system migration counted some payments twice", belief: 0.25, cost: 1 },
-        { category: "People", cause: "New adjusters set higher case reserves", belief: 0.2, cost: 2 },
-        { category: "Environment", cause: "Repair costs rose faster than expected", belief: 0.3, cost: 3 },
-        { category: "Materials", cause: "The data feed lost the closed-claim flag", belief: 0.1, cost: 1 }
-      ]
-    }
-  ],
-  notation: () => "priority = p / e",
-  view: "table",
-  grid: "causes",
+  answers: "Which possible cause should be checked first?",
+  aka: ["untools", "fishbone", "cause and effect", "root cause analysis"],
+  fields: [{
+    kind: "table",
+    key: "causes",
+    label: "Possible causes",
+    minRows: 1,
+    maxRows: 40,
+    description: "Each possible cause under its category (People, Methods, Equipment, Materials, Measurement, Environment, or your own), rated 1\u20135 for how likely it is the root cause.",
+    columns: [{ key: "category", label: "Category", kind: "text" }, { key: "cause", label: "Cause", kind: "text" }, rated("likelihood", "Likelihood")],
+    default: [
+      { category: "Methods", cause: "Case reserving practice changed", likelihood: 4 },
+      { category: "Measurement", cause: "Payments counted twice", likelihood: 3 },
+      { category: "Environment", cause: "Repair costs rose", likelihood: 2 }
+    ]
+  }],
+  notation: () => "check the likeliest first",
+  view: "none",
   compute: (input) => {
-    const rows = input.causes;
-    const fail = (msg) => {
-      throw new ToolInputError("causes", msg);
-    };
-    const out = rows.map((r) => {
-      const name = String(r.cause) || "A row";
-      if (!String(r.cause)) fail("Every row needs a possible cause.");
-      const p2 = Number(r.belief);
-      if (!(p2 >= 0 && p2 <= 1)) fail(`"${name}": the chance must be from 0% to 100%.`);
-      const e = rating(r.cost, "effort to test", name, fail);
-      return { category: String(r.category) || "Other", cause: name, belief: p2, cost: e, priority: p2 / e };
-    });
-    const ranked = [...out].sort((a, b) => b.priority - a.priority || b.belief - a.belief);
-    const categories = [...new Set(out.map((r) => r.category))];
-    const empty = ISHIKAWA_CATEGORIES.filter((c) => !categories.some((k) => k.toLowerCase() === c.toLowerCase()));
-    const warnings = [];
-    if (empty.length) warnings.push(`No cause under ${empty.join(", ")} yet. Ask "why is this happening?" there before you start testing.`);
-    const firstPick = ranked[0];
-    const likeliest = [...out].sort((a, b) => b.belief - a.belief)[0];
-    if (likeliest !== firstPick) warnings.push(`"${firstPick.cause}" comes first because it is quick to test, though "${likeliest.cause}" is the likelier cause.`);
-    if (out.every((r) => r.belief < 0.2)) warnings.push("You give every cause less than a 20% chance. The root cause may not be on the diagram yet.");
-    const share = categories.map((c) => out.filter((r) => r.category === c).reduce((s, r) => s + r.belief, 0));
+    const rows = [...input.causes].sort((a, b) => Number(b.likelihood) - Number(a.likelihood));
+    const by = {};
+    for (const r of rows) by[String(r.category) || "Other"] = (by[String(r.category) || "Other"] ?? 0) + Number(r.likelihood);
     return {
-      tiles: [
-        { symbol: "\u2460", label: "Test first", value: 0, unit: "plain", text: firstPick.cause },
-        { symbol: "p", label: "Its chance", value: firstPick.belief, unit: "percent" },
-        { symbol: "k", label: "Bones with a cause", value: categories.length, unit: "count" }
-      ],
-      table: {
-        columns: [
-          CATEGORY,
-          CAUSE,
-          BELIEF,
-          COST,
-          { key: "priority", label: "Priority", kind: "number", unit: "factor", computed: true, formula: "{belief} / {cost}" },
-          { key: "rank", label: "Test order", kind: "number", unit: "count", computed: true }
-        ],
-        rows: ranked.map((r, k) => ({ ...r, rank: k + 1 })),
-        highlight: 0
-      },
-      trace: ranked.map((r, k) => ({ label: `${k + 1}. ${r.cause}`, formula: `${formatValue(r.belief, "percent")} / ${r.cost}`, result: r.priority, unit: "factor" })),
-      warnings,
-      values: {
-        first: firstPick.cause,
-        order: ranked.map((r) => r.cause),
-        categories,
-        belief_by_category: Object.fromEntries(categories.map((c, k) => [c, share[k]]))
-      },
-      summary: `Test "${firstPick.cause}" first (${formatValue(firstPick.belief, "percent")} chance, effort ${firstPick.cost} of 5).`
+      tiles: [{ symbol: "\u2460", label: "Check first", value: Number(rows[0].likelihood), unit: "count", text: String(rows[0].cause) }],
+      trace: rows.map((r, k) => ({ label: `${k + 1}. ${r.cause}`, formula: String(r.category), result: Number(r.likelihood), unit: "count" })),
+      warnings: [],
+      values: { first: rows[0].cause, order: rows.map((r) => r.cause), by_category: by },
+      summary: `Check "${rows[0].cause}" first.`
     };
   },
-  method: {
-    concepts: ["Risk Assessment", "Data Diagnostic Analysis", "Actual vs Expected Analysis", "Risk Identification"],
-    readings: [],
-    after: UNTOOLS("ishikawa-diagram")
-  }
+  method: { concepts: ["Risk Assessment", "Data Diagnostic Analysis"], readings: [], after: UNTOOLS("ishikawa-diagram") }
 };
 
 // src/lib/tools/thinking/cynefin.ts
 var CYNEFIN_DOMAINS = [
-  { name: "Complex", response: "Probe, sense, respond", advice: "Run small safe-to-fail experiments and learn from them before you commit." },
-  { name: "Complicated", response: "Sense, analyse, respond", advice: "Bring in expertise, analyse the options and choose among several good answers." },
-  { name: "Chaotic", response: "Act, sense, respond", advice: "Act first to stabilise the situation, then work out what is going on." },
-  { name: "Clear", response: "Sense, categorise, respond", advice: "Apply the known practice. Watch for complacency." },
-  { name: "Disorder", response: "Find the domain first", advice: "Split the problem into parts and place each part in a domain." }
-];
-var CAUSE2 = [
-  { value: "obvious", label: "Obvious", domain: 3 },
-  { value: "analysis", label: "By analysis", domain: 1 },
-  { value: "hindsight", label: "In hindsight", domain: 0 },
-  { value: "none", label: "Not at all", domain: 2 },
-  { value: "unsure", label: "Can't say", domain: 4 }
+  { value: "hindsight", label: "In hindsight", name: "Complex", response: "Probe, sense, respond" },
+  { value: "analysis", label: "By analysis", name: "Complicated", response: "Sense, analyse, respond" },
+  { value: "never", label: "Not at all", name: "Chaotic", response: "Act, sense, respond" },
+  { value: "obvious", label: "Obvious", name: "Clear", response: "Sense, categorise, respond" }
 ];
 var cynefinFramework = {
   id: "thinking.cynefin_framework",
-  version: "1.0.0",
+  version: "2.0.0",
   name: "Cynefin Framework",
   area: "thinking",
-  answers: "What kind of situation is this, and so how should it be approached?",
-  aka: ["untools", "Snowden", "complex", "complicated", "chaotic", "known unknowns"],
-  fields: [
-    {
-      kind: "choice",
-      key: "cause",
-      label: "How well can cause and effect be known?",
-      judgment: true,
-      default: "hindsight",
-      description: "Whether the link between cause and effect is obvious, can be worked out by analysis or an expert, shows only in hindsight, cannot be seen at all, or you cannot say.",
-      options: CAUSE2.map((c) => ({ value: c.value, label: c.label }))
-    },
-    {
-      kind: "choice",
-      key: "control",
-      label: "Is the situation under control?",
-      judgment: true,
-      default: "yes",
-      description: "Whether things are stable enough to stop and study, or are getting worse while you look.",
-      options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]
-    }
-  ],
-  notation: () => "cause and effect \xD7 control \u2192 domain",
+  answers: "What kind of situation is this, and how should it be approached?",
+  aka: ["untools", "Snowden", "complex", "complicated", "chaotic"],
+  fields: [{
+    kind: "choice",
+    key: "cause",
+    label: "Cause and effect can be seen",
+    judgment: true,
+    default: "hindsight",
+    description: "Whether the link between cause and effect is obvious, found by analysis, seen only in hindsight, or not at all.",
+    options: [3, 1, 0, 2].map((k) => ({ value: CYNEFIN_DOMAINS[k].value, label: CYNEFIN_DOMAINS[k].label }))
+  }],
+  notation: () => "cause and effect \u2192 domain",
   view: "none",
   compute: (input) => {
-    const cause = CAUSE2.find((c) => c.value === input.cause) ?? CAUSE2[4];
-    const inControl = input.control === "yes";
-    const index = !inControl && cause.domain !== 3 && cause.domain !== 4 ? 2 : cause.domain;
+    const index = CYNEFIN_DOMAINS.findIndex((d2) => d2.value === input.cause);
     const d = CYNEFIN_DOMAINS[index];
-    const warnings = [];
-    if (!inControl && cause.domain === 3) warnings.push("The fix is known but the situation is out of control: apply it now, then ask why the known practice failed to hold.");
-    if (!inControl && cause.domain === 4) warnings.push("Out of control and unsure of the cause: stabilise first, then place the problem.");
-    if (index === 3) warnings.push("A clear situation can tip into chaos when people trust the old answer too long.");
     return {
       tiles: [
         { symbol: "\u25C7", label: "Domain", value: index, unit: "plain", text: d.name },
         { symbol: "\u2192", label: "Response", value: index, unit: "plain", text: d.response }
       ],
-      trace: [
-        { label: "Cause and effect", formula: cause.label, result: cause.domain, unit: "plain" },
-        { label: "Under control", formula: inControl ? "Yes" : "No", result: inControl ? 1 : 0, unit: "plain" }
-      ],
-      warnings,
-      values: { domain: d.name, response: d.response, advice: d.advice, quadrant: index },
-      summary: `${d.name}: ${d.response.toLowerCase()}. ${d.advice}`
+      trace: [],
+      warnings: [],
+      values: { domain: d.name, response: d.response, quadrant: index },
+      summary: `${d.name}: ${d.response.toLowerCase()}.`
     };
   },
-  method: {
-    concepts: ["Emerging Risk", "Model Risk", "Decision-Making"],
-    readings: [],
-    after: UNTOOLS("cynefin-framework")
-  },
-  next: [
-    { tool: "thinking.decision_matrix", label: "Decision Matrix", build: () => ({}) },
-    { tool: "thinking.pre_mortem", label: "Pre-mortem", build: () => ({}) }
-  ]
+  method: { concepts: ["Emerging Risk", "Model Risk"], readings: [], after: UNTOOLS("cynefin-framework") }
 };
 
 // src/lib/tools/registry.ts
@@ -11292,7 +10972,7 @@ var wernerRef = (exhibit) => ({
   pdfPage: exhibit.pdf_page
 });
 var row = (exhibit, n) => exhibit.rows[String(n)].value;
-var FACTOR2 = 5e-4 + 1e-9;
+var FACTOR = 5e-4 + 1e-9;
 var PERCENT = 5e-4 + 1e-9;
 var DOLLAR = 0.5 + 1e-6;
 var ch7 = F.ch7_exhibit1_sheet1;
@@ -11316,7 +10996,7 @@ var CHECKS = [
           ([origin, printed]) => printed.map((value, j) => ({
             what: `${origin}, ${ch7.ages[j]}\u2013${ch7.ages[j + 1]}`,
             printed: value,
-            tolerance: FACTOR2,
+            tolerance: FACTOR,
             actual: (r) => {
               const row2 = r.values.factors.find((f) => f.origin === origin);
               return Number(row2[`${ch7.ages[j]}\u2013${ch7.ages[j + 1]}`]);
@@ -11330,7 +11010,7 @@ var CHECKS = [
         expect: printed.map((value, j) => ({
           what: `${ch7.ages[j]}\u2013${ch7.ages[j + 1]}`,
           printed: value,
-          tolerance: FACTOR2,
+          tolerance: FACTOR,
           actual: (r) => values(r, "averages")[j]
         }))
       }))
@@ -11352,7 +11032,7 @@ var CHECKS = [
           ...ch7.cdf.map((value, j) => ({
             what: `CDF at ${ch7.ages[j]}`,
             printed: value,
-            tolerance: FACTOR2,
+            tolerance: FACTOR,
             actual: (r) => values(r, "cdfs")[j]
           })),
           ...ch7.percent_reported.map((value, j) => ({
@@ -11513,7 +11193,7 @@ CHECKS.push(
         expect: printed.values.flatMap((row2, i) => row2.flatMap((value, j) => value === null ? [] : [{
           what: `${printed.origins[i]} at ${printed.ages[j]}`,
           printed: value,
-          tolerance: FACTOR2 + 0.5 * (1 + numerator.values[i][j] / denominator.values[i][j]) / denominator.values[i][j],
+          tolerance: FACTOR + 0.5 * (1 + numerator.values[i][j] / denominator.values[i][j]) / denominator.values[i][j],
           actual: (res) => res.values.ratios[i][j] ?? NaN
         }]))
       }]
@@ -11544,7 +11224,7 @@ CHECKS.push(
       name: "the claims needed for full credibility at the chapter's p and k",
       input: { basis: "frequency", p: W.ch12_full_standard.p, k: W.ch12_full_standard.k },
       expect: [
-        { what: "standard normal quantile", printed: W.ch12_full_standard.z, tolerance: FACTOR2, actual: (r) => Number(r.values.z) },
+        { what: "standard normal quantile", printed: W.ch12_full_standard.z, tolerance: FACTOR, actual: (r) => Number(r.values.z) },
         { what: "full credibility standard", printed: W.ch12_full_standard.standard, tolerance: DOLLAR, actual: (r) => Number(r.values.standard) }
       ]
     }]

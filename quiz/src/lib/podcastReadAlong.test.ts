@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   RECORDER_LINE_PAUSE,
+  formulaScrollLeft,
+  tokenProgress,
   blockStart,
   clipPieces,
   readAlong,
@@ -138,5 +140,22 @@ describe('readAlongTokenAt', () => {
     expect(readAlongTokenAt(marks, 0)).toBe(0)
     expect(readAlongTokenAt(marks, 0.9)).toBe(1)
     expect(readAlongTokenAt(marks, 9)).toBe(2)
+  })
+})
+
+describe('a formula scrolled with the voice', () => {
+  const marks: Array<[number, number]> = [[0, 0], [1, 2], [2, 6]]
+  it('is the share of the token read so far', () => {
+    expect(tokenProgress(marks, 1, 4, 10)).toBe(0.5)
+    expect(tokenProgress(marks, 1, 1, 10)).toBe(0)
+    expect(tokenProgress(marks, 2, 10, 10)).toBe(1)
+    expect(tokenProgress(marks, 2, 8, 10)).toBe(0.5)
+    expect(tokenProgress(marks, 9, 1, 10)).toBeNull()
+  })
+  it('holds the start and the end still', () => {
+    expect(formulaScrollLeft(0.05, 200)).toBe(0)
+    expect(formulaScrollLeft(0.5, 200)).toBe(100)
+    expect(formulaScrollLeft(0.95, 200)).toBe(200)
+    expect(formulaScrollLeft(0.5, 0)).toBe(0)
   })
 })

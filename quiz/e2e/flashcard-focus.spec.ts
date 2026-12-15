@@ -102,7 +102,9 @@ test.describe('flashcards under Practice', () => {
     await expect(page.getByRole('button', { name: 'Previous card' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Next card' })).toBeVisible()
 
-    await page.getByRole('button', { name: /^Deck, 3 cards/ }).click()
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('flashcards-deck')).toContainText('3 cards')
+    await page.getByTestId('flashcards-deck').click()
     const deck = page.getByRole('dialog', { name: 'Deck' })
     await expect(deck).toBeVisible()
     await expect(deck.getByTestId('deck-card')).toHaveCount(3)
@@ -121,7 +123,9 @@ test.describe('flashcards under Practice', () => {
     await expect(more).toBeHidden()
 
     // Edit turns the tiles into handles and crosses; a cross takes its card out.
-    await page.getByRole('button', { name: /^Deck, 3 cards/ }).click()
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('flashcards-deck')).toContainText('3 cards')
+    await page.getByTestId('flashcards-deck').click()
     await expect(deck.getByRole('button', { name: 'Remove Lift' })).toHaveCount(0)
     await deck.getByTestId('deck-edit').click()
     await deck.getByRole('button', { name: 'Remove Lift' }).click()
@@ -147,10 +151,11 @@ test.describe('the deck follows the exam in focus', () => {
     })
     await page.goto('/flashcards')
 
-    // No session today, so My deck: Exam P's two cards, the card saying where it sits.
+    // No session today, so My deck: Exam P's two cards.
     await expect(page.getByTestId('deck-menu')).toHaveText('My deck · 2', { timeout: 30_000 })
-    await expect(page.getByTestId('flashcard-exam')).toBeVisible()
-    await page.getByRole('button', { name: /^Deck, 2 cards/ }).click()
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('flashcards-deck')).toContainText('2 cards')
+    await page.getByTestId('flashcards-deck').click()
     const deck = page.getByRole('dialog', { name: 'Deck' })
     await expect(deck.getByTestId('deck-card')).toHaveCount(2)
     await expect(deck.getByTestId('deck-section').first()).not.toHaveAccessibleName('Not on your exams')
@@ -196,12 +201,13 @@ test.describe('the deck follows the exam in focus', () => {
 
     // Today's deck opens first: Learn's card, then Review's. Nothing is added here.
     await expect(page.getByTestId('deck-menu')).toHaveText('Today · 0 of 2', { timeout: 30_000 })
-    await expect(page.getByTestId('flashcard-exam')).toContainText('Learn')
     await expect(page.getByTestId('flashcard')).toContainText('Combination')
     await expect(page.getByRole('button', { name: 'Add cards' })).toHaveCount(0)
 
-    // The list of today's cards, from Deck.
-    await page.getByRole('button', { name: /^Deck, 2 cards today/ }).click()
+    // The list of today's cards, from More's Deck row.
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('flashcards-deck')).toContainText('2 cards today')
+    await page.getByTestId('flashcards-deck').click()
     const list = page.getByRole('dialog', { name: 'Today’s cards'.replace('’', "'") })
     await expect(list.getByTestId('today-card')).toHaveCount(2)
     await list.getByRole('button', { name: 'Continue at Combination' }).click()

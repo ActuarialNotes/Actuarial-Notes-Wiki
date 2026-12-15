@@ -3,7 +3,7 @@
 // close the menu; rows that switch a setting stay open and say how it stands.
 
 import type { ReactNode } from 'react'
-import { BookOpen, Image, Keyboard, Layers, Play, RotateCcw, Shuffle, Sigma, Sparkles, Trash2, Type } from 'lucide-react'
+import { BookOpen, Image, Keyboard, Layers, List, Play, RotateCcw, Shuffle, Sigma, Sparkles, Trash2, Type } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { CARD_BACK_PARTS, type CardBackPart } from '@/lib/flashcardDeck'
 import { cn } from '@/lib/utils'
@@ -49,6 +49,8 @@ export function FlashcardsMoreMenu({
   onClose,
   conceptName,
   onRead,
+  onDeck,
+  deckLabel,
   shuffled,
   onShuffle,
   backFirst,
@@ -67,6 +69,10 @@ export function FlashcardsMoreMenu({
   conceptName: string
   /** Open its page in the reader. */
   onRead: () => void
+  /** The deck's list of cards (what the count under the bar opened). */
+  onDeck: () => void
+  /** How many cards it holds, said on the row. */
+  deckLabel: string
   shuffled: boolean
   onShuffle: () => void
   /** Cards open on their back. */
@@ -91,6 +97,7 @@ export function FlashcardsMoreMenu({
     <Popup onClose={onClose} labelledBy="flashcards-more-title" sound="menu">
       <PopupTitle id="flashcards-more-title" className="sr-only">More</PopupTitle>
       <ul className="-my-2 flex flex-col">
+        <Row icon={<List className={icon} />} label="Deck" value={deckLabel} testId="flashcards-deck" onClick={then(onDeck)} />
         <Row icon={<BookOpen className={icon} />} label={`Read ${conceptName}`} onClick={then(onRead)} />
         {onPractice && (
           <Row icon={<Play className={icon} />} label={`Practice ${conceptName}`} testId="flashcards-practice" onClick={then(onPractice)} />

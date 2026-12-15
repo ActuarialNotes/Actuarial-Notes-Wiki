@@ -96,6 +96,8 @@ export interface NavProgressBarProps {
    * phone, which has no hover to show it.
    */
   showHandle?: boolean
+  /** A heavier bar (8px at rest rather than 4px), for a screen where the bar is the main readout. */
+  thick?: boolean
 }
 
 /** The fill itself, shared by the readout and the scrubber. */
@@ -178,6 +180,7 @@ export function NavProgressBar({
   segments,
   segmentClassName,
   showHandle = false,
+  thick = false,
 }: NavProgressBarProps) {
   const percentage = navProgressPercent(current, total)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -205,7 +208,7 @@ export function NavProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percentage)}
-        className={cn('h-1 w-full shrink-0 overflow-hidden', chapters.length === 0 && 'bg-border', className)}
+        className={cn(thick ? 'h-2' : 'h-1', 'w-full shrink-0 overflow-hidden', chapters.length === 0 && 'bg-border', className)}
       >
         <Track
           segments={chapters}
@@ -355,7 +358,9 @@ export function NavProgressBar({
       <div
         className={cn(
           'w-full transition-[height] duration-150 ease-paper',
-          scrubbing ? 'h-2' : 'h-1 group-hover:h-1.5 group-focus-visible:h-1.5',
+          thick
+            ? (scrubbing ? 'h-3' : 'h-2 group-hover:h-2.5 group-focus-visible:h-2.5')
+            : (scrubbing ? 'h-2' : 'h-1 group-hover:h-1.5 group-focus-visible:h-1.5'),
         )}
       >
         <Track

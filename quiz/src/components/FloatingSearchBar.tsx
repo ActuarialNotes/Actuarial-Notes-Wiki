@@ -267,6 +267,7 @@ export function ExamStatusBanner({ status }: { status: ExamStatus }) {
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           data-sound="click"
+          data-dims-in-focus
           className="flex w-full items-center justify-center gap-1.5 border-t border-border px-4 py-2 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <BetaMark size="xs" />
@@ -285,6 +286,7 @@ export function ExamStatusBanner({ status }: { status: ExamStatus }) {
   return (
     <div
       role="status"
+      data-dims-in-focus
       title={line}
       className={cn(
         'truncate whitespace-nowrap border-t border-border px-4 py-2 text-center text-[13px] leading-snug text-foreground',

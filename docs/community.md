@@ -167,7 +167,8 @@ events on their own calendar. The logic is `lib/community/calendar.ts` (pure, te
 - **Follow** on a group sits under the popup's button out, so the button out stays the one filled
   button. It reads *Following* with a tick while on (`aria-pressed`). Under it, **View its
   calendar** opens the Calendar tab on that group.
-- **Following** leads Events and Groups, above the city question. On Events it lists, soonest
+- **Following** comes after the city question and *Near <city>* on Events and Groups (2026-12-15:
+  what is near leads). On Events it lists, soonest
   first and still to come, every event followed and every meeting of a group followed, each once
   (`followedEvents`), then one row, *Add all N to your calendar*, that downloads them as one file.
   On Groups it lists the groups followed (`followedGroups`). A followed item stays in its usual
@@ -234,9 +235,15 @@ publishers' own RSS and Atom feeds hold, a page at a time, under a kind filter (
 Videos, Articles; `?media=`). A row is the item's picture (an episode's artwork, a video's frame),
 its title, and the show, when, and an episode's length. A row opens a popup:
 
-- **An episode** plays there, in the browser's own player on the feed's audio file (`preload="none"`,
-  so nothing downloads until play). It takes the speaker through `lib/audioFocus.ts`, so the daily
-  podcast or a class stops. *Copy the feed for a podcast app* copies the show's feed address.
+- **An episode** has one Play button, which plays the feed's audio file in **the daily podcast's
+  player** (`playShow` in `stores/podcastStore.ts`, a `ShowEpisode`): the same one `<audio>`, the
+  pill in the resume dock, the popup (artwork, the scrubber — `components/podcast/Scrubber.tsx` —
+  speed, ±15 s, the feed's notes, End episode) and the lock-screen controls, so it keeps playing as
+  the reader moves around the app. It streams from the publisher's host, and nothing downloads
+  until play. Where the reader left an episode is kept in this browser
+  (`lib/community/showPosition.ts`) and the button says *Resume from 10:39*. It takes the speaker
+  as the podcast does, so a class stops. *Copy the feed for a podcast app* copies the show's feed
+  address.
 - **A video** plays as soon as its popup opens, muted (a browser starts a video on its own only
   without sound), in YouTube's player from the privacy-enhanced host (`youtube-nocookie.com`,
   `youtubeEmbedUrl`: `autoplay=1&mute=1&playsinline=1`). The reader turns the sound on in the
@@ -338,12 +345,14 @@ isn't in the catalogue.
 Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.tsx` over
 `lib/community/map.ts`), above the lists.
 
-**The map leads only while no city is chosen** (2026-12-15), when the globe is how a city is picked.
-With a city the lists are the screen and the map is a **tile** (`mini`: no names, no controls) in
-the corner of the *Near* heading; on Calendar, in the corner of the day's or month's heading, the
+**The map is never open on arrival** (2026-12-15). With no city it is a small turning globe in the
+corner of the *Where are you?* card, grown above it by a tap. With a city the lists are the screen and
+the map is a **tile** (`mini`: no names, no controls) in the corner of the *Near* heading, and choosing
+a city shrinks a grown map back to it; on Calendar, in the corner of the day's or month's heading, the
 first event in person pinned and the others as dots. Tapping the tile **grows the map in place**
 above the same list, so planning never leaves the screen; its shrink button (top right) puts the
-tile back. A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
+tile back, and the **full screen** button beside it lays the same map over the whole screen (Esc or
+the button again puts it back; `data-full`). A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
 another day moves the pin to that day's events.
 
 - **No city chosen:** a globe turning slowly (`GLOBE_SPEED`, tilted north by `GLOBE_TILT`), every

@@ -29,7 +29,7 @@
 // a move between views is a cut.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, LocateFixed, Minimize2, Minus, Plus } from 'lucide-react'
+import { ArrowLeft, LocateFixed, Maximize, Minimize, Minimize2, Minus, Plus } from 'lucide-react'
 import { geoCircle, geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
@@ -152,6 +152,24 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   const [zoomedIn, setZoomedIn] = useState(false)
   const [tip, setTip] = useState<Tip | null>(null)
   const [hint, setHint] = useState(false)
+  // Full screen: the same map over the whole screen, Esc or its button puts it back.
+  const [full, setFull] = useState(false)
+  useEffect(() => {
+    if (!full) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        setFull(false)
+      }
+    }
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey, true)
+    return () => {
+      document.body.style.overflow = overflow
+      window.removeEventListener('keydown', onKey, true)
+    }
+  }, [full])
   // What the controls show: whether the reader has moved off the map's own view, and how far it can still zoom.
   const [ui, setUi] = useState({ moved: false, atMin: false, atMax: !home && !focus })
   const graticule = useMemo(() => geoGraticule10(), [])
@@ -542,6 +560,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       ref={boxRef}
       data-testid="community-map"
       data-view={focus ? 'place' : home ? 'city' : 'globe'}
+      data-full={full ? 'true' : undefined}
       data-no-swipe
       data-press="none"
       role="group"
@@ -553,6 +572,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
         'relative h-[240px] w-full scroll-mt-24 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[280px]',
         tip?.pick ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
         className,
+        full && 'fixed inset-0 z-[60] h-[100dvh] rounded-none border-0 sm:h-[100dvh]',
       )}
     >
       <canvas
@@ -586,25 +606,39 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           type="button"
           onClick={onClearFocus}
           data-testid="community-map-back"
+          style={full ? { top: 'max(10px, env(safe-area-inset-top))' } : undefined}
           className="absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
           {backTo}
         </button>
       )}
-      {onCollapse && (
+      <div className="absolute right-2.5 top-2.5 flex gap-2" style={full ? { top: 'max(10px, env(safe-area-inset-top))' } : undefined}>
         <button
           type="button"
-          onClick={onCollapse}
-          data-testid="community-map-collapse"
-          aria-label="Shrink the map"
-          title="Shrink the map"
-          className={cn(MAP_BUTTON, 'absolute right-2.5 top-2.5')}
+          onClick={() => setFull(f => !f)}
+          data-testid="community-map-full"
+          aria-pressed={full}
+          aria-label={full ? 'Exit full screen' : 'Full screen'}
+          title={full ? 'Exit full screen' : 'Full screen'}
+          className={MAP_BUTTON}
         >
-          <Minimize2 className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
+          {full ? <Minimize className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden /> : <Maximize className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />}
         </button>
-      )}
-      <div className="absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2">
+        {onCollapse && !full && (
+          <button
+            type="button"
+            onClick={onCollapse}
+            data-testid="community-map-collapse"
+            aria-label="Shrink the map"
+            title="Shrink the map"
+            className={MAP_BUTTON}
+          >
+            <Minimize2 className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
+          </button>
+        )}
+      </div>
+      <div className="absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2" style={full ? { bottom: 'max(10px, env(safe-area-inset-bottom))' } : undefined}>
         {ui.moved && (
           <button
             type="button"

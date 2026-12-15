@@ -4,6 +4,9 @@
 #an-sg{--an-fg:#fff;--an-ground:#000;--an-border:hsl(0 0% 26%);--an-wash:rgba(255,255,255,.05);--an-press:rgba(255,255,255,.10)}
 #an-sg[data-theme="light"]{--an-fg:#000;--an-ground:#fff;--an-border:hsl(0 0% 78%);--an-wash:rgba(0,0,0,.05);--an-press:rgba(0,0,0,.10)}
 @media (prefers-color-scheme:light){#an-sg[data-theme="auto"]{--an-fg:#000;--an-ground:#fff;--an-border:hsl(0 0% 78%);--an-wash:rgba(0,0,0,.05);--an-press:rgba(0,0,0,.10)}}
+/* The smear cut, the app's one curve for anything that moves: ease off, skip the middle in one frame, ease in. */
+#an-sg{--an-ease:cubic-bezier(.25,.6,.3,1)}
+@supports (animation-timing-function:linear(0, 1)){#an-sg{--an-ease:linear(0, 0.002 5%, 0.007 10%, 0.017 15%, 0.031 20%, 0.05 25%, 0.076 30%, 0.113 35%, 0.2 40%, 0.78 40%, 0.9 47.5%, 0.938 55%, 0.962 62.5%, 0.978 70%, 0.988 77.5%, 0.995 85%, 0.999 92.5%, 1)}}
 #an-sg{container-type:inline-size;box-sizing:border-box;width:100%;color:var(--an-fg);font:400 16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #an-sg *,#an-sg *::before,#an-sg *::after{box-sizing:border-box}
 #an-sg a,#an-sg a:hover,#an-sg a:focus{color:inherit;text-decoration:none}
@@ -11,11 +14,17 @@
 #an-sg .an-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px}
 #an-sg .an-title{margin:0;padding:0;border:0;font-family:inherit;font-weight:700;font-size:24px;line-height:32px;letter-spacing:-.025em;text-transform:none;color:var(--an-fg)}
 /* The society switch: one outline, the chosen society solid. */
-#an-sg .an-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:240px;padding:4px;border:1px solid var(--an-border);border-radius:24px}
-#an-sg .an-seg label{cursor:pointer;display:flex;align-items:center;justify-content:center;height:40px;margin:0;border-radius:20px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;text-transform:none;letter-spacing:normal;color:var(--an-fg);-webkit-user-select:none;user-select:none;transition:background-color .15s,color .15s}
+#an-sg .an-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:240px;padding:4px;border:1px solid var(--an-border);border-radius:24px}
+#an-sg .an-seg label{position:relative;z-index:1;cursor:pointer;display:flex;align-items:center;justify-content:center;height:40px;margin:0;border-radius:20px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;text-transform:none;letter-spacing:normal;color:var(--an-fg);-webkit-user-select:none;user-select:none;transition:background-color .15s,color .15s}
 #an-sg .an-seg label:hover{background:var(--an-wash)}
 #an-sg .an-seg label:has(input:checked){background:var(--an-fg);color:var(--an-ground);font-weight:700}
 #an-sg .an-seg label:has(input:focus-visible){outline:2px solid var(--an-fg);outline-offset:2px}
+/* With the script running, the fill is one shape that slides to the new choice. */
+#an-sg .an-thumb{position:absolute;top:4px;left:0;height:40px;width:0;border-radius:20px;background:var(--an-fg);pointer-events:none;opacity:0}
+#an-sg.an-js .an-thumb{opacity:1}
+#an-sg.an-js .an-thumb.an-ready{transition:transform 240ms var(--an-ease),width 240ms var(--an-ease)}
+#an-sg.an-js .an-seg label:has(input:checked){background:none}
+#an-sg.an-js .an-seg label:has(input:checked):hover{background:none}
 #an-sg .an-radio{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
 #an-sg:has(input[value="SOA"]:checked) .an-group:not([data-body="SOA"]),
 #an-sg:has(input[value="CAS"]:checked) .an-group:not([data-body="CAS"]),
@@ -53,20 +62,32 @@
 #an-sg .an-fold summary::-webkit-details-marker{display:none}
 #an-sg .an-fold summary b{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 #an-sg .an-fold summary:focus-visible{outline:2px solid var(--an-fg);outline-offset:2px;border-radius:4px}
-#an-sg .an-down{flex:none;transition:transform .15s}
+#an-sg .an-down{flex:none;transition:transform 260ms var(--an-ease)}
 #an-sg .an-fold[open] .an-down{transform:rotate(180deg)}
-#an-sg .an-fold .an-panel{margin-top:4px}
+#an-sg .an-reveal{display:grid;margin-top:4px;animation:an-open 260ms var(--an-ease)}
+#an-sg .an-reveal>*{min-height:0;animation:an-clip 260ms}
+#an-sg .an-reveal[data-leaving]{animation:an-close 200ms var(--an-ease) both}
+#an-sg .an-reveal[data-leaving]>*{overflow:hidden}
+@keyframes an-open{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr}}
+@keyframes an-close{from{grid-template-rows:1fr}to{grid-template-rows:0fr;opacity:0}}
+@keyframes an-clip{from,to{overflow:hidden}}
+/* A press answers at once: the control gives a little under the finger. */
+#an-sg .an-row,#an-sg .an-gh,#an-sg .an-seg label,#an-sg .an-fold summary{transition:scale 150ms cubic-bezier(.4,0,.2,1),background-color .15s,color .15s}
+#an-sg .an-row:active,#an-sg .an-gh:active,#an-sg .an-seg label:active,#an-sg .an-fold summary:active{scale:.975;transition-duration:60ms}
+/* Waiting to rise in, once the script has seen it isn't on screen yet. */
+#an-sg .an-wait{opacity:0}
 @container (min-width:640px){
 #an-sg .an-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #an-sg .an-row:nth-child(2)::before{display:none}
 }
-@media (prefers-reduced-motion:reduce){#an-sg *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#an-sg *{transition:none!important;animation:none!important;scale:none!important}#an-sg .an-wait{opacity:1}}
 </style>
 <div id="an-sg" data-theme="dark" data-default="CAS">
   <div class="an-wrap">
     <header class="an-head">
       <h2 class="an-title">Study Guides</h2>
       <div class="an-seg" role="radiogroup" aria-label="Society">
+        <span class="an-thumb" aria-hidden="true"></span>
         <label><input class="an-radio" type="radio" name="an-sg-body" value="SOA">SOA</label>
         <label><input class="an-radio" type="radio" name="an-sg-body" value="CAS" checked>CAS</label>
         <label><input class="an-radio" type="radio" name="an-sg-body" value="CIA">CIA</label>
@@ -85,7 +106,7 @@
         <a class="an-row" href="https://quiz.actuarialnotes.com/wiki/exam/ATPA+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>AT</span><span>PA</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">ATPA</span><span class="an-beta">Beta</span></span><span class="an-sub">Advanced Topics in Predictive Analytics</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
       </div>
       <details class="an-fold"><summary>In development <b>7</b><svg class="an-down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="an-panel">
+        <div class="an-reveal"><div class="an-panel">
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/PAF+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>PAF</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">PAF</span></span><span class="an-sub">Pre-Actuarial Foundations</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/ASF+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>ASF</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">ASF</span></span><span class="an-sub">Actuarial Science Foundations</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/FAP+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>FAP</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">FAP</span></span><span class="an-sub">Fundamentals of Actuarial Practice</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
@@ -93,13 +114,13 @@
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/VEE-MS+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>VEE</span><span>MS</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">VEE-MS</span></span><span class="an-sub">Mathematical Statistics</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/VEE-ECON+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>VEE</span><span>ECON</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">VEE-ECON</span></span><span class="an-sub">Economics</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/VEE-AF+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>VEE</span><span>AF</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">VEE-AF</span></span><span class="an-sub">Accounting and Finance</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        </div>
+        </div></div>
       </details>
     </section>
     <section class="an-group" data-body="SOA">
       <a class="an-gh" href="https://quiz.actuarialnotes.com/wiki/concept/Fellow+of+the+Society+of+Actuaries+(FSA)"><h3>FSA</h3><p>Fellow of the Society of Actuaries</p></a>
       <details class="an-fold"><summary>In development <b>25</b><svg class="an-down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="an-panel">
+        <div class="an-reveal"><div class="an-panel">
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/DMAC+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>FSA</span><span>DMAC</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">DMAC</span></span><span class="an-sub">Decision Making and Communication</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/FAC+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>FSA</span><span>FAC</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">FAC</span></span><span class="an-sub">Fellowship Admissions Course</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+CP-311+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>FSA</span><span>CP311</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam CP-311</span></span><span class="an-sub">Strategic Management</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
@@ -125,7 +146,7 @@
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+RET-101+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>FSA</span><span>RET101</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam RET-101</span></span><span class="an-sub">Retirement Plan Design</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+RET-201+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>FSA</span><span>RET201</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam RET-201</span></span><span class="an-sub">Retirement Plan Valuation</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+RET-301+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>FSA</span><span>RET301</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam RET-301</span></span><span class="an-sub">Actuarial Topics for Canadian Retirement Plans</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        </div>
+        </div></div>
       </details>
     </section>
     <section class="an-group" data-body="CAS">
@@ -143,14 +164,14 @@
         <a class="an-row" href="https://quiz.actuarialnotes.com/wiki/exam/DISC-RM+(CAS)"><span class="an-logo an-plain" style="font-size:22.1px" aria-hidden="true"><span>RM</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">DISC-RM</span><span class="an-beta">Beta</span></span><span class="an-sub">Risk Management and Insurance Operations</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
       </div>
       <details class="an-fold"><summary>In development <b>6</b><svg class="an-down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="an-panel">
+        <div class="an-reveal"><div class="an-panel">
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+6I+(CAS)" style="--h:307.9"><span class="an-logo" style="font-size:26.9px" aria-hidden="true"><span>6</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam 6I</span></span><span class="an-sub">Regulation and Financial Reporting (International)</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+6T+(CAS)" style="--h:307.9"><span class="an-logo" style="font-size:26.9px" aria-hidden="true"><span>6</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam 6T</span></span><span class="an-sub">Regulation and Financial Reporting (Taipei)</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+6U+(CAS)" style="--h:307.9"><span class="an-logo" style="font-size:26.9px" aria-hidden="true"><span>6</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam 6U</span></span><span class="an-sub">Regulation and Financial Reporting (United States)</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/COP+(CAS)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>COP</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">COP</span></span><span class="an-sub">Course on Professionalism</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/VEE-ECON+(SOA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>VEE</span><span>ECON</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">VEE-ECON</span></span><span class="an-sub">Economics</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/VEE-AF+(SOA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>VEE</span><span>AF</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">VEE-AF</span></span><span class="an-sub">Accounting and Finance</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        </div>
+        </div></div>
       </details>
     </section>
     <section class="an-group" data-body="CAS">
@@ -164,17 +185,17 @@
     <section class="an-group" data-body="CIA">
       <a class="an-gh" href="https://quiz.actuarialnotes.com/wiki/concept/Associate+of+the+Canadian+Institute+of+Actuaries+(ACIA)"><h3>ACIA</h3><p>Associate of the Canadian Institute of Actuaries</p></a>
       <details class="an-fold"><summary>In development <b>3</b><svg class="an-down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="an-panel">
+        <div class="an-reveal"><div class="an-panel">
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+ACIA-CAPSTONE+(CIA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>ACIA</span><span>CAP</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">ACIA Capstone Exam</span></span><span class="an-sub">ACIA Capstone Exam</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/ACIA-M1+(CIA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>ACIA</span><span>M1</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">ACIA Module 1</span></span><span class="an-sub">ACIA Module 1</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/ACIA-M2+(CIA)"><span class="an-logo an-plain" style="font-size:12.5px" aria-hidden="true"><span>ACIA</span><span>M2</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">ACIA Module 2</span></span><span class="an-sub">ACIA Module 2</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        </div>
+        </div></div>
       </details>
     </section>
     <section class="an-group" data-body="CIA">
       <a class="an-gh" href="https://quiz.actuarialnotes.com/wiki/concept/Fellow+of+the+Canadian+Institute+of+Actuaries+(FCIA)"><h3>FCIA</h3><p>Fellow of the Canadian Institute of Actuaries</p></a>
       <details class="an-fold"><summary>In development <b>26</b><svg class="an-down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="an-panel">
+        <div class="an-reveal"><div class="an-panel">
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/PC-M1+(CIA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>PC</span><span>M1</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">PC Module 1</span></span><span class="an-sub">Principles and practice of insurance and Canadian automobile insurance</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/PC-M2+(CIA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>PC</span><span>M2</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">PC Module 2</span></span><span class="an-sub">Insurance on property and insurance against liability</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+F1PC+(CIA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>F1</span><span>PC</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam F1PC</span></span><span class="an-sub">Pricing</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
@@ -201,14 +222,14 @@
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+F2FIE+(CIA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>F2</span><span>FIE</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam F2FIE</span></span><span class="an-sub">Valuation and Financial Considerations</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+F3FIE+(CIA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>F3</span><span>FIE</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam F3FIE</span></span><span class="an-sub">Risk Management</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
           <a class="an-row an-dev" href="https://quiz.actuarialnotes.com/wiki/exam/Exam+F3BNK+(CIA)"><span class="an-logo an-plain" style="font-size:16.3px" aria-hidden="true"><span>F3</span><span>BNK</span></span><span class="an-text"><span class="an-titleline"><span class="an-name">Exam F3BNK</span></span><span class="an-sub">Banking Applications</span></span><svg class="an-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        </div>
+        </div></div>
       </details>
     </section>
   </div>
 </div>
 <script>
 (function(){
-  // The switch itself is CSS (radio buttons); this only remembers the choice.
+  // The switch itself is CSS (radio buttons). This remembers the choice and draws the app's motion.
   var KEY='an-sg.body';
   function ok(v){return v==='SOA'||v==='CAS'||v==='CIA';}
   var root=document.getElementById('an-sg');
@@ -216,11 +237,108 @@
   var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
   var pick=ok(saved)?saved:root.getAttribute('data-default');
   var inputs=root.querySelectorAll('input[name="an-sg-body"]');
-  for(var i=0;i<inputs.length;i++){
-    inputs[i].checked=(inputs[i].value===pick);
-    inputs[i].addEventListener('change',function(){
-      if(this.checked&&ok(this.value)){try{localStorage.setItem(KEY,this.value);}catch(e){}}
+  for(var i=0;i<inputs.length;i++) inputs[i].checked=(inputs[i].value===pick);
+
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE='cubic-bezier(.25,.6,.3,1)';
+  try{if(CSS.supports('animation-timing-function','linear(0, 1)'))EASE=getComputedStyle(root).getPropertyValue('--an-ease').trim()||EASE;}catch(e){}
+  function play(el,frames,opts){
+    if(still||!el.animate) return null;
+    opts.easing=EASE; return el.animate(frames,opts);
+  }
+  root.classList.add('an-js');
+
+  // The pick slides: one filled shape travels to the chosen society.
+  var seg=root.querySelector('.an-seg'), thumb=root.querySelector('.an-thumb');
+  function placeThumb(){
+    var on=root.querySelector('input[name="an-sg-body"]:checked');
+    if(!on||!thumb) return;
+    var label=on.parentNode;
+    thumb.style.width=label.offsetWidth+'px';
+    thumb.style.transform='translateX('+label.offsetLeft+'px)';
+  }
+  placeThumb();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){thumb.classList.add('an-ready');});});
+  if(window.ResizeObserver){var ro=new ResizeObserver(placeThumb); ro.observe(seg);}
+
+  // What can move between societies: every row and heading, keyed by where it leads.
+  function shown(){
+    var out={}, els=root.querySelectorAll('.an-gh, .an-row, .an-fold');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(!el.offsetParent) continue;
+      if(el.closest('.an-fold:not([open]) .an-reveal')) continue;
+      var key=el.classList.contains('an-fold')?'fold:'+el.parentNode.querySelector('.an-gh').getAttribute('href'):el.getAttribute('href');
+      if(out[key]) continue;
+      out[key]={el:el,r:el.getBoundingClientRect()};
+    }
+    return out;
+  }
+  var before=null;
+  function snap(){before=shown();}
+  seg.addEventListener('pointerdown',snap);
+  seg.addEventListener('keydown',snap);
+
+  for(var j=0;j<inputs.length;j++){
+    inputs[j].addEventListener('change',function(){
+      if(!this.checked||!ok(this.value)) return;
+      try{localStorage.setItem(KEY,this.value);}catch(e){}
+      placeThumb();
+      var was=before; before=null;
+      var waiting=root.querySelectorAll('.an-wait');
+      for(var w=0;w<waiting.length;w++) if(waiting[w].offsetParent&&!waiting[w].closest('.an-head')) waiting[w].classList.remove('an-wait');
+      var now=shown();
+      for(var k in now){
+        var n=now[k], o=was&&was[k];
+        n.el.classList.remove('an-wait');
+        if(o){
+          // An exam on both societies (P, FM) slides to its new place.
+          var dx=o.r.left-n.r.left, dy=o.r.top-n.r.top;
+          if(dx||dy) play(n.el,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:320});
+        }else{
+          // The rest come in where they are.
+          play(n.el,[{opacity:0,scale:.98},{opacity:1,scale:1}],{duration:220});
+        }
+      }
     });
+  }
+
+  // A fold unfolds, and folds shut before it closes.
+  var folds=root.querySelectorAll('.an-fold');
+  for(var f=0;f<folds.length;f++){
+    folds[f].querySelector('summary').addEventListener('click',function(e){
+      var d=this.parentNode, body=d.querySelector('.an-reveal');
+      if(!d.open||still||!body) return;
+      e.preventDefault();
+      if(body.hasAttribute('data-leaving')) return;
+      body.setAttribute('data-leaving','');
+      d.querySelector('.an-down').style.transform='none';
+      var done=function(){body.removeAttribute('data-leaving');d.querySelector('.an-down').style.transform='';d.open=false;};
+      body.addEventListener('animationend',done,{once:true});
+      setTimeout(function(){if(body.hasAttribute('data-leaving'))done();},260);
+    });
+  }
+
+  // Arriving: rows rise into place as they come on screen, top to bottom, one after another.
+  if(!still&&window.IntersectionObserver){
+    var items=root.querySelectorAll('.an-head, .an-gh, .an-row, .an-fold summary');
+    var free=0;
+    var io=new IntersectionObserver(function(entries){
+      var come=entries.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top;});
+      var t=performance.now(), next=Math.max(0,free-t);
+      come.forEach(function(e){
+        var el=e.target; io.unobserve(el);
+        if(!el.classList.contains('an-wait')) return;
+        var delay=Math.min(420,next); next+=70;
+        el.classList.remove('an-wait');
+        play(el,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,delay:delay,fill:'backwards'});
+      });
+      free=t+next;
+    },{threshold:0});
+    for(var a=0;a<items.length;a++){
+      if(items[a].closest('.an-reveal')) continue;
+      items[a].classList.add('an-wait'); io.observe(items[a]);
+    }
   }
 })();
 </script>

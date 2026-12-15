@@ -20,7 +20,7 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  askParts, briefGroups, briefLead, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
+  askParts, briefGroups, briefLead, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -32,7 +32,7 @@ import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSh
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
-import { IconTile, PersonDisc, ProjectPhoto, VaultPicture } from './TeamMedia'
+import { IconTile, PersonDisc, ProjectPhotoReel, VaultPicture } from './TeamMedia'
 import { coverUrl, figureUrl, sourcePage, useTeamFigures } from './teamPictures'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
@@ -527,23 +527,23 @@ function conceptsInOrder(project: TeamProject): string[] {
 
 /**
  * What the Brief opens on: the project's picture and the question it asks,
- * above every fold. The picture is the project's photograph with its credit
- * on it, else (or when the photo can't be loaded) the figure of the concept
+ * above every fold. The picture is the project's photographs, the ones its
+ * card shows (`ProjectPhotoReel`), else (or when none can be loaded) the figure of the concept
  * the work starts from, which opens that concept.
  */
 function BriefLead({ project }: { project: TeamProject }) {
   const figures = useTeamFigures()
   const concepts = conceptsInOrder(project)
   const fig = projectFigure(concepts, figures, project.title)
-  const photo = overviewPhoto(project.brief.photos)
+  const photos = project.brief.photos
   const [photoFailed, setPhotoFailed] = useState(false)
   const lead = briefLead(project.brief)
-  const showPhoto = photo && !photoFailed
+  const showPhoto = photos.length > 0 && !photoFailed
   if (!lead && !showPhoto && !fig) return null
   return (
     <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden')} data-testid="team-hero">
       {showPhoto ? (
-        <ProjectPhoto photo={photo} className="h-44 border-b border-border sm:h-60" onFail={() => setPhotoFailed(true)} />
+        <ProjectPhotoReel photos={photos} className="h-44 border-b border-border sm:h-60" onFail={() => setPhotoFailed(true)} />
       ) : fig && (
         <button
           type="button"

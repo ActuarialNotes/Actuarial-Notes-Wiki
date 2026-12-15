@@ -301,6 +301,18 @@
   [class*="project-demo-"] { animation: none !important; }
   .project-demo-send { opacity: 0.35; }
 }
+/* A Community Project's photos (ProjectPhotoReel): each drifts slowly while it is up. */
+@keyframes team-photo-drift {
+  from { transform: scale(1.02) translate3d(-1%, 0.5%, 0); }
+  to { transform: scale(1.12) translate3d(1.5%, -1.5%, 0); }
+}
+@keyframes team-photo-credit-in { from { opacity: 0; } to { opacity: 1; } }
+.team-photo-drift { animation: team-photo-drift 16s ease-in-out infinite alternate; will-change: transform; }
+.team-photo-drift-back { animation-direction: alternate-reverse; }
+.team-photo-credit { animation: team-photo-credit-in 600ms ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .team-photo-drift, .team-photo-credit { animation: none; }
+}
 /* Highlight KaTeX equations as a single unit when their token is active.
    Target .katex directly (inline-block) so background fills the equation area. */
 .tts-tok--active .katex {

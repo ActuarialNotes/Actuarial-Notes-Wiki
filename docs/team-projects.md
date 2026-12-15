@@ -30,8 +30,9 @@ The **Brief** is laid out as PCPA's project materials are (`components/project/B
 since 2026-12-15): a sticky row of outline chips at the very top, each named as its card is, that marks the part
 being read and opens the one chosen; the **lead**, never folded (`BriefLead`, `briefLead`): the project's picture and
 under it the research question, or the first sentence of the problem when the brief asks none;
-then one card of where the project stands — the next milestone (tapped, it opens
-*Deliverables*) and status rows only for what lives in another view (the newest blocker, the
+then one card of where the project stands — the task up next with its due date, the same
+task the foot names (`upNextTask`; tapped, it opens in Tasks; the next milestone, opening
+*Deliverables*, only once no task is left) and status rows only for what lives in another view (the newest blocker, the
 data, the handover: `overviewRows`) — then each part of the brief as a **folded card** that names
 it and says in one line what is inside (`briefSections`, in PCPA's order): Ask (the
 problem in full, objectives, what success looks like, the photos' credits: `askParts`),

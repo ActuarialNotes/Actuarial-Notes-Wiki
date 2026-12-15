@@ -813,28 +813,29 @@ export function updatesNewestFirst(state: TeamState, projectId: string): TeamUpd
 // ---------------------------------------------------------------------------
 // The brief's status rows: one per part of the project, each saying where it stands there
 
+/** The deliverables that count (none optional), and how many are releasable. */
+export function deliverablesTally(project: TeamProject, state: TeamState): Progress {
+  const counted = project.brief.deliverables.filter(d => !d.optional)
+  const done = counted.filter(d => deliverableState(state, project.id, d.id)?.status === 'releasable').length
+  return { done, total: counted.length }
+}
+
 export interface OverviewRow {
-  /** Where the row opens: a view, or a section of one. */
-  view: TeamView | TeamSection
+  /** Where the row opens: another view. */
+  view: TeamView
   title: string
   value: string
   body: string
 }
 
+/**
+ * The Brief's status rows: what stands elsewhere in the project (the newest
+ * blocker, the data, the handover). The tasks and deliverables are sections of
+ * the Brief itself, so they carry their counts in their own headings
+ * (`deliverablesTally`, `projectProgress`) rather than a row pointing down.
+ */
 export function overviewRows(project: TeamProject, state: TeamState): OverviewRow[] {
   const rows: OverviewRow[] = []
-  const progress = objectiveProgress(project, state)
-  const total = projectProgress(project, state)
-  const working = progress.filter(o => o.progress.done < o.progress.total && o.progress.total > 0)
-  rows.push({
-    view: 'tasks',
-    title: 'Tasks',
-    value: `${total.done} of ${total.total}`,
-    body: total.total > 0 && total.done === total.total
-      ? 'Every task is done.'
-      : working.length ? `Next: ${working[0].objective.title}.` : 'No tasks yet.',
-  })
-
   const latest = updatesNewestFirst(state, project.id)[0]
   if (latest?.blockers.trim()) {
     rows.push({ view: 'team', title: 'Blockers', value: milestoneDate({ date: latest.weekOf, week: true }), body: latest.blockers.trim() })
@@ -854,18 +855,6 @@ export function overviewRows(project: TeamProject, state: TeamState): OverviewRo
       body: waiting.length
         ? `Waiting on ${waiting.map(s => s.name).join('; ')}.`
         : 'Everything requested has arrived.',
-    })
-  }
-
-  const counted = project.brief.deliverables.filter(d => !d.optional)
-  if (counted.length) {
-    const releasable = counted.filter(d => deliverableState(state, project.id, d.id)?.status === 'releasable').length
-    const linked = counted.filter(d => deliverableState(state, project.id, d.id)?.url).length
-    rows.push({
-      view: 'deliverables',
-      title: 'Deliverables',
-      value: `${releasable} of ${counted.length}`,
-      body: linked ? `${linked} linked, ${releasable} releasable.` : 'Nothing linked yet.',
     })
   }
 

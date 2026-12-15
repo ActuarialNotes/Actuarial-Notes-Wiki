@@ -16,7 +16,7 @@ import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
-  canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
+  canEditUpdate, dataSourceTone, deliverablesTally, projectProgress, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
   briefGroups, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type BriefPart, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
@@ -58,6 +58,16 @@ function RuleNote({ title, children, testId }: { title: string; children: ReactN
     <div className="rounded-[16px] border-[1.5px] border-foreground px-4 py-3 text-[15px] leading-snug" data-testid={testId}>
       <b>{title}</b> {children}
     </div>
+  )
+}
+
+/** A section's heading with its count at the end, e.g. TASKS … 1 of 3 done. */
+function CountedLabel({ label, count }: { label: string; count?: string }) {
+  return (
+    <span className="flex items-baseline justify-between gap-3 px-1">
+      <SectionLabel>{label}</SectionLabel>
+      {count && <span className="text-[13px] font-semibold tabular-nums">{count}</span>}
+    </span>
   )
 }
 
@@ -121,18 +131,25 @@ export function BriefView({
       <ProjectPhotos project={project} />
       <ProjectHero project={project} />
       {next && (
-        <div className="flex items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5" data-testid="team-next-milestone">
+        <button
+          type="button"
+          onClick={() => document.querySelector('[data-section="milestones"]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+          className={cn('flex w-full items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5 text-left', FOCUS)}
+          aria-label={`Next milestone: ${next.milestone.title}, ${milestoneDate(next.milestone)}. Show every milestone`}
+          data-testid="team-next-milestone"
+        >
           <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
             <Flag className="h-5 w-5" strokeWidth={2} />
           </span>
-          <span className="flex min-w-0 flex-col gap-1">
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
             <SectionLabel>Next milestone · {relativeDays(next.days)}</SectionLabel>
             <span className="text-lg font-bold leading-snug">{next.milestone.title} · {milestoneDate(next.milestone)}</span>
             {next.milestone.reviews && <span className="text-sm">{next.milestone.reviews}</span>}
           </span>
-        </div>
+          <Chevron />
+        </button>
       )}
-      <ul className="flex flex-col gap-2.5">
+      {rows.length > 0 && <ul className="flex flex-col gap-2.5">
         {rows.map(row => (
           <li key={row.title}>
             <button
@@ -151,12 +168,12 @@ export function BriefView({
             </button>
           </li>
         ))}
-      </ul>
+      </ul>}
       <TasksSection project={project} state={state} names={names} editor={editor} open={openTask} setOpen={setOpenTask} />
       <DeliverablesSection project={project} state={state} own={own} editor={editor} />
       {milestones.length > 0 && (
-        <section className="flex flex-col gap-2">
-          <SectionLabel>Milestones</SectionLabel>
+        <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="milestones" data-testid="team-milestones">
+          <CountedLabel label="Milestones" />
           <ul className={cn(OUTLINE_CARD, 'px-4')}>
             {milestones.map(m => {
               const status = milestoneState(state, project.id, m.id)?.status ?? 'upcoming'
@@ -200,10 +217,8 @@ export function BriefView({
 
 /** Each status row's icon, by its title (`overviewRows`). */
 const OVERVIEW_ICON: Record<string, TeamIcon> = {
-  Tasks: 'objective',
   Blockers: 'risk',
   Data: 'data',
-  Deliverables: 'report',
   Handover: 'gap',
 }
 
@@ -323,11 +338,12 @@ function TasksSection({ project, state, names, editor, open, setOpen }: {
 }) {
   const [editing, setEditing] = useState<TeamTask | null>(null)
   const next = upNextTask(project, state)
+  const total = projectProgress(project, state)
 
   if (project.brief.objectives.length === 0) return null
   return (
       <section className="flex scroll-mt-4 flex-col gap-4 pt-2" data-section="tasks" data-testid="team-tasks">
-        <SectionLabel>Tasks</SectionLabel>
+        <CountedLabel label="Tasks" count={total.total ? `${total.done} of ${total.total} done` : undefined} />
         {project.brief.objectives.map((objective, i) => {
           const pips = objectivePips(project, state, objective)
           const done = pips.filter(s => s === 'done').length
@@ -598,10 +614,11 @@ function SourceStatus({ source, request, now }: { source: TeamDataSource; reques
 function DeliverablesSection({ project, state, own, editor }: { project: TeamProject; state: TeamState; own: boolean; editor: TeamEditor | null }) {
   const restricted = project.releaseLevel === 'restricted' && !own
   const [open, setOpen] = useState<TeamDeliverable | null>(null)
+  const tally = deliverablesTally(project, state)
   if (project.brief.deliverables.length === 0) return null
   return (
     <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="deliverables" data-testid="team-deliverables">
-      <SectionLabel>Deliverables</SectionLabel>
+      <CountedLabel label="Deliverables" count={tally.total ? `${tally.done} of ${tally.total} releasable` : undefined} />
       {project.brief.release && <RuleNote title="Release rule." testId="team-release-rule">{project.brief.release}</RuleNote>}
       {project.brief.wording.length > 0 && (
         <ul className="flex list-disc flex-col gap-1 pl-5 text-sm leading-snug">

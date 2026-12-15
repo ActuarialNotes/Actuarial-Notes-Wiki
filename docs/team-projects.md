@@ -26,6 +26,12 @@ One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews
 the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (pure, tested);
 reads are `hooks/useTeamProjects.ts`.
 
+The **Brief** opens on where the project stands: the research question, the next milestone
+(tapped, it scrolls to the milestone list) and status rows only for what lives in another view
+(the newest blocker, the data, the handover: `overviewRows`). The tasks and the deliverables are
+sections of the Brief itself, so their counts sit in their own headings (`projectProgress`,
+`deliverablesTally`) rather than in a row pointing down the page.
+
 The **tasks**, in the Brief under its status rows, are a list of one-line rows under each objective's title and its pips (one square
 per task, filled when done, half filled while under way, a dropped task left out). A row is
 the task's ring (its status, with no word beside it), its name, a dashed Stretch or Cut first

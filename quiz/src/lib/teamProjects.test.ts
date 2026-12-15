@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  briefGroups, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  briefGroups, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -279,11 +279,10 @@ describe('progress and the overview', () => {
 
   it('says where each view stands, the newest blocker first and handover once data is in', () => {
     const rows = overviewRows(PROJECT, state)
-    expect(rows.map(r => r.title)).toEqual(['Tasks', 'Blockers', 'Data', 'Deliverables', 'Handover'])
-    expect(rows[0]).toMatchObject({ value: '1 of 3', body: 'Next: Price today.' })
-    expect(rows[1].body).toBe('Waiting on valve figures')
-    expect(rows[2]).toMatchObject({ value: '1 of 1 in', view: 'data' })
-    expect(rows[3]).toMatchObject({ value: '0 of 2', body: '1 linked, 0 releasable.' })
+    expect(rows.map(r => r.title)).toEqual(['Blockers', 'Data', 'Handover'])
+    expect(rows[0].body).toBe('Waiting on valve figures')
+    expect(rows[1]).toMatchObject({ value: '1 of 1 in', view: 'data' })
+    expect(deliverablesTally(PROJECT, state)).toEqual({ done: 0, total: 2 })
     expect(dataToDelete(PROJECT, state).map(s => s.id)).toEqual(['d1'])
   })
 

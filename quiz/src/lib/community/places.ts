@@ -197,6 +197,18 @@ export const RADIUS_OPTIONS: readonly { km: number | null; label: string }[] = [
   { km: null, label: 'Anywhere' },
 ]
 
+/** The reach a new reader starts on, and the one a chosen city falls back to. */
+export const DEFAULT_RADIUS_KM = 250
+
+/**
+ * The reach once a city is chosen. A city is a request for what is near it,
+ * so Anywhere (which lists every event under "Near <city>") drops to the
+ * default reach. A reach the reader picked in the same popup is kept as is.
+ */
+export function reachForCity(radiusKm: number | null, pickedNow = false): number | null {
+  return radiusKm === null && !pickedNow ? DEFAULT_RADIUS_KM : radiusKm
+}
+
 export interface Home extends GeoPoint {
   /** What the picker shows — a city's name and province or state. */
   label: string

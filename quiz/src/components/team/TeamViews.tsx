@@ -9,15 +9,18 @@
 // TeamEdits.tsx); without one the view is read only.
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { BookOpenText, Building2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
+import { BookOpenText, Building2, Mail, Phone, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/buttonVariants'
+import { Notice } from '@/components/ui/Notice'
+import { ContactEditSheet, PersonSheet, type Person } from './TeamContact'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUSES, TASK_STATUS_LABEL,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  briefGroups, briefSections, initials, nextTaskStatus, objectivePips, overviewPhoto, overviewRows, taskMatchesFilter, taskName, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  askParts, briefGroups, briefLead, briefSections, initials, nextTaskStatus, objectivePips, overviewPhoto, overviewRows, taskMatchesFilter, taskName, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TaskFilter, type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -31,7 +34,7 @@ import { inkChip } from '@/components/ui/ink'
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { deliverableIcon, projectFigure, type TeamIcon } from '@/lib/teamMedia'
 import { IconTile, PersonDisc, ProjectPhoto, VaultPicture } from './TeamMedia'
-import { coverUrl, figureUrl, useTeamFigures } from './teamPictures'
+import { coverUrl, figureUrl, sourcePage, useTeamFigures } from './teamPictures'
 import { teamWrites } from '@/hooks/useTeamProjects'
 
 /**
@@ -120,7 +123,9 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
 
 /**
  * The Brief, laid out as PCPA's project materials are (`components/project/BriefView.tsx`):
- * where the project stands in two lines at the top, then every part of the
+ * an outline of chips held at the top, the project's picture and the question
+ * it asks (`BriefLead`), where the
+ * project stands in two lines, then every other part of the
  * brief as a folded card that names it and says in a line what is inside. An
  * outline of chips stays at the top while the brief scrolls, marks the part
  * being read and opens the one chosen. Every card starts folded. The tasks
@@ -231,9 +236,8 @@ export function BriefView({
       case 'problem':
         return (
           <>
-            <ProjectHero project={project} />
-            {parts('ask').map(part => <BriefPart key={part.title} part={part} />)}
-            <ProjectPhotos project={project} />
+            {askParts(project.brief).map(part => <BriefPart key={part.title} part={part} />)}
+            <PhotoCredits project={project} />
           </>
         )
       case 'background':
@@ -262,6 +266,42 @@ export function BriefView({
   return (
     <>
     <div ref={rootRef} className={PAGE} data-testid="team-brief-view">
+      {sections.length > 1 && (
+        <nav
+          ref={chipsRef}
+          aria-label="Brief outline"
+          className="sticky top-0 z-10 -mx-4 -mb-2 -mt-5 flex gap-2 overflow-x-auto bg-ground px-4 pb-2 pt-3 [scrollbar-width:none] sm:-mx-6 sm:px-6"
+          data-testid="team-brief-outline"
+        >
+          {sections.map(x => (
+            <button
+              key={x.id}
+              type="button"
+              data-chip={x.id}
+              onClick={() => goTo(x.id)}
+              aria-current={x.id === active ? 'location' : undefined}
+              className={cn(
+                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
+                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+                FOCUS,
+              )}
+              data-testid={`team-brief-chip-${x.id}`}
+            >
+              {x.title}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={toggleAll}
+            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
+            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
+          >
+            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
+          </button>
+        </nav>
+      )}
+
+      <BriefLead project={project} />
       {(next || rows.length > 0) && (
         <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
           {next && (
@@ -302,41 +342,6 @@ export function BriefView({
             </button>
           ))}
         </div>
-      )}
-
-      {sections.length > 1 && (
-        <nav
-          ref={chipsRef}
-          aria-label="Brief outline"
-          className="sticky top-0 z-10 -mx-4 -my-2 flex gap-2 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6"
-          data-testid="team-brief-outline"
-        >
-          {sections.map(x => (
-            <button
-              key={x.id}
-              type="button"
-              data-chip={x.id}
-              onClick={() => goTo(x.id)}
-              aria-current={x.id === active ? 'location' : undefined}
-              className={cn(
-                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
-                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
-                FOCUS,
-              )}
-              data-testid={`team-brief-chip-${x.id}`}
-            >
-              {x.short}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={toggleAll}
-            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
-            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
-          >
-            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
-          </button>
-        </nav>
       )}
 
       <div className="flex flex-col gap-3">
@@ -508,62 +513,59 @@ function conceptsInOrder(project: TeamProject): string[] {
 }
 
 /**
- * The overview's photo, across the top, and under it every photo the project
- * shows with its credit linked to the page its licence was read from — the
- * cards that show them are links themselves, so the credits are kept here.
+ * What the Brief opens on: the project's picture and the question it asks,
+ * above every fold. The picture is the project's photograph with its credit
+ * on it, else (or when the photo can't be loaded) the figure of the concept
+ * the work starts from, which opens that concept.
  */
-function ProjectPhotos({ project }: { project: TeamProject }) {
-  const photos = project.brief.photos
-  const lead = overviewPhoto(photos)
-  if (!lead) return null
-  return (
-    <figure className={cn(OUTLINE_CARD, 'm-0 overflow-hidden')} data-testid="team-overview-photo">
-      <ProjectPhoto photo={lead} credit={false} className="h-40 sm:h-52" />
-      <figcaption className="flex flex-col gap-0.5 border-t border-border px-4 py-2.5 text-[12px]">
-        {photos.map(p => (
-          <span key={p.url}>
-            {p.source
-              ? <a href={p.source} target="_blank" rel="noreferrer" className={cn('underline underline-offset-2', FOCUS)}>{p.credit}</a>
-              : p.credit}
-            {photos.length > 1 && ` (${p.alt || 'photo'})`}, cropped
-          </span>
-        ))}
-      </figcaption>
-    </figure>
-  )
-}
-
-/**
- * The overview's head: the research question beside the figure of the first
- * concept the work starts from, which opens that concept. A project whose
- * concepts have no figure keeps the question alone.
- */
-function ProjectHero({ project }: { project: TeamProject }) {
+function BriefLead({ project }: { project: TeamProject }) {
   const figures = useTeamFigures()
   const concepts = conceptsInOrder(project)
   const fig = projectFigure(concepts, figures, project.title)
-  const qs = project.brief.researchQuestions
-  if (qs.length === 0 && !fig) return null
+  const photo = overviewPhoto(project.brief.photos)
+  const [photoFailed, setPhotoFailed] = useState(false)
+  const lead = briefLead(project.brief)
+  const showPhoto = photo && !photoFailed
+  if (!lead && !showPhoto && !fig) return null
   return (
-    <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden sm:flex-row')} data-testid="team-hero">
-      {fig && (
+    <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden')} data-testid="team-hero">
+      {showPhoto ? (
+        <ProjectPhoto photo={photo} className="h-44 border-b border-border sm:h-60" onFail={() => setPhotoFailed(true)} />
+      ) : fig && (
         <button
           type="button"
           onClick={() => openConceptOverlay(concepts, concepts.indexOf(fig.concept))}
-          className={cn('flex shrink-0 items-center justify-center border-b border-border bg-ground p-4 sm:w-56 sm:border-b-0 sm:border-r', FOCUS)}
+          className={cn('flex items-center justify-center border-b border-border bg-ground p-4', FOCUS)}
           aria-label={`Read ${fig.concept}`}
         >
-          <VaultPicture src={figureUrl(fig.concept) ?? ''} alt={fig.concept} className="h-36 w-full sm:h-40" />
+          <VaultPicture src={figureUrl(fig.concept) ?? ''} alt={fig.concept} className="h-36 w-full sm:h-44" />
         </button>
       )}
-      {qs.length > 0 && (
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 px-4 py-4">
-          <SectionLabel>{qs.length > 1 ? 'Research questions' : 'Research question'}</SectionLabel>
-          {qs.map(q => <p key={q} className="text-[17px] font-medium leading-snug">{q}</p>)}
-          {fig && <span className="text-[13px]">Starts from <b>{fig.concept}</b></span>}
+      {lead && (
+        <div className="flex flex-col gap-2 px-4 py-4 sm:px-5">
+          <SectionLabel>{lead.label}</SectionLabel>
+          {lead.lines.map(line => <p key={line} className="text-[19px] font-semibold leading-snug sm:text-[21px]">{line}</p>)}
         </div>
       )}
     </section>
+  )
+}
+
+/** Every photo the project shows, credited: each links to the page its licence was read from. */
+function PhotoCredits({ project }: { project: TeamProject }) {
+  const photos = project.brief.photos
+  if (photos.length === 0) return null
+  return (
+    <p className="flex flex-col gap-0.5 text-[12px]" data-testid="team-photo-credits">
+      {photos.map(p => (
+        <span key={p.url}>
+          {p.source
+            ? <a href={p.source} target="_blank" rel="noreferrer" className={cn('underline underline-offset-2', FOCUS)}>{p.credit}</a>
+            : p.credit}
+          {photos.length > 1 && ` (${p.alt || 'photo'})`}, cropped
+        </span>
+      ))}
+    </p>
   )
 }
 
@@ -870,7 +872,8 @@ function ConceptFigures({ names }: { names: string[] }) {
  */
 function openVaultPage(source: TeamDataSource, sources: TeamDataSource[]) {
   const withPages = sources.flatMap(s => {
-    const ref = s.page ? pathToEntryRef(s.page) : null
+    const page = sourcePage(s)
+    const ref = page ? pathToEntryRef(page) : null
     return ref ? [{ id: s.id, ref }] : []
   })
   openPagesOverlay(withPages.map(p => p.ref), Math.max(0, withPages.findIndex(p => p.id === source.id)))
@@ -888,7 +891,7 @@ const TIER_ICON: Record<DataTier, LucideIcon> = {
 
 /** A source's picture: its vault page's cover, else its tier's icon in a tile. */
 function SourceThumb({ source }: { source: TeamDataSource }) {
-  const cover = coverUrl(source.page)
+  const cover = coverUrl(sourcePage(source))
   if (cover) {
     return (
       <span className="grid h-12 w-10 shrink-0 place-items-center overflow-hidden rounded-[6px] border border-border bg-ground" data-testid="team-source-cover">
@@ -925,7 +928,7 @@ export function DataView({ project, state, editor, now }: { project: TeamProject
               {items.map(source => (
                 <li key={source.id} className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 items-center gap-3 py-2.5 text-[15px]')} data-testid="team-source" data-tier={tier}>
                   <SourceThumb source={source} />
-                  {source.page && pathToEntryRef(source.page) ? (
+                  {pathToEntryRef(sourcePage(source) ?? '') ? (
                     <button
                       type="button"
                       onClick={() => openVaultPage(source, items)}
@@ -1046,7 +1049,7 @@ function DeliverablesSection({ project, state, own, editor }: { project: TeamPro
 
 // ── Team ────────────────────────────────────────────────────────────────────
 
-function PeopleList({ label, people, org }: { label: string; people: { name: string; role: string }[]; org?: boolean }) {
+function PeopleList({ label, people, org, onOpen }: { label: string; people: Person[]; org?: boolean; onOpen: (p: Person) => void }) {
   if (people.length === 0) return null
   return (
     <section className="flex flex-col gap-2">
@@ -1055,30 +1058,62 @@ function PeopleList({ label, people, org }: { label: string; people: { name: str
         {label}
       </SectionLabel>
       <ul className={cn(OUTLINE_CARD, 'px-4')}>
-        {people.map((p, i) => (
-          <li key={`${p.name}-${i}`} className={cn(OUTLINE_ROW_RULE, 'flex items-center gap-3 py-2.5')}>
-            <PersonDisc initials={initials(p.name)} className={org ? 'border-[1.5px] border-foreground bg-ground text-foreground' : undefined} />
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-[15px] font-semibold">{p.name}</span>
-              <span className="text-[13px]">{p.role}</span>
-            </span>
-          </li>
-        ))}
+        {people.map((p, i) => {
+          const ways = [p.contact.email && Mail, p.contact.phone && Phone, p.contact.link && Globe].filter((w): w is LucideIcon => !!w)
+          return (
+            <li key={`${p.name}-${i}`} className={OUTLINE_ROW_RULE}>
+              <button
+                type="button"
+                onClick={() => onOpen(p)}
+                className={cn(FOCUS, 'flex w-full items-center gap-3 py-2.5 text-left')}
+                data-testid="team-person"
+                data-reachable={hasContact(p.contact) ? 'true' : undefined}
+              >
+                <PersonDisc initials={initials(p.name)} className={org ? 'border-[1.5px] border-foreground bg-ground text-foreground' : undefined} />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-[15px] font-semibold">{p.name}{p.self && <span className="font-normal"> (you)</span>}</span>
+                  <span className="text-[13px]">{p.note ? `${p.role}. ${p.note}` : p.role}</span>
+                </span>
+                {ways.length > 0 ? (
+                  <span className="flex shrink-0 items-center gap-1.5" aria-label={`Reach by ${[p.contact.email && 'email', p.contact.phone && 'phone', p.contact.link && 'link'].filter(Boolean).join(', ')}`}>
+                    {ways.map((Icon, k) => <Icon key={k} className="h-4 w-4" strokeWidth={2} aria-hidden />)}
+                  </span>
+                ) : p.self ? <span className="shrink-0 text-[13px] font-semibold underline">Add yours</span> : null}
+                <Chevron />
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
 }
 
-export function TeamMembersView({ project, state, members, mentors, editor, now, milestones, names }: {
+const asPerson = (m: TeamMembership, userId: string, fallback: string): Person => ({
+  name: m.displayName || fallback,
+  role: memberRole(m),
+  contact: m.contact,
+  self: m.userId === userId || undefined,
+})
+
+export function TeamMembersView({ project, state, members, mentors, steering, editor, now, milestones, names, userId }: {
   project: TeamProject
   state: TeamState
   milestones: TeamMilestone[]
   names: Map<string, string>
   members: TeamMembership[]
   mentors: TeamMembership[]
+  steering: TeamMembership[]
   editor: TeamEditor | null
   now: number
+  userId: string
 }) {
+  const [person, setPerson] = useState<Person | null>(null)
+  const [editing, setEditing] = useState(false)
+  const team = members.map(m => asPerson(m, userId, 'A member'))
+  const own = [...members, ...mentors, ...steering].find(m => m.userId === userId)
+  const teamTo = teamEmails(members, userId)
+  const everyoneTo = teamEmails([...members, ...mentors], userId)
   const updates = updatesNewestFirst(state, project.id)
   const current = thisWeeksUpdate(state, project.id, now)
   // One update a week: post it, edit your own, or read a teammate's.
@@ -1087,16 +1122,34 @@ export function TeamMembersView({ project, state, members, mentors, editor, now,
   const orgs = [...new Set(project.brief.contacts.map(c => c.org))]
   return (
     <div className={PAGE} data-testid="team-team">
-      <PeopleList label="Team" people={members.map(m => ({ name: m.displayName || 'A member', role: memberRole(m) }))} />
-      <PeopleList label="Mentors" people={mentors.map(m => ({ name: m.displayName || 'A mentor', role: memberRole(m) }))} />
+      {(teamTo.length > 0 || everyoneTo.length > teamTo.length) && (
+        <div className="grid grid-cols-2 gap-2" data-testid="team-email-all">
+          {teamTo.length > 0 && (
+            <a href={mailtoHref(teamTo, project.title)} className={cn(buttonVariants({ variant: 'edge' }), 'gap-2 px-3', everyoneTo.length <= teamTo.length && 'col-span-2')} data-testid="team-email-team"><Mail className="h-4 w-4" aria-hidden /> Email the team</a>
+          )}
+          {everyoneTo.length > teamTo.length && (
+            <a href={mailtoHref(everyoneTo, project.title)} className={cn(buttonVariants({ variant: 'edge' }), 'px-3', teamTo.length === 0 && 'col-span-2')} data-testid="team-email-mentors">Team and mentors</a>
+          )}
+        </div>
+      )}
+      <PeopleList label="Team" people={team} onOpen={setPerson} />
+      <PeopleList label="Mentors" people={mentors.map(m => asPerson(m, userId, 'A mentor'))} onOpen={setPerson} />
+      <PeopleList label="Steering committee" people={steering.map(m => asPerson(m, userId, 'A member'))} onOpen={setPerson} />
       {orgs.map(org => (
         <PeopleList
           key={org}
           label={org}
           org
-          people={project.brief.contacts.filter(c => c.org === org).map(c => ({ name: c.name, role: c.provides ? `${c.role}. ${c.provides}` : c.role }))}
+          onOpen={setPerson}
+          people={project.brief.contacts.filter(c => c.org === org).map(c => ({ name: c.name, role: c.role, note: c.provides, org: true, contact: { email: c.email, phone: c.phone } }))}
         />
       ))}
+      {own && !hasContact(own.contact) && (
+        <Notice
+          title="Add your contact details so your team and mentors can reach you."
+          actions={<Button variant="edge" onClick={() => setEditing(true)} data-testid="team-contact-add">Add yours</Button>}
+        />
+      )}
       <section className="flex flex-col gap-2">
         <SectionLabel>Weekly updates</SectionLabel>
         {action && (
@@ -1117,6 +1170,15 @@ export function TeamMembersView({ project, state, members, mentors, editor, now,
           </ul>
         )}
       </section>
+      {person && (
+        <PersonSheet
+          person={person}
+          subject={project.title}
+          onClose={() => setPerson(null)}
+          onEdit={person.self && own ? () => { setPerson(null); setEditing(true) } : undefined}
+        />
+      )}
+      {editing && own && <ContactEditSheet cohortId={project.cohortId} userId={userId} current={own.contact} onClose={() => setEditing(false)} />}
       {writing && editor && (
         <UpdateSheet projectId={project.id} existing={current} draft={current ? undefined : draftUpdate(project, state, milestones, names, now)} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
       )}

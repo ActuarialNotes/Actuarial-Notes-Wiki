@@ -18,7 +18,7 @@
 // ---------------------------------------------------------------------------
 // The records
 
-export type TeamRole = 'student' | 'team-mentor' | 'lead-mentor' | 'faculty-lead' | 'program-admin'
+export type TeamRole = 'student' | 'team-mentor' | 'lead-mentor' | 'faculty-lead' | 'program-admin' | 'steering-committee'
 
 export interface TeamProgram {
   id: string
@@ -128,6 +128,17 @@ export interface TeamContact {
   role: string
   org: string
   provides?: string
+  /** How to reach them, when the partner gave it for the team (the brief is read only by the cohort). */
+  email?: string
+  phone?: string
+}
+
+/** What a member chose to give their cohort to reach them by. Each field is optional. */
+export interface ContactDetails {
+  email?: string
+  phone?: string
+  /** An https page: LinkedIn, a website. */
+  link?: string
 }
 
 /** A heading and its text, for what one project has and others don't (the representative homes). */
@@ -203,6 +214,8 @@ export interface TeamMembership {
   isProjectLead: boolean
   isDataLead: boolean
   displayName: string
+  /** The contact details they gave the cohort (`set_team_contact`). */
+  contact: ContactDetails
 }
 
 // The team's state, which changes every week.
@@ -428,7 +441,13 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
     }).filter(r => r.id && r.risk),
     contacts: arr(b.contacts).map(d => {
       const r = obj(d)
-      return { name: str(r.name), role: str(r.role), org: str(r.org), provides: optStr(r.provides) }
+      const email = optStr(r.email)?.trim()
+      const phone = optStr(r.phone)?.trim()
+      return {
+        name: str(r.name), role: str(r.role), org: str(r.org), provides: optStr(r.provides),
+        email: email && isEmail(email) ? email : undefined,
+        phone: phone && isPhone(phone) ? phone : undefined,
+      }
     }).filter(c => c.name && c.role),
   }
 }
@@ -495,10 +514,35 @@ export function briefGroups(b: TeamProjectBrief): BriefGroup[] {
   return groups.filter(g => g.parts.length > 0)
 }
 
+const firstSentence = (text: string) => text.trim().split(/(?<=[.?!])\s/)[0] ?? ''
+
+/**
+ * What the Brief opens on, above every fold: the partner's research questions,
+ * else the first sentence of the problem. Null for a brief that states neither.
+ */
+export function briefLead(b: TeamProjectBrief): { label: string; lines: string[] } | null {
+  if (b.researchQuestions.length) {
+    return { label: b.researchQuestions.length > 1 ? 'Research questions' : 'Research question', lines: b.researchQuestions }
+  }
+  const first = firstSentence(b.problem)
+  return first ? { label: 'The problem', lines: [first] } : null
+}
+
+/**
+ * What the *Ask* card holds: the problem in full, the
+ * objectives and what success looks like. A problem the lead already printed
+ * whole is not printed again.
+ */
+export function askParts(b: TeamProjectBrief): BriefPart[] {
+  const parts = briefGroups(b).find(g => g.id === 'ask')?.parts ?? []
+  const lead = briefLead(b)
+  return parts.filter(part => !(part.kind === 'text' && part.title === 'Problem' && lead?.lines.length === 1 && lead.lines[0] === part.body.trim()))
+}
+
 /**
  * The Brief's sections, in the order of PCPA's project materials
- * (`components/project/BriefView.tsx`): the problem, what the partner says
- * around it, the scope, the data, then the work (tasks), what is handed in,
+ * (`components/project/BriefView.tsx`), under the lead (`briefLead`): what is
+ * asked, what the partner says around it, the scope, the data, then the work (tasks), what is handed in,
  * and the risks with the agreement. Each is a folded card that says in one
  * line what is inside; a section with nothing in it is left out.
  */
@@ -506,9 +550,8 @@ export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'deli
 
 export interface BriefSectionSpec {
   id: BriefSectionId
+  /** Its name, on its card and on its chip in the outline. */
   title: string
-  /** The outline's name for it. */
-  short: string
   /** One line of what the folded card holds. */
   summary: string
 }
@@ -518,14 +561,15 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 export function briefSections(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): BriefSectionSpec[] {
   const b = project.brief
   const out: BriefSectionSpec[] = []
-  const firstSentence = (text: string) => text.trim().split(/(?<=[.?!])\s/)[0] ?? ''
-  if (b.problem || b.researchQuestions.length || b.success) {
-    out.push({ id: 'problem', title: 'The problem', short: 'Problem', summary: b.researchQuestions[0] ?? firstSentence(b.problem) })
+  const ask = askParts(b)
+  if (ask.length) {
+    const names = ask.map(part => (part.kind === 'objectives' ? plural(part.items.length, 'objective') : part.title))
+    out.push({ id: 'problem', title: 'Ask', summary: names.join(' · ') })
   }
   const background = [b.context && 'Context', b.useOfResults && 'Who uses the results', ...b.extra.filter(e => e.body).map(e => e.title)].filter(Boolean) as string[]
-  if (background.length) out.push({ id: 'background', title: 'Background', short: 'Background', summary: background.join(' · ') })
+  if (background.length) out.push({ id: 'background', title: 'Background', summary: background.join(' · ') })
   if (b.inScope || b.outOfScope || b.release) {
-    out.push({ id: 'scope', title: 'Scope', short: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
+    out.push({ id: 'scope', title: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
   }
   if (b.dataSources.length) {
     const requested = b.dataSources.filter(s => s.tier === 'shared-agreement' || s.tier === 'city')
@@ -534,17 +578,17 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
       return st === 'received' || st === 'deleted'
     }).length
     out.push({
-      id: 'data', title: 'Data sets', short: 'Data',
+      id: 'data', title: 'Data',
       summary: requested.length ? `${plural(b.dataSources.length, 'source')} · ${received} of ${requested.length} requested in` : plural(b.dataSources.length, 'source'),
     })
   }
   if (b.deliverables.length || milestones.length) {
     const t = deliverablesTally(project, state)
     const parts = [b.deliverables.length && `${plural(b.deliverables.length, 'deliverable')}, ${t.done} releasable`, milestones.length && plural(milestones.length, 'milestone')].filter(Boolean)
-    out.push({ id: 'deliverables', title: 'What to hand in', short: 'Deliverables', summary: parts.join(' · ') })
+    out.push({ id: 'deliverables', title: 'Deliverables', summary: parts.join(' · ') })
   }
   if (b.risks.length || b.agreementUrl) {
-    out.push({ id: 'risks', title: 'Risks and agreement', short: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
+    out.push({ id: 'risks', title: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
   }
   return out
 }
@@ -635,56 +679,16 @@ export function termTimeline(cohort: TeamCohort, milestones: TeamMilestone[], no
   }
 }
 
-/** Milestones close enough on the line to draw as one mark: their place, and which points. */
-export interface TimelineCluster {
-  pct: number
-  /** Indexes into `TermTimeline.points`, in date order. */
-  points: number[]
-  passed: boolean
-}
-
-/**
- * The points as marks that can be told apart: a point within `gap` (percent of
- * the line) of the cluster before it joins that cluster, drawn at its first
- * point. A cluster is passed only when every point in it is.
- */
-export function timelineClusters(points: TimelinePoint[], gap = 4): TimelineCluster[] {
-  const out: TimelineCluster[] = []
-  points.forEach((p, i) => {
-    const last = out[out.length - 1]
-    if (last && p.pct - last.pct < gap) {
-      last.points.push(i)
-      last.passed = last.passed && p.passed
-    } else out.push({ pct: p.pct, points: [i], passed: p.passed })
-  })
-  return out
-}
-
-/** The first of each month inside the term, placed along the line: "Feb" at 19. */
-export function timelineMonths(timeline: Pick<TermTimeline, 'start' | 'end'>): { label: string; pct: number }[] {
-  const span = Math.max(1, daysBetween(timeline.start, timeline.end))
-  const [y0, m0] = timeline.start.split('-').map(Number)
-  const out: { label: string; pct: number }[] = []
-  for (let i = 1; ; i++) {
-    const y = y0 + Math.floor((m0 - 1 + i) / 12)
-    const m = ((m0 - 1 + i) % 12) + 1
-    const iso = `${y}-${String(m).padStart(2, '0')}-01`
-    if (iso > timeline.end) break
-    out.push({ label: MONTHS[m - 1], pct: (100 * daysBetween(timeline.start, iso)) / span })
-  }
-  return out
-}
-
 /** A cohort's name as the reader knows it: "CARE Winter 2027". */
 export function cohortName(cohort: Pick<TeamCohort, 'term'>, program?: Pick<TeamProgram, 'name'>): string {
   return program ? `${program.name} ${cohort.term}` : cohort.term
 }
 
-/** Where the term stands, in one line: "Starts Jan 11 · in 27 days", "Week 6 of 16", "The term is over". */
+/** Where the term stands, in one line: "Starts in 27 days", "Week 6 of 16", "The term is over". */
 export function termHeadline(timeline: TermTimeline, cohort: Pick<TeamCohort, 'startsOn'>, now: number): string {
   if (timeline.phase === 'after') return 'The term is over'
   if (timeline.phase === 'during') return `Week ${timeline.week} of ${timeline.weeks}`
-  return `Starts ${milestoneDate({ date: cohort.startsOn })} · ${relativeDays(daysBetween(localDay(now), cohort.startsOn))}`
+  return `Starts ${relativeDays(daysBetween(localDay(now), cohort.startsOn))}`
 }
 
 /** The first milestone on or after today, and how far off it is. */
@@ -713,7 +717,7 @@ export function ownProjectId(memberships: TeamMembership[], userId: string, coho
   return membershipsIn(memberships, userId, cohortId).find(m => m.projectId)?.projectId ?? null
 }
 
-const COHORT_WIDE: readonly TeamRole[] = ['lead-mentor', 'faculty-lead', 'program-admin']
+const COHORT_WIDE: readonly TeamRole[] = ['lead-mentor', 'faculty-lead', 'program-admin', 'steering-committee']
 
 /** Whether the viewer sees a cohort as a whole (no project of their own to put first). */
 export function isCohortWide(memberships: TeamMembership[], userId: string, cohortId: string): boolean {
@@ -748,6 +752,7 @@ export const TEAM_ROLE_LABEL: Record<TeamRole, string> = {
   'lead-mentor': 'Lead mentor',
   'faculty-lead': 'Faculty lead',
   'program-admin': 'Program admin',
+  'steering-committee': 'Steering committee',
 }
 
 /** What one member is on the team: "Project lead", "Data lead", "Student", "Team mentor". */
@@ -1246,4 +1251,111 @@ export function milestoneMoves(current: MilestoneStatus, canEdit: boolean, admin
   if (admin) return (['upcoming', 'ready', 'reviewed'] as MilestoneStatus[]).filter(s => s !== current)
   if (!canEdit || current === 'reviewed') return []
   return current === 'ready' ? ['upcoming'] : ['ready']
+}
+
+// ---------------------------------------------------------------------------
+// Joining as someone (20261219_team_roles_and_contacts.sql)
+
+/** What a reader may join a cohort as. The code decides whether it is allowed. */
+export type JoinRole = 'student' | 'team-mentor' | 'steering-committee'
+
+/** The first choice on the join screen: a student, or a volunteer of one kind or the other. */
+export type JoinKind = 'student' | 'volunteer'
+
+export const JOIN_KIND: Record<JoinKind, { label: string; line: string }> = {
+  student: { label: 'Student', line: 'You work on a project team for the term.' },
+  volunteer: { label: 'Volunteer', line: 'You mentor a team or sit on the steering committee.' },
+}
+
+export const VOLUNTEER_ROLES: readonly JoinRole[] = ['team-mentor', 'steering-committee']
+
+export const VOLUNTEER_ROLE: Record<'team-mentor' | 'steering-committee', { label: string; line: string }> = {
+  'team-mentor': { label: 'Mentor', line: 'You guide one team through its project and review its work.' },
+  'steering-committee': { label: 'Steering committee member', line: 'You follow every project and review it at the steering committee meetings.' },
+}
+
+/** The role a join link names (`?as=student`, `?as=mentor`, `?as=steering-committee`), if any. */
+export function joinRoleFromParam(value: string | null): JoinRole | null {
+  switch ((value ?? '').trim().toLowerCase()) {
+    case 'student': return 'student'
+    case 'mentor': case 'team-mentor': return 'team-mentor'
+    case 'steering-committee': case 'steering': return 'steering-committee'
+    default: return null
+  }
+}
+
+/** The value a join link carries for a role: the inverse of `joinRoleFromParam`. */
+export function joinRoleParam(role: JoinRole): string {
+  return role === 'team-mentor' ? 'mentor' : role
+}
+
+export const joinKindOf = (role: JoinRole): JoinKind => (role === 'student' ? 'student' : 'volunteer')
+
+/** The words for a role someone is joining as. */
+export function joinRoleLabel(role: JoinRole): string {
+  return role === 'student' ? JOIN_KIND.student.label : VOLUNTEER_ROLE[role].label
+}
+
+// ---------------------------------------------------------------------------
+// Contact details
+
+export function isEmail(value: string): boolean {
+  const v = value.trim()
+  return v.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
+}
+
+export function isPhone(value: string): boolean {
+  const v = value.trim()
+  return v.length <= 40 && /^[0-9+().\s-]+$/.test(v) && (v.match(/\d/g)?.length ?? 0) >= 7
+}
+
+/** What is wrong with the details a member typed, in a sentence, or null. Blank fields are fine. */
+export function contactError(details: ContactDetails): string | null {
+  const email = details.email?.trim() ?? ''
+  const phone = details.phone?.trim() ?? ''
+  const link = details.link?.trim() ?? ''
+  if (email && !isEmail(email)) return 'That email address doesn\'t look right.'
+  if (phone && !isPhone(phone)) return 'A phone number is digits, spaces and + ( ) - only.'
+  if (link && (!isLink(link) || link.length > 300)) return 'A link starts with https://.'
+  return null
+}
+
+/** The details as the database keeps them: trimmed, a blank left out. */
+export function cleanContact(details: ContactDetails): ContactDetails {
+  const out: ContactDetails = {}
+  const email = details.email?.trim().toLowerCase()
+  const phone = details.phone?.trim()
+  const link = details.link?.trim()
+  if (email) out.email = email
+  if (phone) out.phone = phone
+  if (link) out.link = link
+  return out
+}
+
+export const hasContact = (details: ContactDetails | undefined): boolean =>
+  !!(details && (details.email || details.phone || details.link))
+
+/** A mailto: link to one address or several, with a subject. */
+export function mailtoHref(emails: string[], subject?: string): string {
+  const to = [...new Set(emails.map(e => e.trim()).filter(Boolean))].map(encodeURIComponent).join(',')
+  return `mailto:${to}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
+}
+
+/** A tel: link: the digits and a leading +. */
+export function telHref(phone: string): string {
+  const t = phone.trim()
+  return `tel:${t.startsWith('+') ? '+' : ''}${t.replace(/\D/g, '')}`
+}
+
+/** A link's name on a row: "LinkedIn" for a LinkedIn profile, else its host. */
+export function linkName(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '')
+    return /(^|\.)linkedin\.com$/.test(host) ? 'LinkedIn' : host
+  } catch { return url }
+}
+
+/** The addresses an "Email the team" link writes to: every teammate with an email but the sender. */
+export function teamEmails(people: { userId?: string; contact?: ContactDetails }[], senderId?: string): string[] {
+  return [...new Set(people.filter(p => !senderId || p.userId !== senderId).map(p => p.contact?.email).filter((e): e is string => !!e))]
 }

@@ -825,7 +825,7 @@ before touching that area**:
   radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). **Media** is the
   podcasts, YouTube videos and articles the bodies publish, read off their own RSS and Atom feeds by
   `quiz/api/community-media.js` (`MEDIA_FEEDS`, each with the page it was found on) and played,
-  embedded (youtube-nocookie, playing muted as soon as its popup opens) or read in a popup
+  embedded (youtube-nocookie, playing muted as soon as its popup opens, YouTube's controls off and the popup's own Sound on and pause buttons over it) or read in a popup
   (`components/community/Media.tsx` over `lib/community/media.ts`); a group with a feed lists its
   latest in its popup. Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
@@ -836,7 +836,7 @@ before touching that area**:
   **Live profiles** (roadmap X18, Phase 1, `docs/community-makeover.md` §4.1, guidelines
   `docs/community-content-policy.md`): off by default; a reader 18 or older who accepts the
   guidelines goes live with a handle, their Gem Shop character (never a photo) and the details
-  they switch on, and shows on the **People** tab and in face piles (three readers up). Another
+  they switch on, and shows on the **People** tab (off the tab row since 2026-12-15, `PEOPLE_TAB_SHOWN` in `lib/community/screen.ts`) and in face piles (three readers up). Another
   reader is read only through the functions in `20261218_community_profiles.sql` (tested by
   `supabase/tests/community_profiles.sql`); replies and group follows sync to the account
   (`lib/community/followSync.ts`); reports go to `/community/moderate`, the maintainer's alone. Read before touching
@@ -2572,7 +2572,8 @@ modules that read directly from the repo root:
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
 - `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
   each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
-- `virtual:team-media` — the concept figures' file names and each resource page's first picture,
+- `virtual:team-media` — the concept figures' file names, each resource page's first picture and
+  its `Available from` link (how a project's public source finds its resource page),
   for the Community Projects screens' pictures (`lib/teamMedia.ts`, read only by their lazy chunk)
 - `virtual:store-books` — the Store's textbook aisle: the `Resources/Books` textbooks with
   an ISBN that an exam assigns, with each exam's chapters (`lib/storeBooks.ts`, ~20 KB)

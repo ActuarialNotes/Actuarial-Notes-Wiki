@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  DEFAULT_RADIUS_KM,
+  reachForCity,
   countdownLabel,
   daysUntil,
   distanceKm,
@@ -196,5 +198,18 @@ describe('registrationStatus', () => {
   })
   it('an opening date alone reads as open once passed', () => {
     expect(registrationStatus({ ...ev, registration: { how: 'x', opens: '2027-01-15' } }, '2027-02-01')?.label).toBe('Open since Jan 15, 2027')
+  })
+})
+
+describe('reachForCity', () => {
+  it('drops Anywhere to the default reach when a city is chosen', () => {
+    expect(reachForCity(null)).toBe(DEFAULT_RADIUS_KM)
+  })
+  it('keeps a reach already set', () => {
+    expect(reachForCity(50)).toBe(50)
+    expect(reachForCity(1000)).toBe(1000)
+  })
+  it('keeps Anywhere when the reader chose it in the same popup', () => {
+    expect(reachForCity(null, true)).toBeNull()
   })
 })

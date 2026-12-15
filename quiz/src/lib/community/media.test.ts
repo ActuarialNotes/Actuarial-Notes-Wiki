@@ -9,6 +9,8 @@ import {
   placesWithMedia,
   resolveMediaFilter,
   youtubeEmbedUrl,
+  youtubeMessage,
+  readYoutubeInfo,
 } from './media'
 
 const feeds = [
@@ -97,6 +99,21 @@ describe('helpers', () => {
     expect(q.get('autoplay')).toBe('1')
     expect(q.get('mute')).toBe('1')
     expect(q.get('playsinline')).toBe('1')
+  })
+  it('hides YouTube’s own controls and lets the popup drive the player', () => {
+    const q = new URL(youtubeEmbedUrl('N4tGrUJPOuc', 'https://quiz.actuarialnotes.com')).searchParams
+    expect(q.get('controls')).toBe('0')
+    expect(q.get('cc_load_policy')).toBe('0')
+    expect(q.get('enablejsapi')).toBe('1')
+    expect(q.get('origin')).toBe('https://quiz.actuarialnotes.com')
+    expect(JSON.parse(youtubeMessage('unMute'))).toEqual({ event: 'command', func: 'unMute', args: [] })
+  })
+  it('reads what the player reports', () => {
+    expect(readYoutubeInfo(JSON.stringify({ event: 'infoDelivery', info: { playerState: 1, muted: true } }))).toEqual({ playing: true, muted: true })
+    expect(readYoutubeInfo({ event: 'infoDelivery', info: { playerState: 2 } })).toEqual({ playing: false })
+    expect(readYoutubeInfo(JSON.stringify({ event: 'onReady' }))).toBeNull()
+    expect(readYoutubeInfo('not json')).toBeNull()
+    expect(readYoutubeInfo({ event: 'infoDelivery', info: { currentTime: 3 } })).toBeNull()
   })
   it('finds a group’s newest items', () => {
     expect(mediaForPlace(m, 'soa').map(i => i.id)).toEqual(['soa-podcasts:a'])

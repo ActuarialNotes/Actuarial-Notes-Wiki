@@ -2,14 +2,15 @@
 // podcast episodes, videos and articles from the feeds the actuarial bodies
 // publish (`/api/community-media`), each opened in the app. An episode plays in
 // its popup, a video is embedded there, playing muted as soon as the popup
-// opens (from YouTube's privacy-enhanced host), and an article's words are read
+// opens (from YouTube's privacy-enhanced host, with the popup's own controls in
+// place of YouTube's), and an article's words are read
 // there. The button out goes to where it lives.
 //
 // Every word is the feed's own (lib/community/media.ts); the foot of a popup
 // says which feed, found on which page, and when it was read.
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { Check, Copy, ExternalLink, Headphones, Newspaper, Pause, Play } from 'lucide-react'
+import { Check, Copy, ExternalLink, Headphones, Newspaper, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ShowMore } from '@/components/ShowMore'
 import { ListPanel } from '@/components/ui/ListPanel'
@@ -26,12 +27,16 @@ import {
   hostOf,
   mediaFilterOptions,
   mediaMeta,
+  readYoutubeInfo,
   youtubeEmbedUrl,
+  youtubeMessage,
+  YOUTUBE_LISTEN,
   type CommunityMedia,
   type MediaFeed,
   type MediaFilter,
   type MediaItem,
   type MediaKind,
+  type YoutubeCommand,
 } from '@/lib/community/media'
 import type { MediaStatus } from '@/hooks/useCommunityMedia'
 import { kindColour } from '@/lib/community/screen'
@@ -70,38 +75,118 @@ export function MediaRow({ item, feed, now, onOpen }: { item: MediaItem; feed: M
 }
 
 /**
- * A video, playing muted as soon as its popup opens. The sound is the reader's
- * to turn on in YouTube's own player; reaching into the player (the window
- * loses focus to the frame) takes the speaker, so the daily podcast or a class
- * stops rather than playing over it.
+ * A video, playing muted as soon as its popup opens, with none of YouTube's own
+ * chrome over it: the frame is drawn without controls and a layer over it
+ * takes every tap, so the title bar, the big pause button and the logo never
+ * come up. The popup's own buttons sit in the corner: sound on or off, and
+ * pause or play (a tap on the picture does the same). Turning the sound on
+ * takes the speaker, so the daily podcast or a class stops rather than playing
+ * over it, and anything that takes the speaker back pauses the video.
  */
 function VideoEmbed({ item }: { item: MediaItem }) {
   const frame = useRef<HTMLIFrameElement>(null)
+  const [playing, setPlaying] = useState(true)
+  const [muted, setMuted] = useState(true)
+  const send = (func: YoutubeCommand) => frame.current?.contentWindow?.postMessage(youtubeMessage(func), '*')
+
   useEffect(() => {
-    const onBlur = () => {
-      // Defer a frame: activeElement moves to the iframe just after the blur.
-      window.setTimeout(() => {
-        if (document.activeElement === frame.current) claimAudio('community', () => {})
-      }, 0)
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow) return
+      const info = readYoutubeInfo(e.data)
+      if (!info) return
+      if (info.playing !== undefined) setPlaying(info.playing)
+      if (info.muted !== undefined) setMuted(info.muted)
     }
-    window.addEventListener('blur', onBlur)
+    window.addEventListener('message', onMessage)
     return () => {
-      window.removeEventListener('blur', onBlur)
+      window.removeEventListener('message', onMessage)
       releaseAudio('community')
     }
   }, [])
+
+  // The player answers only once it has been asked to; ask until it does.
+  const listen = () => {
+    let tries = 0
+    const ask = () => {
+      frame.current?.contentWindow?.postMessage(YOUTUBE_LISTEN, '*')
+      if (++tries < 5) window.setTimeout(ask, 400)
+    }
+    ask()
+  }
+
+  const togglePlay = () => {
+    if (playing) {
+      send('pauseVideo')
+      setPlaying(false)
+    } else {
+      send('playVideo')
+      setPlaying(true)
+      if (!muted) claimAudio('community', pauseForOther)
+    }
+  }
+  const toggleSound = () => {
+    if (muted) {
+      send('unMute')
+      send('playVideo')
+      setMuted(false)
+      setPlaying(true)
+      claimAudio('community', pauseForOther)
+    } else {
+      send('mute')
+      setMuted(true)
+      releaseAudio('community')
+    }
+  }
+  function pauseForOther() {
+    send('pauseVideo')
+    setPlaying(false)
+  }
+
   if (!item.youtubeId) return null
+  const control =
+    'flex h-10 items-center justify-center gap-1.5 rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-[18px] border-[1.5px] border-foreground bg-black" data-testid="community-media-video">
       <iframe
         ref={frame}
-        src={youtubeEmbedUrl(item.youtubeId)}
+        src={youtubeEmbedUrl(item.youtubeId, window.location.origin)}
         title={item.title}
-        className="absolute inset-0 h-full w-full"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowFullScreen
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        allow="autoplay; encrypted-media; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin"
+        tabIndex={-1}
+        onLoad={listen}
       />
+      {/* Every tap lands here, never on YouTube's player, whose overlay a tap would raise. */}
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={playing ? 'Pause the video' : 'Play the video'}
+        className="absolute inset-0 h-full w-full cursor-pointer"
+        data-press="none"
+        data-testid="community-media-video-surface"
+      >
+        {!playing && (
+          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm">
+            <Play className="h-6 w-6" fill="currentColor" />
+          </span>
+        )}
+      </button>
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+        <button type="button" onClick={toggleSound} className={cn(control, 'pointer-events-auto px-3.5 text-sm font-semibold')} data-testid="community-media-sound">
+          {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          {muted ? 'Sound on' : 'Mute'}
+        </button>
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={playing ? 'Pause' : 'Play'}
+          className={cn(control, 'pointer-events-auto w-10')}
+          data-testid="community-media-play"
+        >
+          {playing ? <Pause className="h-4 w-4" fill="currentColor" /> : <Play className="h-4 w-4" fill="currentColor" />}
+        </button>
+      </div>
     </div>
   )
 }
@@ -217,9 +302,12 @@ export function MediaPopup({
   asOf,
   placeName,
   onOpenPlace,
+  back,
   onClose,
 }: {
   item: MediaItem
+  /** The popup this one was opened from. */
+  back?: { label: string; onBack: () => void }
   feed: MediaFeed | undefined
   now: Date
   /** When the feeds were read. */
@@ -232,7 +320,7 @@ export function MediaPopup({
   const titleId = useId()
   const byline = [feed?.title, agoLabel(item.publishedAt, now)].filter(Boolean).join(' · ')
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={onClose} labelledBy={titleId} back={back}>
       <div className="flex flex-col gap-1.5">
         <p className="text-sm font-medium">{byline}</p>
         <PopupTitle id={titleId}>{item.title}</PopupTitle>

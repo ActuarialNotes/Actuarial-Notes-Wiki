@@ -81,7 +81,7 @@ export default function CommunityModerate() {
   }
 
   return (
-    <YouScreen way="back" to="/community?tab=people" label="Community" title="Reports" testId="community-moderate">
+    <YouScreen way="back" to="/community" label="Community" title="Reports" testId="community-moderate">
       <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
         {!moderator ? (
           <p className="text-[15px]">This screen is for Community moderators.</p>

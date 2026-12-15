@@ -8,6 +8,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { CalendarPlus, ChevronLeft, ChevronRight } from 'lucide-react'
 import { EventRow } from '@/components/community/CommunityRows'
+import { eventColour } from '@/lib/community/screen'
 import { ListPanel } from '@/components/ui/ListPanel'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { RSVPS, type Follows } from '@/lib/community/calendar'
@@ -172,6 +173,7 @@ export function CommunityCalendar({
                   event={e}
                   km={null}
                   host={hostName(e)}
+                  colour={eventColour(e, places)?.colour ?? null}
                   today={today}
                   reply={reply === 'none' ? null : REPLY_LABEL[reply]}
                   onOpen={() => onOpenEvent(e.id)}

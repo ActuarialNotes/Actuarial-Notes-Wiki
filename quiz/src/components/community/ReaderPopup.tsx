@@ -30,9 +30,12 @@ export function ReaderPopup({
   onOpenGroup,
   onEditOwn,
   onBlocked,
+  back,
   onClose,
 }: {
   handle: string
+  /** The popup this one was opened from. */
+  back?: { label: string; onBack: () => void }
   examName: (key: string) => string
   /** An event's title, or null for one no longer in the catalogue. */
   eventTitle: (id: string) => string | null
@@ -55,14 +58,14 @@ export function ReaderPopup({
 
   if (status === 'loading') {
     return (
-      <Popup onClose={onClose} label={handle}>
+      <Popup onClose={onClose} back={back} label={handle}>
         <LoadingMark className="flex justify-center py-12" />
       </Popup>
     )
   }
   if (!reader) {
     return (
-      <Popup onClose={onClose} labelledBy={titleId}>
+      <Popup onClose={onClose} back={back} labelledBy={titleId}>
         <PopupTitle id={titleId}>{handle}</PopupTitle>
         <p className="text-base">This profile isn’t live any more.</p>
       </Popup>
@@ -71,7 +74,7 @@ export function ReaderPopup({
 
   if (step === 'sent') {
     return (
-      <Popup onClose={onClose} labelledBy={titleId}>
+      <Popup onClose={onClose} back={back} labelledBy={titleId}>
         <PopupTitle id={titleId}>Report sent</PopupTitle>
         <p className="text-base leading-normal">Thanks. A moderator reads every report. {reader.handle} isn’t told who sent it.</p>
         <PopupFoot>
@@ -85,7 +88,7 @@ export function ReaderPopup({
 
   if (step === 'block') {
     return (
-      <Popup onClose={onClose} labelledBy={titleId}>
+      <Popup onClose={onClose} back={back} labelledBy={titleId}>
         <PopupTitle id={titleId}>Block {reader.handle}?</PopupTitle>
         <p className="text-base leading-normal">
           You won’t see each other anywhere in Community, and they can’t follow you. They aren’t told.
@@ -120,7 +123,7 @@ export function ReaderPopup({
   if (step === 'report') {
     const rules = [...GUIDELINE_RULES.map(r => ({ n: r.n, label: r.title })), { n: OTHER_RULE, label: 'Something else' }]
     return (
-      <Popup onClose={onClose} labelledBy={titleId}>
+      <Popup onClose={onClose} back={back} labelledBy={titleId}>
         <PopupTitle id={titleId}>Report {reader.handle}</PopupTitle>
         <p className="text-base leading-normal">Which rule does their profile break?</p>
         <div role="radiogroup" aria-label="Rule" className="flex flex-col gap-1.5" data-testid="community-report-rules">
@@ -184,7 +187,7 @@ export function ReaderPopup({
   const groups = reader.groups.map(id => ({ id, name: groupName(id) })).filter((g): g is { id: string; name: string } => !!g.name)
 
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={onClose} back={back} labelledBy={titleId}>
       <div className="flex items-center gap-4" data-testid="community-reader-popup">
         <ReaderAvatar avatar={reader.avatar} size={72} />
         <span className="min-w-0 flex-1">

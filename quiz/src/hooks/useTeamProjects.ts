@@ -17,7 +17,8 @@ import { useAuth } from '@/hooks/useAuth'
 import { TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
 import { supabase } from '@/lib/supabase'
 import {
-  EMPTY_TEAM_STATE, linkResetsReview, parseBrief, parseMilestones, requestStatus,
+  EMPTY_TEAM_STATE, cleanContact, linkResetsReview, parseBrief, parseMilestones, requestStatus,
+  type ContactDetails, type JoinRole,
   type DataRequest, type DeliverableStatus, type MilestoneStatus, type TaskStatus,
   type TeamCohort, type TeamMembership, type TeamProgram, type TeamProject, type TeamRole, type TeamState, type TeamUpdate,
 } from '@/lib/teamProjects'
@@ -99,6 +100,7 @@ async function fetchTeamData(userId: string): Promise<TeamData> {
       isProjectLead: r.is_project_lead === true,
       isDataLead: r.is_data_lead === true,
       displayName: s(r.display_name),
+      contact: cleanContact({ email: s(r.contact_email), phone: s(r.contact_phone), link: s(r.contact_link) }),
     })),
     programs: programRows.map(r => ({ id: s(r.id), name: s(r.name), fullName: s(r.full_name), host: s(r.host), description: s(r.description) })),
     cohorts: cohortRows.map(r => ({
@@ -171,10 +173,21 @@ export function useTeamProjects() {
   }
 }
 
-/** Join a cohort with an invite code: the cohort's id, or null for a code that doesn't work. */
-export async function redeemTeamInvite(code: string): Promise<string | null> {
-  const { data, error } = await supabase.rpc('redeem_team_invite', { p_code: code })
-  return !error && typeof data === 'string' && data ? data : null
+/**
+ * Join a cohort with an invite code, as the role the reader chose: the cohort's
+ * id, or the reason it didn't work in a sentence (a code is for students or for
+ * volunteers, and the database says which when the choice doesn't match).
+ */
+export async function redeemTeamInvite(code: string, role: JoinRole): Promise<{ cohortId: string } | { error: string }> {
+  try {
+    const { data, error } = await supabase.rpc('redeem_team_invite', { p_code: code, p_role: role })
+    if (!error && typeof data === 'string' && data) return { cohortId: data }
+    if (error?.code === 'P0001' && error.message) return { error: error.message }
+    if (error) return { error: 'That didn\'t go through. Check your connection and try again.' }
+  } catch {
+    return { error: 'That didn\'t go through. Check your connection and try again.' }
+  }
+  return { error: 'That code didn\'t work. Check it with your lead mentor.' }
 }
 
 // ---------------------------------------------------------------------------
@@ -208,6 +221,17 @@ const replaceWhere = <T,>(list: T[], match: (item: T) => boolean, next: T): T[] 
   list.some(match) ? list.map(item => (match(item) ? next : item)) : [...list, next]
 
 export const teamWrites = {
+  /** The reader's own contact details in a cohort, on every membership they hold there. */
+  async saveContact(cohortId: string, userId: string, details: ContactDetails): Promise<Saved> {
+    const clean = cleanContact(details)
+    return send(
+      supabase.rpc('set_team_contact', { p_cohort: cohortId, p_email: clean.email ?? '', p_phone: clean.phone ?? '', p_link: clean.link ?? '' }),
+      () => useTeamStore.setState(st => ({
+        data: { ...st.data, memberships: st.data.memberships.map(m => (m.userId === userId && m.cohortId === cohortId ? { ...m, contact: clean } : m)) },
+      })),
+    )
+  },
+
   /** A task's status and who is on it. */
   saveTask(projectId: string, taskId: string, status: TaskStatus, assignees: string[]): Promise<Saved> {
     return send(

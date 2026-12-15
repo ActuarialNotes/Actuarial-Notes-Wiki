@@ -18,8 +18,8 @@ card on Apply, no cohort, no project.
 | --- | --- |
 | Apply, `TeamProjectsCard` | Only for a member: the cohort, the reader's project, its next milestone and progress. |
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
-| `/apply/team/join?code=…` | The invite code (prefilled from the link the lead mentor sends); signs in first if needed. |
-| `/apply/team/<cohort>` | The term as one line with today marked, the reader's project first, the others tagged *Read only*. |
+| `/apply/team/join?code=…&as=…` | Joining, in three steps: who the reader is joining as, the invite code (prefilled from the link the lead mentor sends), then their contact details. Signs in before the last step if needed. See "Joining". |
+| `/apply/team/<cohort>` | The term as a headline, one line with a dot a milestone, and the next milestone (the rest folded under one row), the reader's project first, the others tagged *Read only*. |
 | `/apply/team/<cohort>/<project>?view=…` | A project's five views, in the order of the work: **Brief** (where the project stands, then every part of the brief as a folded card in PCPA's order: `briefSections`), **Tasks**, Data, **Code** and Team, a row of icons with their names under the top bar (`components/team/TeamViewNav.tsx`). Overview was a view until 2026-12-15 (Deliverables until 2026-12-14); `?view=deliverables` opens the Brief at that card (`teamSection`), and `?view=overview` opens the Brief. Tasks was folded into the Brief on 2026-12-15 and given its tab back the same day. One history entry, so Back leaves the project. |
 
 One lazy chunk, `pages/Team/index.tsx`. The views are `components/team/TeamViews.tsx`,
@@ -27,14 +27,16 @@ the shared pieces `TeamParts.tsx`. Rules and figures are `lib/teamProjects.ts` (
 reads are `hooks/useTeamProjects.ts`.
 
 The **Brief** is laid out as PCPA's project materials are (`components/project/BriefView.tsx`,
-since 2026-12-15): one card of where the project stands — the next milestone (tapped, it opens
-*What to hand in*) and status rows only for what lives in another view (the newest blocker, the
-data, the handover: `overviewRows`) — then a sticky row of outline chips that marks the part
-being read and opens the one chosen, then each part of the brief as a **folded card** that names
-it and says in one line what is inside (`briefSections`, in PCPA's order): The problem (the
-research question and figure, the problem, objectives, what success looks like, the photos),
-Background, Scope, Data sets (each source's status and Open Data), What to hand in (the
-deliverables and the milestones) and Risks and agreement. Every card starts folded; what is open
+since 2026-12-15): a sticky row of outline chips at the very top, each named as its card is, that marks the part
+being read and opens the one chosen; the **lead**, never folded (`BriefLead`, `briefLead`): the project's picture and
+under it the research question, or the first sentence of the problem when the brief asks none;
+then one card of where the project stands — the next milestone (tapped, it opens
+*Deliverables*) and status rows only for what lives in another view (the newest blocker, the
+data, the handover: `overviewRows`) — then each part of the brief as a **folded card** that names
+it and says in one line what is inside (`briefSections`, in PCPA's order): Ask (the
+problem in full, objectives, what success looks like, the photos' credits: `askParts`),
+Background, Scope, Data (each source's status and Open Data), Deliverables (the
+deliverables and the milestones) and Risks (with the agreement). Every card starts folded; what is open
 is kept per project for the session. `?view=deliverables` opens its card (`BriefView`'s
 `section`).
 
@@ -71,10 +73,52 @@ milestone and a `needs` that names no task or source.
 A task's concepts are chips that open the concept page over the project, with the
 reader's level square, so the project leads back into Learn.
 
+## Joining
+
+The join screen (`JoinPage` in `pages/Team/index.tsx`) asks three things, one step each:
+
+1. **Who are you joining as?** Student, or Volunteer; a volunteer then picks **Mentor** or
+   **Steering committee member** (`JOIN_KIND`, `VOLUNTEER_ROLE` in `lib/teamProjects.ts`).
+2. **The invite code.** The lead mentor hands out two kinds: a student's code (`role: 'student'`)
+   and a volunteer's (`role: 'volunteer'`). `redeem_team_invite(code, role)` admits only the
+   role the code allows, so the choice never gives more than the code does; a working code chosen
+   with the wrong role is refused in words ("This code is for students…") and the screen goes back
+   to the choice. A code may also name one role outright (`team-mentor`, `faculty-lead`,
+   `steering-committee`). The one-argument form is kept for an older app and joins as the code's
+   role (a volunteer's code joins nobody that way).
+3. **How can people reach you?** Email (the account's, to start), phone and a LinkedIn or website
+   link, each optional (`ContactFields` in `components/team/TeamContact.tsx`), saved once the
+   code has worked.
+
+A link may name the role, `?code=CARE-2027&as=mentor` (`joinRoleFromParam`: `student`, `mentor`,
+`steering-committee`); with both and a signed-in reader, the screen opens on the last step. A
+mentor who joins has no team until the lead mentor puts them on one, as with a student.
+
+## Contact details
+
+The **Team** view is the project's people, each a row that opens a popup with every way they gave
+to be reached (`PersonSheet`): Email (a mailto with the project's title as the subject), Call,
+their link, and Copy email. A row shows those ways as icons. Above the lists, **Email the team**
+writes to every teammate with an email but the reader, and **Team and mentors** adds the lead
+mentor and faculty lead. The groups are Team, Mentors, **Steering committee**, then each partner
+organisation.
+
+- A member's details are on their membership (`contact_email`, `contact_phone`, `contact_link`),
+  read only by the cohort like every membership, and written only by
+  `set_team_contact(cohort, email, phone, link)`, which touches the caller's own rows and nothing
+  else on them (a blank clears a field). The database checks each field's shape.
+- The reader's own row reads *(you)*; a reader who gave nothing is asked for it under the lists
+  (**Add yours**), and their row's popup edits them (`ContactEditSheet`).
+- A partner's contact may carry `email` and `phone` in the brief (`TeamContact`), kept in the
+  database like the rest of the brief and never in the repository; one that doesn't parse is
+  dropped. With none, the popup says the lead mentor can put the team in touch.
+
 ## Who can do what
 
 The roles are student (with project-lead and data-lead flags), team mentor, lead
-mentor, faculty lead and program admin. `canEditProject` and the SQL's
+mentor, faculty lead, program admin and **steering committee** (cohort-wide, like the faculty
+lead: it reads every project's progress and a restricted project's deliverables, and changes
+nothing). `canEditProject` and the SQL's
 `team_can_edit_project` are the same rule: a project's own students and team
 mentor, and the cohort's lead mentor and program admins. Everyone in the cohort
 reads every project's progress. Row-level security enforces all of it
@@ -98,7 +142,8 @@ listed account its program-admin membership in each cohort, and a new cohort
 gives every listed admin theirs at once (a trigger). Another admin is one row:
 `INSERT INTO team_admins (email) VALUES ('<lower-case email>')`.
 `supabase/migrations/20261217_community_projects_admins.sql`, tested in
-`supabase/tests/team_projects.sql`.
+`supabase/tests/team_projects.sql`. The steering committee, volunteer codes and contact details
+are `20261219_team_roles_and_contacts.sql`, tested in the same file.
 
 ## The team's edits (Phase 2)
 
@@ -135,8 +180,8 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
 
 - **The project's picture** is a concept's generated figure (`Media/Figures`): the
   concept whose name shares most words with the project's title, else the first of
-  its tasks' concepts with a figure (`projectFigure`). It heads the Brief's *The problem* card beside
-  the research question (a tap opens the concept) and leads the project's card on
+  its tasks' concepts with a figure (`projectFigure`). It heads the Brief, above the research question, for a project
+  with no photo (a tap opens the concept) and leads the project's card on
   the cohort page.
 - **The project's photos**, when the brief names any, are real photographs of the
   project's place: `brief.photos` (and a single `brief.photo`, read first), each
@@ -147,9 +192,9 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   on the cohort page, where the reader's own project heads the page with the photo
   across its top and the credit on it, and on Apply's card, which is titled with
   the cohort's name ("CARE Winter 2027", `cohortName`). The **second** heads the
-  Brief's *The problem* card (the first again when there is one, `overviewPhoto`), with
-  every photo's credit under it linked to its source page and marked cropped, as
-  a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
+  Brief, its credit on it (the first again when there is one, `overviewPhoto`);
+  every photo's credit is listed in *Ask*, linked to its source page
+  and marked cropped, as a CC BY-SA licence asks. A photo that fails to load falls back to the figure.
 - **An open task** shows its concepts' figures as small cards above their chips.
 - **A public source** with a vault page shows the page's cover; any other source
   shows its tier's icon (agreement, City, public, to confirm).
@@ -218,7 +263,11 @@ objectives, no non-public source carries a link or a vault page, every
 mentors by email among existing accounts. A public source may name the vault
 page that describes it (`"page": "Resources/Data/….md"`): its row on the Data
 view then opens that page in the reader, over the project, instead of linking
-out, and Previous / Next walk the other sources with a page. Tests use a made-up cohort
+out, and Previous / Next walk the other sources with a page. A source that names no
+page still opens one when a resource page gives the source's own link as its
+`Available from` (`sourcePagePath` in `lib/teamMedia.ts`, the links from
+`virtual:team-media`; a link two pages give matches neither). Only a source the
+vault has no page for links out. Tests use a made-up cohort
 (`lib/teamProjects.test.ts`, `e2e/team-projects.spec.ts`).
 
 ## Not built yet

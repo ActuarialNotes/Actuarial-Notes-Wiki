@@ -15,6 +15,10 @@
  *     "members":   [{ "email", "cohort_id", "role", "project_id"?, "display_name"? }]
  *   }
  *
+ * An invite's role is "student", "volunteer" (whoever redeems it chooses mentor
+ * or steering committee), "team-mentor", "faculty-lead" or "steering-committee".
+ * A brief's contacts may carry an "email" and a "phone", shown to the cohort.
+ *
  * A brief is what quiz/src/lib/teamProjects.ts `parseBrief` reads. Every row
  * is upserted, so running a seed again updates it. Members are looked up by
  * email among existing accounts (a mentor signs in once first); students join
@@ -70,7 +74,11 @@ function check() {
       if (d.page && !existsSync(new URL(`../../${d.page}`, import.meta.url))) problems.push(`project ${p.id}: ${d.id}'s page ${d.page} is not in the vault`)
     }
   }
-  for (const i of seed.invites ?? []) if (!cohorts.has(i.cohort_id)) problems.push(`invite ${i.code}: no cohort ${i.cohort_id}`)
+  const INVITE_ROLES = ['student', 'volunteer', 'team-mentor', 'faculty-lead', 'steering-committee']
+  for (const i of seed.invites ?? []) {
+    if (!cohorts.has(i.cohort_id)) problems.push(`invite ${i.code}: no cohort ${i.cohort_id}`)
+    if (i.role && !INVITE_ROLES.includes(i.role)) problems.push(`invite ${i.code}: role ${i.role} is not one of ${INVITE_ROLES.join(', ')}`)
+  }
   for (const m of seed.members ?? []) {
     if (!cohorts.has(m.cohort_id)) problems.push(`member ${m.email}: no cohort ${m.cohort_id}`)
     if (m.project_id && !projects.has(m.project_id)) problems.push(`member ${m.email}: no project ${m.project_id}`)

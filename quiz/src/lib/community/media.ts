@@ -190,9 +190,49 @@ export const KIND_NOUN: Record<MediaKind, string> = { episode: 'Episode', video:
  * A video's embed, on YouTube's privacy-enhanced host, playing muted as soon
  * as it is drawn (a browser lets a video start on its own only without sound).
  * `playsinline` keeps it in the popup on an iPhone rather than full screen.
+ * YouTube's own controls are off (`controls=0`, no captions, no cards, no
+ * keyboard): the popup draws its own over the frame and drives the player
+ * through `enablejsapi`, so the title bar, the big pause button and the logo
+ * never come up over the picture. `origin` is the page's, which the player
+ * needs before it answers messages.
  */
-export function youtubeEmbedUrl(id: string): string {
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1`
+export function youtubeEmbedUrl(id: string, origin?: string): string {
+  const q = 'autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0&enablejsapi=1'
+  const o = origin ? `&origin=${encodeURIComponent(origin)}` : ''
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${q}${o}`
+}
+
+/** The YouTube player's own commands the popup sends (the IFrame API's wire format). */
+export type YoutubeCommand = 'playVideo' | 'pauseVideo' | 'mute' | 'unMute'
+
+/** One command as the message the embedded player reads. */
+export function youtubeMessage(func: YoutubeCommand): string {
+  return JSON.stringify({ event: 'command', func, args: [] })
+}
+
+/** The message that asks the player to report its state from now on. */
+export const YOUTUBE_LISTEN = JSON.stringify({ event: 'listening', id: 'community-media' })
+
+/** What the player reports: playing or not, and muted or not; null for any other message. */
+export function readYoutubeInfo(data: unknown): { playing?: boolean; muted?: boolean } | null {
+  let msg: unknown = data
+  if (typeof data === 'string') {
+    try {
+      msg = JSON.parse(data)
+    } catch {
+      return null
+    }
+  }
+  if (!msg || typeof msg !== 'object') return null
+  const m = msg as { event?: unknown; info?: unknown }
+  if (m.event !== 'infoDelivery' && m.event !== 'initialDelivery') return null
+  if (!m.info || typeof m.info !== 'object') return null
+  const info = m.info as { playerState?: unknown; muted?: unknown }
+  const out: { playing?: boolean; muted?: boolean } = {}
+  // 1 playing, 3 buffering: both mean the video is on its way.
+  if (typeof info.playerState === 'number') out.playing = info.playerState === 1 || info.playerState === 3
+  if (typeof info.muted === 'boolean') out.muted = info.muted
+  return out.playing === undefined && out.muted === undefined ? null : out
 }
 
 /** A group's newest items, across every feed it publishes. */

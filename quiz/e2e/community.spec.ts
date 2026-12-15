@@ -373,7 +373,8 @@ test.describe('community', () => {
     await filter.getByRole('radio', { name: /^Videos/ }).click()
     await page.getByTestId('community-media').first().click()
     const video = page.getByRole('dialog', { name: 'Brand refresh' })
-    await expect(video.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?autoplay=1&mute=1/)
+    await expect(video.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?autoplay=1&mute=1&controls=0/)
+    await expect(video.getByTestId('community-media-sound')).toHaveText('Sound on')
     await page.keyboard.press('Escape')
 
     // An article is read in the app.

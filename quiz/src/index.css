@@ -2835,3 +2835,11 @@ tr.fc-current { outline-offset: -2px; }
    exam's status line above the page fades with the rest of it. */
 [data-dims-in-focus] { transition: opacity 200ms; }
 :root[data-concept-focus] [data-dims-in-focus] { opacity: 0.3; }
+
+/* Search, while the reader walks its results: every row but the one being
+   read is dimmed (pages/Search.tsx, OPEN_ROW marks that one). */
+.search-reading [data-result] { transition: opacity 180ms var(--paper-ease, ease); }
+.search-reading [data-result]:not([data-search-open]) { opacity: 0.4; }
+.search-reading [data-result]:not([data-search-open]):hover,
+.search-reading [data-result]:not([data-search-open]):focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .search-reading [data-result] { transition: none; } }

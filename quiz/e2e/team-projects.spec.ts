@@ -36,11 +36,14 @@ const brief = (title: string) => ({
 
 async function mockTeam(page: Page, as: 'student' | 'lead-mentor' = 'student') {
   let joined = false
+  const contact: Record<string, string | null> = { contact_email: null, contact_phone: null, contact_link: null }
   const writes: { table: string; method: string; body: unknown }[] = []
   const tables: Record<string, () => unknown[]> = {
     team_memberships: () => joined ? (as === 'student' ? [
-      { user_id: USER_ID, cohort_id: COHORT, project_id: 'flood', role: 'student', is_project_lead: false, is_data_lead: false, display_name: 'Ada' },
-      { user_id: 'mentor', cohort_id: COHORT, project_id: null, role: 'lead-mentor', is_project_lead: false, is_data_lead: false, display_name: 'Lea' },
+      { user_id: USER_ID, cohort_id: COHORT, project_id: 'flood', role: 'student', is_project_lead: false, is_data_lead: false, display_name: 'Ada', ...contact },
+      { user_id: 'bo', cohort_id: COHORT, project_id: 'flood', role: 'student', is_project_lead: true, is_data_lead: false, display_name: 'Bo Chen', contact_email: 'bo@example.com', contact_phone: '+1 905 555 0100' },
+      { user_id: 'mentor', cohort_id: COHORT, project_id: null, role: 'lead-mentor', is_project_lead: false, is_data_lead: false, display_name: 'Lea', contact_email: 'lea@example.com' },
+      { user_id: 'sam', cohort_id: COHORT, project_id: null, role: 'steering-committee', is_project_lead: false, is_data_lead: false, display_name: 'Sam Ito', contact_link: 'https://www.linkedin.com/in/sam' },
     ] : [
       { user_id: 'ada', cohort_id: COHORT, project_id: 'flood', role: 'student', is_project_lead: false, is_data_lead: false, display_name: 'Ada' },
       { user_id: USER_ID, cohort_id: COHORT, project_id: null, role: 'lead-mentor', is_project_lead: false, is_data_lead: false, display_name: 'Lea' },
@@ -62,7 +65,22 @@ async function mockTeam(page: Page, as: 'student' | 'lead-mentor' = 'student') {
     team_milestone_state: () => as === 'lead-mentor' ? [{ project_id: 'flood', milestone_id: 'sc2', status: 'ready', notes_url: null, reviewed_by: null, reviewed_at: null }] : [],
   }
   if (as === 'lead-mentor') joined = true
-  await signIn(page, { rpc: { redeem_team_invite: args => (String(args.p_code).trim().toUpperCase() === 'DEMO-1234' ? (joined = true, COHORT) : null) } })
+  await signIn(page, { rpc: { set_team_contact: args => {
+    contact.contact_email = String(args.p_email) || null
+    contact.contact_phone = String(args.p_phone) || null
+    contact.contact_link = String(args.p_link) || null
+    return true
+  } } })
+  // DEMO-1234 is a student's code: chosen as a volunteer, the database refuses it in words.
+  await page.route(`${PLACEHOLDER}/rest/v1/rpc/redeem_team_invite`, async route => {
+    const args = route.request().postDataJSON() as { p_code: string; p_role: string }
+    if (String(args.p_code).trim().toUpperCase() !== 'DEMO-1234') return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' })
+    if (args.p_role !== 'student') {
+      return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ code: 'P0001', message: 'This code is for students. Choose Student, or ask your lead mentor for a volunteer\'s code.' }) })
+    }
+    joined = true
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(COHORT) })
+  })
   await page.route(`${PLACEHOLDER}/rest/v1/team_*`, async (route: Route) => {
     const table = new URL(route.request().url()).pathname.slice('/rest/v1/'.length)
     if (route.request().method() === 'GET') {
@@ -83,9 +101,28 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('apply-projects').or(page.getByTestId('apply-projects-soon'))).toBeVisible()
     await expect(page.getByTestId('apply-team')).toHaveCount(0)
 
-    // The invite link fills the code in.
+    // The invite link fills the code in; the reader says who they are joining as first.
     await page.goto('/apply/team/join?code=demo-1234')
+    await expect(page.getByTestId('team-join')).toHaveAttribute('data-step', 'role')
+    await expect(page.getByTestId('team-join-next')).toBeDisabled()
+    // A volunteer picks how: a mentor here. The student's code refuses it, and the screen goes back to the choice.
+    await page.getByTestId('team-join-as-volunteer').click()
+    await expect(page.getByTestId('team-join-next')).toBeDisabled()
+    await page.getByTestId('team-join-role-team-mentor').click()
+    await page.getByTestId('team-join-next').click()
     await expect(page.getByTestId('team-join-code')).toHaveValue('demo-1234')
+    await page.getByTestId('team-join-next').click()
+    // The contact step starts on the account's email.
+    await expect(page.getByTestId('team-contact-email')).toHaveValue('ada@example.com')
+    await page.getByTestId('team-join-submit').click()
+    await expect(page.getByTestId('team-join-error')).toContainText('This code is for students')
+    await expect(page.getByTestId('team-join')).toHaveAttribute('data-step', 'role')
+    await page.getByTestId('team-join-as-student').click()
+    await page.getByTestId('team-join-next').click()
+    await page.getByTestId('team-join-next').click()
+    await page.getByTestId('team-contact-phone').fill('not a number')
+    await expect(page.getByTestId('team-join-submit')).toBeDisabled()
+    await page.getByTestId('team-contact-phone').fill('+1 905 555 0199')
     await page.getByTestId('team-join-submit').click()
     await expect(page).toHaveURL(new RegExp(`/apply/team/${COHORT}$`))
 
@@ -151,7 +188,7 @@ test.describe('team projects', () => {
 
   test('another team’s project is read only, with no code and its links kept back', async ({ page }) => {
     await mockTeam(page)
-    await page.goto('/apply/team/join?code=DEMO-1234')
+    await page.goto('/apply/team/join?code=DEMO-1234&as=student')
     await page.getByTestId('team-join-submit').click()
     await expect(page).toHaveURL(new RegExp(`/apply/team/${COHORT}$`))
     await page.getByTestId('team-project-card').nth(1).click()
@@ -180,10 +217,48 @@ test.describe('team projects', () => {
     await expect(page.getByTestId('apply-team-project')).toContainText('Flood prices')
   })
 
+  test('the Team tab says how to reach everyone', async ({ page }) => {
+    await mockTeam(page)
+    await page.goto('/apply/team/join?code=DEMO-1234&as=student')
+    // A link naming the role and the code opens on the contact step.
+    await expect(page.getByTestId('team-join')).toHaveAttribute('data-step', 'contact')
+    await page.getByTestId('team-contact-email').fill('')
+    await page.getByTestId('team-join-submit').click()
+    await page.getByTestId('team-project-card').first().click()
+    await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
+
+    // Email the team: every teammate with an email but the reader; with the mentors, theirs too.
+    await expect(page.getByTestId('team-email-team')).toHaveAttribute('href', 'mailto:bo%40example.com?subject=Flood%20prices')
+    await expect(page.getByTestId('team-email-mentors')).toHaveAttribute('href', 'mailto:bo%40example.com,lea%40example.com?subject=Flood%20prices')
+    // The steering committee has a group of its own.
+    await expect(page.getByRole('heading', { name: 'Steering committee' })).toBeVisible()
+
+    // A teammate opens with every way to reach them.
+    await page.getByTestId('team-person').filter({ hasText: 'Bo Chen' }).click()
+    const sheet = page.getByTestId('team-person-sheet')
+    await expect(sheet.getByTestId('team-person-email')).toHaveAttribute('href', 'mailto:bo%40example.com?subject=Flood%20prices')
+    await expect(sheet.getByTestId('team-person-phone')).toHaveAttribute('href', 'tel:+19055550100')
+    await page.keyboard.press('Escape')
+    await page.getByTestId('team-person').filter({ hasText: 'Sam Ito' }).click()
+    await expect(page.getByTestId('team-person-link')).toContainText('LinkedIn')
+    await page.keyboard.press('Escape')
+
+    // The reader gave nothing: they're asked for it, and their details are saved for the cohort.
+    await page.getByTestId('team-contact-add').click()
+    await page.getByTestId('team-contact-link').fill('http://example.com')
+    await expect(page.getByTestId('team-contact-save')).toBeDisabled()
+    await page.getByTestId('team-contact-link').fill('')
+    await page.getByTestId('team-contact-email').fill('ada@example.com')
+    await page.getByTestId('team-contact-save').click()
+    await expect(page.getByTestId('team-contact-sheet')).toHaveCount(0)
+    await expect(page.getByTestId('team-contact-add')).toHaveCount(0)
+    await expect(page.getByTestId('team-person').filter({ hasText: '(you)' })).toHaveAttribute('data-reachable', 'true')
+  })
+
   test('a student edits their own project’s records', async ({ page }) => {
     const writes = await mockTeam(page)
     const sent = (table: string) => writes.filter(w => w.table === table).map(w => (Array.isArray(w.body) ? w.body[0] : w.body) as Record<string, unknown>)
-    await page.goto('/apply/team/join?code=DEMO-1234')
+    await page.goto('/apply/team/join?code=DEMO-1234&as=student')
     await page.getByTestId('team-join-submit').click()
     await page.getByTestId('team-project-card').first().click()
     await expect(page.getByTestId('team-brief-view')).toBeVisible()

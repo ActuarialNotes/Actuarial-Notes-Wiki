@@ -6,6 +6,7 @@ import {
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, timelineClusters, timelineMonths, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
+  isCohortWide, joinRoleFromParam, joinRoleParam, joinKindOf, joinRoleLabel, contactError, cleanContact, hasContact, mailtoHref, telHref, linkName, teamEmails,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
 
@@ -63,7 +64,7 @@ const PROJECT: TeamProject = { id: 'flood', cohortId: COHORT.id, title: 'Flood p
 const OTHER: TeamProject = { ...PROJECT, id: 'index', title: 'An index', sort: 0, releaseLevel: 'restricted' }
 
 const member = (over: Partial<TeamMembership>): TeamMembership => ({
-  userId: 'u1', cohortId: COHORT.id, projectId: null, role: 'student', isProjectLead: false, isDataLead: false, displayName: 'Ada', ...over,
+  userId: 'u1', cohortId: COHORT.id, projectId: null, role: 'student', isProjectLead: false, isDataLead: false, displayName: 'Ada', contact: {}, ...over,
 })
 
 const at = (iso: string) => new Date(`${iso}T12:00:00`).getTime()
@@ -546,3 +547,67 @@ describe('briefSections', () => {
 })
 
 const ORDER = ['problem', 'background', 'scope', 'data', 'deliverables', 'risks']
+
+describe('joining as someone', () => {
+  it('reads the role a join link names', () => {
+    expect(joinRoleFromParam('student')).toBe('student')
+    expect(joinRoleFromParam('Mentor')).toBe('team-mentor')
+    expect(joinRoleFromParam('steering-committee')).toBe('steering-committee')
+    expect(joinRoleFromParam('lead-mentor')).toBeNull()
+    expect(joinRoleFromParam(null)).toBeNull()
+    for (const r of ['student', 'team-mentor', 'steering-committee'] as const) expect(joinRoleFromParam(joinRoleParam(r))).toBe(r)
+  })
+
+  it('files a volunteer under volunteering and names each role', () => {
+    expect(joinKindOf('student')).toBe('student')
+    expect(joinKindOf('steering-committee')).toBe('volunteer')
+    expect(joinRoleLabel('team-mentor')).toBe('Mentor')
+    expect(joinRoleLabel('steering-committee')).toBe('Steering committee member')
+  })
+
+  it('counts the steering committee as cohort-wide, with no edits', () => {
+    const sc = [member({ userId: 'u9', role: 'steering-committee' })]
+    expect(isCohortWide(sc, 'u9', COHORT.id)).toBe(true)
+    expect(canEditProject(sc, 'u9', { id: 'flood', cohortId: COHORT.id })).toBe(false)
+    expect(memberRole(sc[0]!)).toBe('Steering committee')
+  })
+})
+
+describe('contact details', () => {
+  it('accepts blanks and refuses what the database would', () => {
+    expect(contactError({})).toBeNull()
+    expect(contactError({ email: ' ada@example.com ', phone: '+1 (905) 555-0100', link: 'https://www.linkedin.com/in/ada' })).toBeNull()
+    expect(contactError({ email: 'ada@' })).toMatch(/email/)
+    expect(contactError({ phone: '555' })).toMatch(/phone/)
+    expect(contactError({ phone: 'call me' })).toMatch(/phone/)
+    expect(contactError({ link: 'http://example.com' })).toMatch(/https/)
+  })
+
+  it('keeps what was given, trimmed', () => {
+    expect(cleanContact({ email: ' Ada@Example.com ', phone: '', link: '  ' })).toEqual({ email: 'ada@example.com' })
+    expect(hasContact({})).toBe(false)
+    expect(hasContact({ link: 'https://a.example' })).toBe(true)
+  })
+
+  it('writes the links a row opens', () => {
+    expect(mailtoHref(['a@x.org', 'b@x.org', 'a@x.org'], 'Flood prices')).toBe('mailto:a%40x.org,b%40x.org?subject=Flood%20prices')
+    expect(telHref('+1 (905) 555-0100')).toBe('tel:+19055550100')
+    expect(telHref('905 555 0100')).toBe('tel:9055550100')
+    expect(linkName('https://www.linkedin.com/in/ada')).toBe('LinkedIn')
+    expect(linkName('https://ada.example.org/me')).toBe('ada.example.org')
+  })
+
+  it('emails the team but the sender', () => {
+    const people = [member({ userId: 'u1', contact: { email: 'a@x.org' } }), member({ userId: 'u2', contact: { email: 'b@x.org' } }), member({ userId: 'u3' })]
+    expect(teamEmails(people, 'u1')).toEqual(['b@x.org'])
+  })
+
+  it('reads a partner contact\'s email and phone off the brief, and drops a bad one', () => {
+    const brief = parseBrief({ objectives: [{ id: 'o', title: 'O', tasks: [] }], contacts: [
+      { name: 'Pat', role: 'Lead', org: 'City', email: 'pat@city.example', phone: '905 555 0100' },
+      { name: 'Ray', role: 'Lead', org: 'City', email: 'not an email' },
+    ] })!
+    expect(brief.contacts[0]).toMatchObject({ email: 'pat@city.example', phone: '905 555 0100' })
+    expect(brief.contacts[1]!.email).toBeUndefined()
+  })
+})

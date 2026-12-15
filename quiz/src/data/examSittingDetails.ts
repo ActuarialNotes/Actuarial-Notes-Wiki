@@ -307,7 +307,7 @@ const CIA_ACIA_PAGE: SittingSource = {
 const CIA_DL = 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php'
 const CIA_TRACK_SYLLABI: Record<string, SittingSource> = {
   pc: { label: 'CIA — FCIA syllabus, property and casualty track', url: `${CIA_DL}?p=36231&fid=17019` },
-  ila: { label: 'CIA — FCIA syllabus, individual life and annuities track', url: `${CIA_DL}?p=36227&fid=17011` },
+  ila: { label: 'CIA — FCIA syllabus, individual life and annuities track', url: `${CIA_DL}?p=848063&fid=848064` },
   gb: { label: 'CIA — FCIA syllabus, group benefits track', url: `${CIA_DL}?p=36229&fid=17015` },
   ret: { label: 'CIA — FCIA syllabus, retirement benefits track', url: `${CIA_DL}?p=36233&fid=17023` },
   fie: { label: 'CIA — FCIA syllabus, finance, investments and ERM track', url: `${CIA_DL}?p=36225&fid=17007` },

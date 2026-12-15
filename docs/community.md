@@ -167,7 +167,8 @@ events on their own calendar. The logic is `lib/community/calendar.ts` (pure, te
 - **Follow** on a group sits under the popup's button out, so the button out stays the one filled
   button. It reads *Following* with a tick while on (`aria-pressed`). Under it, **View its
   calendar** opens the Calendar tab on that group.
-- **Following** leads Events and Groups, above the city question. On Events it lists, soonest
+- **Following** comes after the city question and *Near <city>* on Events and Groups (2026-12-15:
+  what is near leads). On Events it lists, soonest
   first and still to come, every event followed and every meeting of a group followed, each once
   (`followedEvents`), then one row, *Add all N to your calendar*, that downloads them as one file.
   On Groups it lists the groups followed (`followedGroups`). A followed item stays in its usual

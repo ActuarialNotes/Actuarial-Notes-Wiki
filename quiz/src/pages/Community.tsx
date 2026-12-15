@@ -12,10 +12,10 @@
 // button goes out to where the thing lives. What each tab lists is
 // lib/community/screen.ts.
 //
-// What the reader follows leads Events and Groups under **Following**: the
-// events they replied Going or Interested to and the meetings of the groups
-// followed, with one row to
-// put them all on a calendar (lib/community/calendar.ts).
+// Events and Groups open on what is near the reader's city, then what they
+// follow under **Following**: the events they replied Going or Interested to
+// and the meetings of the groups followed, with one row to put them all on a
+// calendar (lib/community/calendar.ts).
 //
 // The map leads Events and Groups only while no city is chosen, when the globe
 // is how a city is picked. With a city the lists are the screen, and the map is
@@ -370,18 +370,18 @@ export default function Community() {
           {map}
           {tab === 'events' && (
             <>
+              {askCity}
+              {home && (
+                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} what={events.near.length === 1 ? 'event' : 'events'}>
+                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
+                </Group>
+              )}
               {following.length > 0 && (
                 <Group title="Following" count={following.length}>
                   <ListPanel>
                     {following.map(f => eventRow({ item: f.event, km: null }))}
                     <AddAllRow count={following.length} onAdd={() => downloadIcs(following.map(f => f.event), 'Actuarial events I follow')} />
                   </ListPanel>
-                </Group>
-              )}
-              {askCity}
-              {home && (
-                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} what={events.near.length === 1 ? 'event' : 'events'}>
-                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
                 </Group>
               )}
               <Group title="Online" count={events.online.length}>
@@ -424,15 +424,15 @@ export default function Community() {
           {tab === 'groups' && (
             <>
               <ChipRow label="Kind of group" options={groupFilterOptions(COMMUNITY_PLACES)} value={groupFilter} onChoose={chooseGroupFilter} testId="community-group-filter" />
-              {followingGroups.length > 0 && groupFilter === 'all' && (
-                <Group title="Following" count={followingGroups.length}>
-                  <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
-                </Group>
-              )}
               {askCity}
               {home && (groups.near.length > 0 || groupFilter === 'all') && (
                 <Group title={nearHeading} count={groups.near.length} {...(nearMap || {})} what={groups.near.length === 1 ? 'group' : 'groups'}>
                   {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
+                </Group>
+              )}
+              {followingGroups.length > 0 && groupFilter === 'all' && (
+                <Group title="Following" count={followingGroups.length}>
+                  <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
                 </Group>
               )}
               {groups.online.length > 0 && (

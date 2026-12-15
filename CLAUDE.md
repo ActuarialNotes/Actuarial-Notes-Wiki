@@ -816,8 +816,8 @@ before touching that area**:
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
   popup whose one filled button goes out (`components/community/`). An event is replied to (Going,
-  Interested, Not going) and a group followed from their popups, leading Events and Groups under
-  **Following**, and an event goes on the reader's calendar (Google, Outlook, or an .ics file:
+  Interested, Not going) and a group followed from their popups, listed on Events and Groups under
+  **Following** (after *Near <city>*), and an event goes on the reader's calendar (Google, Outlook, or an .ics file:
   `lib/community/calendar.ts`, all-day entries). The **Calendar** tab
   (`components/community/CommunityCalendar.tsx` over `lib/community/calendarView.ts`) shows the
   reader's own calendar, the groups followed together, one group's or every event as a month, days

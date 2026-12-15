@@ -549,21 +549,6 @@ export function briefSections(project: TeamProject, state: TeamState, milestones
   return out
 }
 
-/** The objective the Tasks view opens on: the one holding the task up next, else the first not finished. */
-export function currentObjectiveId(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): string | null {
-  const next = upNextTask(project, state, milestones)
-  const objectives = project.brief.objectives
-  const holding = next && objectives.find(o => o.tasks.some(t => t.id === next.id))
-  if (holding) return holding.id
-  const unfinished = objectives.find(o => objectivePips(project, state, o).some(s => s !== 'done'))
-  return (unfinished ?? objectives[0])?.id ?? null
-}
-
-/** The objective a task sits under. */
-export function objectiveOfTask(project: TeamProject, taskId: string): string | null {
-  return project.brief.objectives.find(o => o.tasks.some(t => t.id === taskId))?.id ?? null
-}
-
 // ---------------------------------------------------------------------------
 // Dates
 
@@ -833,6 +818,25 @@ export function upNextTask(project: TeamProject, state: TeamState, milestones: T
   // The earliest due first; a task with no due date keeps its place after them.
   const dueDay = (t: TeamTask) => taskDue(t, milestones)?.date ?? '9999-12-31'
   return [...pool].sort((x, y) => dueDay(x).localeCompare(dueDay(y)))[0] ?? null
+}
+
+/**
+ * The status a tap on a task's ring gives it: not started, in progress, done,
+ * and round again. A dropped task comes back as not started.
+ */
+export function nextTaskStatus(status: TaskStatus): TaskStatus {
+  return status === 'not-started' ? 'in-progress' : status === 'in-progress' ? 'done' : 'not-started'
+}
+
+/** The Tasks view's filters: every task, the viewer's own, or the open ones no one is on. */
+export type TaskFilter = 'all' | 'mine' | 'open'
+
+export function taskMatchesFilter(state: TeamState, projectId: string, taskId: string, filter: TaskFilter, userId: string | null): boolean {
+  if (filter === 'all') return true
+  const who = taskAssignees(state, projectId, taskId)
+  if (filter === 'mine') return !!userId && who.includes(userId)
+  const status = taskStatus(state, projectId, taskId)
+  return who.length === 0 && (status === 'not-started' || status === 'in-progress')
 }
 
 // ---------------------------------------------------------------------------

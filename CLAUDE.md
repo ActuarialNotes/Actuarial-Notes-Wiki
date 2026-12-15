@@ -930,7 +930,9 @@ before touching that area**:
   `team_files`, `lib/project/projectSync.ts`); its import (`lib/teamWorkspace.ts`) takes scripts
   straight in and data only under a public source, logged in `public/SOURCES.md`. **No brief or
   seed is committed** (the repo is public): `quiz/scripts/team-seed.mjs` loads one from a file kept
-  elsewhere. **Phase 2** is the team's edits (`components/team/TeamEdits.tsx`, `teamWrites` in
+  elsewhere. The **Tasks** view is one open list that suggests nothing: a task's ring changes its
+  status, the row opens its popup (status and who's on it, saved per tap), and three filters (All,
+  Mine, No one on it). **Phase 2** is the team's edits (`components/team/TeamEdits.tsx`, `teamWrites` in
   `hooks/useTeamProjects.ts`): tasks, the weekly update, deliverable links, data request dates and
   milestones, only the lead mentor recording a partner's review; the rules are triggers in
   `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read

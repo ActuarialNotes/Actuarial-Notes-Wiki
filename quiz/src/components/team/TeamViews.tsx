@@ -5,34 +5,33 @@
 // a file, and shared data is a name and a status, never a link. A public source
 // with a vault page opens it in the reader. With an `editor` (a viewer who may
 // change the project), a task, a milestone, a deliverable, a shared source and
-// this week's update each open their popup in TeamEdits.tsx; without one the
-// view is read only.
+// this week's update each open their popup (a task's is here, the rest in
+// TeamEdits.tsx); without one the view is read only.
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { BookOpenText, Building2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
-  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
+  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUSES, TASK_STATUS_LABEL,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  briefGroups, briefSections, currentObjectiveId, objectiveOfTask, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  briefGroups, briefSections, initials, nextTaskStatus, objectivePips, overviewPhoto, overviewRows, taskMatchesFilter, taskName, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
-  type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
+  type TaskFilter, type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
 import { pathToEntryRef } from '@/lib/wikiRoutes'
 import { activeSectionIndex } from '@/lib/scrollSpy'
-import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSheet } from './TeamEdits'
+import { DataRequestSheet, DeliverableSheet, MilestoneSheet, UpdateSheet } from './TeamEdits'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { inkChip } from '@/components/ui/ink'
 import { ConceptChips, SectionLabel } from './TeamParts'
-import { LevelSquares } from '@/components/LevelSquare'
-import { deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
+import { deliverableIcon, projectFigure, type TeamIcon } from '@/lib/teamMedia'
 import { IconTile, PersonDisc, ProjectPhoto, VaultPicture } from './TeamMedia'
 import { coverUrl, figureUrl, useTeamFigures } from './teamPictures'
-import { StickyFoot } from '@/components/ui/StickyFoot'
-import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { teamWrites } from '@/hooks/useTeamProjects'
 
 /**
@@ -110,12 +109,6 @@ function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean 
 /** Open sections per project, for the session: switching views keeps the brief as it was. */
 const openByProject = new Map<string, Set<BriefSectionId>>()
 
-/** Open objectives per project, for the session: switching views keeps the tasks as they were. */
-const openObjectivesByProject = new Map<string, Set<string>>()
-
-/** A task the Brief's foot asked the Tasks view to show, once it opens. */
-let pendingTask: string | null = null
-
 /** The nearest ancestor that scrolls: the project page's view pane. */
 function scrollParent(el: HTMLElement | null): HTMLElement | null {
   for (let node = el?.parentElement ?? null; node; node = node.parentElement) {
@@ -131,8 +124,7 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
  * brief as a folded card that names it and says in a line what is inside. An
  * outline of chips stays at the top while the brief scrolls, marks the part
  * being read and opens the one chosen. Every card starts folded. The tasks
- * are a view of their own (`TasksView`); the foot names the one up next and
- * opens it there.
+ * are a view of their own (`TasksView`).
  */
 export function BriefView({
   project, state, milestones, now, onOpen, editor, names, own, section,
@@ -224,10 +216,6 @@ export function BriefView({
       return nextSet
     })
     setActive(id)
-  }
-  const showTask = (taskId: string) => {
-    pendingTask = taskId
-    onOpen('tasks')
   }
   const allOpen = sections.length > 0 && sections.every(x => open.has(x.id))
   const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(x => x.id)))
@@ -372,7 +360,6 @@ export function BriefView({
         />
       )}
     </div>
-    {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
     </>
   )
 }
@@ -590,10 +577,12 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
 
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
+const TASK_FILTER_LABEL: Record<TaskFilter, string> = { all: 'All', mine: 'Mine', open: 'No one on it' }
+
 /**
- * The Tasks view: each objective's tasks, folded under its title and its pips,
- * opening on the objective holding the task up next, with that task held at
- * the foot for those who may change the project.
+ * The Tasks view: every objective's tasks as one open list, with nothing
+ * suggested. A task's ring changes its status, the task opens its popup, and
+ * three filters narrow the list: all, the viewer's own, the ones no one is on.
  */
 export function TasksView({ project, state, milestones, now, editor, names }: {
   project: TeamProject
@@ -603,246 +592,244 @@ export function TasksView({ project, state, milestones, now, editor, names }: {
   editor: TeamEditor | null
   names: Map<string, string>
 }) {
+  const [filter, setFilter] = useState<TaskFilter>('all')
   const [openTask, setOpenTask] = useState<string | null>(null)
-  const [objectives, setObjectives] = useState<Set<string>>(() => {
-    const kept = openObjectivesByProject.get(project.id)
-    if (kept) return new Set(kept)
-    const current = currentObjectiveId(project, state, milestones)
-    return new Set(current ? [current] : [])
-  })
-  const scrollTo = useRef<string | null>(null)
-  useEffect(() => { openObjectivesByProject.set(project.id, objectives) }, [project.id, objectives])
-
-  const showTask = (taskId: string) => {
-    const objective = objectiveOfTask(project, taskId)
-    scrollTo.current = taskId
-    if (objective) setObjectives(prev => new Set(prev).add(objective))
-    setOpenTask(taskId)
-  }
-  // Arriving from the Brief's foot: show the task it named.
-  useEffect(() => {
-    if (!pendingTask) return
-    const task = pendingTask
-    pendingTask = null
-    showTask(task)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  useLayoutEffect(() => {
-    const id = scrollTo.current
-    if (!id) return
-    scrollTo.current = null
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    document.querySelector(`[data-task="${id}"]`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-  }, [objectives, openTask])
-
-  const toggleObjective = (id: string) => setObjectives(prev => {
-    const nextSet = new Set(prev)
-    if (nextSet.has(id)) nextSet.delete(id)
-    else nextSet.add(id)
-    return nextSet
-  })
-  return (
-    <>
-      <div className={PAGE} data-testid="team-tasks-view">
-        {project.brief.objectives.length === 0
-          ? <p className="text-[15px]">This brief lists no tasks yet.</p>
-          : <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} objectives={objectives} onToggleObjective={toggleObjective} />}
-      </div>
-      {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
-    </>
-  )
-}
-
-
-/**
- * The task up next for those who may change the project, held at the foot of
- * the Brief: Start puts the team member on it and the task under way, Open
- * opens it in the list.
- */
-function UpNextFoot({ project, state, milestones, editor, onShow }: { project: TeamProject; state: TeamState; milestones: TeamMilestone[]; editor: TeamEditor; onShow: (taskId: string) => void }) {
-  const [starting, setStarting] = useState(false)
-  const next = upNextTask(project, state, milestones)
-  if (!next) return null
-  const nextStatus = taskStatus(state, project.id, next.id)
-  const start = async (task: TeamTask) => {
-    setStarting(true)
-    const who = taskAssignees(state, project.id, task.id)
-    const me = editor.team.some(m => m.userId === editor.userId) && !who.includes(editor.userId) ? [editor.userId] : []
-    await teamWrites.saveTask(project.id, task.id, 'in-progress', [...who, ...me])
-    setStarting(false)
-    onShow(task.id)
-  }
-  return (
-    <StickyFoot innerClassName="max-w-2xl flex-row items-center gap-3" testId="team-up-next">
-      <span className="min-w-0 flex-1 truncate text-[15px]">Up next: <b>{taskName(next)}</b></span>
-      {nextStatus === 'not-started' ? (
-        <Button size="main" className="shrink-0" disabled={starting} onClick={() => void start(next)} data-testid="team-start">Start</Button>
-      ) : (
-        <Button size="main" className="shrink-0" onClick={() => onShow(next.id)} data-testid="team-start">Open</Button>
-      )}
-    </StickyFoot>
-  )
-}
-
-/** The tasks, under each objective's title and its pips; an objective opens to its tasks. */
-function TasksSection({ project, state, names, editor, milestones, now, open, setOpen, objectives, onToggleObjective }: {
-  project: TeamProject
-  state: TeamState
-  names: Map<string, string>
-  editor: TeamEditor | null
-  milestones: TeamMilestone[]
-  now: number
-  open: string | null
-  setOpen: (update: (open: string | null) => string | null) => void
-  objectives: Set<string>
-  onToggleObjective: (id: string) => void
-}) {
-  const [editing, setEditing] = useState<TeamTask | null>(null)
-  const next = upNextTask(project, state, milestones)
+  const onTeam = !!editor && editor.team.some(m => m.userId === editor.userId)
+  const filters: TaskFilter[] = onTeam ? ['all', 'mine', 'open'] : ['all', 'open']
   const total = projectProgress(project, state)
+  const objectives = project.brief.objectives
+    .map(objective => ({ objective, tasks: objective.tasks.filter(t => taskMatchesFilter(state, project.id, t.id, filter, editor?.userId ?? null)) }))
+    .filter(o => o.tasks.length > 0)
+  const opened = openTask ? project.brief.objectives.flatMap(o => o.tasks).find(t => t.id === openTask) : undefined
 
-  if (project.brief.objectives.length === 0) return null
+  if (project.brief.objectives.length === 0) {
+    return <div className={PAGE} data-testid="team-tasks-view"><p className="text-[15px]">This brief lists no tasks yet.</p></div>
+  }
   return (
-      <div className="flex flex-col gap-2" data-testid="team-tasks">
-        {total.total > 0 && <CountedLabel label="Tasks" count={`${total.done} of ${total.total} done`} />}
-        {project.brief.objectives.map((objective, i) => {
+    <div className={PAGE} data-testid="team-tasks-view">
+      <div className="flex items-center justify-between gap-3">
+        <div role="radiogroup" aria-label="Show" className="flex flex-wrap gap-1.5" data-testid="team-task-filters">
+          {filters.map(f => (
+            <button key={f} type="button" role="radio" aria-checked={filter === f} onClick={() => setFilter(f)} className={inkChip(filter === f)}>
+              {TASK_FILTER_LABEL[f]}
+            </button>
+          ))}
+        </div>
+        {total.total > 0 && <span className="shrink-0 text-[13px] font-semibold tabular-nums" data-testid="team-tasks-count">{total.done} of {total.total} done</span>}
+      </div>
+
+      <div className="flex flex-col gap-7" data-testid="team-tasks">
+        {objectives.length === 0 && (
+          <p className="py-6 text-[15px]" data-testid="team-tasks-empty">
+            {filter === 'mine' ? 'You\'re on no tasks yet. Open any task and add yourself.' : 'Every open task has someone on it.'}
+          </p>
+        )}
+        {objectives.map(({ objective, tasks }) => {
           const pips = objectivePips(project, state, objective)
-          const done = pips.filter(s => s === 'done').length
-          const expanded = objectives.has(objective.id)
+          const due = objective.dueAt ? milestones.find(m => m.id === objective.dueAt) : undefined
           return (
-            <section key={objective.id} className="flex flex-col gap-1" data-testid="team-objective" data-open={expanded || undefined}>
-              <h3>
-              <button
-                type="button"
-                onClick={() => onToggleObjective(objective.id)}
-                aria-expanded={expanded}
-                className={cn('flex min-h-12 w-full items-center gap-3 rounded-[12px] px-2 py-1.5 text-left text-[15px] font-bold leading-snug hover:bg-muted/60', FOCUS)}
-                data-testid="team-objective-toggle"
-              >
-                <span className="relative shrink-0">
-                  <IconTile icon={iconFor(objective.title)} />
-                  <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-foreground px-1 text-[11px] font-extrabold tabular-nums text-background">{i + 1}</span>
+            <section key={objective.id} className="flex flex-col" data-testid="team-objective">
+              <h3 className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+                <span className="min-w-0 text-[15px] font-bold leading-snug">{objective.title}</span>
+                <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground" data-testid="team-objective-count">
+                  {pips.filter(st => st === 'done').length} of {pips.length} done{due ? ` · due ${milestoneDate(due)}` : ''}
                 </span>
-                <span className="min-w-0 flex-1">{objective.title}</span>
-                <span className="flex shrink-0 gap-[3px]" role="img" aria-label={`${done} of ${pips.length} done`} data-testid="team-pips">
-                  {pips.map((st, k) => (
-                    <span
-                      key={k}
-                      className={cn(
-                        'h-2.5 w-2.5 rounded-[3px] border-[1.5px] border-foreground',
-                        st === 'done' && 'bg-foreground',
-                        st === 'in-progress' && 'bg-[linear-gradient(90deg,hsl(var(--foreground))_50%,transparent_50%)]',
-                      )}
-                    />
-                  ))}
-                </span>
-                <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform duration-200', expanded && 'rotate-180')} strokeWidth={2.5} aria-hidden />
-              </button>
               </h3>
-              {expanded && <ul className="flex flex-col gap-1">
-                {objective.tasks.map(task => (
-                  <TaskRow
-                    key={task.id}
-                    task={task}
-                    status={taskStatus(state, project.id, task.id)}
-                    due={taskDueState(task, taskStatus(state, project.id, task.id), milestones, now)}
-                    blockers={taskBlockers(project, state, task)}
-                    who={taskAssignees(state, project.id, task.id).map(id => names.get(id) ?? 'A member')}
-                    upNext={next?.id === task.id}
-                    open={open === task.id}
-                    onToggle={() => setOpen(o => (o === task.id ? null : task.id))}
-                    onEdit={editor ? () => setEditing(task) : undefined}
-                  />
-                ))}
-              </ul>}
+              <ul className="flex flex-col">
+                {tasks.map(task => {
+                  const status = taskStatus(state, project.id, task.id)
+                  return (
+                    <TaskRow
+                      key={task.id}
+                      projectId={project.id}
+                      task={task}
+                      status={status}
+                      due={taskDueState(task, status, milestones, now)}
+                      blockers={taskBlockers(project, state, task)}
+                      assignees={taskAssignees(state, project.id, task.id)}
+                      names={names}
+                      editor={editor}
+                      onOpen={() => setOpenTask(task.id)}
+                    />
+                  )
+                })}
+              </ul>
             </section>
           )
         })}
-        {editing && editor && (
-          <TaskSheet
-            projectId={project.id}
-            task={editing}
-            status={taskStatus(state, project.id, editing.id)}
-            assignees={taskAssignees(state, project.id, editing.id)}
-            team={editor.team}
-            userId={editor.userId}
-            onClose={() => setEditing(null)}
-          />
-        )}
       </div>
+
+      {opened && (
+        <TaskPopup
+          project={project}
+          task={opened}
+          status={taskStatus(state, project.id, opened.id)}
+          due={taskDueState(opened, taskStatus(state, project.id, opened.id), milestones, now)}
+          blockers={taskBlockers(project, state, opened)}
+          assignees={taskAssignees(state, project.id, opened.id)}
+          names={names}
+          editor={editor}
+          onClose={() => setOpenTask(null)}
+        />
+      )}
+    </div>
   )
 }
 
+/** What a task's row and popup say needs attention: blocked, due within a week, or late. */
+function taskFlag(status: TaskStatus, due: ReturnType<typeof taskDueState>, blockers: string[]): { tone: StatusTone; text: string } | null {
+  const live = status === 'not-started' || status === 'in-progress'
+  if (live && blockers.length > 0) return { tone: 'review', text: blockedLine(blockers)! }
+  if (due.state === 'late' || due.state === 'soon') return { tone: due.state === 'late' ? 'late' : 'todo', text: dueLine(due)! }
+  return null
+}
+
 /**
- * One task as one line: its ring (the status), its name, a Stretch or Cut
- * first tag, a level square per concept and who is on it. Tapped, it opens in
- * place: the full title, the gate, the concepts by name, and Edit.
+ * One task as one roomy row: its ring (the status), its name and who is on
+ * it. For the team the ring is a button that moves the task on a status; a
+ * task no one is on takes whoever starts it. The rest of the row opens the
+ * task's popup.
  */
-function TaskRow({ task, status, due, blockers, who, upNext, open, onToggle, onEdit }: {
+function TaskRow({ projectId, task, status, due, blockers, assignees, names, editor, onOpen }: {
+  projectId: string
   task: TeamTask
   status: TaskStatus
   due: ReturnType<typeof taskDueState>
   blockers: string[]
-  who: string[]
-  upNext: boolean
-  open: boolean
-  onToggle: () => void
-  onEdit?: () => void
+  assignees: string[]
+  names: Map<string, string>
+  editor: TeamEditor | null
+  onOpen: () => void
 }) {
-  const { levelOf } = useConceptLevels()
-  const dropped = status === 'dropped'
-  const full = task.short && task.short !== task.title ? task.title : null
-  const live = status === 'not-started' || status === 'in-progress'
-  const blocked = live && blockers.length > 0
-  // The row says only what needs attention: blocked, due within a week, or late.
-  const flag = blocked ? { tone: 'review' as const, text: blockedLine(blockers)! }
-    : due.state === 'late' || due.state === 'soon' ? { tone: due.state === 'late' ? 'late' as const : 'todo' as const, text: dueLine(due)! }
-    : null
+  // The ring shows the new status while the database takes it.
+  const [pending, setPending] = useState<TaskStatus | null>(null)
+  const [refused, setRefused] = useState<string | null>(null)
+  const shown = pending ?? status
+  const who = assignees.map(id => names.get(id) ?? 'A member')
+  const flag = taskFlag(shown, due, blockers)
+  const blocked = flag?.tone === 'review'
+  const move = async () => {
+    if (!editor || pending) return
+    const next = nextTaskStatus(status)
+    const onTeam = editor.team.some(m => m.userId === editor.userId)
+    const people = next === 'in-progress' && assignees.length === 0 && onTeam ? [editor.userId] : assignees
+    setPending(next)
+    setRefused(await teamWrites.saveTask(projectId, task.id, next, people))
+    setPending(null)
+  }
   return (
-    <li className={cn('rounded-[14px] border-[1.5px]', upNext ? 'border-foreground' : 'border-transparent')} data-testid="team-task" data-task={task.id} data-status={status} data-up-next={upNext || undefined} data-blocked={blocked || undefined} data-due={due.state}>
+    <li className="flex items-center" data-testid="team-task" data-task={task.id} data-status={shown} data-blocked={blocked || undefined} data-due={due.state}>
+      {editor ? (
+        <button
+          type="button"
+          onClick={() => void move()}
+          aria-label={`${taskName(task)}: ${TASK_STATUS_LABEL[shown]}. Change to ${TASK_STATUS_LABEL[nextTaskStatus(shown)]}`}
+          className={cn('-ml-3 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-muted/60', FOCUS)}
+          data-testid="team-task-ring"
+        >
+          <StatusDot status={shown} blocked={blocked} />
+        </button>
+      ) : (
+        <span className="grid h-11 w-8 shrink-0 place-items-center justify-items-start"><StatusDot status={shown} blocked={blocked} /></span>
+      )}
       <button
         type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className={cn('flex min-h-12 w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-left hover:bg-muted/60', FOCUS)}
+        onClick={onOpen}
+        className={cn('flex min-h-[60px] min-w-0 flex-1 items-center gap-3 rounded-[12px] py-2 pl-1 pr-1 text-left hover:bg-muted/60', FOCUS)}
         data-testid="team-task-open"
       >
-        <StatusDot status={status} blocked={blocked} />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cn('text-[15px] font-semibold leading-snug', (dropped || status === 'done') && 'line-through', status === 'done' && 'text-muted-foreground')}>
+          <span className={cn('text-[16px] font-semibold leading-snug', (shown === 'dropped' || shown === 'done') && 'line-through', shown === 'done' && 'text-muted-foreground')}>
             {taskName(task)}
           </span>
-          {flag && <span className={cn('text-[13px] font-semibold leading-snug', TONE_TEXT[flag.tone])} data-testid="team-task-flag">{flag.text}</span>}
+          {refused ? <span className={cn('text-[13px] leading-snug', TONE_TEXT.late)} role="alert">{refused}</span>
+            : flag ? <span className={cn('text-[13px] font-semibold leading-snug', TONE_TEXT[flag.tone])} data-testid="team-task-flag">{flag.text}</span>
+            : task.kind !== 'core' && shown !== 'done' ? <span className="text-[13px] leading-snug text-muted-foreground">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
+            : null}
         </span>
-        {task.kind !== 'core' && (
-          <span className="shrink-0 rounded-full border-[1.5px] border-dashed border-foreground px-2 text-xs font-bold">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
-        )}
-        {task.concepts.length > 0 && (
-          <LevelSquares states={task.concepts.map(levelOf)} size="xs" className="shrink-0 flex-nowrap gap-[3px]" />
-        )}
         {who.length > 0 && (
           <span className="flex shrink-0 pl-1.5" aria-label={`On it: ${who.join(', ')}`} title={who.join(', ')}>
             {who.slice(0, 3).map((name, k) => (
-              <span key={k} aria-hidden="true" className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full border-2 border-ground bg-foreground text-[10px] font-extrabold text-background">{initials(name)}</span>
+              <span key={k} aria-hidden="true" className="-ml-1.5 grid h-7 w-7 place-items-center rounded-full border-2 border-ground bg-foreground text-[11px] font-extrabold text-background">{initials(name)}</span>
             ))}
-            {who.length > 3 && <span aria-hidden="true" className="-ml-1.5 grid h-6 w-6 place-items-center rounded-full border-2 border-ground bg-muted text-[10px] font-extrabold">+{who.length - 3}</span>}
+            {who.length > 3 && <span aria-hidden="true" className="-ml-1.5 grid h-7 w-7 place-items-center rounded-full border-2 border-ground bg-muted text-[11px] font-extrabold">+{who.length - 3}</span>}
           </span>
         )}
       </button>
-      {open && (
-        <div className="flex flex-col gap-2.5 pb-3 pl-[2.6rem] pr-3 pt-0.5" data-testid="team-task-detail">
-          {full && <p className="text-sm leading-snug">{full}</p>}
-          {status !== 'not-started' && <p className={cn('text-[13px] font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</p>}
-          {due.milestone && !flag?.text.startsWith('Due') && <p className="text-[13px] leading-snug">Due {due.milestone.title}, {milestoneDate(due.milestone)}</p>}
-          {task.gate && <p className="text-[13px] leading-snug">{task.gate}</p>}
-          <ConceptFigures names={task.concepts} />
-          <ConceptChips names={task.concepts} />
-          {onEdit && (
-            <Button variant="edge" size="sm" className="self-start" onClick={onEdit} data-testid="team-task-edit">Edit</Button>
-          )}
-        </div>
-      )}
     </li>
+  )
+}
+
+/**
+ * A task, opened: what it is, when it is due and what it waits on, its status
+ * and who is on it, and the concepts it draws on. For the team, status and
+ * people are saved as they are tapped; anyone on the team can be put on it.
+ */
+function TaskPopup({ project, task, status, due, blockers, assignees, names, editor, onClose }: {
+  project: TeamProject
+  task: TeamTask
+  status: TaskStatus
+  due: ReturnType<typeof taskDueState>
+  blockers: string[]
+  assignees: string[]
+  names: Map<string, string>
+  editor: TeamEditor | null
+  onClose: () => void
+}) {
+  const titleId = useId()
+  const [refused, setRefused] = useState<string | null>(null)
+  const flag = taskFlag(status, due, blockers)
+  const save = async (next: TaskStatus, people: string[]) => setRefused(await teamWrites.saveTask(project.id, task.id, next, people))
+  const toggle = (id: string) => void save(status, assignees.includes(id) ? assignees.filter(x => x !== id) : [...assignees, id])
+  const who = assignees.map(id => names.get(id) ?? 'A member')
+  return (
+    <Popup onClose={onClose} labelledBy={titleId}>
+      <div className="flex flex-col gap-5" data-testid="team-task-sheet">
+        <div className="flex flex-col gap-2">
+          <PopupTitle id={titleId}>{task.title}</PopupTitle>
+          {task.gate && <p className="text-[15px] leading-snug">{task.gate}</p>}
+          {flag && <p className={cn('text-[14px] font-semibold leading-snug', TONE_TEXT[flag.tone])}>{flag.text}</p>}
+          {due.milestone && !flag?.text.startsWith('Due') && <p className="text-[14px] leading-snug text-muted-foreground">Due {due.milestone.title}, {milestoneDate(due.milestone)}</p>}
+        </div>
+        {editor ? (
+          <>
+            <div className="flex flex-col gap-2">
+              <SectionLabel>Status</SectionLabel>
+              <div role="radiogroup" aria-label="Status" className="flex flex-wrap gap-1.5">
+                {TASK_STATUSES.map(o => (
+                  <button key={o} type="button" role="radio" aria-checked={status === o} onClick={() => void save(o, assignees)} className={cn(inkChip(status === o), 'text-[15px]')}>
+                    {TASK_STATUS_LABEL[o]}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {editor.team.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <SectionLabel>Who's on it</SectionLabel>
+                <div role="group" aria-label="Who's on it" className="flex flex-wrap gap-1.5" data-testid="team-task-people">
+                  {editor.team.map(m => (
+                    <button key={m.userId} type="button" aria-pressed={assignees.includes(m.userId)} onClick={() => toggle(m.userId)} className={cn(inkChip(assignees.includes(m.userId)), 'text-[15px]')}>
+                      {m.userId === editor.userId ? 'Me' : m.displayName || 'A member'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {refused && <p className="text-[15px] text-answer-incorrect" role="alert" data-testid="team-edit-error">{refused}</p>}
+          </>
+        ) : (
+          <p className="text-[15px] leading-snug">{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</p>
+        )}
+        {task.concepts.length > 0 && (
+          // A concept opens in the reader, so the popup gets out of its way.
+          <div className="flex flex-col gap-2.5" onClick={e => { if ((e.target as HTMLElement).closest('button')) onClose() }}>
+            <SectionLabel>Draws on</SectionLabel>
+            <ConceptFigures names={task.concepts} />
+            <ConceptChips names={task.concepts} />
+          </div>
+        )}
+      </div>
+    </Popup>
   )
 }
 

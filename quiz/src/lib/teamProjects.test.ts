@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, currentObjectiveId, objectiveOfTask, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, briefSections, nextTaskStatus, taskMatchesFilter, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, timelineClusters, timelineMonths, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -537,11 +537,24 @@ describe('briefSections', () => {
     expect(bareIds).not.toContain('risks')
   })
 
-  it('opens the Tasks view on the objective holding the task up next', () => {
-    const first = PROJECT.brief.objectives[0]
-    expect(currentObjectiveId(PROJECT, EMPTY_TEAM_STATE)).toBe(first.id)
-    expect(objectiveOfTask(PROJECT, first.tasks[0].id)).toBe(first.id)
-    expect(objectiveOfTask(PROJECT, 'nope')).toBeNull()
+  it('cycles a task\'s status on its ring, and filters the tasks', () => {
+    expect(nextTaskStatus('not-started')).toBe('in-progress')
+    expect(nextTaskStatus('in-progress')).toBe('done')
+    expect(nextTaskStatus('done')).toBe('not-started')
+    expect(nextTaskStatus('dropped')).toBe('not-started')
+    const [a, b] = PROJECT.brief.objectives[0].tasks
+    const state = { ...EMPTY_TEAM_STATE, tasks: [
+      { projectId: PROJECT.id, taskId: a.id, status: 'in-progress' as const, assignees: ['u1'] },
+      { projectId: PROJECT.id, taskId: 'gone', status: 'done' as const, assignees: [] },
+    ] }
+    expect(taskMatchesFilter(state, PROJECT.id, a.id, 'all', null)).toBe(true)
+    expect(taskMatchesFilter(state, PROJECT.id, a.id, 'mine', 'u1')).toBe(true)
+    expect(taskMatchesFilter(state, PROJECT.id, a.id, 'mine', 'u2')).toBe(false)
+    expect(taskMatchesFilter(state, PROJECT.id, a.id, 'mine', null)).toBe(false)
+    expect(taskMatchesFilter(state, PROJECT.id, a.id, 'open', 'u2')).toBe(false)
+    expect(taskMatchesFilter(state, PROJECT.id, b.id, 'open', 'u2')).toBe(true)
+    // A finished task no one is on isn't open.
+    expect(taskMatchesFilter(state, PROJECT.id, 'gone', 'open', 'u2')).toBe(false)
   })
 })
 

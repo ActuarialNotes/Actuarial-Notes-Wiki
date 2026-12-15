@@ -41,6 +41,8 @@ interface TeamStore {
   status: 'idle' | 'loading' | 'ready'
   data: TeamData
   load: (userId: string | null, force?: boolean) => Promise<void>
+  /** Reads the data again without a loading state, for a tab the reader returns to. */
+  sync: () => Promise<void>
 }
 
 async function rows(table: string, column: string, values: string[]): Promise<Row[]> {
@@ -136,6 +138,14 @@ export const useTeamStore = create<TeamStore>((set, get) => ({
     try { data = await fetchTeamData(userId) } catch { /* offline: nothing to show */ }
     if (get().userId === userId) set({ status: 'ready', data })
   },
+  sync: async () => {
+    const { userId, status } = get()
+    if (!TEAM_PROJECTS_ENABLED || !userId || status !== 'ready') return
+    try {
+      const data = await fetchTeamData(userId)
+      if (get().userId === userId) set({ data })
+    } catch { /* offline: keep what is shown */ }
+  },
 }))
 
 /** The viewer's team projects, loaded on first use. */
@@ -146,6 +156,12 @@ export function useTeamProjects() {
   useEffect(() => {
     if (!authLoading) void useTeamStore.getState().load(userId)
   }, [userId, authLoading])
+  // A teammate's changes: read again when the reader comes back to the tab.
+  useEffect(() => {
+    const onShow = () => { if (document.visibilityState === 'visible') void useTeamStore.getState().sync() }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [])
   const stale = store.userId !== userId
   return {
     userId,

@@ -36,19 +36,26 @@ research question and figure, the problem, objectives, what success looks like, 
 Background, Scope, Data sets (each source's status and Open Data), What to hand in (the
 deliverables and the milestones) and Risks and agreement. Every card starts folded; what is open
 is kept per project for the session. `?view=deliverables` opens its card (`BriefView`'s
-`section`). The foot names the task up next; Start or Open goes to the **Tasks** view on it.
+`section`).
 
-The **tasks**, a view of their own (`TasksView`), are a list of one-line rows under each objective's title and its pips, every objective folding and the one holding the task up next open (`currentObjectiveId`) (one square
-per task, filled when done, half filled while under way, a dropped task left out). A row is
-the task's ring (its status, with no word beside it), its name, a dashed Stretch or Cut first
-tag, a level square per concept and the initials of who is on it. The name is the brief's
-`short` for the task (two to four words) where it has one, else its `title`. Tapped, the row
-opens in place: the full title, the status while it isn't Not started, the gate, the concepts
-as chips and, for the team, **Edit** (the task's popup). The task to do next (`upNextTask`: the
-first core task under way, else the open core task due soonest, then in the brief's order;
-stretch and cut-first tasks only once the core is done; a blocked task never) is outlined, and
-the team's held foot names it: **Start** marks it In progress with the reader on it, **Open**
-opens it once it is under way.
+The **tasks**, a view of their own (`TasksView`), are a workshop, not a queue (2026-12-15): one
+open list, and the app suggests nothing. Each objective is a heading with its count and due
+date, and each task a roomy row: its ring (the status), its name (the brief's `short`, else its
+`title`) and the initials of who is on it. A second line appears only for what needs saying:
+what the task waits on, a due date within a week or past, or Stretch / Cut first. Three filters
+narrow the list (`taskMatchesFilter`): **All**, **Mine** (for someone on the team) and **No one
+on it** (open tasks with nobody).
+
+For the team **the ring is a button**: a tap moves the task on a status (`nextTaskStatus`: not
+started, in progress, done, and round again), and starting a task no one is on puts the reader
+on it. The rest of the row opens the task's popup (`TaskPopup`): the full title, the gate, the
+due date and what it waits on, **Status** and **Who's on it** (anyone on the team can be put on
+or taken off, and each tap is saved at once: there is no Save), then the concepts it draws on.
+Anyone else reads the same popup with no controls. What a task waits on is a note and never a
+lock: a student may start early. There is no "up next" on screen and no foot; `upNextTask`
+remains only for the weekly update's draft. The team's data is read again when the reader
+comes back to the tab (`sync` in `hooks/useTeamProjects.ts`), so teammates see each other's
+changes.
 
 **Due dates and blockers** (2026-12-15, from the project-management review). The brief may give
 an objective or a task `dueAt`, a milestone's id (the cohort's or the brief's own; a task's wins
@@ -58,7 +65,7 @@ its week), and `taskBlockers` lists what an open task still waits on — a task 
 or a shared, City or to-confirm source not yet received (a public source never blocks). A row
 says only what needs attention, under its name: *Waiting on Flood calls* in amber with a dashed
 ring, *Due Steering Committee 1 · in 4 days* within a week (`DUE_SOON_DAYS`), or *… · 2 days late*
-in red; the open task gives the due date always. `team-seed.mjs` refuses a `dueAt` that names no
+in red; the task's popup gives the due date always. `team-seed.mjs` refuses a `dueAt` that names no
 milestone and a `needs` that names no task or source.
 
 A task's concepts are chips that open the concept page over the project, with the
@@ -105,7 +112,7 @@ team's project draws no edit control at all.
 
 | Record | Where | Who writes it |
 | --- | --- | --- |
-| A task's status and who is on it | Brief, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
+| A task's status and who is on it | Tasks: the task's ring, or its popup | The project's team and the lead mentor. An assignee must be on the team. |
 | This week's update (Done, Next, Blockers) | Team, *Post this week's update*, which opens drafted from the record (`draftUpdate`: tasks done since Monday, those under way and up next with their due dates, blocked and late core tasks, late data) for its author to correct | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
 | A deliverable's link | Brief, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
 | A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |

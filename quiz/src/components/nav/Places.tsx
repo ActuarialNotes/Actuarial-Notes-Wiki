@@ -322,16 +322,24 @@ function RailYou() {
         aria-label={user ? `You, ${name}` : 'You'}
         aria-current={pathname === YOU_PATH ? 'page' : undefined}
         data-testid="rail-you"
-        className={cn('flex h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 text-base font-medium hover:bg-foreground/10', FOCUS)}
+        className={cn('flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-base font-medium hover:bg-foreground/10', FOCUS)}
       >
         <ProfileRing size={34} />
-        <span className="truncate">{name}</span>
-        {user && bannerLabel && (
-          <span title={designation?.fullName} className={cn(NAME_PILL, designation ? 'designation-foil' : 'border border-foreground')}>
-            {bannerLabel}
-          </span>
-        )}
-        {user && isPro && <ProBadge title={isBetaTester ? 'Beta Tester' : undefined} />}
+        {/* The name is never cut short: it has the line to itself, wrapping if it
+            must, and the designation and Pro tags sit on the line under it. */}
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="break-words leading-tight" data-testid="rail-you-name">{name}</span>
+          {user && (bannerLabel || isPro) && (
+            <span className="flex flex-wrap items-center gap-1.5">
+              {bannerLabel && (
+                <span title={designation?.fullName} className={cn(NAME_PILL, designation ? 'designation-foil' : 'border border-foreground')}>
+                  {bannerLabel}
+                </span>
+              )}
+              {isPro && <ProBadge title={isBetaTester ? 'Beta Tester' : undefined} />}
+            </span>
+          )}
+        </span>
       </Link>
       {!user && (
         <Link

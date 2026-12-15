@@ -23,7 +23,8 @@ const brief = (title: string) => ({
   objectives: [
     { id: 'o1', title: 'Price today', tasks: [
       { id: 't1', title: 'Count the floods from the flood-call records', short: 'Count the floods', kind: 'core', concepts: ['Pure Premium'] },
-      { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [] },
+      { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [], dueAt: 'sc1' },
+      { id: 't3', title: 'Price the homes', kind: 'core', concepts: [], needs: ['calls'] },
     ] },
   ],
   dataSources: [
@@ -105,8 +106,12 @@ test.describe('team projects', () => {
     const rows = page.getByTestId('team-task')
     await expect(rows.first()).toHaveAttribute('data-status', 'done')
     await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Count the floods/)
-    await expect(page.getByTestId('team-pips').first()).toHaveAttribute('aria-label', '1 of 2 done')
+    await expect(page.getByTestId('team-pips').first()).toHaveAttribute('aria-label', '1 of 3 done')
     await expect(rows.nth(1)).toHaveAttribute('data-up-next', 'true')
+    // A task past its milestone says so; one waiting on the partner's data is blocked and never up next.
+    await expect(rows.nth(1).getByTestId('team-task-flag')).toHaveText('Due Steering Committee 1 · 10 days late')
+    await expect(rows.nth(2)).toHaveAttribute('data-blocked', 'true')
+    await expect(rows.nth(2).getByTestId('team-task-flag')).toHaveText('Waiting on Flood calls')
     await expect(page.getByTestId('team-up-next')).toContainText('Cost a flood')
     // Opened, it says the rest: the full title and the concepts by name.
     await expect(page.getByTestId('team-concept')).toHaveCount(0)
@@ -198,7 +203,11 @@ test.describe('team projects', () => {
     // This week's update: posted once, then edited.
     await page.getByTestId('team-view-nav').getByRole('button', { name: 'Team', exact: true }).click()
     await page.getByTestId('team-update-open').click()
-    await expect(page.getByTestId('team-update-save')).toBeDisabled()
+    // A new update starts drafted from the week's record.
+    await expect(page.getByTestId('team-update-drafted')).toBeVisible()
+    await expect(page.getByTestId('team-update-done')).toHaveValue('Cost a flood (Ada)')
+    await expect(page.getByTestId('team-update-blockers')).toHaveValue('Price the homes: waiting on Flood calls')
+    await page.getByTestId('team-update-next').fill('')
     await page.getByTestId('team-update-done').fill('Counted the floods.')
     await page.getByTestId('team-update-blockers').fill('Waiting on the flood calls.')
     await page.getByTestId('team-update-save').click()

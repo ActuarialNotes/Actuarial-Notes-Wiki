@@ -138,17 +138,21 @@ export function TaskSheet({ projectId, task, status, assignees, team, userId, on
 
 // ── This week's update ──────────────────────────────────────────────────────
 
-export function UpdateSheet({ projectId, existing, author, userId, now, onClose }: {
+export function UpdateSheet({ projectId, existing, draft, author, userId, now, onClose }: {
   projectId: string
   existing: TeamUpdate | null
+  /** A new update starts from what the week's record says (`draftUpdate`). */
+  draft?: { done: string; next: string; blockers: string }
   author: string
   userId: string
   now: number
   onClose: () => void
 }) {
-  const [done, setDone] = useState(existing?.done ?? '')
-  const [next, setNext] = useState(existing?.next ?? '')
-  const [blockers, setBlockers] = useState(existing?.blockers ?? '')
+  const start = existing ?? draft
+  const drafted = !existing && !!draft && !!(draft.done || draft.next || draft.blockers)
+  const [done, setDone] = useState(start?.done ?? '')
+  const [next, setNext] = useState(start?.next ?? '')
+  const [blockers, setBlockers] = useState(start?.blockers ?? '')
   const { busy, error, run } = useSaving(onClose)
   const weekOf = existing?.weekOf ?? weekStart(now)
   const empty = !done.trim() && !next.trim() && !blockers.trim()
@@ -172,9 +176,10 @@ export function UpdateSheet({ projectId, existing, author, userId, now, onClose 
       )}
     >
       <p className="text-[15px]">{milestoneDate({ date: weekOf, week: true })} · posted as {existing?.author || author || 'you'}</p>
+      {drafted && <p className="text-sm leading-snug" data-testid="team-update-drafted">Filled in from this week's tasks and data. Change anything before you post.</p>}
       {area('Done', done, setDone, 3, 'team-update-done')}
       {area('Next', next, setNext, 3, 'team-update-next')}
-      {area('Blockers', blockers, setBlockers, 2, 'team-update-blockers')}
+      {area('Blockers', blockers, setBlockers, 3, 'team-update-blockers')}
       <p className="text-sm leading-snug">Your mentors and the rest of the cohort read it under Team. One update a week, and whoever posts it can edit it.</p>
     </EditPopup>
   )

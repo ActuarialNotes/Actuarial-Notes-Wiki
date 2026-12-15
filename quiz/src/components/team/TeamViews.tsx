@@ -16,7 +16,7 @@ import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts
 import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
-  canEditUpdate, dataSourceTone, deliverablesTally, projectProgress, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
+  blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
   briefGroups, initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type BriefPart, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
@@ -87,15 +87,16 @@ const TONE_PILL: Record<StatusTone, string> = {
   late: 'border-status-late bg-status-late/10 text-status-late',
 }
 
-function StatusDot({ status }: { status: TaskStatus }) {
+function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean }) {
   if (status === 'done') return <CheckMark className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', TONE_TEXT.done)} />
   return (
     <span
       role="img"
-      aria-label={TASK_STATUS_LABEL[status]}
+      aria-label={blocked ? `${TASK_STATUS_LABEL[status]}, blocked` : TASK_STATUS_LABEL[status]}
       className={cn(
         'mt-0.5 box-border h-[18px] w-[18px] shrink-0 rounded-full border-2',
-        status === 'in-progress' ? 'border-status-active bg-[linear-gradient(90deg,hsl(var(--status-active))_50%,transparent_50%)]' : 'border-foreground',
+        blocked ? 'border-dashed border-status-review'
+          : status === 'in-progress' ? 'border-status-active bg-[linear-gradient(90deg,hsl(var(--status-active))_50%,transparent_50%)]' : 'border-foreground',
         status === 'dropped' && 'opacity-50',
         status === 'dropped' && 'border-dashed',
       )}
@@ -169,7 +170,7 @@ export function BriefView({
           </li>
         ))}
       </ul>}
-      <TasksSection project={project} state={state} names={names} editor={editor} open={openTask} setOpen={setOpenTask} />
+      <TasksSection project={project} state={state} names={names} editor={editor} milestones={milestones} now={now} open={openTask} setOpen={setOpenTask} />
       <DeliverablesSection project={project} state={state} own={own} editor={editor} />
       {milestones.length > 0 && (
         <section className="flex scroll-mt-4 flex-col gap-2.5 pt-2" data-section="milestones" data-testid="team-milestones">
@@ -210,7 +211,7 @@ export function BriefView({
         />
       )}
     </div>
-    {editor && <UpNextFoot project={project} state={state} editor={editor} onShow={showTask} />}
+    {editor && <UpNextFoot project={project} state={state} milestones={milestones} editor={editor} onShow={showTask} />}
     </>
   )
 }
@@ -302,9 +303,9 @@ function StatusPill({ children, tone }: { children: ReactNode; tone: StatusTone 
  * the Brief: Start puts the team member on it and the task under way, Open
  * opens it in the list.
  */
-function UpNextFoot({ project, state, editor, onShow }: { project: TeamProject; state: TeamState; editor: TeamEditor; onShow: (taskId: string) => void }) {
+function UpNextFoot({ project, state, milestones, editor, onShow }: { project: TeamProject; state: TeamState; milestones: TeamMilestone[]; editor: TeamEditor; onShow: (taskId: string) => void }) {
   const [starting, setStarting] = useState(false)
-  const next = upNextTask(project, state)
+  const next = upNextTask(project, state, milestones)
   if (!next) return null
   const nextStatus = taskStatus(state, project.id, next.id)
   const start = async (task: TeamTask) => {
@@ -328,16 +329,18 @@ function UpNextFoot({ project, state, editor, onShow }: { project: TeamProject; 
 }
 
 /** The tasks, under each objective's title and its pips, in the Brief after its status rows. */
-function TasksSection({ project, state, names, editor, open, setOpen }: {
+function TasksSection({ project, state, names, editor, milestones, now, open, setOpen }: {
   project: TeamProject
   state: TeamState
   names: Map<string, string>
   editor: TeamEditor | null
+  milestones: TeamMilestone[]
+  now: number
   open: string | null
   setOpen: (update: (open: string | null) => string | null) => void
 }) {
   const [editing, setEditing] = useState<TeamTask | null>(null)
-  const next = upNextTask(project, state)
+  const next = upNextTask(project, state, milestones)
   const total = projectProgress(project, state)
 
   if (project.brief.objectives.length === 0) return null
@@ -374,6 +377,8 @@ function TasksSection({ project, state, names, editor, open, setOpen }: {
                     key={task.id}
                     task={task}
                     status={taskStatus(state, project.id, task.id)}
+                    due={taskDueState(task, taskStatus(state, project.id, task.id), milestones, now)}
+                    blockers={taskBlockers(project, state, task)}
                     who={taskAssignees(state, project.id, task.id).map(id => names.get(id) ?? 'A member')}
                     upNext={next?.id === task.id}
                     open={open === task.id}
@@ -405,9 +410,11 @@ function TasksSection({ project, state, names, editor, open, setOpen }: {
  * first tag, a level square per concept and who is on it. Tapped, it opens in
  * place: the full title, the gate, the concepts by name, and Edit.
  */
-function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
+function TaskRow({ task, status, due, blockers, who, upNext, open, onToggle, onEdit }: {
   task: TeamTask
   status: TaskStatus
+  due: ReturnType<typeof taskDueState>
+  blockers: string[]
   who: string[]
   upNext: boolean
   open: boolean
@@ -417,8 +424,14 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
   const { levelOf } = useConceptLevels()
   const dropped = status === 'dropped'
   const full = task.short && task.short !== task.title ? task.title : null
+  const live = status === 'not-started' || status === 'in-progress'
+  const blocked = live && blockers.length > 0
+  // The row says only what needs attention: blocked, due within a week, or late.
+  const flag = blocked ? { tone: 'review' as const, text: blockedLine(blockers)! }
+    : due.state === 'late' || due.state === 'soon' ? { tone: due.state === 'late' ? 'late' as const : 'todo' as const, text: dueLine(due)! }
+    : null
   return (
-    <li className={cn('rounded-[14px] border-[1.5px]', upNext ? 'border-foreground' : 'border-transparent')} data-testid="team-task" data-task={task.id} data-status={status} data-up-next={upNext || undefined}>
+    <li className={cn('rounded-[14px] border-[1.5px]', upNext ? 'border-foreground' : 'border-transparent')} data-testid="team-task" data-task={task.id} data-status={status} data-up-next={upNext || undefined} data-blocked={blocked || undefined} data-due={due.state}>
       <button
         type="button"
         onClick={onToggle}
@@ -426,9 +439,12 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
         className={cn('flex min-h-12 w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-left hover:bg-muted/60', FOCUS)}
         data-testid="team-task-open"
       >
-        <StatusDot status={status} />
-        <span className={cn('min-w-0 flex-1 text-[15px] font-semibold leading-snug', (dropped || status === 'done') && 'line-through', status === 'done' && 'text-muted-foreground')}>
-          {taskName(task)}
+        <StatusDot status={status} blocked={blocked} />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className={cn('text-[15px] font-semibold leading-snug', (dropped || status === 'done') && 'line-through', status === 'done' && 'text-muted-foreground')}>
+            {taskName(task)}
+          </span>
+          {flag && <span className={cn('text-[13px] font-semibold leading-snug', TONE_TEXT[flag.tone])} data-testid="team-task-flag">{flag.text}</span>}
         </span>
         {task.kind !== 'core' && (
           <span className="shrink-0 rounded-full border-[1.5px] border-dashed border-foreground px-2 text-xs font-bold">{task.kind === 'stretch' ? 'Stretch' : 'Cut first'}</span>
@@ -449,6 +465,7 @@ function TaskRow({ task, status, who, upNext, open, onToggle, onEdit }: {
         <div className="flex flex-col gap-2.5 pb-3 pl-[2.6rem] pr-3 pt-0.5" data-testid="team-task-detail">
           {full && <p className="text-sm leading-snug">{full}</p>}
           {status !== 'not-started' && <p className={cn('text-[13px] font-semibold', TONE_TEXT[TASK_TONE[status]])}>{TASK_STATUS_LABEL[status]}{who.length ? ` · ${who.join(', ')}` : ''}</p>}
+          {due.milestone && !flag?.text.startsWith('Due') && <p className="text-[13px] leading-snug">Due {due.milestone.title}, {milestoneDate(due.milestone)}</p>}
           {task.gate && <p className="text-[13px] leading-snug">{task.gate}</p>}
           <ConceptFigures names={task.concepts} />
           <ConceptChips names={task.concepts} />
@@ -697,9 +714,11 @@ function PeopleList({ label, people, org }: { label: string; people: { name: str
   )
 }
 
-export function TeamMembersView({ project, state, members, mentors, editor, now }: {
+export function TeamMembersView({ project, state, members, mentors, editor, now, milestones, names }: {
   project: TeamProject
   state: TeamState
+  milestones: TeamMilestone[]
+  names: Map<string, string>
   members: TeamMembership[]
   mentors: TeamMembership[]
   editor: TeamEditor | null
@@ -735,16 +754,16 @@ export function TeamMembersView({ project, state, members, mentors, editor, now 
             {updates.map(u => (
               <li key={u.id} className={cn(OUTLINE_TILE, 'flex flex-col gap-1 px-4 py-3 text-sm leading-snug')} data-testid="team-update">
                 <span className="font-bold">{milestoneDate({ date: u.weekOf, week: true })}{u.author ? ` · ${u.author}` : ''}</span>
-                {u.done && <span><b>Done:</b> {u.done}</span>}
-                {u.next && <span><b>Next:</b> {u.next}</span>}
-                {u.blockers && <span><b>Blockers:</b> {u.blockers}</span>}
+                {u.done && <span className="whitespace-pre-line"><b>Done:</b> {u.done}</span>}
+                {u.next && <span className="whitespace-pre-line"><b>Next:</b> {u.next}</span>}
+                {u.blockers && <span className="whitespace-pre-line"><b>Blockers:</b> {u.blockers}</span>}
               </li>
             ))}
           </ul>
         )}
       </section>
       {writing && editor && (
-        <UpdateSheet projectId={project.id} existing={current} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
+        <UpdateSheet projectId={project.id} existing={current} draft={current ? undefined : draftUpdate(project, state, milestones, names, now)} author={editor.author} userId={editor.userId} now={now} onClose={() => setWriting(false)} />
       )}
     </div>
   )

@@ -39,9 +39,21 @@ tag, a level square per concept and the initials of who is on it. The name is th
 `short` for the task (two to four words) where it has one, else its `title`. Tapped, the row
 opens in place: the full title, the status while it isn't Not started, the gate, the concepts
 as chips and, for the team, **Edit** (the task's popup). The task to do next (`upNextTask`: the
-first core task under way, else the first not started; stretch and cut-first tasks only once
-the core is done) is outlined, and the team's held foot names it: **Start** marks it In progress
-with the reader on it, **Open** opens it once it is under way.
+first core task under way, else the open core task due soonest, then in the brief's order;
+stretch and cut-first tasks only once the core is done; a blocked task never) is outlined, and
+the team's held foot names it: **Start** marks it In progress with the reader on it, **Open**
+opens it once it is under way.
+
+**Due dates and blockers** (2026-12-15, from the project-management review). The brief may give
+an objective or a task `dueAt`, a milestone's id (the cohort's or the brief's own; a task's wins
+over its objective's), and a task `needs`, the ids of tasks or data sources it waits on. Nothing
+is stored: `taskDueState` reads the date off the milestone (a week milestone is due at the end of
+its week), and `taskBlockers` lists what an open task still waits on — a task not done or dropped,
+or a shared, City or to-confirm source not yet received (a public source never blocks). A row
+says only what needs attention, under its name: *Waiting on Flood calls* in amber with a dashed
+ring, *Due Steering Committee 1 · in 4 days* within a week (`DUE_SOON_DAYS`), or *… · 2 days late*
+in red; the open task gives the due date always. `team-seed.mjs` refuses a `dueAt` that names no
+milestone and a `needs` that names no task or source.
 
 A task's concepts are chips that open the concept page over the project, with the
 reader's level square, so the project leads back into Learn.
@@ -88,7 +100,7 @@ team's project draws no edit control at all.
 | Record | Where | Who writes it |
 | --- | --- | --- |
 | A task's status and who is on it | Brief, an open task's Edit, or Start for the task up next | The project's team and the lead mentor. An assignee must be on the team. |
-| This week's update (Done, Next, Blockers) | Team, *Post this week's update* | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
+| This week's update (Done, Next, Blockers) | Team, *Post this week's update*, which opens drafted from the record (`draftUpdate`: tasks done since Monday, those under way and up next with their due dates, blocked and late core tasks, late data) for its author to correct | The team, once a week (dated by its Monday); only its author edits it. Mentors and the cohort read it; the cohort page tells a mentor whether each project's is in. |
 | A deliverable's link | Brief, *Deliverables*, the row's chevron | The team. https only, never a file. A new link on a reviewed deliverable goes back to Draft. |
 | A deliverable's status | the same popup | Mentor reviewed: the project's team mentor or the lead mentor. Partner reviewed and Releasable: the lead mentor only. |
 | A shared source's dates | Data, the source's row | The team: requested, received, working copies deleted, in that order. The status is read off the dates. |
@@ -142,7 +154,7 @@ project chunk. A picture that fails to load is left out, never drawn broken.
 
 Every status in a project is drawn in one of five tones (`StatusTone` in `lib/teamProjects.ts`,
 the `--status-*` tokens in `index.css`): **to do** in ink, **under way** blue (a task in progress,
-a draft deliverable), **waiting on a review** amber (a milestone marked Ready for review, a
+a draft deliverable), **waiting on a review** amber (a task blocked on another task or on data, a milestone marked Ready for review, a
 deliverable reviewed by the mentor or the partner, data requested), **done** green (a task done, a
 milestone reviewed, a deliverable releasable, data received) and **late** red (a milestone still
 Upcoming after its day, or its week, has passed, whose pill then reads *Overdue*; data not in by

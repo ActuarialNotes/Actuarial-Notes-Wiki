@@ -111,7 +111,7 @@ async function fetchTeamData(userId: string): Promise<TeamData> {
     })),
     projects,
     state: {
-      tasks: tasks.map(r => ({ projectId: s(r.project_id), taskId: s(r.task_id), status: s(r.status) as TeamState['tasks'][number]['status'], assignees: Array.isArray(r.assignees) ? r.assignees.filter((a): a is string => typeof a === 'string') : [] })),
+      tasks: tasks.map(r => ({ projectId: s(r.project_id), taskId: s(r.task_id), status: s(r.status) as TeamState['tasks'][number]['status'], assignees: Array.isArray(r.assignees) ? r.assignees.filter((a): a is string => typeof a === 'string') : [], updatedAt: s(r.updated_at) || undefined })),
       milestones: milestones.map(r => ({ projectId: s(r.project_id), milestoneId: s(r.milestone_id), status: s(r.status) as TeamState['milestones'][number]['status'], notesUrl: s(r.notes_url) || null, reviewedBy: s(r.reviewed_by) || null, reviewedAt: s(r.reviewed_at) || null })),
       updates: updates.map(r => ({ id: s(r.id), projectId: s(r.project_id), authorId: s(r.author_id) || null, author: s(r.author), weekOf: day(r.week_of) ?? '', done: s(r.done), next: s(r.next), blockers: s(r.blockers) })),
       deliverables: deliverables.map(r => ({ projectId: s(r.project_id), deliverableId: s(r.deliverable_id), url: s(r.url) || null, status: s(r.status) as TeamState['deliverables'][number]['status'] })),
@@ -196,7 +196,7 @@ export const teamWrites = {
   saveTask(projectId: string, taskId: string, status: TaskStatus, assignees: string[]): Promise<Saved> {
     return send(
       supabase.from('team_task_state').upsert({ project_id: projectId, task_id: taskId, status, assignees }, { onConflict: 'project_id,task_id' }),
-      () => patchState(st => ({ ...st, tasks: replaceWhere(st.tasks, t => t.projectId === projectId && t.taskId === taskId, { projectId, taskId, status, assignees }) })),
+      () => patchState(st => ({ ...st, tasks: replaceWhere(st.tasks, t => t.projectId === projectId && t.taskId === taskId, { projectId, taskId, status, assignees, updatedAt: new Date().toISOString() }) })),
     )
   },
 

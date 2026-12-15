@@ -4,7 +4,7 @@ import {
   linkResetsReview, milestoneMoves, milestoneStatus, projectTeam, requestDatesError, requestStatus,
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
-  briefGroups, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
+  blockedLine, draftUpdate, dueLine, taskBlockers, taskDue, taskDueState, briefGroups, deliverablesTally, overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
   teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
@@ -35,9 +35,9 @@ const RAW_BRIEF = {
   release: 'Prices are indicative.',
   wording: ['Every price is labelled indicative.'],
   objectives: [
-    { id: 'o1', title: 'Price today', tasks: [
+    { id: 'o1', title: 'Price today', dueAt: 'sc1', tasks: [
       { id: 't1', title: 'Count floods from the flood-call records', short: 'Count floods', kind: 'core', concepts: ['Pure Premium'] },
-      { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [] },
+      { id: 't2', title: 'Cost a flood', kind: 'core', concepts: [], dueAt: 'extract' },
     ] },
     { id: 'o2', title: 'Price tomorrow', tasks: [
       { id: 't3', title: 'Scale the rain', kind: 'stretch', gate: 'Only if on track at SC1.' },
@@ -275,6 +275,83 @@ describe('progress and the overview', () => {
     expect(upNextTask(PROJECT, coreDone)?.id).toBe('t3')
     const allDone = { ...coreDone, tasks: [...coreDone.tasks, { projectId: 'flood', taskId: 't3', status: 'dropped' as const, assignees: [] }] }
     expect(upNextTask(PROJECT, allDone)).toBeNull()
+  })
+
+  describe('due dates and blockers', () => {
+    const ms = projectMilestones(COHORT, PROJECT)
+    const [t1, t2] = brief.objectives[0].tasks
+    const t3 = brief.objectives[1].tasks[0]
+
+    it('reads a due milestone off the task, else its objective', () => {
+      expect(t1.dueAt).toBe('sc1')
+      expect(t2.dueAt).toBe('extract')
+      expect(t3.dueAt).toBeUndefined()
+      expect(taskDue(t1, ms)?.title).toBe('Steering Committee 1')
+      expect(taskDue({ ...t1, dueAt: 'nowhere' }, ms)).toBeNull()
+    })
+
+    it('flags an open task due within a week, and late once its day has passed', () => {
+      expect(taskDueState(t1, 'not-started', ms, at('2027-01-20')).state).toBe('upcoming')
+      expect(taskDueState(t1, 'not-started', ms, at('2027-02-01'))).toMatchObject({ state: 'soon', days: 4 })
+      expect(dueLine(taskDueState(t1, 'in-progress', ms, at('2027-02-01')))).toBe('Due Steering Committee 1 · in 4 days')
+      expect(dueLine(taskDueState(t1, 'in-progress', ms, at('2027-02-07')))).toBe('Due Steering Committee 1 · 2 days late')
+      expect(taskDueState(t1, 'done', ms, at('2027-02-07')).state).toBe('none')
+      expect(taskDueState(t3, 'not-started', ms, at('2027-02-07')).state).toBe('none')
+    })
+
+    it('counts a week milestone late only once its week is over', () => {
+      const kick = { ...t1, dueAt: 'kickoff' }
+      expect(taskDueState(kick, 'not-started', ms, at('2027-01-24')).state).toBe('soon')
+      expect(taskDueState(kick, 'not-started', ms, at('2027-01-25'))).toMatchObject({ state: 'late', days: -1 })
+    })
+
+    const needy: TeamProject = { ...PROJECT, brief: { ...brief, objectives: [
+      { ...brief.objectives[0], tasks: [t1, { ...t2, needs: ['t1', 'd1', 'd2', 'ghost'] }] },
+      brief.objectives[1],
+    ] } }
+
+    it('blocks a task on unfinished tasks and on shared data not yet in, never on public data', () => {
+      const none: TeamState = { ...EMPTY_TEAM_STATE }
+      expect(taskBlockers(needy, none, needy.brief.objectives[0].tasks[1])).toEqual(['Count floods', 'Flood calls (needed by Feb 1)'])
+      const ready: TeamState = { ...none,
+        tasks: [{ projectId: 'flood', taskId: 't1', status: 'done', assignees: [] }],
+        dataRequests: [{ projectId: 'flood', sourceId: 'd1', status: 'received', requestedOn: null, receivedOn: '2027-01-29', deletedOn: null }] }
+      expect(taskBlockers(needy, ready, needy.brief.objectives[0].tasks[1])).toEqual([])
+      expect(blockedLine(['Flood calls'])).toBe('Waiting on Flood calls')
+    })
+
+    it('skips a blocked task for up next, and puts the earliest due first', () => {
+      const none: TeamState = { ...EMPTY_TEAM_STATE }
+      expect(upNextTask(needy, none, ms)?.id).toBe('t1')
+      const t1Done: TeamState = { ...none, tasks: [{ projectId: 'flood', taskId: 't1', status: 'done', assignees: [] }] }
+      // t2 still waits on the flood calls, so the stretch task is next.
+      expect(upNextTask(needy, t1Done, ms)?.id).toBe('t3')
+      // Both open, t2 (due Feb 1) comes before t1 (due Feb 5).
+      expect(upNextTask(PROJECT, none, ms)?.id).toBe('t2')
+    })
+
+    it('drafts the weekly update from the record', () => {
+      const now = at('2027-02-03')
+      const st: TeamState = { ...EMPTY_TEAM_STATE,
+        tasks: [
+          { projectId: 'flood', taskId: 't1', status: 'done', assignees: ['u1'], updatedAt: '2027-02-02T15:00:00Z' },
+          { projectId: 'flood', taskId: 't3', status: 'done', assignees: [], updatedAt: '2027-01-20T15:00:00Z' },
+        ] }
+      const draft = draftUpdate(needy, st, ms, new Map([['u1', 'Ada']]), now)
+      expect(draft.done).toBe('Count floods (Ada)')
+      expect(draft.next).toBe('A valve')
+      expect(draft.blockers).toBe('Cost a flood: waiting on Flood calls (needed by Feb 1)')
+    })
+
+    it('names a late core task and late data in the draft', () => {
+      const now = at('2027-02-08')
+      const draft = draftUpdate(PROJECT, EMPTY_TEAM_STATE, ms, new Map(), now)
+      expect(draft.blockers.split('\n')).toEqual([
+        'Count floods: 3 days past Steering Committee 1',
+        'Cost a flood: 7 days past Data due',
+        'Flood calls: needed by Feb 1, not in yet',
+      ])
+    })
   })
 
   it('says where each view stands, the newest blocker first and handover once data is in', () => {

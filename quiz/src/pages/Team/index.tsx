@@ -242,7 +242,7 @@ function ProjectPage({ data, userId, project }: { data: TeamData; userId: string
         <div className="min-h-0 flex-1 overflow-y-auto">
           {view === 'brief' ? <BriefView project={project} state={data.state} milestones={milestones} now={now} onOpen={setView} editor={editor} names={names} own={own || canEdit} />
             : view === 'data' ? <DataView project={project} state={data.state} editor={editor} now={now} />
-            : <TeamMembersView project={project} state={data.state} members={members} mentors={mentors} editor={editor} now={now} />}
+            : <TeamMembersView project={project} state={data.state} milestones={milestones} names={names} members={members} mentors={mentors} editor={editor} now={now} />}
         </div>
       )}
     </div>

@@ -93,6 +93,13 @@ declare module 'virtual:reading-routes' {
   export default routes
 }
 
+declare module 'virtual:team-media' {
+  import type { TeamMedia } from '@/lib/teamMedia'
+  /** The concept figures and resource pages' covers a Community Project can show — see lib/teamMedia.ts. */
+  const media: TeamMedia
+  export default media
+}
+
 declare module 'virtual:question-counts' {
   /** How many questions a quiz on each exam can draw, by the exam's label in lower case. */
   const counts: Record<string, number>

@@ -104,7 +104,7 @@ test.describe('team projects', () => {
     // Each task is one line: its short title, no status word; the next one outlined.
     const rows = page.getByTestId('team-task')
     await expect(rows.first()).toHaveAttribute('data-status', 'done')
-    await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Count the floods$/)
+    await expect(rows.first().getByTestId('team-task-open')).toHaveText(/^Count the floods/)
     await expect(page.getByTestId('team-pips').first()).toHaveAttribute('aria-label', '1 of 2 done')
     await expect(rows.nth(1)).toHaveAttribute('data-up-next', 'true')
     await expect(page.getByTestId('team-up-next')).toContainText('Cost a flood')

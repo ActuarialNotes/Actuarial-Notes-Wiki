@@ -273,5 +273,22 @@ test.describe('community', () => {
     await expect(page.getByTestId('community-calendar-source').getByRole('radio', { name: 'CAA' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('community-calendar-month')).toHaveText('May 2027')
     await expect(page.locator('[data-day="2027-05-11"]')).toHaveAttribute('data-mark', 'event')
+
+    // Calendar draws no map: an event's View in map goes to Events, on the place.
+    await page.locator('[data-day="2027-05-11"]').click()
+    await calendar.getByTestId('community-event').first().click()
+    await page.getByRole('dialog').getByTestId('community-view-in-map').click()
+    await expect(page).toHaveURL(/tab=events/)
+    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
+  })
+
+  test('People asks a signed-out reader to sign in, and posts lead with their author’s pattern', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community?tab=people')
+    await expect(page.getByRole('tab', { name: 'People' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByTestId('community-people-signed-out')).toBeVisible()
+    await expect(page.getByTestId('community-people-signed-out').getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/auth')
+    await page.getByRole('tab', { name: 'Posts' }).click()
+    await expect(page.getByTestId('community-post').first().getByTestId('community-identicon')).toBeVisible()
   })
 })

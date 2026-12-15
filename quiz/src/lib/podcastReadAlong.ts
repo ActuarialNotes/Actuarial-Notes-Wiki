@@ -171,3 +171,30 @@ export function blockStart(block: ListenBlock, marks: ReadAlong['marks']): numbe
   const m = marks.find(([i]) => ids.has(i))
   return m ? m[1] : null
 }
+
+/**
+ * How far through a token the voice is, 0 to 1, `time` seconds into a clip
+ * `seconds` long: from its mark to the next token's (or the clip's end).
+ * Null for a token with no mark. A formula is one token read over several
+ * seconds, so this is what scrolls a formula wider than its box along with
+ * the voice.
+ */
+export function tokenProgress(marks: ReadAlong['marks'], tokenIndex: number, time: number, seconds: number): number | null {
+  const at = marks.findIndex(([i]) => i === tokenIndex)
+  if (at < 0) return null
+  const start = marks[at][1]
+  const end = marks.slice(at + 1).find(([, t]) => t > start)?.[1] ?? seconds
+  if (end <= start) return 1
+  return Math.min(1, Math.max(0, (time - start) / (end - start)))
+}
+
+/**
+ * Where a formula `overflow` pixels wider than its box is scrolled to when the
+ * voice is `progress` of the way through it: still for the first and last
+ * tenth, so the start is seen before it moves and the end is held as it ends.
+ */
+export function formulaScrollLeft(progress: number, overflow: number): number {
+  if (overflow <= 0) return 0
+  const p = Math.min(1, Math.max(0, (progress - 0.1) / 0.8))
+  return Math.round(p * overflow)
+}

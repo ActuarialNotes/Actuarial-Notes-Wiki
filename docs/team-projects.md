@@ -96,6 +96,30 @@ mentor. `supabase/tests/team_projects.sql` tests each record both ways (who can
 write it and who can't); `e2e/team-projects.spec.ts` tests what each role is
 offered.
 
+## Pictures and icons
+
+Nothing pictured is made for the project: every picture is one the vault already
+has, and every icon is read off the brief's own words (`lib/teamMedia.ts`, pure and
+tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
+
+- **The project's picture** is a concept's generated figure (`Media/Figures`): the
+  concept whose name shares most words with the project's title, else the first of
+  its tasks' concepts with a figure (`projectFigure`). It heads the overview beside
+  the research question (a tap opens the concept) and leads the project's card on
+  the cohort page.
+- **An open task** shows its concepts' figures as small cards above their chips.
+- **A public source** with a vault page shows the page's cover; any other source
+  shows its tier's icon (agreement, City, public, to confirm).
+- **Icons:** an objective's icon is read off its title (`iconFor`: premium,
+  storms, affordability, who bears the loss, a home…), with its number on the
+  tile's corner; each overview row, deliverable (`deliverableIcon`), part of the
+  brief (`BRIEF_ICON`) and the next milestone has one; people are initials in a
+  disc, the partner's in an outline.
+
+Which figures and covers exist is a build-time fact, `virtual:team-media` (the
+figure file names and each resource page's first picture), read only by the
+project chunk. A picture that fails to load is left out, never drawn broken.
+
 ## Status colours
 
 Every status in a project is drawn in one of five tones (`StatusTone` in `lib/teamProjects.ts`,

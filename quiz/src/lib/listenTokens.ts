@@ -8,6 +8,7 @@
 // podcast's script hashes with this module (lib/podcast.ts).
 import { BREADCRUMB_RE, cleanWikiLinks, stripFrontmatter } from './wikiParser'
 import { latexToSpeech } from './mathSpeech'
+import { expandAbbreviations } from './spokenWords'
 
 export interface WordToken {
   type: 'word'
@@ -79,7 +80,7 @@ function parseInline(text: string, out: InlineToken[], next: () => number): Inli
       const cleaned = stripInlineMarkup(part)
       for (const word of cleaned.split(' ')) {
         if (!word) continue
-        const token: WordToken = { type: 'word', index: next(), text: word, speech: word }
+        const token: WordToken = { type: 'word', index: next(), text: word, speech: expandAbbreviations(word) }
         tokens.push(token)
         out.push(token)
       }

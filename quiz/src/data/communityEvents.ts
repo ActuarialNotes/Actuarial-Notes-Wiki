@@ -299,8 +299,14 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.soa.org/prof-dev/events/2027-refocus/",
     "summary": "An annual global conference for senior life insurance and reinsurance executives, hosted jointly by ACLI and the SOA.",
-    "source": "https://www.soa.org/prof-dev/events/2027-refocus/",
-    "checked": "2026-10-19"
+    "audience": "Life insurance and reinsurance professionals",
+    "cost": "Member and non-member rates on the SOA portal; early registration ends February 8, 2027. Group discount for five or more.",
+    "registration": {
+      "how": "Register through the SOA portal. ACLI members without an SOA account must create one to get member rates.",
+      "url": "https://portal.soa.org/product/2027-refocus-conference/01tPL00000H2GA9YAN"
+    },
+    "source": "https://www.refocusconference.com/registration",
+    "checked": "2026-12-15"
   },
   {
     "id": "cas-rpm-2027",
@@ -320,8 +326,14 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://rpm.casact.org",
     "summary": "The CAS's ratemaking, product and modeling seminar; workshops begin March 14.",
-    "source": "https://rpm.casact.org/program",
-    "checked": "2026-10-19"
+    "audience": "Members, candidates, non-members and government employees, in person or by livestream",
+    "cost": "In person: members US$1,475, non-members US$1,675 until January 9, 2027. Livestream from US$725. Workshops extra.",
+    "registration": {
+      "how": "Register on the CAS portal for the seminar and any workshops; livestream registration is separate. Each person must register individually to get CE credit.",
+      "url": "https://portal.casact.org/Meetings/Registration/MeetingDetails.aspx?mid=95cddeaa-84a0-f111-b8dc-0022482f521c"
+    },
+    "source": "https://rpm.casact.org/attend",
+    "checked": "2026-12-15"
   },
   {
     "id": "caa-spring-workshop-2027",
@@ -341,8 +353,11 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.chicagoactuarialassociation.org/",
     "summary": "The Chicago Actuarial Association's spring workshop in downtown Chicago, for meeting local actuaries and earning continuing education credits.",
+    "registration": {
+      "how": "Not open yet. Join the association’s mailing list to hear when it opens."
+    },
     "source": "https://www.chicagoactuarialassociation.org/",
-    "checked": "2026-10-19"
+    "checked": "2026-12-15"
   },
   {
     "id": "cas-spring-2027",
@@ -362,8 +377,15 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.casact.org/event/2027-cas-spring-meeting",
     "summary": "The CAS's spring meeting.",
-    "source": "https://www.casact.org/event/2027-cas-spring-meeting",
-    "checked": "2026-10-19"
+    "audience": "Members, active candidates, non-members and government employees, in person or online",
+    "cost": "In person: members and active candidates US$1,625, non-members US$1,825 until March 13, 2027. Rates rise after.",
+    "credits": "Up to 15.6 CE hours",
+    "registration": {
+      "how": "Register on the CAS portal from the meeting's Registration and Fees page.",
+      "url": "https://portal.casact.org/Meetings/Registration/MeetingDetails.aspx?mid=58326448-56e7-f111-84e9-7c1e52162cef"
+    },
+    "source": "https://spring.casact.org/registration-fees/",
+    "checked": "2026-12-15"
   },
   {
     "id": "cas-reinsurance-2027",
@@ -404,8 +426,11 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.cia-ica.ca/events/",
     "summary": "The CIA's premier professional development event, a two-and-a-half-day program; registration opens in February 2027.",
+    "registration": {
+      "how": "Registration opens in February 2027; no date or link yet."
+    },
     "source": "https://www.cia-ica.ca/events/",
-    "checked": "2026-10-19"
+    "checked": "2026-12-15"
   },
   {
     "id": "seac-spring-2027",
@@ -446,8 +471,16 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.soa.org/prof-dev/events/2027-health/",
     "summary": "The SOA's annual meeting where health actuaries gather on industry trends and exchange ideas.",
+    "audience": "Members and non-members, in person or live online",
+    "cost": "In person: members from US$1,700, non-members from US$1,900. Live online: members from US$1,295, non-members from US$1,395. Rates rise after May 26.",
+    "credits": "Continuing education credit, in person or live online",
+    "registration": {
+      "how": "Register on the SOA portal to attend in person or live online. The retired, academic, unemployed and government rate is requested through a form.",
+      "url": "https://portal.soa.org/product/2027-soa-health-meeting/01tPL00000J4VYYYA3",
+      "closes": "2027-06-28"
+    },
     "source": "https://www.soa.org/prof-dev/events/2027-health/",
-    "checked": "2026-10-19"
+    "checked": "2026-12-15"
   },
   {
     "id": "soa-valact-2027",
@@ -467,8 +500,11 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.soa.org/prof-dev/events/2027-valact/",
     "summary": "The SOA's annual meeting for valuation actuaries on developments in valuation and financial reporting practice.",
+    "registration": {
+      "how": "Registration opens in February 2027."
+    },
     "source": "https://www.soa.org/prof-dev/events/2027-valact/",
-    "checked": "2026-10-19"
+    "checked": "2026-12-15"
   },
   {
     "id": "cas-annual-2027",
@@ -507,10 +543,13 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     },
     "virtual": false,
     "hybrid": false,
-    "url": "https://www.soa.org/prof-dev/events/2027-annual-meeting-exhibit/",
+    "url": "https://www.soa.org/prof-dev/events/2027-annual-meeting/",
     "summary": "Listed in the SOA's professional development calendar for Toronto, Canada.",
-    "source": "https://www.soa.org/pdopportunities",
-    "checked": "2026-10-19"
+    "registration": {
+      "how": "Registration opens in spring 2027."
+    },
+    "source": "https://www.soa.org/prof-dev/events/2027-annual-meeting/",
+    "checked": "2026-12-15"
   },
   {
     "id": "seac-fall-2027",
@@ -546,8 +585,14 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.soa.org/research/opportunities/2027-student-research-case-study-challenge/",
     "summary": "The SOA Research Institute’s yearly case competition for university teams of two to five; registration opens January 15 and is due February 26.",
+    "audience": "Teams of two to five students; teams are encouraged to seek guidance from a faculty advisor.",
+    "registration": {
+      "how": "Submit the registration form; the link becomes available on January 15, 2027.",
+      "opens": "2027-01-15",
+      "closes": "2027-02-26"
+    },
     "source": "https://www.soa.org/research/opportunities/2027-student-research-case-study-challenge/",
-    "checked": "2026-12-14"
+    "checked": "2026-12-15"
   },
   {
     "id": "cia-webcast-vehicle-fleet-2027",
@@ -561,8 +606,14 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.cia-ica.ca/events/",
     "summary": "A CIA webcast with speakers from IIHS and HLDI, 2 to 3 pm Eastern.",
+    "time": "2 to 3 pm Eastern",
+    "cost": "Free for CIA members; $79 per webcast for non-members",
+    "registration": {
+      "how": "CIA members sign up to the Webcast Hub and join from there. Non-members register through the non-member webcast registration.",
+      "url": "https://cia-ica.cventevents.com/event/webhub/summary"
+    },
     "source": "https://www.cia-ica.ca/events/",
-    "checked": "2026-12-14"
+    "checked": "2026-12-15"
   },
   {
     "id": "sias-pub-quiz-2027",
@@ -582,8 +633,15 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://sias.org.uk/",
     "summary": "The Staple Inn Actuarial Society’s yearly pub quiz; doors at 6 pm, quiz at 6:30.",
-    "source": "https://sias.org.uk/",
-    "checked": "2026-12-14"
+    "time": "Doors 6 pm, quiz 6:30 pm",
+    "audience": "Members and non-members, in teams of four to six",
+    "cost": "£15 for members; £22 for non-members",
+    "registration": {
+      "how": "Book on the event page under 'I want to go', logging in first. First come, first served.",
+      "url": "https://sias.org.uk/events/2027-02-02-sias-pub-quiz-2027/"
+    },
+    "source": "https://sias.org.uk/events/2027-02-02-sias-pub-quiz-2027/",
+    "checked": "2026-12-15"
   },
   {
     "id": "enrolled-actuaries-2027",
@@ -603,8 +661,9 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://ccactuaries.org/membership/newsletter",
     "summary": "The conference for pension and enrolled actuaries.",
-    "source": "https://ccactuaries.org/membership/newsletter",
-    "checked": "2026-12-14"
+    "credits": "20 EA credits",
+    "source": "https://www.ccactuaries.org/meetings-education/meetings/cca-enrolled-actuaries-conference/eac-2027",
+    "checked": "2026-12-15"
   },
   {
     "id": "cca-healthcare-2027",
@@ -618,8 +677,14 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://ccactuaries.org/membership/newsletter",
     "summary": "The CCA’s virtual meeting for health consulting actuaries, held on May 4 and May 6.",
-    "source": "https://ccactuaries.org/membership/newsletter",
-    "checked": "2026-12-14"
+    "cost": "Members $425, non-members $700 until April 26, 2027; $525 and $800 after",
+    "credits": "12 continuing education credits",
+    "registration": {
+      "how": "Register online through the CCA’s event registration page.",
+      "url": "https://my.ccactuaries.org/Events/Calendar-Of-Events/Registration-Start?MeetingId=%7B05f42376-27da-f111-a05d-7ced8dce3f1c%7D"
+    },
+    "source": "https://www.ccactuaries.org/meetings-education/meetings/healthcare-meeting",
+    "checked": "2026-12-15"
   },
   {
     "id": "all-actuaries-summit-2027",
@@ -639,8 +704,15 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.actuaries.asn.au/whats-on/all-actuaries-summit-2027/summit2027-general-info",
     "summary": "The Actuaries Institute’s summit for all actuaries, with one-, two- or three-day passes; early bird closes February 25, 2027.",
-    "source": "https://www.actuaries.asn.au/whats-on/all-actuaries-summit-2027/summit2027-general-info",
-    "checked": "2026-12-14"
+    "time": "About 8:30 am to 5 pm each day, Sydney time",
+    "audience": "Open to anyone; Actuaries Institute members pay the member price",
+    "cost": "Members from A$1,220, non-members from A$1,410 for one day in person, until February 25, 2027. Virtual from A$580.",
+    "registration": {
+      "how": "Log in or create an account with the Actuaries Institute and register online. Group registrations can be made by entering each person's account email or by sending the group spreadsheet to the events team.",
+      "url": "https://your.actuaries.asn.au/account/events/event-registration/3981?hasSessions=true"
+    },
+    "source": "https://www.actuaries.asn.au/whats-on/all-actuaries-summit-2027/all-actuaries-summit-2027-pricing",
+    "checked": "2026-12-15"
   },
   {
     "id": "iaa-joco-2027",
@@ -660,8 +732,14 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://actuaries.org/event/joco-2027/",
     "summary": "One joint colloquium of all six IAA sections, on “Actuarial Intelligence: Where Ethics Meets Expertise”.",
-    "source": "https://actuaries.org/event/joco-2027/",
-    "checked": "2026-12-14"
+    "time": "8 am each day; ends 1 pm on May 21 (Luxembourg time)",
+    "cost": "From EUR 900 (academics and students) to EUR 1,750 (non-members) until February 1, 2027, plus 3% VAT. Includes lunches and the gala dinner.",
+    "registration": {
+      "how": "Pick a registration tier on the colloquium's registration page. Early bird rates end February 1, 2027.",
+      "url": "https://joco2027.org/registration/"
+    },
+    "source": "https://joco2027.org/",
+    "checked": "2026-12-15"
   },
   {
     "id": "idsc-2027",
@@ -681,8 +759,12 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://insurancedatascience.gitlab.io",
     "summary": "The ninth Insurance Data Science Conference, for academics and practitioners in data science, machine learning and InsurTech.",
+    "audience": "Academics and practitioners in data science, analytics, machine learning, AI and InsurTech applied to insurance",
+    "registration": {
+      "how": "Registration will open in early 2027."
+    },
     "source": "https://insurancedatascience.gitlab.io",
-    "checked": "2026-12-14"
+    "checked": "2026-12-15"
   },
   {
     "id": "clrs-2027",
@@ -723,8 +805,12 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "hybrid": false,
     "url": "https://www.gammaiotasigma.org/annual-conference",
     "summary": "Gamma Iota Sigma’s international conference for students, faculty and industry recruiters.",
+    "audience": "Open only to Gamma Iota Sigma members",
+    "registration": {
+      "how": "Registration is marked as coming soon."
+    },
     "source": "https://www.gammaiotasigma.org/annual-conference",
-    "checked": "2026-12-14"
+    "checked": "2026-12-15"
   },
   {
     "id": "ica-2029",

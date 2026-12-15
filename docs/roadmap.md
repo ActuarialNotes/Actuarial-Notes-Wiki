@@ -446,6 +446,16 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
+  Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
+  tile on a map of the venue city), a People tab and opt-in **live profiles** to connect and, in
+  a later phase, post, under the community guidelines with every post checked. Decided by the
+  maintainer: the colour rule is reversed (colour with intention), and profiles are off by
+  default. `docs/community-makeover.md` is the plan, `docs/community-content-policy.md` the
+  guidelines; the design and 100 further ideas are on its canvas. **Phase 1 built 2026-12-15**
+  (live profile, People tab, follows, face piles, reports and the moderator screen;
+  `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
+
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
   code, never Pro, held by row-level security. Built: the model (`lib/teamProjects.ts`), the
@@ -1473,6 +1483,11 @@ Where a default is given, sessions build with it until the decision is made.
 | D45 | Accept a percentage typed as a decimal; keep writing ordering questions for SOA and CAS banks | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **no, and no** (existing ones stay) |
 | D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **yes** |
 | D47 | Send the **exam countdown email** to accounts that never opted into email (one email per exam date the reader set, one-click opt-out; CASL / CAN-SPAM) | `exam-countdown-email.md` | G12 | Don't send: the function runs as a dry run until `EXAM_COUNTDOWN_EMAIL_LIVE=on` |
+| D48 | Who can make a **live Community profile** in the pilot: invited readers, Pro, or every signed-in reader | `community-makeover.md` §6 | X18 | Invited readers in one cohort |
+| D49 | ~~Minimum age for a live profile: 16 or 18~~ **Settled 2026-12-15: 18** | `community-content-policy.md` §3 | X18 | 18 |
+| D50 | ~~Who moderates Community besides the maintainer~~ **Settled 2026-12-15: the maintainer alone** | `community-content-policy.md` §2 | X18 | Maintainer only |
+| D51 | Whether Community gets free-text posts (Phase 3) or stays structured | `community-makeover.md` §4 | X18 | Phases 1–2 only |
+| D52 | How long a paused profile's posts are kept before deletion | `community-makeover.md` §4 | X18 | 30 days |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1559,6 +1574,8 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
+| `docs/community-makeover.md` | Plan: pictures, People and live profiles | X18 | Phase 1 built | 2026-12-15 |
+| `docs/community-content-policy.md` | Draft: the community guidelines and how they are kept | X18 | Draft | 2026-12-15 |
 | `docs/community-strategy.md` | Review: leagues, live classes and Community together | X14, D38–D41 | Active: Coming soon built | 2026-11-30 |
 | `docs/visual-noise-review.md` | Backlog: UI copy | X8 | Active. Its line references are stale | 2026-10-05 |
 | `docs/syllabus-pipeline-review.md` | Record: the pipeline's design review | C12 | Record; its open packages are in the content plan §3.4 | 2026-10-18 |

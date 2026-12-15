@@ -1,7 +1,9 @@
 // The profile button (docs/redesign-spec.md R2, §7b): the reader's character in
 // a ring, at the top right of a place on a phone. It opens the account menu:
-// You (or Sign in, for a visitor), Settings, the Store, About, Send feedback,
-// light or dark, and Sign out. On a wide screen the rail's foot carries the way to You
+// You (or Sign in, for a visitor), Settings, Community (for the accounts that
+// have it), the Store, About, Send feedback, light or dark, and Sign out. Each
+// row leads with its icon, the one the app draws for the same thing elsewhere
+// (`MENU_ICON`). On a wide screen the rail's foot carries the way to You
 // (`PlaceRail`). A visitor, who has no character yet, gets an empty ring.
 //
 // It is the same control on every page, in the same place (20px in from the
@@ -9,6 +11,7 @@
 // and `paper-chrome-profile` holds it still while the page under it moves.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Info, LogOut, MessageSquare, Moon, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
@@ -17,6 +20,7 @@ import { INK_MENU, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { ABOUT_PATH, YOU_PATH } from '@/lib/you'
 import { useFeedback } from '@/stores/feedback'
+import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { cn } from '@/lib/utils'
 
 /** The name You is opened under: the account's, or "You" for a visitor. */
@@ -64,6 +68,29 @@ const THEMES: readonly { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Dark' },
 ]
 
+/**
+ * The menu's icons. Send feedback is the rail's (`RailFeedback` in Places.tsx),
+ * Community the people Apply's Community Projects card and Community's groups
+ * draw, About the info mark every info button wears.
+ */
+const MENU_ICON = {
+  settings: Settings,
+  community: Users,
+  store: ShoppingBag,
+  about: Info,
+  feedback: MessageSquare,
+  signOut: LogOut,
+} satisfies Record<string, LucideIcon>
+
+/** A row's icon, in a slot as wide as the character's ring on You's row, so every label starts in one column. */
+function MenuIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span className="flex w-7 shrink-0 justify-center" aria-hidden="true">
+      <Icon className="h-5 w-5" />
+    </span>
+  )
+}
+
 export function ProfileButton({ className }: { className?: string }) {
   const { name, signedIn } = useProfileName()
   const { signOut } = useAuth()
@@ -71,6 +98,7 @@ export function ProfileButton({ className }: { className?: string }) {
   const navigate = useNavigate()
   const { theme } = useTheme()
   const showFeedback = useFeedback(s => s.show)
+  const showCommunity = useCommunityAccess()
   const [open, setOpen] = useState(false)
   const [place, setPlace] = useState<{ top: number; right: number } | null>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -157,22 +185,36 @@ export function ProfileButton({ className }: { className?: string }) {
             )}
             {!signedIn && (
               <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
+                <ProfileRing size={28} />
                 <span className="flex-1">You</span>
               </button>
             )}
-            <button type="button" role="menuitem" onClick={() => go('/settings')} className={inkMenuItem(false)}>
+            <button type="button" role="menuitem" onClick={() => go('/settings')} className={inkMenuItem(false)} data-testid="profile-menu-settings">
+              <MenuIcon icon={MENU_ICON.settings} />
               <span className="flex-1">Settings</span>
             </button>
-            <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)}>
+            {/* Preview, approved accounts (docs/community.md), as on You. */}
+            {showCommunity && (
+              <button type="button" role="menuitem" onClick={() => go('/community')} className={inkMenuItem(false)} data-testid="profile-menu-community">
+                <MenuIcon icon={MENU_ICON.community} />
+                <span className="flex-1">Community</span>
+              </button>
+            )}
+            <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)} data-testid="profile-menu-store">
+              <MenuIcon icon={MENU_ICON.store} />
               <span className="flex-1">Store</span>
             </button>
             <button type="button" role="menuitem" onClick={() => go(ABOUT_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-about">
+              <MenuIcon icon={MENU_ICON.about} />
               <span className="flex-1">About</span>
             </button>
             <button type="button" role="menuitem" onClick={() => { close(); showFeedback() }} className={inkMenuItem(false)} data-testid="profile-menu-feedback">
+              <MenuIcon icon={MENU_ICON.feedback} />
               <span className="flex-1">Send feedback</span>
             </button>
             <div className="flex items-center gap-3 px-4 py-2.5">
+              {/* The theme showing now: the sun in light, the moon in dark. */}
+              <MenuIcon icon={theme === 'dark' ? Moon : Sun} />
               <span className="flex-1 text-[17px] font-semibold">Theme</span>
               <div role="radiogroup" aria-label="Theme" className="flex gap-1" data-testid="profile-menu-theme">
                 {THEMES.map(t => (
@@ -205,6 +247,7 @@ export function ProfileButton({ className }: { className?: string }) {
                 data-sound-covers=""
                 className={inkMenuDanger()}
               >
+                <MenuIcon icon={MENU_ICON.signOut} />
                 Sign out
               </button>
             )}

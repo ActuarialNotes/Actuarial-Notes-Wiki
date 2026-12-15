@@ -2,7 +2,8 @@
 // tabs, the one filter Posts carries, and what each tab lists under which
 // heading. Pure and tested; `pages/Community.tsx` draws it.
 //
-// Four tabs, one question each: Events (what is coming up), Groups (where to
+// Five tabs, one question each: Events (what is coming up), People (who has a
+// live profile on the reader's exam — docs/community-makeover.md §4), Groups (where to
 // join), Calendar (when, on the reader's own calendar or a group's —
 // lib/community/calendarView.ts) and Posts (what people are saying). Posts has a topic filter, its
 // hundred posts being many; Groups has a kind filter, since the catalogue holds
@@ -24,10 +25,11 @@ import {
 } from './places'
 import { ROOT_TOPICS, isTopicId, type TopicId } from './topics'
 
-export type CommunityTab = 'events' | 'groups' | 'calendar' | 'posts'
+export type CommunityTab = 'events' | 'people' | 'groups' | 'calendar' | 'posts'
 
 export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = [
   { value: 'events', label: 'Events' },
+  { value: 'people', label: 'People' },
   { value: 'groups', label: 'Groups' },
   { value: 'calendar', label: 'Calendar' },
   { value: 'posts', label: 'Posts' },

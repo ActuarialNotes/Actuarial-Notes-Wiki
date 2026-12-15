@@ -582,7 +582,8 @@ before touching that area**:
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
   sound buttons and its account menu; the ways in are the profile button on a phone, which opens
   the **account menu** (`components/nav/ProfileButton.tsx`: You, or Sign in for a visitor, then
-  Settings, the Store, Light / Dark and Sign out; 2026-12-02, replacing the Sign in pill beside it),
+  Settings, Community (for the accounts that have it), the Store, About, Send feedback, Light / Dark
+  and Sign out, each row led by the icon the app draws for it elsewhere; 2026-12-02, replacing the Sign in pill beside it),
   and the foot of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
   their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
   **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
@@ -826,7 +827,14 @@ before touching that area**:
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
   city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is
   Natural Earth's, `data/communityMap.json` (the globe) and `data/communityMapDetail.json` (fetched
-  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them). Read before touching
+  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them).
+  **Live profiles** (roadmap X18, Phase 1, `docs/community-makeover.md` §4.1, guidelines
+  `docs/community-content-policy.md`): off by default; a reader 18 or older who accepts the
+  guidelines goes live with a handle, their Gem Shop character (never a photo) and the details
+  they switch on, and shows on the **People** tab and in face piles (three readers up). Another
+  reader is read only through the functions in `20261218_community_profiles.sql` (tested by
+  `supabase/tests/community_profiles.sql`); replies and group follows sync to the account
+  (`lib/community/followSync.ts`); reports go to `/community/moderate`, the maintainer's alone. Read before touching
   anything named `community*` or `Community`.
 - `docs/ai-connector.md` — the **AI connector**: Actuarial Notes as an MCP server that Claude and
   ChatGPT add as a custom connector (facts = the build-time vault export, tools = search / fetch /
@@ -2554,6 +2562,8 @@ modules that read directly from the repo root:
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
 - `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
   each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
+- `virtual:team-media` — the concept figures' file names and each resource page's first picture,
+  for the Community Projects screens' pictures (`lib/teamMedia.ts`, read only by their lazy chunk)
 - `virtual:store-books` — the Store's textbook aisle: the `Resources/Books` textbooks with
   an ISBN that an exam assigns, with each exam's chapters (`lib/storeBooks.ts`, ~20 KB)
 - `virtual:seo-pages` — every exam, concept and resource page, described (`lib/seo.ts`).

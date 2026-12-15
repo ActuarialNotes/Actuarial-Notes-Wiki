@@ -14,6 +14,9 @@ import {
   milestoneDate, type Progress, type TeamMilestone, type TermTimeline,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
+import { projectFigure } from '@/lib/teamMedia'
+import { VaultPicture } from './TeamMedia'
+import { figureUrl, useTeamFigures } from './teamPictures'
 
 /** A section's label: small capitals over what it names. */
 export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
@@ -74,7 +77,7 @@ export function TermLine({ timeline, upcoming }: { timeline: TermTimeline; upcom
 
 /** A project as a card on the cohort page: the viewer's own large and outlined in ink, another team's small. */
 export function ProjectCardLink({
-  to, title, partner, line, progress, own, tag, testId,
+  to, title, partner, line, progress, own, tag, testId, concepts = [],
 }: {
   to: string
   title: string
@@ -84,7 +87,11 @@ export function ProjectCardLink({
   own: boolean
   tag?: string
   testId?: string
+  /** The project's concepts in the order of the work: the first with a figure is its picture. */
+  concepts?: string[]
 }) {
+  const fig = projectFigure(concepts, useTeamFigures(), title)
+  const src = fig ? figureUrl(fig.concept) : null
   return (
     <Link
       to={to}
@@ -95,6 +102,11 @@ export function ProjectCardLink({
         FOCUS,
       )}
     >
+      {src && (
+        <span className={cn('grid shrink-0 place-items-center rounded-[14px] border border-border bg-ground p-1.5', own ? 'h-16 w-16' : 'h-12 w-12')}>
+          <VaultPicture src={src} alt="" className="h-full w-full" />
+        </span>
+      )}
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="text-[13px]">{partner}</span>
         <span className={cn('font-bold leading-tight', own ? 'text-xl' : 'text-base')}>{title}</span>

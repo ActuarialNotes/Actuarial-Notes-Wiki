@@ -376,9 +376,25 @@ test.describe('learn', () => {
     await expect(practice).toHaveAttribute('href', '/search?tab=questions&concept=Conditional+Probability')
     await expect(practice).toBeInViewport()
 
-    // Back, for a reader who landed here, is up to the exam.
+    // Back, for a reader who landed here, is up to the exam, with the concept
+    // in the reader over it and its pill lit.
     await concept.getByRole('link', { name: 'Exam P-1' }).first().click()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
+    await expect(page.getByRole('complementary', { name: 'Concept: Conditional Probability' })).toBeVisible()
+    await expect(page.locator('[data-pill][aria-current="true"]')).toHaveAttribute('data-pill', 'Conditional Probability')
+    await expect(page.locator('[data-pill][aria-current="true"]')).toBeInViewport()
+  })
+
+  test('Back from a concept page opened from its exam puts it back in the reader', async ({ page }) => {
+    await page.goto(EXAM)
+    await expect(page.locator('[data-objective]').first()).toBeVisible()
+    await page.goto('/wiki/concept/Conditional+Probability?from=p-1')
+    const concept = page.getByTestId('concept-page')
+    await expect(concept.getByRole('heading', { level: 1, name: 'Conditional Probability' })).toBeVisible()
+    await concept.getByRole('link', { name: /Exam P-1/ }).first().click()
+    await expect(page).toHaveURL(/\/wiki\/exam\/[^?]*$/)
+    await expect(page.getByRole('complementary', { name: 'Concept: Conditional Probability' })).toBeVisible()
+    await expect(page.locator('[data-pill][aria-current="true"]')).toHaveAttribute('data-pill', 'Conditional Probability')
   })
 
   test('the reader ends a concept the same way: Previous, Practice, Next', async ({ page }) => {

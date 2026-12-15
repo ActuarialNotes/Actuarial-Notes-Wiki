@@ -1,7 +1,7 @@
 // You, the profile (docs/redesign-spec.md §7b.1): the reader's character, name
 // and level; the streak and gems; the daily goal; and the rows that lead on to
-// Stickers, League, Quiz history, Settings, Store, Community (for the accounts that have it)
-// and Help.
+// Stickers, League, Quiz history, Your path, Your reports (once one is sent),
+// Settings, Store, Community (for the accounts that have it) and Help.
 //
 // A visitor's level, streak, goal and stickers are kept in the browser, so the
 // screen works without an account; what an account holds (a name, the Pro
@@ -20,6 +20,9 @@ import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { useLeague } from '@/hooks/useLeague'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
+import { useMyReports } from '@/hooks/useContentReports'
+import { useIsReportAdmin } from '@/hooks/useReportInbox'
+import { REPORT_INBOX_PATH, REPORTS_PATH, reportsRowValue } from '@/lib/reportReplies'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamCredits } from '@/hooks/useExamCredits'
@@ -65,6 +68,8 @@ export default function You() {
     [trackKey, credits.record, progressCtx],
   )
   const { updateProfile } = useSettings()
+  const myReports = useMyReports()
+  const reportAdmin = useIsReportAdmin()
 
   const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | 'name' | null>(null)
 
@@ -216,6 +221,12 @@ export default function You() {
           />
           {/* Your path: the credential, what is done and what is left (roadmap L36). */}
           <Row label="Your path" value={pathRow} onClick={() => showPath()} testId="you-path" />
+          {/* Reports sent from a page's Fact Check, and the replies to them. */}
+          {user && (myReports.reports.length > 0 || reportAdmin) && (
+            <Row label="Your reports" value={reportsRowValue(myReports.reports)} to={REPORTS_PATH} testId="you-reports" />
+          )}
+          {/* Every reader's report, to reply to: admins only (report_admins). */}
+          {reportAdmin && <Row label="Reader reports" to={REPORT_INBOX_PATH} testId="you-report-inbox" />}
           <Row label="Settings" to={SETTINGS_PATH} testId="you-settings" />
           <Row label="Store" to="/store" testId="you-store" />
           {/* Preview, approved accounts (docs/community.md). */}

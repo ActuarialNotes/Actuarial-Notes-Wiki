@@ -1052,10 +1052,15 @@ Other important `lib/` modules:
   demand through `github.ts`.
 - `reportIssue.ts` — the panel's **Report** flow as data: the category catalogue (split by
   question vs page), the three steps of `components/ReportIssueModal.tsx` (category →
-  description → credit + consent), and the credit name (display name, never the email).
-  A category value must also be in the `content_reports_severity` CHECK constraint and in
-  `SEVERITY_HINT` in `scripts/sync_reports.py`; `reportIssue.test.ts` reads both. See
-  `docs/verification.md`, "The reader's write path".
+  description → what happens next; no consent is asked before the reply), and the credit
+  name (display name, never the email). A category value must also be in the
+  `content_reports_severity` CHECK constraint and in `SEVERITY_HINT` in
+  `scripts/sync_reports.py`; `reportIssue.test.ts` reads both. **Replies**
+  (`lib/reportReplies.ts`): an admin (`report_admins`) answers from the inbox,
+  `/you/reports/inbox`, the `report-reply` edge function emails it, and the reader reads it
+  under You › Your reports (`/you/reports`) and chooses to publish it named, anonymously or
+  not at all; `sync_reports.py` takes only the published. See `docs/verification.md`,
+  "The reader's write path".
 - `vaultMath.ts` — normalises the vault's math delimiters into the shapes `remark-math`
   can tokenise. The content is authored for Obsidian, whose math parser is looser: an
   escaped dollar inside inline math (`$\$400$` — currency is everywhere in ratemaking

@@ -208,6 +208,8 @@ const STATIC_LABELS: Record<string, string> = {
   '/you': 'You',
   '/you/league': 'League',
   '/you/about': 'About',
+  '/you/reports': 'Your reports',
+  '/you/reports/inbox': 'Reports',
   '/upgrade': 'Upgrade',
   '/research': 'Research',
   '/workflows': 'Workflows',

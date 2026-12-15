@@ -10,6 +10,8 @@ export const LEAGUE_PATH = '/you/league'
 export const STICKERS_PATH = '/you/stickers'
 export const SETTINGS_PATH = '/settings'
 export const ABOUT_PATH = '/you/about'
+/** Your reports and, for an admin, the Reports inbox under it (lib/reportReplies.ts). */
+export const REPORTS_PATH = '/you/reports'
 
 /** The league's address for one exam (an exam_progress key). */
 export function leaguePath(examKey?: string | null): string {
@@ -25,6 +27,7 @@ export function stickerPath(id?: string | null): string {
 export function isYouRoute(pathname: string): boolean {
   return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
     || pathname === ABOUT_PATH || pathname.startsWith(`${ABOUT_PATH}/`)
+    || pathname === REPORTS_PATH || pathname.startsWith(`${REPORTS_PATH}/`)
 }
 
 /** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th … 21st. */

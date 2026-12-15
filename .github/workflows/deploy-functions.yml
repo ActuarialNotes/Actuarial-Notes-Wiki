@@ -54,5 +54,9 @@ jobs:
           # Called by pg_cron and by its email's unsubscribe link, neither of which
           # carries a JWT: it checks its own x-cron-secret and link signature.
           deploy exam-countdown-email --no-verify-jwt
+          # Called by the app with an admin's session, which it checks itself
+          # (is_report_admin), and by its email's Keep it private link, which
+          # carries no JWT: the link is signed instead.
+          deploy report-reply --no-verify-jwt
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

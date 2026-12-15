@@ -18,6 +18,8 @@ import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { ReportIssueModal } from '@/components/ReportIssueModal'
 import { useSentReports } from '@/hooks/useContentReports'
 import { reportCategory, reportProgress, sentReportStatus, type SentReport } from '@/lib/reportIssue'
+import { reportPath } from '@/lib/reportReplies'
+import { Link } from 'react-router-dom'
 import { FactCheckSection } from '@/components/FactCheckSection'
 import { FactCheckSources } from '@/components/FactCheckSources'
 import { FactCheckEdits } from '@/components/FactCheckEdits'
@@ -216,12 +218,13 @@ export function FactCheckPanel({
 
 /**
  * **Your reports**: the reports this reader sent about the page, each tagged
- * with where it stands — *Being reviewed* until the sync copies it into the
- * page's log, *In the record* after. Only the reader sees their own.
+ * with where it stands — *Being reviewed* until it has a reply, then what the
+ * reply said was done, *In the record* once published. Only the reader sees
+ * their own; each opens on You › Your reports.
  */
 export function SentReports({ reports, now }: { reports: SentReport[]; now?: Date }) {
   if (reports.length === 0) return null
-  const waiting = reports.filter((r) => !r.inLog).length
+  const waiting = reports.filter((r) => !r.inLog && !r.repliedAt).length
   return (
     <FactCheckSection
       title="Your reports"
@@ -240,7 +243,7 @@ export function SentReports({ reports, now }: { reports: SentReport[]; now?: Dat
 
 function SentReportRow({ report, now }: { report: SentReport; now?: Date }) {
   const status = sentReportStatus(report)
-  const progress = report.inLog ? null : reportProgress(report.createdAt, now)
+  const progress = report.inLog || report.repliedAt ? null : reportProgress(report.createdAt, now)
   const category = reportCategory(report.category)
   const date = formatCheckedDate(report.createdAt.slice(0, 10))
   return (
@@ -255,8 +258,18 @@ function SentReportRow({ report, now }: { report: SentReport; now?: Date }) {
         </span>
       </div>
       <p className="line-clamp-3 whitespace-pre-wrap break-words text-sm leading-relaxed">{report.body}</p>
-      <p className="text-[13px] tabular-nums">
-        {[date, report.reporterName ?? 'Anonymous'].filter(Boolean).join(' · ')}
+      {report.reply && (
+        <p className="line-clamp-3 whitespace-pre-wrap break-words border-l-2 border-foreground pl-2.5 text-sm leading-relaxed">
+          {report.reply}
+        </p>
+      )}
+      <p className="flex items-center justify-between gap-2 text-[13px] tabular-nums">
+        <span>{date}</span>
+        {!report.id.startsWith('local-') && (
+          <Link to={reportPath(report.id)} className="font-semibold underline underline-offset-4">
+            {report.repliedAt ? 'Open the reply' : 'Your reports'}
+          </Link>
+        )}
       </p>
       {progress && (
         <div className="pt-1">

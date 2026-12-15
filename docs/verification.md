@@ -414,22 +414,46 @@ category — the question-only ones are *wrong answer*, *mistake in the solution
 and *doesn't match the original*, the page-only ones *incorrect fact or formula*
 and *something's missing*, and every page gets *out of date*, *typo*, *hard to
 follow*, *display problem*, *broken link* and *something else*), **what's
-wrong** in one text box, and **how it's credited** — *Report anonymously* is
-ticked by default. The last page shows the report exactly as it will appear in
-the log, says what happens to it next, and keeps *Send* off until the reader
-ticks their consent to publish it; changing the text or category after that
-asks for consent again. The catalogue, the steps and the credit name are
+wrong** in one text box, and **what happens next**: the report stays private,
+the reader gets a reply, and then they choose whether to publish it. Nothing is
+asked about publishing before the reply (since 2026-12-15; it used to ask for
+consent before *Send*). The catalogue, the steps and the credit name are
 `quiz/src/lib/reportIssue.ts`. A category value is a contract with the
 `content_reports_severity` CHECK constraint and with `SEVERITY_HINT` in
 `sync_reports.py` — `reportIssue.test.ts` reads both and fails if either is
 missing one, so a new category is three edits and a migration.
 
+### Replying, and the reader's choice
+
+The reply columns, the admins and the functions are
+`supabase/migrations/20261218_content_report_replies.sql`:
+
+1. **The inbox** (`/you/reports/inbox`, `pages/ReportInbox.tsx`, a row of You
+   for an account in `report_admins`, checked by `is_report_admin()`) lists every
+   report (`admin_list_reports()`) under New, Replied, Published and All. A
+   report opens its reply screen: an outcome (*Fixed*, *Not a mistake*, *Need
+   more detail*, *Looking into it* — `REPORT_OUTCOMES`, held to the CHECK and to
+   the email's labels by `reportReplies.test.ts`), the reply, and **Ask to
+   publish**. *Send reply* calls `admin_reply_report()` and then the
+   `report-reply` edge function, which emails the reader (Resend) with a link to
+   the reply and a signed one-click *Keep it private* link.
+2. **The reader** sees the reply under **You › Your reports** (`/you/reports`,
+   `pages/YourReports.tsx`; the row says how many replies are unread, and the Fact
+   Check panel's *Your reports* shows the reply too). Asked to publish, they pick
+   *Publish with my name* (only with a display name), *Publish anonymously* or
+   *Keep it private* (`choose_report_publication()`), and can change it until
+   the sync has run.
+3. **The sync** (`scripts/sync_reports.py`) takes only reports whose
+   `publish_choice` is `named` or `anon`; the reply travels with the report into
+   the log entry as `reply_outcome` and `reply`. A report sent before replies
+   existed was consented at submit, and the migration records that as its choice.
+
 The account identity never leaves the database: an entry is authored as
 `human:<display name>` or `human:anon`. The name is the display name from
 Settings, else the sign-in provider's name, and **never** anything derived from
-the email; an account with neither can only report anonymously. The sync
-redacts emails and token-shaped strings on the way out. The modal says the
-report will be public *before* it is sent, not after.
+the email; an account with neither is published anonymously. The sync
+redacts emails and token-shaped strings on the way out. Nothing is published
+until the reader has chosen to publish it.
 
 ## Related
 

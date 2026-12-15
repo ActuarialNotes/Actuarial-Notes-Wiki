@@ -12,6 +12,7 @@ function numbers(f: FigureSpec): number[] {
     case 'split': return f.bars.flatMap(b => b.parts.map(p => p.value))
     case 'axis': return f.ticks.map(t => t.value)
     case 'span': return [f.years]
+    case 'quadrant': return [f.active, ...(f.point ? [f.point.x, f.point.y] : [])]
   }
 }
 

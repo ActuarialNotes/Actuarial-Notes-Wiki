@@ -24,6 +24,7 @@ import {
   figuresFor,
   datasetsFor,
   formatValue,
+  tileText,
   printedFigure,
   type BankFigure,
   type ChoiceField,
@@ -132,7 +133,7 @@ export function ToolCard({
               <p className="line-clamp-2 text-[13px] leading-4 text-foreground">
                 <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label === 'Total' ? '' : t.label}
               </p>
-              <p className="mt-1 truncate text-lg font-semibold leading-none tabular-nums" data-testid="tool-tile">{formatValue(t.value, t.unit)}</p>
+              <p className="mt-1 truncate text-lg font-semibold leading-none tabular-nums" data-testid="tool-tile">{tileText(t)}</p>
             </div>
           ))}
         </div>

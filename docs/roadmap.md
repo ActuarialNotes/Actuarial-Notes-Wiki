@@ -460,6 +460,21 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   rules as triggers, each tested both ways in `supabase/tests/team_projects.sql`. Next: Phase 3,
   the project's toolkit of Tools, and a teammate's edits shown while a view is open.
 
+- **A17: Thinking tools, after Untools (proposed and first six built 2026-12-15).** The frameworks
+  untools.co publishes, made into Tools under a new practice area, *Thinking tools*
+  (`lib/tools/thinking/`, `docs/actuarial-tools.md` §20). Each computes one thing from the reader's
+  own ratings and is credited to Untools on its card (`ToolSpec.method.after`). Built first, the
+  risk-related ones: **Pre-mortem** (Inversion: likelihood × impact before and after the fixes, with
+  NIST's levels from the Qualitative Risk Analysis page), **Second-Order Thinking** (the net of a
+  decision's effects by order, and whether the later orders reverse it), **Ishikawa Diagram** (the
+  order to test possible causes in), **Cynefin Framework**, **Hard Choice Model** and **Decision
+  Matrix** (weighted totals, held to Untools' own example, and how close the call is). Next, in
+  this order: Impact-Effort Matrix, Eisenhower Matrix, OODA loop, Confidence vs speed and quality,
+  Issue trees, Six Thinking Hats; the communication and systems ones (Minto Pyramid,
+  Situation-Behavior-Impact, Connection circles, Iceberg model, feedback loops) need a board, not a
+  calculator, and wait for the Workflows redesign (A13). Every rating is a judgment; nothing is
+  scored for the reader.
+
 - **L37: the CAS's new question formats (proposed 2026-12-12).** Since the October/November 2023
   exams the CAS sets seven item types (the SOBE): Multiple Choice, Multiple Selection, Point and
   Click, Fill in the Blank, Matching (Enhanced Matching on Exams 5, 7 and 9 from April/May 2027),

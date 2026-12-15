@@ -1682,3 +1682,36 @@ columns and name the columns a formula cites; a Data Source asks its question be
 Bond Price solves for any of its unknowns (`ToolSpec.solveFor`), Bornhuetter-Ferguson shows the
 reserving chain, Insurer Return sets capital against the minimum, and the catalogue leads with
 area chips and the tools used last.
+
+## 20. Thinking tools, after Untools (2026-12-15)
+
+[Untools](https://untools.co/) publishes about twenty-five thinking frameworks as guides to follow
+on paper. The ones that turn ratings into an answer are tools here, in their own practice area,
+**Thinking tools** (`area: 'thinking'`, `lib/tools/thinking/`), listed last on the Tools screen.
+The rules are the calculators' rules:
+
+- **Tools compute and people judge.** Every likelihood, weight, score and chance is a judgment
+  (◆), and the tool does only the arithmetic and the sorting. The default examples are
+  illustrations to replace; the one taken from Untools is the Decision Matrix's (Sketch, Figma and
+  Framer, 37, 42 and 44), which `thinking/thinking.test.ts` reproduces.
+- **Credited, never passed off.** `ToolSpec.method.after` names the framework's source; the card
+  prints *After Untools* in its eyebrow and *Adapted from Untools* under the working. The words on
+  the cards are ours.
+- **Tied to the syllabus.** Each tool names concept pages the vault has, so it lands on the exams
+  that teach them: the Pre-mortem on Risk Identification and Reverse Stress Testing, Second-Order
+  Thinking on Ripple Effect, the Ishikawa Diagram on Risk Assessment and Data Diagnostic Analysis,
+  Cynefin on Emerging Risk and Model Risk, the two decision tools on Decision Analysis.
+- **A categorical answer** is a tile with `text` ("Hard choice", "Complex"); its `value` is the
+  category's index for a chain. Every surface prints a tile through `tileText`.
+- **A two-by-two** is the figure kind `quadrant` (`lib/toolFigures.ts`), the run's cell filled.
+
+| Tool | Untools page | What it computes |
+|---|---|---|
+| Pre-mortem | Inversion | Likelihood × impact per failure, NIST's level, the total before and after the fixes |
+| Second-Order Thinking | Second-order thinking | Chance-weighted net of the effects by order; a warning when later orders reverse the first |
+| Ishikawa Diagram | Ishikawa Diagram | Chance of being a root cause ÷ effort to test, as a test order; empty bones named |
+| Cynefin Framework | Cynefin framework | The domain from how well cause and effect can be known and whether it is under control |
+| Hard Choice Model | Hard choice model | The kind of decision from impact and comparability (the midpoint read on the careful side) |
+| Decision Matrix | Decision matrix | Weighted totals, the ranking, and how far one score must move to level the top two |
+
+The rest of the list, and its order, is roadmap A17.

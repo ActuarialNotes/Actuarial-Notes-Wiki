@@ -4,7 +4,7 @@ import { ToolCard } from '@/components/tools/ToolCard'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { MetaPill } from '@/components/wiki/ResourcePills'
 import { formatPublished, resourceKindLabel, type SourceEntity, type SourceResource } from '@/lib/coworkSources'
-import { formatValue, type ToolResult, type ToolSpec } from '@/lib/tools'
+import { tileText, type ToolResult, type ToolSpec } from '@/lib/tools'
 import {
   CSV_DATA,
   CUSTOM_DATA,
@@ -430,7 +430,7 @@ function SubWorkflowView({
                 <span className="shrink-0 text-[13px] font-semibold text-foreground">Needs input</span>
               ) : tile ? (
                 <span className="shrink-0 text-[13px] tabular-nums text-foreground">
-                  {tile.symbol} = <span className="font-semibold text-foreground">{formatValue(tile.value, tile.unit)}</span>
+                  {tile.symbol} = <span className="font-semibold text-foreground">{tileText(tile)}</span>
                 </span>
               ) : null}
             </li>

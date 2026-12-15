@@ -18,7 +18,7 @@ import {
   type WorkflowEdge,
   type WorkflowResolver,
 } from '@/lib/workflow'
-import { formatValue } from '@/lib/tools'
+import { tileText } from '@/lib/tools'
 import { flashcardFoilClass } from '@/lib/flashcardFoil'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
 import { KIND_TINT } from './kindTint'
@@ -555,7 +555,7 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
                   else onSelect(node.id)
                 }}
                 aria-current={isSelected ? 'true' : undefined}
-                aria-label={`${KIND_LABEL[node.kind]}: ${name}${tile ? `, ${tile.label} ${formatValue(tile.value, tile.unit)}` : ''}`}
+                aria-label={`${KIND_LABEL[node.kind]}: ${name}${tile ? `, ${tile.label} ${tileText(tile)}` : ''}`}
                 className={cn(
                   'relative flex h-full w-full cursor-grab flex-col justify-between overflow-hidden rounded-xl py-2 pl-3.5 pr-4 text-left transition-[transform,border-color] duration-150',
                   'bg-ground text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
@@ -594,7 +594,7 @@ export const WorkflowBoard = forwardRef<WorkflowBoardCommands, WorkflowBoardProp
                       className={cn('font-semibold text-foreground', isMarked && 'rounded bg-primary px-1 py-px text-primary-foreground')}
                       data-testid={isMarked ? 'workflow-step-linked' : undefined}
                     >
-                      {formatValue(tile.value, tile.unit)}
+                      {tileText(tile)}
                     </span>
                   </span>
                 ) : node.note ? (

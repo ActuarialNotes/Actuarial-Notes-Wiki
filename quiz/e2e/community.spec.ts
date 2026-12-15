@@ -328,12 +328,11 @@ test.describe('community', () => {
     await expect(page).toHaveURL(/tab=calendar/)
   })
 
-  test('People asks a signed-out reader to sign in, and posts lead with their author’s pattern', async ({ page }) => {
+  test('People is off the tab row, its address opens Events, and posts lead with their author’s pattern', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=people')
-    await expect(page.getByRole('tab', { name: 'People' })).toHaveAttribute('aria-selected', 'true')
-    await expect(page.getByTestId('community-people-signed-out')).toBeVisible()
-    await expect(page.getByTestId('community-people-signed-out').getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/auth')
+    await expect(page.getByRole('tab', { name: 'People' })).toHaveCount(0)
+    await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
     await page.getByRole('tab', { name: 'Posts' }).click()
     await expect(page.getByTestId('community-post').first().getByTestId('community-identicon')).toBeVisible()
   })

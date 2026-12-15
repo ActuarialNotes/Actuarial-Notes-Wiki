@@ -144,8 +144,6 @@ export default function Community() {
   const [open, setOpen] = useState<Open>(null)
   // A place a popup's View in map put on the map, for the tab it was opened on.
   const [focusPlace, setFocusPlace] = useState<(MapFocus & { tab: CommunityTab }) | null>(null)
-  // With a city (or on Calendar) the map is a tile until the reader grows it.
-  const [mapOpen, setMapOpen] = useState(false)
 
   // The exam in focus first, then the reader's other exams.
   const mine = useMemo(() => {
@@ -165,11 +163,13 @@ export default function Community() {
   const calRsvp = resolveRsvpFilter(params.get('rsvp'))
   const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
   const { home, radiusKm } = store
-  // A new city or reach goes back to the city's view, and the lists lead again under the map's tile.
+  // The map opens grown above the lists until the reader shrinks it to its tile, and stays as they left it.
+  const mapOpen = !store.mapShrunk
+  const setMapOpen = (grown: boolean) => store.setMapShrunk(!grown)
+  // A new city or reach goes back to the city's view.
   const homeKey = home ? `${home.lat},${home.lng},${radiusKm}` : ''
   useEffect(() => {
     setFocusPlace(null)
-    setMapOpen(false)
   }, [homeKey])
 
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])

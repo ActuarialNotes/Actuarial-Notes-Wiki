@@ -341,13 +341,13 @@ isn't in the catalogue.
 Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.tsx` over
 `lib/community/map.ts`), above the lists.
 
-**The map is never open on arrival** (2026-12-15). With no city it is a small turning globe in the
-corner of the *Where are you?* card, grown above it by a tap. With a city the lists are the screen and
-the map is a **tile** (`mini`: no names, no controls) in the corner of the *Near* heading, and choosing
-a city shrinks a grown map back to it; on Calendar, in the corner of the day's or month's heading, the
-first event in person pinned and the others as dots. Tapping the tile **grows the map in place**
-above the same list, so planning never leaves the screen; its shrink button (top right) puts the
-tile back, and the **full screen** button beside it lays the same map over the whole screen (Esc or
+**The map opens grown** (2026-12-15, reversing the tile-first layout of the same morning): above the
+*Where are you?* card with no city, above the *Near* list with one, and on Calendar above the day's or
+month's events, the first in person pinned and the others as dots. Its shrink button (top right) makes it a
+**tile** (`mini`: no names, no controls) in the corner of the same heading, and a tap on the tile grows it
+again; the choice is kept (`mapShrunk` in `hooks/useCommunity.ts`), so a reader who shrinks it finds it
+shrunk next time, and choosing a city leaves it as it is. The **full screen** button beside it lays the
+same map over the whole screen (Esc or
 the button again puts it back; `data-full`). A View in map grows it too, on the place; on Calendar it stays on Calendar, and picking
 another day moves the pin to that day's events.
 
@@ -359,6 +359,13 @@ another day moves the pin to that day's events.
   (`cityView`, `viewBetween` on the app's smear cut): the reach as a dashed circle, the city as a
   ringed pin, and a dot for each other city in reach with what the open tab lists
   (`mapMarks`). Anywhere shows a region about 3,000 km across.
+- **The flight** (2026-12-15): every move between views (a new city or reach, a View in map, back)
+  is a flight (`flightBetween`, `flightMs` in `lib/community/map.ts`): the map climbs off the first
+  place, crosses on the great circle and settles on the second, each eased in and out, climbing higher
+  and taking longer the farther it goes (a hop about a second, across an ocean under three). A trip
+  of 3° or more (`isLongFlight`) draws its trail, a moving dashed great circle running a little ahead
+  of the map, then fades it while two rings spread from the landing (`drawTrail`). Under reduced motion
+  a move is still a cut.
 - **View in map** (2026-12-14): an event's popup (not one held online) and a group's popup with a
   city carry it as the secondary button under the way out. It closes the popup, scrolls the map
   into view and flies to that city (`placeView`, a span of `PLACE_SPAN`), pinned and named with the

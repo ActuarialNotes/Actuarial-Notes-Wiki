@@ -30,7 +30,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, LocateFixed, Maximize, Minimize, Minimize2, Minus, Plus } from 'lucide-react'
-import { geoCircle, geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
+import { geoCircle, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
   cityView,
@@ -46,6 +46,9 @@ import {
   ringsToGeometry,
   sameView,
   viewBetween,
+  flightBetween,
+  flightMs,
+  isLongFlight,
   viewScale,
   wrapLng,
   zoomAt,
@@ -57,7 +60,6 @@ import {
   type StoredTown,
 } from '@/lib/community/map'
 import type { GeoPoint } from '@/lib/community/places'
-import { smearAt } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 interface Geometry {
@@ -183,6 +185,8 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     moveStart: 0,
     moveMs: MOVE_MS,
     zoomOut: true,
+    /** A trip between two places far apart: its trail drawn along the great circle, then a ripple where it lands. */
+    trail: null as Trail | null,
     pointers: new Map<number, { x: number; y: number }>(),
     drag: null as { x: number; y: number; lastX: number; lastY: number; moved: boolean } | null,
     pinch: null as { dist: number; mx: number; my: number } | null,
@@ -256,8 +260,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     s.from = s.view
     s.to = target
     s.moveStart = performance.now()
-    s.moveMs = MOVE_MS
+    s.moveMs = flightMs(s.view, target)
     s.zoomOut = true
+    s.trail = !s.still && isLongFlight(s.view, target)
+      ? { from: { lng: s.view.lng, lat: s.view.lat }, to: { lng: target.lng, lat: target.lat }, start: s.moveStart, ms: s.moveMs }
+      : null
     s.dirty = true
     syncRef.current()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -306,7 +313,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       // The view: a move in progress, else the spinning globe, else still.
       if (s.from && s.to) {
         const t = still ? 1 : (now - s.moveStart) / s.moveMs
-        s.view = viewBetween(s.from, s.to, s.zoomOut ? smearAt(Math.min(1, t)) : easeOut(Math.min(1, t)), s.zoomOut)
+        s.view = s.zoomOut ? flightBetween(s.from, s.to, Math.min(1, t)) : viewBetween(s.from, s.to, easeOut(Math.min(1, t)), false)
         if (t >= 1) {
           s.view = s.to
           s.from = s.to = null
@@ -413,7 +420,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     s.from = s.view
     s.to = target
     s.moveStart = performance.now()
-    s.moveMs = MOVE_MS
+    s.moveMs = flightMs(s.view, target)
     s.zoomOut = true
     syncRef.current()
   }
@@ -709,8 +716,14 @@ function projectionFor(view: MapView, width: number, height: number, pad = PAD) 
     .clipAngle(90)
 }
 
+type Trail = { from: GeoPoint; to: GeoPoint; start: number; ms: number }
+
+/** How long the trail lingers and the ripple spreads after a landing (ms). */
+const LANDING_MS = 1100
+
 type Live = {
   view: MapView
+  trail: Trail | null
   dirty: boolean
   still: boolean
   tips: Tip[]
@@ -821,6 +834,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
   }
   ctx.globalAlpha = 1
+  if (s.trail) drawTrail(ctx, path, projection, s, ink)
 
   const label = (text: string, x: number, y: number, weight: number, size: number, alpha = 1) => {
     ctx.font = `${weight} ${size}px ${font}`
@@ -1014,4 +1028,65 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
     dot(homePt[0], homePt[1], mini ? 3.5 : 5)
   }
+}
+
+/**
+ * A long trip's trail: the great circle from where the map was to where it is
+ * going, drawn as the map crosses it with a moving dash, then faded out while
+ * two rings spread from the landing.
+ */
+function drawTrail(
+  ctx: CanvasRenderingContext2D,
+  path: ReturnType<typeof geoPath>,
+  projection: ReturnType<typeof projectionFor>,
+  s: Live,
+  ink: string,
+) {
+  const trail = s.trail!
+  const now = performance.now()
+  const t = (now - trail.start) / trail.ms
+  const after = (now - trail.start - trail.ms) / LANDING_MS
+  if (after >= 1) {
+    s.trail = null
+    return
+  }
+  const from: [number, number] = [trail.from.lng, trail.from.lat]
+  const to: [number, number] = [trail.to.lng, trail.to.lat]
+  // The trail runs a little ahead of the map, so the reader sees where it is going.
+  const reach = Math.min(1, Math.max(0, t) * 1.35)
+  const head = geoInterpolate(from, to)(reach)
+  const fade = after > 0 ? 1 - after : 1
+  ctx.save()
+  ctx.beginPath()
+  path({ type: 'LineString', coordinates: [from, head] })
+  ctx.strokeStyle = ink
+  ctx.globalAlpha = 0.85 * fade
+  ctx.lineWidth = 2
+  ctx.setLineDash([6, 6])
+  ctx.lineDashOffset = -now / 40
+  ctx.stroke()
+  ctx.setLineDash([])
+  const start = projection(from)
+  if (start) {
+    ctx.beginPath()
+    ctx.arc(start[0], start[1], 3, 0, Math.PI * 2)
+    ctx.fillStyle = ink
+    ctx.fill()
+  }
+  if (after > 0) {
+    const p = projection(to)
+    if (p) {
+      for (const lag of [0, 0.25]) {
+        const k = Math.max(0, (after - lag) / (1 - lag))
+        if (k <= 0) continue
+        ctx.beginPath()
+        ctx.arc(p[0], p[1], 8 + 34 * (1 - Math.pow(1 - k, 3)), 0, Math.PI * 2)
+        ctx.globalAlpha = 0.7 * (1 - k)
+        ctx.lineWidth = 2
+        ctx.stroke()
+      }
+    }
+  }
+  ctx.restore()
+  s.dirty = true
 }

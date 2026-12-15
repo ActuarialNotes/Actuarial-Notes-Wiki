@@ -30,10 +30,12 @@ interface Persisted {
   topic: string | null
   /** The Groups tab's kind filter, last chosen. */
   kind: string | null
+  /** The reader shrank the map to its tile; it opens grown until they do. */
+  mapShrunk: boolean
   follows: Follows
 }
 
-const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, kind: null, follows: NO_FOLLOWS }
+const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, kind: null, mapShrunk: false, follows: NO_FOLLOWS }
 
 function load(): Persisted {
   try {
@@ -46,6 +48,7 @@ function load(): Persisted {
       tab: typeof parsed.tab === 'string' ? parsed.tab : null,
       topic: typeof parsed.topic === 'string' ? parsed.topic : null,
       kind: typeof parsed.kind === 'string' ? parsed.kind : null,
+      mapShrunk: parsed.mapShrunk === true,
       follows: parseFollows(parsed.follows),
     }
   } catch {
@@ -65,6 +68,8 @@ interface CommunityState extends Persisted {
   setTab: (tab: string) => void
   setTopic: (topic: string) => void
   setKind: (kind: string) => void
+  /** Shrink the map to its tile (true) or grow it again (false), remembered. */
+  setMapShrunk: (shrunk: boolean) => void
   /** Reply to an event, or clear the reply (null, or the reply already given). */
   setRsvp: (id: string, reply: Rsvp | null) => void
   /** Follow a group, or stop. */
@@ -75,8 +80,8 @@ interface CommunityState extends Persisted {
 
 export const useCommunity = create<CommunityState>((set, get) => {
   const commit = (patch: Partial<Persisted>) => {
-    const { home, radiusKm, tab, topic, kind, follows } = { ...get(), ...patch }
-    persist({ home, radiusKm, tab, topic, kind, follows })
+    const { home, radiusKm, tab, topic, kind, mapShrunk, follows } = { ...get(), ...patch }
+    persist({ home, radiusKm, tab, topic, kind, mapShrunk, follows })
     set(patch)
   }
   return {
@@ -86,6 +91,7 @@ export const useCommunity = create<CommunityState>((set, get) => {
     setTab: tab => commit({ tab }),
     setTopic: topic => commit({ topic }),
     setKind: kind => commit({ kind }),
+    setMapShrunk: mapShrunk => commit({ mapShrunk }),
     setRsvp: (id, reply) => {
       const { follows } = get()
       commit({ follows: { ...follows, rsvp: withRsvp(follows.rsvp, id, reply) } })

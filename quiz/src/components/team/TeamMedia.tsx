@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react'
 import { useTheme } from '@/hooks/useTheme'
 import { themedFigureSrc } from '@/lib/figureTheme'
 import type { TeamIcon } from '@/lib/teamMedia'
+import type { TeamPhoto } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import { TEAM_ICON } from './teamPictures'
 
@@ -56,6 +57,36 @@ export function PersonDisc({ initials, className }: { initials: string; classNam
   return (
     <span aria-hidden className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground text-[13px] font-extrabold text-background', className)}>
       {initials}
+    </span>
+  )
+}
+
+/**
+ * A project's photograph, filling its frame, with its credit on it: the credit
+ * links to the page the photo was read from. Gone when it can't be loaded, and
+ * `onFail` lets the frame fall back to a figure.
+ */
+export function ProjectPhoto({ photo, className, credit = true, onFail }: { photo: TeamPhoto; className?: string; credit?: boolean; onFail?: () => void }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return null
+  return (
+    <span className={cn('relative block overflow-hidden', className)}>
+      <img
+        src={photo.url}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        referrerPolicy="no-referrer"
+        onError={() => { setFailed(true); onFail?.() }}
+        className="h-full w-full object-cover"
+        data-testid="team-photo"
+      />
+      {credit && (
+        <span className="absolute bottom-1.5 right-1.5 max-w-[85%] truncate rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
+          {photo.credit}
+        </span>
+      )}
     </span>
   )
 }

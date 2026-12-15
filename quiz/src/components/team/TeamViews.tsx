@@ -16,7 +16,7 @@ import { OUTLINE_CARD, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/Ou
 import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUS_LABEL, TASK_TONE,
   canEditUpdate, dataSourceTone, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
-  initials, objectivePips, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
+  initials, objectivePips, overviewPhoto, overviewRows, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst,
   type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
@@ -27,7 +27,7 @@ import { DataRequestSheet, DeliverableSheet, MilestoneSheet, TaskSheet, UpdateSh
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { BRIEF_ICON, deliverableIcon, iconFor, projectFigure, type TeamIcon } from '@/lib/teamMedia'
-import { IconTile, PersonDisc, TeamIconGlyph, VaultPicture } from './TeamMedia'
+import { IconTile, PersonDisc, ProjectPhoto, TeamIconGlyph, VaultPicture } from './TeamMedia'
 import { coverUrl, figureUrl, useTeamFigures } from './teamPictures'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
@@ -110,6 +110,7 @@ export function OverviewView({
   const [open, setOpen] = useState<TeamMilestone | null>(null)
   return (
     <div className={PAGE} data-testid="team-overview">
+      <ProjectPhotos project={project} />
       <ProjectHero project={project} />
       {next && (
         <div className="flex items-start gap-3.5 rounded-[18px] border-2 border-foreground px-4 py-3.5" data-testid="team-next-milestone">
@@ -197,6 +198,32 @@ const OVERVIEW_ICON: Record<string, TeamIcon> = {
 /** Every concept the tasks rely on, in the order of the work, once each. */
 function conceptsInOrder(project: TeamProject): string[] {
   return [...new Set(project.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts)))]
+}
+
+/**
+ * The overview's photo, across the top, and under it every photo the project
+ * shows with its credit linked to the page its licence was read from — the
+ * cards that show them are links themselves, so the credits are kept here.
+ */
+function ProjectPhotos({ project }: { project: TeamProject }) {
+  const photos = project.brief.photos
+  const lead = overviewPhoto(photos)
+  if (!lead) return null
+  return (
+    <figure className={cn(OUTLINE_CARD, 'm-0 overflow-hidden')} data-testid="team-overview-photo">
+      <ProjectPhoto photo={lead} credit={false} className="h-48 sm:h-60" />
+      <figcaption className="flex flex-col gap-0.5 border-t border-border px-4 py-2.5 text-[12px]">
+        {photos.map(p => (
+          <span key={p.url}>
+            {p.source
+              ? <a href={p.source} target="_blank" rel="noreferrer" className={cn('underline underline-offset-2', FOCUS)}>{p.credit}</a>
+              : p.credit}
+            {photos.length > 1 && ` (${p.alt || 'photo'})`}, cropped
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  )
 }
 
 /**

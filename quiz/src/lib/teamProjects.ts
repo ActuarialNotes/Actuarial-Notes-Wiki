@@ -127,7 +127,28 @@ export interface BriefSection {
   body: string
 }
 
+/**
+ * A real photograph of the project's place, with who took it and where it was
+ * found: never drawn without its credit. Kept in the brief (the database), not
+ * the repository, like the rest of a partner's project.
+ */
+export interface TeamPhoto {
+  /** An https address of the image. */
+  url: string
+  alt: string
+  /** "Photo: Jane Doe, CC BY-SA 4.0". */
+  credit: string
+  /** The page the photo and its licence were read from. */
+  source?: string
+}
+
 export interface TeamProjectBrief {
+  /**
+   * The project's photos, in order: the first leads its card (the cohort page,
+   * Apply), the second heads its overview (the first again when there is one).
+   * None, and the picture is a concept's figure.
+   */
+  photos: TeamPhoto[]
   context: string
   problem: string
   researchQuestions: string[]
@@ -327,6 +348,26 @@ export function parseMilestones(v: unknown): TeamMilestone[] {
 }
 
 /** A project's brief from its JSONB, or null when it has no objectives to work. */
+/** A brief's photo: an https image with its alt text and credit, or nothing. */
+export function parsePhoto(v: unknown): TeamPhoto | undefined {
+  const r = obj(v)
+  const url = str(r.url)
+  const credit = str(r.credit)
+  if (!url.startsWith('https://') || !credit) return undefined
+  const source = str(r.source)
+  return { url, alt: str(r.alt), credit, source: source.startsWith('https://') ? source : undefined }
+}
+
+/** A brief's photos: `photos`, an array, after a single `photo`; each one parsed, the rest dropped. */
+export function parsePhotos(b: Record<string, unknown>): TeamPhoto[] {
+  return [b.photo, ...arr(b.photos)].map(parsePhoto).filter((x): x is TeamPhoto => !!x)
+}
+
+/** The photo that heads a project's overview: its second, else its first. */
+export function overviewPhoto(photos: TeamPhoto[]): TeamPhoto | undefined {
+  return photos[1] ?? photos[0]
+}
+
 export function parseBrief(v: unknown): TeamProjectBrief | null {
   const b = obj(v)
   const objectives = arr(b.objectives).map(o => {
@@ -340,6 +381,7 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
   }).filter(o => o.id && o.title)
   if (objectives.length === 0) return null
   return {
+    photos: parsePhotos(b),
     context: str(b.context),
     problem: str(b.problem),
     researchQuestions: strs(b.researchQuestions),
@@ -458,6 +500,18 @@ export function termTimeline(cohort: TeamCohort, milestones: TeamMilestone[], no
     weeks: Math.ceil((span + 1) / 7),
     phase: today < start ? 'before' : today > end ? 'after' : 'during',
   }
+}
+
+/** A cohort's name as the reader knows it: "CARE Winter 2027". */
+export function cohortName(cohort: Pick<TeamCohort, 'term'>, program?: Pick<TeamProgram, 'name'>): string {
+  return program ? `${program.name} ${cohort.term}` : cohort.term
+}
+
+/** Where the term stands, in one line: "Starts Jan 11 · in 27 days", "Week 6 of 16", "The term is over". */
+export function termHeadline(timeline: TermTimeline, cohort: Pick<TeamCohort, 'startsOn'>, now: number): string {
+  if (timeline.phase === 'after') return 'The term is over'
+  if (timeline.phase === 'during') return `Week ${timeline.week} of ${timeline.weeks}`
+  return `Starts ${milestoneDate({ date: cohort.startsOn })} · ${relativeDays(daysBetween(localDay(now), cohort.startsOn))}`
 }
 
 /** The first milestone on or after today, and how far off it is. */

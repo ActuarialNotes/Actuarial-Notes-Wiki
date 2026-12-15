@@ -5,7 +5,7 @@ import {
   thisWeeksUpdate, updateLine, weekStart, cohortRoute, dataSourceStatus, dataToDelete, daysBetween, homeCohort,
   initials, isOwnProject, objectivePips, taskName, upNextTask, memberRole, milestoneDate, nextLine, nextMilestone, objectiveProgress, orderProjects,
   overviewRows, ownProjectId, parseBrief, projectMilestones, projectProgress, resolveTeamView, TEAM_VIEWS, teamSection, teamViewsFor,
-  teamProjectRoute, termTimeline, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
+  teamProjectRoute, termTimeline, termHeadline, cohortName, parsePhoto, parsePhotos, overviewPhoto, DELIVERABLE_TONE, TASK_TONE, dataSourceTone, milestonePill, milestoneTone,
   type DataRequest, type TeamDataSource, type TeamCohort, type TeamMembership, type TeamProject, type TeamState,
 } from './teamProjects'
 
@@ -158,6 +158,36 @@ describe('the term', () => {
   it('puts today at the start before the term begins', () => {
     const t = termTimeline(COHORT, milestones, at('2026-12-14'))
     expect(t).toMatchObject({ phase: 'before', week: 0, todayPct: 0 })
+  })
+
+  it('says where the term stands in one line', () => {
+    expect(termHeadline(termTimeline(COHORT, milestones, at('2026-12-15')), COHORT, at('2026-12-15'))).toBe('Starts Jan 11 · in 27 days')
+    expect(termHeadline(termTimeline(COHORT, milestones, at('2027-02-20')), COHORT, at('2027-02-20'))).toMatch(/^Week 6 of \d+$/)
+    expect(termHeadline(termTimeline(COHORT, milestones, at('2027-06-01')), COHORT, at('2027-06-01'))).toBe('The term is over')
+  })
+
+  it('takes a photo only with an https address and a credit', () => {
+    expect(parsePhoto({ url: 'https://img.example/a.jpg', alt: 'A street', credit: 'Photo: A. Person, CC BY 4.0', source: 'https://commons.example/a' }))
+      .toEqual({ url: 'https://img.example/a.jpg', alt: 'A street', credit: 'Photo: A. Person, CC BY 4.0', source: 'https://commons.example/a' })
+    expect(parsePhoto({ url: 'http://img.example/a.jpg', credit: 'x' })).toBeUndefined()
+    expect(parsePhoto({ url: 'https://img.example/a.jpg' })).toBeUndefined()
+    expect(parsePhoto({ url: 'https://img.example/a.jpg', credit: 'x', source: 'javascript:1' })?.source).toBeUndefined()
+  })
+
+  it('reads a brief\'s photos in order, a single photo first', () => {
+    const a = { url: 'https://img.example/a.jpg', alt: 'A', credit: 'Photo: A' }
+    const b = { url: 'https://img.example/b.jpg', alt: 'B', credit: 'Photo: B' }
+    const photos = parsePhotos({ photo: a, photos: [b, { url: 'http://bad' }] })
+    expect(photos.map(x => x.alt)).toEqual(['A', 'B'])
+    expect(overviewPhoto(photos)?.alt).toBe('B')
+    expect(overviewPhoto(photos.slice(0, 1))?.alt).toBe('A')
+    expect(overviewPhoto([])).toBeUndefined()
+    expect(parseBrief({ ...RAW_BRIEF })?.photos).toEqual([])
+  })
+
+  it('names a cohort by its program and term', () => {
+    expect(cohortName(COHORT, { name: 'CARE' })).toBe('CARE Winter 2027')
+    expect(cohortName(COHORT)).toBe('Winter 2027')
   })
 
   it('finds the next milestone, today included', () => {

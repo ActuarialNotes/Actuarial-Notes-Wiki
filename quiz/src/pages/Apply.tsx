@@ -33,9 +33,11 @@ import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workf
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
 import { useTeamProjects } from '@/hooks/useTeamProjects'
-import { ProgressBar } from '@/components/team/TeamParts'
+import { ProgressBar, useProjectPicture } from '@/components/team/TeamParts'
+import { ProjectPhoto, VaultPicture } from '@/components/team/TeamMedia'
+import type { TeamPhoto } from '@/lib/teamProjects'
 import {
-  cohortRoute, homeCohort, nextLine, ownProjectId, progressLabel, projectMilestones, projectProgress, teamProjectRoute,
+  cohortName, cohortRoute, homeCohort, nextLine, ownProjectId, progressLabel, projectMilestones, projectProgress, teamProjectRoute,
 } from '@/lib/teamProjects'
 import { attemptRoute, visibleTo } from '@/lib/pcpaAttempt'
 import { CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
@@ -61,15 +63,34 @@ function TeamProjectsCard() {
   const project = ownId ? data.projects.find(p => p.id === ownId) : undefined
   const progress = project ? projectProgress(project, data.state) : null
   return (
-    <PlaceCard to={cohortRoute(cohortId)} icon={Users} title="Community Projects" count={program ? `${program.name} ${cohort.term}` : cohort.term} testId="apply-team">
+    <PlaceCard to={cohortRoute(cohortId)} icon={Users} title={cohortName(cohort, program)} count="" testId="apply-team">
       {project && progress && (
-        <Link to={teamProjectRoute(cohortId, project.id)} className={cn('flex flex-col gap-2 rounded-lg', FOCUS)} data-testid="apply-team-project">
-          <span className="truncate text-base font-semibold">{project.title}</span>
-          <span className="text-[13px]">{nextLine(projectMilestones(cohort, project), Date.now())}</span>
-          <ProgressBar progress={progress} label={progressLabel(progress)} />
+        <Link to={teamProjectRoute(cohortId, project.id)} className={cn('flex items-center gap-3.5 rounded-lg', FOCUS)} data-testid="apply-team-project">
+          <TeamProjectPicture title={project.title} photo={project.brief.photos[0]} concepts={project.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts))} />
+          <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <span className="truncate text-[13px]">{project.partner}</span>
+            <span className="text-base font-semibold leading-tight">{project.title}</span>
+            <span className="text-[13px]">{nextLine(projectMilestones(cohort, project), Date.now())}</span>
+            <ProgressBar progress={progress} label={progressLabel(progress)} className="mt-0.5" />
+          </span>
         </Link>
       )}
     </PlaceCard>
+  )
+}
+
+/** The project's picture at the head of its row: the figure its title names. */
+function TeamProjectPicture({ title, concepts, photo }: { title: string; concepts: string[]; photo?: TeamPhoto }) {
+  const picture = useProjectPicture(title, concepts)
+  const [photoFailed, setPhotoFailed] = useState(false)
+  if (photo && !photoFailed) {
+    return <ProjectPhoto photo={photo} credit={false} onFail={() => setPhotoFailed(true)} className="h-[72px] w-[72px] shrink-0 rounded-[16px] border border-border" />
+  }
+  if (!picture) return null
+  return (
+    <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-[16px] border border-border bg-ground p-2">
+      <VaultPicture src={picture.src} alt="" className="h-full w-full" />
+    </span>
   )
 }
 

@@ -111,6 +111,7 @@ export function SessionCard({
     <section
       aria-label={otherDay ? `Plan for ${otherDay.title}` : "Today's session"}
       data-testid="today-session"
+      data-arrive="cascade"
       className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <div className={cn('flex min-h-9 items-center justify-between transition-opacity lg:min-h-10', dim && 'opacity-30')}>
@@ -152,7 +153,7 @@ export function SessionCard({
         />
       )}
 
-      <div className="flex flex-col">
+      <div className="flex flex-col" data-arrive="cascade">
         {reading && reading.rows.length > 0 && (
           <ReadStep
             reading={reading}

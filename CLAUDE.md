@@ -825,7 +825,7 @@ before touching that area**:
   radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). **Media** is the
   podcasts, YouTube videos and articles the bodies publish, read off their own RSS and Atom feeds by
   `quiz/api/community-media.js` (`MEDIA_FEEDS`, each with the page it was found on) and played,
-  embedded (youtube-nocookie, only once play is pressed) or read in a popup
+  embedded (youtube-nocookie, playing muted as soon as its popup opens) or read in a popup
   (`components/community/Media.tsx` over `lib/community/media.ts`); a group with a feed lists its
   latest in its popup. Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a

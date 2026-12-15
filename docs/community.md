@@ -237,8 +237,12 @@ its title, and the show, when, and an episode's length. A row opens a popup:
 - **An episode** plays there, in the browser's own player on the feed's audio file (`preload="none"`,
   so nothing downloads until play). It takes the speaker through `lib/audioFocus.ts`, so the daily
   podcast or a class stops. *Copy the feed for a podcast app* copies the show's feed address.
-- **A video** is drawn as its frame with a play button. Only when it is pressed is YouTube's player
-  embedded, from the privacy-enhanced host (`youtube-nocookie.com`, `youtubeEmbedUrl`).
+- **A video** plays as soon as its popup opens, muted (a browser starts a video on its own only
+  without sound), in YouTube's player from the privacy-enhanced host (`youtube-nocookie.com`,
+  `youtubeEmbedUrl`: `autoplay=1&mute=1&playsinline=1`). The reader turns the sound on in the
+  player; reaching into it takes the speaker through `lib/audioFocus.ts` (the window's `blur` with
+  the frame focused), so the daily podcast or a class stops. Changed 2026-12-15: it was a frame with
+  a play button.
 - **An article** is read there: the feed's own words as paragraphs, cut at 12,000 characters, with
   *Read on <site>* for the rest.
 - Each ends with the one filled button out, *About <group>* when the publisher is in the catalogue,

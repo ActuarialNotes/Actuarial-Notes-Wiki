@@ -1,8 +1,8 @@
 // The Community screen's **Media** tab (docs/community.md, "Media"): the newest
 // podcast episodes, videos and articles from the feeds the actuarial bodies
 // publish (`/api/community-media`), each opened in the app. An episode plays in
-// its popup, a video is embedded there (from YouTube's privacy-enhanced host,
-// and only once the reader presses play), and an article's words are read
+// its popup, a video is embedded there, playing muted as soon as the popup
+// opens (from YouTube's privacy-enhanced host), and an article's words are read
 // there. The button out goes to where it lives.
 //
 // Every word is the feed's own (lib/community/media.ts); the foot of a popup
@@ -64,39 +64,39 @@ export function MediaRow({ item, feed, now, onOpen }: { item: MediaItem; feed: M
   return <Row testId="community-media" onClick={onOpen} leading={<MediaThumb item={item} />} title={item.title} meta={mediaMeta(item, feed, now)} />
 }
 
-/** A video, drawn as its frame with a play button until pressed; then YouTube's player in its place. */
+/**
+ * A video, playing muted as soon as its popup opens. The sound is the reader's
+ * to turn on in YouTube's own player; reaching into the player (the window
+ * loses focus to the frame) takes the speaker, so the daily podcast or a class
+ * stops rather than playing over it.
+ */
 function VideoEmbed({ item }: { item: MediaItem }) {
-  const [playing, setPlaying] = useState(false)
+  const frame = useRef<HTMLIFrameElement>(null)
+  useEffect(() => {
+    const onBlur = () => {
+      // Defer a frame: activeElement moves to the iframe just after the blur.
+      window.setTimeout(() => {
+        if (document.activeElement === frame.current) claimAudio('community', () => {})
+      }, 0)
+    }
+    window.addEventListener('blur', onBlur)
+    return () => {
+      window.removeEventListener('blur', onBlur)
+      releaseAudio('community')
+    }
+  }, [])
   if (!item.youtubeId) return null
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-[18px] border-[1.5px] border-foreground bg-black" data-testid="community-media-video">
-      {playing ? (
-        <iframe
-          src={youtubeEmbedUrl(item.youtubeId)}
-          title={item.title}
-          className="absolute inset-0 h-full w-full"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => {
-            releaseAudio('community')
-            claimAudio('community', () => {})
-            setPlaying(true)
-          }}
-          className="group absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          aria-label={`Play ${item.title}`}
-          data-testid="community-media-play"
-        >
-          {item.image && <img src={item.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
-          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-black shadow-lg transition-transform group-hover:scale-105">
-            <Play className="ml-1 h-7 w-7" strokeWidth={2.5} fill="currentColor" aria-hidden />
-          </span>
-        </button>
-      )}
+      <iframe
+        ref={frame}
+        src={youtubeEmbedUrl(item.youtubeId)}
+        title={item.title}
+        className="absolute inset-0 h-full w-full"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
     </div>
   )
 }

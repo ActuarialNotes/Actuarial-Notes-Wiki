@@ -36,6 +36,7 @@ import { contentPathFromVerification } from './src/lib/verification'
 import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
+import { buildTeamMedia } from './src/lib/teamMedia'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 
@@ -644,6 +645,36 @@ function questionCountsPlugin(): Plugin {
   }
 }
 
+// The pictures a Community Project can show (lib/teamMedia.ts): the generated
+// concept figures by file name, and each resource page's first picture. A few
+// tens of KB, read only by the project screens' lazy chunk.
+async function collectTeamMedia() {
+  const figures = await readdir(path.join(REPO_ROOT, VAULT_MEDIA_DIR, 'Figures')).catch(() => [] as string[])
+  const pages: { path: string; markdown: string }[] = []
+  for (const folder of RESOURCE_FOLDERS) {
+    const dir = path.join(REPO_ROOT, 'Resources', folder)
+    const names = await readdir(dir).catch(() => [] as string[])
+    for (const name of names) {
+      if (!name.endsWith('.md')) continue
+      pages.push({ path: `Resources/${folder}/${name}`, markdown: await readFile(path.join(dir, name), 'utf8') })
+    }
+  }
+  return buildTeamMedia(figures, pages)
+}
+
+function teamMediaPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:team-media'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'team-media',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectTeamMedia()))})`
+    },
+  }
+}
+
 // The syllabus concepts each exam's bank can't ask, by wiki exam id
 // (lib/bankConcepts.ts): a few names, so the study plan books only what a quiz
 // can ask without waiting for the question bank's chunk.
@@ -1168,7 +1199,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

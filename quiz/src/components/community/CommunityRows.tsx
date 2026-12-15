@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
 import { ChevronRight, Coffee, GraduationCap, HandHelping, HeartHandshake, Landmark, Layers, MapPinned, MessageCircle, MessagesSquare, Newspaper, Users, Video, type LucideIcon } from 'lucide-react'
 import { postMeta, type CommunityPost, type PostSort } from '@/lib/community/feed'
 import { countryName, eventTile, isHappening, type CommunityEvent, type CommunityPlace, type PlaceKind } from '@/lib/community/places'
-import { kmLabel } from '@/lib/community/screen'
+import { kindColour, kmLabel } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
 
 function Row({
@@ -94,6 +94,30 @@ export function PlaceLogo({ src, className }: { src: string; className?: string 
   )
 }
 
+/** The coloured circle that says what kind of group a row is (`kindColour`).
+ *  The words beside it say the same, so it is hidden from screen readers. */
+export function KindDot({ colour, className }: { colour: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      data-testid="community-kind-dot"
+      className={cn('inline-block h-2.5 w-2.5 shrink-0 rounded-full', className)}
+      style={{ backgroundColor: colour }}
+    />
+  )
+}
+
+/** A row's line led by its kind's dot, inline so a wrapped line keeps it on its first word. */
+function DotLine({ colour, children }: { colour: string | null; children: ReactNode }) {
+  if (!colour) return <>{children}</>
+  return (
+    <>
+      <KindDot colour={colour} className="mr-1.5 align-[0.05em]" />
+      {children}
+    </>
+  )
+}
+
 /** "Toronto · 540 km", "Online", "Chicago · or online". */
 function eventPlaceLine(event: CommunityEvent, km: number | null): string {
   if (event.virtual || !event.location) return 'Online'
@@ -104,6 +128,7 @@ export function EventRow({
   event,
   km,
   host,
+  colour = null,
   today,
   reply,
   onOpen,
@@ -111,6 +136,8 @@ export function EventRow({
   event: CommunityEvent
   km: number | null
   host: string
+  /** Its organiser's kind's colour (`eventColour`), when the organiser is in the catalogue. */
+  colour?: string | null
   today: string
   /** The reader's reply, said first on the row ("Going"). */
   reply?: string | null
@@ -134,7 +161,7 @@ export function EventRow({
         </Tile>
       }
       title={event.title}
-      meta={[reply, host, eventPlaceLine(event, km)].filter(Boolean).join(' · ')}
+      meta={<DotLine colour={colour}>{[reply, host, eventPlaceLine(event, km)].filter(Boolean).join(' · ')}</DotLine>}
     />
   )
 }
@@ -195,7 +222,7 @@ export function GroupRow({
         )
       }
       title={place.name}
-      meta={groupLine(place, kind, km)}
+      meta={<DotLine colour={kindColour(place.kind)}>{groupLine(place, kind, km)}</DotLine>}
       aside={highlight}
     />
   )

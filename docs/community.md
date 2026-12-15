@@ -107,6 +107,12 @@ Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; co
   *Everywhere else*, folded (`groupLists`). A group's tile is its kind as an icon; a national body
   with no city reads *Society · Germany*. Its popup adds the facts the source gives: who it is
   *For*, *How often*, *Cost* and *How to join*.
+- **Each kind has a colour** (2026-12-14): a coloured circle leads a group's line, its popup's
+  *Kind* and its filter chip, so the chips are the key (`GROUP_FILTER_COLOUR`, `kindColour`;
+  `KindDot` in `CommunityRows.tsx`). An event's line and its *Organiser* take its organiser's
+  colour, the organiser matched by id or by name (`eventColour`); an organiser not in the
+  catalogue gets no circle. One colour per filter, none of them green or red, which mean right
+  and wrong elsewhere in the app.
 - **Posts** is the one list with a filter: a row of topics, led by **Your exams** (the topics of
   the exams the reader studies, the exam in focus first: `examTopics`), then All and the
   top-level topics. A reader with no exam a topic names opens on All. The choice rides the address

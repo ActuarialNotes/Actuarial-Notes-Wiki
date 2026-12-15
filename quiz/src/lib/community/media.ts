@@ -187,11 +187,12 @@ export function mediaMeta(item: MediaItem, feed: MediaFeed | undefined, now: Dat
 export const KIND_NOUN: Record<MediaKind, string> = { episode: 'Episode', video: 'Video', article: 'Article' }
 
 /**
- * A video's embed, on YouTube's privacy-enhanced host: no cookie is set until
- * the reader plays it, and the embed is only drawn once they ask for it.
+ * A video's embed, on YouTube's privacy-enhanced host, playing muted as soon
+ * as it is drawn (a browser lets a video start on its own only without sound).
+ * `playsinline` keeps it in the popup on an iPhone rather than full screen.
  */
 export function youtubeEmbedUrl(id: string): string {
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1`
 }
 
 /** A group's newest items, across every feed it publishes. */

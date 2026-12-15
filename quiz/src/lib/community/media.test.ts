@@ -92,6 +92,12 @@ describe('helpers', () => {
   it('embeds on the privacy-enhanced host', () => {
     expect(youtubeEmbedUrl('N4tGrUJPOuc')).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?/)
   })
+  it('plays a video on its own, muted', () => {
+    const q = new URL(youtubeEmbedUrl('N4tGrUJPOuc')).searchParams
+    expect(q.get('autoplay')).toBe('1')
+    expect(q.get('mute')).toBe('1')
+    expect(q.get('playsinline')).toBe('1')
+  })
   it('finds a group’s newest items', () => {
     expect(mediaForPlace(m, 'soa').map(i => i.id)).toEqual(['soa-podcasts:a'])
     expect(mediaForPlace(m, 'nowhere')).toEqual([])

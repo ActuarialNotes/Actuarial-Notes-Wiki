@@ -333,7 +333,7 @@ test.describe('community', () => {
     await expect(page.getByTestId('community-post').first().getByTestId('community-identicon')).toBeVisible()
   })
 
-  test('Media plays an episode, embeds a video only when asked, reads an article, and a group lists its latest', async ({ page }) => {
+  test('Media plays an episode, plays a video muted, reads an article, and a group lists its latest', async ({ page }) => {
     await stubFeed(page)
     await page.route('**/api/community-media', route => route.fulfill({ json: MEDIA }))
     await page.goto('/community?tab=media')
@@ -364,13 +364,11 @@ test.describe('community', () => {
     await pill.getByRole('button', { name: 'Stop and close the player' }).click()
     await expect(pill).toHaveCount(0)
 
-    // A video's player isn't loaded until the reader presses play.
+    // A video plays as soon as its popup opens, muted.
     await filter.getByRole('radio', { name: /^Videos/ }).click()
     await page.getByTestId('community-media').first().click()
     const video = page.getByRole('dialog', { name: 'Brand refresh' })
-    await expect(video.locator('iframe')).toHaveCount(0)
-    await video.getByTestId('community-media-play').click()
-    await expect(video.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?/)
+    await expect(video.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?autoplay=1&mute=1/)
     await page.keyboard.press('Escape')
 
     // An article is read in the app.

@@ -22,7 +22,7 @@ export function toolResultSheets(spec: ToolSpec, result: ToolResult): Sheet[] {
   const sheets: Sheet[] = []
   if (result.table) sheets.push(tableSheet('Result', result.table))
   if (result.tiles.length) {
-    sheets.push({ name: 'Headline', columns: ['Result', 'Value'], rows: result.tiles.map(t => [`${t.symbol} ${t.label}`, t.value]) })
+    sheets.push({ name: 'Headline', columns: ['Result', 'Value'], rows: result.tiles.map(t => [`${t.symbol} ${t.label}`, t.text ?? t.value]) })
   }
 
   const inputs: CellValue[][] = []

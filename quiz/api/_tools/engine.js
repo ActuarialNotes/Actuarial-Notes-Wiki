@@ -196,6 +196,9 @@ function trim(value, places2) {
   const fixed = value.toFixed(places2);
   return fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed;
 }
+function tileText(tile) {
+  return tile.text ?? formatValue(tile.value, tile.unit);
+}
 
 // src/lib/distributionMath.ts
 var LANCZOS_COEFFS = [
@@ -324,10 +327,10 @@ function sampleStandardNormal(rng) {
   const v = rng();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
-function sampleGamma(shape, scale, rng) {
+function sampleGamma(shape, scale2, rng) {
   if (shape < 1) {
     const u = openUnit(rng);
-    return sampleGamma(shape + 1, scale, rng) * Math.pow(u, 1 / shape);
+    return sampleGamma(shape + 1, scale2, rng) * Math.pow(u, 1 / shape);
   }
   const d = shape - 1 / 3;
   const c = 1 / Math.sqrt(9 * d);
@@ -341,8 +344,8 @@ function sampleGamma(shape, scale, rng) {
     v = v * v * v;
     const u = openUnit(rng);
     const x2 = x * x;
-    if (u < 1 - 0.0331 * x2 * x2) return d * v * scale;
-    if (Math.log(u) < 0.5 * x2 + d * (1 - v + Math.log(v))) return d * v * scale;
+    if (u < 1 - 0.0331 * x2 * x2) return d * v * scale2;
+    if (Math.log(u) < 0.5 * x2 + d * (1 - v + Math.log(v))) return d * v * scale2;
   }
 }
 function sampleBeta(alpha, beta2, rng) {
@@ -2637,11 +2640,11 @@ var onLevelFactors = {
 function invert(a) {
   const p2 = a.length;
   const m = a.map((row2, i) => [...row2, ...Array.from({ length: p2 }, (_, j) => i === j ? 1 : 0)]);
-  const scale = Math.max(...a.map((row2, i) => Math.abs(row2[i])), 1e-300);
+  const scale2 = Math.max(...a.map((row2, i) => Math.abs(row2[i])), 1e-300);
   for (let c = 0; c < p2; c++) {
     let pivot = c;
     for (let r = c + 1; r < p2; r++) if (Math.abs(m[r][c]) > Math.abs(m[pivot][c])) pivot = r;
-    if (Math.abs(m[pivot][c]) < 1e-10 * scale) return null;
+    if (Math.abs(m[pivot][c]) < 1e-10 * scale2) return null;
     [m[c], m[pivot]] = [m[pivot], m[c]];
     const d = m[c][c];
     for (let j = 0; j < 2 * p2; j++) m[c][j] /= d;
@@ -4973,6 +4976,292 @@ var mctRatio = {
   ]
 };
 
+// src/lib/tools/thinking/untools.ts
+var UNTOOLS = (slug) => ({ name: "Untools", url: `https://untools.co/${slug}/` });
+var rated = (key, label) => ({ key, label, kind: "number", unit: "count", judgment: true, placeholder: "1\u20135" });
+
+// src/lib/tools/thinking/decisionMatrix.ts
+var KEYS2 = ["s1", "s2", "s3", "s4", "s5"];
+function weightedTotals(factors, options) {
+  return options.map((o) => ({ option: String(o.option), total: factors.reduce((s, f, j) => s + Number(f.weight) * (Number(o[KEYS2[j]]) || 0), 0) })).sort((a, b) => b.total - a.total);
+}
+var decisionMatrix = {
+  id: "thinking.decision_matrix",
+  version: "2.0.0",
+  name: "Decision Matrix",
+  area: "thinking",
+  answers: "Which option scores best once each factor is weighted?",
+  aka: ["untools", "weighted scoring", "multi-criteria decision"],
+  fields: [
+    {
+      kind: "table",
+      key: "factors",
+      label: "Factors",
+      minRows: 1,
+      maxRows: KEYS2.length,
+      description: "What the decision turns on, each with a weight. Factor n is scored in each option's column n.",
+      columns: [{ key: "factor", label: "Factor", kind: "text" }, { key: "weight", label: "Weight", kind: "number", unit: "plain", judgment: true }],
+      default: [{ factor: "Cost", weight: 5 }, { factor: "Prototyping", weight: 4 }, { factor: "Collaboration", weight: 3 }]
+    },
+    {
+      kind: "table",
+      key: "options",
+      label: "Options",
+      minRows: 2,
+      maxRows: 10,
+      description: "Each option, scored 1 to 5 on each factor in order.",
+      columns: [{ key: "option", label: "Option", kind: "text" }, ...KEYS2.map((key, j) => ({ key, label: `${j + 1}`, kind: "number", unit: "plain", optional: true, judgment: true }))],
+      default: [{ option: "Sketch", s1: 4, s2: 2, s3: 3 }, { option: "Figma", s1: 3, s2: 3, s3: 5 }, { option: "Framer", s1: 3, s2: 5, s3: 3 }]
+    }
+  ],
+  notation: () => "S = \u03A3 w \xB7 s",
+  view: "none",
+  compute: (input) => {
+    const ranked = weightedTotals(input.factors, input.options);
+    return {
+      tiles: [
+        { symbol: "\u2605", label: "Best", value: ranked[0].total, unit: "plain", text: ranked[0].option },
+        { symbol: "S", label: "Score", value: ranked[0].total, unit: "plain" }
+      ],
+      trace: ranked.map((r) => ({ label: r.option, formula: "\u03A3 w \xB7 s", result: r.total, unit: "plain" })),
+      warnings: [],
+      values: { best: ranked[0].option, ranking: ranked },
+      summary: `${ranked[0].option} scores ${ranked[0].total}.`
+    };
+  },
+  method: { concepts: ["Decision Analysis", "Decision Tree"], readings: [], after: UNTOOLS("decision-matrix") }
+};
+
+// src/lib/tools/thinking/hardChoice.ts
+var HARD_CHOICE_KINDS = [
+  { name: "Hard choice", approach: "Weigh it, test small" },
+  { name: "Big choice", approach: "Compare carefully" },
+  { name: "Apples and oranges", approach: "Follow your priorities" },
+  { name: "No-brainer", approach: "Decide now" }
+];
+var scale = (key, label, symbol, description, value) => ({
+  kind: "number",
+  key,
+  label,
+  symbol,
+  unit: "count",
+  min: 1,
+  max: 5,
+  step: 1,
+  integer: true,
+  judgment: true,
+  default: value,
+  description
+});
+var hardChoiceModel = {
+  id: "thinking.hard_choice_model",
+  version: "2.0.0",
+  name: "Hard Choice Model",
+  area: "thinking",
+  answers: "What kind of decision is this?",
+  aka: ["untools", "decision type", "impact and comparability"],
+  fields: [
+    scale("impact", "Impact", "I", "How much the outcome matters, 1 to 5.", 4),
+    scale("comparability", "Comparability", "C", "How easy the options are to compare, 1 to 5.", 2)
+  ],
+  notation: () => "I \u2265 3: high,  C \u2265 3: easy",
+  view: "none",
+  compute: (input) => {
+    const index = (Number(input.impact) >= 3 ? 0 : 2) + (Number(input.comparability) >= 3 ? 1 : 0);
+    const k = HARD_CHOICE_KINDS[index];
+    return {
+      tiles: [
+        { symbol: "\u25C7", label: "Kind", value: index, unit: "plain", text: k.name },
+        { symbol: "\u2192", label: "So", value: index, unit: "plain", text: k.approach }
+      ],
+      trace: [],
+      warnings: [],
+      values: { kind: k.name, approach: k.approach, quadrant: index },
+      summary: `${k.name}: ${k.approach.toLowerCase()}.`
+    };
+  },
+  method: { concepts: ["Decision-Making", "Decision Tree"], readings: [], after: UNTOOLS("hard-choice-model") },
+  next: [{ tool: "thinking.decision_matrix", label: "Decision Matrix", build: () => ({}) }]
+};
+
+// src/lib/tools/thinking/secondOrder.ts
+var secondOrderThinking = {
+  id: "thinking.second_order_thinking",
+  version: "2.0.0",
+  name: "Second-Order Thinking",
+  area: "thinking",
+  answers: "Is the decision still good once its later effects count?",
+  aka: ["untools", "and then what", "consequences", "ripple effects"],
+  fields: [{
+    kind: "table",
+    key: "effects",
+    label: "Effects",
+    minRows: 1,
+    maxRows: 30,
+    description: "Each effect of the decision: its order (1 now, 2 what that leads to, and so on) and how good or bad it is, from \u22125 to 5.",
+    columns: [
+      { key: "effect", label: "Effect", kind: "text" },
+      { key: "order", label: "Order", kind: "number", unit: "count" },
+      { key: "score", label: "Good or bad", kind: "number", unit: "plain", judgment: true, placeholder: "\u22125 to 5" }
+    ],
+    default: [
+      { effect: "A bigger house", order: 1, score: 3 },
+      { effect: "An hour from work", order: 1, score: -1 },
+      { effect: "Buy a car", order: 2, score: -2 },
+      { effect: "Two hours a day driving", order: 3, score: -3 }
+    ]
+  }],
+  notation: () => "N = \u03A3 v",
+  view: "none",
+  compute: (input) => {
+    const rows = input.effects;
+    const sum = (f) => rows.filter(f).reduce((s, r) => s + Number(r.score), 0);
+    const first = sum((r) => Number(r.order) === 1);
+    const net = sum(() => true);
+    const deepest = Math.max(...rows.map((r) => Number(r.order)));
+    const cumulative = Array.from({ length: deepest }, (_, k) => sum((r) => Number(r.order) <= k + 1));
+    const flips = Math.sign(first) * Math.sign(net) < 0;
+    return {
+      tiles: [
+        { symbol: "N\u2081", label: "At first", value: first, unit: "plain" },
+        { symbol: "N", label: "In the end", value: net, unit: "plain" }
+      ],
+      trace: cumulative.map((n, k) => ({ label: `Through order ${k + 1}`, formula: "\u03A3 v", result: n, unit: "plain" })),
+      warnings: flips ? ["The later effects reverse the verdict."] : [],
+      values: { first_order: first, net, cumulative, reverses: flips },
+      summary: `${first} at first, ${net} in the end.`
+    };
+  },
+  method: { concepts: ["Ripple Effect", "Stress Testing"], readings: [], after: UNTOOLS("second-order-thinking") }
+};
+
+// src/lib/tools/thinking/preMortem.ts
+var preMortem = {
+  id: "thinking.pre_mortem",
+  version: "2.0.0",
+  name: "Pre-mortem",
+  area: "thinking",
+  answers: "If the project failed, which cause matters most?",
+  aka: ["untools", "inversion", "premortem", "risk register", "likelihood and impact"],
+  fields: [{
+    kind: "table",
+    key: "failures",
+    label: "Why it failed",
+    minRows: 1,
+    maxRows: 30,
+    description: "Imagine the project has failed. Each reason why, rated 1\u20135 for likelihood and for impact.",
+    columns: [{ key: "failure", label: "Why it failed", kind: "text" }, rated("likelihood", "Likelihood"), rated("impact", "Impact")],
+    default: [
+      { failure: "The model was fitted to unrepresentative data", likelihood: 3, impact: 4 },
+      { failure: "Customers left over large rate changes", likelihood: 4, impact: 3 },
+      { failure: "The regulator rejected the filing", likelihood: 2, impact: 5 }
+    ]
+  }],
+  notation: () => "R = L \xD7 I",
+  view: "table",
+  grid: "failures",
+  compute: (input) => {
+    const rows = input.failures.map((r) => ({ failure: String(r.failure), likelihood: Number(r.likelihood), impact: Number(r.impact), score: Number(r.likelihood) * Number(r.impact) })).sort((a, b) => b.score - a.score);
+    return {
+      tiles: [
+        { symbol: "!", label: "Biggest risk", value: rows[0].score, unit: "count", text: String(rows[0].failure) },
+        { symbol: "R", label: "Its score of 25", value: rows[0].score, unit: "count" }
+      ],
+      table: {
+        columns: [{ key: "failure", label: "Why it failed", kind: "text" }, rated("likelihood", "Likelihood"), rated("impact", "Impact"), { key: "score", label: "Score", kind: "number", unit: "count", computed: true, formula: "{likelihood} \xD7 {impact}" }],
+        rows,
+        highlight: 0
+      },
+      trace: rows.map((r) => ({ label: String(r.failure), formula: `${r.likelihood} \xD7 ${r.impact}`, result: r.score, unit: "count" })),
+      warnings: [],
+      values: { top: rows[0].failure, scores: rows.map((r) => ({ failure: r.failure, score: r.score })), grid: rows.map((r) => ({ likelihood: Number(r.likelihood), impact: Number(r.impact) })) },
+      summary: `Biggest risk: ${rows[0].failure} (${rows[0].score} of 25).`
+    };
+  },
+  method: { concepts: ["Risk Identification", "Reverse Stress Testing", "Risk Assessment"], readings: [], after: UNTOOLS("inversion") }
+};
+
+// src/lib/tools/thinking/ishikawa.ts
+var ishikawaDiagram = {
+  id: "thinking.ishikawa_diagram",
+  version: "2.0.0",
+  name: "Ishikawa Diagram",
+  area: "thinking",
+  answers: "Which possible cause should be checked first?",
+  aka: ["untools", "fishbone", "cause and effect", "root cause analysis"],
+  fields: [{
+    kind: "table",
+    key: "causes",
+    label: "Possible causes",
+    minRows: 1,
+    maxRows: 40,
+    description: "Each possible cause under its category (People, Methods, Equipment, Materials, Measurement, Environment, or your own), rated 1\u20135 for how likely it is the root cause.",
+    columns: [{ key: "category", label: "Category", kind: "text" }, { key: "cause", label: "Cause", kind: "text" }, rated("likelihood", "Likelihood")],
+    default: [
+      { category: "Methods", cause: "Case reserving practice changed", likelihood: 4 },
+      { category: "Measurement", cause: "Payments counted twice", likelihood: 3 },
+      { category: "Environment", cause: "Repair costs rose", likelihood: 2 }
+    ]
+  }],
+  notation: () => "check the likeliest first",
+  view: "none",
+  compute: (input) => {
+    const rows = [...input.causes].sort((a, b) => Number(b.likelihood) - Number(a.likelihood));
+    const by = {};
+    for (const r of rows) by[String(r.category) || "Other"] = (by[String(r.category) || "Other"] ?? 0) + Number(r.likelihood);
+    return {
+      tiles: [{ symbol: "\u2460", label: "Check first", value: Number(rows[0].likelihood), unit: "count", text: String(rows[0].cause) }],
+      trace: rows.map((r, k) => ({ label: `${k + 1}. ${r.cause}`, formula: String(r.category), result: Number(r.likelihood), unit: "count" })),
+      warnings: [],
+      values: { first: rows[0].cause, order: rows.map((r) => r.cause), by_category: by },
+      summary: `Check "${rows[0].cause}" first.`
+    };
+  },
+  method: { concepts: ["Risk Assessment", "Data Diagnostic Analysis"], readings: [], after: UNTOOLS("ishikawa-diagram") }
+};
+
+// src/lib/tools/thinking/cynefin.ts
+var CYNEFIN_DOMAINS = [
+  { value: "hindsight", label: "In hindsight", name: "Complex", response: "Probe, sense, respond" },
+  { value: "analysis", label: "By analysis", name: "Complicated", response: "Sense, analyse, respond" },
+  { value: "never", label: "Not at all", name: "Chaotic", response: "Act, sense, respond" },
+  { value: "obvious", label: "Obvious", name: "Clear", response: "Sense, categorise, respond" }
+];
+var cynefinFramework = {
+  id: "thinking.cynefin_framework",
+  version: "2.0.0",
+  name: "Cynefin Framework",
+  area: "thinking",
+  answers: "What kind of situation is this, and how should it be approached?",
+  aka: ["untools", "Snowden", "complex", "complicated", "chaotic"],
+  fields: [{
+    kind: "choice",
+    key: "cause",
+    label: "Cause and effect can be seen",
+    judgment: true,
+    default: "hindsight",
+    description: "Whether the link between cause and effect is obvious, found by analysis, seen only in hindsight, or not at all.",
+    options: [3, 1, 0, 2].map((k) => ({ value: CYNEFIN_DOMAINS[k].value, label: CYNEFIN_DOMAINS[k].label }))
+  }],
+  notation: () => "cause and effect \u2192 domain",
+  view: "none",
+  compute: (input) => {
+    const index = CYNEFIN_DOMAINS.findIndex((d2) => d2.value === input.cause);
+    const d = CYNEFIN_DOMAINS[index];
+    return {
+      tiles: [
+        { symbol: "\u25C7", label: "Domain", value: index, unit: "plain", text: d.name },
+        { symbol: "\u2192", label: "Response", value: index, unit: "plain", text: d.response }
+      ],
+      trace: [],
+      warnings: [],
+      values: { domain: d.name, response: d.response, quadrant: index },
+      summary: `${d.name}: ${d.response.toLowerCase()}.`
+    };
+  },
+  method: { concepts: ["Emerging Risk", "Model Risk"], readings: [], after: UNTOOLS("cynefin-framework") }
+};
+
 // src/lib/tools/registry.ts
 var ENGINE_VERSION = "0.1.0";
 var AREAS = [
@@ -4983,7 +5272,9 @@ var AREAS = [
   { id: "distributions", label: "Loss distributions" },
   { id: "credibility", label: "Credibility" },
   { id: "finance", label: "Financial mathematics" },
-  { id: "capital", label: "Risk and capital" }
+  { id: "capital", label: "Risk and capital" },
+  // Last: frameworks for judging a decision or a risk, after Untools (§20).
+  { id: "thinking", label: "Thinking tools" }
 ];
 var TOOLS = [
   lifeTable,
@@ -5024,7 +5315,14 @@ var TOOLS = [
   bondAmortization,
   durationConvexity,
   redingtonImmunization,
-  mctRatio
+  mctRatio,
+  // Risk first: how it fails, what follows, why it went wrong; then the decision.
+  preMortem,
+  secondOrderThinking,
+  ishikawaDiagram,
+  cynefinFramework,
+  hardChoiceModel,
+  decisionMatrix
 ];
 var BY_ID = new Map(TOOLS.map((t) => [t.id, t]));
 function toolById(id) {
@@ -5532,7 +5830,7 @@ function runTool(spec, raw) {
     ...sourced.length ? { $sources: Object.fromEntries(sourced.map((f) => [f.key, `${sources[f.key].id}@${sources[f.key].edition}`])) } : {},
     ...fromFilings.length ? { $filed: Object.fromEntries(fromFilings.map((f) => [f.key, `${filed[f.key].source.filed}@${filed[f.key].source.sha256}`])) } : {}
   } : input;
-  const summary = output.summary ?? `${spec.name}: ${output.tiles.map((t) => `${t.label === "Total" ? t.symbol : t.label} ${formatValue(t.value, t.unit)}`).join("; ")}.`;
+  const summary = output.summary ?? `${spec.name}: ${output.tiles.map((t) => `${t.label === "Total" ? t.symbol : t.label} ${tileText(t)}`).join("; ")}.`;
   return {
     tool: spec.id,
     version: spec.version,
@@ -11309,6 +11607,7 @@ export {
   runTool,
   sourceLine,
   sourceOf,
+  tileText,
   toolBasePath,
   toolById,
   toolBySlug,

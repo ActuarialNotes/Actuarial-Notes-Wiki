@@ -1,4 +1,4 @@
-import type { NumberUnit } from './types'
+import type { NumberUnit, Tile } from './types'
 
 /**
  * A number as the card and the summaries print it. Doubles are carried
@@ -43,4 +43,9 @@ export function fromDisplay(value: number, unit: NumberUnit): number {
 function round(value: number, places: number): number {
   const f = 10 ** places
   return Math.round(value * f) / f
+}
+
+/** A tile as every surface prints it: its words for a categorical answer, else its value. */
+export function tileText(tile: Pick<Tile, 'value' | 'unit' | 'text'>): string {
+  return tile.text ?? formatValue(tile.value, tile.unit)
 }

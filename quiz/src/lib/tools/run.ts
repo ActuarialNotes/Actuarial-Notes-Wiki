@@ -1,6 +1,6 @@
 import { sourceOf, uncheckedWarning } from './bank'
 import { filedPlace, filedValue, filingLine, institutionName, periodLabel } from './filings'
-import { formatValue } from './format'
+import { formatValue, tileText } from './format'
 import { canonicalJson, sha256Hex } from './hash'
 import { normalizeInput } from './input'
 import { ENGINE_VERSION } from './registry'
@@ -87,7 +87,7 @@ export function runTool(spec: ToolSpec, raw: unknown): ToolResult {
       }
     : input
   const summary = output.summary
-    ?? `${spec.name}: ${output.tiles.map(t => `${t.label === 'Total' ? t.symbol : t.label} ${formatValue(t.value, t.unit)}`).join('; ')}.`
+    ?? `${spec.name}: ${output.tiles.map(t => `${t.label === 'Total' ? t.symbol : t.label} ${tileText(t)}`).join('; ')}.`
   return {
     tool: spec.id,
     version: spec.version,

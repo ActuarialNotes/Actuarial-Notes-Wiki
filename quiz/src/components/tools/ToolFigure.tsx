@@ -224,11 +224,11 @@ export function ToolFigure({
               if (v == null) return null
               const where = labelled ? `${figure.rowLabels![r]} at ${figure.colLabels![c]}: ` : ''
               return (
-                <g key={`${r}:${c}`} {...name(`${where}${formatValue(v, 'factor')}`)}>
+                <g key={`${r}:${c}`} {...name(`${where}${formatValue(v, figure.unit ?? 'factor')}`)}>
                   <rect x={x0 + c * cw + 1} y={y0 + r * ch + 1} width={cw - 2} height={ch - 2} rx={1.5} fill="hsl(var(--primary))" fillOpacity={share(v)} />
                   {printed && (
                     <text x={x0 + c * cw + cw / 2} y={y0 + r * ch + ch / 2 + 3.5} textAnchor="middle" fontSize={10} className="tabular-nums" fill={share(v) > 0.55 ? 'hsl(var(--primary-foreground))' : 'currentColor'}>
-                      {formatValue(v, 'factor')}
+                      {formatValue(v, figure.unit ?? 'factor')}
                     </text>
                   )}
                 </g>
@@ -333,6 +333,38 @@ export function ToolFigure({
               )}
             </g>
           ))}
+        </>
+      )
+      break
+    }
+    case 'quadrant': {
+      // Two by two: the run's kind filled, the others outlined.
+      const left = compact || !figure.yLabel ? pad.l : pad.l + 12
+      const bottom = compact || !figure.xLabel ? pad.b : 14
+      const top = compact ? pad.t : 4
+      const cw = (W - left - pad.r) / 2
+      const ch = (H - top - bottom) / 2
+      const cell = (k: number) => ({ x: left + (k % 2) * cw, y: top + Math.floor(k / 2) * ch })
+      body = (
+        <>
+          {figure.cells.map((nameText, k) => {
+            const { x, y } = cell(k)
+            const on = figure.active === k
+            return (
+              <g key={nameText} {...name(on ? `${nameText}: this one` : nameText)}>
+                <rect x={x + 1.5} y={y + 1.5} width={cw - 3} height={ch - 3} rx={compact ? 2 : 8} fill={on ? 'hsl(var(--primary))' : 'currentColor'} fillOpacity={on ? 0.9 : 0.06} stroke="currentColor" strokeOpacity={on ? 0 : 0.25} />
+                {!compact && (
+                  <text x={x + cw / 2} y={y + ch / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={on ? 700 : 500} fill={on ? 'hsl(var(--primary-foreground))' : 'currentColor'} fillOpacity={on ? 1 : 0.7}>{nameText}</text>
+                )}
+              </g>
+            )
+          })}
+          {!compact && figure.xLabel && figure.yLabel && (
+            <>
+              <text x={left + cw} y={H - 2} textAnchor="middle" fontSize={9} fill="currentColor" fillOpacity={0.6}>{figure.xLabel}</text>
+              <text x={pad.l + 6} y={top + ch} textAnchor="middle" fontSize={9} fill="currentColor" fillOpacity={0.6} transform={`rotate(-90 ${pad.l + 6} ${top + ch})`}>{figure.yLabel}</text>
+            </>
+          )}
         </>
       )
       break

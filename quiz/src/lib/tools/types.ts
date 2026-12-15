@@ -13,7 +13,7 @@
 import type { AssumptionSource } from './bank'
 import type { FiledSource } from './filings'
 
-export type PracticeArea = 'data' | 'reserving' | 'ratemaking' | 'distributions' | 'credibility' | 'finance' | 'capital'
+export type PracticeArea = 'data' | 'reserving' | 'ratemaking' | 'distributions' | 'credibility' | 'finance' | 'capital' | 'thinking'
 
 /** How a number is read and shown. A `percent` is stored as a decimal (0.05) and shown as 5%. */
 export type NumberUnit = 'percent' | 'money' | 'factor' | 'count' | 'years' | 'plain'
@@ -125,6 +125,12 @@ export interface Tile {
   label: string
   value: number
   unit: NumberUnit
+  /**
+   * A categorical answer's words ("Hard choice", "Complex"), printed in place
+   * of the value. `value` still carries a number (the category's index) for
+   * a chain or a comparison; `tileText` in `format.ts` is what every surface prints.
+   */
+  text?: string
 }
 
 /** A table the card draws and the export writes. Computed columns are flagged so the card shades them. */
@@ -217,6 +223,12 @@ export interface ToolSpec {
     /** Vault concept page names (Concepts/<name>.md). */
     concepts: string[]
     readings: { resource: string; locator: string }[]
+    /**
+     * The published framework a tool is adapted from, where it is one that
+     * no syllabus reading prints (the Thinking tools, after Untools): named
+     * and linked on the card, never passed off as the vault's own.
+     */
+    after?: { name: string; url: string }
   }
   next?: ToolHandoff[]
   /**

@@ -40,6 +40,7 @@ import {
   figuresFor,
   filedPlace,
   formatValue,
+  tileText,
   periodLabel,
   toolPath,
   toolSlug,
@@ -185,11 +186,11 @@ export function ToolTemplate({
     return () => io.disconnect()
   }, [])
   // A tool page remembers its answer for the catalogue's "Pick up where you left off".
-  const leadText = lead && !m.stale ? formatValue(lead.value, lead.unit) : null
+  const leadText = lead && !m.stale ? tileText(lead) : null
   useEffect(() => {
     if (persist && leadText) recordRecent(toolSlug(spec), leadText)
   }, [persist, leadText, spec])
-  const pinned = answerHidden && lead ? `${lead.symbol}\u0000${formatValue(lead.value, lead.unit)}` : null
+  const pinned = answerHidden && lead ? `${lead.symbol}\u0000${tileText(lead)}` : null
   useEffect(() => {
     if (!onPinAnswer) return
     if (!pinned) onPinAnswer(null)
@@ -242,7 +243,8 @@ export function ToolTemplate({
     ) : null
   const editField = editing ? m.scalars.find(f => f.key === editing) : undefined
   const area = AREAS.find(a => a.id === spec.area)?.label
-  const reading = readingLabel(spec.method.readings)
+  const after = spec.method.after
+  const reading = readingLabel(spec.method.readings) ?? (after ? `After ${after.name}` : null)
   const tested = checksFor(spec.id).length
   const notation = m.result ? spec.notation(m.result.input) : null
 
@@ -317,13 +319,13 @@ export function ToolTemplate({
               </p>
             )}
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <p className="text-[34px] font-bold leading-tight tracking-tight tabular-nums" data-testid="tool-tile">{formatValue(lead.value, lead.unit)}</p>
+              <p className="text-[34px] font-bold leading-tight tracking-tight tabular-nums" data-testid="tool-tile">{tileText(lead)}</p>
               {/* A span's length is drawn by the figure under it; it isn't said twice. */}
               {tiles.slice(1).filter(t => !(t.unit === 'years' && m.figure?.kind === 'span')).map(t => (
                 // Each figure beside the answer says what it is: its symbol and its words (v3 §2.6).
                 <p key={t.symbol + t.label} className="text-sm text-foreground">
                   <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label}{' '}
-                  <b className="font-semibold tabular-nums text-foreground" data-testid="tool-tile">{formatValue(t.value, t.unit)}</b>
+                  <b className="font-semibold tabular-nums text-foreground" data-testid="tool-tile">{tileText(t)}</b>
                 </p>
               ))}
             </div>
@@ -443,6 +445,13 @@ export function ToolTemplate({
         <ActionRow onClick={m.download} disabled={!m.result || m.stale}>Download .xlsx</ActionRow>
       </div>
 
+      {after && (
+        <p className="px-1 text-[13px] text-foreground" data-testid="tool-after">
+          Adapted from{' '}
+          <a href={after.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2">{after.name}</a>
+          .
+        </p>
+      )}
       {tested > 0 && (
         <p className="px-1 text-[13px] text-foreground" data-testid="tool-fine-print">
           Tested against {tested === 1 ? 'a published example' : `${tested} published examples`}

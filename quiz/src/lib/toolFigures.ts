@@ -57,7 +57,20 @@ export type FigureSpec =
       /** The y values are log10 of the quantity (a mortality curve): labels print 10^y. */
       yLog?: boolean
     }
-  | { kind: 'heat'; rows: (number | null)[][]; rowLabels?: string[]; colLabels?: string[] }
+  | { kind: 'heat'; rows: (number | null)[][]; rowLabels?: string[]; colLabels?: string[]; unit?: NumberUnit }
+  | {
+      /**
+       * A two-by-two of named kinds (the Hard Choice Model, Cynefin): the
+       * cells top left, top right, bottom left, bottom right, the run's kind
+       * filled.
+       */
+      kind: 'quadrant'
+      cells: [string, string, string, string]
+      active: number
+      /** Axis captions, where the two-by-two has axes (Cynefin's domains have none). */
+      xLabel?: string
+      yLabel?: string
+    }
   | { kind: 'flows'; items: { t: number; amount: number; pv: number }[] }
   | {
       kind: 'split'
@@ -213,6 +226,43 @@ function presentValues(flows: { time: number; amount: number }[], i: number): nu
 type Builder = (result: ToolResult) => FigureSpec | null
 
 const BUILDERS: Record<string, Builder> = {
+  // ── Thinking tools (docs/actuarial-tools.md §20) ──────────────────────────
+  'thinking.pre_mortem': r => {
+    // Likelihood down (5 at the top), impact across: how many failures sit in each cell.
+    const rows = Array.from({ length: 5 }, () => Array<number>(5).fill(0))
+    for (const g of r.values.grid as { likelihood: number; impact: number }[]) rows[5 - g.likelihood][g.impact - 1] += 1
+    return { kind: 'heat', rows, rowLabels: ['L5', 'L4', 'L3', 'L2', 'L1'], colLabels: ['I1', 'I2', 'I3', 'I4', 'I5'], unit: 'count' }
+  },
+  'thinking.second_order_thinking': r => {
+    const c = r.values.cumulative as number[]
+    return {
+      kind: 'lines',
+      series: [{ name: 'Net so far', points: [{ x: 0, y: 0 }, ...c.map((y, k) => ({ x: k + 1, y }))], role: 'base' }],
+      point: { x: c.length, y: num(r.values.net), name: 'N' },
+      level: { y: 0, name: 'Even' },
+      xTicks: c.map((_, k) => ({ x: k + 1, label: `Order ${k + 1}` })),
+      zero: true,
+      xUnit: 'count',
+      yUnit: 'plain',
+    }
+  },
+  'thinking.ishikawa_diagram': r => {
+    const by = r.values.by_category as Record<string, number>
+    return { kind: 'bars', labels: Object.keys(by), stacks: [{ name: 'Likelihood', values: Object.values(by), role: 'base' }], unit: 'count' }
+  },
+  'thinking.cynefin_framework': r => ({ kind: 'quadrant', cells: ['Complex', 'Complicated', 'Chaotic', 'Clear'], active: num(r.values.quadrant) }),
+  'thinking.hard_choice_model': r => ({
+    kind: 'quadrant',
+    cells: ['Hard choice', 'Big choice', 'Apples and oranges', 'No-brainer'],
+    active: num(r.values.quadrant),
+    xLabel: 'Easier to compare →',
+    yLabel: 'Impact ↑',
+  }),
+  'thinking.decision_matrix': r => {
+    const ranking = r.values.ranking as { option: string; total: number }[]
+    return { kind: 'bars', labels: ranking.map(o => o.option), stacks: [{ name: 'Score', values: ranking.map(o => o.total), role: 'base' }], unit: 'plain' }
+  },
+
   // ── Data Sources ─────────────────────────────────────────────────────────
   // Mortality over the whole table on a log scale (it rises roughly
   // exponentially with age), the ages read highlighted.

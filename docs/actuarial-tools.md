@@ -1682,3 +1682,21 @@ columns and name the columns a formula cites; a Data Source asks its question be
 Bond Price solves for any of its unknowns (`ToolSpec.solveFor`), Bornhuetter-Ferguson shows the
 reserving chain, Insurer Return sets capital against the minimum, and the catalogue leads with
 area chips and the tools used last.
+
+## 20. Thinking tools, after Untools (2026-12-15)
+
+[Untools](https://untools.co/)' frameworks, each cut to one question, the reader's own ratings in
+and one answer out (`area: 'thinking'`, `lib/tools/thinking/`). Every rating is a judgment. The
+card credits Untools (`ToolSpec.method.after`). A categorical answer is a tile with `text`, printed
+through `tileText`; a two-by-two is the figure kind `quadrant`.
+
+| Tool | Takes | Answers |
+|---|---|---|
+| Pre-mortem | Each failure's likelihood and impact, 1–5 | The biggest risk, L × I |
+| Second-Order Thinking | Each effect's order and score, −5 to 5 | The net at first and in the end |
+| Ishikawa Diagram | Each cause's category and likelihood, 1–5 | The cause to check first |
+| Cynefin Framework | How well cause and effect can be seen | The domain and its response |
+| Hard Choice Model | Impact and comparability, 1–5 | The kind of decision |
+| Decision Matrix | Weights and scores | The best option (Untools' example: Framer 44) |
+
+The rest of the list is roadmap A17.

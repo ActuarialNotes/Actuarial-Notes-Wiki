@@ -83,11 +83,33 @@ interface AnswerInput {
   isCorrect: boolean
   isHard: boolean
   at: Date
+  /**
+   * The question was not answered in the last FRESH_AFTER_DAYS days
+   * (lib/masteryCredit.ts). Only a fresh answer moves the level up or drops it
+   * one level; three misses in a row forget a concept either way. Defaults to true.
+   */
+  fresh?: boolean
+}
+
+/**
+ * Whether a wrong answer drops `state` one level: a fresh question, a concept at
+ * Level 2 or 3 learned on an earlier day, whose last answer was right (so a run
+ * of misses drops it once, and the three-in-a-row rule takes it from there),
+ * and only while the lower level's decay window since the last right answer is
+ * still open — past it, decay would take the concept down a second level at
+ * once. Level 1 never drops on one answer: that is the three-in-a-row rule's.
+ */
+function dropsOnMiss(record: ConceptMasteryRecord, at: Date, learnedToday: boolean): MasteryState | null {
+  if (learnedToday || record.incorrect_streak > 0 || !record.last_correct_at) return null
+  const ageDays = (at.getTime() - new Date(record.last_correct_at).getTime()) / MS_PER_DAY
+  if (record.state === 'level3' && ageDays < DECAY_DAYS_LEVEL2) return 'level2'
+  if (record.state === 'level2' && ageDays < DECAY_DAYS_LEVEL1) return 'level1'
+  return null
 }
 
 export function applyAnswer(
   prev: ConceptMasteryRecord,
-  { isCorrect, isHard, at }: AnswerInput,
+  { isCorrect, isHard, at, fresh = true }: AnswerInput,
 ): ConceptMasteryRecord {
   // Decay first so a stale Strong record doesn't skip the Forgotten checkpoint
   // when the user finally gets back to it.
@@ -106,7 +128,12 @@ export function applyAnswer(
     last_attempted_at: atIso,
   }
 
-  if (isCorrect) {
+  if (isCorrect && !fresh) {
+    // A question answered again inside the window: remembered, not worked
+    // out. It ends a run of misses and moves nothing else — not the count, not
+    // the level, and not the decay clock, which only a fresh right answer resets.
+    next.incorrect_streak = 0
+  } else if (isCorrect) {
     // A concept may only advance one level per calendar day. If the concept
     // was already answered correctly today (last_correct_at is today's date),
     // it already used its daily advance — lock the state until tomorrow.
@@ -128,6 +155,8 @@ export function applyAnswer(
     // before this quiz cannot skip straight to 'forgotten' just because the user
     // answered correctly once and then failed the streak threshold.
     const lastCorrectDate = localDayOf(decayed.last_correct_at)
+    const dropped = fresh ? dropsOnMiss(decayed, at, lastCorrectDate === todayDate) : null
+    if (dropped) next.state = dropped
     if (
       next.incorrect_streak >= FORGET_FAIL_STREAK &&
       decayed.state !== 'new' &&

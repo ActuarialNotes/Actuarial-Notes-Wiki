@@ -61,6 +61,7 @@ import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
 import { drawSessionQuiz, type QuestionHistory } from '@/lib/sessionDraw'
+import { localAnsweredAt } from '@/lib/masteryCredit'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 /** Outstanding misses read for Fix: everything waiting, bounded. */
@@ -178,11 +179,19 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // Each question's last answer: a question answered right is asked again only
   // when nothing else covers its concept (`lib/sessionDraw.ts`).
   const { byQuestionId: attempts, loading: attemptsLoading } = useQuestionAttempts()
+  // A visitor's answers are only in this browser's record (lib/masteryCredit.ts),
+  // which also stands in for an account's while its history loads.
   const history = useMemo(() => {
     const map = new Map<string, QuestionHistory>()
     for (const [id, a] of attempts) map.set(id, { lastCorrect: a.last_correct, lastAnsweredAt: a.last_answered_at })
+    for (const [id, at] of localAnsweredAt(userId ?? '')) {
+      const known = map.get(id)
+      if (!known || known.lastAnsweredAt < at) map.set(id, { lastCorrect: known?.lastCorrect ?? false, lastAnsweredAt: at })
+    }
     return map
-  }, [attempts])
+    // todayAnsweredIds: a quiz finished here has written to the browser's record.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempts, userId, todayAnsweredIds])
 
   const pace = paceForExam(examLabel)
   const examQuestions = useMemo(

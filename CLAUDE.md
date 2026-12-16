@@ -1780,11 +1780,13 @@ Other important `lib/` modules:
   the concept popup.
 - `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
-  plan by) draws today's session as one quiz — the misses, crediting the concepts they are on; the
+  plan by) draws today's session as one quiz. A question covers only the concepts an answer on it
+  would move (`credited`, and only when last answered outside the 21-day window — `lib/masteryCredit.ts`,
+  below): the misses, an old one crediting its concepts and a recent one covering nothing; the
   fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
-  pick), reaching first for one never answered or missed last time, then one **answered right
-  before** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
-  one answered today (`QuestionHistory` from `useQuestionAttempts`); and a top-up only for a
+  pick), reaching first for one never answered or answered outside the window, then one **answered
+  inside it** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
+  one answered today (`QuestionHistory` from `useQuestionAttempts` and the browser's record); and a top-up only for a
   length in minutes (`fill`). `planSessionQuiz` (`sessionIntro.ts`) names each question and
   returns the record the intro plays (the pool, each pick and what it covered first, the
   questions held back). One more rule: no question brings in a New concept outside today's
@@ -1806,6 +1808,16 @@ Other important `lib/` modules:
   and is no part of Done. A resource page's link is a mention, not always where a concept is
   taught, which is the open content item (roadmap L30). Pure and tested;
   `e2e/today-readings.spec.ts`.
+- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "What an
+  answer counts for"): an answer moves a question's **main concept** (the one its `topic` names, else
+  its first link) and any tagged concept no question in its bank mainly tests — never every tagged
+  concept — worked out when the bank is parsed (`withCreditedLinks` in `parseAllQuestions`, carried
+  as `Question.credited`; nothing is written to a question file). And only a **fresh** answer moves
+  a level: a question answered again within `FRESH_AFTER_DAYS` (21) moves nothing (`isFreshAnswer`,
+  `fresh` on `applyAnswer`), judged from `question_responses` and this browser's own record
+  (`localAnsweredAt`). A fresh miss drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`).
+  Coverage (`selectQuestionsForCoverage`, `drawSessionQuiz`) counts only credited concepts.
+  `masteryCredit.test.ts` holds the bank to leaving no tagged concept that no answer can move.
 - `examFocus.ts` — the **exam in focus** and the **exam switcher** (`docs/redesign-spec.md` §6
   and §8, Phase E, built). One exam every place opens on: always one of the reader's exams, the
   one last used (`resolveFocus`; the nearest date the first time), kept on the account

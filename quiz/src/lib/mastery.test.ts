@@ -439,3 +439,58 @@ describe('one level per local calendar day', () => {
     expect(r.state).toBe('level2')
   })
 })
+
+describe('fresh answers and drops (lib/masteryCredit.ts)', () => {
+  const daysAgo = (d: number) => new Date(NOW.getTime() - d * 24 * 60 * 60 * 1000).toISOString()
+  const repeat = (prev: ConceptMasteryRecord, isCorrect: boolean) =>
+    applyAnswer(prev, { isCorrect, isHard: false, at: NOW, fresh: false })
+
+  it('moves nothing on a right answer to a question answered inside the window', () => {
+    const prev = rec({ state: 'level1', correct_count: 1, last_correct_at: daysAgo(2), incorrect_streak: 2 })
+    const next = repeat(prev, true)
+    expect(next.state).toBe('level1')
+    expect(next.correct_count).toBe(1)
+    expect(next.last_correct_at).toBe(prev.last_correct_at)
+    expect(next.incorrect_streak).toBe(0)
+    expect(next.last_attempted_at).toBe(NOW.toISOString())
+  })
+
+  it('does not collect a New concept on a repeat', () => {
+    expect(repeat(rec(), true).state).toBe('new')
+  })
+
+  it('drops Level 3 to Level 2 on a fresh miss after a right answer', () => {
+    const prev = rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5) })
+    expect(wrong(prev).state).toBe('level2')
+  })
+
+  it('drops Level 2 to Level 1 on a fresh miss within a week of the last right answer', () => {
+    expect(wrong(rec({ state: 'level2', correct_count: 2, last_correct_at: daysAgo(3) })).state).toBe('level1')
+  })
+
+  it('never drops Level 1 on one answer', () => {
+    expect(wrong(rec({ state: 'level1', correct_count: 1, last_correct_at: daysAgo(3) })).state).toBe('level1')
+  })
+
+  it('drops once per run of misses, then forgets on the third', () => {
+    let r = rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5) })
+    r = wrong(r)
+    expect(r.state).toBe('level2')
+    r = wrong(r)
+    expect(r.state).toBe('level2')
+    r = wrong(r)
+    expect(r.state).toBe('forgotten')
+  })
+
+  it('does not drop on a repeat, a concept learned today, or one decay would drop again', () => {
+    expect(repeat(rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5) }), false).state).toBe('level3')
+    expect(wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: NOW.toISOString() })).state).toBe('level3')
+    // Level 3 twenty days on: Level 2's window has passed, so a drop would show as Level 1.
+    expect(wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(20) })).state).toBe('level3')
+  })
+
+  it('earns the level back with the next fresh right answer', () => {
+    const dropped = wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5) }))
+    expect(correct(dropped).state).toBe('level3')
+  })
+})

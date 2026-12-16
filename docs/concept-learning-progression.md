@@ -12,6 +12,13 @@ Every concept in the quiz system moves through a five-state mastery ladder. The 
 | **Level 3** | Mastered — answered correctly three or more times |
 | **Forgotten** | Mastery was lost due to inactivity or a run of failures |
 
+## What an answer counts for
+
+Two rules decide whether an answer moves a level at all (`quiz/src/lib/masteryCredit.ts`, 2026-12-16):
+
+- **A question moves its main concept, not everything it is tagged with.** A question is tagged with two to six concepts as often as not, but it mainly tests one: the concept its `topic` names, else its first link (in 4,339 of the bank's 4,426 questions those are the same). An answer moves that concept, and with it any tagged concept that is the main concept of no question in the same bank: more than half of the tagged concepts (1,144 of 2,203) are never a question's main one, and crediting main concepts alone would have left them at New for good. The other tagged concepts are not touched. Nothing is written into a question file, which would put its fact check out of date; the bank's parser works the credited links out (`withCreditedLinks`) and carries them on the question as `credited`. A question made outside the parsed bank — a Tutor part, which already carries only its own concepts — credits everything it is tagged with. `masteryCredit.test.ts` holds the bank to one rule: every concept a bank tags is credited by some question in it.
+- **Only a fresh answer moves a level.** A question answered again within **21 days** (`FRESH_AFTER_DAYS`) is remembered, not worked out: a right answer on it ends a run of misses and does nothing else — no count, no level, no reset of the decay clock. When each question was last answered comes from the account's `question_responses` (signed in) and this browser's own record (`actuarial_question_answered_v1`, kept for the window only), the later of the two; a quiz finished signed out keeps it on the stored session (`answeredBefore`), so the sync at sign-in judges freshness as the quiz did. This covers Fix mistakes, *Try a similar one* and any question asked again.
+
 ## Advancing Through the Levels
 
 Correct answers move a concept up the ladder. A few rules keep the progression meaningful:
@@ -21,9 +28,19 @@ Correct answers move a concept up the ladder. A few rules keep the progression m
 - **Level 2 → Level 3**: At least 3 total correct answers. Difficulty does not matter — an earlier version of the ladder also required one hard-difficulty correct answer, but many concepts have no hard question in the bank, which made Level 3 unreachable for them. Question difficulty is still recorded (`hard_correct_count`) as a statistic and still weights XP; it just doesn't gate promotion.
 - **One advance per day**: A concept can only move up one level per calendar day — your *local* day, the same one the study plan schedules in — regardless of how many questions you answer. If you answer a concept correctly multiple times in a session, the later answers still count toward your totals — they just don't trigger another level jump until tomorrow.
 
+## Falling Back: A Miss
+
+A wrong answer on a fresh question drops a concept **one level** — Level 3 to Level 2, Level 2 to Level 1 — when all of these hold:
+
+- the concept was learned on an earlier day (a level reached today is not taken back on the same day),
+- its last answer was right, so a run of misses drops it once and the rule below takes it from there,
+- and the lower level's decay window since the last right answer is still open (under 14 days for Level 3, under 7 for Level 2). Past it, decay would take the concept down a second level the moment it is next read, so the miss drops nothing and decay does the work.
+
+Level 1 never drops on one answer. The next fresh right answer earns the level back (the count still stands).
+
 ## Falling Back: Failures
 
-Three consecutive incorrect answers on a concept that you previously learned (Level 1 or above) drop it to **Forgotten**. This only triggers if the concept was learned on a prior day; a concept you first encountered today cannot be forgotten in the same session.
+Three consecutive incorrect answers (fresh or not) on a concept that you previously learned (Level 1 or above) drop it to **Forgotten**. This only triggers if the concept was learned on a prior day; a concept you first encountered today cannot be forgotten in the same session.
 
 A forgotten concept re-enters the ladder on your next correct answer, just like a new one — you earn Level 3 back from scratch.
 

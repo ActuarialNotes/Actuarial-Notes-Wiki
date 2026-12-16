@@ -170,6 +170,23 @@ describe('a visitor\'s mastery is kept in the browser', () => {
   })
 })
 
+describe('what an answer counts for (lib/masteryCredit.ts, guest)', () => {
+  it('moves only the concepts a question credits', async () => {
+    const q = { ...question('q1', 'Accumulation Function'), wiki_link: ['Accumulation Function', 'Annuity'], credited: ['Accumulation Function'] }
+    await finish([[q, 'A']])
+    expect(readLocalMastery(GUEST_MASTERY_ID).map(r => r.concept_slug)).toEqual(['Accumulation Function'])
+  })
+
+  it('moves nothing on a question answered again inside the window', async () => {
+    await finish([[question('q1', 'Accumulation Function'), 'A']])
+    const first = readLocalMastery(GUEST_MASTERY_ID)
+    await finish([[question('q1', 'Accumulation Function'), 'A']], first)
+    expect(readLocalMastery(GUEST_MASTERY_ID)[0]).toMatchObject({ correct_count: 1 })
+    // The quiz waiting to be synced carries when it was last answered before.
+    expect(Object.keys(readLastSession()?.answeredBefore ?? {})).toEqual(['q1'])
+  })
+})
+
 describe('a quiz in progress is kept for a reload', () => {
   it('is written as it is answered and cleared when it is left', () => {
     const qs = [question('q1', 'Concepts/Annuity'), question('q2', 'Concepts/Annuity')]

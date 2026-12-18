@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a2e1688cc70a25ef4604b8ab9197b52ee5651cfa16c3f2e783b7983c3bfffe53
+  content_hash: sha256:0f04efddae72cf7e565ed6ca5a6f98bbcba3f7f535d658fbfa5f5e47a735f0c7
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.7 pp.95-97 (PDF 101-103), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -26,10 +26,13 @@ verification:
 
 The [[IBNR]] is the ultimate losses less the reported losses. Development has two drivers. **Pure IBNR** is claims that occurred but have not yet been reported. **IBNER**, incurred but not enough reported, is the development on claims already known, as [[Case Reserves|case reserves]] are re-estimated toward settlement. A reported triangle by accident year captures both.
 
-> [!example]- Reported losses for Accident Year 2024 at 12 months are $\$4{,}200{,}000$. The selected age-to-age factors are 1.650 from 12 to 24 months, 1.220 from 24 to 36, 1.080 from 36 to 48 and 1.030 from 48 to 60, with a tail factor of 1.015. What are the ultimate losses and the IBNR? {Example}
-> - The CDF from 12 months is the product of every later factor and the tail, $1.650 \times 1.220 \times 1.080 \times 1.030 \times 1.015 = 2.2729$.
-> - The ultimate losses are $4{,}200{,}000 \times 2.2729 = \$9{,}546{,}180$.
-> - The IBNR is $9{,}546{,}180 - 4{,}200{,}000 = \$5{,}346{,}180$.
+> [!example]- What are the ultimate losses and the IBNR? {Example}
+> Reported losses for Accident Year 2024 at 12 months are $\$4{,}200{,}000$. The selected age-to-age factors are 1.650 from 12 to 24 months, 1.220 from 24 to 36, 1.080 from 36 to 48 and 1.030 from 48 to 60, with a tail factor of 1.015.
+>
+> > [!answer]-
+> > - The CDF from 12 months is the product of every later factor and the tail, $1.650 \times 1.220 \times 1.080 \times 1.030 \times 1.015 = 2.2729$.
+> > - The ultimate losses are $4{,}200{,}000 \times 2.2729 = \$9{,}546{,}180$.
+> > - The IBNR is $9{,}546{,}180 - 4{,}200{,}000 = \$5{,}346{,}180$.
 
 ## Leverage at early maturities
 

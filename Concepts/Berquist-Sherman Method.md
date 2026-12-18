@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3db440427c0cb803b58a564b667c92a8f8087011994e911af576b5bdb0047e0d
+  content_hash: sha256:dcec48842a841f5b5a80a1cbfc69670c9421f6e261d3c10f5dc732c3369f92f4
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.13 Berquist-Sherman Techniques, PDF pp.289-298 (printed 283-292): case adequacy adjustment, settlement rate adjustment (pp.288-290), XYZ Insurer combined adjustment (p.292), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -30,18 +30,21 @@ Each cell of the adjusted reported triangle is then
 
 The latest diagonal is unchanged. Age-to-age factors are selected from the adjusted triangle and applied to the latest reported claims as in the [[Chain Ladder Method|development technique]]. Raising the older years' reported claims while leaving the latest diagonal alone lowers the factors after a strengthening, so the projected ultimate falls. The adjusted factors can also give the percent unreported in the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] method.
 
-> [!example]- At 12 months the average case outstanding per open claim is $\$4{,}000$, $\$4{,}200$ and $\$5{,}500$ for AY 2022, 2023 and 2024, with 250 open claims and $\$300{,}000$ paid in each year. The severity trend is 5%. What is the adjusted 12-month reported column? {Example}
-> - The latest average, $\$5{,}500$, rose 31% in a year, far above the 5% trend, so case reserves were strengthened.
-> - AY 2023's adjusted average is $5{,}500/1.05 = \$5{,}238$, and AY 2022's is $5{,}500/1.05^2 = \$4{,}989$.
+> [!example]- What is the adjusted 12-month reported column? {Example}
+> At 12 months the average case outstanding per open claim is $\$4{,}000$, $\$4{,}200$ and $\$5{,}500$ for AY 2022, 2023 and 2024, with 250 open claims and $\$300{,}000$ paid in each year. The severity trend is 5%.
 >
-> | AY | Adjusted average | Adjusted case | Adjusted reported |
-> | --- | --- | --- | --- |
-> | 2022 | $\$4{,}989$ | $\$1{,}247{,}250$ | $\$1{,}547{,}250$ |
-> | 2023 | $\$5{,}238$ | $\$1{,}309{,}500$ | $\$1{,}609{,}500$ |
-> | 2024 | $\$5{,}500$ | $\$1{,}375{,}000$ | $\$1{,}675{,}000$ |
->
-> - The adjusted case is the adjusted average times 250 open claims, and the adjusted reported claims add the $\$300{,}000$ paid.
-> - The older years rise about 19% from their actual $\$1{,}300{,}000$ and $\$1{,}350{,}000$, and AY 2024 is unchanged.
+> > [!answer]-
+> > - The latest average, $\$5{,}500$, rose 31% in a year, far above the 5% trend, so case reserves were strengthened.
+> > - AY 2023's adjusted average is $5{,}500/1.05 = \$5{,}238$, and AY 2022's is $5{,}500/1.05^2 = \$4{,}989$.
+> >
+> > | AY | Adjusted average | Adjusted case | Adjusted reported |
+> > | --- | --- | --- | --- |
+> > | 2022 | $\$4{,}989$ | $\$1{,}247{,}250$ | $\$1{,}547{,}250$ |
+> > | 2023 | $\$5{,}238$ | $\$1{,}309{,}500$ | $\$1{,}609{,}500$ |
+> > | 2024 | $\$5{,}500$ | $\$1{,}375{,}000$ | $\$1{,}675{,}000$ |
+> >
+> > - The adjusted case is the adjusted average times 250 open claims, and the adjusted reported claims add the $\$300{,}000$ paid.
+> > - The older years rise about 19% from their actual $\$1{,}300{,}000$ and $\$1{,}350{,}000$, and AY 2024 is unchanged.
 
 ## Detecting a change in case adequacy or settlement rate
 
@@ -52,11 +55,14 @@ The adjustments are needed when the claims department reports, and the diagnosti
 
 A change in case adequacy distorts the reported projections, and the paid development and [[Expected Loss Method|expected claims]] techniques are unaffected. A change in settlement rate distorts the paid projections, and the reported development technique is largely unaffected, because reported claims include case reserves whether or not a claim has closed. Either adjustment addresses claims practice, not a change in the legal environment.
 
-> [!example]- For a liability book at 24 months, average case outstanding is $\$12{,}000$, $\$12{,}600$, $\$13{,}100$ and $\$13{,}700$ for AY 2021 to 2024. The ratio of closed to reported counts is 58%, 59%, 67% and 74%, and paid over reported claims is 0.42, 0.43, 0.52 and 0.61. Which adjustment applies? {Example}
-> - Average case outstanding grows about 4.5% a year, steadily, so case adequacy has not changed.
-> - The closed-to-reported ratio has risen from 58% to 74% and paid-to-reported with it, so claims are closing faster.
-> - Historical paid factors were built on years that had paid less by 24 months, so they over-develop the latest paid diagonal.
-> - The settlement rate adjustment applies to the paid triangle, with the reported development technique as the check.
+> [!example]- Which adjustment applies? {Example}
+> For a liability book at 24 months, average case outstanding is $\$12{,}000$, $\$12{,}600$, $\$13{,}100$ and $\$13{,}700$ for AY 2021 to 2024. The ratio of closed to reported counts is 58%, 59%, 67% and 74%, and paid over reported claims is 0.42, 0.43, 0.52 and 0.61.
+>
+> > [!answer]-
+> > - Average case outstanding grows about 4.5% a year, steadily, so case adequacy has not changed.
+> > - The closed-to-reported ratio has risen from 58% to 74% and paid-to-reported with it, so claims are closing faster.
+> > - Historical paid factors were built on years that had paid less by 24 months, so they over-develop the latest paid diagonal.
+> > - The settlement rate adjustment applies to the paid triangle, with the reported development technique as the check.
 
 ## The settlement rate adjustment
 
@@ -75,11 +81,14 @@ The adjusted paid claims are read off the year's relationship between cumulative
 
 An adjusted count between two actual counts is interpolated on their curve, and one outside them is extrapolated from the closest pair. Linear interpolation is the simpler alternative. The latest diagonal is unchanged, and the paid factors are selected from the adjusted triangle. The key assumption is that a higher share of claims closed means a higher share of ultimate claims paid. A shift toward settling larger claims first breaks it, and the adjustment then makes the years less comparable.
 
-> [!example]- AY 2022 had closed 300 claims and paid $\$1{,}200{,}000$ at 12 months, and closed 600 and paid $\$3{,}000{,}000$ at 24 months. Its ultimate counts are 1,000 and the latest diagonal's disposal rate at 12 months is 40%. What are its adjusted closed counts and paid claims at 12 months? {Example}
-> - The adjusted closed counts are $0.40 \times 1{,}000 = 400$, between the actual 300 and 600.
-> - Through the two points, $b = \ln(3{,}000{,}000/1{,}200{,}000)/300 = 0.0030543$ and $a = 1{,}200{,}000/e^{300b} = 480{,}000$.
-> - The adjusted paid claims are $480{,}000 \times e^{400b} = \$1{,}628{,}651$.
-> - Linear interpolation would give $1{,}200{,}000 + \tfrac{100}{300} \times 1{,}800{,}000 = \$1{,}800{,}000$.
+> [!example]- What are its adjusted closed counts and paid claims at 12 months? {Example}
+> AY 2022 had closed 300 claims and paid $\$1{,}200{,}000$ at 12 months, and closed 600 and paid $\$3{,}000{,}000$ at 24 months. Its ultimate counts are 1,000 and the latest diagonal's disposal rate at 12 months is 40%.
+>
+> > [!answer]-
+> > - The adjusted closed counts are $0.40 \times 1{,}000 = 400$, between the actual 300 and 600.
+> > - Through the two points, $b = \ln(3{,}000{,}000/1{,}200{,}000)/300 = 0.0030543$ and $a = 1{,}200{,}000/e^{300b} = 480{,}000$.
+> > - The adjusted paid claims are $480{,}000 \times e^{400b} = \$1{,}628{,}651$.
+> > - Linear interpolation would give $1{,}200{,}000 + \tfrac{100}{300} \times 1{,}800{,}000 = \$1{,}800{,}000$.
 
 ## Both adjustments together
 

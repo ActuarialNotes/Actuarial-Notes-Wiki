@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:59ecd6ad9d412d04c3f5a72cfde88fb6a0aaa2f6e472476f28703a5f57ca9dfa
+  content_hash: sha256:307ac37e54d041faaa44d51b467adf8bccb04100127df5a2e8f585ec4c36ef96
   sources:
     - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on the NTNU TMA4265 page; an edition earlier than the 11th-13th the 2026 outline lists), p.185 (P_ij >= 0, rows sum to 1), Ex. 4.4 pp.186-187 (two-day dependence made Markov by a four-state chain), §4.2 pp.189-191 (Chapman-Kolmogorov; P{X_n = j} = Σ_i α_i P^n_ij), p.203 (finite-state: recurrent states are positive recurrent), Thm 4.1 and Remark (iii) p.205 (unique stationary solution for an irreducible positive recurrent chain), Exercise 20 p.266 (doubly stochastic), sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-05), ch.16 §3 Discrete-Time Markov Chains (P_n = P^n; 'Doubly Stochastic Matrices': uniform invariant on a finite S), sha256:808118b103e17cd5e31115b953663b0d8ff94da21f432e6fe7c104e9300380f0 — https://www.randomservices.org/random/markov/Discrete.html"
@@ -30,12 +30,15 @@ Every entry is nonnegative, and each row sums to 1 because from state $i$ the ch
 
 The columns need not sum to 1.
 
-> [!example]- Each year a policyholder is claim-free (state 0) or has a claim (state 1). A claim-free policyholder has a claim the next year with probability 0.1, and a policyholder with a claim has a claim the next year with probability 0.3. What is the transition probability matrix? {Example}
-> - Row 0 is the distribution of next year's state for a claim-free policyholder: $P_{01} = 0.1$, and its complement is $P_{00} = 1 - 0.1 = 0.9$.
-> - Row 1 is the distribution for a policyholder with a claim: $P_{11} = 0.3$ and $P_{10} = 1 - 0.3 = 0.7$.
-> - The transition probability matrix is therefore
+> [!example]- What is the transition probability matrix? {Example}
+> Each year a policyholder is claim-free (state 0) or has a claim (state 1). A claim-free policyholder has a claim the next year with probability 0.1, and a policyholder with a claim has a claim the next year with probability 0.3.
 >
-> $$\mathbf{P} = \begin{bmatrix} 0.9 & 0.1 \\ 0.7 & 0.3 \end{bmatrix}$$
+> > [!answer]-
+> > - Row 0 is the distribution of next year's state for a claim-free policyholder: $P_{01} = 0.1$, and its complement is $P_{00} = 1 - 0.1 = 0.9$.
+> > - Row 1 is the distribution for a policyholder with a claim: $P_{11} = 0.3$ and $P_{10} = 1 - 0.3 = 0.7$.
+> > - The transition probability matrix is therefore
+> >
+> > $$\mathbf{P} = \begin{bmatrix} 0.9 & 0.1 \\ 0.7 & 0.3 \end{bmatrix}$$
 
 ## The distribution of the state after one step
 
@@ -45,7 +48,9 @@ By the [[The Law of Total Probability|law of total probability]] over the curren
 
 In matrix form, the row vector of the probabilities $P(X_n = i)$ multiplied by $\mathbf{P}$ gives the row vector of the probabilities $P(X_{n+1} = j)$.
 
-> [!example]- Policyholders move each year among Low, Medium and High risk tiers. This year 50% are Low, 40% Medium and 10% High. What is next year's mix? {Example}
+> [!example]- What is next year's mix? {Example}
+> Policyholders move each year among Low, Medium and High risk tiers. This year 50% are Low, 40% Medium and 10% High.
+>
 > The transition probabilities are:
 >
 > | From \ To | Low | Medium | High |
@@ -54,10 +59,11 @@ In matrix form, the row vector of the probabilities $P(X_n = i)$ multiplied by $
 > | Medium | 0.20 | 0.70 | 0.10 |
 > | High | 0 | 0.30 | 0.70 |
 >
-> - Low next year: $0.50(0.85) + 0.40(0.20) + 0.10(0) = 0.505$.
-> - Medium next year: $0.50(0.15) + 0.40(0.70) + 0.10(0.30) = 0.385$.
-> - High next year: $0.50(0) + 0.40(0.10) + 0.10(0.70) = 0.110$.
-> - Next year's mix is 50.5% Low, 38.5% Medium and 11.0% High, which sums to 1.
+> > [!answer]-
+> > - Low next year: $0.50(0.85) + 0.40(0.20) + 0.10(0) = 0.505$.
+> > - Medium next year: $0.50(0.15) + 0.40(0.70) + 0.10(0.30) = 0.385$.
+> > - High next year: $0.50(0) + 0.40(0.10) + 0.10(0.70) = 0.110$.
+> > - Next year's mix is 50.5% Low, 38.5% Medium and 11.0% High, which sums to 1.
 
 ## Absorbing states
 
@@ -77,29 +83,35 @@ The probability that a chain starting in state $i$ stays outside a set of states
 
 Each step uses only the transitions into states outside $A$. The probability of entering $A$ at least once in the two steps is the complement.
 
-> [!example]- A policyholder in the risk tiers above is Low this year. What is the probability that the policyholder is High in at least one of the next two years? {Example}
-> - The set to avoid is $A = \{\text{High}\}$, so each step may go only to Low or Medium.
-> - From Low, the policyholder stays Low with probability 0.85 and then avoids High with probability $0.85 + 0.15 = 1$.
-> - From Low, the policyholder moves to Medium with probability 0.15 and then avoids High with probability $0.20 + 0.70 = 0.90$.
-> - The probability of avoiding High for two years is $0.85(1) + 0.15(0.90) = 0.985$.
-> - The probability of being High in at least one of the two years is $1 - 0.985 = 0.015$.
+> [!example]- What is the probability that the policyholder is High in at least one of the next two years? {Example}
+> A policyholder in the risk tiers above is Low this year.
+>
+> > [!answer]-
+> > - The set to avoid is $A = \{\text{High}\}$, so each step may go only to Low or Medium.
+> > - From Low, the policyholder stays Low with probability 0.85 and then avoids High with probability $0.85 + 0.15 = 1$.
+> > - From Low, the policyholder moves to Medium with probability 0.15 and then avoids High with probability $0.20 + 0.70 = 0.90$.
+> > - The probability of avoiding High for two years is $0.85(1) + 0.15(0.90) = 0.985$.
+> > - The probability of being High in at least one of the two years is $1 - 0.985 = 0.015$.
 
 ## Defining the states from the history
 
 When the probability of the next step depends on more of the history than the current state, the process is not a Markov chain as stated. It becomes one when each state records the part of the history that the probabilities depend on, such as the outcomes of the last two periods or the length of a current winning streak.
 
-> [!example]- A team wins its next game with probability 0.5 after a loss, 0.6 after one win, and 0.7 after two or more consecutive wins. It just lost. What is the probability that it wins the game after next? {Example}
-> - The probability of a win depends on the current streak, so the states are L (a loss), W1 (one win) and W2 (two or more consecutive wins).
-> - A win moves L to W1, W1 to W2 and W2 to W2, and a loss moves every state to L.
+> [!example]- What is the probability that it wins the game after next? {Example}
+> A team wins its next game with probability 0.5 after a loss, 0.6 after one win, and 0.7 after two or more consecutive wins. It just lost.
 >
-> | From \ To | L | W1 | W2 |
-> | --- | --- | --- | --- |
-> | L | 0.5 | 0.5 | 0 |
-> | W1 | 0.4 | 0 | 0.6 |
-> | W2 | 0.3 | 0 | 0.7 |
->
-> - After the next game the team is in L with probability 0.5 and in W1 with probability 0.5.
-> - It wins the game after next with probability $0.5(0.5) + 0.5(0.6) = 0.55$.
+> > [!answer]-
+> > - The probability of a win depends on the current streak, so the states are L (a loss), W1 (one win) and W2 (two or more consecutive wins).
+> > - A win moves L to W1, W1 to W2 and W2 to W2, and a loss moves every state to L.
+> >
+> > | From \ To | L | W1 | W2 |
+> > | --- | --- | --- | --- |
+> > | L | 0.5 | 0.5 | 0 |
+> > | W1 | 0.4 | 0 | 0.6 |
+> > | W2 | 0.3 | 0 | 0.7 |
+> >
+> > - After the next game the team is in L with probability 0.5 and in W1 with probability 0.5.
+> > - It wins the game after next with probability $0.5(0.5) + 0.5(0.6) = 0.55$.
 
 ## Doubly stochastic matrices
 
@@ -109,7 +121,10 @@ A transition probability matrix is doubly stochastic when each of its columns al
 
 For a chain with $M$ states, the uniform distribution $\pi_j = 1/M$ is a [[Stationary Distribution|stationary distribution]] exactly when $\mathbf{P}$ is doubly stochastic. If the chain is irreducible, it is then the only stationary distribution, so the limiting probabilities of all the states are equal exactly when every column sums to 1.
 
-> [!example]- A three-state Markov chain has limiting probabilities that are all equal. Row 2 of its transition probability matrix is $(1/4, 1/2, w)$, and row 3 is $(x, y, z)$. Column 3 has $P_{13} = 0$. What is $z$? {Example}
-> - Equal limiting probabilities mean that every column of $\mathbf{P}$ sums to 1.
-> - Row 2 sums to 1, so $w = 1 - \frac14 - \frac12 = \frac14$.
-> - Column 3 sums to 1, so $0 + w + z = 1$ and $z = 1 - \frac14 = 0.75$.
+> [!example]- What is $z$? {Example}
+> A three-state Markov chain has limiting probabilities that are all equal. Row 2 of its transition probability matrix is $(1/4, 1/2, w)$, and row 3 is $(x, y, z)$. Column 3 has $P_{13} = 0$.
+>
+> > [!answer]-
+> > - Equal limiting probabilities mean that every column of $\mathbf{P}$ sums to 1.
+> > - Row 2 sums to 1, so $w = 1 - \frac14 - \frac12 = \frac14$.
+> > - Column 3 sums to 1, so $0 + w + z = 1$ and $z = 1 - \frac14 = 0.75$.

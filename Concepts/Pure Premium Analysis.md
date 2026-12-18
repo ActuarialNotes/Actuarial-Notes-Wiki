@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e8983d002a4c01844f778a37eb2c423f46f865fa1099a85bd0434b17d82d1da0
+  content_hash: sha256:22c58c396ea28b1cb79cefee0a71ff3ac6db19cc5879d6ccadec1b6844d8ad56
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 p.139 and Ch.8 pp.145-149 (PDF pp.151, 157-161), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.161, 165-166 (PDF pp.173, 177-178), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -45,11 +45,14 @@ The relativity rests on the assumption that every level has the same expense and
 
 The pure premium of each level is based on that level's experience alone. The univariate approach assumes the exposures of each level are distributed in the same way across every other rating variable. When they are not, the losses of a correlated variable are counted in the level being analyzed. That effect is counted a second time when the other variable is rated too. This is distributional bias, a double counting of the correlated variable's effect. The assumption is tested by comparing the distribution of exposures across the other rating variables within each level.
 
-> [!example]- Territory 1 above has 179 of its 294 homes at a high amount of insurance, and Territory 3 has 40 of 309. The true territory relativities are $0.6312$, $1.0000$ and $1.2365$. Why do the indications of $0.7526$, $1.0000$ and $1.0929$ miss them? {Example}
-> - High-value homes have higher losses, and Territory 1 has a disproportionate share of them, so its pure premium includes their higher losses.
-> - Territory 1's indicated relativity is therefore above its true relativity, $0.7526$ against $0.6312$.
-> - Territory 3 has a disproportionate share of low-value homes, so its indicated relativity is below its true relativity, $1.0929$ against $1.2365$.
-> - The amount of insurance relativities charge for home value again, so the univariate indications count it twice.
+> [!example]- Why do the indications of $0.7526$, $1.0000$ and $1.0929$ miss them? {Example}
+> Territory 1 above has 179 of its 294 homes at a high amount of insurance, and Territory 3 has 40 of 309. The true territory relativities are $0.6312$, $1.0000$ and $1.2365$.
+>
+> > [!answer]-
+> > - High-value homes have higher losses, and Territory 1 has a disproportionate share of them, so its pure premium includes their higher losses.
+> > - Territory 1's indicated relativity is therefore above its true relativity, $0.7526$ against $0.6312$.
+> > - Territory 3 has a disproportionate share of low-value homes, so its indicated relativity is below its true relativity, $1.0929$ against $1.2365$.
+> > - The amount of insurance relativities charge for home value again, so the univariate indications count it twice.
 
 ## Adjusted pure premium approach
 
@@ -74,11 +77,14 @@ A pure premium divides by exposures, and a loss ratio divides by premium at curr
 
 A pure premium reflects frequency and severity together, so pricing decisions rest on it rather than on severity alone.
 
-> [!example]- A personal auto insurer changed its rating algorithm's many variables several times during the experience period and now wants territory relativities. Which approach should it use? {Example}
-> - The loss ratio approach needs each territory's premium at current rate level.
-> - After many changes to many variables, recalculating premium at current rate level by territory is difficult to do accurately.
-> - The pure premium approach needs only each territory's losses and exposures, and car-years are clearly defined.
-> - The insurer should use the pure premium approach, adjusting the exposures for any rating variable with a distributional bias across territories.
+> [!example]- Which approach should it use? {Example}
+> A personal auto insurer changed its rating algorithm's many variables several times during the experience period and now wants territory relativities.
+>
+> > [!answer]-
+> > - The loss ratio approach needs each territory's premium at current rate level.
+> > - After many changes to many variables, recalculating premium at current rate level by territory is difficult to do accurately.
+> > - The pure premium approach needs only each territory's losses and exposures, and car-years are clearly defined.
+> > - The insurer should use the pure premium approach, adjusting the exposures for any rating variable with a distributional bias across territories.
 
 ## Pure premiums in reserving
 

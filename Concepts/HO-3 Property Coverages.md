@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3cce6e43117060b244590e2b772f7ee4bd796a0a5ffe719f6631dc2358d8f898
+  content_hash: sha256:717a561525c37d3428a39b09f328d281e2eaf7aafebb47731ba994c04d92cb64
   sources:
     - "ISO Homeowners 3 – Special Form HO 00 03 05 11 (Maine Bureau of Insurance copy), Definitions; Section I Coverages A–D and Additional Coverages E.1–E.12, pp.1–9, sha256:ac539e500a5767946452d1e6ad4c4b7dcc395c6c65c48fc3a8ac92a7c330a1d4 — https://www.maine.gov/pfr/insurance/sites/maine.gov.pfr.insurance/files/inline-files/ho00-03-05-11-homeowners3-special-form.pdf"
   open_findings: 0
@@ -76,7 +76,7 @@ Property with no special limit is covered up to its loss, within the Coverage C 
 > > [!answer]-
 > > - **(a) Not covered.** Coverage B excludes a structure rented or held for rental to someone who isn't a tenant of the dwelling, unless it is used solely as a private garage.
 > > - **(b) Coverage C**, at the named insured's request after the loss, because a guest's property in a residence an insured occupies can be covered.
-> > - **(c) Not covered.** Motor vehicles are property not covered; the car belongs on the [[Auto Physical Damage Coverage|auto policy's physical damage coverage]]. The attached garage itself is Coverage A.
+> > - **(c) Not covered.** Motor vehicles are property not covered. The car belongs on the [[Auto Physical Damage Coverage|auto policy's physical damage coverage]]. The attached garage itself is Coverage A.
 > > - **(d) Coverage C.** An unregistered motor vehicle used solely to service the residence is an exception to the motor vehicle exclusion.
 > > - **(e) Coverage C, up to \$20,000.** Property in a self-storage facility is limited to the greater of $0.10 \times 200{,}000 = \$20{,}000$ and \$1,000.
 

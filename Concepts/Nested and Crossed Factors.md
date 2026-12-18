@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a0cbcd5cddce388ed971c08f07aaa13cb64a72636ac0d412dc25870bc97c7933
+  content_hash: sha256:d6303202b0e70c3b586db4acb0d0e9fc57aa5cab21d25194af064fde20871ca5
   sources:
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2 (Table 2), 3.4 (eqs. 30-41), 5.2 (anova refit with ML), pp.2-8, 16-17, 24-25, 34, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
     - "Bolker et al., GLMM FAQ (author-hosted), Nested or crossed?; Testing hypotheses (boundary-conservative LRT), sha256:53ab8a0c586ae5893841de85a84585e1cb46e79852c7c349c9e5bedb5c63d231 — https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html"
@@ -32,10 +32,15 @@ Each grouping factor costs one [[Variance Components|variance component]]. A mod
 
 To decide between the two, ask whether level 7 of $B$ means the same thing under every level of $A$. Adjuster 7 in Toronto and adjuster 7 in Calgary are different people, so adjuster is nested in office. Accident year 2022 is the same year for every territory, so year and territory are crossed.
 
-> [!example]- Are these nested or crossed: vehicles on multi-vehicle policies with effects for policy and vehicle; loss ratios of 200 territories in each of 10 accident years; claims each handled by one adjuster, each adjuster in one of 12 offices? {Example}
-> - Vehicle is nested in policy, because a vehicle belongs to exactly one policy.
-> - Territory and year are crossed, because every territory appears in every year and a year's shock hits all territories at once.
-> - Claims are nested in adjusters, which are nested in offices: a three-level model.
+> [!example]- Are the factors in each of these models nested or crossed? {Example}
+> - Vehicles on multi-vehicle policies, with effects for policy and vehicle.
+> - Loss ratios of 200 territories in each of 10 accident years.
+> - Claims, each handled by one adjuster, each adjuster in one of 12 offices.
+>
+> > [!answer]-
+> > - Vehicle is nested in policy, because a vehicle belongs to exactly one policy.
+> > - Territory and year are crossed, because every territory appears in every year and a year's shock hits all territories at once.
+> > - Claims are nested in adjusters, which are nested in offices: a three-level model.
 
 ## Correlation under nesting
 
@@ -47,19 +52,25 @@ Two claims of the same adjuster share $u_i + v_{j(i)}$, and two claims of the sa
 
 Each is an [[Intraclass Correlation|intraclass correlation]]. Claims from different offices share no random effect, so their correlation is $0$. A prediction for a subject includes the random effect at every level of the nesting.
 
-> [!example]- A model of log claim-closing time has office variance $0.04$, adjuster-within-office variance $0.06$ and residual variance $0.30$. What is the correlation of two claims with the same adjuster, and of two from the same office with different adjusters? {Example}
-> - The total variance is $0.04 + 0.06 + 0.30 = 0.40$.
-> - Two claims of one adjuster have correlation $(0.04 + 0.06)/0.40 = 0.25$.
-> - Two claims of one office and different adjusters have correlation $0.04/0.40 = 0.10$.
+> [!example]- What is the correlation of two claims with the same adjuster, and of two from the same office with different adjusters? {Example}
+> A model of log claim-closing time has office variance $0.04$, adjuster-within-office variance $0.06$ and residual variance $0.30$.
+>
+> > [!answer]-
+> > - The total variance is $0.04 + 0.06 + 0.30 = 0.40$.
+> > - Two claims of one adjuster have correlation $(0.04 + 0.06)/0.40 = 0.25$.
+> > - Two claims of one office and different adjusters have correlation $0.04/0.40 = 0.10$.
 
 ## Correlation under crossing
 
 Two observations sharing only a territory have correlation $\sigma_u^2/(\sigma_u^2 + \sigma_v^2 + \sigma^2)$, and two sharing only a year have $\sigma_v^2/(\sigma_u^2 + \sigma_v^2 + \sigma^2)$. The crossed [[Covariance Structure|covariance structure]] is not block-diagonal by any one factor.
 
-> [!example]- A crossed model of territory loss ratios has territory variance $0.012$, accident-year variance $0.008$ and residual variance $0.020$. What is the correlation of two observations sharing only a territory, and only a year? {Example}
-> - The total variance is $0.012 + 0.008 + 0.020 = 0.040$.
-> - Sharing only a territory, the correlation is $0.012/0.040 = 0.30$.
-> - Sharing only a year, the correlation is $0.008/0.040 = 0.20$.
+> [!example]- What is the correlation of two observations sharing only a territory, and only a year? {Example}
+> A crossed model of territory loss ratios has territory variance $0.012$, accident-year variance $0.008$ and residual variance $0.020$.
+>
+> > [!answer]-
+> > - The total variance is $0.012 + 0.008 + 0.020 = 0.040$.
+> > - Sharing only a territory, the correlation is $0.012/0.040 = 0.30$.
+> > - Sharing only a year, the correlation is $0.008/0.040 = 0.20$.
 
 ## Coding nested and crossed factors
 

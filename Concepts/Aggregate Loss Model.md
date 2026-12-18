@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:27108cd0a4d8b22980a17546ec286e80ce918f6dde417709141276a45ab935dc
+  content_hash: sha256:6d513b38aa3c93c19d512bc6cca7e448d5c2d86d8c2f0820e0c4fb435400e4ed
   sources:
     - "Tse, Nonlife Actuarial Models: Theory, Methods and Evaluation (Cambridge UP, 2009), publisher preview: §1.1 aggregate claim = frequency x severity (PDF p.22), §1.5.1 compound distribution - \"A compound Poisson distribution is a compound distribution where the primary distribution is Poisson, for any secondary distribution\" (PDF p.39), Theorem 1.4 M_S(t) = M_N[log M_X(t)] (PDF p.41), Theorem 1.6 E(S) = mu_N mu_X, Var(S) = mu_N sigma_X^2 + sigma_N^2 mu_X^2 and eq. 1.79 Var(S) = lambda E(X^2), \"holds ... whether X is discrete or continuous\" (PDF p.45-46), contents §3.1 / §3.3 collective risk model and §3.3.3 its approximations (PDF p.10), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
     - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008), §1.2 Definition 1.8 and Examples 1.9-1.10 (PDF p.6-7), Fact 1.11 and the normal approximation when E[N] is large (PDF p.7-8), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
@@ -34,11 +34,14 @@ and its variance is the [[Variance for Conditional and Marginal Distributions#Va
 
 > $$\text{Var}(S) = E[N]\,\text{Var}(X) + \text{Var}(N)\,(E[X])^2$$
 
-> [!example]- The number of claims in a year has mean 100 and variance 300. Claim amounts have mean 500 and variance 90,000. What are the mean and the variance of the aggregate loss? {Example}
-> - The mean is $E[S] = 100 \times 500 = 50{,}000$.
-> - The first term of the variance is $E[N]\,\text{Var}(X) = 100 \times 90{,}000 = 9{,}000{,}000$.
-> - The second term is $\text{Var}(N)\,(E[X])^2 = 300 \times 500^2 = 75{,}000{,}000$.
-> - The variance is $9{,}000{,}000 + 75{,}000{,}000 = 84{,}000{,}000$.
+> [!example]- What are the mean and the variance of the aggregate loss? {Example}
+> The number of claims in a year has mean 100 and variance 300. Claim amounts have mean 500 and variance 90,000.
+>
+> > [!answer]-
+> > - The mean is $E[S] = 100 \times 500 = 50{,}000$.
+> > - The first term of the variance is $E[N]\,\text{Var}(X) = 100 \times 90{,}000 = 9{,}000{,}000$.
+> > - The second term is $\text{Var}(N)\,(E[X])^2 = 300 \times 500^2 = 75{,}000{,}000$.
+> > - The variance is $9{,}000{,}000 + 75{,}000{,}000 = 84{,}000{,}000$.
 
 ## Poisson number of claims
 
@@ -48,10 +51,13 @@ When $N$ is Poisson with mean $\lambda$, the aggregate loss has a compound Poiss
 
 - $E[X^2] = \text{Var}(X) + (E[X])^2$ is the second moment of the claim amount.
 
-> [!example]- The number of claims in a year is Poisson with mean 100. Claim amounts have mean 500 and variance 90,000. What are the mean and the variance of the aggregate loss? {Example}
-> - The mean is $E[S] = 100 \times 500 = 50{,}000$.
-> - The second moment of a claim amount is $E[X^2] = 90{,}000 + 500^2 = 340{,}000$.
-> - The variance is $\text{Var}(S) = 100 \times 340{,}000 = 34{,}000{,}000$.
+> [!example]- What are the mean and the variance of the aggregate loss? {Example}
+> The number of claims in a year is Poisson with mean 100. Claim amounts have mean 500 and variance 90,000.
+>
+> > [!answer]-
+> > - The mean is $E[S] = 100 \times 500 = 50{,}000$.
+> > - The second moment of a claim amount is $E[X^2] = 90{,}000 + 500^2 = 340{,}000$.
+> > - The variance is $\text{Var}(S) = 100 \times 340{,}000 = 34{,}000{,}000$.
 
 ## Normal approximation
 
@@ -77,8 +83,11 @@ An aggregate deductible $A$ applies to the total loss $S$ rather than to each cl
 
 As a ratio to $E[S]$, tabulated by the ratio of $A$ to $E[S]$, this expected payment is the insurance charge of [[Table M]].
 
-> [!example]- The number of claims is Poisson with mean 1, and every claim is exactly 1,000. What is the expected payment above an aggregate deductible of 1,000? {Example}
-> - The aggregate loss takes the values $0, 1{,}000, 2{,}000, \ldots$, and $E[S] = 1 \times 1{,}000 = 1{,}000$.
-> - $S \wedge 1{,}000$ is 0 when there are no claims and 1,000 otherwise.
-> - $E[S \wedge 1{,}000] = 1{,}000\,(1 - e^{-1}) = 632.12$.
-> - The expected payment above the deductible is $1{,}000 - 632.12 = 367.88$.
+> [!example]- What is the expected payment above an aggregate deductible of 1,000? {Example}
+> The number of claims is Poisson with mean 1, and every claim is exactly 1,000.
+>
+> > [!answer]-
+> > - The aggregate loss takes the values $0, 1{,}000, 2{,}000, \ldots$, and $E[S] = 1 \times 1{,}000 = 1{,}000$.
+> > - $S \wedge 1{,}000$ is 0 when there are no claims and 1,000 otherwise.
+> > - $E[S \wedge 1{,}000] = 1{,}000\,(1 - e^{-1}) = 632.12$.
+> > - The expected payment above the deductible is $1{,}000 - 632.12 = 367.88$.

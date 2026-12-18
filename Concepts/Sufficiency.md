@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:705b9c38ab9467951f12a17b25220d237f923802897ee81f1dbeaa710459b56b
+  content_hash: sha256:41c9a82e78ae386b3f56f039a49cc7252bbd2b2c44e68feb9f58be8aa60fd865
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §6.3 Maximum Likelihood (likelihood = pdf with roles reversed; log-likelihood; interior vs boundary maxima; invariance; Bernoulli/Poisson/normal/gamma MLEs; Uniform[0,h]: MLE X_(n), mse 2h²/((n+1)(n+2)), (n+1)X_(n)/n unbiased with var h²/(n(n+2)); Uniform[a,a+1]: MLE not unique), sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
@@ -37,10 +37,13 @@ By the [[Sufficient Statistic#The factorization theorem|factorization theorem]],
 
 Maximizing $l(\theta)$ depends on the sample only through $T$, so a unique [[Maximum Likelihood Estimation|maximum likelihood estimator]] is a function of $T$. When the maximum likelihood estimator is not unique, one can be chosen that is a function of $T$.
 
-> [!example]- Five policies have claim counts 3, 1, 0, 2 and 4, Poisson with mean $\lambda$. What is the maximum likelihood estimate of $\lambda$, and does it meet the sufficiency criterion? {Example}
-> - The log-likelihood is $l(\lambda) = -n\lambda + T\ln\lambda - \sum \ln x_i!$, with $T = \sum x_i$.
-> - Setting its derivative $-n + T/\lambda$ to 0 gives $\hat{\lambda} = T/n$, a function of $T$ alone.
-> - Here $T = 10$ and $n = 5$, so the estimate is $\hat{\lambda} = 2$.
+> [!example]- What is the maximum likelihood estimate of $\lambda$, and does it meet the sufficiency criterion? {Example}
+> Five policies have claim counts 3, 1, 0, 2 and 4, Poisson with mean $\lambda$.
+>
+> > [!answer]-
+> > - The log-likelihood is $l(\lambda) = -n\lambda + T\ln\lambda - \sum \ln x_i!$, with $T = \sum x_i$.
+> > - Setting its derivative $-n + T/\lambda$ to 0 gives $\hat{\lambda} = T/n$, a function of $T$ alone.
+> > - Here $T = 10$ and $n = 5$, so the estimate is $\hat{\lambda} = 2$.
 
 ## Sufficiency and the Rao–Blackwell theorem
 

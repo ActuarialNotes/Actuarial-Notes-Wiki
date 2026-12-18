@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:89af366533b5a5963a49f7677ffad479e51ef68a8890a7dcb0e251c203241778
+  content_hash: sha256:1c9b826366096db5602179677cffdae5a0b1e12f506bf9040870f4f00a725559
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §12.4.1 eqs (12.15)-(12.18), Algorithm 12.2, pp.517-520 (PDF 523-526); §12.4.3 pp.530-531 (PDF 536-537), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "GraphPad Prism Statistics Guide, K-means 'Tabular results', Within-cluster sum of squares, sha256:25fba4f68c7968816f2bb3f63f2b5d76cfbf7eea45061485c4e46a0d311ed764 — https://www.graphpad.com/guides/prism/latest/statistics/stat_kmeans_results_tabular_results.htm"
@@ -54,11 +54,14 @@ The sum of squared distances from the centroid, the within-cluster sum of square
 
 The algorithm has converged when an iteration changes no assignment, and the centroids then are the final ones. The means are the values that minimize a sum of squared deviations, so no iteration can raise the objective. The algorithm finds a local optimum, not necessarily the best clustering, and its result depends on the random start. It is run from several random starts, and the run with the smallest total within-cluster variation is kept.
 
-> [!example]- The observations are 2, 5 and 9 on one variable, and the starting centroids are 2 and 5. What clusters does K-means with $K = 2$ end with? {Example}
-> - In one dimension the Euclidean distance is the absolute difference.
-> - 2 is nearest the centroid 2, and 5 and 9 are nearest the centroid 5, since $|9 - 5| = 4 < |9 - 2| = 7$.
-> - The new centroids are 2 and $(5 + 9)/2 = 7$.
-> - Reassigning changes nothing, since 5 is $2$ from 7 and $3$ from 2, so the clusters are $\{2\}$ and $\{5, 9\}$.
+> [!example]- What clusters does K-means with $K = 2$ end with? {Example}
+> The observations are 2, 5 and 9 on one variable, and the starting centroids are 2 and 5.
+>
+> > [!answer]-
+> > - In one dimension the Euclidean distance is the absolute difference.
+> > - 2 is nearest the centroid 2, and 5 and 9 are nearest the centroid 5, since $|9 - 5| = 4 < |9 - 2| = 7$.
+> > - The new centroids are 2 and $(5 + 9)/2 = 7$.
+> > - Reassigning changes nothing, since 5 is $2$ from 7 and $3$ from 2, so the clusters are $\{2\}$ and $\{5, 9\}$.
 
 ## Choosing the number of clusters
 

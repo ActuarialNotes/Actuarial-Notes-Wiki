@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:41f4bc63d9a93598309bde001c4aac44ef0e7fd0f729eabec1f496a3b52df1df
+  content_hash: sha256:11e200bc86a8eb2bebf9d0f158c22cf5235a70626e75be88513a540dab9b5927
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §8.1.4 Advantages and Disadvantages of Trees, pp.339-340 (PDF 347-348), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
@@ -22,10 +22,13 @@ A **Decision Tree** is a [[Statistical Learning|statistical learning]] method th
 
 An observation is predicted by following its predictor values down the splits until it reaches a terminal node, or leaf. Observations in the same leaf get the same prediction.
 
-> [!example]- A tree first splits on driver age $< 25$, and for older drivers on vehicle age $< 5$. The training severities in the leaf for drivers 25 or older with vehicles 5 years or older are 4, 6 and 8 (in $\$000$). What does the tree predict for a 40-year-old driver with an 8-year-old vehicle? {Example}
-> - The driver is not under 25, so the observation goes to the right branch.
-> - The vehicle is not under 5 years old, so it lands in that leaf.
-> - The prediction is the leaf's mean, $(4 + 6 + 8)/3 = 6$, or $\$6{,}000$.
+> [!example]- What does the tree predict for a 40-year-old driver with an 8-year-old vehicle? {Example}
+> A tree first splits on driver age $< 25$, and for older drivers on vehicle age $< 5$. The training severities in the leaf for drivers 25 or older with vehicles 5 years or older are 4, 6 and 8 (in $\$000$).
+>
+> > [!answer]-
+> > - The driver is not under 25, so the observation goes to the right branch.
+> > - The vehicle is not under 5 years old, so it lands in that leaf.
+> > - The prediction is the leaf's mean, $(4 + 6 + 8)/3 = 6$, or $\$6{,}000$.
 
 ## Recursive binary splitting
 

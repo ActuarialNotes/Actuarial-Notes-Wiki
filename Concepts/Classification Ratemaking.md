@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0f39122554aea51013f4d8a8f42bb46eea6ea9715946e74f2f67366e05bd2a1c
+  content_hash: sha256:99237bf5073afabe42307ba435d1a584bd9d1d6aa5bcdb1495de6e8b3ffe78f6
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 printed pp.155-168 (PDF 167-180) criteria, pure premium, loss ratio and adjusted pure premium approaches; App. E pp.E-1 to E-4 (PDF 409-414), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF 9-11); Appendix 1 p.8 (PDF 14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
@@ -39,10 +39,10 @@ In a competitive market an insurer that charges one average rate to a heterogene
 
 Werner and Modlin, after Finger, group the criteria for a rating variable in four:
 
-1. **Statistical** — statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].
-2. **Operational** — objective, inexpensive to obtain and verify, not manipulable by the insured.
-3. **Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise.
-4. **Legal** — some variables are prohibited outright in some jurisdictions.
+1. **Statistical:** statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].
+2. **Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.
+3. **Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.
+4. **Legal:** some variables are prohibited outright in some jurisdictions.
 
 Under the statistical criteria, the expected cost estimates should vary across the levels of the variable, the differences should be within an acceptable level of statistical confidence, and they should be relatively stable from one year to the next. Under the operational criteria, the levels should be objectively defined. A surgeon's skill plausibly affects malpractice costs but is subjective, so insurers rate on objective proxies such as board certification, years of experience and prior claims.
 
@@ -65,9 +65,9 @@ The social criteria in more detail:
 
 ASOP 12 states that risk classification is generally used for three purposes: to treat participants with similar risk characteristics in a consistent manner, to permit economic incentives to operate and thereby encourage widespread availability of coverage, and to protect the soundness of the system. Once risk characteristics are chosen, the actuary forming the classes weighs three considerations, which are often interrelated:
 
-1. **[[Adverse Selection|Adverse selection]]** — if the variation in expected outcomes within a risk class is too great, adverse selection is likely, so each class should be homogeneous enough for the system's purpose.
-2. **Credibility** — risk classes should be large enough to allow credible statistical inferences about expected outcomes. Where the data are not sufficient, the actuary balances predictability against homogeneity.
-3. **Practicality** — the actuary balances the potentially conflicting objectives of accuracy and efficiency, since the cost, time and effort of assigning risks to classes increase with the number of classes.
+1. **[[Adverse Selection|Adverse selection]]:** if the variation in expected outcomes within a risk class is too great, adverse selection is likely, so each class should be homogeneous enough for the system's purpose.
+2. **Credibility:** risk classes should be large enough to allow credible statistical inferences about expected outcomes. Where the data are not sufficient, the actuary balances predictability against homogeneity.
+3. **Practicality:** the actuary balances the potentially conflicting objectives of accuracy and efficiency, since the cost, time and effort of assigning risks to classes increase with the number of classes.
 
 ASOP 12 also asks the actuary to comply with applicable law, consider industry and business practices, and consider the reasonableness of the results, such as the consistency of the pattern of rates among classes (§3.3.3–3.3.4).
 
@@ -89,11 +89,14 @@ The loss ratio method for relativities has an advantage over the pure premium me
 
 A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts. Minimum bias procedures were the historical bridge, and modern practice uses a [[Generalized Linear Model|GLM]], which estimates all variables simultaneously and reports each net of the others.
 
-> [!example]- One-way relativities are 1.80 for youthful drivers and 1.56 for old vehicles. A GLM on the same data gives 1.55 and 1.20. What explains the gap, and what does the one-way structure charge a youthful driver in an old vehicle? {Example}
-> - The two variables are **correlated**: youthful drivers disproportionately drive old vehicles.
-> - Each one-way relativity therefore contains part of the other variable's effect.
-> - The one-way structure charges $1.80 \times 1.56 = 2.81$, against $1.55 \times 1.20 = 1.86$ from the GLM.
-> - The univariate structure over-charges that cell by $51\%$, and, because the relativities are balanced back to the overall level, correspondingly under-charges adult drivers in new vehicles.
+> [!example]- What explains the gap, and what does the one-way structure charge a youthful driver in an old vehicle? {Example}
+> One-way relativities are 1.80 for youthful drivers and 1.56 for old vehicles. A GLM on the same data gives 1.55 and 1.20.
+>
+> > [!answer]-
+> > - The two variables are **correlated**: youthful drivers disproportionately drive old vehicles.
+> > - Each one-way relativity therefore contains part of the other variable's effect.
+> > - The one-way structure charges $1.80 \times 1.56 = 2.81$, against $1.55 \times 1.20 = 1.86$ from the GLM.
+> > - The univariate structure over-charges that cell by $51\%$, and, because the relativities are balanced back to the overall level, correspondingly under-charges adult drivers in new vehicles.
 
 ## Off-balance
 

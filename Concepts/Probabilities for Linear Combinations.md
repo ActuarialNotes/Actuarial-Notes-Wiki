@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:80a0cd83b441a96e6e1729478d48b550aa6200dc378e9af4114dd415dcb65621
+  content_hash: sha256:7b70742961d945274cabcd55e48ad2ddd1cce5832724049cce775c77b825d885
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ex. 6.3.17(a)-(c) and 6.3.18(a)-(c) printed p.281 (PDF p.289); Def. 7.1 p.286 (PDF p.294); Thm 7.1 and sum of two exponentials (PDF pp.299-301); Examples 7.5-7.6 (PDF p.302); Thms 9.4 and 9.6 (PDF pp.351, 365); continuity correction (PDF p.340), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.4 The Poisson Distribution: E(N)=var(N); sum of independent Poisson(a), Poisson(b) is Poisson(a+b), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
@@ -25,15 +25,18 @@ verification:
 
 The terms of the sum are the cells of the joint table on one diagonal.
 
-> [!example]- A policyholder's numbers of auto claims $X$ and home claims $Y$ in a year have the joint probabilities below. What is the probability of at least 2 claims in total? {Example}
+> [!example]- What is the probability of at least 2 claims in total? {Example}
+> A policyholder's numbers of auto claims $X$ and home claims $Y$ in a year have the joint probabilities below.
+>
 > | $X$ \ $Y$ | 0 | 1 | 2 |
 > | --- | --- | --- | --- |
 > | 0 | 0.36 | 0.18 | 0.06 |
 > | 1 | 0.10 | 0.20 | 0.10 |
 >
-> - A total of 2 is the diagonal $(0, 2)$ and $(1, 1)$, with probability $0.06 + 0.20 = 0.26$.
-> - A total of 3 is the cell $(1, 2)$, with probability 0.10.
-> - $P(X + Y \ge 2)$ is $0.26 + 0.10 = 0.36$.
+> > [!answer]-
+> > - A total of 2 is the diagonal $(0, 2)$ and $(1, 1)$, with probability $0.06 + 0.20 = 0.26$.
+> > - A total of 3 is the cell $(1, 2)$, with probability 0.10.
+> > - $P(X + Y \ge 2)$ is $0.26 + 0.10 = 0.36$.
 
 ## Sums of independent random variables
 

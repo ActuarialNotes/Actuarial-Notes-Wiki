@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7ef725d3bf51fd4f9f0fb9b5cd6f2bedd8b4667dc91d414b00c839894cd818f3
+  content_hash: sha256:429ff42da3321dcc4280997c079928da0ae320140cd1d76b712d1caeae055130
   sources:
     - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §2.3 Time series patterns (seasonal vs cyclic), §2.8 seasonal ACF, read 2026-10-18, sha256:a13a2a978731e95537586c671e4b4edda0fbb1711e81a1f01e2c2b967f4212b7 — https://otexts.com/fpp3/graphics.html"
     - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §3.2 additive vs multiplicative, log transform equivalence; §3.4 seasonal components adjusted to add to zero / to m, read 2026-10-18, sha256:c11e3a143a4e52c5365ce641b76b17dd41e682b285de613906a5a661dab3e00f — https://otexts.com/fpp3/decomposition.html"
@@ -39,15 +39,21 @@ In multiplicative seasonality the seasonal effect scales the level instead of ad
 
 A seasonal effect that grows with the level is multiplicative. Taking logs turns a multiplicative model into an additive one, $\log x_t = \log m_t + \log s_t + \log z_t$.
 
-> [!example]- Quarterly claim counts exceed the yearly average in Q1 by 180 when the average is 900, by 310 when it is 1,550 and by 420 when it is 2,100. Is the seasonality additive or multiplicative? {Example}
-> - As a share of the level, the excess is $180/900$, $310/1{,}550$ and $420/2{,}100$, each $20\%$.
-> - The effect is constant in proportion and grows in amount, so it is multiplicative.
-> - On $\log x_t$ the Q1 effect is the constant $\log 1.2 = 0.182$.
+> [!example]- Is the seasonality additive or multiplicative? {Example}
+> Quarterly claim counts exceed the yearly average in Q1 by 180 when the average is 900, by 310 when it is 1,550 and by 420 when it is 2,100.
+>
+> > [!answer]-
+> > - As a share of the level, the excess is $180/900$, $310/1{,}550$ and $420/2{,}100$, each $20\%$.
+> > - The effect is constant in proportion and grows in amount, so it is multiplicative.
+> > - On $\log x_t$ the Q1 effect is the constant $\log 1.2 = 0.182$.
 
 ## Seasonal effects in a regression
 
 A deterministic seasonal pattern is fitted by [[Linear Regression|regression]] on indicator variables, one for each season, or on sine and cosine terms of period $s$. A stochastic seasonal pattern is removed by the seasonal [[Differencing|difference]] $\nabla_s x_t = x_t - x_{t-s}$.
 
-> [!example]- A monthly regression has a linear trend and an indicator for each month, with $\hat{x}_t = 200 + 1.5t + \hat{s}_{\text{month}}$ and a December effect of 35. What is the forecast for $t = 48$, a December? {Example}
-> - The trend part is $200 + 1.5(48) = 272$.
-> - Adding the December effect gives $272 + 35 = 307$.
+> [!example]- What is the forecast for $t = 48$, a December? {Example}
+> A monthly regression has a linear trend and an indicator for each month, with $\hat{x}_t = 200 + 1.5t + \hat{s}_{\text{month}}$ and a December effect of 35.
+>
+> > [!answer]-
+> > - The trend part is $200 + 1.5(48) = 272$.
+> > - Adding the December effect gives $272 + 35 = 307$.

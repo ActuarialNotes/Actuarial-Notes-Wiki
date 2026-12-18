@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d42ecd8753e1c8cc277edcf357f6354a0fae70f40ecdd36b2908332e570996f8
+  content_hash: sha256:0b6546fe2265fad7c2be467e646027bd7463b0d03b4655b58eec698770a62639
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), §3.1.1 eq (3.3)-(3.4) printed p.62 (PDF p.72); §3.1.2 eqs (3.8), (3.14) and footnote 3, printed pp.66-67 (PDF pp.76-77); §3.2.1 eq (3.22) printed p.72; §3.3.3 outliers/high leverage/collinearity printed pp.97-102 (PDF pp.107-112), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.2.1 normal equations X'X b = X'y and (2.7); §2.2.2 unbiasedness, var = (X'X)^-1 sigma², BLUE, MLE under normality; §2.2.3 RSS/(n-p); §2.3.1 t with n-p df, PDF pp.6-10, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
@@ -42,12 +42,15 @@ The fitted line therefore passes through the point of means $(\bar{x}, \bar{y})$
 
 - $\overline{xy}$ is the mean of the products $x_i y_i$, and $\overline{x^2}$ is the mean of the squares $x_i^2$.
 
-> [!example]- Average claim severity, in thousands, for years $x = 1, 2, 3, 4, 5$ is $10.0$, $10.6$, $11.1$, $11.9$ and $12.4$. What is the least squares line, and what severity does it project for year 6? {Example}
-> - The sample means are $\bar{x} = 3$ and $\bar{y} = 56.0/5 = 11.2$.
-> - The deviations of $x$ are $-2, -1, 0, 1, 2$, so $\sum (x_i - \bar{x})^2 = 10$.
-> - The products of the deviations of $x$ and $y$ are $2.4$, $0.6$, $0$, $0.7$ and $2.4$, so $\sum (x_i - \bar{x})(y_i - \bar{y}) = 6.1$.
-> - The slope is $\hat\beta_1 = 6.1/10 = 0.61$, and the intercept is $\hat\beta_0 = 11.2 - 0.61(3) = 9.37$.
-> - The projected severity for year 6 is $9.37 + 0.61(6) = 13.03$ thousand.
+> [!example]- What is the least squares line, and what severity does it project for year 6? {Example}
+> Average claim severity, in thousands, for years $x = 1, 2, 3, 4, 5$ is $10.0$, $10.6$, $11.1$, $11.9$ and $12.4$.
+>
+> > [!answer]-
+> > - The sample means are $\bar{x} = 3$ and $\bar{y} = 56.0/5 = 11.2$.
+> > - The deviations of $x$ are $-2, -1, 0, 1, 2$, so $\sum (x_i - \bar{x})^2 = 10$.
+> > - The products of the deviations of $x$ and $y$ are $2.4$, $0.6$, $0$, $0.7$ and $2.4$, so $\sum (x_i - \bar{x})(y_i - \bar{y}) = 6.1$.
+> > - The slope is $\hat\beta_1 = 6.1/10 = 0.61$, and the intercept is $\hat\beta_0 = 11.2 - 0.61(3) = 9.37$.
+> > - The projected severity for year 6 is $9.37 + 0.61(6) = 13.03$ thousand.
 
 ## Matrix form of the estimates
 

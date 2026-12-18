@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f932d5af2a0e29cd1be1859d04e53c3b00059ad858eebc0ac395458dbcb32940
+  content_hash: sha256:9c36c510bea1ad973e1ac62b86ee859ba5dc698c0abe193947e6eaadf8ea3af1
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 1 p.15 (PDF p.21); Part 3 intro pp.79-80 (PDF pp.85-86); Ch. 9 p.155 (PDF p.161), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.138 (PDF p.150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -23,11 +23,14 @@ verification:
 
 Paid claims and [[Case Reserves|case outstanding]] are a high proportion of a short-tail line's ultimate claims at early maturities, so its [[IBNR]] is a small share of what remains unpaid. Its development is compact and its [[Tail Factor|tail factor]] is close to 1.000. Medical professional liability, at the other end, is a [[Long Tail Lines|long-tail line]].
 
-> [!example]- A hail storm on $3/5/2024$ damages an insured car, and in the same year a worker is exposed to a substance that causes an occupational disease. How do the two claims differ at $12/31/2024$? {Example}
-> - The comprehensive claim is reported within days and the car is appraised and paid within a month.
-> - At $12/31/2024$ it is closed, and its cost is known.
-> - The disease may not appear for years, so at $12/31/2024$ the workers compensation claim is not yet reported and sits entirely in pure IBNR.
-> - Mixing the two lines in one triangle would give development factors that fit neither, so they are analyzed separately.
+> [!example]- How do the two claims differ at $12/31/2024$? {Example}
+> A hail storm on $3/5/2024$ damages an insured car, and in the same year a worker is exposed to a substance that causes an occupational disease.
+>
+> > [!answer]-
+> > - The comprehensive claim is reported within days and the car is appraised and paid within a month.
+> > - At $12/31/2024$ it is closed, and its cost is known.
+> > - The disease may not appear for years, so at $12/31/2024$ the workers compensation claim is not yet reported and sits entirely in pure IBNR.
+> > - Mixing the two lines in one triangle would give development factors that fit neither, so they are analyzed separately.
 
 ## Methods for short-tail lines
 

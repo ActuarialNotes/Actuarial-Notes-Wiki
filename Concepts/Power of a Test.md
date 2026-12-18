@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:880aa8eaac2bd8918f13cf887cce4eefaee200712a1dc7cea139c000459c617c
+  content_hash: sha256:89d945647782cfc4b2c9959f5b26a75055cf126f09871e0dc9fa19016829cc2d
   sources:
     - "Siegrist, Random, ch.8 Hypothesis Testing §1 Introduction: power = probability of rejecting H0 for a distribution in H1; power function Q(theta) = P_theta(X in R), Q is the type 1 error probability on Theta0, 1 - Q the type 2 probability off it; uniformly most powerful tests, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
     - "Siegrist, Random, ch.8 §2 Tests in the Normal Model: power functions with Q(mu0) = alpha and Q -> 1 away from the null, larger n or smaller sigma gives a uniformly more powerful test, one-sided sample-size formula n = (sigma[z(power) - z(alpha)]/(mu1 - mu0))^2, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
@@ -26,10 +26,13 @@ The **Power of a Test** is the probability that a [[Hypothesis Testing|hypothesi
 
 At the null value $\theta_0$, the power equals the significance level $\alpha$, the probability of a [[Type I Error|Type I error]].
 
-> [!example]- In 10 independent trials with success probability $q$, a test of $H_0: q = 0.5$ against $H_1: q > 0.5$ rejects $H_0$ when there are at least 9 successes. What are the significance level and the power at $q = 0.8$? {Example}
-> - The number of successes $S$ is [[Binomial Distribution|binomial]] with 10 trials.
-> - The significance level is $P(S \ge 9 \mid q = 0.5) = \frac{10 + 1}{1{,}024} = 0.0107$.
-> - The power at $q = 0.8$ is $P(S \ge 9 \mid q = 0.8) = 10(0.8)^9(0.2) + (0.8)^{10} = 0.3758$.
+> [!example]- What are the significance level and the power at $q = 0.8$? {Example}
+> In 10 independent trials with success probability $q$, a test of $H_0: q = 0.5$ against $H_1: q > 0.5$ rejects $H_0$ when there are at least 9 successes.
+>
+> > [!answer]-
+> > - The number of successes $S$ is [[Binomial Distribution|binomial]] with 10 trials.
+> > - The significance level is $P(S \ge 9 \mid q = 0.5) = \frac{10 + 1}{1{,}024} = 0.0107$.
+> > - The power at $q = 0.8$ is $P(S \ge 9 \mid q = 0.8) = 10(0.8)^9(0.2) + (0.8)^{10} = 0.3758$.
 
 ## Power of a test for a mean
 
@@ -42,11 +45,14 @@ An upper-tailed test of $H_0: \mu = \mu_0$ at significance level $\alpha$, for a
 
 The power increases as the sample size $n$ grows, as $\sigma$ shrinks, as $\mu_1$ moves further from $\mu_0$, and as $\alpha$ is raised.
 
-> [!example]- Claim sizes are normal with standard deviation 800. A test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ uses 100 claims at significance level 0.05. What is the power of the test when the true mean is 5,200? {Example}
-> - The standard deviation of $\bar{X}$ is $800 / \sqrt{100} = 80$.
-> - The test rejects when $\bar{X} > 5{,}000 + 1.645 \times 80 = 5{,}131.6$.
-> - When $\mu = 5{,}200$, the standardized critical value is $\frac{5{,}131.6 - 5{,}200}{80} = -0.855$.
-> - The power of the test is $P(\bar{X} > 5{,}131.6) = 1 - \Phi(-0.855) = 0.804$.
+> [!example]- What is the power of the test when the true mean is 5,200? {Example}
+> Claim sizes are normal with standard deviation 800. A test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ uses 100 claims at significance level 0.05.
+>
+> > [!answer]-
+> > - The standard deviation of $\bar{X}$ is $800 / \sqrt{100} = 80$.
+> > - The test rejects when $\bar{X} > 5{,}000 + 1.645 \times 80 = 5{,}131.6$.
+> > - When $\mu = 5{,}200$, the standardized critical value is $\frac{5{,}131.6 - 5{,}200}{80} = -0.855$.
+> > - The power of the test is $P(\bar{X} > 5{,}131.6) = 1 - \Phi(-0.855) = 0.804$.
 
 ## Sample size for a required power
 
@@ -58,8 +64,11 @@ For the upper-tailed test of a mean to have significance level $\alpha$ and a pr
 
 The smallest sample size is the value from this inequality rounded up to the next whole number, so that the requirement is still met.
 
-> [!example]- Claim sizes are normal with standard deviation 800. How many claims does a test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ at significance level 0.05 need to have power 0.90 when the true mean is 5,200? {Example}
-> - Power 0.90 means $\beta = 0.10$, so $z_\beta = 1.282$, and $z_\alpha = 1.645$.
-> - The sample size must satisfy $\sqrt{n} \ge \frac{(1.645 + 1.282)(800)}{200} = 11.708$.
-> - So $n \ge 11.708^2 = 137.08$.
-> - The test needs 138 claims.
+> [!example]- How many claims does a test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ at significance level 0.05 need to have power 0.90 when the true mean is 5,200? {Example}
+> Claim sizes are normal with standard deviation 800.
+>
+> > [!answer]-
+> > - Power 0.90 means $\beta = 0.10$, so $z_\beta = 1.282$, and $z_\alpha = 1.645$.
+> > - The sample size must satisfy $\sqrt{n} \ge \frac{(1.645 + 1.282)(800)}{200} = 11.708$.
+> > - So $n \ge 11.708^2 = 137.08$.
+> > - The test needs 138 claims.

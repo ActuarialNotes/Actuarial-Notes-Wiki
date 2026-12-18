@@ -4,14 +4,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:90e46e885d7112f32a064f26ab19e966d08ce5bb75bd4f02fdb38de1d12887fb
+  content_hash: sha256:516cb7bce89be916320649a72354aff6e7c173abdf48886eabeeb5a6aabcdfb8
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Credit.md
 ---
 
-In ratemaking, **Credit** is the information in an insured's credit history, used to rate and underwrite personal lines insurance. It is usually summarized as an [[Credit-Based Insurance Scoring|insurance credit score]], a measure of the insured's financial responsibility. Starting in the 1990s, personal lines insurers found that credit is an important predictor of risk and began to vary rates by it.
+**Credit**, in ratemaking, is the information in an insured's credit history, used to rate and underwrite personal lines insurance. It is usually summarized as an [[Credit-Based Insurance Scoring|insurance credit score]], a measure of the insured's financial responsibility. Starting in the 1990s, personal lines insurers found that credit is an important predictor of risk and began to vary rates by it.
 
 Credit is judged against the four groups of criteria for any [[Rating Variable|rating variable]] in [[Classification Ratemaking|classification ratemaking]]:
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:09710645621588b769023ac72fb75a007d0d377b7084c5b4f49ed17d3b9f2155
+  content_hash: sha256:21c5c8b74389856fa37644e0569fc5fa38a4f76c95d23d3ec827e46991096cd6
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ex. 6.3.17(a)-(c) and 6.3.18(a)-(c) printed p.281 (PDF p.289); Def. 7.1 p.286 (PDF p.294); Thm 7.1 and sum of two exponentials (PDF pp.299-301); Examples 7.5-7.6 (PDF p.302); Thms 9.4 and 9.6 (PDF pp.351, 365); continuity correction (PDF p.340), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.3.1 Lemma 5.3 covariance properties incl. bilinearity; eq. 5.21 Var(aX+bY); correlation definition, -1<=rho<=1, rho=+-1 linear, rho(-X,Y)=-rho(X,Y), rho(aX+b,cY+d)=rho(X,Y) for a,c>0; independent implies uncorrelated, converse fails; pairwise uncorrelated sums, sha256:10ac40b763d78b0fa19a116594da71769bf417b59a1714be707c7c410991a7fb — https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php"
@@ -25,10 +25,13 @@ verification:
 
 This holds whether or not the $X_i$ are independent.
 
-> [!example]- A policyholder has $E[X] = 0.40$ auto claims and $E[Y] = 0.70$ home claims a year, and the two counts are dependent. Each auto claim costs 10 and each home claim costs 5. What is the expected annual cost? {Example}
-> - The annual cost is $10X + 5Y$.
-> - Its expected value is $10(0.40) + 5(0.70) = 7.5$.
-> - The dependence between the counts doesn't change the expected value.
+> [!example]- What is the expected annual cost? {Example}
+> A policyholder has $E[X] = 0.40$ auto claims and $E[Y] = 0.70$ home claims a year, and the two counts are dependent. Each auto claim costs 10 and each home claim costs 5.
+>
+> > [!answer]-
+> > - The annual cost is $10X + 5Y$.
+> > - Its expected value is $10(0.40) + 5(0.70) = 7.5$.
+> > - The dependence between the counts doesn't change the expected value.
 
 ## Variance of a linear combination
 
@@ -81,7 +84,10 @@ For $n$ independent random variables that each have mean $\mu$ and variance $\si
 
 A single variable scaled by $n$ has the same mean but variance $\text{Var}(nX) = n^2\sigma^2$. Pooling independent risks lets them offset, while scaling one risk keeps all its spread.
 
-> [!example]- An insurer covers 100 independent policyholders, each with an annual cost of mean 7.5 and variance 49.25. What are the mean and standard deviation of the total cost? {Example}
-> - The mean is $100(7.5) = 750$.
-> - The variance is $100(49.25) = 4{,}925$, so the standard deviation is $\sqrt{4{,}925} = 70.2$.
-> - One policyholder's cost scaled by 100 would have standard deviation $100\sqrt{49.25} = 701.8$, ten times larger.
+> [!example]- What are the mean and standard deviation of the total cost? {Example}
+> An insurer covers 100 independent policyholders, each with an annual cost of mean 7.5 and variance 49.25.
+>
+> > [!answer]-
+> > - The mean is $100(7.5) = 750$.
+> > - The variance is $100(49.25) = 4{,}925$, so the standard deviation is $\sqrt{4{,}925} = 70.2$.
+> > - One policyholder's cost scaled by 100 would have standard deviation $100\sqrt{49.25} = 701.8$, ten times larger.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5de22604e868ba6aadea3fb3ac983146aaec25bfc01821c984109189474b53fd
+  content_hash: sha256:97c69b410254a5192cdc0df23018d4c77558605f4c1de488393cea5e40868ebb
   sources:
     - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 p.21 (PDF p.26); Ch.3 §5.2 p.84-85 (PDF pp.89-90); Ch.4 p.95 (PDF p.100), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
   open_findings: 0
@@ -31,16 +31,19 @@ $L \times \text{LCF}$ are the converted losses. The final retrospective premium 
 
 The basic premium covers the insurer's non-LAE expenses, profit, and the **net insurance charge**, the cost of the maximum and minimum guarantees. The net insurance charge is the insurance charge for the maximum less the insurance savings for the minimum. The charge and savings come from a table of values, expressed as a percentage of expected unlimited losses. When the plan limits individual losses (a per-accident loss limitation), the insured pays for that limit too. The share of expected loss above the limit, which the limit eliminates from the ratable losses, is the limit's [[Loss Elimination Ratio|loss elimination ratio]]. Its cost is either built into the table of insurance charges or, in some plans, computed as a separate additional charge.
 
-> [!example]- A workers compensation policy has a standard premium of $\$500{,}000$, a basic premium of $\$100{,}000$, a loss conversion factor of 1.10 and a tax multiplier of 1.03. The minimum retrospective premium is $\$300{,}000$ and the maximum $\$800{,}000$. Limited losses are $\$350{,}000$. What is the retrospective premium? {Example}
-> - The converted losses are $350{,}000 \times 1.10 = \$385{,}000$.
-> - Before the minimum and maximum, the premium is $(100{,}000 + 385{,}000) \times 1.03 = \$499{,}550$.
-> - That lies between $\$300{,}000$ and $\$800{,}000$, so **the retrospective premium is $\$499{,}550$**.
+> [!example]- What is the retrospective premium? {Example}
+> A workers compensation policy has a standard premium of $\$500{,}000$, a basic premium of $\$100{,}000$, a loss conversion factor of 1.10 and a tax multiplier of 1.03. The minimum retrospective premium is $\$300{,}000$ and the maximum $\$800{,}000$. Limited losses are $\$350{,}000$.
+>
+> > [!answer]-
+> > - The converted losses are $350{,}000 \times 1.10 = \$385{,}000$.
+> > - Before the minimum and maximum, the premium is $(100{,}000 + 385{,}000) \times 1.03 = \$499{,}550$.
+> > - That lies between $\$300{,}000$ and $\$800{,}000$, so **the retrospective premium is $\$499{,}550$**.
 
 ## Risk transfer in a retrospective plan
 
 The **maximum** protects the insured against a bad year, and the **minimum** protects the insurer against a good one. Together they define how much risk is actually transferred. A plan with a tight band is close to guaranteed cost, and a wide one close to self-insurance. Retrospective plans suit **large accounts** with credible volume, and they align incentives directly: every dollar of loss inside the band costs the insured $\text{LCF} \times \text{TM}$ dollars of premium. Conceptually a retrospective plan is close to self-insurance, except that its loss limits and its maximum and minimum leave some risk with the insurer.
 
-> [!example]- On the same plan, what is the retrospective premium at limited losses of $\$100{,}000$ and $\$900{,}000$, and over what range of losses does the insured pay for its own losses? {Example}
+> [!example]- On the same plan, what is the retrospective premium at limited losses of $\$100{,}000$ and $\$900{,}000$, and over what range does the insured pay its own losses? {Example}
 > - At $\$100{,}000$, $R = (100{,}000 + 110{,}000) \times 1.03 = \$216{,}300$, which is raised to the $\$300{,}000$ minimum.
 > - At $\$900{,}000$, $R = (100{,}000 + 990{,}000) \times 1.03 = \$1{,}122{,}700$, which is capped at the $\$800{,}000$ maximum, so the insurer absorbs $\$322{,}700$.
 > - The premium reaches the minimum at losses of $(300{,}000/1.03 - 100{,}000)/1.10 = \$173{,}875$, and the maximum at $(800{,}000/1.03 - 100{,}000)/1.10 = \$615{,}181$.

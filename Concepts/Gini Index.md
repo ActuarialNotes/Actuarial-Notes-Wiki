@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5eccd7094778456e7cd793a3689a8440868401d0afaa7bf58301c369b9ca589f
+  content_hash: sha256:a1b5844a0b9bb0cf3f72f11e2e51b014d23baa1f22b4d90a7af73912902e9459
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted, §4.4.2 pp.148-152 (Tables 4.4-4.7, Fig. 4.8) and §8.1.2 pp.336-338 (eqs 8.6-8.7); §2.2 pp.30, 37 (test MSE, test error rate), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -41,10 +41,13 @@ The line of equality is the 45-degree line from $(0, 0)$ to $(1, 1)$, with area 
 
 The Gini index measures ranking only, not calibration. Multiplying every prediction by $1.2$ leaves the sort order, and so the Gini index, unchanged, so it is paired with a [[Quantile Plot|quantile plot]]. Gini indices of different models are compared on the same holdout data, because on training data the more flexible model always wins.
 
-> [!example]- A holdout set is sorted by predicted pure premium into four equal-exposure groups, holding 10%, 20%, 30% and 40% of actual losses from lowest prediction to highest. Estimate the Gini index using the trapezoid rule. {Example}
-> - The cumulative loss shares at $x = 0.25, 0.50, 0.75, 1$ are $L = 0.10, 0.30, 0.60, 1$.
-> - Each trapezoid's area is its width times the average of its two heights, so the area under the curve is $0.25(0.05 + 0.20 + 0.45 + 0.80) = 0.375$.
-> - $\text{Gini} = 1 - 2(0.375) = 0.25$.
+> [!example]- What is the Gini index, estimated by the trapezoid rule? {Example}
+> A holdout set is sorted by predicted pure premium into four equal-exposure groups, holding 10%, 20%, 30% and 40% of actual losses from lowest prediction to highest.
+>
+> > [!answer]-
+> > - The cumulative loss shares at $x = 0.25, 0.50, 0.75, 1$ are $L = 0.10, 0.30, 0.60, 1$.
+> > - Each trapezoid's area is its width times the average of its two heights, so the area under the curve is $0.25(0.05 + 0.20 + 0.45 + 0.80) = 0.375$.
+> > - $\text{Gini} = 1 - 2(0.375) = 0.25$.
 
 ## Normalized Gini index
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e2ac338e6a0b163a6333b5a8e8b20f6a53f5f7e587353bca555dc1a643cd4df9
+  content_hash: sha256:ec87d15a16796cd30eb259326a82febb4fe9645a7dbd98304caef5694366a31e
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §5.1 geometric P(T=j)=q^(j-1)p p.185, negative binomial pp.186-187, Poisson as binomial limit p.189, hypergeometric p.193 (PDF pp.193-195, 197, 201); §6.2 Ex. 11 discrete uniform E=(n+1)/2 p.264 (PDF p.272), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 2.7 Distribution and Quantile Functions: for a discrete distribution f(x) = F(x) - F(x^-), sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
@@ -37,11 +37,14 @@ The [[Cumulative Distribution Function (CDF)|cumulative distribution function]] 
 
 - In the same way, $f(k)$ is the drop between neighbouring tail probabilities, $P(X \ge k) - P(X \ge k + 1)$.
 
-> [!example]- The number of accidents $X$ in a month is at most 3, with $P(X \ge 1) = 0.6$, $P(X \ge 2) = 0.25$ and $P(X \ge 3) = 0.1$. What is the PMF of $X$, and what is $E[X]$? {Example}
-> - $f(0) = 1 - 0.6 = 0.40$.
-> - $f(1) = 0.6 - 0.25 = 0.35$ and $f(2) = 0.25 - 0.1 = 0.15$.
-> - 3 is the largest value, so $f(3) = P(X \ge 3) = 0.10$.
-> - $E[X]$ is $1(0.35) + 2(0.15) + 3(0.10)$, which is $0.95$.
+> [!example]- What is the PMF of $X$, and what is $E[X]$? {Example}
+> The number of accidents $X$ in a month is at most 3, with $P(X \ge 1) = 0.6$, $P(X \ge 2) = 0.25$ and $P(X \ge 3) = 0.1$.
+>
+> > [!answer]-
+> > - $f(0) = 1 - 0.6 = 0.40$.
+> > - $f(1) = 0.6 - 0.25 = 0.35$ and $f(2) = 0.25 - 0.1 = 0.15$.
+> > - 3 is the largest value, so $f(3) = P(X \ge 3) = 0.10$.
+> > - $E[X]$ is $1(0.35) + 2(0.15) + 3(0.10)$, which is $0.95$.
 
 ## Named discrete distributions
 
@@ -56,10 +59,13 @@ Each named distribution counts something different:
 | Events in a period, at a rate | [[Poisson Distribution]] $(\lambda)$ | $\lambda$ |
 | One of $1, \ldots, n$, equally likely | [[Uniform Discrete]] | $(n+1)/2$ |
 
-> [!example]- Of 30 claim files, 5 are fraudulent, and an auditor reviews 8 chosen without replacement. An agent makes calls until the second sale, each a sale with probability 0.1. Claims arrive at 4 per month. What distribution does each count follow, and what is its mean? {Example}
-> - The fraudulent files reviewed are hypergeometric, with mean $8 \times \frac{5}{30} = 1.33$.
-> - The calls until the second sale are negative binomial with $r = 2$, with mean $\frac{2}{0.1} = 20$.
-> - The claims in a month are Poisson, with mean 4.
+> [!example]- What distribution does each count follow, and what is its mean? {Example}
+> Of 30 claim files, 5 are fraudulent, and an auditor reviews 8 chosen without replacement. An agent makes calls until the second sale, each a sale with probability 0.1. Claims arrive at 4 per month.
+>
+> > [!answer]-
+> > - The fraudulent files reviewed are hypergeometric, with mean $8 \times \frac{5}{30} = 1.33$.
+> > - The calls until the second sale are negative binomial with $r = 2$, with mean $\frac{2}{0.1} = 20$.
+> > - The claims in a month are Poisson, with mean 4.
 
 > [!trap] A Poisson rate on the wrong interval
 > A Poisson count with mean 4 per month has mean 2 per half month and 48 per year. Using the monthly mean for a different period gives the probability of the wrong count.

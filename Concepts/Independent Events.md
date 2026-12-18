@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0028459555c9c119b187f0e473238d1c6c3a3ec0d8d114f5cf889b4cf4367af7
+  content_hash: sha256:68eb626d3f1ce4d10d508bf52797a6380e27fca104335cf0625fb8236c4a1c0e
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Def. 4.1 independence (either event probability 0 counts as independent), Thm 4.1 independent iff P(E∩F)=P(E)P(F) (pp.139-140, PDF pp.147-148); Def. 4.2 mutual independence over every subset, pairwise does not imply mutual (p.141, PDF p.149); Exercise 7: A heads on first toss, B heads on second, C tosses match are pairwise independent but not independent (PDF p.159), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.4.1 Independence (complements of independent events independent; P(∪A_i)=1−∏(1−P(A_i)); warning not to confuse independence with disjointness), read 2026-11-06, sha256:fcf1aacf872ba059ed46a7a386f0e4725016d0ae10db09bd5d4f77d9883c35a7 — https://www.probabilitycourse.com/chapter1/1_4_1_independence.php"
@@ -25,10 +25,13 @@ verification:
 
 When $P(F) > 0$, this is the same as $P(E \mid F) = P(E)$, the [[Conditional Probability|conditional probability]] of $E$ given $F$.
 
-> [!example]- 30% of an insurer's drivers are young, 13% have a claim, and 6% are young and have a claim. Are being young and having a claim independent? {Example}
-> - Let $E$ be "young" and $F$ be "has a claim".
-> - Independence would need $P(E \cap F) = 0.30 \times 0.13 = 0.039$.
-> - The actual $P(E \cap F) = 0.06$ is larger, so the events are not independent. Young drivers have claims more often.
+> [!example]- Are being young and having a claim independent? {Example}
+> 30% of an insurer's drivers are young, 13% have a claim, and 6% are young and have a claim.
+>
+> > [!answer]-
+> > - Let $E$ be "young" and $F$ be "has a claim".
+> > - Independence would need $P(E \cap F) = 0.30 \times 0.13 = 0.039$.
+> > - The actual $P(E \cap F) = 0.06$ is larger, so the events are not independent. Young drivers have claims more often.
 
 ## Complements of independent events
 
@@ -36,9 +39,12 @@ If $E$ and $F$ are independent, so are $E$ and $F^c$, $E^c$ and $F$, and $E^c$ a
 
 > $$P(E^c \cap F^c) = \big(1 - P(E)\big)\big(1 - P(F)\big)$$
 
-> [!example]- Two drivers are insured separately. Ana files a claim with probability 0.2 and Ben with probability 0.1, independently. What is the probability that at least one of them files a claim? {Example}
-> - Neither files a claim with probability $(1 - 0.2)(1 - 0.1) = 0.72$.
-> - "At least one" is the complement of "neither", so its probability is $1 - 0.72 = 0.28$.
+> [!example]- What is the probability that at least one of them files a claim? {Example}
+> Two drivers are insured separately. Ana files a claim with probability 0.2 and Ben with probability 0.1, independently.
+>
+> > [!answer]-
+> > - Neither files a claim with probability $(1 - 0.2)(1 - 0.1) = 0.72$.
+> > - "At least one" is the complement of "neither", so its probability is $1 - 0.72 = 0.28$.
 
 ## Mutually independent events
 
@@ -53,17 +59,23 @@ Events $E_1, E_2, \ldots, E_n$ are **mutually independent** when the product rul
 
 The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities.
 
-> [!example]- A driver has an accident in a year with probability 0.1, independently from year to year. What is the probability of no accident in years 1 and 2 and an accident in year 3? {Example}
-> - No accident in a year has probability $1 - 0.1 = 0.9$.
-> - The three years are independent, so the probability is $0.9 \times 0.9 \times 0.1 = 0.081$.
+> [!example]- What is the probability of no accident in years 1 and 2 and an accident in year 3? {Example}
+> A driver has an accident in a year with probability 0.1, independently from year to year.
+>
+> > [!answer]-
+> > - No accident in a year has probability $1 - 0.1 = 0.9$.
+> > - The three years are independent, so the probability is $0.9 \times 0.9 \times 0.1 = 0.081$.
 
 Independence of every pair is not enough for mutual independence.
 
-> [!example]- A fair coin is tossed twice. Let $E$ be "the first toss is heads", $F$ be "the second toss is heads" and $G$ be "the two tosses match". Are $E$, $F$ and $G$ mutually independent? {Example}
-> - Each event has probability $\frac{1}{2}$.
-> - Each pair occurs together only on $(H, H)$, with probability $\frac{1}{4}$, which is $\frac{1}{2} \times \frac{1}{2}$. Every pair is independent.
-> - All three occur only on $(H, H)$, so $P(E \cap F \cap G) = \frac{1}{4}$.
-> - The product rule would need $\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}$, so the three events are not mutually independent.
+> [!example]- Are $E$, $F$ and $G$ mutually independent? {Example}
+> A fair coin is tossed twice. Let $E$ be "the first toss is heads", $F$ be "the second toss is heads" and $G$ be "the two tosses match".
+>
+> > [!answer]-
+> > - Each event has probability $\frac{1}{2}$.
+> > - Each pair occurs together only on $(H, H)$, with probability $\frac{1}{4}$, which is $\frac{1}{2} \times \frac{1}{2}$. Every pair is independent.
+> > - All three occur only on $(H, H)$, so $P(E \cap F \cap G) = \frac{1}{4}$.
+> > - The product rule would need $\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}$, so the three events are not mutually independent.
 
 ## At least one of several independent events
 

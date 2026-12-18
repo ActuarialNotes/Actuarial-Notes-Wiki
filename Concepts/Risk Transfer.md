@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1a315c9b8d157e86162a9c4909f3cfb6de0a0ae2b0fffe6b728201ff08f6e4a0
+  content_hash: sha256:14075d408aa9050dd705d65ff876c8779b1d1a13f24a45f5777d64b294b0c9dc
   sources:
     - "Rejda & McNamara, Principles of Risk Management and Insurance, 12th ed. (Pearson 2014), Ch.3 pp.51-53 (PDF pp.70-72), sha256:d287eea5870c8b2d7dcfd205f5c26283d5c3cb4f536965eb8c21a344c428aed0"
     - "Baranoff et al., Risk Management for Enterprises and Individuals v1.0 (Saylor Academy 2012), s10-02 pooling and transfer, sha256:a643d7b54dd325ce18405f2c482ebef89986853c6894651046d3f112a552cc04 — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s10-02-nature-of-insurance.html"
@@ -32,10 +32,10 @@ The manager then selects insurers by financial strength, services and cost, nego
 > [!example]- How should this contractor's coverages be sorted into essential, desirable and available insurance? {Example}
 > A small building contractor has a limited insurance budget. Its exposures are:
 >
-> - injuries to its employees, in a state that requires workers compensation;
-> - a liability claim from a collapsed structure that could exceed the firm's net worth;
-> - theft of hand tools worth a few hundred dollars at a time;
-> - damage to its \$400,000 equipment yard, which would be a serious setback but not fatal.
+> - injuries to its employees, in a state that requires workers compensation
+> - a liability claim from a collapsed structure that could exceed the firm's net worth
+> - theft of hand tools worth a few hundred dollars at a time
+> - damage to its \$400,000 equipment yard, which would be a serious setback but not fatal
 >
 > Its bank requires property insurance on the equipment it finances.
 >
@@ -65,11 +65,11 @@ A contract transferring only timing risk, where the reinsurer pays the same tota
 
 Features that can leave the reinsurer's outcome nearly independent of the cedant's experience destroy risk transfer:
 
-- loss ratio corridors;
-- aggregate limits set just above the expected loss;
-- retrospective premium adjustments that return favourable experience;
-- profit commissions that claw back nearly all the margin;
-- cancellation provisions that let the reinsurer exit before losses emerge.
+- loss ratio corridors
+- aggregate limits set just above the expected loss
+- retrospective premium adjustments that return favourable experience
+- profit commissions that claw back nearly all the margin
+- cancellation provisions that let the reinsurer exit before losses emerge
 
 Risk transfer is assessed on the **contract as a whole**, including side letters and undocumented understandings. A contract that fails is a financing arrangement, accounted for as a deposit: no ceded premium, no ceded losses and no improvement in the loss ratio, but a deposit asset accruing interest. An insurer that booked a failed contract as reinsurance has overstated capital and understated liabilities.
 

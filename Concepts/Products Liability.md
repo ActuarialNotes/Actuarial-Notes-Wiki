@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:32029087359ac29fbdcc2fd35dffb47ce08debc839a8c5295a9b3db0bf3e8a7f
+  content_hash: sha256:828b0215c36029cb60ff7035b6138fac8f733d75153a006a2c179956c0c4889a
   sources:
     - "Cornell LII Wex, \"products liability\", whole entry, sha256:3932a61c3a07202fd010d53a48a95868ba5ce8965c19b11890b41f59b224daf5 — https://www.law.cornell.edu/wex/products_liability"
     - "Cornell LII Wex, \"design defect\", whole entry, sha256:dee38ea306d1221efb1fac89e21c6345201c8417decb960b10b1cf17942f5579 — https://www.law.cornell.edu/wex/design_defect"
@@ -94,9 +94,9 @@ A plaintiff can sue the component maker, the assembler, the distributor and the 
 > [!example]- How is this pressure cooker loss shared among the four defendants? {Example}
 > A pressure cooker's lid blows off and burns a user, whose damages are \$400,000. A manufacturer assembled the cooker using a pressure valve made by a component supplier, sold it to a distributor, and the distributor sold it to the retailer that sold it to the user. The jury finds:
 >
-> - a manufacturing defect in the valve, and a design defect in the cooker, whose lid had no lock to stop it being opened under pressure;
-> - fault of 70% for the manufacturer and 30% for the component supplier;
-> - the retailer and distributor strictly liable but not at fault.
+> - a manufacturing defect in the valve, and a design defect in the cooker, whose lid had no lock to stop it being opened under pressure
+> - fault of 70% for the manufacturer and 30% for the component supplier
+> - the retailer and distributor strictly liable but not at fault
 >
 > > [!answer]-
 > > - Where joint and several liability applies, the user can collect the whole \$400,000 from any defendant strictly liable to her, typically the solvent one with the most insurance.

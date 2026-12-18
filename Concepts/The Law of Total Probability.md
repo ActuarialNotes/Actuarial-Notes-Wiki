@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6f8ab971b3ff6faeb2c8c3b66a28f59bcffac57f6b173fe8d7316b9d2af66394
+  content_hash: sha256:937096ef2d21783e59f4175c9219f8b37034a838e7783ecc9816350a00e42309
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Thm 1.1 property 4, Thm 1.2 (pairwise disjoint), Thm 1.3 (P(E)=Σ P(E∩A_i) over a partition), Thm 1.4 with proof 'added twice … subtracted once' (pp.22-24, PDF pp.30-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Bayes' Formula: hypotheses partition Ω, prior, evidence, P(E|H_i), posterior; eqs (4.1)-(4.3) P(E)=Σ P(H_k)P(E|H_k) (pp.145-146, PDF pp.153-154), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -29,16 +29,18 @@ verification:
 
 The law gives the denominator of [[Bayes Theorem|Bayes' theorem]].
 
-> [!example]- A portfolio is 30% young drivers, 50% middle-aged and 20% senior. Their claim probabilities are 0.20, 0.10 and 0.15. What is the probability that a driver chosen at random has a claim? {Example}
+> [!example]- What is the probability that a driver chosen at random has a claim? {Example}
+> A portfolio is 30% young drivers, 50% middle-aged and 20% senior. Their claim probabilities are 0.20, 0.10 and 0.15.
 >
-> | Class $F_i$ | $P(F_i)$ | $P(E \mid F_i)$ | $P(E \cap F_i)$ |
-> | --- | --- | --- | --- |
-> | Young | 0.30 | 0.20 | 0.060 |
-> | Middle-aged | 0.50 | 0.10 | 0.050 |
-> | Senior | 0.20 | 0.15 | 0.030 |
->
-> - Each row is the share of the portfolio that is in that class and has a claim.
-> - The rows don't overlap, so they add to $P(E) = 0.14$.
+> > [!answer]-
+> > | Class $F_i$ | $P(F_i)$ | $P(E \mid F_i)$ | $P(E \cap F_i)$ |
+> > | --- | --- | --- | --- |
+> > | Young | 0.30 | 0.20 | 0.060 |
+> > | Middle-aged | 0.50 | 0.10 | 0.050 |
+> > | Senior | 0.20 | 0.15 | 0.030 |
+> >
+> > - Each row is the share of the portfolio that is in that class and has a claim.
+> > - The rows don't overlap, so they add to $P(E) = 0.14$.
 
 ## Conditioning on a random variable
 
@@ -46,25 +48,31 @@ The scenarios can be the values of a discrete [[Random Variable|random variable]
 
 > $$P(E) = \sum_x P(E \mid X = x)\,P(X = x)$$
 
-> [!example]- Two independent claim counts $X$ and $Y$ are each 0, 1 or 2 with probabilities 0.5, 0.3 and 0.2. What is the probability that they are equal? {Example}
-> - Given $X = x$, the counts are equal when $Y = x$, which has probability $P(Y = x)$ by independence.
-> - $P(X = Y)$ is $0.5^2 + 0.3^2 + 0.2^2$, which is $0.38$.
+> [!example]- What is the probability that they are equal? {Example}
+> Two independent claim counts $X$ and $Y$ are each 0, 1 or 2 with probabilities 0.5, 0.3 and 0.2.
+>
+> > [!answer]-
+> > - Given $X = x$, the counts are equal when $Y = x$, which has probability $P(Y = x)$ by independence.
+> > - $P(X = Y)$ is $0.5^2 + 0.3^2 + 0.2^2$, which is $0.38$.
 
 For a continuous random variable $Y$ with density $f(y)$, the sum becomes an integral:
 
 > $$P(E) = \int_{-\infty}^{\infty} P(E \mid Y = y)\,f(y)\,dy$$
 
-> [!example]- Given its risk parameter $\Lambda = \lambda$, a policy has no claims in a year with probability $e^{-\lambda}$. $\Lambda$ is uniform on $(0, 2)$. What is the probability of no claims? {Example}
-> - The density of $\Lambda$ is $\frac{1}{2}$ on $(0, 2)$.
-> - The probability of no claims is
+> [!example]- What is the probability of no claims? {Example}
+> Given its risk parameter $\Lambda = \lambda$, a policy has no claims in a year with probability $e^{-\lambda}$. $\Lambda$ is uniform on $(0, 2)$.
 >
-> $$
-> \begin{aligned}
-> &\int_0^2 e^{-\lambda} \cdot \tfrac{1}{2}\,d\lambda \\
-> &= \frac{1 - e^{-2}}{2} \\
-> &= 0.432
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - The density of $\Lambda$ is $\frac{1}{2}$ on $(0, 2)$.
+> > - The probability of no claims is
+> >
+> > $$
+> > \begin{aligned}
+> > &\int_0^2 e^{-\lambda} \cdot \tfrac{1}{2}\,d\lambda \\
+> > &= \frac{1 - e^{-2}}{2} \\
+> > &= 0.432
+> > \end{aligned}
+> > $$
 
 ## Repeated trials of an unknown class
 
@@ -72,10 +80,13 @@ When the same unknown class $F_i$ produces two events $E_1$ and $E_2$, independe
 
 > $$P(E_2 \mid E_1) = \frac{\sum_{i} P(E_1 \mid F_i)\,P(E_2 \mid F_i)\,P(F_i)}{\sum_{i} P(E_1 \mid F_i)\,P(F_i)}$$
 
-> [!example]- 25% of drivers are risky and claim in a year with probability 0.4. The rest claim with probability 0.1. Years are independent given the class. A driver claimed last year. What is the probability that they claim next year? {Example}
-> - The denominator is the probability of a claim last year: $0.25(0.4) + 0.75(0.1) = 0.175$.
-> - The numerator is the probability of claims in both years, $0.25(0.4)^2 + 0.75(0.1)^2$, which is $0.0475$.
-> - $P(E_2 \mid E_1) = \frac{0.0475}{0.175} = 0.271$, higher than 0.175, because last year's claim makes the risky class more likely.
+> [!example]- What is the probability that they claim next year? {Example}
+> 25% of drivers are risky and claim in a year with probability 0.4. The rest claim with probability 0.1. Years are independent given the class. A driver claimed last year.
+>
+> > [!answer]-
+> > - The denominator is the probability of a claim last year: $0.25(0.4) + 0.75(0.1) = 0.175$.
+> > - The numerator is the probability of claims in both years, $0.25(0.4)^2 + 0.75(0.1)^2$, which is $0.0475$.
+> > - $P(E_2 \mid E_1) = \frac{0.0475}{0.175} = 0.271$, higher than 0.175, because last year's claim makes the risky class more likely.
 
 > [!trap] An unweighted average
 > The plain average of the three claim probabilities above, $\frac{0.20 + 0.10 + 0.15}{3} = 0.15$, treats every class as a third of the portfolio. The answer is 0.14, because each $P(E \mid F_i)$ must be weighted by $P(F_i)$.

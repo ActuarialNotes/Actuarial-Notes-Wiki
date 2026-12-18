@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e426ef8aeaa44225a9b85ae2d648ae9636595e7af309817dfe6e33947a0eb64e
+  content_hash: sha256:42c6d7a76966d11fabf53e080ddba35f70be0a379fb8d1fb61e37fb5ac613ed2
   sources:
     - "Penn State STAT 501 Regression Methods, Lesson 10 §10.1 'What if the Regression Equation Contains \"Wrong\" Predictors?', Outcome 2 (underspecified model): biased coefficients and predictions; 'the mean square error MSE tends to overestimate σ², thereby yielding wider confidence intervals than it should'; Martian example MSE 0.653 vs 0.017, sha256:c5c4744b68f627609bd40ed82d3a571ed3aa6c2231469ddbac18d5b8cc94313c — https://online.stat.psu.edu/stat501/Lesson10"
     - "Penn State STAT 462 Applied Regression Analysis, §11.1 'What if the Regression Equation Contains \"Wrong\" Predictors?', underspecified model (outcome 2): same MSE-overestimates-σ² / wider confidence intervals sentence, sha256:4e75fc0fd87859ad788661398e41d98f592654b42642c523c849339b7fd56e4f — https://online.stat.psu.edu/stat462/node/195/"
@@ -58,10 +58,13 @@ The bias of $X_{(n)}$ as an estimator of $\theta$ is therefore
 
 The sample maximum can never exceed $\theta$, so it underestimates $\theta$. Multiplying it by $(n+1)/n$ removes the bias, and $\frac{n+1}{n}X_{(n)}$ is unbiased for $\theta$.
 
-> [!example]- Losses are uniform on $(0, \theta)$. The largest of 4 losses is 800. What is the bias of the sample maximum, and what is the unbiased estimate of $\theta$? {Example}
-> - With $n = 4$, the bias of $X_{(4)}$ is $-\theta/5$.
-> - The unbiased estimator is $\frac{5}{4}X_{(4)}$.
-> - The unbiased estimate is $\frac{5}{4} \times 800 = 1{,}000$.
+> [!example]- What is the bias of the sample maximum, and what is the unbiased estimate of $\theta$? {Example}
+> Losses are uniform on $(0, \theta)$. The largest of 4 losses is 800.
+>
+> > [!answer]-
+> > - With $n = 4$, the bias of $X_{(4)}$ is $-\theta/5$.
+> > - The unbiased estimator is $\frac{5}{4}X_{(4)}$.
+> > - The unbiased estimate is $\frac{5}{4} \times 800 = 1{,}000$.
 
 ## Asymptotic unbiasedness
 
@@ -79,10 +82,13 @@ If $\hat{\theta}$ is unbiased for $\theta$, a function $g(\hat{\theta})$ is in g
 
 The square therefore overestimates $\theta^2$ by $\text{Var}(\hat{\theta})$. In the same way, the sample variance $S^2$ is unbiased for $\sigma^2$, but the sample standard deviation $S$ underestimates $\sigma$, because the square root is concave.
 
-> [!example]- A sample of 25 is drawn from a population with mean $\mu$ and variance 100. What is the bias of $\bar{X}^2$ as an estimator of $\mu^2$? {Example}
-> - The sample mean is unbiased for $\mu$, with variance $\text{Var}(\bar{X}) = 100/25 = 4$.
-> - The expected value of its square is $E[\bar{X}^2] = \mu^2 + 4$.
-> - The bias of $\bar{X}^2$ is 4.
+> [!example]- What is the bias of $\bar{X}^2$ as an estimator of $\mu^2$? {Example}
+> A sample of 25 is drawn from a population with mean $\mu$ and variance 100.
+>
+> > [!answer]-
+> > - The sample mean is unbiased for $\mu$, with variance $\text{Var}(\bar{X}) = 100/25 = 4$.
+> > - The expected value of its square is $E[\bar{X}^2] = \mu^2 + 4$.
+> > - The bias of $\bar{X}^2$ is 4.
 
 ## Bias from an omitted variable in regression
 
@@ -94,9 +100,12 @@ Suppose the response follows $Y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \varepsi
 
 Omitting a variable that belongs in the model biases the coefficients of the variables that remain, unless the omitted variable is uncorrelated with them, in which case $\delta = 0$.
 
-> [!example]- The true model has $\beta_1 = 2$ and $\beta_2 = 3$. The variable $x_2$ is omitted, and the slope of $x_2$ on $x_1$ is 0.5. What is the bias of $\hat{\beta}_1$? {Example}
-> - The expected value of $\hat{\beta}_1$ is $2 + 3 \times 0.5 = 3.5$.
-> - The bias of $\hat{\beta}_1$ is $3.5 - 2 = 1.5$.
+> [!example]- What is the bias of $\hat{\beta}_1$? {Example}
+> The true model has $\beta_1 = 2$ and $\beta_2 = 3$. The variable $x_2$ is omitted, and the slope of $x_2$ on $x_1$ is 0.5.
+>
+> > [!answer]-
+> > - The expected value of $\hat{\beta}_1$ is $2 + 3 \times 0.5 = 3.5$.
+> > - The bias of $\hat{\beta}_1$ is $3.5 - 2 = 1.5$.
 
 ## Bias of a model's predictions for a group
 

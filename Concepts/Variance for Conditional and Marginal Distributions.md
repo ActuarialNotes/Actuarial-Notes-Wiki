@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:34a4f7bd78c0b6f09192ce427f161aacea427626d1cb09acb59e6c55c5b2c902
+  content_hash: sha256:9399c78a09a19bc75027bc28520ffaeac7edef686715d9237ab15b194a8c1134
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.1.5 law of iterated expectations (5.7), E[g(X)h(Y)] = E[g(X)]E[h(Y)] for independent, conditional variance, law of total variance (5.10), Var(X) >= E[Var(X|Y)] (5.11), random-sum example (5.12), sha256:1bda829553c761a1ee71ba3210a6510e4780b5bcba0513325b5180b3d4100d82 — https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.7 Conditional Expected Value: var(Y)=E[var(Y|X)]+var[E(Y|X)]; uniform var(Y|X)=l^2(X)/12, sha256:23e328f9ee55e32522905aba62841f2920eef0d32fb68d7fbb1f4e0b0eaf62f6 — https://www.randomservices.org/random/expect/Conditional.html"
@@ -74,12 +74,15 @@ The **law of total variance** gives the marginal variance in two pieces:
 
 When a count $N$ is [[Poisson Distribution|Poisson]] with a mean $\Lambda$ that is itself random, $E[N \mid \Lambda]$ and $\text{Var}(N \mid \Lambda)$ both equal $\Lambda$. So $\text{Var}(N) = E[\Lambda] + \text{Var}(\Lambda)$.
 
-> [!example]- 70% of policies are Type A and 30% are Type B. A policy's number of claims is Poisson with mean 1 for Type A and mean 3 for Type B. What is the variance of the number of claims on a policy chosen at random? {Example}
-> - The Poisson mean $\Lambda$ is 1 with probability 0.7 and 3 with probability 0.3.
-> - $E[\Lambda]$ is $0.7(1) + 0.3(3) = 1.6$.
-> - $E[\Lambda^2]$ is $0.7(1) + 0.3(9) = 3.4$.
-> - $\text{Var}(\Lambda)$ is $3.4 - 1.6^2 = 0.84$.
-> - $\text{Var}(N)$ is $1.6 + 0.84 = 2.44$.
+> [!example]- What is the variance of the number of claims on a policy chosen at random? {Example}
+> 70% of policies are Type A and 30% are Type B. A policy's number of claims is Poisson with mean 1 for Type A and mean 3 for Type B.
+>
+> > [!answer]-
+> > - The Poisson mean $\Lambda$ is 1 with probability 0.7 and 3 with probability 0.3.
+> > - $E[\Lambda]$ is $0.7(1) + 0.3(3) = 1.6$.
+> > - $E[\Lambda^2]$ is $0.7(1) + 0.3(9) = 3.4$.
+> > - $\text{Var}(\Lambda)$ is $3.4 - 1.6^2 = 0.84$.
+> > - $\text{Var}(N)$ is $1.6 + 0.84 = 2.44$.
 
 > [!trap] Stopping at one piece
 > The average of the conditional variances, 1.6 here, is only the spread within each type. The variance of the conditional means, 0.84, is only the spread between the types. The variance of $N$ is their sum, 2.44.
@@ -94,8 +97,11 @@ An aggregate loss $S = X_1 + \cdots + X_N$ adds a random number $N$ of claims, e
 
 When $N$ is Poisson with mean $\lambda$, $E[N] = \text{Var}(N) = \lambda$, so the variance of this [[Compound Poisson Process|compound Poisson]] sum is $\text{Var}(S) = \lambda\,E[X^2]$, where $E[X^2] = \sigma^2 + \mu^2$ is the second moment of a claim.
 
-> [!example]- The number of claims is Poisson with mean 3. Claim sizes are exponential with mean 100, independent of each other and of the number of claims. What is the standard deviation of aggregate claims? {Example}
-> - An exponential claim with mean 100 has $\mu = 100$ and $\sigma^2 = 100^2 = 10{,}000$.
-> - A Poisson count has $E[N] = \text{Var}(N) = 3$.
-> - $\text{Var}(S)$ is $30{,}000 + 30{,}000 = 60{,}000$.
-> - The standard deviation is $\sqrt{60{,}000} \approx 244.9$.
+> [!example]- What is the standard deviation of aggregate claims? {Example}
+> The number of claims is Poisson with mean 3. Claim sizes are exponential with mean 100, independent of each other and of the number of claims.
+>
+> > [!answer]-
+> > - An exponential claim with mean 100 has $\mu = 100$ and $\sigma^2 = 100^2 = 10{,}000$.
+> > - A Poisson count has $E[N] = \text{Var}(N) = 3$.
+> > - $\text{Var}(S)$ is $30{,}000 + 30{,}000 = 60{,}000$.
+> > - The standard deviation is $\sqrt{60{,}000} \approx 244.9$.

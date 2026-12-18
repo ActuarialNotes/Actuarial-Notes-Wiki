@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-12
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0921e315801cd47ce16c8d761640d29361a43dee9bcd338ed26fd4ec90459793
+  content_hash: sha256:b1e9f51d2d1084a6141074aef36eba988d22de784b02f6a88717d12b4114a14d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 8 pp.143-145 (PDF pp.155-157), Ch. 13 p.240 (PDF p.252) and Ch. 14 p.276 (PDF p.288), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988), sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — p.2, Principle 4"
@@ -38,9 +38,12 @@ The [[Loss Ratio Method|loss ratio method]] gives the change directly, with the 
 - $F\%$ is the [[Fixed Expenses|fixed expense]] ratio.
 - $V$ is the [[Variable Expenses|variable expense]] provision and $Q_T$ the target [[Profit and Contingency Provision|profit and contingencies provision]].
 
-> [!example]- The projected loss and LAE ratio is $65\%$, the fixed expense ratio $6.5\%$, variable expenses $25\%$ and the target profit provision $10\%$. What is the indicated change? {Example}
-> - The numerator is $0.65 + 0.065 = 0.715$ and the denominator is $1 - 0.25 - 0.10 = 0.65$.
-> - The indicated change is $0.715/0.65 - 1 = +10\%$.
+> [!example]- What is the indicated change? {Example}
+> The projected loss and LAE ratio is $65\%$, the fixed expense ratio $6.5\%$, variable expenses $25\%$ and the target profit provision $10\%$.
+>
+> > [!answer]-
+> > - The numerator is $0.65 + 0.065 = 0.715$ and the denominator is $1 - 0.25 - 0.10 = 0.65$.
+> > - The indicated change is $0.715/0.65 - 1 = +10\%$.
 
 ## Selected change
 
@@ -66,11 +69,14 @@ An overall change is implemented through the [[Rating Algorithm|rating algorithm
 
 The factor $1/(1 + \text{Relativity Effect})$ is the off-balance factor. A revenue-neutral change to the relativities alone, with no overall change, is off-balanced the same way, and each class's total change is its revenue-neutral factor times one plus the overall change.
 
-> [!example]- The overall indication is $+8.0\%$. New territory relativities, applied to the current book at the current base rate, would raise premium by $3.0\%$. What base rate change is needed? {Example}
-> - The relativities already deliver part of the increase, so the base rate supplies only the rest.
-> - The base rate factor is $1.080/1.030 = 1.0485$, a $+4.85\%$ change.
-> - Together, $1.0485 \times 1.030 = 1.080$, the intended $+8.0\%$.
-> - Taking $+8.0\%$ on the base rate as well as the new relativities would give $1.08 \times 1.03 = 1.112$, a $+11.2\%$ change.
+> [!example]- What base rate change is needed? {Example}
+> The overall indication is $+8.0\%$. New territory relativities, applied to the current book at the current base rate, would raise premium by $3.0\%$.
+>
+> > [!answer]-
+> > - The relativities already deliver part of the increase, so the base rate supplies only the rest.
+> > - The base rate factor is $1.080/1.030 = 1.0485$, a $+4.85\%$ change.
+> > - Together, $1.0485 \times 1.030 = 1.080$, the intended $+8.0\%$.
+> > - Taking $+8.0\%$ on the base rate as well as the new relativities would give $1.08 \times 1.03 = 1.112$, a $+11.2\%$ change.
 
 ## Capping the change
 

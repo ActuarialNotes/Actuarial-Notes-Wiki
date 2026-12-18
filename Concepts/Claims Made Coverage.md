@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8965d7b99839a24f73565bc66537a784223e21fcb61751cea4c3fe6a395823e2
+  content_hash: sha256:ed3608fae4635f94626e11878aa1d441d0b7d0c820fa50d895cdea2ef9e9817b
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.16 pp.312-321 (PDF pp.324-333); Ch.2 p.26 (PDF p.38), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.42-43 (PDF pp.48-49), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -51,21 +51,24 @@ Claims-made losses are aggregated by [[Report Year|report year]]. Write $L(Y, i)
 
 All of a claims-made policy's losses are at one report year's cost level. An occurrence policy's later lags are reported in later years, at higher cost levels when claim costs are increasing.
 
-> [!example]- Report Year 2010's loss cost is $\$1{,}000$, loss costs rise 5% each report year, and 20% of claims are reported at each lag from 0 to 4. What do a 2011 claims-made policy and a 2011 occurrence policy cost? {Example}
-> - Every cell of Report Year 2011 is $0.20 \times 1{,}000 \times 1.05 = \$210.00$.
-> - The claims-made policy is the 2011 row, $5 \times 210.00 = \$1{,}050.00$.
-> - The occurrence policy takes lag $i$ from Report Year $2011 + i$, at $200 \times 1.05^{1+i}$.
+> [!example]- What do a 2011 claims-made policy and a 2011 occurrence policy cost? {Example}
+> Report Year 2010's loss cost is $\$1{,}000$, loss costs rise 5% each report year, and 20% of claims are reported at each lag from 0 to 4.
 >
-> | Lag | Report year | Loss cost |
-> | --- | --- | --- |
-> | 0 | 2011 | $\$210.00$ |
-> | 1 | 2012 | $\$220.50$ |
-> | 2 | 2013 | $\$231.53$ |
-> | 3 | 2014 | $\$243.10$ |
-> | 4 | 2015 | $\$255.26$ |
->
-> - The occurrence policy is the sum of the diagonal, $\$1{,}160.39$.
-> - The claims-made policy costs less, because its claims are all reported in 2011.
+> > [!answer]-
+> > - Every cell of Report Year 2011 is $0.20 \times 1{,}000 \times 1.05 = \$210.00$.
+> > - The claims-made policy is the 2011 row, $5 \times 210.00 = \$1{,}050.00$.
+> > - The occurrence policy takes lag $i$ from Report Year $2011 + i$, at $200 \times 1.05^{1+i}$.
+> >
+> > | Lag | Report year | Loss cost |
+> > | --- | --- | --- |
+> > | 0 | 2011 | $\$210.00$ |
+> > | 1 | 2012 | $\$220.50$ |
+> > | 2 | 2013 | $\$231.53$ |
+> > | 3 | 2014 | $\$243.10$ |
+> > | 4 | 2015 | $\$255.26$ |
+> >
+> > - The occurrence policy is the sum of the diagonal, $\$1{,}160.39$.
+> > - The claims-made policy costs less, because its claims are all reported in 2011.
 
 ## The five principles of claims-made policies
 
@@ -98,13 +101,16 @@ A first claims-made policy, with its retroactive date at its inception, covers o
 
 - The step factor reaches 100% at year $N + 1$, the mature policy.
 
-> [!example]- A claims-made medical malpractice programme starts with its retroactive date at inception. Claims report $25\%$ in the accident year, then $35\%$, $25\%$ and $15\%$ in the following three. The mature claims-made loss cost is $\$20{,}000$. Ignoring trend, what does each year's policy cost? {Example}
-> - With the retro date set at inception, year $1$ can only receive accident-year reports, year $2$ receives lag-$0$ and lag-$1$, and so on.
-> - The step factors are 25%, $25\% + 35\% = 60\%$, $60\% + 25\% = 85\%$ and 100%.
-> - The year 1 policy costs $0.25 \times 20{,}000 = \$5{,}000$.
-> - The year 2 policy costs $0.60 \times 20{,}000 = \$12{,}000$.
-> - The year 3 policy costs $0.85 \times 20{,}000 = \$17{,}000$.
-> - From year 4 the policy is mature and costs $\$20{,}000$.
+> [!example]- Ignoring trend, what does each year's policy cost? {Example}
+> A claims-made medical malpractice programme starts with its retroactive date at inception. Claims report $25\%$ in the accident year, then $35\%$, $25\%$ and $15\%$ in the following three. The mature claims-made loss cost is $\$20{,}000$.
+>
+> > [!answer]-
+> > - With the retro date set at inception, year $1$ can only receive accident-year reports, year $2$ receives lag-$0$ and lag-$1$, and so on.
+> > - The step factors are 25%, $25\% + 35\% = 60\%$, $60\% + 25\% = 85\%$ and 100%.
+> > - The year 1 policy costs $0.25 \times 20{,}000 = \$5{,}000$.
+> > - The year 2 policy costs $0.60 \times 20{,}000 = \$12{,}000$.
+> > - The year 3 policy costs $0.85 \times 20{,}000 = \$17{,}000$.
+> > - From year 4 the policy is mature and costs $\$20{,}000$.
 
 ## Switching between claims-made and occurrence
 
@@ -119,12 +125,15 @@ Switching from claims-made to occurrence creates a gap. A loss that occurred dur
 
 Complete coverage without overlap is the occurrence policy plus the tail.
 
-> [!example]- The insured in the 5% book has been mature claims-made and switches to occurrence in 2011. Report Year 2010's loss cost is $\$1{,}000$, with 20% at each lag from 0 to 4. What does the tail cost? {Example}
-> - Report Year 2011 has 4 tail cells, lags 1 to 4, at $\$210.00$ each, $\$840.00$.
-> - Report Year 2012 has 3 tail cells, lags 2 to 4, at $200 \times 1.05^2 = \$220.50$ each, $\$661.50$.
-> - Report Year 2013 has 2 tail cells at $\$231.53$ each, $\$463.05$.
-> - Report Year 2014 has 1 tail cell, lag 4, at $\$243.10$.
-> - The tail costs $840.00 + 661.50 + 463.05 + 243.10 = \$2{,}207.65$, on top of the occurrence policy's $\$1{,}160.39$.
+> [!example]- What does the tail cost? {Example}
+> The insured in the 5% book has been mature claims-made and switches to occurrence in 2011. Report Year 2010's loss cost is $\$1{,}000$, with 20% at each lag from 0 to 4.
+>
+> > [!answer]-
+> > - Report Year 2011 has 4 tail cells, lags 1 to 4, at $\$210.00$ each, $\$840.00$.
+> > - Report Year 2012 has 3 tail cells, lags 2 to 4, at $200 \times 1.05^2 = \$220.50$ each, $\$661.50$.
+> > - Report Year 2013 has 2 tail cells at $\$231.53$ each, $\$463.05$.
+> > - Report Year 2014 has 1 tail cell, lag 4, at $\$243.10$.
+> > - The tail costs $840.00 + 661.50 + 463.05 + 243.10 = \$2{,}207.65$, on top of the occurrence policy's $\$1{,}160.39$.
 
 > [!trap] Summing a row for an occurrence policy
 > An occurrence policy is a diagonal of the report-year table, not a row. Summing the 2011 row at 5% gives $\$1{,}050.00$, the claims-made cost, while the 2011 occurrence policy costs $\$1{,}160.39$. Take lag $i$ from report year $Y + i$.

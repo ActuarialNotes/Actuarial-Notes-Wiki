@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:695c7ea5a16a54f7dfa2135f0856b31a80ac23e6b5c8e1c5563296d102d40217
+  content_hash: sha256:88d8ab933731c4a8a581d13c5d2dc4b08db4ff90e167f7b38316df17a07c9a58
   sources:
     - "Rodriguez, GLM lecture notes (Princeton), Models for Longitudinal and Clustered Data (2008, rev. 2012), secs.2.1-2.4 (fixed effects as one dummy per group; random intercept; intra-class correlation sigma_a^2/(sigma_a^2+sigma_e^2); OLS consistent but SEs biased unless corrected for clustering; random slopes) (PDF pp.2-6), sha256:59a9530438fb4812feeabbb9abdc8eb89551e1f8d457cd8e18faf77601e40ce3 — https://grodri.github.io/glms/notes/c8.pdf"
     - "Cameron & Miller, 'A Practitioner's Guide to Cluster-Robust Inference', J. Human Resources (2015), sec.II.B eq.6 (variance inflation 1 + rho_x rho_u (N_g - 1), exact for rho_x = 1; PDF p.6), sha256:a2d6ef5622b5597ef2c18dd53d700c6b2ffbadaa4c202af0e21ddc0520072214 — https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015_February.pdf"
@@ -29,9 +29,12 @@ verification:
 
 The shared $u_i$ is what correlates two observations of the same cluster. Their correlation is the [[Intraclass Correlation|intraclass correlation]] $\sigma_u^2/(\sigma_u^2 + \sigma^2)$.
 
-> [!example]- In a random intercept model of loss ratios by agency, $\sigma_u^2 = 0.01$ and $\sigma^2 = 0.04$. What is the correlation between two loss ratios from the same agency, and from different agencies? {Example}
-> - Two loss ratios of one agency share $u_i$, so their correlation is $0.01/(0.01 + 0.04) = 0.20$.
-> - Loss ratios of different agencies share no random effect, so their correlation is $0$.
+> [!example]- What is the correlation between two loss ratios from the same agency, and from different agencies? {Example}
+> In a random intercept model of loss ratios by agency, $\sigma_u^2 = 0.01$ and $\sigma^2 = 0.04$.
+>
+> > [!answer]-
+> > - Two loss ratios of one agency share $u_i$, so their correlation is $0.01/(0.01 + 0.04) = 0.20$.
+> > - Loss ratios of different agencies share no random effect, so their correlation is $0$.
 
 ## Types of clustered data
 
@@ -39,11 +42,14 @@ The shared $u_i$ is what correlates two observations of the same cluster. Their 
 2. **Crossed data**: each observation is classified by two groupings at once, such as the adjuster and the repair shop on a claim ([[Nested and Crossed Factors|nested and crossed factors]]).
 3. **Repeated measures (longitudinal) data**: the same unit is observed several times. The correlation often weakens as the time between observations grows, which calls for an AR(1) or similar [[Covariance Structure|covariance structure]] rather than one common correlation.
 
-> [!example]- A workers compensation file has one row per claim over 6 years, recording the employer (most with claims in several years), the adjuster (each handles claims from many employers) and the incurred loss. What clustering does it have? {Example}
-> - Employer is a cluster observed repeatedly. Claims of one employer share its safety culture, and its year-to-year results are longitudinal data.
-> - Adjuster is a second cluster. Claims handled by one adjuster share that adjuster's reserving and settlement habits.
-> - The two are crossed, not nested, because an adjuster works claims from many employers and an employer's claims go to many adjusters.
-> - A reasonable start is crossed random intercepts for employer and adjuster, with the rating variables as fixed effects.
+> [!example]- What clustering does it have? {Example}
+> A workers compensation file has one row per claim over 6 years, recording the employer (most with claims in several years), the adjuster (each handles claims from many employers) and the incurred loss.
+>
+> > [!answer]-
+> > - Employer is a cluster observed repeatedly. Claims of one employer share its safety culture, and its year-to-year results are longitudinal data.
+> > - Adjuster is a second cluster. Claims handled by one adjuster share that adjuster's reserving and settlement habits.
+> > - The two are crossed, not nested, because an adjuster works claims from many employers and an employer's claims go to many adjusters.
+> > - A reasonable start is crossed random intercepts for employer and adjuster, with the rating variables as fixed effects.
 
 ## Effect of ignoring the clustering
 
@@ -58,11 +64,14 @@ independent observations.
 
 Predictors that vary only between clusters are hit hardest, and effects that are not real look significant.
 
-> [!example]- A fleet-level indicator is tested on 1,000 observations, 200 fleets each observed for 5 years. Fitted as if independent, its $t$ statistic is $2.5$, and the intraclass correlation within a fleet is $0.30$. Is the effect significant at the 5% level? {Example}
-> - The indicator is constant within each fleet, so the full design effect applies: $1 + (5 - 1)(0.30) = 2.2$.
-> - The 1,000 rows carry as much information as $1{,}000/2.2 = 455$ independent ones.
-> - The standard error was understated by $\sqrt{2.2} = 1.48$, so the corrected statistic is $2.5/1.48 = 1.69$.
-> - $1.69 < 1.96$, so the effect is not significant.
+> [!example]- Is the effect significant at the 5% level? {Example}
+> A fleet-level indicator is tested on 1,000 observations, 200 fleets each observed for 5 years. Fitted as if independent, its $t$ statistic is $2.5$, and the intraclass correlation within a fleet is $0.30$.
+>
+> > [!answer]-
+> > - The indicator is constant within each fleet, so the full design effect applies: $1 + (5 - 1)(0.30) = 2.2$.
+> > - The 1,000 rows carry as much information as $1{,}000/2.2 = 455$ independent ones.
+> > - The standard error was understated by $\sqrt{2.2} = 1.48$, so the corrected statistic is $2.5/1.48 = 1.69$.
+> > - $1.69 < 1.96$, so the effect is not significant.
 
 ## Remedies for clustering
 

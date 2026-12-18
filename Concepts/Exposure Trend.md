@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d3aff079c26759dc779c5d0c9d78c4aef739f5947eda7f7b58ac27f4be6cb307
+  content_hash: sha256:46241664935e5c85d6897a5b4e74e9c056e88509c02011ae3be9f011f0918833
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 4 pp. 61-62 (PDF pp. 73-74); Ch. 6 pp. 119-120 (PDF pp. 131-132); App. D pp. D-1-D-2, D-6 (PDF pp. 394-395, 399), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -23,9 +23,12 @@ verification:
 
 The trend period is the same one used for [[Loss Trend|loss trend]]. Exposure trend applies **only** to inflation-sensitive bases. Car-years and house-years do not inflate, while payroll, receipts and amount of insurance do. The trend can be estimated from the insurer's own data, such as workers compensation payroll, or from industry or government indices, such as an average wage index.
 
-> [!example]- A workers compensation book's Accident Year 2023 payroll is $\$50{,}000{,}000$. Wages rise 3% a year, and the trend period is 2.5 years. What is the trended payroll? {Example}
-> - The exposure trend factor is $1.03^{2.5} = 1.0767$.
-> - The trended payroll is $50{,}000{,}000 \times 1.03^{2.5} = \$53{,}834{,}795$.
+> [!example]- What is the trended payroll? {Example}
+> A workers compensation book's Accident Year 2023 payroll is $\$50{,}000{,}000$. Wages rise 3% a year, and the trend period is 2.5 years.
+>
+> > [!answer]-
+> > - The exposure trend factor is $1.03^{2.5} = 1.0767$.
+> > - The trended payroll is $50{,}000{,}000 \times 1.03^{2.5} = \$53{,}834{,}795$.
 
 ## Exposure trend in the pure premium method
 
@@ -47,10 +50,13 @@ Under the [[Loss Ratio Method|loss ratio method]] the effect enters through [[Pr
 
 For workers compensation, Werner & Modlin bring historical premium at current rate level to the current payroll level with the cumulative product of the annual payroll level changes after each year. It is then multiplied by one plus the wage increase expected up to the period the rates will be in effect.
 
-> [!example]- Wages have risen 2% in 2023 and 3% in 2024, and a further 2.5% is expected up to the period the new rates will be in effect. What composite factor brings Accident Year 2022 premium to the projected payroll level? {Example}
-> - The changes after 2022 bring it to the current payroll level, $1.02 \times 1.03 = 1.0506$.
-> - The expected change projects it forward, so the composite factor is $1.0506 \times 1.025 = 1.0769$.
-> - The 2024 premium's factor uses no historical change, only the projection, $1.025$.
+> [!example]- What composite factor brings Accident Year 2022 premium to the projected payroll level? {Example}
+> Wages have risen 2% in 2023 and 3% in 2024, and a further 2.5% is expected up to the period the new rates will be in effect.
+>
+> > [!answer]-
+> > - The changes after 2022 bring it to the current payroll level, $1.02 \times 1.03 = 1.0506$.
+> > - The expected change projects it forward, so the composite factor is $1.0506 \times 1.025 = 1.0769$.
+> > - The 2024 premium's factor uses no historical change, only the projection, $1.025$.
 
 > [!trap] Trending the losses but not an inflating exposure base
 > The rate is charged per $\$100$ of payroll, so premium rises with wages at an unchanged rate. Trending the losses but leaving payroll at $\$50{,}000{,}000$ gives a pure premium of $\$3.702$, against the correct $\$3.438$, and indicates a rate 7.7% higher than needed.

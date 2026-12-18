@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d7f9c123ce3f59bcb8fc93e34971049b3a1ceb9f98a310ca1f558710636cccbe
+  content_hash: sha256:10ec882a111597e01b6f3b65bdfec48ca1c1f65ae63ccb8a080665a7f8eefa9d
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R (2nd ed., Springer 2021), §7.1 'Polynomial Regression', eqs (7.1)-(7.3) and footnote 1, printed pp.290-292 (PDF pp.298-300); §7.2 opening, printed p.292; §7.3 eq (7.7), printed p.294 (PDF p.302); §7.4.5 and Fig 7.7, printed pp.300-301 (PDF pp.308-309); §7.7.1 building blocks, printed p.309 (PDF p.317), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list p.6 (James et al. Chapters 5, 6 and 7 assigned to tasks C1-C9), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
@@ -24,9 +24,12 @@ The model is linear in its coefficients $\beta_0, \ldots, \beta_d$, although it 
 
 A degree above 3 or 4 is unusual. A high-degree polynomial is very flexible, and it takes strange shapes near the boundary of the data, where there are few observations. Polynomial regression is a global method: one polynomial covers the whole range of $x$, so a change in the data in one region changes every coefficient and the whole fitted curve. The coefficients of the separate powers are not interpreted on their own, because $x$, $x^2$ and $x^3$ cannot change one at a time. The fitted function is what is interpreted.
 
-> [!example]- Average claim severity, in thousands, is fitted as a quadratic in vehicle age $x$, with $\hat\beta_0 = 4.2$, $\hat\beta_1 = 0.9$ and $\hat\beta_2 = -0.06$. How many coefficients does the model estimate, and what is the fitted severity of a 5-year-old vehicle? {Example}
-> - A quadratic has $d = 2$, so the model estimates the intercept and 2 coefficients, 3 in all.
-> - The fitted severity at $x = 5$ is $4.2 + 0.9(5) - 0.06(25) = 7.2$, or $\$7{,}200$.
+> [!example]- How many coefficients does the model estimate, and what is the fitted severity of a 5-year-old vehicle? {Example}
+> Average claim severity, in thousands, is fitted as a quadratic in vehicle age $x$, with $\hat\beta_0 = 4.2$, $\hat\beta_1 = 0.9$ and $\hat\beta_2 = -0.06$.
+>
+> > [!answer]-
+> > - A quadratic has $d = 2$, so the model estimates the intercept and 2 coefficients, 3 in all.
+> > - The fitted severity at $x = 5$ is $4.2 + 0.9(5) - 0.06(25) = 7.2$, or $\$7{,}200$.
 
 ## Variance of the fitted value
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:56b51422119b324a94b8c5cb29c7aabe80145212b4c24e4a7eeb93fa1b0de988
+  content_hash: sha256:d9f2cc0d72c3e9c547f82741de5b6067d2e1c02efeac7a126ea090a0da5ffa96
   sources:
     - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on NTNU TMA4265 page; edition earlier than the 11th-13th the 2026 outline lists, file dated 2012-09-06): Sec. 4.2 n-step notation P^n_ij = P{X_{n+k}=j | X_k=i}, Chapman-Kolmogorov eq. (4.2) with derivation, P(n+m) = P(n)P(m), P(n) = P^n pp.189-190; unconditional P{X_n=j} = sum_i P^n_ij alpha_i p.191; absorbing-set technique for 'enters A by time n' and Ex. 4.10 pp.192-193, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 - https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Siegrist, Random, 'Discrete-Time Markov Chains' (Chapman-Kolmogorov P_m P_n = P_{m+n} and conditioning proof; P_n = P^n), sha256:808118b103e17cd5e31115b953663b0d8ff94da21f432e6fe7c104e9300380f0 - https://www.randomservices.org/random/markov/Discrete.html"
@@ -25,7 +25,9 @@ The **Chapman-Kolmogorov Equations** express the multi-step transition probabili
 
 To go from $i$ to $j$ in $n + m$ steps, the chain must be in some state $k$ after the first $n$ steps. Given that state, the Markov property makes the last $m$ steps independent of how the chain reached $k$.
 
-> [!example]- Each month a claim is Open (O), Closed (C) or Reopened (R). The claim is Open now. What is the probability that it is Closed two months from now? {Example}
+> [!example]- What is the probability that it is Closed two months from now? {Example}
+> Each month a claim is Open (O), Closed (C) or Reopened (R). The claim is Open now.
+>
 > The transition probabilities are:
 >
 > | From \ To | O | C | R |
@@ -34,16 +36,17 @@ To go from $i$ to $j$ in $n + m$ steps, the chain must be in some state $k$ afte
 > | C | 0 | 0.9 | 0.1 |
 > | R | 0 | 0.5 | 0.5 |
 >
-> - With $n = m = 1$, the sum runs over the state $k$ after one month.
-> - The probability that the claim is Closed two months from now is
->
-> $$
-> \begin{aligned}
-> P_{OC}^{2} &= P_{OO}P_{OC} + P_{OC}P_{CC} + P_{OR}P_{RC} \\
-> &= 0.6(0.4) + 0.4(0.9) + 0(0.5) \\
-> &= 0.60
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - With $n = m = 1$, the sum runs over the state $k$ after one month.
+> > - The probability that the claim is Closed two months from now is
+> >
+> > $$
+> > \begin{aligned}
+> > P_{OC}^{2} &= P_{OO}P_{OC} + P_{OC}P_{CC} + P_{OR}P_{RC} \\
+> > &= 0.6(0.4) + 0.4(0.9) + 0(0.5) \\
+> > &= 0.60
+> > \end{aligned}
+> > $$
 
 ## The $n$-step transition matrix
 

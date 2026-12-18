@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3201957d6e59114f866f534a6742ea5fba3c4589c41afdbd5897dd1295459183
+  content_hash: sha256:f367021435b16c37ce04c1765f2f72b67592caffe9acb0fab1333cb26476f373
   sources:
     - "CAS Exam PCPA Content Outline 2025 (v.8), PDF pp.1-5, sha256:e22ce369f08e1feec88b1ed8a9273c67fd585b1c62193ea3105fe1fe8077189f — https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2 GLM form, Tweedie and frequency/severity PDF pp.5-6, 32-35, 53-54; §4.3 PDF pp.48-52, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -26,11 +26,14 @@ verification:
 
 The target may be a claim count, a claim severity, a pure premium or a yes/no event. **Supervised** methods, such as GLMs and decision trees, learn from a known target. **Unsupervised** methods, such as clustering, find structure with no target. Pricing and claims models are supervised.
 
-> [!example]- A Poisson frequency model with a log link predicts 0.06 claims per car-year for a risk, and a gamma severity model with a log link predicts an average claim of $\$7{,}500$. What is the predicted pure premium? {Example}
-> - The pure premium is the frequency times the severity.
-> - It is $0.06 \times 7{,}500 = \$450$ per car-year.
-> - Splitting the target lets each model use the distribution that suits it, counts for frequency and positive skewed amounts for severity.
-> - A single [[Tweedie Distribution|Tweedie]] pure premium model is the one-model alternative.
+> [!example]- What is the predicted pure premium? {Example}
+> A Poisson frequency model with a log link predicts 0.06 claims per car-year for a risk, and a gamma severity model with a log link predicts an average claim of $\$7{,}500$.
+>
+> > [!answer]-
+> > - The pure premium is the frequency times the severity.
+> > - It is $0.06 \times 7{,}500 = \$450$ per car-year.
+> > - Splitting the target lets each model use the distribution that suits it, counts for frequency and positive skewed amounts for severity.
+> > - A single [[Tweedie Distribution|Tweedie]] pure premium model is the one-model alternative.
 
 ## The modeling workflow
 

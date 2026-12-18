@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1133bb2c6106ec011d53ede19160be5e68a17c0cd7d5d557a73359f5b064ba61
+  content_hash: sha256:1bd122f542e2b4e86ee0ab29e330c63b698ad6fa7223ab025b4632c4c684ab39
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,9 +45,9 @@ Critics of the state system point to fifty-plus filing regimes and slow product 
 > [!example]- Who regulates each part of this group? {Example}
 > A NYSE-listed holding company owns:
 >
-> - an Ohio-domiciled P&C insurer writing personal auto in 25 states, which cedes a quota share to a UK reinsurer;
-> - a Delaware-domiciled surplus lines insurer;
-> - a federal savings association.
+> - an Ohio-domiciled P&C insurer writing personal auto in 25 states, which cedes a quota share to a UK reinsurer
+> - a Delaware-domiciled surplus lines insurer
+> - a federal savings association
 >
 > > [!answer]-
 > > - **Ohio** regulates the auto insurer's solvency: examinations, RBC, dividends and affiliate transactions, holding-company filings.

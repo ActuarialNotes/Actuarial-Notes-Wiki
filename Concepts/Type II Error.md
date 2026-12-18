@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:243dd9deea6a064ec45ce09e1b2b43ea69c9cca2ab2c3f10a7c2a6d6b39d307c
+  content_hash: sha256:db450a71e14bc88b16129820d3d01dd451f6d2770d76fde47d2b1ba8232f97de
   sources:
     - "Siegrist, Random, ch.8 Hypothesis Testing §1 Introduction: type 2 error = failing to reject H0 when H1 is true; 1 - Q(theta) is the type 2 error probability for theta outside Theta0; trade-off with type 1 error, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
     - "Siegrist, Random, ch.8 §2 Tests in the Normal Model: power function of the Z tests, 'increasing the sample size n or decreasing the standard deviation sigma results in a uniformly more powerful test', sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
@@ -24,10 +24,13 @@ A **Type II Error** is the failure to reject the null hypothesis $H_0$ of a [[Hy
 
 The probability $1 - \beta(\theta)$ is the [[Power of a Test|power]] of the test at $\theta$. When $H_1$ is simple, $\beta$ is a single number.
 
-> [!example]- A single claim $X$ is exponential with mean $\theta$. A test of $H_0: \theta = 100$ against $H_1: \theta = 200$ rejects $H_0$ when $X > 300$. What is the probability of a Type II error? {Example}
-> - A Type II error is a failure to reject when $H_1$ is true, so the probability is computed with $\theta = 200$.
-> - The test does not reject when $X \le 300$.
-> - The probability of a Type II error is $\beta = P(X \le 300 \mid \theta = 200) = 1 - e^{-300/200} = 0.7769$.
+> [!example]- What is the probability of a Type II error? {Example}
+> A single claim $X$ is exponential with mean $\theta$. A test of $H_0: \theta = 100$ against $H_1: \theta = 200$ rejects $H_0$ when $X > 300$.
+>
+> > [!answer]-
+> > - A Type II error is a failure to reject when $H_1$ is true, so the probability is computed with $\theta = 200$.
+> > - The test does not reject when $X \le 300$.
+> > - The probability of a Type II error is $\beta = P(X \le 300 \mid \theta = 200) = 1 - e^{-300/200} = 0.7769$.
 
 ## Type II error of a test for a mean
 
@@ -38,17 +41,23 @@ An upper-tailed test of $H_0: \mu = \mu_0$ at significance level $\alpha$, for a
 - $\Phi$ is the cdf of the standard normal distribution.
 - $z_\alpha$ is the upper $\alpha$ point of the standard normal distribution.
 
-> [!example]- A test of $H_0: \mu = 100$ against $H_1: \mu = 110$ uses a normal sample of 25 with $\sigma = 20$ and rejects for large $\bar{X}$ at significance level 0.05. What is the probability of a Type II error? {Example}
-> - The standard deviation of $\bar{X}$ is $20 / \sqrt{25} = 4$.
-> - The test rejects when $\bar{X} > 100 + 1.645 \times 4 = 106.58$.
-> - When $\mu = 110$, the probability that $\bar{X} \le 106.58$ is $\Phi\left(\frac{106.58 - 110}{4}\right) = \Phi(-0.855)$.
-> - The probability of a Type II error is $\beta = 0.196$.
+> [!example]- What is the probability of a Type II error? {Example}
+> A test of $H_0: \mu = 100$ against $H_1: \mu = 110$ uses a normal sample of 25 with $\sigma = 20$ and rejects for large $\bar{X}$ at significance level 0.05.
+>
+> > [!answer]-
+> > - The standard deviation of $\bar{X}$ is $20 / \sqrt{25} = 4$.
+> > - The test rejects when $\bar{X} > 100 + 1.645 \times 4 = 106.58$.
+> > - When $\mu = 110$, the probability that $\bar{X} \le 106.58$ is $\Phi\left(\frac{106.58 - 110}{4}\right) = \Phi(-0.855)$.
+> > - The probability of a Type II error is $\beta = 0.196$.
 
 ## Factors that affect the probability of a Type II error
 
 For a fixed sample size, lowering $\alpha$ raises the [[Critical Value|critical value]] and increases $\beta$, so the probabilities of a [[Type I Error|Type I error]] and a Type II error trade off against each other. The probability $\beta$ decreases as the sample size $n$ grows, as $\sigma$ shrinks, or as $\mu_1$ moves further from $\mu_0$.
 
-> [!example]- In the test of $H_0: \mu = 100$ against $H_1: \mu = 110$ with $n = 25$ and $\sigma = 20$, the significance level is lowered from 0.05 to 0.01. What is the probability of a Type II error now? {Example}
-> - The test now rejects when $\bar{X} > 100 + 2.326 \times 4 = 109.31$.
-> - The probability of a Type II error is $\beta = \Phi\left(\frac{109.31 - 110}{4}\right) = \Phi(-0.174) = 0.431$.
-> - Lowering $\alpha$ from 0.05 to 0.01 raised $\beta$ from 0.196 to 0.431.
+> [!example]- What is the probability of a Type II error now? {Example}
+> In the test of $H_0: \mu = 100$ against $H_1: \mu = 110$ with $n = 25$ and $\sigma = 20$, the significance level is lowered from 0.05 to 0.01.
+>
+> > [!answer]-
+> > - The test now rejects when $\bar{X} > 100 + 2.326 \times 4 = 109.31$.
+> > - The probability of a Type II error is $\beta = \Phi\left(\frac{109.31 - 110}{4}\right) = \Phi(-0.174) = 0.431$.
+> > - Lowering $\alpha$ from 0.05 to 0.01 raised $\beta$ from 0.196 to 0.431.

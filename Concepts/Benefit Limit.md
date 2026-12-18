@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8bf4e73edb13d43d704f1dbab819996e63b605e354588a6ea5ee8d4439db89ff
+  content_hash: sha256:7643e734578338a327efd9b6a3c9dd13f4466d912f024b0942fcee6d28de09d3
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VI Benefit limits: upper bound on how much the insurer will pay for any loss; losses in excess of 1 million are rare (PDF p.8); health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF p.9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.2 X^u right censored, Pr(Y = u) = 1 - F(u), E[(X^u)^k] = int_0^u x^k f + u^k(1 - F(u)) = int_0^u k x^(k-1) S(x) dx; §3.4.3 coinsurance with limit, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -27,9 +27,12 @@ A **Benefit Limit** is the maximum amount an [[Insurer|insurer]] will pay on a s
 
 The insured keeps the part of the loss above the limit, $(X - u)_+$. The two parts always add back to the loss: $X = (X \wedge u) + (X - u)_+$.
 
-> [!example]- A policy pays each loss up to a limit of 600. On a loss of 900, what does the insurer pay and what does the insured keep? {Example}
-> - The loss is above the limit, so the insurer pays $900 \wedge 600 = 600$.
-> - The insured keeps the rest, $900 - 600 = 300$.
+> [!example]- On a loss of 900, what does the insurer pay and what does the insured keep? {Example}
+> A policy pays each loss up to a limit of 600.
+>
+> > [!answer]-
+> > - The loss is above the limit, so the insurer pays $900 \wedge 600 = 600$.
+> > - The insured keeps the rest, $900 - 600 = 300$.
 
 ## The point mass at the limit
 
@@ -105,11 +108,14 @@ The deductible comes off first, the coinsurance percentage applies to the rest, 
 
 A policy can instead cap the covered loss before the coinsurance, as [[Payment Random Variable]] shows. The policy wording decides the order.
 
-> [!example]- A loss is uniform on $(0, 4000)$. A policy has a deductible of 200, pays 50% of the excess and caps its payment at 1,000. What is the expected payment? {Example}
-> - The cap is reached at the loss $200 + 1000/0.5 = 2200$.
-> - For this loss, $E[X \wedge a] = a - a^2/8000$.
-> - So $E[X \wedge 2200] = 1595$ and $E[X \wedge 200] = 195$.
-> - The expected payment is $0.5 \times 1400 = 700$.
+> [!example]- What is the expected payment? {Example}
+> A loss is uniform on $(0, 4000)$. A policy has a deductible of 200, pays 50% of the excess and caps its payment at 1,000.
+>
+> > [!answer]-
+> > - The cap is reached at the loss $200 + 1000/0.5 = 2200$.
+> > - For this loss, $E[X \wedge a] = a - a^2/8000$.
+> > - So $E[X \wedge 2200] = 1595$ and $E[X \wedge 200] = 195$.
+> > - The expected payment is $0.5 \times 1400 = 700$.
 
 > [!trap] Where the cap binds with coinsurance
 > With coinsurance, the payment reaches $u$ at the loss $d + u/\alpha$, not $d + u$. With $d = 200$, $\alpha = 0.5$ and $u = 1000$, that is 2,200, not 1,200.

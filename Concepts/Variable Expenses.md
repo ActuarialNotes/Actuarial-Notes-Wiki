@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d95b70f3516680c80811a61b49bb20d1b9f537acdbb78134350ae5536cae08bf
+  content_hash: sha256:833421abd458c21347874a17dbfa5d4c3b09a74841711013b2f6964561ee1e9f
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp.125-135 (PDF pp.137-147), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.9 (PDF p.21), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -39,11 +39,14 @@ Variable expenses are a share of the rate being solved for, so they enter the de
 
 Dividing by $1 - V - Q_T$ grosses up the rate, so the variable expenses are $V$ of the final rate. Adding $V$ to the costs instead under-recovers them. A fixed expense fee is grossed up the same way, $F/(1 - V - Q_T)$, so that it also carries the variable expenses and profit on the premium it brings in.
 
-> [!example]- With $V = 20\%$, a projected pure premium of $\$300$, fixed expenses of $\$40$ per exposure and a target profit provision of $5\%$, what is the indicated rate, and what does adding the $25\%$ instead give? {Example}
-> - The indicated rate is $340/0.75 = \$453.33$.
-> - It holds $0.20 \times 453.33 = \$90.67$ of variable expenses and $\$22.67$ of profit, leaving $\$340$ for losses and fixed expenses.
-> - Adding $25\%$ instead gives $340 \times 1.25 = \$425$.
-> - Of the $\$425$, variable expenses and profit take $\$106.25$, leaving $\$318.75$ for a $\$340$ obligation.
+> [!example]- What is the indicated rate, and what does adding the $25\%$ instead give? {Example}
+> The variable expense provision is $V = 20\%$, the projected pure premium $\$300$, the fixed expenses $\$40$ per exposure and the target profit provision $5\%$.
+>
+> > [!answer]-
+> > - The indicated rate is $340/0.75 = \$453.33$.
+> > - It holds $0.20 \times 453.33 = \$90.67$ of variable expenses and $\$22.67$ of profit, leaving $\$340$ for losses and fixed expenses.
+> > - Adding $25\%$ instead gives $340 \times 1.25 = \$425$.
+> > - Of the $\$425$, variable expenses and profit take $\$106.25$, leaving $\$318.75$ for a $\$340$ obligation.
 
 ## Variable expenses by line and channel
 
@@ -51,12 +54,15 @@ The size and make-up of $V$ vary by line and by company. Commissions tend to be 
 
 The selected provision is a prospective estimate of what the expenses will be. A structural change in distribution, such as moving business direct, renegotiating commission scales or adding a contingent commission, is reflected prospectively rather than from the historical ratios.
 
-> [!example]- An insurer writes through agents at $17\%$ commission, with premium taxes of $2.5\%$, other variable expenses of $2\%$, fixed expenses of $\$45$ per exposure, a target profit provision of $5\%$ and a pure premium of $\$420$. It will move $40\%$ of its business to a direct channel with no commission but $\$18$ per policy of added fixed cost. What is the indicated rate before and after the move? {Example}
-> - Before the move, $V = 17\% + 2.5\% + 2\% = 21.5\%$.
-> - The indicated rate before the move is $465/0.735 = \$632.65$.
-> - After the move, the commission is $0.60 \times 17\% = 10.2\%$, so $V = 14.7\%$, and the fixed expense rises by $0.40 \times 18 = \$7.20$ to $\$52.20$.
-> - The indicated rate after the move is $472.20/0.803 = \$588.04$, a $7.1\%$ decrease.
-> - The historical expense ratios still carry the agency commission, so they would overstate $V$ for the projection period.
+> [!example]- What is the indicated rate before and after the move? {Example}
+> An insurer writes through agents at $17\%$ commission, with premium taxes of $2.5\%$, other variable expenses of $2\%$, fixed expenses of $\$45$ per exposure, a target profit provision of $5\%$ and a pure premium of $\$420$. It will move $40\%$ of its business to a direct channel with no commission but $\$18$ per policy of added fixed cost.
+>
+> > [!answer]-
+> > - Before the move, $V = 17\% + 2.5\% + 2\% = 21.5\%$.
+> > - The indicated rate before the move is $465/0.735 = \$632.65$.
+> > - After the move, the commission is $0.60 \times 17\% = 10.2\%$, so $V = 14.7\%$, and the fixed expense rises by $0.40 \times 18 = \$7.20$ to $\$52.20$.
+> > - The indicated rate after the move is $472.20/0.803 = \$588.04$, a $7.1\%$ decrease.
+> > - The historical expense ratios still carry the agency commission, so they would overstate $V$ for the projection period.
 
 ## Trending variable expenses
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:248872019833654b986e9827f45a3948704b01678205f3e5e669f525b2a434db
+  content_hash: sha256:7cafe5a2a0396a5369c03bbaa44ef402731c0325ffc182c15bea828107e2d67f
   sources:
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Sections I-IV pp.1-5, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 p.158 (PDF p.170), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -30,22 +30,28 @@ Principle 3 is the actuarial basis for [[Classification Ratemaking|risk classifi
 
 Principle 4 connects the actuarial standard to the statutory one. Most U.S. states' statutes require rates to be "not excessive, not inadequate, and not unfairly discriminatory", and the Statement's position is that a rate estimated on the first three principles meets those criteria. A rate differential that reflects a genuine cost difference is **not** unfair discrimination, and charging the same rate for materially different risks fails Principle 3.
 
-> [!example]- A projected pure premium is $\$250$, fixed expenses are $\$38$ per exposure, variable expenses 20% and the target profit 5%. What is the rate, and which principle does each step serve? {Example}
-> - The rate is $(250 + 38)/(1 - 0.20 - 0.05) = 288/0.75 = \$384.00$.
-> - The $\$250$ is developed to ultimate and trended to the future policy period, which serves **Principle 1**.
-> - Expenses and profit are loaded, including the cost of capital, which serves **Principle 2**.
-> - The rate is for this class, derived from its own experience, which serves **Principle 3**.
-> - The rate is neither padded above nor cut below the estimate, which serves **Principle 4**.
+> [!example]- What is the rate, and which principle does each step serve? {Example}
+> A projected pure premium is $\$250$, fixed expenses are $\$38$ per exposure, variable expenses 20% and the target profit 5%.
+>
+> > [!answer]-
+> > - The rate is $(250 + 38)/(1 - 0.20 - 0.05) = 288/0.75 = \$384.00$.
+> > - The $\$250$ is developed to ultimate and trended to the future policy period, which serves **Principle 1**.
+> > - Expenses and profit are loaded, including the cost of capital, which serves **Principle 2**.
+> > - The rate is for this class, derived from its own experience, which serves **Principle 3**.
+> > - The rate is neither padded above nor cut below the estimate, which serves **Principle 4**.
 
 > [!example]- An insurer sets next year's rates from a five-year average of raw calendar-year loss ratios, with no development or trend. Which principle does this violate? {Example}
 > - The loss ratios are neither developed nor trended, so they estimate past costs, not expected future costs.
 > - Immature years understate the losses, and the whole series is at the wrong cost level.
 > - The practice **violates Principle 1**.
 
-> [!example]- An insurer charges every commercial auto risk the same rate whatever its radius of operation, because splitting them "would be discriminatory". Which principle does this violate? {Example}
-> - If long-haul risks cost twice what local risks cost, a single rate makes local operators pay for long-haul exposure.
-> - A rate difference that is an actuarially sound reflection of expected cost is not unfairly discriminatory under Principle 4.
-> - The single rate **violates Principle 3**, on a misreading of Principle 4.
+> [!example]- Which principle does this violate? {Example}
+> An insurer charges every commercial auto risk the same rate whatever its radius of operation, because splitting them "would be discriminatory".
+>
+> > [!answer]-
+> > - If long-haul risks cost twice what local risks cost, a single rate makes local operators pay for long-haul exposure.
+> > - A rate difference that is an actuarially sound reflection of expected cost is not unfairly discriminatory under Principle 4.
+> > - The single rate **violates Principle 3**, on a misreading of Principle 4.
 
 > [!example]- An actuary omits the profit provision, reasoning that investment income will cover the cost of capital. Which principle does this violate? {Example}
 > - Investment income belongs in the derivation of the target underwriting profit provision, and a long-tail line can support a lower $Q_T$ for that reason.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7ee04aa4760ccee7c325560d1f3e90c3c6204cb76d7c81778d23dd67780f21f1
+  content_hash: sha256:430c4cd818c7c044c47f88d1e19830652472ed0b1b9c1ed63ffc74f36c9d92ed
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Theorem 5.1 and Corollary 5.1, Corollary 5.2 with the simulation paragraph before it, Ch. 5 Exercise 21, Theorems 6.2 and 6.7, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com, HTML fetched 2026-09-27), §4.1.3 Functions of Continuous Random Variables (CDF method, method of transformations theorem for strictly monotonic differentiable g, Uniform(-1,1) squared example), sha256:fc521c3f2e55589d01948dd57e551aee1c34ccda1a11b52302064a9672de23bf — https://www.probabilitycourse.com/chapter4/4_1_3_functions_continuous_var.php"
@@ -53,10 +53,13 @@ and its variance is
 
 The standard deviation is $|a|$ times the standard deviation of $X$, and the shift $b$ does not change it.
 
-> [!example]- Claim costs $X$ have mean 1,000 and standard deviation 400. Next year costs rise by 5%, and a fixed handling cost of 50 is added to each claim. What are the mean and standard deviation of next year's claim cost? {Example}
-> - Next year's cost is $Y = 1.05X + 50$.
-> - The mean is $1.05 \times 1{,}000 + 50 = 1{,}100$.
-> - The standard deviation is $1.05 \times 400 = 420$.
+> [!example]- What are the mean and standard deviation of next year's claim cost? {Example}
+> Claim costs $X$ have mean 1,000 and standard deviation 400. Next year costs rise by 5%, and a fixed handling cost of 50 is added to each claim.
+>
+> > [!answer]-
+> > - Next year's cost is $Y = 1.05X + 50$.
+> > - The mean is $1.05 \times 1{,}000 + 50 = 1{,}100$.
+> > - The standard deviation is $1.05 \times 400 = 420$.
 
 ## The expected value of a function
 

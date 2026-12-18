@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1da4e767ff310caf5341420718222fe106b6f7591b1d68273cf85b8fad7d51f1
+  content_hash: sha256:3e2c6e657b417a4eb066becfc0c6f2b0684f428aed9e23ad01d031812f0b9c66
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ Since the NRRA, the surplus lines premium tax on a placement is
 
 ## Freedom of rate and form
 
-E&S insurers do not file rates or policy forms for approval, so they can write what the admitted market is not built for: unusual, hazardous, high-limit or new risks — coastal property, excess casualty, cannabis, emerging technology. Capacity flows into E&S in hard markets, when admitted insurers restrict, which makes it the market's shock absorber.
+E&S insurers do not file rates or policy forms for approval, so they can write what the admitted market is not built for: unusual, hazardous, high-limit or new risks, such as coastal property, excess casualty, cannabis and emerging technology. Capacity flows into E&S in hard markets, when admitted insurers restrict, which makes it the market's shock absorber.
 
 ## Diligent search
 

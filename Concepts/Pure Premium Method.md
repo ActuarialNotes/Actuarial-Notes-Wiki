@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1ecc1440a371d383660f7c955fd7b61e024896e09ed0a2ed4b58db9c8a118d8e
+  content_hash: sha256:902a2bfb7c9e2f56b2905c378b85499cc74faf5f582925d47aa19ed6be9215d2
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 printed pp.161-168 (PDF 173-180); Ch.10 pp.171-174 (PDF 183-186), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 8 pp.141-142 and 145-147 (PDF pp.153-154, 157-159), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
@@ -58,11 +58,14 @@ Every provision in the numerator is per exposure. A full indication adds the cat
 
 The net cost of reinsurance is divided by the exposures projected to the reinsurance contract period. The latest year's exposures are trended at the expected exposure growth from the midpoint of the latest year to the midpoint of the contract term.
 
-> [!example]- A homeowners insurer expects reinsurance recoveries of $\$458{,}673$ on a contract costing $\$673{,}248$ that runs for one year from January 1, 2017. The latest year, 2015, had 13,411 exposures, and exposures are expected to grow $1\%$ a year. What is the net reinsurance cost per exposure? {Example}
-> - The net cost of reinsurance is $673{,}248 - 458{,}673 = \$214{,}575$.
-> - The projection period runs from July 1, 2015 to July 1, 2017, two years.
-> - The projected exposures are $13{,}411 \times 1.01^{2} = 13{,}681$.
-> - The net reinsurance cost per exposure is $214{,}575/13{,}681 = \$15.68$.
+> [!example]- What is the net reinsurance cost per exposure? {Example}
+> A homeowners insurer expects reinsurance recoveries of $\$458{,}673$ on a contract costing $\$673{,}248$ that runs for one year from January 1, 2017. The latest year, 2015, had 13,411 exposures, and exposures are expected to grow $1\%$ a year.
+>
+> > [!answer]-
+> > - The net cost of reinsurance is $673{,}248 - 458{,}673 = \$214{,}575$.
+> > - The projection period runs from July 1, 2015 to July 1, 2017, two years.
+> > - The projected exposures are $13{,}411 \times 1.01^{2} = 13{,}681$.
+> > - The net reinsurance cost per exposure is $214{,}575/13{,}681 = \$15.68$.
 
 ## Pure premium method versus loss ratio method
 
@@ -77,11 +80,14 @@ Given consistent data and assumptions, the pure premium method and the [[Loss Ra
 
 The pure premium method must be used for a new line of business or territory, which has no current rates to change. It cannot be used without a well-defined, consistently measured exposure base. Advisory organizations file loss costs, which are pure premiums, and each insurer adds its own expense and profit provisions to them.
 
-> [!example]- The same book has trended on-level earned premium of $\$2{,}178{,}550$, which is 5,126 trended exposures at the current $\$425$ rate. Its fixed expenses are taken as $5.7\%$ of premium. What does the loss ratio method indicate, and why does it differ from $+3.8\%$? {Example}
-> - The projected loss and LAE ratio is $1{,}522{,}167/2{,}178{,}550 = 69.87\%$.
-> - The indicated change is $0.7557/0.73 - 1 = +3.5\%$.
-> - At $5.7\%$ of the current $\$425$ premium, the fixed expense is $\$24.23$, not the $\$25$ the pure premium method used.
-> - With a consistent fixed expense ratio, $25/425 = 5.88\%$, the loss ratio method also gives $+3.8\%$.
+> [!example]- What does the loss ratio method indicate, and why does it differ from $+3.8\%$? {Example}
+> The same book has trended on-level earned premium of $\$2{,}178{,}550$, which is 5,126 trended exposures at the current $\$425$ rate. Its fixed expenses are taken as $5.7\%$ of premium.
+>
+> > [!answer]-
+> > - The projected loss and LAE ratio is $1{,}522{,}167/2{,}178{,}550 = 69.87\%$.
+> > - The indicated change is $0.7557/0.73 - 1 = +3.5\%$.
+> > - At $5.7\%$ of the current $\$425$ premium, the fixed expense is $\$24.23$, not the $\$25$ the pure premium method used.
+> > - With a consistent fixed expense ratio, $25/425 = 5.88\%$, the loss ratio method also gives $+3.8\%$.
 
 ## Pure premium method in classification ratemaking
 

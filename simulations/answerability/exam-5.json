@@ -3911,7 +3911,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -3924,7 +3932,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -3941,7 +3957,15 @@
        "page": "Rating Variable",
        "quote": "A variable the insured controls *by statement* is manipulable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -3958,7 +3982,15 @@
        "page": "Rating Variable",
        "quote": "It must be statistically related to expected losses; a causal story strengthens the case, but ASOP No. 12 does not require one."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -7491,11 +7523,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Exposure Base",
-      "quote": "**Practical.** The base is objective, and relatively easy and inexpensive to obtain and verify. An objective base also keeps policyholders and producers from manipulating it.",
-      "note": "Re-quoted after the page was rewritten in the new concept shape and approved",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -11199,7 +11231,15 @@
        "page": "Ratemaking Constraints",
        "quote": "Werner lists the actions a company can take against a regulatory restriction: challenge the regulation legally; revise underwriting guidelines to limit business written at inadequate rates"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Considerations for Implementing Rates",
+      "quote": "tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -14002,7 +14042,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -14015,7 +14063,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -14074,7 +14130,15 @@
        "page": "Rating Variable",
        "quote": "and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Legal:** some variables are prohibited outright in some jurisdictions.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -14384,7 +14448,15 @@
        "page": "Credit-Based Insurance Scoring",
        "quote": "*For:* strong, validated predictive power; cheap, objective and hard to manipulate; its use lowers premiums for most insureds."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -14401,7 +14473,15 @@
        "page": "Rating Variable",
        "quote": "**Social:** it passes. The variable is controllable by the insured, causally intuitive and not a proxy for a protected class."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -14716,7 +14796,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r7",
@@ -14740,11 +14828,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Generalized Linear Model",
-      "quote": "Model relativities are still subject to the operational, social and legal criteria for a rating variable — statistical significance alone does not make a variable usable.",
-      "note": "Re-quoted after run 2026-10-31T17:34Z/ceab cut the credibility clause (Werner Ch.12 p.236).",
-      "date": "2026-10-31",
-      "run": "g8-cas5-chk1"
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     }
    ]
@@ -18342,7 +18430,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Statistical:** statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -19440,7 +19536,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Statistical:** statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -21486,7 +21590,15 @@
        "page": "Risk Classification Restrictions",
        "quote": "**Standard criteria** for whether a classification variable is acceptable: actuarial (statistically significant, homogeneous, credible), operational (objective, cheap to verify, not manipulable), social (privacy, causality, affordability, controllability) and legal (permitted in the jurisdiction)."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -21503,7 +21615,15 @@
        "page": "Professional Responsibilities of the Actuary",
        "quote": "**Law prevails:** Where law requires a method or forbids a variable, the actuary complies and discloses; the standards do not override it."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Legal:** some variables are prohibited outright in some jurisdictions.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -21541,7 +21661,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Practicality** — the actuary balances the potentially conflicting objectives of accuracy and efficiency, since the cost, time and effort of assigning risks to classes increase with the number of classes."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Practicality:** the actuary balances the potentially conflicting objectives of accuracy and efficiency, since the cost, time and effort of assigning risks to classes increase with the number of classes.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -27684,11 +27812,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Exposure Base",
-      "quote": "**Practical.** The base is objective, and relatively easy and inexpensive to obtain and verify. An objective base also keeps policyholders and producers from manipulating it.",
-      "note": "Re-quoted after the page was rewritten in the new concept shape and approved",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -32244,7 +32372,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -36530,7 +36666,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -37181,7 +37325,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r8",
@@ -40025,10 +40177,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Considerations for Implementing Rates",
-      "quote": "reducing **expenses**, fixed or variable;",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "reducing **expenses**, fixed or variable",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -40050,7 +40202,15 @@
        "page": "Non-Pricing Solutions",
        "quote": "*Change the portfolio* — tighten underwriting criteria, or non-renew policies whose premium is grossly inadequate."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Considerations for Implementing Rates",
+      "quote": "tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -40428,7 +40588,15 @@
        "page": "Risk Classification Restrictions",
        "quote": "**Standard criteria** for whether a classification variable is acceptable: actuarial (statistically significant, homogeneous, credible), operational (objective, cheap to verify, not manipulable), social (privacy, causality, affordability, controllability) and legal (permitted in the jurisdiction)."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -40445,7 +40613,15 @@
        "page": "Risk Classification Restrictions",
        "quote": "**Standard criteria** for whether a classification variable is acceptable: actuarial (statistically significant, homogeneous, credible), operational (objective, cheap to verify, not manipulable), social (privacy, causality, affordability, controllability) and legal (permitted in the jurisdiction)."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -40495,7 +40671,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -44185,7 +44369,15 @@
        "page": "Considerations for Implementing Rates",
        "quote": "tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate;"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Considerations for Implementing Rates",
+      "quote": "tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -47672,7 +47864,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Policy Limit",
+      "quote": "A limit [[Censoring|right-censors]] the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -50769,10 +50969,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Classification Ratemaking",
-      "quote": "**Credibility** — risk classes should be large enough to allow credible statistical inferences about expected outcomes.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "**Credibility:** risk classes should be large enough to allow credible statistical inferences about expected outcomes.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -50823,7 +51023,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r7",
@@ -50844,7 +51052,15 @@
        "page": "Rating Variable",
        "quote": "It should be objective and hard to manipulate, practical to collect and verify, and legal ([[Risk Classification Restrictions]], [[Unfair Discrimination]]) and socially acceptable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r8",
@@ -50875,7 +51091,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Credibility:** risk classes should be large enough to allow credible statistical inferences about expected outcomes. Where the data are not sufficient, the actuary balances predictability against homogeneity.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },

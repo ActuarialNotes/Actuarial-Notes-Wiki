@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f2ed9ca970371314f30082f6a0fefcd34bdb03399942a8b58ce2f22236ff91b9
+  content_hash: sha256:f96c9e0f739029f3b04e48797fe477fafbfa29cd8ee3108ce1db9d48369dde97
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 3 p.33 (PDF p.39); Ch. 4 (PDF pp.50-56, chapter title); Ch. 14 pp.329-330 (PDF pp.335-336), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -30,9 +30,12 @@ Where the insurer keeps S&S data, the [[Chain Ladder Method|development techniqu
 
 The S&S recoverable is the ultimate S&S minus the S&S received, and it is a reduction to the estimate of unpaid claims. Unpaid claims net of S&S are the gross unpaid claims minus the recoverable. The alternative is to develop the ratio of S&S to paid claims, the [[Recoveries#The ratio approach to salvage and subrogation|ratio approach]], whose factors are less leveraged.
 
-> [!example]- An accident year has gross reported claims of $\$1{,}000{,}000$ with a gross CDF of $1.200$, and received S&S of $\$120{,}000$, of which $80\%$ is expected to have been received by its age. Gross paid claims are $\$700{,}000$. What are its net ultimate claims and its net unpaid claims? {Example}
-> - The gross ultimate claims are $1{,}000{,}000 \times 1.200 = \$1{,}200{,}000$.
-> - The ultimate S&S is $120{,}000/0.80 = \$150{,}000$.
-> - The net ultimate claims are $1{,}200{,}000 - 150{,}000 = \$1{,}050{,}000$.
-> - The gross unpaid claims are $1{,}200{,}000 - 700{,}000 = \$500{,}000$, and the S&S recoverable is $150{,}000 - 120{,}000 = \$30{,}000$.
-> - The net unpaid claims are $500{,}000 - 30{,}000 = \$470{,}000$.
+> [!example]- What are its net ultimate claims and its net unpaid claims? {Example}
+> An accident year has gross reported claims of $\$1{,}000{,}000$ with a gross CDF of $1.200$, and received S&S of $\$120{,}000$, of which $80\%$ is expected to have been received by its age. Gross paid claims are $\$700{,}000$.
+>
+> > [!answer]-
+> > - The gross ultimate claims are $1{,}000{,}000 \times 1.200 = \$1{,}200{,}000$.
+> > - The ultimate S&S is $120{,}000/0.80 = \$150{,}000$.
+> > - The net ultimate claims are $1{,}200{,}000 - 150{,}000 = \$1{,}050{,}000$.
+> > - The gross unpaid claims are $1{,}200{,}000 - 700{,}000 = \$500{,}000$, and the S&S recoverable is $150{,}000 - 120{,}000 = \$30{,}000$.
+> > - The net unpaid claims are $500{,}000 - 30{,}000 = \$470{,}000$.

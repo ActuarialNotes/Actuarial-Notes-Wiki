@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e22042d69cfaa7f22ddc2bfa2ab45176b722214fae7729a2ea4bd6fe623638d0
+  content_hash: sha256:5e81d4aaa2c9d5b42eee57c5f5a4e9b45dba7b691cc45141165a2a771bb44312
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §5.5 The Sample Variance (divisor n − 1, n − 1 free deviations, computing formula, E(S²) = σ², var(S²) = (σ4 − (n−3)σ⁴/(n−1))/n; outlier exercise: s 16 → 11.62 when one score is dropped), sha256:452e2841007fad173229a9bb069a4acdda8e0d0bc6c1632f7239ef585248b0c6 — https://www.randomservices.org/random/sample/Variance.html"
@@ -52,11 +52,14 @@ The estimator that divides by $n$ is $\hat{\sigma}^2 = \frac{n-1}{n}S^2$, the [[
 
 The estimator $\hat{\sigma}^2$ underestimates $\sigma^2$ by $\sigma^2/n$ on average, and this [[Bias|bias]] goes to 0 as $n$ grows. For a normal sample, $\hat{\sigma}^2$ has a smaller [[Mean Square Error|mean square error]] than $S^2$, because its smaller variance outweighs its squared bias.
 
-> [!example]- A random sample of 10 observations is drawn from a normal distribution with variance 50. What are the bias and the mean square error of $S^2$ and of $\hat{\sigma}^2$? {Example}
-> - $S^2$ is unbiased. For a normal sample $\text{Var}(S^2) = 2\sigma^4/(n-1) = 2 \times 2{,}500/9 = 555.6$, which is its mean square error.
-> - $E[\hat{\sigma}^2] = 0.9 \times 50 = 45$, so the bias of $\hat{\sigma}^2$ is $-5$.
-> - $\text{Var}(\hat{\sigma}^2) = 0.9^2 \times 555.6 = 450$, so the mean square error of $\hat{\sigma}^2$ is $450 + (-5)^2 = 475$.
-> - The biased estimator $\hat{\sigma}^2$ has the smaller mean square error.
+> [!example]- What are the bias and the mean square error of $S^2$ and of $\hat{\sigma}^2$? {Example}
+> A random sample of 10 observations is drawn from a normal distribution with variance 50.
+>
+> > [!answer]-
+> > - $S^2$ is unbiased. For a normal sample $\text{Var}(S^2) = 2\sigma^4/(n-1) = 2 \times 2{,}500/9 = 555.6$, which is its mean square error.
+> > - $E[\hat{\sigma}^2] = 0.9 \times 50 = 45$, so the bias of $\hat{\sigma}^2$ is $-5$.
+> > - $\text{Var}(\hat{\sigma}^2) = 0.9^2 \times 555.6 = 450$, so the mean square error of $\hat{\sigma}^2$ is $450 + (-5)^2 = 475$.
+> > - The biased estimator $\hat{\sigma}^2$ has the smaller mean square error.
 
 ## Sample variance of a normal sample
 

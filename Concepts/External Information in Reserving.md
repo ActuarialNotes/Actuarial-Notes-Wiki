@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:00ea6f88fe7ab8e97019051588de1e947a91566aafec3947aaea680019dc3384
+  content_hash: sha256:05bf439f313abc50ab231b6da76ff6108b4d0df71d0c8c0c6920efe5c454818d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.3 p.28 (PDF p.34); Ch.7 pp.88, 90 (PDF pp.94, 96); Ch.15 p.346 (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§3.6.3, 3.6.6, 4.1(f),(h), pp.7-10 (PDF pp.12-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
@@ -44,11 +44,14 @@ Many insurers combine internal data with external industry benchmarks. External 
 
 Any benchmark is used with caution. The line being analyzed and the benchmark can differ in claims practices, policy coverages, underwriting, geographic mix, claim coding, policyholder deductibles and limits, legal precedents and [[Mix of Business|mix of business]]. Such differences make development patterns noncomparable and increase the variability of the estimates. Two books with the same nominal line can develop very differently if one is written at higher limits. Industry data must also be on the same basis as the insurer's: gross or net of reinsurance, the same aggregation by accident, policy or calendar year, and the same claim definitions. The Academy recommends against relying heavily on industry benchmarks unless low credibility makes it necessary.
 
-> [!example]- An insurer's commercial auto liability triangle runs only 60 months, and its last age-to-age factors are still above 1.000. The industry tail factor at 60 months is 1.045, from business written at a $\$1{,}000{,}000$ limit, while the insurer writes at $\$500{,}000$. Should it use 1.045? {Example}
-> - The factors above 1.000 at 60 months show development continuing, but the triangle cannot measure how much remains.
-> - The industry tail is the evidence for the development the triangle cannot see, so it is the starting point.
-> - Late development in liability comes mostly from large, slowly settled claims, which a $\$500{,}000$ limit cuts off.
-> - The insurer's tail should therefore be below 1.045, with the adjustment and its reasoning documented.
+> [!example]- Should it use 1.045? {Example}
+> An insurer's commercial auto liability triangle runs only 60 months, and its last age-to-age factors are still above 1.000. The industry tail factor at 60 months is 1.045, from business written at a $\$1{,}000{,}000$ limit, while the insurer writes at $\$500{,}000$.
+>
+> > [!answer]-
+> > - The factors above 1.000 at 60 months show development continuing, but the triangle cannot measure how much remains.
+> > - The industry tail is the evidence for the development the triangle cannot see, so it is the starting point.
+> > - Late development in liability comes mostly from large, slowly settled claims, which a $\$500{,}000$ limit cuts off.
+> > - The insurer's tail should therefore be below 1.045, with the adjustment and its reasoning documented.
 
 ## Combining internal and external data
 
@@ -60,13 +63,16 @@ External data is usually blended with the insurer's own rather than replacing it
 
 Internal data reflects the insurer's own claim settlement rates, case reserving practices and book mix, so when it is credible it is relied on over external data. External information also checks internal results without being blended into them. Comparing the insurer's own age-to-age factors, or its loss ratios, with the industry's at each age shows where the insurer's experience departs from its peers, and a departure is a reason to re-examine its assumptions. The [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] and [[Expected Loss Method|expected claims]] techniques need an expected claim ratio, which external data can supply when the insurer's own history cannot.
 
-> [!example]- An insurer entered a new state for homeowners in 2024. At 12 months, accident year 2024 has $\$1{,}150{,}000$ of reported claims on $\$8{,}000{,}000$ of earned premium. The industry's ultimate claim ratio in the state is 62%, the insurer's rates are 4% below the industry average, and the industry CDF at 12 months is 1.25. What are the Bornhuetter-Ferguson ultimate claims? {Example}
-> - Rates 4% lower raise the claim ratio, so the expected claim ratio is $0.62/0.96 = 64.58\%$.
-> - The expected claims are $0.6458 \times 8{,}000{,}000 = \$5{,}166{,}667$.
-> - The percentage unreported is $1 - 1/1.25 = 20\%$.
-> - The expected unreported claims are $0.20 \times 5{,}166{,}667 = \$1{,}033{,}333$.
-> - The ultimate claims are the reported $\$1{,}150{,}000$ plus the expected unreported $\$1{,}033{,}333$, which is $\$2{,}183{,}333$.
-> - Every input except the reported claims is external, and the estimate is revisited as the insurer's own experience gains credibility.
+> [!example]- What are the Bornhuetter-Ferguson ultimate claims? {Example}
+> An insurer entered a new state for homeowners in 2024. At 12 months, accident year 2024 has $\$1{,}150{,}000$ of reported claims on $\$8{,}000{,}000$ of earned premium. The industry's ultimate claim ratio in the state is 62%, the insurer's rates are 4% below the industry average, and the industry CDF at 12 months is 1.25.
+>
+> > [!answer]-
+> > - Rates 4% lower raise the claim ratio, so the expected claim ratio is $0.62/0.96 = 64.58\%$.
+> > - The expected claims are $0.6458 \times 8{,}000{,}000 = \$5{,}166{,}667$.
+> > - The percentage unreported is $1 - 1/1.25 = 20\%$.
+> > - The expected unreported claims are $0.20 \times 5{,}166{,}667 = \$1{,}033{,}333$.
+> > - The ultimate claims are the reported $\$1{,}150{,}000$ plus the expected unreported $\$1{,}033{,}333$, which is $\$2{,}183{,}333$.
+> > - Every input except the reported claims is external, and the estimate is revisited as the insurer's own experience gains credibility.
 
 ## External conditions
 

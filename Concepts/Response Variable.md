@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ddb3f41507a01d5cee69be1e726b2d30c294350dd3447bcdbb0df3675790ca3b
+  content_hash: sha256:db69b5f8bd673c7fa35fe37be44ad7355ec6eeb38c2b8729ffbcc00bf8ddb31f
   sources:
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.2 Scope (printed pp.2-3, PDF pp.19-20), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
     - "Larsen, 'Generalized Linear Models', CAS Study Note (rev. June 2016), PDF p.2 (Tweedie variance powers p = 0, 1, (1,2), 2, 3), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
@@ -30,11 +30,21 @@ In a [[Generalized Linear Model]], the values the response can take decide its d
 
 A normal response is continuous and symmetric over all real numbers, so it suits neither a binary response nor an amount with a mass at zero and a long right tail. A Poisson response takes only whole numbers, so it suits claim counts rather than amounts. The gamma takes only positive values, so it cannot model a pure premium that is often zero.
 
-> [!example]- Which distribution and link should model each of these responses: the number of claims per policy, the average severity per claim, and the loss cost per car-year, most of which are zero? {Example}
-> - The number of claims is a non-negative whole number, so it has a Poisson distribution with a log link.
-> - The average severity is positive and right-skewed, so it has a gamma distribution with a log link.
-> - The loss cost has a mass at zero and a continuous positive part, so it has a Tweedie distribution with $1 < p < 2$ and a log link.
-> - The log link keeps each fitted mean positive and makes the effects of the predictors multiplicative.
+> [!example]- Which distribution and link should model each of these responses? {Example}
+> - The number of claims per policy.
+> - The average severity per claim.
+> - The loss cost per car-year, most of which are zero.
+>
+> > [!answer]-
+> > - The number of claims per policy.
+> > - The average severity per claim.
+> > - The loss cost per car-year, most of which are zero.
+> >
+> > > [!answer]-
+> > > - The number of claims is a non-negative whole number, so it has a Poisson distribution with a log link.
+> > > - The average severity is positive and right-skewed, so it has a gamma distribution with a log link.
+> > > - The loss cost has a mass at zero and a continuous positive part, so it has a Tweedie distribution with $1 < p < 2$ and a log link.
+> > > - The log link keeps each fitted mean positive and makes the effects of the predictors multiplicative.
 
 ## A binary response
 
@@ -46,11 +56,14 @@ A binary response $Y$ is 1 if an event occurs and 0 if it does not, and its mean
 
 A linear model with the identity link can give fitted values below 0 or above 1, which cannot be probabilities. A coefficient $\beta_j$ multiplies the odds $\pi/(1 - \pi)$ by $e^{\beta_j}$, but it does not multiply the probability by $e^{\beta_j}$.
 
-> [!example]- A logistic model for whether a claim is referred for investigation has $\hat{\eta} = -1.5 + 0.8x$, where $x$ is 1 if an attorney is involved and 0 if not. What are the two referral probabilities, the odds ratio and the ratio of the probabilities? {Example}
-> - Without an attorney, $\hat{\eta} = -1.5$ and the probability is $\frac{1}{1 + e^{1.5}} = 0.1824$.
-> - With an attorney, $\hat{\eta} = -0.7$ and the probability is $\frac{1}{1 + e^{0.7}} = 0.3318$.
-> - The odds ratio is $e^{0.8} = 2.226$.
-> - The ratio of the probabilities is $0.3318 / 0.1824 = 1.819$, smaller than the odds ratio.
+> [!example]- What are the two referral probabilities, the odds ratio and the ratio of the probabilities? {Example}
+> A logistic model for whether a claim is referred for investigation has $\hat{\eta} = -1.5 + 0.8x$, where $x$ is 1 if an attorney is involved and 0 if not.
+>
+> > [!answer]-
+> > - Without an attorney, $\hat{\eta} = -1.5$ and the probability is $\frac{1}{1 + e^{1.5}} = 0.1824$.
+> > - With an attorney, $\hat{\eta} = -0.7$ and the probability is $\frac{1}{1 + e^{0.7}} = 0.3318$.
+> > - The odds ratio is $e^{0.8} = 2.226$.
+> > - The ratio of the probabilities is $0.3318 / 0.1824 = 1.819$, smaller than the odds ratio.
 
 ## Modelling the logarithm of the response
 

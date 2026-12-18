@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:364eff80e40c0eaad0389293d667d906a25c433e020d2cea898dda4e5aec90e8
+  content_hash: sha256:abb97e57ed64bdc54164d7a3a2da83dbdcddf502436adb90402d4dadb02f297a
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §3.2 Thm 3.8 Inclusion-Exclusion Principle and proof: an outcome in k sets counted C(k,1)−C(k,2)+…=1 times (pp.104-105, PDF pp.112-113), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Thm 1.1 property 4, Thm 1.2 (pairwise disjoint), Thm 1.3 (P(E)=Σ P(E∩A_i) over a partition), Thm 1.4 with proof 'added twice … subtracted once' (pp.22-24, PDF pp.30-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -40,11 +40,14 @@ The same formula counts the elements of a union of sets, with $|E|$ in place of 
 > [!idea] The idea
 > An outcome in all three events is added three times by the single events, subtracted three times by the pairs and added back once by the triple, so it is counted exactly once.
 
-> [!example]- An insurer has 1,000 customers. 500 hold auto, 350 hold home and 200 hold life. 150 hold auto and home, 80 hold auto and life, 60 hold home and life, and 30 hold all three. How many hold none of the three? {Example}
-> - The single counts add to $500 + 350 + 200 = 1{,}050$.
-> - The pairwise counts add to $150 + 80 + 60 = 290$.
-> - The customers holding at least one policy number $1{,}050 - 290 + 30 = 790$.
-> - The customers holding none number $1{,}000 - 790 = 210$.
+> [!example]- How many hold none of the three? {Example}
+> An insurer has 1,000 customers. 500 hold auto, 350 hold home and 200 hold life. 150 hold auto and home, 80 hold auto and life, 60 hold home and life, and 30 hold all three.
+>
+> > [!answer]-
+> > - The single counts add to $500 + 350 + 200 = 1{,}050$.
+> > - The pairwise counts add to $150 + 80 + 60 = 290$.
+> > - The customers holding at least one policy number $1{,}050 - 290 + 30 = 790$.
+> > - The customers holding none number $1{,}000 - 790 = 210$.
 
 ## Any number of events
 
@@ -82,7 +85,7 @@ Stopping after the pairs gives a lower bound:
 
 Exam MAS-I uses these bounds for the probability that a system of components fails, where failure is a union of events, one for each minimal cut set.
 
-> [!example]- For the 1,000 customers above, what bounds do the single and pairwise counts give for the probability that a customer chosen at random holds at least one policy? {Example}
+> [!example]- For the 1,000 customers above, what bounds do the single and pairwise counts give on the probability of holding at least one policy? {Example}
 > - The single events give the upper bound $\frac{1{,}050}{1{,}000} = 1.05$, which says nothing here.
 > - The singles less the pairs give the lower bound $\frac{1{,}050 - 290}{1{,}000} = 0.76$.
 > - The exact probability, with the triple added back, is $0.79$.

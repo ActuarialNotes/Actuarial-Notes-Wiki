@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7eb019dbf032c87849331cfe186a25659665eb6f3fc75de36b1688d51642b0f3
+  content_hash: sha256:f0f8cb28f1125424b7e59ecc16452e9039c7a9757f5c0805826be2a956a89c76
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.95-98 (PDF pp.107-110), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 p.32 (PDF p.38); Ch.7 p.96 (PDF p.102), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -24,11 +24,14 @@ A **Large Loss**, or shock loss, is an individual claim of unusual size, such as
 
 The excess loss, $X - M$ for a claim above the threshold, is removed, and a provision based on longer-term and broader data is added back to the capped losses. Excluding the losses above a cap with no such provision understates losses and makes the rates inadequate. Capping and loading smooth the rate indications from year to year, so that the rate covers the full expected cost without depending on whether a shock loss happened to occur.
 
-> [!example]- A general liability class produced $\$14{,}000{,}000$ of losses on 20,000 exposures over five years, including claims of $\$1{,}200{,}000$ and $\$800{,}000$. The threshold is $\$500{,}000$, and ten years of wider data show excess losses averaging $8\%$ of capped losses. What is the pure premium? {Example}
-> - The excess removed is $700{,}000 + 300{,}000 = \$1{,}000{,}000$.
-> - The capped losses are $14{,}000{,}000 - 1{,}000{,}000 = \$13{,}000{,}000$.
-> - The capped pure premium is $13{,}000{,}000/20{,}000 = \$650$.
-> - Loaded for excess losses, the pure premium is $650 \times 1.08 = \$702$.
+> [!example]- What is the pure premium? {Example}
+> A general liability class produced $\$14{,}000{,}000$ of losses on 20,000 exposures over five years, including claims of $\$1{,}200{,}000$ and $\$800{,}000$. The threshold is $\$500{,}000$, and ten years of wider data show excess losses averaging $8\%$ of capped losses.
+>
+> > [!answer]-
+> > - The excess removed is $700{,}000 + 300{,}000 = \$1{,}000{,}000$.
+> > - The capped losses are $14{,}000{,}000 - 1{,}000{,}000 = \$13{,}000{,}000$.
+> > - The capped pure premium is $13{,}000{,}000/20{,}000 = \$650$.
+> > - Loaded for excess losses, the pure premium is $650 \times 1.08 = \$702$.
 
 ## The excess loss factor
 
@@ -68,11 +71,14 @@ Development techniques apply historical patterns to current claims. A large repo
 
 A large claim known to have no further development is held at its capped or retained amount and added to the developed ultimate of the other claims. A per occurrence retention limits each claim's retained amount to the lesser of the gross claim and the retention of its accident year. A large claim with atypical ALAE is removed before the ALAE development or ratio technique is applied, and its separately known ultimate ALAE is added back.
 
-> [!example]- An accident year's reported losses at 12 months are $\$4{,}500{,}000$, including one $\$1{,}500{,}000$ claim reserved at policy limits. The reported CDF at 12 months, built on ordinary claims, is $3.20$. A smoothed provision for large claims not yet reported is $\$700{,}000$. What is the ultimate loss? {Example}
-> - Developing everything gives $4{,}500{,}000 \times 3.20 = \$14{,}400{,}000$, which grows the limits claim to $\$4.8$ million.
-> - The ordinary claims develop to $3{,}000{,}000 \times 3.20 = \$9{,}600{,}000$.
-> - The large claim stays at $\$1{,}500{,}000$, since it is at policy limits.
-> - The ultimate loss is the sum of the three, $\$11{,}800{,}000$.
+> [!example]- What is the ultimate loss? {Example}
+> An accident year's reported losses at 12 months are $\$4{,}500{,}000$, including one $\$1{,}500{,}000$ claim reserved at policy limits. The reported CDF at 12 months, built on ordinary claims, is $3.20$. A smoothed provision for large claims not yet reported is $\$700{,}000$.
+>
+> > [!answer]-
+> > - Developing everything gives $4{,}500{,}000 \times 3.20 = \$14{,}400{,}000$, which grows the limits claim to $\$4.8$ million.
+> > - The ordinary claims develop to $3{,}000{,}000 \times 3.20 = \$9{,}600{,}000$.
+> > - The large claim stays at $\$1{,}500{,}000$, since it is at policy limits.
+> > - The ultimate loss is the sum of the three, $\$11{,}800{,}000$.
 
 ## Large losses at the basic limit
 

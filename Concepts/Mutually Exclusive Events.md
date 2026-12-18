@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b26d019b41c7b4b42813cfc0d911ec375d7d0c0877b593b93ec53e949719136e
+  content_hash: sha256:4c79ae3b8708db09c01037110170ab43f12831bf6fd1bccee14ff338cfd4d7fc
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Thm 1.1 property 4, Thm 1.2 (pairwise disjoint), Thm 1.3 (P(E)=Σ P(E∩A_i) over a partition), Thm 1.4 with proof 'added twice … subtracted once' (pp.22-24, PDF pp.30-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Def. 4.1 independence (either event probability 0 counts as independent), Thm 4.1 independent iff P(E∩F)=P(E)P(F) (pp.139-140, PDF pp.147-148); Def. 4.2 mutual independence over every subset, pairwise does not imply mutual (p.141, PDF p.149); Exercise 7: A heads on first toss, B heads on second, C tosses match are pairwise independent but not independent (PDF p.159), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -46,10 +46,13 @@ For events $E_1, E_2, \ldots, E_n$ that are mutually exclusive in pairs, the pro
 
 An event such as "at least 3" or "at most 1" is split into the mutually exclusive values it contains, and their probabilities are added.
 
-> [!example]- An urn holds 3 red balls and 2 blue balls. Two are drawn at random without replacement. What is the probability that they are the same colour? {Example}
-> - "The same colour" is the union of "both red" and "both blue", which are mutually exclusive.
-> - There are $\binom{5}{2} = 10$ equally likely pairs, so $P(\text{both red}) = \frac{\binom{3}{2}}{10} = \frac{3}{10}$ and $P(\text{both blue}) = \frac{\binom{2}{2}}{10} = \frac{1}{10}$.
-> - The probability that they are the same colour is $\frac{3}{10} + \frac{1}{10} = 0.4$.
+> [!example]- What is the probability that they are the same colour? {Example}
+> An urn holds 3 red balls and 2 blue balls. Two are drawn at random without replacement.
+>
+> > [!answer]-
+> > - "The same colour" is the union of "both red" and "both blue", which are mutually exclusive.
+> > - There are $\binom{5}{2} = 10$ equally likely pairs, so $P(\text{both red}) = \frac{\binom{3}{2}}{10} = \frac{3}{10}$ and $P(\text{both blue}) = \frac{\binom{2}{2}}{10} = \frac{1}{10}$.
+> > - The probability that they are the same colour is $\frac{3}{10} + \frac{1}{10} = 0.4$.
 
 ## Mutually exclusive and exhaustive events
 
@@ -62,9 +65,12 @@ Events that are mutually exclusive and together cover every outcome form a [[Set
 > \end{aligned}
 > $$
 
-> [!example]- Each claim is classified as exactly one of property damage, bodily injury or other. 60% are property damage and 35% are bodily injury. What is the probability that a claim is property damage or bodily injury, and that it is other? {Example}
-> - The classes are mutually exclusive, so property damage or bodily injury has probability $0.60 + 0.35 = 0.95$.
-> - The classes are also exhaustive, so $P(\text{other}) = 1 - 0.95 = 0.05$.
+> [!example]- What is the probability that a claim is property damage or bodily injury, and that it is other? {Example}
+> Each claim is classified as exactly one of property damage, bodily injury or other. 60% are property damage and 35% are bodily injury.
+>
+> > [!answer]-
+> > - The classes are mutually exclusive, so property damage or bodily injury has probability $0.60 + 0.35 = 0.95$.
+> > - The classes are also exhaustive, so $P(\text{other}) = 1 - 0.95 = 0.05$.
 
 ## Intersections of three or more events
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6bc2d2e514b05f5cb09a9cbee8c81d23e4bbeccf6ff8ded4a556c926c501724e
+  content_hash: sha256:82b54c3176e0197527273359084267b33db178a539bdee0a46837aea4acb3aa4
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §5.2 The Sample Mean (definition; outlier exercise: dropping one score of 10 moves the mean 64 → 66.25), sha256:e21a3da7773a6f7f925b4cb0c583d5331abb1656fe01ed952c8d42b26f238cab — https://www.randomservices.org/random/sample/Mean.html"
@@ -58,15 +58,21 @@ For a random sample from a [[Normal Distribution|normal distribution]], the samp
 
 - $Z$ is standard normal for a normal sample, and approximately standard normal for a large sample from any distribution.
 
-> [!example]- A random sample of 100 claims is drawn from a distribution with mean 5,000 and standard deviation 1,500. What is the approximate probability that the sample mean exceeds 5,300? {Example}
-> - The standard error is $1{,}500/\sqrt{100} = 150$.
-> - The standardized value is $z = (5{,}300 - 5{,}000)/150 = 2.00$.
-> - The probability is approximately $P(Z > 2.00) = 1 - 0.9772 = 0.0228$.
+> [!example]- What is the approximate probability that the sample mean exceeds 5,300? {Example}
+> A random sample of 100 claims is drawn from a distribution with mean 5,000 and standard deviation 1,500.
+>
+> > [!answer]-
+> > - The standard error is $1{,}500/\sqrt{100} = 150$.
+> > - The standardized value is $z = (5{,}300 - 5{,}000)/150 = 2.00$.
+> > - The probability is approximately $P(Z > 2.00) = 1 - 0.9772 = 0.0228$.
 
-> [!example]- Claim sizes have standard deviation 1,500. What is the smallest number of claims for which the sample mean is within 100 of $\mu$ with probability at least 0.95? {Example}
-> - The sample mean is within 100 of $\mu$ when $|Z| \le 100\sqrt{n}/1{,}500$.
-> - This has probability at least 0.95 when $100\sqrt{n}/1{,}500 \ge 1.96$, that is, when $n \ge (1.96 \times 15)^2 = 864.36$.
-> - The number of claims is a whole number, so the smallest is $n = 865$.
+> [!example]- What is the smallest number of claims for which the sample mean is within 100 of $\mu$ with probability at least 0.95? {Example}
+> Claim sizes have standard deviation 1,500.
+>
+> > [!answer]-
+> > - The sample mean is within 100 of $\mu$ when $|Z| \le 100\sqrt{n}/1{,}500$.
+> > - This has probability at least 0.95 when $100\sqrt{n}/1{,}500 \ge 1.96$, that is, when $n \ge (1.96 \times 15)^2 = 864.36$.
+> > - The number of claims is a whole number, so the smallest is $n = 865$.
 
 > [!trap] Dividing the standard deviation by $n$
 > The standard error of the sample mean is $\sigma/\sqrt{n}$, not $\sigma/n$. With $\sigma = 1{,}500$ and $n = 100$ it is 150. Dividing by $n$ gives 15 and a probability far too small.

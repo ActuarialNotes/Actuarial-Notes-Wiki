@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8cfbae143173f180a43dfa111311a0841f534bc19035dee4640c5c173fe4db45
+  content_hash: sha256:55f024fb8841b1826c8c7431f33fac82bc5716bb0203b1d3420f8930f2c107d6
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, sec.4.3.5 Multinomial Logistic Regression, eqs 4.10-4.13 (printed pp.140-141, PDF pp.150-151)"
     - "Rodriguez, GLM lecture notes (Princeton), ch.6 Multinomial Response Models, sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf, secs.6.2.1-6.2.4 (baseline category, J-1 equations, reduces to logistic for J=2, log(pi1/pi2) as difference, probabilities form eq.6.5, ML by Fisher scoring/Newton-Raphson, deviance and LR chi-square) (PDF pp.3-6)"
@@ -33,12 +33,15 @@ and the probability of the reference category is
 
 With $J = 2$ the model is the ordinary logistic regression.
 
-> [!example]- A renewal model has three outcomes: renew unchanged (the reference category), renew with reduced coverage, and lapse. For a $10\%$ rate increase, the log-odds against renewing unchanged are $\eta_{\text{reduce}} = -0.7$ and $\eta_{\text{lapse}} = -1.0$. What is the probability of each outcome? {Example}
-> - The odds against the reference category are $e^{-0.7} = 0.4966$ for reducing coverage and $e^{-1.0} = 0.3679$ for lapsing.
-> - The denominator is $1 + 0.4966 + 0.3679 = 1.8645$.
-> - The probability of renewing unchanged is $\pi_{\text{renew}} = 1/1.8645 = 0.536$.
-> - The probability of reducing coverage is $\pi_{\text{reduce}} = 0.4966/1.8645 = 0.266$.
-> - The probability of lapsing is $\pi_{\text{lapse}} = 0.3679/1.8645 = 0.197$.
+> [!example]- What is the probability of each outcome? {Example}
+> A renewal model has three outcomes: renew unchanged (the reference category), renew with reduced coverage, and lapse. For a $10\%$ rate increase, the log-odds against renewing unchanged are $\eta_{\text{reduce}} = -0.7$ and $\eta_{\text{lapse}} = -1.0$.
+>
+> > [!answer]-
+> > - The odds against the reference category are $e^{-0.7} = 0.4966$ for reducing coverage and $e^{-1.0} = 0.3679$ for lapsing.
+> > - The denominator is $1 + 0.4966 + 0.3679 = 1.8645$.
+> > - The probability of renewing unchanged is $\pi_{\text{renew}} = 1/1.8645 = 0.536$.
+> > - The probability of reducing coverage is $\pi_{\text{reduce}} = 0.4966/1.8645 = 0.266$.
+> > - The probability of lapsing is $\pi_{\text{lapse}} = 0.3679/1.8645 = 0.197$.
 
 ## Interpreting the coefficients
 
@@ -48,10 +51,13 @@ A one-unit increase in $x_1$, with the other predictors held fixed, multiplies t
 
 Refitting the model with a different reference category changes the coefficients but not the fitted probabilities.
 
-> [!example]- In the renewal model, $\eta_{\text{reduce}} = -1.2 + 0.05x$ and $\eta_{\text{lapse}} = -2.0 + 0.10x$, where $x$ is the rate increase in percent. What is the log-odds of lapsing rather than reducing coverage, and by what factor does each percentage point change the odds of lapsing rather than renewing unchanged? {Example}
-> - The log-odds of lapsing rather than reducing coverage is $\eta_{\text{lapse}} - \eta_{\text{reduce}} = -0.8 + 0.05x$.
-> - At $x = 10$ it is $-0.3$, and $e^{-0.3} = 0.741$ equals $0.197/0.266$ from the probabilities above.
-> - Each percentage point multiplies the odds of lapsing rather than renewing unchanged by $e^{0.10} = 1.105$.
+> [!example]- What is the log-odds of lapsing against reducing coverage, and by what factor does each point change the odds of lapsing against renewing unchanged? {Example}
+> In the renewal model, $\eta_{\text{reduce}} = -1.2 + 0.05x$ and $\eta_{\text{lapse}} = -2.0 + 0.10x$, where $x$ is the rate increase in percent.
+>
+> > [!answer]-
+> > - The log-odds of lapsing rather than reducing coverage is $\eta_{\text{lapse}} - \eta_{\text{reduce}} = -0.8 + 0.05x$.
+> > - At $x = 10$ it is $-0.3$, and $e^{-0.3} = 0.741$ equals $0.197/0.266$ from the probabilities above.
+> > - Each percentage point multiplies the odds of lapsing rather than renewing unchanged by $e^{0.10} = 1.105$.
 
 > [!trap] Reading a coefficient against the wrong category
 > Every coefficient compares its category with the reference category. The slope $0.10$ of the lapse equation describes lapsing against renewing unchanged. Against reducing coverage, the slope of lapsing is $0.10 - 0.05 = 0.05$.

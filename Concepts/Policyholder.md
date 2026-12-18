@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:09184edc4a593bdccda0f529e6401e952a26f62b5c99a906fd788a2e8386927a
+  content_hash: sha256:d8c8a0db3b47cd4e69b9836cbcfb98b6c92c244e43e656c489d1f15a2fe44186
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05, 2005), PDF pp.2-3 (policyholder pays premium; insurer pays the policyholder or his designated beneficiary), p.7 (deductible; three reasons for deductibles; policyholder covers part of the loss), pp.8-9 (benefit limits; maximum on a claim payment; 80% of the lesser of 5000 and the cost), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 2016), Ch.1 PDF p.14 (claim; claimant can be an insured or a third party alleging injuries or damages covered by the policy), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -27,16 +27,19 @@ A **Policyholder** is the person or organization that buys an [[Insurance Policy
 - $X$ is the ground-up [[Loss Random Variable|loss]].
 - $Y$ is the insurer's [[Payment Random Variable|payment]].
 
-> [!example]- A policy has a deductible of 500, the insurer pays 75% of the loss above it, and the insurer pays at most 6,000. How are losses of 300, 2,500 and 10,000 split between the insurer and the policyholder? {Example}
-> | Loss $X$ | Insurer pays $Y$ | Policyholder retains $X - Y$ |
-> | --- | --- | --- |
-> | 300 | 0 | 300 |
-> | 2,500 | 1,500 | 1,000 |
-> | 10,000 | 6,000 | 4,000 |
+> [!example]- How are losses of 300, 2,500 and 10,000 split between the insurer and the policyholder? {Example}
+> A policy has a deductible of 500, the insurer pays 75% of the loss above it, and the insurer pays at most 6,000.
 >
-> - A loss of 300 is below the deductible, so the policyholder retains all of it.
-> - On 2,500, the insurer pays $0.75 \times 2{,}000 = 1{,}500$.
-> - On 10,000, 75% of the excess would be 7,125, so the insurer pays its maximum of 6,000.
+> > [!answer]-
+> > | Loss $X$ | Insurer pays $Y$ | Policyholder retains $X - Y$ |
+> > | --- | --- | --- |
+> > | 300 | 0 | 300 |
+> > | 2,500 | 1,500 | 1,000 |
+> > | 10,000 | 6,000 | 4,000 |
+> >
+> > - A loss of 300 is below the deductible, so the policyholder retains all of it.
+> > - On 2,500, the insurer pays $0.75 \times 2{,}000 = 1{,}500$.
+> > - On 10,000, 75% of the excess would be 7,125, so the insurer pays its maximum of 6,000.
 
 ## Parts of a loss the policyholder retains
 

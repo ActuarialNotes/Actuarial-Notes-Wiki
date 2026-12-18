@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6a8115ed6b12cdd2bf5a7f4642c199e21a2b37e54aab076fb3f96278be9a38a6
+  content_hash: sha256:2c47fcf66db12196be7ea66b31f032c0642e4f810fcd6c0401f11a13ff54ddb7
   sources:
     - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS 2016), Ch.1 (PDF pp.20-23): frequency, severity, pure premium, loss, LAE, UW expense, OER, combined, retention, close ratios, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Rejda & McNamara, Principles of Risk Management and Insurance, 12th ed. (Pearson 2014), Ch.7 p.129 (PDF p.148): investment income ratio, overall operating ratio, sha256:d287eea5870c8b2d7dcfd205f5c26283d5c3cb4f536965eb8c21a344c428aed0"
@@ -35,12 +35,15 @@ The **Basic Insurance Ratios** are the set of ratios that insurers, regulators, 
 
 Each ratio has variants: reported or paid, with or without ALAE, written or earned. Its inputs are always documented. Average premium is computed with the premium and the exposures on the same basis, written, earned or in-force. Adjusted for rate changes, a moving average premium signals a shift in the [[Mix of Business|mix of business]].
 
-> [!example]- A personal lines book has $40{,}000$ earned exposures, $2{,}400$ reported claims, $\$18{,}000{,}000$ of reported losses and $\$28{,}000{,}000$ of earned premium. What are its frequency, severity, pure premium, average premium and loss ratio? {Example}
-> - The frequency is $2{,}400/40{,}000 = 6.0\%$.
-> - The severity is $18{,}000{,}000/2{,}400 = \$7{,}500$.
-> - The pure premium is $0.060 \times 7{,}500 = \$450$ per exposure.
-> - The average earned premium is $28{,}000{,}000/40{,}000 = \$700$.
-> - The loss ratio is $450/700 = 64.29\%$.
+> [!example]- What are its frequency, severity, pure premium, average premium and loss ratio? {Example}
+> A personal lines book has $40{,}000$ earned exposures, $2{,}400$ reported claims, $\$18{,}000{,}000$ of reported losses and $\$28{,}000{,}000$ of earned premium.
+>
+> > [!answer]-
+> > - The frequency is $2{,}400/40{,}000 = 6.0\%$.
+> > - The severity is $18{,}000{,}000/2{,}400 = \$7{,}500$.
+> > - The pure premium is $0.060 \times 7{,}500 = \$450$ per exposure.
+> > - The average earned premium is $28{,}000{,}000/40{,}000 = \$700$.
+> > - The loss ratio is $450/700 = 64.29\%$.
 
 ## The LAE ratio
 
@@ -53,10 +56,13 @@ The LAE ratio divides allocated and unallocated loss adjustment expense by losse
 
 The loss and LAE ratio is not the sum of the loss ratio and the LAE ratio.
 
-> [!example]- A book's combined ratio is 100% and its underwriting expense ratio is 28%. Its LAE is 12% of losses. What are its loss ratio and its LAE as a share of premium? {Example}
-> - The loss and LAE ratio is the combined ratio less the expense ratio, $100\% - 28\% = 72\%$.
-> - The loss ratio excluding LAE is $0.72/1.12 = 64.29\%$.
-> - The LAE as a share of premium is the loss ratio times the LAE ratio, $0.6429 \times 0.12 = 7.71\%$.
+> [!example]- What are its loss ratio and its LAE as a share of premium? {Example}
+> A book's combined ratio is 100% and its underwriting expense ratio is 28%. Its LAE is 12% of losses.
+>
+> > [!answer]-
+> > - The loss and LAE ratio is the combined ratio less the expense ratio, $100\% - 28\% = 72\%$.
+> > - The loss ratio excluding LAE is $0.72/1.12 = 64.29\%$.
+> > - The LAE as a share of premium is the loss ratio times the LAE ratio, $0.6429 \times 0.12 = 7.71\%$.
 
 ## The combined ratio
 
@@ -98,13 +104,16 @@ An operating ratio below 100% means the insurer is profitable after investment i
 
 An insurer's goals also include meeting customer needs ([[Insurer Goals and Constraints]]). A state *complaint index* divides the insurer's share of the state's complaints in a line by its share of the line's premium. An index of 1.00 means complaints in proportion to its business, and 2.00 twice as many as its share. The index adjusts for the insurer's size, so a large insurer with many complaints can still have an index below 1.00.
 
-> [!example]- With figures in \$ millions, an insurer has earned premium of 500, incurred losses and LAE of 340, underwriting expenses of 150 and investment income of 45. Its net income is 60 and its policyholders' surplus 400. In one state it received 30 of the 1,200 complaints filed in personal auto, where it writes 2% of the premium. What are its combined ratio, operating ratio, return on equity and complaint index? {Example}
-> - For simplicity every ratio uses earned premium.
-> - The combined ratio is $(340 + 150)/500 = 98\%$.
-> - The investment income ratio is $45/500 = 9\%$, so the operating ratio is $98\% - 9\% = 89\%$.
-> - The return on equity is $60/400 = 15\%$.
-> - The insurer's share of complaints is $30/1{,}200 = 2.5\%$, so its complaint index is $0.025/0.02 = 1.25$.
-> - It draws 25% more complaints than its share of the market would suggest.
+> [!example]- What are its combined ratio, operating ratio, return on equity and complaint index? {Example}
+> With figures in \$ millions, an insurer has earned premium of 500, incurred losses and LAE of 340, underwriting expenses of 150 and investment income of 45. Its net income is 60 and its policyholders' surplus 400. In one state it received 30 of the 1,200 complaints filed in personal auto, where it writes 2% of the premium.
+>
+> > [!answer]-
+> > - For simplicity every ratio uses earned premium.
+> > - The combined ratio is $(340 + 150)/500 = 98\%$.
+> > - The investment income ratio is $45/500 = 9\%$, so the operating ratio is $98\% - 9\% = 89\%$.
+> > - The return on equity is $60/400 = 15\%$.
+> > - The insurer's share of complaints is $30/1{,}200 = 2.5\%$, so its complaint index is $0.025/0.02 = 1.25$.
+> > - It draws 25% more complaints than its share of the market would suggest.
 
 > [!trap] Adding the LAE ratio to the loss ratio
 > The LAE ratio is a share of losses, so it multiplies the loss ratio. On the book above, adding a 12% LAE ratio to the 64.29% loss ratio gives 76.29%, against the correct $0.6429 \times 1.12 = 72.0\%$.

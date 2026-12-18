@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:13f59a8153f2590ab2221272e20a68c6ccdee3bfb8b75478862e247f1039b1c4
+  content_hash: sha256:8db41091c18aaf9954c703d3948b40e0c7735b47c196ed0a00d78abcc06f4d28
   sources: []
   open_findings: 0
   open_critical: 0
@@ -56,7 +56,7 @@ The 2013 and 2014 answers use this ratio, and the 2013 answer reads a BCAR over 
 
 ## Calibration of the charges
 
-[[Feldblum]] describes how BCAR keeps the [[Risk-Based Capital|RBC]] structure of independent categories with a covariance adjustment. It adds interest-rate risk and risks hard to read from the statements (asbestos and pollution, catastrophe), and calibrates every charge to a **$1\%$ expected policyholder deficit** — the capital $Z$ at which aggregate excess-of-loss cover above $Z$ has a pure premium of $1\%$ of reserves. On industry figures a $120$ basis point rate rise gives that $1\%$, so each portfolio is stressed by $120$ bp.
+[[Feldblum]] describes how BCAR keeps the [[Risk-Based Capital|RBC]] structure of independent categories with a covariance adjustment. It adds interest-rate risk and risks hard to read from the statements (asbestos and pollution, catastrophe), and calibrates every charge to a **$1\%$ expected policyholder deficit**. That is the capital $Z$ at which aggregate excess-of-loss cover above $Z$ has a pure premium of $1\%$ of reserves. On industry figures a $120$ basis point rate rise gives that $1\%$, so each portfolio is stressed by $120$ bp.
 
 ## The covariance adjustment
 

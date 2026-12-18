@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f2a4e01845b8e1ef571d83eeb3f0078ba86cb4a3a22546bac98dde9a863f6dcf
+  content_hash: sha256:ce11ea5b1f600d290ea06c83992ace77cb178e19a1397e5a2ca4bcd71928d567
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VI Deductibles: loss vs claim payment, 500 deductible pays 1500 on 2000 PDF p.7; Benefit limits PDF pp.8-9, sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 Y^L left censored and shifted, Y^P left truncated and shifted, E(Y^L) = int_d^inf (x-d) f; §3.4.2 X^u right censored, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -29,18 +29,21 @@ A **Loss Random Variable** $X$ is the ground-up amount of a loss, before any pol
 
 Losses at or below the deductible produce no payment, and larger losses are reduced by $d$. The payment is a [[Payment Random Variable|payment random variable]], with its own distribution, mean and variance.
 
-> [!example]- A loss is 0, 500, 2,000 or 5,000 with probabilities 0.5, 0.3, 0.15 and 0.05. The policy has a deductible of 250. What is the expected payment? {Example}
-> - The payments on the four losses are 0, 250, 1,750 and 4,750.
-> - Weighting each by its probability:
+> [!example]- What is the expected payment? {Example}
+> A loss is 0, 500, 2,000 or 5,000 with probabilities 0.5, 0.3, 0.15 and 0.05. The policy has a deductible of 250.
 >
-> > $$
-> > \begin{aligned}
-> > & E[(X - 250)_+] \\
-> > &= 0.3(250) + 0.15(1750) + 0.05(4750) \\
-> > &= 75 + 262.5 + 237.5 \\
-> > &= 575
-> > \end{aligned}
-> > $$
+> > [!answer]-
+> > - The payments on the four losses are 0, 250, 1,750 and 4,750.
+> > - Weighting each by its probability:
+> >
+> > > $$
+> > > \begin{aligned}
+> > > & E[(X - 250)_+] \\
+> > > &= 0.3(250) + 0.15(1750) + 0.05(4750) \\
+> > > &= 75 + 262.5 + 237.5 \\
+> > > &= 575
+> > > \end{aligned}
+> > > $$
 
 ## Expected payment under a deductible
 
@@ -78,10 +81,13 @@ A question about the payment becomes a question about the loss. Under a deductib
 
 - $Y = \alpha(X - d)_+$ is the payment.
 
-> [!example]- Losses are exponential with mean 2,000. A policy has a deductible of 250 and pays 75% of the excess. What is the probability that the payment on a loss exceeds 1,500? {Example}
-> - The payment exceeds 1,500 when the excess exceeds $1500 / 0.75 = 2000$.
-> - That is a loss above 2,250.
-> - $P(X > 2250) = e^{-2250/2000}$, which is $0.3247$.
+> [!example]- What is the probability that the payment on a loss exceeds 1,500? {Example}
+> Losses are exponential with mean 2,000. A policy has a deductible of 250 and pays 75% of the excess.
+>
+> > [!answer]-
+> > - The payment exceeds 1,500 when the excess exceeds $1500 / 0.75 = 2000$.
+> > - That is a loss above 2,250.
+> > - $P(X > 2250) = e^{-2250/2000}$, which is $0.3247$.
 
 ## The loss random variable in life insurance
 

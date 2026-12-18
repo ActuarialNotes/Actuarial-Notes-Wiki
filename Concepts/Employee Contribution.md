@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e5da1f5447473adf87245497e89e21cd6d3a9c6d00049cdffd96d726eb251b08
+  content_hash: sha256:b4fa49f341333cda55e9934458dd1a18a62d292135fcb5ee1188e63674ab3ff5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -19,7 +19,7 @@ An **Employee Contribution** is money a member pays into a [[Retirement Plan|ret
 
 A contributory [[Defined Benefit Plan|defined benefit plan]] typically asks for a fixed percentage of pay, sometimes lower on pay below the social security wage base so that it mirrors an integrated benefit formula. Many Canadian public sector and union plans are contributory, while most U.S. private DB plans are not. In a [[Defined Contribution Plan|defined contribution plan]] a required member rate fixes part of the account's funding. In a [[Target Benefit Plan|target benefit plan]] or other shared-risk design the member rate may rise when the plan is underfunded.
 
-Required contributions to a registered or qualified plan are generally made from pre-tax pay, and the benefits they buy are taxed when paid (see [[Tax Treatment of Retirement Plans|tax treatment of retirement plans]]). Each country caps the amount that can go in tax-free, and in Canada contributions to a registered plan reduce the member's room for RRSP saving.
+Required contributions to a registered or qualified plan are generally made from pre-tax pay, and the benefits they buy are [[Tax Treatment of Retirement Plans|taxed when paid]]. Each country caps the amount that can go in tax-free, and in Canada contributions to a registered plan reduce the member's room for RRSP saving.
 
 ## Optional contributions and matching
 
@@ -60,7 +60,7 @@ With a required contribution rate $c$ and pay $S_k$ in year $k$, the member's co
 
 - $i_c$ is the interest rate the plan credits.
 
-Canadian pension standards legislation requires the employer to fund at least half of the pension earned in a contributory DB plan for service after the jurisdiction's reform date. If the member's contributions with interest exceed 50% of the [[Commuted Value|commuted value]] $CV$ of that pension, the excess is refunded or used to increase the pension (see [[Canadian Pension Legislation|Canadian pension legislation]]). The excess is
+[[Canadian Pension Legislation|Canadian pension standards legislation]] requires the employer to fund at least half of the pension earned in a contributory DB plan for service after the jurisdiction's reform date. If the member's contributions with interest exceed 50% of the [[Commuted Value|commuted value]] $CV$ of that pension, the excess is refunded or used to increase the pension. The excess is
 
 > $$\text{Excess} = \max\left(0,\ A_n - \tfrac{1}{2}\,CV\right)$$
 

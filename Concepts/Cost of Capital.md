@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6b66e82ceb065199ab9ed848fb3acd835c05076ae691689b53cf81bd1c6ec4dc
+  content_hash: sha256:2113354e3a299eb8244693bc4ade8cc850822a7f3c81a64ff2816c835f2b2263
   sources:
     - "D'Arcy, Capital Allocation in the Property-Liability Insurance Industry (Variance 5:2), pp.141-146 (PDF pp.1-6), sha256:e7a4dc616cf02bf9721fd906a35cdd3c2a017ae92921b058a6a932555c955612 — https://www.casact.org/sites/default/files/2021-07/Capital-Allocation-Darcy.pdf"
     - "Damodaran, The Cost of Capital: The Swiss Army Knife of Finance (April 2016), pp.2, 5, 17, sha256:5213c261bc05b5e8920f6a2feba1687c1f424fa1155b20789b6848a3e4223f90 — https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/costofcapital.pdf"
@@ -50,7 +50,7 @@ The cost of capital is charged to each unit in proportion to the capital allocat
 
 The allocation method ([[Risk Capital|risk capital]]) therefore decides each unit's charge. The charge is due for every year the capital is held, which is why long-tailed lines carry far more of it than their first-year capital suggests.
 
-One could instead estimate a beta for each line and charge each line its own CAPM rate. In practice underwriting betas are hard to estimate, and the CAPM prices only systematic risk, whereas an insurer's frictional costs depend on *total* risk — including the diversifiable risk the CAPM treats as free.
+One could instead estimate a beta for each line and charge each line its own CAPM rate. In practice underwriting betas are hard to estimate, and the CAPM prices only systematic risk, whereas an insurer's frictional costs depend on *total* risk, including the diversifiable risk the CAPM treats as free.
 
 > [!example]- What are the cost of equity and each line's annual capital charge? {Example}
 > The risk-free rate is 4%, the insurer's equity beta is $0.9$ and the market risk premium is 6%. Capital of $\$1{,}000\text{M}$ is allocated as property $\$450\text{M}$, auto $\$350\text{M}$ and workers compensation $\$200\text{M}$.

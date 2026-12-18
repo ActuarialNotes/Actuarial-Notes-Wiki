@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:361d6e5c244acadf834f92fa0a0755a14015962728e3fedc75a9993468cc9e0f
+  content_hash: sha256:ffc6d35e1a3607c7f1c0d5a20aec167ca6429c093cccb2ed92174eb3bd65137c
   sources:
     - "ISO CP 00 10 10 12 Building and Personal Property Coverage Form (specimen), §A.1.a–c, A.2.a–q, A.5.b, H.3 pp.1–3, 8, 16, sha256:b46b0929e7effc6cfcfde0493f5a363dc32053b3afd56632776432f596a1e106 — https://www.propertyinsurancecoveragelaw.com/wp-content/uploads/2017/05/CP00101012-1.pdf"
     - "Insurer crime coverage rule page naming the ISO CR 00 21 insuring agreements (fmic.com), insuring agreement list, sha256:ab1f7eae07652ed20e337d1669744afe3f65e75ab7d3abfdde83abfedf8c8451 — https://fmic.com/sites/default/files/2020-12/crime.pdf"
@@ -66,20 +66,23 @@ These are fixtures, alterations, installations or additions made part of a build
 
 The form lists kinds of property it does not cover:
 
-- Accounts, bills, currency, food stamps, evidences of debt, money, notes or securities;
-- animals, except others' animals boarded by the insured or the insured's own animals held as stock inside buildings;
-- automobiles held for sale;
-- bridges, roadways, walks, patios and other paved surfaces;
-- contraband;
-- the cost of excavations, grading, backfilling or filling;
-- foundations below the lowest basement floor or below ground where there is no basement;
-- land, water, growing crops and lawns (other than a vegetated roof);
-- personal property while airborne or waterborne; bulkheads, pilings, piers, wharves and docks;
-- property more specifically insured elsewhere, except for the excess over that insurance;
-- retaining walls not part of a building; underground pipes, flues and drains;
-- electronic data, except under the Electronic Data additional coverage; the cost to restore information on valuable papers and records;
-- vehicles and self-propelled machines licensed for public roads or operated mainly away from the premises (with exceptions for vehicles the insured manufactures or warehouses, non-auto vehicles held for sale, rowboats and canoes out of water, and trailers under the trailer extension);
-- and, while outside buildings, grain, hay and crops, and fences, antennas, trees, shrubs and plants (other than stock), except as the coverage extensions provide.
+- accounts, bills, currency, food stamps, evidences of debt, money, notes or securities
+- animals, except others' animals boarded by the insured or the insured's own animals held as stock inside buildings
+- automobiles held for sale
+- bridges, roadways, walks, patios and other paved surfaces
+- contraband
+- the cost of excavations, grading, backfilling or filling
+- foundations below the lowest basement floor or below ground where there is no basement
+- land, water, growing crops and lawns (other than a vegetated roof)
+- personal property while airborne or waterborne
+- bulkheads, pilings, piers, wharves and docks
+- property more specifically insured elsewhere, except for the excess over that insurance
+- retaining walls not part of a building
+- underground pipes, flues and drains
+- electronic data, except under the Electronic Data additional coverage
+- the cost to restore information on valuable papers and records
+- vehicles and self-propelled machines licensed for public roads or operated mainly away from the premises (with exceptions for vehicles the insured manufactures or warehouses, non-auto vehicles held for sale, rowboats and canoes out of water, and trailers under the trailer extension)
+- while outside buildings, grain, hay and crops, and fences, antennas, trees, shrubs and plants (other than stock), except as the coverage extensions provide
 
 Money and securities are left to [[Commercial Crime Insurance|crime insurance]], whose insuring agreements cover them. Several other items on the list are given back in limited form by the [[BPP Additional Coverages and Coverage Extensions|additional coverages and extensions]]: outdoor fences, trees and antennas, valuable papers, electronic data and non-owned trailers.
 

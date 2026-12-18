@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a354815701b7944845ddc2ae3f56c4a9869972a04916f38ac1f382e07fcb4f93
+  content_hash: sha256:ec1d4f583bf2849bc696e1de2e4c744cd516b4383f93f81c7b3325d40cb9c408
   sources:
     - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on NTNU TMA4265 page; an edition earlier than the 11th-13th the 2026 MAS-I outline lists - file dated 2012-09-06, Ch. 4 = pp.185-280): eq. (4.1) Markov property and row sums PDF p.1 (p.185); Ex. 4.7 Bonus Malus PDF p.4; Sec. 4.2 Chapman-Kolmogorov and P(n)=P^n PDF pp.5-6; Sec. 4.3 Classification of States PDF p.9; Sec. 4.4 Theorem 4.1 and Remarks PDF p.21; 4.5.1 The Gambler's Ruin Problem PDF p.33; 4.6 Mean Time Spent in Transient States PDF p.46; 4.7 Branching Processes PDF p.49; 4.8 Time Reversible Markov Chains PDF p.52, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 - https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Ross, Introduction to Probability Models, 12th ed. (Academic Press 2019), printed Contents, library scan (TU Ilmenau via GBV), PDF p.3 (Ch 4: 4.3 Classification of States, 4.5.1 The Gambler's Ruin Problem, 4.6 Mean Time Spent in Transient States, 4.7 Branching Processes, 4.8 Time Reversible Markov Chains), sha256:0c754803d244fd8e3d9343742c99e98ded9a331894a833711e17b018622023dc - https://www.gbv.de/dms/ilmenau/toc/1665053453.PDF"
@@ -30,12 +30,15 @@ The transition probabilities form the [[Transition Probability Matrix|transition
 
 Because only the present state matters, two paths of the chain that are in the same state at the same time have the same probabilities for every later step. A chain observed partway through therefore restarts from its current state. When the probabilities of the next step depend on more of the history than the current state, the process becomes a Markov chain once [[Transition Probability Matrix#Defining the states from the history|each state records that history]].
 
-> [!example]- Each day a commuter either drives (state 1) or takes the train (state 2). After a day of driving she drives the next day with probability 0.7, and after a day on the train she takes the train the next day with probability 0.6. What is the transition probability matrix? {Example}
-> - Row 1 is the distribution of tomorrow's state after a day of driving: $P_{11} = 0.7$, and its complement is $P_{12} = 1 - 0.7 = 0.3$.
-> - Row 2 is the distribution after a day on the train: $P_{22} = 0.6$ and $P_{21} = 1 - 0.6 = 0.4$.
-> - The transition probability matrix is therefore
+> [!example]- What is the transition probability matrix? {Example}
+> Each day a commuter either drives (state 1) or takes the train (state 2). After a day of driving she drives the next day with probability 0.7, and after a day on the train she takes the train the next day with probability 0.6.
 >
-> $$\mathbf{P} = \begin{bmatrix} 0.7 & 0.3 \\ 0.4 & 0.6 \end{bmatrix}$$
+> > [!answer]-
+> > - Row 1 is the distribution of tomorrow's state after a day of driving: $P_{11} = 0.7$, and its complement is $P_{12} = 1 - 0.7 = 0.3$.
+> > - Row 2 is the distribution after a day on the train: $P_{22} = 0.6$ and $P_{21} = 1 - 0.6 = 0.4$.
+> > - The transition probability matrix is therefore
+> >
+> > $$\mathbf{P} = \begin{bmatrix} 0.7 & 0.3 \\ 0.4 & 0.6 \end{bmatrix}$$
 
 ## Multi-step transition probabilities
 

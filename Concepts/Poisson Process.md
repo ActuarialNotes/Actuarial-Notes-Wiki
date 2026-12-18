@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0b62f1f0c26872abfd9d42c8d49b0705e6fce09f8ec890581c3becf9e261590f
+  content_hash: sha256:580eac227aedab096616282c19cfa0aa7a1c07edae3ba3d3568880f15e62b9eb
   sources:
     - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008) — MAS-I syllabus reading, Def. & Prop. 1.1-1.2 p.4 (Poisson pmf, E = Var = Λ, independent increments), Fact 1.13 p.9 (thinning), Fact 1.15 pp.9-10 (sum of independent Poisson processes), Fact 1.25 p.13 (increment over length h is Poisson λh), Fact 1.26 p.13 (interevent times iid exponential mean 1/λ; nth event time Gamma α = n, θ = 1/λ), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
     - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-04), ch.13 The Poisson Process, 'Thinning and Superposition' (types p and 1 − p independent Poisson processes; combined process Poisson with summed rate), sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
@@ -48,9 +48,12 @@ The [[Interarrival Time|interarrival times]] $T_1, T_2, \ldots$ of a Poisson pro
 
 The first event occurs after time $t$ exactly when no event occurs by time $t$, so $P(T_1 > t) = P(N(t) = 0)$.
 
-> [!example]- Claims arrive as a Poisson process at a rate of 4 per month. What is the expected time until the first claim, and what is the probability that the first claim arrives after more than half a month? {Example}
-> - The time of the first claim $T_1$ is exponential with mean $1/\lambda = 1/4$ month.
-> - The probability that the first claim arrives after more than half a month is $P(T_1 > 0.5) = e^{-4 \times 0.5} = e^{-2} = 0.1353$.
+> [!example]- What is the expected time until the first claim, and what is the probability that the first claim arrives after more than half a month? {Example}
+> Claims arrive as a Poisson process at a rate of 4 per month.
+>
+> > [!answer]-
+> > - The time of the first claim $T_1$ is exponential with mean $1/\lambda = 1/4$ month.
+> > - The probability that the first claim arrives after more than half a month is $P(T_1 > 0.5) = e^{-4 \times 0.5} = e^{-2} = 0.1353$.
 
 ## Time of the $n$th event
 
@@ -64,11 +67,14 @@ and its variance is
 
 The $n$th event occurs by time $t$ exactly when at least $n$ events occur by time $t$, so $P(S_n \le t) = P(N(t) \ge n)$.
 
-> [!example]- Claims arrive as a Poisson process at a rate of 4 per month. What is the expected time until the third claim, and what is the probability that the third claim arrives within one month? {Example}
-> - The expected time until the third claim is $E[S_3] = 3/4 = 0.75$ month.
-> - The third claim arrives within one month exactly when at least 3 claims occur in that month, so $P(S_3 \le 1) = P(N(1) \ge 3)$.
-> - $N(1)$ is Poisson with mean 4, so $P(N(1) \le 2) = e^{-4}(1 + 4 + 8) = 13e^{-4}$.
-> - The probability is $1 - 13e^{-4} = 0.7619$.
+> [!example]- What is the expected time until the third claim, and what is the probability that the third claim arrives within one month? {Example}
+> Claims arrive as a Poisson process at a rate of 4 per month.
+>
+> > [!answer]-
+> > - The expected time until the third claim is $E[S_3] = 3/4 = 0.75$ month.
+> > - The third claim arrives within one month exactly when at least 3 claims occur in that month, so $P(S_3 \le 1) = P(N(1) \ge 3)$.
+> > - $N(1)$ is Poisson with mean 4, so $P(N(1) \le 2) = e^{-4}(1 + 4 + 8) = 13e^{-4}$.
+> > - The probability is $1 - 13e^{-4} = 0.7619$.
 
 ## Thinning a Poisson process
 
@@ -78,9 +84,12 @@ Suppose each event of a Poisson process with rate $\lambda$ is classified, indep
 
 The type 2 events form a Poisson process with rate $\lambda_2 = \lambda(1 - p)$, and the two processes are independent of each other.
 
-> [!example]- Claims arrive as a Poisson process at a rate of 10 per year. Each claim independently exceeds the deductible with probability 0.3. What is the probability that no claim exceeds the deductible in a year? {Example}
-> - The claims that exceed the deductible form a Poisson process with rate $\lambda p = 10 \times 0.3 = 3$ per year.
-> - The probability of no such claim in one year is $e^{-3} = 0.0498$.
+> [!example]- What is the probability that no claim exceeds the deductible in a year? {Example}
+> Claims arrive as a Poisson process at a rate of 10 per year. Each claim independently exceeds the deductible with probability 0.3.
+>
+> > [!answer]-
+> > - The claims that exceed the deductible form a Poisson process with rate $\lambda p = 10 \times 0.3 = 3$ per year.
+> > - The probability of no such claim in one year is $e^{-3} = 0.0498$.
 
 ## Superposition of Poisson processes
 
@@ -90,10 +99,13 @@ If $N_1(t)$ and $N_2(t)$ are independent Poisson processes with rates $\lambda_1
 
 Each event of the combined process comes from the first process with probability $\lambda_1 / (\lambda_1 + \lambda_2)$, independently of the other events.
 
-> [!example]- Collision claims arrive at a rate of 3 per month and comprehensive claims at a rate of 2 per month, as independent Poisson processes. What is the probability of no claims in a month, and what is the probability that the next claim is a collision claim? {Example}
-> - All claims together form a Poisson process with rate $\lambda = 3 + 2 = 5$ per month.
-> - The probability of no claims in a month is $e^{-5} = 0.0067$.
-> - The probability that the next claim is a collision claim is $\frac{3}{3 + 2} = 0.6$.
+> [!example]- What is the probability of no claims in a month, and what is the probability that the next claim is a collision claim? {Example}
+> Collision claims arrive at a rate of 3 per month and comprehensive claims at a rate of 2 per month, as independent Poisson processes.
+>
+> > [!answer]-
+> > - All claims together form a Poisson process with rate $\lambda = 3 + 2 = 5$ per month.
+> > - The probability of no claims in a month is $e^{-5} = 0.0067$.
+> > - The probability that the next claim is a collision claim is $\frac{3}{3 + 2} = 0.6$.
 
 ## Conditioning on the number of events
 

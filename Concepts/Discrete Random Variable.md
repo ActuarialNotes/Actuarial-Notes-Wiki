@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8e80c309e760ac193ce8aa1f2ca5fd1e8f934a3d6d36590c608d23b04af6d31e
+  content_hash: sha256:4a87ce3bf99de11307434b2876470f31098ed62860c299219090571315bc9d7b
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version), Def. 1.1 p.18 (PDF p.26): discrete = finite or countably infinite sample space, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com, fetched 2026-11-06), §3.2.1 CDF: F_X(x)=P(X<=x), defined for discrete, continuous and mixed; discrete CDF a staircase, jump = P(X=x), sha256:ddcdb7ea63d9e918e1d8e69af197212e089af8cf665730306927c861bd3f5f6f — https://www.probabilitycourse.com/chapter3/3_2_1_cdf.php"
@@ -65,9 +65,12 @@ The probability that the sum of independent discrete random variables $X$ and $Y
 
 > $$P(X + Y = s) = \sum_x P(X = x)\,P(Y = s - x)$$
 
-> [!example]- The claim count $X$ above and an independent count $Y$, with $P(Y = 0) = 0.7$ and $P(Y = 1) = 0.3$, are added. What is the probability that the total is at least 2? {Example}
-> - $P(X + Y = 0) = 0.60(0.7) = 0.420$.
-> - $P(X + Y = 1)$ is $0.25(0.7) + 0.60(0.3)$, which is $0.355$.
-> - $P(X + Y \ge 2)$ is $1 - 0.420 - 0.355$, which is $0.225$.
+> [!example]- What is the probability that the total is at least 2? {Example}
+> The claim count $X$ above and an independent count $Y$, with $P(Y = 0) = 0.7$ and $P(Y = 1) = 0.3$, are added.
+>
+> > [!answer]-
+> > - $P(X + Y = 0) = 0.60(0.7) = 0.420$.
+> > - $P(X + Y = 1)$ is $0.25(0.7) + 0.60(0.3)$, which is $0.355$.
+> > - $P(X + Y \ge 2)$ is $1 - 0.420 - 0.355$, which is $0.225$.
 
 When $X$ and $Y$ are not independent, each pair's probability comes from their [[Joint Probability Function|joint probability function]] instead of the product.

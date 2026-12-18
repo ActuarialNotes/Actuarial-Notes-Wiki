@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c6081c09edcdf88258f9158375e997090b7c44afa7e4c47fd9ce089bb16118b7
+  content_hash: sha256:bd213090fb5f0036d7104f5710e5b3278c2915d6dc2b1dcc68aeb4a70143a50c
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random), §5.1 Random Samples — Introduction (random sample = iid sequence; a statistic is an observable function of the data and is a random variable with its own distribution), sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
@@ -42,9 +42,12 @@ The smallest observation $X_{(1)}$ is greater than $x$ exactly when every observ
 
 The other [[Order Statistics|order statistics]] $X_{(k)}$ are found by counting how many observations fall at or below $x$.
 
-> [!example]- Four losses are a random sample from a uniform distribution on $(0, 1{,}000)$. What is the probability that the largest loss is at most 900, and what is the probability that the smallest loss exceeds 200? {Example}
-> - For one loss, $F(900) = 0.9$, so $P(X_{(4)} \le 900) = 0.9^4 = 0.6561$.
-> - For one loss, $1 - F(200) = 0.8$, so $P(X_{(1)} > 200) = 0.8^4 = 0.4096$.
+> [!example]- What is the probability that the largest loss is at most 900, and what is the probability that the smallest loss exceeds 200? {Example}
+> Four losses are a random sample from a uniform distribution on $(0, 1{,}000)$.
+>
+> > [!answer]-
+> > - For one loss, $F(900) = 0.9$, so $P(X_{(4)} \le 900) = 0.9^4 = 0.6561$.
+> > - For one loss, $1 - F(200) = 0.8$, so $P(X_{(1)} > 200) = 0.8^4 = 0.4096$.
 
 ## Statistics computed from a random sample
 

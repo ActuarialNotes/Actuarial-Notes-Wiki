@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:21fbff055ab455724e16e2100e5b6addcbe0cc1ff2eb42cd8900b91e5962a0f1
+  content_hash: sha256:02088a590dfd7f975370c8ccb9635c3a083980dcbfef9cc093a854e16d62bdad
   sources: []
   open_findings: 0
   open_critical: 0
@@ -87,13 +87,13 @@ On the discounted basis the same shortcut works with **actuarial present value**
 
 ## The yield on the liabilities
 
-The yield (§3) is the investment income attributable to policy liabilities, consistent with any allocation of assets. With no formal allocation, the default yield follows exhibit 10.60 of the return. It is applied to the average of the opening and closing *net unpaid claims + net [[Unearned Premium|unearned premium]] − gross DPAC + [[Premium Deficiency|premium deficiency]] provisions + unearned commissions − agents', brokers' and policyholders' receivables − instalment premiums* (see [[Deferred Policy Acquisition Expenses]]). The result is capped at total investment income. A negative overall yield is used as it is, so the runoff is penalized.
+The yield (§3) is the investment income attributable to policy liabilities, consistent with any allocation of assets. With no formal allocation, the default yield follows exhibit 10.60 of the return. It is applied to the average of the opening and closing *net unpaid claims + net [[Unearned Premium|unearned premium]] − gross [[Deferred Policy Acquisition Expenses|DPAC]] + [[Premium Deficiency|premium deficiency]] provisions + unearned commissions − agents', brokers' and policyholders' receivables − instalment premiums*. The result is capped at total investment income. A negative overall yield is used as it is, so the runoff is penalized.
 
 ## Reporting in the annual return
 
 Before IFRS 17, the return carried the margin (deficiency) for unpaid claims at the prior year-end on page 60.30, and the ratio on P&C-1 page 60.41. The 2023 [[OSFI Annual Return|annual return]] reports, on page 60.45, the prior-year development excess or (deficiency) on **net, undiscounted** ultimates (column 09 less column 10). The effects of discounting and of the [[Risk Adjustment for Non-Financial Risk|risk adjustment]] are shown separately below it. Page 10.60 reports claims development as a percentage of adjusted equity. The [[OSFI Memorandum]] asks the [[Appointed Actuary]] to explain differences between page 60.45 and the [[Actual vs Expected Analysis|actual-versus-expected]] comparison.
 
-A deficiency repeated across accident years and calendar years says the insurer keeps understating its initial liabilities, and the published 2019 answer says [[OSFI]] may intervene (see [[Reserve Adequacy]] and [[Runoff]]).
+A deficiency repeated across accident years and calendar years says the insurer keeps [[Reserve Adequacy|understating its initial liabilities]], and the published 2019 answer says [[OSFI]] may intervene.
 
 > [!trap] Cumulative paid in place of paid during the year
 > $P_t$ is the amount paid during calendar year $t$. Subtracting cumulative paid counts earlier years' payments again, an error several examiners' reports list.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e480fc8489b5c65e6985bdcf98aabfb78d9c1ca43090d73778ada6a4519e451a
+  content_hash: sha256:75daf9e141fc52c1687d5e3bee311c365033e25ab7566c393789bb862d6b1286
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §2.2 Example 2.17 p.68 (PDF p.76): 'The only continuous density function with this property is the exponential density'; §5.1 geometric memoryless (PDF p.194); §5.2 uniform density 1/(b-a) and exponential density (PDF pp.213-216), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, 5.21 The Uniform Distribution on an Interval: f = 1/(b-a); E(X)=(a+b)/2; var(X)=(b-a)^2/12; X = a + wU location-scale family (HTML fetched 2026-11-06), sha256:8e9ed89d801bc2780eab168757688e254a9484275e8d068c1fd000bf625c8558 — https://www.randomservices.org/random/special/UniformContinuous.html"
@@ -70,7 +70,10 @@ If $X$ and $Y$ are independent and each uniform on $(a, b)$, the pair is uniform
 
 > $$P\big((X, Y) \in R\big) = \frac{\text{area of } R}{(b - a)^2}$$
 
-> [!example]- Two claims settle at independent times, each uniform on $(0, 1)$ years. What is the probability that the second settles more than half a year after the first? {Example}
-> - Write $X$ and $Y$ for the two times. The region $Y > X + 0.5$ is a triangle with legs 0.5.
-> - Its area is $\frac{0.5^2}{2} = 0.125$, and the square has area 1.
-> - The probability is 0.125.
+> [!example]- What is the probability that the second settles more than half a year after the first? {Example}
+> Two claims settle at independent times, each uniform on $(0, 1)$ years.
+>
+> > [!answer]-
+> > - Write $X$ and $Y$ for the two times. The region $Y > X + 0.5$ is a triangle with legs 0.5.
+> > - Its area is $\frac{0.5^2}{2} = 0.125$, and the square has area 1.
+> > - The probability is 0.125.

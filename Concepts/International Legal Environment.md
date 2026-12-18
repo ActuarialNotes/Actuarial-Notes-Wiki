@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:62c6c6564f04c4bd4a9e8505f84483e88b2a70b43cb118e99d63df2788de06e7
+  content_hash: sha256:d35ece7b6b13a98606ac4cdb6e69df95e3cdb555407421872ab49ce01f1e0e07
   sources: []
   open_findings: 0
   open_critical: 0
@@ -77,7 +77,7 @@ In a cross-border recovery, the expected net recovery is
 
 ## Policy wording and claims
 
-A policy covering risks abroad should state its governing law and its jurisdiction or arbitration clause, and many countries require a locally admitted policy in the local language under local law (see [[International Insurance|international insurance]]). Claims staff need to know the local rules on damages, costs and time limits, and reserves for claims abroad should reflect the system that will decide them.
+A policy covering risks abroad should state its governing law and its jurisdiction or arbitration clause, and many countries require a [[International Insurance|locally admitted policy]] in the local language under local law. Claims staff need to know the local rules on damages, costs and time limits, and reserves for claims abroad should reflect the system that will decide them.
 
 > [!trap] Treating winning as collecting
 > A favourable judgment is worth little if it cannot be enforced where the defendant's assets are. Comparing only the chances of winning leaves out $q$.

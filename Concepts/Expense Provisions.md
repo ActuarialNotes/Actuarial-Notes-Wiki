@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0a3008292879fe0cd0158cf28784b010ca81da1b24d93019f45bc6c1929a9b38
+  content_hash: sha256:8f359aa1c825a45050b82cdd8bf36314ddce001f73778b9e006c5def7c93c585
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp. 126-137 (PDF pp. 138-149), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -24,11 +24,14 @@ verification:
 
 Fixed expenses are assumed the same for each risk regardless of premium, so they are converted to a dollar amount per exposure and added to the pure premium in the numerator. Variable expenses and profit are a share of the rate being solved for. They are expressed as a percentage and enter the denominator of the rate formula, so they gross up the rate rather than being added to it.
 
-> [!example]- Each policy has expected losses and LAE of $\$180$ and $\$20$ of fixed expenses for printing and data entry. Variable expenses are 15% of premium and the target profit provision is 5%. What premium should be charged? {Example}
-> - The losses, LAE and fixed expenses come to $180 + 20 = \$200$.
-> - The share of premium left after variable expenses and profit is $1 - 0.15 - 0.05 = 0.80$.
-> - The premium is $200/0.80 = \$250$.
-> - It pays $\$180$ of losses and LAE, $\$20$ of fixed expenses, $0.15 \times 250 = \$37.50$ of variable expenses and $0.05 \times 250 = \$12.50$ of profit.
+> [!example]- What premium should be charged? {Example}
+> Each policy has expected losses and LAE of $\$180$ and $\$20$ of fixed expenses for printing and data entry. Variable expenses are 15% of premium and the target profit provision is 5%.
+>
+> > [!answer]-
+> > - The losses, LAE and fixed expenses come to $180 + 20 = \$200$.
+> > - The share of premium left after variable expenses and profit is $1 - 0.15 - 0.05 = 0.80$.
+> > - The premium is $200/0.80 = \$250$.
+> > - It pays $\$180$ of losses and LAE, $\$20$ of fixed expenses, $0.15 \times 250 = \$37.50$ of variable expenses and $0.05 \times 250 = \$12.50$ of profit.
 
 ## Expense ratios by category
 
@@ -80,12 +83,15 @@ The premium-based projection method keeps fixed and variable expenses apart. Eac
 
 Ideally detailed expense data or activity-based cost studies make the split. Otherwise the actuary consults other professionals in the company to set it.
 
-> [!example]- Commissions are $15.0\%$ and premium taxes $2.5\%$ of written premium, both variable. General expenses are $6.0\%$ of earned premium and $75\%$ fixed, and other acquisition is $4.0\%$ of written premium and $50\%$ fixed. The projected average premium is $\$800$. What are $V$, $F\%$ and $F$? {Example}
-> - The variable parts are all of commissions and taxes, a quarter of general expenses and half of other acquisition.
-> - $V = 15.0\% + 2.5\% + 1.5\% + 2.0\%$, which is $21.0\%$.
-> - The fixed parts are three-quarters of general expenses and half of other acquisition.
-> - $F\% = 4.5\% + 2.0\% = 6.5\%$.
-> - The fixed expense per exposure is $F = 0.065 \times 800 = \$52.00$.
+> [!example]- The projected average premium is $\$800$. What are $V$, $F\%$ and $F$? {Example}
+> Commissions are $15.0\%$ and premium taxes $2.5\%$ of written premium, both variable. General expenses are $6.0\%$ of earned premium and $75\%$ fixed, and other acquisition is $4.0\%$ of written premium and $50\%$ fixed.
+>
+> > [!answer]-
+> > - The variable parts are all of commissions and taxes, a quarter of general expenses and half of other acquisition.
+> > - $V = 15.0\% + 2.5\% + 1.5\% + 2.0\%$, which is $21.0\%$.
+> > - The fixed parts are three-quarters of general expenses and half of other acquisition.
+> > - $F\% = 4.5\% + 2.0\% = 6.5\%$.
+> > - The fixed expense per exposure is $F = 0.065 \times 800 = \$52.00$.
 
 Fixed expenses do not vary with premium, so the fixed expense ratio is distorted when historical and projected premium levels differ:
 

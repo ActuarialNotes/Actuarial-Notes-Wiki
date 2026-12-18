@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bffdfab764e92d428d30e0d8452deeae4b595a434e55913a215969a9a921f681
+  content_hash: sha256:73eac54c50a28b9794ee4c94d0705018e646de208d59d170ffcc5d16940ca2ff
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 pp. 44-47; Ch. 6 pp. 68-76 (management reports, closed-to-reported, average values, CNP, footnote 29); Ch. 7 pp. 96-103; Ch. 9 p. 158; Ch. 11 p. 206; Ch. 13 pp. 283-293; Ch. 15 p. 349, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -41,11 +41,14 @@ Read down a column of the [[Data Diagnostic Analysis|diagnostic]] triangles, eac
 | Average case outstanding falling | Weaker case reserves |
 | Average case outstanding rising faster than the severity trend | Stronger case reserves |
 
-> [!example]- An insurer introduces fast-track settlement for auto bodily injury, and claims now close in about half the time they did. Historical $12$-to-$24$ month paid factors averaged $1.45$, and the recent years show about $1.20$. What happens if the historical factors are applied to the recent years? {Example}
-> - More of each recent year's ultimate is already paid at $12$ months, so its paid claims are high relative to its ultimate.
-> - The historical factor of $1.45$ was built when less had been paid by $12$ months, so applying it to the recent years overstates their ultimate claims.
-> - The [[Berquist-Sherman Method|Berquist-Sherman]] paid adjustment restates the historical paid triangle to the current settlement rate, so that its factors fit the recent years.
-> - With case adequacy unchanged, the reported development technique is largely unaffected and can be relied on instead.
+> [!example]- What happens if the historical factors are applied to the recent years? {Example}
+> An insurer introduces fast-track settlement for auto bodily injury, and claims now close in about half the time they did. Historical $12$-to-$24$ month paid factors averaged $1.45$, and the recent years show about $1.20$.
+>
+> > [!answer]-
+> > - More of each recent year's ultimate is already paid at $12$ months, so its paid claims are high relative to its ultimate.
+> > - The historical factor of $1.45$ was built when less had been paid by $12$ months, so applying it to the recent years overstates their ultimate claims.
+> > - The [[Berquist-Sherman Method|Berquist-Sherman]] paid adjustment restates the historical paid triangle to the current settlement rate, so that its factors fit the recent years.
+> > - With case adequacy unchanged, the reported development technique is largely unaffected and can be relied on instead.
 
 ## Changes in the handling of large and small claims
 
@@ -53,9 +56,12 @@ A shift in the claims department's emphasis between large and small claims affec
 
 To understand a change, the actuary asks the claims department about its case reserving philosophy, its claims system and reserve formulas, its adjusters' staffing and experience, and its settlement strategy, and when each changed.
 
-> [!example]- At $24$ months, the disposal rate rose from $57\%$ to $71\%$ over two years, and the average case outstanding from $\$11{,}500$ to $\$18{,}200$, far faster than the severity trend. What is happening, and which techniques remain usable? {Example}
-> - The rising disposal rate shows claims closing faster, which overstates paid development.
-> - The average case outstanding rising faster than trend shows case reserves strengthened, which overstates reported development.
-> - Both triangles are distorted, so neither can serve as the clean check on the other.
-> - The two Berquist-Sherman adjustments, one for settlement rate and one for case adequacy, restate each triangle before development.
-> - The [[Expected Loss Method|expected claims technique]] relies on an a priori estimate of ultimate claims and is unaffected by changes in settlement rate or case adequacy.
+> [!example]- What is happening, and which techniques remain usable? {Example}
+> At $24$ months, the disposal rate rose from $57\%$ to $71\%$ over two years, and the average case outstanding from $\$11{,}500$ to $\$18{,}200$, far faster than the severity trend.
+>
+> > [!answer]-
+> > - The rising disposal rate shows claims closing faster, which overstates paid development.
+> > - The average case outstanding rising faster than trend shows case reserves strengthened, which overstates reported development.
+> > - Both triangles are distorted, so neither can serve as the clean check on the other.
+> > - The two Berquist-Sherman adjustments, one for settlement rate and one for case adequacy, restate each triangle before development.
+> > - The [[Expected Loss Method|expected claims technique]] relies on an a priori estimate of ultimate claims and is unaffected by changes in settlement rate or case adequacy.

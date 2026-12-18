@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c418c75ecf0e45042737fe07d2988ac882e9ba95e9daa5fcbfad070a53c43f12
+  content_hash: sha256:85896b608ea19dc65cb43ca2fb2afdbd33bd3361174e46283dd6874893591151
   sources:
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.14 'Histogram' (definition, count and density normalisations, questions answered), sha256:5dd49706cfe4151a32e35dcae8bf63d421ba68685abf7473588776c7830f065a — https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm"
     - "Smile (Statistical Machine Intelligence and Learning Engine) Java API, smile.math.Histogram: bins(n) square-root rule and sturges(n) k = ceil(log2(n) + 1), sha256:1a0502638b9edbf8b5b7bb5a4ad62e41fc6dd0be3bcf9ae6947be2f3977b37c5 — http://haifengl.github.io/api/java/smile/math/Histogram.html"
@@ -27,10 +27,13 @@ A **Histogram** is a plot of a single continuous variable's distribution, in whi
 
 The total area of all the bars is 1, so a density-scale histogram estimates the [[Probability Density Function (PDF)|probability density function]]. On the count scale, the height of each bar is simply $n_j$.
 
-> [!example]- A histogram of 500 claim amounts, in thousands, has a first bin from 0 to 2 that holds 180 claims. What is the density-scale height of its bar? {Example}
-> - The bin width is $w_1 = 2$.
-> - The height is $\frac{180}{500 \times 2} = 0.18$.
-> - The bar's area, $0.18 \times 2 = 0.36$, is the proportion of claims in the bin.
+> [!example]- What is the density-scale height of its bar? {Example}
+> A histogram of 500 claim amounts, in thousands, has a first bin from 0 to 2 that holds 180 claims.
+>
+> > [!answer]-
+> > - The bin width is $w_1 = 2$.
+> > - The height is $\frac{180}{500 \times 2} = 0.18$.
+> > - The bar's area, $0.18 \times 2 = 0.36$, is the proportion of claims in the bin.
 
 ## Number of observations in a range
 
@@ -40,11 +43,14 @@ On the density scale, the proportion of observations in a range of whole bins is
 
 - The sum is over the bins in the range.
 
-> [!example]- A density-scale histogram of 500 claim amounts, in thousands, has bins 0 to 2, 2 to 4, 4 to 8 and 8 to 16, with heights 0.18, 0.14, 0.06 and 0.015. How many claims are at least 2 but less than 8? {Example}
-> - The areas sum to $0.36 + 0.28 + 0.24 + 0.12 = 1$, as they must.
-> - The bins from 2 to 8 have areas $0.14 \times 2 = 0.28$ and $0.06 \times 4 = 0.24$.
-> - The proportion of claims in the range is $0.28 + 0.24 = 0.52$.
-> - The number of claims is $0.52 \times 500 = 260$.
+> [!example]- How many claims are at least 2 but less than 8? {Example}
+> A density-scale histogram of 500 claim amounts, in thousands, has bins 0 to 2, 2 to 4, 4 to 8 and 8 to 16, with heights 0.18, 0.14, 0.06 and 0.015.
+>
+> > [!answer]-
+> > - The areas sum to $0.36 + 0.28 + 0.24 + 0.12 = 1$, as they must.
+> > - The bins from 2 to 8 have areas $0.14 \times 2 = 0.28$ and $0.06 \times 4 = 0.24$.
+> > - The proportion of claims in the range is $0.28 + 0.24 = 0.52$.
+> > - The number of claims is $0.52 \times 500 = 260$.
 
 ## Reading the shape of a histogram
 
@@ -52,10 +58,13 @@ A histogram shows a variable's range, its skewness and any second mode. These gu
 
 For a heavily right-skewed positive variable, a histogram of the logarithm spreads out the bulk of the data so that the shape is visible. A distribution that is roughly symmetric on the log scale, as a lognormal is, is strongly right-skewed on the original scale.
 
-> [!example]- A histogram of the logarithm of 2,000 claim amounts is roughly symmetric, with a single hump. What does the histogram of the claim amounts themselves look like? {Example}
-> - A variable whose logarithm is symmetric behaves like a lognormal variable.
-> - A lognormal distribution is strongly right-skewed.
-> - The histogram of the claim amounts has a tall bar near zero and a long right tail.
+> [!example]- What does the histogram of the claim amounts themselves look like? {Example}
+> A histogram of the logarithm of 2,000 claim amounts is roughly symmetric, with a single hump.
+>
+> > [!answer]-
+> > - A variable whose logarithm is symmetric behaves like a lognormal variable.
+> > - A lognormal distribution is strongly right-skewed.
+> > - The histogram of the claim amounts has a tall bar near zero and a long right tail.
 
 ## Histogram of a discrete variable
 

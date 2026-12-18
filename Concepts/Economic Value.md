@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:864abe14bd8581009c40f205094d900d65ae97960ca5cb376281477fc40b1ec1
+  content_hash: sha256:9b7a44b4406a293a8e147eb05b5ec5672050362d93473a7586b2a24535b04746
   sources:
     - "Goldfarb, Risk-Adjusted Performance Measurement for P&C Insurers (CAS study note, rev. Oct 2010), pp.3-5, 9-11, 31-44, sha256:b0ee2f3239c7f53d07401d4c56828d9a1129d5c1f7b660603d811a50019d7b8e — https://www.casact.org/sites/default/files/database/studynotes_goldfarb8.2.pdf"
     - "Robbin, IRR, ROE, and PVI/PVE (CAS Forum Winter 2007), pp.189-191, 201-206, 227-229 (PDF pp.1-3, 13-18, 39-41), sha256:151252827511805261ec416c1454571361957b728d9fcce961f15c7fab268e7c — https://casact.org/sites/default/files/database/forum_07wforum_07w195.pdf"
@@ -25,7 +25,7 @@ The economic value at inception is
 
 > $$V_0 = \sum_{t} \frac{E[CF_t]}{(1 + r)^{t}}$$
 
-- $CF_t$ is the net [[Cash Flow|cash flow]] at time $t$: premium in; commissions, expenses, claims, LAE and taxes out.
+- $CF_t$ is the net [[Cash Flow|cash flow]] at time $t$. Premium flows in, and commissions, expenses, claims, LAE and taxes flow out.
 - $r$ is a discount rate suited to the flow.
 
 Claim payments are often discounted at a risk-free rate, since for many lines indemnity losses carry little systematic risk, and their risk is priced separately through a [[Risk Loads|risk load]]. IFRS 17's bottom-up approach adds an illiquidity premium to the risk-free rate ([[IFRS 17 Discount Rates]]).

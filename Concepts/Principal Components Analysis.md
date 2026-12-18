@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6ad81b2d5398c300f9a443d55457e47b0809e929519d240fa1ce8d619a90537b
+  content_hash: sha256:34ee73ee99689de798f4168b8bb78001c4e194ca442cb12861cdccba72b25bb7
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §12.2.2 Another Interpretation of Principal Components, pp.503-504 (PDF 509-510), Fig. 12.2, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
@@ -23,10 +23,13 @@ verification:
 
 Without the constraint on the sum of squared loadings, the variance could be made as large as desired. The loading vector is determined only up to its sign, because changing the sign of every loading gives the same direction. The first principal component is the direction in the space of the variables along which the observations vary the most, which is also the line closest to the observations.
 
-> [!example]- Three observations of two variables are $(2, 9)$, $(6, 5)$ and $(7, 10)$. The first principal component has $\phi_{11} = 0.6$ and $\phi_{21} > 0$. What is the score of the first observation? {Example}
-> - The loadings satisfy $\phi_{11}^2 + \phi_{21}^2 = 1$, so $\phi_{21} = \sqrt{1 - 0.36} = 0.8$.
-> - The means of the variables are 5 and 8, so the first observation centred is $(-3, 1)$.
-> - Its score is $0.6(-3) + 0.8(1) = -1.0$.
+> [!example]- What is the score of the first observation? {Example}
+> Three observations of two variables are $(2, 9)$, $(6, 5)$ and $(7, 10)$. The first principal component has $\phi_{11} = 0.6$ and $\phi_{21} > 0$.
+>
+> > [!answer]-
+> > - The loadings satisfy $\phi_{11}^2 + \phi_{21}^2 = 1$, so $\phi_{21} = \sqrt{1 - 0.36} = 0.8$.
+> > - The means of the variables are 5 and 8, so the first observation centred is $(-3, 1)$.
+> > - Its score is $0.6(-3) + 0.8(1) = -1.0$.
 
 ## Later principal components
 
@@ -42,9 +45,12 @@ The total variance of the centred data is the sum of the variances of the $p$ va
 
 The variance of the $m$th component is the $m$th largest eigenvalue of the covariance matrix of the variables, or of their correlation matrix when the variables are standardized. The proportion of variance explained by a component is therefore its eigenvalue divided by the sum of all the eigenvalues, and the sum of the eigenvalues is the total variance. The components are ordered by the variance they explain, so the proportions never increase from one component to the next. Their cumulative sum reaches 1 at the last component, and a [[Scree Plot|scree plot]] of the proportions helps decide how many components to keep.
 
-> [!example]- Two standardized variables have correlation 0.6, and the eigenvalues of their correlation matrix are 1.6 and 0.4. What proportion of the variance does the first principal component explain? {Example}
-> - Each standardized variable has variance 1, so the total variance is 2, which is also $1.6 + 0.4$.
-> - The proportion of variance explained by the first component is $1.6/2 = 0.80$.
+> [!example]- What proportion of the variance does the first principal component explain? {Example}
+> Two standardized variables have correlation 0.6, and the eigenvalues of their correlation matrix are 1.6 and 0.4.
+>
+> > [!answer]-
+> > - Each standardized variable has variance 1, so the total variance is 2, which is also $1.6 + 0.4$.
+> > - The proportion of variance explained by the first component is $1.6/2 = 0.80$.
 
 ## Scaling the variables
 

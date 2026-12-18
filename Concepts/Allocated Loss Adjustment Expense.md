@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e50322897ff220a303714e9453895929ba2111be4c1f8469b7bed6021cf60d4a
+  content_hash: sha256:50432a3368ce325e41b601390e1d161c328ff4cb9f7066c617ce389d86f66b2c
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.16 pp.371-374 (PDF 377-380), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 3
@@ -50,12 +50,15 @@ The ratio triangle holds the ratio at each age for each accident year, and it is
 
 In the **additive** version, each factor is the difference between the ratios at successive ages, and the projected ultimate ratio is the latest ratio plus the sum of the selected differences from its age to ultimate. Wiser notes that if the ratios are very small at early maturities, the additive approach seems to be more stable.
 
-> [!example]- The ratio of paid ALAE to paid claims is 0.050, 0.080 and 0.090 at 12, 24 and 36 months for accident year 2021, 0.055 and 0.083 for 2022, and 0.060 at 12 months for 2023. There is no development after 36 months. Accident year 2023 has ultimate claims of $\$2{,}000{,}000$ and $\$54{,}000$ of paid ALAE. What is its unpaid ALAE by the additive approach? {Example}
-> - The 12 to 24 month differences are $0.080 - 0.050 = 0.030$ and $0.083 - 0.055 = 0.028$, with an average of $0.029$.
-> - The 24 to 36 month difference is $0.090 - 0.080 = 0.010$.
-> - Accident year 2023's ultimate ratio is $0.060 + 0.029 + 0.010 = 0.099$.
-> - Its ultimate ALAE is $0.099 \times 2{,}000{,}000 = \$198{,}000$.
-> - Its unpaid ALAE is $198{,}000 - 54{,}000 = \$144{,}000$.
+> [!example]- What is its unpaid ALAE by the additive approach? {Example}
+> The ratio of paid ALAE to paid claims is 0.050, 0.080 and 0.090 at 12, 24 and 36 months for accident year 2021, 0.055 and 0.083 for 2022, and 0.060 at 12 months for 2023. There is no development after 36 months. Accident year 2023 has ultimate claims of $\$2{,}000{,}000$ and $\$54{,}000$ of paid ALAE.
+>
+> > [!answer]-
+> > - The 12 to 24 month differences are $0.080 - 0.050 = 0.030$ and $0.083 - 0.055 = 0.028$, with an average of $0.029$.
+> > - The 24 to 36 month difference is $0.090 - 0.080 = 0.010$.
+> > - Accident year 2023's ultimate ratio is $0.060 + 0.029 + 0.010 = 0.099$.
+> > - Its ultimate ALAE is $0.099 \times 2{,}000{,}000 = \$198{,}000$.
+> > - Its unpaid ALAE is $198{,}000 - 54{,}000 = \$144{,}000$.
 
 The ratio method recognizes the relationship between ALAE and claims, and its factors tend not to be as highly leveraged as factors on paid ALAE dollars. Its disadvantages are three:
 

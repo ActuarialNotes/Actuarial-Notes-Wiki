@@ -1169,7 +1169,15 @@
        "page": "Excess and Surplus Lines",
        "quote": "so they can write what the admitted market is not built for: unusual, hazardous, high-limit or new risks — coastal property, excess casualty, cannabis, emerging technology."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Excess and Surplus Lines",
+      "quote": "so they can write what the admitted market is not built for: unusual, hazardous, high-limit or new risks, such as coastal property, excess casualty, cannabis and emerging technology.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -5413,7 +5421,15 @@
        "page": "Catastrophe Risk",
        "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event — hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism — that damages many insured exposures at once."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event that damages many insured exposures at once. The event may be a hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -6763,7 +6779,15 @@
        "page": "Catastrophe Risk",
        "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event — hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism — that damages many insured exposures at once."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event that damages many insured exposures at once. The event may be a hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -8062,7 +8086,15 @@
        "page": "Property Insurance Limits and Deductibles",
        "quote": "$R$ is the coinsurance ratio ($R = 1$ when the limit meets the coinsurance requirement, see [[Coinsurance]])"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Property Insurance Limits and Deductibles",
+      "quote": "$R$ is the [[Coinsurance|coinsurance]] ratio ($R = 1$ when the limit meets the coinsurance requirement)",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -11079,7 +11111,15 @@
        "page": "Key Risk Indicator",
        "quote": "The red threshold is set at or inside the risk tolerance implied by the risk appetite statement, so that a red reading means the organisation is about to breach, or has breached, a limit the board approved."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Risk Appetite",
+      "quote": "**Risk appetite statement**, the board's qualitative articulation of what risks the insurer takes and why.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },

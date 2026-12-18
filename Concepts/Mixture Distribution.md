@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6c99ff868de01087828975d54185900681f437f7e792d17c2030293d809b1042
+  content_hash: sha256:05b8f33d15842d2a1b971b4104bf362c27e59d38ca044201c74370bf94cde816
   sources:
     - "Daniel, Poisson processes (and mixture distributions), CAS Study Note (June 2008; MAS-I reading), §1.3.3 Mixture distributions, PDF pp.9-12: Example 1.16 and Fact 1.17 (Mixing Method valid only for quantities linear in the probability/density function), Example 1.22 (Poisson with gamma(alpha, theta) mean is negative binomial with r = alpha, beta = theta), Example 1.23 (mixed Poisson process), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
     - "Loss Data Analytics (Frees et al., open textbook), ch.3 §3.3.5 finite mixtures (f, F, E[X^r] and M_X(t) are weighted sums) and §3.3.6 continuous mixtures (f = integral f(x|theta) g(theta) dtheta, E[X^k] = E[E[X^k|Theta]], Var(X) = E[Var(X|Theta)] + Var[E(X|Theta)]), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -28,10 +28,13 @@ A **Mixture Distribution** is the distribution of a random variable $X$ drawn by
 
 The density, the survival function, the raw moments and the moment generating function mix with the same weights. A probability under a mixture is therefore the weighted average of the probabilities under the components. The variance and the median do not mix this way, and a mixture of exponential distributions is not an exponential distribution.
 
-> [!example]- Of a portfolio's claims, 70% are exponential with mean 1,000 and 30% are Pareto with $\alpha = 3$ and $\theta = 4{,}000$. What is the probability that a randomly chosen claim exceeds 5,000? {Example}
-> - Under the exponential component, $P(X > 5{,}000) = e^{-5} = 0.006738$.
-> - Under the Pareto component, $P(X > 5{,}000) = (4{,}000/9{,}000)^3 = 0.08779$.
-> - The mixture probability is $0.7 \times 0.006738 + 0.3 \times 0.08779 = 0.0311$.
+> [!example]- What is the probability that a randomly chosen claim exceeds 5,000? {Example}
+> Of a portfolio's claims, 70% are exponential with mean 1,000 and 30% are Pareto with $\alpha = 3$ and $\theta = 4{,}000$.
+>
+> > [!answer]-
+> > - Under the exponential component, $P(X > 5{,}000) = e^{-5} = 0.006738$.
+> > - Under the Pareto component, $P(X > 5{,}000) = (4{,}000/9{,}000)^3 = 0.08779$.
+> > - The mixture probability is $0.7 \times 0.006738 + 0.3 \times 0.08779 = 0.0311$.
 
 ## Moments of a mixture
 
@@ -67,10 +70,13 @@ The moments follow from the law of total expectation, $E[X^k] = E\left[E[X^k \mi
 - A [[Poisson Distribution|Poisson]] whose mean $\Lambda$ is [[Gamma|gamma]] with parameters $\alpha$ and $\theta$ is [[Negative Binomial Distribution|negative binomial]] with $r = \alpha$ and $\beta = \theta$. This is the basis of the [[Mixed Poisson Process|mixed Poisson process]].
 - An [[Exponential Distribution|exponential]] whose rate $\Lambda$ is gamma with parameters $\alpha$ and $\theta$ is [[Pareto Distribution|Pareto]] with shape $\alpha$ and scale $1/\theta$.
 
-> [!example]- Each insured's claim size is exponential with rate $\Lambda$, and $\Lambda$ is gamma with $\alpha = 3$ and $\theta = 0.001$. What is the probability that a claim exceeds 1,000? {Example}
-> - Given $\Lambda = \lambda$, $P(X > x) = e^{-\lambda x}$.
-> - Averaging over the gamma distribution, $P(X > x) = E[e^{-\Lambda x}] = (1 + 0.001x)^{-3}$, the survival function of a Pareto with $\alpha = 3$ and $\theta = 1{,}000$.
-> - The probability is $P(X > 1{,}000) = 2^{-3} = 0.125$.
+> [!example]- What is the probability that a claim exceeds 1,000? {Example}
+> Each insured's claim size is exponential with rate $\Lambda$, and $\Lambda$ is gamma with $\alpha = 3$ and $\theta = 0.001$.
+>
+> > [!answer]-
+> > - Given $\Lambda = \lambda$, $P(X > x) = e^{-\lambda x}$.
+> > - Averaging over the gamma distribution, $P(X > x) = E[e^{-\Lambda x}] = (1 + 0.001x)^{-3}$, the survival function of a Pareto with $\alpha = 3$ and $\theta = 1{,}000$.
+> > - The probability is $P(X > 1{,}000) = 2^{-3} = 0.125$.
 
 ## Mixed distributions with a point mass
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { hasIntro, newQuestionCount, planSessionQuiz, questionSeen, questionShortName, type SessionQuizInput } from './sessionIntro'
+import { hasIntro, planSessionQuiz, questionSeen, questionShortName, type SessionQuizInput } from './sessionIntro'
 
 function q(id: string, concepts: string[], extra: Partial<Question> = {}): Question {
   return {
@@ -138,16 +138,14 @@ describe('new and seen questions', () => {
     const plan = planSessionQuiz(input({ tracked: false, history: new Map() }))
     expect(plan.picks.every(p => p.seen === null)).toBe(true)
     expect(plan.fix.every(f => f.seen === null)).toBe(true)
-    expect(newQuestionCount(plan)).toBeNull()
   })
 
-  it('counts the new questions in the session, a miss to fix never among them', () => {
+  it('marks a miss to fix as missed, whatever its last answer', () => {
     const plan = planSessionQuiz(input({ history, tracked: true }))
     expect(plan.fix[0].seen).toBe('missed')
     const byId = new Map(plan.picks.map(p => [p.id, p.seen]))
     expect(byId.get('q1')).toBe('new')
     expect(byId.get('q2')).toBe('missed')
-    expect(newQuestionCount(plan)).toBe(plan.picks.filter(p => p.seen === 'new').length)
   })
 })
 

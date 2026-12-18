@@ -1792,7 +1792,7 @@ Other important `lib/` modules:
   they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen, about four seconds:
   the concepts and how many questions are on them, then each question picked dropping into the
   session, marked **New** or with what the reader did on it before (`questionSeen`, none for a
-  signed-out reader), lighting up the concepts it covers, ending on "N questions · K new · M min";
+  signed-out reader), lighting up the concepts it covers, ending on "N questions · M min";
   Skip, a tap or Esc ends it; reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings

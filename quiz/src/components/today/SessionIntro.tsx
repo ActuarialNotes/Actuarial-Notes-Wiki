@@ -9,7 +9,7 @@
 // and "Missed before", "Seen before", "Seen today"), and the concepts it covers
 // first fill in the plan's tint. The misses go in first; a top-up, for a
 // session sized in minutes, comes last. It ends on the count — "8 questions ·
-// 5 new · 10 min" — held long enough to read, and the quiz starts.
+// 10 min" — held long enough to read, and the quiz starts.
 //
 // Nothing is decided here: `plan` is `planSessionQuiz`'s, and the quiz it
 // launches is that plan's ids. Skip (or a tap anywhere, or Esc) ends it, and
@@ -31,7 +31,7 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import type { SoundEvent } from '@/lib/soundConfig'
 import { playSound, resetSoundCombo } from '@/lib/soundEngine'
-import { newQuestionCount, type QuestionSeen, type SessionQuizPlan } from '@/lib/sessionIntro'
+import { type QuestionSeen, type SessionQuizPlan } from '@/lib/sessionIntro'
 import { cn } from '@/lib/utils'
 
 interface SessionIntroProps {
@@ -82,7 +82,6 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   const n = plan.concepts.length
   const total = plan.ids.length
   const fromPool = plan.pool.length - plan.held.count
-  const fresh = newQuestionCount(plan)
 
   const [grown, setGrown] = useState(!origin || reduce)
   const [conceptsIn, setConceptsIn] = useState(false)
@@ -180,7 +179,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
       // The count, held long enough to read.
       await toBeat()
       if (done.size === n) cue('planForm')
-      setLine(<><b>{plural(total, 'question')}</b>{fresh !== null && <> · <b>{fresh} new</b></>} · {minutes} min</>)
+      setLine(<><b>{plural(total, 'question')}</b> · {minutes} min</>)
       await wait(HOLD_EIGHTHS * EIGHTH)
       if (reduce) await new Promise(res => window.setTimeout(res, 1500))
       if (!cancelled) finish()
@@ -231,9 +230,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
 
         <div className="mt-5 flex min-h-0 flex-1 flex-col" aria-hidden="true">
           <div className={cn('flex-none pb-[22px] transition-opacity duration-[179ms] motion-reduce:transition-none', conceptsIn ? 'opacity-100' : 'opacity-0')}>
-            <SectionLabel title="Today's concepts">
-              <span className="tabular-nums">{covered.size} of {n}</span>
-            </SectionLabel>
+            <SectionLabel title="Today's concepts" />
             <div
               className={cn(
                 'relative -mx-1 flex max-h-[30vh] flex-wrap gap-2 overflow-hidden p-1',
@@ -264,12 +261,7 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
           <div className="flex min-h-0 flex-1 flex-col">
             {rows.length > 0 && (
               <>
-                <SectionLabel title="Your session">
-                  <span className="tabular-nums">
-                    {rows.length} of {total}
-                    {fresh !== null && <> · {rows.filter(r => r.seen === 'new').length} new</>}
-                  </span>
-                </SectionLabel>
+                <SectionLabel title="Your session" />
                 <ol ref={sessionRef} className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   {rows.map(r => {
                     const isNew = r.seen === 'new'
@@ -308,11 +300,6 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
   return createPortal(overlay, document.body)
 }
 
-function SectionLabel({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="mb-2.5 flex justify-between gap-3 text-base font-semibold text-muted-foreground">
-      <span>{title}</span>
-      {children}
-    </div>
-  )
+function SectionLabel({ title }: { title: string }) {
+  return <div className="mb-2.5 text-base font-semibold text-muted-foreground">{title}</div>
 }

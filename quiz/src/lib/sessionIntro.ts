@@ -96,13 +96,6 @@ export function planSessionQuiz(input: SessionQuizInput): SessionQuizPlan {
   }
 }
 
-/** How many of the session's questions are new to the reader; null when that can't be known. */
-export function newQuestionCount(plan: SessionQuizPlan): number | null {
-  const all = [...plan.fix.map(f => f.seen), ...plan.picks.map(p => p.seen)]
-  if (all.some(s => s === null)) return null
-  return all.filter(s => s === 'new').length
-}
-
 /**
  * Whether the intro has anything to show: a draw over two or more concepts,
  * covered by the misses or by questions picked for them. A session of misses

@@ -285,7 +285,7 @@ test.describe('the session intro', () => {
     await expect(intro.getByText(/\d+ questions? on today's concepts/)).toBeVisible({ timeout: 10_000 })
     await expect(intro.getByText('Your session')).toBeVisible({ timeout: 10_000 })
     await page.screenshot({ path: 'test-results/session-intro-picking.png' })
-    await expect(intro.getByText(new RegExp(`${shown} questions? · (\\d+ new · )?\\d+ min`))).toBeVisible({ timeout: 10_000 })
+    await expect(intro.getByText(new RegExp(`${shown} questions? · \\d+ min`))).toBeVisible({ timeout: 10_000 })
     await page.screenshot({ path: 'test-results/session-intro.png' })
     await expect(page).toHaveURL(/\/quiz\?selection=stored/, { timeout: 45_000 })
     const ids = await page.evaluate(() => JSON.parse(sessionStorage.getItem('actuarial_selected_ids') ?? '[]') as string[])
@@ -312,7 +312,7 @@ test.describe('the session intro', () => {
     const minutes = Number((await lengthButton.getAttribute('aria-label'))!.match(/(\d+) minutes/)![1])
     await page.getByTestId('today-start').click()
     const intro = page.getByRole('dialog', { name: "Starting today's session" })
-    await expect(intro.getByText(new RegExp(`questions? · (\\d+ new · )?${minutes} min$`))).toBeVisible({ timeout: 20_000 })
+    await expect(intro.getByText(new RegExp(`questions? · ${minutes} min$`))).toBeVisible({ timeout: 20_000 })
   })
 
   test('Skip goes straight to the quiz', async ({ page }) => {

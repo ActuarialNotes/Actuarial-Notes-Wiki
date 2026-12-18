@@ -228,7 +228,7 @@ session* and filling in the concepts it covers first. A question never answered 
 (filled number, outlined row, a *New* tag); one answered before is drawn quieter, with *Missed
 before*, *Seen before* or *Seen today* (`questionSeen` in `lib/sessionIntro.ts`); a reader whose
 answers aren't kept (signed out) gets no marks, since nothing can say a question is new to them.
-The section's count says how many are new so far. Last, "N questions · K new · M min", held long
+No counts sit beside the section headings. Last, "N questions · M min", held long
 enough to read, and the quiz. (Before 2026-12-18 it ran 12 to 20 seconds, the concepts dealt one by
 one, a count of every question, and "+N new" meaning concepts covered; it read slowly and never
 said which questions the reader had seen. Before 2026-11-30 it was two screens with a ring of

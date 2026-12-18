@@ -212,11 +212,18 @@ By screen: **Notifications** 2026-12-18 · **About** 2026-12-13 · **Today, exam
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
 - 2026-12-18 · Notifications · *Not yet reviewed.* The page and its rows are **Notifications**;
-  an unread item is marked **New**; Today's notice for a change reads its first paragraph and
-  **Read more**, with "N more" when others are unread. The first announcement is titled "Levels
-  now move only for what a question tests" and says the figures (5 questions; the next day, 3, 7
-  and 14 days; two misses at Level 2 or 3) and that levels so far are kept. → An announcement says
-  what changed, what it means with the app's figures, and what stays the same.
+  an unread item is marked **New**, and its kind reads **App update** or **Pro** with how long ago
+  within the week; Today's notice for a change reads its first paragraph and **Read more**, with
+  "N more" when others are unread. The first announcement is titled "Levels now move only for what
+  a question tests" and says the figures (5 questions; the next day, 3, 7 and 14 days; two misses at
+  Level 2 or 3) and that levels so far are kept; its link is "Read how levels work". Reviewed
+  against this page: "tagged" (a code word) became "on the question", "moves" became "counts toward
+  the level of", "questions that count" names what they count toward, and the first paragraph
+  stands alone, since Today shows only it. The Pro extension keeps its reworded title and lines,
+  the email's words (its "Congratulations!" is the maintainer's to keep or cut); the list drops its
+  "See it in Settings" link, which said the line above it again. → An announcement says what
+  changed, what it means with the app's figures, and what stays the same, and its first paragraph
+  is the whole change in brief.
 - 2026-12-13 · Today, exam outcome · The maintainer asked for the pass to be celebrated: "Congratulations
   on passing Exam P!", with confetti and a popping party popper. → A passed exam is the one place an
   exclamation mark is allowed. Every other line of the notice keeps the plain rules.

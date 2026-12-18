@@ -88,7 +88,6 @@ export function inboxItems(
         title: text.title,
         lines: text.lines,
         note: r.note,
-        link: { label: 'See it in Settings', to: '/settings' },
         read: Boolean(r.seen_at || read[id]),
       }
     }),

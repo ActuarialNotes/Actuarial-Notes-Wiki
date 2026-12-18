@@ -177,6 +177,27 @@ def table(head: list[str], rows: list[list], numeric_from=1, cls="") -> str:
     return f'<div class="tbl"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+
+def reading_section(F: dict) -> str:
+    """Each kind of page, the concept popup, and the most-read pages of each kind."""
+    kinds = F.get("read_kinds") or []
+    if not kinds:
+        return '<p class="small muted">Not in this run\'s data: re-pull to fill it in.</p>'
+    k = table(["Kind of page", "People", "Time", "Min each"],
+              [[esc(n), u, f"{h} h", m] for n, u, h, m in kinds])
+    pop = F.get("popup_views") or []
+    n_ = lambda x: f"{x:,}"
+    pop_line = ("; ".join(f"{esc(n)} {n_(u)} people ({n_(e)} opens)" for n, u, e in pop)) if pop else "none recorded"
+
+    def top(head, rows):
+        return table([head, "People", "Min"], [[esc(n), u, m] for n, u, m in rows]) if rows else ""
+
+    return f"""<p class="small">People are counted once per kind, however many pages they read; time is engaged time on the page's own address. Most concept pages are read from Google and left within seconds.</p>
+    {k}
+    <p class="small"><b>Opened in the popup inside the app</b>, which has no address of its own: {pop_line}. GA4 doesn't yet record which concept: register <code>content_name</code> as a custom dimension to name them.</p>
+    <div class="two">{top("Concept page", F.get("top_concepts"))}{top("Resource page", F.get("top_resources"))}</div>
+    <div class="two">{top("Question page", F.get("top_questions"))}</div>"""
+
 def cohort_table(F: dict, N=14) -> str:
     size, back = F["cohort_size"], F["cohort_back"]
     head = "<tr><th>First visit</th><th class=\"n\">New</th>" + "".join(f'<th class="n">D{k}</th>' for k in range(1, N + 1)) + '<th class="n">D15+</th></tr>'
@@ -622,6 +643,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     li_days = ", ".join(f"{fmt_day(d, False)} ({v})" for d, v in F["linkedin_top_days"]) or "none"
     countries = ", ".join(f"{esc(c)} {u}" for c, u, _ in F["countries"][:5])
     topics = table(["Exam picked in the quiz builder", "People"], [[esc(t), u] for t, u in F["topics"]])
+    read_section = reading_section(F)
     exams = table(["Exam study guide read", "People", "Time"], [[esc(e), u, f"{h} h"] for e, u, h in F["exam_pages"]])
     exc_pages = ", ".join(f"<code>{esc(p)}</code> ({u})" for p, _, u in F["exception_pages"][:3])
     exc_browsers = "; ".join(f"{esc(b)}: {k} of {u} people" for b, k, u in F["exception_browsers"][:4])
@@ -729,6 +751,9 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   <details><summary>What people study</summary>
     <div class="two">{topics}{exams}</div>
     <p class="small">Other features, people who used each: flashcard review {S['flashcard_reviewed']}, Concept Craft {S['craft_combined']}, Quiz Battle {S['battle_started']}, PCPA project {S['project_started']}, Store link {S['store_outbound_clicked']}, search {S['search']}.</p>
+  </details>
+  <details><summary>What people read</summary>
+    {read_section}
   </details>
   <details><summary>Returns by first-visit day</summary>
     <p class="small">Each row is the people whose first visit fell on that day; D<i>n</i> counts how many were back <i>n</i> days later. {S['cohort_d1']} of {n(S['cohort_new'])} ({S['next_day_pct']}%) came back the next day.</p>

@@ -139,6 +139,18 @@ browsers will still lose the tag.
 
 Top to bottom: five headline figures for **the last seven full days against the seven before** (today is left out of both so a morning and an evening run compare the same days; an arrow shows the change); **What happened**, written by the report itself from the data and the previous page's saved state (new accounts, who practised since the last run and how much, new or ended subscribers and cancellations, anyone who sat an exam in the last three days, anyone with an exam within 14 days who hasn't practised for three, and engaged people this week against last); the day's notes (*what it means and what to do*, the only hand-written part, so they no longer repeat those facts); the Watchlist's **revenue line** (paying subscribers × $10, set to cancel, renewals in the next 30 days); the **Watchlist** — every account active in the last seven days, every paying or Pro account and every account with an exam in the next 60 days, with its archetype (CAS closer, SOA crammer, Early planner or Browser — `figures.archetype`, with a count of each and what each means under the caption, and a chart of every account by days from sign-up to exam and questions answered), its week, its all-time record, its next exam and countdown (or, after an exam in the last 30 days, whether it has come back since), worked out by the report so the notes don't have to (and, under it, a warning whenever finished quizzes hold more questions than saved answers in the last 14 days); **1. Usage** (daily people, then four weekly activity panels); **2. Engagement** (the funnel, new visitors week by week, the three rates that matter, the source table, and accounts by how far off their exam was at sign-up); **3. Account journeys**; one line of **checks** (any that fail are repeated at the top of the notes, so the notes no longer carry a "Checks" bullet); and **More detail**, folded: what people study, returns by first-visit day, devices and guests, errors and data quality, method.
 
+## What people read
+
+A fold under *More detail*. Each kind of page (study guides, concepts, questions, resources,
+the quiz) with its people and engaged time, the ten most-read concept, resource and question
+pages, and the concept popup's opens by kind (`content_view`'s `content_type`, GA4's built-in
+`contentType`). People per kind come from the app's `content_group`, so a reader of ten concept
+pages counts once; time comes from the page addresses, because GA4 files most engagement under
+a group of `(not set)`. The popup has no address, and `content_name` is not a registered custom
+dimension, so the report can count popup opens but not name the concept. Registering it in GA4
+(Admin → Custom definitions, event scope) names them from that day on. `figures.reading` is the
+computation; a `data.json` pulled before it existed renders the fold empty.
+
 ## The brief
 
 Every run also writes `brief.html`, the executive edition: three graphics told as situation → complication → resolution — engaged people per week, the ladder from engaged reader to paying subscriber, and how many accounts practised again by how far off their exam was at sign-up — with headlines worked out from the same figures. Its **What to do next** is the one hand-written part, passed with `--exec-notes`. It is published to its own artifact beside the detailed report.

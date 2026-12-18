@@ -200,6 +200,20 @@ class Compute(unittest.TestCase):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))
 
+    def test_reading(self):
+        g = {"read_paths": [["/wiki/concept/Loss+Ratio", "5", "120"], ["/wiki/concept/Exposure", "2", "30"],
+                            ["/wiki/exam/Exam+P-1+(SOA)", "4", "600"], ["/quiz", "3", "900"], ["/", "9", "60"]],
+             "read_groups": [["Concepts", "6"], ["Study guides", "4"]],
+             "popup_views": [["concept", "7", "40"], ["(not set)", "1", "1"], ["pdf", "2", "3"]]}
+        R = figures.reading(g)
+        kinds = {k[0]: k for k in R["read_kinds"]}
+        self.assertEqual(kinds["Concepts"][1], 6)          # people from the content group
+        self.assertEqual(kinds["Quiz"][1], 3)              # no group: the busiest page
+        self.assertNotIn("Resources", kinds)
+        self.assertEqual(R["top_concepts"][0], ("Loss Ratio", 5, 2))
+        self.assertEqual(R["popup_views"], [("concepts", 7, 40), ("PDFs", 2, 3)])
+        self.assertEqual(figures.reading({})["read_kinds"], [])
+
     def test_revenue(self):
         R = self.F["revenue"]
         self.assertEqual((R["paying"], R["mrr"]), (1, 10))

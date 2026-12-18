@@ -47,6 +47,44 @@ def exam_page_name(path: str) -> str:
     return name
 
 
+# The page kinds a reader reads, by the app's content group and its address.
+READ_KINDS = (("Study guides", "/wiki/exam/"), ("Concepts", "/wiki/concept/"),
+              ("Questions", "/wiki/question/"), ("Resources", "/wiki/resource/"),
+              ("Quiz", "/quiz"))
+POPUP_KINDS = {"concept": "concepts", "resource": "resource pages", "pdf": "PDFs", "exam": "study guides", "guide": "guides"}
+
+
+def page_name(path: str, prefix: str) -> str:
+    """`/wiki/concept/Loss+Ratio` → `Loss Ratio`."""
+    return unquote_plus(path.removeprefix(prefix)).strip("/")
+
+
+def reading(g: dict) -> dict:
+    """What people read: each kind of page, the concept popup, and the top pages."""
+    paths = [(r[0], i(r[1]), i(r[2])) for r in g.get("read_paths") or []]
+    groups = {r[0]: i(r[1]) for r in g.get("read_groups") or []}
+    kinds = []
+    for name, prefix in READ_KINDS:
+        rows = [r for r in paths if r[0] == prefix or r[0].startswith(prefix.rstrip("/") + "/") or r[0] == prefix.rstrip("/")]
+        secs = sum(r[2] for r in rows)
+        people = groups.get(name) or max((r[1] for r in rows), default=0)
+        if people or secs:
+            kinds.append((name, people, hours(secs), round(secs / people / 60, 1) if people else 0))
+
+    def top(prefix: str, k=10):
+        rows = [(page_name(p, prefix), u, round(s / 60)) for p, u, s in paths if p.startswith(prefix) and len(p) > len(prefix)]
+        merged = collections.defaultdict(lambda: [0, 0])
+        for n, u, m in rows:
+            merged[n][0] += u
+            merged[n][1] += m
+        return sorted(((n, v[0], v[1]) for n, v in merged.items()), key=lambda x: (-x[1], -x[2]))[:k]
+
+    popup = [(POPUP_KINDS.get(r[0], r[0]), i(r[1]), i(r[2])) for r in g.get("popup_views") or [] if r[0] != "(not set)"]
+    return {"read_kinds": kinds, "popup_views": sorted(popup, key=lambda x: -x[1]),
+            "top_concepts": top("/wiki/concept/"), "top_resources": top("/wiki/resource/"),
+            "top_questions": top("/wiki/question/")}
+
+
 # ── the computation ────────────────────────────────────────────────────────────
 
 FUNNEL_GROUPS = [  # (label, GA4 channel groups) for the channel table
@@ -168,6 +206,7 @@ def compute(data: dict) -> dict:
         e[0] += i(u)
         e[1] += i(secs)
     F["exam_pages"] = sorted(((k, v[0], hours(v[1])) for k, v in exams.items()), key=lambda x: -x[1])[:12]
+    F.update(reading(g))
     fq = [(r[0], i(r[1])) for r in g["first_quiz_pages"]]
     S["first_quiz_from_builder"] = sum(n for p, n in fq if p == "/")
     S["first_quiz_from_question_pages"] = sum(n for p, n in fq if p.startswith("/wiki/question/"))

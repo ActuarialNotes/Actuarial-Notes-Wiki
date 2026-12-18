@@ -16,6 +16,9 @@ import {
   conceptQuizUrl,
 } from '@/lib/seoQuestions'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { openConceptOverlay } from '@/hooks/useConceptPopup'
+import { slugForLink } from '@/lib/conceptMatch'
+import { mentionWalk } from '@/lib/conceptMentions'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { usePageHead } from '@/hooks/usePageHead'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
@@ -130,8 +133,8 @@ export default function WikiQuestion() {
 
       {question && page && (
         <>
-          <header className="mb-5 flex items-start justify-between gap-3">
-            <div className="min-w-0 space-y-1">
+          <header className="mb-6 space-y-3">
+            <div className="space-y-1">
               <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{page.name}</h1>
               {question.off_syllabus && (
                 <p className="text-sm text-muted-foreground">Not on a current syllabus. Kept for the record.</p>
@@ -167,17 +170,18 @@ function RunStepper({ previous, next, position, total, nameOf }: {
   total: number
   nameOf: (q: Question) => string
 }) {
-  const step = 'inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
-  const off = 'inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground/30'
+  // 44px steps, outlined as the redesign's controls are (style guide §13.4).
+  const step = 'inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground transition-colors hover:bg-foreground/10'
+  const off = 'inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border text-muted-foreground/40'
   return (
-    <nav aria-label="More questions from this set" className="flex shrink-0 items-center gap-0.5 pt-0.5 text-xs tabular-nums text-muted-foreground">
+    <nav aria-label="More questions from this set" className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tabular-nums">
       {previous
-        ? <Link to={questionRoute(previous.id)} aria-label={`Previous: ${nameOf(previous)}`} className={step}><ChevronLeft className="h-4 w-4" /></Link>
-        : <span aria-hidden className={off}><ChevronLeft className="h-4 w-4" /></span>}
-      <span>{position} of {total}</span>
+        ? <Link to={questionRoute(previous.id)} aria-label={`Previous: ${nameOf(previous)}`} className={step}><ChevronLeft className="h-5 w-5" /></Link>
+        : <span aria-hidden className={off}><ChevronLeft className="h-5 w-5" /></span>}
+      <span className="min-w-[3.5rem] text-center">{position}<span className="font-normal text-muted-foreground"> of {total}</span></span>
       {next
-        ? <Link to={questionRoute(next.id)} aria-label={`Next: ${nameOf(next)}`} className={step}><ChevronRight className="h-4 w-4" /></Link>
-        : <span aria-hidden className={off}><ChevronRight className="h-4 w-4" /></span>}
+        ? <Link to={questionRoute(next.id)} aria-label={`Next: ${nameOf(next)}`} className={step}><ChevronRight className="h-5 w-5" /></Link>
+        : <span aria-hidden className={off}><ChevronRight className="h-5 w-5" /></span>}
     </nav>
   )
 }
@@ -265,6 +269,29 @@ function QuestionPractice({ question, next, concepts, examPage }: {
   const partGrade = (label: string, grade: SelfGrade) => setGrade(`${question.id}__${label}`, grade)
 
   const concept = concepts[0]
+
+  // The question's concepts as the reader names them — what the quiz marks
+  // where the text writes one out (its "Tap concepts to read them", on).
+  const conceptNames = useMemo(() => {
+    const names = question.wiki_link.map(slugForLink).filter((n): n is string => !!n)
+    return names.length > 0 ? [...new Set(names)] : undefined
+  }, [question])
+
+  // A concept named in the text opens in the reader over the page, walking
+  // every mention on the card, as in a quiz.
+  function handleMentionClick(e: React.MouseEvent<HTMLDivElement>) {
+    const target = (e.target as HTMLElement).closest<HTMLElement>('[data-concept-mention]')
+    if (!target) return
+    e.preventDefault()
+    const mentions = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[data-concept-mention]'))
+    const { list } = mentionWalk(mentions.map(el => el.dataset.conceptMention ?? ''))
+    const name = (target.dataset.conceptMention ?? '').toLowerCase()
+    openConceptOverlay(list.map(r => r.name), Math.max(0, list.findIndex(r => r.name.toLowerCase() === name)))
+  }
+
+  // The concept rows under the solution open the reader over the page.
+  const openTagged = (links: string[], index: number) =>
+    openConceptOverlay(links.map(link => slugForLink(link) ?? link), index)
   // The foot: Check until the question is answered (or its solution shown),
   // then the way on — the next question, with the concept's quiz under it.
   const practice = concept && (
@@ -276,12 +303,21 @@ function QuestionPractice({ question, next, concepts, examPage }: {
   return (
     <>
       <div className="space-y-4">
+        {/* The quiz's card, drawn the quiz's way: concepts the text names
+            tappable, and once answered, the session's feedback layout (the
+            question folded, your answer and the right one, the solution, the
+            concepts to read). Show solution alone locks the card and leaves
+            the solution to the panel under it, as no answer was given. */}
+        <div onClick={handleMentionClick}>
         <QuestionCard
           question={question}
           selectedAnswer={response?.chosen ?? pendingAnswer}
           onAnswer={handleAnswer}
-          showExplanation={done}
+          showExplanation={answered}
           isLocked={done}
+          feedback
+          onOpenConcept={openTagged}
+          conceptNames={conceptNames}
           selfGrade={question.type === 'free-entry' ? manualGrades[question.id] : undefined}
           onSelfGrade={question.type === 'free-entry' && answered ? grade => setGrade(question.id, grade) : undefined}
           partManualGrades={isMultiPart ? manualGrades : undefined}
@@ -289,6 +325,7 @@ function QuestionPractice({ question, next, concepts, examPage }: {
           essaySelfGrades={isMultiPart ? manualGrades : undefined}
           onEssaySelfGrade={isMultiPart && answered ? partGrade : undefined}
         />
+        </div>
 
         {!done && (
           <button

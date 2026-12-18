@@ -3,6 +3,7 @@ import { useBack } from '@/hooks/useBack'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { Loader2, X, AlertCircle } from 'lucide-react'
 import { Notice } from '@/components/ui/Notice'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
 import { useQuizStore } from '@/stores/quizStore'
@@ -1071,8 +1072,14 @@ export default function Quiz() {
 
       {/* The foot: one filled button. Check before the answer is in; after it,
           Next, beside Try a similar one after a miss, or Change Answer while
-          answers are held to the end (design review D-DR4). */}
-      <div className="mt-auto flex gap-2.5 pt-8">
+          answers are held to the end (design review D-DR4). Held at the bottom
+          while the question and its explanation scroll under it. */}
+      <div aria-hidden className="h-8 shrink-0" />
+      <StickyFoot
+        // Below lg a concept read from the question docks as a bottom sheet;
+        // the foot rides above it rather than under it.
+        className={cn('-mx-5 -mb-6 px-5', conceptPopupOpen && 'max-lg:bottom-[var(--concept-split-height,50vh)]')}
+        innerClassName="max-w-none flex-row" testId="quiz-foot">
         {!isLocked && (
           <Button
             onClick={handleConfirmAnswer}
@@ -1109,7 +1116,7 @@ export default function Quiz() {
             {isLastQuestion ? finishLabel : 'Next'}
           </Button>
         )}
-      </div>
+      </StickyFoot>
     </div>
     </div>
     {sheetOpen && sheetProfile && sheetAllowed && (

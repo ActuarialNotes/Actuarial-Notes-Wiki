@@ -1,0 +1,443 @@
+<!-- Actuarial Notes — animated hero for an Elementor "HTML" widget.
+     Paste everything between the START and END markers into the widget.
+     Self-contained: no plugins, no libraries; every class is prefixed anh- so nothing leaks into the theme. -->
+<!-- START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<section id="anh-hero" class="anh" aria-label="Actuarial Notes app">
+<style>#anh-hero{--bg:#000;--ink:#fff;--mut:#9a9a9a;--line:#262626;--card:#0d0d0d;--blue:#2f5be0;--ok:#3fd98a;--bad:#ff6b5e;
+  position:relative;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;isolation:isolate}
+#anh-hero *{box-sizing:border-box;min-width:0;margin:0;padding:0}
+#anh-hero button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#anh-hero a{text-decoration:none}
+#anh-hero .anh-wrap{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+#anh-hero .anh-glow{position:absolute;inset:auto -10% -40% 35%;height:110%;background:radial-gradient(closest-side,rgba(47,91,224,.28),transparent 70%);z-index:-1;pointer-events:none;transition:background 1.2s}
+#anh-hero .anh-grid{position:absolute;inset:0;z-index:-2;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 70% at 70% 50%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 50%,#000 10%,transparent 75%)}
+#anh-hero .anh-copy h1{font:700 clamp(36px,5.2vw,60px)/1.04 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff;margin-bottom:22px}
+#anh-hero .anh-copy h1 span{color:var(--mut)}
+#anh-hero .anh-copy p.anh-lead{font-size:clamp(16px,1.4vw,19px);color:#cfcfcf;max-width:34em;margin-bottom:32px}
+#anh-hero .anh-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+#anh-hero .anh-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid #fff;transition:transform .15s,background .2s,color .2s}
+#anh-hero .anh-btn:hover{transform:translateY(-1px)}
+#anh-hero .anh-btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#anh-hero .anh-btn.anh-solid{background:#fff;color:#000}
+#anh-hero .anh-btn.anh-ghost{color:#fff;border-color:#444}
+#anh-hero .anh-btn.anh-ghost:hover{border-color:#fff}
+#anh-hero .anh-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:24px;max-width:520px}
+#anh-hero .anh-facts b{display:block;font:700 clamp(24px,2.4vw,32px)/1.1 "Inter Tight",Inter,sans-serif;color:#fff}
+#anh-hero .anh-facts span{font-size:13px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+/* ---------- stage ---------- */
+#anh-hero .anh-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+#anh-hero .anh-phone{position:relative;width:300px;height:620px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#3a3a3c,#141414 40%,#2a2a2c);box-shadow:0 0 0 1px #4a4a4c inset,0 40px 120px -20px rgba(47,91,224,.35),0 30px 60px -30px #000;flex:none}
+#anh-hero .anh-screen{position:relative;width:100%;height:100%;border-radius:42px;background:#000;overflow:hidden;font-size:12px;line-height:1.45;color:#fff}
+#anh-hero .anh-island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:20px;background:#000;z-index:30;box-shadow:0 0 0 1px #111}
+#anh-hero .anh-status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 26px 0 30px;font-weight:600;font-size:13px;z-index:25}
+#anh-hero .anh-status i{display:inline-block;width:22px;height:11px;border:1.5px solid #fff;border-radius:3px;position:relative}
+#anh-hero .anh-status i::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:#fff;border-radius:1px}
+#anh-hero .anh-scene{position:absolute;inset:46px 0 0 0;padding:6px 16px 0;opacity:0;transform:translateX(24px);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#anh-hero .anh-scene.anh-on{opacity:1;transform:none}
+#anh-hero .anh-scene.anh-off{opacity:0;transform:translateX(-24px)}
+#anh-hero .anh-row{display:flex;align-items:center;gap:8px}
+#anh-hero .anh-sp{flex:1}
+#anh-hero .anh-logo{width:26px;height:26px;border-radius:7px;background:var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+#anh-hero .anh-h{font:700 22px/1.1 "Inter Tight",Inter,sans-serif;margin:14px 0 10px}
+#anh-hero .anh-muted{color:var(--mut)}
+#anh-hero .anh-card{border:1px solid #2e2e2e;border-radius:16px;padding:12px}
+#anh-hero .anh-chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 2px 0 4px;display:inline-block}
+#anh-hero .anh-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #3a3a3a;border-radius:999px;padding:3px 9px;font-size:11px;white-space:nowrap}
+#anh-hero .anh-fill{background:#fff;color:#000;border-radius:999px;height:40px;display:grid;place-items:center;font-weight:600;font-size:14px;transition:transform .12s}
+#anh-hero .anh-press{transform:scale(.95)}
+#anh-hero .anh-sq{width:9px;height:9px;border-radius:2px;border:1px solid #5c5c5c;display:inline-block;flex:none;transition:background .4s,border-color .4s}
+#anh-hero .anh-l1{background:#5c5c5c}
+#anh-hero .anh-l2{background:#a8a8a8;border-color:#a8a8a8}
+#anh-hero .anh-l3{background:#fff;border-color:#fff}
+/* Today */
+#anh-hero .anh-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10px;color:var(--mut);margin-bottom:12px}
+#anh-hero .anh-week b{display:block;width:24px;height:24px;margin:4px auto 0;border-radius:50%;border:1.5px solid #333;font-weight:500;font-size:11px;line-height:21px;color:#fff;transition:background .3s,border-color .3s,color .3s}
+#anh-hero .anh-week b.anh-done{background:#fff;color:#000;border-color:#fff}
+#anh-hero .anh-week b.anh-today{border-color:var(--blue)}
+#anh-hero .anh-steps{display:grid;gap:9px;margin:10px 0 12px}
+#anh-hero .anh-step{display:flex;align-items:flex-start;gap:9px}
+#anh-hero .anh-num{width:20px;height:20px;border-radius:50%;border:1.5px solid #444;display:grid;place-items:center;font-size:10px;flex:none;margin-top:1px}
+#anh-hero .anh-step small{display:block;color:var(--mut);font-size:11px}
+#anh-hero .anh-cpills{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#anh-hero .anh-cpills .anh-pill{border-color:var(--blue);opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+#anh-hero .anh-on .anh-cpills .anh-pill{opacity:1;transform:none}
+#anh-hero .anh-on .anh-cpills .anh-pill:nth-child(2){transition-delay:.12s}
+#anh-hero .anh-on .anh-cpills .anh-pill:nth-child(3){transition-delay:.24s}
+#anh-hero .anh-bar{height:6px;border-radius:3px;background:#222;overflow:hidden;position:relative}
+#anh-hero .anh-bar i{position:absolute;inset:0 auto 0 0;width:0;background:#fff;border-radius:3px;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+#anh-hero .anh-bar em{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .5s}
+/* Question */
+#anh-hero .anh-qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#anh-hero .anh-x{width:14px;height:14px;position:relative;flex:none}
+#anh-hero .anh-x::before,#anh-hero .anh-x::after{content:"";position:absolute;left:6px;top:-1px;width:1.5px;height:16px;background:#fff;transform:rotate(45deg)}
+#anh-hero .anh-x::after{transform:rotate(-45deg)}
+#anh-hero .anh-segs{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+#anh-hero .anh-segs i{height:5px;border-radius:2px;background:#2a2a2a;transition:background .3s}
+#anh-hero .anh-segs i.anh-g{background:var(--ok)}
+#anh-hero .anh-segs i.anh-r{background:var(--bad)}
+#anh-hero .anh-segs i.anh-c{background:#fff}
+#anh-hero .anh-stem{font-size:11.5px;line-height:1.5;color:#e6e6e6;margin:8px 0 10px}
+#anh-hero .anh-opts{display:grid;gap:6px}
+#anh-hero .anh-opt{display:flex;gap:10px;align-items:center;border:1px solid #2e2e2e;border-radius:12px;padding:8px 11px;font-size:12px;transition:border-color .25s,background .25s}
+#anh-hero .anh-opt b{width:18px;font-weight:600;color:var(--mut)}
+#anh-hero .anh-opt.anh-sel{border-color:#fff;background:#141414}
+#anh-hero .anh-opt.anh-right{border-color:var(--ok);background:rgba(63,217,138,.12)}
+#anh-hero .anh-opt.anh-right b{color:var(--ok)}
+#anh-hero .anh-foot{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 28px;background:#000;border-top:1px solid #1d1d1d}
+#anh-hero .anh-fb{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 28px;background:#07170f;border-top:1px solid rgba(63,217,138,.4);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#anh-hero .anh-fb.anh-show{transform:none}
+#anh-hero .anh-fb h4{color:var(--ok);font:700 16px/1.2 "Inter Tight",Inter,sans-serif;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+#anh-hero .anh-fb .anh-fill{background:var(--ok);color:#000;margin-top:10px}
+#anh-hero .anh-tick{width:18px;height:18px;border-radius:50%;background:var(--ok);position:relative;flex:none}
+#anh-hero .anh-tick::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border-right:2px solid #07170f;border-bottom:2px solid #07170f;transform:rotate(45deg)}
+#anh-hero .anh-math{font-family:"Times New Roman",Times,serif;font-size:14px;color:#fff}
+#anh-hero .anh-math i{font-style:italic}
+#anh-hero .anh-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.9em;line-height:1.1}
+#anh-hero .anh-frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+/* Learn */
+#anh-hero .anh-tabs{display:flex;align-items:center;gap:12px;border-bottom:1px solid #222;padding-bottom:8px;margin:10px 0 10px}
+#anh-hero .anh-tabs b{font-size:15px;border-bottom:2px solid #fff;padding-bottom:6px;margin-bottom:-10px}
+#anh-hero .anh-ico{width:15px;height:15px;border:1.5px solid #bbb;border-radius:4px}
+#anh-hero .anh-art{font-size:12px;line-height:1.6;color:#e2e2e2}
+#anh-hero .anh-art u{text-decoration-color:#888;text-underline-offset:2px}
+#anh-hero .anh-art u.anh-y{text-decoration-color:#e2c044}
+#anh-hero .anh-box{background:#121212;border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+#anh-hero .anh-ex{border-radius:12px;background:rgba(63,217,138,.08);border:1px solid rgba(63,217,138,.35);padding:9px 11px;font-size:12px;transition:background .3s}
+#anh-hero .anh-ex .anh-tag{font-size:10px;background:rgba(63,217,138,.2);color:var(--ok);border-radius:5px;padding:1px 6px;margin-left:6px}
+#anh-hero .anh-ex .anh-chev{transition:transform .3s;transform:rotate(-45deg)}
+#anh-hero .anh-ex.anh-open .anh-chev{transform:rotate(45deg)}
+#anh-hero .anh-exbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+#anh-hero .anh-exbody>div{overflow:hidden}
+#anh-hero .anh-ex.anh-open .anh-exbody{grid-template-rows:1fr}
+#anh-hero .anh-lvl{display:inline-flex;align-items:center;gap:5px;border:1px solid #333;border-radius:999px;padding:3px 9px;font-size:11px}
+/* Results */
+#anh-hero .anh-score{text-align:center;margin:20px 0 8px}
+#anh-hero .anh-score b{font:700 54px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+#anh-hero .anh-score span{display:block;color:var(--mut);margin-top:4px}
+#anh-hero .anh-sub{font-size:11px;color:var(--mut);margin:16px 0 8px;font-weight:600}
+#anh-hero .anh-lrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #1d1d1d;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+#anh-hero .anh-lrow.anh-show{opacity:1;transform:none}
+#anh-hero .anh-lrow .anh-sqs{display:flex;gap:3px}
+#anh-hero .anh-card3{position:relative;margin:16px auto 0;width:128px;height:84px;border-radius:12px;display:grid;place-items:center;text-align:center;font-weight:600;font-size:12px;padding:10px;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .4s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+#anh-hero .anh-card3.anh-show{opacity:1;transform:none}
+#anh-hero .anh-card3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#anh-hero .anh-card3 rect{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:420;stroke-dashoffset:420}
+#anh-hero .anh-card3.anh-show rect{transition:stroke-dashoffset 1.1s ease .2s;stroke-dashoffset:0}
+#anh-hero .anh-card3 small{display:block;font-weight:400;color:var(--mut);font-size:10px;margin-top:3px}
+/* Apply */
+#anh-hero .anh-tool{border:1px solid #2e2e2e;border-radius:16px;padding:12px;margin-top:6px}
+#anh-hero .anh-ans{font:700 30px/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0 2px}
+#anh-hero .anh-chart{width:100%;height:96px;display:block;margin:8px 0 4px}
+#anh-hero .anh-irow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #1d1d1d;font-size:12px}
+#anh-hero .anh-irow b{font-variant-numeric:tabular-nums;font-weight:600}
+#anh-hero .anh-slider{height:4px;border-radius:2px;background:#2a2a2a;position:relative;margin:4px 0 8px}
+#anh-hero .anh-slider i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:2px}
+#anh-hero .anh-slider s{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+/* nav bar */
+#anh-hero .anh-nav{position:absolute;left:0;right:0;bottom:0;height:72px;padding:8px 8px 22px;background:rgba(0,0,0,.92);border-top:1px solid #1d1d1d;display:grid;grid-template-columns:repeat(4,1fr);z-index:20;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#anh-hero .anh-nav.anh-hide{transform:translateY(100%)}
+#anh-hero .anh-nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#777;transition:color .3s}
+#anh-hero .anh-nav div.anh-cur{color:#fff;font-weight:600}
+#anh-hero .anh-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#anh-hero .anh-homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:#fff;z-index:31;opacity:.9}
+/* finger */
+#anh-hero .anh-touch{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.28);border:1.5px solid rgba(255,255,255,.75);z-index:40;opacity:0;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .3s;pointer-events:none}
+#anh-hero .anh-touch.anh-vis{opacity:1}
+#anh-hero .anh-touch.anh-down{animation:anh-tap .35s ease}
+@keyframes anh-tap{50%{scale:.7;background:rgba(255,255,255,.55)}}
+/* floating notes beside the phone */
+#anh-hero .anh-note{position:absolute;z-index:5;background:rgba(18,18,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #2c2c2c;border-radius:14px;padding:10px 13px;font-size:13px;line-height:1.35;max-width:200px;box-shadow:0 20px 40px -20px #000;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+#anh-hero .anh-note.anh-show{opacity:1;transform:none}
+#anh-hero .anh-note b{display:block;font-weight:600;color:#fff}
+#anh-hero .anh-note span{color:var(--mut);font-size:12px}
+#anh-hero .anh-n1{left:calc(50% - 330px);top:110px}
+#anh-hero .anh-n2{left:calc(50% + 95px);top:520px;width:200px}
+/* place rail under the phone */
+#anh-hero .anh-rail{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#anh-hero .anh-rail button{position:relative;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #2c2c2c;font-size:13px;color:#aaa;overflow:hidden;transition:color .2s,border-color .2s}
+#anh-hero .anh-rail button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#anh-hero .anh-rail button.anh-cur{color:#fff;border-color:#fff}
+#anh-hero .anh-rail button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:#fff}
+#anh-hero .anh-rail button.anh-cur i{animation:anh-prog linear forwards;animation-duration:var(--d,6s)}
+#anh-hero.anh-hero-paused .anh-rail button.anh-cur i{animation-play-state:paused}
+@keyframes anh-prog{to{width:100%}}
+@media (max-width:1100px){.anh-n1{left:calc(50% - 290px)}
+#anh-hero .anh-n2{left:calc(50% + 80px)}}
+@media (max-width:900px){
+#anh-hero .anh-wrap{grid-template-columns:minmax(0,1fr);text-align:left}
+#anh-hero .anh-note{display:none}
+}
+@media (max-width:420px){
+#anh-hero .anh-phone{transform:scale(.88);margin:-37px 0}
+#anh-hero .anh-facts{gap:12px}
+#anh-hero .anh-rail{gap:4px}
+#anh-hero .anh-rail button{padding:0 10px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+#anh-hero *,#anh-hero *::before,#anh-hero *::after{transition:none!important;animation:none!important}
+#anh-hero .anh-touch{display:none}
+}
+</style>
+
+<div class="anh-grid" aria-hidden="true"></div>
+<div class="anh-glow" aria-hidden="true"></div>
+<div class="anh-wrap">
+  <div class="anh-copy">
+    <h1>Study for your actuarial exams <span>one day at a time.</span></h1>
+    <p class="anh-lead">Study guides for SOA, CAS and CIA exams, past-paper and sample questions with worked solutions, and a daily session built around your exam date.</p>
+    <div class="anh-cta">
+      <a class="anh-btn anh-solid" href="https://quiz.actuarialnotes.com/">Open the app</a>
+      <a class="anh-btn anh-ghost" href="https://quiz.actuarialnotes.com/wiki">Browse study guides</a>
+    </div>
+    <div class="anh-facts">
+      <div><b>4,000+</b><span>practice questions</span></div>
+      <div><b>1,400+</b><span>concept pages</span></div>
+      <div><b>3</b><span>societies: SOA, CAS, CIA</span></div>
+    </div>
+  </div>
+
+  <div class="anh-stage">
+    <div class="anh-note anh-n1" data-note="0"><b>A session sized to your day</b><span>Fix mistakes, learn new concepts, review old ones.</span></div>
+    <div class="anh-note anh-n2" data-note="1"><b>Real exam questions</b><span>From the SOA's and CAS's published papers.</span></div>
+    <div class="anh-note anh-n1" data-note="2"><b>Every concept, one page</b><span>A definition, the formula and a worked example.</span></div>
+    <div class="anh-note anh-n2" data-note="3"><b>Watch concepts level up</b><span>New, Level 1, 2 and 3, and back down if you forget.</span></div>
+    <div class="anh-note anh-n1" data-note="4"><b>Calculators that show their work</b><span>Change an input and the answer follows.</span></div>
+
+    <div class="anh-phone" aria-hidden="true">
+      <div class="anh-screen" id="anh-screen">
+        <div class="anh-island"></div>
+        <div class="anh-status"><span>9:41</span><i></i></div>
+
+        <!-- 0 Today -->
+        <div class="anh-scene" data-scene="today">
+          <div class="anh-row"><div class="anh-logo">P</div><b style="font-size:14px">Exam P</b><span class="anh-chev"></span><span class="anh-sp"></span><span class="anh-muted" style="font-size:11px">12-day streak</span></div>
+          <div class="anh-row" style="margin:12px 0 10px;align-items:flex-end"><div class="anh-h" style="margin:0">Today</div><span class="anh-sp"></span><span class="anh-muted" style="font-size:11px">Syllabus <b id="anh-syl" style="color:#fff">0%</b></span></div>
+          <div class="anh-bar" id="anh-sylbar" style="margin-bottom:12px"><i></i><em></em></div>
+          <div class="anh-week" id="anh-week"></div>
+          <div class="anh-card">
+            <div class="anh-row"><b style="font-size:14px">Today's session</b><span class="anh-sp"></span><span class="anh-pill">25 min<span class="anh-chev"></span></span></div>
+            <div class="anh-steps">
+              <div class="anh-step"><span class="anh-num">1</span><div><b>Fix mistakes</b><small>2 questions you missed</small></div></div>
+              <div class="anh-step"><span class="anh-num">2</span><div><b>Learn</b><small>3 new concepts</small>
+                <div class="anh-cpills"><span class="anh-pill"><span class="anh-sq"></span>Conditional Probability</span><span class="anh-pill"><span class="anh-sq"></span>Bayes' Theorem</span><span class="anh-pill"><span class="anh-sq"></span>Independent Events</span></div></div></div>
+              <div class="anh-step"><span class="anh-num">3</span><div><b>Review</b><small>4 concepts due</small></div></div>
+            </div>
+            <div class="anh-fill" data-t="start">Start</div>
+          </div>
+
+        </div>
+
+        <!-- 1 Question -->
+        <div class="anh-scene" data-scene="question">
+          <div class="anh-qtop"><span class="anh-x"></span><div class="anh-segs" id="anh-segs"></div><span class="anh-muted" style="font-size:11px;font-variant-numeric:tabular-nums" id="anh-clock">2:41</span></div>
+          <span class="anh-pill">Conditional Probability</span>
+          <p class="anh-stem">A public health researcher examines the medical records of a group of 937 men who died in 1999 and discovers that 210 of the men died from causes related to heart disease. Moreover, 312 of the 937 men had at least one parent who suffered from heart disease, and, of these 312 men, 102 died from causes related to heart disease.</p>
+          <p class="anh-stem" style="margin-top:-4px">Calculate the probability that a man randomly selected from this group died of causes related to heart disease, given that neither of his parents suffered from heart disease.</p>
+          <div class="anh-opts" id="anh-opts"></div>
+          <div class="anh-foot"><div class="anh-fill" data-t="check" style="opacity:.35" id="anh-check">Check</div></div>
+          <div class="anh-fb" id="anh-fb">
+            <h4><span class="anh-tick"></span>Correct</h4>
+            <div class="anh-math"><i>P</i>[<i>H</i> | <i>F</i><sup>c</sup>] = <span class="anh-frac"><span>108/937</span><span>625/937</span></span> = <span class="anh-frac"><span>108</span><span>625</span></span> = 0.173</div>
+            <div class="anh-fill">Next</div>
+          </div>
+        </div>
+
+        <!-- 2 Learn -->
+        <div class="anh-scene" data-scene="learn">
+          <div class="anh-row"><span class="anh-chev" style="transform:rotate(135deg)"></span><div class="anh-logo" style="margin-left:6px">P</div><span class="anh-sp"></span><span class="anh-lvl"><span class="anh-sq anh-l1" id="anh-lvlsq"></span><span id="anh-lvltx">Level 1</span></span></div>
+          <div class="anh-tabs"><b>Probability</b><span class="anh-sp"></span><span class="anh-ico" style="border-radius:50% 50% 4px 4px"></span><span class="anh-ico"></span></div>
+          <div class="anh-art">
+            <p>A <b>Probability</b> <span class="anh-math"><i>P</i></span> is a measure of how likely an event <span class="anh-math"><i>E</i></span> is to occur. It is a <u>Set Function</u> that maps events in a sample space to a real number between 0 and 1, and must satisfy the <u class="anh-y">Axioms of Probability</u>.</p>
+            <div class="anh-box anh-math"><i>P</i>(<i>A</i>) = <span class="anh-frac"><span>|<i>E</i>|</span><span>|<i>S</i>|</span></span></div>
+            <p style="margin-bottom:10px">If all outcomes in a finite sample space <span class="anh-math"><i>S</i></span> are equally likely.</p>
+            <div class="anh-ex" id="anh-ex" data-t="ex">
+              <div class="anh-row">Probability of a fair die?<span class="anh-tag">Example</span><span class="anh-sp"></span><span class="anh-chev"></span></div>
+              <div class="anh-exbody"><div><p style="padding-top:8px;color:#cfcfcf">A fair die has 6 equally likely faces. The chance of rolling a 4:</p>
+                <div class="anh-math" style="text-align:center;padding:8px 0 2px"><i>P</i>(4) = <span class="anh-frac"><span>1</span><span>6</span></span> ≈ 0.167</div></div></div>
+            </div>
+          </div>
+          <div style="position:absolute;left:16px;right:16px;bottom:84px"><div class="anh-fill">Practice · 24 questions</div></div>
+        </div>
+
+        <!-- 3 Results -->
+        <div class="anh-scene" data-scene="results">
+          <div class="anh-qtop"><span class="anh-x"></span><span class="anh-sp"></span></div>
+          <div class="anh-score"><b id="anh-score">0</b><span>of 12 correct</span></div>
+          <div class="anh-segs" id="anh-rsegs" style="margin:10px 0 0"></div>
+          <div class="anh-sub">Levelled up</div>
+          <div class="anh-lrow"><span class="anh-sqs"><span class="anh-sq anh-l1"></span><span class="anh-sq" data-up="anh-l2"></span><span class="anh-sq"></span></span><span>Conditional Probability</span><span class="anh-sp"></span><span class="anh-muted">Level 2</span></div>
+          <div class="anh-lrow"><span class="anh-sqs"><span class="anh-sq" data-up="anh-l1"></span><span class="anh-sq"></span><span class="anh-sq"></span></span><span>Bayes' Theorem</span><span class="anh-sp"></span><span class="anh-muted">Level 1</span></div>
+          <div class="anh-lrow"><span class="anh-sqs"><span class="anh-sq anh-l1"></span><span class="anh-sq anh-l2"></span><span class="anh-sq" data-up="anh-l3"></span></span><span>Probability</span><span class="anh-sp"></span><span class="anh-muted">Level 3</span></div>
+          <div class="anh-card3" id="anh-card3"><svg viewBox="0 0 128 84" preserveAspectRatio="none"><rect x=".75" y=".75" width="126.5" height="82.5" rx="12"/></svg><div>Bayes' Theorem<small>Card collected</small></div></div>
+          <div style="position:absolute;left:16px;right:16px;bottom:30px"><div class="anh-fill">Back to Today</div></div>
+        </div>
+
+        <!-- 4 Apply -->
+        <div class="anh-scene" data-scene="apply">
+          <div class="anh-h" style="margin-top:6px">Tools</div>
+          <div class="anh-row" style="gap:6px;margin-bottom:6px"><span class="anh-pill" style="background:#fff;color:#000;border-color:#fff">Exam FM</span><span class="anh-pill">All</span></div>
+          <div class="anh-tool">
+            <div class="anh-muted" style="font-size:11px">Bond Price</div>
+            <div class="anh-ans" id="anh-price">$1,000.00</div>
+            <div class="anh-muted" style="font-size:11px">Price of a 10-year, 5% annual-coupon bond of 1,000</div>
+            <svg class="anh-chart" id="anh-chart" viewBox="0 0 240 96" preserveAspectRatio="none"></svg>
+            <div class="anh-irow"><span>Yield</span><b id="anh-yield">5.00%</b></div>
+            <div class="anh-slider"><i id="anh-sfill"></i><s id="anh-knob" data-t="knob"></s></div>
+            <div class="anh-irow"><span>Coupon rate</span><b>5.00%</b></div>
+            <div class="anh-irow"><span>Term</span><b>10 years</b></div>
+          </div>
+        </div>
+
+        <nav class="anh-nav" id="anh-nav">
+          <div data-place="today"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Today</div>
+          <div data-place="learn"><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Learn</div>
+          <div data-place="practice"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Practice</div>
+          <div data-place="apply"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Apply</div>
+        </nav>
+        <div class="anh-touch" id="anh-touch"></div>
+        <div class="anh-homebar"></div>
+      </div>
+    </div>
+
+    <div class="anh-rail" role="tablist" aria-label="Show a part of the app" id="anh-rail"></div>
+  </div>
+</div>
+
+<script>
+{
+  const root = document.getElementById('anh-hero');
+  const $ = (s, el = root) => el.querySelector(s);
+  const $$ = (s, el = root) => [...el.querySelectorAll(s)];
+  const screen = $('#anh-screen'), touch = $('#anh-touch'), nav = $('#anh-nav');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // static parts
+  $('#anh-week').innerHTML = ['M','T','W','T','F','S','S'].map((d, i) =>
+    `<div>${d}<b data-i="${i}">${14 + i}</b></div>`).join('');
+  $('#anh-segs').innerHTML = '<i></i>'.repeat(12);
+  $('#anh-rsegs').innerHTML = '<i></i>'.repeat(12);
+  const opts = ['0.115','0.173','0.224','0.327','0.514'];
+  $('#anh-opts').innerHTML = opts.map((o, i) =>
+    `<div class="anh-opt" data-o="${i}"><b>${'ABCDE'[i]}</b>${o}</div>`).join('');
+
+  // bond pricing: real arithmetic, drawn from the same function
+  const price = y => { let p = 0; for (let t = 1; t <= 10; t++) p += 50 / (1 + y) ** t; return p + 1000 / (1 + y) ** 10; };
+  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const Y0 = 0.02, Y1 = 0.08, P0 = price(Y1) - 20, P1 = price(Y0) + 20;
+  const px = y => (y - Y0) / (Y1 - Y0) * 240, py = p => 92 - (p - P0) / (P1 - P0) * 88;
+  let d = '';
+  for (let k = 0; k <= 40; k++) { const y = Y0 + (Y1 - Y0) * k / 40; d += (k ? 'L' : 'M') + px(y).toFixed(1) + ' ' + py(price(y)).toFixed(1); }
+  $('#anh-chart').innerHTML = `<path d="M0 ${py(1000)}H240" stroke="#333" stroke-dasharray="3 3"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2"/><circle id="anh-dot" r="4.5" fill="#2f5be0" stroke="#fff" stroke-width="1.5"/>`;
+  const setYield = y => {
+    $('#anh-price').textContent = money(price(y));
+    $('#anh-yield').textContent = (y * 100).toFixed(2) + '%';
+    const f = (y - Y0) / (Y1 - Y0) * 100;
+    $('#anh-sfill').style.width = f + '%'; $('#anh-knob').style.left = f + '%';
+    const dot = $('#anh-dot'); dot.setAttribute('cx', px(y)); dot.setAttribute('cy', py(price(y)));
+  };
+
+  // timeline helpers
+  let timers = [], raf = 0, paused = false, cur = -1, startedAt = 0;
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); };
+  const scale = () => screen.getBoundingClientRect().width / screen.offsetWidth || 1;
+  const tap = (el, then) => {
+    if (!el) return;
+    const s = screen.getBoundingClientRect(), r = el.getBoundingClientRect(), k = scale();
+    touch.style.transform = `translate(${(r.left - s.left + r.width / 2) / k}px,${(r.top - s.top + r.height / 2) / k}px)`;
+    touch.classList.add('anh-vis');
+    at(650, () => {
+      touch.classList.remove('anh-down'); void touch.offsetWidth; touch.classList.add('anh-down');
+      el.classList.add('anh-press'); at(160, () => el.classList.remove('anh-press'));
+      then && then();
+    });
+  };
+  const tween = (ms, fn) => { const t0 = performance.now(); const step = n => { const p = Math.min(1, (n - t0) / ms); fn(p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2); if (p < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  const count = (el, to, ms, fmt = v => Math.round(v)) => tween(ms, p => el.textContent = fmt(to * p));
+
+  const scenes = [
+    { id: 'today', label: 'Today', place: 'today', ms: 6200,
+      reset(s) { $$('#anh-week b', s).forEach((b, i) => b.className = ''); $('#anh-syl').textContent = '0%'; $('#anh-sylbar i').style.width = 0; $('#anh-sylbar em').style.width = 0; },
+      play(s) {
+        $$('#anh-week b', s).forEach((b, i) => { if (i < 3) at(200 + i * 140, () => b.classList.add('anh-done')); if (i === 3) b.classList.add('anh-today'); });
+        at(300, () => { $('#anh-sylbar i').style.width = '38%'; $('#anh-sylbar em').style.width = '6%'; $('#anh-sylbar em').style.left = '38%'; count($('#anh-syl'), 38, 1500, v => Math.round(v) + '%'); });
+        at(3800, () => tap($('[data-t=start]', s)));
+      } },
+    { id: 'question', label: 'Practice', place: null, ms: 8200,
+      reset(s) { $$('.anh-opt', s).forEach(o => o.className = 'anh-opt'); $('#anh-fb').classList.remove('anh-show'); $('#anh-check').style.opacity = .35;
+        $$('#anh-segs i').forEach((x, i) => x.className = i < 2 ? 'anh-g' : i === 2 ? 'anh-c' : ''); $('#anh-clock').textContent = '2:41'; },
+      play(s) {
+        let c = 161; const tick = () => { c--; $('#anh-clock').textContent = Math.floor(c / 60) + ':' + String(c % 60).padStart(2, '0'); };
+        for (let i = 1; i < 8; i++) at(i * 1000, tick);
+        at(2600, () => tap($('[data-o="1"]', s), () => { $('[data-o="1"]', s).classList.add('anh-sel'); $('#anh-check').style.opacity = 1; }));
+        at(3900, () => tap($('#anh-check'), () => {
+          const o = $('[data-o="1"]', s); o.classList.remove('anh-sel'); o.classList.add('anh-right');
+          $$('#anh-segs i')[2].className = 'anh-g'; at(250, () => $('#anh-fb').classList.add('anh-show'));
+        }));
+      } },
+    { id: 'learn', label: 'Learn', place: 'learn', ms: 6400,
+      reset(s) { $('#anh-ex').classList.remove('anh-open'); $('#anh-lvlsq').className = 'anh-sq anh-l1'; $('#anh-lvltx').textContent = 'Level 1'; },
+      play(s) { at(2200, () => tap($('#anh-ex'), () => $('#anh-ex').classList.add('anh-open'))); } },
+    { id: 'results', label: 'Results', place: null, ms: 6400,
+      reset(s) { $('#anh-score').textContent = '0'; $$('#anh-rsegs i').forEach(x => x.className = ''); $$('.anh-lrow', s).forEach(r => r.classList.remove('anh-show'));
+        $$('[data-up]', s).forEach(q => q.className = 'anh-sq'); $('#anh-card3').classList.remove('anh-show'); },
+      play(s) {
+        const marks = 'gggrgggggrgg';
+        $$('#anh-rsegs i').forEach((x, i) => at(150 + i * 70, () => x.className = 'anh-' + marks[i]));
+        at(150, () => count($('#anh-score'), 10, 1000));
+        $$('.anh-lrow', s).forEach((r, i) => at(1300 + i * 380, () => { r.classList.add('anh-show'); at(350, () => { const q = $('[data-up]', r); q.classList.add(q.dataset.up); }); }));
+        at(2900, () => $('#anh-card3').classList.add('anh-show'));
+      } },
+    { id: 'apply', label: 'Apply', place: 'apply', ms: 6800,
+      reset() { setYield(0.05); },
+      play() {
+        at(1300, () => {
+          tap($('#anh-knob'), () => {
+            touch.style.transition = 'none';
+            const s = screen.getBoundingClientRect(), knob = $('#anh-knob'), k = scale();
+            const follow = () => { const r = knob.getBoundingClientRect(); touch.style.transform = `translate(${(r.left - s.left + r.width / 2) / k}px,${(r.top - s.top + r.height / 2) / k}px)`; };
+            const path = p => p < .45 ? 0.05 - 0.025 * (p / .45) : 0.025 + 0.045 * ((p - .45) / .55);
+            tween(3600, p => { setYield(Math.round(path(p) * 10000) / 10000); follow(); });
+            at(3700, () => { touch.style.transition = ''; });
+          });
+        });
+      } },
+  ];
+
+  // rail
+  $('#anh-rail').innerHTML = scenes.map((sc, i) => `<button type="button" role="tab" data-go="${i}" style="--d:${sc.ms}ms">${sc.label}<i></i></button>`).join('');
+  $$('#anh-rail button').forEach(b => b.addEventListener('click', () => { paused = false; root.classList.remove('anh-hero-paused'); show(+b.dataset.go); }));
+
+  const els = scenes.map(sc => $(`[data-scene=${sc.id}]`));
+  function show(i) {
+    clear(); touch.classList.remove('anh-vis', 'anh-down'); touch.style.transition = '';
+    const prev = cur; cur = i; startedAt = performance.now();
+    els.forEach((el, j) => { el.classList.toggle('anh-on', j === i); el.classList.toggle('anh-off', j === prev && j !== i); });
+    if (prev >= 0 && prev !== i) at(500, () => els[prev].classList.remove('anh-off'));
+    const sc = scenes[i];
+    nav.classList.toggle('anh-hide', !sc.place);
+    $$('div', nav).forEach(n => n.classList.toggle('anh-cur', n.dataset.place === sc.place));
+    $$('#anh-rail button').forEach((b, j) => { b.classList.toggle('anh-cur', j === i); b.setAttribute('aria-selected', j === i); const bar = $('i', b); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
+    $$('.anh-note').forEach(n => n.classList.toggle('anh-show', +n.dataset.note === i));
+    root.querySelector('.anh-glow').style.background = `radial-gradient(closest-side,${['rgba(47,91,224,.28)','rgba(63,217,138,.2)','rgba(47,91,224,.28)','rgba(255,255,255,.14)','rgba(120,90,230,.26)'][i]},transparent 70%)`;
+    sc.reset(els[i]);
+    if (reduce) { scenes[i].id === 'question' && $('[data-o="1"]').classList.add('anh-right'); return; }
+    sc.play(els[i]);
+    at(sc.ms, () => show((i + 1) % scenes.length));
+  }
+
+  // only run while on screen
+  let started = false;
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !started) { started = true; show(0); }
+    else if (e.isIntersecting && paused) { paused = false; root.classList.remove('anh-hero-paused'); show(cur); }
+    else if (!e.isIntersecting && started && !paused) { paused = true; root.classList.add('anh-hero-paused'); clear(); }
+  }, { threshold: 0.2 });
+  io.observe(root);
+}
+</script>
+</section>
+<!-- END -->

@@ -11,14 +11,15 @@
 // and `paper-chrome-profile` holds it still while the page under it moves.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Info, LogOut, MessageSquare, Moon, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
+import { Bell, Info, LogOut, MessageSquare, Moon, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { INK_MENU, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
-import { ABOUT_PATH, YOU_PATH } from '@/lib/you'
+import { ABOUT_PATH, NOTIFICATIONS_PATH, YOU_PATH } from '@/lib/you'
+import { useNotifications } from '@/hooks/useNotifications'
 import { useFeedback } from '@/stores/feedback'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { cn } from '@/lib/utils'
@@ -62,6 +63,20 @@ export function ProfileRing({ size }: { size: number }) {
   )
 }
 
+/**
+ * A filled dot at the top right of the character's ring while a notification
+ * is unread (docs/notifications.md). The ring is the way to it on every page.
+ */
+export function UnreadDot({ className }: { className?: string }) {
+  return (
+    <span
+      data-testid="unread-dot"
+      aria-hidden="true"
+      className={cn('pointer-events-none absolute h-3 w-3 rounded-full border-2 border-ground bg-foreground', className)}
+    />
+  )
+}
+
 /** Light or dark, as two words the reader picks between in the menu. */
 const THEMES: readonly { value: Theme; label: string }[] = [
   { value: 'light', label: 'Light' },
@@ -74,6 +89,7 @@ const THEMES: readonly { value: Theme; label: string }[] = [
  * draw, About the info mark every info button wears.
  */
 const MENU_ICON = {
+  notifications: Bell,
   settings: Settings,
   community: Users,
   store: ShoppingBag,
@@ -99,6 +115,7 @@ export function ProfileButton({ className }: { className?: string }) {
   const { theme } = useTheme()
   const showFeedback = useFeedback(s => s.show)
   const showCommunity = useCommunityAccess()
+  const { unread } = useNotifications()
   const [open, setOpen] = useState(false)
   const [place, setPlace] = useState<{ top: number; right: number } | null>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -147,12 +164,13 @@ export function ProfileButton({ className }: { className?: string }) {
         onClick={toggle}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={signedIn ? `${name}, account` : 'Account'}
+        aria-label={`${signedIn ? `${name}, account` : 'Account'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
         data-testid="profile-button"
         // A 44px target around a 36px ring, so the ring sits inside the top row with room above and below it.
         className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ProfileRing size={36} />
+        {unread > 0 && <UnreadDot className="right-1 top-1" />}
       </button>
       {open && place && (
         <OverlayPortal>
@@ -189,6 +207,13 @@ export function ProfileButton({ className }: { className?: string }) {
                 <span className="flex-1">You</span>
               </button>
             )}
+            <button type="button" role="menuitem" onClick={() => go(NOTIFICATIONS_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-notifications">
+              <MenuIcon icon={MENU_ICON.notifications} />
+              <span className="flex-1">Notifications</span>
+              {unread > 0 && (
+                <span className="rounded-full bg-foreground px-2 text-[13px] font-bold leading-6 text-background tabular-nums" aria-label={`${unread} unread`}>{unread}</span>
+              )}
+            </button>
             <button type="button" role="menuitem" onClick={() => go('/settings')} className={inkMenuItem(false)} data-testid="profile-menu-settings">
               <MenuIcon icon={MENU_ICON.settings} />
               <span className="flex-1">Settings</span>

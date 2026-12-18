@@ -76,7 +76,7 @@ import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { ExamOutcomeNotice } from '@/components/today/ExamOutcomeNotice'
-import { ProExtensionNotice } from '@/components/today/ProExtensionNotice'
+import { NotificationNotice } from '@/components/today/NotificationNotice'
 import { examRowName } from '@/components/switcher/AddExamFlow'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
@@ -649,10 +649,9 @@ export default function Dashboard() {
   // How did the exam go (roadmap L18): asked once an exam date has gone by.
   const examPageFor = (key: string) => exam.exams.find(e => wikiExamIdToProgressKey(e.examId) === key)
   const examNameOf = (key: string) => { const page = examPageFor(key); return page ? examRowName(page) : (EXAM_ID_TO_TRACK_NAME[key] ?? key) }
-  // Pro extended by hand (docs/pro-extensions.md): shown once, until put away.
-  const proExtensionNotice = user ? (
-    <ProExtensionNotice userId={user.id} className={cn('mb-2.5', dim)} />
-  ) : null
+  // The newest notification not yet read (docs/notifications.md): a change to
+  // the app, or Pro extended by hand. Shown until put away or read.
+  const notificationNotice = <NotificationNotice className={cn('mb-2.5', dim)} />
   const outcomeNotice = (
     <ExamOutcomeNotice
       userId={user?.id ?? null}
@@ -714,7 +713,7 @@ export default function Dashboard() {
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]" data-arrive="cascade">
                 {debrief && <div className="mb-2.5" data-arrive="cascade">{debrief}</div>}
-                {proExtensionNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
+                {notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
                 {weekOutside}
                 {classRow}
               </div>
@@ -772,7 +771,7 @@ export default function Dashboard() {
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
               {debrief && <div className="pt-4" data-arrive="cascade">{debrief}</div>}
-              <div className="pt-4" data-arrive="cascade">{proExtensionNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
+              <div className="pt-4" data-arrive="cascade">{notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
               {weekOutside}
               {classRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)} data-arrive="cascade">

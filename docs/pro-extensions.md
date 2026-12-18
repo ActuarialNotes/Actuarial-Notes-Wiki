@@ -43,10 +43,11 @@ day in most time zones, the last day is also stored as a calendar date
   deployed `--no-verify-jwt`. It only ever adds time, and it refuses an account
   billed through Stripe: the webhook owns that row and would overwrite the
   extension. If the record can't be written, the subscription is put back.
-- `quiz/src/components/today/ProExtensionNotice.tsx`: the notice on Today for
-  the newest extension still in force (`extensionInForce`: its end is the
-  account's end) that hasn't been dismissed. The ✕ marks it seen on the
-  account, so it shows once.
+- The reader's **notifications** (`docs/notifications.md`): every extension is an
+  item there (`pro:<row id>`), read once its row's `seen_at` is set. While it is
+  the newest unread item it is the notice on Today (`NotificationNotice`); the ✕,
+  or opening it on `/you/notifications`, marks it seen on the account, so it shows
+  on Today once and stays on the notifications page to read again.
 - The words are one set, in `lib/proExtension.ts` (`extensionNotice`,
   `extensionCovers`, `extensionSheetLine`), mirrored in the email: "Congratulations!
   Your Pro subscription has been extended to February 15, 2027.", "We’ve extended

@@ -269,14 +269,18 @@ test.describe('You, on a phone', () => {
     })
 
     await page.goto('/dashboard')
-    const notice = page.getByTestId('pro-extension-notice').first()
+    const notice = page.getByTestId('notification-notice').filter({ hasText: 'Pro subscription' }).first()
     await expect(notice).toContainText('Congratulations! Your Pro subscription has been extended to February 15, 2027.', { timeout: 30_000 })
     await expect(notice).toContainText('cover your Exam FM sitting, February 4 to 15, 2027')
     await expect(notice).toContainText('Thank you for your support.')
     await expect(notice).toContainText('Good luck in February.')
     await notice.getByRole('button', { name: 'Dismiss' }).click()
-    await expect(page.getByTestId('pro-extension-notice')).toHaveCount(0)
-    expect(seen).toBe('ext-e2e')
+    await expect(page.getByTestId('notification-notice').filter({ hasText: 'Pro subscription' })).toHaveCount(0)
+    await expect.poll(() => seen).toBe('ext-e2e')
+
+    // Read, it stays in the notifications to read again.
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notification').filter({ hasText: 'February 15, 2027' })).toBeVisible({ timeout: 30_000 })
 
     await page.goto('/settings')
     await expect(page.getByTestId('settings-pro')).toContainText('Until Feb 15, 2027', { timeout: 30_000 })
@@ -284,6 +288,37 @@ test.describe('You, on a phone', () => {
     const sheet = page.getByRole('dialog', { name: 'Pro' })
     await expect(sheet).toContainText('Expires February 15, 2027.')
     await expect(sheet).toContainText('to cover your Exam FM sitting, February 4 to 15, 2027')
+  })
+
+  test('a change to the app: a notice on Today, a dot on the profile button, and the notifications to read again', async ({ page }) => {
+    await account(page)
+    // The account dates from January; the change is announced on December 18.
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    await page.goto('/dashboard')
+    const notice = page.getByTestId('notification-notice')
+    await expect(notice).toContainText('Levels now move only for what a question tests', { timeout: 30_000 })
+    await expect(page.getByTestId('profile-button').getByTestId('unread-dot')).toBeVisible()
+
+    await notice.getByTestId('notification-notice-more').click()
+    await expect(page).toHaveURL(/\/you\/notifications\?item=2026-12-levels/)
+    const item = page.getByTestId('notification').filter({ hasText: 'Levels now move' })
+    await expect(item).toHaveAttribute('data-new', 'true')
+    await expect(item).toContainText('3 days at Level 1, 7 at Level 2 and 14 at Level 3')
+
+    await page.goto('/dashboard')
+    await expect(page.getByTestId('today')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('notification-notice')).toHaveCount(0)
+    await expect(page.getByTestId('profile-button').getByTestId('unread-dot')).toHaveCount(0)
+
+    // Still there, no longer new.
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).not.toHaveAttribute('data-new', 'true')
+  })
+
+  test('a visitor who hasn’t answered anything isn’t told about a change', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notifications-empty')).toBeVisible({ timeout: 30_000 })
   })
 
   test('a visitor’s You works from the browser, with Sign in for what an account holds', async ({ page }) => {

@@ -368,8 +368,21 @@ before touching that area**:
   gives an account Pro through its next exam sitting (`planSittingExtension` in
   `lib/proExtension.ts`, read off `data/examSittings.ts`), through the `extend-pro` edge function
   (`PRO_GRANT_SECRET`; only adds time, refuses a Stripe-billed account), which records a
-  `pro_extensions` row and emails the reader. Today shows a notice until it is dismissed
-  (`ProExtensionNotice`), and Settings' Pro row says the last day ("Until Feb 15, 2027").
+  `pro_extensions` row and emails the reader. The extension is a notification
+  (`docs/notifications.md`), Today's notice until it is read, and Settings' Pro row says the
+  last day ("Until Feb 15, 2027").
+- `docs/notifications.md` — **notifications**: what the app tells a reader it has done, at
+  `/you/notifications` (`pages/Notifications.tsx`), newest first and kept to read again. Two
+  sources: authored announcements of a change to the app (`data/announcements.ts`, an id never
+  reused; `audience: 'existing'` only for a reader who started before its date — the account's
+  creation, or a visitor's first answer in the browser) and the account's Pro extensions. The
+  newest unread item is Today's notice (`components/today/NotificationNotice.tsx`, its ✕ marks it
+  read), and while any is unread a dot sits on the character's ring (the profile button, the
+  rail) with a count in the account menu and on You's Notifications row. Read marks are kept in
+  the browser and `user_metadata.notifications_read` (`stores/notifications.ts`, joined on
+  sign-in by `components/NotificationSync.tsx`); a Pro item read is also marked seen on its row.
+  Logic `lib/notifications.ts`, pure and tested; the flows are in `e2e/you.spec.ts`. **A change a
+  reader would notice in how their levels, plan or scores behave gets an announcement.**
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).

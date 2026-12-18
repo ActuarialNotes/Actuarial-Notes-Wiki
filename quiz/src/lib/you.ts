@@ -10,6 +10,7 @@ export const LEAGUE_PATH = '/you/league'
 export const STICKERS_PATH = '/you/stickers'
 export const SETTINGS_PATH = '/settings'
 export const ABOUT_PATH = '/you/about'
+export const NOTIFICATIONS_PATH = '/you/notifications'
 
 /** The league's address for one exam (an exam_progress key). */
 export function leaguePath(examKey?: string | null): string {
@@ -21,9 +22,15 @@ export function stickerPath(id?: string | null): string {
   return id ? `${STICKERS_PATH}?sticker=${encodeURIComponent(id)}` : STICKERS_PATH
 }
 
+/** The notifications, opened on one item when given its id. */
+export function notificationPath(id?: string | null): string {
+  return id ? `${NOTIFICATIONS_PATH}?item=${encodeURIComponent(id)}` : NOTIFICATIONS_PATH
+}
+
 /** Whether a path is one of You's screens, which draw their own top row. */
 export function isYouRoute(pathname: string): boolean {
   return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
+    || pathname === NOTIFICATIONS_PATH
     || pathname === ABOUT_PATH || pathname.startsWith(`${ABOUT_PATH}/`)
 }
 

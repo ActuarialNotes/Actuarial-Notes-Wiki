@@ -177,7 +177,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   const { mistakes, loading: mistakesLoading } = useRecentMistakes(examRecords, examLabel, MISTAKE_LIMIT)
   // Each question's last answer: a question answered right is asked again only
   // when nothing else covers its concept (`lib/sessionDraw.ts`).
-  const { byQuestionId: attempts, loading: attemptsLoading } = useQuestionAttempts()
+  const { byQuestionId: attempts, loading: attemptsLoading, tracked } = useQuestionAttempts()
   const history = useMemo(() => {
     const map = new Map<string, QuestionHistory>()
     for (const [id, a] of attempts) map.set(id, { lastCorrect: a.last_correct, lastAnsweredAt: a.last_answered_at })
@@ -426,10 +426,11 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
         fill,
         seenIds: todayAnsweredIds,
         history,
+        tracked,
         standings,
       },
     }
-  }, [quizzable, choice, examQuestions, mistakeById, todayAnsweredIds, history, standings])
+  }, [quizzable, choice, examQuestions, mistakeById, todayAnsweredIds, history, tracked, standings])
 
   /**
    * The minutes left: today's plan is sized by the quiz Start would draw now

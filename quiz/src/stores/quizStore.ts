@@ -487,7 +487,7 @@ function computeMasteryTransitions(
   return simulateTransitions(questions, priorRecords, q => {
     const chosen = responses[q.id]?.chosen
     return chosen === undefined ? null : effectiveIsCorrect(q, chosen, manualGrades)
-  }, keep)
+  }, keep, answeredAt)
 }
 
 /**
@@ -508,6 +508,8 @@ function simulateTransitions(
   /** Whether a question was answered right; null when it wasn't answered. */
   correctness: (q: Question) => boolean | null,
   keep?: (records: ConceptMasteryRecord[]) => void,
+  /** When each question was last answered before this quiz: an answer counts only when fresh. */
+  answeredAt: ReadonlyMap<string, string> = new Map(),
 ): MasteryTransition[] {
   // Keyed by exam and concept: a concept on two exams has a record on each.
   const bySlug = new Map<string, ConceptMasteryRecord>()

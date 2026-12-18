@@ -11,6 +11,7 @@ import {
   leagueTable,
   ordinal,
   proRowValue,
+  proRowText,
   proSheetText,
   readerName,
   signInProvider,
@@ -150,6 +151,10 @@ describe('the values on the Settings rows', () => {
     expect(gift.manage).toBe(false)
     expect(gift.lines).toEqual(['Pro ends March 3, 2027.', 'It came from a code, so it doesn’t renew and you won’t be charged.'])
     expect(proSheetText({ ...base, hasBilling: false, date: null }).lines).toHaveLength(1)
+    expect(proSheetText({ ...base, hasBilling: false, extended: 'We extended it.' })).toEqual({
+      lines: ['Expires March 3, 2027.', 'We extended it.'],
+      manage: false,
+    })
   })
   it('names who signs in an account that has no password', () => {
     expect(signInProvider({ app_metadata: { provider: 'google' } })).toBe('Google')
@@ -162,5 +167,14 @@ describe('isYouRoute', () => {
   it('is the three screens and nothing under them', () => {
     expect(['/you', '/you/league', '/you/stickers', '/settings'].every(isYouRoute)).toBe(true)
     expect(['/', '/dashboard', '/you/league/x', '/store'].some(isYouRoute)).toBe(false)
+  })
+})
+
+describe('proRowText', () => {
+  it('shows when Pro from a code ends', () => {
+    expect(proRowText('From a code', 'Feb 15, 2027')).toBe('Until Feb 15, 2027')
+    expect(proRowText('From a code', null)).toBe('From a code')
+    expect(proRowText('Manage', 'Feb 15, 2027')).toBe('Manage')
+    expect(proRowText('Beta tester', 'Dec 31, 2099')).toBe('Beta tester')
   })
 })

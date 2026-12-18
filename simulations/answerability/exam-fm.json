@@ -555,7 +555,15 @@
        "page": "Interest",
        "quote": "where $i$ is the periodic [[Interest Rate]] and $B_{t-1}$ is the [[Outstanding Balance]] at the start of the period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -572,7 +580,15 @@
        "page": "Amortization Schedule",
        "quote": "| Outstanding balance $OB_k$ | $OB_{k-1} - PR_k$ |"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "$\\text{PR}_t$ is the principal repaid by payment $t$, which is also $\\text{OB}_{t-1} - \\text{OB}_t$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -584,10 +600,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Loan Amortization",
-      "quote": "B_k = B_{k-1}(1+i) - K_k",
-      "note": "passage on Loan Amortization (tagged): the balance recursion; substituting a payment equal to m times the interest due gives the balance factor; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -731,7 +747,15 @@
        "page": "Book Value",
        "quote": "each coupon period the investor earns $j \\cdot BV_{k-1}$ in yield, and the difference between the coupon $Fr$ and the yield $j \\cdot BV_{k-1}$ is the write-down (premium) or write-up (discount) of the book value."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$I_t = i\\,\\text{BV}_{t-1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -744,7 +768,15 @@
        "page": "Bond Amortization",
        "quote": "One row can be found without the rest of the table: value $B_{t-1}$ at the original yield from the remaining coupons and redemption value, then take $I_t$ and $PR_t$ from it."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "Value $\\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -1110,7 +1142,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the end of each period, with the first payment $P$ one period from now, its present value at an effective rate $i$ greater than $g$ is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -1215,7 +1255,15 @@
        "page": "Loan Amortization",
        "quote": "$$I_k = i\\,B_{k-1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -1362,7 +1410,15 @@
        "page": "Outstanding Balance",
        "quote": "$$OB_k = P \\cdot a_{\\overline{n-k}|i}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "Prospectively it is the four remaining payments, $2{,}212.37 \\times 3.545951 = 7{,}844.94$, the same balance.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -2257,7 +2313,15 @@
        "page": "Interest",
        "quote": "where $i$ is the periodic [[Interest Rate]] and $B_{t-1}$ is the [[Outstanding Balance]] at the start of the period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -2274,7 +2338,15 @@
        "page": "Interest",
        "quote": "$$P_t = \\text{Payment} - I_t$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "$\\text{PR}_t$ is the principal repaid by payment $t$, which is also $\\text{OB}_{t-1} - \\text{OB}_t$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -3122,10 +3194,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Increasing Annuity",
-      "quote": "increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$",
-      "note": "retagged with Increasing Annuity; passage on that page: the question's duration is a ratio of (Ia)∞ to a∞ for an increasing perpetuity; Increasing Annuity gives (Ia)∞ = 1/i + 1/i² = 1/(id)",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -3342,7 +3414,15 @@
        "page": "Principal",
        "quote": "**Principal in payment 1**: $PR_1 = P - I_1 = 3560.95 - 900.00 = \\$2{,}660.95$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -3359,7 +3439,15 @@
        "page": "Amortization Schedule",
        "quote": "The principal portions form a geometric sequence: $PR_k = PR_1 \\cdot (1+i)^{k-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -3376,7 +3464,15 @@
        "page": "Amortization",
        "quote": "At the end of the $n$-th payment the loan is exactly paid off."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "$\\text{PR}_t$ is the principal repaid by payment $t$, which is also $\\text{OB}_{t-1} - \\text{OB}_t$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -3972,7 +4068,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "the [[Forward Rate]] $f_{n,n+k}$ is the annual effective rate for an investment that starts $n$ years from now and lasts $k$ years."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "The [[Forward Rate]] $f_{t,m}$ is the annual effective rate for an investment that starts $t$ years from now and lasts $m$ years",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -3992,11 +4096,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Forward Rate",
-      "quote": "is the interest rate agreed upon today for an investment (or loan) beginning at a future time $t_1$ and maturing at time $t_2$",
-      "note": "passage on Forward Rate (tagged): money reinvested from time 2 to 3 earns the forward rate, so the amount needed at time 2 is the liability over (1 + f); the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Spot Rates and Forward Rates",
+      "quote": "Either set determines the other, because investing for $t$ years and then at the forward rate for $m$ more must accumulate to the same amount as investing at the $(t+m)$-year spot rate.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -4768,11 +4872,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Non-level Annuities",
-      "quote": "A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 Annuity values on any date: deferred annuity (pp.168-169); §27 Example 27.5 (p.252): A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Loan Amortization",
+      "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|} = 3.545951$ and $v^4 a_{\\overline{4}|} = 2.917262$:",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -4898,7 +5002,15 @@
        "page": "Accumulation of Discount",
        "quote": "$$= (Cj - Fr) \\cdot v^{n-t+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{PR}_t = (Fr - Ci)\\,v^{n-t+1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -4911,7 +5023,15 @@
        "page": "Bond Amortization",
        "quote": "The principal adjustments form a geometric progression with ratio $1 + j$ and add up to the premium or discount, $\\sum_{t=1}^{n} PR_t = P - C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The principal adjustments form a geometric progression with ratio $1 + i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -4928,7 +5048,15 @@
        "page": "Bond Amortization",
        "quote": "The principal adjustments form a geometric progression with ratio $1 + j$ and add up to the premium or discount, $\\sum_{t=1}^{n} PR_t = P - C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\sum_{t=1}^{n} \\text{PR}_t = P - C$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -4979,7 +5107,15 @@
        "page": "Payment Amount",
        "quote": "The principal portions grow by the factor $(1+i)$ each period while the interest portions shrink"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -5004,7 +5140,15 @@
        "page": "Amortization",
        "quote": "Principal in payment $k$: $PR_k = P \\cdot v^{n-k+1}$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K\\,v^{\\,n-t+1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -5021,7 +5165,15 @@
        "page": "Loan Amortization",
        "quote": "$$PR_k = K_k - I_k = B_{k-1} - B_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K_t - I_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -5459,7 +5611,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "$f_{n,n+k}$ is what SOA calls the \"$k$-year forward rate, deferred $n$ years\" (or \"starting in $n$ years\")"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "which the SOA calls the \"$m$-year forward rate, deferred $t$ years\" (or \"starting in $t$ years\")",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -5480,7 +5640,15 @@
        "page": "Forward Rate",
        "quote": "$$f_{t, t+1} = \\frac{(1+s_{t+1})^{t+1}}{(1+s_t)^t} - 1$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -6380,7 +6548,15 @@
        "page": "Loan Amortization",
        "quote": "the prospective and retrospective methods give $B_{k-1}$ directly"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "methods give $\\text{OB}_{t-1}$ directly, so any one row can be built without the rows before it.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -6826,7 +7002,15 @@
        "page": "Loan Amortization",
        "quote": "$$PR_k = K_k - I_k = B_{k-1} - B_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -7157,7 +7341,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -7871,7 +8063,15 @@
        "page": "Forward Rate",
        "quote": "A **forward rate** $f_{t_1, t_2}$ is the interest rate agreed upon today for an investment (or loan) beginning at a future time $t_1$ and maturing at time $t_2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "The [[Forward Rate]] $f_{t,m}$ is the annual effective rate for an investment that starts $t$ years from now and lasts $m$ years",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -7888,7 +8088,15 @@
        "page": "Forward Rate",
        "quote": "$$(1+s_{t_2})^{t_2} = (1+s_{t_1})^{t_1} \\cdot (1+f_{t_1, t_2})^{t_2-t_1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -7909,7 +8117,15 @@
        "page": "Forward Rate",
        "quote": "$$f_{t, t+1} = \\frac{(1+s_{t+1})^{t+1}}{(1+s_t)^t} - 1$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -8850,7 +9066,15 @@
        "page": "Arithmetic Progression",
        "quote": "Equivalently, write each payment $P + (t-1)Q$ as $(P-Q) + Qt$: a [[Level Annuity|level annuity]] of $P - Q$ plus $Q$ times the [[Arithmetic Increasing Annuity|increasing annuity]] $1, 2, \\ldots, n$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "A first payment $P$ rising by $Q$ a period is a level annuity of $P - Q$ plus $Q\\,(Ia)_{\\overline{n}|}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -8888,7 +9112,15 @@
        "page": "Increasing Annuity",
        "quote": "$(I\\ddot{a})_{\\overline{n}|} = (\\ddot{a}_{\\overline{n}|} - nv^n)/d$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(I\\ddot{a})_{\\overline{n}|} = \\frac{\\ddot{a}_{\\overline{n}|} - nv^n}{d}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -8908,11 +9140,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Amortization",
-      "quote": "Whatever the payment pattern, the loan equals the present value of its payments",
-      "note": "passage on Amortization (syllabus page); the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     }
    ],
@@ -9120,7 +9352,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "The present value is the geometric series $Pv + P(1+g)v^2 + \\cdots$, with first term $Pv$ and ratio $(1+g)v = \\frac{1+g}{1+i}$, where $v = \\frac{1}{1+i}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -9871,7 +10111,15 @@
        "page": "Loan Amortization",
        "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|5\\%} = 3.545951$ and $v^4 a_{\\overline{4}|5\\%} = 2.917262$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|} = 3.545951$ and $v^4 a_{\\overline{4}|} = 2.917262$:",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -10052,7 +10300,15 @@
        "page": "Payment Amount",
        "quote": "$$PR_k = P\\,v^{\\,n-k+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K\\,v^{\\,n-t+1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -10613,7 +10869,15 @@
        "page": "Book Value",
        "quote": "each coupon period the investor earns $j \\cdot BV_{k-1}$ in yield, and the difference between the coupon $Fr$ and the yield $j \\cdot BV_{k-1}$ is the write-down (premium) or write-up (discount) of the book value."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$I_t = i\\,\\text{BV}_{t-1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -10720,7 +10984,15 @@
        "page": "Bond Amortization",
        "quote": "$$I_t = j\\,B_{t-1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$I_t = i\\,\\text{BV}_{t-1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -10798,7 +11070,15 @@
        "page": "Forward Rate",
        "quote": "A **forward rate** $f_{t_1, t_2}$ is the interest rate agreed upon today for an investment (or loan) beginning at a future time $t_1$ and maturing at time $t_2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "which the SOA calls the \"$m$-year forward rate, deferred $t$ years\" (or \"starting in $t$ years\")",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -10832,7 +11112,15 @@
        "page": "Spot Rate",
        "quote": "The relationship between spot rates and [[Forward Rate|forward rates]] is $(1+s_n)^n = (1+s_{n-1})^{n-1}(1+f_{n-1,n})$, where $f_{n-1,n}$ is the one-year forward rate from year $n-1$ to $n$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t = (1+f_0)(1+f_1)\\cdots(1+f_{t-1})",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -10845,7 +11133,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "the one-year forward rate starting now is the one-year spot rate, $f_{0,1} = s_1$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "$f_0 = s_1$, since the one-year forward rate starting now is the one-year spot rate.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -11099,10 +11395,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Increasing Annuity",
-      "quote": "increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$",
-      "note": "retagged with Increasing Annuity; passage on that page: the question's duration uses Σ n v^n, the increasing perpetuity (the n = 0 term is zero), which Increasing Annuity values as 1/i + 1/i² = (1+i)/i²",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "(I\\ddot{a})_{\\overline{\\infty}|} = \\frac{1}{d^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -12225,7 +12521,15 @@
        "page": "Increasing Annuity",
        "quote": "With no end date, the increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -12804,7 +13108,15 @@
        "page": "Increasing Annuity",
        "quote": "With no end date, the increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -12890,7 +13202,15 @@
        "page": "Increasing Annuity",
        "quote": "With no end date, the increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -12987,7 +13307,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "The present value is the geometric series $Pv + P(1+g)v^2 + \\cdots$, with first term $Pv$ and ratio $(1+g)v = \\frac{1+g}{1+i}$, where $v = \\frac{1}{1+i}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -13107,11 +13435,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Geometric Increasing Annuity",
-      "quote": "with $i > g$: $\\text{PV} = 1/(i-g)$",
-      "note": "passage on Geometric Increasing Annuity (syllabus page): PV of a geometric perpetuity, 1/(i-g), the closed form of first term over (1 - ratio); the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Its sum, the first term divided by one less the ratio, is $\\frac{P}{i-g}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     }
    ],
@@ -13141,11 +13469,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Geometric Increasing Annuity",
-      "quote": "with $i > g$: $\\text{PV} = 1/(i-g)$",
-      "note": "passage on Geometric Increasing Annuity (syllabus page): geometric perpetuity PV 1/(i-g), equal to v/(1-rv) with r = 1+g; the page covers growing or shrinking payments; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Its sum, the first term divided by one less the ratio, is $\\frac{P}{i-g}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -13363,7 +13691,15 @@
        "page": "Interest",
        "quote": "where $i$ is the periodic [[Interest Rate]] and $B_{t-1}$ is the [[Outstanding Balance]] at the start of the period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -13376,7 +13712,15 @@
        "page": "Loan Amortization",
        "quote": "A payment equal to the interest due repays no principal and leaves the balance unchanged; a smaller one makes the balance grow."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "A payment equal to the interest due repays no principal and leaves the balance unchanged.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -13389,7 +13733,15 @@
        "page": "Loan Amortization",
        "quote": "$$PR_k = K_k - I_k = B_{k-1} - B_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K_t - I_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -13519,7 +13871,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -13565,7 +13925,15 @@
        "page": "Loan Amortization",
        "quote": "X &= \\frac{10000 - 3545.95}{v^4\\,a_{\\overline{4}|}} \\\\"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "X &= \\frac{10000 - 3545.95}{2.917262}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -13700,7 +14068,15 @@
        "page": "Interest",
        "quote": "where $i$ is the periodic [[Interest Rate]] and $B_{t-1}$ is the [[Outstanding Balance]] at the start of the period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "Each payment first pays the interest due on the balance at the start of its period, with the rest repaying principal.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -13713,7 +14089,15 @@
        "page": "Loan Amortization",
        "quote": "$$B_k = B_{k-1}(1+i) - K_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -13726,7 +14110,15 @@
        "page": "Loan Amortization",
        "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|5\\%} = 3.545951$ and $v^4 a_{\\overline{4}|5\\%} = 2.917262$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|} = 3.545951$ and $v^4 a_{\\overline{4}|} = 2.917262$:",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -13812,7 +14204,15 @@
        "page": "Interest",
        "quote": "$$P_t = \\text{Payment} - I_t$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K_t - I_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -13829,7 +14229,15 @@
        "page": "Payment Amount",
        "quote": "The principal portions grow by the factor $(1+i)$ each period while the interest portions shrink"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -14122,7 +14530,15 @@
        "page": "Payment Amount",
        "quote": "The principal portions grow by the factor $(1+i)$ each period while the interest portions shrink"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -14203,7 +14619,15 @@
        "page": "Interest",
        "quote": "I_t = i \\cdot B_{t-1}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -15030,7 +15454,15 @@
        "page": "Bond Amortization",
        "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -15043,7 +15475,15 @@
        "page": "Bond Amortization",
        "quote": "$$B_t = B_{t-1} - PR_t$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{BV}_t = \\text{BV}_{t-1} - \\text{PR}_t$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -15060,7 +15500,15 @@
        "page": "Amortization of Premium",
        "quote": "$$= (Fr - Cj) \\cdot v^{n-t+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{PR}_t = (Fr - Ci)\\,v^{n-t+1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -15300,7 +15748,15 @@
        "page": "Bond Amortization",
        "quote": "$PR_t < 0$ when it was bought at a [[Discount|discount]]: the book value is written up ([[Accumulation of Discount|accumulation of discount]])."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "When it is bought at a [[Discount|discount]], $\\text{PR}_t < 0$ and the book value is written up, which is [[Accumulation of Discount|accumulation of discount]].",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -15317,7 +15773,15 @@
        "page": "Bond Amortization",
        "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -15799,11 +16263,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Arithmetic Progression",
-      "quote": "-immediate is worth $P/i + Q/i^2$",
-      "note": "passage on Arithmetic Progression (syllabus page): the increasing perpetuity-immediate P, P+Q, ... is worth P/i + Q/i^2; with P = Q = 1 that is (Ia)_inf = (1+i)/i^2; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -17371,7 +17835,15 @@
        "page": "Increasing Annuity",
        "quote": "$(I\\ddot{a})_{\\overline{n}|} = (\\ddot{a}_{\\overline{n}|} - nv^n)/d$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(I\\ddot{a})_{\\overline{n}|} = \\frac{\\ddot{a}_{\\overline{n}|} - nv^n}{d}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -17514,7 +17986,15 @@
        "page": "Amortization",
        "quote": "each payment first covers the interest due on the [[Outstanding Balance]], and the rest of it repays principal"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "Each payment first pays the interest due on the balance at the start of its period, with the rest repaying principal.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -17535,7 +18015,15 @@
        "page": "Payment Amount",
        "quote": "$$PR_k = P\\,v^{\\,n-k+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K\\,v^{\\,n-t+1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -18643,11 +19131,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Interest",
-      "quote": "I_t = i \\cdot B_{t-1}",
-      "note": "passage on Interest (syllabus page): each period's interest is the rate times the balance at the start of the period; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Loan Amortization",
+      "quote": "Each payment first pays the interest due on the balance at the start of its period, with the rest repaying principal.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -19059,7 +19547,15 @@
        "page": "Increasing Annuity",
        "quote": "the increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -19071,10 +19567,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Increasing Annuity",
-      "quote": "-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$",
-      "note": "passage on Increasing Annuity (tagged page): (Ia)_inf, deferred one period by v; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     }
    ]
@@ -19171,7 +19667,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "PV &= 100\\,a_{\\overline{3}|0.08} + 2{,}060\\,(1.08)^{-3}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "A stream with a level part followed by a growing part is split into the two, each valued on its own, and the present values are added.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -19244,7 +19748,15 @@
        "page": "Equation of Value",
        "quote": "$$X = 1000(1.06)^1 + 2000(1.06)^{-2} = 1060 + 1779.99 = 2839.99$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|} = 3.545951$ and $v^4 a_{\\overline{4}|} = 2.917262$:",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -19261,7 +19773,15 @@
        "page": "Loan Amortization",
        "quote": "$$B_k = B_{k-1}(1+i) - K_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -19368,7 +19888,15 @@
        "page": "Deferred Annuity",
        "quote": "$${}_{k|}a_{\\overline{n}|} = v^k \\cdot a_{\\overline{n}|}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|} = 3.545951$ and $v^4 a_{\\overline{4}|} = 2.917262$:",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -19406,7 +19934,15 @@
        "page": "Loan Amortization",
        "quote": "the principal repaid in payments $j+1$ through $k$ is $B_j - B_k$, and the interest paid in them is those payments' total less $B_j - B_k$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "Over the whole loan the principal portions add up to $L$, so the total interest is the total of the payments less $L$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -19714,7 +20250,15 @@
        "page": "Economic Value",
        "quote": "$CF_t$ is the net [[Cash Flow|cash flow]] at time $t$: premium in; commissions, expenses, claims, LAE and taxes out."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Economic Value",
+      "quote": "$CF_t$ is the net [[Cash Flow|cash flow]] at time $t$. Premium flows in, and commissions, expenses, claims, LAE and taxes flow out.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -20366,7 +20910,15 @@
        "page": "Loan Amortization",
        "quote": "$$PR_k = K_k - I_k = B_{k-1} - B_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "$\\text{PR}_t$ is the principal repaid by payment $t$, which is also $\\text{OB}_{t-1} - \\text{OB}_t$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -20383,7 +20935,15 @@
        "page": "Interest",
        "quote": "$$= \\text{Payment} - i \\cdot B_{t-1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -20400,7 +20960,15 @@
        "page": "Payment Amount",
        "quote": "The principal portions grow by the factor $(1+i)$ each period while the interest portions shrink"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -20757,7 +21325,15 @@
        "page": "Interest",
        "quote": "The interest paid in period $t$ of a loan is:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -20774,7 +21350,15 @@
        "page": "Amortization Schedule",
        "quote": "The principal portions form a geometric sequence: $PR_k = PR_1 \\cdot (1+i)^{k-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -20888,7 +21472,15 @@
        "page": "Equation of Value",
        "quote": "An **equation of value** sets the value of all payments in equal to the value of all payments out, with every cash flow accumulated or discounted to one common **comparison date** $t_0$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The loan is the present value of the payments, with $a_{\\overline{4}|} = 3.545951$ and $v^4 a_{\\overline{4}|} = 2.917262$:",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -21379,7 +21971,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Value the growing part at time 3, one period before its first payment, then discount it to time 0:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Deferred Annuity",
+      "quote": "Its value at time $k$ is $\\frac{1}{i}$, so its present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -21424,11 +22024,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Arithmetic Progression",
-      "quote": "-immediate is worth $P/i + Q/i^2$",
-      "note": "passage on Arithmetic Progression (syllabus page): with P = Q = 1, (Ia)_inf = 1/i + 1/i^2 = (1+i)/i^2; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -22088,7 +22688,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Value the growing part at time 3, one period before its first payment, then discount it to time 0:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Deferred Annuity",
+      "quote": "An annuity-immediate of $n$ payments of 1 deferred $k$ periods pays at times $k + 1, \\ldots, k + n$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -22108,11 +22716,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Geometric Increasing Annuity",
-      "quote": "with $i > g$: $\\text{PV} = 1/(i-g)$",
-      "note": "passage on Geometric Increasing Annuity (syllabus page): geometric perpetuity-immediate PV 1/(i-g) for g < i; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the end of each period, with the first payment $P$ one period from now, its present value at an effective rate $i$ greater than $g$ is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -22653,7 +23261,15 @@
        "page": "Simple vs Compound Interest",
        "quote": "Simple interest adds a constant **amount** each period, so its effective rate in period $n$, $i_n = \\dfrac{i}{1 + i(n-1)}$, falls over time."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Simple vs Compound Interest",
+      "quote": "Simple interest adds a constant **amount** each period, so its effective rate in period $n$ falls over time.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -22767,7 +23383,15 @@
        "page": "Arithmetic Progression",
        "quote": "With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -22814,7 +23438,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Perpetuity",
+      "quote": "One whose payments all come a fraction $f$ of a period earlier is worth $(1+i)^f$ times as much.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -23227,7 +23859,15 @@
        "page": "Loan Amortization",
        "quote": "Balance just after the 4th payment, retrospectively, with $(1.05)^4 = 1.21550625$ and $s_{\\overline{4}|5\\%} = 4.310125$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "Retrospectively, the balance just after the 4th payment is $\\text{OB}_4 = 10{,}000(1.05)^4 - 1{,}000\\,s_{\\overline{4}|}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -23261,7 +23901,15 @@
        "page": "Loan Amortization",
        "quote": "A payment equal to the interest due repays no principal and leaves the balance unchanged; a smaller one makes the balance grow."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "A smaller payment makes the balance grow.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -23393,7 +24041,15 @@
        "page": "Nominal Discount Rate",
        "quote": "the year is split into $m$ periods of length $1/m$, and each is charged discount at the effective rate $d^{(m)}/m$, paid at the **beginning** of that period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Nominal Discount Rate",
+      "quote": "The year is split into $m$ periods of length $1/m$, and each is charged discount at the effective rate $d^{(m)}/m$, paid at the **beginning** of that period.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -23874,7 +24530,15 @@
        "page": "Loan Amortization",
        "quote": "$$B_k = B_{k-1}(1+i) - K_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -23895,7 +24559,15 @@
        "page": "Loan Amortization",
        "quote": "$$PR_k = K_k - I_k = B_{k-1} - B_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -23916,7 +24588,15 @@
        "page": "Loan Amortization",
        "quote": "X &= \\frac{10000 - 3545.95}{v^4\\,a_{\\overline{4}|}}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "X &= \\frac{10000 - 3545.95}{2.917262}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -24271,7 +24951,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "$$(1+s_n)^n\\,(1+f_{n,n+k})^k = (1+s_{n+k})^{n+k}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -24292,7 +24980,15 @@
        "page": "Forward Rate",
        "quote": "Find the 1-year forward rate for year 2."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t = (1+f_0)(1+f_1)\\cdots(1+f_{t-1})",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -24532,7 +25228,15 @@
        "page": "Spot Rate",
        "quote": "$$P = \\sum_{t=1}^{n} \\frac{C_t}{(1+s_t)^t}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "\\text{PV} = \\sum_{t} \\frac{C_t}{(1+s_t)^t}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -25589,7 +26293,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -25648,7 +26360,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "From year 4 on, each payment is 3% larger than the one before, so the year-4 payment is \\$103."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "With first payment $P$, the $k$th payment is $P(1+g)^{k-1}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -25674,7 +26394,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the end of each period, with the first payment one period from now, its present value at an effective rate $i$ greater than $g$ is"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the end of each period, with the first payment $P$ one period from now, its present value at an effective rate $i$ greater than $g$ is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -25691,7 +26419,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -25712,7 +26448,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Payments that fall by $r$ each period have $g = -r$, and each payment is $(1-r)$ times the one before.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -25801,7 +26545,15 @@
        "page": "Arithmetic Progression",
        "quote": "With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -26788,7 +27540,15 @@
        "page": "Payment Amount",
        "quote": "$$PR_k = P\\,v^{\\,n-k+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K\\,v^{\\,n-t+1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -26891,7 +27651,15 @@
        "page": "Simple vs Compound Interest",
        "quote": "The discount counterparts are simple discount, $a(t)^{-1} = 1 - dt$, and compound discount, $a(t)^{-1} = (1-d)^t$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Simple vs Compound Interest",
+      "quote": "a(t)^{-1} = 1 - dt",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -26908,7 +27676,15 @@
        "page": "Nominal Discount Rate",
        "quote": "Discounting runs the other way: the present value of $1$ due at time $t$ is $\\left(1 - \\frac{d^{(m)}}{m}\\right)^{mt}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Simple vs Compound Interest",
+      "quote": "a(t)^{-1} = (1-d)^t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -26943,7 +27719,15 @@
        "page": "Accumulated Value",
        "quote": "$$AV = PV \\cdot a(t)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Simple vs Compound Interest",
+      "quote": "With simple interest the answer depends on the [[Equation of Value#The comparison date under simple interest|comparison date]] chosen.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-145216-fm"
@@ -27102,7 +27886,15 @@
        "page": "Bond Amortization",
        "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -27342,7 +28134,15 @@
        "page": "Amortization Schedule",
        "quote": "The principal portions form a geometric sequence: $PR_k = PR_1 \\cdot (1+i)^{k-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -27625,7 +28425,15 @@
        "page": "Arithmetic Progression",
        "quote": "With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -28137,7 +28945,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "The present value is the geometric series $Pv + P(1+g)v^2 + \\cdots$, with first term $Pv$ and ratio $(1+g)v = \\frac{1+g}{1+i}$, where $v = \\frac{1}{1+i}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -28438,7 +29254,15 @@
        "page": "Increasing Annuity",
        "quote": "Paid at the start of each period, the annuity-due versions divide by $d$ instead of $i$: $(I\\ddot{a})_{\\overline{n}|} = (\\ddot{a}_{\\overline{n}|} - nv^n)/d$ and $(I\\ddot{s})_{\\overline{n}|} = (\\ddot{s}_{\\overline{n}|} - n)/d$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "When the payments $1, 2, \\ldots, n$ are made at the start of each period, the formulas divide by $d$ instead of $i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -28867,10 +29691,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Spot Rates and Forward Rates",
-      "quote": "Either set determines the other, because investing for $n$ years and then at the forward rate for $k$ more must accumulate to the same amount as investing at the $(n+k)$-year spot rate",
-      "note": "passage on Spot Rates and Forward Rates (tagged): the growth from time n to n+k is the ratio of the spot accumulations, i.e. of the zero-coupon prices P(0,n)/P(0,n+k); the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "Either set determines the other, because investing for $t$ years and then at the forward rate for $m$ more must accumulate to the same amount as investing at the $(t+m)$-year spot rate.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     }
    ],
@@ -28978,7 +29802,15 @@
        "page": "Loan Amortization",
        "quote": "the borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -30364,7 +31196,15 @@
        "page": "Payment Amount",
        "quote": "The principal portions grow by the factor $(1+i)$ each period while the interest portions shrink"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -30389,7 +31229,15 @@
        "page": "Amortization Schedule",
        "quote": "The principal portions form a geometric sequence: $PR_k = PR_1 \\cdot (1+i)^{k-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The principal portions grow geometrically, so $\\text{PR}_{t+1} = \\text{PR}_t(1+i)$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -30581,7 +31429,15 @@
        "page": "Bond Amortization",
        "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -30665,7 +31521,15 @@
        "page": "Amortization",
        "quote": "Principal in payment $k$: $PR_k = P \\cdot v^{n-k+1}$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K\\,v^{\\,n-t+1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -30862,7 +31726,15 @@
        "page": "Simple vs Compound Interest",
        "quote": "Compound: } 1000(1.08)^{0.5} &= 1039.23"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Simple vs Compound Interest",
+      "quote": "Compound interest gives $1{,}000(1.08)^{0.5} = 1{,}039.23$, so simple interest is ahead.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -31344,7 +32216,15 @@
        "page": "Loan Amortization",
        "quote": "$$B_k = B_{k-1}(1+i) - K_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -32009,7 +32889,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "the [[Forward Rate]] $f_{n,n+k}$ is the annual effective rate for an investment that starts $n$ years from now and lasts $k$ years."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "The [[Forward Rate]] $f_{t,m}$ is the annual effective rate for an investment that starts $t$ years from now and lasts $m$ years",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -32026,7 +32914,15 @@
        "page": "Forward Rate",
        "quote": "$$(1+s_{t_2})^{t_2} = (1+s_{t_1})^{t_1} \\cdot (1+f_{t_1, t_2})^{t_2-t_1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -32043,7 +32939,15 @@
        "page": "Forward Rate",
        "quote": "$$(1+s_{t_2})^{t_2} = (1+s_{t_1})^{t_1} \\cdot (1+f_{t_1, t_2})^{t_2-t_1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -32162,7 +33066,15 @@
        "page": "Loan Amortization",
        "quote": "$$B_k = B_{k-1}(1+i) - K_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{OB}_t = \\text{OB}_{t-1}(1+i) - K_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -32436,7 +33348,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -32456,11 +33376,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Geometric Increasing Annuity",
-      "quote": "For a geometric [[Perpetuity]] with $i > g$: $\\text{PV} = 1/(i-g)$.",
-      "note": "passage on Geometric Increasing Annuity (tagged): the geometric perpetuity-immediate is worth 1/(i − g); the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the end of each period, with the first payment $P$ one period from now, its present value at an effective rate $i$ greater than $g$ is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -32478,7 +33398,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "From year 4 on, each payment is 3% larger than the one before, so the year-4 payment is \\$103."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "With first payment $P$, the $k$th payment is $P(1+g)^{k-1}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -32495,7 +33423,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "PV &= 100\\,a_{\\overline{3}|0.08} + 2{,}060\\,(1.08)^{-3}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "When the first growing payment is at time $k + 1$, the formula gives the value at time $k$, one period before that payment.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -33853,7 +34789,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -34217,7 +35161,15 @@
        "page": "Perpetuity",
        "quote": "For a **perpetuity-due** (payments at the start of each period), each payment comes one period earlier than under the perpetuity-immediate, so its value is $(1+i)\\,a_{\\overline{\\infty}|}$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now, each payment comes one period earlier, so the present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -34238,7 +35190,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$. Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P(1+i)}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -34292,11 +35252,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Non-level Annuities",
-      "quote": "Value a non-level stream by splitting it into standard pieces — level, arithmetic increasing or decreasing, geometric, perpetuity — each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 (pp.168-169); §26 varying annuity-immediate (pp.234-237); §27 Example 27.5 (p.252): Value a non-level stream by splitting it into standard pieces — level, arithmetic increasing or decreasing, geometric, perpetuity — each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "A stream with a level part followed by a growing part is split into the two, each valued on its own, and the present values are added.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -34605,7 +35565,15 @@
        "page": "Arithmetic Progression",
        "quote": "With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -34850,7 +35818,15 @@
        "page": "Bond Amortization",
        "quote": "$$PR_t = Fr - I_t = (Fr - Cj)\\,v^{\\,n-t+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{PR}_t = (Fr - Ci)\\,v^{n-t+1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -35617,7 +36593,15 @@
        "page": "Premium",
        "quote": "The premium is positive exactly when $Fr > Cj$, that is, when the **modified coupon rate** $g = Fr/C$ is above the yield rate"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "When the bond is bought at a [[Premium|premium]], $\\text{PR}_t > 0$ and the book value is written down each period, which is [[Amortization of Premium|amortization of premium]].",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -35634,7 +36618,15 @@
        "page": "Book Value",
        "quote": "the difference between the coupon $Fr$ and the yield $j \\cdot BV_{k-1}$ is the write-down (premium) or write-up (discount) of the book value."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{BV}_t = \\text{BV}_{t-1} - \\text{PR}_t$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -35651,7 +36643,15 @@
        "page": "Amortization of Premium",
        "quote": "$$= (Fr - Cj) \\cdot v^{n-t+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{PR}_t = (Fr - Ci)\\,v^{n-t+1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -35942,7 +36942,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments, and the interest in each payment is $i$ times the balance at the start of that period"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -35984,7 +36992,15 @@
        "page": "Amortization Schedule",
        "quote": "| Interest portion $I_k$ | $OB_{k-1} \\times i$ |"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -36005,7 +37021,15 @@
        "page": "Interest",
        "quote": "$$P_t = \\text{Payment} - I_t$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K_t - I_t",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -36155,7 +37179,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "Either set determines the other, because investing for $n$ years and then at the forward rate for $k$ more must accumulate to the same amount as investing at the $(n+k)$-year spot rate:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "Either set determines the other, because investing for $t$ years and then at the forward rate for $m$ more must accumulate to the same amount as investing at the $(t+m)$-year spot rate.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -36172,7 +37204,15 @@
        "page": "Spot Rates and Forward Rates",
        "quote": "$$(1+s_n)^n\\,(1+f_{n,n+k})^k = (1+s_{n+k})^{n+k}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "(1+s_t)^t\\,(1+f_{t,m})^m = (1+s_{t+m})^{t+m}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -36193,7 +37233,15 @@
        "page": "Forward Rate",
        "quote": "$$(1+s_{t_2})^{t_2} = (1+s_{t_1})^{t_1} \\cdot (1+f_{t_1, t_2})^{t_2-t_1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Spot Rates and Forward Rates",
+      "quote": "Either set determines the other, because investing for $t$ years and then at the forward rate for $m$ more must accumulate to the same amount as investing at the $(t+m)$-year spot rate.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -36669,7 +37717,15 @@
        "page": "Increasing Annuity",
        "quote": "$(Ia)_{\\overline{n}|}$ values payments $1, 2, \\ldots, n$ at the ends of periods $1$ to $n$, one period before the first payment; $(Is)_{\\overline{n}|} = (1+i)^n\\,(Ia)_{\\overline{n}|}$ is their value at the last payment."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "$(Is)_{\\overline{n}|} = (1+i)^n\\,(Ia)_{\\overline{n}|}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -37273,7 +38329,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the end of each period, with the first payment one period from now, its present value at an effective rate $i$ greater than $g$ is"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the end of each period, with the first payment $P$ one period from now, its present value at an effective rate $i$ greater than $g$ is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -37290,7 +38354,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now, each payment comes one period earlier, so the present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -37307,7 +38379,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the start of each period (a perpetuity-due, first payment now)"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -37515,11 +38595,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Interest",
-      "quote": "I_t = i \\cdot B_{t-1}",
-      "note": "passage on Interest (linked): interest in a period is the rate times the balance, so an interest-only payment is L·i; the subtraction is the stem's data; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "page": "Loan Amortization",
+      "quote": "Each payment first pays the interest due on the balance at the start of its period, with the rest repaying principal.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     }
    ],
@@ -38130,7 +39210,15 @@
        "page": "Nominal Discount Rate",
        "quote": "$m$ need not be a whole number: a rate \"compounded every two years\" has $m = \\tfrac{1}{2}$, so discount of $d^{(1/2)}/0.5 = 2d^{(1/2)}$ is charged at the start of each two-year period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Nominal Discount Rate",
+      "quote": "A rate \"compounded every two years\" has $m = \\tfrac{1}{2}$, so discount of $d^{(1/2)}/0.5 = 2d^{(1/2)}$ is charged at the start of each two-year period.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -38164,7 +39252,15 @@
        "page": "Variable Force of Interest",
        "quote": "$$\\frac{a(t)}{a(s)} = \\exp\\!\\left(\\int_s^t \\delta(u)\\,du\\right)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Nominal Discount Rate",
+      "quote": "One year is half a period, so $1 - d = v = (0.8)^{1/2} = 0.894427$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -38325,7 +39421,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -39238,7 +40342,15 @@
        "page": "Increasing Annuity",
        "quote": "With no end date, the increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$, and the perpetuity-due $(I\\ddot{a})_{\\overline{\\infty}|} = 1/d^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -39334,7 +40446,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$. Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P(1+i)}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -39695,7 +40815,15 @@
        "page": "Increasing Annuity",
        "quote": "The deposits total \\$5,500; the other \\$913.57 is interest."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "The deposits total $\\$5{,}500$, so $\\$913.57$ of the fund is interest.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -39721,7 +40849,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -39776,7 +40912,15 @@
        "page": "Payment Amount",
        "quote": "$$PR_k = P\\,v^{\\,n-k+1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "\\text{PR}_t = K\\,v^{\\,n-t+1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -40288,7 +41432,15 @@
        "page": "Loan Amortization",
        "quote": "the principal repaid in payments $j+1$ through $k$ is $B_j - B_k$, and the interest paid in them is those payments' total less $B_j - B_k$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The interest paid in those payments is their total less $\\text{OB}_j - \\text{OB}_k$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -40305,7 +41457,15 @@
        "page": "Loan Amortization",
        "quote": "the interest is the rest of those five payments: $5(4359.2279) - 10253.61 = 21796.14 - 10253.61 = \\$11{,}542.53$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The interest paid in those payments is their total less $\\text{OB}_j - \\text{OB}_k$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -40503,7 +41663,15 @@
        "page": "Annuity Immediate",
        "quote": "$$a_{\\overline{n}|} = \\frac{1-v^n}{i}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -41449,7 +42617,15 @@
        "page": "Nominal Discount Rate",
        "quote": "the present value of $1$ due at time $t$ is $\\left(1 - \\frac{d^{(m)}}{m}\\right)^{mt}$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Nominal Discount Rate",
+      "quote": "$$\\left(1 - \\frac{d^{(m)}}{m}\\right)^{mt}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -41556,7 +42732,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments, and the interest in each payment is $i$ times the balance at the start of that period"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -42045,7 +43229,15 @@
        "page": "Book Value",
        "quote": "each coupon period the investor earns $j \\cdot BV_{k-1}$ in yield, and the difference between the coupon $Fr$ and the yield $j \\cdot BV_{k-1}$ is the write-down (premium) or write-up (discount) of the book value."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{PR}_t = Fr - I_t$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -42058,7 +43250,15 @@
        "page": "Bond Amortization",
        "quote": "One row can be found without the rest of the table: value $B_{t-1}$ at the original yield from the remaining coupons and redemption value, then take $I_t$ and $PR_t$ from it."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "Value $\\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -42326,7 +43526,15 @@
        "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{1}{1+i} \\cdot \\frac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{1 - \\frac{1+g}{1+i}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Its sum, the first term divided by one less the ratio, is $\\frac{P}{i-g}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -42347,7 +43555,15 @@
        "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{1}{1+i} \\cdot \\frac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{1 - \\frac{1+g}{1+i}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now, each payment comes one period earlier, so the present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -42498,7 +43714,15 @@
        "page": "Loan Amortization",
        "quote": "10000 &= 1000\\,a_{\\overline{4}|} + X\\,v^4\\,a_{\\overline{4}|} \\\\"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Deferred Annuity",
+      "quote": "A **Deferred Annuity** is an [[Annuity Immediate|annuity-immediate]] or [[Annuity Due|annuity-due]] whose first payment is delayed by a deferral period of $k$ periods.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -42523,7 +43747,15 @@
        "page": "Amortization",
        "quote": "Whatever the payment pattern, the loan equals the present value of its payments"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -42756,7 +43988,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "$$PV = \\frac{1}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -43161,7 +44401,15 @@
        "page": "Increasing Annuity",
        "quote": "With no end date, the increasing [[Perpetuity|perpetuity]]-immediate $1, 2, 3, \\ldots$ is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$, and the perpetuity-due $(I\\ddot{a})_{\\overline{\\infty}|} = 1/d^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -43190,7 +44438,15 @@
        "page": "Annuity Immediate",
        "quote": "An **annuity-immediate** is a series of $n$ level payments of 1 made at the **end** of each period."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now, each payment comes one period earlier, so the present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -43439,7 +44695,15 @@
        "page": "Arithmetic Progression",
        "quote": "With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -43839,7 +45103,15 @@
        "page": "Interest",
        "quote": "$$I_t = i \\cdot B_{t-1}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-145216-fm"
@@ -44222,7 +45494,15 @@
        "page": "Loan Amortization",
        "quote": "$$PR_k = K_k - I_k = B_{k-1} - B_k$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "I_t = i\\,\\text{OB}_{t-1}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -44312,7 +45592,15 @@
        "page": "Loan Amortization",
        "quote": "A payment equal to the interest due repays no principal and leaves the balance unchanged;"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "A payment equal to the interest due repays no principal and leaves the balance unchanged.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -45989,7 +47277,15 @@
        "page": "Payment Amount",
        "quote": "$$P = \\frac{L}{a_{\\overline{n}|i}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "The borrower makes a series of payments $K_1, K_2, \\ldots, K_n$ whose present value at the loan rate equals the amount lent.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -46138,7 +47434,15 @@
        "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{5000}{0.08 - 0.02} = \\frac{5000}{0.06} = 83{,}333$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -46961,7 +48265,15 @@
        "page": "Bond Amortization",
        "quote": "value $B_{t-1}$ at the original yield from the remaining coupons and redemption value, then take $I_t$ and $PR_t$ from it."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "Value $\\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -46978,7 +48290,15 @@
        "page": "Amortization of Premium",
        "quote": "Coupon $= 80$. Interest earned $= 0.07 \\times 1041.00 = 72.87$. Premium amortized $= 80 - 72.87 = 7.13$. Book value after year 1: $1041.00 - 7.13 = 1033.87$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "When the bond is bought at a [[Premium|premium]], $\\text{PR}_t > 0$ and the book value is written down each period, which is [[Amortization of Premium|amortization of premium]].",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -46995,7 +48315,15 @@
        "page": "Book Value",
        "quote": "$$BV_k = Fr \\cdot a_{\\overline{n-k}|j} + C \\cdot v^{n-k}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$\\text{BV}_{t-1}$ is the book value just after the $(t-1)$th coupon, with $\\text{BV}_0 = P$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -47230,7 +48558,15 @@
        "page": "Loan Amortization",
        "quote": "Prospectively it is the four remaining payments, $2212.365 \\times 3.545951 = 7844.94$ — the same."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loan Amortization",
+      "quote": "Retrospectively, the balance just after the 4th payment is $\\text{OB}_4 = 10{,}000(1.05)^4 - 1{,}000\\,s_{\\overline{4}|}$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -47534,7 +48870,15 @@
        "page": "Arithmetic Progression",
        "quote": "With $P, Q > 0$ and no end date, the [[Perpetuity|perpetuity]]-immediate is worth $P/i + Q/i^2$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increasing Annuity",
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -47619,7 +48963,15 @@
        "page": "Amortization Schedule",
        "quote": "The principal portions form a geometric sequence: $PR_k = PR_1 \\cdot (1+i)^{k-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The principal adjustments form a geometric progression with ratio $1 + i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -47699,7 +49051,15 @@
        "page": "Bond Amortization",
        "quote": "$B_t$ is the book value just after the $t$-th coupon, starting at $B_0 = P$ and ending at $B_n = C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value ends at the redemption value just after the last coupon, $\\text{BV}_n = C$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -48270,7 +49630,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now, each payment comes one period earlier, so the present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -48719,10 +50087,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Increasing Annuity",
-      "quote": "is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$",
-      "note": "retagged with Increasing Annuity; passage on that page: Increasing Annuity states the increasing perpetuity-immediate (Ia)∞ = 1/i + 1/i², which is the time-weighted PV in this perpetuity's duration",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -48834,7 +50202,15 @@
        "page": "Bond Amortization",
        "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -48855,7 +50231,15 @@
        "page": "Yield Rate",
        "quote": "Solving exactly (BA II Plus: $N = 3$, $PV = 950.26$, $PMT = -50$, $FV = -1{,}000$, CPT $I/Y$) gives $j = 6.89\\%$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "Value $\\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -48872,7 +50256,15 @@
        "page": "Accumulation of Discount",
        "quote": "Coupon $= 50$. Interest earned $= 0.06 \\times 973.27 = 58.40$. Discount accumulated $= 58.40 - 50 = 8.40$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$I_t = i\\,\\text{BV}_{t-1}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -48885,7 +50277,15 @@
        "page": "Bond Amortization",
        "quote": "The principal adjustments form a geometric progression with ratio $1 + j$ and add up to the premium or discount, $\\sum_{t=1}^{n} PR_t = P - C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The principal adjustments form a geometric progression with ratio $1 + i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -48910,7 +50310,15 @@
        "page": "Term of Bond",
        "quote": "The number of [[Coupon]] payments: $n = \\text{term} \\times m$ where $m$ = payments per year"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Book Value",
+      "quote": "For an $N$-year bond with $m$ coupons a year, $n = Nm$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -49527,7 +50935,15 @@
        "page": "Bond Amortization",
        "quote": "The principal adjustments form a geometric progression with ratio $1 + j$ and add up to the premium or discount, $\\sum_{t=1}^{n} PR_t = P - C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The principal adjustments form a geometric progression with ratio $1 + i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -49544,7 +50960,15 @@
        "page": "Book Value",
        "quote": "At time 0, $BV_0 = P$ (the purchase price). At time $n$, $BV_n = C$ (the redemption value)."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{BV}_t = \\text{BV}_{t-1} - \\text{PR}_t$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -49592,7 +51016,15 @@
        "page": "Bond Amortization",
        "quote": "$B_t$ is the book value just after the $t$-th coupon, starting at $B_0 = P$ and ending at $B_n = C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value ends at the redemption value just after the last coupon, $\\text{BV}_n = C$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -49618,7 +51050,15 @@
        "page": "Book Value",
        "quote": "each coupon period the investor earns $j \\cdot BV_{k-1}$ in yield, and the difference between the coupon $Fr$ and the yield $j \\cdot BV_{k-1}$ is the write-down (premium) or write-up (discount) of the book value."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\text{BV}_t = \\text{BV}_{t-1} - \\text{PR}_t$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -49631,7 +51071,15 @@
        "page": "Bond Amortization",
        "quote": "The principal adjustments form a geometric progression with ratio $1 + j$ and add up to the premium or discount, $\\sum_{t=1}^{n} PR_t = P - C$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The principal adjustments form a geometric progression with ratio $1 + i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -49656,7 +51104,15 @@
        "page": "Book Value",
        "quote": "At time 0, $BV_0 = P$ (the purchase price). At time $n$, $BV_n = C$ (the redemption value)."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The book value ends at the redemption value just after the last coupon, $\\text{BV}_n = C$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -49673,7 +51129,15 @@
        "page": "Amortization Schedule",
        "quote": "The principal portions form a geometric sequence: $PR_k = PR_1 \\cdot (1+i)^{k-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "The principal adjustments form a geometric progression with ratio $1 + i$.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -49888,7 +51352,15 @@
        "page": "Book Value",
        "quote": "For a **premium bond** ($P > C$), the book value decreases from $P$ toward $C$ over time (amortization of premium)."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "$$\\sum_{t=1}^{n} \\text{PR}_t = P - C$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -49909,7 +51381,15 @@
        "page": "Book Value",
        "quote": "$$BV_k = Fr \\cdot a_{\\overline{n-k}|j} + C \\cdot v^{n-k}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "Value $\\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -49985,7 +51465,15 @@
        "page": "Book Value",
        "quote": "It equals the present value of all remaining cash flows (coupons and redemption) discounted at $j$, and also equals the price accumulated at $j$ minus the accumulated coupons."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bond Amortization",
+      "quote": "Value $\\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -50240,10 +51728,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Increasing Annuity",
-      "quote": "is worth $(Ia)_{\\overline{\\infty}|} = 1/i + 1/i^2$",
-      "note": "retagged with Increasing Annuity; passage on that page: Increasing Annuity states (Ia)∞ = 1/i + 1/i², the numerator of the perpetuity-due's Macaulay duration the solution uses",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "(Ia)_{\\overline{\\infty}|} = \\frac{1}{i} + \\frac{1}{i^2}",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -50345,7 +51833,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "For a first payment $P$, multiply by $P$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "$$\\text{PV} = \\frac{P}{i-g}$$",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -50431,7 +51927,15 @@
        "page": "Geometric Increasing Perpetuity",
        "quote": "Paid at the start of each period (a perpetuity-due, first payment now), each payment comes one period earlier, so the value is $(1+i)/(i-g)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Perpetuity",
+      "quote": "Paid at the start of each period, with the first payment $P$ now, each payment comes one period earlier, so the present value is",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",

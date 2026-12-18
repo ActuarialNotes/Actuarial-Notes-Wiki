@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ede185e376308b39c694df156102ddafd7d37c45a78e6599484606b836709fbe
+  content_hash: sha256:8d9509b71ef0c4a22063661932a9777fc902cacb32e2df4fcd1f648c4f75134b
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 13 pp. 247-248 (PDF pp. 259-260); Ch. 14 pp. 263-264, 272-274, 283 (PDF pp. 275-276, 284-286, 295), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -66,10 +66,10 @@ Where the detailed data for extension of exposures are not available, the propos
 
 Rate adequacy is not only achieved through rate. Where a full increase is unavailable, the same gap can be closed by [[Non-Pricing Solutions|non-pricing solutions]]:
 
-- reducing **expenses**, fixed or variable;
-- tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate;
-- changing **coverage**, for example by raising deductibles or adding exclusions;
-- better **loss control**, for example medical management and return-to-work programs in workers compensation.
+- reducing **expenses**, fixed or variable
+- tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate
+- changing **coverage**, for example by raising deductibles or adding exclusions
+- better **loss control**, for example medical management and return-to-work programs in workers compensation
 
 ## Competitive comparisons and communication
 

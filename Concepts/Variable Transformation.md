@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cdf755371f2d21b413fe94923139a3f8887a9db561c4dd8c6ddc100d96558871
+  content_hash: sha256:6b9a6e730bb75f22bc02b9573655a5f089a82a777eb3c247b30c32c3e4445494
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2.4.1 printed pp.11-12 (logging continuous predictors in a log-link model; coefficient as a power; AOI example; driver-age U shape); §5.1.3 printed p.45; §5.4-5.4.4 printed pp.48-54 (binning, polynomial terms erratic at the edges, hinge functions, partial residual plots), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer, 2021; CAS-hosted copy), §3.3.3 PDF pp.104-106 (non-linearity seen in residual plots, transform the predictors with log X, sqrt X, X^2; transform the response with log Y or sqrt Y); §6.2.1 printed p.239 (standardize before ridge), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -44,7 +44,7 @@ A single linear term forces the effect to move in one direction. Binning (bandin
 > A frequency model's residuals show that the effect of driver age is high for young drivers, falls through middle age, and rises again after 75.
 >
 > > [!answer]-
-> > - A linear term forces the effect to move in one direction, so it cannot capture a **U-shape**; it will understate the risk at both ends.
+> > - A linear term forces the effect to move in one direction, so it cannot capture a **U-shape**. It will understate the risk at both ends.
 > > - Binning age (for example $16$–$20$, $21$–$25$, …, $76+$) fits a level per band. This is flexible and easy to explain, but the bands need enough exposure to be credible.
 > > - Polynomial or hinge terms, such as $\max(0, \text{age} - 75)$, bend the line with fewer parameters.
 > > - Choose between them on hold-out performance rather than training fit, which always favours more parameters.

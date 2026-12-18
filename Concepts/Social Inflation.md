@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:34f3aeb76b7f9d6400c554679a1c1bce52dcbadd3eceb0a95198e3e240267480
+  content_hash: sha256:714a956f276c63045784b12b47981d8128ebdc7c87800a588f580d8bdc5f8610
   sources: []
   open_findings: 0
   open_critical: 0
@@ -34,12 +34,12 @@ Because $s$ is a residual, it also absorbs changes in mix, in claims handling an
 
 The commonly cited drivers are:
 
-- third-party litigation funding, which finances more cases through to trial;
-- heavy attorney advertising, which recruits claimants;
-- anchoring, where plaintiff's counsel suggests very large figures for non-economic damages;
-- the erosion of earlier [[Tort Reform|tort reform]] by courts and legislatures;
-- wider theories of liability and falling public trust in large companies;
-- jury awards of $\$10$ million or more, known as [[Nuclear Verdicts|nuclear verdicts]].
+- third-party litigation funding, which finances more cases through to trial
+- heavy attorney advertising, which recruits claimants
+- anchoring, where plaintiff's counsel suggests very large figures for non-economic damages
+- the erosion of earlier [[Tort Reform|tort reform]] by courts and legislatures
+- wider theories of liability and falling public trust in large companies
+- jury awards of $\$10$ million or more, known as [[Nuclear Verdicts|nuclear verdicts]]
 
 ## Lines affected
 
@@ -61,7 +61,7 @@ A severity trend selected from economic indices alone understates future costs, 
 > > - Trend multiplies $\theta$ by $1.08$, so the trended cost is $20{,}000 \times 1.08^2 = \$23{,}328$, a layer trend of $16.6\%$.
 > > - Economic inflation alone would raise the layer by $1.035^2 - 1 = 7.1\%$.
 > > - The social part of the layer's trend is $1.1664/1.0712 - 1 = 8.9\%$.
-> > - The ground-up mean, $\alpha\theta/(\alpha - 1)$, rises only $8\%$, from $\$400{,}000$ to $\$432{,}000$; the leverage roughly doubles both components in the layer, which is why reinsurers price social inflation more heavily than primary insurers do.
+> > - The ground-up mean, $\alpha\theta/(\alpha - 1)$, rises only $8\%$, from $\$400{,}000$ to $\$432{,}000$. The leverage roughly doubles both components in the layer, which is why reinsurers price social inflation more heavily than primary insurers do.
 
 ## Effect on reserving
 
@@ -78,7 +78,7 @@ Social inflation acts on every claim settled in a calendar period, whatever its 
 > > - Each payment picks up one year of the $4\%$ for each year it lies beyond the valuation date.
 > > - $\Delta R = 40(0.04) + 30(1.04^2 - 1) + 20(1.04^3 - 1) + 10(1.04^4 - 1)$.
 > > - $\Delta R = 1.600 + 2.448 + 2.497 + 1.699 = 8.244$.
-> > - The reserve is short by about $\$8.2$ million, or $8.2\%$ of the $\$100$ million carried; the longer the payout, the larger the effect.
+> > - The reserve is short by about $\$8.2$ million, or $8.2\%$ of the $\$100$ million carried. The longer the payout, the larger the effect.
 
 ## Superimposed inflation
 

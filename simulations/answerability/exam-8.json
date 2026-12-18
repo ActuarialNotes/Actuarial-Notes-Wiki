@@ -1684,7 +1684,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Operational** — objective, inexpensive to obtain and verify, not manipulable by the insured."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -1715,7 +1723,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -2053,7 +2069,15 @@
        "page": "Rating Variable",
        "quote": "It must be statistically related to expected losses; a causal story strengthens the case, but ASOP No. 12 does not require one."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r7",
@@ -8998,7 +9022,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Statistical:** statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -10013,9 +10045,9 @@
       "kind": "taught",
       "page": "Schedule Rating",
       "quote": "**Schedule Rating** applies underwriter-assigned debits and credits to the manual premium for characteristics of the individual risk that the classification system does not capture, such as the physical condition of premises, management quality, safety programs, employee selection and training, and loss-control practices.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "note": "Restored the Schedule Rating quote (a re-quote on Commercial Lines Rating had replaced it, out of the question's reach)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -10119,7 +10151,15 @@
        "page": "Commercial Lines Rating",
        "quote": "**[[Schedule Rating]]** — judgmental debits and credits for risk characteristics the classification system misses. Prospective, and capped by filing."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Commercial Lines Rating",
+      "quote": "**[[Schedule Rating]]:** judgmental debits and credits for risk characteristics the classification system misses. Prospective, and capped by filing.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -12750,7 +12790,15 @@
        "page": "Model Implementation",
        "quote": "It should be **refreshed** (recalibrated on newer data) between full rebuilds, and monitored after launch with [[Actual vs Expected Analysis|actual vs. expected]] results by segment."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",

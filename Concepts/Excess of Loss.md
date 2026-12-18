@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:73ffbb7c464adb8966d96946ca67e5696d07b7404e98162b5b6891bfd97085f9
+  content_hash: sha256:71f8f2c71479cd94a4683151e6d30a6a7ef130fbb0d1e8f53161d828a2a09a4e
   sources:
     - "Clark, Basics of Reinsurance Pricing (CAS Study Note, revised 2014), §1B p.9 (loss occurrence limit), §2A-2B pp.16-20 (experience and exposure rating, credibility, free cover), §3A pp.22-25 (working, exposed excess and clash layers; ALAE method may expose the clash layer; trend then cap; no generally accepted solution; historical limit leaves out that insureds raise limits; uncapped trend assumes limits drift with inflation and needs premium adjusted; pro-rata with loss vs ALAE as part of loss; Examples 1-2; 'not necessarily higher or lower for either method'; excess development), pp.27-30 (casualty exposure factor with ILFs; ALAE included with loss, attachment and limit divided by 1+e), §3B(a) pp.31-32 (umbrella over another carrier: (Loss + Underlying limit) x Trend - Underlying limit), §5 (reinstatements, rate on line, payback), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/old/studynotes_clark_2014.pdf"
     - "CAS Exam 8 Fall 2014 — sample answers and examiner's report, Q20(b) and Q21(a), PDF pp.90, 91-93 (2004 attachment likely lower, so the ground-up loss lower; ALAE inside the underlying lowers the umbrella attachment; outside/outside least and inside/outside most; lowered attachment outweighs uncapped ALAE as most expected loss sits low in the layer), sha256:305e1211892c48fd58bd8be8038483992fba1100023d37422a2bca209f90ada1 — https://www.casact.org/sites/default/files/2021-03/14-8_0.pdf"
@@ -40,7 +40,7 @@ XS takes away the large-loss volatility a [[Quota Share]] leaves in place, but c
 ## Forms of excess of loss
 
 - **Property per risk** covers one location.
-- **Casualty per occurrence** is written as a working layer, penetrated often; an exposed excess layer, attaching below some policy limits; or a [[Clash Cover|clash]] layer above them.
+- **Casualty per occurrence** is written as (1) a working layer, penetrated often, (2) an exposed excess layer, attaching below some policy limits, or (3) a [[Clash Cover|clash]] layer above them.
 - **Property catastrophe** covers each occurrence across many risks, with [[Reinstatements]].
 - **[[Aggregate Excess of Loss]]** applies the layer to the total of losses rather than to each one.
 

@@ -8,7 +8,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f391381293af436b9b025f951aa5b109deca3298db9e43b67b6170eb6d8e104a
+  content_hash: sha256:532e5d28123877a16bfeac31583a47d7615a26fca10536cfcd44f09bebfc332f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -75,10 +75,10 @@ The Income Tax Regulations allow a deduction for policy reserves that is based o
 
 The insurer also pays:
 
-- the 15% [[Investment Income Tax|investment income tax]] on investment income earned for holders of exempt policies;
-- the Part VI capital tax on financial institutions, which can be reduced by Part I tax paid;
-- provincial premium taxes;
-- since 2022, as a member of a bank or life insurer group, an additional 1.5% on taxable income above a shared $\$100$ million exemption.
+- the 15% [[Investment Income Tax|investment income tax]] on investment income earned for holders of exempt policies
+- the Part VI capital tax on financial institutions, which can be reduced by Part I tax paid
+- provincial premium taxes
+- since 2022, as a member of a bank or life insurer group, an additional 1.5% on taxable income above a shared $\$100$ million exemption
 
 > [!example]- What are this Canadian insurer's taxable income and Part I tax? {Example}
 > A Canadian life insurer reports net income before tax of $\$40.0$ million under IFRS 17. Its insurance contract liabilities rose by $\$120.0$ million, of which $\$20.0$ million was an increase in the CSM on life insurance contracts that are not segregated funds. Its income includes $\$5.0$ million of deductible dividends from taxable Canadian corporations. Other adjustments are ignored, and the combined rate is an illustrative 26.5%.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e9cacc371bfa7593e28bc2ee148d5846b953a56ffe0d1d34f63cc06ab8e1d237
+  content_hash: sha256:31ec4a0e5c46024ff424a0280c7c298e91c19de2ce9d73b95e7a6b684397df62
   sources: []
   open_findings: 0
   open_critical: 0
@@ -15,7 +15,7 @@ verification:
 
 ## Profitability
 
-The profitability measures are the loss and LAE ratio, the expense ratio, the [[Combined Ratio|combined ratio]], the operating ratio and return on equity (see [[Basic Insurance Ratios]]). The operating ratio is the combined ratio net of investment income as a percentage of premium:
+The profitability measures are the [[Basic Insurance Ratios|loss and LAE ratio]], the expense ratio, the [[Combined Ratio|combined ratio]], the operating ratio and return on equity. The operating ratio is the combined ratio net of investment income as a percentage of premium:
 
 > $$\text{Operating ratio} = \text{Combined ratio} - \text{Investment income ratio}$$
 
@@ -23,7 +23,7 @@ The profitability measures are the loss and LAE ratio, the expense ratio, the [[
 
 ## Leverage
 
-The leverage measures are premium to surplus, which shows how much business each dollar of capital supports, and reserves to surplus, which shows how far a reserve error reaches into capital (see [[Insurance Leverage]]). Premium to surplus is
+The [[Insurance Leverage|leverage]] measures are premium to surplus, which shows how much business each dollar of capital supports, and reserves to surplus, which shows how far a reserve error reaches into capital. Premium to surplus is
 
 > $$\text{Premium-to-surplus} = \frac{\text{Net written premium}}{\text{Policyholders' surplus}}$$
 

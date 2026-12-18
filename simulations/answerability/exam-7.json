@@ -3892,7 +3892,15 @@
        "page": "Unpaid Claim Distribution",
        "quote": "the standard error should rise from the oldest to the most recent years;"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Unpaid Claim Distribution",
+      "quote": "the standard error should rise from the oldest to the most recent years",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -3909,7 +3917,15 @@
        "page": "Unpaid Claim Distribution",
        "quote": "the CoV should generally fall, though it may turn up again for the latest years as parameter uncertainty grows;"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Unpaid Claim Distribution",
+      "quote": "the CoV should generally fall, though it may turn up again for the latest years as parameter uncertainty grows",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -3926,7 +3942,15 @@
        "page": "Unpaid Claim Distribution",
        "quote": "the total's standard error should exceed any single year's, and its CoV should be below any single year's;"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Unpaid Claim Distribution",
+      "quote": "the total's standard error should exceed any single year's, and its CoV should be below any single year's",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -5430,7 +5454,15 @@
        "page": "Risk Margin",
        "quote": "**[[External Systemic Risk|External systemic risk]]** covers seven categories: economic and social; legislative, political and claims inflation; claim management process change; expense; event; latent claim; and recovery. Each is assessed directly."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Risk Margin",
+      "quote": "**[[External Systemic Risk|External systemic risk]]** covers seven categories: (1) economic and social, (2) legislative, political and claims inflation, (3) claim management process change, (4) expense, (5) event, (6) latent claim, and (7) recovery. Each is assessed directly.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r7",

@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ae7c4a3586dffea1623d71d6b329b7f632e20866d2b38f5fe3cbef7f84411fda
+  content_hash: sha256:d79b1d1df157cb2d559caca7bc823252936ee08a9d38d311bea22e568b19eaad
   sources: []
   open_findings: 0
   open_critical: 0
@@ -90,10 +90,10 @@ New Brunswick's **shared risk plan** is the best-known regulated form. Its 2012 
 
 The Canadian Institute of Actuaries' 2015 *Report of the Task Force on Target Benefit Plans* sets out how such plans should be designed and run. Its recommendations include:
 
-- a board that answers to all members;
-- a funding policy with explicit margins, and a benefit adjustment policy;
-- a clear statement to members that benefits can fall;
-- fairness between generations when deficits and surpluses are shared.
+- a board that answers to all members
+- a funding policy with explicit margins, and a benefit adjustment policy
+- a clear statement to members that benefits can fall
+- fairness between generations when deficits and surpluses are shared
 
 ## Related designs
 

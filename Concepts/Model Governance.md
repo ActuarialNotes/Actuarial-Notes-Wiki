@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c8eb73c4d0229759e1d189bf3d2202edccb7d738093b222202f7bef9bb440f1d
+  content_hash: sha256:49eaff03f29236f2b172e20dd7aee06cca52c9adf041b0840b065f4219df6cbd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,8 +32,8 @@ Governance runs to decommission. A model validated at launch and never monitored
 
 E-23 asks for a lifecycle-wide, risk-based approach. Each model gets a risk rating from measurable criteria:
 
-- quantitative criteria, such as materiality;
-- qualitative criteria, such as complexity, use and data.
+- quantitative criteria, such as materiality
+- qualitative criteria, such as complexity, use and data
 
 The rating sets how deep the model's review is, how often it is monitored and who must approve it. Applying the same review to every model ignores this approach. Every model of non-negligible risk sits in an **inventory** with its ID, owner, rating and dependencies.
 

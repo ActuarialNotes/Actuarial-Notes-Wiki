@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:33e334f78f2136a9c61de74ce2b9ad51ec4ef0b0c052d14f456f3afbb4e5f337
+  content_hash: sha256:5f3285c99d2d87e6ecef9275bbb4b6f5b031ea0698595a722f8a3b639dda69f9
   sources:
     - "Wilke, Fundamentals of Data Visualization (online), ch.23, sha256:61165b47e92728aa04d804ecfe0ca00b9d49bdecd34ae22c432b00a81e52e88a — https://clauswilke.com/dataviz/balance-data-context.html"
     - "Wilke, Fundamentals of Data Visualization (online), ch.17, sha256:c62d185b4d647fcfe02d24a0707928062db6a7e8cb9172cf777943845e40b96b — https://clauswilke.com/dataviz/proportional-ink.html"
@@ -39,7 +39,7 @@ The principles are:
 > > - Removing the red-green pair matters because the most common color-vision deficiency cannot tell those two apart, and eight hues is beyond what a reader can match to a legend.
 > > - Label Territory 3 directly at the end of its line and drop the legend. Note "other territories" once in gray.
 > > - Remove the background shading and lighten the gridlines to a few light horizontal lines, keeping the axis titles and units.
-> > - Replace "Frequency trends" with the finding, such as "Territory 3's claim frequency has doubled since 2023; other territories are flat".
+> > - Replace "Frequency trends" with the finding, such as "Territory 3's claim frequency has doubled since 2023, while other territories are flat".
 
 ## Removing clutter
 

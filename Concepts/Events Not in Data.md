@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7c15986a0022fd6d3e7ea590277fb17751fe0f55fb0ceb1f1e8c24816b8a0413
+  content_hash: sha256:1be57d0814bb01bbf3e6b0f95a26c8eb91cef02d099b1dc1c7431709a9d8a1da
   sources: []
   open_findings: 0
   open_critical: 0
@@ -23,7 +23,7 @@ Because the definition starts from the insurer's own best estimate, the loading 
 
 ## Why a loading is needed
 
-Article 77(2) of the Solvency II Directive makes the best estimate the probability-weighted average of future cash flows, discounted at the risk-free rate. Statutory reserving had generally used a best estimate of the reasonably foreseeable outcomes instead. The CEIOPS advice the paper quotes adds that deterministic and simulation methods both reproduce the history they are fitted to, so judgement has to add what is not in it. Neither the Directive nor the draft Level 2 text names an "ENID loading" as such. IFRS 17's estimate of future cash flows is also probability-weighted (see [[Fulfilment Cash Flows]]).
+Article 77(2) of the Solvency II Directive makes the best estimate the probability-weighted average of future cash flows, discounted at the risk-free rate. Statutory reserving had generally used a best estimate of the reasonably foreseeable outcomes instead. The CEIOPS advice the paper quotes adds that deterministic and simulation methods both reproduce the history they are fitted to, so judgement has to add what is not in it. Neither the Directive nor the draft Level 2 text names an "ENID loading" as such. IFRS 17's estimate of future cash flows, part of its [[Fulfilment Cash Flows|fulfilment cash flows]], is also probability-weighted.
 
 ## Starting from the existing best estimate
 

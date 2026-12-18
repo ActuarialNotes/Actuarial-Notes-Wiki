@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:dcc04c056ea8cbc1a94aa19151bf0caef269661b5ef04d490cbbfa4278babf58
+  content_hash: sha256:6927ce94500d312cc1eae7a9d295339bd5e479d7b68b704a55d8bf9a75448928
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,9 +32,9 @@ So 35 years at 2% replace 70%. A final average salary, a career average, or a re
 > [!example]- What is this member's replacement ratio under each plan formula? {Example}
 > A member joins at 30 and retires at exact age 65 with 35 years of service. Her salary rises 3.5% a year, of which 2% is price inflation. The accrual rate is 2%. The three plan formulas are:
 >
-> - (a) a final-salary plan based on the salary in the year before retirement;
-> - (b) a CARE plan that revalues each year's salary by 2% a year from the end of that year to retirement;
-> - (c) a CARE plan that revalues by 3.5% a year.
+> - (a) a final-salary plan based on the salary in the year before retirement
+> - (b) a CARE plan that revalues each year's salary by 2% a year from the end of that year to retirement
+> - (c) a CARE plan that revalues by 3.5% a year
 >
 > > [!answer]-
 > > - (a) The pensionable salary is $S_{64}$, so $R = 35(0.02) = 70\%$.

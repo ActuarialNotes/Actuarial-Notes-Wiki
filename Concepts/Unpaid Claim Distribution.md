@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:335c1946e1c5261f039d14ed173f8be5195d1ed9c381fb771eb432bf04a1d415
+  content_hash: sha256:4fe21ec2aa0ddffd8fec271b4ac41c1e8d4cf7166c180addb15ce0c3c0269f5c
   sources:
     - "Shapland, CAS Monograph 4 (2016), Sections 1, 3.2-3.4, 4.1.1, 5.5.1, 6, 6.1 (pp. 1-3, 8-19, 21-22, 41-49; PDF 9-11, 16-27, 29-30, 49-57), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
     - "Meyers, CAS Monograph 8 (2019), Sections 1, 3-5, 7-8, 12 (pp. 1-2, 6-22, 31-42, 77-80; PDF 11-12, 16-32, 41-52, 87-90), sha256:3c01999f6c8a170dc412968658d4f7d673d637e74cb27d84b4173ea60532d2d1 — https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf"
@@ -57,12 +57,12 @@ Its $p$-th percentile is then
 
 ## Reasonableness of the output
 
-Shapland's checks of the output are that
+Shapland's checks of the output are:
 
-- the standard error should rise from the oldest to the most recent years;
-- the CoV should generally fall, though it may turn up again for the latest years as parameter uncertainty grows;
-- the total's standard error should exceed any single year's, and its CoV should be below any single year's;
-- and the minimum and maximum iterations must be plausible.
+- the standard error should rise from the oldest to the most recent years
+- the CoV should generally fall, though it may turn up again for the latest years as parameter uncertainty grows
+- the total's standard error should exceed any single year's, and its CoV should be below any single year's
+- the minimum and maximum iterations must be plausible
 
 Meyers adds a retrospective test: the percentiles of actual outcomes should be uniform ([[Reasonableness Testing|reasonableness testing]]).
 

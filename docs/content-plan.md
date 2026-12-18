@@ -498,8 +498,19 @@ figure, `A **Term** is …`, the formula in a box, one bullet per term the words
 define, a folded worked example right under each formula, `##` sections for the variations, then
 an optional *The idea* card and at most one trap card. No running example, *Try it*, *How it
 appears on the exam* or *Exam traps* fold. The audit of 2026-11-04 below measured the shape before
-it. **Exam P, MAS-I and Exam 5 are converted**; the other exams' pages are still in the older shape,
-converted only when asked.
+it.
+
+**Every concept page is in the shape (2026-12-18).** The other exams had been converted since, beyond
+what this plan recorded. A pass on 2026-12-18 measured all 1,434 pages with the skill's new
+`shape_check.py` and closed what was left: 750 example titles over 25 words on 369 pages split into
+question, setup and answer (719 by script, every word kept; 31 by hand); ten off-syllabus FM pages,
+*Prepayment Risk* and *Actuary* rewritten from the pre-November shape; 116 sentences on 54 pages split
+or reworded (a semicolon joining two thoughts, a dash aside, a "see [[Page]]" pointer). It edited 434
+pages. Nine of them went from `verified` to `stale` (*Inflation*, *Prepayment Risk* and seven FM pages);
+the rest were `stale` or `unverified` already. The answerability record follows the pages (rule 13): 286
+requirements re-quoted, and no bank has an item open that it didn't have before. Two pages are left
+out of shape on purpose, pending the maintainer: *Risk Management in Early Civilizations* (a history
+essay) and *Risk as a Commodity* (a stub); nothing links to either.
 
 **What the conversion cost the gates.** Every converted page was edited, so it went `stale` (P4),
 and its sentences were reworded and moved, so the answerability quotes on it went with them. The

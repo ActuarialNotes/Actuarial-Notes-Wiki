@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9255f3b8c3d024571c8d7a12baf87827e8fbea59d689770e6a8e4fae2cf96749
+  content_hash: sha256:c4e3bfc20995f70f662330d392f8477ccf2af12a529371cb8993562b6f11d7bc
   sources:
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), Ch.1 pp.8-11, Ch.2 p.12, p.25 (printed 7-11, 24), Ch.22 pp.302-306, sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶17-20, ¶30-31, ¶36 (PDF pp.34-37), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
@@ -61,7 +61,7 @@ Acquisition costs are deferred and amortised, and reinsurance is shown gross, wi
 > At year end an insurer's gross unpaid losses are $\$500$ million, and $\$120$ million of that is recoverable from reinsurers. It holds $\$900$ million of other admitted assets.
 >
 > > [!answer]-
-> > - SAP reports the loss reserve net of reinsurance; GAAP reports it gross and shows the recoverable as an asset.
+> > - SAP reports the loss reserve net of reinsurance. GAAP reports it gross and shows the recoverable as an asset.
 > > - Under SAP the liability is $500 - 120 = \$380$ million, and total assets stay at $\$900$ million.
 > > - Under GAAP the liability is the gross $\$500$ million, and total assets are $900 + 120 = \$1{,}020$ million.
 > > - Equity is $\$520$ million on both bases, but the GAAP balance sheet is larger on both sides.

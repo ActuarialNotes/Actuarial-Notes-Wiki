@@ -7313,7 +7313,15 @@
        "page": "Pure Endowment",
        "quote": "That is how a deferred annuity is valued, ${}_{n|}\\ddot{a}_x = {}_nE_x\\,\\ddot{a}_{x+n}$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Deferred Annuity",
+      "quote": "A **Deferred Annuity** is an [[Annuity Immediate|annuity-immediate]] or [[Annuity Due|annuity-due]] whose first payment is delayed by a deferral period of $k$ periods.",
+      "note": "Re-quoted after converting the page to the concept-page shape",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",

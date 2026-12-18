@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2408ad19009f697245a85f51b2aff837344c73848d6f48f8253c1559a9e45b62
+  content_hash: sha256:cfd7b30cee0f54c3e0aa3f02cc7c347023283bb91dd327a24453edc0ac747bfc
   sources:
     - "NAIC testimony (Dilweg), House Financial Services, Mar 18 2010, PDF pp.2-6 (FAST tools, Analyst Team, Scoring System, Insurer Profiles, Financial Analysis Handbook stair-step, FAWG), sha256:6b54489519acef3b13de704b7ee457613331d9eb7881c25cb79a9928f9fa9239 — https://financialservices.house.gov/media/file/hearings/111/final_dilweg_testimony_3_18_2010.pdf"
     - "NAIC Model Law on Examinations (#390), examination frequency (not less than once every five years), sha256:0ac0345b424cbe0e28f85c01b9c87b276bdaa967c64dbb2accb192f04e9b46c4 — https://content.naic.org/sites/default/files/model-law-390.pdf"
@@ -55,7 +55,7 @@ Regulators usually act on a finding of **hazardous financial condition**, such a
 > > - The liabilities to liquid assets ratio is still below the 105% at which IRIS flags it, but it has risen 18 points in two years, so the trend is worth watching as well as the level.
 > > - RBC gives no signal. 340% is above every action level, and the P&C trend test applies only between 200% and 300%.
 > > - Rapid growth into an unfamiliar line through a delegated authority is a classic insolvency pattern.
-> > - The analyst therefore escalates on judgement: request the business plan, the MGA agreement and the insurer's controls over it, pricing support, reserving by program, and the reinsurance program; then schedule a **limited-scope examination** of the program's claims and reserves.
+> > - The analyst therefore escalates on judgement: request the business plan, the MGA agreement and the insurer's controls over it, pricing support, reserving by program, and the reinsurance program. The analyst then schedules a **limited-scope examination** of the program's claims and reserves.
 > > - If the exam finds material under-reserving, the regulator can find **hazardous financial condition** and order writings limited or capital added, with RBC still reading "no action".
 
 ## Limits of solvency monitoring

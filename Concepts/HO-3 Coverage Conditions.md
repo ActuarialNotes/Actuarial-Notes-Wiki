@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:64d198dfdcf16b9dc892569cebb728f78b3df73fc2106060868993c090833564
+  content_hash: sha256:84941637f617edfd98bc7e0f4f5a5d1533b2e21684e77875e0f49cb22389b90e
   sources:
     - "ISO Homeowners 3 – Special Form HO 00 03 05 11 (Maine Bureau of Insurance copy), Section II – Conditions A–J and Sections I and II – Conditions A–G, pp.21–24, sha256:ac539e500a5767946452d1e6ad4c4b7dcc395c6c65c48fc3a8ac92a7c330a1d4 — https://www.maine.gov/pfr/insurance/sites/maine.gov.pfr.insurance/files/inline-files/ho00-03-05-11-homeowners3-special-form.pdf"
     - "ISO Personal Auto Policy PP 00 01 09 18 (Virginia SCC specimen), Part F Termination, p.13, sha256:20a8001d97dcc09d70ab2a76579414c3b869ecb4afe23d2446b844ad4c7780c8 — https://www.scc.virginia.gov/media/sccvirginiagov-home/regulated-industries/insurance/insurance-companies/property-casualty-companies/personal-commercial-auto-forms/pp-00-01-09-18.pdf"
@@ -86,10 +86,10 @@ Premium is refunded pro rata, whoever cancels, with the notice or within a reaso
 > [!example]- May the insurer cancel this new policy in each case, with how much notice, and what is refunded in (c)? {Example}
 > An insurer issues a new one-year HO-3 for a premium of $\$1{,}460$ with a 365-day term. It considers cancelling:
 >
-> - (a) on day 30, after an inspection shows the roof is in poor condition;
-> - (b) on day 120, because the insured has made two small claims;
-> - (c) on day 200, after learning the insured concealed a prior fire on the application, a fact that would have stopped it issuing the policy, with 146 days remaining when the cancellation takes effect;
-> - (d) on day 219, for nonpayment.
+> - (a) on day 30, after an inspection shows the roof is in poor condition
+> - (b) on day 120, because the insured has made two small claims
+> - (c) on day 200, after learning the insured concealed a prior fire on the application, a fact that would have stopped it issuing the policy, with 146 days remaining when the cancellation takes effect
+> - (d) on day 219, for nonpayment
 >
 > > [!answer]-
 > > - (a) Yes, with 10 days' notice: in the first 60 days of a new policy the insurer may cancel for any reason.

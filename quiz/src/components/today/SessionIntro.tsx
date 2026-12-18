@@ -15,14 +15,14 @@
 // launches is that plan's ids. Skip (or a tap anywhere, or Esc) ends it, and
 // with reduced motion it shows its last frame for a moment and goes on. The
 // questions share one time cap, so a long session plays no longer than a
-// short one: about three seconds in all.
+// short one: about four seconds in all.
 //
 // It is heard as well as seen, on the desk's cues (docs/sound-design.md, "The
 // session intro"): the concepts dealt, the count put down, each question slid
 // onto the session with a wooden note a rung higher than the last (a pencil
 // tick when it covers a concept first), an open fifth when every concept is
 // covered, and `launch` at the end, finishing the phrase Start's `begin` left
-// open. Every step lands on a grid of sixteenths at 84 bpm, `begin`'s own
+// open. Every step lands on a grid of thirty-seconds at 84 bpm, `begin`'s own
 // tempo, kept against the clock rather than added up from timers.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -51,15 +51,16 @@ const SKIP_GUARD_MS = 400
 const EIGHTH = 60_000 / 84 / 2
 const SIXTEENTH = EIGHTH / 2
 /** The longest the questions may take to drop in, in eighths. */
-const ROWS_EIGHTHS = 5
+const ROWS_EIGHTHS = 7
 /** How long the closing count is held, in eighths. */
-const HOLD_EIGHTHS = 3
+const HOLD_EIGHTHS = 4
 /** At most this many questions are heard landing; the rest land silently. */
 const ROWS_HEARD = 12
 
-/** The step that fits `count` rows in the cap: a sixteenth, a thirty-second, or less for a long session. */
+/** The step that fits `count` rows in the cap: a dotted sixteenth, a sixteenth, a thirty-second, or less for a long session. */
 function rowStep(count: number): number {
   const raw = (ROWS_EIGHTHS * EIGHTH) / Math.max(1, count)
+  if (raw >= 1.5 * SIXTEENTH) return 1.5 * SIXTEENTH
   if (raw >= SIXTEENTH) return SIXTEENTH
   if (raw >= SIXTEENTH / 2) return SIXTEENTH / 2
   return Math.max(16, raw)

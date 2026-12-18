@@ -539,8 +539,9 @@ the fifth as the first question opens. A skip ends it the same way.
 **It keeps time.** Every step lands on a grid of eighths at 84 bpm, the tempo
 `begin`'s taps are spaced on (they are its sixteenths) and the battle music's.
 The clock runs against when the intro opened, not timer after timer, so a late
-timer never pushes the rest off the beat. The questions drop in a sixteenth
-apart, or a thirty-second apart when there are many, all within five eighths;
+timer never pushes the rest off the beat. The questions drop in a dotted
+sixteenth apart, or a sixteenth or thirty-second when there are many, all
+within seven eighths;
 past twenty or so they land faster and silently rather than running long. The step sizes are always longer than
 the cue's throttle, so no cue is swallowed. With reduced motion the steps don't
 play and only `launch` is heard.

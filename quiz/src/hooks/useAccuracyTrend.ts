@@ -130,5 +130,9 @@ export function useAccuracyTrend(examLabel: string | null, questions: readonly Q
     for (const span of ACCURACY_SPANS) out[span] = accuracyTrend(fetched.rows, lookup, today, { span, history: FETCH_DAYS, priorIds })
     return out
   }, [fetched, examLabel, factsById])
-  return { trends, rows: fetched?.rows ?? null, loading }
+  // Asked for and not fetched yet is loading, from the first render: `loading`
+  // is only set by the effect, after it, and a caller that builds once its
+  // inputs have loaded (Today's session) would build without them.
+  const pending = !!userId && active && fetched === null
+  return { trends, rows: fetched?.rows ?? null, loading: loading || pending }
 }

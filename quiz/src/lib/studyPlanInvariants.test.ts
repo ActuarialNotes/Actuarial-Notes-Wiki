@@ -602,7 +602,8 @@ describe('study plan — a learner who does every day\'s plan is ready on the re
         const intros = p.assignments.filter(a => a.scheduledDate === p.generatedDate && (a.initialState === 'new' || a.initialState === 'forgotten'))
         expect(intros.length).toBeLessThanOrEqual(MAX_NEW_PER_DAY)
       }
-    })
+      // A long runway simulates every day's plan: seconds on a slow runner, past the 5 s default.
+    }, 60_000)
   }
 
   it('by the heaviest topics first, the heaviest topic is introduced first', () => {

@@ -216,22 +216,26 @@ This is the part with new logic. Put it in `lib/todaySession.ts`, pure and teste
   `lib/mastery.ts`). No pacing to the exam date.
 - **Carry-over:** what doesn't fit stays outstanding and is offered again tomorrow.
 
-**Starting the session** (built 2026-11-30): Start plays a short intro before the first
-question (`components/today/SessionIntro.tsx`, lazy; about 12 to 20 seconds at its calm pace, each
-beat capped so a big pool or a long session plays no longer; **Skip** at the top ends it, as do a
-tap anywhere and Esc; with reduced motion, its last frame for a moment). One screen, *Picking your
-questions*, grown out of Today's card and filling from the top down. Today's concepts appear first,
-as chips (Learn dashed, Review with its level square, a concept the New-concept rule holds back
-greyed as *Not today*). Then *All questions* with how many there are on them, a count and no list
-(2026-12-02: the list riffling in and scrolling to each pick was cut). Then the session is built:
-the misses first (filling the concepts they are on, 2026-12-07), then each question in turn joining
-*Your session* at the top, the concepts it covers first filling in the plan's tint, pushing the rest
-down until the screen scrolls. A covering question's row says "+N new", a top-up's "tests N".
-Today's plan has no top-up (2026-12-07): it stops once every concept is covered, and a question the
-reader has answered right is asked again only when nothing else covers its concept
-(`lib/sessionDraw.ts`); a length in minutes still fills to its count. Last, "N questions in M minutes", the Fix /
-Learn / Review bar, and the quiz. (It replaced a two-screen version, 2026-11-30, with a ring of
-concepts, a log and a random draw for comparison: too much to read in the time.) The quiz is drawn on Today (`drawSessionQuiz` in `lib/sessionDraw.ts`, named by `planSessionQuiz` in
+**Starting the session** (built 2026-11-30; made short 2026-12-18): Start plays a short intro
+before the first question (`components/today/SessionIntro.tsx`, lazy; about four seconds, the
+questions sharing one time cap so a long session plays no longer; **Skip** at the top ends it, as
+do a tap anywhere and Esc; with reduced motion, its last frame for a moment). Its job is to show
+**which questions were picked, and which of them are new**. One screen, *Picking your questions*,
+grown out of Today's card. Today's concepts land at once at the top, as chips with their level squares, under
+one line: "N questions on today's concepts". Then the session is built below them, a question every dotted sixteenth:
+the misses first, then the questions that cover the rest, then any top-up, each joining *Your
+session* and filling in the concepts it covers first. A question never answered is marked **New**
+(filled number, outlined row, a *New* tag); one answered before is drawn quieter, with *Missed
+before*, *Seen before* or *Seen today* (`questionSeen` in `lib/sessionIntro.ts`); a reader whose
+answers aren't kept (signed out) gets no marks, since nothing can say a question is new to them.
+No counts sit beside the section headings. Last, "N questions · M min", held long
+enough to read, and the quiz. (Before 2026-12-18 it ran 12 to 20 seconds, the concepts dealt one by
+one, a count of every question, and "+N new" meaning concepts covered; it read slowly and never
+said which questions the reader had seen. Before 2026-11-30 it was two screens with a ring of
+concepts, a log and a random draw for comparison.) Today's plan has no top-up (2026-12-07): it
+stops once every concept is covered, and a question the reader has answered right is asked again
+only when nothing else covers its concept (`lib/sessionDraw.ts`); a length in minutes still fills
+to its count. The quiz is drawn on Today (`drawSessionQuiz` in `lib/sessionDraw.ts`, named by `planSessionQuiz` in
 `lib/sessionIntro.ts`, over `selectQuestionsForCoverage`'s `onPick` trace) and handed to the
 builder as ids (`SessionMistakes.quiz`), so what the intro shows is what is asked. It adds one
 rule to the draw: **no question brings in a New concept that isn't one of today's Learn

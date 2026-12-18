@@ -35,6 +35,7 @@ import { loadRevealMode, parseRevealMode } from '@/lib/revealMode'
 import { DIFFICULTY_LEVELS, difficultyFromParam, difficultyLevelsFromParam } from '@/lib/quizDifficulty'
 import { practiceExamSeconds, timeAllowanceSeconds } from '@/lib/quizTiming'
 import { QuizTimer } from '@/components/QuizTimer'
+import { ExamLogo } from '@/components/ExamLogo'
 import { QuizSettingsDialog, type QuizSettings } from '@/components/QuizSettingsButton'
 import { moveScreen, REPLACE_AS_PUSH } from '@/lib/viewTransition'
 import { SWIPE_EVENT, type SwipeDirection } from '@/lib/swipeNav'
@@ -879,6 +880,11 @@ export default function Quiz() {
       : { locked: true as const, onOpen: () => setSheetProPrompt(true) }
 
   const examWord = mode === 'mock-exam' ? 'exam' : 'quiz'
+  // The exam's name for the header's logo: the bank's label where it names the
+  // exam ("Exam 6C"), else the key ("Probability" → "Exam P", CAS-5 → "Exam 5").
+  const examName = currentQuestion.exam.startsWith('Exam ')
+    ? currentQuestion.exam
+    : examLogoKey ? `Exam ${examLogoKey.replace(/^CAS-/, '')}` : currentQuestion.exam
 
   return (
     <>
@@ -901,6 +907,18 @@ export default function Quiz() {
         >
           <X aria-hidden="true" strokeWidth={2.5} className="h-[22px] w-[22px]" />
         </button>
+        {/* The exam this quiz or Practice Exam is on, as its logo. */}
+        {examLogoKey && (
+          <span
+            role="img"
+            aria-label={examName}
+            title={examName}
+            data-testid="session-exam"
+            className="-ml-1 flex shrink-0"
+          >
+            <ExamLogo examKey={examLogoKey} size="sm" />
+          </span>
+        )}
         <SessionProgress
           segments={segments}
           groups={groups}

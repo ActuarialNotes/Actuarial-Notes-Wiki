@@ -4,6 +4,7 @@ import {
   announcementsFor,
   inboxItems,
   itemDate,
+  itemStamp,
   mergeReadMarks,
   newestUnread,
   parseReadMarks,
@@ -99,6 +100,19 @@ describe('itemDate', () => {
   it('drops the year within the year', () => {
     expect(itemDate('2026-12-18', new Date(2026, 11, 20))).toBe('Dec 18')
     expect(itemDate('2025-12-18', new Date(2026, 11, 20))).toBe('Dec 18, 2025')
+  })
+})
+
+describe('itemStamp', () => {
+  const now = new Date(2026, 11, 20, 15)
+  it('stamps the month and day, with the year only when it differs', () => {
+    expect(itemStamp('2026-12-18', now)).toEqual({ month: 'Dec', day: '18', year: null, ago: '2 days ago' })
+    expect(itemStamp('2025-12-18', now)).toMatchObject({ year: '2025', ago: null })
+  })
+  it('says how long ago within the week', () => {
+    expect(itemStamp('2026-12-20', now).ago).toBe('Today')
+    expect(itemStamp('2026-12-19', now).ago).toBe('Yesterday')
+    expect(itemStamp('2026-12-13', now).ago).toBeNull()
   })
 })
 

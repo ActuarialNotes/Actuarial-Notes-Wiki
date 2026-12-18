@@ -4,10 +4,11 @@
 // scrolls to one (Today's "Read more").
 
 import { useEffect, useRef, useState } from 'react'
+import { Bell, Gift } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { usePageLabel } from '@/hooks/useBack'
 import { useNotifications } from '@/hooks/useNotifications'
-import { itemDate } from '@/lib/notifications'
+import { itemDate, itemStamp } from '@/lib/notifications'
 import { YOU_PATH } from '@/lib/you'
 import { cn } from '@/lib/utils'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -41,35 +42,74 @@ export default function Notifications() {
         {items.length === 0 ? (
           <p className="pt-6 text-center text-[16px]" data-testid="notifications-empty">Nothing yet.</p>
         ) : (
-          <ul className="flex flex-col gap-3">
-            {items.map(item => {
+          <ol className="flex flex-col">
+            {items.map((item, i) => {
               const isNew = fresh.has(item.id) || !item.read
+              const stamp = itemStamp(item.at)
+              const last = i === items.length - 1
               return (
                 <li
                   key={item.id}
                   ref={item.id === focus ? focused : undefined}
                   data-testid="notification"
                   data-new={isNew || undefined}
-                  className={cn(OUTLINE_TILE, 'scroll-mt-4 px-4 py-3.5', isNew && 'border-[1.5px] border-foreground')}
+                  className="grid scroll-mt-4 grid-cols-[3.5rem_1fr] gap-x-3.5"
                 >
-                  <p className="flex items-center gap-2 text-[14px]">
-                    <time dateTime={item.at}>{itemDate(item.at)}</time>
-                    {isNew && <span className="rounded-full bg-pick px-2 text-[12px] font-bold leading-5 text-pick-foreground">New</span>}
-                  </p>
-                  <h2 className="mt-1 text-[17px] font-semibold leading-snug">{item.title}</h2>
-                  <div className="mt-1.5 flex flex-col gap-2 text-[15px] leading-normal">
-                    {item.lines.map(line => <p key={line}>{line}</p>)}
-                    {item.note && <p className="italic">“{item.note}”</p>}
+                  {/* The date, stamped like a calendar's page, on a line through the list. */}
+                  <div className="flex flex-col items-center">
+                    <time
+                      dateTime={item.at}
+                      aria-label={itemDate(item.at)}
+                      className={cn(
+                        'flex w-14 flex-col items-center overflow-hidden rounded-[12px] border text-center',
+                        isNew ? 'border-foreground bg-pick text-pick-foreground' : 'border-border bg-ground',
+                      )}
+                    >
+                      <span className={cn(
+                        'w-full py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]',
+                        isNew ? 'bg-pick-foreground/15' : 'border-b border-border',
+                      )}>
+                        {stamp.month}
+                      </span>
+                      <span className="pb-1 pt-0.5 text-[24px] font-bold leading-tight tabular-nums">{stamp.day}</span>
+                      {stamp.year && <span className="-mt-1 pb-1 text-[11px] tabular-nums">{stamp.year}</span>}
+                    </time>
+                    {!last && <span aria-hidden className="mt-1.5 w-px flex-1 bg-border" />}
                   </div>
-                  {item.link && (
-                    <div className="mt-3">
-                      <Link to={item.link.to} className={NOTICE_ACTION}>{item.link.label}</Link>
+                  <article className={cn(
+                    OUTLINE_TILE,
+                    'mb-4 min-w-0 px-4 py-3.5',
+                    isNew && 'border-[1.5px] border-foreground',
+                  )}>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+                      {item.kind === 'pro'
+                        ? <Gift className="size-3.5" aria-hidden />
+                        : <Bell className="size-3.5" aria-hidden />}
+                      <span>{item.kind === 'pro' ? 'Pro' : 'App update'}</span>
+                      {stamp.ago && <><span aria-hidden>·</span><span>{stamp.ago}</span></>}
+                      {isNew && (
+                        <span className="ml-auto rounded-full bg-pick px-2 text-[12px] font-bold leading-5 text-pick-foreground">New</span>
+                      )}
+                    </p>
+                    <h2 className="mt-1.5 text-[18px] font-semibold leading-snug">{item.title}</h2>
+                    <div className="mt-2 flex flex-col gap-2.5 text-[15px] leading-relaxed">
+                      {item.lines.map(line => <p key={line}>{line}</p>)}
                     </div>
-                  )}
+                    {item.note && (
+                      <blockquote className="mt-3 border-l-2 border-foreground pl-3 text-[15px] italic">
+                        {item.note}
+                      </blockquote>
+                    )}
+                    {item.link && (
+                      <div className="mt-3.5">
+                        <Link to={item.link.to} className={NOTICE_ACTION}>{item.link.label}</Link>
+                      </div>
+                    )}
+                  </article>
                 </li>
               )
             })}
-          </ul>
+          </ol>
         )}
       </div>
     </YouScreen>

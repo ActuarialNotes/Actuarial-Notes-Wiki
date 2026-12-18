@@ -133,6 +133,23 @@ export function sameReadMarks(a: ReadMarks, b: ReadMarks): boolean {
 }
 
 /** "Dec 18", or "Dec 18, 2025" in another year. */
+/** The date as the notifications page stamps it: the month over the day, the
+ * year only when it isn't this one, and how long ago within the week. */
+export interface DateStamp { month: string; day: string; year: string | null; ago: string | null }
+
+export function itemStamp(at: string, now: Date = new Date()): DateStamp {
+  const day = at.length === 10 ? new Date(`${at}T00:00:00`) : new Date(at)
+  const start = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.round((start(now) - start(day)) / 86_400_000)
+  const ago = days === 0 ? 'Today' : days === 1 ? 'Yesterday' : days > 1 && days < 7 ? `${days} days ago` : null
+  return {
+    month: day.toLocaleDateString('en-US', { month: 'short' }),
+    day: String(day.getDate()),
+    year: day.getFullYear() === now.getFullYear() ? null : String(day.getFullYear()),
+    ago,
+  }
+}
+
 export function itemDate(at: string, now: Date = new Date()): string {
   const day = at.length === 10 ? new Date(`${at}T00:00:00`) : new Date(at)
   const sameYear = day.getFullYear() === now.getFullYear()

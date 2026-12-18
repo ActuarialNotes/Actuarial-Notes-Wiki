@@ -53,7 +53,7 @@ test.describe('question page', () => {
     const option = page.getByRole('button', { name: 'Option A' })
     await option.click()
     await option.click()
-    await expect(page.getByRole('link', { name: /^Next:/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Next question' })).toBeVisible()
     await expect(page.getByTestId('exam-date-ask')).toHaveCount(0)
     const second = (await events(page)).find(([name]) => name === 'question_page_answered')
     expect(second?.[1]).toMatchObject({ first: false })
@@ -73,7 +73,7 @@ test.describe('question page', () => {
     const option = page.getByRole('button', { name: 'Option A' })
     await option.click()
     await option.click()
-    await expect(page.getByRole('link', { name: /^Next:/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Next question' })).toBeVisible()
     await expect(page.getByTestId('exam-date-ask')).toHaveCount(0)
   })
 

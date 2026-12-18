@@ -1,0 +1,184 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { readdirSync, readFileSync } from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import {
+  creditedLinks,
+  creditedLinksFor,
+  FRESH_AFTER_DAYS,
+  isFreshFor,
+  MIN_MAIN_QUESTIONS,
+  laterAnswer,
+  linkKey,
+  localAnsweredAt,
+  mainConceptLink,
+  mainConceptsByExam,
+  noteLocalAnswered,
+  pruneSeen,
+  withCreditedLinks,
+} from './masteryCredit'
+import { parseAllQuestions } from './questionParser'
+
+const DAY = 24 * 60 * 60 * 1000
+
+function q(id: string, topic: string, links: string[], extra: { exam?: string; off_syllabus?: boolean } = {}) {
+  return { id, exam: extra.exam ?? 'Exam 5', topic, wiki_link: links.map(l => `Concepts/${l.replace(/ /g, '+')}`), off_syllabus: extra.off_syllabus }
+}
+
+describe('linkKey', () => {
+  it('reads a vault link, a bare name and a wiki link alike', () => {
+    expect(linkKey('Concepts/Bayes+Theorem')).toBe('bayes theorem')
+    expect(linkKey('Bayes Theorem.md')).toBe('bayes theorem')
+    expect(linkKey('[[Bayes Theorem|Bayes]]')).toBe('bayes theorem')
+  })
+})
+
+describe('mainConceptLink', () => {
+  it('is the link its topic names, wherever it is listed', () => {
+    expect(mainConceptLink(q('a', 'Severity', ['Frequency', 'Severity']))).toBe('Concepts/Severity')
+  })
+
+  it('is the first link when the topic names none', () => {
+    expect(mainConceptLink(q('a', 'Risk Management', ['Reinsurance', 'Business Risk']))).toBe('Concepts/Reinsurance')
+  })
+
+  it('is nothing for an untagged question', () => {
+    expect(mainConceptLink(q('a', 'x', []))).toBeNull()
+  })
+})
+
+describe('creditedLinksFor', () => {
+  const bank = [
+    q('a', 'Pure Premium', ['Pure Premium', 'Frequency', 'Exposure Base']),
+    q('b', 'Frequency', ['Frequency', 'Severity']),
+    q('c', 'Off', ['Exposure Base'], { off_syllabus: true }),
+  ]
+  const mains = mainConceptsByExam(bank)
+
+  it('credits the main concept and the tagged concepts few questions mainly test', () => {
+    // Frequency is the main concept of b alone, fewer than MIN_MAIN_QUESTIONS,
+    // so a's answer credits it too; Exposure Base is the main concept only of a
+    // question kept off the syllabus.
+    expect(creditedLinksFor(bank[0], mains)).toEqual(['Concepts/Pure+Premium', 'Concepts/Frequency', 'Concepts/Exposure+Base'])
+    expect(creditedLinksFor(bank[1], mains)).toEqual(['Concepts/Frequency', 'Concepts/Severity'])
+  })
+
+  it('leaves alone a tagged concept enough questions mainly test', () => {
+    const many = Array.from({ length: MIN_MAIN_QUESTIONS }, (_, i) => q(`f${i}`, 'Frequency', ['Frequency']))
+    const withMany = [...bank, ...many]
+    expect(creditedLinksFor(bank[0], mainConceptsByExam(withMany))).toEqual(['Concepts/Pure+Premium', 'Concepts/Exposure+Base'])
+  })
+
+  it('reads each bank on its own', () => {
+    const other = q('d', 'Severity', ['Severity', 'Frequency'], { exam: 'Exam P' })
+    const both = mainConceptsByExam([...bank, other])
+    // On Exam P nothing mainly tests Frequency.
+    expect(creditedLinksFor(other, both)).toEqual(['Concepts/Severity', 'Concepts/Frequency'])
+  })
+
+  it('falls back to every link for a question the bank did not annotate', () => {
+    expect(creditedLinks({ wiki_link: ['x', 'y'] })).toEqual(['x', 'y'])
+    expect(creditedLinks({ wiki_link: ['x', 'y'], credited: ['x'] })).toEqual(['x'])
+  })
+})
+
+describe('isFreshFor', () => {
+  const at = new Date('2026-12-01T12:00:00Z')
+  const ago = (ms: number) => new Date(at.getTime() - ms).toISOString()
+
+  it('counts a question never answered, at any level', () => {
+    expect(isFreshFor('level3', undefined, at)).toBe(true)
+    expect(isFreshFor('new', null, at)).toBe(true)
+  })
+
+  it('never counts a question answered earlier the same day', () => {
+    expect(isFreshFor('new', ago(60_000), at)).toBe(false)
+  })
+
+  it('counts a question again after a day at New, and after its window at each level', () => {
+    expect(isFreshFor('new', ago(DAY), at)).toBe(true)
+    expect(isFreshFor('forgotten', ago(DAY), at)).toBe(true)
+    for (const state of ['level1', 'level2', 'level3'] as const) {
+      const days = FRESH_AFTER_DAYS[state]
+      expect(isFreshFor(state, ago(days * DAY), at)).toBe(true)
+      expect(isFreshFor(state, ago(days * DAY - 1), at)).toBe(false)
+    }
+  })
+
+  it('keeps every window shorter than the level takes to fade', () => {
+    expect(FRESH_AFTER_DAYS.level1).toBeLessThan(7)
+    expect(FRESH_AFTER_DAYS.level2).toBeLessThan(14)
+    expect(FRESH_AFTER_DAYS.level3).toBeLessThan(30)
+  })
+})
+
+describe("this browser's record", () => {
+  beforeEach(() => {
+    const store = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v) },
+      removeItem: (k: string) => { store.delete(k) },
+      clear: () => store.clear(),
+    })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('keeps each owner apart and forgets answers outside the window', () => {
+    const now = new Date('2026-12-01T12:00:00Z')
+    noteLocalAnswered('u1', ['q1'], new Date(now.getTime() - 30 * DAY))
+    noteLocalAnswered('u1', ['q2'], now)
+    noteLocalAnswered('', ['q3'], now)
+    expect([...localAnsweredAt('u1').keys()]).toEqual(['q2'])
+    expect([...localAnsweredAt('').keys()]).toEqual(['q3'])
+  })
+
+  it('prunes and compares answer times', () => {
+    const now = new Date('2026-12-01T12:00:00Z')
+    expect(pruneSeen({ a: '2026-11-30T00:00:00.000Z', b: '2026-10-01T00:00:00.000Z' }, now)).toEqual({ a: '2026-11-30T00:00:00.000Z' })
+    expect(laterAnswer('2026-11-01', '2026-11-02')).toBe('2026-11-02')
+    expect(laterAnswer(undefined, '2026-11-02')).toBe('2026-11-02')
+  })
+})
+
+// The bank itself: every served question credits something, and every concept
+// a bank tags can be moved by some question in it — the rule must not strand a
+// concept at New the way the hard-question gate on Level 3 once did.
+describe('the question bank', () => {
+  const root = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'), 'questions')
+  const raw: string[] = []
+  for (const dir of readdirSync(root, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue
+    for (const f of readdirSync(path.join(root, dir.name))) {
+      if (f.endsWith('.md')) raw.push(readFileSync(path.join(root, dir.name, f), 'utf-8'))
+    }
+  }
+  const bank = parseAllQuestions(raw).filter(x => !x.off_syllabus)
+
+  it('annotates every question when it is parsed', () => {
+    expect(bank.every(x => Array.isArray(x.credited))).toBe(true)
+    const tagged = bank.filter(x => x.wiki_link.length > 0)
+    expect(tagged.filter(x => x.credited!.length === 0).map(x => x.id)).toEqual([])
+  })
+
+  it('leaves no tagged concept that no answer can move', () => {
+    const stranded: string[] = []
+    const byExam = new Map<string, { tagged: Set<string>; credited: Set<string> }>()
+    for (const x of bank) {
+      const e = byExam.get(x.exam) ?? { tagged: new Set(), credited: new Set() }
+      byExam.set(x.exam, e)
+      for (const l of x.wiki_link) e.tagged.add(linkKey(l))
+      for (const l of x.credited!) e.credited.add(linkKey(l))
+    }
+    for (const [exam, e] of byExam) for (const c of e.tagged) if (!e.credited.has(c)) stranded.push(`${exam}: ${c}`)
+    expect(stranded).toEqual([])
+  })
+
+  it('credits fewer concepts than are tagged', () => {
+    const tagged = bank.reduce((n, x) => n + x.wiki_link.length, 0)
+    const credited = bank.reduce((n, x) => n + x.credited!.length, 0)
+    expect(credited).toBeLessThan(tagged)
+    // withCreditedLinks is what parseAllQuestions applies.
+    expect(withCreditedLinks(bank)[0].credited).toEqual(bank[0].credited)
+  })
+})

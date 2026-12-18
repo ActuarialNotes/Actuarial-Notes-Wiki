@@ -364,6 +364,25 @@ before touching that area**:
   it by `duplicationContracts.test.ts`; a send log (`exam_countdown_emails`) and an opt-out
   (`user_email_prefs.exam_countdown_email`, signed one-click link). It only dry-runs until
   `EXAM_COUNTDOWN_EMAIL_LIVE=on`, which waits on D47 (consent).
+- `docs/pro-extensions.md` — **Pro extended by hand**: `quiz/scripts/extend-pro.mjs --email …`
+  gives an account Pro through its next exam sitting (`planSittingExtension` in
+  `lib/proExtension.ts`, read off `data/examSittings.ts`), through the `extend-pro` edge function
+  (`PRO_GRANT_SECRET`; only adds time, refuses a Stripe-billed account), which records a
+  `pro_extensions` row and emails the reader. The extension is a notification
+  (`docs/notifications.md`), Today's notice until it is read, and Settings' Pro row says the
+  last day ("Until Feb 15, 2027").
+- `docs/notifications.md` — **notifications**: what the app tells a reader it has done, at
+  `/you/notifications` (`pages/Notifications.tsx`), newest first and kept to read again. Two
+  sources: authored announcements of a change to the app (`data/announcements.ts`, an id never
+  reused; `audience: 'existing'` only for a reader who started before its date — the account's
+  creation, or a visitor's first answer in the browser) and the account's Pro extensions. The
+  newest unread item is Today's notice (`components/today/NotificationNotice.tsx`, its ✕ marks it
+  read), and while any is unread a dot sits on the character's ring (the profile button, the
+  rail) with a count in the account menu and on You's Notifications row. Read marks are kept in
+  the browser and `user_metadata.notifications_read` (`stores/notifications.ts`, joined on
+  sign-in by `components/NotificationSync.tsx`); a Pro item read is also marked seen on its row.
+  Logic `lib/notifications.ts`, pure and tested; the flows are in `e2e/you.spec.ts`. **A change a
+  reader would notice in how their levels, plan or scores behave gets an announcement.**
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).
@@ -1780,11 +1799,13 @@ Other important `lib/` modules:
   the concept popup.
 - `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
-  plan by) draws today's session as one quiz — the misses, crediting the concepts they are on; the
+  plan by) draws today's session as one quiz. A question covers only the concepts an answer on it
+  would move (`credited`, and only those it is fresh for at the concept's level — `isFreshFor` in
+  `lib/masteryCredit.ts`, below): the misses, a fresh one crediting its concepts and a recent one covering nothing; the
   fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
-  pick), reaching first for one never answered or missed last time, then one **answered right
-  before** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
-  one answered today (`QuestionHistory` from `useQuestionAttempts`); and a top-up only for a
+  pick), reaching first for one never answered or fresh again, then one **answered
+  too recently** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
+  one answered today (`QuestionHistory` from `useQuestionAttempts` and the browser's record); and a top-up only for a
   length in minutes (`fill`). `planSessionQuiz` (`sessionIntro.ts`) names each question and
   returns the record the intro plays (the pool, each pick and what it covered first, the
   questions held back). One more rule: no question brings in a New concept outside today's
@@ -1807,6 +1828,20 @@ Other important `lib/` modules:
   and is no part of Done. A resource page's link is a mention, not always where a concept is
   taught, which is the open content item (roadmap L30). Pure and tested;
   `e2e/today-readings.spec.ts`.
+- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "What an
+  answer counts for"): an answer moves a question's **main concept** (the one its `topic` names, else
+  its first link) and any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
+  mainly test — never every tagged concept — worked out when the bank is parsed (`withCreditedLinks`
+  in `parseAllQuestions`, carried as `Question.credited`; nothing is written to a question file).
+  And only a **fresh** answer moves a level: the window grows with the concept's level
+  (`FRESH_AFTER_DAYS`: another day at New, 3 days at Level 1, 7 at Level 2, 14 at Level 3, each
+  shorter than the level's decay; `isFreshFor`, read by `applyAnswer` from `lastAnsweredAt`), judged
+  from `question_responses` and this browser's own record (`localAnsweredAt`). A second fresh miss in
+  a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). Coverage
+  (`selectQuestionsForCoverage`, `drawSessionQuiz`) counts only credited, fresh concepts, and Today
+  offers only concepts some question would move (`movableConcepts`). Don't lengthen a window past
+  its level's decay: a concept with few questions could then never reach Level 3.
+  `masteryCredit.test.ts` holds the bank to leaving no tagged concept that no answer can move.
 - `examFocus.ts` — the **exam in focus** and the **exam switcher** (`docs/redesign-spec.md` §6
   and §8, Phase E, built). One exam every place opens on: always one of the reader's exams, the
   one last used (`resolveFocus`; the nearest date the first time), kept on the account

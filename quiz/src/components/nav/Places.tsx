@@ -13,12 +13,13 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
 import { ProBadge } from '@/components/ProBadge'
 import { BannerPill } from '@/components/BannerArt'
-import { ProfileButton, ProfileRing, useProfileName } from '@/components/nav/ProfileButton'
+import { ProfileButton, ProfileRing, UnreadDot, useProfileName } from '@/components/nav/ProfileButton'
 import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
 import { useAuth } from '@/hooks/useAuth'
 import { backLabel, type Back } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useSubscription } from '@/hooks/useSubscription'
+import { useNotifications } from '@/hooks/useNotifications'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { useFeedback } from '@/stores/feedback'
 import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
@@ -304,6 +305,7 @@ function RailYou() {
   const { user } = useAuth()
   const { isPro, isBetaTester } = useSubscription()
   const { name } = useProfileName()
+  const { unread } = useNotifications()
   const { pathname } = useLocation()
   const banner = parseBanner(user?.user_metadata?.banner_data as string | undefined)
   const designation = DESIGNATION_BANNERS.find(b => b.id === banner?.id)
@@ -320,12 +322,15 @@ function RailYou() {
     <div className="flex items-center gap-2">
       <Link
         to={YOU_PATH}
-        aria-label={user ? `You, ${name}` : 'You'}
+        aria-label={`${user ? `You, ${name}` : 'You'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
         aria-current={pathname === YOU_PATH ? 'page' : undefined}
         data-testid="rail-you"
         className={cn('flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-base font-medium hover:bg-foreground/10', FOCUS)}
       >
-        <ProfileRing size={34} />
+        <span className="relative shrink-0">
+          <ProfileRing size={34} />
+          {unread > 0 && <UnreadDot className="-right-0.5 -top-0.5" />}
+        </span>
         {/* The name is never cut short: it has the line to itself, wrapping if it
             must, and the designation and Pro tags sit on the line under it. */}
         <span className="flex min-w-0 flex-1 flex-col gap-1">

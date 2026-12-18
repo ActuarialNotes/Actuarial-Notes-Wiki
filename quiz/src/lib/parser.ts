@@ -42,6 +42,12 @@ export interface Question {
   difficulty: Difficulty
   type: QuestionType
   wiki_link: string[]  // normalized to array; single-string frontmatter becomes [string]
+  /**
+   * The links an answer on it moves the level of: its main concept and any
+   * tagged concept no question in its bank mainly tests (lib/masteryCredit.ts).
+   * Worked out when the bank is parsed; absent on a question made elsewhere.
+   */
+  credited?: string[]
   answer: string       // '' for multi-part (answers live in parts[])
   explanation: string  // '' for multi-part
   points: number

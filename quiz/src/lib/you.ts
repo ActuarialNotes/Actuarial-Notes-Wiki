@@ -10,6 +10,7 @@ export const LEAGUE_PATH = '/you/league'
 export const STICKERS_PATH = '/you/stickers'
 export const SETTINGS_PATH = '/settings'
 export const ABOUT_PATH = '/you/about'
+export const NOTIFICATIONS_PATH = '/you/notifications'
 
 /** The league's address for one exam (an exam_progress key). */
 export function leaguePath(examKey?: string | null): string {
@@ -21,9 +22,15 @@ export function stickerPath(id?: string | null): string {
   return id ? `${STICKERS_PATH}?sticker=${encodeURIComponent(id)}` : STICKERS_PATH
 }
 
+/** The notifications, opened on one item when given its id. */
+export function notificationPath(id?: string | null): string {
+  return id ? `${NOTIFICATIONS_PATH}?item=${encodeURIComponent(id)}` : NOTIFICATIONS_PATH
+}
+
 /** Whether a path is one of You's screens, which draw their own top row. */
 export function isYouRoute(pathname: string): boolean {
   return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
+    || pathname === NOTIFICATIONS_PATH
     || pathname === ABOUT_PATH || pathname.startsWith(`${ABOUT_PATH}/`)
 }
 
@@ -137,6 +144,15 @@ export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBi
 }
 
 /**
+ * What the Pro row prints: Pro from a code (or extended by hand) shows the
+ * day it ends, "Until Feb 15, 2027", since nothing renews it. `ends` is that
+ * day already printed, null when the row has no end.
+ */
+export function proRowText(value: ProRowValue, ends: string | null): string {
+  return value === 'From a code' && ends ? `Until ${ends}` : value
+}
+
+/**
  * What the Pro sheet says, and whether it has the billing page's button.
  * `date` is the period's end, already printed (null when the row has none).
  */
@@ -146,6 +162,11 @@ export function proSheetText(plan: {
   paymentDue: boolean
   endsAtPeriodEnd: boolean
   date: string | null
+  /**
+   * Set when the end is an extension the maintainer gave
+   * (docs/pro-extensions.md): the line saying what it was for.
+   */
+  extended?: string | null
 }): { lines: string[]; manage: boolean } {
   const { date } = plan
   if (plan.paymentDue) {
@@ -172,6 +193,12 @@ export function proSheetText(plan: {
         'Change your card, switch plans or cancel on the billing page.',
       ],
       manage: true,
+    }
+  }
+  if (plan.extended) {
+    return {
+      lines: [...(date ? [`Expires ${date}.`] : []), plan.extended],
+      manage: false,
     }
   }
   return {

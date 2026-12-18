@@ -60,7 +60,8 @@ import { focusFirst } from '@/lib/analyticsInsights'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
-import { drawSessionQuiz, type QuestionHistory } from '@/lib/sessionDraw'
+import { drawSessionQuiz, movableConcepts, type QuestionHistory } from '@/lib/sessionDraw'
+import { localAnsweredAt } from '@/lib/masteryCredit'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 /** Outstanding misses read for Fix: everything waiting, bounded. */
@@ -178,11 +179,19 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // Each question's last answer: a question answered right is asked again only
   // when nothing else covers its concept (`lib/sessionDraw.ts`).
   const { byQuestionId: attempts, loading: attemptsLoading, tracked } = useQuestionAttempts()
+  // A visitor's answers are only in this browser's record (lib/masteryCredit.ts),
+  // which also stands in for an account's while its history loads.
   const history = useMemo(() => {
     const map = new Map<string, QuestionHistory>()
     for (const [id, a] of attempts) map.set(id, { lastCorrect: a.last_correct, lastAnsweredAt: a.last_answered_at })
+    for (const [id, at] of localAnsweredAt(userId ?? '')) {
+      const known = map.get(id)
+      if (!known || known.lastAnsweredAt < at) map.set(id, { lastCorrect: known?.lastCorrect ?? false, lastAnsweredAt: at })
+    }
     return map
-  }, [attempts])
+    // todayAnsweredIds: a quiz finished here has written to the browser's record.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempts, userId, todayAnsweredIds])
 
   const pace = paceForExam(examLabel)
   const examQuestions = useMemo(
@@ -241,6 +250,11 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     return set
   }, [examQuestions, todayAnsweredIds])
 
+  const movable = useMemo(
+    () => movableConcepts(examQuestions, standings, history, todayAnsweredIds, now),
+    [examQuestions, standings, history, todayAnsweredIds, now],
+  )
+
   const supply = useMemo<SessionSupply>(() => {
     // Oldest first (the hook hands the misses newest first), with the Biggest
     // win's misses ahead of the rest.
@@ -250,9 +264,11 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       focusConcept,
     )
     // The next New concepts in syllabus order, and the concepts closest to
-    // stepping down a level. Where the exam has a bank, only concepts it can
-    // ask a question on, since the session is a quiz.
-    const pool = quizzable.size > 0 ? standings.filter(c => quizzable.has(c.name.toLowerCase())) : standings
+    // stepping down a level. Where the exam has a bank, only concepts some
+    // question would move today (`movableConcepts`), since the session is a
+    // quiz: a concept whose questions were all answered too recently for its
+    // level would stay first in Learn and hold up every concept after it.
+    const pool = quizzable.size > 0 ? standings.filter(c => movable.has(c.name.toLowerCase())) : standings
     const freeLearn = learnCandidates(pool)
     const freeReview = reviewCandidates(pool, now, today, iso => localDayKey(new Date(iso)))
     if (plan) {
@@ -272,7 +288,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       const learnKeys = new Set(learn.map(n => n.toLowerCase()))
       const newNow = new Set(freeLearn.map(n => n.toLowerCase()))
       const upcoming = plan.status === 'review_mode' ? [] : plan.assignments
-        .filter(a => a.scheduledDate > today && newNow.has(a.conceptName.toLowerCase()) && askable(a.conceptName))
+        .filter(a => a.scheduledDate > today && newNow.has(a.conceptName.toLowerCase()) && askable(a.conceptName) && movable.has(a.conceptName.toLowerCase()))
         .sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate))
         .map(a => a.conceptName)
       return {
@@ -286,7 +302,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       }
     }
     return { mistakes: outstanding, learn: freeLearn, review: freeReview }
-  }, [mistakes, focusConcept, plan, planDone, today, standings, quizzable, now])
+  }, [mistakes, focusConcept, plan, planDone, today, standings, quizzable, movable, now])
 
   /**
    * Questions the quiz for these misses and concepts takes when it stops once

@@ -6,14 +6,22 @@
 //
 // The draw:
 //
-// 1. **The misses come first, and they count.** A missed question tagged with
-//    one of today's concepts covers it, so no second question is drawn for it.
+// A question covers a concept only if an answer on it would move that
+// concept's level: the concepts it credits (`creditedLinks`, its main concept
+// and the tagged concepts few questions mainly test), not every one it is
+// tagged with — and only those it is fresh for: never answered, or last
+// answered long enough ago for the concept's level (`isFreshFor`,
+// lib/masteryCredit.ts).
+//
+// 1. **The misses come first, and an old one counts.** A missed question that
+//    is fresh again covers the concepts it is fresh for, so no second question
+//    is drawn for them. A miss answered too recently is asked to fix it, and
+//    covers nothing: answering it again moves no level.
 // 2. **Then the fewest questions that touch every concept left**
 //    (`selectQuestionsForCoverage`, greedy), reaching for a question in this
-//    order: one never answered or missed last time (the never-answered winning
-//    a tie); one answered right before, the longest ago first (asked again
-//    only when nothing else covers the concept, which is when going over it
-//    again is worth it); one answered today.
+//    order: one never answered (winning a tie) or fresh again for a concept of
+//    today's; one answered too recently, the longest ago first (asked again
+//    only when nothing else covers the concept); one answered today.
 // 3. **No question brings in a New concept that isn't one of today's Learn
 //    concepts**, so the session's new concepts are the ones its card names. A
 //    question held back that way is used only when nothing else covers a
@@ -24,6 +32,7 @@
 
 import type { MasteryState } from './mastery'
 import type { Question } from './parser'
+import { creditedLinks, isFreshFor } from './masteryCredit'
 import { linkedConcept } from './quizBuilder'
 import { sessionQuizSteps, type QuizSteps } from './sessionSteps'
 import { selectQuestionsForCoverage, type CoveragePick } from './studyPlan'
@@ -64,6 +73,8 @@ export interface SessionDrawInput {
   history?: ReadonlyMap<string, QuestionHistory>
   /** Every syllabus concept and its level today: what decides "New". */
   standings: readonly SessionStanding[]
+  /** When the draw is made: what decides which answers are inside the window. Defaults to now. */
+  now?: Date
 }
 
 export interface DrawConcept {
@@ -91,7 +102,7 @@ export interface DrawPick {
   ties: number
   /** A held-back question, taken because nothing else was left. */
   overCap: boolean
-  /** Answered right before: asked again because nothing else covered a concept, or to fill. */
+  /** Answered inside the window: asked again because nothing else covered a concept, or to fill. */
   repeat: boolean
 }
 
@@ -111,32 +122,36 @@ export interface SessionDraw {
 }
 
 /**
- * The order a question is reached for: never answered or missed last time,
- * answered right (the longest ago first), answered today.
+ * The order a question is reached for: never answered, then fresh again for a
+ * concept of today's, then answered too recently (the longest ago first), then
+ * answered today. Only the first two can move a level, and in them a question
+ * covers only the concepts it is fresh for (`freshLinks`).
  */
-function preferenceTiers<T extends { id: string }>(
-  qs: readonly T[],
+function preferenceTiers(
+  qs: readonly Question[],
   seenIds: ReadonlySet<string>,
   history: ReadonlyMap<string, QuestionHistory>,
-): { tier: T[]; repeat: boolean }[] {
-  const fresh: T[] = []
-  const missed: T[] = []
-  const right: T[] = []
-  const today: T[] = []
+  freshLinks: (q: Question) => string[],
+): { tier: Question[]; repeat: boolean }[] {
+  const never: Question[] = []
+  const old: Question[] = []
+  const recent: Question[] = []
+  const today: Question[] = []
   for (const q of qs) {
     if (seenIds.has(q.id)) { today.push(q); continue }
     const h = history.get(q.id)
-    if (!h) fresh.push(q)
-    else if (h.lastCorrect) right.push(q)
-    else missed.push(q)
+    if (!h) { never.push(q); continue }
+    const links = freshLinks(q)
+    if (links.length > 0) old.push({ ...q, credited: links })
+    else recent.push(q)
   }
-  // Stable: questions answered right at the same moment keep the bank's order.
-  right.sort((a, b) => history.get(a.id)!.lastAnsweredAt.localeCompare(history.get(b.id)!.lastAnsweredAt))
-  // Never answered and missed last time are one tier, so the cover still takes
-  // the fewest questions; the never-answered come first and win a tie.
+  // Stable: questions answered at the same moment keep the bank's order.
+  recent.sort((a, b) => history.get(a.id)!.lastAnsweredAt.localeCompare(history.get(b.id)!.lastAnsweredAt))
+  // Never answered and fresh again are one tier, so the cover still takes the
+  // fewest questions; the never-answered come first and win a tie.
   return [
-    { tier: [...fresh, ...missed], repeat: false },
-    { tier: right, repeat: true },
+    { tier: [...never, ...old], repeat: false },
+    { tier: recent, repeat: true },
     { tier: today, repeat: false },
   ]
 }
@@ -144,6 +159,7 @@ function preferenceTiers<T extends { id: string }>(
 /** Today's session as one quiz, with the record of how it was drawn. */
 export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
   const history = input.history ?? new Map<string, QuestionHistory>()
+  const now = input.now ?? new Date()
   const stateOf = new Map(input.standings.map(s => [s.name.toLowerCase(), s]))
   const learnKeys = new Set(input.learn.map(c => c.toLowerCase()))
   const concepts: DrawConcept[] = [
@@ -157,13 +173,26 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
   const fixing = new Set(input.fix.map(f => f.id))
   const byId = new Map(input.questions.map(q => [q.id, q]))
   const onToday = (q: Question) =>
-    [...new Set(q.wiki_link.map(linkedConcept).map(k => index.get(k)).filter((i): i is number => i !== undefined))]
+    [...new Set(creditedLinks(q).map(linkedConcept).map(k => index.get(k)).filter((i): i is number => i !== undefined))]
       .sort((a, b) => a - b)
 
-  // The misses cover the concepts they are tagged with.
+  // The credited links of today's concepts an answer on `q` would move: those
+  // it is fresh for at the concept's level today.
+  const freshLinks = (q: Question): string[] => {
+    if (input.seenIds.has(q.id)) return []
+    const last = history.get(q.id)?.lastAnsweredAt
+    return creditedLinks(q).filter(link => {
+      const i = index.get(linkedConcept(link))
+      return i !== undefined && isFreshFor(concepts[i].state, last, now)
+    })
+  }
+
+  // A miss fresh again covers the concepts it is fresh for; one answered too
+  // recently moves no level, so covers nothing.
   const covered = new Set<number>()
   const fix = input.fix.filter(f => byId.has(f.id)).map(f => {
-    const on = onToday(byId.get(f.id)!).filter(i => !covered.has(i))
+    const fresh = new Set(freshLinks(byId.get(f.id)!).map(linkedConcept).map(k => index.get(k)))
+    const on = onToday(byId.get(f.id)!).filter(i => fresh.has(i) && !covered.has(i))
     for (const i of on) covered.add(i)
     return { id: f.id, concept: f.concept, covered: on }
   })
@@ -198,7 +227,7 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
   // Cover what the misses left, one tier at a time: the allowed questions
   // first, then, only for what is still left, the held-back ones.
   for (const [group, overCap] of [[allowed, false], [heldQs, true]] as const) {
-    for (const { tier, repeat } of preferenceTiers(group, input.seenIds, history)) {
+    for (const { tier, repeat } of preferenceTiers(group, input.seenIds, history, freshLinks)) {
       const left = names.filter((_, i) => !covered.has(i))
       if (left.length === 0) break
       const record = (p: CoveragePick) => {
@@ -219,7 +248,7 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
     const target = Math.max(input.count, chosen.length)
     const score = (q: Question) => onToday(q).length
     outer: for (const [group, overCap] of [[allowed, false], [heldQs, true]] as const) {
-      for (const { tier, repeat } of preferenceTiers(group.filter(q => !taken.has(q.id)), input.seenIds, history)) {
+      for (const { tier, repeat } of preferenceTiers(group.filter(q => !taken.has(q.id)), input.seenIds, history, freshLinks)) {
         // Stable: equal scores keep the tier's order (the oldest right answer first).
         for (const q of [...tier].sort((a, b) => score(b) - score(a))) {
           if (chosen.length >= target) break outer
@@ -246,4 +275,33 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
     held: { count: heldIds.size, concept: heldConcept, conceptCount: heldConceptCount },
     picks,
   }
+}
+
+/**
+ * The concepts, lower-cased, that some question would move today: one that
+ * credits the concept and is fresh for it at its level (`isFreshFor`), not
+ * answered today. Today offers only these as Learn and Review: a concept whose
+ * every question was answered too recently would hold its place in Learn and
+ * move nothing, and every concept after it would wait.
+ */
+export function movableConcepts(
+  questions: readonly Question[],
+  standings: readonly SessionStanding[],
+  history: ReadonlyMap<string, QuestionHistory>,
+  seenIds: ReadonlySet<string>,
+  now: Date,
+): Set<string> {
+  const stateOf = new Map(standings.map(s => [s.name.toLowerCase(), s.state]))
+  const out = new Set<string>()
+  for (const q of questions) {
+    if (seenIds.has(q.id)) continue
+    const last = history.get(q.id)?.lastAnsweredAt
+    for (const link of creditedLinks(q)) {
+      const key = linkedConcept(link)
+      if (out.has(key)) continue
+      const state = stateOf.get(key)
+      if (state && isFreshFor(state, last, now)) out.add(key)
+    }
+  }
+  return out
 }

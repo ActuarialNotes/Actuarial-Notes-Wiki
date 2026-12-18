@@ -30,6 +30,7 @@ import { FeedbackHost } from '@/components/feedback/FeedbackHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
+import { NotificationSync } from '@/components/NotificationSync'
 import { StickerToast } from '@/components/stickers/StickerToast'
 import AnalyticsTracker from '@/components/AnalyticsTracker'
 import Toast from '@/components/Toast'
@@ -114,6 +115,7 @@ const { Component: Settings, preload: loadSettings } = lazyRoute(() => import('@
 const { Component: You, preload: loadYou } = lazyRoute(() => import('@/pages/You'))
 const { Component: League, preload: loadLeague } = lazyRoute(() => import('@/pages/League'))
 const { Component: Stickers, preload: loadStickers } = lazyRoute(() => import('@/pages/Stickers'))
+const { Component: Notifications, preload: loadNotifications } = lazyRoute(() => import('@/pages/Notifications'))
 const { Component: About, preload: loadAbout } = lazyRoute(() => import('@/pages/About'))
 const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pages/Search'))
 const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
@@ -172,6 +174,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you') return loadYou()
   if (route === '/you/league') return loadLeague()
   if (route === '/you/stickers') return loadStickers()
+  if (route === '/you/notifications') return loadNotifications()
   if (route === '/you/about' || route.startsWith('/you/about/')) return loadAbout()
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
@@ -568,6 +571,7 @@ export default function App({ initialSession }: { initialSession: Session | null
       <AuthProvider initialSession={initialSession}>
         <FlashcardSync />
         <StickerSync />
+        <NotificationSync />
         <ExamProgressProvider>
           <AnalyticsTracker />
           <GlobalKeyHandler />
@@ -614,6 +618,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><You /></Suspense></ErrorBoundary>} />
                 <Route path="/you/league" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><League /></Suspense></ErrorBoundary>} />
                 <Route path="/you/stickers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Stickers /></Suspense></ErrorBoundary>} />
+                <Route path="/you/notifications" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Notifications /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about/:section" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/upgrade" element={<Suspense fallback={<WikiFallback />}><Upgrade /></Suspense>} />

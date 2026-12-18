@@ -791,6 +791,14 @@ export function daysUntilScheduled(conceptName: string, plan: StudyPlan | null):
 interface CoverageQuestion {
   id: string
   wiki_link: string[]
+  /** The links an answer on it moves (lib/masteryCredit.ts); every link when absent. */
+  credited?: string[]
+}
+
+// What a question covers: the concepts an answer on it would move a level of,
+// not every concept it is tagged with (lib/masteryCredit.ts).
+function coveredNames(q: CoverageQuestion): Set<string> {
+  return linkedConceptNames(q.credited ?? q.wiki_link)
 }
 
 // Resolve a question's wiki_link entries to the lowercased concept names they
@@ -877,7 +885,7 @@ export function selectQuestionsForCoverage<T extends CoverageQuestion>(
       let bestCovered: Set<string> = new Set()
       let ties = 0
       for (let i = 0; i < pool.length; i++) {
-        const covered = new Set([...linkedConceptNames(pool[i].wiki_link)].filter(c => uncovered.has(c)))
+        const covered = new Set([...coveredNames(pool[i])].filter(c => uncovered.has(c)))
         if (covered.size > bestCovered.size) {
           bestCovered = covered
           bestIdx = i
@@ -896,8 +904,8 @@ export function selectQuestionsForCoverage<T extends CoverageQuestion>(
     for (const pool of pools) {
       if (selected.length >= count) break
       pool.sort((a, b) => {
-        const scoreA = [...linkedConceptNames(a.wiki_link)].filter(c => conceptSet.has(c)).length
-        const scoreB = [...linkedConceptNames(b.wiki_link)].filter(c => conceptSet.has(c)).length
+        const scoreA = [...coveredNames(a)].filter(c => conceptSet.has(c)).length
+        const scoreB = [...coveredNames(b)].filter(c => conceptSet.has(c)).length
         return scoreB - scoreA
       })
       for (const q of pool) {

@@ -364,6 +364,12 @@ before touching that area**:
   it by `duplicationContracts.test.ts`; a send log (`exam_countdown_emails`) and an opt-out
   (`user_email_prefs.exam_countdown_email`, signed one-click link). It only dry-runs until
   `EXAM_COUNTDOWN_EMAIL_LIVE=on`, which waits on D47 (consent).
+- `docs/pro-extensions.md` — **Pro extended by hand**: `quiz/scripts/extend-pro.mjs --email …`
+  gives an account Pro through its next exam sitting (`planSittingExtension` in
+  `lib/proExtension.ts`, read off `data/examSittings.ts`), through the `extend-pro` edge function
+  (`PRO_GRANT_SECRET`; only adds time, refuses a Stripe-billed account), which records a
+  `pro_extensions` row and emails the reader. Today shows a notice until it is dismissed
+  (`ProExtensionNotice`), and Settings' Pro row says the last day ("Until Feb 15, 2027").
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).

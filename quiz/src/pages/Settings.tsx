@@ -27,7 +27,7 @@ import { DAILY_PLAN_EMAIL_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
 import { openBillingPage } from '@/lib/billing'
 import { DEFAULT_SESSION_LENGTH, PLAN_LENGTH, SESSION_CHOICES, withLength, type SessionChoice } from '@/lib/todaySession'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
-import { YOU_PATH, dailyEmailValue, examDateValue, proRowValue, proSheetText, readerName, signInProvider, soundValue } from '@/lib/you'
+import { YOU_PATH, dailyEmailValue, examDateValue, proRowText, proRowValue, proSheetText, readerName, signInProvider, soundValue } from '@/lib/you'
 import { todayISO } from '@/lib/studyPlan'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -51,6 +51,9 @@ import { Row, RowGroup, SwitchRow, YouScreen } from '@/components/you/rows'
 import { credentialSteps, doneSet, pathValue } from '@/lib/examCreditClaims'
 import { useYourPath } from '@/stores/yourPath'
 import { useExamCredits } from '@/hooks/useExamCredits'
+import { useProExtensions } from '@/hooks/useProExtensions'
+import { extensionInForce, extensionSheetLine, longDate, shortDate } from '@/lib/proExtension'
+import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { cn } from '@/lib/utils'
 
 type Sheet =
@@ -66,6 +69,7 @@ export default function Settings() {
   const sound = useSoundEffects()
   const xp = useXp()
   const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
+  const { rows: proExtensions } = useProExtensions(user?.id ?? null)
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
   const { examRows, progress, targetDates, selectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
@@ -96,6 +100,14 @@ export default function Settings() {
   const name = readerName(user)
   const provider = signInProvider(user)
   const proValue = proRowValue({ isPro, isBetaTester, hasBilling, paymentDue })
+  // Pro extended by hand (docs/pro-extensions.md): its last day is a calendar
+  // date, printed as is, so no time zone moves it.
+  const extension = hasBilling ? null : extensionInForce(proExtensions, currentPeriodEnd)
+  const proEnds = extension
+    ? shortDate(extension.through_date)
+    : currentPeriodEnd
+      ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+      : null
   const openExam = exams.find(s => wikiExamIdToProgressKey(s.examId) === examKey) ?? null
 
   const setExamStatus = (key: string, status: 'completed' | 'not_started') =>
@@ -195,7 +207,7 @@ export default function Settings() {
             ) : proValue === 'Get Pro' ? (
               <Row label="Pro" value={proValue} to="/upgrade" testId="settings-pro" />
             ) : proValue !== 'Beta tester' ? (
-              <Row label="Pro" value={proValue} onClick={() => setSheet('pro')} testId="settings-pro" />
+              <Row label="Pro" value={proRowText(proValue, proEnds)} onClick={() => setSheet('pro')} testId="settings-pro" />
             ) : (
               <Row label="Pro" value={proValue} testId="settings-pro" />
             )}
@@ -290,8 +302,13 @@ export default function Settings() {
             hasBilling,
             paymentDue,
             endsAtPeriodEnd,
-            date: currentPeriodEnd
-              ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+            date: extension
+              ? longDate(extension.through_date)
+              : currentPeriodEnd
+                ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+                : null,
+            extended: extension
+              ? extensionSheetLine(extension.exam_id ? (EXAM_ID_TO_TRACK_NAME[extension.exam_id] ?? extension.exam_id) : null)
               : null,
           })}
           onManage={() => openBillingPage()}

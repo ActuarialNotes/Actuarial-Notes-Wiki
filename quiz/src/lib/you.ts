@@ -137,6 +137,15 @@ export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBi
 }
 
 /**
+ * What the Pro row prints: Pro from a code (or extended by hand) shows the
+ * day it ends, "Until Feb 15, 2027", since nothing renews it. `ends` is that
+ * day already printed, null when the row has no end.
+ */
+export function proRowText(value: ProRowValue, ends: string | null): string {
+  return value === 'From a code' && ends ? `Until ${ends}` : value
+}
+
+/**
  * What the Pro sheet says, and whether it has the billing page's button.
  * `date` is the period's end, already printed (null when the row has none).
  */
@@ -146,6 +155,11 @@ export function proSheetText(plan: {
   paymentDue: boolean
   endsAtPeriodEnd: boolean
   date: string | null
+  /**
+   * Set when the end is an extension the maintainer gave
+   * (docs/pro-extensions.md): the line saying what it was for.
+   */
+  extended?: string | null
 }): { lines: string[]; manage: boolean } {
   const { date } = plan
   if (plan.paymentDue) {
@@ -172,6 +186,12 @@ export function proSheetText(plan: {
         'Change your card, switch plans or cancel on the billing page.',
       ],
       manage: true,
+    }
+  }
+  if (plan.extended) {
+    return {
+      lines: [...(date ? [`Pro runs through ${date}.`] : []), plan.extended],
+      manage: false,
     }
   }
   return {

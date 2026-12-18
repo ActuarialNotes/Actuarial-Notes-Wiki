@@ -20,17 +20,20 @@ export default function Notifications() {
   const [params] = useSearchParams()
   const focus = params.get('item')
 
-  // What was unread on arrival keeps its New mark for this visit.
-  const [fresh] = useState(() => new Set(items.filter(i => !i.read).map(i => i.id)))
+  // What was unread when it reached the page keeps its New mark for this visit,
+  // including what arrives after the page (the account loads a moment later).
+  const [fresh, setFresh] = useState<ReadonlySet<string>>(() => new Set())
   useEffect(() => {
     const unread = items.filter(i => !i.read).map(i => i.id)
-    if (unread.length > 0) markRead(unread)
+    if (unread.length === 0) return
+    setFresh(prev => new Set([...prev, ...unread]))
+    markRead(unread)
   }, [items, markRead])
 
   const focused = useRef<HTMLLIElement>(null)
   useEffect(() => {
     focused.current?.scrollIntoView({ block: 'start' })
-  }, [focus])
+  }, [focus, items.length])
 
   return (
     <YouScreen title="Notifications" way="back" to={YOU_PATH} label="You" testId="notifications">
@@ -40,7 +43,7 @@ export default function Notifications() {
         ) : (
           <ul className="flex flex-col gap-3">
             {items.map(item => {
-              const isNew = fresh.has(item.id)
+              const isNew = fresh.has(item.id) || !item.read
               return (
                 <li
                   key={item.id}

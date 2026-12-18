@@ -315,6 +315,13 @@ test.describe('You, on a phone', () => {
     await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).not.toHaveAttribute('data-new', 'true')
   })
 
+  test('opened straight from its address, the notifications mark what was unread as New', async ({ page }) => {
+    await account(page)
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).toHaveAttribute('data-new', 'true', { timeout: 30_000 })
+  })
+
   test('a visitor who hasn’t answered anything isn’t told about a change', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
     await page.goto('/you/notifications')

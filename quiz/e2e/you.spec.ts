@@ -270,8 +270,9 @@ test.describe('You, on a phone', () => {
 
     await page.goto('/dashboard')
     const notice = page.getByTestId('pro-extension-notice').first()
-    await expect(notice).toContainText('Your Pro now runs through February 15, 2027', { timeout: 30_000 })
-    await expect(notice).toContainText('February 4 to 15, 2027')
+    await expect(notice).toContainText('Congratulations! Your Pro subscription has been extended to February 15, 2027.', { timeout: 30_000 })
+    await expect(notice).toContainText('cover your Exam FM sitting, February 4 to 15, 2027')
+    await expect(notice).toContainText('Thank you for your support.')
     await expect(notice).toContainText('Good luck in February.')
     await notice.getByRole('button', { name: 'Dismiss' }).click()
     await expect(page.getByTestId('pro-extension-notice')).toHaveCount(0)
@@ -281,8 +282,8 @@ test.describe('You, on a phone', () => {
     await expect(page.getByTestId('settings-pro')).toContainText('Until Feb 15, 2027', { timeout: 30_000 })
     await page.getByTestId('settings-pro').click()
     const sheet = page.getByRole('dialog', { name: 'Pro' })
-    await expect(sheet).toContainText('Pro runs through February 15, 2027.')
-    await expect(sheet).toContainText('to cover your Exam FM-2 sitting')
+    await expect(sheet).toContainText('Expires February 15, 2027.')
+    await expect(sheet).toContainText('to cover your Exam FM sitting, February 4 to 15, 2027')
   })
 
   test('a visitor’s You works from the browser, with Sign in for what an account holds', async ({ page }) => {

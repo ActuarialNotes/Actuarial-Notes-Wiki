@@ -6,6 +6,7 @@ import {
   extensionInForce,
   extensionNotice,
   extensionSheetLine,
+  extensionExamName,
   planSittingExtension,
   shortDate,
   sittingSpan,
@@ -84,13 +85,24 @@ describe('what the reader sees', () => {
   })
 
   it('writes the notice', () => {
-    expect(extensionNotice(ext(), 'Exam FM')).toEqual({
-      title: 'Your Pro now runs through February 15, 2027',
-      lines: ['It covers your Exam FM sitting, February 4 to 15, 2027.', 'There’s nothing to pay, and it doesn’t renew.'],
+    expect(extensionNotice(ext())).toEqual({
+      title: 'Congratulations! Your Pro subscription has been extended to February 15, 2027.',
+      lines: [
+        'We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027. You can see the expiry date any time in Settings.',
+        'Thank you for your support.',
+      ],
     })
-    expect(extensionNotice(ext({ exam_id: null, sitting_start: null, sitting_end: null }), null).lines)
-      .toEqual(['There’s nothing to pay, and it doesn’t renew.'])
-    expect(extensionSheetLine('Exam FM')).toMatch(/cover your Exam FM sitting/)
+    expect(extensionNotice(ext({ exam_id: null, sitting_start: null, sitting_end: null })).lines[0])
+      .toBe('We’ve extended your Actuarial Notes Pro. You can see the expiry date any time in Settings.')
+    expect(extensionSheetLine(ext())).toBe(
+      'We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027. It doesn’t renew, and you won’t be charged.')
+  })
+
+  it('names the exam as the email does', () => {
+    expect(extensionExamName('FM')).toBe('Exam FM')
+    expect(extensionExamName('CAS-5')).toBe('Exam 5')
+    expect(extensionExamName('CAS-DA')).toBe('Exam DISC-DA')
+    expect(extensionExamName('VEE-MS')).toBe('VEE-MS')
   })
 
   it('is in force only while its end is the account’s end', () => {

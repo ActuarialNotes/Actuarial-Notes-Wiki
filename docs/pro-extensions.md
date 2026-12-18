@@ -47,9 +47,15 @@ day in most time zones, the last day is also stored as a calendar date
   the newest extension still in force (`extensionInForce`: its end is the
   account's end) that hasn't been dismissed. The ✕ marks it seen on the
   account, so it shows once.
+- The words are one set, in `lib/proExtension.ts` (`extensionNotice`,
+  `extensionCovers`, `extensionSheetLine`), mirrored in the email: "Congratulations!
+  Your Pro subscription has been extended to February 15, 2027.", "We’ve extended
+  your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027.
+  You can see the expiry date any time in Settings." and "Thank you for your
+  support." The exam is named as the email names it (`extensionExamName`).
 - Settings: Pro from a code or an extension says when it ends on its row
   ("Until Feb 15, 2027", `proRowText` in `lib/you.ts`), and the Pro sheet says
-  what the extension was for.
+  "Expires February 15, 2027." and what the extension was for.
 
 ## Setting it up (once)
 

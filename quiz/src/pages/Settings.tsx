@@ -53,7 +53,6 @@ import { useYourPath } from '@/stores/yourPath'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { useProExtensions } from '@/hooks/useProExtensions'
 import { extensionInForce, extensionSheetLine, longDate, shortDate } from '@/lib/proExtension'
-import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { cn } from '@/lib/utils'
 
 type Sheet =
@@ -308,7 +307,7 @@ export default function Settings() {
                 ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
                 : null,
             extended: extension
-              ? extensionSheetLine(extension.exam_id ? (EXAM_ID_TO_TRACK_NAME[extension.exam_id] ?? extension.exam_id) : null)
+              ? extensionSheetLine(extension)
               : null,
           })}
           onManage={() => openBillingPage()}

@@ -131,24 +131,46 @@ export function extensionInForce(rows: readonly ProExtension[], currentPeriodEnd
 }
 
 /** The notice on Today, for an extension the reader hasn't dismissed. */
-export function extensionNotice(ext: ProExtension, examName: string | null): { title: string; lines: string[] } {
-  const covers = examName && ext.sitting_start && ext.sitting_end
-    ? `It covers your ${examName} sitting, ${sittingSpan(ext.sitting_start, ext.sitting_end)}.`
-    : examName
-      ? `It covers your ${examName} sitting.`
-      : null
+const EXAM_NAME_EXCEPTIONS: Record<string, string> = {
+  'CAS-PCPA': 'PCPA',
+  'CAS-DA': 'Exam DISC-DA',
+  'CAS-RM': 'Exam DISC-RM',
+  'CAS-IA': 'Exam DISC-IA',
+  'CAS-APC': 'Course on Professionalism',
+}
+
+/**
+ * "Exam FM", for an exam_progress key: the name the email prints (mirrored as
+ * `examLabel` in supabase/functions/extend-pro), so every screen agrees with it.
+ */
+export function extensionExamName(key: string): string {
+  const named = EXAM_NAME_EXCEPTIONS[key]
+  if (named) return named
+  const code = key.replace(/^(CAS|CIA|FSA)-/, '')
+  if (/-M\d$/.test(code) || code.startsWith('VEE-')) return code
+  return `Exam ${code}`
+}
+
+/** "We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027." */
+export function extensionCovers(ext: Pick<ProExtension, 'exam_id' | 'sitting_start' | 'sitting_end'>): string {
+  const exam = ext.exam_id ? extensionExamName(ext.exam_id) : null
+  if (!exam) return 'We’ve extended your Actuarial Notes Pro.'
+  const span = ext.sitting_start && ext.sitting_end ? `, ${sittingSpan(ext.sitting_start, ext.sitting_end)}` : ''
+  return `We’ve extended your Actuarial Notes Pro to cover your ${exam} sitting${span}.`
+}
+
+/** The notice on Today: the email's words. */
+export function extensionNotice(ext: ProExtension): { title: string; lines: string[] } {
   return {
-    title: `Your Pro now runs through ${longDate(ext.through_date)}`,
+    title: `Congratulations! Your Pro subscription has been extended to ${longDate(ext.through_date)}.`,
     lines: [
-      ...(covers ? [covers] : []),
-      'There’s nothing to pay, and it doesn’t renew.',
+      `${extensionCovers(ext)} You can see the expiry date any time in Settings.`,
+      'Thank you for your support.',
     ],
   }
 }
 
-/** The second line of Settings' Pro sheet, for an extension in force. */
-export function extensionSheetLine(examName: string | null): string {
-  return examName
-    ? `We extended it to cover your ${examName} sitting, so it doesn’t renew and you won’t be charged.`
-    : 'We extended it, so it doesn’t renew and you won’t be charged.'
+/** The Pro popup's line in Settings, under "Expires <date>." */
+export function extensionSheetLine(ext: ProExtension): string {
+  return `${extensionCovers(ext)} It doesn’t renew, and you won’t be charged.`
 }

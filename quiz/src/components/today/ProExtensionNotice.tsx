@@ -11,12 +11,9 @@ import { extensionInForce, extensionNotice } from '@/lib/proExtension'
 
 export function ProExtensionNotice({
   userId,
-  nameOf,
   className,
 }: {
   userId: string | null
-  /** "Exam FM", for an exam_progress key. */
-  nameOf: (examId: string) => string
   className?: string
 }) {
   const { rows, markSeen } = useProExtensions(userId)
@@ -24,7 +21,7 @@ export function ProExtensionNotice({
   if (loading) return null
   const ext = extensionInForce(rows, currentPeriodEnd)
   if (!ext || ext.seen_at) return null
-  const text = extensionNotice(ext, ext.exam_id ? nameOf(ext.exam_id) : null)
+  const text = extensionNotice(ext)
   return (
     <Notice
       testId="pro-extension-notice"

@@ -84,21 +84,21 @@ interface Grant {
 }
 
 function subject(g: Grant): string {
-  return `Your Pro now runs through ${longDate(g.through)}`
+  return `Your Pro subscription has been extended to ${longDate(g.through)}`
 }
 
+function heading(g: Grant): string {
+  return `Congratulations! Your Pro subscription has been extended to ${longDate(g.through)}.`
+}
+
+// Mirrors extensionCovers in quiz/src/lib/proExtension.ts.
 function bodyLines(g: Grant): string[] {
   const exam = g.examId ? examLabel(g.examId) : null
-  const covers = exam && g.sittingStart && g.sittingEnd
-    ? `We've extended your Actuarial Notes Pro to cover your ${exam} sitting, ${sittingSpan(g.sittingStart, g.sittingEnd)}.`
-    : exam
-      ? `We've extended your Actuarial Notes Pro to cover your ${exam} sitting.`
-      : `We've extended your Actuarial Notes Pro.`
-  return [
-    covers,
-    `It now runs through ${longDate(g.through)}. There's nothing to pay, and it doesn't renew.`,
-    'You can see the date any time in Settings, under Pro.',
-  ]
+  const span = g.sittingStart && g.sittingEnd ? `, ${sittingSpan(g.sittingStart, g.sittingEnd)}` : ''
+  const covers = exam
+    ? `We’ve extended your Actuarial Notes Pro to cover your ${exam} sitting${span}.`
+    : 'We’ve extended your Actuarial Notes Pro.'
+  return [`${covers} You can see the expiry date any time in Settings.`]
 }
 
 function renderHtml(g: Grant): string {
@@ -108,15 +108,16 @@ function renderHtml(g: Grant): string {
     : ''
   return `
   <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;">
-    <h1 style="font-size:20px;color:#111827;margin:0;">${escapeHtml(subject(g))}</h1>
+    <h1 style="font-size:20px;color:#111827;margin:0;">${escapeHtml(heading(g))}</h1>
     ${bodyLines(g).map(p).join('')}
     ${note}
+    ${p('Thank you for your support.')}
     <a href="${APP_URL}/dashboard" style="display:inline-block;margin-top:20px;padding:10px 18px;background:#111827;color:#ffffff;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600;">Open Today</a>
   </div>`
 }
 
 function renderText(g: Grant): string {
-  return [subject(g), '', ...bodyLines(g), ...(g.note ? ['', g.note] : []), '', `Open Today: ${APP_URL}/dashboard`].join('\n')
+  return [heading(g), '', ...bodyLines(g), ...(g.note ? ['', g.note] : []), '', 'Thank you for your support.', '', `Open Today: ${APP_URL}/dashboard`].join('\n')
 }
 
 // ── Actions ──────────────────────────────────────────────────────────────────

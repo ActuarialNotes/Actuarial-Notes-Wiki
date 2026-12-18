@@ -190,7 +190,7 @@ export function proSheetText(plan: {
   }
   if (plan.extended) {
     return {
-      lines: [...(date ? [`Pro runs through ${date}.`] : []), plan.extended],
+      lines: [...(date ? [`Expires ${date}.`] : []), plan.extended],
       manage: false,
     }
   }

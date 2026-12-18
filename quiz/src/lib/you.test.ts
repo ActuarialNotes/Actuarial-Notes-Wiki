@@ -152,7 +152,7 @@ describe('the values on the Settings rows', () => {
     expect(gift.lines).toEqual(['Pro ends March 3, 2027.', 'It came from a code, so it doesn’t renew and you won’t be charged.'])
     expect(proSheetText({ ...base, hasBilling: false, date: null }).lines).toHaveLength(1)
     expect(proSheetText({ ...base, hasBilling: false, extended: 'We extended it.' })).toEqual({
-      lines: ['Pro runs through March 3, 2027.', 'We extended it.'],
+      lines: ['Expires March 3, 2027.', 'We extended it.'],
       manage: false,
     })
   })

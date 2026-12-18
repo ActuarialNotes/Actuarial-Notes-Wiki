@@ -651,7 +651,7 @@ export default function Dashboard() {
   const examNameOf = (key: string) => { const page = examPageFor(key); return page ? examRowName(page) : (EXAM_ID_TO_TRACK_NAME[key] ?? key) }
   // Pro extended by hand (docs/pro-extensions.md): shown once, until put away.
   const proExtensionNotice = user ? (
-    <ProExtensionNotice userId={user.id} nameOf={examNameOf} className={cn('mb-2.5', dim)} />
+    <ProExtensionNotice userId={user.id} className={cn('mb-2.5', dim)} />
   ) : null
   const outcomeNotice = (
     <ExamOutcomeNotice

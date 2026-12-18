@@ -117,12 +117,16 @@ The edge belongs to foil, so nothing else may claim it: a tile already in the
 deck shows that as its green wash and tick rather than a second ring (see
 `docs/style-guide.md` §4.3).
 
-## Before the quiz: the concepts it introduces
+## Before the quiz: the concepts it could level up
 
-When a quiz-mode session starts, `Quiz.tsx` collects the concepts its questions
-link to that are currently **New** and, if there are any, shows
-`components/PreQuizConcepts.tsx` *before* the first question — "New concepts",
-with a note that getting one right collects its card. Nothing on it
+When a quiz-mode session starts, `Quiz.tsx` works out what a perfect score
+would move (`perfectScoreTransitions` in `stores/quizStore.ts`, the same
+simulation the results' **Levelled up** comes from: one level a day, a New
+concept to Level 1, which collects its card) and, if anything would move, shows
+`components/PreQuizConcepts.tsx` *before* the first question — "Level up", each
+concept with its level now and the level it would reach. A concept already at
+Level 3, or one that has used today's advance, is not listed. (Changed
+2026-12-18: it listed only the New concepts.) Nothing on it
 is locked and nothing needs doing: each row opens the concept in the **concept
 popup** (`useConceptPopup.openAt`, over the list of the quiz's New concepts, so
 Previous/Next walks them), the same split pane the study guide reads concepts

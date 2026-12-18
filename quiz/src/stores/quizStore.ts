@@ -434,6 +434,31 @@ function computeMasteryTransitions(
   /** Handed the records as they stand after the answers (a visitor's are kept in the browser). */
   keep?: (records: ConceptMasteryRecord[]) => void,
 ): MasteryTransition[] {
+  return simulateTransitions(questions, priorRecords, q => {
+    const chosen = responses[q.id]?.chosen
+    return chosen === undefined ? null : effectiveIsCorrect(q, chosen, manualGrades)
+  }, keep)
+}
+
+/**
+ * What a quiz would level up if every question in it were answered right: the
+ * pre-quiz list (`PreQuizConcepts`). The same simulation the results screen's
+ * Levelled up comes from, so the list promises nothing the results won't give.
+ */
+export function perfectScoreTransitions(
+  questions: Question[],
+  priorRecords: ConceptMasteryRecord[],
+): MasteryTransition[] {
+  return simulateTransitions(questions, priorRecords, () => true)
+}
+
+function simulateTransitions(
+  questions: Question[],
+  priorRecords: ConceptMasteryRecord[],
+  /** Whether a question was answered right; null when it wasn't answered. */
+  correctness: (q: Question) => boolean | null,
+  keep?: (records: ConceptMasteryRecord[]) => void,
+): MasteryTransition[] {
   // Keyed by exam and concept: a concept on two exams has a record on each.
   const bySlug = new Map<string, ConceptMasteryRecord>()
   for (const r of priorRecords) {
@@ -446,11 +471,10 @@ function computeMasteryTransitions(
   const now = new Date()
 
   for (const q of questions) {
-    const chosen = responses[q.id]?.chosen
-    if (chosen === undefined) continue
+    const isCorrect = correctness(q)
+    if (isCorrect === null) continue
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
-    const isCorrect = effectiveIsCorrect(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
 
     for (const conceptSlug of conceptsForQuestion(q)) {

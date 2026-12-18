@@ -2,12 +2,12 @@
      Paste everything between START and END. No plugins or libraries. Every rule is scoped to #anv.
      It plays one study day as the app runs it: Today → Start → picking the questions → New concepts →
      a question checked → results and cards collected → the ticks landing on Today → the exam page in
-     Learn → a calculator in Apply. Every question, concept, label and figure is the app's own. -->
+     Learn. Every question, concept, label and figure is the app's own. -->
 <!-- START -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<div id="anv" role="img" aria-label="The Actuarial Notes app on a phone: a daily study session, a practice question, the results, an exam's study guide and a bond price calculator.">
+<div id="anv" role="img" aria-label="The Actuarial Notes app on a phone: a daily study session, a practice question, the results and an exam's study guide.">
 <style>
 #anv{--k:1;--blue:#2563eb;--ok:#3ddc84;--bad:#e5484d;--line:#2a2a2a;--mut:#a3a3a3;display:flex;justify-content:center;width:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 #anv *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -74,18 +74,21 @@
 #anv .v-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 #anv .v-tile{border:1px solid #3a3a3a;border-radius:18px;padding:14px 16px;font-size:14px}
 #anv .v-tile b{font-size:26px;display:block;margin:2px 0 8px}
-#anv .v-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#anv .v-chip{border:1.5px dashed #555;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;opacity:0;transform:translateY(14px) rotate(-2deg);transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1),border-color .3s,background .3s}
-#anv .v-chip em{font-style:normal;font-size:13px;color:#a3a3a3}
-#anv .v-chip.v-dealt{opacity:1;transform:none}
-#anv .v-chip.v-lit{border:1.5px solid var(--blue);background:rgba(37,99,235,.16)}
-#anv .v-lab{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:#b5b5b5;margin:18px 0 6px}
-#anv .v-qrow{display:flex;align-items:center;gap:10px;border:1px solid #3a3a3a;border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600;margin-bottom:6px;opacity:0;transform:translateY(60px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-#anv .v-qrow.v-in2{opacity:1;transform:none}
-#anv .v-qrow u{text-decoration:none;width:22px;height:22px;border-radius:5px;background:#fff;color:#000;display:grid;place-items:center;font-size:13px;font-weight:700}
-#anv .v-qrow em{font-style:normal;color:#60a5fa;font-size:14px;margin-left:auto}
-#anv .v-pile{position:relative;height:0}
-#anv .v-ghost{position:absolute;left:0;right:0;height:38px;border:1px solid #2a2a2a;border-radius:12px;background:#0b0b0b;opacity:0;transition:opacity .25s,transform .4s}
+#anv .v-chips{display:flex;flex-wrap:wrap;gap:8px}
+#anv .v-chip{border:1.5px solid #3a3a3a;border-radius:12px;padding:6px 12px;font-size:16px;font-weight:500;display:inline-flex;gap:8px;align-items:center;transition:border-color .2s,background .2s;animation:v-deal 179ms cubic-bezier(.2,.8,.2,1) backwards}
+#anv .v-chip.v-lit{border-color:var(--blue);background:rgba(37,99,235,.14);animation:v-pulse 250ms cubic-bezier(.2,.8,.2,1)}
+#anv .v-lab{font-size:16px;font-weight:600;color:#a3a3a3;margin-bottom:10px}
+#anv .v-fold{display:grid;grid-template-rows:1fr;animation:v-fold 214ms cubic-bezier(.2,.8,.2,1) backwards}
+#anv .v-fold>div{overflow:hidden;min-height:0}
+#anv .v-qrow{display:flex;align-items:center;gap:10px;border:1.5px solid #3a3a3a;border-radius:12px;padding:10px 14px;font-size:18px;font-weight:500;color:#a3a3a3;margin-bottom:8px;white-space:nowrap}
+#anv .v-qrow u{text-decoration:none;width:28px;height:28px;border-radius:6px;border:1.5px solid #3a3a3a;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+#anv .v-qrow em{font-style:normal;font-size:16px;margin-left:auto}
+#anv .v-qrow.v-new{border-color:#fff;color:#fff;font-weight:600}
+#anv .v-qrow.v-new u{background:#fff;color:#000;border-color:#fff}
+#anv .v-qrow.v-new em{background:#fff;color:#000;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:600}
+@keyframes v-deal{from{transform:translateY(-10px) rotate(-3deg) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes v-pulse{40%{transform:scale(1.04)}}
+@keyframes v-fold{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
 #anv .v-list{border:1px solid #3a3a3a;border-radius:20px;overflow:hidden;margin-top:18px}
 #anv .v-list div{display:flex;align-items:center;gap:14px;padding:15px 16px;font-size:17px;font-weight:600}
 #anv .v-list div+div{border-top:1px solid var(--line)}
@@ -172,23 +175,6 @@
 #anv .v-pfoot{position:absolute;left:0;right:0;bottom:0;padding:12px 18px 30px;display:flex;align-items:center;gap:10px;background:#000;border-top:1px solid #222}
 #anv .v-pfoot .v-btn{flex:1}
 #anv .v-rb{width:46px;height:46px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;flex:none}
-#anv .v-srch{display:flex;align-items:center;gap:10px;color:#a3a3a3;font-size:16px;padding:6px 0 12px}
-#anv .v-crumb{font-size:14px;color:#cfcfcf;margin-bottom:12px}
-#anv .v-crumb b{color:#fff}
-#anv .v-ans{border:1.5px solid #fff;border-radius:20px;padding:16px}
-#anv .v-seg{display:flex;gap:4px;margin:8px 0 12px}
-#anv .v-seg span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#cfcfcf}
-#anv .v-seg span:first-child{background:#fff;color:#000}
-#anv .v-price{font-size:36px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:12px}
-#anv .v-price small{font-size:13px;white-space:nowrap;font-weight:500;color:#cfcfcf;letter-spacing:0}
-#anv .v-price small b{color:#fff;font-variant-numeric:tabular-nums}
-#anv .v-chart{display:block;width:100%;height:110px;margin-top:8px}
-#anv .v-inp{border:1px solid #3a3a3a;border-radius:18px;margin-top:12px;overflow:hidden}
-#anv .v-inp div{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:15px}
-#anv .v-inp div+div{border-top:1px solid var(--line)}
-#anv .v-inp u{text-decoration:none;width:26px;height:26px;border:1px solid #555;border-radius:6px;display:grid;place-items:center;font-family:"Times New Roman",serif;font-style:italic;font-size:14px}
-#anv .v-inp b{margin-left:auto;border:1.5px solid #fff;border-radius:999px;padding:3px 12px;font-size:14px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
-#anv .v-inp b.v-hot{background:#fff;color:#000}
 #anv .v-touch{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:80;opacity:0;pointer-events:none;will-change:translate,opacity,scale}
 @media (prefers-reduced-motion:reduce){#anv *{transition:none!important;animation:none!important}#anv .v-touch{display:none}}
 </style>
@@ -220,14 +206,11 @@
   </div></section>
 
   <!-- PICKING YOUR QUESTIONS -->
-  <section class="v-scr" data-s="intro"><div class="v-in" style="height:100%;display:flex;flex-direction:column;padding-bottom:34px">
-    <div class="v-row" style="align-items:flex-start;margin-top:10px"><h2 style="font-size:30px;line-height:1.15;font-weight:800">Picking your<br>questions</h2><span class="v-sp"></span><span class="v-out" style="border-color:#555">Skip</span></div>
-    <p id="v-line" style="font-size:17px;color:#e5e5e5;margin-top:6px;min-height:24px"></p>
-    <div id="v-sess" style="opacity:0;transition:opacity .3s"><div class="v-lab"><span>Your session</span><span id="v-sessn">0 of 4</span></div><div id="v-sessrows"></div></div>
-    <div class="v-sp"></div>
-    <div id="v-all" style="opacity:0;transition:opacity .3s"><div class="v-lab"><span>All questions</span><span>5</span></div></div>
-    <div class="v-lab"><span>Today's concepts</span><span id="v-covn">0 of 4</span></div>
-    <div class="v-chips" id="v-chips"></div>
+  <section class="v-scr" data-s="intro" id="v-intro"><div class="v-in" id="v-iin" style="height:100%;padding-top:14px;opacity:0;transition:opacity 179ms">
+    <div class="v-row" style="align-items:flex-start"><h2 style="font-size:30px;line-height:1.2;font-weight:700">Picking your questions</h2><span class="v-sp"></span><span class="v-out" style="border-color:#3a3a3a;padding:8px 16px;font-size:16px">Skip</span></div>
+    <p id="v-line" style="font-size:18px;color:#a3a3a3;margin-top:8px;min-height:28px"></p>
+    <div id="v-cin" style="margin-top:20px;padding-bottom:22px;opacity:0;transition:opacity 179ms"><div class="v-lab">Today's concepts</div><div class="v-chips" id="v-chips"></div></div>
+    <div id="v-sess" style="display:none"><div class="v-lab">Your session</div><div id="v-sessrows"></div></div>
   </div></section>
 
   <!-- NEW CONCEPTS -->
@@ -305,27 +288,6 @@
     <div class="v-pfoot"><span class="v-rb"><svg class="v-i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span><div class="v-btn"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4l14 8-14 8z" fill="#000"/></svg>Practice <span style="font-weight:500">84 questions</span></div><span class="v-rb"><svg class="v-i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></div>
   </div></section>
 
-  <!-- APPLY: a tool -->
-  <section class="v-scr" data-s="apply"><div class="v-in" id="v-apin" style="transition:transform .7s cubic-bezier(.2,.8,.2,1)">
-    <div class="v-srch"><svg class="v-i" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search tools</div>
-    <div class="v-crumb">… <span class="v-chev v-r" style="width:6px;height:6px"></span> Financial mathematics <span class="v-chev v-r" style="width:6px;height:6px"></span> <b>Bond Price</b></div>
-    <div class="v-ans">
-      <div class="v-row"><div><div style="font-size:13px;color:#cfcfcf">Financial mathematics</div><b style="font-size:17px">Bond Price</b></div></div>
-      <div style="font-size:13px;font-weight:600;margin-top:10px">Solve for</div>
-      <div class="v-seg"><span>Price</span><span>Yield</span><span>Coupon</span><span>Term</span></div>
-      <div class="v-price"><span id="v-pr">1,077.95</span><small><span class="v-m">P − C</span> <span id="v-pl">Premium</span> <b id="v-pm">77.95</b></small></div>
-      <div style="font-size:14px;color:#cfcfcf;margin-top:4px"><span class="v-m" style="color:#fff">j</span> Yield per coupon <b style="color:#fff" id="v-pj">2.50%</b></div>
-      <svg class="v-chart" id="v-chart" viewBox="0 0 300 110" preserveAspectRatio="none"></svg>
-    </div>
-    <div style="font-size:15px;font-weight:700;margin-top:14px">Inputs</div>
-    <div class="v-inp">
-      <div><u>F</u>Face amount<b>1,000</b></div>
-      <div><u>r</u>Coupon rate<b>6%</b></div>
-      <div><u>C</u>Redemption value<b>1,000</b></div>
-      <div><u>T</u>Years to maturity<b>10</b></div>
-      <div><u>i</u>Yield, convertible m-thly<b id="v-yi">5%</b></div>
-    </div>
-  </div></section>
 
   <nav class="v-nav" id="v-nav">
     <div data-p="today"><svg class="v-i" viewBox="0 0 24 24"><rect class="v-fl" x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Today</div>
@@ -352,7 +314,6 @@
   const week = (studied, el) => { el.innerHTML = days.map((d, i) => `<div><i class="${i < studied ? 'v-did' : ''}${i === 3 ? ' v-now' : ''}"></i>${i === 3 ? '<b>' + d + '</b>' : d}</div>`).join(''); };
   week(3, $('#v-week'));
   $('#v-lrows').innerHTML = TODAY.map(c => `<div class="v-lrow"><s>${c}</s><span class="v-sp"></span><span class="v-chev v-r"></span><span class="v-ck"></span></div>`).join('');
-  $('#v-chips').innerHTML = TODAY.map(c => `<span class="v-chip">${c}<em>New</em></span>`).join('');
   $('#v-newlist').innerHTML = [['Venn Diagram', 1], ['Set Function', 1], ['Probability', 1], ['Sample Space', 1], ['Set Theory', 0], ['Event', 0]]
     .map(([c, p]) => `<div><span class="v-box${p ? ' v-plan' : ''}"></span>${c}</div>`).join('');
   $('#v-opts').innerHTML = ['50', '100', '200', '250', '300'].map((v, i) => `<div class="v-opt" data-o="${i}"><b>${'ABCDE'[i]}</b>${v}</div>`).join('');
@@ -374,28 +335,6 @@
     h += `<text x="254" y="206" text-anchor="middle" font-weight="700" font-size="20" fill="#000" opacity="0" id="v-pieE">E</text><text x="180" y="374" text-anchor="middle" font-weight="700" font-size="18" fill="#fff">5 of 12</text>`;
     $('#v-pie').innerHTML = h;
   }
-
-  // Bond Price, the app's defaults: face 1,000, 6% coupons twice a year, redeemed at 1,000 in 10 years
-  const bond = i => { const j = i / 2, N = 20, v = (1 + j) ** -N; return 30 * (1 - v) / j + 1000 * v; };
-  const fmt = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const I0 = 0.0001, I1 = 0.11, B0 = bond(I1) * .96, B1 = bond(I0) * 1.02;
-  const cx = i => (i - I0) / (I1 - I0) * 300, cy = b => 104 - (b - B0) / (B1 - B0) * 98;
-  {
-    let d = '';
-    for (let k = 0; k <= 50; k++) { const i = I0 + (I1 - I0) * k / 50; d += (k ? 'L' : 'M') + cx(i).toFixed(1) + ' ' + cy(bond(i)).toFixed(1); }
-    $('#v-chart').innerHTML = `<path d="M0 ${cy(1000).toFixed(1)}H300" stroke="#555" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2"/><circle id="v-cd" r="5" fill="#fff"/><text id="v-ct" font-size="12" font-weight="700" fill="#fff"></text>`;
-  }
-  const setYield = i => {
-    const P = bond(i), prem = P - 1000;
-    $('#v-pr').textContent = fmt(P); $('#v-pm').textContent = fmt(Math.abs(prem));
-    $('#v-pl').textContent = prem >= 0 ? 'Premium' : 'Discount';
-    $('#v-pl').previousElementSibling.textContent = prem >= 0 ? 'P − C' : 'C − P';
-    $('#v-pj').textContent = fmt(i * 50) + '%';
-    $('#v-yi').textContent = (Math.round(i * 10000) / 100) + '%';
-    const x = cx(i), y = cy(P), t = $('#v-ct');
-    $('#v-cd').setAttribute('cx', x); $('#v-cd').setAttribute('cy', y);
-    t.textContent = `${fmt(P)} at ${fmt(i * 100)}%`; t.setAttribute('x', Math.min(x + 8, 190)); t.setAttribute('y', y - 9);
-  };
 
   // ---- the player ----
   let run = 0;
@@ -439,17 +378,6 @@
     el.classList.remove('v-press');
     await sleep(120, id);
   }
-  // a swipe: press at the point, drag by dy while the page follows, let go
-  async function swipe(el, dy, id, during) {
-    const [x, y] = at(el);
-    if (F.o < .05) { F.x = x + 30; F.y = y + 70; F.s = 1.15; paint(); await animate({ x, y, o: 1, s: 1 }, 480); }
-    else await animate({ x, y }, 500);
-    await animate({ s: .85 }, 120);
-    during && during();
-    await animate({ x, y: y + dy }, 700, t => 1 - (1 - t) ** 4, true);
-    await animate({ s: 1 }, 150);
-    if (id !== run) throw 'stop';
-  }
   const lift = () => { animate({ x: F.x + 26, y: F.y + 60, o: 0, s: 1.1 }, 420); };
   let shown = null;
   function show(name, from = 'r', place = null) {
@@ -468,8 +396,8 @@
     F.job++; F.o = 0; paint();
     $('#v-tcard').classList.remove('v-open'); $('#v-lchev').classList.remove('v-u');
     $$('.v-lrow').forEach(r => r.classList.remove('v-done')); $('#v-tbar').style.width = '0';
-    $$('.v-chip').forEach(c => c.classList.remove('v-dealt', 'v-lit')); $('#v-line').textContent = '';
-    $('#v-sess').style.opacity = 0; $('#v-all').style.opacity = 0; $('#v-sessrows').innerHTML = ''; $('#v-sessn').textContent = '0 of 4'; $('#v-covn').textContent = '0 of 4';
+    $('#v-chips').innerHTML = ''; $('#v-line').textContent = ''; $('#v-cin').style.opacity = 0; $('#v-iin').style.opacity = 0; $('#v-iin').style.transition = 'opacity 179ms';
+    $('#v-sess').style.display = 'none'; $('#v-sessrows').innerHTML = '';
     $$('.v-opt').forEach(o => o.classList.remove('v-sel')); $('#v-check').classList.add('v-dim'); $('#v-check').textContent = 'Check';
     $('#v-qbody').classList.remove('v-gone'); $('#v-fb').classList.remove('v-on2'); $$('#v-sol > div').forEach(d => d.classList.remove('v-vis'));
     $$('#v-segs i').forEach((s, i) => s.className = i === 0 ? 'v-c' : '');
@@ -479,7 +407,6 @@
     $('#v-obj').classList.remove('v-open'); $('#v-ochev').classList.remove('v-u'); $$('.v-pill').forEach(p => p.classList.remove('v-on3'));
     $$('#v-osqs .v-sq').forEach(s => s.className = 'v-sq'); $('#v-pop').classList.remove('v-up');
     $$('#v-pie path').forEach(p => p.setAttribute('fill', 'none')); $('#v-pieE').setAttribute('opacity', 0);
-    setYield(0.05); $('#v-apin').style.transform = '';
   }
 
   async function play(id) {
@@ -495,27 +422,49 @@
     await tap($('#v-start'), id);
     lift();
 
-    // 2. Picking your questions
-    show('intro', 'r');
-    await sleep(500, id);
-    $('#v-line').textContent = "Today's concepts.";
-    for (const c of $$('.v-chip')) { c.classList.add('v-dealt'); await sleep(220, id); }
-    await sleep(500, id);
-    $('#v-line').innerHTML = '<b>5 questions</b> on them.'; $('#v-all').style.opacity = 1;
-    await sleep(900, id);
-    $('#v-line').textContent = "Covering today's concepts."; $('#v-sess').style.opacity = 1;
-    const picks = [['Sample question 296', ['Venn Diagram', 'Set Function']], ['Sample question 153', ['Sample Space']], ['Sample question 92', ['Probability']], ['Sample question 108', []]];
-    let covered = 0;
-    for (const [n, [label, cov]] of picks.entries()) {
-      const row = document.createElement('div'); row.className = 'v-qrow';
-      row.innerHTML = `<u>${n + 1}</u>${label}${cov.length ? `<em>+${cov.length} new</em>` : ''}`;
-      $('#v-sessrows').appendChild(row); void row.offsetWidth; row.classList.add('v-in2');
-      $('#v-sessn').textContent = `${n + 1} of 4`;
-      await sleep(300, id);
-      for (const c of cov) { $$('.v-chip')[TODAY.indexOf(c)].classList.add('v-lit'); covered++; $('#v-covn').textContent = `${covered} of 4`; }
-      await sleep(450, id);
+    // 2. Picking your questions: it grows out of Today's card and takes about four seconds,
+    //    every step on a grid of eighths at 84 bpm, as SessionIntro.tsx does
+    const EIGHTH = 60000 / 84 / 2, STEP = 1.5 * EIGHTH / 2;
+    {
+      const d = dev.getBoundingClientRect(), r = $('#v-tcard').getBoundingClientRect(), s = k();
+      const top = (r.top - d.top) / s - 50, left = (r.left - d.left) / s;
+      const right = 375 - (r.right - d.left) / s, bottom = 762 - ((r.bottom - d.top) / s - 50);
+      const intro = $('#v-intro');
+      intro.style.transition = 'none';
+      intro.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round 20px)`;
+      show('intro', 'n');
+      void intro.offsetWidth;
+      intro.style.transition = 'clip-path 357ms cubic-bezier(.2,.8,.2,1), visibility 0s';
+      intro.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
     }
-    await sleep(700, id);
+    const t0 = performance.now();
+    const until = ms => sleep(Math.max(0, t0 + ms - performance.now()), id);
+    await until(16);
+    $('#v-iin').style.transition = 'opacity 179ms 120ms'; $('#v-iin').style.opacity = 1;
+    $('#v-cin').style.opacity = 1;
+    $('#v-chips').innerHTML = TODAY.map((c, i) => `<span class="v-chip" style="animation-delay:${i * 24}ms">${sq(0)}${c}</span>`).join('');
+    $('#v-line').innerHTML = '<b style="color:#fff;font-weight:600">5 questions</b> on today\'s concepts.';
+    await until(2 * EIGHTH);
+    // each question drops into the session, New or what was done on it before;
+    // the concepts it covers first light up in the plan's colour
+    const picks = [
+      ['Sample question 296', ['Venn Diagram', 'Set Function'], 'new'],
+      ['Sample question 153', ['Sample Space'], 'new'],
+      ['Sample question 92', ['Probability'], 'Missed before'],
+      ['Sample question 108', [], 'new'],
+    ];
+    $('#v-sess').style.display = '';
+    let beat = 2 * EIGHTH;
+    for (const [n, [label, cov, seen]] of picks.entries()) {
+      for (const c of cov) $$('.v-chip')[TODAY.indexOf(c)].classList.add('v-lit');
+      const row = document.createElement('div'); row.className = 'v-fold';
+      row.innerHTML = `<div><div class="v-qrow${seen === 'new' ? ' v-new' : ''}"><u>${n + 1}</u>${label}<em>${seen === 'new' ? 'New' : seen}</em></div></div>`;
+      $('#v-sessrows').appendChild(row);
+      beat += STEP; await until(beat);
+    }
+    beat = Math.ceil(beat / EIGHTH) * EIGHTH; await until(beat);
+    $('#v-line').innerHTML = '<b style="color:#fff;font-weight:600">4 questions</b> · 25 min';
+    await until(beat + 4 * EIGHTH);
 
     // 3. New concepts, then Start Quiz
     show('newc', 'r');
@@ -590,19 +539,7 @@
     $('#v-pop').classList.remove('v-up');
     await sleep(500, id);
 
-    // 8. Apply: a calculator, run as the inputs change
-    await tap($('[data-p="apply"]'), id);
-    lift();
-    show('apply', 'r', 'apply');
-    await sleep(1000, id);
-    await swipe($('#v-pj'), -150, id, () => { $('#v-apin').style.transform = 'translateY(-150px)'; });
-    await sleep(250, id);
-    const yi = $('#v-yi');
-    await tap(yi, id, () => yi.classList.add('v-hot'));
-    lift();
-    for (const i of [0.0475, 0.045, 0.0425, 0.04, 0.0425, 0.045, 0.0475, 0.05, 0.0525, 0.055, 0.0575, 0.06, 0.0625, 0.065]) { setYield(i); await sleep(230, id); }
-    yi.classList.remove('v-hot');
-    await sleep(2200, id);
+    await sleep(900, id);
     play(++run).catch(() => {});
   }
 

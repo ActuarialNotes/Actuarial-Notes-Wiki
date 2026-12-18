@@ -221,8 +221,8 @@ before the first question (`components/today/SessionIntro.tsx`, lazy; about thre
 questions sharing one time cap so a long session plays no longer; **Skip** at the top ends it, as
 do a tap anywhere and Esc; with reduced motion, its last frame for a moment). Its job is to show
 **which questions were picked, and which of them are new**. One screen, *Picking your questions*,
-grown out of Today's card. Today's concepts land at once, as chips with their level squares, under
-one line: "N questions on today's concepts". Then the session is built, a question every sixteenth:
+grown out of Today's card. Today's concepts land at once at the top, as chips with their level squares, under
+one line: "N questions on today's concepts". Then the session is built below them, a question every sixteenth:
 the misses first, then the questions that cover the rest, then any top-up, each joining *Your
 session* and filling in the concepts it covers first. A question never answered is marked **New**
 (filled number, outlined row, a *New* tag); one answered before is drawn quieter, with *Missed

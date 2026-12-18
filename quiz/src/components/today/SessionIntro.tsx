@@ -2,10 +2,10 @@
 // (docs/redesign-spec.md §4, "Starting the session"). One short screen whose
 // job is to show which questions were picked and which of them are new.
 //
-// Today's concepts land at once, under a line saying how many questions there
-// are on them. Then the session is built: each question drops into "Your
-// session" a beat after the last, marked New (never answered: a filled number
-// and a New tag) or with what the reader did on it before (an outlined number
+// Today's concepts land at once at the top, under a line saying how many
+// questions there are on them. Then the session is built below them: each
+// question drops into "Your session" a beat after the last, marked New (never
+// answered: a filled number and a New tag) or with what the reader did on it before (an outlined number
 // and "Missed before", "Seen before", "Seen today"), and the concepts it covers
 // first fill in the plan's tint. The misses go in first; a top-up, for a
 // session sized in minutes, comes last. It ends on the count — "8 questions ·
@@ -229,7 +229,38 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
         <p aria-live="polite" className="mt-2 min-h-[1.75rem] text-lg text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{line}</p>
 
         <div className="mt-5 flex min-h-0 flex-1 flex-col" aria-hidden="true">
-          <div className="flex min-h-0 flex-1 flex-col pb-[22px]">
+          <div className={cn('flex-none pb-[22px] transition-opacity duration-[179ms] motion-reduce:transition-none', conceptsIn ? 'opacity-100' : 'opacity-0')}>
+            <SectionLabel title="Today's concepts">
+              <span className="tabular-nums">{covered.size} of {n}</span>
+            </SectionLabel>
+            <div
+              className={cn(
+                'relative -mx-1 flex max-h-[30vh] flex-wrap gap-2 overflow-hidden p-1',
+                n > 6 && '[mask-image:linear-gradient(#000_calc(100%-20px),transparent)]',
+              )}
+            >
+              {conceptsIn && plan.concepts.map((c, i) => (
+                <span
+                  key={c.name}
+                  data-c={i}
+                  // Dealt in a quick fan, the whole hand down within an eighth.
+                  style={{ animationDelay: `${Math.round(Math.min(i * 24, EIGHTH - 120))}ms` }}
+                  className={cn(
+                    'session-intro-deal inline-flex items-center gap-2 rounded-xl border-[1.5px] px-3 py-1.5 text-base font-medium transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none',
+                    covered.has(i) ? 'border-tint' : 'border-border',
+                    covered.has(i) && 'bg-[color-mix(in_srgb,var(--tint)_14%,transparent)]',
+                    covered.has(i) && !reduce && 'session-intro-pulse',
+                  )}
+                >
+                  {/* The concept's level, so "New" in this screen means a question never answered. */}
+                  <LevelSquare state={c.state} size="sm" decorative />
+                  {c.name}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex min-h-0 flex-1 flex-col">
             {rows.length > 0 && (
               <>
                 <SectionLabel title="Your session">
@@ -267,37 +298,6 @@ export default function SessionIntro({ plan, minutes, origin, onDone }: SessionI
                 </ol>
               </>
             )}
-          </div>
-
-          <div className={cn('flex-none transition-opacity duration-[179ms] motion-reduce:transition-none', conceptsIn ? 'opacity-100' : 'opacity-0')}>
-            <SectionLabel title="Today's concepts">
-              <span className="tabular-nums">{covered.size} of {n}</span>
-            </SectionLabel>
-            <div
-              className={cn(
-                'relative -mx-1 flex max-h-[30vh] flex-wrap gap-2 overflow-hidden p-1',
-                n > 6 && '[mask-image:linear-gradient(#000_calc(100%-20px),transparent)]',
-              )}
-            >
-              {conceptsIn && plan.concepts.map((c, i) => (
-                <span
-                  key={c.name}
-                  data-c={i}
-                  // Dealt in a quick fan, the whole hand down within an eighth.
-                  style={{ animationDelay: `${Math.round(Math.min(i * 24, EIGHTH - 120))}ms` }}
-                  className={cn(
-                    'session-intro-deal inline-flex items-center gap-2 rounded-xl border-[1.5px] px-3 py-1.5 text-base font-medium transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none',
-                    covered.has(i) ? 'border-tint' : 'border-border',
-                    covered.has(i) && 'bg-[color-mix(in_srgb,var(--tint)_14%,transparent)]',
-                    covered.has(i) && !reduce && 'session-intro-pulse',
-                  )}
-                >
-                  {/* The concept's level, so "New" in this screen means a question never answered. */}
-                  <LevelSquare state={c.state} size="sm" decorative />
-                  {c.name}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 

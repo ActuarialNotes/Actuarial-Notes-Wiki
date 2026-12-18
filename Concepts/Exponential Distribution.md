@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dd8f7293fc9ebd118cc67b10cde35b06ccb967680d7b031cee0d9f4f1a80e58e
+  content_hash: sha256:bcf8fb7e36d9ca6906a9f96b647c6524e134276d366839d4b0808b14ae9fccec
   sources:
     - "SOA, Tables for Exam C (Fall 2009), A.3.2.1 Gamma f, M(t) = (1 - theta t)^-alpha, E[X^k] (printed p.4, PDF p.9 page image, read 2026-11-06); A.3.3.1 Exponential f, F, M(t), VaR_p = -theta ln(1-p), TVaR_p = VaR_p + theta, E[X ^ x] = theta(1 - e^(-x/theta)); A.5.1.1 Lognormal E[X^k] = exp(k mu + k^2 sigma^2/2) (printed p.6, PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §2.2 Example 2.17 p.68 (PDF p.76): 'The only continuous density function with this property is the exponential density'; §5.1 geometric memoryless (PDF p.194); §5.2 uniform density 1/(b-a) and exponential density (PDF pp.213-216), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -89,9 +89,12 @@ For any $s > 0$ and $t > 0$,
 
 So given $X > d$, the excess $X - d$ is again exponential with mean $\theta$. The exponential is the only continuous distribution with this property.
 
-> [!example]- A machine's lifetime is exponential with mean 10 years. It has already worked for 4 years. What is the probability that it works at least 5 more? {Example}
-> - By memorylessness, the 4 years already worked don't matter.
-> - $P(X > 9 \mid X > 4) = P(X > 5) = e^{-0.5} = 0.6065$.
+> [!example]- What is the probability that it works at least 5 more? {Example}
+> A machine's lifetime is exponential with mean 10 years. It has already worked for 4 years.
+>
+> > [!answer]-
+> > - By memorylessness, the 4 years already worked don't matter.
+> > - $P(X > 9 \mid X > 4) = P(X > 5) = e^{-0.5} = 0.6065$.
 
 ## A shifted exponential
 
@@ -120,17 +123,20 @@ With a [[Benefit Limit|limit]] $u$, the expected capped loss is
 
 The expected payment per payment, given $X > d$, is $\theta$.
 
-> [!example]- Losses are exponential with mean 1,000. A policy pays the excess over a deductible of 200, up to a maximum payment of 800. What is the expected payment per loss? {Example}
-> - The payment is the excess over 200 less the excess over 1,000.
+> [!example]- What is the expected payment per loss? {Example}
+> Losses are exponential with mean 1,000. A policy pays the excess over a deductible of 200, up to a maximum payment of 800.
 >
-> $$
-> \begin{aligned}
-> & E[\text{payment}] \\
-> &= 1000\,e^{-0.2} - 1000\,e^{-1} \\
-> &= 818.73 - 367.88 \\
-> &= 450.85
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - The payment is the excess over 200 less the excess over 1,000.
+> >
+> > $$
+> > \begin{aligned}
+> > & E[\text{payment}] \\
+> > &= 1000\,e^{-0.2} - 1000\,e^{-1} \\
+> > &= 818.73 - 367.88 \\
+> > &= 450.85
+> > \end{aligned}
+> > $$
 
 > [!trap] Per loss or per payment
 > Above a deductible the excess has mean $\theta$ per payment. Multiply by $P(X > d) = e^{-d/\theta}$ for the expected payment per loss.

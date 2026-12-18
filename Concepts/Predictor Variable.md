@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:35461ab45150f0557e0280ec85d9396346ebbf5a31d8624ca4196429e5b5fdd0
+  content_hash: sha256:1c615cac01f86b82fcedee3aa1a0ba3ef0f09f9484527ef0f366de2889ce11f4
   sources:
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018) — publisher eBook preview, §1.2 Scope, printed pp.2-3 (PDF pp.19-20), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.3.1 printed p.86 (PDF p.96); §3.3.3 Collinearity printed pp.101-103 (PDF pp.111-113); §6.1.1-6.1.3 printed pp.227-234 (PDF pp.235-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -26,10 +26,13 @@ A predictor enters the linear predictor in the form the model specifies. A predi
 
 The word "independent" describes the role of a predictor in the model. It does not mean that the predictors are statistically independent of one another, and in insurance data they rarely are.
 
-> [!example]- A log-link frequency GLM has $\hat{\eta} = -4.0 + 0.30 \ln x$, where $x$ is the amount of insurance in thousands. What is the expected frequency for an amount of insurance of 200 thousand? {Example}
-> - The predictor enters as its natural logarithm, $\ln 200 = 5.2983$.
-> - The linear predictor is $\hat{\eta} = -4.0 + 0.30 \times 5.2983 = -2.4105$.
-> - The expected frequency is $e^{-2.4105} = 0.0898$.
+> [!example]- What is the expected frequency for an amount of insurance of 200 thousand? {Example}
+> A log-link frequency GLM has $\hat{\eta} = -4.0 + 0.30 \ln x$, where $x$ is the amount of insurance in thousands.
+>
+> > [!answer]-
+> > - The predictor enters as its natural logarithm, $\ln 200 = 5.2983$.
+> > - The linear predictor is $\hat{\eta} = -4.0 + 0.30 \times 5.2983 = -2.4105$.
+> > - The expected frequency is $e^{-2.4105} = 0.0898$.
 
 ## Rating variables, control variables and offsets
 
@@ -39,12 +42,15 @@ Not every predictor in a ratemaking model is used in the same way:
 2. A [[Control Variable|control variable]], such as accident year, is fitted as a predictor so that its effect is estimated, and is then dropped when the rates are built, or set at one chosen level.
 3. An [[Offset Variable|offset]], such as the logarithm of exposure, enters with its coefficient fixed at 1 rather than estimated.
 
-> [!example]- A frequency file holds the claim count, earned car-years, accident year, territory, driver age and policy number. The rating plan will use territory and driver age. What role does each field play in a Poisson GLM with a log link? {Example}
-> - The claim count is the response.
-> - The logarithm of earned car-years is an offset, so the model fits a frequency per car-year.
-> - Accident year is a control variable, fitted as a categorical predictor so that trend is not absorbed by territory and driver age, and then dropped from the rates.
-> - Territory and driver age are rating variables.
-> - The policy number is an identifier, not a predictor.
+> [!example]- What role does each field play in a Poisson GLM with a log link? {Example}
+> A frequency file holds the claim count, earned car-years, accident year, territory, driver age and policy number. The rating plan will use territory and driver age.
+>
+> > [!answer]-
+> > - The claim count is the response.
+> > - The logarithm of earned car-years is an offset, so the model fits a frequency per car-year.
+> > - Accident year is a control variable, fitted as a categorical predictor so that trend is not absorbed by territory and driver age, and then dropped from the rates.
+> > - Territory and driver age are rating variables.
+> > - The policy number is an identifier, not a predictor.
 
 ## Correlated predictors
 
@@ -56,7 +62,10 @@ When predictors are highly correlated, which is [[Multicollinearity|multicolline
 
 The standard error of $\hat{\beta}_j$ is $\sqrt{\text{VIF}_j}$ times what it would be if $x_j$ were uncorrelated with the other predictors. A VIF above 5 or 10 is usually considered high.
 
-> [!example]- Regressing vehicle value on the other predictors gives $R_j^2 = 0.84$. If the predictors were uncorrelated, the coefficient of vehicle value, $0.15$, would have a standard error of $0.04$. What is the VIF, and what are the standard error and the $t$ statistic? {Example}
-> - The VIF is $\frac{1}{1 - 0.84} = 6.25$.
-> - The standard error is $0.04\sqrt{6.25} = 0.10$.
-> - The $t$ statistic is $0.15 / 0.10 = 1.50$, compared with $0.15 / 0.04 = 3.75$ without the correlation.
+> [!example]- What is the VIF, and what are the standard error and the $t$ statistic? {Example}
+> Regressing vehicle value on the other predictors gives $R_j^2 = 0.84$. If the predictors were uncorrelated, the coefficient of vehicle value, $0.15$, would have a standard error of $0.04$.
+>
+> > [!answer]-
+> > - The VIF is $\frac{1}{1 - 0.84} = 6.25$.
+> > - The standard error is $0.04\sqrt{6.25} = 0.10$.
+> > - The $t$ statistic is $0.15 / 0.10 = 1.50$, compared with $0.15 / 0.04 = 3.75$ without the correlation.

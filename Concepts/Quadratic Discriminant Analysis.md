@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a58313f43c8144bb5ab94bf8fa6c6a59ccb140b34caf476fc39744f36293837f
+  content_hash: sha256:9b090fe52719f7c2a000ef54d17ac57d567f64fd1303c5e8f5f943ee14c03daa
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, sec.4.4.3 Quadratic Discriminant Analysis, eq.4.28, p(p+1)/2 and Kp(p+1)/2 parameter counts, LDA-vs-QDA bias-variance (printed pp.152-153, PDF pp.162-163); sec.4.4.4 diagonal-covariance remark (printed p.155, PDF p.165)"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), readings table (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf: James et al. Ch.4 'Sections 4.1 through 4.4; the Linear Discrimination Analysis portion of Section 4.4 will not be tested'"
@@ -32,11 +32,14 @@ With one predictor, class $k$ has mean $\mu_k$ and variance $\sigma_k^2$, and th
 
 > $$\delta_k(x) = -\frac{(x - \mu_k)^2}{2\sigma_k^2} - \ln\sigma_k + \ln\pi_k$$
 
-> [!example]- Attritional claims have log-severity $N(8, 0.5^2)$ and make up $90\%$ of claims. Complex claims have log-severity $N(9, 1.5^2)$ and make up $10\%$. What is the probability that a claim with log-severity 6.0 is complex? {Example}
-> - For attritional claims, $(6 - 8)^2/(2 \times 0.25) = 8$, so $\delta_{\text{A}}(6) = -8 + 0.693 - 0.105 = -7.412$.
-> - For complex claims, $(6 - 9)^2/(2 \times 2.25) = 2$, so $\delta_{\text{C}}(6) = -2 - 0.405 - 2.303 = -4.708$.
-> - The difference is $\delta_{\text{C}}(6) - \delta_{\text{A}}(6) = 2.704$.
-> - The probability that the claim is complex is $\frac{1}{1 + e^{-2.704}} = 0.937$, so it is classified as complex.
+> [!example]- What is the probability that a claim with log-severity 6.0 is complex? {Example}
+> Attritional claims have log-severity $N(8, 0.5^2)$ and make up $90\%$ of claims. Complex claims have log-severity $N(9, 1.5^2)$ and make up $10\%$.
+>
+> > [!answer]-
+> > - For attritional claims, $(6 - 8)^2/(2 \times 0.25) = 8$, so $\delta_{\text{A}}(6) = -8 + 0.693 - 0.105 = -7.412$.
+> > - For complex claims, $(6 - 9)^2/(2 \times 2.25) = 2$, so $\delta_{\text{C}}(6) = -2 - 0.405 - 2.303 = -4.708$.
+> > - The difference is $\delta_{\text{C}}(6) - \delta_{\text{A}}(6) = 2.704$.
+> > - The probability that the claim is complex is $\frac{1}{1 + e^{-2.704}} = 0.937$, so it is classified as complex.
 
 ## The decision boundary
 
@@ -59,10 +62,13 @@ A covariance matrix for $p$ predictors has $p(p+1)/2$ distinct variances and cov
 
 QDA also estimates $p$ means for each class. Its flexibility lowers bias but raises variance, so it is preferred when the training set is large or the classes clearly differ in spread. With few observations in a class relative to $p$, a more restricted model usually has a lower test error ([[Bias-Variance Tradeoff|bias-variance tradeoff]]). [[Naive Bayes|Naive Bayes]] with normal densities is QDA with each $\boldsymbol\Sigma_k$ diagonal, so it estimates only $p$ variances for each class.
 
-> [!example]- A model classifies policies into 3 classes using 10 predictors. How many covariance parameters does QDA estimate, compared with a model that shares one covariance matrix across the classes? {Example}
-> - One covariance matrix has $\frac{10 \times 11}{2} = 55$ parameters.
-> - QDA estimates one for each class, $3 \times 55 = 165$ parameters.
-> - QDA estimates 110 more covariance parameters than the shared-matrix model.
+> [!example]- How many covariance parameters does QDA estimate, compared with a model that shares one covariance matrix across the classes? {Example}
+> A model classifies policies into 3 classes using 10 predictors.
+>
+> > [!answer]-
+> > - One covariance matrix has $\frac{10 \times 11}{2} = 55$ parameters.
+> > - QDA estimates one for each class, $3 \times 55 = 165$ parameters.
+> > - QDA estimates 110 more covariance parameters than the shared-matrix model.
 
 > [!trap] Dropping the $\ln\sigma_k$ term
 > When the classes have different variances, the term $-\ln\sigma_k$ does not cancel between them. For a claim with log-severity 8.5 in the example, the probability that it is complex is $0.055$. Leaving out $-\ln\sigma_k$ gives $0.148$.

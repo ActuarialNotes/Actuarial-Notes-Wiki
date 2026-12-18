@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:50b0682f171edbfa67f7e4be1f44005fbf392ee91b9597abd5312dd3f495623f
+  content_hash: sha256:a0f961f3e9b4839f0e2f83340c84680a0fc72f1b90561a66ffccaf62b69eaf52
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05, 2005), PDF pp.2-3 (insurer pays claims for premium; policyholder or designated beneficiary), pp.4-5 (SD of S_n is sqrt(n) sigma; CV tends to zero), p.6 (losses reasonably independent; stores in one area against fire), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ch.6 PDF p.274: E((xbar - mu)^2) = sigma^2/n, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -37,17 +37,20 @@ An **Insurer** is the party to an [[Insurance Policy|insurance policy]] that, in
 > [!idea] The idea
 > One policyholder's loss is unpredictable, but the average loss over many independent policies is not.
 
-> [!example]- Each homeowners policy has an annual loss with mean 1,000 and standard deviation 5,000. How uncertain is the average loss per policy over 100, 10,000 and 1,000,000 policies? {Example}
-> The standard deviation of the average is $\frac{5{,}000}{\sqrt{n}}$:
+> [!example]- How uncertain is the average loss per policy over 100, 10,000 and 1,000,000 policies? {Example}
+> Each homeowners policy has an annual loss with mean 1,000 and standard deviation 5,000.
 >
-> | Policies $n$ | Standard deviation of the average |
-> | --- | --- |
-> | 100 | 500 |
-> | 10,000 | 50 |
-> | 1,000,000 | 5 |
->
-> - A single policy's loss is very uncertain, with standard deviation five times its mean.
-> - Over a million policies, the insurer knows its average loss to within a few dollars, so it can charge close to 1,000 per policy.
+> > [!answer]-
+> > The standard deviation of the average is $\frac{5{,}000}{\sqrt{n}}$:
+> >
+> > | Policies $n$ | Standard deviation of the average |
+> > | --- | --- |
+> > | 100 | 500 |
+> > | 10,000 | 50 |
+> > | 1,000,000 | 5 |
+> >
+> > - A single policy's loss is very uncertain, with standard deviation five times its mean.
+> > - Over a million policies, the insurer knows its average loss to within a few dollars, so it can charge close to 1,000 per policy.
 
 ## The insurer's balance sheet
 
@@ -59,11 +62,14 @@ An insurer holds [[Capital|capital]] against the part of its losses that the ave
 
 If the claim liabilities turn out to be understated, the extra claims come out of capital.
 
-> [!example]- An insurer has assets of 1,200M, claim liabilities of 700M and other liabilities of 200M. A review finds the claim liabilities are 10% too low. What is its capital after they are corrected? {Example}
-> - Before the review, capital is $1{,}200 - 700 - 200 = 300$M.
-> - Correcting the claim liabilities adds $0.10 \times 700 = 70$M of liabilities.
-> - Capital falls to $300 - 70 = 230$M.
-> - A 10% error in reserves took out 23% of capital, because reserves are 2.33 times capital.
+> [!example]- What is its capital after they are corrected? {Example}
+> An insurer has assets of 1,200M, claim liabilities of 700M and other liabilities of 200M. A review finds the claim liabilities are 10% too low.
+>
+> > [!answer]-
+> > - Before the review, capital is $1{,}200 - 700 - 200 = 300$M.
+> > - Correcting the claim liabilities adds $0.10 \times 700 = 70$M of liabilities.
+> > - Capital falls to $300 - 70 = 230$M.
+> > - A 10% error in reserves took out 23% of capital, because reserves are 2.33 times capital.
 
 > [!trap] Pooling risks that are not independent
 > The $\frac{\sigma}{\sqrt{n}}$ rule holds only for independent losses. Thirty stores in one shopping mall share walls and a roof, so one fire can produce thirty claims at once. Losses that move together, such as a [[Catastrophe Loss|catastrophe]], don't average away across the [[Insurance Portfolio|portfolio]].

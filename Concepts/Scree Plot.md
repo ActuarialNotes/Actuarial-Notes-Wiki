@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-islr-b
-  content_hash: sha256:bf9d82e145393e6c9071dccacdfbe7154a234e20dd4e5070c0875971ae7d9d69
+  content_hash: sha256:0f3ddea1e350892c459e989dd4c163970f9e3993a8cee1066bf03230b53d170e
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, footnote 2 p.501 (PDF 507), §12.2.1 USArrests pp.501-503 (PDF 507-509: crime variables share PC1, UrbanPop 'less correlated with the other three' carries most of PC2), §12.2.3 p.506 (PDF 512: PVEs sum to one; scree plot), Fig. 12.3 and §12.2.4 p.509 (PDF 515: elbow, ad hoc)"
     - "Minitab Support, Principal Components Analysis, 'Interpret all statistics and graphs' (Kaiser criterion) and 'Methods and formulas' (rank r < p gives p − r zero eigenvalues; multicollinearity) — https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/multivariate/how-to/principal-components/methods-and-formulas/methods-and-formulas"
@@ -36,16 +36,22 @@ The components after the elbow each add little variance, and they tend to reflec
 
 If the covariance or correlation matrix has rank $r < p$, the matrix is singular and $p - r$ of its eigenvalues are exactly zero. This happens when one variable is an exact linear combination of others, as when two variables have correlation $\pm 1$. The scree plot then falls to zero, and the cumulative proportion of variance explained reaches 100% before the last component and stays there.
 
-> [!example]- Three standardized variables are analysed, and the third is an exact linear combination of the first two. What does the scree plot show at the third component? {Example}
-> - The matrix has rank 2, so $3 - 2 = 1$ eigenvalue is zero.
-> - The scree plot falls to zero at the third component.
-> - The first two components already explain 100% of the variance.
+> [!example]- What does the scree plot show at the third component? {Example}
+> Three standardized variables are analysed, and the third is an exact linear combination of the first two.
+>
+> > [!answer]-
+> > - The matrix has rank 2, so $3 - 2 = 1$ eigenvalue is zero.
+> > - The scree plot falls to zero at the third component.
+> > - The first two components already explain 100% of the variance.
 
 ## Correlated and uncorrelated variables
 
 A group of highly correlated variables loads together on one dominant component. A variable nearly uncorrelated with the rest is left largely to a component of its own.
 
-> [!example]- Four standardized variables are analysed. Three are highly correlated with each other, and the fourth is nearly uncorrelated with them. What does the scree plot look like? {Example}
-> - The three correlated variables share one large first component.
-> - The fourth variable is left to a second component of its own, with an eigenvalue near 1.
-> - The last two eigenvalues are small, so the elbow comes after the second component.
+> [!example]- What does the scree plot look like? {Example}
+> Four standardized variables are analysed. Three are highly correlated with each other, and the fourth is nearly uncorrelated with them.
+>
+> > [!answer]-
+> > - The three correlated variables share one large first component.
+> > - The fourth variable is left to a second component of its own, with an eigenvalue near 1.
+> > - The last two eigenvalues are small, so the elbow comes after the second component.

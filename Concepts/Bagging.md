@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f5843cef5a7ca424c2f796886c304107a72030411fc4acae616b819587a69877
+  content_hash: sha256:124b01cc264272ce6f0f1f19a3b64f5d3cc83253068ccf86cf4e66a580991538
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1-8.2.3 and 8.2.5, printed pp.340-347, 351-352 (PDF pp.348-355, 359-360), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
@@ -22,10 +22,13 @@ verification:
 
 For classification, the bagged prediction is the majority vote of the $B$ trees. The trees are grown deep and unpruned, so each has low bias, and averaging cuts their variance while leaving the bias essentially unchanged. $B$ is not a tuning parameter: adding trees does not cause overfitting, because the error flattens as $B$ grows and never increases. $B$ is set large enough for the error to settle, often a few hundred trees.
 
-> [!example]- An actuary bags 500 deep regression trees, and separately 500 ordinary least squares fits, on the same data. Which shows the larger improvement in test MSE? {Example}
-> - A deep tree has high variance, since refitting it on a different sample can change its shape entirely, so averaging removes a large variance term.
-> - A least squares fit with $n$ large relative to $p$ barely changes across samples, so its bagged average is almost the original fit.
-> - The trees improve far more.
+> [!example]- Which shows the larger improvement in test MSE? {Example}
+> An actuary bags 500 deep regression trees, and separately 500 ordinary least squares fits, on the same data.
+>
+> > [!answer]-
+> > - A deep tree has high variance, since refitting it on a different sample can change its shape entirely, so averaging removes a large variance term.
+> > - A least squares fit with $n$ large relative to $p$ barely changes across samples, so its bagged average is almost the original fit.
+> > - The trees improve far more.
 
 ## Variance of an average of correlated trees
 

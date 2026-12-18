@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:07a965a183aebddefec8fb2d92d7797e3d65a1aac20dd63106ac0343b78c864d
+  content_hash: sha256:5717b22d259c86eceb4fe520f2bda36cafe06fe93a0614599446bad4da0c5e8a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -127,5 +127,4 @@ A review with City staff then moved some actions to timings that allowed for fun
 > - Significant pushback from elected officials is the unfavourable end of acceptability.
 > - A favourable score on one criterion does not offset the other unless the method says how scores combine.
 
-> [!trap] Assuming the scores were added
-> Hamilton's plan does not say whether the six scores were summed, averaged or weighted, or what scores set the line between urgent, high and medium. A ranking rebuilt from the plan by adding the scores is a new method, and should be called one.
+Hamilton's plan does not say whether the six scores were summed, averaged or weighted, or what scores set the line between urgent, high and medium. A ranking rebuilt from the plan by adding the scores is a new method, and should be called one.

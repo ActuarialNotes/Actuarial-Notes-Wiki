@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a480918b7b65adb9ecf56790216b839249d2a0a8a2c0893b71923b947092eb70
+  content_hash: sha256:4456047ae43906b478fc26758fe029b92a9e789a4d2ff9e75b890cf215b309c5
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.1 pp.4-5, 9-10, 14 (PDF pp.10-11, 15-16, 20), Ch.3 pp.39-43 (PDF pp.45-49), Ch.4 p.44 (PDF p.50), Ch.15 pp.345, 351 (PDF pp.351, 357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§2.1, 3.3(a), 4.1(c),(f), 4.2(b), PDF pp.7-9, 14-15, sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
@@ -25,10 +25,13 @@ verification:
 
 Reopened claims and claims in transit, reported but not yet recorded, complete the broad [[IBNR]], which is everything in the unpaid claims except the case outstanding. The unpaid claims are also the [[Ultimate Loss|ultimate claims]] less the paid claims.
 
-> [!example]- An insurer has $\$10{,}000{,}000$ of reported claims and $\$6{,}000{,}000$ of paid claims for accident year 2025. The analysis indicates ultimate claims of $\$13{,}000{,}000$. What are its case outstanding, IBNR and unpaid claims? {Example}
-> - The case outstanding is $10{,}000{,}000 - 6{,}000{,}000 = \$4{,}000{,}000$.
-> - The IBNR is $13{,}000{,}000 - 10{,}000{,}000 = \$3{,}000{,}000$, both IBNER on known claims and pure IBNR on claims not yet reported.
-> - The unpaid claims are $4{,}000{,}000 + 3{,}000{,}000 = \$7{,}000{,}000$, the ultimate less the paid claims.
+> [!example]- What are its case outstanding, IBNR and unpaid claims? {Example}
+> An insurer has $\$10{,}000{,}000$ of reported claims and $\$6{,}000{,}000$ of paid claims for accident year 2025. The analysis indicates ultimate claims of $\$13{,}000{,}000$.
+>
+> > [!answer]-
+> > - The case outstanding is $10{,}000{,}000 - 6{,}000{,}000 = \$4{,}000{,}000$.
+> > - The IBNR is $13{,}000{,}000 - 10{,}000{,}000 = \$3{,}000{,}000$, both IBNER on known claims and pure IBNR on claims not yet reported.
+> > - The unpaid claims are $4{,}000{,}000 + 3{,}000{,}000 = \$7{,}000{,}000$, the ultimate less the paid claims.
 
 ## The steps of an unpaid claims analysis
 

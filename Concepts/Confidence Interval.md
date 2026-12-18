@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e1cfc0133f3fdcf79092734245393c240a2094428d6e6501b8961c67d9abcb0e
+  content_hash: sha256:ce61a351603883bd1c7164140fa0e21892401a70ba599cc0810a5fe820d70048
   sources:
     - "Siegrist, Random (randomservices.org), ch.7 §2 Estimation in the Normal Model: assumption 'random sample from the normal distribution'; T = (M - mu)/(S/sqrt n) ~ t_{n-1}, V = (n-1)S^2/sigma^2 ~ chi^2_{n-1}; M +/- z(1-alpha/2) sigma/sqrt n, M +/- t_{n-1}(1-alpha/2) S/sqrt n, [(n-1)S^2/chi^2_{n-1}(1-alpha/2), (n-1)S^2/chi^2_{n-1}(alpha/2)] with chi^2_k(p) the quantile of order p; 'Robustness': mean intervals approximately valid for large n by the CLT, variance intervals not robust, sha256:21c59dd27f38c17148de5af35d53d94a01c51cd4f230c81d75e91173a9917586 — https://www.randomservices.org/random/interval/Normal.html"
     - "NIST/SEMATECH e-Handbook of Statistical Methods §1.3.5.8 Chi-Square Test for the Variance: T = (N-1)(s/sigma0)^2, critical values chi^2_{1-alpha,N-1} / chi^2_{1-alpha/2,N-1} (lower-tail quantile notation), interval for the variance, sha256:479a6c6d7f68671d8a61d0daa073e5884a428b477d7b0308c50863c7f164d467 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm"
@@ -25,10 +25,13 @@ A **Confidence Interval** for a parameter $\theta$ is an interval computed from 
 
 The probability $1 - \alpha$ belongs to the procedure. Once an interval is computed, it either contains $\theta$ or it does not.
 
-> [!example]- Claim sizes are normal with standard deviation 300. A sample of 36 claims has mean 1,200. What is the 95% confidence interval for the mean claim size? {Example}
-> - The standard deviation of $\bar{X}$ is $300 / \sqrt{36} = 50$.
-> - For 95% confidence, $z_{0.025} = 1.96$, so the half-width is $1.96 \times 50 = 98$.
-> - The 95% confidence interval is $1{,}200 \pm 98$, or $(1{,}102,\ 1{,}298)$.
+> [!example]- What is the 95% confidence interval for the mean claim size? {Example}
+> Claim sizes are normal with standard deviation 300. A sample of 36 claims has mean 1,200.
+>
+> > [!answer]-
+> > - The standard deviation of $\bar{X}$ is $300 / \sqrt{36} = 50$.
+> > - For 95% confidence, $z_{0.025} = 1.96$, so the half-width is $1.96 \times 50 = 98$.
+> > - The 95% confidence interval is $1{,}200 \pm 98$, or $(1{,}102,\ 1{,}298)$.
 
 ## Confidence interval for a mean with unknown variance
 
@@ -40,10 +43,13 @@ When $\sigma$ is unknown, it is replaced by the sample standard deviation $S$, a
 
 The CAS MAS-I $t$ table is headed by the two-sided tail area, so $t_{0.025,15} = 2.131$ is in the column headed 0.05.
 
-> [!example]- Claim sizes are normal. A sample of 16 claims has mean 8,400 and sample standard deviation 1,200. What is the 95% confidence interval for the mean claim size? {Example}
-> - The estimated standard deviation of $\bar{X}$ is $1{,}200 / \sqrt{16} = 300$.
-> - With 15 degrees of freedom, $t_{0.025,15} = 2.131$, so the half-width is $2.131 \times 300 = 639$.
-> - The 95% confidence interval is $8{,}400 \pm 639$, or $(7{,}761,\ 9{,}039)$.
+> [!example]- What is the 95% confidence interval for the mean claim size? {Example}
+> Claim sizes are normal. A sample of 16 claims has mean 8,400 and sample standard deviation 1,200.
+>
+> > [!answer]-
+> > - The estimated standard deviation of $\bar{X}$ is $1{,}200 / \sqrt{16} = 300$.
+> > - With 15 degrees of freedom, $t_{0.025,15} = 2.131$, so the half-width is $2.131 \times 300 = 639$.
+> > - The 95% confidence interval is $8{,}400 \pm 639$, or $(7{,}761,\ 9{,}039)$.
 
 ## Confidence interval for a variance
 
@@ -72,16 +78,22 @@ For an estimator $\hat{\theta}$ that is approximately normal in large samples, s
 
 At 95% confidence, $z_{0.025} = 1.96$, which is why an interval of about two standard errors on either side of an estimate is read as an approximate 95% confidence interval.
 
-> [!example]- A portfolio has 400 claims in a year, and the number of claims is Poisson. What is an approximate 95% confidence interval for the expected number of claims? {Example}
-> - The estimate of the Poisson mean is 400, and the variance of a Poisson count equals its mean, so the standard error is $\sqrt{400} = 20$.
-> - The half-width is $1.96 \times 20 = 39.2$.
-> - The approximate 95% confidence interval is $(360.8,\ 439.2)$.
+> [!example]- What is an approximate 95% confidence interval for the expected number of claims? {Example}
+> A portfolio has 400 claims in a year, and the number of claims is Poisson.
+>
+> > [!answer]-
+> > - The estimate of the Poisson mean is 400, and the variance of a Poisson count equals its mean, so the standard error is $\sqrt{400} = 20$.
+> > - The half-width is $1.96 \times 20 = 39.2$.
+> > - The approximate 95% confidence interval is $(360.8,\ 439.2)$.
 
 ## Confidence intervals and hypothesis tests
 
 A two-sided [[Hypothesis Testing|hypothesis test]] of $H_0: \theta = \theta_0$ at significance level $\alpha$ rejects $H_0$ exactly when $\theta_0$ lies outside the $100(1 - \alpha)\%$ confidence interval. For a coefficient $\beta_j$ of a [[Generalized Linear Model|generalized linear model]] with a log link, the interval $\hat{\beta}_j \pm 1.96\,\text{SE}(\hat{\beta}_j)$ tests $H_0: \beta_j = 0$ at the 5% level, and exponentiating its endpoints gives the interval for the multiplicative relativity $e^{\beta_j}$. A relativity whose interval contains 1.00, the relativity of the base level, is not significantly different from the base level. At the same confidence level, a narrower interval, like a narrower [[Prediction Interval|prediction interval]], pins the quantity down more precisely.
 
-> [!example]- A log-link GLM gives $\hat{\beta} = 0.35$ with standard error 0.12 for an urban territory. What is the 95% confidence interval for the urban relativity, and is the relativity significantly different from the base level? {Example}
-> - On the scale of the linear predictor, the interval is $0.35 \pm 1.96 \times 0.12 = (0.115,\ 0.585)$.
-> - Exponentiating the endpoints gives the interval for the relativity, $(e^{0.115},\ e^{0.585}) = (1.12,\ 1.80)$.
-> - The interval does not contain 1.00, so the urban relativity is significantly different from the base level at the 5% level.
+> [!example]- What is the 95% confidence interval for the urban relativity, and is the relativity significantly different from the base level? {Example}
+> A log-link GLM gives $\hat{\beta} = 0.35$ with standard error 0.12 for an urban territory.
+>
+> > [!answer]-
+> > - On the scale of the linear predictor, the interval is $0.35 \pm 1.96 \times 0.12 = (0.115,\ 0.585)$.
+> > - Exponentiating the endpoints gives the interval for the relativity, $(e^{0.115},\ e^{0.585}) = (1.12,\ 1.80)$.
+> > - The interval does not contain 1.00, so the urban relativity is significantly different from the base level at the 5% level.

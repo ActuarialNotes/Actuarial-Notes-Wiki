@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:66999055a0f7faee6013ea52701a822642fc811e575d4e25ce749b8698a412ea
+  content_hash: sha256:a8a77f6fecfead52f61d8201b7685aab2a6bcb4dab363c1e03b2347afd0b2162
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Frees et al., Loss Data Analytics (open text), Appendix B, §16.3 Conjugate Distributions, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
@@ -50,12 +50,15 @@ and the prior is its natural [[Conjugate Prior|conjugate prior]] (subject to a m
 
 On the exam, recognise a conjugate pair and read $k$ from the prior, skipping the [[Posterior Distribution|posterior]] algebra.
 
-> [!example]- A risk's claim sizes are exponential with mean $\Theta$, and $\Theta$ is inverse gamma with $\alpha = 3$ and $\beta = 2{,}000$. The risk has $4$ claims totalling $\$6{,}000$. What are the Bayesian premium and the Bühlmann estimate? {Example}
-> - The posterior is inverse gamma with parameters $3 + 4 = 7$ and $2{,}000 + 6{,}000 = 8{,}000$, so the Bayesian premium is $8{,}000/6 = 1{,}333.33$.
-> - Each claim is one observation, so $n = 4$. Here $\mu(\Theta) = \Theta$ and $v(\Theta) = \Theta^2$.
-> - For the inverse gamma, $E[\Theta] = 1{,}000$ and $E[\Theta^2] = \beta^2/[(\alpha - 1)(\alpha - 2)] = 2{,}000{,}000$.
-> - So $v = E[\Theta^2] = 2{,}000{,}000$ and $a = E[\Theta^2] - E[\Theta]^2 = 1{,}000{,}000$, and $Z = 4/(4 + 2) = 2/3$.
-> - The Bühlmann estimate is $\tfrac{2}{3}(1{,}500) + \tfrac{1}{3}(1{,}000) = 1{,}333.33$, and $k = \alpha - 1 = 2$ could have been read straight off the prior.
+> [!example]- What are the Bayesian premium and the Bühlmann estimate? {Example}
+> A risk's claim sizes are exponential with mean $\Theta$, and $\Theta$ is inverse gamma with $\alpha = 3$ and $\beta = 2{,}000$. The risk has $4$ claims totalling $\$6{,}000$.
+>
+> > [!answer]-
+> > - The posterior is inverse gamma with parameters $3 + 4 = 7$ and $2{,}000 + 6{,}000 = 8{,}000$, so the Bayesian premium is $8{,}000/6 = 1{,}333.33$.
+> > - Each claim is one observation, so $n = 4$. Here $\mu(\Theta) = \Theta$ and $v(\Theta) = \Theta^2$.
+> > - For the inverse gamma, $E[\Theta] = 1{,}000$ and $E[\Theta^2] = \beta^2/[(\alpha - 1)(\alpha - 2)] = 2{,}000{,}000$.
+> > - So $v = E[\Theta^2] = 2{,}000{,}000$ and $a = E[\Theta^2] - E[\Theta]^2 = 1{,}000{,}000$, and $Z = 4/(4 + 2) = 2/3$.
+> > - The Bühlmann estimate is $\tfrac{2}{3}(1{,}500) + \tfrac{1}{3}(1{,}000) = 1{,}333.33$, and $k = \alpha - 1 = 2$ could have been read straight off the prior.
 
 The normal–normal case reappears in mixed models: with known [[Variance Components|variance components]], the [[Best Linear Unbiased Predictor|BLUP]] of a normal random effect is its posterior mean, which is credibility-weighted for exactly this reason.
 
@@ -63,11 +66,14 @@ The normal–normal case reappears in mixed models: with known [[Variance Compon
 
 With a discrete prior, or a uniform prior on a Poisson mean, the Bayesian premium is not linear in the data, and the two estimates differ. Bühlmann is then the best straight-line fit to the Bayesian premium.
 
-> [!example]- Drivers are 75% good (Poisson mean $0.2$) and 25% bad (Poisson mean $0.6$). The Bayesian premiums after one year with 0, 1 and 2 claims are $0.2731$, $0.3605$ and $0.4672$. What are the Bühlmann estimates? {Example}
-> - $\mu = 0.75(0.2) + 0.25(0.6) = 0.30$, and $v = E[\Lambda] = 0.30$ because the counts are Poisson.
-> - $a = 0.75(0.04) + 0.25(0.36) - 0.30^2 = 0.03$, so $Z = 1/(1 + 0.30/0.03) = 1/11$.
-> - The Bühlmann estimate is $\tfrac{1}{11}N + \tfrac{10}{11}(0.30)$, giving $0.2727$, $0.3636$ and $0.4545$ for $N = 0, 1, 2$.
-> - Bühlmann rises by the same $0.0909$ per claim, while the Bayesian premium rises by about $0.087$ and then by about $0.107$.
+> [!example]- What are the Bühlmann estimates? {Example}
+> Drivers are 75% good (Poisson mean $0.2$) and 25% bad (Poisson mean $0.6$). The Bayesian premiums after one year with 0, 1 and 2 claims are $0.2731$, $0.3605$ and $0.4672$.
+>
+> > [!answer]-
+> > - $\mu = 0.75(0.2) + 0.25(0.6) = 0.30$, and $v = E[\Lambda] = 0.30$ because the counts are Poisson.
+> > - $a = 0.75(0.04) + 0.25(0.36) - 0.30^2 = 0.03$, so $Z = 1/(1 + 0.30/0.03) = 1/11$.
+> > - The Bühlmann estimate is $\tfrac{1}{11}N + \tfrac{10}{11}(0.30)$, giving $0.2727$, $0.3636$ and $0.4545$ for $N = 0, 1, 2$.
+> > - Bühlmann rises by the same $0.0909$ per claim, while the Bayesian premium rises by about $0.087$ and then by about $0.107$.
 
 > [!trap] Assuming the two always agree
 > Bühlmann equals Bayes only when the Bayesian premium is linear. With a discrete prior, such as two risk classes, compute the two estimates separately.

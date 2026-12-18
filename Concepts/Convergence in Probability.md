@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3c9358edd490ee0cd9ae2eeb1d33cc4b084110a57dd77960f3f024fbf46f85f3
+  content_hash: sha256:06eaa2900cecdf1f1f5e4a6d278425557af050e9843102f18af21b858ab31eab
   sources:
     - "Siegrist, Random, ch.1 §6 Convergence: definition P[d(X_n, X) > eps] -> 0 for each eps; convergence with probability 1 (strong) implies convergence in probability, sha256:749de69aba8c7b54e5944ddbe4b342fec8695b32ff46e34409f7b6040241e34f — https://www.randomservices.org/random/prob/Convergence.html"
     - "Siegrist, Random, ch.2 §9 Convergence in Distribution: convergence in probability implies convergence in distribution; converse when the limit is a constant; continuous mapping for convergence in distribution, sha256:dc6a536ca3359f3952e1ae487a445377de1c1e73491bb56f3baa8862630dcc3d — https://www.randomservices.org/random/dist/Convergence.html"
@@ -25,11 +25,14 @@ verification:
 
 The limit may also be a random variable $X$, with $|X_n - X|$ in place of $|X_n - a|$. An [[Estimator|estimator]] $\hat{\theta}$ computed from a [[Random Sample|random sample]] of size $n$ is [[Consistency|consistent]] for $\theta$ when it converges in probability to $\theta$ as $n$ grows.
 
-> [!example]- Losses are uniform on $(0, \theta)$ with $\theta = 1{,}000$, and the largest of $n$ losses, $X_{(n)}$, estimates $\theta$. What is the probability that $X_{(n)}$ misses $\theta$ by 50 or more, for $n = 50$ and $n = 100$, and is $X_{(n)}$ consistent? {Example}
-> - $X_{(n)}$ is never above $\theta$, so it misses by 50 or more exactly when every loss is at most 950.
-> - The [[Random Sample#The largest and smallest observations|cdf of the largest observation]] gives $P(X_{(n)} \le 950) = (950/1{,}000)^n = 0.95^n$.
-> - The probability is $0.95^{50} = 0.0769$ for $n = 50$ and $0.95^{100} = 0.0059$ for $n = 100$.
-> - For any $\varepsilon > 0$, $(1 - \varepsilon/\theta)^n \to 0$, so $X_{(n)} \xrightarrow{p} \theta$ and the largest loss is a consistent estimator of $\theta$.
+> [!example]- What is the probability that $X_{(n)}$ misses $\theta$ by 50 or more, for $n = 50$ and $n = 100$, and is $X_{(n)}$ consistent? {Example}
+> Losses are uniform on $(0, \theta)$ with $\theta = 1{,}000$, and the largest of $n$ losses, $X_{(n)}$, estimates $\theta$.
+>
+> > [!answer]-
+> > - $X_{(n)}$ is never above $\theta$, so it misses by 50 or more exactly when every loss is at most 950.
+> > - The [[Random Sample#The largest and smallest observations|cdf of the largest observation]] gives $P(X_{(n)} \le 950) = (950/1{,}000)^n = 0.95^n$.
+> > - The probability is $0.95^{50} = 0.0769$ for $n = 50$ and $0.95^{100} = 0.0059$ for $n = 100$.
+> > - For any $\varepsilon > 0$, $(1 - \varepsilon/\theta)^n \to 0$, so $X_{(n)} \xrightarrow{p} \theta$ and the largest loss is a consistent estimator of $\theta$.
 
 ## The weak law of large numbers
 
@@ -39,9 +42,12 @@ For a random sample from a distribution with mean $\mu$ and finite variance $\si
 
 The bound goes to 0 as $n$ grows, so $\bar{X} \xrightarrow{p} \mu$. This is the weak [[Law of Large Numbers|law of large numbers]]. Applied to $g(X_1), \ldots, g(X_n)$, it shows that the average of $g(X_i)$ converges in probability to $E[g(X)]$.
 
-> [!example]- Claims have mean $\mu$ and standard deviation 10. What bound does Chebyshev's inequality give on the probability that the mean of 100 claims misses $\mu$ by 2 or more? {Example}
-> - The variance of one claim is $\sigma^2 = 100$.
-> - The bound is $100/(100 \times 2^2) = 0.25$.
+> [!example]- What bound does Chebyshev's inequality give on the probability that the mean of 100 claims misses $\mu$ by 2 or more? {Example}
+> Claims have mean $\mu$ and standard deviation 10.
+>
+> > [!answer]-
+> > - The variance of one claim is $\sigma^2 = 100$.
+> > - The bound is $100/(100 \times 2^2) = 0.25$.
 
 ## Functions of sequences that converge in probability
 
@@ -51,7 +57,10 @@ If $X_n \xrightarrow{p} a$ and $g$ is a function continuous at $a$, then
 
 If also $Y_n \xrightarrow{p} b$, then $X_n + Y_n \xrightarrow{p} a + b$ and $X_n Y_n \xrightarrow{p} ab$. A function of a consistent estimator that is continuous at $\theta$ is therefore consistent for $g(\theta)$. Multiplying a consistent estimator by constants $c_n$ keeps it consistent when $c_n \to 1$, so $\frac{n+1}{n}X_{(n)}$ is consistent for $\theta$ in the example above, while $2X_{(n)}$ and $nX_{(n)}$ are not.
 
-> [!example]- Claim counts are Poisson with mean $\lambda$. Of 1,000 policies, 819 had no claim. Is $-\ln \hat{p}_0$, where $\hat{p}_0$ is the proportion of policies with no claim, a consistent estimator of $\lambda$, and what is the estimate? {Example}
-> - $\hat{p}_0$ is the sample mean of indicators whose mean is $P(N = 0) = e^{-\lambda}$, so $\hat{p}_0 \xrightarrow{p} e^{-\lambda}$ by the weak law of large numbers.
-> - The function $g(p) = -\ln p$ is continuous at $e^{-\lambda}$, so $-\ln \hat{p}_0 \xrightarrow{p} -\ln e^{-\lambda} = \lambda$.
-> - The estimator is consistent, and the estimate is $-\ln 0.819 = 0.1997$.
+> [!example]- Is $-\ln \hat{p}_0$, where $\hat{p}_0$ is the proportion of policies with no claim, a consistent estimator of $\lambda$, and what is the estimate? {Example}
+> Claim counts are Poisson with mean $\lambda$. Of 1,000 policies, 819 had no claim.
+>
+> > [!answer]-
+> > - $\hat{p}_0$ is the sample mean of indicators whose mean is $P(N = 0) = e^{-\lambda}$, so $\hat{p}_0 \xrightarrow{p} e^{-\lambda}$ by the weak law of large numbers.
+> > - The function $g(p) = -\ln p$ is continuous at $e^{-\lambda}$, so $-\ln \hat{p}_0 \xrightarrow{p} -\ln e^{-\lambda} = \lambda$.
+> > - The estimator is consistent, and the estimate is $-\ln 0.819 = 0.1997$.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:34c6a98e5abca2589bdd8016a37bf73727f266bc4c800a758cce6b2544501290
+  content_hash: sha256:c73ea673b1681bab0dfeeee1bf13194862a1c5ab63ee06caa258fbe6e5837429
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §6.2 Bernoulli trials E(X_j)=p, V(X_j)=pq, E(S_n)=np, V(S_n)=npq p.261 (PDF p.269); §5.1 b(n,p,k)/b(n,p,k-1) p.189 (PDF p.197), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 11.2 The Binomial Distribution: f_n(k) > f_n(k-1) iff p/k > (1-p)/(n-k+1); given Y_n = k each outcome sequence has probability 1/C(n,k), not depending on p, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
@@ -70,10 +70,13 @@ Dividing two neighbouring binomial probabilities cancels most of the powers, so
 
 The probabilities rise while this ratio is above 1 and fall once it is below 1, which locates the [[Mode|mode]]. Given the ratio, solve for the odds $p/(1-p)$.
 
-> [!example]- Six independent risks each have the same probability $p$ of a loss. Exactly two losses is three times as likely as exactly one. What is $p$? {Example}
-> - With $n = 6$ and $k = 1$, the ratio is $\frac{5}{2} \cdot \frac{p}{1-p} = 3$.
-> - So the odds are $p/(1-p) = 1.2$.
-> - The probability is $p = 1.2/2.2$, which is $0.5455$.
+> [!example]- What is $p$? {Example}
+> Six independent risks each have the same probability $p$ of a loss. Exactly two losses is three times as likely as exactly one.
+>
+> > [!answer]-
+> > - With $n = 6$ and $k = 1$, the ratio is $\frac{5}{2} \cdot \frac{p}{1-p} = 3$.
+> > - So the odds are $p/(1-p) = 1.2$.
+> > - The probability is $p = 1.2/2.2$, which is $0.5455$.
 
 ## When one trial has a different probability
 

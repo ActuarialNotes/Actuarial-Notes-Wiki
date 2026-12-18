@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b7b31961a4626eb94dce1066207b78e78a51c1a5d95a801e993dafb88bd13872
+  content_hash: sha256:06e2ee0572f0fd3b72a94e823492249cb1d867e95deee9abaeec219dfc6661bc
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.1, printed pp.327-340 (PDF pp.335-348; printed = PDF - 8), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
@@ -37,6 +37,9 @@ The information gain of a split is the reduction in entropy from it. When the sp
 
 The split with the largest information gain, which is the smallest weighted entropy of the two nodes, is chosen.
 
-> [!example]- A node of 100 observations has entropy $0.693$. A split leaves 60 observations with entropy $0.5$ and 40 with entropy $0.2$. What is the information gain? {Example}
-> - The weighted entropy after the split is $0.6(0.5) + 0.4(0.2) = 0.38$.
-> - $\Delta D = 0.693 - 0.38 = 0.313$.
+> [!example]- What is the information gain? {Example}
+> A node of 100 observations has entropy $0.693$. A split leaves 60 observations with entropy $0.5$ and 40 with entropy $0.2$.
+>
+> > [!answer]-
+> > - The weighted entropy after the split is $0.6(0.5) + 0.4(0.2) = 0.38$.
+> > - $\Delta D = 0.693 - 0.38 = 0.313$.

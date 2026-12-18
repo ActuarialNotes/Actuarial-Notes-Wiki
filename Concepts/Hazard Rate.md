@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:166c9076867e1da0116c3382b8eae0f13b8336feec8cc90822842d3d29161c2c
+  content_hash: sha256:231b11cc762d6670872dd7e10e4728bc5ee4da69b23c9d52d271f415cf99225a
   sources:
     - "Slud, Actuarial Mathematics and Life-Table Statistics (Univ. of Maryland, (c)2001), §2.2 pp.38-44 (force of mortality as limiting death rate; also failure rate / hazard intensity; μ = f/S = -d/dx ln S; S = exp(-∫μ); exponential = constant force; Weibull γ>1 increasing, 0<γ<1 decreasing; increasing = aging, decreasing = burn-in; Gompertz-Makeham A + Bc^x, Gompertz A = 0, increasing for c > 1, convex for B > 0), sha256:dccaca6b0e9f58a2f472390538e901660d0a45eb816e2869657718735c2b80bb — https://www.math.umd.edu/~slud/s470/BookChaps/01Book.pdf"
     - "Struppeck, Life Contingencies Study Note for CAS Exam S (revised 9/19/2015), pp.10-11 and footnote 3 (hazard rate for mortality = force of mortality; λ(t); cumulative hazard), sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
@@ -55,9 +55,12 @@ A lifetime with a constant hazard rate $h(x) = \lambda$ has an [[Exponential Dis
 
 Because the hazard rate does not change with age, the probability of surviving $t$ more years is $e^{-\lambda t}$ at every age. With a constant force of mortality $\mu$, the one-year probabilities are $p_x = e^{-\mu}$ and $q_x = 1 - e^{-\mu}$.
 
-> [!example]- A machine's lifetime is exponential with a mean of 5 years. What is its hazard rate, and what is the probability that a machine that is 3 years old works for 2 more years? {Example}
-> - The hazard rate is $\lambda = 1/\theta = 1/5 = 0.2$ per year, at every age.
-> - The probability of working 2 more years is $e^{-0.2 \times 2} = e^{-0.4} = 0.6703$, the same as for a new machine.
+> [!example]- What is its hazard rate, and what is the probability that a machine that is 3 years old works for 2 more years? {Example}
+> A machine's lifetime is exponential with a mean of 5 years.
+>
+> > [!answer]-
+> > - The hazard rate is $\lambda = 1/\theta = 1/5 = 0.2$ per year, at every age.
+> > - The probability of working 2 more years is $e^{-0.2 \times 2} = e^{-0.4} = 0.6703$, the same as for a new machine.
 
 ## Gompertz and Makeham laws of mortality
 

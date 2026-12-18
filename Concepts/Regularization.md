@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:441ba9a30fa75d5b2c69ee3cc5a0be25b4463a6a26a82ba1f949cc64e7143801
+  content_hash: sha256:981bf9650b214c79130e9dfbdaf903e20a574c09d50c654edb404a89c12bb84a
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §3.3.3 collinearity remedies (PDF pp.112-113), §6.1.3 one-standard-error rule (PDF p.244), §6.2.1 eq. 6.5, unpenalized intercept, lambda limits, scaling eq. 6.6, bias-variance (PDF pp.245-249), §6.2.2 lasso variable selection (PDF p.250), eqs. 6.8-6.9 budget form, lambda<->s, s large = lambda 0, diamond/circle and corners on the axes (PDF pp.251-253), sparse vs many-predictor settings (PDF p.254), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Hastie, Qian & Tay, 'An Introduction to glmnet' (CRAN vignette, Sept 23 2026), Introduction (PDF pp.1-2: elastic net alpha; ridge shrinks correlated predictors toward each other, lasso picks one), sha256:f243d8d107c543e8dcc228c628c227af78d5a96bca6b96edc413fa48d94ebc9e — https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf"
@@ -59,7 +59,8 @@ and the lasso minimizes the RSS subject to
 
 A larger budget is a smaller penalty. As $s$ increases the model becomes more flexible, and a budget large enough to contain the least squares estimates gives the least squares fit. With two predictors, the lasso region is a diamond with corners on the axes and the ridge region is a circle. The contours of the RSS often touch the diamond first at a corner, where one coefficient is 0, which is why the lasso gives estimates of exactly 0.
 
-> [!example]- Five candidate pairs $(\beta_1, \beta_2)$ have the RSS values below. Which pair is the lasso estimate with budget $s = 1$, and which is the ridge estimate with $s = 1$? {Example}
+> [!example]- Which pair is the lasso estimate with budget $s = 1$, and which is the ridge estimate with $s = 1$? {Example}
+> Five candidate pairs $(\beta_1, \beta_2)$ have the RSS values below.
 >
 > | $\beta_1$ | $\beta_2$ | RSS |
 > | --- | --- | --- |
@@ -69,9 +70,10 @@ A larger budget is a smaller penalty. As $s$ increases the model becomes more fl
 > | 0.6 | 0.2 | 18 |
 > | 0.4 | 0.4 | 19 |
 >
-> - The constraint is checked first, and among the pairs that meet it the one with the smallest RSS is chosen.
-> - The sums $\lvert\beta_1\rvert + \lvert\beta_2\rvert$ are 1.8, 1.1, 1.0, 0.8 and 0.8, so the lasso allows the last three pairs, and its estimate is $(0.5, -0.5)$ with RSS 15.
-> - The sums $\beta_1^2 + \beta_2^2$ are 1.80, 0.73, 0.50, 0.40 and 0.32, so ridge regression allows the last four pairs, and its estimate is $(0.8, 0.3)$ with RSS 14.
+> > [!answer]-
+> > - The constraint is checked first, and among the pairs that meet it the one with the smallest RSS is chosen.
+> > - The sums $\lvert\beta_1\rvert + \lvert\beta_2\rvert$ are 1.8, 1.1, 1.0, 0.8 and 0.8, so the lasso allows the last three pairs, and its estimate is $(0.5, -0.5)$ with RSS 15.
+> > - The sums $\beta_1^2 + \beta_2^2$ are 1.80, 0.73, 0.50, 0.40 and 0.32, so ridge regression allows the last four pairs, and its estimate is $(0.8, 0.3)$ with RSS 14.
 
 ## Choosing the tuning parameter
 

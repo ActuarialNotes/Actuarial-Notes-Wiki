@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:718b941ec0068c0fcd2c156bdc57beec5fed83282979d61d0b59e1b7f9c8ff59
+  content_hash: sha256:348e49293089ddfdead76e413ed2ea0269ea1afde1ef113d3053eea2c53add41
   sources:
     - "Loss Data Analytics (Frees et al., open textbook), ch.4 §4.1.1.1-4.1.1.2: sample moment estimators (central moment divides by n; s^2 divides by n - 1 and is unbiased); E[g(X)] estimated by n^-1 sum g(X_i); F_n(x) = n^-1 sum I(X_i <= x), I(X <= x) Bernoulli; probability 1/n on each observation; discrete and right-continuous; kernel density estimators; product-limit (Kaplan-Meier) estimator for censored data, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "Siegrist, Random, ch.6 §1 Estimators: for fixed y the empirical distribution function F_n(y) is the sample mean of 1(Y <= y), unbiased for F(y) and consistent; mean-square consistency implies consistency, sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
@@ -38,7 +38,7 @@ The empirical distribution puts probability $1/n$ on each observation, so the ex
 
 The mean of the empirical distribution is the [[Sample Mean|sample mean]] $\bar{x}$. Its variance divides the sum of squared deviations by $n$, not by $n - 1$ as the [[Sample Variance|sample variance]] does. The [[Limited Expected Value|limited expected value]] $E[X \wedge u]$ is estimated by capping each observation at $u$ and averaging the capped values.
 
-> [!example]- For the ten claims above, what are the mean and the variance of the empirical distribution, and what is the estimated [[Loss Elimination Ratio|loss elimination ratio]] of a deductible of 500? {Example}
+> [!example]- For the ten claims above, what are the empirical mean and variance, and the estimated [[Loss Elimination Ratio|loss elimination ratio]] of a 500 deductible? {Example}
 > - The mean is $\bar{x} = 8{,}600/10 = 860$.
 > - The sum of squared deviations from 860 is 6,159,000, so the variance is $6{,}159{,}000/10 = 615{,}900$.
 > - Capped at 500, the claims are 200, 350, 350 and seven of 500, so the estimate of $E[X \wedge 500]$ is $4{,}400/10 = 440$.

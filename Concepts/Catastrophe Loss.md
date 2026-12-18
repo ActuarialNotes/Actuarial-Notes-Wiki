@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-12
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2e4df10688ed14133fd26fb00399288d66a7d90c26246fee457d6be0fe7d3339
+  content_hash: sha256:c41a805d1b6c1f4548a8589c1816fccfe6088938cc3446c528eb14211c7ed22d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp.94 and 98-99 (PDF pp.106, 110-111), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
@@ -23,12 +23,15 @@ A **Catastrophe Loss** is a loss from a natural or man-made disaster that is unu
 
 In the U.S., ISO's Property Claim Services defines a catastrophe as an event that causes $\$25$ million or more of direct insured property losses and affects a significant number of policyholders and insurers. Insurers may use other definitions internally, but the definition is applied consistently across years. Catastrophes are also excluded from the data used to measure [[Loss Trend|loss trend]] and to select development factors.
 
-> [!example]- Five years of homeowners experience have $\$50{,}000{,}000$ of losses on 10,000 house-years a year, of which $\$8{,}000{,}000$ came from one hurricane. A catastrophe model gives an expected annual hurricane loss of $\$600{,}000$ for the current book. What is the pure premium? {Example}
-> - The non-catastrophe losses are $50{,}000{,}000 - 8{,}000{,}000 = \$42{,}000{,}000$.
-> - The non-catastrophe pure premium is $42{,}000{,}000/50{,}000 = \$840$.
-> - The catastrophe pure premium is $600{,}000/10{,}000 = \$60$.
-> - The pure premium is $840 + 60 = \$900$.
-> - Leaving the hurricane in would give $50{,}000{,}000/50{,}000 = \$1{,}000$, because the five years happened to contain one hurricane.
+> [!example]- What is the pure premium? {Example}
+> Five years of homeowners experience have $\$50{,}000{,}000$ of losses on 10,000 house-years a year, of which $\$8{,}000{,}000$ came from one hurricane. A catastrophe model gives an expected annual hurricane loss of $\$600{,}000$ for the current book.
+>
+> > [!answer]-
+> > - The non-catastrophe losses are $50{,}000{,}000 - 8{,}000{,}000 = \$42{,}000{,}000$.
+> > - The non-catastrophe pure premium is $42{,}000{,}000/50{,}000 = \$840$.
+> > - The catastrophe pure premium is $600{,}000/10{,}000 = \$60$.
+> > - The pure premium is $840 + 60 = \$900$.
+> > - Leaving the hurricane in would give $50{,}000{,}000/50{,}000 = \$1{,}000$, because the five years happened to contain one hurricane.
 
 ## Non-modeled catastrophe provision
 
@@ -42,10 +45,13 @@ Non-modeled catastrophes are events that happen with some regularity over decade
 
 A ratio to house-years would rise over a twenty-year period with inflation, which is why amount of insurance years are used. The number of years balances stability against responsiveness. If the concentration of exposure in the most hail-prone area has grown, a long statewide average understates the catastrophe potential. For a loss ratio indication, the provision per exposure is divided by the trended on-level premium per exposure.
 
-> [!example]- Hail losses and ALAE have averaged $\$0.20$ per $\$1{,}000$ of amount of insurance years over 20 years, the projected average amount of insurance is $\$300{,}000$, and the catastrophe ULAE ratio is $5\%$. What is the hail pure premium? {Example}
-> - The projected amount of insurance per exposure is $300$ thousands of dollars.
-> - The hail losses and ALAE per exposure are $0.20 \times 300 = \$60.00$.
-> - Loaded for ULAE, the hail pure premium is $60.00 \times 1.05 = \$63.00$.
+> [!example]- What is the hail pure premium? {Example}
+> Hail losses and ALAE have averaged $\$0.20$ per $\$1{,}000$ of amount of insurance years over 20 years, the projected average amount of insurance is $\$300{,}000$, and the catastrophe ULAE ratio is $5\%$.
+>
+> > [!answer]-
+> > - The projected amount of insurance per exposure is $300$ thousands of dollars.
+> > - The hail losses and ALAE per exposure are $0.20 \times 300 = \$60.00$.
+> > - Loaded for ULAE, the hail pure premium is $60.00 \times 1.05 = \$63.00$.
 
 ## Modeled catastrophe provision
 

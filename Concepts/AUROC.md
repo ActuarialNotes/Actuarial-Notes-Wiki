@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b94f6e305537f07252109e0b389783d6213806d21b00d525813f69b0e60af187
+  content_hash: sha256:6a66254b52a307677471dd856b8c3b1a21e6537faf3032401b22f1ae5dbda0a2
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted, §4.4.2 pp.148-152 (Tables 4.4-4.7, Fig. 4.8) and §8.1.2 pp.336-338 (eqs 8.6-8.7); §2.2 pp.30, 37 (test MSE, test error rate), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -25,11 +25,14 @@ The **AUROC** is the area under the receiver operating characteristic (ROC) curv
 
 A threshold above every predicted probability flags nothing and gives the point $(0, 0)$. A threshold below every predicted probability flags everything and gives $(1, 1)$. Lowering the threshold past each predicted value in turn, from highest to lowest, gives the points between.
 
-> [!example]- Six holdout observations have predicted probabilities $0.9$, $0.7$, $0.6$, $0.4$, $0.3$ and $0.1$, and actual outcomes $1$, $0$, $1$, $0$, $1$, $0$. What is the AUROC? {Example}
-> - There are 3 positives and 3 negatives, so each positive moves the curve up $1/3$ and each negative moves it right $1/3$.
-> - From the highest score down, the points are $(0, \tfrac13)$, $(\tfrac13, \tfrac13)$, $(\tfrac13, \tfrac23)$, $(\tfrac23, \tfrac23)$, $(\tfrac23, 1)$ and $(1, 1)$.
-> - Only the three moves to the right have area under them: $\tfrac13 \cdot \tfrac13 + \tfrac13 \cdot \tfrac23 + \tfrac13 \cdot 1 = \tfrac69$.
-> - The AUROC is $0.667$.
+> [!example]- What is the AUROC? {Example}
+> Six holdout observations have predicted probabilities $0.9$, $0.7$, $0.6$, $0.4$, $0.3$ and $0.1$, and actual outcomes $1$, $0$, $1$, $0$, $1$, $0$.
+>
+> > [!answer]-
+> > - There are 3 positives and 3 negatives, so each positive moves the curve up $1/3$ and each negative moves it right $1/3$.
+> > - From the highest score down, the points are $(0, \tfrac13)$, $(\tfrac13, \tfrac13)$, $(\tfrac13, \tfrac23)$, $(\tfrac23, \tfrac23)$, $(\tfrac23, 1)$ and $(1, 1)$.
+> > - Only the three moves to the right have area under them: $\tfrac13 \cdot \tfrac13 + \tfrac13 \cdot \tfrac23 + \tfrac13 \cdot 1 = \tfrac69$.
+> > - The AUROC is $0.667$.
 
 ## AUROC as a ranking probability
 

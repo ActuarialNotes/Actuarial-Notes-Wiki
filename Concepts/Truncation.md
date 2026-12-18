@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:eb4a0936c2f10f196aa03f58bc24bac13d09727d26e43b68b50ffa1152d818a4
+  content_hash: sha256:04e6f61eddea9b3be1b69428ed2213d426f83d752388f80f7ca6b1d4befcbb74
   sources:
     - "Frees & Johnson (eds.), Loss Data Analytics, Version 1.1 (open textbook), Ch.4 §4.3.1.3 truncated data (left truncation at a deductible; right truncation; truncated outcomes are not observed at all, censored ones are recorded in limited form; Fig. 4.12), §4.3.1.4 contribution f(x)/(1 - F(C_L)) and exponential special case, HTML fetched 2026-10-05, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "Frees & Johnson (eds.), Loss Data Analytics, Version 1.1, Ch.3 §3.5.2.3 MLE for truncated data (L = Π f(x_i)/S(d); 'we would not have been aware of the existence of these values had they not exceeded d'), HTML fetched 2026-10-05, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -24,10 +24,13 @@ verification:
 - $f(x)$ is the density of the loss $X$, and $S(x) = 1 - F(x)$ is its survival function.
 - $x > d$.
 
-> [!example]- Losses are exponential with mean $\theta$, and only losses above a deductible of 1 are reported. The two reported losses are 2 and 3. What is the maximum likelihood estimate of $\theta$? {Example}
-> - With $S(1) = e^{-1/\theta}$, each loss contributes $\frac{f(x)}{S(1)} = \frac{1}{\theta}e^{-(x - 1)/\theta}$.
-> - The likelihood is $L(\theta) = \theta^{-2}e^{-(1 + 2)/\theta} = \theta^{-2}e^{-3/\theta}$.
-> - Setting $l'(\theta) = -2/\theta + 3/\theta^2$ to 0 gives $\hat{\theta} = 3/2 = 1.5$.
+> [!example]- What is the maximum likelihood estimate of $\theta$? {Example}
+> Losses are exponential with mean $\theta$, and only losses above a deductible of 1 are reported. The two reported losses are 2 and 3.
+>
+> > [!answer]-
+> > - With $S(1) = e^{-1/\theta}$, each loss contributes $\frac{f(x)}{S(1)} = \frac{1}{\theta}e^{-(x - 1)/\theta}$.
+> > - The likelihood is $L(\theta) = \theta^{-2}e^{-(1 + 2)/\theta} = \theta^{-2}e^{-3/\theta}$.
+> > - Setting $l'(\theta) = -2/\theta + 3/\theta^2$ to 0 gives $\hat{\theta} = 3/2 = 1.5$.
 
 ## Exponential losses above a deductible
 
@@ -35,10 +38,13 @@ The exponential distribution is [[Exponential Distribution#Memorylessness|memory
 
 > $$\hat{\theta} = \frac{1}{n}\sum_{i=1}^{n} (x_i - d)$$
 
-> [!example]- Losses are exponential, and a policy has an ordinary deductible of 500. Losses below the deductible are not reported. The payments on three reported losses are 1,000, 4,000 and 2,500. What is the maximum likelihood estimate of the mean loss? {Example}
-> - Each payment is the excess $x_i - 500$ of a loss above the deductible.
-> - The estimate is the mean payment, $\hat{\theta} = 7{,}500/3 = 2{,}500$.
-> - The deductible does not change the distribution of the payment, so the ground-up mean loss is also estimated as 2,500.
+> [!example]- What is the maximum likelihood estimate of the mean loss? {Example}
+> Losses are exponential, and a policy has an ordinary deductible of 500. Losses below the deductible are not reported. The payments on three reported losses are 1,000, 4,000 and 2,500.
+>
+> > [!answer]-
+> > - Each payment is the excess $x_i - 500$ of a loss above the deductible.
+> > - The estimate is the mean payment, $\hat{\theta} = 7{,}500/3 = 2{,}500$.
+> > - The deductible does not change the distribution of the payment, so the ground-up mean loss is also estimated as 2,500.
 
 ## The mean of truncated data
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:18f2272b0d1bab03a271e0aeae6ccb7b93be6cb72a087c3ee1ef7d11b02331fc
+  content_hash: sha256:ba394fcae6c3c09f22affa1dbd8932b203d2402f549a8dc8a4a0d239a00ccfe7
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §5.1 geometric P(T=j) = q^(j-1)p p.185 (PDF p.193); P(T>k) = q^k and memoryless P(T>r+s|T>r) = q^s, also obeyed by the exponential, p.186 (PDF p.194); §6.2 Example 6.19 E(T)=1/p, V(T)=q/p^2 p.262 (PDF p.270), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "CAS, Tables for Exam MAS-I (version date 01/15/2018, linked from the CAS MAS-I exam page), p.1 (tables used when writing MAS-I questions); p.15 Appendix B.2 (a,b,0) class: B.2.1.1 Poisson, B.2.1.2 geometric-beta, B.2.1.3 binomial-q,m, B.2.1.4 negative binomial-beta,r, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
@@ -27,10 +27,13 @@ A **Geometric Distribution** is the distribution of the number of independent tr
 > [!idea] The idea
 > The first success comes on trial $k$ only if the $k - 1$ trials before it all fail.
 
-> [!example]- Each policy in a file independently has a 20% chance of a claim. An analyst reviews policies one at a time. What is the probability that the first claim is on the 3rd policy? {Example}
-> - The first two policies have no claim, each with probability 0.8.
-> - The third has a claim, with probability 0.2.
-> - The probability is $0.8^2 \times 0.2 = 0.128$.
+> [!example]- What is the probability that the first claim is on the 3rd policy? {Example}
+> Each policy in a file independently has a 20% chance of a claim. An analyst reviews policies one at a time.
+>
+> > [!answer]-
+> > - The first two policies have no claim, each with probability 0.8.
+> > - The third has a claim, with probability 0.2.
+> > - The probability is $0.8^2 \times 0.2 = 0.128$.
 
 ![[Media/Geometric_pmf.svg|500]]
 
@@ -44,9 +47,12 @@ and its variance is
 
 > $$\text{Var}(X) = \frac{1-p}{p^2}$$
 
-> [!example]- Each policy has a 20% chance of a claim. How many policies does the analyst expect to review up to and including the first claim, and with what variance? {Example}
-> - The mean is $1/0.2 = 5$ policies.
-> - The variance is $0.8/0.2^2 = 20$.
+> [!example]- How many policies does the analyst expect to review up to and including the first claim, and with what variance? {Example}
+> Each policy has a 20% chance of a claim.
+>
+> > [!answer]-
+> > - The mean is $1/0.2 = 5$ policies.
+> > - The variance is $0.8/0.2^2 = 20$.
 
 ## Probability that the first success comes after trial $n$
 
@@ -68,9 +74,12 @@ The geometric distribution is memoryless. Given that the first $m$ trials failed
 
 Because the trials are independent, conditioning on earlier trials leaves the later ones unchanged. If a die's first roll is known not to be a 5, the wait for a 5 starts again on roll 2 with the same $p = 1/6$.
 
-> [!example]- Eight policies have been reviewed with no claim. Each has a 20% chance of a claim. What is the probability that the first claim comes after the 10th policy? {Example}
-> - By memorylessness, $P(X > 10 \mid X > 8) = P(X > 2)$.
-> - $P(X > 2) = 0.8^2 = 0.64$.
+> [!example]- What is the probability that the first claim comes after the 10th policy? {Example}
+> Eight policies have been reviewed with no claim. Each has a 20% chance of a claim.
+>
+> > [!answer]-
+> > - By memorylessness, $P(X > 10 \mid X > 8) = P(X > 2)$.
+> > - $P(X > 2) = 0.8^2 = 0.64$.
 
 > [!trap] Counting the wait from the start
 > After 8 failures, the remaining wait is geometric from the next trial. Answering $0.8^{10} = 0.107$ ignores the condition.
@@ -99,7 +108,10 @@ Its mean is $(1-p)/p$, one less than the mean of $X$, and its variance is the sa
 
 When each period, such as a year, independently has the same probability $q$ of an event, the period of the first event is geometric with $p = q$. A life with a constant probability $q$ of dying each year, given survival to the start of it, dies in year $k$ with probability $(1-q)^{k-1}q$. The probability of being alive at the start of year $k$ is the product of the one-year [[Survival Model|survival]] probabilities before it.
 
-> [!example]- A driver's accidents each year are Poisson with mean 0.2, independently from year to year. What is the probability that the first accident is in year 4? {Example}
-> - A year has an accident with probability $1 - e^{-0.2}$.
-> - The first 3 years have none, with probability $e^{-0.2 \times 3} = e^{-0.6}$.
-> - The probability is $e^{-0.6}(1 - e^{-0.2})$, which is $0.0995$.
+> [!example]- What is the probability that the first accident is in year 4? {Example}
+> A driver's accidents each year are Poisson with mean 0.2, independently from year to year.
+>
+> > [!answer]-
+> > - A year has an accident with probability $1 - e^{-0.2}$.
+> > - The first 3 years have none, with probability $e^{-0.2 \times 3} = e^{-0.6}$.
+> > - The probability is $e^{-0.6}(1 - e^{-0.2})$, which is $0.0995$.

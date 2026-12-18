@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1beb2067de93ca91d7ed38997018c52b322aded43e92ba8c4c1bf682b6da92ec
+  content_hash: sha256:26eb865e7196d5d7d6eb400dc7949ec8f59555138998ed1ccecb4ba62db7b020
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.3.1 Lemma 5.3 covariance properties incl. bilinearity; eq. 5.21 Var(aX+bY); correlation definition, -1<=rho<=1, rho=+-1 linear, rho(-X,Y)=-rho(X,Y), rho(aX+b,cY+d)=rho(X,Y) for a,c>0; independent implies uncorrelated, converse fails; pairwise uncorrelated sums, sha256:10ac40b763d78b0fa19a116594da71769bf417b59a1714be707c7c410991a7fb — https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.5 Covariance and Correlation: Events (cov and cor of indicators), var(X+Y), var(X-Y), cor = +-1 iff linear with that slope sign, uniform X and Y = X^2 uncorrelated, sha256:23ef4758146296b9865ca3f82f0e849934a667dcc8643afaa28147ad146feef7 — https://www.randomservices.org/random/expect/Covariance.html"
@@ -56,10 +56,13 @@ For constants $a$, $b$, $c$ and $d$ with $a$ and $c$ not 0, changing the units o
 
 - The sign is $+$ when $a$ and $c$ have the same sign, and $-$ when they differ.
 
-> [!example]- Each auto claim costs 10 and each home claim costs 5. What is the correlation coefficient of the auto cost $10X$ and the home cost $5Y$? {Example}
-> - The covariance becomes $(10)(5)(0.12) = 6$.
-> - The standard deviations become $10(0.490) = 4.90$ and $5(0.728) = 3.64$.
-> - $\rho = \frac{6}{(4.90)(3.64)} = 0.336$, the same as for the counts.
+> [!example]- What is the correlation coefficient of the auto cost $10X$ and the home cost $5Y$? {Example}
+> Each auto claim costs 10 and each home claim costs 5.
+>
+> > [!answer]-
+> > - The covariance becomes $(10)(5)(0.12) = 6$.
+> > - The standard deviations become $10(0.490) = 4.90$ and $5(0.728) = 3.64$.
+> > - $\rho = \frac{6}{(4.90)(3.64)} = 0.336$, the same as for the counts.
 
 ## The sample correlation coefficient
 

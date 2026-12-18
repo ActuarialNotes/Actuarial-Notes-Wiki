@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b4f2343a5ecca6430d4377501fb9327f025b9f024b555339a4c3c970b1d88a98
+  content_hash: sha256:24b18e6b7c21b0d4b6081c4775547cefd430b9fdc23d9f44af4c60ed1093ad4e
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §§1-4, pp.1-12 (whole note), sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
@@ -23,10 +23,13 @@ verification:
 
 It is one of the measures of **model lift**, a model's economic value: its ability to charge each insured an actuarially fair rate, and so to prevent adverse selection. Model lift is relative, measured as one model's lift over another's, and always on [[Holdout Sample|holdout data]]. A large lift means the model can maximally distinguish the best and worst risks.
 
-> [!example]- On decile plots with loss costs divided by the average predicted loss cost, the current rating plan's actual loss costs run from $0.55$ to $1.30$, and a new model's from $0.40$ to $1.60$. What is each plan's lift as a ratio? {Example}
-> - The current plan's lift is $1.30/0.55 = 2.36$.
-> - The new model's lift is $1.60/0.40 = 4.00$.
-> - The new model separates the best and worst risks much further, so it has the greater lift.
+> [!example]- What is each plan's lift as a ratio? {Example}
+> On decile plots with loss costs divided by the average predicted loss cost, the current rating plan's actual loss costs run from $0.55$ to $1.30$, and a new model's from $0.40$ to $1.60$.
+>
+> > [!answer]-
+> > - The current plan's lift is $1.30/0.55 = 2.36$.
+> > - The new model's lift is $1.60/0.40 = 4.00$.
+> > - The new model separates the best and worst risks much further, so it has the greater lift.
 
 ## Other measures of the vertical distance
 
@@ -40,10 +43,13 @@ In some contexts the difference is used:
 
 The MAS-II study note says the exam will not test the calculation of lift as a metric directly. Knowing how the vertical distance can be measured still helps in comparing competing models.
 
-> [!example]- A fraud model's lowest decile has an actual fraud rate of $0.05$ and its highest decile $0.20$. What is its lift as a ratio, an odds ratio and a difference? {Example}
-> - The ratio is $0.20/0.05 = 4.0$.
-> - The odds ratio is $(0.20/0.80)(0.95/0.05) = 0.25 \times 19 = 4.75$.
-> - The difference is $0.20 - 0.05 = 0.15$.
+> [!example]- What is its lift as a ratio, an odds ratio and a difference? {Example}
+> A fraud model's lowest decile has an actual fraud rate of $0.05$ and its highest decile $0.20$.
+>
+> > [!answer]-
+> > - The ratio is $0.20/0.05 = 4.0$.
+> > - The odds ratio is $(0.20/0.80)(0.95/0.05) = 0.25 \times 19 = 4.75$.
+> > - The difference is $0.20 - 0.05 = 0.15$.
 
 ## Measures of model lift
 

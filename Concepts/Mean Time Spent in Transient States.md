@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a024de00cc24a4623a95e0e4aceb8570635f43ea1b04889629f31d0187f1f747
+  content_hash: sha256:3e50ed6e2346f8ac29fdbd7ca4262b091407814d9d499be8e3eacb4cddc2316d
   sources:
     - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, printed pp.185-280, PDF p.n = printed p.184+n), §4.6 Mean Time Spent in Transient States pp.230-232 (PDF pp.46-48): P_T with row sums < 1, s_ij and Eq. (4.18) s_ij = delta_ij + sum_k P_ik s_kj, recurrent states drop out, S = I + P_T S, S = (I - P_T)^-1 and the inverse exists, f_ij = (s_ij - delta_ij)/s_jj, make the states of A absorbing for the time to enter A; Examples 4.26-4.27, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., CHANCE Project GNU FDL version dated 4 July 2006), §11.2 Absorbing Markov Chains: Theorem 11.4 N = (I - Q)^-1 = I + Q + Q^2 + ..., n_ij expected visits with the initial state counted, p.418 (PDF p.426); Definition 11.3 'fundamental matrix' p.419 (PDF p.427); Theorem 11.5 t = Nc p.419; Theorem 11.6 B = NR p.420 (PDF p.428), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -33,22 +33,25 @@ With two transient states, the inverse of a $2 \times 2$ matrix is
 
 > $$\begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
 
-> [!example]- Each month a claim is Open (O), in Litigation (L) or Closed (C). From O it stays O with probability 0.6, moves to L with probability 0.1 and closes with probability 0.3. From L it moves to O with probability 0.2, stays L with probability 0.7 and closes with probability 0.1. For a claim that is Open now, what are the expected numbers of months it spends Open and in Litigation? {Example}
-> - C is absorbing, and O and L are transient, so
+> [!example]- For a claim that is Open now, what are the expected numbers of months it spends Open and in Litigation? {Example}
+> Each month a claim is Open (O), in Litigation (L) or Closed (C). From O it stays O with probability 0.6, moves to L with probability 0.1 and closes with probability 0.3. From L it moves to O with probability 0.2, stays L with probability 0.7 and closes with probability 0.1.
 >
-> $$\mathbf{I} - \mathbf{P}_T = \begin{bmatrix} 0.4 & -0.1 \\ -0.2 & 0.3 \end{bmatrix}$$
->
-> - Its determinant is $(0.4)(0.3) - (-0.1)(-0.2) = 0.10$.
-> - Inverting it gives
->
-> $$
-> \begin{aligned}
-> \mathbf{S} &= \frac{1}{0.10}\begin{bmatrix} 0.3 & 0.1 \\ 0.2 & 0.4 \end{bmatrix} \\
-> &= \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}
-> \end{aligned}
-> $$
->
-> - A claim that is Open now spends $s_{OO} = 3$ months Open, counting this one, and $s_{OL} = 1$ month in Litigation.
+> > [!answer]-
+> > - C is absorbing, and O and L are transient, so
+> >
+> > $$\mathbf{I} - \mathbf{P}_T = \begin{bmatrix} 0.4 & -0.1 \\ -0.2 & 0.3 \end{bmatrix}$$
+> >
+> > - Its determinant is $(0.4)(0.3) - (-0.1)(-0.2) = 0.10$.
+> > - Inverting it gives
+> >
+> > $$
+> > \begin{aligned}
+> > \mathbf{S} &= \frac{1}{0.10}\begin{bmatrix} 0.3 & 0.1 \\ 0.2 & 0.4 \end{bmatrix} \\
+> > &= \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}
+> > \end{aligned}
+> > $$
+> >
+> > - A claim that is Open now spends $s_{OO} = 3$ months Open, counting this one, and $s_{OL} = 1$ month in Litigation.
 
 ## Expected time until absorption
 
@@ -66,7 +69,9 @@ The expected number of periods a chain starting in transient state $i$ spends in
 
 To find the expected time until the chain first enters a state, or a set of states, make each of those states absorbing. The remaining states are then transient, and the row sums of $\mathbf{S}$ for the modified chain give the expected times.
 
-> [!example]- Policyholders move each year among Low, Medium and High risk tiers. A policyholder is Low this year. What is the expected number of years, counting this one, before the policyholder is first High? {Example}
+> [!example]- What is the expected number of years, counting this one, before the policyholder is first High? {Example}
+> Policyholders move each year among Low, Medium and High risk tiers. A policyholder is Low this year.
+>
 > The transition probabilities are:
 >
 > | From \ To | Low | Medium | High |
@@ -75,13 +80,14 @@ To find the expected time until the chain first enters a state, or a set of stat
 > | Medium | 0.20 | 0.70 | 0.10 |
 > | High | 0 | 0.30 | 0.70 |
 >
-> - Make High absorbing, so Low and Medium are transient and
->
-> $$\mathbf{I} - \mathbf{P}_T = \begin{bmatrix} 0.15 & -0.15 \\ -0.20 & 0.30 \end{bmatrix}$$
->
-> - Its determinant is $(0.15)(0.30) - (-0.15)(-0.20) = 0.015$.
-> - Row Low of $\mathbf{S}$ is $\frac{1}{0.015}(0.30, 0.15) = (20, 10)$.
-> - The policyholder spends $20 + 10 = 30$ years, counting this one, in Low or Medium before first being High.
+> > [!answer]-
+> > - Make High absorbing, so Low and Medium are transient and
+> >
+> > $$\mathbf{I} - \mathbf{P}_T = \begin{bmatrix} 0.15 & -0.15 \\ -0.20 & 0.30 \end{bmatrix}$$
+> >
+> > - Its determinant is $(0.15)(0.30) - (-0.15)(-0.20) = 0.015$.
+> > - Row Low of $\mathbf{S}$ is $\frac{1}{0.015}(0.30, 0.15) = (20, 10)$.
+> > - The policyholder spends $20 + 10 = 30$ years, counting this one, in Low or Medium before first being High.
 
 ## Probability of ever entering a transient state
 

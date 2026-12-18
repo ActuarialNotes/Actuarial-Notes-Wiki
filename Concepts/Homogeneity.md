@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:630af785e190345c7bad46fcb4f222b7ae3590e1abbbc52deb5b5061f3f5a8f1
+  content_hash: sha256:98fd42bbe62f143e8c19c00fe99059a024f7dafb65734a23f5897ebf13ba8d20
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.155-158 (PDF pp.167-170), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.29-30 (PDF pp.35-36), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -62,11 +62,14 @@ Friedland subdivides claims into groups with similar characteristics on:
 
 Development techniques assume the historical pattern applies to the immature years. Data that blends segments with different patterns, such as short-tailed and long-tailed coverages, gives development factors that describe neither, and they become biased when the mix between the segments shifts. Splitting the data restores homogeneity but reduces the volume in each segment and makes its link ratios more variable. Reinsurance data, with its varied treaties and retentions, is especially hard: split into homogeneous groups it loses credibility.
 
-> [!example]- A commercial package book is reserved with one triangle. Property claims develop by a 12-to-24 factor of 1.05 and liability claims by 1.60, and liability is 42% of the losses at 12 months, giving a combined factor of 1.28. What happens if liability grows to 55% of the losses at 12 months? {Example}
-> - The combined factor is a weighted average of the two coverages' factors, by their share of the losses at 12 months.
-> - At a 55% liability share, the true combined factor is $0.45 \times 1.05 + 0.55 \times 1.60 = 1.35$.
-> - The historical triangle still shows 1.28, so it understates the development on the latest years.
-> - Separate property and liability triangles are each homogeneous, and the combined estimate is their sum.
+> [!example]- What happens if liability grows to 55% of the losses at 12 months? {Example}
+> A commercial package book is reserved with one triangle. Property claims develop by a 12-to-24 factor of 1.05 and liability claims by 1.60, and liability is 42% of the losses at 12 months, giving a combined factor of 1.28.
+>
+> > [!answer]-
+> > - The combined factor is a weighted average of the two coverages' factors, by their share of the losses at 12 months.
+> > - At a 55% liability share, the true combined factor is $0.45 \times 1.05 + 0.55 \times 1.60 = 1.35$.
+> > - The historical triangle still shows 1.28, so it understates the development on the latest years.
+> > - Separate property and liability triangles are each homogeneous, and the combined estimate is their sum.
 
 > [!trap] Combining segments because their frequencies match
 > Two segments with the same claim frequency can still report and settle at different speeds. Homogeneity for reserving is about development and settlement patterns, so compare the segments' development factors and diagnostics, not their frequencies.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:befdae1ce4c1483822edf2774749081928382930d137674d7f4fd6aab5c29bff
+  content_hash: sha256:062182af08a4928ca5cafcf2e17c762ed1013b9d5d8dadfd90d062cbcda91b6f
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, pp.404-410 (PDF 411-417); §10.7, pp.434-439 (PDF 441-446), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6 Deep Feedforward Networks, Ch.6 §7 weight decay; §6.4.1 universal approximation, sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
@@ -28,11 +28,14 @@ For a quantitative response, the output is a weighted sum of the activations:
 
 The layer is hidden because the activations $A_k$ are never observed: they are neither in the data nor targets. They are derived features, like basis functions, but they are learned from the data to predict the response rather than fixed in advance.
 
-> [!example]- A fraud model has inputs $X_1 = 1.2$ and $X_2 = -0.5$, two ReLU hidden units with weights $(0.1, 0.8, -0.6)$ and $(-0.4, -0.5, 1.0)$, and a sigmoid output with $\beta_0 = -1.0$, $\beta_1 = 1.5$, $\beta_2 = 2.0$. What fraud probability does it give? {Example}
-> - Unit 1's input is $0.1 + 0.8(1.2) - 0.6(-0.5) = 1.36$, so $A_1 = 1.36$.
-> - Unit 2's input is $-0.4 - 0.5(1.2) + 1.0(-0.5) = -1.50$, so $A_2 = 0$.
-> - The output's input is $-1.0 + 1.5(1.36) + 2.0(0) = 1.04$.
-> - The probability is $1/(1 + e^{-1.04}) = 0.739$.
+> [!example]- What fraud probability does it give? {Example}
+> A fraud model has inputs $X_1 = 1.2$ and $X_2 = -0.5$, two ReLU hidden units with weights $(0.1, 0.8, -0.6)$ and $(-0.4, -0.5, 1.0)$, and a sigmoid output with $\beta_0 = -1.0$, $\beta_1 = 1.5$, $\beta_2 = 2.0$.
+>
+> > [!answer]-
+> > - Unit 1's input is $0.1 + 0.8(1.2) - 0.6(-0.5) = 1.36$, so $A_1 = 1.36$.
+> > - Unit 2's input is $-0.4 - 0.5(1.2) + 1.0(-0.5) = -1.50$, so $A_2 = 0$.
+> > - The output's input is $-1.0 + 1.5(1.36) + 2.0(0) = 1.04$.
+> > - The probability is $1/(1 + e^{-1.04}) = 0.739$.
 
 ## Number of weights
 

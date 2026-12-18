@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:30501ad4142d5482a26072f56feee0b80edda6b4770ea0437b6f22d5a257eb35
+  content_hash: sha256:e3d137e3bfaaeccae1cd0c7a7992281ad5bb4a31284555215b1b1b24fdad235b
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R (2nd ed., Springer 2021), §6.3.2 'Partial Least Squares', printed pp.259-261 (PDF pp.267-269), and §6.3.1 for the PCR comparison, printed pp.256-259 (PDF pp.264-267); eq (3.4) simple-regression slope, printed p.62 (PDF p.72), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list p.6 (James et al. Chapters 5, 6 and 7 assigned to tasks C1-C9), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
@@ -33,7 +33,8 @@ Each slope is proportional to the [[Correlation|correlation]] between the respon
 - $z_{im}$ is the value of $Z_m$ for observation $i$.
 - $\theta_0, \ldots, \theta_M$ are the regression coefficients, and $\varepsilon_i$ is the error term.
 
-> [!example]- Four policies have standardized predictors $x_1$ and $x_2$ and claim cost $y$ as below. What is the first PLS feature, and what is the fitted value of policy 4 with $M = 1$? {Example}
+> [!example]- What is the first PLS feature, and what is the fitted value of policy 4 with $M = 1$? {Example}
+> Four policies have standardized predictors $x_1$ and $x_2$ and claim cost $y$ as below.
 >
 > | Policy | $x_1$ | $x_2$ | $y$ |
 > | --- | --- | --- | --- |
@@ -42,11 +43,12 @@ Each slope is proportional to the [[Correlation|correlation]] between the respon
 > | 3 | $1$ | $-0.2$ | 4 |
 > | 4 | $1$ | $1.4$ | 8 |
 >
-> - The mean response is 5, so $y - \bar{y}$ is $-3$, $1$, $-1$ and $3$, and each predictor has mean 0 and $\sum x_{ij}^2 = 4$.
-> - The weights are $\phi_{11} = 4/4 = 1.0$ and $\phi_{21} = 8.8/4 = 2.2$.
-> - The values of $Z_1 = X_1 + 2.2X_2$ are $-4.08$, $-0.56$, $0.56$ and $4.08$.
-> - Regressing $y$ on $z_1$ gives $\hat\theta_1 = 23.36/33.92 = 0.6887$ and $\hat\theta_0 = 5$.
-> - The fitted value of policy 4 is $5 + 0.6887(4.08) = 7.81$.
+> > [!answer]-
+> > - The mean response is 5, so $y - \bar{y}$ is $-3$, $1$, $-1$ and $3$, and each predictor has mean 0 and $\sum x_{ij}^2 = 4$.
+> > - The weights are $\phi_{11} = 4/4 = 1.0$ and $\phi_{21} = 8.8/4 = 2.2$.
+> > - The values of $Z_1 = X_1 + 2.2X_2$ are $-4.08$, $-0.56$, $0.56$ and $4.08$.
+> > - Regressing $y$ on $z_1$ gives $\hat\theta_1 = 23.36/33.92 = 0.6887$ and $\hat\theta_0 = 5$.
+> > - The fitted value of policy 4 is $5 + 0.6887(4.08) = 7.81$.
 
 ## Partial least squares and principal components regression
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:be06e2f37940d44184a28402997fd7b110880bc6caaba831dff03326e1e2f452
+  content_hash: sha256:dc1a4f3bbe1d38d4bd1239d775cdff15f5deefcc1d7fcb720a0fd3c8fb1c4487
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 12 pp.217-220 (PDF pp.229-232), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, §§9.2.1–9.2.2, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
@@ -38,11 +38,14 @@ $Z = 1$ when the volume of experience meets the full credibility standard. Below
 3. Compute the credibility $Z = \min(\sqrt{n/n_F}, 1)$, with the observed volume $n$ in the same unit as $n_F$.
 4. Compute the estimate $U = Z D + (1 - Z) M$.
 
-> [!example]- Claim counts are Poisson, and claim sizes have mean 2,000 and standard deviation 4,000. A class has 1,800 claims and an observed pure premium of 250, and the manual pure premium is 220. At $p = 0.90$ and $k = 0.05$, what is the credibility-weighted pure premium? {Example}
-> - $z_{0.95} = 1.645$, so $\lambda_0 = (1.645/0.05)^2 = 1{,}082.4$ claims.
-> - $\mathrm{CV}_X^2 = (4{,}000/2{,}000)^2 = 4$, so the standard for pure premium is $n_F = 1{,}082.4 \times (1 + 4) = 5{,}412$ claims.
-> - $Z = \sqrt{1{,}800/5{,}412} = 0.577$.
-> - The estimate is $0.577(250) + 0.423(220) = 237.3$.
+> [!example]- At $p = 0.90$ and $k = 0.05$, what is the credibility-weighted pure premium? {Example}
+> Claim counts are Poisson, and claim sizes have mean 2,000 and standard deviation 4,000. A class has 1,800 claims and an observed pure premium of 250, and the manual pure premium is 220.
+>
+> > [!answer]-
+> > - $z_{0.95} = 1.645$, so $\lambda_0 = (1.645/0.05)^2 = 1{,}082.4$ claims.
+> > - $\mathrm{CV}_X^2 = (4{,}000/2{,}000)^2 = 4$, so the standard for pure premium is $n_F = 1{,}082.4 \times (1 + 4) = 5{,}412$ claims.
+> > - $Z = \sqrt{1{,}800/5{,}412} = 0.577$.
+> > - The estimate is $0.577(250) + 0.423(220) = 237.3$.
 
 ## Assumptions of the basic standard
 

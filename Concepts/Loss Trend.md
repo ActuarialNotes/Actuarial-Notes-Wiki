@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8ac94bada316717cb67dfc9ec0fadb2b6a7d02063332d82273e54f9ccefdd106
+  content_hash: sha256:ed62f2a20a34188f7805b960ad1a6f24301106912cb63b6fc8396c7b8a6bfd0b
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp. 117-118 (PDF pp. 129-130), Tables 6.20-6.21, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Exam 5 Fall 2016 — sample answers and examiner's report, Q11(b), report p.53, sha256:ca09c50a744a462ecef90f59e436daec7da51ede0493cd5ebadc65f761e826f7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f16-5.pdf"
@@ -23,12 +23,15 @@ verification:
 
 Trend and [[Loss Development|development]] answer different questions, and both are applied. Development brings immature losses to *their own* ultimate level, and trend restates past losses to the level expected for similar losses in the *future* period. Werner & Modlin call the belief that doing both double-counts inflation the **overlap fallacy**.
 
-> [!example]- Rates will be in effect for annual policies written from $7/1/2025$ to $6/30/2026$. The experience period is Accident Year 2023, and the selected annual trend is 5%. What are the trend period and the trend factor? {Example}
-> - Accident Year 2023 runs from $1/1/2023$ to $12/31/2023$. With losses occurring uniformly, its average loss date is $7/1/2023$.
-> - Policies are written between $7/1/2025$ and $6/30/2026$, and each provides coverage for a year after it is written.
-> - The first policy is exposed from $7/1/2025$ and the last until $6/30/2027$, so the average loss date of the forecast period is the midpoint, $7/1/2026$.
-> - The trend period is $7/1/2023$ to $7/1/2026$, which is 3.0 years.
-> - The trend factor is $1.05^{3.0} = 1.1576$.
+> [!example]- What are the trend period and the trend factor? {Example}
+> Rates will be in effect for annual policies written from $7/1/2025$ to $6/30/2026$. The experience period is Accident Year 2023, and the selected annual trend is 5%.
+>
+> > [!answer]-
+> > - Accident Year 2023 runs from $1/1/2023$ to $12/31/2023$. With losses occurring uniformly, its average loss date is $7/1/2023$.
+> > - Policies are written between $7/1/2025$ and $6/30/2026$, and each provides coverage for a year after it is written.
+> > - The first policy is exposed from $7/1/2025$ and the last until $6/30/2027$, so the average loss date of the forecast period is the midpoint, $7/1/2026$.
+> > - The trend period is $7/1/2023$ to $7/1/2026$, which is 3.0 years.
+> > - The trend factor is $1.05^{3.0} = 1.1576$.
 
 ## Frequency and severity trends
 
@@ -39,9 +42,12 @@ Trend and [[Loss Development|development]] answer different questions, and both 
 - $t_{PP}$ is the annual [[Pure Premium|pure premium]] trend.
 - $t_{\text{freq}}$ and $t_{\text{sev}}$ are the annual frequency and severity trends.
 
-> [!example]- Frequency trend is $-2\%$ a year and severity trend is $+6\%$ a year. What is the pure premium trend factor over a trend period of 3 years? {Example}
-> - The annual pure premium trend is $0.98 \times 1.06 - 1 = 3.88\%$.
-> - The trend factor is $1.0388^{3} = 1.1210$.
+> [!example]- What is the pure premium trend factor over a trend period of 3 years? {Example}
+> Frequency trend is $-2\%$ a year and severity trend is $+6\%$ a year.
+>
+> > [!answer]-
+> > - The annual pure premium trend is $0.98 \times 1.06 - 1 = 3.88\%$.
+> > - The trend factor is $1.0388^{3} = 1.1210$.
 
 ## Selecting a trend
 
@@ -66,10 +72,13 @@ A **two-step** trend is used when the trend in the historical period differs fro
 - $t_1$ is the current trend and $n_1$ the period from the experience period's average accident date to the latest data point's.
 - $t_2$ is the projected trend and $n_2$ the period from the latest data point's average accident date to the forecast period's.
 
-> [!example]- Accident Year 2023's average accident date is $7/1/2023$. The latest point in the trend data is the year ending $12/31/2024$, with average accident date $7/1/2024$, and the forecast period's is $7/1/2026$. The current trend is 8% and the projected trend 5%. What is the trend factor? {Example}
-> - The first step is 1 year at 8%, a factor of $1.08$.
-> - The second step is 2 years at 5%, a factor of $1.05^2 = 1.1025$.
-> - The trend factor is $1.08 \times 1.1025 = 1.1907$.
+> [!example]- What is the trend factor? {Example}
+> Accident Year 2023's average accident date is $7/1/2023$. The latest point in the trend data is the year ending $12/31/2024$, with average accident date $7/1/2024$, and the forecast period's is $7/1/2026$. The current trend is 8% and the projected trend 5%.
+>
+> > [!answer]-
+> > - The first step is 1 year at 8%, a factor of $1.08$.
+> > - The second step is 2 years at 5%, a factor of $1.05^2 = 1.1025$.
+> > - The trend factor is $1.08 \times 1.1025 = 1.1907$.
 
 ## Trend in limited and excess layers
 

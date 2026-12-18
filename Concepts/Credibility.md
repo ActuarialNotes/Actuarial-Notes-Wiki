@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:198d62583687155342a08fed6246f6e8c01df6a6ba75a4b3e259e5839f466a6c
+  content_hash: sha256:b3f32efbb7079e0357b4bb40247824258bf6b4a3845c38ce4e12ce77b0ddbd04
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 12 pp.218-222 (PDF pp.230-234), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 p.30 (PDF p.36), Ch. 9 p.153 (PDF p.159), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
@@ -28,11 +28,14 @@ Credibility reflects how much predictive value the experience has, given its vol
 
 Credibility increases with the volume of experience, so a larger risk's own experience earns more weight. Experience from few exposures or a single year has low credibility. It can be supplemented by lengthening the experience period, or by a complement such as industry data, which adds volume and reduces volatility.
 
-> [!example]- A workers compensation class has 75 claims against a full credibility standard of 1,082 claims. Its indicated relativity is 1.25, and the current relativity is 1.00. What is the credibility-weighted relativity? {Example}
-> - By the [[Partial Credibility|square-root rule]], $Z = \sqrt{75/1{,}082} = \sqrt{0.0693} = 0.263$.
-> - The estimate is $0.263(1.25) + 0.737(1.00) = 1.066$.
-> - With 75 claims, a 1.25 indication is well within the range that random fluctuation alone could produce.
-> - The complement here is the current relativity. Where a larger related group's relativity is available, such as the countrywide relativity for the same class, it is usually the better complement.
+> [!example]- What is the credibility-weighted relativity? {Example}
+> A workers compensation class has 75 claims against a full credibility standard of 1,082 claims. Its indicated relativity is 1.25, and the current relativity is 1.00.
+>
+> > [!answer]-
+> > - By the [[Partial Credibility|square-root rule]], $Z = \sqrt{75/1{,}082} = \sqrt{0.0693} = 0.263$.
+> > - The estimate is $0.263(1.25) + 0.737(1.00) = 1.066$.
+> > - With 75 claims, a 1.25 indication is well within the range that random fluctuation alone could produce.
+> > - The complement here is the current relativity. Where a larger related group's relativity is available, such as the countrywide relativity for the same class, it is usually the better complement.
 
 ## Limited fluctuation credibility
 
@@ -54,10 +57,13 @@ When the experience is fully credible, the indication is used as it is, with no 
 
 Credibility rises when risks genuinely differ from one another (large VHM) and falls when each risk's own results are noisy (large EPV).
 
-> [!example]- An account has 400 claims, and the full credibility standard is 1,082 claims. A Bühlmann analysis of its class gives $\text{EPV} = 2{,}500$ and $\text{VHM} = 4$. What credibility does each method give? {Example}
-> - The classical credibility is $\sqrt{400/1{,}082} = 0.608$.
-> - The Bühlmann parameter is $k = 2{,}500/4 = 625$, so the Bühlmann credibility is $400/(400 + 625) = 0.390$.
-> - The risks in the class are broadly alike and their results are noisy, so Bühlmann gives the account's own experience less weight than the claim-count standard does.
+> [!example]- What credibility does each method give? {Example}
+> An account has 400 claims, and the full credibility standard is 1,082 claims. A Bühlmann analysis of its class gives $\text{EPV} = 2{,}500$ and $\text{VHM} = 4$.
+>
+> > [!answer]-
+> > - The classical credibility is $\sqrt{400/1{,}082} = 0.608$.
+> > - The Bühlmann parameter is $k = 2{,}500/4 = 625$, so the Bühlmann credibility is $400/(400 + 625) = 0.390$.
+> > - The risks in the class are broadly alike and their results are noisy, so Bühlmann gives the account's own experience less weight than the claim-count standard does.
 
 ## Credibility and homogeneity
 

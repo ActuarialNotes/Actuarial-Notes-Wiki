@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e791349c63994ecbbc2c686fb165358c0db18ec2624b786cdc06cd1a8b1a9219
+  content_hash: sha256:1673d9c9871bb584678a67efb77fe50a715c3690950ed2dc19c29b59ab937a6a
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B task 8 'applying criteria to estimates such as consistency, unbiasedness, sufficiency, efficiency, minimum variance, mean square error' (PDF p.4); James et al. Chapters 1, 2 (excluding Section 2.2.3) on Domain C (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §5.1 Introduction (Random Samples): a statistic is an observable function of the data; descriptive vs inferential statistics; a statistic is a random variable with a distribution of its own, sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
@@ -28,7 +28,10 @@ Statistical inference about an unknown parameter $\theta$ of the distribution ta
 2. **[[Confidence Interval|Interval estimation]]** uses two statistics as the endpoints of an interval that contains $\theta$ with a stated probability.
 3. **[[Hypothesis Testing|Hypothesis testing]]** uses a statistic to decide whether the data are consistent with a stated value of $\theta$.
 
-> [!example]- A random sample $X_1, \ldots, X_n$ is drawn from a normal distribution with unknown mean $\mu$ and known variance $\sigma^2 = 4$. Which of $\bar{X}$, $\bar{X} - \mu$ and $\sum X_i^2 / 4$ are statistics? {Example}
-> - The [[Sample Mean|sample mean]] $\bar{X}$ is computed from the observations alone, so it is a statistic.
-> - $\bar{X} - \mu$ depends on the unknown mean $\mu$, so it is not a statistic.
-> - $\sum X_i^2 / 4$ uses only the observations and the known variance, so it is a statistic.
+> [!example]- Which of $\bar{X}$, $\bar{X} - \mu$ and $\sum X_i^2 / 4$ are statistics? {Example}
+> A random sample $X_1, \ldots, X_n$ is drawn from a normal distribution with unknown mean $\mu$ and known variance $\sigma^2 = 4$.
+>
+> > [!answer]-
+> > - The [[Sample Mean|sample mean]] $\bar{X}$ is computed from the observations alone, so it is a statistic.
+> > - $\bar{X} - \mu$ depends on the unknown mean $\mu$, so it is not a statistic.
+> > - $\sum X_i^2 / 4$ uses only the observations and the known variance, so it is a statistic.

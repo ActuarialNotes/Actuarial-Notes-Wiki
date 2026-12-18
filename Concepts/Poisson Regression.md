@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:791e7c9a6a42cdca3901d8a86032db7def4721198eaed5110b4a8a8ab2226500
+  content_hash: sha256:9a22e98769f56cb23ba75740103113dc101043e7d50d86937f67d5d34467bd8a
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), sec.4.6.2 (PDF pp.177-180), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Rodriguez, GLM lecture notes (Princeton), ch.4 secs.4.2.2-4.3 (PDF pp.7-10), sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
@@ -29,10 +29,13 @@ The log link keeps every fitted mean positive and makes the predictors act multi
 
 The Poisson [[Variance Function|variance function]] is $V(\mu) = \mu$, so the variance of a count rises with its mean, and the [[Dispersion Parameter|dispersion parameter]] is fixed at $\phi = 1$. A normal response with an identity link would allow negative fitted counts and assume a constant variance.
 
-> [!example]- A Poisson regression for annual claim counts has $\hat\beta_0 = -2.30$, a coefficient of $0.26$ for an urban driver and a coefficient of $0.41$ for a young driver. What is the expected annual claim frequency of a young urban driver? {Example}
-> - The linear predictor contains the intercept and both coefficients: $-2.30 + 0.26 + 0.41 = -1.63$.
-> - The expected claim frequency is $e^{-1.63} = 0.196$.
-> - Equivalently, the base frequency $e^{-2.30} = 0.100$ is multiplied by the urban relativity $e^{0.26} = 1.297$ and the young-driver relativity $e^{0.41} = 1.507$.
+> [!example]- What is the expected annual claim frequency of a young urban driver? {Example}
+> A Poisson regression for annual claim counts has $\hat\beta_0 = -2.30$, a coefficient of $0.26$ for an urban driver and a coefficient of $0.41$ for a young driver.
+>
+> > [!answer]-
+> > - The linear predictor contains the intercept and both coefficients: $-2.30 + 0.26 + 0.41 = -1.63$.
+> > - The expected claim frequency is $e^{-1.63} = 0.196$.
+> > - Equivalently, the base frequency $e^{-2.30} = 0.100$ is multiplied by the urban relativity $e^{0.26} = 1.297$ and the young-driver relativity $e^{0.41} = 1.507$.
 
 ## Exposure as an offset
 
@@ -62,10 +65,13 @@ is close to 1.
 
 The null deviance, of the model with only an intercept, has $n - 1$ degrees of freedom. Because $\phi = 1$, the deviance equals the scaled deviance. A ratio far above 1 is first a sign of lack of fit, such as a missing predictor or interaction. Once the predictors and link are trusted, it is a sign of overdispersion, a variance larger than $\mu_i$. A [[Quasi-Likelihood|quasi-Poisson]] model keeps the coefficient estimates and multiplies their standard errors by $\sqrt{\hat\phi}$. A [[Negative Binomial Distribution|negative binomial]] model builds the extra variance into the distribution.
 
-> [!example]- A Poisson regression has residual deviance $1{,}840$ on $600$ degrees of freedom, and its predictors and link are trusted. What does this indicate, and how far are the standard errors understated? {Example}
-> - The ratio is $1{,}840/600 = 3.07$, far above 1.
-> - The counts are about three times as variable as the Poisson distribution allows, so the data are overdispersed.
-> - The standard errors are understated by a factor of about $\sqrt{3.07} = 1.75$.
+> [!example]- What does this indicate, and how far are the standard errors understated? {Example}
+> A Poisson regression has residual deviance $1{,}840$ on $600$ degrees of freedom, and its predictors and link are trusted.
+>
+> > [!answer]-
+> > - The ratio is $1{,}840/600 = 3.07$, far above 1.
+> > - The counts are about three times as variable as the Poisson distribution allows, so the data are overdispersed.
+> > - The standard errors are understated by a factor of about $\sqrt{3.07} = 1.75$.
 
 > [!trap] Adding relativities instead of multiplying them
 > Under a log link the relativities multiply. A young urban driver's combined relativity is $1.297 \times 1.507 = 1.954$, not $1 + 0.297 + 0.507 = 1.804$.

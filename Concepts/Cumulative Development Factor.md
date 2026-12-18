@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c2b4c052e3450b819fb4a6a93c7b1f8374a61fcb7756dda1d764ca8f681ae67d
+  content_hash: sha256:90a28228b247fe4a97e98dd515751de914965eff0d588e7cb1217024c0a3637b
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.7, PDF pp.96-99, 101, 103 (printed 90-93, 95, 97): CDF calculation, percentage reported = 1/CDF, leverage (CDF 4.00 example), paid vs reported CDFs, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -30,12 +30,15 @@ CDFs are calculated by successive multiplication, beginning with the tail factor
 
 The CDF is largest for the most recent, immature accident years and smallest for the oldest. An accident year at the last age with no further development has a CDF of 1.000, so its ultimate claims are its current claims.
 
-> [!example]- The selected age-to-age factors are 1.500 from 12 to 24 months, 1.200 from 24 to 36 months and 1.050 from 36 to 48 months, and the tail factor from 48 months is 1.020. An accident year has $\$600{,}000$ of reported claims at 12 months. What are the CDFs and its ultimate claims? {Example}
-> - The CDF at 48 months is the tail factor, $1.020$.
-> - The CDF at 36 months is $1.050 \times 1.020 = 1.071$.
-> - The CDF at 24 months is $1.200 \times 1.071 = 1.285$.
-> - The CDF at 12 months is $1.500 \times 1.285 = 1.928$.
-> - The accident year's ultimate claims are $600{,}000 \times 1.928 = \$1{,}156{,}800$, and its IBNR is $\$556{,}800$.
+> [!example]- What are the CDFs and its ultimate claims? {Example}
+> The selected age-to-age factors are 1.500 from 12 to 24 months, 1.200 from 24 to 36 months and 1.050 from 36 to 48 months, and the tail factor from 48 months is 1.020. An accident year has $\$600{,}000$ of reported claims at 12 months.
+>
+> > [!answer]-
+> > - The CDF at 48 months is the tail factor, $1.020$.
+> > - The CDF at 36 months is $1.050 \times 1.020 = 1.071$.
+> > - The CDF at 24 months is $1.200 \times 1.071 = 1.285$.
+> > - The CDF at 12 months is $1.500 \times 1.285 = 1.928$.
+> > - The accident year's ultimate claims are $600{,}000 \times 1.928 = \$1{,}156{,}800$, and its IBNR is $\$556{,}800$.
 
 ## Percentage reported
 

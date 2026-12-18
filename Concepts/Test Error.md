@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b21694774631bfdb025e4bd43e2f37580f12b966ece55abe67ca9562d0671319
+  content_hash: sha256:931bf4d7e8c31f12ec114266552f7926808eddde557d4d0292830d2e6b212b77
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §2.2.1 eq. 2.6 and training MSE vs flexibility (PDF pp.41-43), §2.2.2 eq. 2.7 and 'never lie below Var(e)' (PDF p.45), §2.2.3 eq. 2.9 (PDF p.48), Ch 5 intro (PDF p.206), §5.1.1-5.1.4 eqs. 5.1-5.3, leverage, k = 5 or 10, LOOCV correlation (PDF pp.207-215), §5.2 eq. 5.8 (PDF p.220), §6.1.3 indirect adjustment of training error (PDF p.240), §8.2.1 OOB (PDF p.350), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), James reading list incl. Ch 2 (excl. §2.2.3) and Ch 5 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
@@ -26,10 +26,13 @@ The training mean squared error is the same average over the $n$ observations us
 
 The fitting procedure minimizes the training error, so the training MSE decreases, or does not increase, as the flexibility of the model increases. For the same reason, adding a parameter to a [[Generalized Linear Model|GLM]] never increases its residual [[Deviance|deviance]]. The training error therefore cannot choose between models of different flexibility. The test MSE first falls as flexibility increases and then rises once the model overfits, a U-shape explained by the [[Bias-Variance Tradeoff|bias-variance tradeoff]]. The model with the lowest test error is the best model.
 
-> [!example]- Two severity models are compared by 5-fold cross-validation. Model A has training MSE 380 and fold MSEs 412, 398, 455, 430 and 405. Model B has training MSE 310 and fold MSEs 470, 380, 520, 445 and 435. Which model has the lower estimated test error? {Example}
-> - The estimated test MSE of model A is the average of its fold MSEs, $2{,}100/5 = 420$.
-> - The estimated test MSE of model B is $2{,}250/5 = 450$.
-> - Model A has the lower estimated test error, although model B has the lower training error.
+> [!example]- Which model has the lower estimated test error? {Example}
+> Two severity models are compared by 5-fold cross-validation. Model A has training MSE 380 and fold MSEs 412, 398, 455, 430 and 405. Model B has training MSE 310 and fold MSEs 470, 380, 520, 445 and 435.
+>
+> > [!answer]-
+> > - The estimated test MSE of model A is the average of its fold MSEs, $2{,}100/5 = 420$.
+> > - The estimated test MSE of model B is $2{,}250/5 = 450$.
+> > - Model A has the lower estimated test error, although model B has the lower training error.
 
 ## Test error rate of a classifier
 
@@ -40,9 +43,12 @@ For a qualitative response, the test error rate is the proportion of test observ
 - $\hat{y}_0$ is the predicted class of the test observation, and $y_0$ is its actual class.
 - $I(y_0 \neq \hat{y}_0)$ is 1 when the two classes differ and 0 when they are the same.
 
-> [!example]- A classifier predicts fraud for 200 test claims. It labels 12 legitimate claims as fraudulent and misses 8 fraudulent claims. What is its test error rate? {Example}
-> - The classifier misclassifies $12 + 8 = 20$ of the 200 test claims.
-> - The test error rate is $20/200 = 0.10$.
+> [!example]- What is its test error rate? {Example}
+> A classifier predicts fraud for 200 test claims. It labels 12 legitimate claims as fraudulent and misses 8 fraudulent claims.
+>
+> > [!answer]-
+> > - The classifier misclassifies $12 + 8 = 20$ of the 200 test claims.
+> > - The test error rate is $20/200 = 0.10$.
 
 ## Estimating the test error
 

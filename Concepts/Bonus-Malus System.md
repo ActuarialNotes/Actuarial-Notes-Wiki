@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b8eb422a0b1d5423d0cd55def79d29001762793a711f23b71e90f77332bb5eb2
+  content_hash: sha256:a75acd18251c2e3c446b3577d4b3d381d00dc5cfee2c7cb7130705c39a2bb728
   sources:
     - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on the NTNU TMA4265 page; an edition earlier than the 11th-13th the 2026 outline lists): Ex. 4.7 Bonus Malus system, s_i(k) and Poisson a_k, P_ij = Σ_{k: s_i(k)=j} e^{-λ}λ^k/k!, pp.188-189; Proposition 4.3 and Ex. 4.23 average annual premium = Σ_j π_j × premium_j, pp.215-216, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Niemiec, 'Bonus-Malus Systems as Markov Set-Chains', ASTIN Bulletin 37(1), 2007 (CAS-hosted), §1 Introduction p.53 (constant individual claim frequency → constant transition probabilities → homogeneous Markov chain), sha256:5ca8e5a1c851ba2d6855f29319172d102e4eeee90c2ae1cd1d040b8ff4114fe8 — https://www.casact.org/sites/default/files/database/astin_vol37no1_53.pdf"
@@ -24,17 +24,20 @@ A **Bonus-Malus System** is a merit-rating system, used mainly in auto insurance
 
 Each row of the [[Transition Probability Matrix|transition probability matrix]] $\mathbf{P}$ places the probabilities of 0 claims, 1 claim, and so on, at the levels the rules send the policyholder to. The last entry of a row is often the probability of all numbers of claims from some number upward, one minus the others.
 
-> [!example]- A system has levels 0, 1 and 2 with premiums 500, 400 and 300. A claim-free year moves a driver to the next cheaper level, up to level 2, and any claim returns the driver to level 0. Claims are Poisson with mean 0.2 per year. What is the transition probability matrix? {Example}
-> - The probability of a claim-free year is $a_0 = e^{-0.2} = 0.8187$.
-> - The probability of at least one claim is $1 - 0.8187 = 0.1813$, and every such year leads to level 0.
-> - From level 0 or 1, a claim-free year leads one level cheaper. From level 2, it leads to level 2.
-> - The transition probability matrix $\mathbf{P}$, with a row for each level the driver is at and a column for each level the driver moves to, is:
+> [!example]- What is the transition probability matrix? {Example}
+> A system has levels 0, 1 and 2 with premiums 500, 400 and 300. A claim-free year moves a driver to the next cheaper level, up to level 2, and any claim returns the driver to level 0. Claims are Poisson with mean 0.2 per year.
 >
-> | Level | To 0 | To 1 | To 2 |
-> | --- | --- | --- | --- |
-> | 0 | 0.1813 | 0.8187 | 0 |
-> | 1 | 0.1813 | 0 | 0.8187 |
-> | 2 | 0.1813 | 0 | 0.8187 |
+> > [!answer]-
+> > - The probability of a claim-free year is $a_0 = e^{-0.2} = 0.8187$.
+> > - The probability of at least one claim is $1 - 0.8187 = 0.1813$, and every such year leads to level 0.
+> > - From level 0 or 1, a claim-free year leads one level cheaper. From level 2, it leads to level 2.
+> > - The transition probability matrix $\mathbf{P}$, with a row for each level the driver is at and a column for each level the driver moves to, is:
+> >
+> > | Level | To 0 | To 1 | To 2 |
+> > | --- | --- | --- | --- |
+> > | 0 | 0.1813 | 0.8187 | 0 |
+> > | 1 | 0.1813 | 0 | 0.8187 |
+> > | 2 | 0.1813 | 0 | 0.8187 |
 
 ## Long-run average premium
 
@@ -65,13 +68,16 @@ A reported claim moves a policyholder to a more expensive level, and the higher 
 
 A policyholder should report a loss only if it is larger than the expected extra premium. Smaller losses are paid by the policyholder, so the insurer's data under-count small claims. A higher claim rate makes a future claim more likely to bring the two paths together, and so lowers the expected extra premium.
 
-> [!example]- In the system above, a driver at level 2 has an at-fault loss of 250 on the last day of an otherwise claim-free year. Ignoring interest, should the driver report the loss? {Example}
-> - Reporting puts the driver at level 0 next year instead of level 2, which costs $500 - 300 = 200$ for certain.
-> - In the year after, the paths are at levels 1 and 2 if next year is claim-free, with probability 0.8187, which costs $400 - 300 = 100$.
-> - If next year has a claim, both paths return to level 0, and they stay together from then on.
-> - From the third year on, the two paths are always at the same level.
-> - The expected extra premium is $200 + 0.8187 \times 100 = 281.87$.
-> - The loss of 250 is less than 281.87, so the driver should not report it.
+> [!example]- Ignoring interest, should the driver report the loss? {Example}
+> In the system above, a driver at level 2 has an at-fault loss of 250 on the last day of an otherwise claim-free year.
+>
+> > [!answer]-
+> > - Reporting puts the driver at level 0 next year instead of level 2, which costs $500 - 300 = 200$ for certain.
+> > - In the year after, the paths are at levels 1 and 2 if next year is claim-free, with probability 0.8187, which costs $400 - 300 = 100$.
+> > - If next year has a claim, both paths return to level 0, and they stay together from then on.
+> > - From the third year on, the two paths are always at the same level.
+> > - The expected extra premium is $200 + 0.8187 \times 100 = 281.87$.
+> > - The loss of 250 is less than 281.87, so the driver should not report it.
 
 > [!trap] Counting only the first year of extra premium
 > The cost of reporting a claim is not just next year's premium increase. In the example, next year's increase is 200, so a loss of 250 would seem worth reporting, but the expected extra premium over all years is 281.87.

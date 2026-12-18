@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-12
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c8bc5bf25e6c0fe5558d3054abb71f7bc8afdb159fe3d3612af8cd2364b40125
+  content_hash: sha256:a2d4ea299b84fa4374b7e0ccea8d05fd0377bdf6f09d45370ba522d17568036d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp. 7-8 (PDF pp. 19-20), Pure Premium (or Loss Cost), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p. 94 (PDF p. 106), frequency/severity/pure premium ratios, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
@@ -30,11 +30,14 @@ A **Pure Premium**, also called a [[Loss Cost|loss cost]] or burning cost, is th
 
 The same book gives different pure premiums on different inputs, so a pure premium is quoted with the losses and exposures it uses. Frequency and severity are trended, developed and diagnosed separately.
 
-> [!example]- A homeowners book has 12,000 earned house-years, 960 ultimate claims and $\$5{,}280{,}000$ of ultimate losses and LAE. What is its pure premium, directly and as frequency times severity? {Example}
-> - Directly, the pure premium is $5{,}280{,}000/12{,}000 = \$440$ per house-year.
-> - The frequency is $960/12{,}000 = 0.080$ claims per house-year.
-> - The severity is $5{,}280{,}000/960 = \$5{,}500$ per claim.
-> - Their product is $0.080 \times 5{,}500 = \$440$ per house-year, the same pure premium.
+> [!example]- What is its pure premium, directly and as frequency times severity? {Example}
+> A homeowners book has 12,000 earned house-years, 960 ultimate claims and $\$5{,}280{,}000$ of ultimate losses and LAE.
+>
+> > [!answer]-
+> > - Directly, the pure premium is $5{,}280{,}000/12{,}000 = \$440$ per house-year.
+> > - The frequency is $960/12{,}000 = 0.080$ claims per house-year.
+> > - The severity is $5{,}280{,}000/960 = \$5{,}500$ per claim.
+> > - Their product is $0.080 \times 5{,}500 = \$440$ per house-year, the same pure premium.
 
 ## Projected pure premium
 
@@ -48,11 +51,14 @@ A rate is an estimate of future costs, so the pure premium used in a rate is pro
 
 Before they are developed and trended, the losses exclude the part of each [[Large Loss|large loss]] above a threshold and the [[Catastrophe Loss|catastrophe losses]], which are replaced by a provision for their long-term average. An exposure base that inflates, such as payroll, is trended as well ([[Exposure Trend|exposure trend]]).
 
-> [!example]- An accident year has $\$2{,}000{,}000$ of reported losses and LAE at 24 months and 10,000 earned car-years. The CDF from 24 months to ultimate is 1.25, the loss trend is 5% a year and the trend period is 3 years. What is the projected pure premium? {Example}
-> - The ultimate losses and LAE are $2{,}000{,}000 \times 1.25 = \$2{,}500{,}000$.
-> - The trend factor is $1.05^3 = 1.157625$.
-> - The trended ultimate losses and LAE are $2{,}500{,}000 \times 1.157625 = \$2{,}894{,}063$.
-> - The projected pure premium is $2{,}894{,}063/10{,}000 = \$289.41$ per car-year.
+> [!example]- What is the projected pure premium? {Example}
+> An accident year has $\$2{,}000{,}000$ of reported losses and LAE at 24 months and 10,000 earned car-years. The CDF from 24 months to ultimate is 1.25, the loss trend is 5% a year and the trend period is 3 years.
+>
+> > [!answer]-
+> > - The ultimate losses and LAE are $2{,}000{,}000 \times 1.25 = \$2{,}500{,}000$.
+> > - The trend factor is $1.05^3 = 1.157625$.
+> > - The trended ultimate losses and LAE are $2{,}500{,}000 \times 1.157625 = \$2{,}894{,}063$.
+> > - The projected pure premium is $2{,}894{,}063/10{,}000 = \$289.41$ per car-year.
 
 ## Pure premium in the indicated rate
 
@@ -66,10 +72,13 @@ In the [[Pure Premium Method|pure premium method]], the projected pure premium a
 
 Advisory organizations such as ISO and NCCI file loss costs, which are pure premiums, rather than rates. Each insurer adds its own expense and profit provisions to them.
 
-> [!example]- The homeowners book's projected pure premium is $\$440$. Fixed expenses are $\$30$ per house-year, variable expenses are 20% of premium and the target profit provision is 5%. What is the indicated rate? {Example}
-> - The pure premium and the fixed expense together are $440 + 30 = \$470$ per house-year.
-> - The share of premium left after variable expenses and profit is $1 - 0.20 - 0.05 = 0.75$.
-> - The indicated rate is $470/0.75 = \$626.67$ per house-year.
+> [!example]- What is the indicated rate? {Example}
+> The homeowners book's projected pure premium is $\$440$. Fixed expenses are $\$30$ per house-year, variable expenses are 20% of premium and the target profit provision is 5%.
+>
+> > [!answer]-
+> > - The pure premium and the fixed expense together are $440 + 30 = \$470$ per house-year.
+> > - The share of premium left after variable expenses and profit is $1 - 0.20 - 0.05 = 0.75$.
+> > - The indicated rate is $470/0.75 = \$626.67$ per house-year.
 
 > [!trap] Mixing claim counts between frequency and severity
 > Frequency on one claim count times severity on another is not a pure premium. The homeowners book has 960 ultimate claims, and $\$3{,}600{,}000$ has been paid on 800 closed claims. Its ultimate frequency of 0.080 times its paid severity of $\$4{,}500$ gives $\$360$. That is neither its pure premium on ultimate losses ($\$440$) nor on paid losses ($3{,}600{,}000/12{,}000 = \$300$). Count the same claims in both.

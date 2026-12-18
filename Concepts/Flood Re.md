@@ -8,7 +8,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:570e374e239ebbae664ed5d8a83d03ff4ba0d3ed5702b6062d254ad5eaf689f0
+  content_hash: sha256:0e46e2829523181ee5f19c4158381a4c32c0eed0dbb8d99b5eeba8ec65237fa9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ The [[The Flood Re Scheme (Flood Re - 2026)|scheme]] works in four steps:
 
 The fund comes from the ceded premiums, the excesses and a levy collected every year from every insurer offering home insurance in the UK, which raises £160 million a year. Only homes built before 1 January 2009 are eligible, along with seven other criteria such as being a private residence with a domestic Council Tax band.
 
-> [!example]- What does an insurer pay Flood Re to cede the contents cover of a Band B home in England, for a rating date in 2026 and in 2027? {Example}
+> [!example]- What does Flood Re charge for the contents cover of a Band B home in England, at rating dates in 2026 and 2027? {Example}
 > - For a rating date on or after 1 April 2026, the contents premium for Band B is £58.
 > - For a rating date on or after 1 April 2027, it is £25.
 > - The premium falls by $58 - 25 = £33$, or 57%.

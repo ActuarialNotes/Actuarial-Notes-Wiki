@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b984e79d197deff7357f518536d5e416143e2c413329d853116a4b82bce413d8
+  content_hash: sha256:4e3d8ca047c3faa6308c28c9d2c9069ba36507c9f6c5716e6ac5714350176ea9
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), §3.1.2 standard errors, t-statistic (3.14) with n-2 df, footnote 3 on the 97.5% t quantile, printed pp.66-67 (PDF pp.76-77); §4.3.2 z-statistic, Table 4.1, printed p.136 (PDF p.146); §4.6.2 Table 4.11 Poisson regression z-statistic, printed p.168 (PDF p.178), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.3.1 Wald t-test: t with n-p df when sigma² estimated, normal when known, CI with t_(1-alpha/2, n-p), PDF pp.9-10, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
@@ -63,10 +63,13 @@ A $100(1 - \alpha)\%$ confidence interval for $\beta_j$ in a linear regression i
 
 With more than about 100 residual degrees of freedom, the $t$ distribution is close to normal, and the 95% value is close to 1.96.
 
-> [!example]- A linear regression with 4 predictors is fitted to 30 observations. A coefficient is estimated as 1.5 with standard error 0.4. What is a 95% confidence interval for it? {Example}
-> - The residual degrees of freedom are $30 - 4 - 1 = 25$, and $t_{0.025,\,25} = 2.060$.
-> - The half-width is $2.060 \times 0.4 = 0.824$.
-> - The interval is from 0.676 to 2.324.
+> [!example]- What is a 95% confidence interval for it? {Example}
+> A linear regression with 4 predictors is fitted to 30 observations. A coefficient is estimated as 1.5 with standard error 0.4.
+>
+> > [!answer]-
+> > - The residual degrees of freedom are $30 - 4 - 1 = 25$, and $t_{0.025,\,25} = 2.060$.
+> > - The half-width is $2.060 \times 0.4 = 0.824$.
+> > - The interval is from 0.676 to 2.324.
 
 ## Linear predictor from the table
 
@@ -74,9 +77,12 @@ The linear predictor $\eta_i$ for an observation adds the intercept, the coeffic
 
 > $$\mu_i = e^{\eta_i}$$
 
-> [!example]- A Poisson frequency GLM with a log link reports an intercept of $-2.10$, territory A (df 0) 0, territory B 0.25 and vehicle age $-0.03$ per year. What is the expected claim frequency for a territory B vehicle that is 5 years old? {Example}
-> - The linear predictor is $\eta = -2.10 + 0.25 - 0.03 \times 5 = -2.00$.
-> - The expected frequency is $e^{-2.00} = 0.135$.
+> [!example]- What is the expected claim frequency for a territory B vehicle that is 5 years old? {Example}
+> A Poisson frequency GLM with a log link reports an intercept of $-2.10$, territory A (df 0) 0, territory B 0.25 and vehicle age $-0.03$ per year.
+>
+> > [!answer]-
+> > - The linear predictor is $\eta = -2.10 + 0.25 - 0.03 \times 5 = -2.00$.
+> > - The expected frequency is $e^{-2.00} = 0.135$.
 
 ## Base level and the intercept
 
@@ -84,11 +90,14 @@ When every categorical predictor is at its base level and every numeric predicto
 
 Changing the base level changes the coefficients but not the fitted values. The new intercept is the old model's fitted value for the new base level with the other predictors at zero, which is the old intercept plus the new base level's coefficient.
 
-> [!example]- A linear regression of salary on experience and an indicator Male (1 for male, 0 for female) gives an intercept of 50.0 and a Male coefficient of 6.0. The model is refitted with an indicator Female instead. What are the new intercept and the Female coefficient? {Example}
-> - Males are the new base level.
-> - The old model's fitted salary for a male with zero experience is $50.0 + 6.0 = 56.0$, so the new intercept is 56.0.
-> - A female's fitted salary is 6.0 lower than a male's, so the Female coefficient is $-6.0$.
-> - The experience coefficient and every fitted value are unchanged.
+> [!example]- What are the new intercept and the Female coefficient? {Example}
+> A linear regression of salary on experience and an indicator Male (1 for male, 0 for female) gives an intercept of 50.0 and a Male coefficient of 6.0. The model is refitted with an indicator Female instead.
+>
+> > [!answer]-
+> > - Males are the new base level.
+> > - The old model's fitted salary for a male with zero experience is $50.0 + 6.0 = 56.0$, so the new intercept is 56.0.
+> > - A female's fitted salary is 6.0 lower than a male's, so the Female coefficient is $-6.0$.
+> > - The experience coefficient and every fitted value are unchanged.
 
 > [!trap] Comparing p-values across different degrees of freedom
 > The same $t$ statistic gives a larger p-value when there are fewer degrees of freedom, because the $t$ distribution's tails are heavier. A $t$ statistic of 2.2 has a two-sided p-value of 0.079 on 5 degrees of freedom and 0.032 on 60, so a larger $t$ statistic does not always mean a smaller p-value.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7fcd0de3925d628174f0d040ee42bce1a49f908de04d2751b3bc5a65273d000b
+  content_hash: sha256:465d057e76a5440fd96078b515b275e783c79fc34794a16a3634ea091d5c4a62
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.3, printed p.37 (PDF p.43): paid claims cumulative/incremental, with or without expenses, net or gross of recoveries; claim counting per claimant/occurrence, reopened claims; verification of the data (four components, no formal audit); default values, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, May 2016), Ch.3 Data Aggregation, printed pp.42-43 (PDF pp.54-55): calendar year paid = all payments in the year, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -56,11 +56,14 @@ An unusual value may be a data entry error, a genuine extreme value or a real di
 
 ASOP No. 23 permits the use of data with defects after appropriate adjustment, with the adjustments disclosed.
 
-> [!example]- Paid 12-to-24-month factors for five accident years are 1.62, 1.66, 2.945, 1.67 and 1.63. The 2.945 accident year had $\$4{,}000$k paid at 12 months, and a $\$580$k payment in its second year was keyed as $\$5{,}800$k. What is the effect on the average factor? {Example}
-> - The keyed value at 24 months is $4{,}000 \times 2.945 = \$11{,}780$k, and the error is $5{,}800 - 580 = \$5{,}220$k.
-> - The corrected value is $11{,}780 - 5{,}220 = \$6{,}560$k, a factor of $6{,}560/4{,}000 = 1.640$.
-> - The average factor falls from $9.525/5 = 1.905$ to $8.220/5 = 1.644$.
-> - Correcting the record is better than excluding the cell, which would lose a genuine observation.
+> [!example]- What is the effect on the average factor? {Example}
+> Paid 12-to-24-month factors for five accident years are 1.62, 1.66, 2.945, 1.67 and 1.63. The 2.945 accident year had $\$4{,}000$k paid at 12 months, and a $\$580$k payment in its second year was keyed as $\$5{,}800$k.
+>
+> > [!answer]-
+> > - The keyed value at 24 months is $4{,}000 \times 2.945 = \$11{,}780$k, and the error is $5{,}800 - 580 = \$5{,}220$k.
+> > - The corrected value is $11{,}780 - 5{,}220 = \$6{,}560$k, a factor of $6{,}560/4{,}000 = 1.640$.
+> > - The average factor falls from $9.525/5 = 1.905$ to $8.220/5 = 1.644$.
+> > - Correcting the record is better than excluding the cell, which would lose a genuine observation.
 
 ## Data issues in a bootstrap model
 

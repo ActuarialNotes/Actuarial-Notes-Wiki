@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c730c9dedd4b55639b09e6facfc1b5e3c09698b35d6768fd7c17ddbc6436b069
+  content_hash: sha256:fbbed89da74165acc38d6e36a5f7f8a344962409ec84d5517b3cf1a1c6375d56
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.197-204 (PDF pp.209-216); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf"
@@ -30,12 +30,15 @@ A lower deductible eliminates less, so more small losses become claims. Claim fr
 
 When the ground-up loss of every claim is known, the loss elimination ratio is the sum of each loss capped at the deductible divided by the sum of the losses. The losses below $d$ are eliminated in full, and $d$ is eliminated from every loss at or above it.
 
-> [!example]- A homeowners book has 10,000 claims with $\$13{,}604{,}390$ of ground-up losses. 4,425 claims, with $\$447{,}953$ of losses, are below $\$250$, and the other 5,575 are at least $\$250$. What are the loss elimination ratio and the relativity for a $\$250$ deductible? {Example}
-> - The claims below $\$250$ are eliminated in full, which is $\$447{,}953$.
-> - Each of the 5,575 larger claims has $\$250$ eliminated, which is $5{,}575 \times 250 = \$1{,}393{,}750$.
-> - The losses eliminated are $447{,}953 + 1{,}393{,}750 = \$1{,}841{,}703$.
-> - The loss elimination ratio is $1{,}841{,}703/13{,}604{,}390 = 0.135$.
-> - The rate credit for moving from full coverage to a $\$250$ deductible is 13.5%, and the deductible relativity is $1 - 0.135 = 0.865$.
+> [!example]- What are the loss elimination ratio and the relativity for a $\$250$ deductible? {Example}
+> A homeowners book has 10,000 claims with $\$13{,}604{,}390$ of ground-up losses. 4,425 claims, with $\$447{,}953$ of losses, are below $\$250$, and the other 5,575 are at least $\$250$.
+>
+> > [!answer]-
+> > - The claims below $\$250$ are eliminated in full, which is $\$447{,}953$.
+> > - Each of the 5,575 larger claims has $\$250$ eliminated, which is $5{,}575 \times 250 = \$1{,}393{,}750$.
+> > - The losses eliminated are $447{,}953 + 1{,}393{,}750 = \$1{,}841{,}703$.
+> > - The loss elimination ratio is $1{,}841{,}703/13{,}604{,}390 = 0.135$.
+> > - The rate credit for moving from full coverage to a $\$250$ deductible is 13.5%, and the deductible relativity is $1 - 0.135 = 0.865$.
 
 ## Losses eliminated by a fitted distribution
 
@@ -57,9 +60,12 @@ Each extra dollar of deductible eliminates $1 - F(d)$ per claim, the probability
 
 Insureds may not report claims that are obviously below their deductible, so the data may hold only net losses, the part of each reported loss above the deductible. When the data hold only losses net of the deductible, policies with a deductible *higher* than the one being priced cannot be used. Policies with a lower deductible can, and the data of all lower-deductible policies are combined to add volume. The loss elimination ratio of a move from deductible $d_1$ to a higher $d_2$ is the losses eliminated between them divided by the losses at $d_1$.
 
-> [!example]- Policies with full coverage, a $\$100$ deductible and a $\$250$ deductible have $\$4{,}705{,}075$ of net losses restated to a $\$250$ deductible. Restating them to a $\$500$ deductible eliminates $\$505{,}682$. What is the loss elimination ratio for moving from $\$250$ to $\$500$, and why are the $\$500$ and $\$1{,}000$ policies left out? {Example}
-> - The loss elimination ratio is $505{,}682/4{,}705{,}075 = 0.107$.
-> - The $\$500$ and $\$1{,}000$ policies report only losses above their own deductibles, so their losses between $\$250$ and $\$500$ are unknown.
+> [!example]- What is the loss elimination ratio for moving from $\$250$ to $\$500$, and why are the $\$500$ and $\$1{,}000$ policies left out? {Example}
+> Policies with full coverage, a $\$100$ deductible and a $\$250$ deductible have $\$4{,}705{,}075$ of net losses restated to a $\$250$ deductible. Restating them to a $\$500$ deductible eliminates $\$505{,}682$.
+>
+> > [!answer]-
+> > - The loss elimination ratio is $505{,}682/4{,}705{,}075 = 0.107$.
+> > - The $\$500$ and $\$1{,}000$ policies report only losses above their own deductibles, so their losses between $\$250$ and $\$500$ are unknown.
 
 ## Deductible relativities with fixed expenses
 
@@ -70,13 +76,16 @@ Insureds may not report claims that are obviously below their deductible, so the
 - $\text{Pure Premium}$ is the full-coverage [[Pure Premium|pure premium]].
 - $F$ is the fixed expense per exposure, $V$ the [[Variable Expenses|variable expense]] provision and $Q_T$ the target profit provision.
 
-> [!example]- A homeowners program has a full-coverage pure premium of $\$620$. The loss elimination ratios are 0.145 at $\$500$, 0.225 at $\$1{,}000$ and 0.360 at $\$2{,}500$. Fixed expenses are $\$70$ per policy, variable expenses 24% and the target profit 5%. What is the rate at each deductible? {Example}
-> - The share of premium left after variable expenses and profit is $1 - 0.24 - 0.05 = 0.71$.
-> - At $\$500$, the rate is $(620 \times 0.855 + 70)/0.71 = \$845.21$.
-> - At $\$1{,}000$, it is $(620 \times 0.775 + 70)/0.71 = \$775.35$.
-> - At $\$2{,}500$, it is $(620 \times 0.640 + 70)/0.71 = \$657.46$.
-> - The credit per dollar of deductible falls, from $(845.21 - 775.35)/500 = 14.0$ cents to $(775.35 - 657.46)/1{,}500 = 7.9$ cents, as it must.
-> - Raising the deductible from $\$500$ to $\$2{,}500$ eliminates $25\%$ of losses but only $22\%$ of premium, because the $\$70$ of fixed expense rides on regardless.
+> [!example]- What is the rate at each deductible? {Example}
+> A homeowners program has a full-coverage pure premium of $\$620$. The loss elimination ratios are 0.145 at $\$500$, 0.225 at $\$1{,}000$ and 0.360 at $\$2{,}500$. Fixed expenses are $\$70$ per policy, variable expenses 24% and the target profit 5%.
+>
+> > [!answer]-
+> > - The share of premium left after variable expenses and profit is $1 - 0.24 - 0.05 = 0.71$.
+> > - At $\$500$, the rate is $(620 \times 0.855 + 70)/0.71 = \$845.21$.
+> > - At $\$1{,}000$, it is $(620 \times 0.775 + 70)/0.71 = \$775.35$.
+> > - At $\$2{,}500$, it is $(620 \times 0.640 + 70)/0.71 = \$657.46$.
+> > - The credit per dollar of deductible falls, from $(845.21 - 775.35)/500 = 14.0$ cents to $(775.35 - 657.46)/1{,}500 = 7.9$ cents, as it must.
+> > - Raising the deductible from $\$500$ to $\$2{,}500$ eliminates $25\%$ of losses but only $22\%$ of premium, because the $\$70$ of fixed expense rides on regardless.
 
 ## Practical considerations
 

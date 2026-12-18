@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b33f9b9ab19cb198b3e0863927e17fdd1fab3560b9757f8547d67a87c45e3135
+  content_hash: sha256:f453a3ce960dcae432953bc6a963e1c1f50785d4dda21bff1e8247cf0d200f72
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
@@ -29,11 +29,14 @@ The chart is built in four steps:
 
 Sorting on the ratio puts the risks the two models disagree about at the ends. With the ratio proposed over current, the lowest quantile holds the risks the proposed model rates best relative to the current one, and the highest the risks it rates worst.
 
-> [!example]- Sorted on the ratio of a new model's predictions to the current one's, the lowest quantile has an actual loss ratio of $0.78$, the new model predicts $0.80$ and the current $1.02$. The highest has actual $1.31$, new $1.28$ and current $1.05$. Which model wins? {Example}
-> - In each quantile, compare each model's prediction with the actual.
-> - The new model is within $0.03$ of the actual at both ends.
-> - The current model stays near $1.0$ at both ends, missing the actual by about $0.24$ and $0.26$.
-> - The new model wins: it identifies risks the current model misprices.
+> [!example]- Which model wins? {Example}
+> Sorted on the ratio of a new model's predictions to the current one's, the lowest quantile has an actual loss ratio of $0.78$, the new model predicts $0.80$ and the current $1.02$. The highest has actual $1.31$, new $1.28$ and current $1.05$.
+>
+> > [!answer]-
+> > - In each quantile, compare each model's prediction with the actual.
+> > - The new model is within $0.03$ of the actual at both ends.
+> > - The current model stays near $1.0$ at both ends, missing the actual by about $0.24$ and $0.26$.
+> > - The new model wins: it identifies risks the current model misprices.
 
 ## Picking the better model
 

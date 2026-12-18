@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:918bf98ddc9a96edbd82e8bfe53d0ce11b0070594e48088f11c8bd599e627768
+  content_hash: sha256:5b151df3582b0e0fdb20e79cebcf9aaa6ca38dc4ad635a82be578b361e4a8425
   sources:
     - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 p.18 (PDF p.23), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
     - "Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), printed p.155 (PDF p.167), sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
@@ -31,12 +31,15 @@ The excess losses are the expected losses above the deductible $d$:
 
 Otherwise the pricing follows ordinary [[Deductible Rating|deductible rating]].
 
-> [!example]- A commercial general liability policy has a $\$500{,}000$ per-occurrence deductible on losses only, and expected ground-up losses of $\$1{,}000{,}000$, of which 95% fall below the deductible. ALAE is 11% of total losses. Fixed expenses are $\$50{,}000$, deductible processing 4% and credit risk 1% of the losses below the deductible, and the risk margin 10% of excess losses. Variable expenses and profit are 15%. What is the premium? {Example}
-> - The excess losses are $1{,}000{,}000 \times (1 - 0.95) = \$50{,}000$.
-> - The deductible does not reduce ALAE, which is $0.11 \times 1{,}000{,}000 = \$110{,}000$.
-> - The losses below the deductible are $\$950{,}000$, so processing costs $0.04 \times 950{,}000 = \$38{,}000$ and credit risk $0.01 \times 950{,}000 = \$9{,}500$.
-> - The risk margin is $0.10 \times 50{,}000 = \$5{,}000$.
-> - The premium is $(50{,}000 + 110{,}000 + 50{,}000 + 38{,}000 + 9{,}500 + 5{,}000)/0.85 = \$308{,}824$.
+> [!example]- What is the premium? {Example}
+> A commercial general liability policy has a $\$500{,}000$ per-occurrence deductible on losses only, and expected ground-up losses of $\$1{,}000{,}000$, of which 95% fall below the deductible. ALAE is 11% of total losses. Fixed expenses are $\$50{,}000$, deductible processing 4% and credit risk 1% of the losses below the deductible, and the risk margin 10% of excess losses. Variable expenses and profit are 15%.
+>
+> > [!answer]-
+> > - The excess losses are $1{,}000{,}000 \times (1 - 0.95) = \$50{,}000$.
+> > - The deductible does not reduce ALAE, which is $0.11 \times 1{,}000{,}000 = \$110{,}000$.
+> > - The losses below the deductible are $\$950{,}000$, so processing costs $0.04 \times 950{,}000 = \$38{,}000$ and credit risk $0.01 \times 950{,}000 = \$9{,}500$.
+> > - The risk margin is $0.10 \times 50{,}000 = \$5{,}000$.
+> > - The premium is $(50{,}000 + 110{,}000 + 50{,}000 + 38{,}000 + 9{,}500 + 5{,}000)/0.85 = \$308{,}824$.
 
 ## Pricing considerations for a large deductible
 
@@ -51,13 +54,16 @@ Werner and Modlin add four considerations to those of a small deductible:
 
 On the retained layer, the insured pays its own losses instead of a premium loaded for variable expense and profit. It keeps the cash for its retained losses until they are paid, and in exchange takes on their volatility.
 
-> [!example]- Expected ground-up workers compensation losses are $\$2{,}400{,}000$, and $\text{LER}(\$250{,}000) = 75\%$. ALAE is 9% of ground-up losses and is not reduced by the deductible. Fixed expenses are $\$60{,}000$, deductible processing costs 3% and credit risk 1.5% of expected deductible reimbursements, the risk margin is 12% of excess losses, $V = 10\%$ and $Q_T = 3\%$. How does the insured's expected outlay compare with a guaranteed-cost policy? {Example}
-> - The excess losses are $2{,}400{,}000 \times 0.25 = \$600{,}000$, and the reimbursements $2{,}400{,}000 \times 0.75 = \$1{,}800{,}000$.
-> - ALAE is $\$216{,}000$, processing $0.03 \times 1{,}800{,}000 = \$54{,}000$, credit risk $\$27{,}000$ and the risk margin $0.12 \times 600{,}000 = \$72{,}000$.
-> - The premium is $(600{,}000 + 216{,}000 + 60{,}000 + 54{,}000 + 27{,}000 + 72{,}000)/0.87 = \$1{,}182{,}759$.
-> - The insured's expected total outlay under the large deductible is $\$1{,}182{,}759 + \$1{,}800{,}000 = \$2{,}982{,}759$.
-> - A guaranteed-cost policy would cost $(2{,}400{,}000 + 216{,}000 + 60{,}000)/0.87 = \$3{,}075{,}862$.
-> - Variable expense and profit are no longer loaded on the retained layer, which outweighs the processing, credit and risk charges.
+> [!example]- How does the insured's expected outlay compare with a guaranteed-cost policy? {Example}
+> Expected ground-up workers compensation losses are $\$2{,}400{,}000$, and $\text{LER}(\$250{,}000) = 75\%$. ALAE is 9% of ground-up losses and is not reduced by the deductible. Fixed expenses are $\$60{,}000$, deductible processing costs 3% and credit risk 1.5% of expected deductible reimbursements, the risk margin is 12% of excess losses, $V = 10\%$ and $Q_T = 3\%$.
+>
+> > [!answer]-
+> > - The excess losses are $2{,}400{,}000 \times 0.25 = \$600{,}000$, and the reimbursements $2{,}400{,}000 \times 0.75 = \$1{,}800{,}000$.
+> > - ALAE is $\$216{,}000$, processing $0.03 \times 1{,}800{,}000 = \$54{,}000$, credit risk $\$27{,}000$ and the risk margin $0.12 \times 600{,}000 = \$72{,}000$.
+> > - The premium is $(600{,}000 + 216{,}000 + 60{,}000 + 54{,}000 + 27{,}000 + 72{,}000)/0.87 = \$1{,}182{,}759$.
+> > - The insured's expected total outlay under the large deductible is $\$1{,}182{,}759 + \$1{,}800{,}000 = \$2{,}982{,}759$.
+> > - A guaranteed-cost policy would cost $(2{,}400{,}000 + 216{,}000 + 60{,}000)/0.87 = \$3{,}075{,}862$.
+> > - Variable expense and profit are no longer loaded on the retained layer, which outweighs the processing, credit and risk charges.
 
 ## Excess ratios and trend
 

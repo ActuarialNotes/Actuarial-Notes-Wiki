@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9f4fe5e5f676ae7fd20391e08bc2a017e6d0713ee323f712f014b84b1858db67
+  content_hash: sha256:c36760c355a75fbb6b3162209a2b648a10f94c4462cc3932b2a973bfb98a0a98
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version), Def. 6.1 p.226 (PDF p.234, absolute convergence; no expected value otherwise); Thm 6.2 linearity, expectations add whether or not independent; Def. 6.3 variance and standard deviation p.257; Thms 6.6 Var=E(X^2)-mu^2, 6.7 V(cX)=c^2V(X), V(X+c)=V(X), 6.8 V(X+Y)=V(X)+V(Y) independent, 6.9 sigma(S_n)=sigma sqrt(n) (pp.258-260, PDF pp.265-268), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, fetched 2026-11-06), 4.1 Expected value: definitions (discrete, continuous, mixed), may not exist, change of variables, increasing property P(X<=Y)=1, symmetry -> E(X)=a, independence E(XY)=E(X)E(Y), E(X|A) via conditional density, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
@@ -68,10 +68,13 @@ The expected value of a function $g(X)$ weights each value of $g$ by the probabi
 
 The distribution of $g(X)$ itself is found by [[Transformations of Random Variables|transforming]] $X$, but its expected value needs only the distribution of $X$. A payment of $c$ made only if an event occurs has expected value $c$ times the probability of the event. With interest, $c$ is the payment's present value, which is how each payment of a [[Life Annuity|life annuity]] is valued.
 
-> [!example]- A claim costs 0, 100 or 500 with probabilities 0.5, 0.3 and 0.2. A policy pays the claim less a deductible of 50, or nothing. What is the expected payment? {Example}
-> - The payment $g(X) = \max(X - 50, 0)$ is 0, 50 or 450.
-> - Each payment is weighted by the probability of its claim: $0(0.5) + 50(0.3) + 450(0.2)$.
-> - The expected payment is $15 + 90 = 105$.
+> [!example]- What is the expected payment? {Example}
+> A claim costs 0, 100 or 500 with probabilities 0.5, 0.3 and 0.2. A policy pays the claim less a deductible of 50, or nothing.
+>
+> > [!answer]-
+> > - The payment $g(X) = \max(X - 50, 0)$ is 0, 50 or 450.
+> > - Each payment is weighted by the probability of its claim: $0(0.5) + 50(0.3) + 450(0.2)$.
+> > - The expected payment is $15 + 90 = 105$.
 
 > [!trap] $E[g(X)]$ is not $g(E[X])$
 > Putting the mean into the payment gives $\max(130 - 50, 0) = 80$, not 105. It treats every claim as costing 130. Average $g$ over the distribution, unless $g$ is linear.
@@ -86,10 +89,13 @@ For constants $a$, $b$ and $c$ and any random variables $X$ and $Y$, the expecte
 
 The expected value of a total is the total of the expected values. If $X \leq Y$ for every outcome, then $E[X] \leq E[Y]$.
 
-> [!example]- A claim has mean 130. Next year every claim rises 10% and a handling fee of 20 is added. What is the expected cost of a claim, and of two such claims? {Example}
-> - The cost of a claim is $1.1X + 20$.
-> - Its expected cost is $1.1(130) + 20 = 163$.
-> - Two claims have expected total $163 + 163 = 326$, whether or not they are independent.
+> [!example]- What is the expected cost of a claim, and of two such claims? {Example}
+> A claim has mean 130. Next year every claim rises 10% and a handling fee of 20 is added.
+>
+> > [!answer]-
+> > - The cost of a claim is $1.1X + 20$.
+> > - Its expected cost is $1.1(130) + 20 = 163$.
+> > - Two claims have expected total $163 + 163 = 326$, whether or not they are independent.
 
 ## The expected value given an event
 

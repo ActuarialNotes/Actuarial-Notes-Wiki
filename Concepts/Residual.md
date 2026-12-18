@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b223350635f6abe31e33576bf6b71fa618b03da08c1f87643a47c090ed8014a3
+  content_hash: sha256:1afa976c1da81276512ded10bfbe23949c2d4250d981e0605eeba81160709714
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; CAS-hosted copy; MAS-I reading), §3.1.1 pp.61-62 (PDF 71-72: e_i = y_i - y-hat_i, RSS = e_1^2 + ... + e_n^2, eq. 3.3); §3.2 p.71 (PDF 81: 'p distinct predictors'); eq. 3.24 p.77 (PDF 87: n - p - 1 df); §3.3.3 items 4-5 pp.97-99 (PDF 107-109: studentized residual = e_i over its estimated standard error, |r| > 3 possible outlier; average leverage (p+1)/n), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018; MAS-I reading) — publisher preview: §2.2.1 p.23 (PDF 40: residual Y - theta-hat; Poisson approximate standardized residual (Y - theta-hat)/sqrt(theta-hat)), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
@@ -56,10 +56,13 @@ The studentized residual uses an estimate of $\sigma$ computed without observati
 
 An observation with $D_i$ greater than 1 is usually treated as influential.
 
-> [!example]- A simple linear regression has $\hat\sigma = 0.6$. Observations A and B both have residual $0.5$, with leverages $0.20$ and $0.92$. What are their standardized residuals and Cook's distances? {Example}
-> - For A, $r_A = 0.5/(0.6\sqrt{0.80}) = 0.93$, and $D_A = \frac{0.93^2}{2} \cdot \frac{0.20}{0.80} = 0.11$.
-> - For B, $r_B = 0.5/(0.6\sqrt{0.08}) = 2.95$, and $D_B = \frac{2.95^2}{2} \cdot \frac{0.92}{0.08} = 49.9$.
-> - The raw residuals are equal, but B's leverage pulls the fit toward it, so its residual is large relative to its standard deviation and B is highly influential.
+> [!example]- What are their standardized residuals and Cook's distances? {Example}
+> A simple linear regression has $\hat\sigma = 0.6$. Observations A and B both have residual $0.5$, with leverages $0.20$ and $0.92$.
+>
+> > [!answer]-
+> > - For A, $r_A = 0.5/(0.6\sqrt{0.80}) = 0.93$, and $D_A = \frac{0.93^2}{2} \cdot \frac{0.20}{0.80} = 0.11$.
+> > - For B, $r_B = 0.5/(0.6\sqrt{0.08}) = 2.95$, and $D_B = \frac{2.95^2}{2} \cdot \frac{0.92}{0.08} = 49.9$.
+> > - The raw residuals are equal, but B's leverage pulls the fit toward it, so its residual is large relative to its standard deviation and B is highly influential.
 
 ## Pearson and deviance residuals
 
@@ -99,12 +102,15 @@ In a [[Linear Mixed Model|linear mixed model]] $\mathbf{y} = \mathbf{X}\boldsymb
 
 The marginal residuals $\mathbf{y} - \mathbf{X}\hat{\boldsymbol\beta}$ and the conditional residuals $\mathbf{y} - \mathbf{X}\hat{\boldsymbol\beta} - \mathbf{Z}\hat{\mathbf{b}}$ are checked against this [[Covariance Structure|covariance structure]]. With one random intercept per subject, $\mathbf{Z}_i$ is a column of ones and $\mathbf{D}$ is the between-subject variance $\sigma_b^2$.
 
-> [!example]- A random-intercept model has $\sigma_b^2 = 40$ and independent conditional errors with $\sigma^2 = 160$. What covariance matrix does it imply for one subject's three marginal errors, and what is their correlation? {Example}
-> - $\mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^T$ is $40$ in every entry, and $\mathbf{R}_i = 160\,\mathbf{I}$.
+> [!example]- What covariance matrix does it imply for one subject's three marginal errors, and what is their correlation? {Example}
+> A random-intercept model has $\sigma_b^2 = 40$ and independent conditional errors with $\sigma^2 = 160$.
 >
-> $$\mathbf{V}_i = \begin{bmatrix} 200 & 40 & 40 \\ 40 & 200 & 40 \\ 40 & 40 & 200 \end{bmatrix}$$
->
-> - The [[Intraclass Correlation|intraclass correlation]] between any two errors of the subject is $40/200 = 0.20$.
+> > [!answer]-
+> > - $\mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^T$ is $40$ in every entry, and $\mathbf{R}_i = 160\,\mathbf{I}$.
+> >
+> > $$\mathbf{V}_i = \begin{bmatrix} 200 & 40 & 40 \\ 40 & 200 & 40 \\ 40 & 40 & 200 \end{bmatrix}$$
+> >
+> > - The [[Intraclass Correlation|intraclass correlation]] between any two errors of the subject is $40/200 = 0.20$.
 
 ## Residuals of a time series model
 

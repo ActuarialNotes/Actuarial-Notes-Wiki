@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:447cd0072c5b73a451af1b0cfb6baa198a0b23e72f97b79d25a45226e4b47fd4
+  content_hash: sha256:e25703002b35399f4c719348890cf24dbbe9b2ec10b0cd9a0394ac951c77dabd
   sources:
     - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch. 3 Logit Models for Binary Data, §3.2.1 Maximum Likelihood Estimation (PDF p.10): log L(β) = Σ{y_i log π_i + (n_i − y_i) log(1 − π_i)} except for a constant; §3.2.2 grouped-data deviance → χ²(n−p) as n_i → ∞, not with individual data (PDF pp.11–12); exp(β_j) an odds ratio; §3.7 Other Choices of Link (PDF pp.41–43): 'The logit and probit transformations are almost linear functions of each other for values of π_i in the range from 0.1 to 0.9, and therefore tend to give very similar results… coefficients in a logit model should be standardized dividing by π/√3', sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
     - "Rodríguez, GLM notes, Ch. 6 Multinomial Response Models, §6.2.1 baseline-category multinomial logit (PDF p.3); §6.5 ordered logit / proportional odds (PDF pp.18–19), sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf"
@@ -33,9 +33,12 @@ The logit maps a probability in $(0, 1)$ onto the whole real line, so the linear
 
 This inverse of the logit is the logistic function. It maps any value of $\eta_i$ into $(0, 1)$, so every fitted value is a probability. The probit link, the inverse of the standard normal cumulative distribution function, also maps $(0, 1)$ onto the real line and gives similar fitted probabilities. The logit is the canonical link of the binomial distribution, and the [[Dispersion Parameter|dispersion parameter]] of the binomial is fixed at $\phi = 1$.
 
-> [!example]- A logistic regression for the probability that a policy renews has $\hat\beta_0 = 1.20$ and $\hat\beta_1 = -0.03$, where $x$ is the rate increase in percent. What is the probability of renewal for a $10\%$ rate increase? {Example}
-> - The linear predictor is $\hat\eta = 1.20 - 0.03 \times 10 = 0.90$.
-> - The probability of renewal is $\hat\pi = \frac{1}{1 + e^{-0.90}} = \frac{1}{1.4066} = 0.711$.
+> [!example]- What is the probability of renewal for a $10\%$ rate increase? {Example}
+> A logistic regression for the probability that a policy renews has $\hat\beta_0 = 1.20$ and $\hat\beta_1 = -0.03$, where $x$ is the rate increase in percent.
+>
+> > [!answer]-
+> > - The linear predictor is $\hat\eta = 1.20 - 0.03 \times 10 = 0.90$.
+> > - The probability of renewal is $\hat\pi = \frac{1}{1 + e^{-0.90}} = \frac{1}{1.4066} = 0.711$.
 
 ## The odds ratio
 
@@ -45,7 +48,7 @@ Exponentiating the logit, the odds of success are
 
 A one-unit increase in $x_j$, with the other predictors held fixed, multiplies the odds by $e^{\beta_j}$. This factor is the odds ratio of $x_j$.
 
-> [!example]- In the renewal model above, what are the odds of renewal for a $10\%$ rate increase, and by what factor does each additional percentage point of rate increase change them? {Example}
+> [!example]- In the renewal model above, what are the odds of renewal at a $10\%$ increase, and by what factor does each further point change them? {Example}
 > - The odds of renewal are $e^{\hat\eta} = e^{0.90} = 2.460$.
 > - Each additional percentage point multiplies the odds by $e^{-0.03} = 0.970$, a reduction of $3.0\%$.
 

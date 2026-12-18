@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:267f0a2ec3abf0854a83a708bd99d34c150f46f3fa335002edbc0e8772842df6
+  content_hash: sha256:67fb82ef2bf2f81cdd413a087cfcb5a0b0c67b775b84bef429d6d142612e14fa
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 9.4 and Thm 9.6 Central Limit Theorem (PDF pp.351, 365), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, 6.4 The Central Limit Theorem: CLT for the standard score of a sum; the more abnormal the distribution the larger n must be; continuity correction for integer-valued sums; binomial rule of thumb np >= 5 and n(1-p) >= 5 (HTML fetched 2026-11-06), sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
@@ -25,11 +25,14 @@ The **Normal Approximation** is the use of a [[Normal Distribution|normal distri
 
 An upper-tail probability is $P(Z > z) = 1 - \Phi(z)$, which by symmetry equals $\Phi(-z)$.
 
-> [!example]- A portfolio has 400 independent policies. Each policy's annual claim amount has mean 250 and standard deviation 1,000. What is the probability that total claims exceed 130,000? {Example}
-> - The total has mean $400(250) = 100{,}000$.
-> - Its standard deviation is $1{,}000\sqrt{400} = 20{,}000$.
-> - The standardized value of 130,000 is $\frac{30{,}000}{20{,}000} = 1.5$.
-> - The probability is $1 - \Phi(1.5) = 0.0668$.
+> [!example]- What is the probability that total claims exceed 130,000? {Example}
+> A portfolio has 400 independent policies. Each policy's annual claim amount has mean 250 and standard deviation 1,000.
+>
+> > [!answer]-
+> > - The total has mean $400(250) = 100{,}000$.
+> > - Its standard deviation is $1{,}000\sqrt{400} = 20{,}000$.
+> > - The standardized value of 130,000 is $\frac{30{,}000}{20{,}000} = 1.5$.
+> > - The probability is $1 - \Phi(1.5) = 0.0668$.
 
 ## The continuity correction
 
@@ -85,7 +88,10 @@ The excess over the mean allowed grows like $n$, while the standard deviation gr
 
 The number of terms is a whole number, so round up.
 
-> [!example]- Each policy's claim amount has mean $\mu$ and standard deviation $4\mu$. How many independent policies are needed for total claims to exceed 110% of expected with probability at most 5%? {Example}
-> - The total must stay within $0.1n\mu$ of its mean, which is 1.645 standard deviations.
-> - The condition is $0.1n\mu \ge 1.645(4\mu)\sqrt{n}$, which gives $\sqrt{n} \ge 65.8$.
-> - So $n \ge 4{,}329.6$, and at least 4,330 policies are needed.
+> [!example]- How many independent policies are needed for total claims to exceed 110% of expected with probability at most 5%? {Example}
+> Each policy's claim amount has mean $\mu$ and standard deviation $4\mu$.
+>
+> > [!answer]-
+> > - The total must stay within $0.1n\mu$ of its mean, which is 1.645 standard deviations.
+> > - The condition is $0.1n\mu \ge 1.645(4\mu)\sqrt{n}$, which gives $\sqrt{n} \ge 65.8$.
+> > - So $n \ge 4{,}329.6$, and at least 4,330 policies are needed.

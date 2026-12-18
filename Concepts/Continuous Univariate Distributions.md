@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:56a99ef7b72047d1532df2ea4aa56d69f6eec87325dd68b47058dd11fc435491
+  content_hash: sha256:a7a03f3d9be41996734c971682680b680e8464e06be3a8ba4f4d2e3cdf1a023d
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §2.2 Example 2.17 p.68 (PDF p.76): 'The only continuous density function with this property is the exponential density'; §5.1 geometric memoryless (PDF p.194); §5.2 uniform density 1/(b-a) and exponential density (PDF pp.213-216), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §2.2 p.60 (PDF p.68: point probability 0, f(x) not a probability, f(3/4)=3/2 > 1); Definition 2.2 and Theorem 2.1 (PDF p.69: F = integral of f, F' = f); §4 Beta density on [0,1] (PDF p.176), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -75,10 +75,15 @@ Each named distribution fits a different kind of quantity:
 | A sum or average of many variables | [[Normal Distribution]] $(\mu, \sigma^2)$ | all reals | $\mu$ |
 | A loss whose logarithm is normal | [[Lognormal Distribution]] $(\mu, \sigma^2)$ | $(0, \infty)$ | $e^{\mu + \sigma^2/2}$ |
 
-> [!example]- Which distribution fits the share of claims that are fraudulent, the time until the next claim when claims arrive at a constant rate, and the average of 100 independent claims? {Example}
-> - A share lies between 0 and 1, so it is beta.
-> - A waiting time at a constant rate is memoryless, so it is exponential.
-> - An average of many independent claims is approximately normal.
+> [!example]- Which distribution fits each of these quantities? {Example}
+> - The share of claims that are fraudulent.
+> - The time until the next claim, when claims arrive at a constant rate.
+> - The average of 100 independent claims.
+>
+> > [!answer]-
+> > - A share lies between 0 and 1, so it is beta.
+> > - A waiting time at a constant rate is memoryless, so it is exponential.
+> > - An average of many independent claims is approximately normal.
 
 > [!trap] Memorylessness used where it doesn't hold
 > For the repair cost, $P(X > 3 \mid X > 2) = \frac{S(3)}{S(2)} = \frac{7}{12}$. Only the exponential would give $S(1) = 0.9375$. For any other density, divide the two survival probabilities.

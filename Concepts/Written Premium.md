@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3192646e2c9190a2f5eddf0935e7220d2fdc42223d037a81f1ad74bb15770d4e
+  content_hash: sha256:32a16986406da4ab0a16711bee30e70ac19ceace3bc32565f7c381794d4ddb37
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶3-4, 6, 12, 14-15 (PDF pp.347-350); SSAP No. 62R ¶30 (62-8, PDF p.441), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), U&IE Part 1B columns, pp.82-83, 218 (printed 81-82, 217), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
@@ -39,11 +39,14 @@ A pro rata mid-term cancellation returns the premium for the unexpired part of t
 
 Audit premium follows the same rule. It is written premium of the calendar year in which it is booked, and of the policy's original policy year once the audit has occurred. Policy year premium in an audited line, such as workers compensation, therefore keeps developing after the policy year ends.
 
-> [!example]- An annual policy is written on 7/1/2011 for $\$400$ and cancelled on 3/31/2012, after 75% of its term has expired. What written premium does it contribute to each calendar year and to policy year 2011? {Example}
-> - Its original $\$400$ is calendar year 2011 written premium.
-> - The cancellation returns the unexpired 25%, $0.25 \times 400 = \$100$, as $-\$100$ of calendar year 2012 written premium.
-> - In policy year 2011, the original $\$400$ and the $-\$100$ are both booked, for $\$300$ of written premium once the evaluation date is on or after 3/31/2012.
-> - The policy earns $\$200$ in 2011 and $\$100$ in 2012, its premium for the 75% of the term that expired.
+> [!example]- What written premium does it contribute to each calendar year and to policy year 2011? {Example}
+> An annual policy is written on 7/1/2011 for $\$400$ and cancelled on 3/31/2012, after 75% of its term has expired.
+>
+> > [!answer]-
+> > - Its original $\$400$ is calendar year 2011 written premium.
+> > - The cancellation returns the unexpired 25%, $0.25 \times 400 = \$100$, as $-\$100$ of calendar year 2012 written premium.
+> > - In policy year 2011, the original $\$400$ and the $-\$100$ are both booked, for $\$300$ of written premium once the evaluation date is on or after 3/31/2012.
+> > - The policy earns $\$200$ in 2011 and $\$100$ in 2012, its premium for the 75% of the term that expired.
 
 ## Written and earned premium
 

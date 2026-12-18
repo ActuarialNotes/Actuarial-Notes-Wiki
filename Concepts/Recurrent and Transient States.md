@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4269551184a4c56829fdb743d93b5460f573991df7199f8a6c7ab4c63db8f59e
+  content_hash: sha256:fcc753ec9acccf8c6aa9fdded18ae3cc8c157fee8e21d0f5a4da67e8e97d4551
   sources:
     - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, printed pp.185-280, PDF p.n = printed p.184+n), §4.3 Classification of States pp.193-204 (PDF pp.9-20): accessible / communicate / classes / irreducible and P^0_ii = 1 pp.193-194; f_i, recurrent iff f_i = 1, visits geometric f_i^(n-1)(1-f_i) with mean 1/(1-f_i) pp.195-196; E[visits] = sum_{n>=0} P^n_ii and Proposition 4.1 p.196; finite chain not all transient p.196; Corollary 4.2 and Remarks (transience a class property; finite irreducible chain recurrent) p.197; Example 4.15 random walk recurrent iff p = 1/2 pp.198-199; §4.4 p.204 (PDF p.20) period definition, periodicity a class property, positive recurrence a class property, finite chain recurrent => positive recurrent, ergodic = positive recurrent aperiodic, null recurrent footnote; Theorem 4.1 p.205; §4.5.1 three classes p.217; §4.7 P0 > 0 => states != 0 transient p.233, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Siegrist, Random (randomservices.org), Ch 15 §5 'Periodicity': d(x) = gcd{n >= 1: P^n(x,x) > 0}, d the largest integer with returns only at its multiples, period a class property, P(x,x) > 0 => aperiodic, sha256:6311c165cff1538b2b8da7ff2f5b6d243b86cb6f1e7cb423a2712c3a7689f9b3 — https://www.randomservices.org/random/markov/Periodicity.html"
@@ -30,11 +30,14 @@ State $i$ is recurrent if $f_i = 1$ and transient if $f_i < 1$. A recurrent stat
 
 - $P_{ii}^{n}$ is the probability that a chain in state $i$ is in state $i$ again $n$ steps later.
 
-> [!example]- Each month a claim is Open (O), under Investigation (I) or Closed (C). From O it stays O with probability 0.5, moves to I with probability 0.2 and closes with probability 0.3. From I it moves to O with probability 0.4, stays I with probability 0.4 and closes with probability 0.2. A closed claim stays closed. What is $f_O$, and is O recurrent? {Example}
-> - From O the claim re-enters O at once with probability 0.5.
-> - With probability 0.2 it moves to I. From I it eventually leaves for O or C, and it goes to O with probability $\frac{0.4}{0.4 + 0.2} = \frac23$.
-> - The probability of ever re-entering O is $f_O = 0.5 + 0.2 \times \frac23$, which is $\frac{19}{30} = 0.633$.
-> - Because $f_O < 1$, state O is transient.
+> [!example]- What is $f_O$, and is O recurrent? {Example}
+> Each month a claim is Open (O), under Investigation (I) or Closed (C). From O it stays O with probability 0.5, moves to I with probability 0.2 and closes with probability 0.3. From I it moves to O with probability 0.4, stays I with probability 0.4 and closes with probability 0.2. A closed claim stays closed.
+>
+> > [!answer]-
+> > - From O the claim re-enters O at once with probability 0.5.
+> > - With probability 0.2 it moves to I. From I it eventually leaves for O or C, and it goes to O with probability $\frac{0.4}{0.4 + 0.2} = \frac23$.
+> > - The probability of ever re-entering O is $f_O = 0.5 + 0.2 \times \frac23$, which is $\frac{19}{30} = 0.633$.
+> > - Because $f_O < 1$, state O is transient.
 
 ## Communicating states and classes
 
@@ -98,11 +101,14 @@ A state with period 1 is aperiodic, and a state with period $d > 1$ is periodic.
 
 A recurrent state is positive recurrent if the expected time to return to it is finite. In a chain with finitely many states every recurrent state is positive recurrent. A positive recurrent, aperiodic state is called ergodic, and an irreducible chain of ergodic states has a [[Stationary Distribution|stationary distribution]] that is also its limiting distribution.
 
-> [!example]- A Markov chain on states 1 to 4 moves $1 \to 2$ with probability 0.6 and $1 \to 3$ with probability 0.4, $2 \to 1$ and $2 \to 4$ with probability 0.5 each, $3 \to 4$ with probability 1, and $4 \to 1$ with probability 1. What is the period of state 1? {Example}
-> - Every diagonal entry is 0, so no state can return in one step.
-> - State 1 can return in 2 steps, along $1 \to 2 \to 1$.
-> - State 1 can return in 3 steps, along $1 \to 3 \to 4 \to 1$.
-> - The period is $\gcd\{2, 3, \ldots\} = 1$, so state 1 is aperiodic.
+> [!example]- What is the period of state 1? {Example}
+> A Markov chain on states 1 to 4 moves $1 \to 2$ with probability 0.6 and $1 \to 3$ with probability 0.4, $2 \to 1$ and $2 \to 4$ with probability 0.5 each, $3 \to 4$ with probability 1, and $4 \to 1$ with probability 1.
+>
+> > [!answer]-
+> > - Every diagonal entry is 0, so no state can return in one step.
+> > - State 1 can return in 2 steps, along $1 \to 2 \to 1$.
+> > - State 1 can return in 3 steps, along $1 \to 3 \to 4 \to 1$.
+> > - The period is $\gcd\{2, 3, \ldots\} = 1$, so state 1 is aperiodic.
 
 > [!trap] Reading a zero diagonal as periodic
 > A state with $P_{ii} = 0$ is not necessarily periodic. In the last example every diagonal entry is 0, but state 1 returns in both 2 and 3 steps, so its period is 1.

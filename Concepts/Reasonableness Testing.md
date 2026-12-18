@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-16
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e8fbd6e4e2c46fbbdd0af189dc63f8243faa4c944217bcc5b094e7a914df3cfa
+  content_hash: sha256:f2ea3babacfab3e55ca2ffdd49a970068ecf7366bd959e26de959bcf9c16cf67
   sources:
     - "CREDIBLE CLAIMS RESERVES: THE BENKTANDER METHOD, Section 2, p.335 (credibility mixture U_c = cU_CL + (1-c)U_0), sha256:8e9e86f6dd4ed6a402d5380dd446ebeba5e2c3d921f90828ad485a8cfb508086 — https://www.casact.org/sites/default/files/2021-03/7_Mack_2000.pdf"
     - "https://www.casact.org/sites/default/files/2021-03/7_Brosius.pdf, Development Formula 2, p.13, sha256:de06a701db8825c8a6384bf92f577a5fe6ccfab627379f21199df35396a2a690 — https://www.casact.org/sites/default/files/2021-03/7_Brosius.pdf"
@@ -26,11 +26,14 @@ verification:
 3. **The selected ultimates.** The ultimates are tested by the ratios they imply, year by year: claim ratios, severities, frequencies, pure premiums, ALAE per claim, and the average unpaid amount on open and unreported claims.
 4. **Monitoring.** At the next valuation, the claims that emerged are compared with the claims the prior estimate expected ([[Actual vs Expected Analysis|actual versus expected]]).
 
-> [!example]- A ratemaking extract shows earned premium per earned exposure of $\$820$, $\$845$ and $\$1{,}030$ for 2022 to 2024. The only rate changes were $+3\%$ in 2023 and $+2\%$ in 2024, and premium trend runs about 2% a year. Is the data reasonable? {Example}
-> - The average premium rose $845/820 - 1 = 3.0\%$ in 2023, in line with the rate change and trend.
-> - It rose $1{,}030/845 - 1 = 21.9\%$ in 2024, against about 4% from rate and trend.
-> - The jump points to exposures missing in 2024, premium counted twice, or a genuine shift in the mix of business.
-> - The first two are errors to correct before any indication, and the third needs its own adjustment. The data is not used until the cause is found.
+> [!example]- Is the data reasonable? {Example}
+> A ratemaking extract shows earned premium per earned exposure of $\$820$, $\$845$ and $\$1{,}030$ for 2022 to 2024. The only rate changes were $+3\%$ in 2023 and $+2\%$ in 2024, and premium trend runs about 2% a year.
+>
+> > [!answer]-
+> > - The average premium rose $845/820 - 1 = 3.0\%$ in 2023, in line with the rate change and trend.
+> > - It rose $1{,}030/845 - 1 = 21.9\%$ in 2024, against about 4% from rate and trend.
+> > - The jump points to exposures missing in 2024, premium counted twice, or a genuine shift in the mix of business.
+> > - The first two are errors to correct before any indication, and the third needs its own adjustment. The data is not used until the cause is found.
 
 ## Percent reported
 
@@ -59,11 +62,14 @@ The claims expected to emerge between the age $t$ of one valuation and the age $
 
 The actual emergence is the change in reported claims between the two valuations. The expected cumulative claims at the second valuation are the reported claims at the first plus the expected emergence, and they are compared with the actual cumulative claims. Actual above expected says the development factors or the ultimate were understated, and actual below expected that they were overstated. With the chain ladder's own ultimate, the expected emergence is $\text{Ultimate} \times p_{t+1} - \text{Reported}$. For paid claims with the chain ladder, it is the current paid claims times $\text{CDF}_t/\text{CDF}_{t+1} - 1$.
 
-> [!example]- At the prior year-end, accident year 2024 had $6{,}000$ of reported claims, a 12-month CDF of 2.000 and a 24-month CDF of 1.250, so its chain ladder ultimate was $12{,}000$. Twelve months later its reported claims are $10{,}500$. How do actual and expected emergence compare? {Example}
-> - The IBNR was $12{,}000 - 6{,}000 = 6{,}000$, and $p_{12} = 0.50$, $p_{24} = 0.80$.
-> - The expected emergence is $6{,}000 \times (0.80 - 0.50)/(1 - 0.50) = 3{,}600$.
-> - The actual emergence is $10{,}500 - 6{,}000 = 4{,}500$, so actual exceeded expected by $900$, an actual-to-expected ratio of 1.25.
-> - Re-running the chain ladder moves the ultimate to $10{,}500 \times 1.250 = 13{,}125$. Keeping the prior ultimate as the a priori in a Bornhuetter-Ferguson gives $10{,}500 + 0.20 \times 12{,}000 = 12{,}900$.
+> [!example]- How do actual and expected emergence compare? {Example}
+> At the prior year-end, accident year 2024 had $6{,}000$ of reported claims, a 12-month CDF of 2.000 and a 24-month CDF of 1.250, so its chain ladder ultimate was $12{,}000$. Twelve months later its reported claims are $10{,}500$.
+>
+> > [!answer]-
+> > - The IBNR was $12{,}000 - 6{,}000 = 6{,}000$, and $p_{12} = 0.50$, $p_{24} = 0.80$.
+> > - The expected emergence is $6{,}000 \times (0.80 - 0.50)/(1 - 0.50) = 3{,}600$.
+> > - The actual emergence is $10{,}500 - 6{,}000 = 4{,}500$, so actual exceeded expected by $900$, an actual-to-expected ratio of 1.25.
+> > - Re-running the chain ladder moves the ultimate to $10{,}500 \times 1.250 = 13{,}125$. Keeping the prior ultimate as the a priori in a Bornhuetter-Ferguson gives $10{,}500 + 0.20 \times 12{,}000 = 12{,}900$.
 
 ## Comparing the results of methods
 
@@ -84,11 +90,14 @@ For a stochastic model, Shapland's checks on the [[Unpaid Claim Distribution|unp
 
 A slanted "S" on the p-p plot means too many outcomes in the extreme percentiles, so the predicted distribution is too light in the tails.
 
-> [!example]- A reserving model is run on 200 historical triangles. The largest gap between the sorted percentiles of the outcomes and a uniform is $D = 11.3$ points, and the p-p plot is a slanted S. Does the model validate? {Example}
-> - The critical value is $136/\sqrt{200} = 9.6$ points.
-> - $D = 11.3$ exceeds it, so uniformity is rejected at the 5% level.
-> - The slanted S says the predicted distribution is too light in the tails, as Meyers found for the Mack model on incurred data.
-> - On 50 triangles the critical value would be $136/\sqrt{50} = 19.2$, and the same $D$ would pass, so the test needs many triangles.
+> [!example]- Does the model validate? {Example}
+> A reserving model is run on 200 historical triangles. The largest gap between the sorted percentiles of the outcomes and a uniform is $D = 11.3$ points, and the p-p plot is a slanted S.
+>
+> > [!answer]-
+> > - The critical value is $136/\sqrt{200} = 9.6$ points.
+> > - $D = 11.3$ exceeds it, so uniformity is rejected at the 5% level.
+> > - The slanted S says the predicted distribution is too light in the tails, as Meyers found for the Mack model on incurred data.
+> > - On 50 triangles the critical value would be $136/\sqrt{50} = 19.2$, and the same $D$ would pass, so the test needs many triangles.
 
 > [!trap] Expected emergence on the wrong ultimate
 > When the selected ultimate differs from the chain ladder's, the expected emergence uses the selected ultimate's IBNR. On a selected ultimate of $11{,}000$ in the example above, it is $(11{,}000 - 6{,}000) \times 0.60 = 3{,}000$, not the $3{,}600$ the chain ladder implies.

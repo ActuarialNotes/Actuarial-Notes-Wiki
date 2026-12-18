@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a9288e012d6d735059d7b36ffb57abb8dc78b074f6871bcc02169b43ce220858
+  content_hash: sha256:7d11135cf2c099acba3774042da2c5c7ac82c427e9c7dc0b0426846399bd0dc6
   sources:
     - "R Core Team, R documentation 'AIC {stats}' (R-devel manual, stats 4.6.0), Description and Details, sha256:f55c97cef5d53ab762953509b4e5c4da1e8891b8263ce021ef04dcb27c81b8df — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2.2 PDF pp.76-77, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -26,10 +26,13 @@ The **BIC**, or Bayesian information criterion, also called the Schwarz criterio
 
 The model with the lowest BIC is preferred. As with the AIC, the models need not be nested, but they must be fitted to the same observations of the same response.
 
-> [!example]- With 100 observations, model A has 5 parameters and maximized log-likelihood $-200$, and model B has 2 parameters and $-210$. Which model do the AIC and the BIC prefer? {Example}
-> - The AIC of model A is $400 + 2(5) = 410$, and of model B is $420 + 2(2) = 424$.
-> - The BIC of model A is $400 + 5\ln 100 = 423.03$, and of model B is $420 + 2\ln 100 = 429.21$.
-> - Both prefer model A, but the BIC's margin of 6.18 is much smaller than the AIC's margin of 14.
+> [!example]- Which model do the AIC and the BIC prefer? {Example}
+> With 100 observations, model A has 5 parameters and maximized log-likelihood $-200$, and model B has 2 parameters and $-210$.
+>
+> > [!answer]-
+> > - The AIC of model A is $400 + 2(5) = 410$, and of model B is $420 + 2(2) = 424$.
+> > - The BIC of model A is $400 + 5\ln 100 = 423.03$, and of model B is $420 + 2\ln 100 = 429.21$.
+> > - Both prefer model A, but the BIC's margin of 6.18 is much smaller than the AIC's margin of 14.
 
 ## BIC compared with AIC
 
@@ -42,11 +45,14 @@ For a linear model with normal errors fitted by least squares with $p$ predictor
 - $\text{RSS}$ is the [[Residual Sum of Squares|residual sum of squares]] of the model.
 - $\hat{\sigma}^2$ is the estimate of the error variance from the full model, used for every model compared.
 
-> [!example]- Regressions are fitted to 50 observations, and the full model has residual standard error 2. Model A has 2 predictors and $\text{RSS} = 230$, and model B has 4 predictors and $\text{RSS} = 210$. Which has the lower BIC? {Example}
-> - The error variance estimate is $\hat{\sigma}^2 = 4$, and $\ln 50 = 3.912$.
-> - Model A has $\text{BIC} = \frac{230 + 2(4)(3.912)}{50} = 5.226$.
-> - Model B has $\text{BIC} = \frac{210 + 4(4)(3.912)}{50} = 5.452$.
-> - Model A has the lower BIC, although the AIC prefers model B, because the BIC's heavier penalty outweighs the drop in RSS.
+> [!example]- Which has the lower BIC? {Example}
+> Regressions are fitted to 50 observations, and the full model has residual standard error 2. Model A has 2 predictors and $\text{RSS} = 230$, and model B has 4 predictors and $\text{RSS} = 210$.
+>
+> > [!answer]-
+> > - The error variance estimate is $\hat{\sigma}^2 = 4$, and $\ln 50 = 3.912$.
+> > - Model A has $\text{BIC} = \frac{230 + 2(4)(3.912)}{50} = 5.226$.
+> > - Model B has $\text{BIC} = \frac{210 + 4(4)(3.912)}{50} = 5.452$.
+> > - Model A has the lower BIC, although the AIC prefers model B, because the BIC's heavier penalty outweighs the drop in RSS.
 
 > [!trap] Using the base-10 logarithm in the penalty
 > The penalty is the natural logarithm of $n$. With $n = 100$, $\ln 100 = 4.605$, while $\log_{10} 100 = 2$ would make the BIC equal to the AIC.

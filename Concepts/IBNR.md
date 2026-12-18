@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a081ddf16f436e9729289cc49207c42a314f869ee1ed9d9175c350fec12287a5
+  content_hash: sha256:5a0ae48f727eb15076b584cb689bea97d7896e3210d60666af19b6206f2f4bb7
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30 2010), Ch.1 pp.13-14 (PDF 19-20); Part 3 intro pp.79-80 (PDF 85-86); Ch.3 p.42 (PDF 48); Ch.7 p.95 (PDF 101); Ch.17 pp.388-389 (PDF 394-395), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 3
@@ -39,12 +39,15 @@ The broad IBNR has four components: future development on known claims, reopened
 
 The unpaid claims are then the case outstanding plus IBNER plus IBNYR. Separating the two tests the adequacy of case outstanding over time. One method estimates pure IBNR from claim counts: the projected ultimate counts less the reported counts are the IBNR counts, valued at the ultimate severity, and IBNER is the rest of the IBNR. Report year analysis, [[Frequency-Severity Method|frequency-severity]] techniques and judgment are also used.
 
-> [!example]- AY 2023 at 24 months has reported claims of $\$4{,}000{,}000$ on 500 reported claims. Its ultimate claims are estimated at $\$5{,}400{,}000$ on 560 ultimate claims. How much of its IBNR is pure IBNR and how much is IBNER? {Example}
-> - The total IBNR is $5{,}400{,}000 - 4{,}000{,}000 = \$1{,}400{,}000$.
-> - There are $560 - 500 = 60$ claims not yet reported.
-> - The ultimate severity is $5{,}400{,}000/560 = \$9{,}643$.
-> - The pure IBNR is $60 \times 9{,}643 = \$578{,}571$.
-> - The IBNER is $1{,}400{,}000 - 578{,}571 = \$821{,}429$, development on the 500 claims already reported.
+> [!example]- How much of its IBNR is pure IBNR and how much is IBNER? {Example}
+> AY 2023 at 24 months has reported claims of $\$4{,}000{,}000$ on 500 reported claims. Its ultimate claims are estimated at $\$5{,}400{,}000$ on 560 ultimate claims.
+>
+> > [!answer]-
+> > - The total IBNR is $5{,}400{,}000 - 4{,}000{,}000 = \$1{,}400{,}000$.
+> > - There are $560 - 500 = 60$ claims not yet reported.
+> > - The ultimate severity is $5{,}400{,}000/560 = \$9{,}643$.
+> > - The pure IBNR is $60 \times 9{,}643 = \$578{,}571$.
+> > - The IBNER is $1{,}400{,}000 - 578{,}571 = \$821{,}429$, development on the 500 claims already reported.
 
 ## IBNR on claims-made coverage and report years
 

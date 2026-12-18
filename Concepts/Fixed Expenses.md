@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d35f4e97459404a874301f4f106469681e57e46f604023db2ade2d3f70c221ba
+  content_hash: sha256:852e6a75cf532a6c98141df2cb31f4a20efa8fc0bdf62df5672fad7a2092f17f
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp. 125-135 (PDF pp. 137-147), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -56,9 +56,12 @@ In the premium-based projection method, fixed expenses are divided by premium in
 
 The method assumes fixed expenses scale with average premium. When the historical and projected premium levels differ, from rate changes or from shifts in the average premium, the fixed expense estimate is distorted, while the variable expenses are not ([[Expense Provisions#The premium-based projection method|premium-based projection method]]).
 
-> [!example]- General expenses are $6.0\%$ of earned premium and $75\%$ fixed, other acquisition is $4.0\%$ of written premium and $50\%$ fixed, and the projected average premium is $\$800$. What is the fixed expense per exposure? {Example}
-> - The fixed expense ratio is $4.5\% + 2.0\% = 6.5\%$, three-quarters of the general expenses and half of other acquisition.
-> - The fixed expense per exposure is $0.065 \times 800 = \$52.00$.
+> [!example]- What is the fixed expense per exposure? {Example}
+> General expenses are $6.0\%$ of earned premium and $75\%$ fixed, other acquisition is $4.0\%$ of written premium and $50\%$ fixed, and the projected average premium is $\$800$.
+>
+> > [!answer]-
+> > - The fixed expense ratio is $4.5\% + 2.0\% = 6.5\%$, three-quarters of the general expenses and half of other acquisition.
+> > - The fixed expense per exposure is $0.065 \times 800 = \$52.00$.
 
 ## Treating fixed expenses as variable
 

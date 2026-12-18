@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7fad9378aec27c1cef23074336110bc7bbcf935c9e7394541f5e1dc67b1c986c
+  content_hash: sha256:fe9977690d95894206279725228df6f1653169730b28d228d15ef131a06350b1
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 4, §4.4.4 Conjugate Distributions, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "Frees et al., Loss Data Analytics (open text), Appendix B, §16.3 Conjugate Distributions, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
@@ -42,10 +42,13 @@ For Poisson counts with mean $\lambda$, and a gamma prior with shape $\alpha$ an
 
 It equals $Z\bar{x} + (1 - Z)\alpha\beta$ with $Z = n/(n + 1/\beta)$.
 
-> [!example]- A driver's annual claim count is Poisson, and its mean has a gamma prior with $\alpha = 2$ and $\beta = 0.10$. Over 3 years the driver reports 1 claim. What is the Bayesian estimate of next year's frequency? {Example}
-> - The posterior is gamma with shape $2 + 1 = 3$ and scale $0.10/(1 + 0.3) = 0.0769$.
-> - The posterior mean is $3 \times 0.0769 = 0.2308$.
-> - As a check, $k = 1/0.10 = 10$ and $Z = 3/13 = 0.2308$, so $0.2308\left(\tfrac{1}{3}\right) + 0.7692(0.20) = 0.2308$.
+> [!example]- What is the Bayesian estimate of next year's frequency? {Example}
+> A driver's annual claim count is Poisson, and its mean has a gamma prior with $\alpha = 2$ and $\beta = 0.10$. Over 3 years the driver reports 1 claim.
+>
+> > [!answer]-
+> > - The posterior is gamma with shape $2 + 1 = 3$ and scale $0.10/(1 + 0.3) = 0.0769$.
+> > - The posterior mean is $3 \times 0.0769 = 0.2308$.
+> > - As a check, $k = 1/0.10 = 10$ and $Z = 3/13 = 0.2308$, so $0.2308\left(\tfrac{1}{3}\right) + 0.7692(0.20) = 0.2308$.
 
 ## Binomial likelihood with a beta prior
 
@@ -72,10 +75,13 @@ For normal observations with mean $\theta$ and known variance $\sigma^2$, and a 
 
 The posterior variance is $(1/\tau^2 + n/\sigma^2)^{-1}$, so the precisions of the prior and the data add.
 
-> [!example]- Observations are normal with variance 100, and their mean has a normal prior with mean 50 and variance 25. Four observations average 60. What is the posterior distribution of the mean? {Example}
-> - $k = 100/25 = 4$, so $Z = 4/(4 + 4) = 0.5$.
-> - The posterior mean is $0.5(60) + 0.5(50) = 55$.
-> - The posterior variance is $1/(1/25 + 4/100) = 12.5$.
+> [!example]- What is the posterior distribution of the mean? {Example}
+> Observations are normal with variance 100, and their mean has a normal prior with mean 50 and variance 25. Four observations average 60.
+>
+> > [!answer]-
+> > - $k = 100/25 = 4$, so $Z = 4/(4 + 4) = 0.5$.
+> > - The posterior mean is $0.5(60) + 0.5(50) = 55$.
+> > - The posterior variance is $1/(1/25 + 4/100) = 12.5$.
 
 ## Exponential likelihood with an inverse gamma prior
 
@@ -85,7 +91,10 @@ For exponential claim sizes with mean $\theta$, and an inverse gamma prior with 
 
 The prior mean is $\beta/(\alpha - 1)$.
 
-> [!example]- Claim sizes are exponential with mean $\theta$, and $\theta$ is inverse gamma with $\alpha = 4$ and $\beta = 3{,}000$. A risk has 2 claims totalling 2,500. What is the Bayesian estimate of its mean claim size? {Example}
-> - The prior mean is $3{,}000/3 = 1{,}000$.
-> - The posterior mean is $(3{,}000 + 2{,}500)/(4 + 2 - 1) = 1{,}100$.
-> - In credibility form, $k = 3$ and $Z = 2/5$, so $0.4(1{,}250) + 0.6(1{,}000) = 1{,}100$.
+> [!example]- What is the Bayesian estimate of its mean claim size? {Example}
+> Claim sizes are exponential with mean $\theta$, and $\theta$ is inverse gamma with $\alpha = 4$ and $\beta = 3{,}000$. A risk has 2 claims totalling 2,500.
+>
+> > [!answer]-
+> > - The prior mean is $3{,}000/3 = 1{,}000$.
+> > - The posterior mean is $(3{,}000 + 2{,}500)/(4 + 2 - 1) = 1{,}100$.
+> > - In credibility form, $k = 3$ and $Z = 2/5$, so $0.4(1{,}250) + 0.6(1{,}000) = 1{,}100$.

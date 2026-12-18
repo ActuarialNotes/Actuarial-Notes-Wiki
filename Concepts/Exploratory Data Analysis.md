@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5c08fda881f138d2315c937687172005ad912012d886a25114997f20aa952eac
+  content_hash: sha256:6887ca717b8e91f46509292f356bfbdf0ba4d3020fdc995e390f31564c305353
   sources:
     - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.10 'Exploratory data analysis', §10.1 (iterative cycle; not a formal process; data quality even when questions are given; data cleaning one application), §10.2 (questions focus attention; variation and covariation), §10.3.1-10.3.2 (typical/rare values, clusters; zero-coded missing values), §10.6 (pattern questions; model residuals), sha256:ab13c323616810e786eb9f6298ed5d4b9bc50d1cebfb753d2725f91684553432 — https://r4ds.hadley.nz/EDA.html"
     - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.3 'Data transformation', §3.6 'Case study: aggregates and sample size' (include a count n() with any aggregation), sha256:7ecfc380d9ba22575657e2e0ea5b16d9a2c7a235f5cfd2a3ad860bf6bbf745de — https://r4ds.hadley.nz/data-transform.html"
@@ -31,12 +31,15 @@ verification:
 
 Examining each variable's distribution doubles as a [[Data Quality|data quality]] check. An impossible value, a zero standing in for a missing value or a duplicated record is found by looking at the data before anything is built on it.
 
-> [!example]- An analyst receives a claims file with paid amount, accident date, report date, vehicle class and driver age, and is asked to build a severity model. What should the first round of exploration look at? {Example}
-> - A histogram of paid amounts, and of their logarithm, shows the shape of severity.
-> - A bar chart of claims by vehicle class shows which classes have little data.
-> - Checking the values finds problems: a report date before its accident date, a driver aged 0, or a duplicated claim.
-> - Box plots of paid amount by vehicle class and a scatter plot against driver age then show the covariation.
-> - The model is fitted only after these checks.
+> [!example]- What should the first round of exploration look at? {Example}
+> An analyst receives a claims file with paid amount, accident date, report date, vehicle class and driver age, and is asked to build a severity model.
+>
+> > [!answer]-
+> > - A histogram of paid amounts, and of their logarithm, shows the shape of severity.
+> > - A bar chart of claims by vehicle class shows which classes have little data.
+> > - Checking the values finds problems: a report date before its accident date, a driver aged 0, or a duplicated claim.
+> > - Box plots of paid amount by vehicle class and a scatter plot against driver age then show the covariation.
+> > - The model is fitted only after these checks.
 
 ## Variation within a variable
 
@@ -46,10 +49,13 @@ The plot of a single variable depends on its [[Data Types|data type]]. A [[Histo
 
 Side-by-side box plots, one for each level of a categorical variable, compare a numeric variable such as severity across the levels. Levels with nearly identical boxes and medians can be grouped into a single level of a [[Categorical Predictor|categorical predictor]], while a clearly shifted box suggests a separate level. A [[Scatter Plot|scatter plot]] shows the relationship between two numeric variables. A correlation matrix gives the pairwise [[Correlation|correlations]] among numeric predictors and is used to screen for strongly related, collinear pairs. It captures only linear relationships, and only between pairs.
 
-> [!example]- Side-by-side box plots of severity for four vehicle classes show medians of 3.0, 3.1, 3.2 and 6.8 thousand, with the first three boxes overlapping almost completely. How should vehicle class enter the model? {Example}
-> - The first three classes have nearly identical boxes and medians, so the data do not distinguish them.
-> - They can be grouped into one level.
-> - The fourth class's box is clearly shifted upward, so it should be a separate level.
+> [!example]- How should vehicle class enter the model? {Example}
+> Side-by-side box plots of severity for four vehicle classes show medians of 3.0, 3.1, 3.2 and 6.8 thousand, with the first three boxes overlapping almost completely.
+>
+> > [!answer]-
+> > - The first three classes have nearly identical boxes and medians, so the data do not distinguish them.
+> > - They can be grouped into one level.
+> > - The fourth class's box is clearly shifted upward, so it should be a separate level.
 
 ## Patterns as hypotheses
 
@@ -58,10 +64,13 @@ A pattern seen in an exploratory plot is a hypothesis, not a conclusion or a rat
 1. A difference in a group statistic, such as a median, may arise by chance when the group has few observations, so check the group's count.
 2. An apparent effect of one variable may be explained by a third variable, such as coverage mix or policy limits, so check whether the pattern holds within subgroups.
 
-> [!example]- In a box plot of severity by territory, territory 7 has a median twice that of every other territory, but it has only 12 claims. What should the analyst conclude? {Example}
-> - A median of 12 claims can differ by chance, so the difference may not be real.
-> - Territory 7 may also have a different coverage mix or limits, which could explain the difference.
-> - The pattern is a hypothesis to test with more data, or within subgroups, not a relativity to price.
+> [!example]- What should the analyst conclude? {Example}
+> In a box plot of severity by territory, territory 7 has a median twice that of every other territory, but it has only 12 claims.
+>
+> > [!answer]-
+> > - A median of 12 claims can differ by chance, so the difference may not be real.
+> > - Territory 7 may also have a different coverage mix or limits, which could explain the difference.
+> > - The pattern is a hypothesis to test with more data, or within subgroups, not a relativity to price.
 
 > [!trap] Treating an exploratory pattern as a conclusion
 > A plot made while exploring shows where to look, not what is true. A pattern resting on a few records, or one that disappears within subgroups, was not a real effect of the variable.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d9b69c34f10ba4977fccd3831499f676c24f322790e927650714d6faf2cc658d
+  content_hash: sha256:2ea32c4f051bc7808a8301ee02ad565a4df9b41b3f1ef43f5fd114fa19a1d09b
   sources:
     - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008) — MAS-I syllabus reading, Fact 1.15 pp.9-10 (sum of independent Poisson processes is Poisson with λ1 + λ2), §1.4.2 and Example 1.28 p.14 (next event from N_1 with probability λ1/(λ1+λ2); merged compound Poisson severity is the rate-weighted mixture), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
     - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-04), ch.13 The Poisson Process, 'Thinning and Superposition', Superposition (combined process Poisson with rate r1 + r2; requires independence), sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
@@ -23,10 +23,13 @@ verification:
 
 The same result holds for counts over a fixed period. The [[Poisson Distribution#Sums of independent Poisson counts|sum of independent Poisson random variables]] is Poisson with mean equal to the sum of their means. The total count over $n$ independent periods with the same Poisson mean is therefore Poisson with mean $n$ times that mean.
 
-> [!example]- On a block of auto policies, collision claims arrive at a rate of 3 per month, comprehensive claims at 2 per month and liability claims at 1 per month, as independent Poisson processes. What is the probability of no claims of any kind in a quarter of a month? {Example}
-> - All claims together form a Poisson process with rate $\lambda = 3 + 2 + 1 = 6$ per month.
-> - The number of claims in a quarter of a month is Poisson with mean $6 \times 0.25 = 1.5$.
-> - The probability of no claims is $e^{-1.5} = 0.2231$.
+> [!example]- What is the probability of no claims of any kind in a quarter of a month? {Example}
+> On a block of auto policies, collision claims arrive at a rate of 3 per month, comprehensive claims at 2 per month and liability claims at 1 per month, as independent Poisson processes.
+>
+> > [!answer]-
+> > - All claims together form a Poisson process with rate $\lambda = 3 + 2 + 1 = 6$ per month.
+> > - The number of claims in a quarter of a month is Poisson with mean $6 \times 0.25 = 1.5$.
+> > - The probability of no claims is $e^{-1.5} = 0.2231$.
 
 ## The process each event comes from
 
@@ -39,11 +42,14 @@ Each event of the combined process comes from process $i$ with probability $\lam
 
 When all $r$ processes have the same rate, each event comes from any one of them with probability $1/r$.
 
-> [!example]- In the same block of auto policies, 8 claims occurred in a month. What is the probability that exactly 4 of them were collision claims, and what is the expected number of collision claims? {Example}
-> - Each claim is a collision claim with probability $3/6 = 0.5$, independently of the other claims.
-> - Given 8 claims, the number of collision claims is binomial with $n = 8$ and probability 0.5.
-> - The probability of exactly 4 is $\binom{8}{4}(0.5)^4(0.5)^4 = \frac{70}{256} = 0.2734$.
-> - The expected number of collision claims is $8 \times 0.5 = 4$.
+> [!example]- What is the probability that exactly 4 of them were collision claims, and what is the expected number of collision claims? {Example}
+> In the same block of auto policies, 8 claims occurred in a month.
+>
+> > [!answer]-
+> > - Each claim is a collision claim with probability $3/6 = 0.5$, independently of the other claims.
+> > - Given 8 claims, the number of collision claims is binomial with $n = 8$ and probability 0.5.
+> > - The probability of exactly 4 is $\binom{8}{4}(0.5)^4(0.5)^4 = \frac{70}{256} = 0.2734$.
+> > - The expected number of collision claims is $8 \times 0.5 = 4$.
 
 ## One process reaching $n$ events before another reaches $m$
 
@@ -51,10 +57,13 @@ With two independent processes, let $p = \lambda_1/(\lambda_1 + \lambda_2)$. Pro
 
 > $$\sum_{k=n}^{n+m-1} \binom{n+m-1}{k}\, p^{k}(1-p)^{n+m-1-k}$$
 
-> [!example]- Large property losses arrive at a rate of 3 per year and large casualty losses at a rate of 1 per year, as independent Poisson processes. What is the probability that the second large property loss occurs before the second large casualty loss? {Example}
-> - Each large loss is a property loss with probability $p = \frac{3}{3 + 1} = 0.75$.
-> - With $n = m = 2$, look at the first $n + m - 1 = 3$ large losses.
-> - The property losses come first when at least 2 of those 3 are property losses.
-> - Exactly 2 property losses has probability $\binom{3}{2}(0.75)^2(0.25) = 0.421875$.
-> - All 3 property losses has probability $(0.75)^3 = 0.421875$.
-> - The probability is $0.421875 + 0.421875 = 0.8438$.
+> [!example]- What is the probability that the second large property loss occurs before the second large casualty loss? {Example}
+> Large property losses arrive at a rate of 3 per year and large casualty losses at a rate of 1 per year, as independent Poisson processes.
+>
+> > [!answer]-
+> > - Each large loss is a property loss with probability $p = \frac{3}{3 + 1} = 0.75$.
+> > - With $n = m = 2$, look at the first $n + m - 1 = 3$ large losses.
+> > - The property losses come first when at least 2 of those 3 are property losses.
+> > - Exactly 2 property losses has probability $\binom{3}{2}(0.75)^2(0.25) = 0.421875$.
+> > - All 3 property losses has probability $(0.75)^3 = 0.421875$.
+> > - The probability is $0.421875 + 0.421875 = 0.8438$.

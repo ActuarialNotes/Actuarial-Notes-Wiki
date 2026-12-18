@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8d0053a85086bbc8a21ca1710bd84b5eb6a5b9f53e0ce6c22625b3af9b734c17
+  content_hash: sha256:64fd7b09e988d56941f0f8c7d94e5d1ca986c73a19261f8c79a27d862f77f428
   sources:
     - "Orloff & Bloom, MIT OCW 18.05 (Spring 2022), Reading 7a: Joint Distributions, Independence, §3.1 joint pmf, §3.2 joint pdf total probability 1, §3.7-3.8 marginals by summing/integrating, §4 independence and Ex. 12 (a zero cell cannot be a product of nonzero marginals) pp.2-10, sha256:12cf136bbcbef819e1a2530cbfcf15ea06ae83ec4f9ce6c0f6186c87b01d09f4 — https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-a.pdf"
     - "Orloff & Bloom, MIT OCW 18.05 (Spring 2022), Reading 7b: Covariance and Correlation, Property 6 and Warning: the converse is false (p.1); covariance measures linear relationship (p.4), sha256:71f8a7b5f3b2233de2e8722ec1372f5704195efc2a6fb72c50c8ef505f92c4dc — https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-b.pdf"
@@ -54,13 +54,16 @@ Suppose each of $n$ independent trials falls into exactly one of $k$ categories,
 
 The multinomial distribution extends the [[Binomial Distribution|binomial distribution]] to more than two categories. On its own, each count $N_i$ is binomial with $n$ trials and probability $p_i$.
 
-> [!example]- Each of 10 independent claims is auto, home or liability with probabilities 0.5, 0.3 and 0.2. What is the probability of 5 auto, 3 home and 2 liability claims? {Example}
-> - The number of orders of 5 auto, 3 home and 2 liability claims is $\frac{10!}{5!\,3!\,2!} = 2{,}520$.
-> - Each order has the same probability:
+> [!example]- What is the probability of 5 auto, 3 home and 2 liability claims? {Example}
+> Each of 10 independent claims is auto, home or liability with probabilities 0.5, 0.3 and 0.2.
 >
-> $$(0.5)^5 (0.3)^3 (0.2)^2 = 0.00003375$$
->
-> - The probability is $2{,}520 \times 0.00003375 = 0.08505$.
+> > [!answer]-
+> > - The number of orders of 5 auto, 3 home and 2 liability claims is $\frac{10!}{5!\,3!\,2!} = 2{,}520$.
+> > - Each order has the same probability:
+> >
+> > $$(0.5)^5 (0.3)^3 (0.2)^2 = 0.00003375$$
+> >
+> > - The probability is $2{,}520 \times 0.00003375 = 0.08505$.
 
 ## The multivariate hypergeometric distribution
 
@@ -75,10 +78,13 @@ When $n$ items are drawn without replacement from a group of $m$, of which $m_i$
 
 - $n_1 + \cdots + n_k = n$ and $m_1 + \cdots + m_k = m$.
 
-> [!example]- A file holds 12 claims: 5 auto, 4 home and 3 liability. An auditor draws 4 without replacement. What is the probability of 2 auto, 1 home and 1 liability claim? {Example}
-> - The number of samples with that make-up is $\binom{5}{2}\binom{4}{1}\binom{3}{1} = 120$.
-> - The number of samples of 4 is $\binom{12}{4} = 495$.
-> - The probability is $\frac{120}{495} = 0.2424$.
+> [!example]- What is the probability of 2 auto, 1 home and 1 liability claim? {Example}
+> A file holds 12 claims: 5 auto, 4 home and 3 liability. An auditor draws 4 without replacement.
+>
+> > [!answer]-
+> > - The number of samples with that make-up is $\binom{5}{2}\binom{4}{1}\binom{3}{1} = 120$.
+> > - The number of samples of 4 is $\binom{12}{4} = 495$.
+> > - The probability is $\frac{120}{495} = 0.2424$.
 
 > [!trap] Multinomial for draws without replacement
 > The multinomial needs independent trials with fixed probabilities. Drawing from a fixed group changes the probabilities after each draw. In the auditor's example, using the shares $\frac{5}{12}$, $\frac{4}{12}$ and $\frac{3}{12}$ as multinomial probabilities gives 0.1736 instead of 0.2424.

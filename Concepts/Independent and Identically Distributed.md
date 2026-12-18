@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2e158f028dd917dcf132b16486e3ac37507d032c5ed4d77aa398d911f33e103f
+  content_hash: sha256:c94929dce17aa2d8b99f9ed6d8ef88dc4b84c035ade273450c73cabe7fefbbdc
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Def. 4.5 independent trials process: mutually independent with the same distribution (PDF p.151); Thm 6.7 V(cX) = c^2 V(X) and Thm 6.9 E(S_n) = n mu, V(S_n) = n sigma^2 (PDF pp.267-268); §9.2 Central Limit Theorem (PDF p.348), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Order Statistics: F_1(x) = 1 - [1 - F(x)]^n and F_n(x) = [F(x)]^n for an i.i.d. sample, HTML fetched 2026-11-06, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
@@ -24,10 +24,13 @@ Random variables $X_1, \ldots, X_n$ are **Independent and Identically Distribute
 
 The product is the independence, and the same $f$ in every factor is the identical distribution. I.i.d. random variables model a [[Random Sample|random sample]] or a book of similar, unrelated policies.
 
-> [!example]- Each policy has 0, 1 or 2 claims with probabilities 0.50, 0.35 and 0.15, independently of the other policies. What is the probability that two policies have 2 claims in total? {Example}
-> - The totals of 2 are $(2, 0)$, $(0, 2)$ and $(1, 1)$.
-> - Each joint probability is a product: $(0.15)(0.50)$, $(0.50)(0.15)$ and $(0.35)(0.35)$.
-> - The probability is $0.075 + 0.075 + 0.1225$, which is 0.2725.
+> [!example]- What is the probability that two policies have 2 claims in total? {Example}
+> Each policy has 0, 1 or 2 claims with probabilities 0.50, 0.35 and 0.15, independently of the other policies.
+>
+> > [!answer]-
+> > - The totals of 2 are $(2, 0)$, $(0, 2)$ and $(1, 1)$.
+> > - Each joint probability is a product: $(0.15)(0.50)$, $(0.50)(0.15)$ and $(0.35)(0.35)$.
+> > - The probability is $0.075 + 0.075 + 0.1225$, which is 0.2725.
 
 ## Sums of i.i.d. random variables
 

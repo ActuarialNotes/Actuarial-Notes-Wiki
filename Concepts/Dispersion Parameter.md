@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e7749cf262bd360740cb1af043e8e05cedbee0e1442ab7b650b97e583c05b8c8
+  content_hash: sha256:bf0bbbc081932031666434c22f5449e15499036492a0818dc771c661f73c4414
   sources:
     - "Rodriguez, GLM lecture notes (Princeton), App. B secs.B.1.1, B.2, B.3.1-B.3.2 (PDF pp.2-7), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
     - "Rodriguez, GLM lecture notes, Models for Count Data With Overdispersion, sec.1 (Pearson phihat = chi2_p/(n-p); SEs x sqrt(phihat); beta unchanged) (PDF pp.1-2), sha256:956c3ad4849787d3a60c6d0f42b8c7e60d23e80be1da988417f9e9a42c73121e — https://grodri.github.io/glms/notes/c4a.pdf"
@@ -40,9 +40,12 @@ When observation $i$ carries a prior weight $w_i$, its variance is
 
 An observation that is the average of $w_i$ independent outcomes has $1/w_i$ times the variance of one outcome. In a severity GLM whose response is the average severity of several claims, the weight is the number of claims, and an individual claim record has weight 1. The weight changes the variance of the observation, not its mean.
 
-> [!example]- In a gamma severity GLM with $\hat{\phi} = 0.64$, one row is the average of 4 claims with fitted mean 2,000. What is the variance of that row's average severity? {Example}
-> - The variance of one claim with mean 2,000 is $0.64 \times 2{,}000^2 = 2{,}560{,}000$.
-> - The row has weight $w_i = 4$, so its variance is $2{,}560{,}000 / 4 = 640{,}000$.
+> [!example]- What is the variance of that row's average severity? {Example}
+> In a gamma severity GLM with $\hat{\phi} = 0.64$, one row is the average of 4 claims with fitted mean 2,000.
+>
+> > [!answer]-
+> > - The variance of one claim with mean 2,000 is $0.64 \times 2{,}000^2 = 2{,}560{,}000$.
+> > - The row has weight $w_i = 4$, so its variance is $2{,}560{,}000 / 4 = 640{,}000$.
 
 ## Estimating the dispersion parameter
 
@@ -54,7 +57,10 @@ The dispersion parameter is estimated by the Pearson chi-square statistic divide
 
 The [[Deviance|deviance]] divided by $n - k$ is a second estimator. In a Poisson or binomial model, $\phi$ is $1$ in theory, so an estimate well above 1 indicates overdispersion, more variation than the distribution allows. Estimating $\phi$, as a [[Quasi-Likelihood|quasi-likelihood]] model does, leaves the coefficient estimates unchanged and multiplies their standard errors by $\sqrt{\hat{\phi}}$.
 
-> [!example]- A Poisson GLM with 8 coefficients is fitted to 500 observations, and the Pearson chi-square statistic is 1,230. A coefficient of 0.40 has standard error 0.15 in the Poisson fit. What are $\hat{\phi}$ and the standard error that allows for it? {Example}
-> - The dispersion estimate is $\hat{\phi} = \frac{1{,}230}{500 - 8} = 2.50$.
-> - The standard error is $0.15\sqrt{2.50} = 0.237$.
-> - The Wald statistic falls from $0.40 / 0.15 = 2.67$ to $0.40 / 0.237 = 1.69$, so the coefficient is no longer significant at the 5% level.
+> [!example]- What are $\hat{\phi}$ and the standard error that allows for it? {Example}
+> A Poisson GLM with 8 coefficients is fitted to 500 observations, and the Pearson chi-square statistic is 1,230. A coefficient of 0.40 has standard error 0.15 in the Poisson fit.
+>
+> > [!answer]-
+> > - The dispersion estimate is $\hat{\phi} = \frac{1{,}230}{500 - 8} = 2.50$.
+> > - The standard error is $0.15\sqrt{2.50} = 0.237$.
+> > - The Wald statistic falls from $0.40 / 0.15 = 2.67$ to $0.40 / 0.237 = 1.69$, so the coefficient is no longer significant at the 5% level.

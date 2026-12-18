@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ea4e678b6a1666c00ad7077361d7890de05f3836df5c1c5f331aa7a350b82015
+  content_hash: sha256:98349cc8d7f90410e23b5ed5beee803372206b41220aaa47dbd5a4ff602dd94c
   sources:
     - "Patrik, Reinsurance, Ch.7 of Foundations of Casualty Actuarial Science (4th ed., CAS 2001) — Exam 7's reading before Friedland (2022), printed pp.451-458 (PDF pp.109-116: CL and BF disadvantages; Stanard-Bühlmann method, earned risk pure premium net of commissions, brokerage and internal expenses, Formula 7.64, used-up premium, Table 7.65 and the accuracy comparison; Credibility IBNR, Formula 7.66), sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.10 Cape Cod Technique, PDF pp.180-185 (printed 174-179: Cape Cod = reported BF with the expected claim ratio from reported experience; used-up premium = EP x % reported; % reported = 1/CDF; not as appropriate as BF for thin or volatile data; on-level premium and trended claims required in theory; Scenario 3 case-strength overstatement), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -31,12 +31,15 @@ Each year's ultimate claims are then the reported claims plus the expected unrep
 
 The total IBNR is the sum over the accident years. With paid claims and the paid CDF, the same steps give a paid Cape Cod estimate. Exposures and pure premiums can replace premium and claim ratios, with used-up exposures in the denominator.
 
-> [!example]- Three accident years have earned premium ($000) of 10,000, 10,500 and 11,000, reported claims of 6,300, 5,600 and 3,500, and reported CDFs of 1.050, 1.230 and 1.859 at 36, 24 and 12 months. What are the Cape Cod expected claim ratio and IBNR? {Example}
-> - The used-up premiums are $10{,}000/1.050 = 9{,}524$, $10{,}500/1.230 = 8{,}537$ and $11{,}000/1.859 = 5{,}917$, a total of 23,978.
-> - The reported claims total 15,400, so the expected claim ratio is $15{,}400/23{,}978 = 64.2\%$.
-> - The percents unreported are $1 - 1/1.050 = 4.76\%$, $1 - 1/1.230 = 18.70\%$ and $1 - 1/1.859 = 46.21\%$.
-> - The IBNRs are $0.642 \times 10{,}000 \times 0.0476 = 306$, $0.642 \times 10{,}500 \times 0.1870 = 1{,}261$ and $0.642 \times 11{,}000 \times 0.4621 = 3{,}263$.
-> - The total IBNR is $\$4{,}830$ thousand. The immature year contributes only 5,917 of the 23,978 used-up premium, so the mature years set most of the ratio.
+> [!example]- What are the Cape Cod expected claim ratio and IBNR? {Example}
+> Three accident years have earned premium ($000) of 10,000, 10,500 and 11,000, reported claims of 6,300, 5,600 and 3,500, and reported CDFs of 1.050, 1.230 and 1.859 at 36, 24 and 12 months.
+>
+> > [!answer]-
+> > - The used-up premiums are $10{,}000/1.050 = 9{,}524$, $10{,}500/1.230 = 8{,}537$ and $11{,}000/1.859 = 5{,}917$, a total of 23,978.
+> > - The reported claims total 15,400, so the expected claim ratio is $15{,}400/23{,}978 = 64.2\%$.
+> > - The percents unreported are $1 - 1/1.050 = 4.76\%$, $1 - 1/1.230 = 18.70\%$ and $1 - 1/1.859 = 46.21\%$.
+> > - The IBNRs are $0.642 \times 10{,}000 \times 0.0476 = 306$, $0.642 \times 10{,}500 \times 0.1870 = 1{,}261$ and $0.642 \times 11{,}000 \times 0.4621 = 3{,}263$.
+> > - The total IBNR is $\$4{,}830$ thousand. The immature year contributes only 5,917 of the 23,978 used-up premium, so the mature years set most of the ratio.
 
 ## Adjusting claims and premium to a common level
 
@@ -48,10 +51,13 @@ One ratio is applied to every year, so the claims and premium of all years must 
 
 Where the history of rate changes or trend is not available, the method is often run on unadjusted premium and claims. The actuary then keeps that simplification in mind when selecting ultimate claims.
 
-> [!example]- The Cape Cod expected claim ratio at the 2024 rate and cost level is 70.0%. AY 2022 earned $\$10{,}000{,}000$, its on-level factor to 2024 rates is 1.08 and claim trend is 5% a year, with no reform. What are AY 2022's expected claims? {Example}
-> - At 2024 rates its premium is $10{,}000{,}000 \times 1.08 = \$10{,}800{,}000$, and its expected claims at the 2024 cost level are $0.700 \times 10{,}800{,}000 = \$7{,}560{,}000$.
-> - Two years of trend are removed: $7{,}560{,}000/1.05^2 = \$6{,}857{,}143$.
-> - Equivalently, the year's claim ratio is $0.700 \times 1.08/1.1025 = 68.6\%$ of its unadjusted premium.
+> [!example]- What are AY 2022's expected claims? {Example}
+> The Cape Cod expected claim ratio at the 2024 rate and cost level is 70.0%. AY 2022 earned $\$10{,}000{,}000$, its on-level factor to 2024 rates is 1.08 and claim trend is 5% a year, with no reform.
+>
+> > [!answer]-
+> > - At 2024 rates its premium is $10{,}000{,}000 \times 1.08 = \$10{,}800{,}000$, and its expected claims at the 2024 cost level are $0.700 \times 10{,}800{,}000 = \$7{,}560{,}000$.
+> > - Two years of trend are removed: $7{,}560{,}000/1.05^2 = \$6{,}857{,}143$.
+> > - Equivalently, the year's claim ratio is $0.700 \times 1.08/1.1025 = 68.6\%$ of its unadjusted premium.
 
 ## Cape Cod against Bornhuetter-Ferguson
 
@@ -62,11 +68,14 @@ The key assumption is that unreported claims will develop based on expected clai
 - **It needs credible data.** With thin or volatile data, or very high attachment points with sparse experience, the derived ratio is unreliable and the Bornhuetter-Ferguson method with a benchmark ratio is more appropriate.
 - **It depends on the CDFs twice.** CDFs that are too high understate the used-up premium, which overstates the expected claim ratio, and they also overstate the percent unreported, so the IBNR is overstated. A strengthening of case reserves does both and also inflates the reported claims in the ratio's numerator.
 
-> [!example]- Case reserves were strengthened two years ago on every open year. Should the reported Cape Cod method or the reported Bornhuetter-Ferguson method with a pricing-based ratio be relied on? {Example}
-> - The strengthening raised the reported CDFs, so both methods overstate the percent unreported.
-> - The Cape Cod ratio is also computed from the inflated reported claims and the understated used-up premium, so its expected claims are overstated too.
-> - The Bornhuetter-Ferguson ratio from pricing never touches the distorted triangle, so it is affected only through the CDFs.
-> - The Bornhuetter-Ferguson method is the better of the two, and a [[Berquist-Sherman Method|Berquist-Sherman]] restatement of the triangle before either is run is better still.
+> [!example]- Should the reported Cape Cod method or the reported Bornhuetter-Ferguson method with a pricing-based ratio be relied on? {Example}
+> Case reserves were strengthened two years ago on every open year.
+>
+> > [!answer]-
+> > - The strengthening raised the reported CDFs, so both methods overstate the percent unreported.
+> > - The Cape Cod ratio is also computed from the inflated reported claims and the understated used-up premium, so its expected claims are overstated too.
+> > - The Bornhuetter-Ferguson ratio from pricing never touches the distorted triangle, so it is affected only through the CDFs.
+> > - The Bornhuetter-Ferguson method is the better of the two, and a [[Berquist-Sherman Method|Berquist-Sherman]] restatement of the triangle before either is run is better still.
 
 ## The Cape Cod method in Exam 7
 

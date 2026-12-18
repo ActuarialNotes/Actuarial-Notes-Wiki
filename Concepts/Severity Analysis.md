@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:22e9337fb408b4be39edf5d3b0464098ac5cea931d49dd7147ef30cd0fb24d2d
+  content_hash: sha256:442d9b196432566058016242b6f41e257a58c0a39597f00bd5399b87b24fd00f
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Third Version, July 2010), Ch. 6 pp. 71, 76-82; Ch. 11 p. 210; Ch. 13 pp. 291-292 (PDF pages), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p. 94 (PDF p. 106), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -63,12 +63,15 @@ The trend is selected from the changes in average paid severity, which no case r
 
 Average case outstanding per open claim is the severity that tests [[Case Adequacy|case adequacy]]. A rise faster than the severity trend down the columns, on the latest diagonal at every age, is a strengthening of case outstanding. A rise in one accident year only is a change in that year's claims. Rising paid and reported severities down a column can come from larger claims closing faster or from stronger case outstanding, so they are read with the claim count triangles.
 
-> [!example]- Average case outstanding per open claim is 9,000, 14,500 and 21,000 at 12, 24 and 36 months for accident year 2021, 9,300, 15,100 and 27,500 for 2022, 9,500 and 19,600 for 2023, and 12,400 at 12 months for 2024. What has happened? {Example}
-> - At 12 months the averages rose 3.3% and 2.2% a year, then 30.5% for 2024.
-> - At 24 months they rose 4.1%, then 29.8% for 2023.
-> - At 36 months they rose 31.0% for 2022.
-> - The jump sits on the latest diagonal at every age and is the same size, so case outstanding was strengthened during 2024.
-> - The reported development technique is now biased high, because its factors come from weaker reserves, while the paid technique is unaffected.
-> - The [[Berquist-Sherman Method|Berquist-Sherman]] adjustment restates the historical average case outstanding by detrending the latest diagonal at the selected severity trend, and the reported triangle is rebuilt from it.
+> [!example]- What has happened? {Example}
+> Average case outstanding per open claim is 9,000, 14,500 and 21,000 at 12, 24 and 36 months for accident year 2021, 9,300, 15,100 and 27,500 for 2022, 9,500 and 19,600 for 2023, and 12,400 at 12 months for 2024.
+>
+> > [!answer]-
+> > - At 12 months the averages rose 3.3% and 2.2% a year, then 30.5% for 2024.
+> > - At 24 months they rose 4.1%, then 29.8% for 2023.
+> > - At 36 months they rose 31.0% for 2022.
+> > - The jump sits on the latest diagonal at every age and is the same size, so case outstanding was strengthened during 2024.
+> > - The reported development technique is now biased high, because its factors come from weaker reserves, while the paid technique is unaffected.
+> > - The [[Berquist-Sherman Method|Berquist-Sherman]] adjustment restates the historical average case outstanding by detrending the latest diagonal at the selected severity trend, and the reported triangle is rebuilt from it.
 
 Severity analysis is the basis of the [[Frequency-Severity Method|frequency-severity techniques]], which project ultimate claim counts and ultimate severities separately and multiply them.

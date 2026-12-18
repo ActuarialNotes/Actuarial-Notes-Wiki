@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:17dbb24e9af12f2f8d9bc43e4aa3c074b63d60d3f7ea19aa2d1b4473a3c04347
+  content_hash: sha256:b5ab91761bd5f81b81fca5a30b230a1afde7e7cf1757abaa0785f1152238d101
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ex. 6.3.17(a)-(c) and 6.3.18(a)-(c) printed p.281 (PDF p.289); Def. 7.1 p.286 (PDF p.294); Thm 7.1 and sum of two exponentials (PDF pp.299-301); Examples 7.5-7.6 (PDF p.302); Thms 9.4 and 9.6 (PDF pp.351, 365); continuity correction (PDF p.340), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.3.1 Lemma 5.3 covariance properties incl. bilinearity; eq. 5.21 Var(aX+bY); correlation definition, -1<=rho<=1, rho=+-1 linear, rho(-X,Y)=-rho(X,Y), rho(aX+b,cY+d)=rho(X,Y) for a,c>0; independent implies uncorrelated, converse fails; pairwise uncorrelated sums, sha256:10ac40b763d78b0fa19a116594da71769bf417b59a1714be707c7c410991a7fb — https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php"
@@ -29,9 +29,12 @@ The same rule applies to a sum of functions of one random variable. Since $X(X +
 
 > $$E[X^2] = E[X(X + 1)] - E[X]$$
 
-> [!example]- Each auto claim costs 10 and each home claim costs 5. The numbers of claims $X$ and $Y$ have means 0.4 and 0.7. What is the expected total cost? {Example}
-> - The total cost is $10X + 5Y$.
-> - Its mean is $10(0.4) + 5(0.7) = 7.5$.
+> [!example]- What is the expected total cost? {Example}
+> Each auto claim costs 10 and each home claim costs 5. The numbers of claims $X$ and $Y$ have means 0.4 and 0.7.
+>
+> > [!answer]-
+> > - The total cost is $10X + 5Y$.
+> > - Its mean is $10(0.4) + 5(0.7) = 7.5$.
 
 ## Variance of a linear combination
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:df48c05237e82c23ef9aada5460daa3c25aa1716bfcd4e71e1b410dcee0bc453
+  content_hash: sha256:6b9e7b7e4968d85935c6f518316e0927e95a169331daa3d71d76ae4b8cefe9e7
   sources:
     - "StataCorp, Stata Base Reference Manual (release 19), [R] regress postestimation diagnostic plots, avplot Remarks p.5 (PDF p.5): an AV plot's regression has the same coefficient and SE as the full model; its coordinates 'cannot be used to identify functional form, or, at least, not well'; 'the relationship between y and x is forced to be linear', sha256:2b6a9b898c73d0657d3ce7fbf18a7a23c507d01ad9c1d0543cf7689dc6aa734f — https://www.stata.com/manuals/rregresspostestimationdiagnosticplots.pdf"
     - "Wikipedia, 'Partial regression plot' (citing Velleman & Welsch 1981), Properties 1-4 and the comparison with partial residual plots: LS fit has intercept 0 and slope beta_i; its residuals equal the full model's; mostly used for leverage and influential points; 'the x-axis is not X_i. This limits its usefulness in determining the need for a transformation (which is the primary purpose of the partial residual plot)', sha256:8ecce810efb2f345c2582914e56ad6e8bd2d40dec1e403dd541a5481bc48011a — https://en.wikipedia.org/wiki/Partial_regression_plot"
@@ -36,10 +36,13 @@ The least squares line through the plot is
 
 The line has intercept zero, because residuals from a least squares regression with an intercept average zero. By the Frisch–Waugh result, its slope is the full model's coefficient $\hat{\beta}_j$, and its residuals are the full model's residuals.
 
-> [!example]- A simple regression of claim cost on vehicle value alone gives a slope of 1.8. In the multiple regression of claim cost on vehicle value and driver age, the coefficient of vehicle value is 0.6. What line is fitted through the added variable plot for vehicle value? {Example}
-> - The slope of the line is the coefficient in the full multiple regression, 0.6.
-> - The intercept of the line is zero.
-> - The simple regression's slope of 1.8 is a marginal effect, which includes what vehicle value shares with driver age, so it differs from the adjusted coefficient.
+> [!example]- What line is fitted through the added variable plot for vehicle value? {Example}
+> A simple regression of claim cost on vehicle value alone gives a slope of 1.8. In the multiple regression of claim cost on vehicle value and driver age, the coefficient of vehicle value is 0.6.
+>
+> > [!answer]-
+> > - The slope of the line is the coefficient in the full multiple regression, 0.6.
+> > - The intercept of the line is zero.
+> > - The simple regression's slope of 1.8 is a marginal effect, which includes what vehicle value shares with driver age, so it differs from the adjusted coefficient.
 
 ## Leverage and outliers in an added variable plot
 
@@ -56,7 +59,10 @@ An added variable plot is a weak guide to the functional form of $x_j$, because 
 
 This is plotted against $x_{ij}$ itself. Curvature, or a systematic departure from the fitted line, shows that the linear term in $x_j$ is not appropriate. One remedy is to group $x_j$ into bins treated as a categorical predictor, so that each bin has its own coefficient, with the bin boundaries placed where the partial residuals change their pattern.
 
-> [!example]- In a frequency GLM, the partial residual plot for driver age is flat from age 25 to age 65 but rises steeply below 25 and above 65. What should replace the linear term in driver age? {Example}
-> - The partial residuals curve away from the fitted line, so a single linear term is not appropriate.
-> - The pattern changes at about age 25 and age 65.
-> - Group driver age into three bins, below 25, 25 to 65, and above 65, each with its own coefficient.
+> [!example]- What should replace the linear term in driver age? {Example}
+> In a frequency GLM, the partial residual plot for driver age is flat from age 25 to age 65 but rises steeply below 25 and above 65.
+>
+> > [!answer]-
+> > - The partial residuals curve away from the fitted line, so a single linear term is not appropriate.
+> > - The pattern changes at about age 25 and age 65.
+> > - Group driver age into three bins, below 25, 25 to 65, and above 65, each with its own coefficient.

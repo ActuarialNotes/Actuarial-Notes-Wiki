@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bcf2b66f05ac39a98b0bc8a550bb97c51f0afa4d75fcd97a9f3ce9d23bcf7315
+  content_hash: sha256:eb06fcd60eae5ce6716162217a7fea81111e2b6e28f23db8c624f259fb4b76ff
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, 5.6 The Normal Distribution: phi'(z)=-z phi(z); Phi and Phi^-1 have no closed form; Phi(-z)=1-Phi(z); location-scale family, quantile mu + sigma Phi^-1(p); sum of independent normals normal, linear transformations (HTML fetched 2026-11-06), sha256:f4e2fe70308bf064dc44f62716075c9be463a2de262cb0aca8de1d6a0c6ffc84 — https://www.randomservices.org/random/special/Normal.html"
     - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z=0.7-2.0 and selected-percentile row (0.90 1.2816, 0.95 1.6449, 0.975 1.9600, 0.99 2.3263), PDF p.2, read 2026-11-06, sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
@@ -53,9 +53,12 @@ The probability of landing within $a$ of the mean is
 
 > $$P(\mu - a < X < \mu + a) = 2\Phi(a/\sigma) - 1$$
 
-> [!example]- Losses are normal with mean 50,000 and standard deviation 5,000. What is the probability that they fall below 45,000, and that they fall within 5,000 of the mean? {Example}
-> - Below 45,000 is $z = -1$, so the probability is $\Phi(-1) = 1 - 0.8413 = 0.1587$.
-> - Within 5,000 of the mean is $2\Phi(1) - 1 = 0.6827$.
+> [!example]- What is the probability that they fall below 45,000, and that they fall within 5,000 of the mean? {Example}
+> Losses are normal with mean 50,000 and standard deviation 5,000.
+>
+> > [!answer]-
+> > - Below 45,000 is $z = -1$, so the probability is $\Phi(-1) = 1 - 0.8413 = 0.1587$.
+> > - Within 5,000 of the mean is $2\Phi(1) - 1 = 0.6827$.
 
 ## Percentiles
 

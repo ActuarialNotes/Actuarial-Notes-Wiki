@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:152bd4d27269969201cfa0fee52dc8c129944371c57cb6123faf9cc250263611
+  content_hash: sha256:b0e46e164d85dc21179b02ff38f1e37a6278551af8f08218ef9cc7f06599d6b5
   sources:
     - "NIST/SEMATECH e-Handbook §1.3.3.24 'Quantile-Quantile Plot' (quantiles of one data set against those of another; 45-degree reference line for the two-sample plot), sha256:48fc9a7ae492519938004302aff61ba8a909b70601999f3cf244690bcb6db9dc — https://www.itl.nist.gov/div898/handbook/eda/section3/qqplot.htm"
     - "NIST/SEMATECH e-Handbook §1.3.3.21 'Normal Probability Plot' (vertical axis: ordered response values; horizontal: normal order statistic medians; fitted reference line; used on model residuals), sha256:bdb6715e4dad4cf3d99e06540b85c460d925bb54af4d94d07e35e04dac6e0749 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprpl.htm"
@@ -54,10 +54,13 @@ With the sample quantiles on the vertical axis, a departure from the line at eac
 
 A QQ plot of the residuals of a regression or a [[Generalized Linear Model|GLM]] checks the model's distributional assumption, alongside the [[Residual Plot|residual plot]] that checks its mean and variance.
 
-> [!example]- The normal QQ plot of a severity regression's residuals follows the reference line in the middle, but its highest points rise well above the line. What does this show? {Example}
-> - Only the high end departs from the line, and it lies above it.
-> - The largest residuals are larger than a normal distribution would produce, so the right tail is heavier than assumed.
-> - The normality assumption fails, and a right-skewed response distribution such as the [[Gamma]] should be considered.
+> [!example]- What does this show? {Example}
+> The normal QQ plot of a severity regression's residuals follows the reference line in the middle, but its highest points rise well above the line.
+>
+> > [!answer]-
+> > - Only the high end departs from the line, and it lies above it.
+> > - The largest residuals are larger than a normal distribution would produce, so the right tail is heavier than assumed.
+> > - The normality assumption fails, and a right-skewed response distribution such as the [[Gamma]] should be considered.
 
 > [!trap] Reading the tails from the wrong axis
 > The patterns above hold with the sample quantiles on the vertical axis. When software puts the sample on the horizontal axis, every pattern reverses, so check the axes before reading the tails.

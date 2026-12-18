@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aba1f8b3cb0b3b99939a43b319cb037b0fd8a7f105c6500033ba712936761a44
+  content_hash: sha256:cbac56e47b203d7a63644b2e2ed865e819f063b7133fa692e2999a280a2530a9
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.4-5, 10 (PDF pp.10-11, 16), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§2.1, 3.3, 3.8, 4.1, pp.2-10 (PDF pp.7-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
@@ -38,8 +38,11 @@ Rating agencies and auditors also read the estimate, and a finding about case ad
 | Regulators | The statutory Annual Statement with [[Schedule P]], and the [[Statement of Actuarial Opinion]] with its supporting [[Actuarial Report|actuarial report]] |
 | Claims and underwriting | The findings about [[Case Adequacy|case adequacy]], [[Settlement Rate|settlement rates]] or claim mix that came from their practices |
 
-> [!example]- $\$5{,}000{,}000$ of adverse development has emerged on accident years 2021–2023, driven by higher severity on litigated general liability claims. What does each stakeholder need to be told? {Example}
-> - Management needs the $\$5$M by accident year and cause, whether the current estimate should be strengthened further, and that today's rates rest on a severity assumption that is too low.
-> - Investors need the effect on reported earnings and whether the higher severity is a one-off or a continuing trend.
-> - Regulators need the development shown in Schedule P and an opinion and actuarial report that reflect the revised estimate and identify the changed assumptions.
-> - The claims department needs the finding on litigated severity, with the case adequacy and settlement rate reviews that ruled other causes out.
+> [!example]- What does each stakeholder need to be told? {Example}
+> $\$5{,}000{,}000$ of adverse development has emerged on accident years 2021–2023, driven by higher severity on litigated general liability claims.
+>
+> > [!answer]-
+> > - Management needs the $\$5$M by accident year and cause, whether the current estimate should be strengthened further, and that today's rates rest on a severity assumption that is too low.
+> > - Investors need the effect on reported earnings and whether the higher severity is a one-off or a continuing trend.
+> > - Regulators need the development shown in Schedule P and an opinion and actuarial report that reflect the revised estimate and identify the changed assumptions.
+> > - The claims department needs the finding on litigated severity, with the case adequacy and settlement rate reviews that ruled other causes out.

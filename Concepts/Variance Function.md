@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a1e32bf81f809d1eba0199fe5f9b27cb91ef8e708c8a74dc13129119aaf59e31
+  content_hash: sha256:69d24646033496be00c1c001047495be8ac57808e638c091e2b2d2a8de5ec7f7
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph No. 5, 2nd ed., §2.2 eq. 3 and Table 1 (variance functions), §2.5 (weights: Var = phi V(mu)/w), §2.7.1-2.7.3 (gamma, inverse Gaussian, Tweedie p=0,1,2,3, 1<p<2 compound Poisson-gamma), pp.7-8, 16, 19-23, sha256:06f7c01d4c80af9a9c6672cb0ace7814c533499b4662b783218f23d12cc46318 — https://www.casact.org/sites/default/files/2021-03/8_GLM.pdf"
     - "Rodriguez, Generalized Linear Model Theory (GLM notes Appendix B), eqs. B.3, B.6-B.8 (var = phi b''(theta)/p_i; IRLS working variable and weights p_i/[b''(theta)(d eta/d mu)^2]), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
@@ -26,9 +26,12 @@ A **Variance Function** $V(\mu)$ is the function that says how the variance of a
 
 The prior weight sets how much each observation counts in the fit. In a severity GLM on average claim size, the number of claims is the prior weight.
 
-> [!example]- A gamma severity GLM has $\phi = 0.5$. A claim with $\hat{\mu} = 5{,}000$ and claim count 1 has what standard deviation, and what if the observation were the average of 4 claims? {Example}
-> - The gamma variance function is $V(\mu) = \mu^2$, so the variance is $0.5(5{,}000^2)/1$ and the standard deviation is $\sqrt{0.5}(5{,}000) = 3{,}536$.
-> - With a prior weight of 4, the variance is divided by 4, so the standard deviation halves to $1{,}768$.
+> [!example]- A claim with $\hat{\mu} = 5{,}000$ and claim count 1 has what standard deviation, and what if the observation were the average of 4 claims? {Example}
+> A gamma severity GLM has $\phi = 0.5$.
+>
+> > [!answer]-
+> > - The gamma variance function is $V(\mu) = \mu^2$, so the variance is $0.5(5{,}000^2)/1$ and the standard deviation is $\sqrt{0.5}(5{,}000) = 3{,}536$.
+> > - With a prior weight of 4, the variance is divided by 4, so the standard deviation halves to $1{,}768$.
 
 ## Variance functions of the common distributions
 
@@ -49,11 +52,14 @@ A GLM's estimating equations weight each residual $y_i - \mu_i$ by $w_i/V(\mu_i)
 
 A fan shape in a [[Residual Plot|residual plot]] of such residuals means the wrong $V$ was chosen.
 
-> [!example]- A gamma severity GLM has $\phi = 0.5$. Claim 1 has $\hat{\mu} = 5{,}000$ and settles for $8{,}000$, and claim 2 has $\hat{\mu} = 50{,}000$ and settles for $53{,}000$. How do the two misses compare, each divided by the claim's standard deviation? {Example}
-> - The standard deviation is $\sqrt{0.5}\,\hat{\mu}$: $3{,}536$ for claim 1 and $35{,}355$ for claim 2.
-> - Claim 1's miss is $3{,}000/3{,}536 = 0.849$ standard deviations.
-> - Claim 2's miss is $3{,}000/35{,}355 = 0.085$ standard deviations.
-> - The same $3{,}000$ miss is ten times as surprising on the small claim.
+> [!example]- How do the two misses compare, each divided by the claim's standard deviation? {Example}
+> A gamma severity GLM has $\phi = 0.5$. Claim 1 has $\hat{\mu} = 5{,}000$ and settles for $8{,}000$, and claim 2 has $\hat{\mu} = 50{,}000$ and settles for $53{,}000$.
+>
+> > [!answer]-
+> > - The standard deviation is $\sqrt{0.5}\,\hat{\mu}$: $3{,}536$ for claim 1 and $35{,}355$ for claim 2.
+> > - Claim 1's miss is $3{,}000/3{,}536 = 0.849$ standard deviations.
+> > - Claim 2's miss is $3{,}000/35{,}355 = 0.085$ standard deviations.
+> > - The same $3{,}000$ miss is ten times as surprising on the small claim.
 
 ## Choosing a variance function
 
@@ -81,11 +87,14 @@ Under the exponential form the residual standard deviation is $\sigma\exp(\delta
 
 In a linear mixed model the variance function is a modelling choice with its own estimated parameters. The competing models share their fixed effects, so they are compared by a [[Likelihood Ratio Test|likelihood ratio test]] on [[Restricted Maximum Likelihood|REML]] fits, or by AIC from REML fits. The choice feeds the [[Covariance Structure|covariance structure]], and so the standard errors of every fixed effect.
 
-> [!example]- A random intercept model of loss ratios is fitted by REML with one residual variance, $-2\,l_R = 1{,}254.6$, and with a separate residual variance for each of three regions, $-2\,l_R = 1{,}241.2$. Is a common residual variance rejected at 5%? {Example}
-> - The heterogeneous model has $2$ extra variance parameters.
-> - The statistic is $1{,}254.6 - 1{,}241.2 = 13.4$.
-> - $13.4 > \chi^2_{0.95,2} = 5.991$, so a common residual variance is rejected.
-> - Equal variances is not a boundary hypothesis, so the plain $\chi^2_2$ applies.
+> [!example]- Is a common residual variance rejected at 5%? {Example}
+> A random intercept model of loss ratios is fitted by REML with one residual variance, $-2\,l_R = 1{,}254.6$, and with a separate residual variance for each of three regions, $-2\,l_R = 1{,}241.2$.
+>
+> > [!answer]-
+> > - The heterogeneous model has $2$ extra variance parameters.
+> > - The statistic is $1{,}254.6 - 1{,}241.2 = 13.4$.
+> > - $13.4 > \chi^2_{0.95,2} = 5.991$, so a common residual variance is rejected.
+> > - Equal variances is not a boundary hypothesis, so the plain $\chi^2_2$ applies.
 
 > [!trap] A variance of zero is on the boundary
 > When the null hypothesis sets a variance to zero, as in testing whether a random effect is needed, the value lies on the boundary of the parameter space. The plain $\chi^2$ p-value is then too large. For a single variance component it is halved.

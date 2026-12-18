@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c9b60d3e7366239cfd7813ca41520606738e2acfcd845eca6efefcab92583b2b
+  content_hash: sha256:8cb61f6aaf6d647868957553b601dac563278fed232ed54e13e078e5a0b558e5
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C tasks 4 and 8 (p.5), 'Parameter and Diagnostic Tables' (p.7), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "CAS Exam MAS-II Content Outline 2026, Domain B tasks 3-4 (interpret LMM output; LMM diagnostics and summary statistics, p.2), Domain C tasks 6 and 8 (PCA and clustering outputs, p.3), Domain D task 4 (time series output, p.3), sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
@@ -45,11 +45,14 @@ The residual standard error in the output is $\hat{\sigma}$, so squaring it give
 
 The output also reports $R^2 = 1 - \text{RSS}/\text{TSS}$.
 
-> [!example]- A regression with 3 predictors is fitted to 50 claims, with $\text{TSS} = 3{,}040$ and $\text{RSS} = 1{,}840$. One coefficient is 0.182 with standard error 0.046. What are $\hat{\sigma}$, $F$, $R^2$ and that coefficient's $t$ statistic? {Example}
-> - The residual degrees of freedom are $50 - 3 - 1 = 46$, so $\hat{\sigma}^2 = 1{,}840/46 = 40$ and $\hat{\sigma} = 6.32$.
-> - The regression sum of squares is $3{,}040 - 1{,}840 = 1{,}200$, so $F = (1{,}200/3)/40 = 10.0$.
-> - $R^2 = 1 - 1{,}840/3{,}040 = 0.395$.
-> - The $t$ statistic is $0.182/0.046 = 3.96$.
+> [!example]- What are $\hat{\sigma}$, $F$, $R^2$ and that coefficient's $t$ statistic? {Example}
+> A regression with 3 predictors is fitted to 50 claims, with $\text{TSS} = 3{,}040$ and $\text{RSS} = 1{,}840$. One coefficient is 0.182 with standard error 0.046.
+>
+> > [!answer]-
+> > - The residual degrees of freedom are $50 - 3 - 1 = 46$, so $\hat{\sigma}^2 = 1{,}840/46 = 40$ and $\hat{\sigma} = 6.32$.
+> > - The regression sum of squares is $3{,}040 - 1{,}840 = 1{,}200$, so $F = (1{,}200/3)/40 = 10.0$.
+> > - $R^2 = 1 - 1{,}840/3{,}040 = 0.395$.
+> > - The $t$ statistic is $0.182/0.046 = 3.96$.
 
 ## Output of a generalized linear model
 
@@ -61,11 +64,14 @@ With a log link, the fitted mean is $\mu_i = e^{\eta_i}$, so the output's coeffi
 
 The dispersion parameter $\phi$ of a Gamma or normal GLM measures the spread of the response around its mean. It scales the standard errors, but it does not enter the prediction of the mean.
 
-> [!example]- A Gamma severity GLM with a log link reports an intercept of 7.00, a coefficient of 0.18 for territory B (territory A is the base level) and a dispersion estimate of 1.4. What is the predicted mean severity in territory B? {Example}
-> - The linear predictor for territory B is $7.00 + 0.18 = 7.18$.
-> - The predicted mean severity is $e^{7.18} = 1{,}312.9$.
-> - Territory B's severity is $e^{0.18} = 1.197$ times territory A's, which is $e^{7.00} = 1{,}096.6$.
-> - The dispersion estimate does not enter the predicted mean.
+> [!example]- What is the predicted mean severity in territory B? {Example}
+> A Gamma severity GLM with a log link reports an intercept of 7.00, a coefficient of 0.18 for territory B (territory A is the base level) and a dispersion estimate of 1.4.
+>
+> > [!answer]-
+> > - The linear predictor for territory B is $7.00 + 0.18 = 7.18$.
+> > - The predicted mean severity is $e^{7.18} = 1{,}312.9$.
+> > - Territory B's severity is $e^{0.18} = 1.197$ times territory A's, which is $e^{7.00} = 1{,}096.6$.
+> > - The dispersion estimate does not enter the predicted mean.
 
 ## Output of a linear mixed model
 
@@ -78,11 +84,14 @@ A [[Linear Mixed Model|linear mixed model]] reports a table of fixed effects, re
 
 The statistic is compared with a chi-squared distribution whose degrees of freedom are the number of added parameters, when the null value of each tested parameter lies inside its range. To test whether a random effect is needed, the null hypothesis is that its variance is zero. Zero is on the boundary of the range of a variance, so the reference distribution is an equal mixture of $\chi^2_0$ and $\chi^2_1$, and the p-value is half the $\chi^2_1$ p-value.
 
-> [!example]- A model of loss ratios with a random intercept for each agency has $-2l = 412.8$. The same model without the random intercept has $-2l = 425.1$. Is the random intercept needed? {Example}
-> - The likelihood ratio test statistic is $425.1 - 412.8 = 12.3$.
-> - The null hypothesis is that the agency variance is zero, which is on the boundary.
-> - The $\chi^2_1$ p-value of 12.3 is 0.00045, so the p-value is $0.5 \times 0.00045 = 0.00023$.
-> - The random intercept is needed.
+> [!example]- Is the random intercept needed? {Example}
+> A model of loss ratios with a random intercept for each agency has $-2l = 412.8$. The same model without the random intercept has $-2l = 425.1$.
+>
+> > [!answer]-
+> > - The likelihood ratio test statistic is $425.1 - 412.8 = 12.3$.
+> > - The null hypothesis is that the agency variance is zero, which is on the boundary.
+> > - The $\chi^2_1$ p-value of 12.3 is 0.00045, so the p-value is $0.5 \times 0.00045 = 0.00023$.
+> > - The random intercept is needed.
 
 ## Output of a stochastic reserving model
 

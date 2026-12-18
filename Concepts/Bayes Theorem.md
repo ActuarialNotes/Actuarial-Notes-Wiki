@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:657702862ea48f0dde8f702089b2dfcb0fcdb9d09a68d1264b173e3890d4f102
+  content_hash: sha256:b301f910c6f97ac95c0d0b9154c62a470a4a983cc1af16d60d83d1284b1de260
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Bayes' Formula: hypotheses partition Ω, prior, evidence, P(E|H_i), posterior; eqs (4.1)-(4.3) P(E)=Σ P(H_k)P(E|H_k) (pp.145-146, PDF pp.153-154), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.4.3 Bayes' Rule (Bayes' rule with LTP denominator over a partition), read 2026-11-06, sha256:47b55f920c18f40f4e9332d6d9dc13e065da3b748de97d18a8dcf53d52a2d48d — https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php"
@@ -28,11 +28,14 @@ verification:
 - $P(F \mid E)$ is the **posterior** probability of $F$, after $E$ is observed.
 - $P(E \mid F)$ is the **likelihood** of $E$ when $F$ holds.
 
-> [!example]- 20% of an insurer's policyholders are high-risk and 80% are low-risk. A high-risk policyholder files a claim with probability 0.40, and a low-risk one with probability 0.10. A policyholder files a claim. What is the probability that they are high-risk? {Example}
-> - Let $F$ be "is high-risk" and $E$ be "files a claim", so $P(F) = 0.20$ and $P(E \mid F) = 0.40$.
-> - By the [[The Law of Total Probability|law of total probability]], $P(E)$ is $0.40(0.20) + 0.10(0.80)$, which is $0.16$.
-> - $P(F \mid E) = \frac{0.40 \times 0.20}{0.16} = 0.50$.
-> - The claim raised the probability of high-risk from the prior 0.20 to the posterior 0.50.
+> [!example]- What is the probability that they are high-risk? {Example}
+> 20% of an insurer's policyholders are high-risk and 80% are low-risk. A high-risk policyholder files a claim with probability 0.40, and a low-risk one with probability 0.10. A policyholder files a claim.
+>
+> > [!answer]-
+> > - Let $F$ be "is high-risk" and $E$ be "files a claim", so $P(F) = 0.20$ and $P(E \mid F) = 0.40$.
+> > - By the [[The Law of Total Probability|law of total probability]], $P(E)$ is $0.40(0.20) + 0.10(0.80)$, which is $0.16$.
+> > - $P(F \mid E) = \frac{0.40 \times 0.20}{0.16} = 0.50$.
+> > - The claim raised the probability of high-risk from the prior 0.20 to the posterior 0.50.
 
 ## Bayes' theorem for a partition
 
@@ -44,10 +47,13 @@ When the events $F_1, F_2, \ldots, F_n$ partition the sample space, the probabil
 
 The denominator is $P(E)$, found by the law of total probability. The likelihood $P(E \mid F_i)$ can come from each class's distribution: a Poisson probability for a claim count, or a survival probability $P(T > t)$ for "still in force at time $t$".
 
-> [!example]- 60% of drivers have a Poisson claim count with mean 1, and 40% have mean 3. A driver has exactly 2 claims. What is the probability that the driver has mean 3? {Example}
-> - The likelihood of 2 claims is $\frac{e^{-1}\,1^2}{2!} = 0.1839$ for mean 1 and $\frac{e^{-3}\,3^2}{2!} = 0.2240$ for mean 3.
-> - $P(E)$ is $0.60(0.1839) + 0.40(0.2240)$, which is $0.2000$.
-> - The probability that the driver has mean 3 is $\frac{0.40 \times 0.2240}{0.2000} = 0.448$.
+> [!example]- What is the probability that the driver has mean 3? {Example}
+> 60% of drivers have a Poisson claim count with mean 1, and 40% have mean 3. A driver has exactly 2 claims.
+>
+> > [!answer]-
+> > - The likelihood of 2 claims is $\frac{e^{-1}\,1^2}{2!} = 0.1839$ for mean 1 and $\frac{e^{-3}\,3^2}{2!} = 0.2240$ for mean 3.
+> > - $P(E)$ is $0.60(0.1839) + 0.40(0.2240)$, which is $0.2000$.
+> > - The probability that the driver has mean 3 is $\frac{0.40 \times 0.2240}{0.2000} = 0.448$.
 
 > [!trap] Reading the likelihood as the posterior
 > A test flags 95% of defective items and 10% of good ones, and 2% of items are defective. "Flags 95% of defective items" is $P(\text{flagged} \mid \text{defective})$, not $P(\text{defective} \mid \text{flagged})$. The posterior is $\frac{0.95 \times 0.02}{0.95 \times 0.02 + 0.10 \times 0.98} = 0.162$, far below 0.95.

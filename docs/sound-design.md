@@ -525,13 +525,11 @@ the desk already has. Nothing new was written for it:
 | Moment | Cue |
 | --- | --- |
 | Today's card grows into the screen | nothing: `begin`'s note is still ringing |
-| Each of today's concepts dealt in (the first eight) | `deal` |
+| Today's concepts land, all at once | `deal`, once |
 | How many questions there are on them | `putDown` |
-| Each mistake put first | `fileAway` |
-| A question picked to cover a concept | `tick` |
-| …slid onto the session | `fileAway`, a rung higher each time |
-| Every concept covered | `planForm`, the open fifth |
-| The top-up questions | `fileAway`, still climbing |
+| A question that covers a concept first (the first twelve) | `tick` |
+| Each question slid onto the session (the first twelve) | `fileAway`, a rung higher each time |
+| Every concept covered, on the closing count | `planForm`, the open fifth |
 | The intro ends, or is skipped | `launch` |
 
 So the intro sits inside the Start phrase: `begin` counts in and leaves its D
@@ -541,9 +539,10 @@ the fifth as the first question opens. A skip ends it the same way.
 **It keeps time.** Every step lands on a grid of eighths at 84 bpm, the tempo
 `begin`'s taps are spaced on (they are its sixteenths) and the battle music's.
 The clock runs against when the intro opened, not timer after timer, so a late
-timer never pushes the rest off the beat, and each part starts on a beat. A
-part with many steps divides its share of the grid into sixteenths or
-thirty-seconds rather than running long. The step sizes are always longer than
+timer never pushes the rest off the beat. The questions drop in a dotted
+sixteenth apart, or a sixteenth or thirty-second when there are many, all
+within seven eighths;
+past twenty or so they land faster and silently rather than running long. The step sizes are always longer than
 the cue's throttle, so no cue is swallowed. With reduced motion the steps don't
 play and only `launch` is heard.
 

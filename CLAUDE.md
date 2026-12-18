@@ -1789,10 +1789,11 @@ Other important `lib/` modules:
   returns the record the intro plays (the pool, each pick and what it covered first, the
   questions held back). One more rule: no question brings in a New concept outside today's
   Learn, unless nothing else is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
-  they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen: the concepts,
-  every question on them riffled in above, then each question taken from that list into the
-  session at the top, lighting up the concepts it tests; Skip, a tap or Esc ends it;
-  reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
+  they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen, about four seconds:
+  the concepts and how many questions are on them, then each question picked dropping into the
+  session, marked **New** or with what the reader did on it before (`questionSeen`, none for a
+  signed-out reader), lighting up the concepts it covers, ending on "N questions · M min";
+  Skip, a tap or Esc ends it; reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings
   that cover the day's Learn concepts. Derived, never scheduled: the plan engine, its cache, the

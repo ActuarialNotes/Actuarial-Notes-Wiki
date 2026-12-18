@@ -1,0 +1,587 @@
+<!-- Actuarial Notes — animated app visual (the phone only), for an Elementor "HTML" widget.
+     Paste everything between START and END. No plugins or libraries. Every rule is scoped to #anv.
+     It plays one study day as the app runs it: Today → Start → picking the questions → New concepts →
+     a question checked → results and cards collected → the ticks landing on Today → the exam page in
+     Learn → a calculator in Apply. Every question, concept, label and figure is the app's own. -->
+<!-- START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<div id="anv" role="img" aria-label="The Actuarial Notes app on a phone: a daily study session, a practice question, the results, an exam's study guide and a bond price calculator.">
+<style>
+#anv{--k:1;--blue:#2563eb;--ok:#3ddc84;--bad:#e5484d;--line:#2a2a2a;--mut:#a3a3a3;display:flex;justify-content:center;width:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#anv *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+#anv .v-fit{position:relative;width:340px;height:704px;flex:none}
+#anv .v-phone{position:absolute;left:0;top:0;width:340px;height:704px;transform-origin:0 0;transform:scale(var(--k));border-radius:56px;padding:12px;background:linear-gradient(145deg,#4a4a4c,#161617 38%,#2b2b2d);box-shadow:inset 0 0 0 1.5px #5a5a5c,0 50px 100px -30px rgba(37,99,235,.35),0 30px 60px -30px #000}
+#anv .v-glass{position:relative;width:316px;height:680px;border-radius:45px;overflow:hidden;background:#000}
+#anv .v-dev{position:absolute;left:0;top:0;width:375px;height:812px;transform-origin:0 0;transform:scale(.84267);color:#fff;font-size:16px;line-height:1.4}
+#anv .v-isl{position:absolute;top:11px;left:50%;width:120px;height:35px;margin-left:-60px;border-radius:20px;background:#000;z-index:60}
+#anv .v-stat{position:absolute;inset:0 0 auto;height:50px;padding:0 28px 0 46px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px;z-index:55;background:#000}
+#anv .v-stat span:last-child{display:flex;gap:6px;align-items:center}
+#anv .v-bat{width:26px;height:12px;border:1.5px solid #fff;border-radius:4px;position:relative}
+#anv .v-bat::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:#fff;border-radius:1.5px}
+#anv .v-home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;z-index:70}
+#anv .v-scr{position:absolute;inset:50px 0 0;background:#000;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+#anv .v-scr.v-on{opacity:1;visibility:visible;transform:none;transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+#anv .v-scr.v-from-r{transform:translateX(40px)}
+#anv .v-scr.v-from-l{transform:translateX(-40px)}
+#anv .v-in{padding:8px 18px 0}
+#anv svg.v-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#anv .v-row{display:flex;align-items:center;gap:10px}
+#anv .v-sp{flex:1}
+#anv .v-logo{width:36px;height:36px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+#anv .v-logo.v-sm{width:26px;height:26px;border-radius:7px;font-size:14px}
+#anv .v-av{width:36px;height:36px;border-radius:50%;background:#3f3f46;border:2px solid #d4d4d8;display:grid;place-items:center;font-size:12px;font-weight:700}
+#anv .v-out{border:1.5px solid #fff;border-radius:999px;padding:6px 13px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#anv .v-card{border:1px solid #3a3a3a;border-radius:20px;padding:18px}
+#anv .v-btn{height:58px;border-radius:999px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px;transition:transform .12s,background .3s,color .3s}
+#anv .v-btn.v-dim{background:#7a7a7a;color:#111}
+#anv .v-press{transform:scale(.95)!important}
+#anv .v-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);display:inline-block;margin:-4px 4px 0;flex:none;transition:transform .3s}
+#anv .v-chev.v-r{transform:rotate(-45deg);margin:0 4px}
+#anv .v-chev.v-u{transform:rotate(-135deg);margin:4px 4px 0}
+#anv .v-mut{color:var(--mut)}
+#anv .v-ck{width:22px;height:22px;border-radius:50%;background:#fff;position:relative;flex:none}
+#anv .v-ck::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(45deg)}
+#anv .v-sq{width:13px;height:13px;border-radius:3px;border:1.5px solid #4a4a4a;display:inline-block;flex:none;transition:background .4s,border-color .4s}
+#anv .v-sq.v-l1{background:#5c5c5c;border-color:#5c5c5c}
+#anv .v-nav{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid #262626;background:#000;display:grid;grid-template-columns:repeat(4,1fr);padding-top:9px;z-index:50;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#anv .v-nav.v-hide{transform:translateY(100%)}
+#anv .v-nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:500}
+#anv .v-nav div.v-cur{font-weight:700}
+#anv .v-nav svg{width:24px;height:24px}
+#anv .v-nav div.v-cur svg .v-fl{fill:#fff}
+#anv .v-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;color:#cfcfcf;margin:16px 0 14px}
+#anv .v-week i{display:block;width:32px;height:32px;margin:0 auto 6px;border-radius:50%;border:1.5px solid #555;position:relative;transition:background .3s,border-color .3s}
+#anv .v-week i.v-now{border:2px solid var(--blue)}
+#anv .v-week b{font-weight:700;color:#fff}
+#anv .v-week i.v-did{background:#fff;border-color:#fff}
+#anv .v-week i.v-did::after{content:"";position:absolute;left:11px;top:6px;width:6px;height:12px;border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(45deg)}
+#anv .v-pbar{height:8px;border-radius:4px;background:#3a3a3a;overflow:hidden}
+#anv .v-pbar i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#anv .v-step{display:flex;align-items:center;gap:12px;padding:15px 0;font-size:17px;font-weight:500}
+#anv .v-step+.v-step{border-top:1px solid var(--line)}
+#anv .v-step b{font-weight:700}
+#anv .v-lrows{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+#anv .v-lrows>div{overflow:hidden}
+#anv .v-open .v-lrows{grid-template-rows:1fr}
+#anv .v-lrow{display:flex;align-items:center;padding:8px 0 8px 34px;font-size:15px;color:#e5e5e5}
+#anv .v-lrow s{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .35s ease}
+#anv .v-lrow.v-done s{background-size:100% 1.5px;color:#a3a3a3}
+#anv .v-lrow .v-ck{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#anv .v-lrow.v-done .v-ck{transform:scale(1)}
+#anv .v-lrow.v-done .v-chev{display:none}
+#anv .v-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#anv .v-tile{border:1px solid #3a3a3a;border-radius:18px;padding:14px 16px;font-size:14px}
+#anv .v-tile b{font-size:26px;display:block;margin:2px 0 8px}
+#anv .v-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#anv .v-chip{border:1.5px dashed #555;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center;opacity:0;transform:translateY(14px) rotate(-2deg);transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1),border-color .3s,background .3s}
+#anv .v-chip em{font-style:normal;font-size:13px;color:#a3a3a3}
+#anv .v-chip.v-dealt{opacity:1;transform:none}
+#anv .v-chip.v-lit{border:1.5px solid var(--blue);background:rgba(37,99,235,.16)}
+#anv .v-lab{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:#b5b5b5;margin:18px 0 6px}
+#anv .v-qrow{display:flex;align-items:center;gap:10px;border:1px solid #3a3a3a;border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600;margin-bottom:6px;opacity:0;transform:translateY(60px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+#anv .v-qrow.v-in2{opacity:1;transform:none}
+#anv .v-qrow u{text-decoration:none;width:22px;height:22px;border-radius:5px;background:#fff;color:#000;display:grid;place-items:center;font-size:13px;font-weight:700}
+#anv .v-qrow em{font-style:normal;color:#60a5fa;font-size:14px;margin-left:auto}
+#anv .v-pile{position:relative;height:0}
+#anv .v-ghost{position:absolute;left:0;right:0;height:38px;border:1px solid #2a2a2a;border-radius:12px;background:#0b0b0b;opacity:0;transition:opacity .25s,transform .4s}
+#anv .v-list{border:1px solid #3a3a3a;border-radius:20px;overflow:hidden;margin-top:18px}
+#anv .v-list div{display:flex;align-items:center;gap:14px;padding:15px 16px;font-size:17px;font-weight:600}
+#anv .v-list div+div{border-top:1px solid var(--line)}
+#anv .v-box{width:22px;height:22px;border-radius:5px;border:1.5px solid #555;flex:none}
+#anv .v-box.v-plan{border:2px solid var(--blue)}
+#anv .v-qtop{display:flex;align-items:center;gap:12px;padding:12px 18px 8px}
+#anv .v-segs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+#anv .v-segs i{height:6px;border-radius:3px;background:#444;transition:background .3s}
+#anv .v-segs i.v-c{background:#fff}
+#anv .v-segs i.v-g{background:var(--ok)}
+#anv .v-segs i.v-r{background:var(--bad)}
+#anv .v-dots{display:flex;gap:3px}
+#anv .v-dots i{width:4px;height:4px;border-radius:50%;background:#fff}
+#anv .v-stem{font-size:17px;line-height:1.5;color:#f2f2f2;padding:8px 18px 0}
+#anv .v-stem p{margin-bottom:12px}
+#anv .v-stem li{list-style:none;position:relative;padding-left:22px;margin-bottom:6px}
+#anv .v-stem li::before{content:"";position:absolute;left:6px;top:11px;width:5px;height:5px;border-radius:50%;background:#bbb}
+#anv .v-u{text-decoration:underline dotted #9a9a9a;text-underline-offset:4px}
+#anv .v-opts{display:grid;gap:9px;padding:4px 18px}
+#anv .v-opt{display:flex;gap:26px;align-items:center;border:1px solid #444;border-radius:14px;padding:14px 18px;font-size:17px;transition:background .25s,color .25s,border-color .25s}
+#anv .v-opt b{width:10px;font-weight:700}
+#anv .v-opt.v-sel{background:#fff;color:#000;border-color:#fff}
+#anv .v-qfoot{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:linear-gradient(transparent,#000 22%)}
+#anv .v-qbody{position:absolute;inset:44px 0 0;transition:opacity .3s,transform .4s}
+#anv .v-qbody.v-gone{opacity:0;transform:translateY(-10px)}
+#anv .v-fb{position:absolute;inset:44px 0 0;padding:14px 18px 0;opacity:0;transform:translateY(20px);transition:opacity .35s .1s,transform .45s .1s cubic-bezier(.2,.8,.2,1)}
+#anv .v-fb.v-on2{opacity:1;transform:none}
+#anv .v-fbhead{display:flex;align-items:center;font-size:16px;color:#e5e5e5;margin:6px 0 18px}
+#anv .v-right{display:flex;align-items:center;gap:16px;background:var(--ok);color:#03170c;border-radius:14px;padding:16px 18px;font-weight:700;font-size:18px}
+#anv .v-right span:last-child{margin-left:auto;font-weight:500;font-size:15px}
+#anv .v-right .v-tk{width:12px;height:20px;border-right:3px solid #03170c;border-bottom:3px solid #03170c;transform:rotate(45deg) translate(-3px,-3px)}
+#anv .v-sol{margin-top:18px;display:grid;gap:12px}
+#anv .v-sol div{display:flex;gap:14px;font-size:16px;line-height:1.5;color:#ececec;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s}
+#anv .v-sol div.v-vis{opacity:1;transform:none}
+#anv .v-sol u{text-decoration:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+#anv .v-m{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.1em}
+#anv .v-m sub{font-size:.7em}
+#anv .v-mbox{border:1px solid #3a3a3a;border-radius:14px;padding:14px;text-align:center;font-family:"Times New Roman",Times,serif;font-size:20px}
+#anv .v-crow{display:flex;align-items:center;gap:14px;border:1.5px solid #fff;border-radius:14px;padding:14px 16px;font-weight:700;font-size:16px;margin-top:14px}
+#anv .v-big{font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#anv .v-big small{font-size:28px;font-weight:500;color:#cfcfcf;letter-spacing:0;margin-left:6px}
+#anv .v-rsegs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:20px 0 12px}
+#anv .v-rsegs i{height:8px;border-radius:4px;background:#333;transition:background .3s}
+#anv .v-rsegs i.v-g{background:#1f9d55}
+#anv .v-rsegs i.v-r{background:#a8322f}
+#anv .v-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+#anv .v-stk{position:absolute;left:50%;top:6px;transform:translate(-50%,-80px);border:1.5px solid #555;border-radius:999px;padding:6px 20px 6px 8px;display:flex;align-items:center;gap:10px;background:#000;transition:transform .5s cubic-bezier(.3,1.4,.5,1);z-index:5}
+#anv .v-stk.v-down{transform:translate(-50%,0)}
+#anv .v-stk i{width:36px;height:36px;border-radius:50%;background:#1e3a5f;display:grid;place-items:center}
+#anv .v-stk small{display:block;font-size:11px;color:#a3a3a3;line-height:1.2}
+#anv .v-stk b{font-size:16px;line-height:1.2}
+#anv .v-sheet{position:absolute;left:0;right:0;bottom:0;background:#000;border-top:1.5px solid #fff;border-radius:26px 26px 0 0;padding:12px 20px 30px;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:6}
+#anv .v-sheet.v-up{transform:none}
+#anv .v-handle{width:40px;height:5px;border-radius:3px;background:#fff;margin:0 auto 16px}
+#anv .v-shade{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .4s;z-index:4}
+#anv .v-shade.v-up{opacity:1}
+#anv .v-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 22px}
+#anv .v-cc{position:relative;width:104px;height:140px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:12px 6px;font-weight:700;font-size:14px;line-height:1.25;opacity:0;transform:scale(.85);transition:opacity .3s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+#anv .v-cc.v-show{opacity:1;transform:none}
+#anv .v-cc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#anv .v-cc rect{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:500;stroke-dashoffset:500}
+#anv .v-cc.v-show rect{transition:stroke-dashoffset 1s ease .15s;stroke-dashoffset:0}
+#anv .v-cc small{font-size:12px;font-weight:600}
+#anv .v-cc .v-sq{width:24px;height:24px;border-radius:5px}
+#anv .v-btn.v-soft{background:#e5e5e5}
+#anv .v-beta{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 0;border-bottom:1px solid #222;margin:0 -18px}
+#anv .v-beta i{font-style:normal;border:1px solid #fff;border-radius:5px;padding:0 5px;font-size:11px}
+#anv .v-obj{border:1px solid #3a3a3a;border-radius:20px;padding:18px;margin-top:12px}
+#anv .v-obj h4{font-size:19px;font-weight:700;display:flex;align-items:flex-start;gap:8px}
+#anv .v-obj h4 span:nth-child(2){margin-left:auto;font-size:17px}
+#anv .v-sqs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 10px}
+#anv .v-objx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+#anv .v-objx>div{overflow:hidden}
+#anv .v-obj.v-open .v-objx{grid-template-rows:1fr}
+#anv .v-oline{font-size:15px;line-height:1.5;color:#e5e5e5;padding-top:10px;border-top:1px solid var(--line);margin-top:4px}
+#anv .v-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#anv .v-pill{border:1.5px solid #fff;border-radius:999px;padding:5px 11px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:background .25s,color .25s}
+#anv .v-pill.v-on3{background:#fff;color:#000}
+#anv .v-pill.v-on3 .v-sq{border-color:#000}
+#anv .v-pop{position:absolute;left:0;right:0;bottom:0;height:640px;background:#000;border-top:1.5px solid #fff;border-radius:26px 26px 0 0;padding:12px 18px 0;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:52}
+#anv .v-pop.v-up{transform:none}
+#anv .v-pie{display:block;margin:10px auto 12px;width:190px;height:190px}
+#anv .v-pie path{transition:fill .3s}
+#anv .v-pfoot{position:absolute;left:0;right:0;bottom:0;padding:12px 18px 30px;display:flex;align-items:center;gap:10px;background:#000;border-top:1px solid #222}
+#anv .v-pfoot .v-btn{flex:1}
+#anv .v-rb{width:46px;height:46px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;flex:none}
+#anv .v-srch{display:flex;align-items:center;gap:10px;color:#a3a3a3;font-size:16px;padding:6px 0 12px}
+#anv .v-crumb{font-size:14px;color:#cfcfcf;margin-bottom:12px}
+#anv .v-crumb b{color:#fff}
+#anv .v-ans{border:1.5px solid #fff;border-radius:20px;padding:16px}
+#anv .v-seg{display:flex;gap:4px;margin:8px 0 12px}
+#anv .v-seg span{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#cfcfcf}
+#anv .v-seg span:first-child{background:#fff;color:#000}
+#anv .v-price{font-size:36px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:12px}
+#anv .v-price small{font-size:13px;white-space:nowrap;font-weight:500;color:#cfcfcf;letter-spacing:0}
+#anv .v-price small b{color:#fff;font-variant-numeric:tabular-nums}
+#anv .v-chart{display:block;width:100%;height:110px;margin-top:8px}
+#anv .v-inp{border:1px solid #3a3a3a;border-radius:18px;margin-top:12px;overflow:hidden}
+#anv .v-inp div{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:15px}
+#anv .v-inp div+div{border-top:1px solid var(--line)}
+#anv .v-inp u{text-decoration:none;width:26px;height:26px;border:1px solid #555;border-radius:6px;display:grid;place-items:center;font-family:"Times New Roman",serif;font-style:italic;font-size:14px}
+#anv .v-inp b{margin-left:auto;border:1.5px solid #fff;border-radius:999px;padding:3px 12px;font-size:14px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+#anv .v-inp b.v-hot{background:#fff;color:#000}
+#anv .v-touch{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.8);z-index:80;opacity:0;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .3s;pointer-events:none}
+#anv .v-touch.v-vis{opacity:1}
+#anv .v-touch.v-tap{animation:v-tap .3s ease}
+@keyframes v-tap{50%{scale:.72;background:rgba(255,255,255,.6)}}
+@media (prefers-reduced-motion:reduce){#anv *{transition:none!important;animation:none!important}#anv .v-touch{display:none}}
+</style>
+
+<div class="v-fit" id="v-fit">
+<div class="v-phone"><div class="v-glass"><div class="v-dev" id="v-dev">
+  <div class="v-isl"></div>
+  <div class="v-stat"><span>9:41</span><span><svg class="v-i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8"/></svg><i class="v-bat"></i></span></div>
+
+  <!-- TODAY -->
+  <section class="v-scr" data-s="today"><div class="v-in">
+    <div class="v-row"><div class="v-logo">P</div><b style="font-size:19px">Exam P</b><span class="v-chev"></span><span class="v-sp"></span>
+      <svg class="v-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div class="v-av">AD</div></div>
+    <div class="v-row" style="margin:20px 0 16px"><span style="font-size:34px;font-weight:800">28</span><span style="font-size:19px;font-weight:600;margin-top:8px">days</span><span class="v-sp"></span>
+      <span style="font-size:15px">Thu, Jan 14</span><span class="v-out"><svg class="v-i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Edit plan</span></div>
+    <div class="v-card" id="v-tcard">
+      <div class="v-row"><b style="font-size:21px">Today</b><span class="v-sp"></span><span class="v-out" style="padding:7px 14px">25 min<span class="v-chev"></span></span></div>
+      <div class="v-week" id="v-week"></div>
+      <div class="v-pbar"><i id="v-tbar"></i></div>
+      <div style="margin-top:6px">
+        <div class="v-step"><svg class="v-i" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Read<span class="v-sp"></span><b>1</b><span class="v-chev"></span></div>
+        <div class="v-step" id="v-learn" style="flex-wrap:wrap"><svg class="v-i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Learn<span class="v-sp"></span><b>4</b><span class="v-chev" id="v-lchev"></span>
+          <div class="v-lrows" style="flex-basis:100%"><div id="v-lrows"></div></div></div>
+      </div>
+      <div class="v-btn" id="v-start" style="margin-top:8px"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 4l14 8-14 8z" fill="#000"/></svg>Start</div>
+    </div>
+    <div class="v-tiles"><div class="v-tile">Syllabus<span class="v-chev v-r" style="float:right;margin-top:5px"></span><b id="v-syl">0%</b><div class="v-pbar" style="height:6px"><i id="v-sylbar" style="background:#fff;width:2%"></i></div></div>
+      <div class="v-tile">Analytics<span class="v-chev v-r" style="float:right;margin-top:5px"></span><b>–</b></div></div>
+  </div></section>
+
+  <!-- PICKING YOUR QUESTIONS -->
+  <section class="v-scr" data-s="intro"><div class="v-in" style="height:100%;display:flex;flex-direction:column;padding-bottom:34px">
+    <div class="v-row" style="align-items:flex-start;margin-top:10px"><h2 style="font-size:30px;line-height:1.15;font-weight:800">Picking your<br>questions</h2><span class="v-sp"></span><span class="v-out" style="border-color:#555">Skip</span></div>
+    <p id="v-line" style="font-size:17px;color:#e5e5e5;margin-top:6px;min-height:24px"></p>
+    <div id="v-sess" style="opacity:0;transition:opacity .3s"><div class="v-lab"><span>Your session</span><span id="v-sessn">0 of 4</span></div><div id="v-sessrows"></div></div>
+    <div class="v-sp"></div>
+    <div id="v-all" style="opacity:0;transition:opacity .3s"><div class="v-lab"><span>All questions</span><span>5</span></div></div>
+    <div class="v-lab"><span>Today's concepts</span><span id="v-covn">0 of 4</span></div>
+    <div class="v-chips" id="v-chips"></div>
+  </div></section>
+
+  <!-- NEW CONCEPTS -->
+  <section class="v-scr" data-s="newc"><div class="v-in" style="padding-top:14px">
+    <svg class="v-i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <h2 style="font-size:30px;font-weight:800;margin-top:22px">New concepts</h2>
+    <p style="font-size:17px;margin-top:4px">Get one right to collect its card.</p>
+    <div class="v-list" id="v-newlist"></div>
+    <p class="v-row" style="font-size:15px;margin-top:14px;gap:8px"><span class="v-box v-plan"></span>In today's study plan</p>
+    <div class="v-btn" id="v-startquiz" style="position:absolute;left:18px;right:18px;bottom:30px">Start Quiz</div>
+  </div></section>
+
+  <!-- QUESTION -->
+  <section class="v-scr" data-s="question">
+    <div class="v-qtop"><svg class="v-i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><div class="v-logo v-sm">P</div><div class="v-segs" id="v-segs"><i></i><i></i><i></i><i></i></div><div class="v-dots"><i></i><i></i><i></i></div></div>
+    <div class="v-qbody" id="v-qbody">
+      <div class="v-stem"><p>An actuary compiles the following information about a portfolio of life insurance policies:</p>
+        <ul><li>i) There are 150 more policies on males than there are on females.</li><li>ii) There are 100 more policies on female nonsmokers than there are on male nonsmokers.</li><li>iii) There are 350 policies on smokers.</li></ul>
+        <p style="margin-top:12px">Calculate the number of policies on female smokers within this portfolio.</p></div>
+      <div class="v-opts" id="v-opts"></div>
+    </div>
+    <div class="v-fb" id="v-fb">
+      <div class="v-fbhead">Calculate the number of policies on fem…<span class="v-sp"></span><span class="v-chev"></span></div>
+      <div class="v-right"><span class="v-tk"></span><span>50</span><span>You</span></div>
+      <div class="v-sol" id="v-sol">
+        <div><u>1</u><span>Let <span class="v-m">M</span> = males, <span class="v-m">F</span> = females. <span class="v-m">M = F + 150</span>.</span></div>
+        <div><u>2</u><span>Let <span class="v-m">M<sub>S</sub>, F<sub>S</sub></span> = male/female smokers. <span class="v-m">M<sub>S</sub> + F<sub>S</sub> = 350</span>.</span></div>
+        <div><u>3</u><span>From (i): <span class="v-m">M<sub>NS</sub> − F<sub>NS</sub> = 150 − (M<sub>S</sub> − F<sub>S</sub>)</span>.</span></div>
+        <div><u>4</u><span>From (ii): <span class="v-m">M<sub>NS</sub> − F<sub>NS</sub> = −100</span>.</span></div>
+        <div><u>5</u><span>So <span class="v-m">M<sub>S</sub> − F<sub>S</sub> = 250</span>, and with <span class="v-m">M<sub>S</sub> + F<sub>S</sub> = 350</span>:</span></div>
+        <div style="display:block"><div class="v-mbox"><i>M<sub>S</sub></i> = 300, &nbsp; <i>F<sub>S</sub></i> = <b>50</b></div></div>
+      </div>
+    </div>
+    <div class="v-qfoot"><div class="v-btn v-dim" id="v-check">Check</div></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="v-scr" data-s="results"><div class="v-in" style="padding-top:14px">
+    <div class="v-row"><svg class="v-i" viewBox="0 0 24 24" style="color:#8a8a8a"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="v-sp"></span><span class="v-mut" style="font-size:15px">6 min</span></div>
+    <div class="v-stk" id="v-stk"><i><svg class="v-i" viewBox="0 0 24 24" style="width:18px;height:18px;color:#93c5fd"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0ZM20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg></i><span><small>Sticker unlocked</small><b>First Steps</b></span></div>
+    <div class="v-big" style="margin-top:34px"><span id="v-score">0</span><small>of 4</small></div>
+    <div class="v-rsegs" id="v-rsegs"><i></i><i></i><i></i><i></i></div>
+    <p style="font-size:15px;color:#cfcfcf"><span class="v-dot" style="background:#1f9d55"></span><b style="color:#fff">3</b> correct &nbsp;&nbsp; <span class="v-dot" style="background:#a8322f"></span><b style="color:#fff">1</b> incorrect</p>
+    <h3 style="font-size:18px;margin:24px 0 10px;color:#cfcfcf">To fix</h3>
+    <div class="v-row" style="align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line)"><span class="v-dot" style="background:#a8322f;margin-top:7px"></span><div style="flex:1"><b style="font-size:16px">Probability Rules</b><div class="v-mut" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px">In a certain game of chance, a square board with area 1…</div></div><span class="v-chev v-r"></span></div>
+    <h3 style="font-size:18px;margin:22px 0 10px;color:#cfcfcf">Levelled up</h3>
+    <div id="v-lvl"></div>
+    <div class="v-btn" style="position:absolute;left:18px;right:18px;bottom:30px;background:#000;color:#fff;border:1.5px solid #fff" id="v-back">Back to Today</div>
+    <div class="v-shade" id="v-shade"></div>
+    <div class="v-sheet" id="v-sheet1"><div class="v-handle"></div><h3 style="font-size:23px;font-weight:800">4 concepts levelled up</h3><div class="v-cards" id="v-cards"></div><div class="v-btn v-soft" id="v-cont1">Continue</div></div>
+    <div class="v-sheet" id="v-sheet2"><div class="v-handle"></div>
+      <div class="v-row" style="gap:14px"><svg class="v-i" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b style="font-size:52px;font-weight:800" id="v-streak">3</b><span style="font-size:22px;font-weight:600">day streak</span></div>
+      <div class="v-week" id="v-sweek" style="margin:18px 0 22px"></div>
+      <div class="v-btn v-soft" id="v-cont2">Continue</div></div>
+  </div></section>
+
+  <!-- LEARN: the exam page -->
+  <section class="v-scr" data-s="learn"><div class="v-in">
+    <div class="v-row"><svg class="v-i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><div class="v-logo">P</div><b style="font-size:19px">Exam P-1</b><span class="v-chev"></span><span class="v-sp"></span><svg class="v-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div class="v-av">AD</div></div>
+    <div class="v-beta" style="margin-top:12px"><i>Beta</i>This exam is in Beta<span class="v-chev v-r" style="width:6px;height:6px"></span></div>
+    <h2 style="font-size:30px;font-weight:800;margin-top:20px">Exam P-1</h2>
+    <p style="font-size:16px;margin-top:4px">Probability</p><p style="font-size:16px;margin-top:4px">30 questions · 3 hours</p>
+    <div class="v-row" style="margin:14px 0"><b style="font-size:22px" id="v-epct">2%</b><div class="v-pbar" style="flex:1"><i style="background:#fff;width:2%" id="v-ebar"></i></div><span style="font-size:15px">27 days</span></div>
+    <div class="v-row" style="gap:8px"><span class="v-out" style="font-size:14px"><svg class="v-i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>Official syllabus</span><span class="v-out" style="font-size:14px"><svg class="v-i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Dates and fees</span></div>
+    <div class="v-obj" id="v-obj"><h4><span>General Probability</span><span>2%</span><span class="v-chev" id="v-ochev"></span></h4>
+      <div class="v-sqs" id="v-osqs"></div><p style="font-size:15px">23–30% of the exam</p>
+      <div class="v-objx"><div><p class="v-oline" style="margin-top:12px">1. Define set functions, Venn diagrams, sample space, and events. Define probability as a set function on a collection of events and state the basic axioms of probability.</p>
+        <div class="v-pills" id="v-pills"></div></div></div></div>
+    <div class="v-obj"><h4><span>Univariate Random Variables</span><span>0%</span><span class="v-chev"></span></h4></div>
+  </div>
+  <div class="v-pop" id="v-pop"><div class="v-handle"></div>
+    <div class="v-row"><h2 style="font-size:28px;font-weight:800">Probability</h2><span class="v-sp"></span><span class="v-out" style="font-size:14px"><span class="v-sq v-l1"></span>Level 1</span><span class="v-out" style="padding:6px 10px;border-color:#555">···</span></div>
+    <svg class="v-pie" id="v-pie" viewBox="40 80 280 280"></svg>
+    <p style="font-size:16px;line-height:1.6;color:#ececec">A <b>Probability</b> is a measure of how likely an <span class="v-u">event</span> is to occur. Probabilities are assigned by a <span class="v-u">set function</span> <span class="v-m">P</span> that maps each event <span class="v-m">E</span> in a <span class="v-u">sample space</span> <span class="v-m">S</span> to a real number <span class="v-m">P</span>(<span class="v-m">E</span>) between 0 and 1.</p>
+    <div class="v-pfoot"><span class="v-rb"><svg class="v-i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span><div class="v-btn"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4l14 8-14 8z" fill="#000"/></svg>Practice <span style="font-weight:500">84 questions</span></div><span class="v-rb"><svg class="v-i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></div>
+  </div></section>
+
+  <!-- APPLY: a tool -->
+  <section class="v-scr" data-s="apply"><div class="v-in" id="v-apin" style="transition:transform .7s cubic-bezier(.2,.8,.2,1)">
+    <div class="v-srch"><svg class="v-i" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search tools</div>
+    <div class="v-crumb">… <span class="v-chev v-r" style="width:6px;height:6px"></span> Financial mathematics <span class="v-chev v-r" style="width:6px;height:6px"></span> <b>Bond Price</b></div>
+    <div class="v-ans">
+      <div class="v-row"><div><div style="font-size:13px;color:#cfcfcf">Financial mathematics</div><b style="font-size:17px">Bond Price</b></div></div>
+      <div style="font-size:13px;font-weight:600;margin-top:10px">Solve for</div>
+      <div class="v-seg"><span>Price</span><span>Yield</span><span>Coupon</span><span>Term</span></div>
+      <div class="v-price"><span id="v-pr">1,077.95</span><small><span class="v-m">P − C</span> <span id="v-pl">Premium</span> <b id="v-pm">77.95</b></small></div>
+      <div style="font-size:14px;color:#cfcfcf;margin-top:4px"><span class="v-m" style="color:#fff">j</span> Yield per coupon <b style="color:#fff" id="v-pj">2.50%</b></div>
+      <svg class="v-chart" id="v-chart" viewBox="0 0 300 110" preserveAspectRatio="none"></svg>
+    </div>
+    <div style="font-size:15px;font-weight:700;margin-top:14px">Inputs</div>
+    <div class="v-inp">
+      <div><u>F</u>Face amount<b>1,000</b></div>
+      <div><u>r</u>Coupon rate<b>6%</b></div>
+      <div><u>C</u>Redemption value<b>1,000</b></div>
+      <div><u>T</u>Years to maturity<b>10</b></div>
+      <div><u>i</u>Yield, convertible m-thly<b id="v-yi">5%</b></div>
+    </div>
+  </div></section>
+
+  <nav class="v-nav" id="v-nav">
+    <div data-p="today"><svg class="v-i" viewBox="0 0 24 24"><rect class="v-fl" x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Today</div>
+    <div data-p="learn"><svg class="v-i" viewBox="0 0 24 24"><path class="v-fl" d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Learn</div>
+    <div data-p="practice"><svg class="v-i" viewBox="0 0 24 24"><path class="v-fl" d="M6 4l14 8-14 8z"/></svg>Practice</div>
+    <div data-p="apply"><svg class="v-i" viewBox="0 0 24 24"><path class="v-fl" d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094M8.5 2h7"/></svg>Apply</div>
+  </nav>
+  <div class="v-touch" id="v-touch"></div>
+  <div class="v-home"></div>
+</div></div></div>
+</div>
+
+<script>
+{
+  const root = document.getElementById('anv');
+  const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+  const dev = $('#v-dev'), touch = $('#v-touch'), nav = $('#v-nav');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sq = l => `<span class="v-sq${l ? ' v-l' + l : ''}"></span>`;
+
+  // ---- fixed content, all of it the app's own ----
+  const TODAY = ['Probability', 'Set Function', 'Venn Diagram', 'Sample Space'];
+  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const week = (studied, el) => { el.innerHTML = days.map((d, i) => `<div><i class="${i < studied ? 'v-did' : ''}${i === 3 ? ' v-now' : ''}"></i>${i === 3 ? '<b>' + d + '</b>' : d}</div>`).join(''); };
+  week(3, $('#v-week'));
+  $('#v-lrows').innerHTML = TODAY.map(c => `<div class="v-lrow"><s>${c}</s><span class="v-sp"></span><span class="v-chev v-r"></span><span class="v-ck"></span></div>`).join('');
+  $('#v-chips').innerHTML = TODAY.map(c => `<span class="v-chip">${c}<em>New</em></span>`).join('');
+  $('#v-newlist').innerHTML = [['Venn Diagram', 1], ['Set Function', 1], ['Probability', 1], ['Sample Space', 1], ['Set Theory', 0], ['Event', 0]]
+    .map(([c, p]) => `<div><span class="v-box${p ? ' v-plan' : ''}"></span>${c}</div>`).join('');
+  $('#v-opts').innerHTML = ['50', '100', '200', '250', '300'].map((v, i) => `<div class="v-opt" data-o="${i}"><b>${'ABCDE'[i]}</b>${v}</div>`).join('');
+  $('#v-cards').innerHTML = ['Venn Diagram', 'Set Function', 'Sample Space', 'Probability'].map(c =>
+    `<div class="v-cc"><svg viewBox="0 0 104 140" preserveAspectRatio="none"><rect x="1" y="1" width="102" height="138" rx="14"/></svg><span>${c}</span>${sq(1)}<small>Collected</small></div>`).join('');
+  $('#v-lvl').innerHTML = ['Venn Diagram', 'Set Function'].map(c => `<div class="v-row" style="padding:8px 0;font-size:16px">${c}<span class="v-sp"></span>${sq(0)}<span class="v-mut">→</span>${sq(1)}</div>`).join('');
+  // General Probability: 19 concepts on the exam page
+  $('#v-osqs').innerHTML = Array.from({ length: 19 }, () => sq(0)).join('');
+  $('#v-pills').innerHTML = [['Set Function', 1], ['Venn Diagram', 1], ['Sample Space', 1], ['Event', 0], ['Probability', 1], ['Axioms of Probability', 0]]
+    .map(([c, l]) => `<span class="v-pill" data-c="${c}">${c}${sq(l)}</span>`).join('');
+  // the concept page's figure: twelve equally likely outcomes, five of them the event E
+  {
+    const cx = 180, cy = 219, r = 124; let h = '';
+    for (let k = 0; k < 12; k++) {
+      const a0 = -Math.PI / 2 + k * Math.PI / 6, a1 = a0 + Math.PI / 6;
+      const p = a => (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2);
+      h += `<path data-k="${k}" d="M${cx},${cy} L${p(a0)} A${r},${r} 0 0 1 ${p(a1)} Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+    }
+    h += `<text x="254" y="206" text-anchor="middle" font-weight="700" font-size="20" fill="#000" opacity="0" id="v-pieE">E</text><text x="180" y="374" text-anchor="middle" font-weight="700" font-size="18" fill="#fff">5 of 12</text>`;
+    $('#v-pie').innerHTML = h;
+  }
+
+  // Bond Price, the app's defaults: face 1,000, 6% coupons twice a year, redeemed at 1,000 in 10 years
+  const bond = i => { const j = i / 2, N = 20, v = (1 + j) ** -N; return 30 * (1 - v) / j + 1000 * v; };
+  const fmt = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const I0 = 0.0001, I1 = 0.11, B0 = bond(I1) * .96, B1 = bond(I0) * 1.02;
+  const cx = i => (i - I0) / (I1 - I0) * 300, cy = b => 104 - (b - B0) / (B1 - B0) * 98;
+  {
+    let d = '';
+    for (let k = 0; k <= 50; k++) { const i = I0 + (I1 - I0) * k / 50; d += (k ? 'L' : 'M') + cx(i).toFixed(1) + ' ' + cy(bond(i)).toFixed(1); }
+    $('#v-chart').innerHTML = `<path d="M0 ${cy(1000).toFixed(1)}H300" stroke="#555" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2"/><circle id="v-cd" r="5" fill="#fff"/><text id="v-ct" font-size="12" font-weight="700" fill="#fff"></text>`;
+  }
+  const setYield = i => {
+    const P = bond(i), prem = P - 1000;
+    $('#v-pr').textContent = fmt(P); $('#v-pm').textContent = fmt(Math.abs(prem));
+    $('#v-pl').textContent = prem >= 0 ? 'Premium' : 'Discount';
+    $('#v-pl').previousElementSibling.textContent = prem >= 0 ? 'P − C' : 'C − P';
+    $('#v-pj').textContent = fmt(i * 50) + '%';
+    $('#v-yi').textContent = (Math.round(i * 10000) / 100) + '%';
+    const x = cx(i), y = cy(P), t = $('#v-ct');
+    $('#v-cd').setAttribute('cx', x); $('#v-cd').setAttribute('cy', y);
+    t.textContent = `${fmt(P)} at ${fmt(i * 100)}%`; t.setAttribute('x', Math.min(x + 8, 190)); t.setAttribute('y', y - 9);
+  };
+
+  // ---- the player ----
+  let run = 0;
+  const sleep = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej('stop')), ms));
+  const k = () => dev.getBoundingClientRect().width / 375 || 1;
+  const at = el => { const d = dev.getBoundingClientRect(), r = el.getBoundingClientRect(), s = k(); return [(r.left - d.left + r.width / 2) / s, (r.top - d.top + r.height / 2) / s]; };
+  async function tap(el, id, then) {
+    const [x, y] = at(el);
+    touch.style.transform = `translate(${x}px,${y}px)`; touch.classList.add('v-vis');
+    await sleep(600, id);
+    touch.classList.remove('v-tap'); void touch.offsetWidth; touch.classList.add('v-tap');
+    el.classList.add('v-press'); setTimeout(() => el.classList.remove('v-press'), 150);
+    then && then();
+    await sleep(250, id);
+  }
+  const lift = () => touch.classList.remove('v-vis');
+  let shown = null;
+  function show(name, from = 'r', place = null) {
+    $$('.v-scr').forEach(s => {
+      const me = s.dataset.s === name;
+      if (me) { s.classList.remove('v-on', 'v-from-r', 'v-from-l'); s.classList.add('v-from-' + from); void s.offsetWidth; s.classList.add('v-on'); s.classList.remove('v-from-' + from); }
+      else if (s.dataset.s === shown) s.classList.remove('v-on');
+    });
+    shown = name;
+    nav.classList.toggle('v-hide', !place);
+    $$('.v-nav div').forEach(n => n.classList.toggle('v-cur', n.dataset.p === place));
+  }
+  const count = (el, to, ms) => { const t0 = performance.now(); const f = n => { const p = Math.min(1, (n - t0) / ms); el.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+  function reset() {
+    lift();
+    $('#v-tcard').classList.remove('v-open'); $('#v-lchev').classList.remove('v-u');
+    $$('.v-lrow').forEach(r => r.classList.remove('v-done')); $('#v-tbar').style.width = '0';
+    $$('.v-chip').forEach(c => c.classList.remove('v-dealt', 'v-lit')); $('#v-line').textContent = '';
+    $('#v-sess').style.opacity = 0; $('#v-all').style.opacity = 0; $('#v-sessrows').innerHTML = ''; $('#v-sessn').textContent = '0 of 4'; $('#v-covn').textContent = '0 of 4';
+    $$('.v-opt').forEach(o => o.classList.remove('v-sel')); $('#v-check').classList.add('v-dim'); $('#v-check').textContent = 'Check';
+    $('#v-qbody').classList.remove('v-gone'); $('#v-fb').classList.remove('v-on2'); $$('#v-sol > div').forEach(d => d.classList.remove('v-vis'));
+    $$('#v-segs i').forEach((s, i) => s.className = i === 0 ? 'v-c' : '');
+    $$('#v-rsegs i').forEach(s => s.className = ''); $('#v-score').textContent = '0'; $('#v-stk').classList.remove('v-down');
+    ['#v-sheet1', '#v-sheet2', '#v-shade'].forEach(s => $(s).classList.remove('v-up')); $$('.v-cc').forEach(c => c.classList.remove('v-show'));
+    week(3, $('#v-sweek')); $('#v-streak').textContent = '3';
+    $('#v-obj').classList.remove('v-open'); $('#v-ochev').classList.remove('v-u'); $$('.v-pill').forEach(p => p.classList.remove('v-on3'));
+    $$('#v-osqs .v-sq').forEach(s => s.className = 'v-sq'); $('#v-pop').classList.remove('v-up');
+    $$('#v-pie path').forEach(p => p.setAttribute('fill', 'none')); $('#v-pieE').setAttribute('opacity', 0);
+    setYield(0.05); $('#v-apin').style.transform = '';
+  }
+
+  async function play(id) {
+    reset();
+    // 1. Today: the session, built for the day
+    show('today', 'r', 'today');
+    if (reduce) return;
+    await sleep(1600, id);
+    await tap($('#v-learn'), id, () => { $('#v-tcard').classList.add('v-open'); $('#v-lchev').classList.add('v-u'); });
+    await sleep(900, id);
+    $('#v-tcard').classList.remove('v-open'); $('#v-lchev').classList.remove('v-u');
+    await sleep(500, id);
+    await tap($('#v-start'), id);
+    lift();
+
+    // 2. Picking your questions
+    show('intro', 'r');
+    await sleep(500, id);
+    $('#v-line').textContent = "Today's concepts.";
+    for (const c of $$('.v-chip')) { c.classList.add('v-dealt'); await sleep(220, id); }
+    await sleep(500, id);
+    $('#v-line').innerHTML = '<b>5 questions</b> on them.'; $('#v-all').style.opacity = 1;
+    await sleep(900, id);
+    $('#v-line').textContent = "Covering today's concepts."; $('#v-sess').style.opacity = 1;
+    const picks = [['Sample question 296', ['Venn Diagram', 'Set Function']], ['Sample question 153', ['Sample Space']], ['Sample question 92', ['Probability']], ['Sample question 108', []]];
+    let covered = 0;
+    for (const [n, [label, cov]] of picks.entries()) {
+      const row = document.createElement('div'); row.className = 'v-qrow';
+      row.innerHTML = `<u>${n + 1}</u>${label}${cov.length ? `<em>+${cov.length} new</em>` : ''}`;
+      $('#v-sessrows').appendChild(row); void row.offsetWidth; row.classList.add('v-in2');
+      $('#v-sessn').textContent = `${n + 1} of 4`;
+      await sleep(300, id);
+      for (const c of cov) { $$('.v-chip')[TODAY.indexOf(c)].classList.add('v-lit'); covered++; $('#v-covn').textContent = `${covered} of 4`; }
+      await sleep(450, id);
+    }
+    await sleep(700, id);
+
+    // 3. New concepts, then Start Quiz
+    show('newc', 'r');
+    await sleep(1300, id);
+    await tap($('#v-startquiz'), id);
+    lift();
+
+    // 4. The question: pick, Check, the worked solution
+    show('question', 'r');
+    await sleep(1500, id);
+    const A = $('[data-o="0"]');
+    await tap(A, id, () => { A.classList.add('v-sel'); $('#v-check').classList.remove('v-dim'); });
+    await sleep(400, id);
+    await tap($('#v-check'), id, () => {
+      $('#v-qbody').classList.add('v-gone'); $('#v-fb').classList.add('v-on2'); $$('#v-segs i')[0].className = 'v-g';
+      $('#v-check').textContent = 'Next';
+    });
+    lift();
+    for (const d of $$('#v-sol > div')) { await sleep(260, id); d.classList.add('v-vis'); }
+    await sleep(1200, id);
+    await tap($('#v-check'), id);
+    lift();
+    // the rest of the session, fast
+    for (const [i, c] of [[1, 'v-g'], [2, 'v-g'], [3, 'v-r']]) { $$('#v-segs i')[i].className = 'v-c'; await sleep(260, id); $$('#v-segs i')[i].className = c; }
+    await sleep(400, id);
+
+    // 5. Results: the score, the cards collected, the streak
+    show('results', 'r');
+    ['v-g', 'v-g', 'v-g', 'v-r'].forEach((c, i) => setTimeout(() => { if (id === run) $$('#v-rsegs i')[i].className = c; }, 200 + i * 120));
+    count($('#v-score'), 3, 700);
+    await sleep(500, id);
+    $('#v-shade').classList.add('v-up'); $('#v-sheet1').classList.add('v-up');
+    await sleep(350, id);
+    $('#v-stk').classList.add('v-down');
+    for (const c of $$('.v-cc')) { c.classList.add('v-show'); await sleep(260, id); }
+    await sleep(1300, id);
+    await tap($('#v-cont1'), id, () => $('#v-sheet1').classList.remove('v-up'));
+    await sleep(300, id);
+    $('#v-sheet2').classList.add('v-up');
+    await sleep(700, id);
+    week(4, $('#v-sweek')); $('#v-streak').textContent = '4';
+    await sleep(1200, id);
+    await tap($('#v-cont2'), id, () => { $('#v-sheet2').classList.remove('v-up'); $('#v-shade').classList.remove('v-up'); });
+    await sleep(700, id);
+    await tap($('#v-back'), id);
+    lift();
+
+    // 6. Back on Today: the ticks land
+    show('today', 'l', 'today');
+    $('#v-tcard').classList.add('v-open'); $('#v-lchev').classList.add('v-u');
+    await sleep(700, id);
+    for (const r of $$('.v-lrow').slice(0, 3)) { r.classList.add('v-done'); $('#v-tbar').style.width = (parseFloat($('#v-tbar').style.width) || 0) + 25 + '%'; await sleep(450, id); }
+    await sleep(1400, id);
+
+    // 7. Learn: the exam's study guide, a concept in the reader
+    await tap($('[data-p="learn"]'), id);
+    lift();
+    show('learn', 'r', 'learn');
+    await sleep(700, id);
+    $$('#v-osqs .v-sq').slice(0, 4).forEach((s, i) => setTimeout(() => { if (id === run) s.classList.add('v-l1'); }, i * 150));
+    await sleep(1100, id);
+    await tap($('#v-obj h4'), id, () => { $('#v-obj').classList.add('v-open'); $('#v-ochev').classList.add('v-u'); });
+    await sleep(900, id);
+    const pill = $('[data-c="Probability"]');
+    await tap(pill, id, () => pill.classList.add('v-on3'));
+    lift();
+    $('#v-pop').classList.add('v-up');
+    await sleep(500, id);
+    for (const p of $$('#v-pie path').slice(0, 5)) { p.setAttribute('fill', '#fff'); await sleep(140, id); }
+    $('#v-pieE').setAttribute('opacity', 1);
+    await sleep(2200, id);
+    $('#v-pop').classList.remove('v-up');
+    await sleep(500, id);
+
+    // 8. Apply: a calculator, run as the inputs change
+    await tap($('[data-p="apply"]'), id);
+    lift();
+    show('apply', 'r', 'apply');
+    await sleep(1000, id);
+    $('#v-apin').style.transform = 'translateY(-150px)';
+    await sleep(800, id);
+    const yi = $('#v-yi');
+    await tap(yi, id, () => yi.classList.add('v-hot'));
+    lift();
+    for (const i of [0.0475, 0.045, 0.0425, 0.04, 0.0425, 0.045, 0.0475, 0.05, 0.0525, 0.055, 0.0575, 0.06, 0.0625, 0.065]) { setYield(i); await sleep(230, id); }
+    yi.classList.remove('v-hot');
+    await sleep(2200, id);
+    play(++run).catch(() => {});
+  }
+
+  // fit the phone to its column
+  const fit = $('#v-fit');
+  const size = () => { const w = Math.min(340, root.clientWidth || 340); const s = w / 340; fit.style.width = w + 'px'; fit.style.height = 704 * s + 'px'; root.querySelector('.v-phone').style.setProperty('--k', s); };
+  new ResizeObserver(size).observe(root); size();
+
+  // play only while on screen; start over when it comes back
+  let on = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) { on = true; play(++run).catch(() => {}); }
+    else if (!e.isIntersecting && on) { on = false; run++; }
+  }, { threshold: 0.25 }).observe(root);
+}
+</script>
+</div>
+<!-- END -->

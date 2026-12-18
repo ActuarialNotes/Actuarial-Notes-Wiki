@@ -189,10 +189,7 @@
 #anv .v-inp u{text-decoration:none;width:26px;height:26px;border:1px solid #555;border-radius:6px;display:grid;place-items:center;font-family:"Times New Roman",serif;font-style:italic;font-size:14px}
 #anv .v-inp b{margin-left:auto;border:1.5px solid #fff;border-radius:999px;padding:3px 12px;font-size:14px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
 #anv .v-inp b.v-hot{background:#fff;color:#000}
-#anv .v-touch{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.8);z-index:80;opacity:0;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .3s;pointer-events:none}
-#anv .v-touch.v-vis{opacity:1}
-#anv .v-touch.v-tap{animation:v-tap .3s ease}
-@keyframes v-tap{50%{scale:.72;background:rgba(255,255,255,.6)}}
+#anv .v-touch{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:80;opacity:0;pointer-events:none;will-change:translate,opacity,scale}
 @media (prefers-reduced-motion:reduce){#anv *{transition:none!important;animation:none!important}#anv .v-touch{display:none}}
 </style>
 
@@ -405,16 +402,55 @@
   const sleep = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej('stop')), ms));
   const k = () => dev.getBoundingClientRect().width / 375 || 1;
   const at = el => { const d = dev.getBoundingClientRect(), r = el.getBoundingClientRect(), s = k(); return [(r.left - d.left + r.width / 2) / s, (r.top - d.top + r.height / 2) / s]; };
+  // The finger: moved frame by frame on a soft arc, eased in and out, pressed and released
+  // like a fingertip, and lifted away as it fades. One motion at a time; a new one takes over.
+  const F = { x: 300, y: 700, o: 0, s: 1, job: 0 };
+  const paint = () => { touch.style.translate = `${F.x}px ${F.y}px`; touch.style.opacity = F.o; touch.style.scale = F.s; };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  function animate(to, ms, curve = ease, straight = false) {
+    const job = ++F.job, from = { ...F };
+    // bend the path a little, to one side of the straight line, as a hand moves
+    const dx = (to.x ?? F.x) - from.x, dy = (to.y ?? F.y) - from.y, bend = Math.min(40, Math.hypot(dx, dy) * .18);
+    const len = Math.hypot(dx, dy) || 1, nx = straight ? 0 : -dy / len * bend, ny = straight ? 0 : dx / len * bend;
+    return new Promise(res => {
+      const t0 = performance.now();
+      const step = now => {
+        if (job !== F.job) return res();
+        const p = Math.min(1, (now - t0) / ms), e = curve(p), arc = 4 * e * (1 - e);
+        if (to.x != null) { F.x = from.x + dx * e + nx * arc; F.y = from.y + dy * e + ny * arc; }
+        if (to.o != null) F.o = from.o + (to.o - from.o) * Math.min(1, p * 1.6);
+        if (to.s != null) F.s = from.s + (to.s - from.s) * e;
+        paint();
+        p < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
   async function tap(el, id, then) {
     const [x, y] = at(el);
-    touch.style.transform = `translate(${x}px,${y}px)`; touch.classList.add('v-vis');
-    await sleep(600, id);
-    touch.classList.remove('v-tap'); void touch.offsetWidth; touch.classList.add('v-tap');
-    el.classList.add('v-press'); setTimeout(() => el.classList.remove('v-press'), 150);
+    if (F.o < .05) { F.x = x + 34; F.y = y + 90; F.s = 1.15; paint(); await animate({ x, y, o: 1, s: 1 }, 520); }
+    else await animate({ x, y }, Math.min(720, 320 + Math.hypot(x - F.x, y - F.y) * .9));
+    if (id !== run) throw 'stop';
+    await sleep(110, id);
+    await animate({ s: .8 }, 110);
+    el.classList.add('v-press');
     then && then();
-    await sleep(250, id);
+    await animate({ s: 1 }, 170);
+    el.classList.remove('v-press');
+    await sleep(120, id);
   }
-  const lift = () => touch.classList.remove('v-vis');
+  // a swipe: press at the point, drag by dy while the page follows, let go
+  async function swipe(el, dy, id, during) {
+    const [x, y] = at(el);
+    if (F.o < .05) { F.x = x + 30; F.y = y + 70; F.s = 1.15; paint(); await animate({ x, y, o: 1, s: 1 }, 480); }
+    else await animate({ x, y }, 500);
+    await animate({ s: .85 }, 120);
+    during && during();
+    await animate({ x, y: y + dy }, 700, t => 1 - (1 - t) ** 4, true);
+    await animate({ s: 1 }, 150);
+    if (id !== run) throw 'stop';
+  }
+  const lift = () => { animate({ x: F.x + 26, y: F.y + 60, o: 0, s: 1.1 }, 420); };
   let shown = null;
   function show(name, from = 'r', place = null) {
     $$('.v-scr').forEach(s => {
@@ -429,7 +465,7 @@
   const count = (el, to, ms) => { const t0 = performance.now(); const f = n => { const p = Math.min(1, (n - t0) / ms); el.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
 
   function reset() {
-    lift();
+    F.job++; F.o = 0; paint();
     $('#v-tcard').classList.remove('v-open'); $('#v-lchev').classList.remove('v-u');
     $$('.v-lrow').forEach(r => r.classList.remove('v-done')); $('#v-tbar').style.width = '0';
     $$('.v-chip').forEach(c => c.classList.remove('v-dealt', 'v-lit')); $('#v-line').textContent = '';
@@ -559,8 +595,8 @@
     lift();
     show('apply', 'r', 'apply');
     await sleep(1000, id);
-    $('#v-apin').style.transform = 'translateY(-150px)';
-    await sleep(800, id);
+    await swipe($('#v-pj'), -150, id, () => { $('#v-apin').style.transform = 'translateY(-150px)'; });
+    await sleep(250, id);
     const yi = $('#v-yi');
     await tap(yi, id, () => yi.classList.add('v-hot'));
     lift();

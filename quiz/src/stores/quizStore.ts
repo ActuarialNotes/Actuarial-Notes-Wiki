@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { questionCredit } from '@/lib/parser'
 import type { Question, QuizMode, SelfGrade } from '@/lib/parser'
 import { supabase } from '@/lib/supabase'
-import { creditedLinks, FRESH_AFTER_DAYS, isFreshAnswer, laterAnswer, localAnsweredAt, noteLocalAnswered } from '@/lib/masteryCredit'
+import { creditedLinks, FRESH_LOOKBACK_DAYS, laterAnswer, localAnsweredAt, noteLocalAnswered } from '@/lib/masteryCredit'
 import { applyAnswer, decayIfStale, emptyRecord, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { slugForLink } from '@/lib/conceptMatch'
@@ -100,8 +100,8 @@ function creditedConceptsForQuestion(q: Question): string[] {
 /**
  * When each of `questions` was last answered before now: this browser's record,
  * and for an account its answers in the database, the later of the two. An
- * answer counts toward a level only on a question answered outside the window
- * (`isFreshAnswer`). A failed read leaves the browser's record.
+ * answer counts toward a level only on a question fresh for the concept's level
+ * (`isFreshFor`). A failed read leaves the browser's record.
  */
 async function answeredBefore(userId: string | null, questions: readonly Question[]): Promise<Map<string, string>> {
   const local = localAnsweredAt(userId ?? '')
@@ -109,7 +109,7 @@ async function answeredBefore(userId: string | null, questions: readonly Questio
   const seen = new Map([...local].filter(([id]) => ids.has(id)))
   if (!userId || ids.size === 0) return seen
   try {
-    const since = new Date(Date.now() - FRESH_AFTER_DAYS * 24 * 60 * 60 * 1000).toISOString()
+    const since = new Date(Date.now() - FRESH_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString()
     const { data, error } = await supabase
       .from('question_responses')
       .select('question_id, answered_at')
@@ -236,8 +236,7 @@ async function upsertMasteryFromResponses(
   // Group answer events by (exam_id, concept_slug). Within a single quiz a
   // concept may be touched multiple times — fold them in question order so
   // streak/state arithmetic is deterministic.
-  const events: Array<{ examId: string; conceptSlug: string; isCorrect: boolean; isHard: boolean; fresh: boolean }> = []
-  const answeredNow = new Date()
+  const events: Array<{ examId: string; conceptSlug: string; isCorrect: boolean; isHard: boolean; lastAnsweredAt: string | null }> = []
   for (const q of questions) {
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
@@ -245,9 +244,9 @@ async function upsertMasteryFromResponses(
     if (chosen === undefined) continue
     const isCorrect = effectiveIsCorrect(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
-    const fresh = isFreshAnswer(answeredAt.get(q.id), answeredNow)
+    const lastAnsweredAt = answeredAt.get(q.id) ?? null
     for (const conceptSlug of creditedConceptsForQuestion(q)) {
-      events.push({ examId, conceptSlug, isCorrect, isHard, fresh })
+      events.push({ examId, conceptSlug, isCorrect, isHard, lastAnsweredAt })
     }
   }
   if (events.length === 0) return []
@@ -314,7 +313,7 @@ async function upsertMasteryFromResponses(
   for (const ev of events) {
     const key = `${ev.examId}::${ev.conceptSlug}`
     const prev = byKey.get(key)!
-    const next = applyAnswer(prev, { isCorrect: ev.isCorrect, isHard: ev.isHard, at: now, fresh: ev.fresh })
+    const next = applyAnswer(prev, { isCorrect: ev.isCorrect, isHard: ev.isHard, at: now, lastAnsweredAt: ev.lastAnsweredAt })
     byKey.set(key, next)
     appendStep(paths, key, preStates.get(key)!, next.state)
   }
@@ -503,12 +502,12 @@ function computeMasteryTransitions(
     if (!examId) continue
     const isCorrect = effectiveIsCorrect(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
-    const fresh = isFreshAnswer(answeredAt.get(q.id), now)
+    const lastAnsweredAt = answeredAt.get(q.id) ?? null
 
     for (const conceptSlug of creditedConceptsForQuestion(q)) {
       const key = `${examId}::${conceptSlug.toLowerCase()}`
       const current = simulated.get(key) ?? bySlug.get(key) ?? emptyRecord('', examId, conceptSlug)
-      const next = applyAnswer(current, { isCorrect, isHard, at: now, fresh })
+      const next = applyAnswer(current, { isCorrect, isHard, at: now, lastAnsweredAt })
       simulated.set(key, next)
       const raw = bySlug.get(key)
       appendStep(paths, key, raw ? decayIfStale(raw, now).state : 'new', next.state)

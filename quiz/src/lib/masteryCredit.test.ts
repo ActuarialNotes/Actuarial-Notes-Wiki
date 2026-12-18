@@ -6,7 +6,8 @@ import {
   creditedLinks,
   creditedLinksFor,
   FRESH_AFTER_DAYS,
-  isFreshAnswer,
+  isFreshFor,
+  MIN_MAIN_QUESTIONS,
   laterAnswer,
   linkKey,
   localAnsweredAt,
@@ -54,11 +55,18 @@ describe('creditedLinksFor', () => {
   ]
   const mains = mainConceptsByExam(bank)
 
-  it('credits the main concept and the tagged concepts no question mainly tests', () => {
-    // Frequency is b's main concept, so a's answer leaves it alone; Exposure
-    // Base is the main concept only of a question kept off the syllabus.
-    expect(creditedLinksFor(bank[0], mains)).toEqual(['Concepts/Pure+Premium', 'Concepts/Exposure+Base'])
+  it('credits the main concept and the tagged concepts few questions mainly test', () => {
+    // Frequency is the main concept of b alone, fewer than MIN_MAIN_QUESTIONS,
+    // so a's answer credits it too; Exposure Base is the main concept only of a
+    // question kept off the syllabus.
+    expect(creditedLinksFor(bank[0], mains)).toEqual(['Concepts/Pure+Premium', 'Concepts/Frequency', 'Concepts/Exposure+Base'])
     expect(creditedLinksFor(bank[1], mains)).toEqual(['Concepts/Frequency', 'Concepts/Severity'])
+  })
+
+  it('leaves alone a tagged concept enough questions mainly test', () => {
+    const many = Array.from({ length: MIN_MAIN_QUESTIONS }, (_, i) => q(`f${i}`, 'Frequency', ['Frequency']))
+    const withMany = [...bank, ...many]
+    expect(creditedLinksFor(bank[0], mainConceptsByExam(withMany))).toEqual(['Concepts/Pure+Premium', 'Concepts/Exposure+Base'])
   })
 
   it('reads each bank on its own', () => {
@@ -74,18 +82,33 @@ describe('creditedLinksFor', () => {
   })
 })
 
-describe('isFreshAnswer', () => {
+describe('isFreshFor', () => {
   const at = new Date('2026-12-01T12:00:00Z')
+  const ago = (ms: number) => new Date(at.getTime() - ms).toISOString()
 
-  it('counts a question never answered', () => {
-    expect(isFreshAnswer(undefined, at)).toBe(true)
-    expect(isFreshAnswer(null, at)).toBe(true)
+  it('counts a question never answered, at any level', () => {
+    expect(isFreshFor('level3', undefined, at)).toBe(true)
+    expect(isFreshFor('new', null, at)).toBe(true)
   })
 
-  it('counts a question last answered at the window or before, and not inside it', () => {
-    expect(isFreshAnswer(new Date(at.getTime() - FRESH_AFTER_DAYS * DAY).toISOString(), at)).toBe(true)
-    expect(isFreshAnswer(new Date(at.getTime() - (FRESH_AFTER_DAYS * DAY - 1)).toISOString(), at)).toBe(false)
-    expect(isFreshAnswer(new Date(at.getTime() - DAY).toISOString(), at)).toBe(false)
+  it('never counts a question answered earlier the same day', () => {
+    expect(isFreshFor('new', ago(60_000), at)).toBe(false)
+  })
+
+  it('counts a question again after a day at New, and after its window at each level', () => {
+    expect(isFreshFor('new', ago(DAY), at)).toBe(true)
+    expect(isFreshFor('forgotten', ago(DAY), at)).toBe(true)
+    for (const state of ['level1', 'level2', 'level3'] as const) {
+      const days = FRESH_AFTER_DAYS[state]
+      expect(isFreshFor(state, ago(days * DAY), at)).toBe(true)
+      expect(isFreshFor(state, ago(days * DAY - 1), at)).toBe(false)
+    }
+  })
+
+  it('keeps every window shorter than the level takes to fade', () => {
+    expect(FRESH_AFTER_DAYS.level1).toBeLessThan(7)
+    expect(FRESH_AFTER_DAYS.level2).toBeLessThan(14)
+    expect(FRESH_AFTER_DAYS.level3).toBeLessThan(30)
   })
 })
 

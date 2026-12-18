@@ -22,6 +22,7 @@
 //   Adjust DECAY_DAYS_* below to tune the intervals.
 
 import { localDayKey } from '@/lib/streak'
+import { isFreshFor } from '@/lib/masteryCredit'
 
 export type MasteryState = 'new' | 'level1' | 'level2' | 'level3' | 'forgotten'
 
@@ -84,23 +85,25 @@ interface AnswerInput {
   isHard: boolean
   at: Date
   /**
-   * The question was not answered in the last FRESH_AFTER_DAYS days
-   * (lib/masteryCredit.ts). Only a fresh answer moves the level up or drops it
-   * one level; three misses in a row forget a concept either way. Defaults to true.
+   * When this question was last answered before now, ISO; null or absent if
+   * never. Whether the answer is fresh for the concept depends on its level
+   * (`isFreshFor`, lib/masteryCredit.ts). Only a fresh answer moves the level up
+   * or drops it; three misses in a row forget a concept either way.
    */
-  fresh?: boolean
+  lastAnsweredAt?: string | null
 }
 
 /**
- * Whether a wrong answer drops `state` one level: a fresh question, a concept at
- * Level 2 or 3 learned on an earlier day, whose last answer was right (so a run
- * of misses drops it once, and the three-in-a-row rule takes it from there),
- * and only while the lower level's decay window since the last right answer is
- * still open — past it, decay would take the concept down a second level at
- * once. Level 1 never drops on one answer: that is the three-in-a-row rule's.
+ * Whether a wrong answer drops `state` one level: a fresh question that is the
+ * second miss in a row (one miss is often a slip; the run is dropped once, and
+ * the three-in-a-row rule takes it from there), on a concept at Level 2 or 3
+ * learned on an earlier day, and only while the lower level's decay window since
+ * the last right answer is still open — past it, decay would take the concept
+ * down a second level at once. Level 1 never drops this way: that is the
+ * three-in-a-row rule's.
  */
 function dropsOnMiss(record: ConceptMasteryRecord, at: Date, learnedToday: boolean): MasteryState | null {
-  if (learnedToday || record.incorrect_streak > 0 || !record.last_correct_at) return null
+  if (learnedToday || record.incorrect_streak !== 1 || !record.last_correct_at) return null
   const ageDays = (at.getTime() - new Date(record.last_correct_at).getTime()) / MS_PER_DAY
   if (record.state === 'level3' && ageDays < DECAY_DAYS_LEVEL2) return 'level2'
   if (record.state === 'level2' && ageDays < DECAY_DAYS_LEVEL1) return 'level1'
@@ -109,11 +112,12 @@ function dropsOnMiss(record: ConceptMasteryRecord, at: Date, learnedToday: boole
 
 export function applyAnswer(
   prev: ConceptMasteryRecord,
-  { isCorrect, isHard, at, fresh = true }: AnswerInput,
+  { isCorrect, isHard, at, lastAnsweredAt = null }: AnswerInput,
 ): ConceptMasteryRecord {
   // Decay first so a stale Strong record doesn't skip the Forgotten checkpoint
   // when the user finally gets back to it.
   const decayed = decayIfStale(prev, at)
+  const fresh = isFreshFor(decayed.state, lastAnsweredAt, at)
 
   const atIso = at.toISOString()
   // "Today" is the learner's local calendar day, the day every other day key in
@@ -129,8 +133,8 @@ export function applyAnswer(
   }
 
   if (isCorrect && !fresh) {
-    // A question answered again inside the window: remembered, not worked
-    // out. It ends a run of misses and moves nothing else — not the count, not
+    // A question answered again too soon for the concept's level: remembered,
+    // not worked out. It ends a run of misses and moves nothing else — not the count, not
     // the level, and not the decay clock, which only a fresh right answer resets.
     next.incorrect_streak = 0
   } else if (isCorrect) {

@@ -246,8 +246,8 @@ before touching that area**:
   animation on /review — each concept an outlined card whose edge is traced, one on its own
   or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
   card collected for the first time or a concept reaching Level 3 (`ceremonyMoves` in
-  `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists the quiz's New
-  concepts as plain text (no row opens anything; the quiz's concept popup has no Practice, `noPractice`).
+  `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists every concept a perfect
+  score would level up (`perfectScoreTransitions`), its level now and the next, as plain text (no row opens anything; the quiz's concept popup has no Practice, `noPractice`).
 - `docs/verification.md` — **VERIFY**, the fact-check layer (**Fact Check** is what it is
   called on screen; the vault-side schema and toolchain keep the `verify`/`verification`
   spelling): the `verification:`

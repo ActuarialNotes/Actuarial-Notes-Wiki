@@ -210,7 +210,7 @@ export const DESK_RECIPES = {
   gradeReveal: cue([...crackle(0, 0.3, 30, 0.22, 1500, 4500), ...bar('D4', 0.3, 0.5, 0.3)]),
   /**
    * New concepts listed: One card dealt onto the desk per question of the quiz,
-   * on the New concepts list before it. One card a play, unthrottled, so the run is as long as the list
+   * on the Level up list before it. One card a play, unthrottled, so the run is as long as the list
    * (`drawSchedule` paces it).
    */
   conceptDeal: cue([paper(0, 0.05, 0.18, 1200, 2600), knock(0.045, 0.2, 700)], { throttleMs: 0 }),

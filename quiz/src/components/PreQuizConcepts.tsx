@@ -1,14 +1,16 @@
-// The concepts a quiz is about to introduce, shown inside the Quiz page before
-// the first question. There is nothing to unlock here — a New concept's card is
-// collected by answering one of its questions right (docs/flashcard-collection.md)
-// — so the screen is a look ahead. The rows are plain text, not links: opening a
+// The concepts a quiz could level up, shown inside the Quiz page before the
+// first question: every concept a perfect score would move up, each with its
+// level now and the level it would reach (a New concept's card is collected at
+// Level 1 — docs/flashcard-collection.md). The screen is a look ahead. The rows are plain text, not links: opening a
 // concept from here read as leaving the quiz before it had started.
 
 import { useEffect } from 'react'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { drawSchedule } from '@/lib/drawRun'
 import { msSinceSound, playSound } from '@/lib/soundEngine'
 import { LevelSquare } from '@/components/LevelSquare'
+import type { MasteryState } from '@/lib/mastery'
+import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -16,9 +18,17 @@ import { cn } from '@/lib/utils'
 /** The Start Quiz count-in (`begin`) is let finish before the first card lands. */
 const AFTER_BEGIN_MS = 650
 
+/** One concept a perfect score would move: its level now and the one it would reach. */
+export interface PreQuizLevelUp {
+  /** The concept's name (slug form — matches the mastery key). */
+  name: string
+  from: MasteryState
+  to: MasteryState
+}
+
 interface Props {
-  /** New-state concept names in this quiz (slug form — matches the mastery key). */
-  concepts: string[]
+  /** The quiz's concepts a perfect score would level up, in question order. */
+  concepts: PreQuizLevelUp[]
   /**
    * Lower-cased keys of the concepts today's study plan is asking for
    * (`planConceptKeys`). Their level square is ringed, as in today's session:
@@ -50,7 +60,7 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
     return () => timers.forEach(t => window.clearTimeout(t))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- dealt once, on arrival
   }, [])
-  const highlightedCount = concepts.filter(isInPlan).length
+  const highlightedCount = concepts.filter(c => isInPlan(c.name)).length
 
   return (
       <div className={cn(GROUND, 'min-h-dvh')}>
@@ -69,19 +79,25 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
             </button>
           </div>
 
-          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">New concepts</h1>
-          <p className="mt-1 text-[17px] leading-snug">Get one right to collect its card.</p>
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">Level up</h1>
+          <p className="mt-1 text-[17px] leading-snug">Get every question right and these move up a level.</p>
 
           <ul className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>
-            {concepts.map(name => {
+            {concepts.map(({ name, from, to }) => {
               const inPlan = isInPlan(name)
               return (
                 <li
                   key={name}
-                  className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 text-[17px] font-semibold')}
+                  className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-[17px] font-semibold leading-snug')}
                 >
-                  <LevelSquare state="new" today={inPlan} decorative />
-                  <span className="min-w-0 flex-1 truncate">{name}</span>
+                  <LevelSquare state={from} today={inPlan} decorative />
+                  <span className="min-w-0 flex-1 break-words">{name}</span>
+                  <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium">
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    <LevelSquare state={to} size="sm" decorative />
+                    {MASTERY_LABEL[to]}
+                  </span>
+                  <span className="sr-only">, {MASTERY_LABEL[from]} to {MASTERY_LABEL[to]}</span>
                   {inPlan && <span className="sr-only">, in today's study plan</span>}
                 </li>
               )

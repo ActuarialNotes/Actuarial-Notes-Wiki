@@ -6,7 +6,7 @@ import { Notice } from '@/components/ui/Notice'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
-import { useQuizStore } from '@/stores/quizStore'
+import { useQuizStore, perfectScoreTransitions } from '@/stores/quizStore'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { SelfGrade } from '@/components/QuestionCard'
@@ -20,7 +20,7 @@ import { IncompletePartsDialog } from '@/components/IncompletePartsDialog'
 import { GradePartsDialog } from '@/components/GradePartsDialog'
 import { SelfGradeScreen } from '@/components/SelfGradeScreen'
 import { KeyboardShortcutsHelp } from '@/components/KeyboardShortcutsHelp'
-import { PreQuizConcepts } from '@/components/PreQuizConcepts'
+import { PreQuizConcepts, type PreQuizLevelUp } from '@/components/PreQuizConcepts'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useConceptHighlight } from '@/hooks/useConceptHighlight'
@@ -44,7 +44,6 @@ import type { Question, QuestionFilter, Difficulty, QuizMode } from '@/lib/parse
 import { decayIfStale } from '@/lib/mastery'
 import { useTodayPlanConcepts } from '@/hooks/useTodayPlanConcepts'
 import { TOPIC_TO_EXAM_ID } from '@/hooks/useExamProgress'
-import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { slugForLink } from '@/lib/conceptMatch'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { usePageKeyboard } from '@/hooks/useKeyboard'
@@ -297,31 +296,23 @@ export default function Quiz() {
   const [isChangingAnswer, setIsChangingAnswer] = useState(false)
 
   // ── Pre-quiz concept list ────────────────────────────────────────────────
-  // The concepts this quiz introduces — those still at New — listed before the
-  // first question, each one openable in the concept popup so the reader can
-  // look it over first. A right answer on one levels it to Level 1 and collects
-  // its card (docs/flashcard-collection.md). Only applies to ordinary quizzes
-  // (never mock exams). Whether it has been read past is the store's
-  // `conceptListDismissed`, so a resumed quiz doesn't show it twice.
+  // Every concept this quiz could level up: what a perfect score would move,
+  // each from its level now to the next (a New one to Level 1, which collects
+  // its card — docs/flashcard-collection.md). Read off the store's own
+  // simulation (`perfectScoreTransitions`), so the list agrees with the
+  // results' Levelled up. Only applies to ordinary quizzes (never mock exams).
+  // Whether it has been read past is the store's `conceptListDismissed`, so a
+  // resumed quiz doesn't show it twice.
 
-  const newQuizConcepts = useMemo(() => {
+  const levelUpConcepts = useMemo<PreQuizLevelUp[]>(() => {
     if (mode !== 'quiz') return []
-    const lookup = new Map<string, ConceptMasteryRecord>()
-    for (const r of masteryRecords) lookup.set(r.concept_slug.toLowerCase(), r)
-    const now = new Date()
     const seen = new Set<string>()
-    const result: string[] = []
-    for (const q of storeQuestions) {
-      for (const link of q.wiki_link) {
-        const slug = slugForLink(link)
-        if (!slug) continue
-        const key = slug.toLowerCase()
-        if (seen.has(key)) continue
-        seen.add(key)
-        const rec = lookup.get(key)
-        const state = rec ? decayIfStale(rec, now).state : 'new'
-        if (state === 'new') result.push(slug)
-      }
+    const result: PreQuizLevelUp[] = []
+    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords)) {
+      const key = t.conceptSlug.toLowerCase()
+      if (seen.has(key)) continue
+      seen.add(key)
+      result.push({ name: t.conceptSlug, from: t.from, to: t.to })
     }
     return result
   }, [storeQuestions, masteryRecords, mode])
@@ -364,7 +355,7 @@ export default function Quiz() {
     !masteryLoading &&
     status === 'active' &&
     Object.keys(responses).length === 0 &&
-    newQuizConcepts.length > 0
+    levelUpConcepts.length > 0
 
   // Whether the list decision is still pending: at the very start of a quiz
   // session, `showConceptList` depends on mastery, so if mastery is still
@@ -827,7 +818,7 @@ export default function Quiz() {
     return (
       <div className="contents" style={examKey ? examAccentStyle(examKey) : undefined}>
         <PreQuizConcepts
-          concepts={newQuizConcepts}
+          concepts={levelUpConcepts}
           planConcepts={planConcepts}
           questionCount={storeQuestions.length}
           onStart={dismissConceptList}

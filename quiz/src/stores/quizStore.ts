@@ -6,7 +6,7 @@ import { creditedLinks, FRESH_LOOKBACK_DAYS, laterAnswer, localAnsweredAt, noteL
 import { applyAnswer, decayIfStale, emptyRecord, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { slugForLink } from '@/lib/conceptMatch'
-import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds } from '@/lib/dailyProgressStore'
+import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds, appendTodayResults } from '@/lib/dailyProgressStore'
 import { recordStreakActivity } from '@/lib/streakStore'
 import { todayISO } from '@/lib/studyPlan'
 import { dailyCompletionRows, levelEventRows, type LevelChange, type LevelEventRow } from '@/lib/levelEvents'
@@ -1058,6 +1058,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     const answered = questions.filter(q => responses[q.id]?.chosen !== undefined)
     const answeredAt = await answeredBefore(userId, answered)
     noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
+    // Today ticks a concept whose latest answer today was right (lib/sessionDraw.ts, `rightToday`).
+    appendTodayResults(answered.map(q => [q.id, effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades)] as const))
 
     if (!userId) {
       // Unauthenticated: no DB to fetch from, so compute transitions from the
@@ -1348,6 +1350,7 @@ export async function recordReviewAnswers(
 
   const answeredAt = await answeredBefore(userId, answered)
   noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
+  appendTodayResults(answered.map(q => [q.id, effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades)] as const))
 
   let masteryTransitions: MasteryTransition[]
   if (userId) {

@@ -140,6 +140,41 @@ export function appendTodayAnsweredIds(ids: string[]): void {
   } catch { /* quota exceeded */ }
 }
 
+// Each answer today on this device, right or wrong, in the order it was given:
+// what Today reads to tick a concept whose latest answer today was right, even
+// when the answer moved no level (an answer on a question answered earlier the
+// same day never does — lib/masteryCredit.ts). Read by `rightToday` in
+// lib/sessionDraw.ts. Fires ANSWERED_EVENT, as the answered ids do.
+
+/** One answer: the question's id and whether it was right. */
+export type TodayResult = readonly [questionId: string, correct: boolean]
+
+function todayResultsKey(): string {
+  return 'actuarial_daily_results_' + dayKey()
+}
+
+export function readTodayResults(): TodayResult[] {
+  try {
+    const raw = localStorage.getItem(todayResultsKey())
+    const parsed: unknown = raw ? JSON.parse(raw) : []
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter((r): r is [string, boolean] =>
+      Array.isArray(r) && typeof r[0] === 'string' && typeof r[1] === 'boolean')
+  } catch {
+    return []
+  }
+}
+
+export function appendTodayResults(results: readonly TodayResult[]): void {
+  if (results.length === 0) return
+  try {
+    const merged = [...readTodayResults(), ...results]
+    const trimmed = merged.length > ANSWERED_LIMIT ? merged.slice(-ANSWERED_LIMIT) : merged
+    localStorage.setItem(todayResultsKey(), JSON.stringify(trimmed))
+    window.dispatchEvent(new CustomEvent(ANSWERED_EVENT))
+  } catch { /* quota exceeded */ }
+}
+
 export { ANSWERED_EVENT }
 
 export function appendTodayLevelUps(levelUps: DailyLevelUp[]): void {

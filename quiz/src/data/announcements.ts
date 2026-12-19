@@ -11,6 +11,16 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-today-ticks',
+    date: '2026-12-19',
+    audience: 'existing',
+    title: 'A concept on Today is ticked once you get it right',
+    body: [
+      'A concept in today’s session is now ticked when your latest answer on it today is right. Before, answering again a question you had missed that day, from Fix these or from Start, left the concept open however often you got it right.',
+      'Levels work as before: a question answered again the same day still doesn’t move a level, so the concept can be ticked and stay at its level until a question counts toward it.',
+    ],
+  },
+  {
     id: '2026-12-session-questions',
     date: '2026-12-19',
     audience: 'existing',

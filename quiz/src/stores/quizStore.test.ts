@@ -11,6 +11,7 @@ vi.mock('@/lib/dailyProgressStore', () => ({
   addDailyGems: vi.fn(),
   addDailyQuizStats: vi.fn(),
   appendTodayAnsweredIds: vi.fn(),
+  appendTodayResults: vi.fn(),
 }))
 vi.mock('@/lib/streakStore', () => ({ recordStreakActivity: vi.fn() }))
 vi.mock('@/lib/xpStore', () => ({ recordXp: vi.fn() }))

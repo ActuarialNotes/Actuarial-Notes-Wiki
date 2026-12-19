@@ -8,55 +8,59 @@ An Obsidian-style map of every concept page and the links between them, with the
 level on each one. It answers two questions at a glance: *what have I learned* and *what is left*.
 It lives in Learn, as a row under **Resources** on Study Guides' home, at `/wiki/graph`.
 
+**Simplified 2026-12-19** (the "Knowledge graph, simplified" canvas): the map is the screen. One
+exam at a time, a top row of four controls, one line at the foot and one card for a picked concept.
+The Learned view, the exam chips, the level key, the panel under the map (the exams a node is on,
+the neighbour rows, Next to learn) and a phone's zoom buttons are gone.
+
 ## 1. What it shows
 
-- **A node is a concept page** (`Concepts/*.md`, 1,434 today), drawn as the reader's **level
-  square** (`lib/levelSquare.ts`, style guide §13.2): New is an empty outline, Level 1 and Level 2
-  the two greys, Level 3 solid, Forgotten a dashed outline. No hue. A concept in today's study plan
-  wears the tint outline, as everywhere else. Size grows with the square root of its link count, so
-  hubs read as hubs (`nodeRadius`).
-- **Resource pages are an optional layer** (the **Resources** switch, `?res=1`): a resource page is
-  an outlined circle. Only a resource page that links a concept in view, or that one links, is
-  drawn; the 500-odd resource pages that touch no concept are never drawn, in any view.
-- **An edge is a wiki link** between two pages, in either direction, drawn once (about 11,000 with
-  resources). Links rather than Concept Craft's strength (`lib/conceptGraph.ts`): they are what
-  Obsidian draws, they cost nothing to read at build time, and the strength graph is built per topic.
-  Edges are faint at rest.
-- **Names are drawn only for the node hovered and the node selected.** Hover (or a press on a
-  phone) lights the node's links; no node is labelled otherwise, at any zoom.
-- **Concepts linked to nothing in view sit on a ring at the edge**, in name order from the top,
-  just outside the linked nodes (`ringPositions`), so they are on the map without pulling the
-  picture apart.
+- **A node is a concept page** (`Concepts/*.md`), drawn as the reader's **level square**
+  (`lib/levelSquare.ts`, style guide §13.2): New is an empty outline, Level 1 and Level 2 the two
+  greys, Level 3 solid, Forgotten a dashed outline. No hue. A concept in today's study plan wears
+  the tint outline, as everywhere else. Size grows with the square root of its link count
+  (`nodeRadius`).
+- **An edge is a wiki link** between two pages, in either direction, drawn once. Edges are faint at
+  rest.
+- **Names.** At rest the most-linked concepts in view are named (up to 8), so a phone, which has
+  no hover, never shows a field of blank squares. With a node hovered or picked, it and its
+  neighbours are named (up to 16). A name that would run into one already drawn is left out.
+- **Concepts linked to nothing in view sit on a ring at the edge**, in name order from the top
+  (`ringPositions`).
 
-## 2. The three views (one switch)
+## 2. One exam, and what More adds
 
-| View | Shows | Exam filter |
+The map shows **the exam in focus** (a visitor with no exam: Exam P). The top row is the way back,
+the **exam switcher** (the app's own, `PlaceTopRow`), **Find** and **More**. An address that names
+an exam (`?exams=MAS-I`, the first one it names) opens that exam as a visit; changing the exam in
+the switcher drops it. Exam 6's variants share one map, as they share one progress key.
+
+**More** holds the two options that change what is drawn, each a switch kept in the address:
+
+| Switch | Address | Does |
 |---|---|---|
-| **Learned** | Every concept at Level 1 or above, Forgotten included | Narrows to the exams picked; none picked = every exam |
-| **By exam** (opens here) | Every concept the picked exams' syllabi link, learned and not | Always at least one exam; opens on the exam in focus, else the reader's first, else Exam P |
-| **Everything** | The whole vault | The picked exams' concepts drawn full strength, the rest faded |
+| **Whole vault** | `?view=everything` | Every concept; the exam's drawn full strength, the rest faded |
+| **Resources** | `?res=1` | Resource pages as outlined circles. Only one that links a concept in view, or that one links, is drawn |
 
-**The exam filter** is a row of chips: the reader's exams first, then **All exams** unfolds the
-rest (a sideways-scrolling row on a phone). An exam's concepts are the concept pages its syllabus
-links (`useWikiSyllabus`, the set every other surface counts); Exam 6's variants share one chip,
-as they share one progress key. Which exams a concept is on is said in the panel, never on the node.
+An old `?view=learned` link opens the exam's map.
 
-## 3. The panel beside it (below the map on a phone)
+## 3. The foot and the card
 
-With nothing selected:
-- **Learned so far**: one bar per picked exam (or per reader's exam), Level 3 / 2 / 1 shades, and
-  "68 of 180". Coverage, not readiness: readiness stays `computeExamReadiness`'s.
-- **Next to learn**: New concepts in view with the most links to concepts the reader already knows
-  ("20 known"). Derived, not a plan: Today owns the plan. A reader who knows nothing yet sees none.
+With nothing picked, the foot is one line: **Learned**, "68 of 180" and a bar in the Level 3 / 2 / 1
+shades, for the exam shown. Coverage, not readiness: readiness stays `computeExamReadiness`'s.
 
-With a node selected: its name, level (and "in today's plan"), the exams it is on, "34 linked
-concepts, 12 learned", up to ten neighbours as rows (tap to walk the graph), **Read** (outlined)
-and, for a concept, **Practice** (the one filled button, `PracticeButton`). Read opens the page in
-the concept popup over the graph (`openConceptOverlay` / `openPagesOverlay`), so the map stays.
+A tap on a node picks it: the map centres on it a little above the middle (`centre`, eased unless
+the reader asked for less motion), its links light up, its neighbours are named, and **one card**
+takes the foot's place (bottom right on a wide screen): its name, its level (and "in today's
+plan"), "34 linked, 12 learned" (the links the map draws), **Read** (outlined) and, for a concept, **Practice** (the one
+filled button, `PracticeButton`). Read opens the page in the concept popup over the graph
+(`openConceptOverlay` / `openPagesOverlay`), so the map stays. Tapping a neighbour walks the graph;
+a tap on the ground, or the card's close, clears the pick.
 
-**Find a concept** in the header searches what is in view (the `appSearch.ts` ranking); Enter
-selects and centres the first result. Zoom in / out / fit sit at the bottom right, the level key
-with counts at the bottom left.
+**Find** (the magnifier) turns the top row into a field that searches what is in view (the
+`appSearch.ts` ranking); Enter or a tap picks and centres a result. On a phone the map is pinched
+and dragged, and a second tap on the ground fits it again; a wide screen keeps zoom in / out / fit
+at the top right.
 
 ## 4. Layout and performance
 
@@ -70,15 +74,16 @@ with counts at the bottom left.
 - One `<canvas>` with devicePixelRatio scaling, colours read from the theme's variables and re-read
   when the theme changes. The fit uses the 2nd–98th percentile of positions, so one stray node
   doesn't shrink the map.
-- Pan by dragging the ground, zoom by wheel, pinch and the buttons, drag a node to pull its
-  neighbourhood (reheats the settle), tap empty ground to clear the selection.
+- Pan by dragging the ground, zoom by wheel, pinch and (wide screens) the buttons, drag a node to
+  pull its neighbourhood (reheats the settle), tap empty ground to clear the selection, tap it
+  again to fit.
 
 ## 5. Where it lives
 
 - **Route** `/wiki/graph`, lazy, in Learn (`deskPlace`: depth 1 under Study Guides). Its own top
-  row and back arrow (`useBack({ to: '/wiki' })`); no place bar on a phone (`showsPlaceBar`). View,
-  exams, the resources layer and the selection ride the URL (`?view=exam&exams=MAS-I,FM&res=1&node=…`),
-  written with replace.
+  row and back arrow (`useBack({ to: '/wiki' })`); no place bar on a phone (`showsPlaceBar`). The
+  whole-vault switch, a visited exam, the resources layer and the selection ride the URL
+  (`?view=everything&exams=MAS-I&res=1&node=…`), written with replace.
 - **The way in**: `components/wiki/KnowledgeGraphRow.tsx`, a `ListRow` under Resources on Study
   Guides' home: *Knowledge graph*, a strip of ten level squares as the exam in focus's mix
   (`levelStrip`) and "214 learned".
@@ -88,7 +93,7 @@ with counts at the bottom left.
 ## 6. Accessibility and sound
 
 - The canvas is one `role="img"` labelled with `levelSquaresSummary` of what is in view. Everything
-  it shows is reachable without it: the panel's lists, Find, and the neighbour rows walk the graph.
+  it shows is reachable without it through Find, whose results pick a concept and open its card.
 - The canvas is `data-sound="none"`, `data-press="none"` and `data-no-swipe`; rows and buttons
   keep their press cue.
 
@@ -100,13 +105,15 @@ with counts at the bottom left.
 - `quiz/vite.config.ts`: `virtual:concept-graph`.
 - `quiz/src/pages/wiki/KnowledgeGraph.tsx`, `quiz/src/components/learn/KnowledgeGraphCanvas.tsx`,
   `quiz/src/components/wiki/KnowledgeGraphRow.tsx`.
-- `quiz/e2e/knowledge-graph.spec.ts`: the row opens it, the views change the count, the resources
-  switch, Find selects, Read opens the popup.
+- `quiz/e2e/knowledge-graph.spec.ts`: the row opens it on an exam, More's two switches, Find picks
+  a concept, its card, Read opens the popup.
 
 ## 8. Decided (2026-12-19)
 
-1. **Default view**: By exam, on the exam in focus.
-2. **Unlinked concepts**: on a ring at the edge.
-3. **Which exams a node is on**: in the side panel, not on the node.
-4. **Resource pages**: an optional layer, off by default.
-5. **Names**: only on hover or selection.
+1. **One exam**: the exam in focus, changed through the exam switcher. No view switch, no exam chips.
+2. **The whole vault and resource pages**: switches under More, both off by default.
+3. **Unlinked concepts**: on a ring at the edge.
+4. **Names**: the most-linked concepts at rest; a picked node and its neighbours. (Earlier the same
+   day: only on hover or selection, which left a phone with no names at all.)
+5. **A picked concept**: one card with Read and Practice. Which exams it is on, its neighbours as
+   rows and Next to learn are not shown.

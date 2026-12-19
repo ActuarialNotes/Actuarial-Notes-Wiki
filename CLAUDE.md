@@ -708,15 +708,15 @@ before touching that area**:
   re-derived from them (`boardState`); feeds no mastery or XP. Read before touching anything
   named `craft*`, `conceptCraft` or `conceptGraph`.
 - `docs/knowledge-graph.md` — **the knowledge graph** (`/wiki/graph`, lazy; a row under Resources on
-  Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): every concept page as the reader's
-  level square and every wiki link between them, Obsidian-style, on one canvas
-  (`components/learn/KnowledgeGraphCanvas.tsx`). Three views — Learned, **By exam** (opens on the exam
-  in focus) and Everything — exam chips, resource pages as an optional layer (`?res=1`; a resource
-  touching no concept is never drawn), concepts linked to nothing on a ring at the edge, and names
-  only on hover or selection. The panel says which exams a node is on, Learned so far and Next to
-  learn. The layout is computed at build time into `virtual:concept-graph` (`layoutGraph` in
-  `lib/knowledgeGraph.ts`, pure and tested) and settles live for views of 700 nodes or fewer. The flow
-  is `e2e/knowledge-graph.spec.ts`.
+  Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
+  reader's level squares and the wiki links between them, on one canvas that is the whole screen
+  (`components/learn/KnowledgeGraphCanvas.tsx`; simplified 2026-12-19). The exam is the exam in
+  focus, changed through the exam switcher in the top row, beside Find and **More** (two switches:
+  Whole vault, `?view=everything`, and Resources, `?res=1`). The foot says how much of the exam is
+  learned; a concept tapped is centred, its neighbours named, and one card gives Read and Practice.
+  The most-linked concepts are named at rest. The layout is computed at build time into
+  `virtual:concept-graph` (`layoutGraph` in `lib/knowledgeGraph.ts`, pure and tested) and settles
+  live for views of 700 nodes or fewer. The flow is `e2e/knowledge-graph.spec.ts`.
 - `docs/workflows.md` — **Workflows** (`/workflows`, the third card of Apply, Preview — `lib/workflowsAccess.ts`; it was the Tools tab's *Workflow Builder*, then
   Cowork's, and `/tools/workflow`, `/cowork/workflows` and `/cowork/deliverables` redirect to it).
   It opens on a **library** (`components/workflow/WorkflowLibrary.tsx`, `lib/workflowLibrary.ts`):

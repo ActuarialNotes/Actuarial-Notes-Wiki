@@ -60,7 +60,8 @@ import { focusFirst } from '@/lib/analyticsInsights'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
-import { drawSessionQuiz, movableConcepts, settledConcepts, type QuestionHistory } from '@/lib/sessionDraw'
+import { drawSessionQuiz, movableConcepts, rightToday, settledConcepts, type QuestionHistory } from '@/lib/sessionDraw'
+import { useTodayResults } from '@/hooks/useTodayAnsweredQuestions'
 import { creditedLinks, localAnsweredAt } from '@/lib/masteryCredit'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
@@ -264,6 +265,12 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     return settledConcepts(examQuestions, todayAnsweredIds, missed, movable)
   }, [mistakes, today, examQuestions, todayAnsweredIds, movable])
 
+  // Latest answer today right: done for the session, though an answer on a
+  // question already answered today moves no level (`rightToday`). So getting
+  // every question right always finishes what it covers.
+  const todayResults = useTodayResults()
+  const rightTodaySet = useMemo(() => rightToday(examQuestions, todayResults), [examQuestions, todayResults])
+
   const supply = useMemo<SessionSupply>(() => {
     // Oldest first (the hook hands the misses newest first), with the Biggest
     // win's misses ahead of the rest.
@@ -420,10 +427,10 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       isOutstanding: id => mistakesLoading || mistakeById.has(id),
       answeredToday: id => todayAnsweredIds.has(id),
       conceptAttempted: name => attemptedToday.has(name.toLowerCase()),
-      conceptAchieved: name => achievedToday.has(name.toLowerCase()) || settledToday.has(name.toLowerCase()),
+      conceptAchieved: name => achievedToday.has(name.toLowerCase()) || settledToday.has(name.toLowerCase()) || rightTodaySet.has(name.toLowerCase()),
       conceptOfMistake: id => mistakeById.get(id)?.problemConcepts[0]?.name ?? null,
     })
-  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday])
+  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday, rightTodaySet])
 
   /**
    * What Start would draw now from what is left of the session: the same

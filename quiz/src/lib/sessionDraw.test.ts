@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { drawSessionQuiz, movableConcepts, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
+import { drawSessionQuiz, movableConcepts, rightToday, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
 
 function q(id: string, concepts: string[]): Question {
   return {
@@ -246,5 +246,28 @@ describe('settledConcepts', () => {
   it('leaves out a concept answered wrong today, and one not answered today', () => {
     expect(settledConcepts(qs, new Set(['q1']), new Set(['q1']), new Set())).toEqual(new Set())
     expect(settledConcepts(qs, new Set(), new Set(), new Set())).toEqual(new Set())
+  })
+})
+
+describe('rightToday', () => {
+  const qs = [q('q1', ['Alpha']), q('q2', ['Alpha']), q('q3', ['Beta'])]
+
+  it('is a concept whose latest answer today was right, a retry of a missed question included', () => {
+    // q1 missed, then answered right again: no level moves, but the concept is done today.
+    expect(rightToday(qs, [['q1', false], ['q3', true], ['q1', true]])).toEqual(new Set(['alpha', 'beta']))
+  })
+
+  it('counts a right answer on another question after a miss', () => {
+    expect(rightToday(qs, [['q1', false], ['q2', true]])).toEqual(new Set(['alpha']))
+  })
+
+  it('leaves a concept open when its latest answer was wrong', () => {
+    expect(rightToday(qs, [['q1', true], ['q2', false]])).toEqual(new Set())
+    expect(rightToday(qs, [])).toEqual(new Set())
+  })
+
+  it('reads only the concepts a question credits', () => {
+    const side = [{ ...q('q4', ['Main', 'Side']), credited: ['Concepts/Main'] }]
+    expect(rightToday(side, [['q4', true]])).toEqual(new Set(['main']))
   })
 })

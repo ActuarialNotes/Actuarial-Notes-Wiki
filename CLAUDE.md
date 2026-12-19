@@ -1789,7 +1789,7 @@ Other important `lib/` modules:
   review (`SessionSupply.more`). **A length in minutes is a quiz of N questions**: the quiz covers every concept first and then adds more questions on the same concepts up to the count. **Today's plan is not padded** (2026-12-07): its quiz stops once every concept is covered, the misses counting for the concepts they are on, and the card's minutes and the plan row's question count are that draw's (`StoredSession.questions`, `SessionOption.questions`); the length sheet prints each row's questions and what they are (`questionsLine`, `countsSummary`). A free reader's are the next New concepts in syllabus order
   and the concepts closest to stepping down (`learnCandidates`, `reviewCandidates`). The session
   is **built once a day and kept in the browser** (`StoredSession`, by `hooks/useTodaySession.ts`)
-  and read against the day (`readSession`): finished when everything has been tried. Start hands
+  and read against the day (`readSession`): finished when everything has been tried. A concept is ticked when an answer today moved its level, or when its latest answer today, on a question crediting it, was right (`rightToday` in `lib/sessionDraw.ts`, over each answer's result kept per day by `appendTodayResults` in `lib/dailyProgressStore.ts`): a question answered again the same day moves no level, and without this a reader who got every question right was left with concepts open. Start hands
   the misses and the concepts to the quiz builder (`storeSessionMistakes` with `concepts`), whose
   autostart launches one quiz. Also here: the week row (`weeksAround`: it scrolls a week at a time,
   from the first day studied to the exam date) and what the card shows for a day picked in it,

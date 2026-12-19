@@ -362,3 +362,30 @@ export function settledConcepts(
   for (const key of answered) if (!missed.has(key) && !movable.has(key)) out.add(key)
   return out
 }
+
+/**
+ * Lower-cased names of the concepts whose latest answer today, on a question
+ * crediting them, was right: done for today's session whether or not the
+ * answer moved their level. `results` are today's answers in the order they
+ * were given (lib/dailyProgressStore.ts).
+ *
+ * A level moves only on a fresh answer (`isFreshFor`), so a question missed and
+ * then answered right later the same day — Fix these N, Today's Fix mistakes,
+ * the same question drawn again — moves nothing. Without this the reader gets
+ * every question right and the concept stays open on Today. A right answer
+ * followed by a wrong one on the same concept leaves it open.
+ */
+export function rightToday(
+  questions: readonly Question[],
+  results: readonly (readonly [string, boolean])[],
+): Set<string> {
+  if (results.length === 0) return new Set()
+  const byId = new Map(questions.map(q => [q.id, q]))
+  const latest = new Map<string, boolean>()
+  for (const [id, correct] of results) {
+    const q = byId.get(id)
+    if (!q) continue
+    for (const link of creditedLinks(q)) latest.set(linkedConcept(link), correct)
+  }
+  return new Set([...latest].filter(([, correct]) => correct).map(([key]) => key))
+}

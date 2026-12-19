@@ -17,7 +17,7 @@ import { ANIMAL_TYPES } from './avatar'
 import type { Worn } from './accessories'
 import type { AccessoryAnchor } from './accessoryAnchors'
 import { BAUHAUS as B } from './bauhaus'
-import { both, circle, group, half, line, path, rect, tri, wornShapes, type Attrs, type Shape } from './cosmeticArt'
+import { both, circle, group, line, path, rect, tri, wornShapes, type Attrs, type Shape } from './cosmeticArt'
 
 export const INK = {
   ink: '#111111',
@@ -124,6 +124,17 @@ export function inkPalette(animal: AnimalType, variant?: string): InkPalette {
 }
 
 // ── Pieces ────────────────────────────────────────────────────────────────
+//
+// Every character is built the same way, which is what makes fifteen of them
+// read as one set: shoulders rising from the bottom of the plate, a head of
+// about the same size in the same place, and one face (big low eyes, a small
+// nose, a "w" mouth, a blush) at the same height. Animals differ by their ears,
+// markings and colour. Silhouettes carry an ink outline; markings inside them
+// don't.
+
+const W = 1.8
+/** The ink outline on a silhouette. */
+const o = (s: Shape, w = W): Shape => ({ ...s, a: { ...s.a, stroke: I.ink, 'stroke-width': w, 'stroke-linejoin': 'round' } })
 
 const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, deg = 0): Shape => {
   const a: Attrs = { cx, cy, rx, ry, fill }
@@ -131,152 +142,190 @@ const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, deg =
   return { t: 'ellipse', a }
 }
 const when = (on: boolean, c: Shape[]): Shape[] => (on ? c : [])
+const fade = (s: Shape, opacity: number): Shape => ({ ...s, a: { ...s.a, opacity } })
 
-/** One eye: ink, with a white highlight up and to the right. */
-const eye = (x: number, y: number, r = 2.7): Shape[] =>
-  [circle(x, y, r, I.ink), circle(+(x + r * 0.36).toFixed(2), +(y - r * 0.36).toFixed(2), +(r * 0.36).toFixed(2), I.white)]
-const eyes = (y: number, dx: number, r = 2.7): Shape[] => [...eye(32 - dx, y, r), ...eye(32 + dx, y, r)]
-/** A white eye with an ink pupil: for a face whose eyes sit on dark fur. */
-const lit = (x: number, y: number, r: number): Shape[] => [circle(x, y, r, I.white), ...eye(x, y, r * 0.55)]
-const mouth = (y: number): Shape => line(`M29.2 ${y}q2.8 2.4 5.6 0`, I.ink, 1.3, 'round')
+/** The face's height; eyes sit 7.5 either side of the middle. */
+const FACE = 38.5
+const EDX = 7.5
+
+/** One eye: an upright ink oval with a white glint. */
+const eye = (x: number, y: number, s = 1.15): Shape[] =>
+  [ell(x, y, 2.3 * s, 2.8 * s, I.ink), circle(+(x + 0.8 * s).toFixed(2), +(y - 1 * s).toFixed(2), +(0.9 * s).toFixed(2), I.white)]
+const eyes = (y = FACE, dx = EDX): Shape[] => [...eye(32 - dx, y), ...eye(32 + dx, y)]
+/** An eye on dark fur: a white ring round it. */
+const ringed = (x: number, y: number): Shape[] => [circle(x, y, 3.6, I.white), ...eye(x, y, 0.95)]
+const nose = (y: number, fill: string = I.ink): Shape =>
+  path(`M29.6 ${y - 1.1}h4.8q1 0 .3.8l-1.9 1.9q-.8.8-1.6 0l-1.9-1.9q-.7-.8.3-.8z`, fill)
+const mouth = (y: number): Shape => line(`M29.2 ${y}q1.4 1.5 2.8 0q1.4 1.5 2.8 0`, I.ink, 1.2, 'round')
+const blush = (y: number, dx = 13): Shape[] => both([fade(ell(32 - dx, y, 2.8, 1.6, I.pink), 0.75)])
+/** Eyes, nose, mouth and blush, the same on every animal. */
+const face = (d: boolean, y = FACE, noseFill: string = I.ink, dx = EDX): Shape[] => [
+  ...when(d, blush(y + 5.5)),
+  ...eyes(y, dx),
+  nose(y + 5.2, noseFill),
+  ...when(d, [mouth(y + 7.6)]),
+]
+
+/** Shoulders filling the bottom of the plate, cut along its edge. */
+const shoulders = (fill: string, top = 48): Shape =>
+  o(path(`M10.8 56C12.5 ${top + 2} 20 ${top} 32 ${top}S51.5 ${top + 2} 53.2 56A32 32 0 0 1 10.8 56Z`, fill))
+const chest = (fill: string): Shape => path('M25 51Q32 54 39 51Q42 57.5 38.6 63.3A32 32 0 0 1 25.4 63.3Q22 57.5 25 51Z', fill)
+const bust = (coat: string, front: string): Shape[] => [shoulders(coat), chest(front)]
+const HEAD = (fill: string, cy = 37, rx = 19.5, ry = 16.5): Shape => o(ell(32, cy, rx, ry, fill))
 
 // ── The characters ────────────────────────────────────────────────────────
 
 type Draw = (p: InkPalette, d: boolean) => Shape[]
 
 const fox: Draw = (p, d) => [
-  ...both([tri('13,13 27.5,22 15,30', p.primary), ...when(d, [tri('16,18 23.5,22.6 16.8,26.4', p.secondary)])]),
-  circle(32, 38, 18.5, p.primary),
-  path('M17 42Q24 38.5 32 43Q40 38.5 47 42Q45 54 32 56.5Q19 54 17 42Z', p.belly),
-  ...eyes(36.5, 7),
-  ell(32, 45, 2.5, 1.8, I.ink),
-  ...when(d, [mouth(48)]),
-]
-
-const koala: Draw = (p, d) => [
-  ...both([circle(13.5, 28, 9.5, p.primary), ...when(d, [circle(13.5, 28, 5.5, p.belly)])]),
-  circle(32, 39, 19, p.primary),
-  ...when(d, [ell(32, 52, 8, 4, p.belly)]),
-  ...eyes(35, 9),
-  rect(28, 37, 8, 11, p.secondary, 4),
-]
-
-const frog: Draw = (p, d) => [
-  ...both([circle(21, 23, 8.5, p.primary), ...lit(21, 23, 5.6)]),
-  ell(32, 40, 22, 16, p.primary),
-  ...when(d, [ell(32, 49, 14, 6.5, p.belly), circle(29, 37, 0.9, I.ink), circle(35, 37, 0.9, I.ink)]),
-  line('M23 42Q32 48 41 42', I.ink, 1.6, 'round'),
-]
-
-const owl: Draw = (p, d) => [
-  ...both([tri('13,8 25,17 13,20', p.primary)]),
-  rect(12, 15, 40, 44, p.primary, 18),
-  ...when(d, [ell(32, 51, 12, 8, p.belly)]),
-  ...both([...lit(24, 34, 8.5)]),
-  tri('29,40 35,40 32,46', p.secondary),
+  ...bust(p.primary, p.belly),
+  ...both([o(path('M14 31L15 8.5L28.5 22Z', p.primary)), ...when(d, [path('M17.2 26L17.8 14.5L24.6 21.4Z', p.secondary)])]),
+  o(path('M13 37Q13 20.5 32 20.5Q51 20.5 51 37L54.5 45.5Q45 54 32 54Q19 54 9.5 45.5L13 37Z', p.primary)),
+  path('M11.6 45.2Q20 38.5 27 41.6Q30 43 32 43Q34 43 37 41.6Q44 38.5 52.4 45.2Q44.5 53.1 32 53.1Q19.5 53.1 11.6 45.2Z', p.belly),
+  ...face(d),
 ]
 
 const wolf: Draw = (p, d) => [
-  ...both([tri('14,10 27,21 13.5,26', p.primary), ...when(d, [tri('16.5,15 22.5,20.5 16,22.5', p.secondary)])]),
-  path('M12.5 31Q12.5 21 22 21H42Q51.5 21 51.5 31V38Q50 53 32 57Q14 53 12.5 38Z', p.primary),
-  path('M21 42Q32 35.5 43 42Q41 54 32 56.5Q23 54 21 42Z', p.belly),
-  ...eyes(34, 8.5),
-  ell(32, 45.5, 2.8, 1.9, I.ink),
-  ...when(d, [mouth(49)]),
+  ...bust(p.primary, p.belly),
+  ...both([o(path('M15 30L17.5 5L29 21Z', p.primary)), ...when(d, [path('M18.4 25L19.8 11.5L25.6 20.4Z', p.secondary)])]),
+  o(path('M13 36Q13 20.5 32 20.5Q51 20.5 51 36L55.5 40.5L51.5 43L54.5 47Q44 54.5 32 54.5Q20 54.5 9.5 47L12.5 43L8.5 40.5Z', p.primary)),
+  path('M19.5 45Q25.5 40.5 32 43.5Q38.5 40.5 44.5 45Q41.5 53.6 32 53.6Q22.5 53.6 19.5 45Z', p.belly),
+  ...when(d, [path('M32 21.5L34.2 28L32 30.5L29.8 28Z', p.belly)]),
+  ...face(d),
+]
+
+const koala: Draw = (p, d) => [
+  ...bust(p.primary, p.belly),
+  ...both([o(circle(14, 27, 10, p.primary)), circle(14.6, 27.6, 6, p.belly)]),
+  HEAD(p.primary, 38),
+  ...when(d, blush(44.5, 13.5)),
+  ...eyes(FACE, 9),
+  o(rect(28.2, 38.5, 7.6, 10, p.secondary, 3.8), 1.2),
+  ...when(d, [mouth(50.6)]),
+]
+
+const frog: Draw = (p, d) => [
+  ...bust(p.primary, p.belly),
+  ...both([o(circle(23, 29.5, 7.8, p.primary))]),
+  o(ell(32, 41, 21.5, 13.5, p.primary)),
+  ...both([circle(23, 29.5, 5, I.white), ...eye(23, 30, 0.9)]),
+  ...when(d, [...blush(45.5, 14), circle(29.6, 40, 0.8, I.ink), circle(34.4, 40, 0.8, I.ink)]),
+  line('M23.5 44.5Q32 50.5 40.5 44.5', I.ink, 1.5, 'round'),
+]
+
+const owl: Draw = (p, d) => [
+  shoulders(p.primary, 46),
+  ...when(d, [chest(p.belly), ...[54, 59].flatMap(y => [line(`M28.5 ${y}l1.75 1.6l1.75-1.6l1.75 1.6l1.75-1.6`, p.primary, 1.1, 'round')])]),
+  ...both([o(path('M13.5 27L12 8.5L26 19Z', p.primary))]),
+  o(rect(12, 17, 40, 37, p.primary, 17)),
+  ...both([o(circle(24.5, 37.5, 7.6, p.belly), 1.2)]),
+  ...when(d, blush(46, 13.5)),
+  ...eyes(FACE, EDX),
+  o(path('M29.4 42.5H34.6L32 47.5Z', p.secondary), 1.2),
 ]
 
 const octopus: Draw = (p, d) => [
-  ...[11, 21.5, 34, 44.5].map((x, i) => rect(x, 32, 8.5, i === 0 || i === 3 ? 20 : 24, p.primary, 4.25)),
-  circle(32, 28, 18, p.primary),
-  ...when(d, [circle(24, 15, 2.4, p.secondary), circle(39, 14, 1.8, p.secondary), circle(43, 19.5, 1.4, p.secondary)]),
-  ...both([...lit(25, 29, 5.6)]),
-  line('M28 37Q32 40 36 37', I.ink, 1.4, 'round'),
+  ...[[13, 8], [21.5, 3], [34, -3], [42.5, -8]].map(([x, r]) =>
+    o({ t: 'rect', a: { x, y: 38, width: 8.5, height: 22, rx: 4.25, fill: p.primary, transform: `rotate(${r} ${x + 4.25} 38)` } })),
+  o(path('M12.5 37Q12.5 15 32 15Q51.5 15 51.5 37Q51.5 49 32 49Q12.5 49 12.5 37Z', p.primary)),
+  ...when(d, [circle(23, 22, 2.4, p.secondary), circle(38.5, 20, 1.8, p.secondary), circle(43.5, 25, 1.4, p.secondary)]),
+  ...face(d, 35),
 ]
 
 const bear: Draw = (p, d) => [
-  ...both([circle(15, 20, 7.5, p.primary), ...when(d, [circle(15, 20, 4, p.belly)])]),
-  circle(32, 38, 20, p.primary),
-  ell(32, 46, 9.5, 7.5, p.belly),
-  ...eyes(34, 8.5),
-  ell(32, 42.5, 3.4, 2.4, I.ink),
-  ...when(d, [mouth(47)]),
+  ...bust(p.primary, p.belly),
+  ...both([o(circle(15.5, 22.5, 7.6, p.primary)), circle(15.8, 22.8, 4, p.belly)]),
+  HEAD(p.primary),
+  ...when(d, blush(44, 13.5)),
+  ...eyes(37.5, 8),
+  o(ell(32, 45.5, 7.6, 5.6, p.belly), 1.2),
+  nose(43.4),
+  ...when(d, [mouth(46.2)]),
 ]
 
 const penguin: Draw = (p, d) => [
-  half(32, 66, 20, 'up', p.primary),
-  ...when(d, [half(32, 66, 12, 'up', p.belly)]),
-  circle(32, 32, 19, p.primary),
-  ...both([circle(26, 32, 8, p.belly)]),
-  tri('18.5,34 45.5,34 32,49', p.belly),
-  ...eyes(32, 6),
-  path('M28 38L32 36L36 38L32 43Z', p.secondary),
+  ...bust(p.primary, p.belly),
+  HEAD(p.primary, 36.5, 19.5, 17.5),
+  path('M32 29Q26 21.5 20 26.5Q14.5 32.5 17 42Q21 52.5 32 53Q43 52.5 47 42Q49.5 32.5 44 26.5Q38 21.5 32 29Z', p.belly),
+  ...when(d, blush(44, 12)),
+  ...eyes(),
+  o(path('M28.2 43.2L32 41.4L35.8 43.2L32 47.2Z', p.secondary), 1.2),
 ]
 
 const rabbit: Draw = (p, d) => [
-  ...both([rect(17, 2, 10, 32, p.primary, 5), ...when(d, [rect(19.5, 6, 5, 22, p.secondary, 2.5)])]),
-  circle(32, 42, 18, p.primary),
-  ell(32, 49, 7.5, 5.5, p.belly),
-  ...eyes(39, 7),
-  tri('29.6,45 34.4,45 32,47.6', p.secondary),
+  ...bust(p.primary, p.belly),
+  ...both([o(rect(17.5, 2.5, 10, 31, p.primary, 5)), ...when(d, [rect(20, 6.5, 5, 22, p.secondary, 2.5)])]),
+  HEAD(p.primary, 38.5, 19, 15.5),
+  o(ell(32, 46.5, 6.5, 4.6, p.belly), 1.2),
+  ...face(d, 39, p.secondary),
 ]
 
 const cat: Draw = (p, d) => [
-  ...both([tri('11,8 27,20 11,28', p.primary), ...when(d, [tri('14,14 22,20 14,24', p.secondary)])]),
-  ell(32, 39, 21, 18, p.primary),
-  ...both([circle(28.5, 46.5, 4.6, p.belly)]),
-  ...eyes(36, 8),
-  tri('29.6,42.4 34.4,42.4 32,45', p.secondary),
-  ...when(d, both([line('M22 45L9 43M22 48.5L10 50', I.ink, 1)])),
+  ...bust(p.primary, p.belly),
+  ...both([o(path('M12.5 32L13.5 8L28.5 21.5Z', p.primary)), ...when(d, [path('M16 26.5L16.8 14L24.5 20.8Z', p.secondary)])]),
+  HEAD(p.primary, 38, 20.5, 16),
+  ...both([circle(29, 45.5, 3.8, p.belly)]),
+  ...when(d, both([line('M18 44L7.5 42.5M18 47.5L8.5 49.5', I.ink, 1.1, 'round')])),
+  ...face(d, FACE, p.secondary),
 ]
 
 const raccoon: Draw = (p, d) => [
-  ...both([tri('11,8 27,19 12,27', p.primary), ...when(d, [tri('14,14 21,19 14,22', p.belly)])]),
-  circle(32, 39, 19.5, p.primary),
-  rect(10, 30, 44, 12, p.secondary, 6),
-  ...both([...lit(23.5, 36, 3.6)]),
-  half(32, 44, 10, 'down', p.belly),
-  circle(32, 46.5, 2.6, I.ink),
+  ...bust(p.primary, p.belly),
+  ...both([o(path('M13 31L14 9.5L27.5 22Z', p.primary)), ...when(d, [path('M16.4 26L17 15L23.6 21.6Z', p.secondary)])]),
+  o(path('M13 37Q13 20.5 32 20.5Q51 20.5 51 37L54.5 45.5Q45 54 32 54Q19 54 9.5 45.5L13 37Z', p.primary)),
+  path('M10.8 38Q14 31.5 22 32Q28 32.5 32 35.5Q36 32.5 42 32Q50 31.5 53.2 38Q50 44.5 42 44.5Q36 44.5 32 41.5Q28 44.5 22 44.5Q14 44.5 10.8 38Z', p.secondary),
+  ...ringed(32 - EDX, FACE), ...ringed(32 + EDX, FACE),
+  o(ell(32, 47.5, 6.8, 5, p.belly), 1.2),
+  nose(45.3),
+  ...when(d, [mouth(48.2)]),
 ]
 
 const panda: Draw = (p, d) => [
-  ...both([circle(16, 19, 7.5, p.secondary)]),
-  circle(32, 38, 20, p.primary),
-  ...both([ell(24, 36, 5.6, 7, p.secondary, 25), ...lit(24.5, 35.5, 2.6)]),
-  ell(32, 44, 3, 2, I.ink),
-  ...when(d, [mouth(47.4)]),
+  ...bust(p.secondary, p.primary),
+  ...both([o(circle(15.5, 22.5, 7.6, p.secondary))]),
+  HEAD(p.primary),
+  ...both([ell(24.2, 38.8, 5.2, 6.6, p.secondary, 30)]),
+  ...ringed(32 - EDX, FACE), ...ringed(32 + EDX, FACE),
+  ...when(d, blush(45, 13.5)),
+  nose(43.8),
+  ...when(d, [mouth(46.4)]),
 ]
 
 const dragon: Draw = (p, d) => [
-  ...both([tri('20,18 12,4 26,14', p.secondary)]),
-  ...when(d, [tri('27,16 32,8 37,16', p.secondary)]),
-  rect(13, 16, 38, 30, p.primary, 14),
-  rect(18, 34, 28, 22, p.primary, 10),
-  rect(21, 44, 22, 11, p.belly, 5.5),
-  ...both([circle(28, 48, 1.4, I.ink)]),
-  ...both([circle(23.5, 30, 3.8, I.yellow), rect(22.7, 27, 1.6, 6, I.ink, 0.8)]),
+  ...bust(p.primary, p.belly),
+  ...when(d, [line('M27 55.5H37M26.4 59.5H37.6', p.primary, 1.1, 'round')]),
+  ...both([o(path('M18.5 25Q10 15 12 5Q19 14 26 21Z', p.secondary))]),
+  ...[[27, 22.5], [32, 20.8], [37, 22.5]].map(([x, y]) => o(tri(`${x - 2.6},${y + 1} ${x},${y - 5} ${x + 2.6},${y + 1}`, p.secondary), 1.2)),
+  HEAD(p.primary),
+  o(ell(32, 46, 10, 6.5, p.primary), 1.2),
+  ...when(d, [...blush(44, 14), circle(29, 44.6, 0.9, I.ink), circle(35, 44.6, 0.9, I.ink)]),
+  ...eyes(37),
+  ...when(d, [line('M29.2 48.6q2.8 2 5.6 0', I.ink, 1.2, 'round')]),
 ]
 
 const unicorn: Draw = (p, d) => [
-  half(19, 24, 7.5, 'left', p.secondary),
-  half(19, 38, 7.5, 'left', p.secondary),
-  ...when(d, [half(19, 51, 6.5, 'left', p.secondary)]),
-  ...both([tri('20,20 22,8 28,17', p.primary)]),
-  tri('29,18 32,1 35,18', I.yellow),
-  ...when(d, [rect(30, 6, 4, 1.4, I.amber), rect(29.4, 11, 5.2, 1.4, I.amber)]),
-  rect(18, 15, 28, 43, p.primary, 14),
-  tri('22,15 38,15 28,25', p.secondary),
-  ell(32, 50, 12, 8, p.belly),
-  ...eyes(33, 7),
-  ...both([circle(28.5, 51, 1.2, I.ink)]),
+  ...bust(p.primary, p.belly),
+  o(path('M31 21Q11 17 8.5 33Q7 46 14 56Q14 47 16 42Q11 47 11.5 41Q13 33 19 30Q23 26 31 25Z', p.secondary)),
+  ...both([o(path('M18 29L20 12.5L28 22.5Z', p.primary)), ...when(d, [path('M20.6 24.5L21.6 17L25.4 22Z', p.belly)])]),
+  o(path('M28.6 23L32 2.5L35.4 23Z', I.yellow)),
+  ...when(d, [line('M30.4 16.2L33.8 14.4M29.6 20.4L34.4 18', I.amber, 1.1, 'round')]),
+  HEAD(p.primary, 39, 18.5, 15.5),
+  path('M32 24Q22.5 23.5 19.5 33Q26.5 28.5 34.5 29.5Z', p.secondary),
+  o(ell(32, 47.5, 9.5, 5.4, p.belly), 1.2),
+  ...when(d, [circle(28.8, 47.5, 0.9, I.ink), circle(35.2, 47.5, 0.9, I.ink)]),
+  ...when(d, blush(44.5, 13)),
+  ...eyes(39),
 ]
 
 const phoenix: Draw = (p, d) => [
-  ...both([tri('22,22 14,5 30,17', p.secondary), ...when(d, [tri('16,33 3,25 17,27', p.secondary)])]),
-  tri('27,21 32,2 37,21', I.yellow),
-  circle(32, 38, 19, p.primary),
-  ...both([circle(25.5, 37, 6, p.belly)]),
-  ...eyes(37, 6.5),
-  tri('28.5,42 35.5,42 32,50', I.yellow),
+  shoulders(p.primary),
+  ...both([o(path('M10.8 56C12 51 16.5 49 22 49.5Q18.5 56 20.5 62.6A32 32 0 0 1 10.8 56Z', p.secondary))]),
+  ...both([o(path('M27 23Q17 17 17.5 6Q24 13 30 21Z', p.secondary))]),
+  o(path('M32 23Q26.5 13 32 2Q37.5 13 32 23Z', I.yellow)),
+  HEAD(p.primary),
+  ...when(d, blush(45, 13)),
+  ...eyes(),
+  o(path('M28.4 43H35.6L32 48.6Z', I.yellow), 1.2),
 ]
 
 const DRAW: Record<AnimalType, Draw> = {
@@ -293,26 +342,26 @@ export function markPlate(fill: string): Shape {
 }
 
 export const INK_ANCHORS: Record<AnimalType, AccessoryAnchor> = {
-  fox: { crownY: 20, eyeY: 36.5, eyeDX: 7, neckY: 56.5, hatScale: 0.9, neckDX: 12, neckRise: 6 },
-  koala: { crownY: 20, eyeY: 35, eyeDX: 9, neckY: 57.5, neckDX: 13, neckRise: 6 },
-  frog: { crownY: 15, eyeY: 23, eyeDX: 11, neckY: 55.5, hatScale: 0.9, lensR: 7, neckDX: 15, neckRise: 5 },
-  owl: { crownY: 16, eyeY: 34, eyeDX: 8, neckY: 58.5, lensR: 6.4, neckDX: 13, neckRise: 3 },
-  wolf: { crownY: 21, eyeY: 34, eyeDX: 8.5, neckY: 57, hatScale: 0.9, neckDX: 11, neckRise: 8 },
-  octopus: { crownY: 10, eyeY: 29, eyeDX: 7, neckY: 44, hatScale: 0.95, lensR: 5.6, neckDX: 14, neckRise: 6 },
-  bear: { crownY: 18, eyeY: 34, eyeDX: 8.5, neckY: 57.5, hatScale: 1.05, neckDX: 14, neckRise: 6 },
-  penguin: { crownY: 13, eyeY: 32, eyeDX: 6, neckY: 50, hatScale: 0.95, lensR: 4.6, neckDX: 13, neckRise: 6.5 },
-  rabbit: { crownY: 24.5, eyeY: 39, eyeDX: 7, neckY: 59.5, hatScale: 0.8, lensR: 4.6, neckDX: 12, neckRise: 5 },
-  cat: { crownY: 21, eyeY: 36, eyeDX: 8, neckY: 56.5, hatScale: 0.95, neckDX: 14, neckRise: 6 },
-  raccoon: { crownY: 19.5, eyeY: 36, eyeDX: 8.5, neckY: 58, hatScale: 0.95, lensR: 4.6, neckDX: 13, neckRise: 7 },
-  panda: { crownY: 18, eyeY: 35.5, eyeDX: 7.5, neckY: 57.5, hatScale: 1.05, lensR: 5.4, neckDX: 14, neckRise: 6 },
-  dragon: { crownY: 16, eyeY: 30, eyeDX: 8.5, neckY: 56, hatScale: 0.95, neckDX: 12, neckRise: 4 },
-  unicorn: { crownY: 15, eyeY: 33, eyeDX: 7, neckY: 57.5, hatScale: 0.85, lensR: 4.6, neckDX: 10, neckRise: 4 },
-  phoenix: { crownY: 19, eyeY: 37, eyeDX: 6.5, neckY: 56.5, hatScale: 0.9, lensR: 5, neckDX: 12, neckRise: 5 },
+  fox: { crownY: 21, eyeY: 38.5, eyeDX: 7.5, neckY: 54, hatScale: 0.9, neckDX: 12, neckRise: 5 },
+  koala: { crownY: 21.5, eyeY: 38.5, eyeDX: 9, neckY: 54.5, neckDX: 12, neckRise: 5 },
+  frog: { crownY: 22, eyeY: 30, eyeDX: 9, neckY: 54.5, hatScale: 0.95, lensR: 5.8, neckDX: 13, neckRise: 4 },
+  owl: { crownY: 17.5, eyeY: 38.5, eyeDX: 7.5, neckY: 54, lensR: 6.2, neckDX: 13, neckRise: 4 },
+  wolf: { crownY: 21, eyeY: 38.5, eyeDX: 7.5, neckY: 54.5, hatScale: 0.9, neckDX: 12, neckRise: 5 },
+  octopus: { crownY: 15.5, eyeY: 35, eyeDX: 7.5, neckY: 49, hatScale: 0.95, neckDX: 14, neckRise: 4 },
+  bear: { crownY: 21, eyeY: 37.5, eyeDX: 8, neckY: 53.5, hatScale: 1, neckDX: 12, neckRise: 5 },
+  penguin: { crownY: 19.5, eyeY: 38.5, eyeDX: 7.5, neckY: 54, hatScale: 0.95, neckDX: 12, neckRise: 5 },
+  rabbit: { crownY: 23.5, eyeY: 39, eyeDX: 7.5, neckY: 54, hatScale: 0.8, neckDX: 12, neckRise: 5 },
+  cat: { crownY: 22.5, eyeY: 38.5, eyeDX: 7.5, neckY: 54, hatScale: 0.95, neckDX: 13, neckRise: 5 },
+  raccoon: { crownY: 21, eyeY: 38.5, eyeDX: 7.5, neckY: 54, hatScale: 0.95, lensR: 4.6, neckDX: 12, neckRise: 5 },
+  panda: { crownY: 21, eyeY: 38.5, eyeDX: 7.5, neckY: 53.5, hatScale: 1, lensR: 5, neckDX: 12, neckRise: 5 },
+  dragon: { crownY: 21, eyeY: 37, eyeDX: 7.5, neckY: 53.5, hatScale: 0.95, neckDX: 12, neckRise: 5 },
+  unicorn: { crownY: 23.5, eyeY: 39, eyeDX: 7.5, neckY: 54.5, hatScale: 0.85, neckDX: 12, neckRise: 5 },
+  phoenix: { crownY: 21, eyeY: 38.5, eyeDX: 7.5, neckY: 53.5, hatScale: 0.9, neckDX: 12, neckRise: 5 },
 }
 
 // ── What a character wears ────────────────────────────────────────────────
 
-// The shop's items keep their shapes and take this set's colours.
+// The shop's items keep their shapes and take this set's colours and outline.
 const RECOLOUR: Record<string, string> = {
   [B.ink]: I.ink, [B.charcoal]: I.graphite, [B.paper]: I.paper, [B.white]: I.white,
   [B.red]: I.red, [B.vermilion]: I.orange, [B.yellow]: I.yellow, [B.ochre]: I.amber,
@@ -323,6 +372,10 @@ const RECOLOUR: Record<string, string> = {
 const recolour = (shapes: Shape[]): Shape[] => shapes.map(s => {
   const a = { ...s.a }
   for (const k of ['fill', 'stroke']) if (typeof a[k] === 'string' && RECOLOUR[a[k] as string]) a[k] = RECOLOUR[a[k] as string]
+  // Filled pieces take the characters' ink line, thinner; strokes and lenses don't.
+  const fill = a.fill
+  if (s.t !== 'g' && typeof fill === 'string' && fill !== 'none' && !fill.startsWith('rgba') && !a.stroke)
+    Object.assign(a, { stroke: I.ink, 'stroke-width': 1.1, 'stroke-linejoin': 'round' })
   return { ...s, a, ...(s.c ? { c: recolour(s.c) } : {}) }
 })
 
@@ -341,11 +394,9 @@ function hatRoom(a: AccessoryAnchor): number {
 export function inkIconShapes(animal: AnimalType, p: InkPalette, worn: Worn = {}, detail = true): Shape[] {
   const head = [...inkShapes(animal, p, detail), ...inkWornShapes(animal, worn, detail)]
   const room = worn.hat ? hatRoom(INK_ANCHORS[animal]) : 1
-  const zoom = worn.hat ? 0.9 : 0.9
   return [
     markPlate(p.ground),
-    group(room === 1 ? head : [group(head, { transform: `translate(32 64) scale(${room}) translate(-32 -64)` })],
-      { transform: `translate(32 ${32 + (worn.hat ? 2 : 2.5)}) scale(${zoom}) translate(-32 -32)` }),
+    ...(room === 1 ? head : [group(head, { transform: `translate(32 64) scale(${room}) translate(-32 -64)` })]),
   ]
 }
 

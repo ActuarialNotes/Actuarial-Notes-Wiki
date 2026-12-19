@@ -211,6 +211,10 @@ By screen: **Notifications** 2026-12-18 · **About** 2026-12-13 · **Today, exam
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-19 · Concept page and reader, More menu · *Not yet reviewed.* The setting that dims
+  every block but the one being read is **Spotlight**, its value **On** / **Off** at the row's
+  end, and its strengths **Gentle**, **Medium**, **Strong** (the maintainer's words), Gentle by
+  default. Not "Focus reading": the reader's header already has **Focus mode**, a different thing.
 - 2026-12-18 · Notifications · *Not yet reviewed.* The page and its rows are **Notifications**;
   an unread item is marked **New**, and its kind reads **App update** or **Pro** with how long ago
   within the week; Today's notice for a change reads its first paragraph and **Read more**, with

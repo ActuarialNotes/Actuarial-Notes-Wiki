@@ -33,6 +33,7 @@ import { rehypeArticleSections } from '@/lib/articleSections'
 import { isThemedFigure } from '@/lib/figureTheme'
 import { ArticleFigure } from '@/components/wiki/FigureFold'
 import { refKey, useConceptHighlight } from '@/hooks/useConceptHighlight'
+import { useSpotlight } from '@/hooks/useSpotlight'
 import { prepareArticle } from '@/lib/articleSource'
 import { isSyllabusPage } from '@/lib/wikiParser'
 import { remarkFactCheckMarks, type FactCheckMarks } from '@/lib/factCheckMarks'
@@ -83,6 +84,13 @@ export interface WikiArticleProps {
    * `articleSource(markdown)`, which is what the parser reads.
    */
   factCheckMarks?: FactCheckMarks | null
+  /**
+   * Spotlight (lib/spotlight.ts), when the reader has it on: the block being
+   * read at full contrast, the rest dimmed. `spotlightScroll` is the element
+   * that scrolls the article; without it, the window.
+   */
+  spotlight?: boolean
+  spotlightScroll?: RefObject<HTMLElement | null>
 }
 
 export interface WikiTitleAction {
@@ -140,7 +148,7 @@ function ArticleTitle({ children }: { children: ReactNode }) {
   )
 }
 
-export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, className, titleBadge, titleAction, outlineItems, onReadPdf, stickyHeadings, factCheckMarks }: WikiArticleProps) {
+export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, className, titleBadge, titleAction, outlineItems, onReadPdf, stickyHeadings, factCheckMarks, spotlight, spotlightScroll }: WikiArticleProps) {
   const navigate = useNavigate()
   const articleRef = useRef<HTMLDivElement | null>(null)
   const { processed, sourceMaterial, objectives } = useMemo(() => {
@@ -304,6 +312,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
   // matches this article's sourcePath, the matching wikilink is flagged and
   // scrolled into view (hooks/useConceptHighlight.ts).
   useConceptHighlight(articleRef, sourcePath)
+  useSpotlight(articleRef, spotlightScroll, !!spotlight)
 
   return (
     <div

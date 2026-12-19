@@ -27,6 +27,7 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { ConceptLevelButton } from '@/components/learn/ConceptLevelButton'
 import { useConceptLevel } from '@/hooks/useConceptStanding'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
+import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
@@ -207,6 +208,7 @@ export default function WikiConcept() {
                     {listen ? 'Stop listening' : 'Listen'}
                   </MoreRow>
                   {pastPapers.row(close)}
+                  <SpotlightRows />
                 </>
               )}
             />
@@ -257,6 +259,7 @@ export default function WikiConcept() {
                 onWikiLink={standalonePage.onWikiLink}
                 className="[--sticky-heading-bg:hsl(var(--ground))] [--sticky-heading-top:var(--floating-search-height,0px)]"
                 factCheckMarks={factCheck.marks}
+                spotlight
               />
               {factCheck.strip}
             </div>

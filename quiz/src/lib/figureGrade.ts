@@ -1,7 +1,7 @@
 /**
- * Grading a figures brief (an Exam P project, `docs/pcpa-project.md`): each
+ * Grading a figures brief (an Exam P or FM project, `docs/pcpa-project.md`): each
  * figure the candidate hands back, against the value the attempt's data gives
- * (`lib/examPData.ts`).
+ * (`lib/examPData.ts`, `lib/examFMData.ts`).
  *
  * A figure is **correct** within its tolerance (relative, wide enough for a
  * figure rounded to three significant figures), **close** within five times
@@ -23,7 +23,8 @@ export const CLOSE_FACTOR = 5
 /**
  * A figure as typed: `$1,234.50`, `0.247`, `24.7%`. A probability typed as a
  * percentage without the sign (24.7) is read as one, since no probability is
- * over 1. Null when nothing that reads as a number was typed.
+ * over 1; so is a rate (5.812 is 5.812%), since no rate the briefs ask for is
+ * over 100%. Null when nothing that reads as a number was typed.
  */
 export function parseFigure(input: string, unit: FigureUnit): number | null {
   const text = input.trim().replace(/[$,\s]/g, '')
@@ -31,7 +32,7 @@ export function parseFigure(input: string, unit: FigureUnit): number | null {
   const percent = text.endsWith('%')
   const value = Number(percent ? text.slice(0, -1) : text)
   if (!Number.isFinite(value)) return null
-  if (unit === 'probability' && (percent || (value > 1 && value <= 100))) return value / 100
+  if ((unit === 'probability' || unit === 'rate') && (percent || (value > 1 && value <= 100))) return value / 100
   return value
 }
 
@@ -58,9 +59,11 @@ export function gradeFigure(input: string | undefined, truth: FigureTruth, figur
   return { mark: within(value, truth.value, figure.tolerance * CLOSE_FACTOR) ? 'partial' : 'incorrect', value }
 }
 
-/** The figure as the results print it: `0.247`, `$1,234.56`. */
+/** The figure as the results print it: `0.247`, `$1,234.56`, `5.812%`, `5.256 years`. */
 export function formatFigure(value: number, unit: FigureUnit): string {
   if (unit === 'dollars') return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  if (unit === 'rate') return `${(100 * value).toFixed(3)}%`
+  if (unit === 'years') return `${value.toFixed(3)} years`
   return value < 0.01 ? value.toPrecision(3) : value.toFixed(value < 0.1 ? 4 : 3)
 }
 

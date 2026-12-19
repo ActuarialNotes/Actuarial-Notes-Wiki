@@ -430,3 +430,129 @@ export function levelStrip(states: readonly MasteryState[], slots = 10): Mastery
   while (total > slots) { const i = out.indexOf(Math.max(...out)); out[i]--; total-- }
   return STRIP_ORDER.flatMap((s, i) => Array.from({ length: out[i] }, () => s))
 }
+
+// ─── Groups: the exam's learning objectives ──────────────────────────────────
+
+/** One learning objective of the exam shown, and the concepts it holds on the map. */
+export interface GraphGroup {
+  name: string
+  /** The objective's weight as the syllabus prints it ("23–30%"). */
+  weight?: string
+  /** Node indices, in the order the syllabus names them. */
+  nodes: number[]
+}
+
+/**
+ * The exam's learning objectives as groups of the map's nodes. A concept is in
+ * the first objective that names it (the exam page's rule), so the groups never
+ * share a node and each can be drawn as one region. An objective with no
+ * concept page on the map is left out.
+ */
+export function graphGroups(
+  topics: readonly { name: string; weight?: string; concepts: readonly { name: string }[] }[],
+  indexOf: (name: string) => number | undefined,
+): GraphGroup[] {
+  const taken = new Set<number>()
+  const groups: GraphGroup[] = []
+  for (const t of topics) {
+    const nodes: number[] = []
+    for (const c of t.concepts) {
+      const i = indexOf(c.name)
+      if (i === undefined || taken.has(i)) continue
+      taken.add(i)
+      nodes.push(i)
+    }
+    if (nodes.length > 0) groups.push({ name: t.name, weight: t.weight, nodes })
+  }
+  return groups
+}
+
+/** Each node's group, by index into `groups`; -1 for a node in none. */
+export function groupIndex(groups: readonly GraphGroup[], count: number): Int16Array {
+  const of = new Int16Array(count).fill(-1)
+  groups.forEach((g, k) => { for (const i of g.nodes) of[i] = k })
+  return of
+}
+
+/** The group an address's `?group=` names, by its place in the list; null for none or one out of range. */
+export function readGroup(value: string | null, count: number): number | null {
+  if (value === null || !/^\d+$/.test(value)) return null
+  const k = Number(value)
+  return k < count ? k : null
+}
+
+/**
+ * Where each group gathers: evenly round a circle from the top, clockwise, so
+ * the objectives read in syllabus order. One group sits in the middle.
+ */
+export function groupAnchors(count: number, centre: [number, number], radius: number): [number, number][] {
+  if (count <= 1) return count === 1 ? [centre] : []
+  return Array.from({ length: count }, (_, k) => {
+    const a = -Math.PI / 2 + (k / count) * Math.PI * 2
+    return [centre[0] + radius * Math.cos(a), centre[1] + radius * Math.sin(a)] as [number, number]
+  })
+}
+
+/**
+ * Move each grouped node from the build's layout to its group's anchor,
+ * keeping its place relative to the rest of its group (shrunk by `keep`), so a
+ * view starts gathered and a reader who asked for less motion still sees the
+ * groups apart.
+ */
+export function gatherGroups(
+  s: SettleState,
+  groups: readonly GraphGroup[],
+  anchors: readonly [number, number][],
+  keep = 0.45,
+): void {
+  groups.forEach((g, k) => {
+    if (g.nodes.length === 0) return
+    let mx = 0, my = 0
+    for (const i of g.nodes) { mx += s.x[i]; my += s.y[i] }
+    mx /= g.nodes.length; my /= g.nodes.length
+    const [ax, ay] = anchors[k]
+    for (const i of g.nodes) {
+      s.x[i] = ax + (s.x[i] - mx) * keep
+      s.y[i] = ay + (s.y[i] - my) * keep
+    }
+  })
+}
+
+/** One step's pull of each grouped node toward its group's anchor. */
+export function groupPull(
+  s: SettleState,
+  nodes: readonly number[],
+  groupOf: Int16Array,
+  anchors: readonly [number, number][],
+  alpha: number,
+  strength = 0.03,
+  pinned: (i: number) => boolean = () => false,
+): void {
+  for (const i of nodes) {
+    const k = groupOf[i]
+    if (k < 0 || pinned(i)) continue
+    const [ax, ay] = anchors[k]
+    s.vx[i] += (ax - s.x[i]) * strength * alpha
+    s.vy[i] += (ay - s.y[i]) * strength * alpha
+  }
+}
+
+/** The convex hull of some points, counter-clockwise (monotone chain). Fewer than three points come back as they are. */
+export function convexHull(points: readonly [number, number][]): [number, number][] {
+  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  if (p.length < 3) return p
+  const cross = (o: [number, number], a: [number, number], b: [number, number]) =>
+    (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const lower: [number, number][] = []
+  for (const q of p) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop()
+    lower.push(q)
+  }
+  const upper: [number, number][] = []
+  for (let k = p.length - 1; k >= 0; k--) {
+    const q = p[k]
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop()
+    upper.push(q)
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)]
+}

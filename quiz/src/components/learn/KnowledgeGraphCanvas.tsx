@@ -18,7 +18,11 @@ import type { MasteryState } from '@/lib/mastery'
 import {
   ALPHA_MIN,
   COOLING,
+  convexHull,
   fitBounds,
+  gatherGroups,
+  groupAnchors,
+  groupPull,
   nodeKind,
   nodeName,
   nodeRadius,
@@ -27,6 +31,7 @@ import {
   spread,
   zoomAbout,
   type GraphCamera,
+  type GraphGroup,
   type KnowledgeGraphData,
   type SettleState,
 } from '@/lib/knowledgeGraph'
@@ -55,6 +60,14 @@ interface Props {
   selected: number | null
   onSelect: (node: number | null) => void
   label: string
+  /** The exam's learning objectives on the map (lib/knowledgeGraph.ts `graphGroups`). */
+  groups: readonly GraphGroup[]
+  /** Each node's group, -1 for none. */
+  groupOf: Int16Array
+  /** Gather each group in a region of its own, outlined and named. */
+  clustered: boolean
+  /** The group picked at the foot: its region marked, every other node faded, the map fitted to it. */
+  focusGroup: number | null
 }
 
 interface Palette {
@@ -85,7 +98,7 @@ function readPalette(el: Element): Palette {
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(function KnowledgeGraphCanvas(
-  { data, adj, nodes, links, degree, faded, levels, today, selected, onSelect, label },
+  { data, adj, nodes, links, degree, faded, levels, today, selected, onSelect, label, groups, groupOf, clustered, focusGroup },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -110,9 +123,10 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     lastGroundTap: 0,
     dirty: true,
     palette: null as Palette | null,
-    props: { nodes, links, degree, faded, levels, today, selected },
+    anchors: [] as [number, number][],
+    props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup },
   })
-  live.current.props = { nodes, links, degree, faded, levels, today, selected }
+  live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup }
   live.current.dirty = true
 
   if (!live.current.sim || live.current.sim.x.length !== data.paths.length) {
@@ -131,20 +145,33 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
 
   const fit = useCallback(() => {
     const L = live.current, s = L.sim!
-    const { nodes: V } = L.props
-    L.cam = fitBounds(V.map(i => s.x[i]), V.map(i => s.y[i]), L.width, L.height, 48)
+    const { nodes: V, groups: G, focusGroup: g } = L.props
+    // A group picked: fit to it.
+    const on = g !== null && G[g] ? V.filter(i => L.props.groupOf[i] === g) : V
+    const W = on.length > 0 ? on : V
+    L.cam = fitBounds(W.map(i => s.x[i]), W.map(i => s.y[i]), L.width, L.height, 48)
     L.dirty = true
   }, [])
 
   // A new view: put the unlinked nodes on the ring, start the settle, refit.
   useEffect(() => {
     const L = live.current, s = L.sim!
-    const linked = nodes.filter(i => degree[i] > 0)
-    const unlinked = nodes.filter(i => degree[i] === 0)
+    // Grouped, a concept with no link in view stays in its group rather than on the ring.
+    const gather = clustered && groups.length > 0
+    const linked = nodes.filter(i => degree[i] > 0 || (gather && groupOf[i] >= 0))
+    const unlinked = nodes.filter(i => !(degree[i] > 0 || (gather && groupOf[i] >= 0)))
     L.pinned.fill(0)
     // Every view starts from the build's layout; a small one then settles,
     // drawing its own nodes together. Reduced motion keeps the layout as it is.
     for (const i of linked) { s.x[i] = data.x[i]; s.y[i] = data.y[i]; s.vx[i] = 0; s.vy[i] = 0 }
+    // Grouped: each objective gathers round an anchor of its own, in syllabus order from the top.
+    L.anchors = []
+    if (gather) {
+      const { centre, radius } = spread(linked.map(i => [s.x[i], s.y[i]] as [number, number]))
+      L.anchors = groupAnchors(groups.length, centre, Math.max(80, radius * 1.1))
+      const inLayout = new Set(linked)
+      gatherGroups(s, groups.map(g => ({ ...g, nodes: g.nodes.filter(i => inLayout.has(i)) })), L.anchors)
+    }
     L.linked = linked
     // The names drawn at rest: the most-linked concepts in view, full strength ones only.
     L.hubs = linked.filter(i => !faded.has(i) && degree[i] >= 3).sort((a, b) => degree[b] - degree[a]).slice(0, 24)
@@ -155,7 +182,15 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     fit()
     // `faded` changes only with `nodes`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodes, degree, data, fit, placeRing])
+  }, [nodes, degree, data, fit, placeRing, groups, groupOf, clustered])
+
+  // A group picked or let go: fit the map to it, or to the whole view.
+  useEffect(() => {
+    const L = live.current
+    L.moved = false
+    L.camTo = null
+    fit()
+  }, [focusGroup, fit])
 
   useImperativeHandle(ref, () => ({
     zoomIn: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1.4); L.dirty = true },
@@ -180,7 +215,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       const L = live.current
       if (L.alpha >= ALPHA_MIN && L.sim) {
         const { nodes: V, links: E } = L.props
-        settleStep(L.sim, V, E, L.alpha, i => L.pinned[i] === 1 || i === L.dragging)
+        const held = (i: number) => L.pinned[i] === 1 || i === L.dragging
+        if (L.anchors.length > 0) groupPull(L.sim, V, L.props.groupOf, L.anchors, L.alpha, 0.06, held)
+        settleStep(L.sim, V, E, L.alpha, held)
         L.alpha *= COOLING
         // The view draws together as it settles: keep the ring just outside it.
         if (L.unlinked.length > 0 && (++L.frames % 10 === 0 || L.alpha < ALPHA_MIN)) placeRing()
@@ -232,13 +269,37 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const x = canvas.getContext('2d')
     if (!x) return
     const P = L.palette, { k, tx, ty } = L.cam
-    const { nodes: V, links: E, faded: F, levels: lv, today: T, selected: sel } = L.props
+    const { nodes: V, links: E, faded: F, levels: lv, today: T, selected: sel, groups: G, groupOf: GO, clustered: C, focusGroup: FG } = L.props
     x.setTransform(L.dpr, 0, 0, L.dpr, 0, 0)
     x.clearRect(0, 0, L.width, L.height)
     const focus = L.hover >= 0 ? L.hover : sel ?? -1
     const near = new Set<number>()
     if (focus >= 0) { near.add(focus); for (const j of adj[focus]) near.add(j) }
     const sx = (i: number) => s.x[i] * k + tx, sy = (i: number) => s.y[i] * k + ty
+
+    // The groups' regions, under everything else: every group when grouped, else the one picked.
+    const regions: { k: number; top: number; cx: number }[] = []
+    if (G.length > 0) {
+      const inView = new Set(V)
+      G.forEach((g, gk) => {
+        if (!C && gk !== FG) return
+        const on = g.nodes.filter(i => inView.has(i))
+        if (on.length === 0) return
+        const hull = convexHull(on.map(i => [sx(i), sy(i)] as [number, number]))
+        const rMax = Math.max(...on.map(i => Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)))
+        const pad = rMax + 12
+        const picked = gk === FG
+        roundedHull(x, hull, pad)
+        x.globalAlpha = picked ? 0.09 : FG !== null ? 0.02 : 0.045
+        x.fillStyle = P.ink; x.fill()
+        x.globalAlpha = picked ? 0.7 : FG !== null ? 0.1 : 0.22
+        x.strokeStyle = P.ink; x.lineWidth = picked ? 1.5 : 1; x.stroke()
+        let top = Infinity, cx = 0
+        for (const [hx, hy] of hull) { top = Math.min(top, hy); cx += hx }
+        regions.push({ k: gk, top: top - pad, cx: cx / hull.length })
+      })
+      x.globalAlpha = 1
+    }
 
     x.lineWidth = 1
     x.strokeStyle = P.ink
@@ -258,7 +319,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       const cx = sx(i), cy = sy(i)
       if (cx < -30 || cy < -30 || cx > L.width + 30 || cy > L.height + 30) continue
       const r = Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)
-      const dim = (focus >= 0 && !near.has(i)) || F.has(i)
+      const dim = (focus >= 0 && !near.has(i)) || F.has(i) || (focus < 0 && FG !== null && GO[i] !== FG)
       x.globalAlpha = dim ? 0.16 : 1
       x.setLineDash([])
       if (nodeKind(data.paths[i]) === 'resource') {
@@ -296,11 +357,36 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const shownSet = new Set(V)
     const wanted = focus >= 0
       ? [focus, ...(sel !== null && sel !== focus ? [sel] : []), ...adj[focus].filter(j => shownSet.has(j)).sort((a, b) => adj[b].length - adj[a].length)]
-      : L.hubs
+      : FG !== null && G[FG]
+        ? G[FG].nodes.filter(i => shownSet.has(i)).sort((a, b) => adj[b].length - adj[a].length)
+        : L.hubs
     const boxes: [number, number, number, number][] = []
+    // Each region's name over its top edge, first, so the concepts' names keep clear of it.
+    for (const { k: gk, top, cx } of regions) {
+      const picked = gk === FG
+      // A group picked: its name alone.
+      if (FG !== null && !picked) continue
+      x.font = `700 ${picked ? 14 : 13}px Inter, system-ui, sans-serif`
+      // A name wider than the pane is cut with an ellipsis.
+      let text = G[gk].name
+      if (x.measureText(text).width > L.width - 24) {
+        while (text.length > 4 && x.measureText(`${text}\u2026`).width > L.width - 24) text = text.slice(0, -1)
+        text = `${text.trimEnd()}\u2026`
+      }
+      const w = x.measureText(text).width / 2 + 6
+      const lx = Math.min(Math.max(cx, w), Math.max(w, L.width - w))
+      const ly = Math.max(16, top - 6)
+      if (ly > L.height) continue
+      const box: [number, number, number, number] = [lx - w, ly - 15, lx + w, ly + 5]
+      if (!picked && boxes.some(o => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue
+      boxes.push(box)
+      x.globalAlpha = focus >= 0 ? 0.5 : 1
+      x.lineWidth = 5; x.strokeStyle = P.ground; x.strokeText(text, lx, ly)
+      x.fillStyle = P.ink; x.fillText(text, lx, ly)
+    }
     let drawn = 0
     for (const i of wanted) {
-      if (drawn >= (focus >= 0 ? 16 : 8)) break
+      if (drawn >= (focus >= 0 || FG !== null ? 16 : 8)) break
       const lead = i === focus || i === sel
       const r = Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)
       const text = nodeName(data.paths[i])
@@ -442,3 +528,33 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     </div>
   )
 })
+
+/**
+ * A convex hull grown by `pad` all round, as a path: each edge pushed out
+ * along its outward normal, each corner a circular arc. One point is a circle,
+ * two a capsule. The hull is turned clockwise on screen first, so the arcs
+ * always sweep the outside of each corner.
+ */
+function roundedHull(x: CanvasRenderingContext2D, hull: [number, number][], pad: number) {
+  x.beginPath()
+  if (hull.length === 1) { x.arc(hull[0][0], hull[0][1], pad, 0, Math.PI * 2); return }
+  let area = 0
+  for (let i = 0; i < hull.length; i++) {
+    const [ax, ay] = hull[i], [bx, by] = hull[(i + 1) % hull.length]
+    area += ax * by - bx * ay
+  }
+  const pts = area < 0 ? [...hull].reverse() : hull
+  const n = pts.length
+  const normals = pts.map((p, i) => {
+    const q = pts[(i + 1) % n]
+    const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 1
+    return [dy / d, -dx / d] as [number, number]
+  })
+  x.moveTo(pts[0][0] + normals[0][0] * pad, pts[0][1] + normals[0][1] * pad)
+  for (let i = 0; i < n; i++) {
+    const q = pts[(i + 1) % n], nA = normals[i], nB = normals[(i + 1) % n]
+    x.lineTo(q[0] + nA[0] * pad, q[1] + nA[1] * pad)
+    x.arc(q[0], q[1], pad, Math.atan2(nA[1], nA[0]), Math.atan2(nB[1], nB[0]), false)
+  }
+  x.closePath()
+}

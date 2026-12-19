@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { CASE_IDS, generateAssessment, generateCase, naicsSector } from './pcpaData'
+import { CASE_IDS, PCPA_CASE_IDS, generateAssessment, generateCase, naicsSector } from './pcpaData'
 import { toCsv } from './csv'
-import { PROJECT_CASES } from '@/data/pcpaProjects'
+import { ALL_CASES } from '@/data/pcpaProjects'
 
 function dedupe(rows: unknown[][]): unknown[][] {
   const seen = new Set<string>()
@@ -30,7 +30,7 @@ describe('generateCase', () => {
   })
 
   it('every generated column is in the case\'s data dictionary, and every dictionary entry is generated', () => {
-    for (const projectCase of PROJECT_CASES) {
+    for (const projectCase of ALL_CASES) {
       const generated = generateCase(projectCase.id, 1)
       expect(generated.tables.map(t => t.file)).toEqual(projectCase.dictionary.map(d => d.file))
       for (const table of generated.tables) {
@@ -42,7 +42,7 @@ describe('generateCase', () => {
   })
 
   it('the case pool and the generator cover the same cases', () => {
-    expect(PROJECT_CASES.map(c => c.id).sort()).toEqual([...CASE_IDS].sort())
+    expect(ALL_CASES.map(c => c.id).sort()).toEqual([...CASE_IDS].sort())
   })
 
   it('counts the BOP problems it plants', () => {
@@ -95,7 +95,7 @@ describe('naicsSector', () => {
 })
 
 describe('generateAssessment', () => {
-  it.each(CASE_IDS)('%s hands out features only, and its true expectation matches the outcomes on average', id => {
+  it.each(PCPA_CASE_IDS)('%s hands out features only, and its true expectation matches the outcomes on average', id => {
     const a = generateAssessment(id, 5)
     const n = a.table.rows.length
     expect(a.actual).toHaveLength(n)

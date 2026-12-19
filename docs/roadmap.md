@@ -746,6 +746,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     for 8, return on capital for 9, a memo's points for Exam 6, the DISCs and the COP, and a
     colleague's workbook audited for any other exam. Every result row is computed from the
     rows above it.
+  - **Built 2026-12-19: Exam P's projects**, the first exam with real projects after PCPA:
+    three *figures* briefs, one per part of the syllabus (The Fraud Flag, The Deductible Menu,
+    Will the Pool Hold?), each a few figures from invented data plus a short note, graded
+    figure by figure against what the attempt's data give, a wrong figure named as the planted
+    problem it missed (`docs/pcpa-project.md`, "Exam P projects"). Exam P's Projects card now
+    shows its briefs instead of *Coming soon*.
   - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
     switch between that exam's cards and all of them; the Deck popup grouped by learning
     objective (or by the reader's exams, then *Not on your exams*), each card's level square

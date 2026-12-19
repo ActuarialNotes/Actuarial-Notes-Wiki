@@ -21,6 +21,14 @@ import { appendixWords, tallyWords, type WordTally } from './pcpaReport'
 /** The steps of a project, in the order they are worked. */
 export const OVERVIEW_STEPS = ['brief', 'workspace', 'report', 'submit'] as const
 export type OverviewStep = (typeof OVERVIEW_STEPS)[number]
+/** A figures brief's steps: its note is written at Submit, so there is no Report. */
+export const FIGURES_STEPS: readonly OverviewStep[] = ['brief', 'workspace', 'submit']
+
+/** What the overview needs of a brief: its questions and what it asks for. */
+export interface OverviewCase {
+  questions: readonly { id: string; figure?: unknown }[]
+  kind?: 'model' | 'figures'
+}
 
 /** The fewest words a report's body holds before the checklist counts it (the Submit view's floor). */
 export const MIN_BODY_WORDS = 150
@@ -31,7 +39,7 @@ export interface StepState {
 }
 
 export interface ChecklistRow {
-  id: 'brief' | 'code' | 'report' | 'appendices' | 'questions'
+  id: 'brief' | 'code' | 'report' | 'appendices' | 'questions' | 'figures' | 'note'
   label: string
   done: boolean
   /** The figure beside the label: "412 / 1,250", "Not yet". Empty when the tick says it all. */
@@ -83,9 +91,11 @@ const count = (n: number) => n.toLocaleString('en-US')
 
 export function attemptOverview(
   attempt: OverviewAttempt,
-  questions: readonly { id: string }[],
+  brief: OverviewCase,
   tally: WordTally,
 ): AttemptOverview {
+  if (brief.kind === 'figures') return figuresOverview(attempt, brief)
+  const questions = brief.questions
   const read = briefRead(attempt)
   const clean = attempt.cleanRun?.ok === true
   const reportDone = !tally.over && tally.body >= MIN_BODY_WORDS
@@ -134,9 +144,37 @@ export function attemptOverview(
   return { steps, current, checklist }
 }
 
+/**
+ * A figures brief's overview: Brief, Workspace, Submit. The workspace counts
+ * as done once a figure is in (the figures are what the work is for); the
+ * checklist is the brief, the figures and the note.
+ */
+function figuresOverview(attempt: OverviewAttempt, brief: OverviewCase): AttemptOverview {
+  const read = briefRead(attempt)
+  const figures = brief.questions.filter(q => q.figure)
+  const filled = figures.filter(q => (attempt.answers[q.id] ?? '').trim() !== '').length
+  const note = (attempt.answers.note ?? '').trim() !== ''
+  const checklist: ChecklistRow[] = [
+    { id: 'brief', label: 'Brief read', done: read, value: read ? '' : 'Not yet', view: 'brief' },
+    {
+      id: 'figures',
+      label: 'Figures',
+      done: figures.length > 0 && filled === figures.length,
+      value: `${filled} / ${figures.length}`,
+      progress: figures.length ? filled / figures.length : 0,
+      view: 'submit',
+    },
+    { id: 'note', label: 'Note', done: note, value: note ? '' : 'Not yet', view: 'submit' },
+  ]
+  const done: Partial<Record<OverviewStep, boolean>> = { brief: read, workspace: filled > 0, submit: false }
+  const current = FIGURES_STEPS.find(s => !done[s]) ?? 'submit'
+  const steps = FIGURES_STEPS.map(id => ({ id, state: id === current ? 'current' as const : done[id] ? 'done' as const : 'todo' as const }))
+  return { steps, current, checklist }
+}
+
 /** "Step 2 of 4: Workspace", what the bar says to a screen reader. */
 export function stepSummary(overview: AttemptOverview, label: (step: OverviewStep) => string): string {
-  return `Step ${OVERVIEW_STEPS.indexOf(overview.current) + 1} of ${OVERVIEW_STEPS.length}: ${label(overview.current)}`
+  return `Step ${overview.steps.findIndex(s => s.id === overview.current) + 1} of ${overview.steps.length}: ${label(overview.current)}`
 }
 
 /**

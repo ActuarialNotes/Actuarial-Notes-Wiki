@@ -62,7 +62,7 @@ const PCPA = [{ exam_id: 'CAS-PCPA', status: 'in_progress', target_date: '2027-0
 
 test.describe('projects, on Apply', () => {
   test('is Coming soon on an exam with no project, previewing it with the way to Pro', async ({ page }) => {
-    await signIn(page, { examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2026-12-03' }] })
+    await signIn(page, { examProgress: [{ exam_id: 'SRM', status: 'in_progress', target_date: '2026-12-03' }] })
     await page.goto('/')
     await expect(page.getByTestId('practice-quiz')).toBeVisible()
     await expect(page.getByText('Projects', { exact: true })).toHaveCount(0)
@@ -70,7 +70,7 @@ test.describe('projects, on Apply', () => {
     await expect(page.getByTestId('apply-projects')).toHaveCount(0)
     await expect(page.getByTestId('apply-projects-soon')).toContainText('Coming soon')
     await page.getByTestId('apply-projects-soon-open').click()
-    await expect(page.getByTestId('project-preview-exam')).toContainText('Simulator')
+    await expect(page.getByTestId('project-preview-exam')).toContainText('Notebook')
     await page.getByTestId('project-preview-upgrade').click()
     await expect(page).toHaveURL(/\/upgrade\?for=project$/)
   })
@@ -119,6 +119,13 @@ test.describe('projects, on Apply', () => {
     await expect(attempt.getByTestId('step-bar')).toHaveAttribute('aria-label', 'Step 1 of 4: Brief')
     await attempt.click()
     await expect(page.getByTestId('attempt-overview')).toBeVisible()
+  })
+
+  test('shows Exam P\'s briefs, not Coming soon', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
+    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
   })
 
   test('keeps a reader without Pro to the briefs', async ({ page }) => {

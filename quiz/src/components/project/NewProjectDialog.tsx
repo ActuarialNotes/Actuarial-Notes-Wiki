@@ -6,7 +6,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
-import { WINDOW_DAYS, type ProjectCase } from '@/data/pcpaProjects'
+import { WINDOW_DAYS, projectKind, type ProjectCase } from '@/data/pcpaProjects'
 import { PROJECT_PROGRAMMES, type ProjectProgramme } from '@/data/projects'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { examAccentStyle } from '@/lib/examColors'
@@ -100,15 +100,17 @@ function ProgrammeGroup({
           </Link>
           <p className="truncate text-[13px]">{programme.name}</p>
         </div>
-        <a
-          href={programme.source.url}
-          target="_blank"
-          rel="noreferrer"
-          title={programme.source.label}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium underline-offset-4 hover:underline"
-        >
-          Source <ExternalLink className="h-3 w-3" aria-hidden />
-        </a>
+        {programme.source && (
+          <a
+            href={programme.source.url}
+            target="_blank"
+            rel="noreferrer"
+            title={programme.source.label}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium underline-offset-4 hover:underline"
+          >
+            Source <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         {programme.facts.map(f => <Pill key={f}>{f}</Pill>)}
@@ -164,15 +166,19 @@ function StartFields({
         )}
       </div>
 
-      <ChoiceCards<AttemptMode>
-        label="How to work it"
-        value={mode}
-        onChange={setMode}
-        choices={[
-          { value: 'rehearsal', label: 'Rehearsal', icon: <Timer className="h-4 w-4" />, detail: `The real conditions: ${WINDOW_DAYS} days from now, and feedback once you submit.` },
-          { value: 'practice', label: 'Practice', icon: <PenLine className="h-4 w-4" />, detail: 'No deadline, and your report is checked as you write it.' },
-        ]}
-      />
+      {projectKind(projectCase) === 'figures' ? (
+        <p className="text-[15px]">No deadline. Work the figures out in the workspace, hand them back with a short note, and see each one checked against your data.</p>
+      ) : (
+        <ChoiceCards<AttemptMode>
+          label="How to work it"
+          value={mode}
+          onChange={setMode}
+          choices={[
+            { value: 'rehearsal', label: 'Rehearsal', icon: <Timer className="h-4 w-4" />, detail: `The real conditions: ${WINDOW_DAYS} days from now, and feedback once you submit.` },
+            { value: 'practice', label: 'Practice', icon: <PenLine className="h-4 w-4" />, detail: 'No deadline, and your report is checked as you write it.' },
+          ]}
+        />
+      )}
 
       <div className="space-y-3">
         <div className="flex items-center gap-3">
@@ -240,7 +246,8 @@ export function NewProjectDialog({
     if (!brief) return
     const attempt = create({
       caseId: brief.id,
-      mode,
+      // A figures brief has no window to rehearse.
+      mode: projectKind(brief) === 'figures' ? 'practice' : mode,
       language,
       seed: previous && data === 'same' ? previous.seed : undefined,
       owner,

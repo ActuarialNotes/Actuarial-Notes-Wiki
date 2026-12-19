@@ -570,16 +570,24 @@ before touching that area**:
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
   disappears and never counts nothing.
   The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
-  open to every reader): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
+  open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
   full screen, only the cities with a posting marked; a city tapped (or picked from **Cities**) opens
-  its postings in a popup, each a link out. The postings are `quiz/api/jobs-feed.js`: the CAS's and
-  the Academy's career-centre RSS, employers' Greenhouse and Ashby boards, and DW Simpson's sitemap
-  and JobPosting pages (`api/_jobs/sources.js`), titles with "actuar" only, each placed by
-  `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth, written by
-  `scripts/jobs-gazetteer.mjs`; never hand-edit it). One naming no city the gazetteer has (Remote,
+  its postings in a popup, each a link out. **Filter** picks a level (co-op or internship, entry,
+  experienced) and a practice area, riding the address (`?level=&area=`), and each row prints the
+  posting's **tags**, an exam linking to its study guide and a designation to its credential page
+  (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js`: employers'
+  Greenhouse and Ashby boards and DW Simpson's sitemap and JobPosting pages (`api/_jobs/sources.js`,
+  `READ_SOURCES`), titles with "actuar" only, tagged by `api/_jobs/tags.js` off the title and
+  description (the description is never kept or sent), deduplicated on employer and requisition, each
+  placed by `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth,
+  written by `scripts/jobs-gazetteer.mjs`; never hand-edit it). **Not read**: the CAS's and the
+  Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
+  board, and employers' Workday sites, whose search sits behind a bot check (never worked around: they
+  are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
   Nationwide) is **Off the map**, never guessed onto it. **Where to look** keeps the career centres,
-  boards and recruiters, transcribed with the day read (`data/jobPlaces.ts`). Tests:
-  `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers), `e2e/apply.spec.ts`.
+  employers' own job searches, boards and recruiters, transcribed with the day read
+  (`data/jobPlaces.ts`). Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
+  `lib/jobsTags.test.ts`, `e2e/apply.spec.ts`.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice
   area with the level square of each tool's concept, and a row for Data Sources. **A tool has

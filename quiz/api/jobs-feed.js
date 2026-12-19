@@ -4,7 +4,8 @@
 //
 //   GET /api/jobs-feed
 //   → { jobs: [{ id, title, employer, source, url, posted, location,
-//                places: [{ lat, lng, label, country }] }],
+//                places: [{ lat, lng, label, country }],
+//                tags: { level, area?, exams?, designations?, examCount?, french? } }],
 //       sources: [{ id, name, ok, count }], asOf }
 //
 // A posting with no city the gazetteer knows (Remote, Nationwide, a state
@@ -14,7 +15,7 @@
 // means the sources are read a few times a day rather than once a reader.
 
 import { createRequire } from 'node:module'
-import { SOURCES, readSource } from './_jobs/sources.js'
+import { READ_SOURCES, readSource } from './_jobs/sources.js'
 import { locate } from './_jobs/locate.js'
 
 const require = createRequire(import.meta.url)
@@ -25,23 +26,27 @@ const CACHE_FOUND = 'public, max-age=0, s-maxage=21600, stale-while-revalidate=8
 const CACHE_FAILED = 'public, max-age=0, s-maxage=120'
 const BUDGET_MS = 8500
 
-/** The postings of every source, placed, one per job (the CAS and the Academy share postings). */
+/**
+ * The postings of every source, placed, one per job. One job listed twice is
+ * the same id, the same employer and requisition, or (where a source names no
+ * requisition) the same title, employer and place.
+ */
 export function assemble(results, gazetteer = GAZETTEER) {
   const seen = new Set()
   const jobs = []
   for (const r of results) for (const job of r.jobs) {
-    // One posting listed by two sources: the same id, or the same title, employer and place.
-    const twin = `${job.title.toLowerCase()}|${(job.employer ?? '').toLowerCase()}|${(job.location ?? '').toLowerCase()}`
-    if (seen.has(job.id) || seen.has(twin)) continue
-    seen.add(job.id)
-    seen.add(twin)
+    const employer = (job.employer ?? '').toLowerCase()
+    const keys = [job.id, `${job.title.toLowerCase()}|${employer}|${(job.location ?? '').toLowerCase()}`]
+    if (job.reqId && employer) keys.push(`req|${employer}|${job.reqId.toLowerCase()}`)
+    if (keys.some(k => seen.has(k))) continue
+    for (const k of keys) seen.add(k)
     const places = []
     for (const parts of job.parts) {
       const at = locate(parts, gazetteer)
       if (at && !places.some(p => p.label === at.label)) places.push(at)
     }
-    const { parts: _parts, ...rest } = job
-    jobs.push({ ...rest, places })
+    const { parts: _parts, reqId: _reqId, ...rest } = job
+    jobs.push({ ...rest, tags: rest.tags ?? { level: 'experienced' }, places })
   }
   return jobs.sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''))
 }
@@ -52,7 +57,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
   const deadline = Date.now() + BUDGET_MS
-  const results = await Promise.all(SOURCES.map(s => readSource(s, { deadline }).then(r => ({ ...r, source: s }))))
+  const results = await Promise.all(READ_SOURCES.map(s => readSource(s, { deadline }).then(r => ({ ...r, source: s }))))
   const jobs = assemble(results)
   const sources = results.map(r => ({ id: r.source.id, name: r.source.name, ok: r.ok, count: jobs.filter(j => j.source === r.source.id).length }))
   res.setHeader('Cache-Control', results.some(r => r.ok) ? CACHE_FOUND : CACHE_FAILED)

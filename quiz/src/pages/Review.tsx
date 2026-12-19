@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
 import { useBack } from '@/hooks/useBack'
@@ -12,7 +12,10 @@ import { loadCachedStudyPlan } from '@/lib/studyPlan'
 import { QuestionCard } from '@/components/QuestionCard'
 import { AnswerDot } from '@/components/AnswerDot'
 import { LevelSquare } from '@/components/LevelSquare'
-import { levelSquareLabel } from '@/lib/levelSquare'
+import { LEVEL_SQUARE_LOOK, LEVEL_SQUARE_NEXT_FILL, levelSquareLabel } from '@/lib/levelSquare'
+import { CheckMark } from '@/components/CheckMark'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
+import { motionAllowed } from '@/lib/viewTransition'
 import { ResultsBar } from '@/components/session/SessionProgress'
 import { SyllabusGain } from '@/components/session/SyllabusGain'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -51,6 +54,10 @@ import {
   timeTaken,
   toFix,
   type ConceptRow,
+  conceptFillPlan,
+  CONCEPT_FILL_EASE,
+  CONCEPT_FILL_MS,
+  CONCEPT_TICK_AFTER_MS,
   type FixRow,
 } from '@/lib/sessionResults'
 import { playSound } from '@/lib/soundEngine'
@@ -211,6 +218,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const syncingRef = useRef(false)
   // The guest save prompt — asked once, after the celebrations have played.
   const [celebrationsDone, setCelebrationsDone] = useState(false)
+  // Your concepts has played (or has nothing to play): the syllabus counts next.
+  const [conceptsPlayed, setConceptsPlayed] = useState(false)
   const [guestSaveAsked, setGuestSaveAsked] = useState(() => readGuestSavePromptAsked())
 
   useEffect(() => {
@@ -573,7 +582,9 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           className={cn('flex flex-col', fixRows.length > 0 && 'border-t border-border pt-5')}
         >
           {standingRows ? (
-            standingRows.length > 0 && <YourConcepts rows={standingRows} />
+            standingRows.length > 0 && (
+              <YourConcepts rows={standingRows} ready={!isPast && celebrationsReady && celebrationsDone} still={isPast} onPlayed={() => setConceptsPlayed(true)} />
+            )
           ) : (
             <>
               {moves.length > 0 && <h2 id="results-levelled-up" className="mb-1 text-lg font-bold">Levelled up</h2>}
@@ -581,7 +592,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
                 {moves.map(move => (
                   <li key={`${move.examId ?? ''}:${move.conceptSlug}`} className="flex min-h-[42px] items-center gap-2.5">
                     <span className="min-w-0 flex-1 text-base">{conceptName(move.conceptSlug)}</span>
-                    <LevelMove from={move.from} to={move.to} />
+                    <LevelUp from={move.from} to={move.to} />
                   </li>
                 ))}
               </ul>
@@ -591,7 +602,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
             <SyllabusGain
               pct={syllabusFigures.pct}
               gain={syllabusFigures.gain}
-              ready={celebrationsReady && celebrationsDone}
+              ready={celebrationsReady && celebrationsDone && (conceptsPlayed || !standingRows?.length)}
               onOpen={() => navigate(syllabus?.fileName ? wikiRoute({ kind: 'exam', name: syllabus.fileName }) : '/wiki')}
             />
           )}
@@ -684,32 +695,112 @@ const CONCEPT_ROWS_SHOWN = 5
 
 /**
  * Your concepts: every concept the quiz's answers touched, its level (a move
- * drawn as two squares), the points gained and where it stands
+ * drawn as the new level's square with a tick; a move down as two), the points gained and where it stands
  * (lib/sessionResults.ts, `conceptRows`).
+ *
+ * Once nothing is drawn over the results (`ready`) and the list is on screen,
+ * the rows shown play in turn (`conceptFillPlan`): each square fills from
+ * where the concept stood to where it stands, its gain popping in, a crank's
+ * tooth clicking each twelfth it climbs; a level up fills to the top, then
+ * the new level's square pops in over it on a hard click (`levelClick`) and the level-up chime (`levelUpStep`, climbing a rung per level up) and its
+ * check after on the pencil `tick`. Each sound is timed to its animation.
+ * `onPlayed` says when the last has settled, so the syllabus counts after.
+ * A reader who asked for less motion sees the end at once, in silence.
  */
-function YourConcepts({ rows }: { rows: ConceptRow[] }) {
+function YourConcepts({ rows, ready, still = false, onPlayed }: {
+  rows: ConceptRow[]
+  /** Nothing is drawn over the results. */
+  ready: boolean
+  /** A past quiz's results: nothing plays. */
+  still?: boolean
+  onPlayed: () => void
+}) {
   const [all, setAll] = useState(false)
   const shown = all ? rows : rows.slice(0, CONCEPT_ROWS_SHOWN)
+  const [plan] = useState(() => conceptFillPlan(rows, CONCEPT_ROWS_SHOWN))
+  const [animate] = useState(() => !still && plan.steps.length > 0 && motionAllowed())
+  const [inView, setInView] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const listRef = useRef<HTMLUListElement>(null)
+  const { play, resetCombo } = useSoundEffects()
+  const played = useRef(false)
+
+  useEffect(() => {
+    if (!animate) { if (!played.current) { played.current = true; onPlayed() } return }
+    if (inView) return
+    const el = listRef.current
+    if (!el || typeof IntersectionObserver !== 'function') { setInView(true); return }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) setInView(true)
+    }, { threshold: 0.4 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [animate, inView])
+
+  useEffect(() => {
+    if (!animate || !ready || !inView) return
+    setPlaying(true)
+  }, [animate, ready, inView])
+
+  // The sounds start with the animations: once the class that plays them is
+  // on the page, on the frame its styles are drawn, so every cue lands on the
+  // moment it goes with (`conceptFillPlan` places them on the fill's curve).
+  useEffect(() => {
+    if (!playing || played.current) return
+    played.current = true
+    const timers: number[] = []
+    resetCombo('levelUpStep')
+    const frame = window.requestAnimationFrame(() => {
+      for (const step of plan.steps) {
+        for (const sound of step.sounds) timers.push(window.setTimeout(() => play(sound.cue), sound.atMs))
+      }
+      timers.push(window.setTimeout(onPlayed, plan.totalMs))
+    })
+    return () => {
+      window.cancelAnimationFrame(frame)
+      timers.forEach(t => window.clearTimeout(t))
+      // Interrupted (a remount): the next run plays it again.
+      played.current = false
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing])
+
+  const stepOf = new Map(animate ? plan.steps.map(step => [step.row, step]) : [])
   return (
     <>
       <h2 id="results-levelled-up" className="mb-1 text-lg font-bold">Your concepts</h2>
-      <ul data-testid="your-concepts">
-        {shown.map(row => (
-          <li key={row.conceptSlug} className="flex min-h-[52px] items-center gap-2.5 py-1">
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-base">{conceptName(row.conceptSlug)}</span>
-              {row.note && <span className="text-sm text-muted-foreground">{row.note}</span>}
-            </span>
-            {row.gain && <span className="shrink-0 text-sm font-semibold tabular-nums">{row.gain}</span>}
-            {isLevelUp(row) || row.to !== row.from
-              ? <LevelMove from={row.from} to={row.to} toward={row.toward} />
-              : (
-                <span role="img" aria-label={levelSquareLabel(row.to, false, row.toward)} className="flex shrink-0">
-                  <LevelSquare state={row.to} size="md" toward={row.toward} decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
-                </span>
-              )}
-          </li>
-        ))}
+      <ul
+        ref={listRef}
+        data-testid="your-concepts"
+        className={cn(animate && (playing ? 'concept-fill-play' : 'concept-fill-wait'))}
+        style={{ '--fill-ease': CONCEPT_FILL_EASE, '--fill-ms': `${CONCEPT_FILL_MS}ms`, '--tick-after': `${CONCEPT_TICK_AFTER_MS}ms` } as CSSProperties}
+      >
+        {shown.map((row, i) => {
+          const step = stepOf.get(i)
+          const timing = step ? ({ '--fill-delay': `${step.startMs}ms`, '--land-delay': `${step.landMs}ms` } as CSSProperties) : undefined
+          const up = isLevelUp(row)
+          return (
+            <li key={row.conceptSlug} style={timing} className="flex min-h-[52px] items-center gap-2.5 py-1">
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-base">{conceptName(row.conceptSlug)}</span>
+                {row.note && <span className="text-sm text-muted-foreground">{row.note}</span>}
+              </span>
+              {row.gain && <span className={cn('shrink-0 text-sm font-semibold tabular-nums', step && 'concept-fill-gain')}>{row.gain}</span>}
+              {up
+                ? <LevelUp from={row.from} to={row.to} toward={row.toward} fromToward={step?.from} />
+                : row.to !== row.from
+                ? <LevelMove from={row.from} to={row.to} toward={row.toward} />
+                : (
+                  <span role="img" aria-label={levelSquareLabel(row.to, false, row.toward)} className="flex shrink-0">
+                    {step
+                      ? <FillingSquare state={row.to} from={step.from} to={step.to} />
+                      : <LevelSquare state={row.to} size="md" toward={row.toward} decorative className={RESULT_SQUARE} />}
+                  </span>
+                )}
+            </li>
+          )
+        })}
       </ul>
       {rows.length > CONCEPT_ROWS_SHOWN && (
         <button
@@ -726,12 +817,61 @@ function YourConcepts({ rows }: { rows: ConceptRow[] }) {
   )
 }
 
+/** A level square as the results draw it, a little smaller than the grid's. */
+const RESULT_SQUARE = '!h-[18px] !w-[18px] !rounded-[4px]'
+
+/**
+ * A level square whose next level's shade fills from `from` to `to` (0 to 1)
+ * as its row plays (`.concept-fill` in index.css); drawn at `to` once played.
+ */
+function FillingSquare({ state, from, to }: { state: MasteryState; from: number; to: number }) {
+  const next = LEVEL_SQUARE_NEXT_FILL[state]
+  return (
+    <span aria-hidden="true" data-level={state} className={cn('relative inline-block shrink-0 overflow-hidden box-border', LEVEL_SQUARE_LOOK[state], RESULT_SQUARE)}>
+      {next && (
+        <span
+          className={cn('concept-fill absolute inset-x-0 bottom-0', next)}
+          style={{ '--fill-from': `${from * 100}%`, '--fill-to': `${to * 100}%` } as CSSProperties}
+        />
+      )}
+    </span>
+  )
+}
+
+/**
+ * A concept's move down (or sideways): its level before, an arrow, its level after.
+ */
 function LevelMove({ from, to, toward = 0 }: { from: MasteryState; to: MasteryState; toward?: number }) {
   return (
     <span role="img" aria-label={`${MASTERY_LABEL[from]} to ${MASTERY_LABEL[to]}`} className="flex shrink-0 items-center gap-1.5">
-      <LevelSquare state={from} size="md" decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
+      <LevelSquare state={from} size="md" decorative className={RESULT_SQUARE} />
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      <LevelSquare state={to} size="md" toward={toward} decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
+      <LevelSquare state={to} size="md" toward={toward} decorative className={RESULT_SQUARE} />
+    </span>
+  )
+}
+
+/**
+ * A concept's move up, as one square: the new level, with a tick on its
+ * corner. With `fromToward` it plays: the old level's square fills to the
+ * top, then the new one pops in over it and the tick after.
+ */
+function LevelUp({ from, to, toward = 0, fromToward }: {
+  from: MasteryState
+  to: MasteryState
+  toward?: number
+  fromToward?: number
+}) {
+  const plays = fromToward !== undefined
+  return (
+    <span role="img" aria-label={`${MASTERY_LABEL[from]} to ${MASTERY_LABEL[to]}`} className="relative flex shrink-0">
+      {plays && <FillingSquare state={from} from={fromToward} to={1} />}
+      <span className={cn('flex', plays && 'concept-fill-land absolute inset-0')}>
+        <LevelSquare state={to} size="md" toward={toward} decorative className={RESULT_SQUARE} />
+      </span>
+      <span className={cn('absolute -right-1.5 -top-1.5 flex rounded-full bg-background', plays && 'concept-fill-tick')}>
+        <CheckMark className="h-3 w-3" />
+      </span>
     </span>
   )
 }

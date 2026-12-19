@@ -9,7 +9,7 @@
 import type { AnswerState } from './answerState'
 import { levelNumber, MAX_POINTS, type ConceptMasteryRecord, type MasteryState } from './mastery'
 import { MASTERY_LABEL } from './masteryBadge'
-import { pointsWord } from './levelSquare'
+import { levelSquareFill, pointsWord } from './levelSquare'
 import { questionPreview } from './questionPreview'
 import { conceptKey } from './similarQuestion'
 
@@ -65,6 +65,8 @@ export interface ConceptRow {
   gain: string
   /** How far toward the next level, 0 to 1, for the square's fill. */
   toward: number
+  /** The same before the quiz, on the `from` level: where the fill starts. */
+  fromToward: number
   /** Where it stands: "Level 3 tomorrow", "½ point to Level 2", "Down from Level 3". */
   note: string
 }
@@ -116,8 +118,105 @@ export function conceptRows(standings: readonly ConceptStanding[] | undefined): 
       to: s.to,
       gain: pointsGain(s.pointsAfter - s.pointsBefore),
       toward: s.to === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsAfter - levelNumber(s.to))),
+      fromToward: s.from === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsBefore - levelNumber(s.from))),
       note: standingNote(s),
     }))
+}
+
+/** A pause after the list comes into view, so the eye lands before the first square fills. */
+export const CONCEPT_FILL_LEAD_IN_MS = 300
+/** How long one square takes to fill. */
+export const CONCEPT_FILL_MS = 520
+/** The gap after a row that only gained points, before the next fills. */
+const CONCEPT_FILL_GAP_MS = 120
+/** After a level up: the new square and its tick pop in, then the next row. */
+const CONCEPT_LEVEL_UP_MS = 420
+/** The check pops in this long after a level up's new square. */
+export const CONCEPT_TICK_AFTER_MS = 140
+/**
+ * The fill's curve, as CSS's cubic-bezier: a crank turned, quick to get going
+ * and slowing to the top. The CSS reads it from here (`CONCEPT_FILL_EASE`), so
+ * the crank's teeth, placed on the same curve, land where the fill is.
+ */
+export const CONCEPT_FILL_CURVE = [0.3, 0.1, 0.4, 1] as const
+export const CONCEPT_FILL_EASE = `cubic-bezier(${CONCEPT_FILL_CURVE.join(', ')})`
+/** Crank teeth in a whole square: a tooth clicks each time the fill climbs this much of it. */
+export const CRANK_TEETH = 12
+
+/**
+ * When a cubic-bezier easing reaches `progress` (0 to 1), as a fraction of its
+ * duration: the curve solved for y, read off at x.
+ */
+export function easeTimeAt(curve: readonly [number, number, number, number], progress: number): number {
+  const [x1, y1, x2, y2] = curve
+  const at = (a: number, b: number, s: number) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3
+  if (progress <= 0) return 0
+  if (progress >= 1) return 1
+  let lo = 0, hi = 1
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2
+    if (at(y1, y2, mid) < progress) lo = mid; else hi = mid
+  }
+  return at(x1, x2, (lo + hi) / 2)
+}
+
+/** A sound in the fill: when, from the list coming into view, and which cue. */
+export interface ConceptFillSound {
+  atMs: number
+  /** A crank's tooth as the square rises, a hard click and the level-up chime (`levelUpStep`, a rung higher each time) as a new level lands, the pencil as its check appears. */
+  cue: 'crank' | 'levelClick' | 'levelUpStep' | 'tick'
+}
+
+/** One row's part in the fill. */
+export interface ConceptFillStep {
+  /** Row index in the list. */
+  row: number
+  /** When the square starts filling, from the list coming into view. */
+  startMs: number
+  /** When the fill reaches the top: a level up's new square pops in. */
+  landMs: number
+  /** How full the square is drawn before and after, 0 to 1 of its height. */
+  from: number
+  to: number
+  levelUp: boolean
+  sounds: ConceptFillSound[]
+}
+
+/**
+ * Your concepts, played in turn (the rows shown before Show more): each row
+ * whose points went up fills its square from where it stood to where it
+ * stands, one after another, a level up's square filling to the top before
+ * the new level pops in over it and then its check. A row that missed or went
+ * down doesn't play. Every sound is placed on the animation it goes with:
+ * a crank's tooth each time the fill climbs a twelfth of the square (on the
+ * fill's own curve), a hard click as a new level lands, the pencil as the check
+ * appears. `totalMs` is when the last one has settled, for what plays next.
+ */
+export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length): { steps: ConceptFillStep[]; totalMs: number } {
+  const steps: ConceptFillStep[] = []
+  let at = CONCEPT_FILL_LEAD_IN_MS
+  rows.slice(0, shown).forEach((row, i) => {
+    const up = isLevelUp(row)
+    if (!up && !row.gain) return
+    const from = up ? row.fromToward : levelSquareFill(row.fromToward)
+    const to = up ? 1 : levelSquareFill(row.toward)
+    const startMs = at
+    const landMs = at + CONCEPT_FILL_MS
+    const sounds: ConceptFillSound[] = []
+    const span = to - from
+    const teeth = Math.max(1, Math.round(span * CRANK_TEETH))
+    for (let k = 1; k <= teeth; k++) {
+      sounds.push({ atMs: Math.round(startMs + CONCEPT_FILL_MS * easeTimeAt(CONCEPT_FILL_CURVE, k / teeth)), cue: 'crank' })
+    }
+    if (up) {
+      sounds.push({ atMs: landMs, cue: 'levelClick' })
+      sounds.push({ atMs: landMs, cue: 'levelUpStep' })
+      sounds.push({ atMs: landMs + CONCEPT_TICK_AFTER_MS, cue: 'tick' })
+    }
+    steps.push({ row: i, startMs, landMs, from, to, levelUp: up, sounds })
+    at = landMs + (up ? CONCEPT_LEVEL_UP_MS : CONCEPT_FILL_GAP_MS)
+  })
+  return { steps, totalMs: steps.length ? at : 0 }
 }
 
 /** A concept's name as a page shows it, from a `wiki_link` entry or a slug. */

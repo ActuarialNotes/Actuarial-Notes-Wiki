@@ -4,6 +4,8 @@ import {
   askLine,
   ceremonyMoves,
   conceptName,
+  conceptFillPlan,
+  easeTimeAt,
   conceptRows,
   type ConceptStanding,
   levelledUp,
@@ -187,5 +189,61 @@ describe('Your concepts (conceptRows)', () => {
     ])
     expect(rows).toHaveLength(1)
     expect(rows[0].to).toBe('level3')
+  })
+})
+
+describe('Your concepts, played in turn (conceptFillPlan)', () => {
+  const st = (over: Partial<ConceptStanding>): ConceptStanding => ({
+    conceptSlug: 'Alpha', from: 'level1', to: 'level1', pointsBefore: 1, pointsAfter: 1, missed: false, ...over,
+  })
+
+  it('fills each row that gained, in order, a level up filling to the top', () => {
+    const rows = conceptRows([
+      st({ conceptSlug: 'Up', from: 'level1', to: 'level2', pointsBefore: 1.5, pointsAfter: 2 }),
+      st({ conceptSlug: 'Half', pointsAfter: 1.5 }),
+      st({ conceptSlug: 'Miss', missed: true }),
+    ])
+    expect(rows[0].fromToward).toBe(0.5)
+    const { steps, totalMs } = conceptFillPlan(rows)
+    expect(steps.map(s => [rows[s.row].conceptSlug, s.from, s.to, s.levelUp])).toEqual([['Up', 0.5, 1, true], ['Half', 0, 0.5, false]])
+    expect(steps[0].startMs).toBe(300)
+    expect(steps[0].landMs).toBe(300 + 520)
+    // The level up's new square and its check pop in before the next row fills.
+    expect(steps[1].startMs).toBe(300 + 520 + 420)
+    expect(totalMs).toBe(steps[1].landMs + 120)
+  })
+
+  it('cranks a tooth per twelfth climbed, on the fill, then the click and the pencil for a level up', () => {
+    const [up, half] = conceptFillPlan(conceptRows([
+      st({ conceptSlug: 'Up', from: 'level1', to: 'level2', pointsBefore: 1.5, pointsAfter: 2 }),
+      st({ conceptSlug: 'Half', pointsAfter: 1.5 }),
+    ])).steps
+    const cranks = (s: typeof up) => s.sounds.filter(x => x.cue === 'crank').map(x => x.atMs)
+    expect(cranks(up)).toHaveLength(6)
+    expect(cranks(half)).toHaveLength(6)
+    // Inside the fill, in order, the last on its last frame.
+    for (const s of [up, half]) {
+      const at = cranks(s)
+      expect(at[0]).toBeGreaterThan(s.startMs)
+      expect(at.at(-1)).toBe(s.landMs)
+      expect([...at].sort((a, b) => a - b)).toEqual(at)
+    }
+    // Quick to get going and slowing to the top: the gaps grow.
+    const gaps = cranks(half).slice(1).map((t, i) => t - cranks(half)[i])
+    expect(gaps.at(-1)!).toBeGreaterThan(gaps[0])
+    expect(up.sounds.slice(-3)).toEqual([{ atMs: up.landMs, cue: 'levelClick' }, { atMs: up.landMs, cue: 'levelUpStep' }, { atMs: up.landMs + 140, cue: 'tick' }])
+    expect(half.sounds.some(x => x.cue !== 'crank')).toBe(false)
+  })
+
+  it('solves the curve for when it reaches a height', () => {
+    expect(easeTimeAt([0, 0, 1, 1], 0.5)).toBeCloseTo(0.5, 5)
+    expect(easeTimeAt([0.3, 0.1, 0.4, 1], 0)).toBe(0)
+    expect(easeTimeAt([0.3, 0.1, 0.4, 1], 1)).toBe(1)
+  })
+
+  it('plays only the rows shown, and nothing when nothing gained', () => {
+    const rows = conceptRows([st({ conceptSlug: 'A', pointsAfter: 1.5 }), st({ conceptSlug: 'B', pointsAfter: 1.5 })])
+    expect(conceptFillPlan(rows, 1).steps).toHaveLength(1)
+    expect(conceptFillPlan(conceptRows([st({ missed: true })]))).toEqual({ steps: [], totalMs: 0 })
   })
 })

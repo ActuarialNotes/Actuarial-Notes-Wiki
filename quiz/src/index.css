@@ -2838,6 +2838,34 @@ summary .katex-display,
   .done-reveal .done-strike.line-through { background-size: 100% 1.5px; }
 }
 
+/* ── Your concepts, played ───────────────────────────────────────────────
+   The results' Your concepts (pages/Review.tsx, `conceptFillPlan`): each
+   row's square fills from `--fill-from` to `--fill-to` at `--fill-delay`, its
+   gain popping in as it starts; a level up's arrow, new square and tick pop
+   in at `--land-delay`. Waiting (popups still open, or off screen), a row
+   shows where it stood before the quiz. */
+.concept-fill { height: var(--fill-to); }
+.concept-fill-wait .concept-fill { height: var(--fill-from); }
+.concept-fill-wait .concept-fill-gain,
+.concept-fill-wait .concept-fill-land,
+.concept-fill-wait .concept-fill-tick { opacity: 0; transform: scale(0); }
+@keyframes concept-fill {
+  from { height: var(--fill-from); }
+  to { height: var(--fill-to); }
+}
+.concept-fill-play .concept-fill {
+  animation: concept-fill var(--fill-ms, 520ms) var(--fill-ease, ease-out) var(--fill-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-gain {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--fill-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-land {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--land-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-tick {
+  animation: done-pop 340ms var(--paper-ease, ease-out) calc(var(--land-delay, 0ms) + var(--tick-after, 140ms)) both;
+}
+
 /* ── Feedback, read ──────────────────────────────────────────────────────
    The feedback confirmation's mark (components/feedback/ReadMark.tsx): an
    ink stroke runs along each line of the sheet in turn (`--read-delay`),

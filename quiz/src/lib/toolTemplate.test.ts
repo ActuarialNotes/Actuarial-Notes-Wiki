@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TOOLS, runTool, toolById } from './tools'
 import {
+  isCrumbPage,
   columnNumbers,
   columnSource,
   formulaLine,
@@ -241,5 +242,17 @@ describe('solveChoices', () => {
   it("leaves a loan's balance, which no input stands for, as a row of its own", () => {
     const c = solveChoices(toolById('finance.loan_schedule')!)!
     expect(c.loose.map(o => o.value)).toContain('balance')
+  })
+})
+
+describe('isCrumbPage', () => {
+  it('matches the page left by path and practice area', () => {
+    expect(isCrumbPage('/tools', '/tools')).toBe(true)
+    expect(isCrumbPage('/tools?tab=all', '/tools')).toBe(true)
+    expect(isCrumbPage('/tools?area=finance', '/tools?area=finance')).toBe(true)
+    expect(isCrumbPage('/tools?area=finance', '/tools')).toBe(false)
+    expect(isCrumbPage('/tools', '/tools?area=finance')).toBe(false)
+    expect(isCrumbPage('/tools/present-value?from=x#input=1', '/tools/present-value')).toBe(true)
+    expect(isCrumbPage('/data-sources/', '/data-sources')).toBe(true)
   })
 })

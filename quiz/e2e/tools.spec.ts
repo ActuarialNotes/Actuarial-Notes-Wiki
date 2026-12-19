@@ -538,6 +538,23 @@ test.describe('tools', () => {
     await expect(page.getByTestId('tool-area')).toHaveCount(1)
     await expect(page.getByTestId('tool-row')).toHaveCount(3)
   })
+
+  test('leads up the breadcrumb without a loop, and unfolds it on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/tools')
+    await page.goto('/tools/present-value')
+    const crumbs = page.getByTestId('tool-breadcrumb')
+    // On a phone the first step folds into "…", which shows the whole path.
+    await expect(crumbs.getByRole('link', { name: 'Tools', exact: true })).toBeHidden()
+    await crumbs.getByTestId('tool-breadcrumb-more').click()
+    await expect(crumbs.getByRole('link', { name: 'Tools', exact: true })).toBeVisible()
+    // The area replaces the tool's page, so its back arrow leads on, not back to the tool.
+    await crumbs.getByRole('link', { name: 'Financial mathematics' }).click()
+    await expect(page).toHaveURL(/\/tools\?area=finance/)
+    await expect(page.getByTestId('tool-area-filter')).toBeVisible()
+    await page.getByTestId('tools-back').click()
+    await expect(page).not.toHaveURL(/present-value/)
+  })
 })
 
 // The Tools screen and a tool's page as Apply draws them (docs/redesign-spec.md §7c.2, §7c.3).

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a7a03f3d9be41996734c971682680b680e8464e06be3a8ba4f4d2e3cdf1a023d
+  content_hash: sha256:8062f9bb699b6872abbc5e69c2eae5e56041b3c36df0abf21401919aa104715a
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 3.2 Continuous Distributions: f >= 0 with integral over S equal to 1, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 3.6 Distribution and Quantile Functions: F(x) = integral from -inf to x of f; f = F' where f is continuous; right-tail function F^c(t) = P(X > t); symmetric about a gives F(a - t) = 1 - F(a + t), sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
@@ -86,4 +86,4 @@ Each named distribution fits a different kind of quantity:
 > > - An average of many independent claims is approximately normal.
 
 > [!trap] Memorylessness used where it doesn't hold
-> For the repair cost, $P(X > 3 \mid X > 2) = \frac{S(3)}{S(2)} = \frac{7}{12}$. Only the exponential would give $S(1) = 0.9375$. For any other density, divide the two survival probabilities.
+> For the repair cost, $P(X > 3 \mid X > 2) = \frac{S(3)}{S(2)} = \frac{7}{12}$. Treating the cost as memoryless would give $S(1) = 0.9375$, but only the exponential is memoryless. For any other density, divide the two survival probabilities.

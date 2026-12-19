@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:eb06fcd60eae5ce6716162217a7fea81111e2b6e28f23db8c624f259fb4b76ff
+  content_hash: sha256:14fddacf13b2829d5b7d34d431b3367c17518c854c8ca677e2539be6e7631119
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.6 The Normal Distribution: density; Phi and its inverse have no closed form; Phi(-z) = 1 - Phi(z); F(x) = Phi((x-mu)/sigma); Z = (X-mu)/sigma standard normal; a + bX normal; sums of independent normals normal, sha256:f4e2fe70308bf064dc44f62716075c9be463a2de262cb0aca8de1d6a0c6ffc84 — https://www.randomservices.org/random/special/Normal.html"
     - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z = 0.8, 1.0, 1.1, 2.0 and the selected-percentile row 1.2816, 1.6449, 1.9600, 2.3263 (PDF pp.1-2), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
@@ -57,7 +57,7 @@ The probability of landing within $a$ of the mean is
 >
 > > [!answer]-
 > > - Below 45,000 is $z = -1$, so the probability is $\Phi(-1) = 1 - 0.8413 = 0.1587$.
-> > - Within 5,000 of the mean is $2\Phi(1) - 1 = 0.6827$.
+> > - Within 5,000 of the mean is $2\Phi(1) - 1 = 0.6826$.
 
 ## Percentiles
 

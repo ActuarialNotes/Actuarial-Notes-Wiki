@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04feb32ebb7319a0f0932172a5c977b88e2fe9d9246f3d72eff0ab8d38d1b443
+  content_hash: sha256:699c82c78e7c5390d2784d2a1e6e7dc0c52c9311fc1dc3be228db0e2e0cc6cbf
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 conditional probability P(F|E)=P(F∩E)/P(E) for P(E)>0 (pp.133-134, PDF pp.141-142); Def. 4.1, Thm 4.1 P(E∩F)=P(E)P(F), Ex. 4.7-4.9, Def. 4.2 mutual independence over every subset and over any mix of events and complements, Exercise 7 (two tosses: heads first, heads second, tosses match — pairwise independent but not independent) (pp.139-141, 151, PDF pp.147-149, 159), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §4 Conditional Probability, The Multiplication Rule: P(A∩B)=P(A)P(B|A)=P(B)P(A|B) for events with positive probability; P(A1∩…∩An)=P(A1)P(A2|A1)P(A3|A1∩A2)…, read 2026-12-19, sha256:32cfb9e6dc98cf7d7e99ddef2a57d71822ec0a4ba5374097807f548ea3566079 — https://www.randomservices.org/random/prob/Conditional.html"
@@ -24,6 +24,7 @@ The **Probability Multiplication Rule** gives the [[Probability|probability]] th
 > $$P(E \cap F) = P(F)\,P(E \mid F)$$
 
 - $P(F \mid E)$ is the probability of $F$ given that $E$ has occurred.
+- The first form needs $P(E) > 0$ and the second $P(F) > 0$, so that the conditional probability is defined.
 - When $E$ and $F$ are [[Independent Events|independent]], $P(F \mid E) = P(F)$ and the rule is $P(E \cap F) = P(E)\,P(F)$.
 
 Use the form whose conditional probability the question gives.

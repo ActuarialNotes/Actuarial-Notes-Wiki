@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:53bd6361d5368583b58000f7fa515cebffa170fbcab3b7abe1a9026613de76dd
+  content_hash: sha256:88e4a4ab1c2b13ab3b32094514af56f5c903cc8848cc98477b38aaf781e8e1fb
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.1 Definitions and Basic Properties of expected value, Extensions: moment about a of order n; raw and central moments; second central moment is the variance, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
     - "Siegrist (randomservices.org), 4.4 Skewness and Kurtosis, skw(X) = E[((X-mu)/sigma)^3] = (E(X^3) - 3 mu E(X^2) + 2 mu^3)/sigma^3; exponential skw = 2, E(X^n) = n!/r^n; symmetric is unskewed, sha256:45d1ae0c75cf3412cbf7e56ea88b6715cbd7520b581ff1e2808468f3d5b534c2 — https://www.randomservices.org/random/expect/Skew.html"
@@ -113,4 +113,4 @@ Mack (1994) uses this to fit a lognormal to a chain-ladder reserve and its stand
 > - $\mu = \ln 100 - 0.1116 = 4.4936$.
 
 > [!trap] A formula for a moment that does not exist
-> The Pareto formula for $E[X^2]$ still returns a number when $\alpha \leq 2$, and that number means nothing. Check $n < \alpha$ before using it.
+> The Pareto formula for $E[X^2]$ divides by zero at $\alpha = 1$ and $\alpha = 2$, and returns a number for other $\alpha < 2$, but $E[X^2]$ is infinite for every $\alpha \leq 2$. Check $n < \alpha$ before using it.

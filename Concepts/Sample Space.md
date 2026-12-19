@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b833162c99f5280293e2cf2ae0bfd048df2543b5bf43d2086b6f2657b48838e6
+  content_hash: sha256:5119f39714cb60bf8d2d9fac5df7cc0a973c1b90cf5e8e3b25abea10ddcbb866
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.3 uniform m(ω)=1/n and Ex. 1.11 two dice, 36 ordered pairs, sum 7 = 6/36 (pp.25-26, PDF pp.33-34); Infinite Sample Spaces, countably infinite Ω={ω1,ω2,…}, Ex. 1.13 geometric sum (p.29, PDF p.37), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -44,6 +44,7 @@ Then the probabilities of the outcomes add to 1:
 > $$\sum_{s \in S} P(\{s\}) = 1$$
 
 - $P(\{s\})$ is the [[Probability|probability]] of the event containing the single outcome $s$.
+- The sum runs over a finite or countably infinite $S$. In an uncountable $S$ such as $(0, \infty)$, each single outcome can have probability 0, and probabilities are given to intervals instead.
 
 > [!example]- A policy year is recorded as No Claim, Claim or Large Claim. Is this a sample space? {Example}
 > - The list is exhaustive: every policy year has no claim or a claim.

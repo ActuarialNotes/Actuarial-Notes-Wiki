@@ -2877,7 +2877,15 @@
        "page": "Conditional Probability",
        "quote": "Let $A = \\{X > 700\\}$ and $B = \\{X > 400\\}$. Since $A \\subseteq B$, we have $A \\cap B = A$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Continuous Univariate Distributions",
+      "quote": "For the repair cost, $P(X > 3 \\mid X > 2) = \\frac{S(3)}{S(2)} = \\frac{7}{12}$. Treating the cost as memoryless would give $S(1) = 0.9375$, but only the exponential is memoryless. For any other density, divide the two survival probabilities.",
+      "note": "Re-quoted after the trap's second sentence was reworded (Continuous Univariate Distributions F-003)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"

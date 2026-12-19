@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5118ce4a1feee863747a3337d3dc02f7aeb7d228465347b559b3d03bc5593c23
+  content_hash: sha256:6fe730ebd2b854591953400008e6e08ad3491a2afe194ca4ea1c5ad7cbd2bc76
   sources:
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, introduction: calculus incl. series, differentiation and integration assumed (PDF p.1), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §2.2 continuous model assigns probability 0 to each outcome, probabilities as areas under the density (PDF pp.63, 67-69); Thm 5.1/Cor. 5.1 density of a transformed variable (PDF p.218); Def. 6.4 E(X)=∫x f(x)dx (PDF p.276), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -61,7 +61,7 @@ This result is the **Fundamental Theorem of Calculus**. For a density, the [[Cum
 
 ## Techniques of integration
 
-Finding the antiderivative is the work, and four techniques cover almost every density on the exam.
+Finding the antiderivative is the work. The table gives four techniques for it.
 
 | Technique | When to Use | Key Formula |
 | --------- | ----------- | ----------- |

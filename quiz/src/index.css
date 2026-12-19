@@ -1262,7 +1262,9 @@ summary .katex-display,
   to { stroke-dashoffset: 0; }
 }
 /* A card arriving in the grid, and a square or day filling: grown to its size
-   on the smear, never past it. */
+   on the smear, never past it. The rise must stay under the grid's bottom
+   padding (pb-3, 12px, in ConceptLevelUpCeremony.tsx), or the last row pokes
+   out of the scroll box while it moves. */
 .ceremony-card-in {
   animation: ceremony-card-in var(--paper-duration) var(--paper-ease) both;
 }

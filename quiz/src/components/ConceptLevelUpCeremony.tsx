@@ -125,12 +125,16 @@ export function ConceptLevelUpCeremony({ transitions, onResolved }: Props) {
         <span aria-live="polite">{title}</span>
       </PopupTitle>
 
-      {/* A press anywhere on the cards lands them all at once. */}
+      {/* A press anywhere on the cards lands them all at once. The grid never
+          draws a scroll bar: a long run still scrolls (the effect above keeps
+          the newest card in view), and the padding is deeper than a card's
+          10px rise (`ceremony-card-in`), so a card arriving on the bottom row
+          never overflows the box while it moves. */}
       <div
         ref={gridRef}
         onClick={finish}
         className={cn(
-          'flex max-h-[55dvh] flex-wrap content-center justify-center gap-3 overflow-y-auto overscroll-contain p-1',
+          'flex max-h-[55dvh] flex-wrap content-center justify-center gap-3 overflow-y-auto overscroll-contain px-1 pb-3 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
           lone ? 'min-h-[280px]' : 'min-h-[160px]',
         )}
       >

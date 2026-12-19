@@ -946,6 +946,13 @@ before touching that area**:
   (`lib/toolChains.ts`) and the catalogue's recent tools (`lib/toolRecent.ts`, drawn on
   Apply's Tools card since the redesign's Phase I, which also made the answer card an outline
   and the catalogue the Tools screen).
+  **Clips** (§20, 2026-12-19) is the clipping tool: Ctrl/⌘ Shift X, the profile menu's Clip or the
+  PDF reader's scissors dims the screen, a box is dragged over anything, and what is under it is
+  read (`lib/clipExtract.ts`: words with their places, a formula's TeX, a PDF page's text runs
+  through `registerClipSource`, a picture of the canvases and images) into text, a table and
+  figures (`lib/clip.ts`, pure). Saved clips (`lib/clipStore.ts`, `stores/clips.ts`, localStorage)
+  are at `/tools/clips` (`pages/Clips.tsx`), their figures on every value sheet under *From your
+  clips*, a table opened in a tool through Workflows' CSV mapping. Same accounts as Tools.
   **Template v4, the simplified page** (`docs/tool-template-v4.md`, built 2026-12-19) is what a
   tool's page draws now: the answer bare (label, one big figure, the rest on one line), the
   picture, the inputs one line each, **Use in <tool>** rows (`UseIn`) and Practice at the foot.

@@ -466,6 +466,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
+- **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
+  (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on
+  the Tools screen's **Clips** page, and used in a tool: the figures on every value sheet under
+  *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
+  `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
+
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
   code, never Pro, held by row-level security. Built: the model (`lib/teamProjects.ts`), the

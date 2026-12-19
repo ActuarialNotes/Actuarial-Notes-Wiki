@@ -11,7 +11,7 @@
 // and `paper-chrome-profile` holds it still while the page under it moves.
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import { Bell, Info, LogOut, MessageSquare, Moon, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
+import { Bell, Info, LogOut, MessageSquare, Moon, Scissors, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
@@ -22,6 +22,8 @@ import { ABOUT_PATH, NOTIFICATIONS_PATH, YOU_PATH } from '@/lib/you'
 import { useNotifications } from '@/hooks/useNotifications'
 import { useFeedback } from '@/stores/feedback'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
+import { startClip } from '@/stores/clips'
 import { cn } from '@/lib/utils'
 
 /** The name You is opened under: the account's, or "You" for a visitor. */
@@ -95,6 +97,7 @@ const MENU_ICON = {
   store: ShoppingBag,
   about: Info,
   feedback: MessageSquare,
+  clip: Scissors,
   signOut: LogOut,
 } satisfies Record<string, LucideIcon>
 
@@ -166,6 +169,7 @@ function AccountMenu({ menuRef, place, onClose }: {
   const { theme } = useTheme()
   const showFeedback = useFeedback(s => s.show)
   const showCommunity = useCommunityAccess()
+  const showClip = useToolsAccess()
   const { unread } = useNotifications()
 
   const go = (to: string, state?: unknown) => {
@@ -224,6 +228,13 @@ function AccountMenu({ menuRef, place, onClose }: {
           <button type="button" role="menuitem" onClick={() => go('/community')} className={inkMenuItem(false)} data-testid="profile-menu-community">
             <MenuIcon icon={MENU_ICON.community} />
             <span className="flex-1">Community</span>
+          </button>
+        )}
+        {/* The clipping tool, for the accounts Tools is open to (docs/actuarial-tools.md §20). */}
+        {showClip && (
+          <button type="button" role="menuitem" onClick={() => { onClose(); window.setTimeout(startClip, 200) }} className={inkMenuItem(false)} data-testid="profile-menu-clip">
+            <MenuIcon icon={MENU_ICON.clip} />
+            <span className="flex-1">Clip</span>
           </button>
         )}
         <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)} data-testid="profile-menu-store">

@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:8062f9bb699b6872abbc5e69c2eae5e56041b3c36df0abf21401919aa104715a
@@ -16,7 +16,7 @@ verification:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.6 The Normal Distribution: mean mu, defined on all reals, sha256:f4e2fe70308bf064dc44f62716075c9be463a2de262cb0aca8de1d6a0c6ffc84 — https://www.randomservices.org/random/special/Normal.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: sums and averages approximately normal, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
     - "SOA, Tables for Exam C (Fall 2009), A.3.3.2 Lognormal E[X^k] = exp(k mu + k^2 sigma^2/2) (PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Continuous Univariate Distributions.md
 ---

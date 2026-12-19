@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:e2fc63ed570b91e626bd51ac622e4f759a74314a3ca6ab983083a30a9182270d
@@ -19,7 +19,7 @@ verification:
     - "CAS, Exam MAS-II Content Outlines 2026, Domain A task 1 Bayesian credibility, read 2026-12-19, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
     - "CAS Exam MAS-I Fall 2019 Q12 (binomial deaths with a normal approximation) and MAS-II Spring 2019 Q19 (beta prior conjugate to the binomial), as transcribed in questions/exam-mas-i/masi-2019f-012.md and questions/exam-mas-ii/masii-2019s-019.md (rank 4, consistency only)"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 learning objective (binomial) (PDF p.3); Topic 3 learning objective and outcome f, order statistics (PDF p.4), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Binomial Distribution.md
 ---

@@ -1,7 +1,7 @@
 ---
 verification:
   status: verified
-  confidence: medium
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:1f8c5338dc7511099c5afdb69640b5b30c213a7b271ed259ab28c219628b0d45
@@ -17,7 +17,9 @@ verification:
     - "CAS, Exam Content Outline, Modern Actuarial Statistics I (MAS-I), 2026, Domain B task 5 Model insurance claim frequency and severity (PDF p.4); Domain C readings incl. Larsen (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Larsen, Generalized Linear Models, CAS Study Note (MAS-I reading), Tweedie family list: Gamma distribution, p = 2; gamma among the GLM families (PDF pp.2-3), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
     - "Goldburd, Khare & Tevet, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2.7.1 Distributions for Severity: the gamma is right-skewed with a lower bound at zero and the most widely used distribution for severity in a GLM (PDF pp.29-30), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-  open_findings: 1
+    - "Cunningham, Probability Playground, Gamma(alpha, beta) distribution (HTML fetched 2026-12-19): beta the scale parameter, mean alpha*beta; 'The hazard function converges to 1/beta as x -> infinity', sha256:74083fac2dfcf04b1a2ae8ba2db425a347dc53b7969d9afd23e8fbcec9ce3071 — https://www.probabilityplayground.com/gamma.html"
+    - "Bradley & Gupta, Limiting behaviour of the mean residual life (arXiv math/0411276v1, 2004), §1 m(t) = E(X - t | X > t); §2 Corollary 1 (PDF p.5): if lim r(t) exists, finite and positive, lim m(t) = 1/lim r(t), sha256:1e3c82322c093e7fa0b3f53730b8c565de5b7f595ddb7db42b7926adf6234e21 — https://arxiv.org/pdf/math/0411276"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Gamma.md
 ---

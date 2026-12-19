@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:14fddacf13b2829d5b7d34d431b3367c17518c854c8ca677e2539be6e7631119
@@ -10,7 +10,7 @@ verification:
     - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z = 0.8, 1.0, 1.1, 2.0 and the selected-percentile row 1.2816, 1.6449, 1.9600, 2.3263 (PDF pp.1-2), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
     - "Wikipedia, Truncated normal distribution (HTML fetched 2026-12-19), One sided truncation (of lower tail): E(X | X > a) = mu + sigma phi(alpha)/Z, Z = 1 - Phi(alpha), sha256:4a8f566b96edf3b591ff098517cbf326b780acf728ff24e0a9690ba24d422c3d — https://en.wikipedia.org/wiki/Truncated_normal_distribution"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: continuity correction for integer-valued sums, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Normal Distribution.md
 ---

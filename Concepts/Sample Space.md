@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:5119f39714cb60bf8d2d9fac5df7cc0a973c1b90cf5e8e3b25abea10ddcbb866
@@ -14,7 +14,7 @@ verification:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.3.1 Random Experiments: sample space = set of all possible outcomes, S={0,1,2,…} for counts, event = subset; 'or'/'at least' union, 'and' intersection, read 2026-12-19, sha256:15ac62a8ee6796bad17c281cba70efe41cf9a57a35e341f8bdc7189ccfc2b7ea — https://www.probabilitycourse.com/chapter1/1_3_1_random_experiments.php"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §2 Events: disjoint iff mutually exclusive; pairwise disjoint = at most one occurs on a run, read 2026-12-19, sha256:510418f107a11631155faaf9854f524c0e241b1319a4bc335ace7a769ee0aec3 — https://www.randomservices.org/random/prob/Events.html"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Sample Space.md
 ---

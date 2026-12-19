@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:6fe730ebd2b854591953400008e6e08ad3491a2afe194ca4ea1c5ad7cbd2bc76
@@ -31,7 +31,7 @@ verification:
     - "OpenStax, Calculus Volume 2, §6.4 binomial series for (1+x)^r converges for |x|<1, read 2026-12-19, sha256:b73f3165edc74cf0321e1e76147c0ba2a7db07671128ef412c9e9cf714cf36ab — https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series"
     - "NIST DLMF, §4.6(i) eq. 4.6.1 ln(1+z) series, |z|≤1, z≠−1, read 2026-12-19, sha256:f3cc5bddd64eedb58bdd6f8f8870eb1d4aac2ac1d14421a108391639406724e4 — https://dlmf.nist.gov/4.6"
     - "SOA, Financial Mathematics Exam (FM) syllabus, 2026, Topic 2 outcome b: level annuity finite term, level perpetuity (p.3), read 2026-12-19, sha256:055ccb5e05a984e8c1397521608e7b3678115df190c76a802c2aedea83bfa03f — https://www.soa.org/globalassets/assets/files/edu/2026/syllabi/2026-06-exam-fm-syllabus.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Calculus.md
 ---

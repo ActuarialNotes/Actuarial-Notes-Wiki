@@ -575,8 +575,8 @@ before touching that area**:
   one concept**, the first its method names (`toolConcept` in `lib/toolExam.ts`), and belongs to
   every exam whose syllabus names one of its concepts (`toolsForExam`, which takes the exam's
   own page), while its sheets' colour is still the earliest exam's (`examForConcepts`). On a
-  tool's page three things changed and nothing else: the answer card is an outline, **Learn the
-  method** is a row with the reader's level, and **Practice** is fixed to the foot (the
+  tool's page **Practice** is fixed to the foot, and **Learn the method**, with the reader's
+  level, is a row of its More sheet (`docs/tool-template-v4.md`) (the
   concept page's button, not drawn for a concept with no questions). An **attempt opens on its
   overview** (`components/project/AttemptOverviewView.tsx` over `lib/attemptOverview.ts`): title
   and company, Rehearsal or Practice as a tag, the four-step bar (`StepBar` in
@@ -946,6 +946,13 @@ before touching that area**:
   (`lib/toolChains.ts`) and the catalogue's recent tools (`lib/toolRecent.ts`, drawn on
   Apply's Tools card since the redesign's Phase I, which also made the answer card an outline
   and the catalogue the Tools screen).
+  **Template v4, the simplified page** (`docs/tool-template-v4.md`, built 2026-12-19) is what a
+  tool's page draws now: the answer bare (label, one big figure, the rest on one line), the
+  picture, the inputs one line each, **Use in <tool>** rows (`UseIn`) and Practice at the foot.
+  The method, the working, Tested against, the chain, Takes from and the copy and download
+  actions are in the **More** sheet (`ToolMoreSheet.tsx`). No ◆ marks, symbols or Solve for
+  strip: an open row offers *Solve for this instead* (`solveChoices`). A Data Source leads with
+  its answer like any tool. Where the v2 and v3 paragraphs above differ, v4 wins.
   Read before building any of it.
 - `docs/stacked-pages.md` — the concept popup's **page stack** (Obsidian's stacked pages):
   a link followed inside the popup opens a new page on top of the one being read, and the

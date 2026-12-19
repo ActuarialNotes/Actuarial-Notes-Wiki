@@ -410,7 +410,7 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
     outcome, result, stale, figure, dragTo,
     sourcing, setSourcing, origins, unlink, takeFrom, linkedTool,
     neighbours, buildFor, sendTo,
-    selecting, selections, setSelections,
+    selecting, selections, setSelections, picked,
     drawnFigure, drawnFiling, shownUnderField, bankValue, filedNumber, fillFrom, sourcesFor,
     menu, sends, download,
     grid, triangles, tables, labelled, scalars, errorAt, looseError,

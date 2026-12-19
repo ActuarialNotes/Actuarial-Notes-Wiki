@@ -1682,3 +1682,10 @@ columns and name the columns a formula cites; a Data Source asks its question be
 Bond Price solves for any of its unknowns (`ToolSpec.solveFor`), Bornhuetter-Ferguson shows the
 reserving chain, Insurer Return sets capital against the minimum, and the catalogue leads with
 area chips and the tools used last.
+
+**Template v4, the simplified page (2026-12-19).** `docs/tool-template-v4.md`: a tool's page is its
+answer, one picture and its inputs, with **Use in** rows for the tools that take its result and
+Practice at the foot. The method, the working, what it was tested against, its chain and the copy
+and download actions are in the More sheet. The ◆ marks, the Solve for strip (now *Solve for this
+instead* on an open row) and the Data Sources' question-first order went with it, and Trend Fit
+reads its points a year from the period labels (1.2.0).

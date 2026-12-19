@@ -1,9 +1,9 @@
-import { Code2, Database, LayoutGrid, ListChecks, Users, type LucideIcon } from 'lucide-react'
+import { ClipboardList, Code2, Database, ListChecks, Users, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TEAM_VIEW_LABEL, teamViewsFor, type TeamView } from '@/lib/teamProjects'
 
 const VIEW_ICON: Record<TeamView, LucideIcon> = {
-  overview: LayoutGrid,
+  brief: ClipboardList,
   tasks: ListChecks,
   data: Database,
   code: Code2,

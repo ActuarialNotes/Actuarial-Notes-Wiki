@@ -301,6 +301,18 @@
   [class*="project-demo-"] { animation: none !important; }
   .project-demo-send { opacity: 0.35; }
 }
+/* A Community Project's photos (ProjectPhotoReel): each drifts slowly while it is up. */
+@keyframes team-photo-drift {
+  from { transform: scale(1.02) translate3d(-1%, 0.5%, 0); }
+  to { transform: scale(1.12) translate3d(1.5%, -1.5%, 0); }
+}
+@keyframes team-photo-credit-in { from { opacity: 0; } to { opacity: 1; } }
+.team-photo-drift { animation: team-photo-drift 16s ease-in-out infinite alternate; will-change: transform; }
+.team-photo-drift-back { animation-direction: alternate-reverse; }
+.team-photo-credit { animation: team-photo-credit-in 600ms ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .team-photo-drift, .team-photo-credit { animation: none; }
+}
 /* Highlight KaTeX equations as a single unit when their token is active.
    Target .katex directly (inline-block) so background fills the equation area. */
 .tts-tok--active .katex {
@@ -789,63 +801,6 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   --foil-border-width: 1.5px;
 }
 
-/* Designation-credential rainbow foil — ACAS/ASA/FCAS/FSA share one "earned
-   achievement" material (Sidebar profile chip + Store banner preview) instead
-   of a flat colour per designation: the same sky→fuchsia→gold foil ring as
-   collected flashcards, plus a soft glow of the same colours. The rainbow is
-   only ever the edge and its glow — the fill is the page's own background, so
-   the label stays as legible as any other text. The base class is a calm,
-   static ring for persistent chrome (the Sidebar chip); the --hero modifier
-   sets the ring travelling for the Store's purchase-moment preview. */
-.designation-foil {
-  position: relative;
-  isolation: isolate;
-  background: hsl(var(--background));
-  --designation-glow-blur: 5px;
-  --designation-glow-opacity: 0.4;
-}
-.dark .designation-foil {
-  --designation-glow-opacity: 0.55;
-}
-.designation-foil::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: linear-gradient(115deg, rgb(56 189 248), rgb(232 121 249), rgb(250 204 21), rgb(56 189 248));
-  background-size: 300% 100%;
-  filter: blur(var(--designation-glow-blur));
-  opacity: var(--designation-glow-opacity);
-  pointer-events: none;
-}
-.designation-foil::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(115deg, rgb(56 189 248), rgb(232 121 249), rgb(250 204 21), rgb(56 189 248));
-  background-size: 300% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-.designation-foil--hero {
-  --designation-glow-blur: 12px;
-}
-.designation-foil--hero::before {
-  padding: 1.5px;
-  animation: flashcard-foil-shift 4.5s linear infinite;
-}
-.designation-foil--hero::after {
-  animation: flashcard-foil-shift 4.5s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .designation-foil--hero::before,
-  .designation-foil--hero::after { animation: none; }
-}
 
 /* ── The Gem Shop (pages/GemShop.tsx) ────────────────────────────────────────
    The character on the stage breathes; a thing not yet owned is its shape
@@ -1935,6 +1890,22 @@ summary .katex-display,
   .sim-slider:active::-webkit-slider-thumb { transform: none; }
 }
 
+/* The simple tool's sliders (components/tools/SimpleTool.tsx): a thick bar,
+   filled up to the knob, and a big knob on a 56px row, so a thumb finds it at
+   once on a phone. */
+.sim-slider.sim-slider-thick { height: 56px; }
+.sim-slider.sim-slider-thick::-webkit-slider-runnable-track { height: 14px; }
+.sim-slider.sim-slider-thick::-webkit-slider-thumb {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+  /* Centre the 40px knob on the 14px track. */
+  margin-top: -13px;
+}
+.sim-slider.sim-slider-thick::-moz-range-track,
+.sim-slider.sim-slider-thick::-moz-range-progress { height: 14px; }
+.sim-slider.sim-slider-thick::-moz-range-thumb { width: 32px; height: 32px; border-width: 4px; }
+
 /* The distribution simulator's moments strip: three figures across, whose
    type is sized by the strip's own width (it sits in a page, the reader and the
    full-screen gallery), so a narrow phone shrinks the type before a figure has
@@ -2522,6 +2493,16 @@ summary .katex-display,
 .tutor-dock {
   bottom: calc(max(var(--concept-split-height, 0px), var(--action-bar-height, 0px), var(--place-bar-height, 0px)) + 1rem);
 }
+/* A pane's + that sits in the bottom corner (the project Files pane) stands to
+   the left of the Tutor while the Tutor is on screen: the Tutor sets
+   --tutor-clear on the root to the room its character takes. On a wide screen
+   the Files pane is a sidebar on the left, nowhere near it. */
+.file-add {
+  right: calc(1rem + var(--tutor-clear, 0px));
+}
+@media (min-width: 1024px) {
+  .file-add { right: 0.75rem; }
+}
 .tutor-panel-frame {
   bottom: 0;
   max-height: 88vh;
@@ -2786,12 +2767,12 @@ summary .katex-display,
    session row unfolds and pushes what is below it down, and a concept a
    question covers pulses. */
 @keyframes session-intro-fold { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
-.session-intro-fold { display: grid; grid-template-rows: 1fr; animation: session-intro-fold 357ms var(--paper-ease) backwards; }
+.session-intro-fold { display: grid; grid-template-rows: 1fr; animation: session-intro-fold 214ms var(--paper-ease) backwards; }
 .session-intro-fold > * { overflow: hidden; min-height: 0; }
 @keyframes session-intro-deal { from { transform: translateY(-10px) rotate(-3deg) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .session-intro-deal { animation: session-intro-deal 179ms var(--paper-ease) backwards; }
 @keyframes session-intro-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
-.session-intro-pulse { animation: session-intro-pulse 357ms var(--paper-ease); }
+.session-intro-pulse { animation: session-intro-pulse 250ms var(--paper-ease); }
 .session-intro-overflow { mask-image: linear-gradient(transparent, #000 24px); }
 @media (prefers-reduced-motion: reduce) {
   .session-intro-fold, .session-intro-deal, .session-intro-pulse { animation: none; }
@@ -2887,3 +2868,16 @@ div.fc-mark { display: block; padding: 0.25em 0; }
   scroll-margin: 6rem;
 }
 tr.fc-current { outline-offset: -2px; }
+
+/* A concept from the exam page in the reader (pages/wiki/WikiExam.tsx): the
+   exam's status line above the page fades with the rest of it. */
+[data-dims-in-focus] { transition: opacity 200ms; }
+:root[data-concept-focus] [data-dims-in-focus] { opacity: 0.3; }
+
+/* Search, while the reader walks its results: every row but the one being
+   read is dimmed (pages/Search.tsx, OPEN_ROW marks that one). */
+.search-reading [data-result] { transition: opacity 180ms var(--paper-ease, ease); }
+.search-reading [data-result]:not([data-search-open]) { opacity: 0.4; }
+.search-reading [data-result]:not([data-search-open]):hover,
+.search-reading [data-result]:not([data-search-open]):focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .search-reading [data-result] { transition: none; } }

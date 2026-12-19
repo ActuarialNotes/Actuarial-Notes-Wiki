@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:928003d4fef91336575d0a40b41242b19aadf9a311123ea66758087bad6aed93
+  content_hash: sha256:054e69687081a3b7e9b786eb01c73e3b61f1cdb03e4b367f7cff227de8b6da83
   sources: []
   open_findings: 0
   open_critical: 0
@@ -49,8 +49,6 @@ The NRRA took effect in July 2011. Only the insured's **home state** may regulat
 ## Other titles touching insurers
 
 The Federal Reserve took over supervision of **savings and loan holding companies**, including insurance groups that own a thrift, when the Office of Thrift Supervision was abolished. The orderly liquidation authority (Title II) leaves insurance companies to state receivership. The Consumer Financial Protection Bureau was given no general authority over the business of insurance. Dodd-Frank also made smaller public companies' exemption from [[Sarbanes-Oxley]] §404(b) auditor attestation permanent.
-
-For the regulatory history around the Act, see [[History of Insurance Regulation]] and [[State and Federal Insurance Regulation]].
 
 > [!trap] Treating FIO as a federal regulator
 > FIO monitors, reports and negotiates covered agreements. It does not license insurers, approve rates or supervise solvency, which remain with the states.

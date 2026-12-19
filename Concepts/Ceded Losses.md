@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:62efec6180a7951d98764e58f59d5f113adcabd2f748f4dc0c675bd3dd956653
+  content_hash: sha256:9e4144330ea083132991c76308e3d2b80e15cd329c10338db8962aa28822972f
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 3 p.34 (PDF p.40); Ch. 14 pp.330-332 (PDF pp.336-338), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -34,10 +34,13 @@ A [[Quota Share|quota share]] treaty cedes a fixed percentage of every claim, so
 
 Because the same proportion of every claim is ceded at every age, the net-to-gross ratio is constant across the development ages of an accident year, though it can differ between accident years when the percentage changes. Gross, ceded and net claims then have the same age-to-age factors and the same tail factor. A triangle of the ratios of net to gross reported claims tests the quota share percentage by year. The ceded IBNR is the ceded percentage times the gross IBNR, applied to the gross amount and not to the net.
 
-> [!example]- In a triangle of net to gross reported claims, every age of accident year 2023 shows 0.80 and every age of accident year 2024 shows 0.70. What reinsurance does the insurer have, and what is 2024's ceded IBNR if its gross IBNR is $\$2{,}000{,}000$? {Example}
-> - The ratio is constant across the ages of each accident year, so the reinsurance is quota share.
-> - The percentage changed between the years, 20% ceded in 2023 and 30% in 2024.
-> - 2024's ceded IBNR is $0.30 \times 2{,}000{,}000 = \$600{,}000$.
+> [!example]- What reinsurance does the insurer have, and what is 2024's ceded IBNR if its gross IBNR is $\$2{,}000{,}000$? {Example}
+> In a triangle of net to gross reported claims, every age of accident year 2023 shows 0.80 and every age of accident year 2024 shows 0.70.
+>
+> > [!answer]-
+> > - The ratio is constant across the ages of each accident year, so the reinsurance is quota share.
+> > - The percentage changed between the years, 20% ceded in 2023 and 30% in 2024.
+> > - 2024's ceded IBNR is $0.30 \times 2{,}000{,}000 = \$600{,}000$.
 
 ## Excess of loss
 

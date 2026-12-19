@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ffc72273613a2eccf10af065b4fca01dbda847389831224c149674f0d012a976
+  content_hash: sha256:ca9df79f845fdd44e2dcac201f836b41136c961b79cc0c5fce782942af45094b
   sources:
     - "CAS Exam MAS-I Tables (version 01/15/2018; handed out with the exam), Loss Models appendix excerpts: A.3.3.1 Exponential f(x) = e^{-x/θ}/θ, F(x) = 1 - e^{-x/θ}, E[X^k] = θ^k k! (PDF p.12); B.2.1.1 Poisson p_k = e^{-λ}λ^k/k!, E = Var = λ and B.2.1.3 Binomial p_k = C(m,k) q^k (1-q)^{m-k}, E = mq, Var = mq(1-q) (PDF p.15), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
     - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008) — MAS-I syllabus reading, Def. & Prop. 1.1 p.4 (Poisson pf, E = Var = Λ), Ex. 1.16 pp.9-10 (a die roll is uniform on 1..6), Def. & Prop. 1.20 p.11 (gamma: α = 1 is exponential with mean θ; integer α is a sum of α independent exponentials), Fact 1.26 p.13 (interevent times exponential with mean 1/λ; T_n gamma with α = n, θ = 1/λ), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
@@ -36,10 +36,13 @@ The named discrete distributions, the [[Binomial Distribution|binomial]], [[Pois
 
 The binomial counts the successes in $n$ independent trials, each with probability $p$. Loss Models writes its parameters as $m$ and $q$, so its mean is $mq$. The negative binomial and geometric are written in the Loss Models form, with $k = 0, 1, \ldots$ failures.
 
-> [!example]- A policy has a claim in a year with probability 0.2, independently of 9 other policies. What is the probability of exactly 2 claims among the 10 policies, and what is the expected number of claims? {Example}
-> - The number of claims is binomial with $n = 10$ and $p = 0.2$.
-> - $P(X = 2) = \binom{10}{2}(0.2)^2(0.8)^8 = 45 \times 0.04 \times 0.16777 = 0.3020$.
-> - The expected number of claims is $np = 10 \times 0.2 = 2$.
+> [!example]- What is the probability of exactly 2 claims among the 10 policies, and what is the expected number of claims? {Example}
+> A policy has a claim in a year with probability 0.2, independently of 9 other policies.
+>
+> > [!answer]-
+> > - The number of claims is binomial with $n = 10$ and $p = 0.2$.
+> > - $P(X = 2) = \binom{10}{2}(0.2)^2(0.8)^8 = 45 \times 0.04 \times 0.16777 = 0.3020$.
+> > - The expected number of claims is $np = 10 \times 0.2 = 2$.
 
 ## Continuous distributions
 
@@ -54,9 +57,12 @@ The named continuous distributions, the [[Uniform Continuous Distribution|unifor
 
 The claim-size distributions, including the [[Weibull Distribution|Weibull]] and [[Pareto Distribution|Pareto]], are compared on the [[Severity Distribution|severity distribution]] page.
 
-> [!example]- Claims arrive as a Poisson process at a rate of 2 per year. What is the distribution of the time until the first claim, and what is the probability that it arrives within 4 months? {Example}
-> - The time until the first claim is exponential with mean $\theta = 1/2$ year.
-> - The probability that it arrives within $1/3$ year is $1 - e^{-(1/3)/(1/2)} = 1 - e^{-2/3} = 0.4866$.
+> [!example]- What is the distribution of the time until the first claim, and what is the probability that it arrives within 4 months? {Example}
+> Claims arrive as a Poisson process at a rate of 2 per year.
+>
+> > [!answer]-
+> > - The time until the first claim is exponential with mean $\theta = 1/2$ year.
+> > - The probability that it arrives within $1/3$ year is $1 - e^{-(1/3)/(1/2)} = 1 - e^{-2/3} = 0.4866$.
 
 ## Relationships between distributions
 

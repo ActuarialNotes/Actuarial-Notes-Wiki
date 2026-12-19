@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:636e1ebf8828f0ebaa1a75e2427ffda2b41a5608e9549c0fe020ff9d5411565b
+  content_hash: sha256:c9cb94b11841e1f2fbd04c3dd3f4fa935e9687136e642b85148f477fac78d943
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.9 pp.160-161 (PDF pp.166-167), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Mack, Credible Claims Reserves: The Benktander Method (ASTIN Bulletin 30(2), 2000), §§1-4 and 7, pp.333-342, 346-347 (PDF pp.1-10, 14-15): Theorems 1, 3, 4; numerical examples, sha256:8e9e86f6dd4ed6a402d5380dd446ebeba5e2c3d921f90828ad485a8cfb508086 — https://www.casact.org/sites/default/files/2021-03/7_Mack_2000.pdf"
@@ -55,17 +55,20 @@ Writing $q = 1 - 1/\text{CDF}$ for the percent unreported, each iteration replac
 
 As $m$ grows, $q^m$ goes to zero and the ultimate converges to the development technique's ultimate, which gives full weight to the reported claims. A fully developed year, with $q = 0$, has the same ultimate under every method: its reported claims.
 
-> [!example]- A line is 30% reported at 12 months, 60% at 24 months and 85% at 36 months. What weight do the Bornhuetter-Ferguson and Benktander methods put on the development ultimate, against the expected claims, at each age? {Example}
-> The Bornhuetter-Ferguson weight is $1 - q$ and the Benktander weight is $1 - q^2$:
+> [!example]- What weight do the Bornhuetter-Ferguson and Benktander methods put on the development ultimate, against the expected claims, at each age? {Example}
+> A line is 30% reported at 12 months, 60% at 24 months and 85% at 36 months.
 >
-> | Age | $1 - q$ | $1 - q^2$ |
-> | --- | --- | --- |
-> | 12 mo | 0.300 | 0.510 |
-> | 24 mo | 0.600 | 0.840 |
-> | 36 mo | 0.850 | 0.978 |
->
-> - At 12 months the Benktander method puts 51% on the development ultimate where the Bornhuetter-Ferguson method puts 30%.
-> - By 36 months it is almost entirely the development ultimate.
+> > [!answer]-
+> > The Bornhuetter-Ferguson weight is $1 - q$ and the Benktander weight is $1 - q^2$:
+> >
+> > | Age | $1 - q$ | $1 - q^2$ |
+> > | --- | --- | --- |
+> > | 12 mo | 0.300 | 0.510 |
+> > | 24 mo | 0.600 | 0.840 |
+> > | 36 mo | 0.850 | 0.978 |
+> >
+> > - At 12 months the Benktander method puts 51% on the development ultimate where the Bornhuetter-Ferguson method puts 30%.
+> > - By 36 months it is almost entirely the development ultimate.
 
 ## Mack's credible claims reserves (Exam 7)
 
@@ -83,12 +86,15 @@ Mack's model has $E[C/U \mid U] = p$ and $\text{Var}(C/U \mid U) = p\,q\,\beta^2
 
 The Benktander reserve has a smaller mean squared error than the Bornhuetter-Ferguson reserve if and only if $t < 2 - p$, and than the chain ladder reserve if and only if $t > pq/(1 + p)$. The Bornhuetter-Ferguson reserve beats the chain ladder if and only if $p < t$. Benktander is therefore best at almost every maturity unless the payout pattern is extremely volatile or extremely stable, and it needs no variance estimate at all. The a priori must stay fixed: one revised as the year develops is no longer independent of $C$.
 
-> [!example]- As percentages of premium, $U_0 = 75\%$, $p = 0.40$ and $C = 36\%$. The actuary assesses $\text{Var}(U) = 0.25^2$, $\text{Var}(U_0) = 0.10^2$ and $\text{Var}(C/U \mid U) = 0.08^2$, the last not depending on $U$. What are $t$, $c^*$ and the four reserves, and which reserve has the smallest standard error? {Example}
-> - With $q = 0.60$, $\beta^2 = 0.08^2/(0.40 \times 0.60) = 0.026667$, and $E[\alpha^2(U)] = (0.25^2 + 0.75^2) \times 0.026667 = 0.016667$.
-> - The volatility measure is $t = 0.016667/(0.01 + 0.0625 - 0.016667) = 0.2985$, so $c^* = 0.40/(0.40 + 0.2985) = 0.5726$.
-> - The reserves are $R_{\text{coll}} = 0.60 \times 75\% = 45.0\%$, $R_{\text{ind}} = 0.60 \times 36\%/0.40 = 54.0\%$, $R_{\text{GB}} = 0.40 \times 54.0\% + 0.60 \times 45.0\% = 48.6\%$ and $R_{c^*} = 50.2\%$.
-> - With $\text{mse}(R_c) = E[\alpha^2(U)] \left(c^2/p + 1/q + (1 - c)^2/t\right) q^2$, the standard errors are 17.3% for the Bornhuetter-Ferguson reserve ($c = 0$), 15.8% for the chain ladder ($c = 1$), 14.0% for Benktander ($c = p$) and 13.6% for $c^*$.
-> - The conditions agree: $t = 0.30$ is below $2 - p = 1.6$ and above $pq/(1 + p) = 0.171$, so Benktander beats both, within 0.4 points of the optimum.
+> [!example]- What are $t$, $c^*$ and the four reserves, and which reserve has the smallest standard error? {Example}
+> As percentages of premium, $U_0 = 75\%$, $p = 0.40$ and $C = 36\%$. The actuary assesses $\text{Var}(U) = 0.25^2$, $\text{Var}(U_0) = 0.10^2$ and $\text{Var}(C/U \mid U) = 0.08^2$, the last not depending on $U$.
+>
+> > [!answer]-
+> > - With $q = 0.60$, $\beta^2 = 0.08^2/(0.40 \times 0.60) = 0.026667$, and $E[\alpha^2(U)] = (0.25^2 + 0.75^2) \times 0.026667 = 0.016667$.
+> > - The volatility measure is $t = 0.016667/(0.01 + 0.0625 - 0.016667) = 0.2985$, so $c^* = 0.40/(0.40 + 0.2985) = 0.5726$.
+> > - The reserves are $R_{\text{coll}} = 0.60 \times 75\% = 45.0\%$, $R_{\text{ind}} = 0.60 \times 36\%/0.40 = 54.0\%$, $R_{\text{GB}} = 0.40 \times 54.0\% + 0.60 \times 45.0\% = 48.6\%$ and $R_{c^*} = 50.2\%$.
+> > - With $\text{mse}(R_c) = E[\alpha^2(U)] \left(c^2/p + 1/q + (1 - c)^2/t\right) q^2$, the standard errors are 17.3% for the Bornhuetter-Ferguson reserve ($c = 0$), 15.8% for the chain ladder ($c = 1$), 14.0% for Benktander ($c = p$) and 13.6% for $c^*$.
+> > - The conditions agree: $t = 0.30$ is below $2 - p = 1.6$ and above $pq/(1 + p) = 0.171$, so Benktander beats both, within 0.4 points of the optimum.
 
 > [!trap] Applying the expected claim ratio twice
 > The Benktander IBNR is the Bornhuetter-Ferguson **ultimate** times the percent unreported. The Bornhuetter-Ferguson ultimate is already in claims dollars, so it is not multiplied by the expected claim ratio again. In the first example the IBNR is $1{,}100{,}000 \times 0.50 = \$550{,}000$. Treating the $\$1{,}100{,}000$ as premium and applying a 65% claim ratio to it gives $0.65 \times 1{,}100{,}000 \times 0.50 = \$357{,}500$, which understates the IBNR.

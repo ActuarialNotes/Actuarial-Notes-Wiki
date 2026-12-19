@@ -17,6 +17,7 @@ import OverlaySound from '@/components/OverlaySound'
 import LoadingSound from '@/components/LoadingSound'
 import NewDaySound from '@/components/NewDaySound'
 import PickSlide from '@/components/PickSlide'
+import ArriveIn from '@/components/ArriveIn'
 import SwipeNav from '@/components/SwipeNav'
 import PaperRouter from '@/components/PaperRouter'
 import ImageFocus from '@/components/ImageFocus'
@@ -29,6 +30,7 @@ import { FeedbackHost } from '@/components/feedback/FeedbackHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
+import { NotificationSync } from '@/components/NotificationSync'
 import { StickerToast } from '@/components/stickers/StickerToast'
 import AnalyticsTracker from '@/components/AnalyticsTracker'
 import Toast from '@/components/Toast'
@@ -93,6 +95,8 @@ const DesignBase = import.meta.env.DEV ? lazyRoute(() => import('@/pages/DesignB
 // Community (docs/community.md) — forums, events and places, by topic. Lazy,
 // and approved accounts only (lib/community/access.ts).
 const { Component: Community, preload: loadCommunity } = lazyRoute(() => import('@/pages/Community'))
+// Community's moderator screen (docs/community-content-policy.md §2): its own chunk.
+const { Component: CommunityModerate } = lazyRoute(() => import('@/pages/CommunityModerate'))
 // Workflows (docs/workflows.md) — sources, data, tools and concepts chained on
 // a board, opened from a library of the reader's workflows. Its own chunk.
 const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute(() => import('@/pages/WorkflowBuilder'))
@@ -111,6 +115,7 @@ const { Component: Settings, preload: loadSettings } = lazyRoute(() => import('@
 const { Component: You, preload: loadYou } = lazyRoute(() => import('@/pages/You'))
 const { Component: League, preload: loadLeague } = lazyRoute(() => import('@/pages/League'))
 const { Component: Stickers, preload: loadStickers } = lazyRoute(() => import('@/pages/Stickers'))
+const { Component: Notifications, preload: loadNotifications } = lazyRoute(() => import('@/pages/Notifications'))
 const { Component: About, preload: loadAbout } = lazyRoute(() => import('@/pages/About'))
 // Reader reports (docs/verification.md): the reader's own, and an admin's inbox.
 const { Component: YourReports, preload: loadYourReports } = lazyRoute(() => import('@/pages/YourReports'))
@@ -172,6 +177,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you') return loadYou()
   if (route === '/you/league') return loadLeague()
   if (route === '/you/stickers') return loadStickers()
+  if (route === '/you/notifications') return loadNotifications()
   if (route === '/you/about' || route.startsWith('/you/about/')) return loadAbout()
   if (route === '/you/reports') return loadYourReports()
   if (route.startsWith('/you/reports/inbox')) return loadReportInbox()
@@ -503,13 +509,13 @@ function StoreRoute() {
   )
 }
 
-function CommunityRoute() {
+function CommunityRoute({ moderate = false }: { moderate?: boolean }) {
   const allowed = useCommunityAccess()
   if (!allowed) return <Navigate to="/dashboard" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
-        <Community />
+        {moderate ? <CommunityModerate /> : <Community />}
       </Suspense>
     </ErrorBoundary>
   )
@@ -566,9 +572,11 @@ export default function App({ initialSession }: { initialSession: Session | null
       <NewDaySound />
       <OverlayExit />
       <PickSlide />
+      <ArriveIn />
       <AuthProvider initialSession={initialSession}>
         <FlashcardSync />
         <StickerSync />
+        <NotificationSync />
         <ExamProgressProvider>
           <AnalyticsTracker />
           <GlobalKeyHandler />
@@ -584,7 +592,7 @@ export default function App({ initialSession }: { initialSession: Session | null
           >
             Skip to content
           </a>
-          <div className="min-h-screen bg-ground text-foreground flex">
+          <div className="min-h-[100dvh] bg-ground text-foreground flex">
             <PlaceRail />
             <Main>
               <ShownRoutes>
@@ -615,6 +623,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><You /></Suspense></ErrorBoundary>} />
                 <Route path="/you/league" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><League /></Suspense></ErrorBoundary>} />
                 <Route path="/you/stickers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Stickers /></Suspense></ErrorBoundary>} />
+                <Route path="/you/notifications" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Notifications /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about/:section" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/you/reports" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><YourReports /></Suspense></ErrorBoundary>} />
@@ -630,6 +639,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/tools/:slug" element={<ToolsRoute />} />
                 <Route path="/community" element={<CommunityRoute />} />
                 <Route path="/community/topic/:topicId" element={<CommunityRoute />} />
+                <Route path="/community/moderate" element={<CommunityRoute moderate />} />
                 <Route path="/store/gems" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><GemShop /></Suspense></ErrorBoundary>} />
                 <Route path="/research" element={
                   RESEARCH_TAB_ENABLED ? (

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d55c1dc5c3b6f4bbbfd459db173036012eca52cdf5e5a8de3771f2ca93c2d228
+  content_hash: sha256:37485e43b608c542e1ee5d5a2d2ea182589959fc3b3a0190faf28ca283e0ccbe
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp. 71-80 (PDF pp. 83-92), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Third Version, July 2010), Ch. 3 p. 41, Ch. 6 pp. 70-71, Ch. 8 pp. 139-142 and Exhibit III Sheet 2 notes p. 151, Ch. 10 pp. 182-183 (PDF pages), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -43,10 +43,13 @@ The [[Expected Loss Method|expected claims]], [[Bornhuetter-Ferguson Method|Born
 
 The expected claim ratio is selected from these ratios, and the expected claims are that ratio times the target year's earned premium on the same rate level. Claims already trended to the target year need no further trend for it. When the expected claim ratio is stated at a common level that is not a given year's own, it is restated back to that year's level, by detrending and dividing by the reform factor. Putting premium on current rate level raises it, so the on-level factor lowers a historical claim ratio, while the trend factor raises it.
 
-> [!example]- Accident year $2021$'s ultimate claim ratio of $68\%$ is a fair a priori. Rates rose $6\%$, $10\%$ and $4\%$ on $1/1/2022$, $2023$ and $2024$, and claim trend is $5\%$ a year. What expected claim ratio does it imply for accident year $2024$? {Example}
-> - The cumulative rate change from $2021$ to $2024$ is $1.06 \times 1.10 \times 1.04 = 1.2126$.
-> - The trend factor over three years is $1.05^{3} = 1.1576$.
-> - The expected claim ratio is $0.68 \times 1.1576/1.2126 = 64.9\%$.
-> - Rates outran trend, so carrying $68\%$ forward would overstate the IBNR of accident year $2024$.
+> [!example]- What expected claim ratio does it imply for accident year $2024$? {Example}
+> Accident year $2021$'s ultimate claim ratio of $68\%$ is a fair a priori. Rates rose $6\%$, $10\%$ and $4\%$ on $1/1/2022$, $2023$ and $2024$, and claim trend is $5\%$ a year.
+>
+> > [!answer]-
+> > - The cumulative rate change from $2021$ to $2024$ is $1.06 \times 1.10 \times 1.04 = 1.2126$.
+> > - The trend factor over three years is $1.05^{3} = 1.1576$.
+> > - The expected claim ratio is $0.68 \times 1.1576/1.2126 = 64.9\%$.
+> > - Rates outran trend, so carrying $68\%$ forward would overstate the IBNR of accident year $2024$.
 
 The Bornhuetter-Ferguson technique is appropriate only if its expected claim ratio is reasonable. A trend in the claim ratios that differs from the a priori shows it understated or overstated, especially for the immature years. Its expected claims are usually an expected claim ratio times on-level earned premium, so an inaccurate rate change history impairs both. Expected claims set another way, such as an expected pure premium times exposures, avoid it. Earned premium is also put on current rate level before the Cape Cod technique, also called the Stanard-Bühlmann method, uses it, so that every year's premium is comparable.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a61f11b598e0c26ea8ea024862d748f681503947950b58299ad835a7fb22efeb
+  content_hash: sha256:c835069d4b614f385cea9a3eee63b86ac19462156419cc42aef6cc109e9cbca8
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.3, 8, 11 (PDF pp.15, 20, 23); Ch.3 p.42 (PDF p.54); Ch.6 pp.91, 94, 108-112 (PDF pp.103, 106, 120-124); App. A p.A-5 (PDF p.342), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 p.14 (PDF p.20); Ch.6 pp.70-71 (PDF pp.76-77); Ch.11 pp.206-208 (PDF pp.212-214); Ch.13 pp.284, 288 (PDF pp.290, 294), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -33,11 +33,14 @@ A claim is closed once it is settled and has no case reserve left. It may be reo
 
 The claims that close in a year are not a random sample of claims. Small, simple claims usually settle before large ones, so the average closed claim depends on which claims the claim department finished as well as on what each one cost.
 
-> [!example]- In 2024 an insurer closes 800 small claims averaging $\$2{,}000$ and 200 large claims averaging $\$20{,}000$. In 2025 it clears a backlog and closes 1,200 small claims and the same 200 large ones, at the same average costs. What happens to its close year severity? {Example}
-> - In 2024 the paid losses are $800 \times 2{,}000 + 200 \times 20{,}000 = \$5{,}600{,}000$ on 1,000 claims, a severity of $\$5{,}600$.
-> - In 2025 they are $1{,}200 \times 2{,}000 + 200 \times 20{,}000 = \$6{,}400{,}000$ on 1,400 claims, a severity of $\$4{,}571$.
-> - The severity falls 18.4%, although no claim got cheaper. The closed claim count rose by more than the paid losses, because the extra closures were all small.
-> - The fall is a change in the mix of claims closed, not a change in claim cost.
+> [!example]- What happens to its close year severity? {Example}
+> In 2024 an insurer closes 800 small claims averaging $\$2{,}000$ and 200 large claims averaging $\$20{,}000$. In 2025 it clears a backlog and closes 1,200 small claims and the same 200 large ones, at the same average costs.
+>
+> > [!answer]-
+> > - In 2024 the paid losses are $800 \times 2{,}000 + 200 \times 20{,}000 = \$5{,}600{,}000$ on 1,000 claims, a severity of $\$5{,}600$.
+> > - In 2025 they are $1{,}200 \times 2{,}000 + 200 \times 20{,}000 = \$6{,}400{,}000$ on 1,400 claims, a severity of $\$4{,}571$.
+> > - The severity falls 18.4%, although no claim got cheaper. The closed claim count rose by more than the paid losses, because the extra closures were all small.
+> > - The fall is a change in the mix of claims closed, not a change in claim cost.
 
 ## Closed claims by accident year
 
@@ -50,9 +53,12 @@ In reserving, Friedland counts closed claims by accident year. A cell of the clo
 
 Friedland notes that other authors define the disposal rate differently. Disposal rates should increase with age, and at each age they should be stable across accident years unless the [[Settlement Rate|settlement rate]] has changed.
 
-> [!example]- Accident year 2023 has 700 claims closed at 24 months and a selected ultimate claim count of 1,000. What is its disposal rate at 24 months? {Example}
-> - The cumulative closed claim count is divided by the ultimate claim count.
-> - The disposal rate is $700/1{,}000 = 70\%$ of the ultimate claims closed at 24 months.
+> [!example]- What is its disposal rate at 24 months? {Example}
+> Accident year 2023 has 700 claims closed at 24 months and a selected ultimate claim count of 1,000.
+>
+> > [!answer]-
+> > - The cumulative closed claim count is divided by the ultimate claim count.
+> > - The disposal rate is $700/1{,}000 = 70\%$ of the ultimate claims closed at 24 months.
 
 ## Closed claims and the Berquist-Sherman paid adjustment
 

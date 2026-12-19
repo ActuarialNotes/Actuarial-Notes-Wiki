@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:613c58be69a15b05a5984c26c5299cee9959a56ed4d9f094ec54eb737b9089be
+  content_hash: sha256:3f3e0da9d0ce150719315bdb2052b41071c01b1931fd05db8b957b29dff57bce
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VI Deductibles: losses below 500 pay nothing, 2000 loss pays 1500 (PDF p.7), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 ordinary deductible Y^L, Y^P, E(Y^L) = int_d^inf S(x) dx, E(Y^P) = E(Y^L)/(1 - F(d)), LER, exponential memoryless per payment, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -97,10 +97,13 @@ For a discrete loss with probability function $f(x)$, the expected payment and t
 
 Every loss of $d$ or more is kept at $d$.
 
-> [!example]- A loss is 0, 100, 400 or 1,000 with probabilities 0.4, 0.3, 0.2 and 0.1, and the deductible is 200. What do the insurer and the policyholder expect? {Example}
-> - The insurer pays on the losses of 400 and 1,000, so it expects $0.2(200) + 0.1(800) = 120$.
-> - The policyholder keeps 100 on the loss of 100, and 200 on each larger loss, so it expects $0.3(100) + 0.3(200) = 90$.
-> - The two add to the expected loss, $E[X] = 210$.
+> [!example]- What do the insurer and the policyholder expect? {Example}
+> A loss is 0, 100, 400 or 1,000 with probabilities 0.4, 0.3, 0.2 and 0.1, and the deductible is 200.
+>
+> > [!answer]-
+> > - The insurer pays on the losses of 400 and 1,000, so it expects $0.2(200) + 0.1(800) = 120$.
+> > - The policyholder keeps 100 on the loss of 100, and 200 on each larger loss, so it expects $0.3(100) + 0.3(200) = 90$.
+> > - The two add to the expected loss, $E[X] = 210$.
 
 To find the deductible that gives a target expected payment on a discrete loss, solve piecewise: assume $d$ lies between two consecutive loss amounts, keep only the losses above it, solve for $d$, and check that the answer lies in the assumed range. If it doesn't, reject that case and try the next range.
 
@@ -118,19 +121,22 @@ When every loss rises by a rate $r$ and the deductible stays at $d$, the payment
 
 Inflate the loss first, then apply the deductible.
 
-> [!example]- A loss is uniform on $(0, 1000)$ and the deductible is 200. Next year every loss is 10% larger and the deductible is unchanged. What is the expected payment per loss next year? {Example}
-> - Next year's loss is uniform on $(0, 1100)$.
-> - The expected payment is
+> [!example]- What is the expected payment per loss next year? {Example}
+> A loss is uniform on $(0, 1000)$ and the deductible is 200. Next year every loss is 10% larger and the deductible is unchanged.
 >
-> $$
-> \begin{aligned}
-> E[(1.1X - 200)_+] &= \int_{200}^{1100} \left(1 - \frac{x}{1100}\right) dx \\
-> &= \frac{900^2}{2{,}200} \\
-> &\approx 368.18
-> \end{aligned}
-> $$
->
-> - That is 15% more than this year's 320. Multiplying 320 by 1.1 would give only 352.
+> > [!answer]-
+> > - Next year's loss is uniform on $(0, 1100)$.
+> > - The expected payment is
+> >
+> > $$
+> > \begin{aligned}
+> > E[(1.1X - 200)_+] &= \int_{200}^{1100} \left(1 - \frac{x}{1100}\right) dx \\
+> > &= \frac{900^2}{2{,}200} \\
+> > &\approx 368.18
+> > \end{aligned}
+> > $$
+> >
+> > - That is 15% more than this year's 320. Multiplying 320 by 1.1 would give only 352.
 
 ## Deductibles on other exams
 

@@ -9520,7 +9520,15 @@
        "page": "Gini Index",
        "quote": "Estimate the Gini index using the trapezoid rule."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Gini Index",
+      "quote": "Each trapezoid's area is its width times the average of its two heights",
+      "note": "Re-quoted after the example's title was reworded to a question (long example titles split to the skill's shape)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",

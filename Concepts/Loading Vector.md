@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-islr-b
-  content_hash: sha256:e5d30be9f43c0d70e42baa6edccdce8b7a9309443c1b7a8d87e030d20b7bfcaa
+  content_hash: sha256:09379d6b54b13e8daab5785c752bf07bd62c0b34c933182a688168b10097e88d
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, §12.2.1 eqs. (12.1)-(12.4), unit norm and 'arbitrarily large variance' p.500 (PDF 506), orthogonality, footnote 2, biplot and Fig. 12.1 caption (scores as points, loadings as arrows, Rape at (0.54, 0.17)) pp.501-502 (PDF 507-508), p.503 (PDF 509: Indiana near zero = approximately average; large positive PC1 scores = high crime), §12.2.4 sign flip p.509 (PDF 515); §6.3.1 p.256 (PDF 262)"
     - "Greenacre, Biplots in Practice (Fundación BBVA 2010), ch.6 'Principal Component Analysis Biplots', p.63, sha256:21939dfc3106f33ec287d0a15dfa3f3e394908f52aca39e368487a9d917d3362 — https://www.fbbva.es/wp-content/uploads/2017/05/dat/greenacre_c06_2010.pdf"
@@ -24,10 +24,13 @@ A **Loading Vector** is the vector $\boldsymbol{\phi}_m = (\phi_{1m}, \ldots, \p
 
 The loading vector is a direction in the space of the variables, and the score is the observation's projection onto it. The first loading vector is the direction along which the observations vary the most, which is also the line closest to the observations. A principal component is a linear combination of the variables, so it is a straight line, not a curve, and it captures only linear relationships among the variables.
 
-> [!example]- PCA on four standardized telematics variables gives the first loading vector $(0.52, 0.50, 0.50, 0.48)$. What is the score of a driver whose standardized values are $1.0$, $0.5$, $-0.5$ and $2.0$? {Example}
-> - Standardized values are already centred, so they go straight into the linear combination.
-> - The score is $0.52(1.0) + 0.50(0.5) + 0.50(-0.5) + 0.48(2.0)$.
-> - That is $0.52 + 0.25 - 0.25 + 0.96 = 1.48$.
+> [!example]- What is the score of a driver whose standardized values are $1.0$, $0.5$, $-0.5$ and $2.0$? {Example}
+> PCA on four standardized telematics variables gives the first loading vector $(0.52, 0.50, 0.50, 0.48)$.
+>
+> > [!answer]-
+> > - Standardized values are already centred, so they go straight into the linear combination.
+> > - The score is $0.52(1.0) + 0.50(0.5) + 0.50(-0.5) + 0.48(2.0)$.
+> > - That is $0.52 + 0.25 - 0.25 + 0.96 = 1.48$.
 
 ## Orthogonality of loading vectors
 

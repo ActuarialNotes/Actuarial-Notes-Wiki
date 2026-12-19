@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:44c11b17d5cab32a78eaea83bced36a676d0200667ba3a196c5da13438b57e20
+  content_hash: sha256:0c4637d2b9ce5fedcfed99907d23f342f6a89506b13b9a1b6f9b4e35af4d09c8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -17,7 +17,7 @@ Its main categories are:
 
 | Category | What it is |
 | :--- | :--- |
-| Strategic risk | The risk that the business model or major decisions fail (see [[Business Risk]]) |
+| Strategic risk | The risk that the [[Business Risk|business model]] or major decisions fail |
 | Reputational risk | Loss of trust among customers, investors or regulators. It usually follows another event, such as a breach or misconduct, rather than arising alone |
 | Conduct risk | The risk of unfair outcomes for customers, such as mis-selling |
 | [[Operational Risk]], legal and compliance risk, and model risk | Losses from running the business's processes, systems and models |

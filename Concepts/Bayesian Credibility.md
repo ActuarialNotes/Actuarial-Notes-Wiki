@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7e7d07700500e6bfc1c70231b318daea5bab8080dd3bca45decfa2992f6dd44f
+  content_hash: sha256:b603542f64f0c6edd8bec8a920f10d30448918f9ee0a7fadab847a5f123c9700
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Frees et al., Loss Data Analytics (open text), Ch. 4, §4.4.4 Conjugate Distributions, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
@@ -25,10 +25,13 @@ verification:
 
 The posterior comes from [[Bayes Theorem|Bayes' theorem]], $\pi(\theta \mid \mathbf{x}) \propto f(\mathbf{x} \mid \theta)\,\pi(\theta)$. Of all estimates built from the observations, the Bayesian premium has the smallest expected squared error.
 
-> [!example]- Risks are 60% class A, with claim probability $0.1$ a year, and 40% class B, with claim probability $0.3$. A risk has a claim in its first year. What is its Bayesian premium for claims next year? {Example}
-> - Prior times likelihood is $0.6(0.1) = 0.06$ for class A and $0.4(0.3) = 0.12$ for class B.
-> - The posterior probabilities are $0.06/0.18 = 1/3$ for A and $2/3$ for B.
-> - The Bayesian premium is $\tfrac{1}{3}(0.1) + \tfrac{2}{3}(0.3) = 0.2333$, up from the prior mean of $0.18$.
+> [!example]- What is its Bayesian premium for claims next year? {Example}
+> Risks are 60% class A, with claim probability $0.1$ a year, and 40% class B, with claim probability $0.3$. A risk has a claim in its first year.
+>
+> > [!answer]-
+> > - Prior times likelihood is $0.6(0.1) = 0.06$ for class A and $0.4(0.3) = 0.12$ for class B.
+> > - The posterior probabilities are $0.06/0.18 = 1/3$ for A and $2/3$ for B.
+> > - The Bayesian premium is $\tfrac{1}{3}(0.1) + \tfrac{2}{3}(0.3) = 0.2333$, up from the prior mean of $0.18$.
 
 > [!idea] The idea
 > The Bayesian premium is the best estimate of all, and [[Bühlmann Credibility|Bühlmann credibility]] is the best straight-line approximation to it.
@@ -46,9 +49,12 @@ When the likelihood is in the **linear exponential family** and the prior is its
 
 For a Poisson likelihood and a gamma prior with shape $\alpha$ and scale $\beta$, the posterior is gamma with shape $\alpha + \sum x_i$ and scale $\beta/(1 + n\beta)$, and $k = 1/\beta$.
 
-> [!example]- A policyholder's annual claim count is Poisson with mean $\Lambda$, and $\Lambda$ is gamma with shape $\alpha = 2$ and scale $\beta = 0.5$. In 3 years the policyholder had 0, 2 and 1 claims. What is the Bayesian premium? {Example}
-> - The prior mean is $\alpha\beta = 1$.
-> - The posterior is gamma with shape $2 + 3 = 5$ and scale $0.5/(1 + 3 \times 0.5) = 0.2$.
-> - The Bayesian premium is the posterior mean, $5 \times 0.2 = 1$ claim per year.
-> - In credibility form, $k = 1/0.5 = 2$ and $Z = 3/(3 + 2) = 0.6$, so the premium is $0.6(1) + 0.4(1) = 1$.
-> - The sample mean equals the prior mean, so the data confirm the prior rather than move it.
+> [!example]- What is the Bayesian premium? {Example}
+> A policyholder's annual claim count is Poisson with mean $\Lambda$, and $\Lambda$ is gamma with shape $\alpha = 2$ and scale $\beta = 0.5$. In 3 years the policyholder had 0, 2 and 1 claims.
+>
+> > [!answer]-
+> > - The prior mean is $\alpha\beta = 1$.
+> > - The posterior is gamma with shape $2 + 3 = 5$ and scale $0.5/(1 + 3 \times 0.5) = 0.2$.
+> > - The Bayesian premium is the posterior mean, $5 \times 0.2 = 1$ claim per year.
+> > - In credibility form, $k = 1/0.5 = 2$ and $Z = 3/(3 + 2) = 0.6$, so the premium is $0.6(1) + 0.4(1) = 1$.
+> > - The sample mean equals the prior mean, so the data confirm the prior rather than move it.

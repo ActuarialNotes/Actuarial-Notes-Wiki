@@ -1,28 +1,40 @@
-// Community (docs/community.md): where actuaries gather, as four tabs, one
+// Community (docs/community.md): where actuaries gather, as tabs, one
 // question each. Events: what is coming up. Groups: where to join. Calendar:
 // the reader's own calendar, the groups they follow, or one group's, as a
 // month (components/community/CommunityCalendar.tsx). Posts: what people are
-// saying on r/actuary. A screen of You, opened from its
+// saying on r/actuary. Media: the profession’s podcasts, videos and articles,
+// played and read in place (components/community/Media.tsx). A screen of You, opened from its
 // Community row; Preview, approved accounts (lib/community/access.ts).
 //
-// One city, in the top row, measures "near" for Events and Groups. Posts is
+// One city, changed from the Near heading itself, measures "near" for Events and Groups. Posts is
 // the one list with a filter, and opens on the reader's own exams. A row
 // opens a popup (components/community/CommunityPopups.tsx) whose one filled
 // button goes out to where the thing lives. What each tab lists is
 // lib/community/screen.ts.
 //
-// What the reader follows leads Events and Groups under **Following**: the
-// events they replied Going or Interested to and the meetings of the groups
-// followed, with one row to
-// put them all on a calendar (lib/community/calendar.ts).
+// Events and Groups open on what is near the reader's city, then what they
+// follow under **Following**: the events they replied Going or Interested to
+// and the meetings of the groups followed, with one row to put them all on a
+// calendar (lib/community/calendar.ts).
+//
+// The map is never open on arrival. With no city it is a small globe in the
+// corner of the Where are you? card; with one, a small tile in the corner of
+// the list's heading (Near on Events and Groups, the day or month on Calendar). Tapping it, or a popup's View in map, grows it
+// in place above the same list, so planning never leaves the screen: a View in
+// map flies it to the place and pins it, a day picked on the calendar pins that
+// day's events, and its shrink button puts the tile back.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Navigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin } from 'lucide-react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowDownUp, CalendarPlus, ChevronDown, ChevronRight, ExternalLink, MapPin, ShieldCheck } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
 import { CommunityCalendar } from '@/components/community/CommunityCalendar'
+import { FacePile, PeopleTab } from '@/components/community/People'
+import { ProfileSheet, type ProfileSnapshot } from '@/components/community/ProfileSheet'
+import { ReaderPopup } from '@/components/community/ReaderPopup'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
+import { GroupMedia, MediaPopup, MediaTab } from '@/components/community/Media'
 import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel } from '@/components/ui/ListPanel'
@@ -33,6 +45,15 @@ import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
 import { useCommunityFeed } from '@/hooks/useCommunityFeed'
+import { useCommunityMedia } from '@/hooks/useCommunityMedia'
+import { mediaForPlace, mediaSourcesParam, placesWithMedia, resolveMediaFilter, resolveMediaSources } from '@/lib/community/media'
+import { useCommunityFollowSync } from '@/hooks/useCommunityFollowSync'
+import { useCommunityPeople, useIsCommunityModerator, useOwnCommunityProfile, useReaderPiles } from '@/hooks/useCommunityProfile'
+import { useAuth } from '@/hooks/useAuth'
+import { useStreak } from '@/hooks/useStreak'
+import { useExamProgress } from '@/contexts/examProgress'
+import { EXAM_ID_TO_LABEL } from '@/lib/examIds'
+import { communityAvatar, examShort, pathFromProgress, sittingOf } from '@/lib/community/profile'
 import { useCommunityStats } from '@/hooks/useCommunityStats'
 import { groupHighlight } from '@/lib/community/stats'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -45,8 +66,8 @@ import { FEED_SOURCES, nextPostSort, POST_SORTS, resolvePostSort, sortPosts } fr
 import { conceptNames, studyLinks } from '@/lib/community/studyLinks'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { quizExamFor } from '@/lib/quizBuilder'
-import { mapCities, mapMarks } from '@/lib/community/map'
-import { homeCities, localDay, PLACE_KIND_LABEL, type Home, type PlaceLocation } from '@/lib/community/places'
+import { mapCities, mapMarks, type MapMark } from '@/lib/community/map'
+import { homeCities, localDay, PLACE_KIND_LABEL, RADIUS_OPTIONS, type PlaceLocation } from '@/lib/community/places'
 import {
   COMMUNITY_TABS,
   eventLists,
@@ -74,7 +95,7 @@ import { cn } from '@/lib/utils'
 
 const HEAD: PageHead = {
   title: 'Community | Actuarial Notes',
-  description: 'Actuarial meetings near you, the groups you can join, and r/actuary’s latest posts.',
+  description: 'Actuarial meetings near you, the groups you can join, the profession’s podcasts, videos and articles, and r/actuary’s latest posts.',
   noindex: true,
 }
 
@@ -85,7 +106,21 @@ const EVENT_BY_ID = new Map(COMMUNITY_EVENTS.map(e => [e.id, e]))
 const REPLY_LABEL = Object.fromEntries(RSVPS.map(r => [r.value, r.label])) as Record<string, string>
 
 /** What is open over the screen: one popup at a time. */
-type Open = { kind: 'event'; id: string } | { kind: 'group'; id: string } | { kind: 'post'; id: string } | { kind: 'city' } | null
+type Open =
+  | { kind: 'event'; id: string }
+  | { kind: 'group'; id: string }
+  | { kind: 'post'; id: string }
+  | { kind: 'media'; id: string }
+  | { kind: 'reader'; handle: string }
+  | { kind: 'profile' }
+  | { kind: 'city' }
+  | null
+
+/** An exam's name by its progress key. Exam 6's variants share a key, so it is just Exam 6 here. */
+function examName(key: string): string {
+  if (key === 'CAS-6') return 'Exam 6'
+  return EXAM_ID_TO_LABEL[key] ?? `Exam ${examShort(key)}`
+}
 
 export default function Community() {
   const { topicId } = useParams()
@@ -94,15 +129,26 @@ export default function Community() {
   const feed = useCommunityFeed()
   const stats = useCommunityStats()
   const focus = useExamInFocus()
+  const { user, loading: authLoading } = useAuth()
+  const { progress, targetDates } = useExamProgress()
+  const streak = useStreak()
+  const own = useOwnCommunityProfile()
+  const moderator = useIsCommunityModerator()
+  useCommunityFollowSync()
   usePageHead(HEAD)
   usePageLabel('Community')
 
   // "Now" is read once per mount, so the lists don't re-sort under the reader's finger.
   const [now] = useState(() => new Date())
   const today = localDay(now)
-  const [open, setOpen] = useState<Open>(null)
-  // A place a popup's View in map put on the map, for the tab it was opened on.
-  const [focusPlace, setFocusPlace] = useState<(MapFocus & { tab: CommunityTab }) | null>(null)
+  // The popups open, the last on top. A row of the page opens one on its own
+  // (`setOpen`); a row inside a popup lays the next over it (`push`), and the
+  // one on top has a row back to the one under it, so nothing is lost on the way.
+  const [stack, setStack] = useState<NonNullable<Open>[]>([])
+  const open: Open = stack.length > 0 ? stack[stack.length - 1] : null
+  const setOpen = (o: Open) => setStack(o ? [o] : [])
+  const push = (o: NonNullable<Open>) => setStack(s => [...s, o])
+  const closeAll = () => setStack([])
 
   // The exam in focus first, then the reader's other exams.
   const mine = useMemo(() => {
@@ -115,14 +161,16 @@ export default function Community() {
   const filter = resolvePostFilter(params.get('topic'), store.topic, mine)
   const groupFilter = resolveGroupFilter(params.get('kind'), store.kind)
   const sort = resolvePostSort(params.get('sort'))
+  const mediaFilter = resolveMediaFilter(params.get('media'), null)
+  // Read the first time the Media tab or a group's popup is open.
+  const media = useCommunityMedia(tab === 'media' || open?.kind === 'group' || open?.kind === 'media')
   const calSource = resolveSource(params.get('cal'), store.follows, COMMUNITY_PLACES)
   const calRsvp = resolveRsvpFilter(params.get('rsvp'))
   const sortLabel = POST_SORTS.find(o => o.value === sort)!.label
   const { home, radiusKm } = store
-  // A new city or reach goes back to the city's view.
-  const homeKey = home ? `${home.lat},${home.lng},${radiusKm}` : ''
-  useEffect(() => setFocusPlace(null), [homeKey])
-
+  // The map opens grown above the lists until the reader shrinks it to its tile, and stays as they left it.
+  const mapOpen = !store.mapShrunk
+  const setMapOpen = (grown: boolean) => store.setMapShrunk(!grown)
   const events = useMemo(() => eventLists(COMMUNITY_EVENTS, today, home, radiusKm), [today, home, radiusKm])
   const groups = useMemo(
     () => groupLists(COMMUNITY_PLACES.filter(p => inGroupFilter(p, groupFilter)), home, radiusKm),
@@ -133,12 +181,37 @@ export default function Community() {
   const { syllabi } = useWikiSyllabus()
   const names = useMemo(() => conceptNames(syllabi), [syllabi])
   const posts = useMemo(() => sortPosts(filterPosts(feed.posts, filter, mine), sort), [feed.posts, filter, mine, sort])
+  const signedIn = !!user
+  const people = useCommunityPeople(focus.activeKey, signedIn && tab === 'people')
+  // The readers going to an open event, or following an open group (none under three).
+  const eventPiles = useReaderPiles('event', open?.kind === 'event' ? [open.id] : [], signedIn)
+  const groupPiles = useReaderPiles('group', open?.kind === 'group' ? [open.id] : [], signedIn)
+  // What the profile would show, copied from the account when it is saved.
+  const snapshot = useMemo<ProfileSnapshot>(
+    () => ({
+      avatar: communityAvatar(user?.user_metadata?.avatar_url as string | undefined),
+      examKey: focus.activeKey,
+      sitting: focus.activeKey ? sittingOf(targetDates[focus.activeKey]) : null,
+      city: home?.label ?? null,
+      path: pathFromProgress(progress),
+      streak: streak.currentStreak || null,
+    }),
+    [user, focus.activeKey, targetDates, home, progress, streak.currentStreak],
+  )
+  const openReader = (handle: string) => setOpen({ kind: 'reader', handle })
+  const pileFor = (pile: (typeof eventPiles)[string] | undefined, verb: string) =>
+    pile ? <FacePile pile={pile} verb={verb} selfHandle={own.profile?.live ? own.profile.handle : null} onOpenReader={handle => push({ kind: 'reader', handle })} /> : null
 
-  // Scrolled once the map is drawn, which after a change of tab is the next render.
+  // Six tabs scroll sideways on a phone: the chosen one is brought into view.
+  const tabRow = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (!focusPlace || focusPlace.tab !== tab) return
-    document.querySelector('[data-testid="community-map"]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [focusPlace, tab])
+    const box = tabRow.current
+    const on = box?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (!box || !on) return
+    const a = on.getBoundingClientRect()
+    const b = box.getBoundingClientRect()
+    if (a.left < b.left || a.right > b.right) box.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2)
+  }, [tab])
 
   // An old topic page's address opens Posts on that topic.
   if (topicId) {
@@ -155,7 +228,6 @@ export default function Community() {
   }
   const chooseTab = (t: CommunityTab) => {
     store.setTab(t)
-    setFocusPlace(null)
     set({ tab: t })
   }
   const chooseFilter = (f: string) => {
@@ -194,35 +266,73 @@ export default function Community() {
       highlight={groupHighlight(stats.groups[item.id], now)}
       onOpen={() => setOpen({ kind: 'group', id: item.id })} />
   )
-  // View in map: the popup closes and the map, scrolled into view, flies to the place. Calendar
-  // and Posts draw no map, so from there it goes to the tab that lists the place (`mapTab`).
-  const viewInMap = (loc: PlaceLocation | null, mapTab: 'events' | 'groups') =>
-    loc
-      ? () => {
-          setOpen(null)
-          const on = tab === 'events' || tab === 'groups' ? tab : mapTab
-          if (on !== tab) {
-            store.setTab(on)
-            set({ tab: on })
-          }
-          setFocusPlace({ lat: loc.lat, lng: loc.lng, label: loc.city, tab: on })
-        }
-      : undefined
-  const askCity = !home && <AskCity onChoose={() => setOpen({ kind: 'city' })} />
+  // A popup's map: the place pinned, inside the popup, so the reader stays where they were.
+  const popupMap = (loc: PlaceLocation | null, mapWhat: 'events' | 'groups') =>
+    loc ? (
+      <CommunityMap
+        cities={MAP_CITIES}
+        home={home}
+        radiusKm={radiusKm}
+        marks={[]}
+        what={mapWhat}
+        onPickCity={store.setHome}
+        focus={{ lat: loc.lat, lng: loc.lng, label: loc.city }}
+      />
+    ) : undefined
   // The map: a turning globe with no city, the city and what is in reach with one.
-  const map = (tab === 'events' || tab === 'groups') && (
+  const what = tab === 'events' ? 'events' : 'groups'
+  const marks = tab === 'events'
+    ? mapMarks(events.near.map(n => (n.item.virtual ? null : n.item.location)))
+    : mapMarks(groups.near.map(n => n.item.location))
+  const fullMap = (opts: { marks?: readonly MapMark[]; focus?: MapFocus | null; collapse?: boolean } = {}) => (
     <CommunityMap
       cities={MAP_CITIES}
       home={home}
       radiusKm={radiusKm}
-      marks={tab === 'events' ? mapMarks(events.near.map(n => (n.item.virtual ? null : n.item.location))) : mapMarks(groups.near.map(n => n.item.location))}
-      what={tab === 'events' ? 'events' : 'groups'}
+      marks={opts.marks ?? marks}
+      what={what}
       onPickCity={store.setHome}
-      focus={focusPlace?.tab === tab ? focusPlace : null}
-      onClearFocus={() => setFocusPlace(null)}
+      focus={opts.focus ?? null}
+      onCollapse={opts.collapse === false ? undefined : () => setMapOpen(false)}
     />
   )
+  const tile = (label: string, m: readonly MapMark[], f: MapFocus | null) => (
+    <MapTile label={label} onOpen={() => setMapOpen(true)}>
+      <CommunityMap cities={MAP_CITIES} home={home} radiusKm={radiusKm} marks={m} what={what} focus={f} onPickCity={store.setHome} mini />
+    </MapTile>
+  )
+  // No city: the question leads, the globe a tile in its corner, grown above it by a tap.
+  const map = !home && mapOpen && (tab === 'events' || tab === 'groups') && fullMap()
+  const askCity = !home && (
+    <AskCity onChoose={() => setOpen({ kind: 'city' })} aside={mapOpen ? null : tile('Show the globe', [], null)} />
+  )
+  // A city: the map is a tile in the corner of the Near heading, or grown above its list.
+  const nearMap = home && (mapOpen ? { open: fullMap() } : { aside: tile(`Show ${what} near ${home.label} on the map`, marks, null) })
+  // Calendar: the events listed for the day or month, the first in person pinned.
+  const calendarMap = (listed: readonly (typeof COMMUNITY_EVENTS)[number][]) => {
+    const inPerson = listed.filter(e => !e.virtual && e.location)
+    if (!inPerson.length) return null
+    const m = mapMarks(inPerson.map(e => e.location))
+    const first = inPerson[0].location!
+    const f: MapFocus = { lat: first.lat, lng: first.lng, label: first.city }
+    return mapOpen
+      ? { open: fullMap({ marks: m, focus: f }) }
+      : { aside: tile(`Show ${inPerson.length === 1 ? 'this event' : `these ${inPerson.length} events`} on the map`, m, f) }
+  }
+  // The row back to the popup under the one on top, named by its title.
+  const under = stack.length > 1 ? stack[stack.length - 2] : null
+  const underTitle = !under ? null
+    : under.kind === 'event' ? EVENT_BY_ID.get(under.id)?.title
+    : under.kind === 'group' ? PLACE_BY_ID.get(under.id)?.name
+    : under.kind === 'reader' ? under.handle
+    : under.kind === 'media' ? media.items.find(i => i.id === under.id)?.title
+    : under.kind === 'post' ? feed.posts.find(p => p.id === under.id)?.title
+    : null
+  const back = under ? { label: underTitle ?? 'Back', onBack: () => setStack(s => s.slice(0, -1)) } : undefined
   const nearHeading = home ? `Near ${home.label}` : ''
+  // The city is changed where it is used: the Near heading is its button.
+  const reach = radiusKm == null ? 'anywhere' : `within ${RADIUS_OPTIONS.find(o => o.km === radiusKm)?.label ?? `${radiusKm.toLocaleString('en-CA')} km`}`
+  const cityControl = { onCity: () => setOpen({ kind: 'city' }), reach }
 
   return (
     <YouScreen
@@ -231,48 +341,62 @@ export default function Community() {
       label="You"
       title="Community"
       testId="community"
-      trailing={
-        <div className="flex items-center gap-2">
-          <span className="hidden rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px] sm:inline">Preview</span>
-          {(tab === 'events' || tab === 'groups') && <CityButton home={home} onClick={() => setOpen({ kind: 'city' })} />}
-        </div>
-      }
+      trailing={<span className="rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px]">Preview</span>}
     >
-      <div className="flex flex-col gap-5 px-5 pb-10 pt-3">
-        <div role="tablist" aria-label="Show" className="grid grid-cols-4 gap-1 rounded-3xl border-[1.5px] border-foreground p-1">
-          {COMMUNITY_TABS.map(t => (
-            <button
-              key={t.value}
-              type="button"
-              role="tab"
-              aria-selected={t.value === tab}
-              onClick={() => chooseTab(t.value)}
-              className={cn(
-                'h-10 rounded-[20px] text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                t.value === tab ? 'bg-foreground font-bold text-ground' : 'font-semibold',
-              )}
-            >
-              {t.label}
-            </button>
-          ))}
+      {/* The tabs: one line under the title, held at the top while the list scrolls. */}
+      <div className="sticky top-0 z-20 bg-ground pt-1">
+        <div
+          ref={tabRow}
+          role="tablist"
+          aria-label="Show"
+          className="relative flex gap-5 overflow-x-auto pl-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          data-no-swipe
+          data-pick-slide="none"
+        >
+          {COMMUNITY_TABS.map(t => {
+            const on = t.value === tab
+            return (
+              <button
+                key={t.value}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                data-sound="tick"
+                onClick={() => chooseTab(t.value)}
+                className={cn(
+                  'relative h-11 shrink-0 whitespace-nowrap text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+                  "after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:content-['']",
+                  on ? 'font-bold text-foreground after:bg-foreground' : 'font-semibold text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {t.label}
+              </button>
+            )
+          })}
         </div>
+        {/* More tabs than a phone is wide: the row fades at its end to say it scrolls. */}
+        <div className="pointer-events-none absolute bottom-px right-0 top-1 w-10 bg-gradient-to-l from-ground to-transparent" aria-hidden />
+        <div className="h-px bg-border" aria-hidden />
+      </div>
+
+      <div className="flex flex-col gap-5 px-5 pb-10 pt-4">
 
         <div role="tabpanel" className="flex flex-col gap-6">
           {map}
           {tab === 'events' && (
             <>
+              {askCity}
+              {home && (
+                <Group title={nearHeading} count={events.near.length} {...(nearMap || {})} city={cityControl} what={events.near.length === 1 ? 'event' : 'events'}>
+                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Tap the city above to look farther.</Empty>}
+                </Group>
+              )}
               {following.length > 0 && (
                 <Group title="Following" count={following.length}>
                   <ListPanel>
                     {following.map(f => eventRow({ item: f.event, km: null }))}
                     <AddAllRow count={following.length} onAdd={() => downloadIcs(following.map(f => f.event), 'Actuarial events I follow')} />
                   </ListPanel>
-                </Group>
-              )}
-              {askCity}
-              {home && (
-                <Group title={nearHeading} count={events.near.length}>
-                  {events.near.length ? <ListPanel>{events.near.map(eventRow)}</ListPanel> : <Empty>Nothing in person within this distance. Change it from the city button.</Empty>}
                 </Group>
               )}
               <Group title="Online" count={events.online.length}>
@@ -286,18 +410,44 @@ export default function Community() {
             </>
           )}
 
+          {tab === 'people' && (
+            <PeopleTab
+              status={authLoading ? 'loading' : own.status}
+              own={own.profile}
+              people={people.people}
+              peopleStatus={people.status}
+              examKey={focus.activeKey}
+              examName={examName}
+              onOpenReader={openReader}
+              onSetUp={() => setOpen({ kind: 'profile' })}
+              onRequestReview={() => void own.requestReview('')}
+              signIn={
+                <Link to="/auth" state={{ from: '/community?tab=people' }} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+                  Sign in
+                </Link>
+              }
+            />
+          )}
+
+          {moderator && tab === 'people' && (
+            <Link to="/community/moderate" className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')} data-testid="community-moderate-link">
+              <ShieldCheck className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+              Reports and hidden profiles
+            </Link>
+          )}
+
           {tab === 'groups' && (
             <>
               <ChipRow label="Kind of group" options={groupFilterOptions(COMMUNITY_PLACES)} value={groupFilter} onChoose={chooseGroupFilter} testId="community-group-filter" />
+              {askCity}
+              {home && (
+                <Group title={nearHeading} count={groups.near.length} {...(nearMap || {})} city={cityControl} what={groups.near.length === 1 ? 'group' : 'groups'}>
+                  {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Tap the city above to look farther.</Empty>}
+                </Group>
+              )}
               {followingGroups.length > 0 && groupFilter === 'all' && (
                 <Group title="Following" count={followingGroups.length}>
                   <ListPanel>{followingGroups.map(item => groupRow({ item, km: null }))}</ListPanel>
-                </Group>
-              )}
-              {askCity}
-              {home && (groups.near.length > 0 || groupFilter === 'all') && (
-                <Group title={nearHeading} count={groups.near.length}>
-                  {groups.near.length ? <ListPanel>{groups.near.map(groupRow)}</ListPanel> : <Empty>No group within this distance. Change it from the city button.</Empty>}
                 </Group>
               )}
               {groups.online.length > 0 && (
@@ -326,6 +476,23 @@ export default function Community() {
               onSource={v => set({ cal: v === 'mine' ? null : v })}
               onRsvp={v => set({ rsvp: v === 'any' ? null : v })}
               onOpenEvent={id => setOpen({ kind: 'event', id })}
+              mapFor={calendarMap}
+              chipRow={props => <ChipRow {...props} />}
+            />
+          )}
+
+          {tab === 'media' && (
+            <MediaTab
+              media={media}
+              status={media.status}
+              filter={mediaFilter}
+              query={params.get('q') ?? ''}
+              sources={resolveMediaSources(params.get('source'), media.feeds)}
+              now={now}
+              onFilter={f => set({ media: f === 'all' ? null : f })}
+              onQuery={q => set({ q: q || null })}
+              onSources={s => set({ source: mediaSourcesParam(s) })}
+              onOpen={id => setOpen({ kind: 'media', id })}
               chipRow={props => <ChipRow {...props} />}
             />
           )}
@@ -401,9 +568,11 @@ export default function Community() {
             today={today}
             reply={store.follows.rsvp[event.id] ?? null}
             onReply={r => store.setRsvp(event.id, r)}
-            onOpenHost={() => host && setOpen({ kind: 'group', id: host.id })}
-            onViewInMap={event.virtual ? undefined : viewInMap(event.location, 'events')}
-            onClose={() => setOpen(null)}
+            onOpenHost={() => host && push({ kind: 'group', id: host.id })}
+            map={event.virtual ? undefined : popupMap(event.location, 'events')}
+            people={pileFor(eventPiles[event.id], 'going')}
+            back={back}
+            onClose={closeAll}
           />
         )
       })()}
@@ -420,10 +589,66 @@ export default function Community() {
             following={store.follows.groups.includes(place.id)}
             onFollow={() => store.toggleGroup(place.id)}
             meetings={groupEvents(place, COMMUNITY_EVENTS, today)}
-            onOpenNext={() => next && setOpen({ kind: 'event', id: next.id })}
-            onViewInMap={viewInMap(place.location, 'groups')}
+            onOpenNext={() => next && push({ kind: 'event', id: next.id })}
+            map={popupMap(place.location, 'groups')}
             onViewCalendar={() => viewCalendar(place.id)}
-            onClose={() => setOpen(null)}
+            people={pileFor(groupPiles[place.id], 'following')}
+            media={
+              placesWithMedia(media.feeds).has(place.id) && (
+                <GroupMedia items={mediaForPlace(media, place.id)} feeds={media.feeds} now={now} onOpen={id => push({ kind: 'media', id })} />
+              )
+            }
+            back={back}
+            onClose={closeAll}
+          />
+        )
+      })()}
+      {open?.kind === 'reader' && (
+        <ReaderPopup
+          key={open.handle}
+          handle={open.handle}
+          examName={examName}
+          eventTitle={id => EVENT_BY_ID.get(id)?.title ?? null}
+          groupName={id => PLACE_BY_ID.get(id)?.name ?? null}
+          onOpenEvent={id => push({ kind: 'event', id })}
+          onOpenGroup={id => push({ kind: 'group', id })}
+          onEditOwn={() => setOpen({ kind: 'profile' })}
+          onBlocked={people.reload}
+          back={back}
+          onClose={closeAll}
+        />
+      )}
+      {open?.kind === 'profile' && (
+        <ProfileSheet
+          own={own.profile}
+          snapshot={snapshot}
+          examName={examName}
+          onSave={async input => {
+            const answer = await own.save(input)
+            if (answer === 'saved') people.reload()
+            return answer
+          }}
+          onPause={own.pause}
+          onDelete={own.remove}
+          onClose={() => setOpen(null)}
+        />
+      )}
+      {open?.kind === 'media' && (() => {
+        const item = media.items.find(i => i.id === open.id)
+        if (!item) return null
+        const feed = media.feeds.find(f => f.id === item.feed)
+        const place = feed?.place ? PLACE_BY_ID.get(feed.place) : undefined
+        return (
+          <MediaPopup
+            key={item.id}
+            item={item}
+            feed={feed}
+            now={now}
+            asOf={media.asOf}
+            placeName={place ? (place.short ?? place.name) : null}
+            onOpenPlace={place ? () => push({ kind: 'group', id: place.id }) : undefined}
+            back={back}
+            onClose={closeAll}
           />
         )
       })()}
@@ -438,20 +663,24 @@ export default function Community() {
 }
 
 /** The city, as the top row's one control. */
-function CityButton({ home, onClick }: { home: Home | null; onClick: () => void }) {
-  // The city alone: the province is in the popup, and the row has little room.
-  const city = home ? home.label.split(',')[0] : 'Your city'
+/** The Near heading as the city's button: the place, a chevron, and how far "near" reaches. */
+function CityHeading({ title, count, what, reach, onClick }: { title: string; count: number; what?: string; reach: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
       data-testid="community-city-button"
-      aria-label={home ? `Your city: ${home.label}. Change` : 'Choose your city'}
-      className="inline-flex h-10 max-w-[11rem] items-center gap-1 rounded-full border-[1.5px] border-foreground pl-2.5 pr-2 text-[15px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      aria-label={`${title}, ${reach}. Change the city`}
+      className="group -ml-1 min-w-0 rounded-xl px-1 py-0.5 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
-      <span className="truncate">{city}</span>
-      <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      <h2 className="flex min-w-0 items-center gap-1 text-[17px] font-bold">
+        <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+        <span className="truncate">{title}</span>
+        <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      </h2>
+      <p className="text-[15px] font-semibold tabular-nums">
+        {count} {what} <span className="font-medium text-muted-foreground">· {reach}</span>
+      </p>
     </button>
   )
 }
@@ -472,25 +701,81 @@ function AddAllRow({ count, onAdd }: { count: number; onAdd: () => void }) {
 }
 
 /** Asked once, where a tab measures distance and no city has been chosen. */
-function AskCity({ onChoose }: { onChoose: () => void }) {
+function AskCity({ onChoose, aside }: { onChoose: () => void; aside: ReactNode }) {
   return (
     <section className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5')} data-testid="community-ask-city">
-      <h2 className="text-xl font-bold">Where are you?</h2>
-      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the globe.</p>
-      <button type="button" onClick={onChoose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="text-xl font-bold">Where are you?</h2>
+        {aside}
+      </div>
+      <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the map.</p>
+      <button type="button" onClick={onChoose} data-testid="community-city-button" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
         Choose a city
       </button>
     </section>
   )
 }
 
-function Group({ title, count, children }: { title: string; count: number; children: ReactNode }) {
+/** The map shrunk to a tile in a heading's corner; a tap grows it in place. */
+function MapTile({ label, onOpen, children }: { label: string; onOpen: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={label}
+      title={label}
+      data-testid="community-map-open"
+      className="h-[72px] w-[104px] shrink-0 overflow-hidden rounded-2xl border-[1.5px] border-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {children}
+    </button>
+  )
+}
+
+function Group({
+  title,
+  count,
+  aside,
+  open,
+  what,
+  city,
+  children,
+}: {
+  title: string
+  count: number
+  /** The Near heading: tapped to change the city. */
+  city?: { onCity: () => void; reach: string }
+  /** The map's tile, in the heading's corner. */
+  aside?: ReactNode
+  /** The map grown, above the list. */
+  open?: ReactNode
+  what?: string
+  children: ReactNode
+}) {
   return (
     <section className="flex flex-col gap-2" aria-label={title}>
-      <h2 className="flex items-baseline justify-between gap-3 text-[17px] font-bold">
-        {title}
-        <span className="text-[15px] font-semibold tabular-nums">{count}</span>
-      </h2>
+      {aside || open || city ? (
+        // The map's tile in the heading's corner, the count under the title.
+        <div className="flex items-end justify-between gap-3">
+          {city ? (
+            <CityHeading title={title} count={count} what={what} reach={city.reach} onClick={city.onCity} />
+          ) : (
+            <div className="min-w-0">
+              <h2 className="text-[17px] font-bold">{title}</h2>
+              <p className="text-[15px] font-semibold tabular-nums">
+                {count} {what}
+              </p>
+            </div>
+          )}
+          {aside}
+        </div>
+      ) : (
+        <h2 className="flex items-baseline justify-between gap-3 text-[17px] font-bold">
+          {title}
+          <span className="text-[15px] font-semibold tabular-nums">{count}</span>
+        </h2>
+      )}
+      {open && <div className="mb-1">{open}</div>}
       {children}
     </section>
   )

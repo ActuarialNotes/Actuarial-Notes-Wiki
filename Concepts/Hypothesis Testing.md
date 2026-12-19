@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:47a3ecc5427f3854e872213188d849f09c18bc126a52e7623473eb51e27585e4
+  content_hash: sha256:ca9e778ede95fabc48d9ea3dcf15deb394f9d5760ebfb014dc6005cd8cedb635
   sources:
     - "Siegrist, Random (randomservices.org), ch.8 Hypothesis Testing §1 Introduction: hypotheses H0/H1, rejection (critical) region, type 1 and type 2 errors table, significance level, power, two-sided/left/right-tailed tests named for the alternative, P-value as the smallest alpha that rejects, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
     - "Penn State STAT 415 (2026 notes), Lesson 9 Hypothesis Tests (Part I): §9.1 Defs 9.1-9.4 (H0, Ha, alpha, beta), power = 1 - beta, Type I/II error table, alpha chosen in advance (0.05 most common), §9.5 Z test with known sigma, sha256:4b40913ee64c6e155867542d9d3517e3384e5a942452f6fc8b1e72bf815a8acf — https://online.stat.psu.edu/stat415/Lesson09.html"
@@ -38,10 +38,13 @@ The significance level of the test is the probability of a Type I error:
 
 The probability of a Type II error is $\beta$. The [[Power of a Test|power]] of the test, $1 - \beta$, is the probability that the test rejects $H_0$ when $H_1$ is true.
 
-> [!example]- An actuary tests $H_0$: the current rates are adequate. The test rejects $H_0$ and rates are increased. Later analysis shows that the rates were adequate. Which error occurred? {Example}
-> - $H_0$ was true, because the rates were adequate.
-> - The test rejected $H_0$, so the error is a Type I error.
-> - Its probability before the data were seen was the significance level $\alpha$.
+> [!example]- Which error occurred? {Example}
+> An actuary tests $H_0$: the current rates are adequate. The test rejects $H_0$ and rates are increased. Later analysis shows that the rates were adequate.
+>
+> > [!answer]-
+> > - $H_0$ was true, because the rates were adequate.
+> > - The test rejected $H_0$, so the error is a Type I error.
+> > - Its probability before the data were seen was the significance level $\alpha$.
 
 ## Simple and composite hypotheses
 
@@ -64,10 +67,13 @@ For a random sample from a [[Normal Distribution|normal distribution]] with know
 
 Under $H_0$, $Z$ has the standard normal distribution. Against $H_1: \mu > \mu_0$, the test rejects $H_0$ when $Z \ge z_\alpha$, the upper $\alpha$ point of the standard normal distribution and the [[Critical Value|critical value]] of the test.
 
-> [!example]- Claim sizes are normal with standard deviation 800. A sample of 100 claims has mean 5,200. Does a test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ at significance level 0.05 reject $H_0$? {Example}
-> - The test statistic is $Z = \frac{5{,}200 - 5{,}000}{800 / \sqrt{100}} = \frac{200}{80} = 2.50$.
-> - The critical value of an upper-tailed test at 0.05 is $z_{0.05} = 1.645$.
-> - Because $2.50 > 1.645$, the test rejects $H_0$.
+> [!example]- Does a test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ at significance level 0.05 reject $H_0$? {Example}
+> Claim sizes are normal with standard deviation 800. A sample of 100 claims has mean 5,200.
+>
+> > [!answer]-
+> > - The test statistic is $Z = \frac{5{,}200 - 5{,}000}{800 / \sqrt{100}} = \frac{200}{80} = 2.50$.
+> > - The critical value of an upper-tailed test at 0.05 is $z_{0.05} = 1.645$.
+> > - Because $2.50 > 1.645$, the test rejects $H_0$.
 
 ## Test for a mean with unknown variance
 
@@ -79,10 +85,13 @@ When $\sigma$ is unknown, it is replaced by the sample standard deviation $S$, a
 
 Under $H_0$, $T$ has a [[Student's t-Distribution|$t$ distribution]] with $n - 1$ degrees of freedom.
 
-> [!example]- Claim severities are normal. A sample of 16 claims has mean 5,400 and sample standard deviation 800. Does a test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ reject $H_0$ at significance level 0.05, and at 0.01? {Example}
-> - The test statistic is $T = \frac{5{,}400 - 5{,}000}{800 / \sqrt{16}} = \frac{400}{200} = 2.00$, with $16 - 1 = 15$ degrees of freedom.
-> - At 0.05 the critical value is $t_{0.05,15} = 1.753$. Because $2.00 > 1.753$, the test rejects $H_0$.
-> - At 0.01 the critical value is $t_{0.01,15} = 2.602$. Because $2.00 < 2.602$, the test does not reject $H_0$.
+> [!example]- Does a test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ reject $H_0$ at significance level 0.05, and at 0.01? {Example}
+> Claim severities are normal. A sample of 16 claims has mean 5,400 and sample standard deviation 800.
+>
+> > [!answer]-
+> > - The test statistic is $T = \frac{5{,}400 - 5{,}000}{800 / \sqrt{16}} = \frac{400}{200} = 2.00$, with $16 - 1 = 15$ degrees of freedom.
+> > - At 0.05 the critical value is $t_{0.05,15} = 1.753$. Because $2.00 > 1.753$, the test rejects $H_0$.
+> > - At 0.01 the critical value is $t_{0.01,15} = 2.602$. Because $2.00 < 2.602$, the test does not reject $H_0$.
 
 ## Test for paired observations
 
@@ -96,12 +105,15 @@ When the observations come in dependent pairs, such as the same unit measured tw
 
 Under $H_0$, and with normal differences, $T$ has a $t$ distribution with $n - 1$ degrees of freedom.
 
-> [!example]- Two body shops each estimate the repair cost of the same six vehicles. Shop A's estimate minus Shop B's, in hundreds, is $3$, $1$, $4$, $-2$, $2$ and $4$. At significance level 0.05, are Shop A's estimates higher on average? {Example}
-> - The estimates are paired by vehicle, so the six differences are one sample, with $\bar{d} = 12/6 = 2$.
-> - The sample variance of the differences is $s_d^2 = \frac{1 + 1 + 4 + 16 + 0 + 4}{5} = 5.2$, so $s_d = 2.280$.
-> - The test statistic is $T = \frac{2}{2.280 / \sqrt{6}} = 2.148$, with 5 degrees of freedom.
-> - The alternative $H_1: \mu_d > 0$ is upper-tailed, and $t_{0.05,5} = 2.015$.
-> - Because $2.148 > 2.015$, the test rejects $H_0$. Shop A's estimates are higher on average.
+> [!example]- At significance level 0.05, are Shop A's estimates higher on average? {Example}
+> Two body shops each estimate the repair cost of the same six vehicles. Shop A's estimate minus Shop B's, in hundreds, is $3$, $1$, $4$, $-2$, $2$ and $4$.
+>
+> > [!answer]-
+> > - The estimates are paired by vehicle, so the six differences are one sample, with $\bar{d} = 12/6 = 2$.
+> > - The sample variance of the differences is $s_d^2 = \frac{1 + 1 + 4 + 16 + 0 + 4}{5} = 5.2$, so $s_d = 2.280$.
+> > - The test statistic is $T = \frac{2}{2.280 / \sqrt{6}} = 2.148$, with 5 degrees of freedom.
+> > - The alternative $H_1: \mu_d > 0$ is upper-tailed, and $t_{0.05,5} = 2.015$.
+> > - Because $2.148 > 2.015$, the test rejects $H_0$. Shop A's estimates are higher on average.
 
 > [!trap] Treating "do not reject" as "accept"
 > A test that does not reject $H_0$ has not shown that $H_0$ is true. With low power, a false $H_0$ is often not rejected, so the conclusion is only that the data are consistent with $H_0$.

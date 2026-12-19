@@ -1314,7 +1314,15 @@
        "page": "Incomplete Data",
        "quote": "A loss at or above the maximum covered loss is recorded only as \"at least $u$\", so it contributes $S(u)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Policy Limit",
+      "quote": "A limit [[Censoring|right-censors]] the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -4534,7 +4542,15 @@
        "page": "Incomplete Data",
        "quote": "A loss at or above the maximum covered loss is recorded only as \"at least $u$\", so it contributes $S(u)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Policy Limit",
+      "quote": "A limit [[Censoring|right-censors]] the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -8466,7 +8482,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Policy Limit",
+      "quote": "A limit [[Censoring|right-censors]] the loss. The variable $X \\wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -24418,11 +24442,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Marginal Model Plot",
-      "quote": "The divergence between the two smooths at the extremes of vehicle age indicates the linear term is **misspecified** — severity is not linear in vehicle age",
-      "note": "passage on Marginal Model Plot (tagged): a single linear term that cannot follow a bending data smooth is misspecified, fixed by a quadratic or banded term; the check's miss.",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
+      "page": "Variable Transformation",
+      "quote": "A linear term forces the effect to move in one direction, so it cannot capture a **U-shape**. It will understate the risk at both ends.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {

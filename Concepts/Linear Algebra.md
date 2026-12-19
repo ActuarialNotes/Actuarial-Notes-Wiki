@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f78225b314096e9eb2d62dd3e94d0a554c30020d97fbf2a84cc468b6722d42f4
+  content_hash: sha256:95e0215c7376db726604edfa41c3511c1d8fee52c6a16844b3f7f08e48887a8f
   sources:
     - "Margalit & Rabinoff, Interactive Linear Algebra (Georgia Tech), §3.5 'Matrix Inverses': det of a 2x2 matrix = ad - bc; invertible iff det != 0, sha256:3f21c6a9af68bf9b0e8d4ad7751a264e7777340451dc48284db01f019c0f0a4b — https://textbooks.math.gatech.edu/ila/matrix-inverses.html"
     - "Margalit & Rabinoff, Interactive Linear Algebra (Georgia Tech), §4.1 invertibility property: square A invertible iff det(A) != 0; 2x2 formula, sha256:00e719a0b116a6335b4f77553e51006ef6e8b22fd9fdbd8e60da57d1d7a7cb92 — https://textbooks.math.gatech.edu/ila/determinants-definitions-properties.html"
@@ -72,7 +72,10 @@ A nonzero vector $\mathbf{v}$ is an eigenvector of a square matrix $\mathbf{A}$,
 
 The eigenvalues are the solutions of $\det(\mathbf{A} - \lambda \mathbf{I}) = 0$. The eigenvectors of a covariance matrix are the directions of the [[Principal Components Analysis|principal components]], and each eigenvalue is the variance along its component.
 
-> [!example]- Two standardized variables have the covariance matrix with rows $(1, 0.6)$ and $(0.6, 1)$. What are its eigenvalues, and what share of the total variance does the first principal component explain? {Example}
-> - The eigenvalues solve $(1 - \lambda)^2 - 0.6^2 = 0$, so $1 - \lambda = \pm 0.6$.
-> - The eigenvalues are $1.6$ and $0.4$.
-> - The first principal component explains $1.6/(1.6 + 0.4) = 80\%$ of the total variance.
+> [!example]- What are its eigenvalues, and what share of the total variance does the first principal component explain? {Example}
+> Two standardized variables have the covariance matrix with rows $(1, 0.6)$ and $(0.6, 1)$.
+>
+> > [!answer]-
+> > - The eigenvalues solve $(1 - \lambda)^2 - 0.6^2 = 0$, so $1 - \lambda = \pm 0.6$.
+> > - The eigenvalues are $1.6$ and $0.4$.
+> > - The first principal component explains $1.6/(1.6 + 0.4) = 80\%$ of the total variance.

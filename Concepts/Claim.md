@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:656d0e3b0c1ac167ba88a348160dc3e39bc9d3e5f1fecf9ed6b4bc0b54fd56ec
+  content_hash: sha256:27fab4535916bba2222dc4832deded319dd553dcdafc338d228116066a006f18
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.1 claim, claimant (insured or third party), accident date/occurrence date PDF p.14; IBNR, reported, open, closed, re-opened, loss = compensation paid or payable, losses and claims used interchangeably, case reserve PDF p.15, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), diagonals = valuation dates PDF p.59; claim counts closed without payment PDF p.58; reported claim count triangle PDF pp.66-67, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -34,10 +34,13 @@ A claim comes with its own terms:
 - The **accident date**, also called the date of loss, is when the covered event happened.
 - The **report date** is when the insurer learned of the claim.
 
-> [!example]- A homeowner's kitchen burns on 3 March, the homeowner calls the insurer on 10 March, and repairs cost 18,000. What are the claim, the loss and the accident date? {Example}
-> - The homeowner's demand that the insurer pay for the repairs is the claim.
-> - The 18,000 the policy pays for is the loss, before any deductible.
-> - The accident date is 3 March, the day of the fire. The report date is 10 March.
+> [!example]- What are the claim, the loss and the accident date? {Example}
+> A homeowner's kitchen burns on 3 March, the homeowner calls the insurer on 10 March, and repairs cost 18,000.
+>
+> > [!answer]-
+> > - The homeowner's demand that the insurer pay for the repairs is the claim.
+> > - The 18,000 the policy pays for is the loss, before any deductible.
+> > - The accident date is 3 March, the day of the fire. The report date is 10 March.
 
 ## Aggregate claims
 
@@ -52,9 +55,12 @@ The claim sizes are independent and identically distributed, and independent of 
 
 > $$E[S] = E[N]\,E[X]$$
 
-> [!example]- Claims arrive as a Poisson count with mean 40 a year, and each claim has mean 5,000. What are the expected aggregate claims for the year? {Example}
-> - $E[N] = 40$ and $E[X] = 5{,}000$.
-> - The expected aggregate claims are $40 \times 5{,}000 = 200{,}000$.
+> [!example]- What are the expected aggregate claims for the year? {Example}
+> Claims arrive as a Poisson count with mean 40 a year, and each claim has mean 5,000.
+>
+> > [!answer]-
+> > - $E[N] = 40$ and $E[X] = 5{,}000$.
+> > - The expected aggregate claims are $40 \times 5{,}000 = 200{,}000$.
 
 ## Variance of aggregate claims
 
@@ -66,17 +72,20 @@ When $N$ is [[Poisson Distribution|Poisson]] with mean $\lambda$, $E[N] = \text{
 
 > $$\text{Var}(S) = \lambda\,E[X^2]$$
 
-> [!example]- Claims arrive as a Poisson count with mean 40 a year. Each claim has mean 5,000 and standard deviation 10,000. What is the standard deviation of the aggregate claims? {Example}
-> - The second moment of a claim is $10{,}000^2 + 5{,}000^2$, which is $1.25 \times 10^8$.
-> - The variance and standard deviation of the total are
+> [!example]- What is the standard deviation of the aggregate claims? {Example}
+> Claims arrive as a Poisson count with mean 40 a year. Each claim has mean 5,000 and standard deviation 10,000.
 >
-> $$
-> \begin{aligned}
-> \text{Var}(S) &= 40 \times 1.25 \times 10^8 \\
-> &= 5 \times 10^9 \\
-> \text{SD}(S) &\approx 70{,}711
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - The second moment of a claim is $10{,}000^2 + 5{,}000^2$, which is $1.25 \times 10^8$.
+> > - The variance and standard deviation of the total are
+> >
+> > $$
+> > \begin{aligned}
+> > \text{Var}(S) &= 40 \times 1.25 \times 10^8 \\
+> > &= 5 \times 10^9 \\
+> > \text{SD}(S) &\approx 70{,}711
+> > \end{aligned}
+> > $$
 
 ## Claims after a deductible
 
@@ -86,11 +95,14 @@ A [[Deductible|deductible]] $d$ turns some losses into no payment at all. The pa
 
 If losses are Poisson with mean $\lambda$, the number of payments is Poisson with mean $\lambda\,P(X > d)$ ([[Poisson Thinning]]).
 
-> [!example]- Losses are Poisson with mean 100 a year, each exponential with mean 2,000, and the policy has a deductible of 500. What are the expected number of payments and the expected total paid? {Example}
-> - A loss exceeds the deductible with probability $e^{-0.25} = 0.7788$, so there are 77.88 payments on average.
-> - The exponential is memoryless, so the part of a loss above the deductible has the same mean as the loss itself. Each payment averages $E[Y^P] = 2{,}000$.
-> - The expected payment per loss is $0.7788 \times 2{,}000 = 1{,}557.60$.
-> - Both views give the same total: 100 losses times 1,557.60, or 77.88 payments times 2,000, is 155,760.
+> [!example]- What are the expected number of payments and the expected total paid? {Example}
+> Losses are Poisson with mean 100 a year, each exponential with mean 2,000, and the policy has a deductible of 500.
+>
+> > [!answer]-
+> > - A loss exceeds the deductible with probability $e^{-0.25} = 0.7788$, so there are 77.88 payments on average.
+> > - The exponential is memoryless, so the part of a loss above the deductible has the same mean as the loss itself. Each payment averages $E[Y^P] = 2{,}000$.
+> > - The expected payment per loss is $0.7788 \times 2{,}000 = 1{,}557.60$.
+> > - Both views give the same total: 100 losses times 1,557.60, or 77.88 payments times 2,000, is 155,760.
 
 > [!trap] Mixing per loss and per payment
 > A count of losses pairs with the payment per loss, and a count of payments with the payment per payment. Multiplying 100 losses by 2,000 per payment gives 200,000, which overstates the total.

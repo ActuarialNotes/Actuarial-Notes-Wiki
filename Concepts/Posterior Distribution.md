@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-tse
-  content_hash: sha256:48d5cbf64b325527ccba63b58b210e29d83e875f06478442ddc05d2c4942c65f
+  content_hash: sha256:936109ea7bc354c6ed8c6e6b1aac7b7e1c061fd8c2cdc47dfbf6e9317b684498
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 4 §4.4.2 Bayesian Model (improper prior) and Example 4.4.5 (uniform prior on an interval), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "Gelman et al., Bayesian Data Analysis, 3rd ed., author-hosted non-commercial electronic edition, §2.1 p.30, §2.8 pp.51–53, §4.1 pp.85–86, §4.3 p.90, sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — https://sites.stat.columbia.edu/gelman/book/BDA3.pdf"
@@ -26,12 +26,15 @@ A **Posterior Distribution** is the distribution of an unknown parameter $\theta
 
 With a discrete prior (risk classes) the integral is a sum. In [[Bayesian Credibility|Bayesian credibility]] the posterior is the distribution every forecast for the risk is averaged over.
 
-> [!example]- A portfolio is 75% good drivers, whose annual claim counts are Poisson with mean $0.2$, and 25% bad drivers, Poisson with mean $0.6$. A driver chosen at random has 1 claim in a year. What are the posterior class probabilities, and the expected number of claims next year? {Example}
-> - The likelihoods of one claim are $0.2e^{-0.2} = 0.16375$ for a good driver and $0.6e^{-0.6} = 0.32929$ for a bad one.
-> - Prior times likelihood is $0.75(0.16375) = 0.12281$ and $0.25(0.32929) = 0.08232$, which sum to $P(N = 1) = 0.20513$.
-> - The posterior probabilities are $0.12281/0.20513 = 0.5987$ (good) and $0.08232/0.20513 = 0.4013$ (bad).
-> - The expected claims next year are the posterior-weighted class means, $E[N_2 \mid N_1 = 1] = 0.5987(0.2) + 0.4013(0.6) = 0.3605$.
-> - One claim moves the chance that this is a bad driver from $25\%$ to $40\%$, and the forecast from the prior mean $0.30$ to $0.3605$.
+> [!example]- What are the posterior class probabilities, and the expected number of claims next year? {Example}
+> A portfolio is 75% good drivers, whose annual claim counts are Poisson with mean $0.2$, and 25% bad drivers, Poisson with mean $0.6$. A driver chosen at random has 1 claim in a year.
+>
+> > [!answer]-
+> > - The likelihoods of one claim are $0.2e^{-0.2} = 0.16375$ for a good driver and $0.6e^{-0.6} = 0.32929$ for a bad one.
+> > - Prior times likelihood is $0.75(0.16375) = 0.12281$ and $0.25(0.32929) = 0.08232$, which sum to $P(N = 1) = 0.20513$.
+> > - The posterior probabilities are $0.12281/0.20513 = 0.5987$ (good) and $0.08232/0.20513 = 0.4013$ (bad).
+> > - The expected claims next year are the posterior-weighted class means, $E[N_2 \mid N_1 = 1] = 0.5987(0.2) + 0.4013(0.6) = 0.3605$.
+> > - One claim moves the chance that this is a bad driver from $25\%$ to $40\%$, and the forecast from the prior mean $0.30$ to $0.3605$.
 
 > [!idea] The idea
 > With little data the posterior stays near the prior, and as $n$ grows it concentrates near the [[Maximum Likelihood Estimation|maximum likelihood estimate]].
@@ -46,12 +49,15 @@ The denominator does not involve $\theta$, so the posterior is
 
 Drop every factor that does not involve $\theta$, multiply prior by likelihood, and recognise the family from what is left. For a [[Conjugate Prior|conjugate prior]] this is the whole technique.
 
-> [!example]- A group policy covers 50 employees, each with probability $q$ of a claim in the year, and the prior for $q$ is Beta$(2, 18)$, with mean $0.10$. This year 9 employees claim. What are the posterior mean and standard deviation of $q$? {Example}
-> - Keeping only the factors that involve $q$, the prior $q^{2-1}(1-q)^{18-1}$ is multiplied by the likelihood $q^{9}(1-q)^{41}$.
-> - That product is $q^{10}(1-q)^{58}$.
-> - This is the kernel of a Beta$(11, 59)$ distribution.
-> - The posterior mean is $11/70 = 0.1571$.
-> - The posterior variance is $(11)(59)/[(70)^2(71)] = 0.001865$, so the standard deviation is $0.0432$, against a prior standard deviation of $0.0655$.
+> [!example]- What are the posterior mean and standard deviation of $q$? {Example}
+> A group policy covers 50 employees, each with probability $q$ of a claim in the year, and the prior for $q$ is Beta$(2, 18)$, with mean $0.10$. This year 9 employees claim.
+>
+> > [!answer]-
+> > - Keeping only the factors that involve $q$, the prior $q^{2-1}(1-q)^{18-1}$ is multiplied by the likelihood $q^{9}(1-q)^{41}$.
+> > - That product is $q^{10}(1-q)^{58}$.
+> > - This is the kernel of a Beta$(11, 59)$ distribution.
+> > - The posterior mean is $11/70 = 0.1571$.
+> > - The posterior variance is $(11)(59)/[(70)^2(71)] = 0.001865$, so the standard deviation is $0.0432$, against a prior standard deviation of $0.0655$.
 
 ## Sequential updating
 
@@ -59,11 +65,14 @@ Updating is sequential: this year's posterior is next year's prior. Processing t
 
 > $$\pi(\theta \mid x_1, x_2) \propto \pi(\theta \mid x_1)\, f(x_2 \mid \theta)$$
 
-> [!example]- In the driver portfolio above, the driver with 1 claim in the first year has 0 claims in the second. What is the posterior probability that the driver is bad? {Example}
-> - The prior for year 2 is the year-1 posterior, $0.5987$ good and $0.4013$ bad.
-> - The likelihoods of no claims are $e^{-0.2} = 0.8187$ and $e^{-0.6} = 0.5488$.
-> - Prior times likelihood is $0.4902$ and $0.2202$.
-> - The posterior probability that the driver is bad is $0.2202/(0.4902 + 0.2202) = 0.310$.
+> [!example]- What is the posterior probability that the driver is bad? {Example}
+> In the driver portfolio above, the driver with 1 claim in the first year has 0 claims in the second.
+>
+> > [!answer]-
+> > - The prior for year 2 is the year-1 posterior, $0.5987$ good and $0.4013$ bad.
+> > - The likelihoods of no claims are $e^{-0.2} = 0.8187$ and $e^{-0.6} = 0.5488$.
+> > - Prior times likelihood is $0.4902$ and $0.2202$.
+> > - The posterior probability that the driver is bad is $0.2202/(0.4902 + 0.2202) = 0.310$.
 
 ## Uniform prior
 

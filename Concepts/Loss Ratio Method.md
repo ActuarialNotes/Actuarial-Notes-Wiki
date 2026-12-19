@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0e9a0b7efd921f93be381e21cd18686bc69865ae8554cc1ec4fd7e47bf8c505a
+  content_hash: sha256:f7ec3b237c47d87710a3bb522dafcbdc0286d87fc3f73ed90b940946d39a97d8
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.139 (PDF p.151); Ch. 8 pp.141-148 (PDF pp.153-160), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -24,10 +24,13 @@ The **Loss Ratio Method** is the [[Overall Rate Level Indication|rate level indi
 
 Fixed expenses do not scale with premium, so they sit in the numerator with the losses, and only the variable expenses and profit reduce the denominator. A result above zero means the current rates are inadequate. A result below zero means they are excessive, and the sign is kept.
 
-> [!example]- Projected ultimate losses and LAE are $65\%$ of projected premium at current rate level, and the fixed expense ratio is $6.5\%$. Variable expenses are $25\%$ and the target profit provision is $10\%$. What is the indicated change? {Example}
-> - The numerator is $0.65 + 0.065 = 0.715$.
-> - The variable permissible loss ratio is $1 - 0.25 - 0.10 = 0.65$.
-> - The indicated change is $0.715/0.65 - 1 = +10\%$.
+> [!example]- What is the indicated change? {Example}
+> Projected ultimate losses and LAE are $65\%$ of projected premium at current rate level, and the fixed expense ratio is $6.5\%$. Variable expenses are $25\%$ and the target profit provision is $10\%$.
+>
+> > [!answer]-
+> > - The numerator is $0.65 + 0.065 = 0.715$.
+> > - The variable permissible loss ratio is $1 - 0.25 - 0.10 = 0.65$.
+> > - The indicated change is $0.715/0.65 - 1 = +10\%$.
 
 ## All expenses variable
 
@@ -39,10 +42,13 @@ When all expenses are treated as variable, $V$ is the total expense ratio, there
 
 The same form gives the indicated change for one class or territory, from its own projected loss ratio. Using the fixed expense ratio in both the numerator and the PLR counts it twice.
 
-> [!example]- Projected losses and LAE are $72\%$ of premium, variable expenses $22\%$, fixed expenses $6\%$ of premium and the target profit provision $5\%$. What do the two forms indicate, and what does counting the fixed expenses twice give? {Example}
-> - With fixed expenses in the numerator, the change is $0.78/0.73 - 1 = +6.8\%$.
-> - With all expenses variable, $\text{PLR} = 1 - 0.28 - 0.05 = 0.67$, and the change is $0.72/0.67 - 1 = +7.5\%$.
-> - Both are defensible. Counting the fixed expenses twice gives $0.78/0.67 - 1 = +16.4\%$, which is not.
+> [!example]- What do the two forms indicate, and what does counting the fixed expenses twice give? {Example}
+> Projected losses and LAE are $72\%$ of premium, variable expenses $22\%$, fixed expenses $6\%$ of premium and the target profit provision $5\%$.
+>
+> > [!answer]-
+> > - With fixed expenses in the numerator, the change is $0.78/0.73 - 1 = +6.8\%$.
+> > - With all expenses variable, $\text{PLR} = 1 - 0.28 - 0.05 = 0.67$, and the change is $0.72/0.67 - 1 = +7.5\%$.
+> > - Both are defensible. Counting the fixed expenses twice gives $0.78/0.67 - 1 = +16.4\%$, which is not.
 
 ## The projected loss and LAE ratio
 
@@ -57,7 +63,8 @@ The loss ratio of each year of the experience period puts the year's losses and 
 
 The loss ratio is thus trended at the loss trend factor divided by the premium trend factor. The years are combined into one projected ratio, usually by summing the projected losses and premium across all years, which weights each year by its premium. Selected weights, often favouring the most recent years, are an alternative, and the selection is justified by the stability of the years. The method uses premium and never exposures. It needs premium at current rate level, so it cannot price a new line of business or territory with no current rates, nor a new rating variable that the historical premium cannot be put on level for.
 
-> [!example]- Three accident years have the data below. Loss trend is $5\%$ a year, with trend periods of 3.5, 2.5 and 1.5 years, and LAE is $11\%$ of loss. Variable expenses are $21\%$, the fixed expense ratio is $7\%$ and the target profit provision is $4\%$. What is the indicated change? {Example}
+> [!example]- What is the indicated change? {Example}
+> Three accident years have the data below. Loss trend is $5\%$ a year, with trend periods of 3.5, 2.5 and 1.5 years, and LAE is $11\%$ of loss. Variable expenses are $21\%$, the fixed expense ratio is $7\%$ and the target profit provision is $4\%$.
 >
 > | Accident year | Earned premium | Reported loss | On-level factor | CDF |
 > | --- | --- | --- | --- | --- |
@@ -65,12 +72,13 @@ The loss ratio is thus trended at the loss trend factor divided by the premium t
 > | 2023 | $\$8{,}600{,}000$ | $\$4{,}500{,}000$ | 1.075 | 1.19 |
 > | 2024 | $\$9{,}300{,}000$ | $\$3{,}900{,}000$ | 1.030 | 1.42 |
 >
-> - Developed, trended and loaded for LAE, the losses are $\$6{,}541{,}000$, $\$6{,}715{,}000$ and $\$6{,}614{,}000$.
-> - At current rate level, the premiums are $\$8{,}960{,}000$, $\$9{,}245{,}000$ and $\$9{,}579{,}000$.
-> - The years' loss ratios are $73.0\%$, $72.6\%$ and $69.0\%$, a stable series.
-> - Summed over the years, the projected loss and LAE ratio is $19{,}870{,}000/27{,}784{,}000 = 71.5\%$.
-> - The indicated change is $0.785/0.75 - 1 = +4.7\%$, with $1 - 0.21 - 0.04 = 0.75$.
-> - Weights of $20\%$, $30\%$ and $50\%$ toward the recent years give a $70.9\%$ ratio and $+3.9\%$.
+> > [!answer]-
+> > - Developed, trended and loaded for LAE, the losses are $\$6{,}541{,}000$, $\$6{,}715{,}000$ and $\$6{,}614{,}000$.
+> > - At current rate level, the premiums are $\$8{,}960{,}000$, $\$9{,}245{,}000$ and $\$9{,}579{,}000$.
+> > - The years' loss ratios are $73.0\%$, $72.6\%$ and $69.0\%$, a stable series.
+> > - Summed over the years, the projected loss and LAE ratio is $19{,}870{,}000/27{,}784{,}000 = 71.5\%$.
+> > - The indicated change is $0.785/0.75 - 1 = +4.7\%$, with $1 - 0.21 - 0.04 = 0.75$.
+> > - Weights of $20\%$, $30\%$ and $50\%$ toward the recent years give a $70.9\%$ ratio and $+3.9\%$.
 
 ## Loss ratio method versus pure premium method
 

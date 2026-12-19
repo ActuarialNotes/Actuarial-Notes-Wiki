@@ -19,7 +19,7 @@ values, tables and documents, open to everyone, the row at the foot of Tools). W
 
 Across Study Mode floats the **Tutor** — the reader's own Gem Shop character, in the corner of
 every page, walking an Exam 5 candidate through the exam, purely algorithmically (no model).
-Preview, one approved account (`lib/tutor/access.ts`); see "The Tutor" at the end of this file
+Preview, no approved account since 2026-12-15, so off for everyone (`lib/tutor/access.ts`); see "The Tutor" at the end of this file
 and `docs/tutor.md`.
 
 1. **Content vault** (repo root) — an Obsidian-style markdown wiki: exam syllabus pages
@@ -246,8 +246,8 @@ before touching that area**:
   animation on /review — each concept an outlined card whose edge is traced, one on its own
   or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
   card collected for the first time or a concept reaching Level 3 (`ceremonyMoves` in
-  `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists the quiz's New
-  concepts as plain text (no row opens anything; the quiz's concept popup has no Practice, `noPractice`).
+  `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists every concept a perfect
+  score would level up (`perfectScoreTransitions`), its level now and the next, as plain text (no row opens anything; the quiz's concept popup has no Practice, `noPractice`).
 - `docs/verification.md` — **VERIFY**, the fact-check layer (**Fact Check** is what it is
   called on screen; the vault-side schema and toolchain keep the `verify`/`verification`
   spelling): the `verification:`
@@ -364,6 +364,25 @@ before touching that area**:
   it by `duplicationContracts.test.ts`; a send log (`exam_countdown_emails`) and an opt-out
   (`user_email_prefs.exam_countdown_email`, signed one-click link). It only dry-runs until
   `EXAM_COUNTDOWN_EMAIL_LIVE=on`, which waits on D47 (consent).
+- `docs/pro-extensions.md` — **Pro extended by hand**: `quiz/scripts/extend-pro.mjs --email …`
+  gives an account Pro through its next exam sitting (`planSittingExtension` in
+  `lib/proExtension.ts`, read off `data/examSittings.ts`), through the `extend-pro` edge function
+  (`PRO_GRANT_SECRET`; only adds time, refuses a Stripe-billed account), which records a
+  `pro_extensions` row and emails the reader. The extension is a notification
+  (`docs/notifications.md`), Today's notice until it is read, and Settings' Pro row says the
+  last day ("Until Feb 15, 2027").
+- `docs/notifications.md` — **notifications**: what the app tells a reader it has done, at
+  `/you/notifications` (`pages/Notifications.tsx`), newest first and kept to read again. Two
+  sources: authored announcements of a change to the app (`data/announcements.ts`, an id never
+  reused; `audience: 'existing'` only for a reader who started before its date — the account's
+  creation, or a visitor's first answer in the browser) and the account's Pro extensions. The
+  newest unread item is Today's notice (`components/today/NotificationNotice.tsx`, its ✕ marks it
+  read), and while any is unread a dot sits on the character's ring (the profile button, the
+  rail) with a count in the account menu and on You's Notifications row. Read marks are kept in
+  the browser and `user_metadata.notifications_read` (`stores/notifications.ts`, joined on
+  sign-in by `components/NotificationSync.tsx`); a Pro item read is also marked seen on its row.
+  Logic `lib/notifications.ts`, pure and tested; the flows are in `e2e/you.spec.ts`. **A change a
+  reader would notice in how their levels, plan or scores behave gets an announcement.**
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).
@@ -582,7 +601,8 @@ before touching that area**:
   asked to sign in for the rest. It replaced the level badge's popup, the old sidebar's theme and
   sound buttons and its account menu; the ways in are the profile button on a phone, which opens
   the **account menu** (`components/nav/ProfileButton.tsx`: You, or Sign in for a visitor, then
-  Settings, the Store, Light / Dark and Sign out; 2026-12-02, replacing the Sign in pill beside it),
+  Settings, Community (for the accounts that have it), the Store, About, Send feedback, Light / Dark
+  and Sign out, each row led by the icon the app draws for it elsewhere; 2026-12-02, replacing the Sign in pill beside it),
   and the foot of the rail on a wide screen. Below `lg` the three screens have no place bar and no top row but
   their own (`isYouRoute`). The flows are `e2e/you.spec.ts`. **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
   **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
@@ -810,23 +830,35 @@ before touching that area**:
   the communities themselves (forums, the CAS regional affiliates, local clubs, student
   associations), transcribed from their own pages into `data/communityEvents.ts` /
   `data/communityPlaces.ts` with `source` and `checked`. Since 2026-11-30 it is tabs —
-  Events, Groups, **Calendar** (2026-12-14) and Posts (`lib/community/screen.ts`): one city in the top row sorts events and
+  Events, Groups, **Calendar** (2026-12-14), **Media** (2026-12-15) and Posts (`lib/community/screen.ts`): one city, chosen from the *Near <city>* heading, sorts events and
   groups by distance (`lib/community/places.ts`; an affiliate matched by the territory it names,
   `servingHome`), Posts alone has a **topic** filter (`lib/community/topics.ts` — plain word
   patterns, never a model) and opens on the reader's own exams (`examTopics`), and a row opens a
-  popup whose one filled button goes out (`components/community/`). An event is replied to (Going,
-  Interested, Not going) and a group followed from their popups, leading Events and Groups under
-  **Following**, and an event goes on the reader's calendar (Google, Outlook, or an .ics file:
+  popup whose one filled button goes out (`components/community/`). An event's and a group's popup open on a **photo** of the venue or the city (2026-12-15): freely licensed Wikimedia Commons files, copied locally and credited, written by `quiz/scripts/community-photos.mjs` into `data/communityPhotos.json` (`lib/community/photos.ts`; never hand-edit it). An event is replied to (Going,
+  Interested, Not going) and a group followed from their popups, listed on Events and Groups under
+  **Following** (after *Near <city>*), and an event goes on the reader's calendar (Google, Outlook, or an .ics file:
   `lib/community/calendar.ts`, all-day entries). The **Calendar** tab
   (`components/community/CommunityCalendar.tsx` over `lib/community/calendarView.ts`) shows the
   reader's own calendar, the groups followed together, one group's or every event as a month, days
   with an event marked by the reply, filtered by reply. City,
-  radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). Events and Groups open on a
+  radius, last tab, filter and follows are localStorage (`hooks/useCommunity.ts`). **Media** is the
+  podcasts, YouTube videos and articles the bodies publish, read off their own RSS and Atom feeds by
+  `quiz/api/community-media.js` (`MEDIA_FEEDS`, each with the page it was found on) and played,
+  embedded (youtube-nocookie, playing muted as soon as its popup opens, YouTube's controls off and the popup's own Sound on and pause buttons over it) or read in a popup
+  (`components/community/Media.tsx` over `lib/community/media.ts`); a group with a feed lists its
+  latest in its popup; the tab has a search field and a **Source** filter beside its kind chips (`searchMedia`, `fromSources`; the address carries `q` and `source`). Events and Groups open on a
   **map** (`components/community/CommunityMap.tsx` over `lib/community/map.ts`, d3-geo on a canvas): a
   slowly turning globe with the catalogue's cities marked while no city is chosen, zoomed in on the
   city and its reach once one is, with borders, rivers and nearby towns faded in; its geography is
   Natural Earth's, `data/communityMap.json` (the globe) and `data/communityMapDetail.json` (fetched
-  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them). Read before touching
+  once a city is chosen), written by `quiz/scripts/community-map.mjs` (never hand-edit them).
+  **Live profiles** (roadmap X18, Phase 1, `docs/community-makeover.md` §4.1, guidelines
+  `docs/community-content-policy.md`): off by default; a reader 18 or older who accepts the
+  guidelines goes live with a handle, their Gem Shop character (never a photo) and the details
+  they switch on, and shows on the **People** tab (off the tab row since 2026-12-15, `PEOPLE_TAB_SHOWN` in `lib/community/screen.ts`) and in face piles (three readers up). Another
+  reader is read only through the functions in `20261218_community_profiles.sql` (tested by
+  `supabase/tests/community_profiles.sql`); replies and group follows sync to the account
+  (`lib/community/followSync.ts`); reports go to `/community/moderate`, the maintainer's alone. Read before touching
   anything named `community*` or `Community`.
 - `docs/ai-connector.md` — the **AI connector**: Actuarial Notes as an MCP server that Claude and
   ChatGPT add as a custom connector (facts = the build-time vault export, tools = search / fetch /
@@ -917,7 +949,9 @@ before touching that area**:
   `team_files`, `lib/project/projectSync.ts`); its import (`lib/teamWorkspace.ts`) takes scripts
   straight in and data only under a public source, logged in `public/SOURCES.md`. **No brief or
   seed is committed** (the repo is public): `quiz/scripts/team-seed.mjs` loads one from a file kept
-  elsewhere. **Phase 2** is the team's edits (`components/team/TeamEdits.tsx`, `teamWrites` in
+  elsewhere. The **Tasks** view is one open list that suggests nothing: a task's ring changes its
+  status, the row opens its popup (status and who's on it, saved per tap), and three filters (All,
+  Mine, No one on it). **Phase 2** is the team's edits (`components/team/TeamEdits.tsx`, `teamWrites` in
   `hooks/useTeamProjects.ts`): tasks, the weekly update, deliverable links, data request dates and
   milestones, only the lead mentor recording a partner's review; the rules are triggers in
   `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read
@@ -1643,12 +1677,15 @@ Other important `lib/` modules:
   element for the page's life** (the top row's `paper-chrome-lead` / `-profile` wrappers): a
   named element replaced while a move is drawing ends the move on the spot.
   Pure and tested. See `docs/style-guide.md` §9.1.
-- `pickSlide.ts` / `flipList.ts` / `countTween.ts` / `swipeNav.ts` — **the moves inside a page**
+- `pickSlide.ts` / `flipList.ts` / `countTween.ts` / `swipeNav.ts` / `arrive.ts` — **the moves inside a page**
   (`docs/style-guide.md` §9.2), each the pure half of one shared piece: the chosen one of a set
   slides its fill to the new choice (`components/PickSlide.tsx`, one listener in `App` reading the
   ARIA attributes, so no control opts in; `data-pick-slide="none"` opts out); a filtered list
   slides the items that stay (`hooks/useFlipList.ts`, `data-flip`); a figure counts to its new
-  value (`components/AnimatedNumber.tsx`); and on a phone a sideways swipe goes to the place
+  value (`components/AnimatedNumber.tsx`); what loads after a page was drawn rises in, staggered top to
+  bottom (`components/ArriveIn.tsx` over `lib/arrive.ts`; `data-arrive`, or `data-arrive="cascade"` on a
+  frame whose children arrive in turn — Today's cards and the session card's rows, Practice's and Apply's
+  cards and each `PlaceCard`'s lower half; the app's first draw arrives the same way); and on a phone a sideways swipe goes to the place
   beside this one, or turns a quiz's question (`components/SwipeNav.tsx`, read when the finger
   lifts; `data-no-swipe` opts out). Beside them: `.reveal` with `hooks/usePresence.ts` folds
   content open and shut, a global rule in `index.css` makes every control give under a press
@@ -1767,19 +1804,22 @@ Other important `lib/` modules:
   the concept popup.
 - `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
-  plan by) draws today's session as one quiz — the misses, crediting the concepts they are on; the
+  plan by) draws today's session as one quiz. A question covers only the concepts an answer on it
+  would move (`credited`, and only those it is fresh for at the concept's level — `isFreshFor` in
+  `lib/masteryCredit.ts`, below): the misses, a fresh one crediting its concepts and a recent one covering nothing; the
   fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
-  pick), reaching first for one never answered or missed last time, then one **answered right
-  before** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
-  one answered today (`QuestionHistory` from `useQuestionAttempts`); and a top-up only for a
+  pick), reaching first for one never answered or fresh again, then one **answered
+  too recently** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
+  one answered today (`QuestionHistory` from `useQuestionAttempts` and the browser's record); and a top-up only for a
   length in minutes (`fill`). `planSessionQuiz` (`sessionIntro.ts`) names each question and
   returns the record the intro plays (the pool, each pick and what it covered first, the
   questions held back). One more rule: no question brings in a New concept outside today's
   Learn, unless nothing else is left. Start hands the ids to the builder (`SessionMistakes.quiz`), which launches them as
-  they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen: the concepts,
-  every question on them riffled in above, then each question taken from that list into the
-  session at the top, lighting up the concepts it tests; Skip, a tap or Esc ends it;
-  reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
+  they are. The intro is `components/today/SessionIntro.tsx` (lazy, one screen, about four seconds:
+  the concepts and how many questions are on them, then each question picked dropping into the
+  session, marked **New** or with what the reader did on it before (`questionSeen`, none for a
+  signed-out reader), lighting up the concepts it covers, ending on "N questions · M min";
+  Skip, a tap or Esc ends it; reduced motion shows its last frame). Pure and tested; the flows are in `e2e/dashboard-session.spec.ts`.
 - `readingRoutes.ts` — **readings in the daily study plan** (`docs/study-plan-generation.md`,
   "Readings"): Today's card lists a **Read** step above the session's steps, the fewest readings
   that cover the day's Learn concepts. Derived, never scheduled: the plan engine, its cache, the
@@ -1793,6 +1833,20 @@ Other important `lib/` modules:
   and is no part of Done. A resource page's link is a mention, not always where a concept is
   taught, which is the open content item (roadmap L30). Pure and tested;
   `e2e/today-readings.spec.ts`.
+- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "What an
+  answer counts for"): an answer moves a question's **main concept** (the one its `topic` names, else
+  its first link) and any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
+  mainly test — never every tagged concept — worked out when the bank is parsed (`withCreditedLinks`
+  in `parseAllQuestions`, carried as `Question.credited`; nothing is written to a question file).
+  And only a **fresh** answer moves a level: the window grows with the concept's level
+  (`FRESH_AFTER_DAYS`: another day at New, 3 days at Level 1, 7 at Level 2, 14 at Level 3, each
+  shorter than the level's decay; `isFreshFor`, read by `applyAnswer` from `lastAnsweredAt`), judged
+  from `question_responses` and this browser's own record (`localAnsweredAt`). A second fresh miss in
+  a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). Coverage
+  (`selectQuestionsForCoverage`, `drawSessionQuiz`) counts only credited, fresh concepts, and Today
+  offers only concepts some question would move (`movableConcepts`). Don't lengthen a window past
+  its level's decay: a concept with few questions could then never reach Level 3.
+  `masteryCredit.test.ts` holds the bank to leaving no tagged concept that no answer can move.
 - `examFocus.ts` — the **exam in focus** and the **exam switcher** (`docs/redesign-spec.md` §6
   and §8, Phase E, built). One exam every place opens on: always one of the reader's exams, the
   one last used (`resolveFocus`; the nearest date the first time), kept on the account
@@ -2273,9 +2327,9 @@ compile — don't "clean up" the flagged code as dead.
   the concept popup opens scrolled to (`headingSlug` in `lib/wikiRoutes.ts`; every `##`/`###`
   carries that id). One symbol per thing across an exam (Exam P's
   table is in the skill's `references/vault-mechanics.md`: $S$, $s$, $E$/$F$, ${}_nP_k$,
-  $\binom{n}{k}$). Exam P, MAS-I and Exam 5 are converted (Probability, Combinatorics, Permutation are the
-  models; Pure Premium, Loss Ratio and Exposure Base for Exam 5); other exams' pages are still
-  in the older running-example shape. `[!idea]` and
+  $\binom{n}{k}$). Every page is converted (2026-12-18; Probability, Combinatorics, Permutation are the
+  models; Pure Premium, Loss Ratio and Exposure Base for an actuarial page), and the skill's
+  `shape_check.py` checks a page against the shape. `[!idea]` and
   `[!trap]` are **note cards** — always open, in the Examiner's report shape (`MarkdownCallout`,
   style guide §7.2b). Nothing callout-shaped goes above the bullets: the opening is read by
   Concept Craft's recipe reader (`pageOpening`, which skips a leading figure) and the SEO lead.
@@ -2559,6 +2613,9 @@ modules that read directly from the repo root:
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
 - `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
   each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
+- `virtual:team-media` — the concept figures' file names, each resource page's first picture and
+  its `Available from` link (how a project's public source finds its resource page),
+  for the Community Projects screens' pictures (`lib/teamMedia.ts`, read only by their lazy chunk)
 - `virtual:store-books` — the Store's textbook aisle: the `Resources/Books` textbooks with
   an ISBN that an exam assigns, with each exam's chapters (`lib/storeBooks.ts`, ~20 KB)
 - `virtual:seo-pages` — every exam, concept and resource page, described (`lib/seo.ts`).

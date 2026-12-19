@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:39ed851ce7894f2984da6854ded2538ae2fb5c675dcb30ded42eb4f570faf54c
+  content_hash: sha256:4d9a7d835458edcd22ea7cc549a0c2f011a266849fe1deb73e11f30e8af32ef5
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VI: only a certain percentage of each loss may be reimbursed, often referred to as coinsurance PDF p.7; 80% of the lesser of 5000 and the cost PDF pp.8-9, sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.3 coinsurance factor alpha applied after the ordinary deductible: Y^L = alpha[(X^u) - (X^d)], maximum payment alpha(u - d) with u the maximum covered loss; k-th moment carries alpha^k, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -27,10 +27,13 @@ A **Coinsurance Percentage** is the share of each covered loss, after any [[Dedu
 
 The insured pays the deductible and the remaining share $1 - \alpha$ of the excess. The deductible comes off first, and the coinsurance percentage applies to what is left.
 
-> [!example]- A policy has a deductible of 200 and a coinsurance percentage of 80%. On a loss of 350, how much does the insurer pay, and how much does the insured keep? {Example}
-> - The excess over the deductible is $350 - 200 = 150$.
-> - The insurer pays $0.8 \times 150 = 120$.
-> - The insured keeps the deductible and 20% of the excess, $200 + 30 = 230$.
+> [!example]- On a loss of 350, how much does the insurer pay, and how much does the insured keep? {Example}
+> A policy has a deductible of 200 and a coinsurance percentage of 80%.
+>
+> > [!answer]-
+> > - The excess over the deductible is $350 - 200 = 150$.
+> > - The insurer pays $0.8 \times 150 = 120$.
+> > - The insured keeps the deductible and 20% of the excess, $200 + 30 = 230$.
 
 ## Mean and variance of the payment
 
@@ -44,10 +47,13 @@ and its variance is
 
 With no deductible, the expected payment is $\alpha\,E[X]$. The standard deviation of the payment scales by $\alpha$.
 
-> [!example]- The excess over a deductible of 500 has mean 1,200 and variance 4,000,000. The insurer pays 80% of the excess. What are the mean and variance of its payment? {Example}
-> - The mean scales by $\alpha = 0.8$, so $E[Y] = 960$.
-> - The variance scales by $\alpha^2 = 0.64$.
-> - The variance of the payment is $0.64 \times 4{,}000{,}000$, which is $2{,}560{,}000$.
+> [!example]- What are the mean and variance of its payment? {Example}
+> The excess over a deductible of 500 has mean 1,200 and variance 4,000,000. The insurer pays 80% of the excess.
+>
+> > [!answer]-
+> > - The mean scales by $\alpha = 0.8$, so $E[Y] = 960$.
+> > - The variance scales by $\alpha^2 = 0.64$.
+> > - The variance of the payment is $0.64 \times 4{,}000{,}000$, which is $2{,}560{,}000$.
 
 > [!example]- The excess over a deductible has variance 17,777.78. The insurer wants its payment to have variance 10,000. What coinsurance percentage does it need? {Example}
 > - The variance of the payment is $\alpha^2 \times 17{,}777.78$.
@@ -63,10 +69,13 @@ When a [[Benefit Limit|benefit limit]] $u$ caps the insurer's payment, the payme
 
 > $$X = d + \frac{u}{\alpha}$$
 
-> [!example]- A policy has a deductible of 200, pays 80% of the excess, and caps its payment at 400. What is the smallest loss on which the insurer pays the maximum? {Example}
-> - The payment reaches 400 when $0.8(X - 200) = 400$.
-> - So $X - 200 = 500$.
-> - The insurer pays the maximum on every loss of at least 700.
+> [!example]- What is the smallest loss on which the insurer pays the maximum? {Example}
+> A policy has a deductible of 200, pays 80% of the excess, and caps its payment at 400.
+>
+> > [!answer]-
+> > - The payment reaches 400 when $0.8(X - 200) = 400$.
+> > - So $X - 200 = 500$.
+> > - The insurer pays the maximum on every loss of at least 700.
 
 ## The coinsurance clause in property insurance
 
@@ -80,8 +89,11 @@ The indemnity on a loss $L$, after any deductible, is
 
 The coinsurance penalty is the part of a partial loss the insurer does not pay because of the clause, $(1 - a)\,L$. A policy that carries at least $cV$ has $a = 1$ and pays the whole loss up to $F$. The clause penalizes underinsurance ([[Insurance to Value]]). It is not a share of every loss, as the Exam P coinsurance percentage is. Pricing it is on [[Coinsurance Rating]].
 
-> [!example]- A home worth 400,000 is insured for 240,000 under an 80% coinsurance clause. What is the indemnity on a loss of 100,000, and on a loss of 360,000? {Example}
-> - The required insurance is $0.8 \times 400{,}000 = 320{,}000$.
-> - The apportionment ratio is $a = 240{,}000 / 320{,}000$, which is $0.75$.
-> - On the loss of 100,000, the indemnity is $0.75 \times 100{,}000 = 75{,}000$, and the coinsurance penalty is 25,000.
-> - On the loss of 360,000, $0.75 \times 360{,}000 = 270{,}000$ is more than the amount of insurance, so the indemnity is 240,000.
+> [!example]- What is the indemnity on a loss of 100,000, and on a loss of 360,000? {Example}
+> A home worth 400,000 is insured for 240,000 under an 80% coinsurance clause.
+>
+> > [!answer]-
+> > - The required insurance is $0.8 \times 400{,}000 = 320{,}000$.
+> > - The apportionment ratio is $a = 240{,}000 / 320{,}000$, which is $0.75$.
+> > - On the loss of 100,000, the indemnity is $0.75 \times 100{,}000 = 75{,}000$, and the coinsurance penalty is 25,000.
+> > - On the loss of 360,000, $0.75 \times 360{,}000 = 270{,}000$ is more than the amount of insurance, so the indemnity is 240,000.

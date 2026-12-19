@@ -689,6 +689,11 @@ export interface ShelfFilter {
    * what is for one of the body's exams, and the calculators its list allows.
    */
   body?: ExamBody | null
+  /**
+   * The Society filter: with no exam chosen, what is for any of these
+   * bodies' exams (OR), or a calculator on any of their lists.
+   */
+  bodies?: readonly StoreBody[]
   /** One regional variant of the chosen exam — `6C` — when it has variants. */
   variant?: string | null
   /** What the search bar holds: a name, a seller, an author, an exam. */
@@ -703,13 +708,69 @@ export interface ShelfFilter {
 
 /** Whether any of the free / price / maker filters or a search is on — the shelf then shows every match, not a preview. */
 export function hasRefinement(filter: ShelfFilter): boolean {
-  return !!filter.free || (filter.prices?.length ?? 0) > 0 || (filter.makers?.length ?? 0) > 0 || !!filter.query?.trim()
+  return (filter.bodies?.length ?? 0) > 0 || !!filter.free || (filter.prices?.length ?? 0) > 0 || (filter.makers?.length ?? 0) > 0 || !!filter.query?.trim()
 }
 
 /** Whether an item is for one of a body's exams — or, a calculator, on its list. */
 export function itemMatchesBody(item: StoreItem, body: ExamBody): boolean {
   if (item.type === 'calculator') return item.calculator.approvedBy.includes(body)
   return item.exams.some(key => storeExam(key)?.ladders.includes(body))
+}
+
+/** The societies the Store's Society filter offers, in the order the app lists them everywhere. */
+export type StoreBody = ExamBody | 'CIA'
+export const STORE_BODIES: readonly StoreBody[] = ['SOA', 'CAS', 'CIA']
+
+/** Read the Society filter off the URL (`?society=CAS&society=CIA`), dropping anything else. */
+export function parseSocieties(values: readonly string[]): StoreBody[] {
+  return STORE_BODIES.filter(b => values.includes(b))
+}
+
+/**
+ * Whether an item is for a society: one of its exams stands on that body's
+ * ladder, or, a calculator, the body's list approves it. The CIA sets no exam
+ * the Store carries yet, so nothing matches it until one is transcribed.
+ */
+export function itemMatchesSociety(item: StoreItem, body: StoreBody): boolean {
+  if (body === 'CIA') return item.type !== 'calculator' && item.exams.some(key => (storeExam(key)?.ladders as readonly string[] | undefined)?.includes('CIA'))
+  return itemMatchesBody(item, body)
+}
+
+/**
+ * The Society filter's choices: each body with how many items choosing it
+ * leaves (the other filters applied, the aisle too), and only the bodies
+ * that have something on the shelf.
+ */
+export function societyOptions(items: readonly StoreItem[], filter: ShelfFilter): { value: StoreBody; count: number }[] {
+  const rest: ShelfFilter = { ...filter, bodies: [] }
+  return STORE_BODIES
+    .map(value => ({
+      value,
+      count: items.filter(i => (!filter.aisle || i.aisle === filter.aisle) && itemMatchesFilter(i, rest) && itemMatchesSociety(i, value)).length,
+    }))
+    .filter(o => o.count > 0)
+}
+
+/**
+ * The Exam filter's choices: every exam with something in the aisle under the
+ * other filters (the Society filter narrowing the list to its bodies' ladders),
+ * in ladder order, grouped under the society whose ladder it stands on first.
+ */
+export function examFilterOptions(items: readonly StoreItem[], filter: ShelfFilter): { value: string; label: string; group: string; count: number }[] {
+  const bodies = filter.bodies?.length ? filter.bodies : null
+  const rest: ShelfFilter = { ...filter, exam: null, variant: null, bodies: [] }
+  const pool = items.filter(i => (!filter.aisle || i.aisle === filter.aisle) && itemMatchesFilter(i, rest))
+  const out: { value: string; label: string; group: string; count: number }[] = []
+  for (const exam of STORE_EXAMS) {
+    const ladders = exam.ladders as readonly StoreBody[]
+    if (bodies && !ladders.some(b => bodies.includes(b))) continue
+    const count = pool.filter(i => itemMatchesExam(i, exam.key)).length
+    if (count === 0) continue
+    // P and FM stand on both ladders; they are listed under the first.
+    out.push({ value: exam.key, label: exam.name, group: (bodies ? ladders.find(b => bodies.includes(b)) : ladders[0]) ?? 'SOA', count })
+  }
+  // One heading per society: the ladder interleaves nothing, but a body chosen second must not split the first's run.
+  return STORE_BODIES.flatMap(b => out.filter(o => o.group === b))
 }
 
 /**
@@ -747,6 +808,7 @@ export function itemMatchesFilter(item: StoreItem, filter: ShelfFilter): boolean
   if (filter.exam && !itemMatchesExam(item, filter.exam)) return false
   if (filter.exam && filter.variant && !itemMatchesVariant(item, filter.variant)) return false
   if (!filter.exam && filter.body && !itemMatchesBody(item, filter.body)) return false
+  if (!filter.exam && filter.bodies?.length && !filter.bodies.some(b => itemMatchesSociety(item, b))) return false
   if (filter.query && !itemMatchesQuery(item, filter.query)) return false
   if (filter.free && !isFreeItem(item)) return false
   if (filter.prices?.length) {

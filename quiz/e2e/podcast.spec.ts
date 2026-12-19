@@ -129,6 +129,13 @@ test('closing the player minimises it, and the episode plays on', async ({ page 
   const player = page.getByTestId('podcast-player')
   await expect(player).toBeVisible()
   await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible()
+  // The pill's own buttons: open the player again, or end the episode outright.
+  await player.getByRole('button', { name: 'Open the player' }).click()
+  await expect(panel).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await player.getByRole('button', { name: 'Stop and close the player' }).click()
+  await expect(player).toBeHidden()
 })
 
 test('the player opens on the read-along, the words being read', async ({ page }) => {

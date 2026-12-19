@@ -11,6 +11,7 @@ import type { Back } from '@/hooks/useBack'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { ExamStatusBanner, FloatingSearchBar, FloatingSearchStrip } from '@/components/FloatingSearchBar'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
+import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 
 interface WikiFloatingSearchProps {
   /** The page's concepts and readings. Kept for the page context; the header's search orders by the page's exam. */
@@ -43,6 +44,8 @@ export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLi
   return (
     <>
       {phone && <PlaceHeader lead={phoneLead} back={headerBack ? <HeaderBack back={headerBack} restoreScroll /> : undefined} />}
+      {/* Once the page's title has scrolled away, a scroll up brings back a slim bar naming it. */}
+      {phone && pageTitle && <ScrollUpBar title={pageTitle} back={headerBack} />}
       {(strip || (phone && banner)) && (
         <FloatingSearchBar className={phone ? 'border-b-0' : undefined} banner={banner}>
           {strip && (

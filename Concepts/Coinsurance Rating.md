@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aa87309a56c80aa85f27547539c699fa9255aaa54c67c6d713496334b22bbc80
+  content_hash: sha256:8b17aac983759cbacc6298491f9f8dd234be47f663c3aff5e23321aa2d0e047c
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.206-215 (PDF pp.218-227; pp.210-212 read as page images), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Exam 5 Content Outline, Fall 2026 (Exam_5_CO_2026_F v02), p.4 task A14, sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
@@ -84,11 +84,14 @@ Insurers encourage insurance to value in several ways:
 
 Raising underinsured homes to the ITV the rates assume brings in premium without a rate increase. Because small losses predominate in homeowners, it brings in more premium than added loss. The actuary estimates each initiative's effect on results.
 
-> [!example]- The insurer charges every home the full-ITV rate of $\$6.75$ per $\$1{,}000$. The home above is insured for $\$300{,}000$, and a property estimation tool moves it to its full $\$400{,}000$ at renewal. What happens to its premium and its expected losses? {Example}
-> - At $\$300{,}000$, the premium is $300 \times 6.75 = \$2{,}025$, against expected losses of $\$2{,}600$.
-> - At $\$400{,}000$, the premium is $400 \times 6.75 = \$2{,}700$, against expected losses of $\$2{,}700$.
-> - The premium rises $\$675$, but the expected losses rise only $\$100$.
-> - The underinsured home was $\$575$ short, and **full ITV closes the gap** with no change to the rate.
+> [!example]- What happens to its premium and its expected losses? {Example}
+> The insurer charges every home the full-ITV rate of $\$6.75$ per $\$1{,}000$. The home above is insured for $\$300{,}000$, and a property estimation tool moves it to its full $\$400{,}000$ at renewal.
+>
+> > [!answer]-
+> > - At $\$300{,}000$, the premium is $300 \times 6.75 = \$2{,}025$, against expected losses of $\$2{,}600$.
+> > - At $\$400{,}000$, the premium is $400 \times 6.75 = \$2{,}700$, against expected losses of $\$2{,}700$.
+> > - The premium rises $\$675$, but the expected losses rise only $\$100$.
+> > - The underinsured home was $\$575$ short, and **full ITV closes the gap** with no change to the rate.
 
 > [!trap] The penalty between $F$ and $cV$
 > For a loss above the face value but below the requirement, the penalty is $F - I$, not $L - I$. Without the clause the insured would have received $F$, not $L$. Using $L - I$ there overstates the penalty by $L - F$.

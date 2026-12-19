@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:238dbfb5cdd1f91ffe9dc49a1c1b18aca1d2471801271c35c934de65d10a1992
+  content_hash: sha256:7b5bdeac210df89664cbfdf0378938b053620809a2e8d08834288fcd5bb4cb1e
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.10 printed pp.173-185 (PDF 185-197); Ch.9 p.158 (PDF 170); Ch.12 p.236 (PDF 248); App. F pp.F-1 to F-7 (PDF 415-421), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2.5 pp.16-17 (PDF 26-27); §2.9 pp.27-28 (PDF 37-38); §4.1-4.2 pp.37-38 (PDF 47-48); §5.4.2-5.4.5 pp.50-55 (PDF 60-65); §5.6.2 Tables 10-12 pp.58-60 (PDF 68-70); §6.4 pp.73-74 (PDF 83-84); §9.1 incl. fn.19 pp.89-90 (PDF 99-100) ; §2.3.2 p.9 (PDF 19); §2.10 pp.28-29 (PDF 38-39); §7.2 pp.76-79 (PDF 86-89), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -32,11 +32,14 @@ and the linear predictor is
 
 The fitted mean is the inverse of the link function applied to the linear predictor, $\hat{\mu}_i = g^{-1}(\hat{\eta}_i)$. [[Linear Regression|Linear regression]] is the GLM with a [[Normal Distribution|normal]] response and the identity link, $g(\mu) = \mu$.
 
-> [!example]- A Poisson GLM with a log link models claim frequency. The fitted coefficients are an intercept of $-2.30$, $0.25$ for territory B (territory A is the base level) and $-0.03$ per year of vehicle age. What is the expected frequency for a territory B vehicle that is 5 years old? {Example}
-> - The base level, territory A, has no coefficient, so territory B adds $0.25$ to the linear predictor.
-> - Vehicle age is continuous, so it adds its coefficient multiplied by its value, $-0.03 \times 5 = -0.15$.
-> - The linear predictor is $\hat{\eta} = -2.30 + 0.25 - 0.15 = -2.20$.
-> - The inverse of the log link is the exponential function, so the expected frequency is $e^{-2.20} = 0.1108$.
+> [!example]- What is the expected frequency for a territory B vehicle that is 5 years old? {Example}
+> A Poisson GLM with a log link models claim frequency. The fitted coefficients are an intercept of $-2.30$, $0.25$ for territory B (territory A is the base level) and $-0.03$ per year of vehicle age.
+>
+> > [!answer]-
+> > - The base level, territory A, has no coefficient, so territory B adds $0.25$ to the linear predictor.
+> > - Vehicle age is continuous, so it adds its coefficient multiplied by its value, $-0.03 \times 5 = -0.15$.
+> > - The linear predictor is $\hat{\eta} = -2.30 + 0.25 - 0.15 = -2.20$.
+> > - The inverse of the log link is the exponential function, so the expected frequency is $e^{-2.20} = 0.1108$.
 
 ## Choosing the distribution and the link
 
@@ -69,11 +72,14 @@ A GLM estimates the effects of all the predictors at the same time, so each coef
 
 Because a one-way analysis mixes the effects of correlated variables, its relativity for a variable can differ in size, or even in sign, from the GLM's.
 
-> [!example]- Young drivers are concentrated in the urban territory. A one-way analysis gives the urban territory a frequency relativity of 1.40, and a GLM with driver age and territory gives it 1.15. Why do they differ, and which relativity should be used with the driver age relativities? {Example}
-> - The one-way relativity compares urban and rural frequencies without regard to age, so part of the higher frequency of young drivers shows up as a territory effect.
-> - The GLM estimates territory with driver age held fixed, so its relativity of 1.15 is the effect of territory alone.
-> - Multiplying the one-way relativity of 1.40 by an age relativity would count the young-driver effect twice.
-> - The GLM relativity of 1.15 is the one to use with the GLM's driver age relativities.
+> [!example]- Why do they differ, and which relativity should be used with the driver age relativities? {Example}
+> Young drivers are concentrated in the urban territory. A one-way analysis gives the urban territory a frequency relativity of 1.40, and a GLM with driver age and territory gives it 1.15.
+>
+> > [!answer]-
+> > - The one-way relativity compares urban and rural frequencies without regard to age, so part of the higher frequency of young drivers shows up as a territory effect.
+> > - The GLM estimates territory with driver age held fixed, so its relativity of 1.15 is the effect of territory alone.
+> > - Multiplying the one-way relativity of 1.40 by an age relativity would count the young-driver effect twice.
+> > - The GLM relativity of 1.15 is the one to use with the GLM's driver age relativities.
 
 ## Evaluating a rating variable from GLM output
 
@@ -86,7 +92,9 @@ Each level of a categorical rating variable is reported as a relativity to the b
 
 A level with little exposure has wide standard errors because of its small volume, so its relativity is unreliable. Such a level may be combined with an adjacent level. A level whose band includes 1.00 cannot be distinguished from the base level.
 
-> [!example]- A GLM for frequency gives these results for a rating variable with four ordered levels. Is the variable worth keeping, and how should level 4 be handled? {Example}
+> [!example]- Is the variable worth keeping, and how should level 4 be handled? {Example}
+> A GLM for frequency gives these results for a rating variable with four ordered levels.
+>
 > The coefficients are on the log scale, and the base level is level 1:
 >
 > | Level | Exposure | $\hat{\beta}$ | Standard error |
@@ -96,8 +104,9 @@ A level with little exposure has wide standard errors because of its small volum
 > | 3 | 15,000 | 0.22 | 0.04 |
 > | 4 | 800 | 0.12 | 0.20 |
 >
-> - The relativity of each level is $e^{\hat{\beta}}$, and its band is $e^{\hat{\beta} - 2\text{SE}}$ to $e^{\hat{\beta} + 2\text{SE}}$.
-> - Level 2 has relativity $1.105$ with band $1.041$ to $1.174$, and level 3 has relativity $1.246$ with band $1.150$ to $1.350$.
-> - Levels 1 to 3 increase steadily, and the bands of levels 2 and 3 exclude 1.00, so the variable separates risk where most of the exposure is.
-> - Level 4 has relativity $1.127$, a reversal from level 3, with band $0.756$ to $1.682$, which includes 1.00.
-> - Level 4 has only 800 exposures, so its wide band reflects thin data. The variable is worth keeping, and level 4 should be combined with level 3.
+> > [!answer]-
+> > - The relativity of each level is $e^{\hat{\beta}}$, and its band is $e^{\hat{\beta} - 2\text{SE}}$ to $e^{\hat{\beta} + 2\text{SE}}$.
+> > - Level 2 has relativity $1.105$ with band $1.041$ to $1.174$, and level 3 has relativity $1.246$ with band $1.150$ to $1.350$.
+> > - Levels 1 to 3 increase steadily, and the bands of levels 2 and 3 exclude 1.00, so the variable separates risk where most of the exposure is.
+> > - Level 4 has relativity $1.127$, a reversal from level 3, with band $0.756$ to $1.682$, which includes 1.00.
+> > - Level 4 has only 800 exposures, so its wide band reflects thin data. The variable is worth keeping, and level 4 should be combined with level 3.

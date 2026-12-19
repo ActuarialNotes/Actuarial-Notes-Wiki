@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e9a98e7ff8914dfa91a7670bcf752372ee41e8bbad72cfd689c947a41c6f65bc
+  content_hash: sha256:83a676c956042444a79d7c1d5d789d0a0a9f5cabe38481d0b4dd62cec24e7e22
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
@@ -41,11 +41,14 @@ Assuming a family for the observations given $\Theta$ shortens one estimate. For
 
 - $S^2$ is the sample variance of the risks' claim counts, with divisor $r - 1$.
 
-> [!example]- 100 policyholders have 0, 1, 2 and 3 claims in one year in the numbers 50, 30, 15 and 5. What is the credibility estimate for a policyholder with 3 claims? {Example}
-> - $\bar{X} = (30 + 30 + 15)/100 = 0.75$, so $\hat{v} = 0.75$.
-> - $S^2 = 78.75/99 = 0.7955$, so $\hat{a} = 0.7955 - 0.75 = 0.0455$.
-> - $\hat{k} = 0.75/0.0455 = 16.5$, and $Z = 1/(1 + 16.5) = 0.0571$.
-> - The estimate is $0.0571(3) + 0.9429(0.75) = 0.879$.
+> [!example]- What is the credibility estimate for a policyholder with 3 claims? {Example}
+> 100 policyholders have 0, 1, 2 and 3 claims in one year in the numbers 50, 30, 15 and 5.
+>
+> > [!answer]-
+> > - $\bar{X} = (30 + 30 + 15)/100 = 0.75$, so $\hat{v} = 0.75$.
+> > - $S^2 = 78.75/99 = 0.7955$, so $\hat{a} = 0.7955 - 0.75 = 0.0455$.
+> > - $\hat{k} = 0.75/0.0455 = 16.5$, and $Z = 1/(1 + 16.5) = 0.0571$.
+> > - The estimate is $0.0571(3) + 0.9429(0.75) = 0.879$.
 
 With unequal exposures the same idea carries over with exposure weights, as in [[Bühlmann-Straub Credibility#Estimating the structural parameters|Bühlmann-Straub's estimators]].
 

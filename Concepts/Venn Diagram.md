@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7cf7b8ac1d754f0a5d06c97a047edb197795edcb571c4934e4c8889e0fc503f9
+  content_hash: sha256:d28a4d78366e265902a1a6a2d3ed6191e7acd700dcdb09020cf752f72aff5f71
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 sample space/outcomes/events, Def. 1.2 P(E)=Σ_{ω∈E} m(ω), Examples 1.6-1.9, set operations and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thms 1.2-1.4 and Cor. 1.1 (pp.18-24, PDF pp.26-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §1.2.1 Venn Diagrams (rectangle = universal set S, sets as closed regions), read 2026-11-06, sha256:17ef1be99b65701d11585defc07269bc6c4794f12c04b4d5332b7b4e6128cad9 — https://www.probabilitycourse.com/chapter1/1_2_1_venn.php"
@@ -40,20 +40,23 @@ The region in neither is the complement of the union, so by the [[Axioms of Prob
 
 A count of people in each region works the same way as a probability. Dividing each count by the total gives the region's probability.
 
-> [!example]- An insurer has 100 policyholders. 70 have an auto policy, 40 have a homeowners policy and 20 have both. How many policyholders are in each region of the Venn diagram? {Example}
-> - Let $E$ be "has an auto policy" and $F$ be "has a homeowners policy".
-> - The region in both is given directly: 20.
-> - The auto circle's 70 includes the 20 in both, so auto only is $70 - 20 = 50$.
-> - Homeowners only is $40 - 20 = 20$.
-> - The union is $50 + 20 + 20 = 90$, the same as $70 + 40 - 20$ by the [[Probability Addition Rule|addition rule]].
-> - Neither is $100 - 90 = 10$.
+> [!example]- How many policyholders are in each region of the Venn diagram? {Example}
+> An insurer has 100 policyholders. 70 have an auto policy, 40 have a homeowners policy and 20 have both.
 >
-> | Region | Policyholders |
-> | --- | --- |
-> | auto only | 50 |
-> | both | 20 |
-> | homeowners only | 20 |
-> | neither | 10 |
+> > [!answer]-
+> > - Let $E$ be "has an auto policy" and $F$ be "has a homeowners policy".
+> > - The region in both is given directly: 20.
+> > - The auto circle's 70 includes the 20 in both, so auto only is $70 - 20 = 50$.
+> > - Homeowners only is $40 - 20 = 20$.
+> > - The union is $50 + 20 + 20 = 90$, the same as $70 + 40 - 20$ by the [[Probability Addition Rule|addition rule]].
+> > - Neither is $100 - 90 = 10$.
+> >
+> > | Region | Policyholders |
+> > | --- | --- |
+> > | auto only | 50 |
+> > | both | 20 |
+> > | homeowners only | 20 |
+> > | neither | 10 |
 
 ## Exactly one of two events
 
@@ -63,10 +66,13 @@ The event that exactly one of $E$ and $F$ occurs is the two "only" regions toget
 
 The event that at least one of $E$ and $F$ occurs is their union $E \cup F$. The event that at most one occurs is the complement of $E \cap F$.
 
-> [!example]- An insurer has 100 policyholders. 70 have an auto policy, 40 have a homeowners policy and 20 have both. What is the probability that a policyholder chosen at random has exactly one of the two policies? {Example}
-> - Let $E$ be "has an auto policy" and $F$ be "has a homeowners policy", so $P(E) = 0.70$, $P(F) = 0.40$ and $P(E \cap F) = 0.20$.
-> - The two "only" regions hold $50 + 20 = 70$ policyholders, which agrees with the formula.
-> - The probability of exactly one policy is $0.70 + 0.40 - 2(0.20) = 0.70$.
+> [!example]- What is the probability that a policyholder chosen at random has exactly one of the two policies? {Example}
+> An insurer has 100 policyholders. 70 have an auto policy, 40 have a homeowners policy and 20 have both.
+>
+> > [!answer]-
+> > - Let $E$ be "has an auto policy" and $F$ be "has a homeowners policy", so $P(E) = 0.70$, $P(F) = 0.40$ and $P(E \cap F) = 0.20$.
+> > - The two "only" regions hold $50 + 20 = 70$ policyholders, which agrees with the formula.
+> > - The probability of exactly one policy is $0.70 + 0.40 - 2(0.20) = 0.70$.
 
 ## Venn diagrams of three events
 
@@ -83,12 +89,15 @@ Three events $E$, $F$ and $G$ cut $S$ into eight regions: three in one event onl
 
 Fill a three-event diagram from the centre out. Give each unknown region a symbol, and write each total the question gives as a sum of regions.
 
-> [!example]- In a group of 120 people, 50 read paper $X$, 45 read $Y$ and 40 read $Z$. 20 read only $X$, 25 only $Y$, 15 only $Z$, and 5 read all three. How many read exactly two papers, and how many read none? {Example}
-> - Let $a$, $b$ and $c$ be the numbers who read only $X$ and $Y$, only $X$ and $Z$, and only $Y$ and $Z$.
-> - Each paper's total is the sum of its four regions: $20 + a + b + 5 = 50$, $25 + a + c + 5 = 45$ and $15 + b + c + 5 = 40$.
-> - So $a + b = 25$, $a + c = 15$ and $b + c = 20$.
-> - Adding the three gives $2(a + b + c) = 60$, so $a + b + c = 30$ read exactly two papers.
-> - The seven regions inside the circles hold $20 + 25 + 15 + 30 + 5 = 95$ people, so $120 - 95 = 25$ read none.
+> [!example]- How many read exactly two papers, and how many read none? {Example}
+> In a group of 120 people, 50 read paper $X$, 45 read $Y$ and 40 read $Z$. 20 read only $X$, 25 only $Y$, 15 only $Z$, and 5 read all three.
+>
+> > [!answer]-
+> > - Let $a$, $b$ and $c$ be the numbers who read only $X$ and $Y$, only $X$ and $Z$, and only $Y$ and $Z$.
+> > - Each paper's total is the sum of its four regions: $20 + a + b + 5 = 50$, $25 + a + c + 5 = 45$ and $15 + b + c + 5 = 40$.
+> > - So $a + b = 25$, $a + c = 15$ and $b + c = 20$.
+> > - Adding the three gives $2(a + b + c) = 60$, so $a + b + c = 30$ read exactly two papers.
+> > - The seven regions inside the circles hold $20 + 25 + 15 + 30 + 5 = 95$ people, so $120 - 95 = 25$ read none.
 
 > [!trap] A pairwise count used as an "exactly two" region
 > "30 read $X$ and $Y$" includes the people who read all three papers. If 5 read all three, the region for $X$ and $Y$ only is $30 - 5 = 25$. Putting 30 in that region counts the centre twice.

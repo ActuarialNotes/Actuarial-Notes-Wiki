@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:727bce4def2d5f55b08e15335e0fefefe9add8616cdeba288b43ffa1247d3e7e
+  content_hash: sha256:8d9509b71ef0c4a22063661932a9777fc902cacb32e2df4fcd1f648c4f75134b
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 13 pp. 247-248 (PDF pp. 259-260); Ch. 14 pp. 263-264, 272-274, 283 (PDF pp. 275-276, 284-286, 295), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -23,10 +23,13 @@ verification:
 
 $1/(1 + \text{change in average rate differential})$ is the off-balance factor, the amount the base rate is adjusted to balance the changes in the rate differentials.
 
-> [!example]- The overall indication is +6.0%. New class relativities, applied to the current distribution of exposures, would alone raise premium 3.5%. The current base rate is $\$480$. What is the new base rate? {Example}
-> - The base rate change is $1.060/1.035 = 1.0242$.
-> - The new base rate is $480 \times 1.060/1.035 = \$491.59$.
-> - Applying +6.0% to the base rate as well as the new relativities would deliver $1.06 \times 1.035 = 1.097$, an increase of 9.7%.
+> [!example]- What is the new base rate? {Example}
+> The overall indication is +6.0%. New class relativities, applied to the current distribution of exposures, would alone raise premium 3.5%. The current base rate is $\$480$.
+>
+> > [!answer]-
+> > - The base rate change is $1.060/1.035 = 1.0242$.
+> > - The new base rate is $480 \times 1.060/1.035 = \$491.59$.
+> > - Applying +6.0% to the base rate as well as the new relativities would deliver $1.06 \times 1.035 = 1.097$, an increase of 9.7%.
 
 One further check belongs here: the off-balance is computed on the **current** in-force distribution, which assumes the rate change will not alter the portfolio. If insureds receiving large increases non-renew, the realized average premium change may differ from the target. If the risks that leave are not equally profitable, the shift affects the adequacy of the overall rates.
 
@@ -34,20 +37,26 @@ One further check belongs here: the off-balance is computed on the **current** i
 
 Capping limits how much premium can move. A cap on the change for any level of a rating variable is made up by adjusting the base rate and the other relativities. The capped relativity is set so that its relativity change, times the off-balance factor and the overall change, gives the capped total change.
 
-> [!example]- The target overall change is +15.0%. New relativities for one variable give an off-balance factor of 0.9749. Level 1's relativity moves from 0.8000 to 0.9000, a total change of 26.13%, and management caps any level at +20%. What is Level 1's capped relativity? {Example}
-> - The capped relativity $X$ satisfies $(X/0.8000) \times 0.9749 \times 1.15 = 1.20$.
-> - Solving gives $X = 0.8563$.
-> - The capped premium for Level 1 falls $\$8{,}459$ short, which is made up by raising the base rate $8{,}459/975{,}889 = 0.87\%$ on the other levels' $\$975{,}889$ of premium.
-> - Since the base rate change also reaches Level 1, its capped relativity is reduced by a further 0.87%, so that its total change stays at 20%.
+> [!example]- What is Level 1's capped relativity? {Example}
+> The target overall change is +15.0%. New relativities for one variable give an off-balance factor of 0.9749. Level 1's relativity moves from 0.8000 to 0.9000, a total change of 26.13%, and management caps any level at +20%.
+>
+> > [!answer]-
+> > - The capped relativity $X$ satisfies $(X/0.8000) \times 0.9749 \times 1.15 = 1.20$.
+> > - Solving gives $X = 0.8563$.
+> > - The capped premium for Level 1 falls $\$8{,}459$ short, which is made up by raising the base rate $8{,}459/975{,}889 = 0.87\%$ on the other levels' $\$975{,}889$ of premium.
+> > - Since the base rate change also reaches Level 1, its capped relativity is reduced by a further 0.87%, so that its total change stays at 20%.
 
 ## Premium transition rules
 
 A **premium transition rule** caps any one renewal's change. At a 15% cap, an insured due +20% gets +15% now and $1.20/1.15 - 1 = 4.3\%$ at the next renewal. The base rate must reflect the transition, and the actuary decides whether the target average premium is reached over the whole period or by its end. Long transitions risk overlapping the next rate change. A company may limit any one insured's premium change to reduce the chance that the insured shops for a better deal, and in some jurisdictions a regulation or law limits the increase an insurer may offer a renewing insured.
 
-> [!example]- The indication is +20%, and the insurer phases it over two annual filings, taking +10% now. What second-year change reaches the same level, and what does the delay cost on $\$40{,}000{,}000$ of earned premium? {Example}
-> - The second-year change is $1.20/1.10 - 1 = +9.1\%$.
-> - The cost of phasing is a full year written at an inadequate rate.
-> - The book is $9.1\%$ short for that year, which is $40{,}000{,}000 \times 0.0909 = \$3.64$ million.
+> [!example]- What second-year change reaches the same level, and what does the delay cost on $\$40{,}000{,}000$ of earned premium? {Example}
+> The indication is +20%, and the insurer phases it over two annual filings, taking +10% now.
+>
+> > [!answer]-
+> > - The second-year change is $1.20/1.10 - 1 = +9.1\%$.
+> > - The cost of phasing is a full year written at an inadequate rate.
+> > - The book is $9.1\%$ short for that year, which is $40{,}000{,}000 \times 0.0909 = \$3.64$ million.
 
 ## Approximated average rate differential
 
@@ -57,10 +66,10 @@ Where the detailed data for extension of exposures are not available, the propos
 
 Rate adequacy is not only achieved through rate. Where a full increase is unavailable, the same gap can be closed by [[Non-Pricing Solutions|non-pricing solutions]]:
 
-- reducing **expenses**, fixed or variable;
-- tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate;
-- changing **coverage**, for example by raising deductibles or adding exclusions;
-- better **loss control**, for example medical management and return-to-work programs in workers compensation.
+- reducing **expenses**, fixed or variable
+- tightening **underwriting** criteria or non-renewing policies whose premium is grossly inadequate
+- changing **coverage**, for example by raising deductibles or adding exclusions
+- better **loss control**, for example medical management and return-to-work programs in workers compensation
 
 ## Competitive comparisons and communication
 

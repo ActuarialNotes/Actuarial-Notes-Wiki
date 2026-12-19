@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { drawSessionQuiz, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
+import { drawSessionQuiz, movableConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
 
 function q(id: string, concepts: string[]): Question {
   return {
@@ -25,6 +25,8 @@ const standings = [
   { name: 'Delta', state: 'new' as const },
 ]
 
+const NOW = new Date('2026-11-21T12:00:00Z')
+
 function input(over: Partial<SessionDrawInput> = {}): SessionDrawInput {
   return {
     questions: [
@@ -41,6 +43,10 @@ function input(over: Partial<SessionDrawInput> = {}): SessionDrawInput {
     fill: false,
     seenIds: new Set(),
     standings,
+    // Windows: a day at New (Gamma, Delta), 3 days at Level 1 (Beta), 7 at
+    // Level 2 (Alpha). 2026-11-20 is too recent for Alpha and Beta, 2026-10-01
+    // fresh for everything.
+    now: NOW,
     ...over,
   }
 }
@@ -70,7 +76,11 @@ describe('drawSessionQuiz', () => {
   })
 
   it('counts the concepts a miss is on as covered', () => {
-    const d = drawSessionQuiz(input({ questions: withMiss(), fix: [{ id: 'm1', concept: 'Alpha' }] }))
+    const d = drawSessionQuiz(input({
+      questions: withMiss(),
+      fix: [{ id: 'm1', concept: 'Alpha' }],
+      history: new Map([['m1', missed('2026-10-01T00:00:00Z')]]),
+    }))
     expect(d.fix[0].covered.map(i => d.concepts[i].name).sort()).toEqual(['Alpha', 'Beta'])
     // Only Gamma and Delta are left: q2 or q1 for Gamma, q3 for Delta.
     expect(coverIds(d)).toHaveLength(2)
@@ -84,13 +94,15 @@ describe('drawSessionQuiz', () => {
       fix: [{ id: 'm1', concept: 'Alpha' }],
       learn: [],
       review: ['Alpha', 'Beta'],
+      history: new Map([['m1', missed('2026-10-01T00:00:00Z')]]),
     }))
     expect(d.ids).toEqual(['m1'])
     expect(d.picks).toHaveLength(0)
   })
 
   it('does not ask a question answered right again while another covers its concept', () => {
-    const d = drawSessionQuiz(input({ history: new Map([['q1', right('2026-11-01T00:00:00Z')]]) }))
+    // Yesterday's q1 would still move Gamma (New), but q2 does that and was never answered.
+    const d = drawSessionQuiz(input({ history: new Map([['q1', right('2026-11-20T00:00:00Z')]]) }))
     expect(d.ids).not.toContain('q1')
     expect(d.picks.some(p => p.repeat)).toBe(false)
     expect(new Set(d.picks.flatMap(p => p.covered)).size).toBe(d.concepts.length)
@@ -98,22 +110,49 @@ describe('drawSessionQuiz', () => {
 
   it('asks a question answered right again when nothing else covers the concept, the longest ago first', () => {
     const d = drawSessionQuiz(input({
-      questions: [...input().questions, q('q6', ['Delta'])],
+      questions: [...input().questions, q('q6', ['Beta'])],
       history: new Map([
-        ['q3', right('2026-11-20T00:00:00Z')],
-        ['q6', right('2026-10-01T00:00:00Z')],
+        ['q4', right('2026-11-20T00:00:00Z')],
+        ['q6', right('2026-11-19T00:00:00Z')],
       ]),
     }))
-    const delta = d.picks.find(p => p.covered.some(i => d.concepts[i].name === 'Delta'))
-    expect(delta).toMatchObject({ id: 'q6', repeat: true })
-    expect(d.ids).not.toContain('q3')
+    const beta = d.picks.find(p => p.covered.some(i => d.concepts[i].name === 'Beta'))
+    expect(beta).toMatchObject({ id: 'q6', repeat: true })
+    expect(d.ids).not.toContain('q4')
   })
 
-  it('treats a question missed last time like a fresh one, and keeps the fewest', () => {
-    // q1 was missed: it still covers two concepts at once, so it is taken.
-    const d = drawSessionQuiz(input({ history: new Map([['q1', missed('2026-11-01T00:00:00Z')]]) }))
+  it('treats a question answered outside the window like a fresh one, and keeps the fewest', () => {
+    // q1 was answered long ago: it still covers two concepts at once, so it is taken.
+    const d = drawSessionQuiz(input({ history: new Map([['q1', missed('2026-10-01T00:00:00Z')]]) }))
     expect(coverIds(d)[0]).toBe('q1')
     expect(d.ids).toHaveLength(3)
+  })
+
+  it('reaches for a question missed inside the window only when nothing else covers its concept', () => {
+    const d = drawSessionQuiz(input({ history: new Map([['q1', missed('2026-11-20T00:00:00Z')]]) }))
+    expect(d.ids).not.toContain('q1')
+    expect(d.picks.some(p => p.repeat)).toBe(false)
+  })
+
+  it('asks a miss from inside the window but lets it cover nothing', () => {
+    const d = drawSessionQuiz(input({
+      questions: withMiss(),
+      fix: [{ id: 'm1', concept: 'Alpha' }],
+      history: new Map([['m1', missed('2026-11-20T00:00:00Z')]]),
+    }))
+    expect(d.fix[0].covered).toEqual([])
+    expect(d.ids[0]).toBe('m1')
+    // Alpha and Beta still need a question each that moves them.
+    const covered = new Set(d.picks.flatMap(p => p.covered).map(i => d.concepts[i].name))
+    expect(covered).toEqual(new Set(['Alpha', 'Beta', 'Gamma', 'Delta']))
+  })
+
+  it('covers a concept only with a question that credits it', () => {
+    // q1 is tagged with Alpha and Gamma but credits only Alpha: Gamma needs q2.
+    const credited = input().questions.map(x => (x.id === 'q1' ? { ...x, credited: [x.wiki_link[0]] } : x))
+    const d = drawSessionQuiz(input({ questions: credited }))
+    const gamma = d.picks.find(p => p.covered.some(i => d.concepts[i].name === 'Gamma'))
+    expect(gamma?.id).toBe('q2')
   })
 
   it('puts a question answered today after one answered right before', () => {
@@ -130,9 +169,35 @@ describe('drawSessionQuiz', () => {
     const d = drawSessionQuiz(input({
       fill: true,
       count: 5,
-      history: new Map([['q5', right('2026-11-01T00:00:00Z')]]),
+      history: new Map([['q5', right('2026-11-20T00:00:00Z')]]),
     }))
     const fills = d.picks.filter(p => p.phase === 'fill')
     expect(fills.map(p => [p.id, p.repeat])).toEqual([['q2', false], ['q5', true]])
+  })
+
+  it('lets a miss cover only the concepts its window has passed for', () => {
+    // Four days on: past Beta's 3 (Level 1), not Alpha's 7 (Level 2).
+    const d = drawSessionQuiz(input({
+      questions: withMiss(),
+      fix: [{ id: 'm1', concept: 'Alpha' }],
+      history: new Map([['m1', missed('2026-11-17T00:00:00Z')]]),
+    }))
+    expect(d.fix[0].covered.map(i => d.concepts[i].name)).toEqual(['Beta'])
+  })
+})
+
+describe('movableConcepts', () => {
+  const qs = [q('q1', ['Alpha']), q('q2', ['Beta']), q('q3', ['Gamma'])]
+
+  it('is every concept some question would move', () => {
+    expect(movableConcepts(qs, standings, new Map(), new Set(), NOW)).toEqual(new Set(['alpha', 'beta', 'gamma']))
+  })
+
+  it('leaves out a concept whose questions were all answered too recently for its level, or today', () => {
+    const history = new Map([
+      ['q1', right('2026-11-17T00:00:00Z')], // 4 days: Alpha is Level 2, 7 days
+      ['q2', right('2026-11-17T00:00:00Z')], // 4 days: Beta is Level 1, 3 days
+    ])
+    expect(movableConcepts(qs, standings, history, new Set(['q3']), NOW)).toEqual(new Set(['beta']))
   })
 })

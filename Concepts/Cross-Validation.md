@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9277cfe95d9950ddbd253035ad8e5f076140106daa90fc67482ee15b1566e0fd
+  content_hash: sha256:09668a60076ff3729171ccf636d422b6dbe430fbab41ab15bf2012f43d449bb5
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §5.1.2-5.1.4 printed pp.202-206 (PDF pp.211-215); §6.1.3 printed p.232 (PDF p.240); §6.5.3 lab printed p.271 (PDF p.279), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §4.3.1 Train and Test PDF p.50; §4.3.4 Cross Validation PDF pp.51-52, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -36,11 +36,14 @@ The prediction for each observation must come from the fit that left it out. LOO
 - $\hat{y}_i$ is the fitted value of observation $i$ from the fit to all the data.
 - $h_i$ is the leverage of observation $i$, the $i$th diagonal element of the [[Hat Matrix|hat matrix]].
 
-> [!example]- A least squares line fitted to $x = 1, 2, 3, 4$ and $y = 3, 7, 6, 10$ is $\hat{y} = 1.5 + 2x$, and the leverages are 0.7, 0.3, 0.3 and 0.7. What are the training MSE and the LOOCV estimate of the test MSE? {Example}
-> - The fitted values are 3.5, 5.5, 7.5 and 9.5, so the residuals are $-0.5$, $1.5$, $-1.5$ and $0.5$.
-> - The training MSE is $(0.25 + 2.25 + 2.25 + 0.25)/4 = 1.25$.
-> - Dividing each residual by $1 - h_i$ gives $-1.667$, $2.143$, $-2.143$ and $1.667$.
-> - The LOOCV estimate is $\left[2(1.667)^2 + 2(2.143)^2\right]/4 = 3.68$.
+> [!example]- What are the training MSE and the LOOCV estimate of the test MSE? {Example}
+> A least squares line fitted to $x = 1, 2, 3, 4$ and $y = 3, 7, 6, 10$ is $\hat{y} = 1.5 + 2x$, and the leverages are 0.7, 0.3, 0.3 and 0.7.
+>
+> > [!answer]-
+> > - The fitted values are 3.5, 5.5, 7.5 and 9.5, so the residuals are $-0.5$, $1.5$, $-1.5$ and $0.5$.
+> > - The training MSE is $(0.25 + 2.25 + 2.25 + 0.25)/4 = 1.25$.
+> > - Dividing each residual by $1 - h_i$ gives $-1.667$, $2.143$, $-2.143$ and $1.667$.
+> > - The LOOCV estimate is $\left[2(1.667)^2 + 2(2.143)^2\right]/4 = 3.68$.
 
 ## $k$-fold cross-validation
 
@@ -52,10 +55,13 @@ $k$-fold cross-validation divides the observations at random into $k$ folds of a
 
 Each training set holds the fraction $(k - 1)/k$ of the data. LOOCV is the special case $k = n$. The usual choices are $k = 5$ and $k = 10$, which need only 5 or 10 fits instead of $n$.
 
-> [!example]- Five candidate models have 10-fold cross-validated MSEs of 530, 430, 395, 415 and 470, and training MSEs of 520, 410, 350, 320 and 305. Which model is chosen? {Example}
-> - The training MSE falls with every added term, so it cannot choose between the models.
-> - The cross-validated MSE is smallest for model 3, at 395.
-> - Model 3 is chosen. Models 4 and 5 have lower training MSEs but higher cross-validated MSEs, because they overfit.
+> [!example]- Which model is chosen? {Example}
+> Five candidate models have 10-fold cross-validated MSEs of 530, 430, 395, 415 and 470, and training MSEs of 520, 410, 350, 320 and 305.
+>
+> > [!answer]-
+> > - The training MSE falls with every added term, so it cannot choose between the models.
+> > - The cross-validated MSE is smallest for model 3, at 395.
+> > - Model 3 is chosen. Models 4 and 5 have lower training MSEs but higher cross-validated MSEs, because they overfit.
 
 ## Bias and variance of the estimates
 

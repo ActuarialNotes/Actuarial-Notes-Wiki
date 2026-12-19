@@ -12,6 +12,13 @@ Every concept in the quiz system moves through a five-state mastery ladder. The 
 | **Level 3** | Mastered — answered correctly three or more times |
 | **Forgotten** | Mastery was lost due to inactivity or a run of failures |
 
+## What an answer counts for
+
+Two rules decide whether an answer moves a level at all (`quiz/src/lib/masteryCredit.ts`, 2026-12-16):
+
+- **A question moves its main concept, not everything it is tagged with.** A question is tagged with two to six concepts as often as not, but it mainly tests one: the concept its `topic` names, else its first link (in 4,339 of the bank's 4,426 questions those are the same). An answer moves that concept, and with it any tagged concept that fewer than five questions in the same bank mainly test (`MIN_MAIN_QUESTIONS`): more than half of the tagged concepts (1,144 of 2,203) are never a question's main one, and crediting main concepts alone would have left them at New for good, or unable to reach Level 3 with so few questions to answer. The other tagged concepts are not touched. Nothing is written into a question file, which would put its fact check out of date; the bank's parser works the credited links out (`withCreditedLinks`) and carries them on the question as `credited`. A question made outside the parsed bank — a Tutor part, which already carries only its own concepts — credits everything it is tagged with. `masteryCredit.test.ts` holds the bank to one rule: every concept a bank tags is credited by some question in it.
+- **Only a fresh answer moves a level.** A question answered again too soon is remembered, not worked out: a right answer on it ends a run of misses and does nothing else — no count, no level, no reset of the decay clock. How soon is too soon depends on the concept's level (`FRESH_AFTER_DAYS`, `isFreshFor`): the same day at New or Forgotten, under **3 days** at Level 1, **7** at Level 2 and **14** at Level 3. Each is shorter than the time the level takes to fade (7, 14 and 30 days), so one question answered at growing gaps (days 1, 4 and 11) can carry a concept to Level 3, while the same quiz taken every day earns nothing past the first. A single window of 21 days, the first version of this rule (2026-12-16 to 2026-12-18), came back after the level it gave had faded, so a concept needed three different questions to reach Level 3 and a quarter of Exam P's concepts never could; a simulation of six kinds of learner showed the syllabus bar topping out near 78%. When each question was last answered comes from the account's `question_responses` (signed in) and this browser's own record (`actuarial_question_answered_v1`, kept for the window only), the later of the two; a quiz finished signed out keeps it on the stored session (`answeredBefore`), so the sync at sign-in judges freshness as the quiz did. This covers Fix mistakes, *Try a similar one* and any question asked again.
+
 ## Advancing Through the Levels
 
 Correct answers move a concept up the ladder. A few rules keep the progression meaningful:
@@ -21,9 +28,19 @@ Correct answers move a concept up the ladder. A few rules keep the progression m
 - **Level 2 → Level 3**: At least 3 total correct answers. Difficulty does not matter — an earlier version of the ladder also required one hard-difficulty correct answer, but many concepts have no hard question in the bank, which made Level 3 unreachable for them. Question difficulty is still recorded (`hard_correct_count`) as a statistic and still weights XP; it just doesn't gate promotion.
 - **One advance per day**: A concept can only move up one level per calendar day — your *local* day, the same one the study plan schedules in — regardless of how many questions you answer. If you answer a concept correctly multiple times in a session, the later answers still count toward your totals — they just don't trigger another level jump until tomorrow.
 
+## Falling Back: A Miss
+
+A second wrong answer in a row, on a fresh question, drops a concept **one level** — Level 3 to Level 2, Level 2 to Level 1 — when all of these hold:
+
+- the concept was learned on an earlier day (a level reached today is not taken back on the same day),
+- it is the second miss of a run, so one slip drops nothing, a run of misses drops it once, and the rule below takes it from there (in the simulation, dropping on one miss took a learner who already knew Exam P down 34 to 52 times in 60 days, mostly on slips),
+- and the lower level's decay window since the last right answer is still open (under 14 days for Level 3, under 7 for Level 2). Past it, decay would take the concept down a second level the moment it is next read, so the miss drops nothing and decay does the work.
+
+Level 1 never drops this way. The next fresh right answer earns the level back (the count still stands).
+
 ## Falling Back: Failures
 
-Three consecutive incorrect answers on a concept that you previously learned (Level 1 or above) drop it to **Forgotten**. This only triggers if the concept was learned on a prior day; a concept you first encountered today cannot be forgotten in the same session.
+Three consecutive incorrect answers (fresh or not) on a concept that you previously learned (Level 1 or above) drop it to **Forgotten**. This only triggers if the concept was learned on a prior day; a concept you first encountered today cannot be forgotten in the same session.
 
 A forgotten concept re-enters the ladder on your next correct answer, just like a new one — you earn Level 3 back from scratch.
 

@@ -2,11 +2,14 @@
 // group or a post in the redesign's popup. Each is the same shape: the facts
 // as an outlined list, the page's own words, then one filled button out to
 // where the thing lives. An event's organiser and a group's next meeting are
-// rows of the list that open the other popup.
+// rows of the list that open the other popup, laid over this one with a row
+// back to it (`back`), so the reader never loses the popup they were on.
 //
 // Under the button out sit the reader's own: on an event, a **reply** (Going,
 // Interested, Not going — the first two put it on the Following list and the
-// reader's calendar); on a group, **Follow** (its meetings then join both) and
+// reader's calendar) with the calendar button beside it, and nothing else: the
+// Where row unfolds the map in the popup and the organiser's page is the foot line's link,
+// so an event has two rows of buttons, not five; on a group, **Follow** (its meetings then join both) and
 // **View its calendar**; and on either, **Add to calendar**
 // (Google Calendar, Outlook, or an iCalendar file for Apple Calendar and the
 // rest — `lib/community/calendar.ts`). Both are outlined: the button out stays
@@ -36,6 +39,7 @@ import {
   type CommunityPlace,
   type Home,
 } from '@/lib/community/places'
+import { eventPhoto, placePhoto, type CommunityPhoto } from '@/lib/community/photos'
 import { kindColour, kmLabel } from '@/lib/community/screen'
 import { KindDot } from './CommunityRows'
 import type { StudyLinks } from '@/lib/community/studyLinks'
@@ -46,6 +50,34 @@ import { cn } from '@/lib/utils'
 
 const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
 const FACT = 'flex min-h-[48px] w-full items-center justify-between gap-4 px-4 py-2.5 text-[15px]'
+
+/**
+ * A photo of the place, above the title: the venue, or the city when the venue
+ * has none (lib/community/photos.ts). The line under it credits the
+ * photographer and licence, linked to the file on Commons, and names the city
+ * when the photo is of the city rather than the venue.
+ */
+function PlacePhoto({ photo }: { photo: CommunityPhoto }) {
+  return (
+    <figure className="flex flex-col gap-1.5" data-testid="community-photo">
+      <img
+        src={photo.src}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.of === 'venue' ? photo.shows : `${photo.shows}, the city`}
+        loading="eager"
+        decoding="async"
+        className="aspect-[16/9] w-full rounded-[14px] border-[1.5px] border-foreground bg-foreground/5 object-cover"
+      />
+      <figcaption className="text-xs leading-snug">
+        {photo.of === 'city' && `${photo.shows} · `}
+        <a href={photo.file} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          Photo{photo.artist ? `: ${photo.artist}` : ''}, {photo.license}
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
 
 /** The facts: one outlined list, a label and its value on each row. */
 function Facts({ children }: { children: ReactNode }) {
@@ -71,19 +103,21 @@ function Fact({ label, children, stacked = false }: { label: string; children: R
 }
 
 /** A fact that opens something: the other popup. */
-function FactButton({ label, children, onClick, testId }: { label: string; children: ReactNode; onClick: () => void; testId?: string }) {
+function FactButton({ label, children, onClick, testId, ariaLabel, icon, expanded }: { label: string; children: ReactNode; onClick: () => void; testId?: string; ariaLabel?: string; icon?: ReactNode; expanded?: boolean }) {
   return (
     <div>
       <button
         type="button"
         onClick={onClick}
         data-testid={testId}
+        aria-label={ariaLabel}
+        aria-expanded={expanded}
         className={cn(FACT, 'text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
       >
         <dt className="shrink-0 font-semibold">{label}</dt>
         <dd className="flex items-center gap-1 text-right">
           {children}
-          <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
+          {icon ?? <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
         </dd>
       </button>
     </div>
@@ -95,15 +129,23 @@ const isLong = (text: string) => text.length > 28
 
 const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
 
-/** The secondary button: the place on the Community map, the popup closed. */
-function ViewInMap({ onClick }: { onClick: () => void }) {
+/** The secondary button: the place on a map, unfolded in the popup. */
+function ViewInMap({ shown, onToggle }: { shown: boolean; onToggle: () => void }) {
   return (
-    <button type="button" onClick={onClick} data-testid="community-view-in-map" className={SECONDARY}>
+    <button type="button" onClick={onToggle} aria-expanded={shown} data-testid="community-view-in-map" className={SECONDARY}>
       <MapPin className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-      View in map
+      {shown ? 'Hide the map' : 'View in map'}
     </button>
   )
 }
+
+/** A popup's map, unfolded under the row that opened it: the reader never leaves the popup. */
+function PopupMap({ children }: { children: ReactNode }) {
+  return <div data-testid="community-popup-map">{children}</div>
+}
+
+/** What a popup opened from another popup is given: the way back to it. */
+export type PopupBack = { label: string; onBack: () => void }
 
 function OutLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -200,10 +242,16 @@ export function EventPopup({
   reply,
   onReply,
   onOpenHost,
-  onViewInMap,
+  map,
+  people,
+  back,
   onClose,
 }: {
   event: CommunityEvent
+  /** The popup this one was opened from. */
+  back?: PopupBack
+  /** The readers going, as a face pile (components/community/People.tsx), from three up. */
+  people?: ReactNode
   /** The reader's reply, if they have given one. */
   reply: Rsvp | null
   onReply: (r: Rsvp) => void
@@ -214,28 +262,46 @@ export function EventPopup({
   /** YYYY-MM-DD, for where registration stands. */
   today: string
   onOpenHost: () => void
-  /** Shows the venue on the map; absent for an event held online. */
-  onViewInMap?: () => void
+  /** The venue on a map, unfolded by the Where row; absent for an event held online. */
+  map?: ReactNode
   onClose: () => void
 }) {
   const titleId = useId()
   const [calendars, setCalendars] = useState(false)
+  const [mapShown, setMapShown] = useState(false)
   const where = event.virtual || !event.location ? 'Online' : [event.venue, event.location.city].filter(Boolean).join(', ')
   const distance = home && !event.virtual ? kmLabel(km) : null
   const reg = event.registration
   const status = registrationStatus(event, today)
   // The one filled button goes where the reader signs up, while they still can.
   const register = reg?.url && status?.state !== 'closed' ? reg.url : null
+  const photo = eventPhoto(event)
+  // The venue's row opens the map, rather than a button of its own.
+  const mappable = !!map && !event.virtual && !!event.location
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={onClose} labelledBy={titleId} back={back}>
+      {photo && <PlacePhoto photo={photo} />}
       <PopupTitle id={titleId}>{event.title}</PopupTitle>
       <Facts>
         <Fact label="When">{eventDateLabel(event.start, event.end)}</Fact>
         {event.time && <Fact label="Time">{event.time}</Fact>}
-        <Fact label="Where">
-          {where}
-          {event.hybrid && !event.virtual && <span className="block">or online</span>}
-        </Fact>
+        {mappable ? (
+          <FactButton label="Where" onClick={() => setMapShown(s => !s)} testId="community-view-in-map"
+            ariaLabel={`${where}. ${mapShown ? 'Hide the map' : 'View in map'}`}
+            expanded={mapShown}
+            icon={<MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
+          >
+            <span>
+              {where}
+              {event.hybrid && <span className="block">or online</span>}
+            </span>
+          </FactButton>
+        ) : (
+          <Fact label="Where">
+            {where}
+            {event.hybrid && !event.virtual && <span className="block">or online</span>}
+          </Fact>
+        )}
         {distance && <Fact label={`From ${home!.label}`}>{distance}</Fact>}
         {host ? (
           <FactButton label="Organiser" onClick={onOpenHost} testId="community-event-host">
@@ -248,6 +314,8 @@ export function EventPopup({
           <Fact label="Organiser">{event.host}</Fact>
         )}
       </Facts>
+      {mappable && mapShown && <PopupMap>{map}</PopupMap>}
+      {people}
       <p className="text-base leading-normal">{event.summary}</p>
       {(event.audience || event.cost || event.credits || reg) && (
         <section aria-labelledby={`${titleId}-signup`} className="flex flex-col gap-2" data-testid="community-event-signup">
@@ -267,27 +335,34 @@ export function EventPopup({
           {reg && <p className="text-base leading-normal">{reg.how}</p>}
         </section>
       )}
-      {register ? (
-        <>
-          <OutLink href={register}>Register</OutLink>
-          {register !== event.url && (
-            <a href={event.url} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
-              Open the organiser’s page
-              <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-            </a>
+      <OutLink href={register ?? event.url}>{register ? 'Register' : 'Open the organiser’s page'}</OutLink>
+      <div className="flex gap-2">
+        <div className="min-w-0 flex-1">
+          <RsvpChoice reply={reply} onReply={onReply} what={event.title} />
+        </div>
+        <button
+          type="button"
+          aria-expanded={calendars}
+          aria-label="Add to calendar"
+          title="Add to calendar"
+          onClick={() => setCalendars(c => !c)}
+          data-testid="community-add-calendar"
+          className={cn(
+            'inline-flex w-[50px] shrink-0 items-center justify-center rounded-3xl border-[1.5px] border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            calendars ? 'bg-foreground text-ground' : 'hover:bg-foreground/5',
           )}
-        </>
-      ) : (
-        <OutLink href={event.url}>Open the organiser’s page</OutLink>
-      )}
-      {onViewInMap && !event.virtual && event.location && <ViewInMap onClick={onViewInMap} />}
-      <RsvpChoice reply={reply} onReply={onReply} what={event.title} />
-      <button type="button" aria-expanded={calendars} onClick={() => setCalendars(c => !c)} className={EDGE} data-testid="community-add-calendar">
-        <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
-        Add to calendar
-      </button>
+        >
+          <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+        </button>
+      </div>
       {calendars && <CalendarChoices event={event} />}
-      <p className="text-sm">From the organiser’s page, read {readOn(event.checked)}. Check the dates there before you go.</p>
+      <p className="text-sm">
+        From{' '}
+        <a href={event.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" data-testid="community-organiser-page">
+          the organiser’s page
+        </a>
+        , read {readOn(event.checked)}. Check the dates there before you go.
+      </p>
     </Popup>
   )
 }
@@ -336,11 +411,20 @@ export function GroupPopup({
   onFollow,
   meetings,
   onOpenNext,
-  onViewInMap,
+  map,
   onViewCalendar,
+  people,
+  media,
+  back,
   onClose,
 }: {
   place: CommunityPlace
+  /** The popup this one was opened from. */
+  back?: PopupBack
+  /** The readers following, as a face pile, from three up. */
+  people?: ReactNode
+  /** Its newest episodes, videos or articles, when it publishes a feed (components/community/Media.tsx). */
+  media?: ReactNode
   /** Opens the Calendar tab on this group's meetings. */
   onViewCalendar: () => void
   following: boolean
@@ -353,13 +437,17 @@ export function GroupPopup({
   stats?: GroupStats | null
   now: Date
   onOpenNext: () => void
-  /** Shows where it meets on the map; absent for a group with no city. */
-  onViewInMap?: () => void
+  /** Where it meets, on a map unfolded in the popup; absent for a group with no city. */
+  map?: ReactNode
   onClose: () => void
 }) {
   const titleId = useId()
+  const photo = placePhoto(place)
+  const [mapShown, setMapShown] = useState(false)
+  const mappable = !!map && !!place.location
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={onClose} labelledBy={titleId} back={back}>
+      {photo && <PlacePhoto photo={photo} />}
       <PopupTitle id={titleId}>{place.name}</PopupTitle>
       <Facts>
         <Fact label="Kind">
@@ -382,7 +470,9 @@ export function GroupPopup({
         )}
       </Facts>
       {stats && <GroupFigures stats={stats} now={now} />}
+      {people}
       <p className="text-base leading-normal">{place.description}</p>
+      {media}
       <OutLink href={place.url}>Visit {place.short ?? place.name}</OutLink>
       {place.eventsUrl && (
         <a href={place.eventsUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY}>
@@ -390,7 +480,8 @@ export function GroupPopup({
           <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         </a>
       )}
-      {onViewInMap && place.location && <ViewInMap onClick={onViewInMap} />}
+      {mappable && <ViewInMap shown={mapShown} onToggle={() => setMapShown(s => !s)} />}
+      {mappable && mapShown && <PopupMap>{map}</PopupMap>}
       <button type="button" onClick={onViewCalendar} className={SECONDARY} data-testid="community-group-view-calendar">
         <CalendarDays className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         View its calendar

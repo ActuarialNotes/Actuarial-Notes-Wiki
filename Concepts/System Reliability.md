@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ed0d37f98545215289882576ffb63deca7309243aa4ba1f409b6a6f17633d561
+  content_hash: sha256:158e2eb0f4e02e6e4669b71cd29b122658274053cde4714b83b957ecf35db7df
   sources:
     - "Jensen & Bard, Operations Research Models and Methods (Univ. of Texas at Austin ORMM supplement), Ch. 26 'Reliability' (5/28/02): structure function and R = P{phi(X)=1} = E[phi(X)] with independent components PDF p.2; series and parallel structure functions and reliabilities eqs (2)-(5) PDF pp.3-4; k-out-of-n eq. (6) and binomial reliability eq. (7), 2-of-3 with p = 0.9 -> 0.972 PDF pp.4-5; minimal paths/cuts and structure functions from them eqs (9)-(11) PDF pp.8-9; bounds R_U = 1 - prod_j(1 - prod_{i in P_j} p_i), R_L = prod_j(1 - prod_{i in C_j} q_i), Example 4 (2-of-3 minimal paths and cuts are the three pairs) and 'lower bound better when reliabilities are high' PDF pp.15-16, sha256:4dc0c5592ed88249e31a90b2dedc12b9bfc355cba4262dc36ee757daa4d67a3d - https://utw11041.utweb.utexas.edu/ORMM/supplements/units/reliability/reliability.pdf"
     - "Rausand, System Reliability Theory (Wiley 2004) course slides, NTNU RAMS Group, Ch. 3 'Structure Analysis': k-out-of-n structure, noon = series, 1oon = parallel PDF pp.8-9; minimal path and cut sets of the bridge {1,4},{2,5},{1,3,5},{2,3,4} / {1,2},{4,5},{1,3,5},{2,3,4} PDF pp.14-17; pivotal decomposition phi(x) = x_i phi(1_i,x) + (1-x_i) phi(0_i,x) PDF p.25, sha256:e7e0e27e5ba2e4647b0280b7650cc6f8ce06f5a1cad591bc036ce9a818adc624 - https://www.ntnu.edu/documents/624876/1277590549/chapt03-structure.pdf/ce525e3b-3f22-43c8-9ed3-d1dcba174742"
@@ -50,9 +50,12 @@ With $n$ identical components of reliability $p$, the reliability is $1 - (1 - p
 
 A system built of series and parallel blocks is reduced one block at a time. Each block is replaced by a single component with the block's reliability, and the blocks are then combined in series or in parallel.
 
-> [!example]- Components 1 and 2 are in parallel, and that block is in series with component 3. Each component functions with probability 0.9, independently. What is the reliability of the system? {Example}
-> - The parallel block functions with probability $1 - (0.1)(0.1) = 0.99$.
-> - The block is in series with component 3, so the system functions with probability $0.99 \times 0.9 = 0.891$.
+> [!example]- What is the reliability of the system? {Example}
+> Components 1 and 2 are in parallel, and that block is in series with component 3. Each component functions with probability 0.9, independently.
+>
+> > [!answer]-
+> > - The parallel block functions with probability $1 - (0.1)(0.1) = 0.99$.
+> > - The block is in series with component 3, so the system functions with probability $0.99 \times 0.9 = 0.891$.
 
 ## $k$-out-of-$n$ systems
 
@@ -62,17 +65,20 @@ A $k$-out-of-$n$ system functions when at least $k$ of its $n$ components functi
 
 A series system is an $n$-out-of-$n$ system, and a parallel system is a 1-out-of-$n$ system.
 
-> [!example]- A claims platform runs on three servers and stays up while at least two of them are running. Each server is running with probability 0.9, independently. What is the reliability of the platform? {Example}
-> - The platform is a 2-out-of-3 system, so it is up when 2 or 3 servers are running.
-> - The probability is
+> [!example]- What is the reliability of the platform? {Example}
+> A claims platform runs on three servers and stays up while at least two of them are running. Each server is running with probability 0.9, independently.
 >
-> $$
-> \begin{aligned}
-> r(0.9) &= \binom{3}{2}(0.9)^2(0.1) + \binom{3}{3}(0.9)^3 \\
-> &= 0.243 + 0.729 \\
-> &= 0.972
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - The platform is a 2-out-of-3 system, so it is up when 2 or 3 servers are running.
+> > - The probability is
+> >
+> > $$
+> > \begin{aligned}
+> > r(0.9) &= \binom{3}{2}(0.9)^2(0.1) + \binom{3}{3}(0.9)^3 \\
+> > &= 0.243 + 0.729 \\
+> > &= 0.972
+> > \end{aligned}
+> > $$
 
 ## Minimal path sets and minimal cut sets
 

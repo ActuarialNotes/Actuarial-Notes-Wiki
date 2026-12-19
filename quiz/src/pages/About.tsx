@@ -72,7 +72,10 @@ function HowItWorks() {
       <Part part="levels">
         <P>
           Every concept has a level. Your first correct answer on it takes it to Level 1, a second
-          to Level 2 and a third to Level 3, one level a day at most. A concept you leave alone
+          to Level 2 and a third to Level 3, one level a day at most. An answer moves the concept
+          the question mainly tests, and a question you answered recently counts again only after
+          a wait: the next day for a New concept, 3 days at Level 1, 7 at Level 2 and 14 at Level 3.
+          Two misses in a row move a concept at Level 2 or 3 down one level. A concept you leave alone
           slips back: Level 3 drops after {DECAY_DAYS_LEVEL3} days without a correct answer,
           Level 2 after {DECAY_DAYS_LEVEL2} more and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
           more. The Syllabus figure on Today adds up your levels across the syllabus, weighted the

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:88c61a40a41df75a27177481b71719767d1ba018a2c24e420e7260d6faf5280b
+  content_hash: sha256:680e4d4b321e060ee4cc7411bd42eb50d0b2c97a631ac427e254f6391f5bcf7c
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 sample space/outcomes/events, Def. 1.2 P(E)=Σ_{ω∈E} m(ω), Examples 1.6-1.9, set operations and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thms 1.2-1.4 and Cor. 1.1 (pp.18-24, PDF pp.26-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, Ch.0 §1 Sets: universal set, empty set, power set, union/intersection/difference/complement, De Morgan's laws, distributive laws, symmetric difference, Venn diagrams, partitions, read 2026-11-06, sha256:88ae6adae225bb78dcf149c6e9807cc4de3d615bf803a343f73b387d3729824a — https://www.randomservices.org/random/foundations/Sets.html"
@@ -44,10 +44,13 @@ The complement of an intersection is the union of the complements:
 
 "Neither $E$ nor $F$" is the first set. "Not both $E$ and $F$" is the second.
 
-> [!example]- A policyholder has probability 0.80 of no auto claim this year, 0.90 of no home claim and 0.75 of neither. What are the probabilities of at least one claim and of both? {Example}
-> - Let $E$ be "an auto claim" and $F$ be "a home claim", so $P(E) = 0.20$ and $P(F) = 0.10$.
-> - "Neither" is $E^c \cap F^c = (E \cup F)^c$, so at least one claim has probability $P(E \cup F) = 1 - 0.75 = 0.25$.
-> - By the [[Probability Addition Rule|addition rule]], both have probability $P(E \cap F)$, which is $0.20 + 0.10 - 0.25 = 0.05$.
+> [!example]- What are the probabilities of at least one claim and of both? {Example}
+> A policyholder has probability 0.80 of no auto claim this year, 0.90 of no home claim and 0.75 of neither.
+>
+> > [!answer]-
+> > - Let $E$ be "an auto claim" and $F$ be "a home claim", so $P(E) = 0.20$ and $P(F) = 0.10$.
+> > - "Neither" is $E^c \cap F^c = (E \cup F)^c$, so at least one claim has probability $P(E \cup F) = 1 - 0.75 = 0.25$.
+> > - By the [[Probability Addition Rule|addition rule]], both have probability $P(E \cap F)$, which is $0.20 + 0.10 - 0.25 = 0.05$.
 
 > [!trap] "Neither" versus "not both"
 > "Neither" is the complement of the union, so $P(\text{neither}) = 1 - P(E \cup F)$. Writing $1 - P(E \cap F)$ answers "not both", which is at least as large and usually larger.
@@ -60,9 +63,12 @@ Events $E_1, E_2, \ldots, E_n$ form a **partition** of $S$ when they are [[Mutua
 
 An event $E$ and its complement $E^c$ are the simplest partition. Any other event splits into its pieces in each part of a partition, which leads to [[The Law of Total Probability|the law of total probability]].
 
-> [!example]- Every policyholder is classified as exactly one of low, medium or high risk. 50% are low risk and 30% are medium risk. What is the probability that a policyholder chosen at random is high risk? {Example}
-> - Each policyholder is in exactly one class, so the three classes form a partition.
-> - Their probabilities add to 1, so $P(\text{high})$ is $1 - 0.50 - 0.30 = 0.20$.
+> [!example]- What is the probability that a policyholder chosen at random is high risk? {Example}
+> Every policyholder is classified as exactly one of low, medium or high risk. 50% are low risk and 30% are medium risk.
+>
+> > [!answer]-
+> > - Each policyholder is in exactly one class, so the three classes form a partition.
+> > - Their probabilities add to 1, so $P(\text{high})$ is $1 - 0.50 - 0.30 = 0.20$.
 
 ## An event inside another
 
@@ -74,5 +80,4 @@ If $F \subseteq E$, then $P(F) \le P(E)$. Since $E$ is the disjoint union of $F$
 
 Containment is the case of largest overlap and smallest union. If $F \subseteq E$, then $P(E \cap F) = P(F)$ and $P(E \cup F) = P(E)$, the most the intersection and the least the union can be.
 
-> [!trap] Subtracting without containment
-> $P(E \setminus F) = P(E) - P(F)$ only when $F \subseteq E$. Otherwise it is $P(E) - P(E \cap F)$.
+The formula $P(E \setminus F) = P(E) - P(F)$ holds only when $F \subseteq E$. Otherwise $P(E \setminus F) = P(E) - P(E \cap F)$.

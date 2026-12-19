@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:939badb7e04f41ca80ee28d731704853fe1c447ec29b4f1bf0497478564d5b75
+  content_hash: sha256:272029b4cdde0eb92481190c4ad8547be783fa51ecd6a88e76f32fee5cb5e888
   sources:
     - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.1 (differencing), §9.2 (backshift), §9.3-9.5 (AR, MA, ARIMA definition, Table 9.1 special cases, ACF/PACF identification), §9.9 (seasonal ARIMA), read 2026-10-18, sha256:35587d5a25830d81dcb41d6196d18eaee424556c40cae948bf52a5a1d1a79650 — https://otexts.com/fpp3/arima.html"
     - "NIST/SEMATECH e-Handbook of Statistical Methods (public domain), 6.4.4.6 Box-Jenkins Model Identification, sha256:f6bec26320777b285bb8a39e47608912daa869d9303a23d4d47dc3f5678e8ee7 — https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm"
@@ -45,10 +45,13 @@ An ARMA($p$, $q$) model is [[Stationarity|stationary]] if and only if every root
 2. Read the [[Autocorrelation Function|ACF]] and [[Partial Autocorrelation Function|PACF]] of the stationary series together. An ACF cutting off after lag $q$ suggests MA($q$). A PACF cutting off after lag $p$ suggests AR($p$). Both tailing off suggests ARMA.
 3. Fit the model and check that the correlogram of its residuals looks like white noise.
 
-> [!example]- After a first difference, an insurance loss series has an ACF with one significant spike, at lag 1, and a PACF that tails off. What model is suggested? {Example}
-> - The ACF cuts off after lag 1, which suggests MA(1) for the differenced series.
-> - The PACF tails off, so there is no pure AR part.
-> - One difference was needed, so $d = 1$, and the model is ARIMA(0, 1, 1).
+> [!example]- What model is suggested? {Example}
+> After a first difference, an insurance loss series has an ACF with one significant spike, at lag 1, and a PACF that tails off.
+>
+> > [!answer]-
+> > - The ACF cuts off after lag 1, which suggests MA(1) for the differenced series.
+> > - The PACF tails off, so there is no pure AR part.
+> > - One difference was needed, so $d = 1$, and the model is ARIMA(0, 1, 1).
 
 ## Seasonal ARIMA
 

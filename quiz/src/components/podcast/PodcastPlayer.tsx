@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Gem, Headphones, Loader2, Maximize2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, ExternalLink, Gem, Headphones, Loader2, Maximize2, X } from 'lucide-react'
 import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
-import { usePodcast, PODCAST_RATES, type PodcastEpisode } from '@/stores/podcastStore'
+import { Scrubber } from '@/components/podcast/Scrubber'
+import { usePodcast, PODCAST_RATES, type PodcastEpisode, type ShowEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, chapterLabel, clockLabel } from '@/lib/podcast'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { Popup } from '@/components/ui/Popup'
@@ -29,18 +30,21 @@ const ReadAlong = lazy(() => import('@/components/podcast/ReadAlong').then(m => 
  */
 export function PodcastPlayer() {
   const episode = usePodcast(s => s.episode)
+  const show = usePodcast(s => s.show)
   const panelOpen = usePodcast(s => s.panelOpen)
   const closePanel = usePodcast(s => s.closePanel)
   const openPanel = usePodcast(s => s.openPanel)
   const panelId = useId()
 
-  if (!episode) return null
+  if (!episode && !show) return null
 
   return (
     <div className="flex flex-col items-center pointer-events-auto" data-testid="podcast-player">
-      {panelOpen && <EpisodePanel id={panelId} episode={episode} onClose={closePanel} />}
+      {panelOpen && episode && <EpisodePanel id={panelId} episode={episode} onClose={closePanel} />}
+      {panelOpen && show && <ShowPanel id={panelId} show={show} onClose={closePanel} />}
       <Pill
         episode={episode}
+        show={show}
         expanded={panelOpen}
         controls={panelId}
         onOpen={() => (panelOpen ? closePanel() : openPanel())}
@@ -50,16 +54,23 @@ export function PodcastPlayer() {
 }
 
 function Pill({
-  episode, expanded, controls, onOpen,
+  episode, show, expanded, controls, onOpen,
 }: {
-  episode: PodcastEpisode
+  episode: PodcastEpisode | null
+  show: ShowEpisode | null
   expanded: boolean
   controls: string
   onOpen: () => void
 }) {
   const status = usePodcast(s => s.status)
   const time = usePodcast(s => s.time)
-  const chapter = episode.chapters[chapterIndexAt(episode.chapters, time)]
+  const duration = usePodcast(s => s.duration)
+  const stop = usePodcast(s => s.stop)
+  const chapter = episode ? episode.chapters[chapterIndexAt(episode.chapters, time)] : undefined
+  const label = status === 'error'
+    ? "Couldn't load the episode"
+    : show ? show.title : chapter ? chapterLabel(chapter) : "Today's episode"
+  const left = (episode?.seconds ?? duration) - time
 
   return (
     <div className="inline-flex h-14 items-center gap-1 rounded-full border-[1.5px] border-foreground bg-ground pl-1.5 pr-1.5 text-[15px] font-medium text-foreground">
@@ -70,10 +81,29 @@ function Pill({
         aria-expanded={expanded}
         aria-haspopup="dialog"
         aria-controls={expanded ? controls : undefined}
-        className="flex h-11 min-w-0 max-w-[16rem] items-center gap-3 rounded-full px-3.5 hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-11 min-w-0 max-w-[11rem] items-center gap-3 rounded-full px-3 hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:max-w-[16rem]"
       >
-        <span className="truncate">{status === 'error' ? "Couldn't load the episode" : chapter ? chapterLabel(chapter) : "Today's episode"}</span>
-        <span className="shrink-0 tabular-nums">{clockLabel(episode.seconds - time)}</span>
+        <span className="truncate">{label}</span>
+        {left > 0 && <span className="shrink-0 tabular-nums">{clockLabel(left)}</span>}
+      </button>
+      {/* The two ways out of the pill, spelled out: open the player, or end the episode. */}
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={expanded ? 'Minimise the player' : 'Open the player'}
+        title={expanded ? 'Minimise' : 'Open'}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {expanded ? <ChevronDown className="h-5 w-5" aria-hidden /> : <ChevronUp className="h-5 w-5" aria-hidden />}
+      </button>
+      <button
+        type="button"
+        onClick={stop}
+        aria-label="Stop and close the player"
+        title="End episode"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <X className="h-5 w-5" aria-hidden />
       </button>
     </div>
   )
@@ -154,19 +184,18 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
           </div>
 
           <div>
-            <input
-              type="range"
-              min={0}
-              max={Math.max(1, Math.round(episode.seconds))}
-              step={1}
-              value={Math.min(time, episode.seconds)}
-              onChange={e => seek(Number(e.target.value))}
+            <Scrubber
+              time={time}
+              length={episode.seconds}
               disabled={!ready}
-              aria-label="Position"
-              aria-valuetext={`${clockLabel(time)} of ${clockLabel(episode.seconds)}`}
-              className="h-6 w-full accent-foreground"
+              onSeek={seek}
+              marks={episode.chapters.map(c => c.start)}
+              describe={t => {
+                const c = episode.chapters[chapterIndexAt(episode.chapters, t)]
+                return c ? chapterLabel(c) : null
+              }}
             />
-            <div className="mt-1 flex justify-between text-[15px] tabular-nums text-foreground">
+            <div className="mt-0.5 flex justify-between text-[15px] font-semibold tabular-nums text-foreground">
               <span>{clockLabel(time)}</span>
               <span>{clockLabel(episode.seconds)}</span>
             </div>
@@ -266,4 +295,129 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
     </Popup>
     </>
   )
+}
+
+/**
+ * A Community show's episode in the same popup: its artwork, the scrubber and
+ * the controls held at the top, then the feed's own notes, the episode's page
+ * and End episode. No read-along or chapters — a feed gives neither.
+ */
+function ShowPanel({ id, show, onClose }: { id: string; show: ShowEpisode; onClose: () => void }) {
+  const status = usePodcast(s => s.status)
+  const time = usePodcast(s => s.time)
+  const duration = usePodcast(s => s.duration)
+  const rate = usePodcast(s => s.rate)
+  const seek = usePodcast(s => s.seek)
+  const setRate = usePodcast(s => s.setRate)
+  const stop = usePodcast(s => s.stop)
+  const headingId = useId()
+  const [unfolded, setUnfolded] = useState(false)
+  const ready = status === 'ready'
+  const length = duration > 0 ? duration : 0
+  const nextRate = PODCAST_RATES[(PODCAST_RATES.indexOf(rate as typeof PODCAST_RATES[number]) + 1) % PODCAST_RATES.length]
+  const fold = show.notes.length > 3
+  const notes = fold && !unfolded ? show.notes.slice(0, 3) : show.notes
+
+  return (
+    <Popup onClose={onClose} labelledBy={headingId} full className="gap-0 sm:max-w-2xl sm:pt-4">
+      <div id={id} data-testid="podcast-panel" className="contents">
+        <div className="sticky -top-3 z-10 -mx-5 -mt-3 flex flex-col gap-4 border-b border-border bg-ground px-5 pb-3 pt-3 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
+          <div className="flex items-start gap-4">
+            {show.image ? (
+              <img src={show.image} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-xl border-[1.5px] border-foreground object-cover" />
+            ) : (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-foreground">
+                <Headphones className="h-5 w-5" aria-hidden />
+              </div>
+            )}
+            <div className="min-w-0 flex-1 pt-0.5">
+              <p className="text-[15px] font-medium">{show.show}</p>
+              <h2 id={headingId} className="mt-0.5 line-clamp-3 text-lg font-bold leading-snug">{show.title}</h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Minimise the player"
+              className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
+            >
+              <ChevronDown className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+
+          <div>
+            <Scrubber
+              time={time}
+              length={length}
+              disabled={!ready || !length}
+              onSeek={seek}
+              testId="show-position"
+            />
+            <div className="mt-0.5 flex justify-between text-[15px] font-semibold tabular-nums text-foreground">
+              <span>{clockLabel(time)}</span>
+              <span>{length ? `-${clockLabel(Math.max(0, length - time))}` : ''}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-5">
+            <button
+              type="button"
+              onClick={() => setRate(nextRate)}
+              className="flex h-12 w-14 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums hover:bg-foreground/5"
+              aria-label={`Speed ${rate}×. Change speed`}
+            >
+              {rate}×
+            </button>
+            <SkipButton seconds={-15} />
+            <PlayButton size="lg" />
+            <SkipButton seconds={15} />
+            <a
+              href={show.pageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the episode’s page"
+              title="Open the episode’s page"
+              className="flex h-12 w-14 items-center justify-center rounded-full hover:bg-foreground/5"
+            >
+              <ExternalLink className="h-5 w-5" aria-hidden />
+            </a>
+          </div>
+        </div>
+
+        {status === 'error' && (
+          <p className="mt-4 text-[15px] text-foreground" role="alert">
+            The episode didn't load from {hostName(show.audioUrl)}. Check your connection, or open the episode’s page.
+          </p>
+        )}
+
+        {notes.length > 0 && (
+          <div className="mt-4 flex flex-col gap-3" data-testid="show-notes">
+            {notes.map((p, i) => (
+              <p key={i} className="whitespace-pre-line text-base leading-relaxed">{p}</p>
+            ))}
+            {fold && (
+              <button type="button" aria-expanded={unfolded} onClick={() => setUnfolded(u => !u)} className="self-start text-[15px] font-bold underline underline-offset-2">
+                {unfolded ? 'Show less' : `Show all ${show.notes.length} paragraphs`}
+              </button>
+            )}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={stop}
+          className="mt-6 self-center min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5"
+        >
+          End episode
+        </button>
+      </div>
+    </Popup>
+  )
+}
+
+function hostName(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return 'the publisher'
+  }
 }

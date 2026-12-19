@@ -25,7 +25,8 @@ export function CitySheet({
   cities: readonly Home[]
   home: Home | null
   radiusKm: number | null
-  onHome: (home: Home) => void
+  /** `keepReach`: the reader chose the reach in this popup, so it stands. */
+  onHome: (home: Home, opts?: { keepReach?: boolean }) => void
   onRadius: (km: number | null) => void
   onClose: () => void
 }) {
@@ -33,6 +34,7 @@ export function CitySheet({
   const [query, setQuery] = useState('')
   const [locating, setLocating] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [reachChosen, setReachChosen] = useState(false)
   const canLocate = typeof navigator !== 'undefined' && 'geolocation' in navigator
   const shown = useMemo(() => {
     const q = foldText(query.trim())
@@ -40,7 +42,7 @@ export function CitySheet({
   }, [cities, query])
 
   const pick = (city: Home) => {
-    onHome(city)
+    onHome(city, { keepReach: reachChosen })
     onClose()
   }
 
@@ -94,7 +96,10 @@ export function CitySheet({
               type="button"
               role="radio"
               aria-checked={on}
-              onClick={() => onRadius(o.km)}
+              onClick={() => {
+                setReachChosen(true)
+                onRadius(o.km)
+              }}
               className={cn(
                 'h-10 whitespace-nowrap rounded-full border-[1.5px] px-1 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 on ? 'border-foreground bg-foreground text-ground' : 'border-border',

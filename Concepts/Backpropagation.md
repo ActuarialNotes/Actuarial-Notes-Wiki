@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-islr-a
-  content_hash: sha256:a934746a3b3e2961384bd6e6d49cb2e126c9b0bf4345387d18eaa2066a216f45
+  content_hash: sha256:1367b22684488c639deecd42dfd8c3df2ed560d57bef2638772b6ded28f0e553
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, printed pp.404-410 (PDF 411-417); §10.7 incl. eqs. (10.23)-(10.31), printed pp.434-439 (PDF 441-446), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6 §6.5 (back-propagation cost of the same order as forward propagation), sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
@@ -50,10 +50,13 @@ The $\frac{1}{2}$ in the loss cancels the 2 that differentiating the square brin
 
 - $A_k$ is the activation of hidden unit $k$ for observation $i$.
 
-> [!example]- The network predicts $3.0$ for an observation whose response is $5.0$. The output weight $\beta_k = 0.40$ is fed by an activation $A_k = 2.0$. What is its gradient, and its value after one step with $\rho = 0.05$? {Example}
-> - The residual is $5.0 - 3.0 = 2.0$.
-> - The gradient is $-(2.0)(2.0) = -4$.
-> - The updated weight is $0.40 - 0.05(-4) = 0.60$. It rises because the prediction was too low and the activation feeding it is positive.
+> [!example]- What is its gradient, and its value after one step with $\rho = 0.05$? {Example}
+> The network predicts $3.0$ for an observation whose response is $5.0$. The output weight $\beta_k = 0.40$ is fed by an activation $A_k = 2.0$.
+>
+> > [!answer]-
+> > - The residual is $5.0 - 3.0 = 2.0$.
+> > - The gradient is $-(2.0)(2.0) = -4$.
+> > - The updated weight is $0.40 - 0.05(-4) = 0.60$. It rises because the prediction was too low and the activation feeding it is positive.
 
 ## Gradient of a hidden-layer weight
 
@@ -63,10 +66,13 @@ Carrying the chain rule one layer further, the gradient of a weight into hidden 
 
 - $g'(z_{ik})$ is the slope of the activation at the unit's input. For the ReLU it is 1 when $z_{ik} > 0$ and 0 otherwise.
 
-> [!example]- For one observation the residual is $2.0$, the output weight is $\beta_k = 1.5$, the ReLU unit's input is positive and the predictor is $x_{ij} = 2$. What is the gradient of $w_{kj}$? {Example}
-> - The ReLU's slope is 1, because the unit's input is positive.
-> - The gradient is $-(2.0)(1.5)(1)(2) = -6$.
-> - Had the unit's input been negative, its slope would be 0 and the weight would get no gradient from this observation.
+> [!example]- What is the gradient of $w_{kj}$? {Example}
+> For one observation the residual is $2.0$, the output weight is $\beta_k = 1.5$, the ReLU unit's input is positive and the predictor is $x_{ij} = 2$.
+>
+> > [!answer]-
+> > - The ReLU's slope is 1, because the unit's input is positive.
+> > - The gradient is $-(2.0)(1.5)(1)(2) = -6$.
+> > - Had the unit's input been negative, its slope would be 0 and the weight would get no gradient from this observation.
 
 ## Stochastic gradient descent
 

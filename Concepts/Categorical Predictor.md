@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0d5a9672a022dbcadfce84ffb270b9c0474279bd4694df85e18c932ce5a99623
+  content_hash: sha256:1554cfce16a0dbeec6804c7c3dbe02a6a087774ab9752e79bb17352f5bced3e9
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C description and tasks 1-9, PDF p.5; reading list PDF p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018) — publisher eBook preview, §1.2 Scope, printed p.2 (PDF p.19), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
@@ -26,10 +26,13 @@ A **Categorical Predictor** is a [[Predictor Variable|predictor variable]] whose
 
 The base level has no indicator, so its effect is part of the intercept, and software reports its coefficient as 0, with 0 degrees of freedom. The intercept is the linear predictor of an observation at the base level of every categorical predictor. The base level is usually the level with the most exposure. Under a log link, $e^{\beta_j}$ is the relativity of level $j$ to the base level. Whether the predictor has any effect is tested on all $k - 1$ coefficients together, by comparing the models with and without it in a nested-model test based on the [[Deviance|deviance]].
 
-> [!example]- Territory has levels A, B and C. A Poisson GLM with a log link uses territory A as the base level and gives $\hat{\beta}_B = 0.20$ and $\hat{\beta}_C = -0.10$. What are the relativities of B and C to A, and of C to B? {Example}
-> - The relativity of territory B to A is $e^{0.20} = 1.221$.
-> - The relativity of territory C to A is $e^{-0.10} = 0.905$.
-> - The relativity of C to B is the exponential of the difference in their coefficients, $e^{-0.10 - 0.20} = 0.741$.
+> [!example]- What are the relativities of B and C to A, and of C to B? {Example}
+> Territory has levels A, B and C. A Poisson GLM with a log link uses territory A as the base level and gives $\hat{\beta}_B = 0.20$ and $\hat{\beta}_C = -0.10$.
+>
+> > [!answer]-
+> > - The relativity of territory B to A is $e^{0.20} = 1.221$.
+> > - The relativity of territory C to A is $e^{-0.10} = 0.905$.
+> > - The relativity of C to B is the exponential of the difference in their coefficients, $e^{-0.10 - 0.20} = 0.741$.
 
 ## Categorical, ordinal and continuous predictors
 
@@ -43,10 +46,13 @@ A predictor is entered according to its type:
 
 The codes of a nominal predictor, such as territory numbers, have no meaningful spacing. Entering them as one numeric predictor imposes a single slope and treats the order of the codes as meaningful, so they are entered as indicators. An ordinal predictor whose levels have unknown spacing is safest entered as indicators. It is entered as one numeric score only if its effect changes steadily from level to level. A continuous predictor is entered as one term only if its effect on the linear predictor is roughly linear. Otherwise it is banded into categories or transformed, for example by its logarithm or a polynomial.
 
-> [!example]- Territories are stored as the codes 1 to 5, and an actuary enters the code as a numeric predictor. What does the model assume, and how should territory be entered? {Example}
-> - A numeric predictor has one coefficient, so the model assumes the linear predictor changes by the same amount from each territory code to the next.
-> - Territory 5 is not "more" than territory 1, so that assumption has no basis.
-> - Territory should be entered as a categorical predictor with 4 indicator variables against a base territory.
+> [!example]- What does the model assume, and how should territory be entered? {Example}
+> Territories are stored as the codes 1 to 5, and an actuary enters the code as a numeric predictor.
+>
+> > [!answer]-
+> > - A numeric predictor has one coefficient, so the model assumes the linear predictor changes by the same amount from each territory code to the next.
+> > - Territory 5 is not "more" than territory 1, so that assumption has no basis.
+> > - Territory should be entered as a categorical predictor with 4 indicator variables against a base territory.
 
 ## Binning a continuous predictor
 

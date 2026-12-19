@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:740f2cc5d532e8d108403b58a05e08efc668f2b2b705b4dd11b735342a692ba4
+  content_hash: sha256:70b77ecb9fa9e81aa4b20b4b805954023c26659b027d9285151f7f8f6b46a92b
   sources:
     - "NAIC, Life Insurance Buyer's Guide (c)2026, p.5 (term vs cash value; renewable vs nonrenewable term; whole life set premium schedule vs universal life flexible premiums) and p.6 (most term policies have no cash value), sha256:c7439cde01522328eca7eab1a7323e5ca193ed8af7d21deb80bda6ae9f36837a — https://content.naic.org/sites/default/files/publication-lig-lp-consumer-life.pdf"
     - "NAIC Life Insurance Buyer's Guide as adopted at Ill. Admin. Code tit. 50, pt. 930, exh. B (LII), sections Term Insurance (renewal, conversion even if not in good health, largest protection per premium dollar), Cash Value Life Insurance (policy loans; unpaid loan and interest subtracted from benefits or cash value), Whole Life (lifetime if premiums paid; same premium; limited-pay to age 65 higher), Universal Life (flexible premiums and face amount; account falls, coverage ends unless more paid or benefit lowered; increases may need proof), sha256:63fd04a11145a404600bda86539dfb0b5d0ca3d26d2ccba09323a3ff7f261ab7 — https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-50-930-Exhibit-B"
@@ -71,9 +71,12 @@ A level premium $P$ paid at the start of each year while $(x)$ is alive has actu
 
 For a benefit of 1, $P + d = 1/\ddot{a}_x$. If premiums are paid for at most $n$ years, $\ddot{a}_x$ is replaced by the temporary annuity-due $\ddot{a}_{x:\overline{n}|}$. Net premiums are fixed at issue on the pricing basis.
 
-> [!example]- The Illustrative Life Table at $i = 0.06$ gives $A_{40} = 0.16132$ and $\ddot{a}_{40} = 14.8166$. What is the level annual net premium for a whole life insurance of 1,000 on $(40)$? {Example}
-> - The actuarial present value of the benefit is $1{,}000 \times 0.16132 = 161.32$.
-> - The premium is $P = 161.32/14.8166 = 10.89$.
+> [!example]- What is the level annual net premium for a whole life insurance of 1,000 on $(40)$? {Example}
+> The Illustrative Life Table at $i = 0.06$ gives $A_{40} = 0.16132$ and $\ddot{a}_{40} = 14.8166$.
+>
+> > [!answer]-
+> > - The actuarial present value of the benefit is $1{,}000 \times 0.16132 = 161.32$.
+> > - The premium is $P = 161.32/14.8166 = 10.89$.
 
 ## Variance of the present value
 
@@ -83,7 +86,7 @@ The second moment of $Z = v^{K_x+1}$ is $A_x$ calculated at the discount factor 
 
 ${}^2A_x$ satisfies the same recursion as $A_x$ with $v^2$ in place of $v$. For a benefit of $B$, the variance is $B^2$ times this.
 
-> [!example]- For the life table in the first example at $i = 0.05$, what is the variance of the present value of a whole life insurance of 1 on $(60)$? {Example}
+> [!example]- With the first example's life table at $i = 0.05$, what is the variance of the present value of whole life insurance of 1 on $(60)$? {Example}
 > - The second moment is ${}^2A_{60} = 0.05v^2 + 0.08v^4 + 0.13v^6 + 0.74v^8 = 0.70904$.
 > - The variance is $0.70904 - 0.8413^2 = 0.00128$.
 
@@ -95,10 +98,13 @@ If the benefit is paid at the moment of death, its present value is $e^{-\delta 
 
 Under a constant force of mortality $\mu$, $\bar{A}_x = \mu/(\mu + \delta)$. The second moment ${}^2\bar{A}_x$ is $\bar{A}_x$ at $2\delta$.
 
-> [!example]- A life has a constant force of mortality $\mu = 0.02$, and the force of interest is $\delta = 0.05$. What are $\bar{A}_x$ and the variance of the present value? {Example}
-> - $\bar{A}_x = 0.02/(0.02 + 0.05) = 0.2857$.
-> - ${}^2\bar{A}_x = 0.02/(0.02 + 0.10) = 0.1667$.
-> - The variance is $0.1667 - 0.2857^2 = 0.0850$.
+> [!example]- What are $\bar{A}_x$ and the variance of the present value? {Example}
+> A life has a constant force of mortality $\mu = 0.02$, and the force of interest is $\delta = 0.05$.
+>
+> > [!answer]-
+> > - $\bar{A}_x = 0.02/(0.02 + 0.05) = 0.2857$.
+> > - ${}^2\bar{A}_x = 0.02/(0.02 + 0.10) = 0.1667$.
+> > - The variance is $0.1667 - 0.2857^2 = 0.0850$.
 
 ## Related insurances
 

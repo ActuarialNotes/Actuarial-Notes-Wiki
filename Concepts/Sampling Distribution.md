@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a15e6436dcc5ddc3d3efed0d0dd441244297f9c5558c40538b998f800a5e7ea6
+  content_hash: sha256:b22d19a29132317acb11b99db987af93e5f392b18e8fb2c420c0b8675efb1c4f
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random), §5.1 Random Samples — Introduction (random sample = iid sequence; a statistic is an observable function of the data and is a random variable with its own distribution), sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
@@ -33,16 +33,22 @@ For a random sample from a [[Normal Distribution|normal distribution]] with mean
 
 The last three are the [[Student's t-Distribution|t-distribution]], the [[Chi-Squared Distribution|chi-squared distribution]] and the [[F-Distribution|F-distribution]].
 
-> [!example]- A random sample of 9 claim amounts from a normal distribution has $\bar{x} = 1{,}080$ and $s = 120$. What is the observed statistic for testing $\mu = 1{,}000$, and what is its sampling distribution? {Example}
-> - The standard deviation $\sigma$ is unknown, so the statistic uses the sample standard deviation.
-> - The observed statistic is $(1{,}080 - 1{,}000)/(120/\sqrt{9}) = 80/40 = 2.0$.
-> - If $\mu = 1{,}000$, the statistic has a $t$-distribution with $9 - 1 = 8$ degrees of freedom.
+> [!example]- What is the observed statistic for testing $\mu = 1{,}000$, and what is its sampling distribution? {Example}
+> A random sample of 9 claim amounts from a normal distribution has $\bar{x} = 1{,}080$ and $s = 120$.
+>
+> > [!answer]-
+> > - The standard deviation $\sigma$ is unknown, so the statistic uses the sample standard deviation.
+> > - The observed statistic is $(1{,}080 - 1{,}000)/(120/\sqrt{9}) = 80/40 = 2.0$.
+> > - If $\mu = 1{,}000$, the statistic has a $t$-distribution with $9 - 1 = 8$ degrees of freedom.
 
 ## Approximate sampling distribution of the sample mean
 
 For a random sample from any distribution with mean $\mu$ and finite variance $\sigma^2$, the [[Central Limit Theorem#The sample mean|central limit theorem]] makes the sampling distribution of $\bar{X}$ approximately normal for large $n$, with mean $\mu$ and standard error $\sigma/\sqrt{n}$.
 
-> [!example]- Claims have mean 2,000 and standard deviation 400. For a random sample of 64 claims, what is the approximate probability that the sample mean is between 1,900 and 2,100? {Example}
-> - The standard error is $400/\sqrt{64} = 50$.
-> - The bounds standardize to $(1{,}900 - 2{,}000)/50 = -2$ and $(2{,}100 - 2{,}000)/50 = 2$.
-> - The probability is approximately $P(-2 < Z < 2) = 0.9545$.
+> [!example]- For a random sample of 64 claims, what is the approximate probability that the sample mean is between 1,900 and 2,100? {Example}
+> Claims have mean 2,000 and standard deviation 400.
+>
+> > [!answer]-
+> > - The standard error is $400/\sqrt{64} = 50$.
+> > - The bounds standardize to $(1{,}900 - 2{,}000)/50 = -2$ and $(2{,}100 - 2{,}000)/50 = 2$.
+> > - The probability is approximately $P(-2 < Z < 2) = 0.9545$.

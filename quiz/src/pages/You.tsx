@@ -34,7 +34,7 @@ import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENA
 import { serializeAvatar } from '@/lib/avatar'
 import { STICKERS } from '@/data/stickers'
 import { unlockedCount } from '@/lib/stickers'
-import { ABOUT_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
+import { ABOUT_PATH, NOTIFICATIONS_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { CharacterSkinSelector } from '@/components/MascotWidget'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -43,6 +43,7 @@ import { GoalSheet, HelpSheet } from '@/components/you/YouSheets'
 import { Sticker } from '@/components/stickers/Sticker'
 import { TextFieldSheet } from '@/components/you/SettingsSheets'
 import { Meter, Row, YouScreen } from '@/components/you/rows'
+import { useNotifications } from '@/hooks/useNotifications'
 import { cn } from '@/lib/utils'
 
 const TILE = cn(OUTLINE_TILE, 'flex min-w-0 flex-1 basis-0 items-center gap-3 px-4 py-3.5')
@@ -57,6 +58,7 @@ export default function You() {
   const exam = useExamInFocus()
   const league = useLeague(user && LEAGUES_ENABLED && LEAGUES_OPEN ? exam.activeKey : null)
   const showCommunity = useCommunityAccess()
+  const notifications = useNotifications()
   const stickers = useStickers()
   // Your path: the credential, and how much of it is done (passed or by credit).
   const credits = useExamCredits()
@@ -218,6 +220,13 @@ export default function You() {
             render={({ to, onOpen, tag }) => (
               <Row label="Quiz history" tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
             )}
+          />
+          {/* What the app has told the reader (docs/notifications.md). */}
+          <Row
+            label="Notifications"
+            value={notifications.unread > 0 ? `${notifications.unread} new` : null}
+            to={NOTIFICATIONS_PATH}
+            testId="you-notifications"
           />
           {/* Your path: the credential, what is done and what is left (roadmap L36). */}
           <Row label="Your path" value={pathRow} onClick={() => showPath()} testId="you-path" />

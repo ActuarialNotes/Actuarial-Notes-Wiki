@@ -34,7 +34,7 @@ vi.mock('@/hooks/useFlashcards', () => ({
   useFlashcards: { getState: () => ({ cards: [], addCard }) },
 }))
 
-import { useQuizStore, readLastSession, mistakeReviews } from './quizStore'
+import { useQuizStore, readLastSession, mistakeReviews, perfectScoreTransitions } from './quizStore'
 import { GUEST_MASTERY_ID, readLocalMastery } from '@/lib/localMasteryStore'
 import type { Question } from '@/lib/parser'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
@@ -170,6 +170,23 @@ describe('a visitor\'s mastery is kept in the browser', () => {
   })
 })
 
+describe('what an answer counts for (lib/masteryCredit.ts, guest)', () => {
+  it('moves only the concepts a question credits', async () => {
+    const q = { ...question('q1', 'Accumulation Function'), wiki_link: ['Accumulation Function', 'Annuity'], credited: ['Accumulation Function'] }
+    await finish([[q, 'A']])
+    expect(readLocalMastery(GUEST_MASTERY_ID).map(r => r.concept_slug)).toEqual(['Accumulation Function'])
+  })
+
+  it('moves nothing on a question answered again inside the window', async () => {
+    await finish([[question('q1', 'Accumulation Function'), 'A']])
+    const first = readLocalMastery(GUEST_MASTERY_ID)
+    await finish([[question('q1', 'Accumulation Function'), 'A']], first)
+    expect(readLocalMastery(GUEST_MASTERY_ID)[0]).toMatchObject({ correct_count: 1 })
+    // The quiz waiting to be synced carries when it was last answered before.
+    expect(Object.keys(readLastSession()?.answeredBefore ?? {})).toEqual(['q1'])
+  })
+})
+
 describe('a quiz in progress is kept for a reload', () => {
   it('is written as it is answered and cleared when it is left', () => {
     const qs = [question('q1', 'Concepts/Annuity'), question('q2', 'Concepts/Annuity')]
@@ -182,5 +199,32 @@ describe('a quiz in progress is kept for a reload', () => {
     useQuizStore.getState().leaveQuiz()
     expect(store.has('actuarial_quiz_session_v1')).toBe(false)
     expect(store.has('actuarial_quiz_questions_v1')).toBe(false)
+  })
+})
+
+describe('perfectScoreTransitions (the pre-quiz Level up list)', () => {
+  const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+  const record = (concept_slug: string, state: ConceptMasteryRecord['state'], correct_count: number, last = yesterday): ConceptMasteryRecord => ({
+    user_id: 'u', exam_id: 'FM', concept_slug, state, correct_count,
+    incorrect_streak: 0, hard_correct_count: 0, last_correct_at: last, last_attempted_at: last,
+  })
+
+  it('lists every concept a perfect score would move, not only the New ones', () => {
+    const qs = [question('q1', 'Duration'), question('q2', 'Immunization'), question('q3', 'Annuity'), question('q4', 'Bond')]
+    const moves = perfectScoreTransitions(qs, [
+      record('Immunization', 'level1', 1),
+      record('Annuity', 'level2', 2),
+      record('Bond', 'level3', 5),
+    ])
+    expect(moves.map(m => [m.conceptSlug, m.from, m.to])).toEqual([
+      ['Duration', 'new', 'level1'],
+      ['Immunization', 'level1', 'level2'],
+      ['Annuity', 'level2', 'level3'],
+    ])
+  })
+
+  it('leaves out a concept that has used today\'s advance', () => {
+    const now = new Date().toISOString()
+    expect(perfectScoreTransitions([question('q1', 'Duration')], [record('Duration', 'level1', 1, now)])).toEqual([])
   })
 })

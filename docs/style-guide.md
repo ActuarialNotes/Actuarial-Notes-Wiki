@@ -970,6 +970,7 @@ motion.
 | **A sheet has weight** | A sheet let go keeps the speed it was thrown at, a resize carries a little further, and a pull past its tallest gives and springs back. | Nothing: `hooks/useDragToClose.ts` over `lib/sheetDrag.ts` (`settleMs`, `coastHeight`, `rubberBand`). |
 | **A swipe moves the desk** | On a phone, a sideways swipe on a page with the place bar goes to the place beside it; in a quiz it turns the question (forward only once answered, never to finish). | `components/SwipeNav.tsx` over `lib/swipeNav.ts`. It reads the swipe when the finger lifts and then draws the ordinary move; the page does not follow the finger. Anything that uses a sideways drag itself is left alone, and `data-no-swipe` opts a subtree out. |
 | **Something new at the foot** | The button that follows Check settles in from just below. | `.rise-in`. |
+| **What loads late arrives** | A page is never ready in one piece: the session is built, the subscription is read, a lazy card lands. Each piece that comes after the page was drawn fades and rises into place in its own turn, top to bottom, 70 ms apart (held back at most 420 ms; nothing off screen waits). What is there as a page slides in rides its sheet instead; the app's first draw, after the start-up screen, has no sheet to ride and arrives the same way. Today, Practice and Apply use it: a place card's lower half (the last quiz, the flashcard squares, recent tools, the attempt in progress) carries it in `PlaceCard`. | `data-arrive` on the element, or `data-arrive="cascade"` on a frame: the frame fades and each child rises, whenever it is added, so a placeholder swapped for its card arrives. `components/ArriveIn.tsx` (mounted once in `App`) over `lib/arrive.ts`. An empty placeholder takes no turn. |
 
 Routes are also warmed for the links on screen once a page is idle (`PaperRouter`), since a
 phone has no pointer over a link before the tap.
@@ -1312,7 +1313,7 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
   (`mythicalOpen` in `lib/gemShop.ts`). Until then they are the one filled card on the page, three
   shapes behind a padlock with the count of animals left; the first time it is seen open the lock
   shakes and springs off and each shape lights up (`.myth-lock-break`, `.myth-ghost-reveal`).
-- **Items** (`lib/accessories.ts`, drawn by `components/AccessoryArt.tsx`): hats, glasses and
+- **Items** (`lib/accessories.ts`, drawn by `components/AnimalIcon.tsx` from the shapes in `lib/cosmeticArt.ts`): hats, glasses and
   necklaces, one of each worn at a time by whichever character the reader wears, kept in the
   avatar (`avatar_url`'s `hat`, `glasses`, `necklace`). The Items tab draws each on the reader's
   own character, as its silhouette until it is owned; a hat makes room for itself by drawing the

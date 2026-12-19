@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3dafcae1c046f053c232f2e6b069bb40e762e2e9ee55b9413463235e47d254fe
+  content_hash: sha256:0d270dab4129ae791dec4db55eae08b5c53770c43f7892ce34fa0b010dff7a5f
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 4 pp. 49-51, 58 (PDF pp. 61-63, 70); Ch. 6 p. 101 (PDF p. 113); App. D p. D-2 (PDF p. 395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -37,10 +37,13 @@ A good exposure base meets three criteria:
 
 Expected loss varies by many other factors too. Those become rating or underwriting variables, and the factor most directly proportional to expected loss is chosen as the base.
 
-> [!example]- For a homeowners insurer, the expected loss of a $\$200{,}000$ home is higher than that of a $\$100{,}000$ home, but not twice as high. Should it rate on house-years or on amount of insurance? {Example}
-> - One home insured for two years has twice the expected loss of the same home insured for one year, so house-years are proportional to expected loss.
-> - Doubling the amount of insurance does not double the expected loss, so amount of insurance is not.
-> - On the criterion that the exposure base should be the factor most directly proportional to expected loss, **house-years remain the exposure base**, and amount of insurance is used as a **rating variable**.
+> [!example]- Should it rate on house-years or on amount of insurance? {Example}
+> For a homeowners insurer, the expected loss of a $\$200{,}000$ home is higher than that of a $\$100{,}000$ home, but not twice as high.
+>
+> > [!answer]-
+> > - One home insured for two years has twice the expected loss of the same home insured for one year, so house-years are proportional to expected loss.
+> > - Doubling the amount of insurance does not double the expected loss, so amount of insurance is not.
+> > - On the criterion that the exposure base should be the factor most directly proportional to expected loss, **house-years remain the exposure base**, and amount of insurance is used as a **rating variable**.
 
 > [!example]- Why is payroll, and not the number of employees, the exposure base for workers compensation? {Example}
 > - Payroll is the workers compensation base because it is responsive to changes in exposure: as the number of workers or the hours they work rise or fall, both payroll and the risk of loss move with them.

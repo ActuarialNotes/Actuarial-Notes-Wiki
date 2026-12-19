@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:53c775dcb4c33bd9befdfe63b85a330611ab96108ffba5ceda4f3279d89da87a
+  content_hash: sha256:5b99882df2917a165782293d82dea6d66fd1119c52833753d9a75c115f8a064c
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.7 Development Technique, PDF pp.90-103 (printed 84-97): key assumptions, mechanics, when it works, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.9, PDF p.158-159 (printed 152-153), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -25,10 +25,13 @@ The **Chain Ladder Method**, or development technique, is the reserving method t
 
 The same method develops claim counts, ALAE or any other cumulative amount with a triangle of its own. Since the percent reported at an age is $1/\text{CDF}$, the ultimate is also the reported claims divided by the percent reported.
 
-> [!example]- Accident year 2024 has $\$625{,}000$ of reported claims at 12 months, and the reported CDF from 12 months to ultimate is 1.859. What are its ultimate claims? {Example}
-> - The 12-month CDF applies, because the year is 12 months old.
-> - The ultimate claims are $625{,}000 \times 1.859 = \$1{,}161{,}875$.
-> - Equivalently, the year is $1/1.859 = 53.8\%$ reported, and $625{,}000/0.538 \approx \$1{,}162{,}000$.
+> [!example]- What are its ultimate claims? {Example}
+> Accident year 2024 has $\$625{,}000$ of reported claims at 12 months, and the reported CDF from 12 months to ultimate is 1.859.
+>
+> > [!answer]-
+> > - The 12-month CDF applies, because the year is 12 months old.
+> > - The ultimate claims are $625{,}000 \times 1.859 = \$1{,}161{,}875$.
+> > - Equivalently, the year is $1/1.859 = 53.8\%$ reported, and $625{,}000/0.538 \approx \$1{,}162{,}000$.
 
 ## Age-to-age factors and the cumulative development factor
 
@@ -45,7 +48,9 @@ One factor is selected for each age from the column of observed factors, usually
 - The tail factor is 1.000 when no development is expected after the last age.
 - The CDF at a later age is the CDF at the earlier age divided by the factor between them, $\text{CDF}_{n+1} = \text{CDF}_n / f_{n \to n+1}$.
 
-> [!example]- Cumulative reported claims ($000) are 575, 875 and 1,025 for AY 2022 at 12, 24 and 36 months, 600 and 900 for AY 2023, and 625 for AY 2024. With simple-average factors and a tail of 1.050, what are each year's ultimate claims and the total IBNR? {Example}
+> [!example]- With simple-average factors and a tail of 1.050, what are each year's ultimate claims and the total IBNR? {Example}
+> Cumulative reported claims ($000) are 575, 875 and 1,025 for AY 2022 at 12, 24 and 36 months, 600 and 900 for AY 2023, and 625 for AY 2024.
+>
 > The triangle, in $000:
 >
 > | AY | 12 mo | 24 mo | 36 mo |
@@ -54,22 +59,23 @@ One factor is selected for each age from the column of observed factors, usually
 > | 2023 | 600 | 900 | |
 > | 2024 | 625 | | |
 >
-> - The 12–24 factors are $875/575 = 1.522$ and $900/600 = 1.500$, so the selected $f_{12 \to 24}$ is their average, 1.511.
-> - The only 24–36 factor is $1{,}025/875 = 1.171$.
-> - The CDFs are built from the tail back:
->
-> > $$
-> > \begin{align*}
-> > \text{CDF}_{36} &= 1.050 \\
-> > \text{CDF}_{24} &= 1.171 \times 1.050 \\
-> > &= 1.230 \\
-> > \text{CDF}_{12} &= 1.511 \times 1.230 \\
-> > &= 1.859
-> > \end{align*}
-> > $$
->
-> - The ultimates are $1{,}025 \times 1.050 = 1{,}076$, $900 \times 1.230 = 1{,}107$ and $625 \times 1.859 = 1{,}162$.
-> - The IBNR is $51 + 207 + 537 = \$795$ thousand. Two-thirds of it sits on AY 2024, the year with the largest CDF.
+> > [!answer]-
+> > - The 12–24 factors are $875/575 = 1.522$ and $900/600 = 1.500$, so the selected $f_{12 \to 24}$ is their average, 1.511.
+> > - The only 24–36 factor is $1{,}025/875 = 1.171$.
+> > - The CDFs are built from the tail back:
+> >
+> > > $$
+> > > \begin{align*}
+> > > \text{CDF}_{36} &= 1.050 \\
+> > > \text{CDF}_{24} &= 1.171 \times 1.050 \\
+> > > &= 1.230 \\
+> > > \text{CDF}_{12} &= 1.511 \times 1.230 \\
+> > > &= 1.859
+> > > \end{align*}
+> > > $$
+> >
+> > - The ultimates are $1{,}025 \times 1.050 = 1{,}076$, $900 \times 1.230 = 1{,}107$ and $625 \times 1.859 = 1{,}162$.
+> > - The IBNR is $51 + 207 + 537 = \$795$ thousand. Two-thirds of it sits on AY 2024, the year with the largest CDF.
 
 ## IBNR and unpaid claims
 
@@ -100,11 +106,14 @@ The key assumption is that claims recorded to date will continue to develop in a
 
 When an assumption fails, the actuary adjusts the factors (or restates the triangle with the [[Berquist-Sherman Method|Berquist-Sherman]] adjustments) or turns to a method the change does not distort. The method uses no premium, exposure or a priori expectation, so a rate change does not affect it. Selecting the factors still takes judgment, and a small or new book uses benchmark patterns from similar lines or the industry.
 
-> [!example]- Reported claims at 12 months have jumped in the latest accident year while paid claims at 12 months are in line with prior years. Average case outstanding per open claim rose much faster than severity trend. Which development projection can be trusted? {Example}
-> - Reported claims rose without paid claims, and average case outstanding outran trend, so case reserves have been strengthened.
-> - The reported projection applies factors from weaker-reserved years to a stronger-reserved diagonal, so it overstates ultimate claims.
-> - Settlement speed has not changed, so the paid projection is not distorted.
-> - The paid projection can be relied on, or the reported triangle restated for the change in case adequacy.
+> [!example]- Which development projection can be trusted? {Example}
+> Reported claims at 12 months have jumped in the latest accident year while paid claims at 12 months are in line with prior years. Average case outstanding per open claim rose much faster than severity trend.
+>
+> > [!answer]-
+> > - Reported claims rose without paid claims, and average case outstanding outran trend, so case reserves have been strengthened.
+> > - The reported projection applies factors from weaker-reserved years to a stronger-reserved diagonal, so it overstates ultimate claims.
+> > - Settlement speed has not changed, so the paid projection is not distorted.
+> > - The paid projection can be relied on, or the reported triangle restated for the change in case adequacy.
 
 ## Large claims and immature years
 
@@ -112,11 +121,14 @@ At an immature age the CDF is large, so the projection is highly leveraged: ever
 
 A known [[Large Loss|large claim]] is handled separately. It is removed from the triangle, the remaining claims are developed, and the claims department's estimate of the large claim's ultimate is added back. The total is the sum of the two segments.
 
-> [!example]- AY 2024 at 12 months has $\$4{,}500{,}000$ of reported claims, including one claim reserved at its $\$1{,}500{,}000$ policy limit. The 12-month CDF is 3.20, from years with no such claim. Earned premium is $\$14{,}000{,}000$. What are the ultimate claims, with and without separate treatment of the large claim? {Example}
-> - Developed as reported, the ultimate is $4{,}500{,}000 \times 3.20 = \$14{,}400{,}000$, a claim ratio of 103%.
-> - That projects the limit claim to grow to $1{,}500{,}000 \times 3.20 = \$4{,}800{,}000$, which it cannot do.
-> - Without the large claim, the other claims develop to $3{,}000{,}000 \times 3.20 = \$9{,}600{,}000$.
-> - Adding the large claim at its limit gives an ultimate of $9{,}600{,}000 + 1{,}500{,}000 = \$11{,}100{,}000$, a claim ratio of 79%.
+> [!example]- What are the ultimate claims, with and without separate treatment of the large claim? {Example}
+> AY 2024 at 12 months has $\$4{,}500{,}000$ of reported claims, including one claim reserved at its $\$1{,}500{,}000$ policy limit. The 12-month CDF is 3.20, from years with no such claim. Earned premium is $\$14{,}000{,}000$.
+>
+> > [!answer]-
+> > - Developed as reported, the ultimate is $4{,}500{,}000 \times 3.20 = \$14{,}400{,}000$, a claim ratio of 103%.
+> > - That projects the limit claim to grow to $1{,}500{,}000 \times 3.20 = \$4{,}800{,}000$, which it cannot do.
+> > - Without the large claim, the other claims develop to $3{,}000{,}000 \times 3.20 = \$9{,}600{,}000$.
+> > - Adding the large claim at its limit gives an ultimate of $9{,}600{,}000 + 1{,}500{,}000 = \$11{,}100{,}000$, a claim ratio of 79%.
 
 ## The chain ladder in Exam 7
 

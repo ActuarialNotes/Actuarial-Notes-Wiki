@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1ab0b3415a148092bfbb0de3639c90926d9ddde36ecf9fb7d9aa0f120b77db12
+  content_hash: sha256:49a7bd3e7a590e55f149250804ebd283f0014a0d4d6aa1448fb9017a41e91b95
   sources:
     - "Orloff & Bloom, MIT OCW 18.05 (Spring 2022), Reading 7a: Joint Distributions, Independence, §3.7 marginal pmf: sum the row, written in the margins p.7; §3.8 marginal pdf: integrate out the other variable p.8; §4 independence p.9, sha256:12cf136bbcbef819e1a2530cbfcf15ea06ae83ec4f9ce6c0f6186c87b01d09f4 — https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-a.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.1 Joint PMF: P((X,Y) in A) = sum of P_XY over A; marginal PMFs by summing, HTML fetched 2026-11-06, sha256:25ee67175334059751c65c27c7c49c0d7bbd0d30063358dd957815fe58fa6779 — https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php"
@@ -36,9 +36,12 @@ Multiplying the marginals gives back the joint probability function only when $X
 
 When the support is not a rectangle, the sum runs only over the values of $Y$ allowed with each $x$.
 
-> [!example]- A policyholder files $X$ claims, from 0 to 3, and $Y$ of them are paid, so $0 \le y \le x$. Each of the 10 allowed pairs has probability $\frac{1}{10}$. What is $P(X = 2)$? {Example}
-> - With $x = 2$, the allowed values of $y$ are 0, 1 and 2.
-> - Adding their three probabilities, $f_X(2) = \frac{3}{10}$.
+> [!example]- What is $P(X = 2)$? {Example}
+> A policyholder files $X$ claims, from 0 to 3, and $Y$ of them are paid, so $0 \le y \le x$. Each of the 10 allowed pairs has probability $\frac{1}{10}$.
+>
+> > [!answer]-
+> > - With $x = 2$, the allowed values of $y$ are 0, 1 and 2.
+> > - Adding their three probabilities, $f_X(2) = \frac{3}{10}$.
 
 ## Continuous random variables
 

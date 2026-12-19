@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4162593c58784fc0b1b04510a64e95ab81b17444358410ac43345b0ba7f710b4
+  content_hash: sha256:107755ab9aafb58e5c6731dda9d0998b879c9094587902d908ea6f2861531253
   sources:
     - "Rodriguez, GLM lecture notes (Princeton), ch.6 Multinomial Response Models, sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf, sec.6.5 Models for Ordinal Response Data, 6.5.1-6.5.3 (cumulative probabilities gamma_j, eq.6.20 g(gamma_ij)=theta_j+x'beta with no column of ones, cut-points theta_1<...<theta_J-1, latent variable with beta*=-beta, proportional odds name and odds lambda_j*exp(x'beta), 'not a log-linear model', continuation-ratio model) (PDF pp.15-19)"
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018; MAS-I reading) — publisher eBook preview, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf, printed contents Ch.8 (sec.8.4 Ordinal logistic regression: 8.4.1 cumulative logit, 8.4.2 proportional odds, 8.4.3 adjacent categories logit, 8.4.4 continuation ratio logit) (PDF p.11)"
@@ -31,12 +31,15 @@ The probability of category $j$ is the difference of adjacent cumulative probabi
 
 The probability of the highest category is therefore $\pi_J = 1 - \gamma_{J-1}$.
 
-> [!example]- Claims are banded as small ($Y = 1$), medium ($Y = 2$) or large ($Y = 3$). A proportional odds model has $\theta_1 = 0.8$, $\theta_2 = 2.2$ and $\beta_1 = -1.1$ for $x_1 = 1$ when the claimant has an attorney. What is the probability of each band for a claim with an attorney? {Example}
-> - The linear predictor at the first cut-point is $0.8 - 1.1 = -0.3$, so $\gamma_1 = \frac{1}{1 + e^{0.3}} = 0.4256$.
-> - The linear predictor at the second cut-point is $2.2 - 1.1 = 1.1$, so $\gamma_2 = \frac{1}{1 + e^{-1.1}} = 0.7503$.
-> - The probability of a small claim is $\pi_1 = \gamma_1 = 0.4256$.
-> - The probability of a medium claim is $\pi_2 = 0.7503 - 0.4256 = 0.3247$.
-> - The probability of a large claim is $\pi_3 = 1 - 0.7503 = 0.2497$.
+> [!example]- What is the probability of each band for a claim with an attorney? {Example}
+> Claims are banded as small ($Y = 1$), medium ($Y = 2$) or large ($Y = 3$). A proportional odds model has $\theta_1 = 0.8$, $\theta_2 = 2.2$ and $\beta_1 = -1.1$ for $x_1 = 1$ when the claimant has an attorney.
+>
+> > [!answer]-
+> > - The linear predictor at the first cut-point is $0.8 - 1.1 = -0.3$, so $\gamma_1 = \frac{1}{1 + e^{0.3}} = 0.4256$.
+> > - The linear predictor at the second cut-point is $2.2 - 1.1 = 1.1$, so $\gamma_2 = \frac{1}{1 + e^{-1.1}} = 0.7503$.
+> > - The probability of a small claim is $\pi_1 = \gamma_1 = 0.4256$.
+> > - The probability of a medium claim is $\pi_2 = 0.7503 - 0.4256 = 0.3247$.
+> > - The probability of a large claim is $\pi_3 = 1 - 0.7503 = 0.2497$.
 
 ## Proportional odds
 

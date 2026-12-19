@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:364cd5f66b999d8e5eb08b7fe1f7ada888cf77eae6ec07efa399a4f5b7ee58ef
+  content_hash: sha256:94dbe753af0dfad65639e7a5276920b371ce0e9ab0fc34e801d7d0ff2a97ed2a
   sources:
     - "West, Additional Notes on Shrinkage Means (author-hosted, assigned MAS-II reading), whole note (1 page): u_i = a_i*mu + (1-a_i)*mu_i, a_i = sigma_i^2/(sigma^2_rf + sigma_i^2), sigma_i^2 = sigma^2_error/n_i, sha256:a843104b0090e1e7c305be0b4a83064c2fe5620f7570937eac321e425aba57f9 — http://www-personal.umich.edu/~bwest/shrinkage.doc"
     - "Klinker, Generalized Linear Mixed Models for Ratemaking, CAS E-Forum Winter 2011 Vol. 2, Sections 2-3, pp.3-10, eq. (3.6), sha256:7ef820482d27ecb454bd80f9b649ed7d8d6a5f0b4bf25a910c457c3726d36b68 — https://www.casact.org/sites/default/files/database/forum_11wforumpt2_klinker.pdf"
@@ -37,10 +37,13 @@ For a random intercept model, the BLUP of cluster $i$ is
 
 The shrinkage weight equals $n_i/(n_i + k)$ with $k = \sigma^2/\sigma_u^2$, which is [[Bühlmann Credibility|Bühlmann's]] credibility factor with $k$ the ratio of the expected process variance to the variance of hypothetical means. A cluster with plenty of data keeps nearly all of its own deviation. A thin cluster is pulled almost all the way back to the population mean.
 
-> [!example]- A random intercept model of pure premium by class has $\sigma_u^2 = 900$ and $\sigma^2 = 3{,}600$. Class C has 6 policy-years averaging 260 against an overall mean of 200. What is its BLUP and its fitted pure premium? {Example}
-> - $k = 3{,}600/900 = 4$, so the weight is $6/(6 + 4) = 0.60$.
-> - The BLUP is $0.60(260 - 200) = 36$.
-> - The fitted pure premium is $200 + 36 = 236$, not the raw 260.
+> [!example]- What is its BLUP and its fitted pure premium? {Example}
+> A random intercept model of pure premium by class has $\sigma_u^2 = 900$ and $\sigma^2 = 3{,}600$. Class C has 6 policy-years averaging 260 against an overall mean of 200.
+>
+> > [!answer]-
+> > - $k = 3{,}600/900 = 4$, so the weight is $6/(6 + 4) = 0.60$.
+> > - The BLUP is $0.60(260 - 200) = 36$.
+> > - The fitted pure premium is $200 + 36 = 236$, not the raw 260.
 
 ## Conditional and marginal predictions
 
@@ -50,7 +53,10 @@ The predicted response for a subject is the fixed-effects linear predictor plus 
 
 This conditional prediction is for a specific, observed cluster. The marginal prediction $\mathbf{X}_i\hat{\boldsymbol{\beta}}$ is the population average, for a cluster not in the data. The implied marginal model yields only marginal predictions, while a linear mixed model yields both. With [[Nested and Crossed Factors|nested]] random effects, the conditional prediction adds the predicted effect at every level.
 
-> [!example]- A model has fixed effects $\hat{\beta}_0 = 50$ and $\hat{\beta}_1 = 2$ for age, and subject S, aged 30, has predicted random intercept $\hat{u}_S = -4$. What are the conditional prediction for S and the marginal prediction for a new subject aged 30? {Example}
-> - The fixed-effects linear predictor at age 30 is $50 + 2(30) = 110$.
-> - The conditional prediction for S adds its random intercept: $110 - 4 = 106$.
-> - The marginal prediction for a new subject uses the fixed part alone: $110$.
+> [!example]- What are the conditional prediction for S and the marginal prediction for a new subject aged 30? {Example}
+> A model has fixed effects $\hat{\beta}_0 = 50$ and $\hat{\beta}_1 = 2$ for age, and subject S, aged 30, has predicted random intercept $\hat{u}_S = -4$.
+>
+> > [!answer]-
+> > - The fixed-effects linear predictor at age 30 is $50 + 2(30) = 110$.
+> > - The conditional prediction for S adds its random intercept: $110 - 4 = 106$.
+> > - The marginal prediction for a new subject uses the fixed part alone: $110$.

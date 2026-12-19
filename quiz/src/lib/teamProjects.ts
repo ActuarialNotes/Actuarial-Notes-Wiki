@@ -18,7 +18,7 @@
 // ---------------------------------------------------------------------------
 // The records
 
-export type TeamRole = 'student' | 'team-mentor' | 'lead-mentor' | 'faculty-lead' | 'program-admin'
+export type TeamRole = 'student' | 'team-mentor' | 'lead-mentor' | 'faculty-lead' | 'program-admin' | 'steering-committee'
 
 export interface TeamProgram {
   id: string
@@ -67,12 +67,21 @@ export interface TeamTask {
   concepts: string[]
   /** For a stretch or cut-first task: when it goes ahead, or goes. */
   gate?: string
+  /**
+   * The milestone the task feeds (a cohort or brief milestone's id): its due
+   * date. A task without one takes its objective's.
+   */
+  dueAt?: string
+  /** What the task waits on: other tasks' ids, or data sources' ids. */
+  needs?: string[]
 }
 
 export interface TeamObjective {
   id: string
   title: string
   question?: string
+  /** The milestone the objective's tasks feed, unless a task names its own. */
+  dueAt?: string
   tasks: TeamTask[]
 }
 
@@ -119,6 +128,17 @@ export interface TeamContact {
   role: string
   org: string
   provides?: string
+  /** How to reach them, when the partner gave it for the team (the brief is read only by the cohort). */
+  email?: string
+  phone?: string
+}
+
+/** What a member chose to give their cohort to reach them by. Each field is optional. */
+export interface ContactDetails {
+  email?: string
+  phone?: string
+  /** An https page: LinkedIn, a website. */
+  link?: string
 }
 
 /** A heading and its text, for what one project has and others don't (the representative homes). */
@@ -127,7 +147,28 @@ export interface BriefSection {
   body: string
 }
 
+/**
+ * A real photograph of the project's place, with who took it and where it was
+ * found: never drawn without its credit. Kept in the brief (the database), not
+ * the repository, like the rest of a partner's project.
+ */
+export interface TeamPhoto {
+  /** An https address of the image. */
+  url: string
+  alt: string
+  /** "Photo: Jane Doe, CC BY-SA 4.0". */
+  credit: string
+  /** The page the photo and its licence were read from. */
+  source?: string
+}
+
 export interface TeamProjectBrief {
+  /**
+   * The project's photos, in order: the first leads its card (the cohort page,
+   * Apply) and every one is shown in turn on the cohort page's card and the Brief.
+   * None, and the picture is a concept's figure.
+   */
+  photos: TeamPhoto[]
   context: string
   problem: string
   researchQuestions: string[]
@@ -173,6 +214,8 @@ export interface TeamMembership {
   isProjectLead: boolean
   isDataLead: boolean
   displayName: string
+  /** The contact details they gave the cohort (`set_team_contact`). */
+  contact: ContactDetails
 }
 
 // The team's state, which changes every week.
@@ -187,6 +230,8 @@ export interface TaskState {
   taskId: string
   status: TaskStatus
   assignees: string[]
+  /** When the row last changed (ISO), for the weekly update's draft. */
+  updatedAt?: string
 }
 
 export interface MilestoneState {
@@ -249,23 +294,22 @@ export function cohortRoute(cohortId: string): string {
   return `${TEAM_HOME}/${encodeURIComponent(cohortId)}`
 }
 
-export type TeamView = 'overview' | 'tasks' | 'data' | 'code' | 'team'
+export type TeamView = 'brief' | 'tasks' | 'data' | 'code' | 'team'
 
 /**
- * A part of a view a link can open on: the brief folded at the foot of the
- * overview, the deliverables at the foot of the tasks. Both were views of their
- * own until 2026-12-14, and their old `?view=` links still land here.
+ * A part of the Brief a link can open on: the deliverables. Overview was a
+ * view of its own until 2026-12-15 and Deliverables until 2026-12-14; their old
+ * `?view=` links land on the Brief. Tasks was folded into the Brief on
+ * 2026-12-15 and given its tab back the same day.
  */
-export type TeamSection = 'brief' | 'deliverables'
-
-const SECTION_VIEW: Record<TeamSection, TeamView> = { brief: 'overview', deliverables: 'tasks' }
+export type TeamSection = 'deliverables'
 
 /**
- * The project's views, in the order of the work: where it stands and what it
- * asks, the tasks and what they hand in, the data, the code, and the people
- * with their weekly updates.
+ * The project's views, in the order of the work: the brief (where it stands
+ * and what it asks), the tasks that answer it, the data, the code, and the
+ * people with their weekly updates.
  */
-export const TEAM_VIEWS: readonly TeamView[] = ['overview', 'tasks', 'data', 'code', 'team']
+export const TEAM_VIEWS: readonly TeamView[] = ['brief', 'tasks', 'data', 'code', 'team']
 
 /**
  * The views a reader has. **Code**, the team's R, Python and spreadsheet
@@ -277,29 +321,27 @@ export function teamViewsFor(canEdit: boolean): TeamView[] {
 }
 
 export const TEAM_VIEW_LABEL: Record<TeamView, string> = {
-  overview: 'Overview',
+  brief: 'Brief',
   tasks: 'Tasks',
   data: 'Data',
   code: 'Code',
   team: 'Team',
 }
 
-/** A project's workspace, opened on `view` when it isn't the overview. */
+/** A project's workspace, opened on `view` when it isn't the brief. */
 export function teamProjectRoute(cohortId: string, projectId: string, view?: TeamView | TeamSection): string {
   const base = `${cohortRoute(cohortId)}/${encodeURIComponent(projectId)}`
-  return view && view !== 'overview' ? `${base}?view=${view}` : base
+  return view && view !== 'brief' ? `${base}?view=${view}` : base
 }
 
-/** The view a `?view=` opens; anything else, or a view the reader doesn't have, opens the overview. */
+/** The view a `?view=` opens; a section opens the brief, and anything else, or a view the reader doesn't have, opens the brief too. */
 export function resolveTeamView(requested: string | null, canEdit = true): TeamView {
-  const section = teamSection(requested)
-  if (section) return SECTION_VIEW[section]
-  return teamViewsFor(canEdit).find(v => v === requested) ?? 'overview'
+  return teamViewsFor(canEdit).find(v => v === requested) ?? 'brief'
 }
 
 /** The section a `?view=` asks to open on, if it names one. */
 export function teamSection(requested: string | null): TeamSection | null {
-  return requested === 'brief' || requested === 'deliverables' ? requested : null
+  return requested === 'deliverables' ? requested : null
 }
 
 // ---------------------------------------------------------------------------
@@ -327,6 +369,22 @@ export function parseMilestones(v: unknown): TeamMilestone[] {
 }
 
 /** A project's brief from its JSONB, or null when it has no objectives to work. */
+/** A brief's photo: an https image with its alt text and credit, or nothing. */
+export function parsePhoto(v: unknown): TeamPhoto | undefined {
+  const r = obj(v)
+  const url = str(r.url)
+  const credit = str(r.credit)
+  if (!url.startsWith('https://') || !credit) return undefined
+  const source = str(r.source)
+  return { url, alt: str(r.alt), credit, source: source.startsWith('https://') ? source : undefined }
+}
+
+/** A brief's photos: `photos`, an array, after a single `photo`; each one parsed, the rest dropped. */
+export function parsePhotos(b: Record<string, unknown>): TeamPhoto[] {
+  return [b.photo, ...arr(b.photos)].map(parsePhoto).filter((x): x is TeamPhoto => !!x)
+}
+
+
 export function parseBrief(v: unknown): TeamProjectBrief | null {
   const b = obj(v)
   const objectives = arr(b.objectives).map(o => {
@@ -334,12 +392,17 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
     const tasks = arr(r.tasks).map(t => {
       const tt = obj(t)
       const kind = TASK_KINDS.find(k => k === tt.kind) ?? 'core'
-      return { id: str(tt.id), title: str(tt.title), short: optStr(tt.short), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate) }
+      const needs = strs(tt.needs)
+      return {
+        id: str(tt.id), title: str(tt.title), short: optStr(tt.short), kind, concepts: strs(tt.concepts), gate: optStr(tt.gate),
+        dueAt: optStr(tt.dueAt) ?? optStr(r.dueAt), needs: needs.length ? needs : undefined,
+      }
     }).filter(t => t.id && t.title)
-    return { id: str(r.id), title: str(r.title), question: optStr(r.question), tasks }
+    return { id: str(r.id), title: str(r.title), question: optStr(r.question), dueAt: optStr(r.dueAt), tasks }
   }).filter(o => o.id && o.title)
   if (objectives.length === 0) return null
   return {
+    photos: parsePhotos(b),
     context: str(b.context),
     problem: str(b.problem),
     researchQuestions: strs(b.researchQuestions),
@@ -374,9 +437,156 @@ export function parseBrief(v: unknown): TeamProjectBrief | null {
     }).filter(r => r.id && r.risk),
     contacts: arr(b.contacts).map(d => {
       const r = obj(d)
-      return { name: str(r.name), role: str(r.role), org: str(r.org), provides: optStr(r.provides) }
+      const email = optStr(r.email)?.trim()
+      const phone = optStr(r.phone)?.trim()
+      return {
+        name: str(r.name), role: str(r.role), org: str(r.org), provides: optStr(r.provides),
+        email: email && isEmail(email) ? email : undefined,
+        phone: phone && isPhone(phone) ? phone : undefined,
+      }
     }).filter(c => c.name && c.role),
   }
+}
+
+// ---------------------------------------------------------------------------
+// The brief, as a student reads it
+
+/** One part of the brief: prose, two labelled halves, or a list. */
+export type BriefPart =
+  | { kind: 'text'; title: string; body: string }
+  | { kind: 'scope'; title: string; inScope: string; outOfScope: string }
+  | { kind: 'objectives'; title: string; items: string[] }
+  | { kind: 'risks'; title: string; risks: TeamRisk[] }
+
+export interface BriefGroup {
+  id: 'ask' | 'background' | 'boundaries' | 'risks'
+  title: string
+  parts: BriefPart[]
+}
+
+/**
+ * The brief in the order a student needs it: what is asked (the problem, the
+ * objectives, what done looks like), the background behind it, the limits on
+ * the work, then what could go wrong. A part with nothing in it is left out,
+ * and so is a group with no parts.
+ */
+export function briefGroups(b: TeamProjectBrief): BriefGroup[] {
+  const text = (title: string, body: string): BriefPart[] => (body ? [{ kind: 'text', title, body }] : [])
+  const groups: BriefGroup[] = [
+    {
+      id: 'ask',
+      title: 'What you are asked',
+      parts: [
+        ...text('Problem', b.problem),
+        ...(b.objectives.length > 0
+          ? [{ kind: 'objectives' as const, title: 'Objectives', items: b.objectives.map(o => o.question ?? o.title) }]
+          : []),
+        ...text('What success looks like', b.success),
+      ],
+    },
+    {
+      id: 'background',
+      title: 'Background',
+      parts: [
+        ...text('Context', b.context),
+        ...text('Who uses the results', b.useOfResults),
+        ...b.extra.flatMap(s => text(s.title, s.body)),
+      ],
+    },
+    {
+      id: 'boundaries',
+      title: 'Boundaries',
+      parts: [
+        ...(b.inScope || b.outOfScope ? [{ kind: 'scope' as const, title: 'Scope', inScope: b.inScope, outOfScope: b.outOfScope }] : []),
+        ...text('Release', b.release),
+      ],
+    },
+    {
+      id: 'risks',
+      title: 'Risks',
+      parts: b.risks.length > 0 ? [{ kind: 'risks', title: 'Top risks', risks: b.risks }] : [],
+    },
+  ]
+  return groups.filter(g => g.parts.length > 0)
+}
+
+const firstSentence = (text: string) => text.trim().split(/(?<=[.?!])\s/)[0] ?? ''
+
+/**
+ * What the Brief opens on, above every fold: the partner's research questions,
+ * else the first sentence of the problem. Null for a brief that states neither.
+ */
+export function briefLead(b: TeamProjectBrief): { label: string; lines: string[] } | null {
+  if (b.researchQuestions.length) {
+    return { label: b.researchQuestions.length > 1 ? 'Research questions' : 'Research question', lines: b.researchQuestions }
+  }
+  const first = firstSentence(b.problem)
+  return first ? { label: 'The problem', lines: [first] } : null
+}
+
+/**
+ * What the *Ask* card holds: the problem in full, the
+ * objectives and what success looks like. A problem the lead already printed
+ * whole is not printed again.
+ */
+export function askParts(b: TeamProjectBrief): BriefPart[] {
+  const parts = briefGroups(b).find(g => g.id === 'ask')?.parts ?? []
+  const lead = briefLead(b)
+  return parts.filter(part => !(part.kind === 'text' && part.title === 'Problem' && lead?.lines.length === 1 && lead.lines[0] === part.body.trim()))
+}
+
+/**
+ * The Brief's sections, in the order of PCPA's project materials
+ * (`components/project/BriefView.tsx`), under the lead (`briefLead`): what is
+ * asked, what the partner says around it, the scope, the data, then the work (tasks), what is handed in,
+ * and the risks with the agreement. Each is a folded card that says in one
+ * line what is inside; a section with nothing in it is left out.
+ */
+export type BriefSectionId = 'problem' | 'background' | 'scope' | 'data' | 'deliverables' | 'risks'
+
+export interface BriefSectionSpec {
+  id: BriefSectionId
+  /** Its name, on its card and on its chip in the outline. */
+  title: string
+  /** One line of what the folded card holds. */
+  summary: string
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+
+export function briefSections(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): BriefSectionSpec[] {
+  const b = project.brief
+  const out: BriefSectionSpec[] = []
+  const ask = askParts(b)
+  if (ask.length) {
+    const names = ask.map(part => (part.kind === 'objectives' ? plural(part.items.length, 'objective') : part.title))
+    out.push({ id: 'problem', title: 'Ask', summary: names.join(' · ') })
+  }
+  const background = [b.context && 'Context', b.useOfResults && 'Who uses the results', ...b.extra.filter(e => e.body).map(e => e.title)].filter(Boolean) as string[]
+  if (background.length) out.push({ id: 'background', title: 'Background', summary: background.join(' · ') })
+  if (b.inScope || b.outOfScope || b.release) {
+    out.push({ id: 'scope', title: 'Scope', summary: b.release ? 'What is in, what is out, and what may be released' : 'What is in and what is out' })
+  }
+  if (b.dataSources.length) {
+    const requested = b.dataSources.filter(s => s.tier === 'shared-agreement' || s.tier === 'city')
+    const received = requested.filter(s => {
+      const st = dataRequest(state, project.id, s.id)?.status
+      return st === 'received' || st === 'deleted'
+    }).length
+    out.push({
+      id: 'data', title: 'Data',
+      summary: requested.length ? `${plural(b.dataSources.length, 'source')} · ${received} of ${requested.length} requested in` : plural(b.dataSources.length, 'source'),
+    })
+  }
+  if (b.deliverables.length || milestones.length) {
+    const t = deliverablesTally(project, state)
+    const parts = [b.deliverables.length && `${plural(b.deliverables.length, 'deliverable')}, ${t.done} releasable`, milestones.length && plural(milestones.length, 'milestone')].filter(Boolean)
+    out.push({ id: 'deliverables', title: 'Deliverables', summary: parts.join(' · ') })
+  }
+  if (b.risks.length || b.agreementUrl) {
+    out.push({ id: 'risks', title: 'Risks', summary: [b.risks.length && plural(b.risks.length, 'risk'), b.agreementUrl && 'the agreement'].filter(Boolean).join(' and ') })
+  }
+  return out
 }
 
 // ---------------------------------------------------------------------------
@@ -441,6 +651,9 @@ export interface TermTimeline {
   week: number
   weeks: number
   phase: 'before' | 'during' | 'after'
+  /** The term's first day and its last (the later of its end and its last milestone), ISO. */
+  start: string
+  end: string
 }
 
 /** The term as one line: every milestone placed by its date, today marked. */
@@ -457,7 +670,21 @@ export function termTimeline(cohort: TeamCohort, milestones: TeamMilestone[], no
     week: sinceStart < 0 ? 0 : Math.floor(sinceStart / 7) + 1,
     weeks: Math.ceil((span + 1) / 7),
     phase: today < start ? 'before' : today > end ? 'after' : 'during',
+    start,
+    end,
   }
+}
+
+/** A cohort's name as the reader knows it: "CARE Winter 2027". */
+export function cohortName(cohort: Pick<TeamCohort, 'term'>, program?: Pick<TeamProgram, 'name'>): string {
+  return program ? `${program.name} ${cohort.term}` : cohort.term
+}
+
+/** Where the term stands, in one line: "Starts in 27 days", "Week 6 of 16", "The term is over". */
+export function termHeadline(timeline: TermTimeline, cohort: Pick<TeamCohort, 'startsOn'>, now: number): string {
+  if (timeline.phase === 'after') return 'The term is over'
+  if (timeline.phase === 'during') return `Week ${timeline.week} of ${timeline.weeks}`
+  return `Starts ${relativeDays(daysBetween(localDay(now), cohort.startsOn))}`
 }
 
 /** The first milestone on or after today, and how far off it is. */
@@ -486,7 +713,7 @@ export function ownProjectId(memberships: TeamMembership[], userId: string, coho
   return membershipsIn(memberships, userId, cohortId).find(m => m.projectId)?.projectId ?? null
 }
 
-const COHORT_WIDE: readonly TeamRole[] = ['lead-mentor', 'faculty-lead', 'program-admin']
+const COHORT_WIDE: readonly TeamRole[] = ['lead-mentor', 'faculty-lead', 'program-admin', 'steering-committee']
 
 /** Whether the viewer sees a cohort as a whole (no project of their own to put first). */
 export function isCohortWide(memberships: TeamMembership[], userId: string, cohortId: string): boolean {
@@ -521,6 +748,7 @@ export const TEAM_ROLE_LABEL: Record<TeamRole, string> = {
   'lead-mentor': 'Lead mentor',
   'faculty-lead': 'Faculty lead',
   'program-admin': 'Program admin',
+  'steering-committee': 'Steering committee',
 }
 
 /** What one member is on the team: "Project lead", "Data lead", "Student", "Team mentor". */
@@ -578,15 +806,152 @@ export function objectivePips(project: TeamProject, state: TeamState, objective:
  * started, in brief order. A stretch or cut-first task waits until every core
  * task is done or dropped. Null once nothing is left.
  */
-export function upNextTask(project: TeamProject, state: TeamState): TeamTask | null {
+export function upNextTask(project: TeamProject, state: TeamState, milestones: TeamMilestone[] = []): TeamTask | null {
   const tasks = project.brief.objectives.flatMap(o => o.tasks)
   const open = (t: TeamTask) => {
     const s = taskStatus(state, project.id, t.id)
-    return s === 'not-started' || s === 'in-progress'
+    return (s === 'not-started' || s === 'in-progress') && taskBlockers(project, state, t).length === 0
   }
   const core = tasks.filter(t => t.kind === 'core' && open(t))
   const pool = core.length ? core : tasks.filter(open)
-  return pool.find(t => taskStatus(state, project.id, t.id) === 'in-progress') ?? pool[0] ?? null
+  const under = pool.find(t => taskStatus(state, project.id, t.id) === 'in-progress')
+  if (under) return under
+  // The earliest due first; a task with no due date keeps its place after them.
+  const dueDay = (t: TeamTask) => taskDue(t, milestones)?.date ?? '9999-12-31'
+  return [...pool].sort((x, y) => dueDay(x).localeCompare(dueDay(y)))[0] ?? null
+}
+
+/**
+ * The status a tap on a task's ring gives it: not started, in progress, done,
+ * and round again. A dropped task comes back as not started.
+ */
+export function nextTaskStatus(status: TaskStatus): TaskStatus {
+  return status === 'not-started' ? 'in-progress' : status === 'in-progress' ? 'done' : 'not-started'
+}
+
+/** The Tasks view's filters: every task, the viewer's own, or the open ones no one is on. */
+export type TaskFilter = 'all' | 'mine' | 'open'
+
+export function taskMatchesFilter(state: TeamState, projectId: string, taskId: string, filter: TaskFilter, userId: string | null): boolean {
+  if (filter === 'all') return true
+  const who = taskAssignees(state, projectId, taskId)
+  if (filter === 'mine') return !!userId && who.includes(userId)
+  const status = taskStatus(state, projectId, taskId)
+  return who.length === 0 && (status === 'not-started' || status === 'in-progress')
+}
+
+// ---------------------------------------------------------------------------
+// Due dates and what a task waits on
+
+/** The milestone a task is due at, if its brief names one that exists. */
+export function taskDue(task: TeamTask, milestones: TeamMilestone[]): TeamMilestone | null {
+  return task.dueAt ? milestones.find(m => m.id === task.dueAt) ?? null : null
+}
+
+export type DueState = 'none' | 'upcoming' | 'soon' | 'late'
+
+/** Days before a due date when an open task is flagged as due soon. */
+export const DUE_SOON_DAYS = 7
+
+/**
+ * Where an open task stands against its due date: `late` once the milestone's
+ * day (or its week) has passed, `soon` within a week of it, else `upcoming`.
+ * A done or dropped task, or one with no due date, is `none`.
+ */
+export function taskDueState(task: TeamTask, status: TaskStatus, milestones: TeamMilestone[], now: number): { state: DueState; milestone: TeamMilestone | null; days: number } {
+  const milestone = taskDue(task, milestones)
+  if (!milestone || status === 'done' || status === 'dropped') return { state: 'none', milestone, days: 0 }
+  const last = milestone.week ? 6 : 0
+  const days = daysBetween(localDay(now), milestone.date)
+  if (days + last < 0) return { state: 'late', milestone, days: days + last }
+  return { state: days <= DUE_SOON_DAYS ? 'soon' : 'upcoming', milestone, days }
+}
+
+/** "Due Steering Committee 1 · in 4 days", "… · 2 days late", or the date when it is further off. */
+export function dueLine(due: ReturnType<typeof taskDueState>): string | null {
+  if (!due.milestone) return null
+  const head = `Due ${due.milestone.title}`
+  if (due.state === 'late') return `${head} · ${-due.days === 1 ? '1 day' : `${-due.days} days`} late`
+  if (due.state === 'soon') return `${head} · ${relativeDays(due.days)}`
+  return `${head} · ${milestoneDate(due.milestone)}`
+}
+
+/**
+ * What an open task still waits on, by name: each task it needs that isn't done
+ * or dropped, and each data source it needs that is shared, from the City or to
+ * be confirmed, and not yet received. A public source never blocks. A name the
+ * brief doesn't define is left out.
+ */
+export function taskBlockers(project: TeamProject, state: TeamState, task: TeamTask): string[] {
+  if (!task.needs?.length) return []
+  const tasks = project.brief.objectives.flatMap(o => o.tasks)
+  const out: string[] = []
+  for (const id of task.needs) {
+    const other = tasks.find(t => t.id === id)
+    if (other) {
+      const st = taskStatus(state, project.id, other.id)
+      if (st !== 'done' && st !== 'dropped') out.push(taskName(other))
+      continue
+    }
+    const source = project.brief.dataSources.find(d => d.id === id)
+    if (!source || source.tier === 'public') continue
+    const status = dataRequest(state, project.id, source.id)?.status
+    if (status !== 'received' && status !== 'deleted') {
+      out.push(source.neededBy ? `${source.name} (needed by ${milestoneDate({ date: source.neededBy })})` : source.name)
+    }
+  }
+  return out
+}
+
+/** "Waiting on Flood calls (needed by Feb 1)", for an open task that is blocked. */
+export function blockedLine(blockers: string[]): string | null {
+  return blockers.length ? `Waiting on ${blockers.join('; ')}` : null
+}
+
+/**
+ * This week's update, drafted from the record for its author to correct:
+ * Done, the tasks finished since Monday; Next, the tasks under way and the one
+ * up next, with their due dates; Blockers, the blocked tasks, the late ones and
+ * the data past its needed-by date. Lines are one to a row.
+ */
+export function draftUpdate(project: TeamProject, state: TeamState, milestones: TeamMilestone[], names: Map<string, string>, now: number): { done: string; next: string; blockers: string } {
+  const week = weekStart(now)
+  const tasks = project.brief.objectives.flatMap(o => o.tasks)
+  const who = (t: TeamTask) => {
+    const people = taskAssignees(state, project.id, t.id).map(id => names.get(id)).filter((n): n is string => !!n)
+    return people.length ? ` (${people.join(', ')})` : ''
+  }
+  const record = (t: TeamTask) => state.tasks.find(r => r.projectId === project.id && r.taskId === t.id)
+  const done = tasks.filter(t => {
+    const r = record(t)
+    return r?.status === 'done' && !!r.updatedAt && localDay(new Date(r.updatedAt).getTime()) >= week
+  }).map(t => `${taskName(t)}${who(t)}`)
+
+  const upNext = upNextTask(project, state, milestones)
+  const nextTasks = tasks.filter(t => taskStatus(state, project.id, t.id) === 'in-progress' && taskBlockers(project, state, t).length === 0)
+  if (upNext && !nextTasks.includes(upNext)) nextTasks.push(upNext)
+  const next = nextTasks.map(t => {
+    const due = taskDueState(t, taskStatus(state, project.id, t.id), milestones, now)
+    return `${taskName(t)}${who(t)}${due.milestone ? ` · due ${due.milestone.title}, ${milestoneDate(due.milestone)}` : ''}`
+  })
+
+  const blockers: string[] = []
+  for (const t of tasks) {
+    const st = taskStatus(state, project.id, t.id)
+    if (st !== 'not-started' && st !== 'in-progress') continue
+    const waits = taskBlockers(project, state, t)
+    const due = taskDueState(t, st, milestones, now)
+    if (waits.length) blockers.push(`${taskName(t)}: waiting on ${waits.join('; ')}`)
+    else if (due.state === 'late' && due.milestone && t.kind === 'core') {
+      blockers.push(`${taskName(t)}: ${-due.days === 1 ? '1 day' : `${-due.days} days`} past ${due.milestone.title}`)
+    }
+  }
+  for (const source of project.brief.dataSources) {
+    if (dataSourceTone(source, dataRequest(state, project.id, source.id), now) !== 'late') continue
+    const line = `${source.name}: needed by ${milestoneDate({ date: source.neededBy! })}, not in yet`
+    if (!blockers.some(b => b.includes(source.name))) blockers.push(line)
+  }
+  return { done: done.join('\n'), next: next.join('\n'), blockers: blockers.join('\n') }
 }
 
 /** A member's initials for their face on a task's row: "Ada Lovelace" → "AL". */
@@ -700,30 +1065,31 @@ export function updatesNewestFirst(state: TeamState, projectId: string): TeamUpd
 }
 
 // ---------------------------------------------------------------------------
-// The overview: one row per view, each saying where the project stands there
+// The brief's status rows: one per part of the project, each saying where it stands there
+
+/** The deliverables that count (none optional), and how many are releasable. */
+export function deliverablesTally(project: TeamProject, state: TeamState): Progress {
+  const counted = project.brief.deliverables.filter(d => !d.optional)
+  const done = counted.filter(d => deliverableState(state, project.id, d.id)?.status === 'releasable').length
+  return { done, total: counted.length }
+}
 
 export interface OverviewRow {
-  /** Where the row opens: a view, or a section of one. */
-  view: TeamView | TeamSection
+  /** Where the row opens: another view. */
+  view: TeamView
   title: string
   value: string
   body: string
 }
 
+/**
+ * The Brief's status rows: what stands elsewhere in the project (the newest
+ * blocker, the data, the handover). The tasks and deliverables are sections of
+ * the Brief itself, so they carry their counts in their own headings
+ * (`deliverablesTally`, `projectProgress`) rather than a row pointing down.
+ */
 export function overviewRows(project: TeamProject, state: TeamState): OverviewRow[] {
   const rows: OverviewRow[] = []
-  const progress = objectiveProgress(project, state)
-  const total = projectProgress(project, state)
-  const working = progress.filter(o => o.progress.done < o.progress.total && o.progress.total > 0)
-  rows.push({
-    view: 'tasks',
-    title: 'Tasks',
-    value: `${total.done} of ${total.total}`,
-    body: total.total > 0 && total.done === total.total
-      ? 'Every task is done.'
-      : working.length ? `Next: ${working[0].objective.title}.` : 'No tasks yet.',
-  })
-
   const latest = updatesNewestFirst(state, project.id)[0]
   if (latest?.blockers.trim()) {
     rows.push({ view: 'team', title: 'Blockers', value: milestoneDate({ date: latest.weekOf, week: true }), body: latest.blockers.trim() })
@@ -743,18 +1109,6 @@ export function overviewRows(project: TeamProject, state: TeamState): OverviewRo
       body: waiting.length
         ? `Waiting on ${waiting.map(s => s.name).join('; ')}.`
         : 'Everything requested has arrived.',
-    })
-  }
-
-  const counted = project.brief.deliverables.filter(d => !d.optional)
-  if (counted.length) {
-    const releasable = counted.filter(d => deliverableState(state, project.id, d.id)?.status === 'releasable').length
-    const linked = counted.filter(d => deliverableState(state, project.id, d.id)?.url).length
-    rows.push({
-      view: 'deliverables',
-      title: 'Deliverables',
-      value: `${releasable} of ${counted.length}`,
-      body: linked ? `${linked} linked, ${releasable} releasable.` : 'Nothing linked yet.',
     })
   }
 
@@ -893,4 +1247,111 @@ export function milestoneMoves(current: MilestoneStatus, canEdit: boolean, admin
   if (admin) return (['upcoming', 'ready', 'reviewed'] as MilestoneStatus[]).filter(s => s !== current)
   if (!canEdit || current === 'reviewed') return []
   return current === 'ready' ? ['upcoming'] : ['ready']
+}
+
+// ---------------------------------------------------------------------------
+// Joining as someone (20261219_team_roles_and_contacts.sql)
+
+/** What a reader may join a cohort as. The code decides whether it is allowed. */
+export type JoinRole = 'student' | 'team-mentor' | 'steering-committee'
+
+/** The first choice on the join screen: a student, or a volunteer of one kind or the other. */
+export type JoinKind = 'student' | 'volunteer'
+
+export const JOIN_KIND: Record<JoinKind, { label: string; line: string }> = {
+  student: { label: 'Student', line: 'You work on a project team for the term.' },
+  volunteer: { label: 'Volunteer', line: 'You mentor a team or sit on the steering committee.' },
+}
+
+export const VOLUNTEER_ROLES: readonly JoinRole[] = ['team-mentor', 'steering-committee']
+
+export const VOLUNTEER_ROLE: Record<'team-mentor' | 'steering-committee', { label: string; line: string }> = {
+  'team-mentor': { label: 'Mentor', line: 'You guide one team through its project and review its work.' },
+  'steering-committee': { label: 'Steering committee member', line: 'You follow every project and review it at the steering committee meetings.' },
+}
+
+/** The role a join link names (`?as=student`, `?as=mentor`, `?as=steering-committee`), if any. */
+export function joinRoleFromParam(value: string | null): JoinRole | null {
+  switch ((value ?? '').trim().toLowerCase()) {
+    case 'student': return 'student'
+    case 'mentor': case 'team-mentor': return 'team-mentor'
+    case 'steering-committee': case 'steering': return 'steering-committee'
+    default: return null
+  }
+}
+
+/** The value a join link carries for a role: the inverse of `joinRoleFromParam`. */
+export function joinRoleParam(role: JoinRole): string {
+  return role === 'team-mentor' ? 'mentor' : role
+}
+
+export const joinKindOf = (role: JoinRole): JoinKind => (role === 'student' ? 'student' : 'volunteer')
+
+/** The words for a role someone is joining as. */
+export function joinRoleLabel(role: JoinRole): string {
+  return role === 'student' ? JOIN_KIND.student.label : VOLUNTEER_ROLE[role].label
+}
+
+// ---------------------------------------------------------------------------
+// Contact details
+
+export function isEmail(value: string): boolean {
+  const v = value.trim()
+  return v.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
+}
+
+export function isPhone(value: string): boolean {
+  const v = value.trim()
+  return v.length <= 40 && /^[0-9+().\s-]+$/.test(v) && (v.match(/\d/g)?.length ?? 0) >= 7
+}
+
+/** What is wrong with the details a member typed, in a sentence, or null. Blank fields are fine. */
+export function contactError(details: ContactDetails): string | null {
+  const email = details.email?.trim() ?? ''
+  const phone = details.phone?.trim() ?? ''
+  const link = details.link?.trim() ?? ''
+  if (email && !isEmail(email)) return 'That email address doesn\'t look right.'
+  if (phone && !isPhone(phone)) return 'A phone number is digits, spaces and + ( ) - only.'
+  if (link && (!isLink(link) || link.length > 300)) return 'A link starts with https://.'
+  return null
+}
+
+/** The details as the database keeps them: trimmed, a blank left out. */
+export function cleanContact(details: ContactDetails): ContactDetails {
+  const out: ContactDetails = {}
+  const email = details.email?.trim().toLowerCase()
+  const phone = details.phone?.trim()
+  const link = details.link?.trim()
+  if (email) out.email = email
+  if (phone) out.phone = phone
+  if (link) out.link = link
+  return out
+}
+
+export const hasContact = (details: ContactDetails | undefined): boolean =>
+  !!(details && (details.email || details.phone || details.link))
+
+/** A mailto: link to one address or several, with a subject. */
+export function mailtoHref(emails: string[], subject?: string): string {
+  const to = [...new Set(emails.map(e => e.trim()).filter(Boolean))].map(encodeURIComponent).join(',')
+  return `mailto:${to}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
+}
+
+/** A tel: link: the digits and a leading +. */
+export function telHref(phone: string): string {
+  const t = phone.trim()
+  return `tel:${t.startsWith('+') ? '+' : ''}${t.replace(/\D/g, '')}`
+}
+
+/** A link's name on a row: "LinkedIn" for a LinkedIn profile, else its host. */
+export function linkName(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '')
+    return /(^|\.)linkedin\.com$/.test(host) ? 'LinkedIn' : host
+  } catch { return url }
+}
+
+/** The addresses an "Email the team" link writes to: every teammate with an email but the sender. */
+export function teamEmails(people: { userId?: string; contact?: ContactDetails }[], senderId?: string): string[] {
+  return [...new Set(people.filter(p => !senderId || p.userId !== senderId).map(p => p.contact?.email).filter((e): e is string => !!e))]
 }

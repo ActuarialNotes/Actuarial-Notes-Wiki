@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:43d1b070767799967081bb71cfcf9af056c14c640d8a1a5909d04d044cb39f12
+  content_hash: sha256:713fcd6bc7f1f068bd78cd5d477cfebc81d88c0e082b33e7e26c053c60f49683
   sources: []
   open_findings: 0
   open_critical: 0
@@ -34,7 +34,7 @@ Every member carries its share whether or not it transfers any risks. That is wh
 
 ## Why Quebec has its own mechanism
 
-Quebec's product differs from the rest of Canada's. Bodily injury is covered by the public, no-fault SAAQ scheme, so the compulsory private cover is civil liability, at least $\$50{,}000$ for a private passenger vehicle under the *Automobile Insurance Act* (see [[Compulsory Auto Insurance]]). The Act makes the GAA, whose members are all of Quebec's automobile insurers, responsible for guaranteeing that every owner can obtain that cover regardless of risk. The [[Facility Association]] does not operate in Quebec.
+Quebec's product differs from the rest of Canada's. Bodily injury is covered by the public, no-fault SAAQ scheme, so the [[Compulsory Auto Insurance|compulsory]] private cover is civil liability, at least $\$50{,}000$ for a private passenger vehicle under the *Automobile Insurance Act*. The Act makes the GAA, whose members are all of Quebec's automobile insurers, responsible for guaranteeing that every owner can obtain that cover regardless of risk. The [[Facility Association]] does not operate in Quebec.
 
 The GAA provides access by two routes:
 

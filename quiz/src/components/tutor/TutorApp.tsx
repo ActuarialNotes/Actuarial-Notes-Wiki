@@ -277,6 +277,16 @@ export default function TutorApp() {
     if (step.reason === 'relearn' && grade === 'correct') setPleased(true)
   }
 
+  // What sits in the same corner (the project Files pane's +) stands clear of
+  // the character while it is drawn.
+  const drawn = place.surface !== 'quiz' && place.surface !== 'battle' && !settings.hidden
+  useEffect(() => {
+    if (!drawn) return
+    const root = document.documentElement
+    root.style.setProperty('--tutor-clear', '4.5rem')
+    return () => { root.style.removeProperty('--tutor-clear') }
+  }, [drawn])
+
   // A quiz or a battle has the whole screen and its own clock: the Tutor isn't there.
   if (place.surface === 'quiz' || place.surface === 'battle') return null
 

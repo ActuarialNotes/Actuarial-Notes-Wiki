@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fd1dd4e86754b79f583ba01dc9a8f680defa06f5051d8db21814434ffe4305c8
+  content_hash: sha256:aafdf6c881f01e734acbd116df7fbab454218b7bbfc4f9058881c6e01a600782
   sources:
     - "ISO CR 00 21 11 15 Commercial Crime Coverage Form (Loss Sustained Form), A.1-6 insuring agreements; D.1 Acts Committed By You, Indirect Loss; D.2.a Inventory Shortages; E.1.g extended period (one year); E.1.k-l prior insurance; E.2.a termination as to any employee; F 'occurrence', sha256:6d33044bc7a0ef1cb11e32f01b65c5f712091d24aad8fb459d085141fdb5f803 — https://forms.nationwideexcessandsurplus.com/FormsExternal/ContractForm?num=CR+00+21&ed=11-15"
     - "FC&S (PropertyCasualty360), 'Commercial Crime Coverage Form' (CR 00 20 / CR 00 21 11 15), 2018, discovery vs loss sustained; 60-day extended period; voluntary parting exclusion; occurrence, sha256:d520566b166dd312a68ed13a51865c385dc63bf00f8149fe62c2ada084366efe — https://propertycasualty360.com/fcs/2018/07/09/commercial-crime-coverage-form"
@@ -52,9 +52,9 @@ For employee theft, all loss caused by one person, or in which one person is inv
 > [!example]- What does the insurer pay for six years of embezzlement under each of these three forms? {Example}
 > A bookkeeper stole $\$27{,}000$ a year for six years by paying invoices from a fictitious supplier. The theft is discovered during the current policy year. The employee theft coverage has a $\$100{,}000$ limit and a $\$5{,}000$ deductible. The current policy is one of:
 >
-> - (a) a discovery form with no retroactive date;
-> - (b) a discovery form with a retroactive date three years before discovery;
-> - (c) a loss-sustained form, with no earlier crime insurance in force.
+> - (a) a discovery form with no retroactive date
+> - (b) a discovery form with a retroactive date three years before discovery
+> - (c) a loss-sustained form, with no earlier crime insurance in force
 >
 > > [!answer]-
 > > - All six years of theft were committed by one person, so they are one occurrence, and the deductible applies once.

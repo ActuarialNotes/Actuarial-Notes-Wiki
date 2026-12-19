@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3d0f8ec10df1430c5fb9a5ef124e755ae7e3b519dc216350d631763112f41179
+  content_hash: sha256:025812e9d4719d01b845c6f560eb53b0d43501d3d296686f894f09aeb39239ae
   sources:
     - "The Institutes, CAS DISC DA – Introduction to Data and Analytics Course Syllabus (© 2023), Course Syllabus, PDF pp.2-3 (topics 1-10 and their lettered sections), sha256:d4d823238bd55da3339a9a1ad682029c9a7aa9d4bcb0c18b319d499a00f6ba16 — https://www.casact.org/sites/default/files/2022-12/DISC_DA.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Section C tasks 5 and 9, PDF p.5, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
@@ -29,13 +29,16 @@ A **Data Type** is the class a variable belongs to according to the values it ca
 
 The MAS-I learning objectives distinguish categorical, ordinal and continuous predictors. There, *categorical* means a nominal variable.
 
-> [!example]- A policy file has the columns `veh_age` (whole years), `territory` (stored as the integers 1 to 8), `credit_tier` (A to E), `n_claims`, `incurred` and `renewed` (Y or N). What is the data type of each column? {Example}
-> - `veh_age` is discrete numeric, and it is usually treated as continuous.
-> - `territory` is nominal, because its codes are labels even though they are stored as integers.
-> - `credit_tier` is ordinal, because the tiers are ordered but the steps between them need not be equal.
-> - `n_claims` is a discrete count.
-> - `incurred` is continuous, with a mass of policies at zero.
-> - `renewed` is binary.
+> [!example]- What is the data type of each column? {Example}
+> A policy file has the columns `veh_age` (whole years), `territory` (stored as the integers 1 to 8), `credit_tier` (A to E), `n_claims`, `incurred` and `renewed` (Y or N).
+>
+> > [!answer]-
+> > - `veh_age` is discrete numeric, and it is usually treated as continuous.
+> > - `territory` is nominal, because its codes are labels even though they are stored as integers.
+> > - `credit_tier` is ordinal, because the tiers are ordered but the steps between them need not be equal.
+> > - `n_claims` is a discrete count.
+> > - `incurred` is continuous, with a mass of policies at zero.
+> > - `renewed` is binary.
 
 ## Storage type and data type
 
@@ -47,11 +50,14 @@ A numeric predictor enters a model with one coefficient, which assumes the same 
 
 A categorical variable coded as a single number is fitted with one slope across its arbitrarily ordered codes. A level with few observations has a coefficient with a large standard error, so an apparent difference at that level should be confirmed, or given [[Credibility|credibility]] weight, before it is fully priced.
 
-> [!example]- A Poisson frequency GLM with a log link was fitted with `territory` (codes 1 to 8) left numeric, and its coefficient is $\hat{\beta} = 0.05$. What relativity does the model imply between territory 8 and territory 1? {Example}
-> - A one-step increase in the code multiplies the fitted mean by $e^{0.05} = 1.051$.
-> - From territory 1 to territory 8 is seven steps, so the relativity is $e^{0.05 \times 7} = e^{0.35} = 1.419$.
-> - The model forces every territory to be 1.051 times the territory numbered below it, an order set by whoever assigned the codes.
-> - Declared categorical, territory has 7 coefficients, each estimated from its own territory's data.
+> [!example]- What relativity does the model imply between territory 8 and territory 1? {Example}
+> A Poisson frequency GLM with a log link was fitted with `territory` (codes 1 to 8) left numeric, and its coefficient is $\hat{\beta} = 0.05$.
+>
+> > [!answer]-
+> > - A one-step increase in the code multiplies the fitted mean by $e^{0.05} = 1.051$.
+> > - From territory 1 to territory 8 is seven steps, so the relativity is $e^{0.05 \times 7} = e^{0.35} = 1.419$.
+> > - The model forces every territory to be 1.051 times the territory numbered below it, an order set by whoever assigned the codes.
+> > - Declared categorical, territory has 7 coefficients, each estimated from its own territory's data.
 
 ## Data types as responses
 

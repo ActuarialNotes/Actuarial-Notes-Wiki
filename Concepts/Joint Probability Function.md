@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1cc885d754310654676e021b9ced55c04d1a845f33f9772ec0a57a676194895d
+  content_hash: sha256:1520e6a4777cab2b21cf8f63f669cf125e80167416564d62ef1dcab03195e2bc
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.1 Joint PMF: P((X,Y) in A) = sum of P_XY over A; marginal PMFs by summing, HTML fetched 2026-11-06, sha256:25ee67175334059751c65c27c7c49c0d7bbd0d30063358dd957815fe58fa6779 — https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php"
     - "Orloff & Bloom, MIT OCW 18.05 (Spring 2022), Reading 7a: Joint Distributions, Independence, §3.1 joint pmf properties p.2; §3.7 marginal pmf by summing rows/columns p.7; §4 independence cell by cell, Ex. 12 pp.9-10, sha256:12cf136bbcbef819e1a2530cbfcf15ea06ae83ec4f9ce6c0f6186c87b01d09f4 — https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-a.pdf"
@@ -47,7 +47,9 @@ The probability of an event about $X$ and $Y$ is
 
 - $R$ is the set of pairs $(x, y)$ for which the event holds.
 
-> [!example]- $X$ and $Y$ are the numbers of auto and home claims, with the joint probability function below. What is the probability of at least two claims in total? {Example}
+> [!example]- What is the probability of at least two claims in total? {Example}
+> $X$ and $Y$ are the numbers of auto and home claims, with the joint probability function below.
+>
 > The joint probability function:
 >
 > | | $Y = 0$ | $Y = 1$ | $Y = 2$ |
@@ -55,9 +57,10 @@ The probability of an event about $X$ and $Y$ is
 > | $X = 0$ | 0.30 | 0.15 | 0.05 |
 > | $X = 1$ | 0.20 | 0.20 | 0.10 |
 >
-> - At least two claims in total means $x + y \ge 2$.
-> - The pairs are $(0, 2)$, $(1, 1)$ and $(1, 2)$.
-> - The probability is $0.05 + 0.20 + 0.10 = 0.35$.
+> > [!answer]-
+> > - At least two claims in total means $x + y \ge 2$.
+> > - The pairs are $(0, 2)$, $(1, 1)$ and $(1, 2)$.
+> > - The probability is $0.05 + 0.20 + 0.10 = 0.35$.
 
 ## The distribution of a sum
 

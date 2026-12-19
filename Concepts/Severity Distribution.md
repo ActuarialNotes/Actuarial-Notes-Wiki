@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:429fc20293d512a91c700752b54549ae49e327bf6eefcdcc61877ab00de4cb69
+  content_hash: sha256:9b6dcefeca49011cab3e3964bcd895580663c7376e6778c5e13d68ec3168da21
   sources:
     - "Tse, Nonlife Actuarial Models: Theory, Methods and Evaluation (Cambridge UP 2009; MAS-I reading) — publisher preview: §1.1 p.4 (PDF 22: 'the monetary amount of each claim is called the claim severity or claim size'; frequency and severity considered separately); printed contents pp.vii-viii (PDF 9-10: §2.2.1-2.2.4 Exponential, Gamma, Weibull, Pareto; §2.4 tail properties; §2.5.4 effects of inflation), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
     - "Frees et al. (eds.), Loss Data Analytics (open textbook, 1st ed.), ch.3 'Modeling Loss Severity': §3.2.1 gamma light-tailed (all moments), §3.2.2 Pareto heavy-tailed (decreasing hazard 'another indication'), §3.2.3 Weibull hazard decreasing for shape < 1 ('heavy tailed'), increasing for > 1, §3.3.2 scale distributions (inflation multiplies the scale parameter), §3.3.5.2 k-point mixture (E(X^r), M_X(t) weighted sums), §3.4.2 E(X ^ u) = int_0^u [1 - F(x)] dx and Y^L = (X ^ u) - (X ^ d), §3.4.3 Example 3.4.5 (500 xs 100 layer, exponential mean 1000, 5% inflation: cost per payment +1.1%), §3.5.2 censored (S(u)) and truncated (f(x)/S(d)) likelihoods, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -66,10 +66,13 @@ Losses at or below a deductible $d$ are not reported, so the data are [[Truncati
 
 A loss [[Censoring|censored]] at a policy limit $u$ enters the likelihood as $S(u)$.
 
-> [!example]- Four losses are reported under a deductible of 1,000, with ground-up sizes 1,500, 2,500, 4,000 and 7,000. What is the maximum likelihood estimate of the mean of an exponential severity distribution? {Example}
-> - Each term of the likelihood is $\frac{\theta^{-1}e^{-x_i/\theta}}{e^{-1{,}000/\theta}} = \theta^{-1}e^{-(x_i - 1{,}000)/\theta}$.
-> - The amounts above the deductible add to $500 + 1{,}500 + 3{,}000 + 6{,}000 = 11{,}000$, so $L(\theta) = \theta^{-4}e^{-11{,}000/\theta}$.
-> - Setting the derivative of $\ln L(\theta) = -4\ln\theta - 11{,}000/\theta$ to zero gives $\hat{\theta} = 11{,}000/4 = 2{,}750$.
+> [!example]- What is the maximum likelihood estimate of the mean of an exponential severity distribution? {Example}
+> Four losses are reported under a deductible of 1,000, with ground-up sizes 1,500, 2,500, 4,000 and 7,000.
+>
+> > [!answer]-
+> > - Each term of the likelihood is $\frac{\theta^{-1}e^{-x_i/\theta}}{e^{-1{,}000/\theta}} = \theta^{-1}e^{-(x_i - 1{,}000)/\theta}$.
+> > - The amounts above the deductible add to $500 + 1{,}500 + 3{,}000 + 6{,}000 = 11{,}000$, so $L(\theta) = \theta^{-4}e^{-11{,}000/\theta}$.
+> > - Setting the derivative of $\ln L(\theta) = -4\ln\theta - 11{,}000/\theta$ to zero gives $\hat{\theta} = 11{,}000/4 = 2{,}750$.
 
 ## Exposure curves
 
@@ -85,11 +88,14 @@ Bernegger's MBBEFD class gives exposure curves in closed form:
 
 - $b$ and $g$ are the parameters of the curve, with $g$ the reciprocal of the probability of a total loss.
 
-> [!example]- For a class of property risks, the loss as a fraction of MPL has survival function $S(x) = (1 - x)^3$ on $[0, 1]$. A risk has an MPL of 10,000,000 and an expected loss of 30,000. What is the expected loss in the layer of 3,000,000 in excess of 2,000,000? {Example}
-> - The limited expected value is $E[X \wedge d] = \int_0^d (1 - x)^3\,dx = \frac{1 - (1 - d)^4}{4}$, and $E[X] = \frac{1}{4}$.
-> - The exposure curve is $G(d) = 1 - (1 - d)^4$.
-> - The layer runs from 0.2 to 0.5 of the MPL, and $G(0.5) - G(0.2) = 0.9375 - 0.5904 = 0.3471$.
-> - The expected loss in the layer is $0.3471 \times 30{,}000 = 10{,}413$.
+> [!example]- What is the expected loss in the layer of 3,000,000 in excess of 2,000,000? {Example}
+> For a class of property risks, the loss as a fraction of MPL has survival function $S(x) = (1 - x)^3$ on $[0, 1]$. A risk has an MPL of 10,000,000 and an expected loss of 30,000.
+>
+> > [!answer]-
+> > - The limited expected value is $E[X \wedge d] = \int_0^d (1 - x)^3\,dx = \frac{1 - (1 - d)^4}{4}$, and $E[X] = \frac{1}{4}$.
+> > - The exposure curve is $G(d) = 1 - (1 - d)^4$.
+> > - The layer runs from 0.2 to 0.5 of the MPL, and $G(0.5) - G(0.2) = 0.9375 - 0.5904 = 0.3471$.
+> > - The expected loss in the layer is $0.3471 \times 30{,}000 = 10{,}413$.
 
 > [!trap] Fitting truncated data as if it were ground-up
 > Ignoring the deductible treats the reported losses as a sample from the whole distribution. In the fitting example, the sample mean of the ground-up sizes gives $\hat{\theta} = 15{,}000/4 = 3{,}750$, which overstates the mean by 36%.

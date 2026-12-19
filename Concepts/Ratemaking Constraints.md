@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:824fe341c903ea2ece42adc19192a271c03f6d43ef6b444f6ee4e4d1decdc9f8
+  content_hash: sha256:e12b3f72e2bc54ecd827cbfe554234ac8aca60adb8697de9ed3aa40cd0f2884d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.239-246, 255-257 (PDF pp.251-258, 267-269); Ch.9 p.158 (PDF p.170); Ch.14 pp.280-284 (PDF pp.292-296), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Section I p.1, Section II p.2 Principle 4, Section III p.4, Section IV p.5, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
@@ -25,13 +25,16 @@ verification:
 
 The CAS [[Principles of Ratemaking|Statement of Principles]] confines itself to estimating the costs of the risk transfer. Under Principle 4, a rate is reasonable and not excessive, inadequate or unfairly discriminatory if it is an actuarially sound estimate of those costs. Affordability is not one of the principles, and a rate chosen to maximize profit from a retention model, rather than from estimated future costs, does not by itself show compliance with them. The company may still elect to implement something other than the indication, and the material assumptions are documented and available for disclosure.
 
-> [!example]- The indication is $+18\%$, and the regulator caps a single filing at $+10\%$. The book earns $\$25{,}000{,}000$ at the filed rates. What does the constraint cost, and what are the insurer's options? {Example}
-> - The residual inadequacy is $1.18/1.10 - 1 = +7.3\%$.
-> - At the filed level the premium falls about $25{,}000{,}000 \times 0.073 = \$1{,}820{,}000$ a year short of the indication.
-> - The insurer can file again for the residual change, plus whatever the intervening trend adds.
-> - It can take non-pricing action, such as revising underwriting guidelines to limit the business written at inadequate rates.
-> - It can challenge the regulation through legal action.
-> - The actuary records the $+18\%$ indication, the $+10\%$ selection and the reason for the difference.
+> [!example]- What does the constraint cost, and what are the insurer's options? {Example}
+> The indication is $+18\%$, and the regulator caps a single filing at $+10\%$. The book earns $\$25{,}000{,}000$ at the filed rates.
+>
+> > [!answer]-
+> > - The residual inadequacy is $1.18/1.10 - 1 = +7.3\%$.
+> > - At the filed level the premium falls about $25{,}000{,}000 \times 0.073 = \$1{,}820{,}000$ a year short of the indication.
+> > - The insurer can file again for the residual change, plus whatever the intervening trend adds.
+> > - It can take non-pricing action, such as revising underwriting guidelines to limit the business written at inadequate rates.
+> > - It can challenge the regulation through legal action.
+> > - The actuary records the $+18\%$ indication, the $+10\%$ selection and the reason for the difference.
 
 ## Responses to a constraint
 
@@ -46,11 +49,14 @@ A pricing shortfall can be offset in several ways ([[Non-Pricing Solutions|non-p
 
 Revising underwriting guidelines is open only where the jurisdiction does not require insurers to take all comers.
 
-> [!example]- A jurisdiction bans credit-based insurance scores, which the insurer's model shows to be highly predictive. What happens to the book, and what can the actuary do? {Example}
-> - Removing the variable does not remove the cost difference, only the ability to charge for it.
-> - Good-credit insureds are over-charged and poor-credit insureds under-charged, and in a competitive market the over-charged group leaves, so the mix shifts toward the under-priced segment.
-> - The model is re-fit without the variable, so the remaining variables absorb what correlated signal they legitimately can.
-> - An allowable variable, such as payment history with the company, may explain some of the restricted variable's effect.
+> [!example]- What happens to the book, and what can the actuary do? {Example}
+> A jurisdiction bans credit-based insurance scores, which the insurer's model shows to be highly predictive.
+>
+> > [!answer]-
+> > - Removing the variable does not remove the cost difference, only the ability to charge for it.
+> > - Good-credit insureds are over-charged and poor-credit insureds under-charged, and in a competitive market the over-charged group leaves, so the mix shifts toward the under-priced segment.
+> > - The model is re-fit without the variable, so the remaining variables absorb what correlated signal they legitimately can.
+> > - An allowable variable, such as payment history with the company, may explain some of the restricted variable's effect.
 
 ## Capping by territory or class
 

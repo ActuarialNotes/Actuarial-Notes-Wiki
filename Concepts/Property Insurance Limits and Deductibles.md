@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4e01a7eb72319850d58ab76c132741fedb81b83188d9250c0312d928d50bf4d7
+  content_hash: sha256:0cd72353a7676b3d0085ddbd1d022df9b353286e2343d9329bf99131bb61299f
   sources:
     - "ISO CP 00 10 10 12, Building and Personal Property Coverage Form, C, D with Examples 1-2, F.1.b with Example 3, G.2 (pp.9-10, 14-15), sha256:b46b0929e7effc6cfcfde0493f5a363dc32053b3afd56632776432f596a1e106 — https://www.propertyinsurancecoveragelaw.com/wp-content/uploads/2017/05/CP00101012-1.pdf"
     - "ISO HO 00 03 05 11, Homeowners 3 – Special Form (Maine Bureau of Insurance copy), Section I Condition B (p.13), sha256:ac539e500a5767946452d1e6ad4c4b7dcc395c6c65c48fc3a8ac92a7c330a1d4 — https://www.maine.gov/pfr/insurance/sites/maine.gov.pfr.insurance/files/inline-files/ho00-03-05-11-homeowners3-special-form.pdf"
@@ -35,7 +35,7 @@ Under the BPP the most the insurer pays for loss in any one occurrence is the ap
 
 > $$\text{Payment} = \min\big(\max(R \times L - D,\ 0),\ C\big)$$
 
-- $R$ is the coinsurance ratio ($R = 1$ when the limit meets the coinsurance requirement, see [[Coinsurance]]).
+- $R$ is the [[Coinsurance|coinsurance]] ratio ($R = 1$ when the limit meets the coinsurance requirement).
 - $D$ is the deductible.
 - $C$ is the limit of insurance.
 

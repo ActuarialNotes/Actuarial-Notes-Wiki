@@ -17,7 +17,8 @@ import { useAuth } from '@/hooks/useAuth'
 import { TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
 import { supabase } from '@/lib/supabase'
 import {
-  EMPTY_TEAM_STATE, linkResetsReview, parseBrief, parseMilestones, requestStatus,
+  EMPTY_TEAM_STATE, cleanContact, linkResetsReview, parseBrief, parseMilestones, requestStatus,
+  type ContactDetails, type JoinRole,
   type DataRequest, type DeliverableStatus, type MilestoneStatus, type TaskStatus,
   type TeamCohort, type TeamMembership, type TeamProgram, type TeamProject, type TeamRole, type TeamState, type TeamUpdate,
 } from '@/lib/teamProjects'
@@ -41,6 +42,8 @@ interface TeamStore {
   status: 'idle' | 'loading' | 'ready'
   data: TeamData
   load: (userId: string | null, force?: boolean) => Promise<void>
+  /** Reads the data again without a loading state, for a tab the reader returns to. */
+  sync: () => Promise<void>
 }
 
 async function rows(table: string, column: string, values: string[]): Promise<Row[]> {
@@ -97,6 +100,7 @@ async function fetchTeamData(userId: string): Promise<TeamData> {
       isProjectLead: r.is_project_lead === true,
       isDataLead: r.is_data_lead === true,
       displayName: s(r.display_name),
+      contact: cleanContact({ email: s(r.contact_email), phone: s(r.contact_phone), link: s(r.contact_link) }),
     })),
     programs: programRows.map(r => ({ id: s(r.id), name: s(r.name), fullName: s(r.full_name), host: s(r.host), description: s(r.description) })),
     cohorts: cohortRows.map(r => ({
@@ -111,7 +115,7 @@ async function fetchTeamData(userId: string): Promise<TeamData> {
     })),
     projects,
     state: {
-      tasks: tasks.map(r => ({ projectId: s(r.project_id), taskId: s(r.task_id), status: s(r.status) as TeamState['tasks'][number]['status'], assignees: Array.isArray(r.assignees) ? r.assignees.filter((a): a is string => typeof a === 'string') : [] })),
+      tasks: tasks.map(r => ({ projectId: s(r.project_id), taskId: s(r.task_id), status: s(r.status) as TeamState['tasks'][number]['status'], assignees: Array.isArray(r.assignees) ? r.assignees.filter((a): a is string => typeof a === 'string') : [], updatedAt: s(r.updated_at) || undefined })),
       milestones: milestones.map(r => ({ projectId: s(r.project_id), milestoneId: s(r.milestone_id), status: s(r.status) as TeamState['milestones'][number]['status'], notesUrl: s(r.notes_url) || null, reviewedBy: s(r.reviewed_by) || null, reviewedAt: s(r.reviewed_at) || null })),
       updates: updates.map(r => ({ id: s(r.id), projectId: s(r.project_id), authorId: s(r.author_id) || null, author: s(r.author), weekOf: day(r.week_of) ?? '', done: s(r.done), next: s(r.next), blockers: s(r.blockers) })),
       deliverables: deliverables.map(r => ({ projectId: s(r.project_id), deliverableId: s(r.deliverable_id), url: s(r.url) || null, status: s(r.status) as TeamState['deliverables'][number]['status'] })),
@@ -136,6 +140,14 @@ export const useTeamStore = create<TeamStore>((set, get) => ({
     try { data = await fetchTeamData(userId) } catch { /* offline: nothing to show */ }
     if (get().userId === userId) set({ status: 'ready', data })
   },
+  sync: async () => {
+    const { userId, status } = get()
+    if (!TEAM_PROJECTS_ENABLED || !userId || status !== 'ready') return
+    try {
+      const data = await fetchTeamData(userId)
+      if (get().userId === userId) set({ data })
+    } catch { /* offline: keep what is shown */ }
+  },
 }))
 
 /** The viewer's team projects, loaded on first use. */
@@ -146,6 +158,12 @@ export function useTeamProjects() {
   useEffect(() => {
     if (!authLoading) void useTeamStore.getState().load(userId)
   }, [userId, authLoading])
+  // A teammate's changes: read again when the reader comes back to the tab.
+  useEffect(() => {
+    const onShow = () => { if (document.visibilityState === 'visible') void useTeamStore.getState().sync() }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [])
   const stale = store.userId !== userId
   return {
     userId,
@@ -155,10 +173,21 @@ export function useTeamProjects() {
   }
 }
 
-/** Join a cohort with an invite code: the cohort's id, or null for a code that doesn't work. */
-export async function redeemTeamInvite(code: string): Promise<string | null> {
-  const { data, error } = await supabase.rpc('redeem_team_invite', { p_code: code })
-  return !error && typeof data === 'string' && data ? data : null
+/**
+ * Join a cohort with an invite code, as the role the reader chose: the cohort's
+ * id, or the reason it didn't work in a sentence (a code is for students or for
+ * volunteers, and the database says which when the choice doesn't match).
+ */
+export async function redeemTeamInvite(code: string, role: JoinRole): Promise<{ cohortId: string } | { error: string }> {
+  try {
+    const { data, error } = await supabase.rpc('redeem_team_invite', { p_code: code, p_role: role })
+    if (!error && typeof data === 'string' && data) return { cohortId: data }
+    if (error?.code === 'P0001' && error.message) return { error: error.message }
+    if (error) return { error: 'That didn\'t go through. Check your connection and try again.' }
+  } catch {
+    return { error: 'That didn\'t go through. Check your connection and try again.' }
+  }
+  return { error: 'That code didn\'t work. Check it with your lead mentor.' }
 }
 
 // ---------------------------------------------------------------------------
@@ -192,11 +221,22 @@ const replaceWhere = <T,>(list: T[], match: (item: T) => boolean, next: T): T[] 
   list.some(match) ? list.map(item => (match(item) ? next : item)) : [...list, next]
 
 export const teamWrites = {
+  /** The reader's own contact details in a cohort, on every membership they hold there. */
+  async saveContact(cohortId: string, userId: string, details: ContactDetails): Promise<Saved> {
+    const clean = cleanContact(details)
+    return send(
+      supabase.rpc('set_team_contact', { p_cohort: cohortId, p_email: clean.email ?? '', p_phone: clean.phone ?? '', p_link: clean.link ?? '' }),
+      () => useTeamStore.setState(st => ({
+        data: { ...st.data, memberships: st.data.memberships.map(m => (m.userId === userId && m.cohortId === cohortId ? { ...m, contact: clean } : m)) },
+      })),
+    )
+  },
+
   /** A task's status and who is on it. */
   saveTask(projectId: string, taskId: string, status: TaskStatus, assignees: string[]): Promise<Saved> {
     return send(
       supabase.from('team_task_state').upsert({ project_id: projectId, task_id: taskId, status, assignees }, { onConflict: 'project_id,task_id' }),
-      () => patchState(st => ({ ...st, tasks: replaceWhere(st.tasks, t => t.projectId === projectId && t.taskId === taskId, { projectId, taskId, status, assignees }) })),
+      () => patchState(st => ({ ...st, tasks: replaceWhere(st.tasks, t => t.projectId === projectId && t.taskId === taskId, { projectId, taskId, status, assignees, updatedAt: new Date().toISOString() }) })),
     )
   },
 

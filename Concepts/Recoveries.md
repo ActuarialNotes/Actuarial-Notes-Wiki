@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b42fd8ea828ed77699376a2909363aee1b9ebfb3d759f763c6a063fe203c7e7a
+  content_hash: sha256:3eca2cf89a835a2e6f685fc88388420cfc8ddd66d9ae6582d49240e9a980e42d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 3 pp.33-34 (PDF pp.39-40); Ch. 14 pp.329-332 (PDF pp.335-338), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -40,12 +40,15 @@ The ratios are developed like claims: age-to-age factors of the ratio triangle a
 - $\text{S\&S Ratio} \times \text{CDF}$ is the ultimate S&S ratio, the year's latest ratio developed to ultimate.
 - $\text{Ultimate Claims}$ are the selected ultimate claims gross of S&S, from any technique.
 
-> [!example]- The ratios of received S&S to paid claims were $0.060$, $0.095$ and $0.108$ at $12$, $24$ and $36$ months for accident year $2021$, $0.062$, $0.096$ and $0.108$ for $2022$, and $0.058$ and $0.094$ at $12$ and $24$ months for $2023$, with no development after $36$ months. Accident year $2023$ has paid $\$9{,}600{,}000$, and its ultimate claims are $\$12{,}000{,}000$. What are its ultimate S&S and its S&S recoverable? {Example}
-> - The $24$-to-$36$ factors are $0.108/0.095 = 1.137$ and $0.108/0.096 = 1.125$, with average $1.131$.
-> - With no development after $36$ months, the CDF from $24$ months is $1.131$.
-> - The ultimate S&S ratio is $0.094 \times 1.131 = 0.1063$.
-> - The ultimate S&S is $0.1063 \times 12{,}000{,}000 = \$1{,}275{,}600$.
-> - The received S&S is $0.094 \times 9{,}600{,}000 = \$902{,}400$, so the recoverable is $1{,}275{,}600 - 902{,}400 = \$373{,}200$.
+> [!example]- What are its ultimate S&S and its S&S recoverable? {Example}
+> The ratios of received S&S to paid claims were $0.060$, $0.095$ and $0.108$ at $12$, $24$ and $36$ months for accident year $2021$, $0.062$, $0.096$ and $0.108$ for $2022$, and $0.058$ and $0.094$ at $12$ and $24$ months for $2023$, with no development after $36$ months. Accident year $2023$ has paid $\$9{,}600{,}000$, and its ultimate claims are $\$12{,}000{,}000$.
+>
+> > [!answer]-
+> > - The $24$-to-$36$ factors are $0.108/0.095 = 1.137$ and $0.108/0.096 = 1.125$, with average $1.131$.
+> > - With no development after $36$ months, the CDF from $24$ months is $1.131$.
+> > - The ultimate S&S ratio is $0.094 \times 1.131 = 0.1063$.
+> > - The ultimate S&S is $0.1063 \times 12{,}000{,}000 = \$1{,}275{,}600$.
+> > - The received S&S is $0.094 \times 9{,}600{,}000 = \$902{,}400$, so the recoverable is $1{,}275{,}600 - 902{,}400 = \$373{,}200$.
 
 The ratio approach has two advantages over developing S&S dollars. Its development factors are less leveraged and less volatile, because the recoveries arise from the paid claims the ratio divides by. Its ratios also serve as a benchmark across accident years, which exposes an unreasonable value and supports the selection for the most recent years. A projected ratio for an immature year that is out of line with consistent mature years is usually random fluctuation or a timing lag, magnified by a large CDF. The actuary then selects a ratio consistent with the mature years, unless a real change, such as in the recording of S&S, supports the different one.
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b6db3c620a1780dfab444d0ca134da7707c47f34ddbbf21991ee0c47285a5541
+  content_hash: sha256:a287dd7537b421491489f400fa1bd4716c02ebde923623a2b837700bf85685b6
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.4-5, 9 fn.5 (PDF pp.10-11, 15); Ch.15 pp.350-351 (PDF pp.356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §3.6.2, p.6 (PDF p.11), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
@@ -42,16 +42,22 @@ The change in the estimated ultimate claims of the prior accident periods is the
 
 An [[Actual vs Expected Analysis|actual vs expected analysis]] of the claims that emerged decides whether a held ultimate must be revised before it is rolled forward.
 
-> [!example]- At the last analysis, accident year 2022's ultimate claims were selected at $\$8{,}000{,}000$. Six months later its paid claims are $\$5{,}100{,}000$ and its reported claims are $\$6{,}900{,}000$, both close to expected. What are its unpaid claims and IBNR at the new date? {Example}
-> - The emergence is close to expected, so the ultimate is held at $\$8{,}000{,}000$.
-> - The unpaid claims are $8{,}000{,}000 - 5{,}100{,}000 = \$2{,}900{,}000$.
-> - The IBNR is the ultimate less reported claims, $8{,}000{,}000 - 6{,}900{,}000 = \$1{,}100{,}000$.
+> [!example]- What are its unpaid claims and IBNR at the new date? {Example}
+> At the last analysis, accident year 2022's ultimate claims were selected at $\$8{,}000{,}000$. Six months later its paid claims are $\$5{,}100{,}000$ and its reported claims are $\$6{,}900{,}000$, both close to expected.
+>
+> > [!answer]-
+> > - The emergence is close to expected, so the ultimate is held at $\$8{,}000{,}000$.
+> > - The unpaid claims are $8{,}000{,}000 - 5{,}100{,}000 = \$2{,}900{,}000$.
+> > - The IBNR is the ultimate less reported claims, $8{,}000{,}000 - 6{,}900{,}000 = \$1{,}100{,}000$.
 
 ## Development over several roll forwards
 
 One period's development can be random. Development in the same direction period after period is evidence that the method behind the estimate is biased, which a test of the method against its own history would show. The development is compared as a percentage of the unpaid claims at the start of each period.
 
-> [!example]- In four successive years, development on prior accident years was $\$900$K, $\$1{,}300$K, $\$1{,}800$K and $\$2{,}400$K, adverse each time, on opening unpaid claims of $\$38{,}000$K, $\$41{,}000$K, $\$44{,}000$K and $\$47{,}000$K. What does the pattern say? {Example}
-> - As a percentage of opening unpaid claims, the development was $2.4\%$, $3.2\%$, $4.1\%$ and $5.1\%$.
-> - It was adverse in every year and the percentage grew each year, so it is not random variation around an unbiased estimate.
-> - The assumptions behind the estimate, such as the development factors, the [[Tail Factor|tail]] and the expected claim ratio, are re-examined rather than topped up again by whatever emerged.
+> [!example]- What does this pattern of development say? {Example}
+> In four successive years, development on prior accident years was $\$900$K, $\$1{,}300$K, $\$1{,}800$K and $\$2{,}400$K, adverse each time, on opening unpaid claims of $\$38{,}000$K, $\$41{,}000$K, $\$44{,}000$K and $\$47{,}000$K.
+>
+> > [!answer]-
+> > - As a percentage of opening unpaid claims, the development was $2.4\%$, $3.2\%$, $4.1\%$ and $5.1\%$.
+> > - It was adverse in every year and the percentage grew each year, so it is not random variation around an unbiased estimate.
+> > - The assumptions behind the estimate, such as the development factors, the [[Tail Factor|tail]] and the expected claim ratio, are re-examined rather than topped up again by whatever emerged.

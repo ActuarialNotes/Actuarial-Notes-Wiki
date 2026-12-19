@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-13
   last_checked_by: agent:validate-v1
-  content_hash: sha256:09d7fbdc781bc5ca8f514b9ecfaa05f480caf0a8bb7f58977b207f651a53b911
+  content_hash: sha256:1560851ee6f344f805f2243f768f9fa90de655e7cea4259712850090b1ae0821
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p.94 and p.117 (PDF pp.106, 129), Ch. 11 p.197 (PDF p.209), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
@@ -31,10 +31,13 @@ The reported severity at each age is the cumulative reported losses divided by t
 
 Severity develops in two directions. It rises as known claims are reserved and paid at higher amounts, and it falls as late-reported small claims enter the average. Severity triangles are often built by [[Report Year|report year]], where the claim count does not develop.
 
-> [!example]- In the accident year above, the severity development factor from 24 months to ultimate is 1.20 and the ultimate claim count is projected at 650. What are the ultimate losses and the [[IBNR]]? {Example}
-> - The ultimate severity is $7{,}000 \times 1.20 = 8{,}400$.
-> - The ultimate losses are $650 \times 8{,}400 = 5{,}460{,}000$.
-> - The IBNR is the ultimate losses minus the reported losses, $5{,}460{,}000 - 4{,}200{,}000 = 1{,}260{,}000$.
+> [!example]- What are the ultimate losses and the [[IBNR]]? {Example}
+> In the accident year above, the severity development factor from 24 months to ultimate is 1.20 and the ultimate claim count is projected at 650.
+>
+> > [!answer]-
+> > - The ultimate severity is $7{,}000 \times 1.20 = 8{,}400$.
+> > - The ultimate losses are $650 \times 8{,}400 = 5{,}460{,}000$.
+> > - The IBNR is the ultimate losses minus the reported losses, $5{,}460{,}000 - 4{,}200{,}000 = 1{,}260{,}000$.
 
 ## Limited severity
 

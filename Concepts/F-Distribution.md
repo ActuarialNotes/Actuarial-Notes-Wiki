@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:af3f97fc0ae69db4b292951f3cc58bc580e3e639d172758bef9d104dbe581a0f
+  content_hash: sha256:6c3ffa9de0a940fc6975179c79768fa30402b43769ec3009aa61ec0852b018d6
   sources:
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.4.4 F-distribution item 1 eq. (1.7) F = (X1^2/n)/(X2^2/m), item 2 eq. (1.8) T^2 ~ F(1, n), item 3 the non-central F (numerator non-central chi-squared, denominator central chi-squared; 'The mean of a non-central F-distribution is larger than the mean of central F-distribution with the same degrees of freedom'), printed pp.10-11 (PDF pp.27-28), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
     - "CAS Exam MAS-I Tables, 'Selected Upper-tail areas for F-distributions' (den 24, num 2: 0.05 = 3.403, 0.10 = 2.538; den 8, num 10: 0.05 = 3.347; den 10, num 8: 0.05 = 3.072), PDF pp.17-19, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
@@ -50,12 +50,15 @@ Under $H_0: \sigma_1^2 = \sigma_2^2$ the unknown variances cancel, and the test 
 
 > $$\frac{1}{c}$$
 
-> [!example]- Normal claim amounts are sampled from two territories. Territory 1 has 11 claims with $s_1^2 = 2.4$, and territory 2 has 9 claims with $s_2^2 = 0.8$. Is $H_0: \sigma_1^2 = \sigma_2^2$ rejected against a two-sided alternative at the 10% level? {Example}
-> - Under $H_0$, $S_1^2/S_2^2$ is $F(10, 8)$, and the observed ratio is $2.4/0.8 = 3.0$.
-> - A two-sided 10% test puts 5% in each tail.
-> - The upper 5% value of $F(10, 8)$ is 3.347.
-> - The upper 5% value of $F(8, 10)$ is 3.072, so the lower 5% value of $F(10, 8)$ is $1/3.072 = 0.326$.
-> - The ratio 3.0 lies between 0.326 and 3.347, so $H_0$ is not rejected.
+> [!example]- Is $H_0: \sigma_1^2 = \sigma_2^2$ rejected against a two-sided alternative at the 10% level? {Example}
+> Normal claim amounts are sampled from two territories. Territory 1 has 11 claims with $s_1^2 = 2.4$, and territory 2 has 9 claims with $s_2^2 = 0.8$.
+>
+> > [!answer]-
+> > - Under $H_0$, $S_1^2/S_2^2$ is $F(10, 8)$, and the observed ratio is $2.4/0.8 = 3.0$.
+> > - A two-sided 10% test puts 5% in each tail.
+> > - The upper 5% value of $F(10, 8)$ is 3.347.
+> > - The upper 5% value of $F(8, 10)$ is 3.072, so the lower 5% value of $F(10, 8)$ is $1/3.072 = 0.326$.
+> > - The ratio 3.0 lies between 0.326 and 3.347, so $H_0$ is not rejected.
 
 ## Testing nested linear models
 
@@ -67,11 +70,14 @@ To test whether $q$ of the $p$ predictors in a [[Linear Regression|linear regres
 
 When the $q$ coefficients are 0 and the errors are normal, the statistic has the $F(q, n - p - 1)$ distribution, and a large value means the added terms are significant. For a [[Generalized Linear Model|GLM]] whose [[Dispersion Parameter|dispersion parameter]] is estimated, the drop in [[Deviance|deviance]] divided by $q\hat{\phi}$ is compared with $F$ on $q$ and the larger model's residual degrees of freedom. [[ANOVA]] tables test group means in the same way.
 
-> [!example]- A linear model with 5 predictors is fitted to 30 observations, with RSS 120. Without two of the predictors, the RSS is 150. Is the hypothesis that both dropped coefficients are 0 rejected at the 5% level? {Example}
-> - The numerator is $(150 - 120)/2 = 15$, and the denominator is $120/(30 - 5 - 1) = 5$.
-> - The statistic is $15/5 = 3.0$.
-> - It is compared with $F(2, 24)$, whose upper 10% value is 2.538 and upper 5% value is 3.403.
-> - The p-value is between 0.05 and 0.10, so the hypothesis is not rejected at the 5% level.
+> [!example]- Is the hypothesis that both dropped coefficients are 0 rejected at the 5% level? {Example}
+> A linear model with 5 predictors is fitted to 30 observations, with RSS 120. Without two of the predictors, the RSS is 150.
+>
+> > [!answer]-
+> > - The numerator is $(150 - 120)/2 = 15$, and the denominator is $120/(30 - 5 - 1) = 5$.
+> > - The statistic is $15/5 = 3.0$.
+> > - It is compared with $F(2, 24)$, whose upper 10% value is 2.538 and upper 5% value is 3.403.
+> > - The p-value is between 0.05 and 0.10, so the hypothesis is not rejected at the 5% level.
 
 > [!trap] Swapping the degrees of freedom
 > The numerator degrees of freedom belong to the statistic in the numerator. For $S_1^2/S_2^2$ with 11 and 9 observations they are $F(10, 8)$, whose upper 5% value is 3.347. Reading $F(8, 10)$ gives 3.072.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8c456a021758aa78096cfc1de8ee411ff6335832511efb974fba51376147a091
+  content_hash: sha256:dbbc31902f8b9e22a72086754dca86ae08e94bc2339a6fa4b16f14b7f7f077f9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -21,7 +21,7 @@ For each line, the pre-tax underwriting result is
 - $\text{Div}$ is policyholder dividends.
 - $\text{Losses}$ is incurred losses.
 - $\text{DCC}$ and $\text{AO}$ are the incurred defense and cost containment and adjusting and other expenses.
-- $\text{UW exp}$ is the four underwriting expense groups: commission and brokerage; taxes, licenses and fees; other acquisition, field supervision and collection; and general.
+- $\text{UW exp}$ is the four underwriting expense groups: (1) commission and brokerage, (2) taxes, licenses and fees, (3) other acquisition, field supervision and collection, and (4) general.
 - $\text{OI}$ is other income less other expenses.
 
 Adding the investment gain gives the line's total pre-tax profit, which is

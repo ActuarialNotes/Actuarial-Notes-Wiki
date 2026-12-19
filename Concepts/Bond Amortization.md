@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-09-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b1ca31db2c467b3fa424c79deabb38f7d1866879e8b17a6962eb57d68b31a84c
+  content_hash: sha256:7e152a56b71cdd3f1a9e261a93821bb6e7ea321d1b9367eb22ff9cf8f1628e8c
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.396-399, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
     - "SOA study note FM-23-05, Broverman, Review of Calculator Functions for the Texas Instruments BA II Plus, p.21, sha256:1b71586cc1b08d7bc36c04ecb3d4e6b367fce30f394e63efafc879e6b6e466fa — https://www.soa.org/globalassets/assets/files/edu/FM-23-05.pdf"
@@ -15,61 +15,77 @@ verification:
   log: .verify/Concepts/Bond Amortization.md
 ---
 
-**Bond amortization** is the division of each [[Coupon|coupon]] of a [[Bonds|bond]] into **interest earned** at the yield rate and a **principal adjustment** that moves the [[Book Value|book value]] from the price $P$ to the [[Redemption Value|redemption value]] $C$. The **bond amortization schedule** sets this out coupon by coupon, the way a loan's [[Amortization Schedule|amortization schedule]] does for its payments.
+**Bond Amortization** is the division of each [[Coupon|coupon]] of a [[Bonds|bond]] into interest earned at the yield rate and a principal adjustment that moves the [[Book Value|book value]] from the price $P$ to the [[Redemption Value|redemption value]] $C$. The bond amortization schedule sets this out coupon by coupon, as a loan's [[Amortization Schedule|amortization schedule]] does for its payments.
 
-> $$I_t = j\,B_{t-1}$$
+For a bond with coupon $Fr$, bought to yield $i$ per coupon period, the interest earned in the $t$th coupon is
 
-> $$PR_t = Fr - I_t = (Fr - Cj)\,v^{\,n-t+1}$$
+> $$I_t = i\,\text{BV}_{t-1}$$
 
-> $$B_t = B_{t-1} - PR_t$$
+- $\text{BV}_{t-1}$ is the book value just after the $(t-1)$th coupon, with $\text{BV}_0 = P$.
 
-- $Fr$ is the coupon, $j$ the yield rate per coupon period at which the bond was bought, $n$ the number of coupons and $v = 1/(1+j)$. $B_t$ is the book value just after the $t$-th coupon, starting at $B_0 = P$ and ending at $B_n = C$.
-- $PR_t > 0$ when the bond was bought at a [[Premium|premium]]: the book value is written down each period ([[Amortization of Premium|amortization of premium]]). $PR_t < 0$ when it was bought at a [[Discount|discount]]: the book value is written up ([[Accumulation of Discount|accumulation of discount]]).
-- The principal adjustments form a geometric progression with ratio $1 + j$ and add up to the premium or discount, $\sum_{t=1}^{n} PR_t = P - C$. The interest column adds up to the coupons less that amount, $\sum_{t=1}^{n} I_t = nFr - (P - C)$.
-- One row can be found without the rest of the table: value $B_{t-1}$ at the original yield from the remaining coupons and redemption value, then take $I_t$ and $PR_t$ from it.
+The principal adjustment in the $t$th coupon is the rest of the coupon. For a bond with $n$ coupons, it is
 
-> [!example]- A Full Schedule for a Bond Redeemable Above Par {Example}
-> A 3-year bond with face value $1{,}000$ pays 8% annual coupons and is redeemable at $1{,}050$. It is bought to yield 7%. Construct the bond amortization schedule.
+> $$\text{PR}_t = Fr - I_t$$
+
+> $$\text{PR}_t = (Fr - Ci)\,v^{n-t+1}$$
+
+- $v = \frac{1}{1+i}$.
+- $n - t + 1$ is the number of coupons left just before the $t$th is paid.
+
+The book value just after the $t$th coupon is
+
+> $$\text{BV}_t = \text{BV}_{t-1} - \text{PR}_t$$
+
+The book value ends at the redemption value just after the last coupon, $\text{BV}_n = C$. When the bond is bought at a [[Premium|premium]], $\text{PR}_t > 0$ and the book value is written down each period, which is [[Amortization of Premium|amortization of premium]]. When it is bought at a [[Discount|discount]], $\text{PR}_t < 0$ and the book value is written up, which is [[Accumulation of Discount|accumulation of discount]].
+
+> [!example]- What is the bond amortization schedule of this bond? {Example}
+> A 3-year bond with face value $\$1{,}000$ pays 8% annual coupons and is redeemable at $\$1{,}050$. It is bought to yield 7%.
 >
 > > [!answer]-
-> > The coupon is $Fr = 80$ and $Cj = 1{,}050(0.07) = 73.50$, so the bond is bought at a premium:
+> > - The coupon is $Fr = 80$, and $Ci = 1{,}050 \times 0.07 = 73.50$, so the bond is bought at a premium.
+> > - The annuity factor is $a_{\overline{3}|0.07} = 2.624316$.
+> > - By the [[Bond Price#Premium/discount formula|premium/discount formula]], the price is $P = 1{,}050 + 6.50 \times 2.624316 = 1{,}067.058$.
+> > - Each row's interest is $7\%$ of the book value above it, and the principal adjustment is the coupon less that interest:
 > >
-> > $$
-> > \begin{align*}
-> > P &= C + (Fr - Cj)\,a_{\overline{3}|7\%} \\
-> > &= 1{,}050 + 6.50(2.624316) \\
-> > &= 1{,}067.058
-> > \end{align*}
-> > $$
+> > | $t$ | Coupon | Interest $I_t$ | Principal adjustment $\text{PR}_t$ | Book value $\text{BV}_t$ |
+> > | ---: | ---: | ---: | ---: | ---: |
+> > | 0 | | | | 1,067.058 |
+> > | 1 | 80 | 74.694 | 5.306 | 1,061.752 |
+> > | 2 | 80 | 74.323 | 5.677 | 1,056.075 |
+> > | 3 | 80 | 73.925 | 6.075 | 1,050.000 |
+> > | Total | 240 | 222.942 | 17.058 | |
 > >
-> > | $t$ | Coupon | Interest $I_t$ | Principal adjustment $PR_t$ | Book value $B_t$ |
-> > |---|---|---|---|---|
-> > | 0 | | | | $1{,}067.058$ |
-> > | 1 | $80$ | $74.694$ | $5.306$ | $1{,}061.752$ |
-> > | 2 | $80$ | $74.323$ | $5.677$ | $1{,}056.075$ |
-> > | 3 | $80$ | $73.925$ | $6.075$ | $1{,}050.000$ |
-> > | Total | $240$ | $222.942$ | $17.058$ | |
-> >
-> > Each $I_t$ is $7\%$ of the book value above it (e.g. $0.07 \times 1{,}067.058 = 74.694$). The adjustments grow by the factor $1.07$ and add up to the premium $P - C = 17.058$, so the book value ends at the redemption value $1{,}050$, not at the $1{,}000$ face value.
+> > - The book value ends at the redemption value, $\$1{,}050$.
 
-> [!example]- One Row of a Long Schedule {Example}
-> A bond with face amount $1{,}000$, redeemable at par, pays a coupon of 5% per period and has 20 coupons until maturity. It is bought to yield 6% per period. Find the interest earned and the principal adjustment in the 5th coupon, and the book value just after it.
+## Sums of the principal adjustments
+
+The principal adjustments form a geometric progression with ratio $1 + i$. Over all $n$ coupons they add up to the premium or discount:
+
+> $$\sum_{t=1}^{n} \text{PR}_t = P - C$$
+
+The interest earned over all $n$ coupons is the coupons less that amount:
+
+> $$\sum_{t=1}^{n} I_t = nFr - (P - C)$$
+
+> [!example]- A $\$1{,}000$ par bond with 20 coupons of $\$50$ is bought for $\$885.30$. How much interest is earned over its life? {Example}
+> - The bond is bought at a discount, so $P - C = 885.30 - 1{,}000 = -114.70$.
+> - The coupons total $20 \times 50 = 1{,}000$.
+> - The interest earned is $1{,}000 - (-114.70) = 1{,}114.70$.
+
+## One row of the schedule
+
+One row can be found without the rest of the table. Value $\text{BV}_{t-1}$ at the original yield from the remaining coupons and redemption value, as the [[Book Value|book value]] formula does. Then take $I_t$ and $\text{PR}_t$ from it.
+
+> [!example]- What are the interest earned and the principal adjustment in the 5th coupon of this bond? {Example}
+> A bond with face amount $\$1{,}000$, redeemable at par, pays a coupon of 5% per period and has 20 coupons until maturity. It is bought to yield 6% per period.
 >
 > > [!answer]-
-> > The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come:
-> >
-> > $$
-> > \begin{align*}
-> > B_4 &= 50\,a_{\overline{16}|6\%} + 1{,}000\,v^{16} \\
-> > &= 50(10.105895) + 1{,}000(0.393646) \\
-> > &= 898.94 \\
-> > I_5 &= 0.06(898.94) \\
-> > &= 53.94 \\
-> > PR_5 &= 50 - 53.94 \\
-> > &= -3.94 \\
-> > B_5 &= 898.94 + 3.94 \\
-> > &= 902.88
-> > \end{align*}
-> > $$
-> >
-> > The bond was bought at a discount (price $885.30$), so the 5th coupon writes the book value up by $3.94$. As a check, $(Fr - Cj)\,v^{16} = (50 - 60)(0.393646) = -3.94$.
+> > - The book value just after the 4th coupon is the value of the 16 coupons and the redemption value still to come.
+> > - At 6%, $a_{\overline{16}|} = 10.105895$ and $v^{16} = 0.393646$.
+> > - $\text{BV}_4 = 50 \times 10.105895 + 1{,}000 \times 0.393646 = 898.94$.
+> > - The interest earned is $I_5 = 0.06 \times 898.94 = 53.94$.
+> > - The principal adjustment is $\text{PR}_5 = 50 - 53.94 = -3.94$, so the book value is written up by $3.94$, to $\text{BV}_5 = 902.88$.
+> > - As a check, $(Fr - Ci)\,v^{16} = (50 - 60) \times 0.393646 = -3.94$.
+
+> [!trap] Writing the book value down to the face amount
+> The book value runs to the redemption value $C$, not to the face amount $F$. For the 3-year bond above, the premium amortized is $1{,}067.058 - 1{,}050 = 17.058$. Writing the book value down to $\$1{,}000$ would amortize $67.058$, which is wrong.

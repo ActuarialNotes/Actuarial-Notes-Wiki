@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-tse
-  content_hash: sha256:7f46684a72d32d07a93e9edf5c3b7b9576706c5a6518197aa878c2f2c292b6d4
+  content_hash: sha256:d160a49854b19fb5c7cc95570e9552d03805bc50e156439620298a27f88b06d9
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
@@ -30,11 +30,14 @@ $\bar{X}$ is the total losses divided by the total exposure. The credibility is
 
 The credibility estimate per exposure is $Z\bar{X} + (1 - Z)\mu$. The exposure $m$ is in the same unit as $k$, such as car years. $Z$ depends only on the exposures and the structural parameters, not on the observed losses. When every $m_j = 1$, the model is the Bühlmann model.
 
-> [!example]- A risk has exposures 100, 200 and 150 in three years, with losses per exposure 0.08, 0.06 and 0.09. Given $k = 250$ and $\mu = 0.07$, what is its credibility estimate? {Example}
-> - $m = 100 + 200 + 150 = 450$.
-> - $\bar{X} = (8 + 12 + 13.5)/450 = 33.5/450 = 0.0744$.
-> - $Z = 450/(450 + 250) = 0.643$.
-> - The estimate is $0.643(0.0744) + 0.357(0.07) = 0.0729$ per exposure.
+> [!example]- Given $k = 250$ and $\mu = 0.07$, what is its credibility estimate? {Example}
+> A risk has exposures 100, 200 and 150 in three years, with losses per exposure 0.08, 0.06 and 0.09.
+>
+> > [!answer]-
+> > - $m = 100 + 200 + 150 = 450$.
+> > - $\bar{X} = (8 + 12 + 13.5)/450 = 33.5/450 = 0.0744$.
+> > - $Z = 450/(450 + 250) = 0.643$.
+> > - The estimate is $0.643(0.0744) + 0.357(0.07) = 0.0729$ per exposure.
 
 ## Estimating the structural parameters
 
@@ -52,10 +55,13 @@ The VHM estimate is
 
 With these, $\hat{k} = \hat{v}/\hat{a}$, and each risk gets its own credibility $Z_i = m_i/(m_i + \hat{k})$. The overall mean is the average loss per exposure over all risks, not the plain average of the $\bar{X}_i$.
 
-> [!example]- Risk A has 100 exposures with mean 0.30, and risk B has 300 exposures with mean 0.10. The pooled EPV estimate is $\hat{v} = 0.6$. What is each risk's credibility estimate? {Example}
-> - $m = 400$, and $\hat{\mu} = (30 + 30)/400 = 0.15$.
-> - $\sum m_i(\bar{X}_i - \hat{\mu})^2 = 100(0.15)^2 + 300(0.05)^2 = 3.0$.
-> - The denominator is $400 - (100^2 + 300^2)/400 = 150$, so $\hat{a} = (3.0 - 0.6)/150 = 0.016$.
-> - $\hat{k} = 0.6/0.016 = 37.5$.
-> - $Z_A = 100/137.5 = 0.727$, so A's estimate is $0.727(0.30) + 0.273(0.15) = 0.259$.
-> - $Z_B = 300/337.5 = 0.889$, so B's estimate is $0.889(0.10) + 0.111(0.15) = 0.106$.
+> [!example]- What is each risk's credibility estimate? {Example}
+> Risk A has 100 exposures with mean 0.30, and risk B has 300 exposures with mean 0.10. The pooled EPV estimate is $\hat{v} = 0.6$.
+>
+> > [!answer]-
+> > - $m = 400$, and $\hat{\mu} = (30 + 30)/400 = 0.15$.
+> > - $\sum m_i(\bar{X}_i - \hat{\mu})^2 = 100(0.15)^2 + 300(0.05)^2 = 3.0$.
+> > - The denominator is $400 - (100^2 + 300^2)/400 = 150$, so $\hat{a} = (3.0 - 0.6)/150 = 0.016$.
+> > - $\hat{k} = 0.6/0.016 = 37.5$.
+> > - $Z_A = 100/137.5 = 0.727$, so A's estimate is $0.727(0.30) + 0.273(0.15) = 0.259$.
+> > - $Z_B = 300/337.5 = 0.889$, so B's estimate is $0.889(0.10) + 0.111(0.15) = 0.106$.

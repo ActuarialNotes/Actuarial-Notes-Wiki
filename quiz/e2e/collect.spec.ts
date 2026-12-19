@@ -2,7 +2,7 @@ import { test, expect } from './test'
 
 // A flashcard is collected the first time its concept reaches Level 1 — there
 // is no comprehension check to pass (docs/flashcard-collection.md). This walks
-// that path signed out: the pre-quiz list names the quiz's New concepts (as
+// that path signed out: the pre-quiz list names the concepts it could level up (as
 // text, opening nothing), a right answer levels them up, and the
 // results screen's ceremony plays the collect animation for them — two
 // concepts, so both cards trace in one grid — and Continue closes it.
@@ -16,7 +16,7 @@ test.describe('flashcard collection', () => {
     await page.goto('/quiz?ids=p-004')
 
     // Every concept is New on a fresh session, so the list comes first.
-    await expect(page.getByRole('heading', { name: 'New concepts' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Level up' })).toBeVisible()
 
     // The rows are text: nothing on the list opens the concept popup.
     await expect(page.getByRole('listitem').filter({ hasText: 'Independent Events' })).toBeVisible()

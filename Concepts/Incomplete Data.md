@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:14a58d382ccea27cedf50616ba487af1d7093fbabb4160b7a6d5c432bfce5f51
+  content_hash: sha256:b548e709543656d90a20ddc8542ff19a1edcc760e0496de444568df5f396b10d
   sources:
     - "Frees & Johnson (eds.), Loss Data Analytics, Version 1.1 (open textbook), Ch.4 §4.3.1 (grouped data = interval censored, Example 4.3.1 exponential grouped MLE with p = e^(-1000/θ); likelihood with exact, right-, left- and interval-censored terms; right-censored and left-truncated likelihood Π_E f/(1 - F(C_L)) Π_R (1 - F(C_U))/(1 - F(C_L)); exponential special case θ̂ = Σ (min(x, C_U) - C_L) / n_u) and §4.3.2.2 product-limit (Kaplan-Meier) estimator 'in the presence of incomplete data', HTML fetched 2026-10-05, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "Frees & Johnson (eds.), Loss Data Analytics, Version 1.1, Ch.3 §3.4 (limited loss X ∧ u is right censored) and §3.5.2.1-3.5.2.3 (grouped likelihood Π [F(c_j) - F(c_{j-1})]^{n_j}; policy limit as right censoring S(u); deductible as left truncation f(x)/S(d)), HTML fetched 2026-10-05, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -24,12 +24,15 @@ verification:
 - The first product runs over the losses observed exactly, and the second over the losses censored at $u$.
 - With no deductible, $S(d) = S(0) = 1$.
 
-> [!example]- A policy has a deductible of 500 and pays losses up to 5,000. Ground-up losses are exponential with mean $\theta$. The reported losses are 1,000, 2,000 and 3,500, and two more losses are at least 5,000. What is the maximum likelihood estimate of $\theta$? {Example}
-> - Each exact loss contributes $f(x)/S(500) = \frac{1}{\theta}e^{-(x - 500)/\theta}$.
-> - Each censored loss contributes $S(5{,}000)/S(500) = e^{-4{,}500/\theta}$.
-> - The amounts above 500 are 500, 1,500, 3,000, 4,500 and 4,500, which sum to 14,000.
-> - The likelihood is $L(\theta) = \theta^{-3}e^{-14{,}000/\theta}$, so $l(\theta) = -3\ln\theta - 14{,}000/\theta$.
-> - Setting $l'(\theta) = -3/\theta + 14{,}000/\theta^2$ to 0 gives $\hat{\theta} = 14{,}000/3 = 4{,}666.67$.
+> [!example]- What is the maximum likelihood estimate of $\theta$? {Example}
+> A policy has a deductible of 500 and pays losses up to 5,000. Ground-up losses are exponential with mean $\theta$. The reported losses are 1,000, 2,000 and 3,500, and two more losses are at least 5,000.
+>
+> > [!answer]-
+> > - Each exact loss contributes $f(x)/S(500) = \frac{1}{\theta}e^{-(x - 500)/\theta}$.
+> > - Each censored loss contributes $S(5{,}000)/S(500) = e^{-4{,}500/\theta}$.
+> > - The amounts above 500 are 500, 1,500, 3,000, 4,500 and 4,500, which sum to 14,000.
+> > - The likelihood is $L(\theta) = \theta^{-3}e^{-14{,}000/\theta}$, so $l(\theta) = -3\ln\theta - 14{,}000/\theta$.
+> > - Setting $l'(\theta) = -3/\theta + 14{,}000/\theta^2$ to 0 gives $\hat{\theta} = 14{,}000/3 = 4{,}666.67$.
 
 ## Exponential losses with a deductible and a limit
 
@@ -42,10 +45,13 @@ For exponential losses, the maximum likelihood estimate of the mean with any mix
 
 When the data are payments, each payment is already $x_i - d_i$, so the numerator is the sum of all payments.
 
-> [!example]- A policy has a deductible of 1,000 and a maximum payment of 9,000. Losses below the deductible are not reported. The payments are 2,000, 5,000, 9,000 and 9,000. Losses are exponential. What is the maximum likelihood estimate of the mean loss? {Example}
-> - The payments of 9,000 are at the maximum, so those two losses are right-censored.
-> - The payments sum to 25,000, the censored ones included.
-> - Two payments are exact, so $\hat{\theta} = 25{,}000/2 = 12{,}500$.
+> [!example]- What is the maximum likelihood estimate of the mean loss? {Example}
+> A policy has a deductible of 1,000 and a maximum payment of 9,000. Losses below the deductible are not reported. The payments are 2,000, 5,000, 9,000 and 9,000. Losses are exponential.
+>
+> > [!answer]-
+> > - The payments of 9,000 are at the maximum, so those two losses are right-censored.
+> > - The payments sum to 25,000, the censored ones included.
+> > - Two payments are exact, so $\hat{\theta} = 25{,}000/2 = 12{,}500$.
 
 ## Grouped data
 
@@ -55,9 +61,12 @@ When the data are payments, each payment is already $x_i - d_i$, so the numerato
 
 - $n_j$ is the number of losses in interval $j$.
 
-> [!example]- Of 100 claims, 60 are below 1,000, 30 are between 1,000 and 3,000, and 10 exceed 3,000. Claim sizes are exponential with mean $\theta$. What is the maximum likelihood estimate of $\theta$? {Example}
-> - Write $p = e^{-1{,}000/\theta}$, so that $S(1{,}000) = p$ and $S(3{,}000) = p^3$.
-> - The intervals have probabilities $1 - p$, $p - p^3$ and $p^3$.
-> - The likelihood is $(1 - p)^{60}(p - p^3)^{30}(p^3)^{10}$, which simplifies to $p^{60}(1 - p)^{90}(1 + p)^{30}$.
-> - Setting the derivative of its logarithm with respect to $p$ to 0 gives $3p^2 + p - 1 = 0$, so $p = (\sqrt{13} - 1)/6 = 0.43426$.
-> - The estimate is $\hat{\theta} = -1{,}000/\ln 0.43426 = 1{,}198.9$.
+> [!example]- What is the maximum likelihood estimate of $\theta$? {Example}
+> Of 100 claims, 60 are below 1,000, 30 are between 1,000 and 3,000, and 10 exceed 3,000. Claim sizes are exponential with mean $\theta$.
+>
+> > [!answer]-
+> > - Write $p = e^{-1{,}000/\theta}$, so that $S(1{,}000) = p$ and $S(3{,}000) = p^3$.
+> > - The intervals have probabilities $1 - p$, $p - p^3$ and $p^3$.
+> > - The likelihood is $(1 - p)^{60}(p - p^3)^{30}(p^3)^{10}$, which simplifies to $p^{60}(1 - p)^{90}(1 + p)^{30}$.
+> > - Setting the derivative of its logarithm with respect to $p$ to 0 gives $3p^2 + p - 1 = 0$, so $p = (\sqrt{13} - 1)/6 = 0.43426$.
+> > - The estimate is $\hat{\theta} = -1{,}000/\ln 0.43426 = 1{,}198.9$.

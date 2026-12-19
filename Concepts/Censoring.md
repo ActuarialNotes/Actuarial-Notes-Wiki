@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:202282f24fe1532e52d51e6d361f8cde07b2e1780dd4b350a2aabab3cdbb6607
+  content_hash: sha256:f8683b0fac60c90231da62715d8fa578c2dcc4a122bb89e7df2cb3c643730cd3
   sources:
     - "Frees & Johnson (eds.), Loss Data Analytics, Version 1.1 (open textbook), Ch.4 Model Selection and Estimation §4.3.1.2 (right-censoring most common, X_U* = min(X, C_U); left-censoring max(X, C_L); a reinsurer not observing small claims is censoring from the left; grouped / interval-censored data), §4.3.1.4 likelihood-contribution table (exact f(x), right-censored 1 - F(C_U), interval F(C_U) - F(C_L)) and exponential special case, HTML fetched 2026-10-05, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "Frees & Johnson (eds.), Loss Data Analytics, Version 1.1, Ch.3 §3.5.2.2 MLE for censored data (L = Π f(x_i) × S(u)^m), HTML fetched 2026-10-05, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -25,11 +25,14 @@ verification:
 
 An exact observation $x$ contributes its density $f(x)$. The likelihood is the product of the densities of the exact observations and the survival probabilities of the censored ones.
 
-> [!example]- Losses are exponential with mean $\theta$. Two losses are observed exactly, at 2 and 3, and a third is known only to exceed 4. What is the maximum likelihood estimate of $\theta$? {Example}
-> - The exact losses contribute $f(2) = \frac{1}{\theta}e^{-2/\theta}$ and $f(3) = \frac{1}{\theta}e^{-3/\theta}$.
-> - The censored loss contributes $S(4) = e^{-4/\theta}$.
-> - The likelihood is $L(\theta) = \theta^{-2}e^{-9/\theta}$, so $l(\theta) = -2\ln\theta - 9/\theta$.
-> - Setting $l'(\theta) = -2/\theta + 9/\theta^2$ to 0 gives $\hat{\theta} = 9/2 = 4.5$.
+> [!example]- What is the maximum likelihood estimate of $\theta$? {Example}
+> Losses are exponential with mean $\theta$. Two losses are observed exactly, at 2 and 3, and a third is known only to exceed 4.
+>
+> > [!answer]-
+> > - The exact losses contribute $f(2) = \frac{1}{\theta}e^{-2/\theta}$ and $f(3) = \frac{1}{\theta}e^{-3/\theta}$.
+> > - The censored loss contributes $S(4) = e^{-4/\theta}$.
+> > - The likelihood is $L(\theta) = \theta^{-2}e^{-9/\theta}$, so $l(\theta) = -2\ln\theta - 9/\theta$.
+> > - Setting $l'(\theta) = -2/\theta + 9/\theta^2$ to 0 gives $\hat{\theta} = 9/2 = 4.5$.
 
 ## Exponential losses with a policy limit
 
@@ -41,11 +44,14 @@ For exponential losses with mean $\theta$, $n$ losses observed exactly and $s$ l
 
 The numerator is the sum of all recorded values, censored ones included, and the denominator counts only the exact observations.
 
-> [!example]- Losses are exponential, and a policy pays at most 10,000. The payments are 1,000, 3,000, 6,000, 10,000 and 10,000. What is the maximum likelihood estimate of the mean loss? {Example}
-> - The three payments below 10,000 are exact, so $n = 3$.
-> - The two payments of 10,000 are right-censored at $u = 10{,}000$, so $s = 2$.
-> - The exact payments sum to 10,000 and the censored payments to 20,000, a total of 30,000.
-> - The estimate is $\hat{\theta} = 30{,}000/3 = 10{,}000$.
+> [!example]- What is the maximum likelihood estimate of the mean loss? {Example}
+> Losses are exponential, and a policy pays at most 10,000. The payments are 1,000, 3,000, 6,000, 10,000 and 10,000.
+>
+> > [!answer]-
+> > - The three payments below 10,000 are exact, so $n = 3$.
+> > - The two payments of 10,000 are right-censored at $u = 10{,}000$, so $s = 2$.
+> > - The exact payments sum to 10,000 and the censored payments to 20,000, a total of 30,000.
+> > - The estimate is $\hat{\theta} = 30{,}000/3 = 10{,}000$.
 
 ## Left censoring and interval censoring
 

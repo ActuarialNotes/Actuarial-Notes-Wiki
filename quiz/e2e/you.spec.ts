@@ -234,7 +234,7 @@ test.describe('You, on a phone', () => {
     // Pro from a code: nothing to bill, so no billing page.
     row = { ...paid, stripe_subscription_id: null }
     await page.goto('/settings')
-    await expect(page.getByTestId('settings-pro')).toContainText('From a code', { timeout: 30_000 })
+    await expect(page.getByTestId('settings-pro')).toContainText('Until ', { timeout: 30_000 })
     await page.getByTestId('settings-pro').click()
     await expect(sheet).toContainText('It came from a code, so it doesn’t renew and you won’t be charged.')
     await expect(sheet.getByRole('button', { name: 'Manage subscription' })).toHaveCount(0)
@@ -245,6 +245,87 @@ test.describe('You, on a phone', () => {
     await expect(page.getByTestId('upgrade-payment-failed')).toContainText('Pro is off', { timeout: 30_000 })
     await expect(page.getByTestId('upgrade-get-pro')).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Have a code?' })).toHaveCount(0)
+  })
+
+  test('Pro extended through a sitting: a notice on Today, and the date on the Pro row', async ({ page }) => {
+    await account(page)
+    const sub = { tier: 'premium', status: 'active', current_period_end: '2027-02-16T11:59:59+00:00', stripe_subscription_id: null }
+    await page.route(`${PLACEHOLDER}/rest/v1/user_subscriptions*`, route => {
+      const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? sub : [sub]) })
+    })
+    const extension = {
+      id: 'ext-e2e', new_end: '2027-02-16T11:59:59+00:00', through_date: '2027-02-15', exam_id: 'FM',
+      sitting_start: '2027-02-04', sitting_end: '2027-02-15', note: 'Good luck in February.',
+      created_at: '2026-12-18T10:00:00+00:00', seen_at: null as string | null,
+    }
+    await page.route(`${PLACEHOLDER}/rest/v1/pro_extensions*`, route =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([extension]) }))
+    let seen = ''
+    await page.route(`${PLACEHOLDER}/rest/v1/rpc/mark_pro_extension_seen*`, route => {
+      seen = (route.request().postDataJSON() as { p_id: string }).p_id
+      extension.seen_at = '2026-12-18T11:00:00+00:00'
+      return route.fulfill({ status: 204, body: '' })
+    })
+
+    await page.goto('/dashboard')
+    const notice = page.getByTestId('notification-notice').filter({ hasText: 'Pro subscription' }).first()
+    await expect(notice).toContainText('Congratulations! Your Pro subscription has been extended to February 15, 2027.', { timeout: 30_000 })
+    await expect(notice).toContainText('cover your Exam FM sitting, February 4 to 15, 2027')
+    await expect(notice).toContainText('Thank you for your support.')
+    await expect(notice).toContainText('Good luck in February.')
+    await notice.getByRole('button', { name: 'Dismiss' }).click()
+    await expect(page.getByTestId('notification-notice').filter({ hasText: 'Pro subscription' })).toHaveCount(0)
+    await expect.poll(() => seen).toBe('ext-e2e')
+
+    // Read, it stays in the notifications to read again.
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notification').filter({ hasText: 'February 15, 2027' })).toBeVisible({ timeout: 30_000 })
+
+    await page.goto('/settings')
+    await expect(page.getByTestId('settings-pro')).toContainText('Until Feb 15, 2027', { timeout: 30_000 })
+    await page.getByTestId('settings-pro').click()
+    const sheet = page.getByRole('dialog', { name: 'Pro' })
+    await expect(sheet).toContainText('Expires February 15, 2027.')
+    await expect(sheet).toContainText('to cover your Exam FM sitting, February 4 to 15, 2027')
+  })
+
+  test('a change to the app: a notice on Today, a dot on the profile button, and the notifications to read again', async ({ page }) => {
+    await account(page)
+    // The account dates from January; the change is announced on December 18.
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    await page.goto('/dashboard')
+    const notice = page.getByTestId('notification-notice')
+    await expect(notice).toContainText('Levels now move only for what a question tests', { timeout: 30_000 })
+    await expect(page.getByTestId('profile-button').getByTestId('unread-dot')).toBeVisible()
+
+    await notice.getByTestId('notification-notice-more').click()
+    await expect(page).toHaveURL(/\/you\/notifications\?item=2026-12-levels/)
+    const item = page.getByTestId('notification').filter({ hasText: 'Levels now move' })
+    await expect(item).toHaveAttribute('data-new', 'true')
+    await expect(item).toContainText('3 days at Level 1, 7 at Level 2 and 14 at Level 3')
+
+    await page.goto('/dashboard')
+    await expect(page.getByTestId('today')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('notification-notice')).toHaveCount(0)
+    await expect(page.getByTestId('profile-button').getByTestId('unread-dot')).toHaveCount(0)
+
+    // Still there, no longer new.
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).not.toHaveAttribute('data-new', 'true')
+  })
+
+  test('opened straight from its address, the notifications mark what was unread as New', async ({ page }) => {
+    await account(page)
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).toHaveAttribute('data-new', 'true', { timeout: 30_000 })
+  })
+
+  test('a visitor who hasn’t answered anything isn’t told about a change', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    await page.goto('/you/notifications')
+    await expect(page.getByTestId('notifications-empty')).toBeVisible({ timeout: 30_000 })
   })
 
   test('a visitor’s You works from the browser, with Sign in for what an account holds', async ({ page }) => {

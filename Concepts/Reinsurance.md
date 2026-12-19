@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:af662a8464396959f5fe405c0b035ee79c546916188ac3ddd7669e53a682f4ca
+  content_hash: sha256:8764a78605ed4396796f4cfc342af66aba7e83a91103aa0a182892f1744709d0
   sources:
     - "Friedland, Reserving for Reinsurance (CAS Study Note — Exam 7), PDF pp.22, 24, 74-76, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -106,11 +106,14 @@ Ceded excess losses attach only to large claims, which report late and settle sl
 
 Gross, ceded and net are kept consistent throughout, with net IBNR generally no greater than gross ([[Net of Reinsurance|net of reinsurance]], [[Ceded Loss Reserve|ceded loss reserve]]). Ceded data often have limited credibility, from low volume, large-loss and catastrophe volatility and frequent changes in terms, so actuaries typically select patterns and expected loss ratios gross and net and take ceded as the difference.
 
-> [!example]- Under the same treaty, an accident year's gross reported losses are $\$3{,}000{,}000$ at 12 months and $\$5{,}000{,}000$ at 48 months, and its ceded reported losses $\$150{,}000$ and $\$1{,}700{,}000$. What do the two development factors show? {Example}
-> - The gross factor from 12 to 48 months is $5{,}000/3{,}000 = 1.667$.
-> - The ceded factor is $1{,}700/150 = 11.33$, nearly seven times as large.
-> - Claims enter the layer only once they pass $\$500{,}000$, so almost nothing has attached at 12 months.
-> - The gross factor would project ceded losses of $150{,}000 \times 1.667 = \$250{,}000$, far below the $\$1{,}700{,}000$.
+> [!example]- What do the two development factors show? {Example}
+> Under the same treaty, an accident year's gross reported losses are $\$3{,}000{,}000$ at 12 months and $\$5{,}000{,}000$ at 48 months, and its ceded reported losses $\$150{,}000$ and $\$1{,}700{,}000$.
+>
+> > [!answer]-
+> > - The gross factor from 12 to 48 months is $5{,}000/3{,}000 = 1.667$.
+> > - The ceded factor is $1{,}700/150 = 11.33$, nearly seven times as large.
+> > - Claims enter the layer only once they pass $\$500{,}000$, so almost nothing has attached at 12 months.
+> > - The gross factor would project ceded losses of $150{,}000 \times 1.667 = \$250{,}000$, far below the $\$1{,}700{,}000$.
 
 ## Reinsurance in enterprise risk management
 

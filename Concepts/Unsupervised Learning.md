@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:35d1f8551556d6e00dc3f66137d75be3b96003f9e89d1da2d8b8bf55408d27ca
+  content_hash: sha256:e10bc90694b8026f7e11886e06974b25e6b05528ba5173ff78ccf0ceb25d04fa
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §12.1 subjective, EDA, no cross-validation (PDF pp.503-504), §12.2 derived variables for supervised learning (PDF p.505), §12.2.4 scaling (PDF pp.513-514) and number of components - scree, subjective, CV only for PCR (PDF pp.515-516), §12.4.2 scaling before dissimilarities (PDF p.536), practical issues - validating clusters, not robust, cluster subsets (PDF pp.537-538), §6.3.2 PCR drawback (PDF p.268), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), Domain C tasks 5-8 (PDF p.3) and James reading list Ch 12 (PDF p.4), sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
@@ -23,9 +23,12 @@ verification:
 
 Unsupervised learning is often used in exploratory data analysis, and as a preprocessing step, such as principal components fed into a supervised model as predictors.
 
-> [!example]- PCA on 12 telematics variables gives a first component with large positive loadings on hard braking, cornering force and night driving. What has the analysis found, and what has it not? {Example}
-> - It has found that those variables move together, so one direction summarizes much of the spread across drivers.
-> - It has not found that this direction predicts claims. PCA does not use a response, so that needs a supervised fit to claims.
+> [!example]- What has the analysis found, and what has it not? {Example}
+> PCA on 12 telematics variables gives a first component with large positive loadings on hard braking, cornering force and night driving.
+>
+> > [!answer]-
+> > - It has found that those variables move together, so one direction summarizes much of the spread across drivers.
+> > - It has not found that this direction predicts claims. PCA does not use a response, so that needs a supervised fit to claims.
 
 ## Judging an unsupervised result
 

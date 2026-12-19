@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:874240f558a131ea6bfbd5ff655ce55b593c259311b5a00d338af4e595a8e995
+  content_hash: sha256:0a842dc33adbc72d361817a5e09e7a2257088cd86ce96f4d0308eeae8f2bc22c
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
@@ -73,10 +73,13 @@ For an [[Aggregate Loss Model|aggregate loss]] or a [[Pure Premium|pure premium]
 
 With Poisson claim counts the frequency term is $1$, so $n_F = \lambda_0\,(1 + \mathrm{CV}_X^2)$ expected claims. The aggregate loss and the pure premium share one standard, because the pure premium is the aggregate loss divided by a fixed number of exposures.
 
-> [!example]- Claim counts are Poisson, and claim sizes have mean 3,000 and standard deviation 6,000. What is the full credibility standard for aggregate losses at $p = 0.90$ and $k = 0.05$? {Example}
-> - $\mathrm{CV}_X^2 = (6{,}000/3{,}000)^2 = 4$.
-> - $n_F = 1{,}082.4 \times (1 + 4) = 5{,}412$ expected claims.
-> - The severity variation multiplies the frequency standard by five.
+> [!example]- What is the full credibility standard for aggregate losses at $p = 0.90$ and $k = 0.05$? {Example}
+> Claim counts are Poisson, and claim sizes have mean 3,000 and standard deviation 6,000.
+>
+> > [!answer]-
+> > - $\mathrm{CV}_X^2 = (6{,}000/3{,}000)^2 = 4$.
+> > - $n_F = 1{,}082.4 \times (1 + 4) = 5{,}412$ expected claims.
+> > - The severity variation multiplies the frequency standard by five.
 
 ## Full credibility standard in exposures
 

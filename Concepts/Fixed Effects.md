@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5f686b83a96d99d42253ce040e003c917319c8388da3a526c2e93f0c73c7e190
+  content_hash: sha256:21082e2663e716319e5cc12c3a798c76ace271d0225627ca0b27bde5c7405a13
   sources:
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2 (Table 2), 3.4 (eqs. 30-41), 5.2 (anova refit with ML), pp.2-8, 16-17, 24-25, 34, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
     - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation for the Mixed Model p.5236; Mixed Models Theory pp.5315-5322 (CS vs random intercept, ML/REML log-likelihoods, mixed model equations, BLUP/EBLUP, boundary mixture of chi-squares); Table 63.17 p.5303-5304, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
@@ -41,9 +41,12 @@ A categorical factor with $L$ levels enters the model as $L - 1$ indicator varia
 
 parameters. A random effect costs one variance parameter instead, however many levels it has.
 
-> [!example]- A model has an intercept, coverage (3 levels), territory (68 levels) and driver age (continuous). How many parameters does territory cost as a fixed effect, and as a random effect? {Example}
-> - As fixed effects the model has $1 + 2 + 67 + 1 = 71$ parameters, territory costing 67 of them.
-> - As a random intercept, territory costs one variance parameter $\sigma_u^2$, so the model has $1 + 2 + 1 = 4$ fixed effects and one variance component beside the residual variance.
+> [!example]- How many parameters does territory cost as a fixed effect, and as a random effect? {Example}
+> A model has an intercept, coverage (3 levels), territory (68 levels) and driver age (continuous).
+>
+> > [!answer]-
+> > - As fixed effects the model has $1 + 2 + 67 + 1 = 71$ parameters, territory costing 67 of them.
+> > - As a random intercept, territory costs one variance parameter $\sigma_u^2$, so the model has $1 + 2 + 1 = 4$ fixed effects and one variance component beside the residual variance.
 
 ## Estimation of the fixed effects
 

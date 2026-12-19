@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b4c71000082334042c497b32456837e3b6528c322d28fc527fc0400fbfbbc7df
+  content_hash: sha256:769b10e8e291fe0d35ea0b48e7b11f024679bb9d50553908b6f3ff527630066f
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ex. 6.3.17(a)-(c) and 6.3.18(a)-(c) printed p.281 (PDF p.289); Def. 7.1 p.286 (PDF p.294); Thm 7.1 and sum of two exponentials (PDF pp.299-301); Examples 7.5-7.6 (PDF p.302); Thms 9.4 and 9.6 (PDF pp.351, 365); continuity correction (PDF p.340), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.3.1 Lemma 5.3 covariance properties incl. bilinearity; eq. 5.21 Var(aX+bY); correlation definition, -1<=rho<=1, rho=+-1 linear, rho(-X,Y)=-rho(X,Y), rho(aX+b,cY+d)=rho(X,Y) for a,c>0; independent implies uncorrelated, converse fails; pairwise uncorrelated sums, sha256:10ac40b763d78b0fa19a116594da71769bf417b59a1714be707c7c410991a7fb — https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php"
@@ -70,21 +70,24 @@ The covariance of a sum with a third random variable $Z$ is
 
 The covariance of a random variable with itself is its [[Variance|variance]], $\text{Cov}(X, X) = \text{Var}(X)$.
 
-> [!example]- A claim has a surgical part $X$ and a hospital part $Y$, with $\text{Var}(X) = 4$, $\text{Var}(Y) = 9$ and $\text{Cov}(X, Y) = 1$. A 20% surcharge applies to the hospital part. What is the covariance of the claim before the surcharge, $X + Y$, and after it, $X + 1.2Y$? {Example}
-> - Split the covariance into one term for each pair of parts:
+> [!example]- What is the covariance of the claim before the surcharge, $X + Y$, and after it, $X + 1.2Y$? {Example}
+> A claim has a surgical part $X$ and a hospital part $Y$, with $\text{Var}(X) = 4$, $\text{Var}(Y) = 9$ and $\text{Cov}(X, Y) = 1$. A 20% surcharge applies to the hospital part.
 >
-> > $$
-> > \begin{aligned}
-> > \text{Cov} &= \text{Cov}(X, X) \\
-> > &\quad + 1.2\,\text{Cov}(X, Y) \\
-> > &\quad + \text{Cov}(Y, X) \\
-> > &\quad + 1.2\,\text{Cov}(Y, Y) \\
-> > &= 4 + 1.2 + 1 + 10.8 \\
-> > &= 17
-> > \end{aligned}
-> > $$
->
-> - The covariance is 17.
+> > [!answer]-
+> > - Split the covariance into one term for each pair of parts:
+> >
+> > > $$
+> > > \begin{aligned}
+> > > \text{Cov} &= \text{Cov}(X, X) \\
+> > > &\quad + 1.2\,\text{Cov}(X, Y) \\
+> > > &\quad + \text{Cov}(Y, X) \\
+> > > &\quad + 1.2\,\text{Cov}(Y, Y) \\
+> > > &= 4 + 1.2 + 1 + 10.8 \\
+> > > &= 17
+> > > \end{aligned}
+> > > $$
+> >
+> > - The covariance is 17.
 
 ## Variance of a sum
 

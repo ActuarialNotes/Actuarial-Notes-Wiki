@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-13
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5efce71ac2524df48321fce1ddd7a9200ba16f1852b8465af9d6b41853d40e38
+  content_hash: sha256:ad87d5e07ccff82668386763ee5156e959f39d271328c3e6c5c6fd91b113340d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p.94 (PDF p.106), Appendix A description at p.327 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
@@ -68,20 +68,26 @@ A projected loss and LAE ratio is judged against the [[Permissible Loss Ratio|pe
 
 A projected loss ratio above the PLR means rates are inadequate even when the book appears to be making money.
 
-> [!example]- An insurer projects ultimate losses and LAE of $\$715{,}000$ against $\$1{,}000{,}000$ of trended on-level earned premium. Variable expenses are 25% of premium and the target profit provision is 5%. Are its rates adequate? {Example}
-> - The projected loss and LAE ratio is $715{,}000/1{,}000{,}000 = 71.5\%$.
-> - The permissible loss ratio is $1 - 0.25 - 0.05 = 70.0\%$.
-> - The indicated change is $0.715/0.700 - 1 = +2.1\%$.
-> - The rates are inadequate by 2.1%, although the loss ratio is well below 100%.
+> [!example]- Are its rates adequate? {Example}
+> An insurer projects ultimate losses and LAE of $\$715{,}000$ against $\$1{,}000{,}000$ of trended on-level earned premium. Variable expenses are 25% of premium and the target profit provision is 5%.
+>
+> > [!answer]-
+> > - The projected loss and LAE ratio is $715{,}000/1{,}000{,}000 = 71.5\%$.
+> > - The permissible loss ratio is $1 - 0.25 - 0.05 = 70.0\%$.
+> > - The indicated change is $0.715/0.700 - 1 = +2.1\%$.
+> > - The rates are inadequate by 2.1%, although the loss ratio is well below 100%.
 
 ## Loss ratios across accident years
 
 In reserving, the loss ratios of successive accident years at the same age are compared. With no change in rates, [[Mix of Business|mix of business]] or claims handling, the series should move smoothly. A break in the series is a signal of such a change, such as an unrecorded rate change, a mix shift or a change in [[Case Adequacy|case reserve adequacy]].
 
-> [!example]- Reported loss ratios at 24 months are 61%, 62%, 60% and 71% for four successive accident years, with no rate change in that time. What does the series say? {Example}
-> - The first three years move smoothly, around 61%.
-> - The latest year breaks the series by about 10 points.
-> - With no rate change, the break points to a shift in the mix of business, a change in case reserve adequacy or a change in claims handling, to be investigated before the latest year's ultimate loss is selected.
+> [!example]- What does the series say? {Example}
+> Reported loss ratios at 24 months are 61%, 62%, 60% and 71% for four successive accident years, with no rate change in that time.
+>
+> > [!answer]-
+> > - The first three years move smoothly, around 61%.
+> > - The latest year breaks the series by about 10 points.
+> > - With no rate change, the break points to a shift in the mix of business, a change in case reserve adequacy or a change in claims handling, to be investigated before the latest year's ultimate loss is selected.
 
 > [!trap] Adding an LAE ratio measured against losses
 > An LAE ratio is a share of losses, so it multiplies the loss ratio. Adding a 12% LAE ratio to a 62.5% loss ratio gives 74.5%, against the correct $0.625 \times 1.12 = 70.0\%$. Only an LAE provision stated as a share of premium is added to the loss ratio.

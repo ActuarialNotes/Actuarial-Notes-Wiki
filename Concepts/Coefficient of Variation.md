@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:671fb99042c0498483986e9fdb0e6afddc6f9eab164ced1b2209a4ec81db2e94
+  content_hash: sha256:36f3f707080330bdb3a38fd35cc06e4867e0a4c0fed5baee62c0ea2b5f07ee7d
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, fetched 2026-11-06), 4.3 Variance: var>=0, =0 iff constant; var(a+bX)=b^2 var(X), sd(a+bX)=|b|sd(X); standard score; cv(X)=sd(X)/E(X), E(X)!=0, compares variability across different means, sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version), Def. 6.1 p.226 (PDF p.234, absolute convergence; no expected value otherwise); Thm 6.2 linearity, expectations add whether or not independent; Def. 6.3 variance and standard deviation p.257; Thms 6.6 Var=E(X^2)-mu^2, 6.7 V(cX)=c^2V(X), V(X+c)=V(X), 6.8 V(X+Y)=V(X)+V(Y) independent, 6.9 sigma(S_n)=sigma sqrt(n) (pp.258-260, PDF pp.265-268), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -50,10 +50,13 @@ For a constant $a > 0$, scaling multiplies the mean and the standard deviation b
 
 Adding a constant $b > 0$ raises the mean but not the standard deviation, so it lowers the coefficient of variation.
 
-> [!example]- A claim has mean 130 and standard deviation 190. What is its coefficient of variation after 10% inflation, and what is it if a flat fee of 20 is added instead? {Example}
-> - Before either change, $CV = \frac{190}{130} \approx 1.46$.
-> - Inflation multiplies both by 1.1, so $CV = \frac{209}{143}$, still about 1.46.
-> - The fee makes the mean 150 and leaves the standard deviation at 190, so $CV = \frac{190}{150} \approx 1.27$.
+> [!example]- What is its coefficient of variation after 10% inflation, and what is it if a flat fee of 20 is added instead? {Example}
+> A claim has mean 130 and standard deviation 190.
+>
+> > [!answer]-
+> > - Before either change, $CV = \frac{190}{130} \approx 1.46$.
+> > - Inflation multiplies both by 1.1, so $CV = \frac{209}{143}$, still about 1.46.
+> > - The fee makes the mean 150 and leaves the standard deviation at 190, so $CV = \frac{190}{150} \approx 1.27$.
 
 ## Coefficient of variation of a pool of independent risks
 
@@ -63,11 +66,14 @@ For the total of $n$ [[Independent and Identically Distributed|independent, iden
 
 The mean of the total grows like $n$ but its standard deviation only like $\sqrt{n}$. So a larger pool is relatively more predictable, as the [[Law of Large Numbers|law of large numbers]] says.
 
-> [!example]- Insurer A covers 900 homes and insurer B covers 3,600. Each home independently has a fire claim in a year with probability 0.02. What is the coefficient of variation of the number of claims at each insurer? {Example}
-> - The number of claims is [[Binomial Distribution|binomial]], with mean $np$ and standard deviation $\sqrt{np(1-p)}$.
-> - Insurer A expects $900(0.02) = 18$ claims, with standard deviation 4.2, so $CV_A = \frac{4.2}{18} \approx 0.233$.
-> - Insurer B expects $3{,}600(0.02) = 72$ claims, with standard deviation 8.4, so $CV_B = \frac{8.4}{72} \approx 0.117$.
-> - Four times the homes gives half the coefficient of variation, as $\frac{1}{\sqrt{4}}$ predicts.
+> [!example]- What is the coefficient of variation of the number of claims at each insurer? {Example}
+> Insurer A covers 900 homes and insurer B covers 3,600. Each home independently has a fire claim in a year with probability 0.02.
+>
+> > [!answer]-
+> > - The number of claims is [[Binomial Distribution|binomial]], with mean $np$ and standard deviation $\sqrt{np(1-p)}$.
+> > - Insurer A expects $900(0.02) = 18$ claims, with standard deviation 4.2, so $CV_A = \frac{4.2}{18} \approx 0.233$.
+> > - Insurer B expects $3{,}600(0.02) = 72$ claims, with standard deviation 8.4, so $CV_B = \frac{8.4}{72} \approx 0.117$.
+> > - Four times the homes gives half the coefficient of variation, as $\frac{1}{\sqrt{4}}$ predicts.
 
 > [!trap] Expecting pooling to lower the standard deviation
 > Pooling lowers the coefficient of variation, not the standard deviation. The total's standard deviation still grows, by $\sqrt{n}$. Only the spread relative to the expected total shrinks.

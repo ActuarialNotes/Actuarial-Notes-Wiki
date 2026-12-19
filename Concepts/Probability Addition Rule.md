@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cb8eba4193fba4ef7d9269b36338f28ff932240dd63f8c86dafa53cea70edcbc
+  content_hash: sha256:510432c5477998949d4c296817b3bc34c1a85eac8ded56f0e3884fecde54dc22
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Thm 1.1 property 4, Thm 1.2 (pairwise disjoint), Thm 1.3 (P(E)=Σ P(E∩A_i) over a partition), Thm 1.4 with proof 'added twice … subtracted once' (pp.22-24, PDF pp.30-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §3.2 Thm 3.8 Inclusion-Exclusion Principle and proof: an outcome in k sets counted C(k,1)−C(k,2)+…=1 times (pp.104-105, PDF pp.112-113), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -31,9 +31,12 @@ When $E$ and $F$ are [[Mutually Exclusive Events|mutually exclusive]], $P(E \cap
 > [!idea] The idea
 > Adding $P(E)$ and $P(F)$ counts the outcomes in both events twice, so the overlap is subtracted once.
 
-> [!example]- Over a year, 30% of an insurer's policyholders file a property claim, 20% file a liability claim and 8% file both. What is the probability that a policyholder files at least one of the two? {Example}
-> - Let $E$ be "a property claim" and $F$ be "a liability claim".
-> - The probability of at least one is $P(E \cup F)$, which is $0.30 + 0.20 - 0.08 = 0.42$.
+> [!example]- What is the probability that a policyholder files at least one of the two? {Example}
+> Over a year, 30% of an insurer's policyholders file a property claim, 20% file a liability claim and 8% file both.
+>
+> > [!answer]-
+> > - Let $E$ be "a property claim" and $F$ be "a liability claim".
+> > - The probability of at least one is $P(E \cup F)$, which is $0.30 + 0.20 - 0.08 = 0.42$.
 
 ## Counting the elements of a union
 
@@ -51,10 +54,13 @@ When the union is known, the rule gives the probability that both events occur:
 
 > $$P(E \cap F) = P(E) + P(F) - P(E \cup F)$$
 
-> [!example]- A policyholder has probability 0.75 of no emergency room visit this year, 0.80 of no hospital stay and 0.62 of neither. What is the probability of at least one emergency room visit and at least one hospital stay? {Example}
-> - Let $E$ be "at least one emergency room visit" and $F$ be "at least one hospital stay", so $P(E) = 0.25$ and $P(F) = 0.20$.
-> - "Neither" is the complement of the union, so $P(E \cup F) = 1 - 0.62 = 0.38$.
-> - The probability of both is $P(E \cap F)$, which is $0.25 + 0.20 - 0.38 = 0.07$.
+> [!example]- What is the probability of at least one emergency room visit and at least one hospital stay? {Example}
+> A policyholder has probability 0.75 of no emergency room visit this year, 0.80 of no hospital stay and 0.62 of neither.
+>
+> > [!answer]-
+> > - Let $E$ be "at least one emergency room visit" and $F$ be "at least one hospital stay", so $P(E) = 0.25$ and $P(F) = 0.20$.
+> > - "Neither" is the complement of the union, so $P(E \cup F) = 1 - 0.62 = 0.38$.
+> > - The probability of both is $P(E \cap F)$, which is $0.25 + 0.20 - 0.38 = 0.07$.
 
 For three or more events, the rule extends to the [[Inclusion-Exclusion Principle|inclusion-exclusion principle]].
 

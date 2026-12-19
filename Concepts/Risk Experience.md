@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bd15d2e3fd1123bb2c6f8f37aea9cfb3a247f991ec63993918b60ab9128fbf73
+  content_hash: sha256:c1fce27eca2c62b369e813e8d57ae89e92ce290b8e7ce5c44d25d0866e797863
   sources:
     - "Mahler, An Example of Credibility and Shifting Risk Parameters, PCAS LXXVII (1990), printed pp.225-245 (PDF pp.1-21): §4 chi-squared test on 5-year segments, 11 degrees of freedom, correlation by lag falling until about ten years; §5 linear combinations of estimators, grand mean 50%; §6.4 retrospective tests; §6.5 the fourth method, Z/N to each of the N most recent years and 1 - Z to the grand mean; §7.1-7.3 the three criteria (least squared error, Bühlmann/Bayesian as least squares; small chance of large errors; Meyers/Dorweiler); §8.3 more than one or two years did worse, sha256:101593b055845cf0882738352dde247da6c40bb5f029f394b5c1ebc597dfdb58 — https://www.casact.org/sites/default/files/database/proceed_proceed90_90225.pdf"
     - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, 2016), Ch.15, PDF p.302 (experience period usually two to five policy years ending with the last complete year; per-occurrence caps with expected losses on the same basis), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -26,9 +26,12 @@ verification:
 - $\hat{\mu}$ is the class or collective mean.
 - $\hat{v}$ is the [[Expected Value of Process Variance|expected value of the process variance]] and $\hat{a}$ the [[Variance of Hypothetical Means|variance of the hypothetical means]].
 
-> [!example]- A risk has 5 exposure years with an observed frequency of $0.30$, and the class mean is $0.20$. The estimates are $\hat{v} = 0.20$ and $\hat{a} = 0.02$. What is its credibility-weighted frequency? {Example}
-> - $\hat{v}/\hat{a} = 10$, so $Z = 5/(5 + 10) = 1/3$.
-> - The estimate is $\tfrac{1}{3}(0.30) + \tfrac{2}{3}(0.20) = 0.2333$.
+> [!example]- What is its credibility-weighted frequency? {Example}
+> A risk has 5 exposure years with an observed frequency of $0.30$, and the class mean is $0.20$. The estimates are $\hat{v} = 0.20$ and $\hat{a} = 0.02$.
+>
+> > [!answer]-
+> > - $\hat{v}/\hat{a} = 10$, so $Z = 5/(5 + 10) = 1/3$.
+> > - The estimate is $\tfrac{1}{3}(0.30) + \tfrac{2}{3}(0.20) = 0.2333$.
 
 > [!idea] The idea
 > A risk's own experience counts only to the extent that it is on the same basis as what is expected and still describes the risk today.
@@ -37,12 +40,15 @@ verification:
 
 In experience rating (Exam 8) the risk's own experience $A$ usually covers two to five policy years, ending with the last complete year. It is capped per claim, or split into primary and excess. It has to be on the **same basis** as the expected losses $E$ (same limits, same maturity, same exposure), because the mod measures only how far the record shows the risk to differ from others in its [[Rating Class|class]]. The mod is not a charge-back for past losses ([[Experience Rating]]).
 
-> [!example]- A risk's policy year is valued 18 months after inception at $\$120{,}000$ of reported limited losses. Expected *ultimate* limited losses for a risk of its class and size are $\$200{,}000$, of which $55\%$ is expected to be reported by 18 months. How does its experience compare with expectation? {Example}
-> - Comparing immature actual losses with ultimate expected losses is wrong: $120{,}000/200{,}000 = 0.60$ would suggest the risk is $40\%$ better than expected.
-> - Put both at the same maturity, or complete the actual losses with the expected unreported.
-> - At the same maturity, $120{,}000/(0.55 \times 200{,}000) = 1.09$.
-> - Completed, $(120{,}000 + 0.45 \times 200{,}000)/200{,}000 = 1.05$.
-> - Both show the risk running *slightly worse* than expected. The completed ratio is milder, because only the reported part is the risk's own experience.
+> [!example]- How does its experience compare with expectation? {Example}
+> A risk's policy year is valued 18 months after inception at $\$120{,}000$ of reported limited losses. Expected *ultimate* limited losses for a risk of its class and size are $\$200{,}000$, of which $55\%$ is expected to be reported by 18 months.
+>
+> > [!answer]-
+> > - Comparing immature actual losses with ultimate expected losses is wrong: $120{,}000/200{,}000 = 0.60$ would suggest the risk is $40\%$ better than expected.
+> > - Put both at the same maturity, or complete the actual losses with the expected unreported.
+> > - At the same maturity, $120{,}000/(0.55 \times 200{,}000) = 1.09$.
+> > - Completed, $(120{,}000 + 0.45 \times 200{,}000)/200{,}000 = 1.05$.
+> > - Both show the risk running *slightly worse* than expected. The completed ratio is milder, because only the reported part is the risk's own experience.
 
 ## Risk experience in retrospective rating
 
@@ -60,12 +66,15 @@ In credibility estimation (MAS-II), experience does double duty. It supplies eac
 
 This is the *semi-parametric* method of [[Empirical Bayes Credibility|empirical Bayes credibility]].
 
-> [!example]- Last year, a portfolio of $1{,}000$ policies had $700$ with no claims, $220$ with one, $60$ with two and $20$ with three. Each policy's count is Poisson given its own mean. What is the credibility-weighted frequency for a policy that had two claims? {Example}
-> - $\bar{X} = (220 + 120 + 60)/1{,}000 = 0.40$.
-> - The sum of squares is $220(1) + 60(4) + 20(9) = 640$, so $s^2 = (640 - 1{,}000 \times 0.40^2)/999 = 0.4805$.
-> - $\hat{v} = 0.40$ and $\hat{a} = 0.4805 - 0.40 = 0.0805$.
-> - $Z = 1/(1 + 0.40/0.0805) = 0.1675$.
-> - The estimate is $0.1675(2) + 0.8325(0.40) = 0.668$, not $2$: one year of one policy earns only $17\%$ weight.
+> [!example]- What is the credibility-weighted frequency for a policy that had two claims? {Example}
+> Last year, a portfolio of $1{,}000$ policies had $700$ with no claims, $220$ with one, $60$ with two and $20$ with three. Each policy's count is Poisson given its own mean.
+>
+> > [!answer]-
+> > - $\bar{X} = (220 + 120 + 60)/1{,}000 = 0.40$.
+> > - The sum of squares is $220(1) + 60(4) + 20(9) = 640$, so $s^2 = (640 - 1{,}000 \times 0.40^2)/999 = 0.4805$.
+> > - $\hat{v} = 0.40$ and $\hat{a} = 0.4805 - 0.40 = 0.0805$.
+> > - $Z = 1/(1 + 0.40/0.0805) = 0.1675$.
+> > - The estimate is $0.1675(2) + 0.8325(0.40) = 0.668$, not $2$: one year of one policy earns only $17\%$ weight.
 
 ## Shifting risk parameters
 

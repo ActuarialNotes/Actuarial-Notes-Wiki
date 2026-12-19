@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:705baf86bb1a4da049ff8c7fcb3a3e6467b0538910a58c8f007f33ed95e2fbb6
+  content_hash: sha256:51d82672e341db5e52e48f2d8389920f01f747296797706e9243f2512fb8eab8
   sources:
     - "HealthCare.gov glossary and plan-types pages read 2026-10-10: HMO (network only except emergency) sha256:b313815d55482ded08e11d96acdd4df6f15b56f3ff5ca996415c655925014614; PPO (out of network at additional cost) sha256:8b435c4582532e9bcae3c79554698cb0c33032ae8b63b6f2714769a72545e930; plan types (POS requires referral; PPO no referral) sha256:a68d938036a29a2c8f71aef767b7fe8edf3cacd7c85c9e4f8c7f842e2490ad1c; referral (many HMOs) sha256:e4c0b77236ad6721b8dd12a3a967a0ec7461b4fff483a326385dd073afc47c46; HDHP sha256:cd25eb8c46c9294f49251bfc7237b746529c849ab23c73d1a1654a778998041b; HSA (pre-tax) sha256:5e2d83d92d6fffb041a699934902a82efc674483f6dfb9adf7e63784ef3f7172; HRA (employer funds and owns) sha256:fe94ad2932c79df69d3f96765ccedd2cf3c0d1e74bacededdc713d74a16d7007; balance billing sha256:7a9a2151209c64cd7a86b4545fb0abbc2531500f288049bf35a03838b725c003; essential health benefits (10 categories) sha256:41171699188eb33cfa9ee6c6998296f29ab1d33a84882f08f97b46b01fba4ae7; out-of-pocket maximum (excludes premiums, out-of-network care, charges above allowed amount) sha256:83127bb8ccbb163d6bf7194f227574a529d603e4a6a0c10ad72859efb831a18d; Medicare sha256:dafcb2670d59d7aa46041f50c955f87e1aad129cd5c39af08e1fd4d540b23ca6; Medicaid sha256:ad1be61df8b59e2456cdcd25f3a04cd3f6146c1fb0c06b5d85962ed8153ad934 — https://www.healthcare.gov/glossary/ and https://www.healthcare.gov/choose-a-plan/plan-types/"
     - "Delaware Department of Insurance, Consumer Health Insurance Guide (2024), 'Understanding Types of Plans' p.5 (indemnity: deductible then a percentage of expenses, often 80%, most flexibility; PPO; HMO with PCP and referrals, out-of-network usually not covered; POS hybrid with PCP, out-of-network at more cost), sha256:4f3d035eba6f9c2b4e6ef6c5765d2c5fc839e28588ae489270221e8df42afb11 — https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/06/Consumer-Health-Insurance-Guide.pdf"
@@ -22,7 +22,7 @@ The main types are traditional indemnity plans and three managed care plans:
 
 | Plan | Choice of provider | Care out of network |
 | :--- | :--- | :--- |
-| Indemnity (fee-for-service) | The most flexibility in choosing where to receive care | — |
+| Indemnity (fee-for-service) | The most flexibility in choosing where to receive care | Not applicable |
 | Health maintenance organization (HMO) | A primary care physician from the network manages care and may have to refer the member to other network providers | Generally not covered, except in an emergency |
 | Preferred provider organization (PPO) | A network of providers at negotiated rates, with no referral needed | Covered at higher cost sharing |
 | Point-of-service (POS) plan | As in an HMO, a primary care physician and a referral to see a specialist | As in a PPO, covered with the member paying more of the cost |

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5389ce26db611ca9d536bceb18a6e8a2dd493f4df1cbca865de006ec3503d4ca
+  content_hash: sha256:7a8010ee4c22988bb6a10514df6b9638aae5304546870fa015023c93feef805a
   sources:
     - "Few, 'Effectively Communicating Numbers' (Perceptual Edge 2005), PDF p.6 (tables for look-up, graphs for shape), sha256:4de4c11e00faec2ea5fb3f4f31e240908e8356808a0253938d268359144f3a4e — https://www.perceptualedge.com/articles/Whitepapers/Communicating_Numbers.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.10 PDF p.187 (univariate results distorted), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
@@ -43,17 +43,20 @@ An insurance one-way table shows exposure, claim count, [[Frequency|frequency]],
 
 Each level's figure is confounded with everything correlated with it, which is why final relativities come from a multivariate model. An apparent effect of one variable may be explained by a third, such as coverage mix, so the pattern is checked within subgroups.
 
-> [!example]- Pleasure use has 6,000 exposures, 300 claims and losses of 1,500,000; commute 3,000, 195 and 1,053,000; business 1,000, 90 and 540,000. What are the frequency, severity and pure premium of each, the relativities to pleasure, and the overall frequency? {Example}
-> The figures by use are:
+> [!example]- What are the frequency, severity and pure premium of each, the relativities to pleasure, and the overall frequency? {Example}
+> Pleasure use has 6,000 exposures, 300 claims and losses of 1,500,000; commute 3,000, 195 and 1,053,000; business 1,000, 90 and 540,000.
 >
-> | Use | Frequency | Severity | Pure premium | Relativity |
-> | :--- | ---: | ---: | ---: | ---: |
-> | Pleasure | 0.0500 | 5,000 | 250.00 | 1.000 |
-> | Commute | 0.0650 | 5,400 | 351.00 | 1.404 |
-> | Business | 0.0900 | 6,000 | 540.00 | 2.160 |
->
-> - The business relativity is $1.80$ in frequency times $1.20$ in severity, which is $2.16$.
-> - The overall frequency is $585/10{,}000 = 0.0585$, not the average of the three rows ($0.0683$), because Pleasure carries $60\%$ of the exposure.
+> > [!answer]-
+> > The figures by use are:
+> >
+> > | Use | Frequency | Severity | Pure premium | Relativity |
+> > | :--- | ---: | ---: | ---: | ---: |
+> > | Pleasure | 0.0500 | 5,000 | 250.00 | 1.000 |
+> > | Commute | 0.0650 | 5,400 | 351.00 | 1.404 |
+> > | Business | 0.0900 | 6,000 | 540.00 | 2.160 |
+> >
+> > - The business relativity is $1.80$ in frequency times $1.20$ in severity, which is $2.16$.
+> > - The overall frequency is $585/10{,}000 = 0.0585$, not the average of the three rows ($0.0683$), because Pleasure carries $60\%$ of the exposure.
 
 ## Summary statistics of a fitted mixed model
 
@@ -62,10 +65,13 @@ Each level's figure is confounded with everything correlated with it, which is w
 3. The variance components and the implied [[Intraclass Correlation|intraclass correlation]]. Testing whether a variance is zero puts the null on the boundary of the parameter space, so the naive $\chi^2$ p-value is too large. For a single variance component it is halved.
 4. A $t$ or $F$ statistic for each fixed effect, which guides [[Variable Selection|variable selection]] alongside the [[Model Diagnostics|diagnostic plots]].
 
-> [!example]- Two mixed models of 500 policy-years with identical fixed effects are fitted by REML: a random intercept (2 covariance parameters, $-2l = 2{,}431.6$) and a random intercept and slope (4 covariance parameters, $-2l = 2{,}420.2$). Which do the likelihood ratio test, AIC and BIC prefer? {Example}
-> - The likelihood ratio statistic is $2{,}431.6 - 2{,}420.2 = 11.4$ on 2 degrees of freedom, above $\chi^2_{0.95,2} = 5.99$, so it prefers the slope model.
-> - AIC is $2{,}431.6 + 2(2) = 2{,}435.6$ against $2{,}420.2 + 2(4) = 2{,}428.2$, so it prefers the slope model.
-> - BIC is $2{,}431.6 + 2\ln 500 = 2{,}444.0$ against $2{,}420.2 + 4\ln 500 = 2{,}445.1$, so it prefers the intercept model.
+> [!example]- Which do the likelihood ratio test, AIC and BIC prefer? {Example}
+> Two mixed models of 500 policy-years with identical fixed effects are fitted by REML: a random intercept (2 covariance parameters, $-2l = 2{,}431.6$) and a random intercept and slope (4 covariance parameters, $-2l = 2{,}420.2$).
+>
+> > [!answer]-
+> > - The likelihood ratio statistic is $2{,}431.6 - 2{,}420.2 = 11.4$ on 2 degrees of freedom, above $\chi^2_{0.95,2} = 5.99$, so it prefers the slope model.
+> > - AIC is $2{,}431.6 + 2(2) = 2{,}435.6$ against $2{,}420.2 + 2(4) = 2{,}428.2$, so it prefers the slope model.
+> > - BIC is $2{,}431.6 + 2\ln 500 = 2{,}444.0$ against $2{,}420.2 + 4\ln 500 = 2{,}445.1$, so it prefers the intercept model.
 
 > [!trap] Average of ratios
 > An overall frequency is total claims over total exposure, not the average of the levels' frequencies.

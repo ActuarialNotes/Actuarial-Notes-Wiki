@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:38eba35a336ed700ed59716f5553a36c9ac2890b4dcd355cd4cc081f6a7d8e74
+  content_hash: sha256:2eed865f8a3ecf3eb3b6a71b34841d464102b9fdfd0ba1da27ccbfd5787289d4
   sources:
     - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008) — MAS-I syllabus reading, Fact 1.26 p.13 (interevent times iid exponential mean 1/λ; event times Gamma α = n, θ = 1/λ), Fact 1.27 p.14 (iid exponential interevent times characterise the homogeneous Poisson process), §1.4.2 p.14 (next event comes from N_1 with probability λ1/(λ1+λ2)), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
     - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-04), ch.13 The Poisson Process, 'The Exponential Distribution' (memoryless property; Poisson process iff interarrival times iid exponential; min of independent exponentials is exponential with summed rate; P(X_i is the minimum) = r_i/Σr_j), sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
@@ -28,10 +28,13 @@ The $n$th event occurs after time $t$ exactly when fewer than $n$ events have oc
 
 > $$P(S_n > t) = P(N(t) \le n - 1)$$
 
-> [!example]- Claims arrive as a Poisson process at a rate of 2 per month. What is the probability that the second claim arrives after the end of the first month? {Example}
-> - The second claim arrives after one month exactly when at most 1 claim occurs in the first month.
-> - $N(1)$ is Poisson with mean 2, so $P(N(1) \le 1) = e^{-2}(1 + 2) = 3e^{-2}$.
-> - The probability is $P(S_2 > 1) = 3e^{-2} = 0.4060$.
+> [!example]- What is the probability that the second claim arrives after the end of the first month? {Example}
+> Claims arrive as a Poisson process at a rate of 2 per month.
+>
+> > [!answer]-
+> > - The second claim arrives after one month exactly when at most 1 claim occurs in the first month.
+> > - $N(1)$ is Poisson with mean 2, so $P(N(1) \le 1) = e^{-2}(1 + 2) = 3e^{-2}$.
+> > - The probability is $P(S_2 > 1) = 3e^{-2} = 0.4060$.
 
 ## Interarrival times of a Poisson process
 
@@ -41,10 +44,13 @@ The interarrival times of a [[Poisson Process|Poisson process]] with rate $\lamb
 
 The time of the $n$th event, $S_n$, is then a sum of $n$ independent exponential interarrival times. It has a [[Gamma|gamma distribution]] with shape $n$ and rate $\lambda$, with mean $n/\lambda$ and variance $n/\lambda^2$.
 
-> [!example]- Claims arrive as a Poisson process at a rate of 2 per day. What are the mean and the standard deviation of the time until the fifth claim? {Example}
-> - $S_5$ is gamma with shape 5 and rate 2.
-> - The mean time until the fifth claim is $5/2 = 2.5$ days.
-> - The variance is $5/2^2 = 1.25$, so the standard deviation is $\sqrt{1.25} = 1.118$ days.
+> [!example]- What are the mean and the standard deviation of the time until the fifth claim? {Example}
+> Claims arrive as a Poisson process at a rate of 2 per day.
+>
+> > [!answer]-
+> > - $S_5$ is gamma with shape 5 and rate 2.
+> > - The mean time until the fifth claim is $5/2 = 2.5$ days.
+> > - The variance is $5/2^2 = 1.25$, so the standard deviation is $\sqrt{1.25} = 1.118$ days.
 
 ## Memorylessness
 
@@ -52,9 +58,12 @@ Because the exponential distribution is [[Exponential Distribution#Memorylessnes
 
 > $$P(T_n > s + t \mid T_n > s) = e^{-\lambda t}$$
 
-> [!example]- Large claims arrive as a Poisson process at a rate of 1 per month. Three weeks have passed with no large claim. What is the probability of waiting at least one more month for the next large claim? {Example}
-> - The remaining wait is exponential with mean 1 month, whatever the time already waited.
-> - The probability is $e^{-1 \times 1} = 0.3679$.
+> [!example]- What is the probability of waiting at least one more month for the next large claim? {Example}
+> Large claims arrive as a Poisson process at a rate of 1 per month. Three weeks have passed with no large claim.
+>
+> > [!answer]-
+> > - The remaining wait is exponential with mean 1 month, whatever the time already waited.
+> > - The probability is $e^{-1 \times 1} = 0.3679$.
 
 ## The first event of two independent Poisson processes
 
@@ -66,10 +75,13 @@ If two independent Poisson processes have rates $\lambda_1$ and $\lambda_2$, the
 
 The first event comes from the first process with probability $\lambda_1/(\lambda_1 + \lambda_2)$. This probability does not depend on the time at which the first event occurs.
 
-> [!example]- Large property losses arrive as a Poisson process at a rate of 3 per year, and large casualty losses as an independent Poisson process at a rate of 1 per year. What is the expected time until the first large loss, and, given that it occurs after six months, what is the probability that it is a casualty loss? {Example}
-> - The time of the first large loss is exponential with rate $3 + 1 = 4$, so its mean is $1/4$ year.
-> - The type of the first loss does not depend on when it occurs.
-> - The probability that it is a casualty loss is $\frac{1}{3 + 1} = 0.25$.
+> [!example]- What is the expected wait for the first large loss, and if it comes after six months, the probability it is a casualty loss? {Example}
+> Large property losses arrive as a Poisson process at a rate of 3 per year, and large casualty losses as an independent Poisson process at a rate of 1 per year.
+>
+> > [!answer]-
+> > - The time of the first large loss is exponential with rate $3 + 1 = 4$, so its mean is $1/4$ year.
+> > - The type of the first loss does not depend on when it occurs.
+> > - The probability that it is a casualty loss is $\frac{1}{3 + 1} = 0.25$.
 
 ## Event times given the number of events
 
@@ -81,7 +93,10 @@ Given that exactly one event of a Poisson process occurred by time $t$, the time
 
 Given $N(t) = n$, the $n$ event times are distributed as the [[Order Statistics|order statistics]] of $n$ independent random variables, each uniform on $(0, t]$, as in [[Poisson Process#Conditioning on the number of events|conditioning on the number of events]].
 
-> [!example]- Exactly one claim occurred during a year under a Poisson process. What is the probability that it occurred in the last three months, and what is its expected time? {Example}
-> - Given $N(12) = 1$, the time of the claim is uniform on $(0, 12]$ months.
-> - The probability that it occurred in the last three months is $\frac{3}{12} = 0.25$.
-> - Its expected time is the midpoint of the year, 6 months.
+> [!example]- What is the probability that it occurred in the last three months, and what is its expected time? {Example}
+> Exactly one claim occurred during a year under a Poisson process.
+>
+> > [!answer]-
+> > - Given $N(12) = 1$, the time of the claim is uniform on $(0, 12]$ months.
+> > - The probability that it occurred in the last three months is $\frac{3}{12} = 0.25$.
+> > - Its expected time is the midpoint of the year, 6 months.

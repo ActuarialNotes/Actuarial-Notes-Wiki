@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:164143e21a1dd573bec329b520d47c67048251bfcad4d598676fea4e13b36c7c
+  content_hash: sha256:80970d091505c58e0bbd5b843a593ca9cf0cbcfba4aac23b3122557cd52dadd5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ Model risk has three sources:
 > 3. A pricing model's output range of $+6\%$ to $+14\%$ is presented to the executive committee as "the indication is $+10\%$", and the filing is made at $+10\%$ with no range disclosed.
 >
 > > [!answer]-
-> > - The first is model error. Commercial trucking develops far more slowly and severely than personal auto; borrowing the factors understates the reserve *and* conceals the underpricing, because reported loss ratios look fine while the claims are immature.
+> > - The first is model error. Commercial trucking develops far more slowly and severely than personal auto. Borrowing the factors understates the reserve *and* conceals the underpricing, because reported loss ratios look fine while the claims are immature.
 > > - Validation would have asked whether the method's assumptions hold for the new line. With no relevant experience, industry benchmarks or an exposure method were needed. This is also the [[PACICC]] failure pattern.
 > > - The second is input error. Assigning $18\%$ of exposure to one point creates a spurious concentration if the centroid is in a high-hazard zone, or spuriously removes exposure if it is not, so the PML is not measuring the portfolio.
 > > - Data quality standards with a geocoding threshold would have caught it, and the unmatched percentage should be disclosed alongside the PML.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { hasIntro, planSessionQuiz, questionShortName, type SessionQuizInput } from './sessionIntro'
+import { hasIntro, planSessionQuiz, questionSeen, questionShortName, type SessionQuizInput } from './sessionIntro'
 
 function q(id: string, concepts: string[], extra: Partial<Question> = {}): Question {
   return {
@@ -117,6 +117,35 @@ describe('planSessionQuiz', () => {
       fix: [{ id: 'm1', concept: 'Alpha' }, { id: 'm2', concept: 'Beta' }],
       learn: [], review: ['Alpha', 'Beta'], fill: false,
     })))).toBe(true)
+  })
+})
+
+describe('new and seen questions', () => {
+  const history = new Map([
+    ['q2', { lastCorrect: false, lastAnsweredAt: '2026-12-01T00:00:00Z' }],
+    ['q5', { lastCorrect: true, lastAnsweredAt: '2026-12-01T00:00:00Z' }],
+  ])
+
+  it('marks each question new, missed, right or seen today', () => {
+    expect(questionSeen('q1', new Set(), history, true)).toBe('new')
+    expect(questionSeen('q2', new Set(), history, true)).toBe('missed')
+    expect(questionSeen('q5', new Set(), history, true)).toBe('right')
+    expect(questionSeen('q5', new Set(['q5']), history, true)).toBe('today')
+  })
+
+  it('marks nothing for a reader whose answers are not kept', () => {
+    expect(questionSeen('q1', new Set(), new Map(), false)).toBeNull()
+    const plan = planSessionQuiz(input({ tracked: false, history: new Map() }))
+    expect(plan.picks.every(p => p.seen === null)).toBe(true)
+    expect(plan.fix.every(f => f.seen === null)).toBe(true)
+  })
+
+  it('marks a miss to fix as missed, whatever its last answer', () => {
+    const plan = planSessionQuiz(input({ history, tracked: true }))
+    expect(plan.fix[0].seen).toBe('missed')
+    const byId = new Map(plan.picks.map(p => [p.id, p.seen]))
+    expect(byId.get('q1')).toBe('new')
+    expect(byId.get('q2')).toBe('missed')
   })
 })
 

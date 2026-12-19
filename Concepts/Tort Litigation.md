@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:476d9e1fe19f3f7cfa1feb572a3ce94ed8559a7a8ed561895fe669b822c997b9
+  content_hash: sha256:fad4616c259ca6fa6e7565678f921eb23a7383fff68806db05a47e5d03d5ad50
   sources:
     - "Davidson, The Cap on Non-Pecuniary General Damages (CAS Exam 6C reading), pp. 1-5 (the 1978 trilogy and the non-pecuniary cap), sha256:9b544951d4a031e08f3c40a9a30b552764f705bc09a7a6ea2af3d57e5907149f — https://www.casact.org/sites/default/files/2021-03/6C_Davidson.pdf"
     - "Cappelletti, Tort Law: Topics for General Insurance Actuaries (SOA GI-201 study note, rev. May 2025), PDF pp. 5, 8, 10-15, 31, 33, 60-66 (printed pp. 3, 6, 8-13, 29, 31, 58-64), sha256:5316698581bb73d51dbcfb9a74ea92254fed6fc2b018253e2b26abc346ca2a6f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-tort-law.pdf"
@@ -42,11 +42,14 @@ Contributory negligence apportions the loss, so a plaintiff $30\%$ responsible f
 
 In Canada costs follow the event: the losing party generally pays a portion of the winner's legal costs, which discourages weak claims and weak defences alike. Tort claims are long-tailed, years from accident to resolution, and sensitive to judicial trends. Their development patterns depend on court backlogs, limitation periods and settlement practice.
 
-> [!example]- A plaintiff earning $\$70{,}000$ a year is permanently unable to work after a collision. The court assesses $25$ years of lost income, $\$300{,}000$ of future care and $\$180{,}000$ for pain and suffering, and finds the plaintiff $20\%$ contributorily negligent. Accident benefits of $\$95{,}000$ have already been paid for income replacement. At a discount rate of $2\%$ net of wage inflation, what is the award? {Example}
-> - The present value of the lost income is $70{,}000 \times 19.5235 = \$1{,}366{,}642$, using the $25$-year annuity factor at $2\%$.
-> - Adding the $\$300{,}000$ of care and $\$180{,}000$ for pain and suffering, the gross damages are $\$1{,}846{,}642$.
-> - With $20\%$ contributory negligence, the plaintiff recovers $0.80 \times 1{,}846{,}642 = \$1{,}477{,}314$.
-> - Less the $\$95{,}000$ of accident benefits already paid for the same loss, the award is $\$1{,}382{,}314$.
+> [!example]- At a discount rate of $2\%$ net of wage inflation, what is the award? {Example}
+> A plaintiff earning $\$70{,}000$ a year is permanently unable to work after a collision. The court assesses $25$ years of lost income, $\$300{,}000$ of future care and $\$180{,}000$ for pain and suffering, and finds the plaintiff $20\%$ contributorily negligent. Accident benefits of $\$95{,}000$ have already been paid for income replacement.
+>
+> > [!answer]-
+> > - The present value of the lost income is $70{,}000 \times 19.5235 = \$1{,}366{,}642$, using the $25$-year annuity factor at $2\%$.
+> > - Adding the $\$300{,}000$ of care and $\$180{,}000$ for pain and suffering, the gross damages are $\$1{,}846{,}642$.
+> > - With $20\%$ contributory negligence, the plaintiff recovers $0.80 \times 1{,}846{,}642 = \$1{,}477{,}314$.
+> > - Less the $\$95{,}000$ of accident benefits already paid for the same loss, the award is $\$1{,}382{,}314$.
 
 ## The legal environment in a reserving analysis
 

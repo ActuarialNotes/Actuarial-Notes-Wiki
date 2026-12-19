@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:86c356c1de8a65b514ebb5cc0baddf197f81892041cdadd6f429b11118d3efc3
+  content_hash: sha256:a24865c367b02d677ece9f4a88c084c55fb36b161fa2d2b8d0f03170dc676f8e
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version), Def. 6.1 p.226 (PDF p.234, absolute convergence; no expected value otherwise); Thm 6.2 linearity, expectations add whether or not independent; Def. 6.3 variance and standard deviation p.257; Thms 6.6 Var=E(X^2)-mu^2, 6.7 V(cX)=c^2V(X), V(X+c)=V(X), 6.8 V(X+Y)=V(X)+V(Y) independent, 6.9 sigma(S_n)=sigma sqrt(n) (pp.258-260, PDF pp.265-268), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, fetched 2026-11-06), 4.3 Variance: var>=0, =0 iff constant; var(a+bX)=b^2 var(X), sd(a+bX)=|b|sd(X); standard score; cv(X)=sd(X)/E(X), E(X)!=0, compares variability across different means, sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
@@ -111,14 +111,17 @@ When $X$ depends on another random variable $Y$, the variance of $X$ is
 
 The first term is the average spread within each value of $Y$. The second is the spread of the means between values of $Y$. See [[Variance for Conditional and Marginal Distributions]].
 
-> [!example]- Half of a portfolio's policies are low risk, with claims of mean 100 and variance 2,500. The other half are high risk, with mean 300 and variance 10,000. What is the variance of the claims of a policy chosen at random? {Example}
-> - Let $Y$ be the risk class. The class variances average to 6,250.
-> - The class means 100 and 300 have mean 200 and variance 10,000.
-> - The variance is
+> [!example]- What is the variance of the claims of a policy chosen at random? {Example}
+> Half of a portfolio's policies are low risk, with claims of mean 100 and variance 2,500. The other half are high risk, with mean 300 and variance 10,000.
 >
-> $$
-> \begin{aligned}
-> \text{Var}(X) &= 6{,}250 + 10{,}000 \\
-> &= 16{,}250
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - Let $Y$ be the risk class. The class variances average to 6,250.
+> > - The class means 100 and 300 have mean 200 and variance 10,000.
+> > - The variance is
+> >
+> > $$
+> > \begin{aligned}
+> > \text{Var}(X) &= 6{,}250 + 10{,}000 \\
+> > &= 16{,}250
+> > \end{aligned}
+> > $$

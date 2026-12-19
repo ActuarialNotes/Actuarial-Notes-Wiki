@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3fa82af2fa74b4bf828f94216dc721744644d74b316fbe7296b424f7b14943b4
+  content_hash: sha256:36d4eaede47a09a8020b059f9d57b84deb05dfbb87efd6a8c69cf83e97375a02
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.4, 9-10 (PDF pp.16, 21-22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp.126-131 (PDF pp.138-143), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -54,10 +54,13 @@ When the LAE is given as a ratio to losses, its ratio to premium follows from th
 - $\text{Losses}/\text{Earned Premium}$ is the loss ratio without LAE.
 - $\text{LAE}/\text{Losses}$ is the LAE ratio to losses.
 
-> [!example]- A book's combined ratio is $104\%$, its underwriting expense ratio is $30\%$ and its LAE is $15\%$ of losses. What is the LAE ratio to premium? {Example}
-> - The loss and LAE ratio is $104\% - 30\% = 74\%$, which is $\text{Loss Ratio} \times 1.15$.
-> - The loss ratio without LAE is $74\%/1.15 = 64.3\%$.
-> - The LAE ratio to premium is $64.3\% \times 0.15 = 9.7\%$.
+> [!example]- What is the LAE ratio to premium? {Example}
+> A book's combined ratio is $104\%$, its underwriting expense ratio is $30\%$ and its LAE is $15\%$ of losses.
+>
+> > [!answer]-
+> > - The loss and LAE ratio is $104\% - 30\% = 74\%$, which is $\text{Loss Ratio} \times 1.15$.
+> > - The loss ratio without LAE is $74\%/1.15 = 64.3\%$.
+> > - The LAE ratio to premium is $64.3\% \times 0.15 = 9.7\%$.
 
 ## Expense ratios in ratemaking
 

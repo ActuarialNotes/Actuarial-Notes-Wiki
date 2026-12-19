@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8fbd6c7ace17e35b4e91bd2d858a066bcd4cc289fb755443e85a26b2bf0ace54
+  content_hash: sha256:41acbe42266231e5c4abb23ced4df15abb254934a8055fe57b3fbd28f8941921
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), §3.3.3 'Collinearity' (correlation matrix detects pairwise collinearity; multicollinearity among three or more variables with no high pairwise correlation; VIF = 1/(1 - R^2_{Xj|X-j})), printed p.102 (PDF p.112), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26.11 'Scatterplot Matrix' (purpose: check pairwise relationships between variables), fetched 2026-10-05 (per-request Cloudflare token makes the hash fetch-specific), sha256:471a44f7e196205e2a95fb6e3a52bbf4c450be12163411f0a9791101bd9de043 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterb.htm; NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26 'Scatter Plot', fetched 2026-10-05, sha256:0828907b442403df9720ca82f9ed00c3b60431f45af818a4ee9d70970eee5de3 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
     - "ISLR 2nd ed., §3.3.1 dummy variables printed pp.83-84 and §3.3.2 eq.(3.34) and Figure 3.7 printed p.90 (a two-level qualitative predictor amounts to two parallel lines with different intercepts and the same slope), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -38,24 +38,33 @@ The patterns it shows lead to these choices in the model:
 
 The sample [[Correlation|correlation]] $r$ summarizes only the linear part of the relationship, so a strong curved relationship can have $r$ near zero. A curved relationship is entered in the model through a transformation of the predictor, [[Polynomial Regression|polynomial regression]] or banding.
 
-> [!example]- A scatter plot of pure premium against driver age is high for young drivers, lowest around age 45 and rises again past 70. The correlation is $r = -0.04$. Should driver age be dropped from the model? {Example}
-> - The correlation measures only linear association, and a U-shape has almost no linear component, so $r$ near zero does not mean age is unrelated to pure premium.
-> - The plot shows a strong curved relationship.
-> - Driver age should be kept, banded into categories or entered with a quadratic or spline term.
+> [!example]- Should driver age be dropped from the model? {Example}
+> A scatter plot of pure premium against driver age is high for young drivers, lowest around age 45 and rises again past 70. The correlation is $r = -0.04$.
+>
+> > [!answer]-
+> > - The correlation measures only linear association, and a U-shape has almost no linear component, so $r$ near zero does not mean age is unrelated to pure premium.
+> > - The plot shows a strong curved relationship.
+> > - Driver age should be kept, banded into categories or entered with a quadratic or spline term.
 
-> [!example]- Claim severity plotted against insured value forms a wedge, narrow at small insured values and wide at large ones. What does the plot show about a linear regression? {Example}
-> - The centre of the wedge is linear, but the spread grows with the mean.
-> - The constant-variance assumption of ordinary least squares fails.
-> - A [[Gamma|gamma]] [[Generalized Linear Model|GLM]] with a log link, whose variance is proportional to the square of the mean, fits this pattern.
+> [!example]- What does the plot show about a linear regression? {Example}
+> Claim severity plotted against insured value forms a wedge, narrow at small insured values and wide at large ones.
+>
+> > [!answer]-
+> > - The centre of the wedge is linear, but the spread grows with the mean.
+> > - The constant-variance assumption of ordinary least squares fails.
+> > - A [[Gamma|gamma]] [[Generalized Linear Model|GLM]] with a log link, whose variance is proportional to the square of the mean, fits this pattern.
 
 ## High-leverage points
 
 A point whose predictor value is far from the others has high [[Hat Matrix#Leverage|leverage]]. It pulls the least squares line toward itself, so its residual can be small, and with few observations it can dominate both the fitted slope and the correlation. A high-leverage point should be investigated, for a data error or a different kind of risk, before it is allowed to drive the fit. It should not be removed only for being extreme.
 
-> [!example]- Four points show no trend, and a fifth point lies far to the right and high. The correlation of all five is 0.90. What should the analyst do? {Example}
-> - The fifth point has high leverage, so the correlation and the slope may rest on it alone.
-> - Recomputing without it shows whether the relationship holds in the rest of the data.
-> - The point is checked for a data error or a different kind of risk before the model is allowed to depend on it.
+> [!example]- What should the analyst do? {Example}
+> Four points show no trend, and a fifth point lies far to the right and high. The correlation of all five is 0.90.
+>
+> > [!answer]-
+> > - The fifth point has high leverage, so the correlation and the slope may rest on it alone.
+> > - Recomputing without it shows whether the relationship holds in the rest of the data.
+> > - The point is checked for a data error or a different kind of risk before the model is allowed to depend on it.
 
 ## Scatter plot matrix
 

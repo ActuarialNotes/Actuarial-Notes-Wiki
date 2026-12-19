@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:84dd684dda0d50c62feff9429570007a713bc6ed272a366dad85e3b297c8326b
+  content_hash: sha256:58d882af50e173ce8c0f234f1b44a0178c32eda6e25dae0e87bf2f55933af6cc
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C tasks 4 and 8 (p.5), 'Parameter and Diagnostic Tables' (PDF p.7: tables/plots 'of the type shown in the texts'; a language 'such as R'; 'candidates will not be asked to write or interpret R code'), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; CAS-hosted copy; MAS-I reading), §3.3.3 'Potential Problems' pp.92-99 (PDF 102-109): residual plots, U-shape = non-linearity (Fig 3.9); funnel = heteroscedasticity, log Y remedy (Fig 3.11); outlier with ordinary x has little effect; outlier + high leverage the dangerous combination, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -75,11 +75,14 @@ Written in terms of the residual $e_i$ and the error variance estimate $\hat{\si
 
 An observation is classified as influential when $D_i$ exceeds a chosen threshold, often 1. An observation with a leverage near 1 can have a large $D_i$ even with a small residual.
 
-> [!example]- A regression with 4 predictors and an intercept is fitted to 50 policies. Policy A has leverage 0.30 and standardized residual 2.1. Policy B has leverage 0.04 and standardized residual 3.0. Which policy is more influential? {Example}
-> - For policy A, $D_A = \frac{2.1^2}{5} \times \frac{0.30}{0.70} = 0.378$.
-> - For policy B, $D_B = \frac{3.0^2}{5} \times \frac{0.04}{0.96} = 0.075$.
-> - Policy B has the larger residual, but its low leverage keeps its influence small.
-> - Policy A is more influential, although neither exceeds the threshold of 1.
+> [!example]- Which policy is more influential? {Example}
+> A regression with 4 predictors and an intercept is fitted to 50 policies. Policy A has leverage 0.30 and standardized residual 2.1. Policy B has leverage 0.04 and standardized residual 3.0.
+>
+> > [!answer]-
+> > - For policy A, $D_A = \frac{2.1^2}{5} \times \frac{0.30}{0.70} = 0.378$.
+> > - For policy B, $D_B = \frac{3.0^2}{5} \times \frac{0.04}{0.96} = 0.075$.
+> > - Policy B has the larger residual, but its low leverage keeps its influence small.
+> > - Policy A is more influential, although neither exceeds the threshold of 1.
 
 > [!trap] Treating a large residual as an influential point
 > A large residual makes an observation an outlier, but its influence also depends on its leverage. An outlier among typical predictor values barely moves the fit, while a high-leverage point with a modest residual can move it a great deal.

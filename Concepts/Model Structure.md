@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dbd7b8b827e1dbb4b9d070ea3e5692a66e1dfe5d6f5bbb20fcca17ee48b55887
+  content_hash: sha256:b3ca390f3b6990fd31b03e97ed0b6b7bebca31cf2f8a04a9c0adacbcb065dfd5
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C description and tasks 1-9, PDF p.5; reading list PDF p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "CAS Exam MAS-II Content Outline 2026, Domain B description and tasks 1-4, PDF p.2, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
@@ -56,10 +56,13 @@ A continuous predictor enters $\eta_i$ as a single term, or through a transforma
 
 Changing which level of a categorical predictor is the base level changes the coefficients, but not the fitted values. The refitted model spans the same columns and reproduces the same group means.
 
-> [!example]- A frequency model has main effects for territory and for vehicle age. The data show that newer vehicles have more claims in urban territories than in rural ones. How should the model structure change? {Example}
-> - The effect of vehicle age differs by territory, which is an interaction.
-> - Add a territory $\times$ vehicle age term to the linear predictor.
-> - Territory is categorical, so the interaction adds one coefficient for each non-base territory.
+> [!example]- How should the model structure change? {Example}
+> A frequency model has main effects for territory and for vehicle age. The data show that newer vehicles have more claims in urban territories than in rural ones.
+>
+> > [!answer]-
+> > - The effect of vehicle age differs by territory, which is an interaction.
+> > - Add a territory $\times$ vehicle age term to the linear predictor.
+> > - Territory is categorical, so the interaction adds one coefficient for each non-base territory.
 
 ## Comparing nested model structures
 
@@ -67,10 +70,13 @@ A model whose terms are a subset of another's is nested within it. The larger mo
 
 > $$\text{AIC} = -2l + 2k$$
 
-> [!example]- Model 1 has main effects for territory and vehicle age, with 6 parameters and log-likelihood $-2{,}045$. Model 2 adds their interaction, with 12 parameters and log-likelihood $-2{,}030.5$. Which model structure does AIC prefer? {Example}
-> - For Model 1, $\text{AIC} = 4{,}090 + 12 = 4{,}102$.
-> - For Model 2, $\text{AIC} = 4{,}061 + 24 = 4{,}085$.
-> - The lower AIC is preferred, so AIC prefers Model 2, with the interaction.
+> [!example]- Which model structure does AIC prefer? {Example}
+> Model 1 has main effects for territory and vehicle age, with 6 parameters and log-likelihood $-2{,}045$. Model 2 adds their interaction, with 12 parameters and log-likelihood $-2{,}030.5$.
+>
+> > [!answer]-
+> > - For Model 1, $\text{AIC} = 4{,}090 + 12 = 4{,}102$.
+> > - For Model 2, $\text{AIC} = 4{,}061 + 24 = 4{,}085$.
+> > - The lower AIC is preferred, so AIC prefers Model 2, with the interaction.
 
 > [!trap] Choosing the structure with the lowest deviance
 > Adding any term lowers the deviance or leaves it unchanged, so the model with the most terms always has the lowest deviance. Compare nested structures with a test of the added terms, or with AIC or BIC, which charge for each parameter.

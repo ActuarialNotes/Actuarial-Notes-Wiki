@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:77ee535bbc3aebab864bff232d4bd80e33079a477c5c1be6a5a43507387270af
+  content_hash: sha256:f5ec832b059a92d96cbba4b7c2924b8d30d8c884c9e2631cbb6fc3b1b6baddd3
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.1-2 and Ch.2 p.13 (PDF pp.13-14, 25), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.64-67, 71-73, 80-84 (PDF pp.76-79, 83-85, 92-96), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -45,10 +45,13 @@ Premium is the denominator of the [[Loss Ratio|loss ratio]], so historical premi
 
 Historical premium was charged at the rates of its time, and [[On-Leveling|on-leveling]] restates it at current rates. [[Extension of Exposures|Extension of exposures]] re-rates every policy at today's rates, which is the most accurate approach but needs policy-level data. The [[Parallelogram Method|parallelogram method]] applies an on-level factor to aggregate premium, assuming policies are written evenly through the year. Average premium drifts even when rates are unchanged, as the mix shifts toward higher deductibles, newer cars or higher insured values, so premium is trended as well.
 
-> [!example]- Calendar Year 2024 earned premium is $\$5{,}000{,}000$, its on-level factor is $1.0115$, and premium trend is 2% a year over a trend period of 2.5 years. What is its projected earned premium? {Example}
-> - The on-level earned premium is $5{,}000{,}000 \times 1.0115 = \$5{,}057{,}500$.
-> - The trend factor is $1.02^{2.5} = 1.05075$.
-> - The projected earned premium is $5{,}057{,}500 \times 1.05075 = \$5{,}314{,}168$.
+> [!example]- What is its projected earned premium? {Example}
+> Calendar Year 2024 earned premium is $\$5{,}000{,}000$, its on-level factor is $1.0115$, and premium trend is 2% a year over a trend period of 2.5 years.
+>
+> > [!answer]-
+> > - The on-level earned premium is $5{,}000{,}000 \times 1.0115 = \$5{,}057{,}500$.
+> > - The trend factor is $1.02^{2.5} = 1.05075$.
+> > - The projected earned premium is $5{,}057{,}500 \times 1.05075 = \$5{,}314{,}168$.
 
 ## Premium development
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6d1e5f42c44bea3bdaa4a07c3c9984f75c0f746b7ebaed0bc1cc1430892d78a5
+  content_hash: sha256:32143ce3fd48d05e4b27d514d43303a2bcf260badedeab2fd97ca941a7250f32
   sources:
     - "Zakon, Mathematical Analysis (LibreTexts), §7.4 Set Functions. Additivity. Continuity, Definitions 1-2 (a set function is a mapping whose domain is a set family; real, extended-real, complex or vector valued; additive = finitely additive over disjoint unions; σ-additive = countably additive), read 2026-11-06, sha256:b7576cfefd9854cddf2318991ed41d91329929384b91ef4307ecf1eef865e4e9 — https://math.libretexts.org/Bookshelves/Analysis/Mathematical_Analysis_(Zakon)/07%3A_Volume_and_Measure/7.04%3A_Set_Functions._Additivity._Continuity"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 sample space/outcomes/events, Def. 1.2 P(E)=Σ_{ω∈E} m(ω), Examples 1.6-1.9, set operations and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thms 1.2-1.4 and Cor. 1.1 (pp.18-24, PDF pp.26-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -38,10 +38,13 @@ A set function $f$ is **additive** when, for any two sets $E$ and $F$ in $\mathc
 
 The number of elements in a set, $|E|$, is an additive set function. So is a probability, whose additivity is the third of the [[Axioms of Probability|axioms of probability]].
 
-> [!example]- An agent has 100 clients. 35 have only an auto policy, 20 have only a homeowners policy and 25 have both. What is the probability that a client chosen at random has at least one policy? {Example}
-> - The three groups have no client in common, so their counts add.
-> - The number of clients with at least one policy is $35 + 20 + 25 = 80$.
-> - Each of the 100 clients is equally likely to be chosen, so the probability is $\frac{80}{100} = 0.8$.
+> [!example]- What is the probability that a client chosen at random has at least one policy? {Example}
+> An agent has 100 clients. 35 have only an auto policy, 20 have only a homeowners policy and 25 have both.
+>
+> > [!answer]-
+> > - The three groups have no client in common, so their counts add.
+> > - The number of clients with at least one policy is $35 + 20 + 25 = 80$.
+> > - Each of the 100 clients is equally likely to be chosen, so the probability is $\frac{80}{100} = 0.8$.
 
 > [!example]- Let $g(E) = 1$ if a set $E$ has at least one element, and $g(E) = 0$ if $E$ is empty. Is $g$ additive? {Example}
 > - $g$ is a set function, because it assigns one real number to each set.

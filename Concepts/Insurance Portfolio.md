@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e24eea472edbcd61fe5f0634896f453e3835ac8a0111fbc20d27555ecacd7aca
+  content_hash: sha256:53891b658d04e1cf4202d3a8ab026cc0a5c457a1b88171077290d57c115d7f75
   sources:
     - "American Academy of Actuaries, Extreme Events and Property Lines Committee, Uses of Catastrophe Model Output (July 2018), pp.11, 13, 20, 23, 26 (PDF pp.15, 17, 24, 27, 30: entire book of business; how a property's loss potential interacts with existing policies; AAL = expected loss per year; PML / return period loss; 1,000 homes around Florida vs coastal Miami-Dade; premiums commensurate with risk, risk selection; adding a property changes the book's PML; many claims in close geographic proximity all at once, transferred to reinsurers), sha256:66a8390a3fa24c93d203b0dec3227811a8dcd15c3cf9c8a49459bf9265260bd6 — https://www.actuary.org/sites/default/files/files/publications/Catastrophe_Modeling_Monograph_07.25.2018.pdf"
     - "Mango, 'An Application of Game Theory: Property Catastrophe Risk Load', Proceedings of the CAS LXXXV (1998), pp.157-158 and §§2, 4 (marginal methods use the change in portfolio variance / standard deviation from adding a new account; Var(L + n) = Var(L) + Var(n) + 2Cov(L, n), eq.(2.4); MV risk load λ[Var(n) + 2Cov(L, n)], eq.(4.1)), sha256:29233156c3360784643452285edd2f4037c82de544f441a07976766f01a6ddc2 — https://www.casact.org/sites/default/files/database/proceed_proceed98_980157.pdf"
@@ -30,10 +30,13 @@ The [[Covariance#Variance of a sum|variance of the sum]] is
 
 When the policies are independent, every covariance is 0. Adding an independent policy then adds only its own mean to $E[S]$ and its own variance to $\text{Var}(S)$, and the [[Coefficient of Variation#Coefficient of variation of a pool of independent risks|coefficient of variation of a pool of independent risks]] falls as the number of policies grows. An insurance portfolio is a set of liabilities, and is distinct from an investment [[Portfolio|portfolio]] of assets.
 
-> [!example]- A portfolio has 1,000 independent policies, each with an annual loss of mean 1,000 and standard deviation 10,000. What are the mean, the standard deviation and the coefficient of variation of the total loss? {Example}
-> - The mean of the total loss is $1{,}000 \times 1{,}000 = 1{,}000{,}000$.
-> - The variance is $1{,}000 \times 10{,}000^2 = 10^{11}$, so the standard deviation is $316{,}228$.
-> - The coefficient of variation is $316{,}228/1{,}000{,}000 = 0.316$.
+> [!example]- What are the mean, the standard deviation and the coefficient of variation of the total loss? {Example}
+> A portfolio has 1,000 independent policies, each with an annual loss of mean 1,000 and standard deviation 10,000.
+>
+> > [!answer]-
+> > - The mean of the total loss is $1{,}000 \times 1{,}000 = 1{,}000{,}000$.
+> > - The variance is $1{,}000 \times 10{,}000^2 = 10^{11}$, so the standard deviation is $316{,}228$.
+> > - The coefficient of variation is $316{,}228/1{,}000{,}000 = 0.316$.
 
 ## Correlated policies
 
@@ -47,11 +50,14 @@ and its coefficient of variation is
 
 As $n$ grows, $\text{CV}(S)$ approaches $(\sigma/\mu)\sqrt{\rho}$ rather than 0. Adding correlated policies reduces the relative risk of the portfolio only down to this level. An insurer limits such concentrations through underwriting, pricing and [[Reinsurance|reinsurance]] ([[Catastrophe Exposure Management|catastrophe exposure management]]).
 
-> [!example]- Each home in a coastal portfolio has an annual loss with mean $\mu$ and standard deviation $10\mu$, and any two homes' losses have correlation 0.01. What is the coefficient of variation of the total loss for 1,000 homes and for 10,000 homes, and how does it compare with independent homes? {Example}
-> - With $n = 1{,}000$, $\text{CV}(S) = 10\sqrt{10.99/1{,}000} = 1.048$.
-> - With $n = 10{,}000$, $\text{CV}(S) = 10\sqrt{100.99/10{,}000} = 1.005$.
-> - Both are close to the limit $10\sqrt{0.01} = 1.0$.
-> - Independent homes give $10\sqrt{1/1{,}000} = 0.316$ and $10\sqrt{1/10{,}000} = 0.100$.
+> [!example]- What is the coefficient of variation of the total loss for 1,000 homes and for 10,000 homes, and how does it compare with independent homes? {Example}
+> Each home in a coastal portfolio has an annual loss with mean $\mu$ and standard deviation $10\mu$, and any two homes' losses have correlation 0.01.
+>
+> > [!answer]-
+> > - With $n = 1{,}000$, $\text{CV}(S) = 10\sqrt{10.99/1{,}000} = 1.048$.
+> > - With $n = 10{,}000$, $\text{CV}(S) = 10\sqrt{100.99/10{,}000} = 1.005$.
+> > - Both are close to the limit $10\sqrt{0.01} = 1.0$.
+> > - Independent homes give $10\sqrt{1/1{,}000} = 0.316$ and $10\sqrt{1/10{,}000} = 0.100$.
 
 ## Differences between policies
 

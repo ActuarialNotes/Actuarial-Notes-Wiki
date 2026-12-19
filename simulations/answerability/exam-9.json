@@ -1047,7 +1047,15 @@
        "page": "Catastrophe Risk",
        "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event — hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism — that damages many insured exposures at once."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event that damages many insured exposures at once. The event may be a hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -1101,7 +1109,15 @@
        "page": "Best's Capital Adequacy Ratio",
        "quote": "calibrates every charge to a **$1\\%$ expected policyholder deficit** — the capital $Z$ at which aggregate excess-of-loss cover above $Z$ has a pure premium of $1\\%$ of reserves."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Best's Capital Adequacy Ratio",
+      "quote": "calibrates every charge to a **$1\\%$ expected policyholder deficit**. That is the capital $Z$ at which aggregate excess-of-loss cover above $Z$ has a pure premium of $1\\%$ of reserves.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -4056,7 +4072,15 @@
        "page": "Catastrophe Risk",
        "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event — hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism — that damages many insured exposures at once."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "**Catastrophe Risk** is the risk of a very large loss from a single event that damages many insured exposures at once. The event may be a hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -4622,7 +4646,15 @@
        "page": "Model Risk",
        "quote": "borrowing the factors understates the reserve *and* conceals the underpricing"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Model Risk",
+      "quote": "Borrowing the factors understates the reserve *and* conceals the underpricing",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -5080,7 +5112,15 @@
        "page": "Model Risk",
        "quote": "Commercial trucking develops far more slowly and severely than personal auto; borrowing the factors understates the reserve *and* conceals the underpricing, because reported loss ratios look fine while the claims are immature."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Model Risk",
+      "quote": "Commercial trucking develops far more slowly and severely than personal auto. Borrowing the factors understates the reserve *and* conceals the underpricing, because reported loss ratios look fine while the claims are immature.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -7942,7 +7982,15 @@
        "page": "Catastrophe Expected Loss Cost",
        "quote": "Reinsurers once loaded by *payback* — a 1-in-20-year event as a $5\\%$ loading of its amount — before models displaced it"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Expected Loss Cost",
+      "quote": "Reinsurers once loaded by *payback* before models displaced it ([[Reinsurance Pricing]]). Under payback, a 1-in-20-year event is a $5\\%$ loading of its amount.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -10357,7 +10405,15 @@
        "page": "Reinsurance Credit Risk",
        "quote": "though a bond on a trigger other than the cedant's own losses leaves it basis risk."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "Its trigger is indemnity (the sponsor's own losses), industry index, parametric (physical event measures) or modelled loss. The choice of trigger trades *basis risk* (the payout not matching the sponsor's loss) against moral hazard, transparency and speed of settlement.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",
@@ -10851,7 +10907,15 @@
        "page": "Financial Economics",
        "quote": "The CAPM prices only risk that is systematic with market returns, and ignores catastrophe risk, insurer-specific risk and the cost of bankruptcy."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Cost of Capital",
+      "quote": "In practice underwriting betas are hard to estimate, and the CAPM prices only systematic risk, whereas an insurer's frictional costs depend on *total* risk, including the diversifiable risk the CAPM treats as free.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -11094,7 +11158,15 @@
        "page": "Catastrophe Risk",
        "quote": "Its trigger — indemnity (the sponsor's own losses), industry index, parametric (physical event measures) or modelled loss — trades *basis risk* (the payout not matching the sponsor's loss) against moral hazard, transparency and speed of settlement."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "Its trigger is indemnity (the sponsor's own losses), industry index, parametric (physical event measures) or modelled loss. The choice of trigger trades *basis risk* (the payout not matching the sponsor's loss) against moral hazard, transparency and speed of settlement.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r8",
@@ -11687,7 +11759,15 @@
        "page": "Risk Mitigation",
        "quote": "**basis risk**, where the hedge pays on something other than the actual loss"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Catastrophe Risk",
+      "quote": "Its trigger is indemnity (the sponsor's own losses), industry index, parametric (physical event measures) or modelled loss. The choice of trigger trades *basis risk* (the payout not matching the sponsor's loss) against moral hazard, transparency and speed of settlement.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -13645,7 +13725,15 @@
        "page": "Financial Economics",
        "quote": "Fairley's model gives the insurer the risk-free rate on the premium it holds, $-k\\,R_f$, plus a premium for systematic underwriting risk, $\\beta_u\\big[E(R_m) - R_f\\big]$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Cost of Capital",
+      "quote": "In practice underwriting betas are hard to estimate, and the CAPM prices only systematic risk, whereas an insurer's frictional costs depend on *total* risk, including the diversifiable risk the CAPM treats as free.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },

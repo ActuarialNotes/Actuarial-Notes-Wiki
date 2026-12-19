@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9073f080516dfe0514e926e86200573771d8bc7d6678711bd28150676aaaa738
+  content_hash: sha256:0c6f3b3ca7db6e45ca107ac19012dc458053b378bd1683c9993c1c090e83984e
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §6.3 Maximum Likelihood (likelihood = pdf with roles reversed; log-likelihood; interior vs boundary maxima; invariance; Bernoulli/Poisson/normal/gamma MLEs; Uniform[0,h]: MLE X_(n), mse 2h²/((n+1)(n+2)), (n+1)X_(n)/n unbiased with var h²/(n(n+2)); Uniform[a,a+1]: MLE not unique), sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
@@ -27,11 +27,14 @@ The **Cramér-Rao Lower Bound** is a lower bound on the variance of an [[Unbiase
 
 The bound does not apply to a uniform distribution on $(0, \theta)$, whose support depends on $\theta$.
 
-> [!example]- Claim counts on 100 policies are independent and Poisson with mean $\lambda$. What is the Cramér-Rao lower bound for an unbiased estimator of $\lambda$, and does $\bar{X}$ attain it? {Example}
-> - The Fisher information of a Poisson observation is $I(\lambda) = 1/\lambda$.
-> - The bound is $\frac{1}{100/\lambda} = \frac{\lambda}{100}$.
-> - $\bar{X}$ is unbiased, and $\text{Var}(\bar{X}) = \lambda/100$.
-> - $\bar{X}$ attains the bound.
+> [!example]- What is the Cramér-Rao lower bound for an unbiased estimator of $\lambda$, and does $\bar{X}$ attain it? {Example}
+> Claim counts on 100 policies are independent and Poisson with mean $\lambda$.
+>
+> > [!answer]-
+> > - The Fisher information of a Poisson observation is $I(\lambda) = 1/\lambda$.
+> > - The bound is $\frac{1}{100/\lambda} = \frac{\lambda}{100}$.
+> > - $\bar{X}$ is unbiased, and $\text{Var}(\bar{X}) = \lambda/100$.
+> > - $\bar{X}$ attains the bound.
 
 ## Estimating a function of the parameter
 
@@ -39,10 +42,13 @@ For an unbiased estimator $T$ of a function $g(\theta)$, such as a probability o
 
 > $$\text{Var}(T) \ge \frac{\left[g'(\theta)\right]^2}{n\,I(\theta)}$$
 
-> [!example]- Claim counts on 100 policies are independent and Poisson with mean $\lambda = 0.2$. What is the Cramér-Rao lower bound for an unbiased estimator of the probability of no claims, $e^{-\lambda}$? {Example}
-> - With $g(\lambda) = e^{-\lambda}$, the derivative is $g'(\lambda) = -e^{-\lambda}$, so $[g'(\lambda)]^2 = e^{-2\lambda}$.
-> - With $I(\lambda) = 1/\lambda$, the bound is $\lambda e^{-2\lambda}/n$.
-> - At $\lambda = 0.2$ and $n = 100$, the bound is $0.2\,e^{-0.4}/100 = 0.0013406$.
+> [!example]- What is the Cramér-Rao lower bound for an unbiased estimator of the probability of no claims, $e^{-\lambda}$? {Example}
+> Claim counts on 100 policies are independent and Poisson with mean $\lambda = 0.2$.
+>
+> > [!answer]-
+> > - With $g(\lambda) = e^{-\lambda}$, the derivative is $g'(\lambda) = -e^{-\lambda}$, so $[g'(\lambda)]^2 = e^{-2\lambda}$.
+> > - With $I(\lambda) = 1/\lambda$, the bound is $\lambda e^{-2\lambda}/n$.
+> > - At $\lambda = 0.2$ and $n = 100$, the bound is $0.2\,e^{-0.4}/100 = 0.0013406$.
 
 ## Efficiency
 
@@ -52,11 +58,14 @@ An unbiased estimator whose variance equals the bound is [[Efficiency|efficient]
 
 Often no unbiased estimator attains the bound, and then the best one has an efficiency below 1.
 
-> [!example]- Claim sizes follow a [[Pareto Distribution|Pareto distribution]] with known $\theta$ and unknown $\alpha$, with density $f(x) = \alpha\theta^\alpha/(x + \theta)^{\alpha + 1}$. With $G = \sum \ln\left((x_i + \theta)/\theta\right)$, the maximum likelihood estimate of $\alpha$ is $n/G$, and $(n - 1)/G$ is unbiased with variance $\alpha^2/(n - 2)$. What is the efficiency of $(n - 1)/G$ for $n = 20$ and $\alpha = 3$? {Example}
-> - The log-density is $\ln\alpha + \alpha\ln\theta - (\alpha + 1)\ln(x + \theta)$, and its second derivative in $\alpha$ is $-1/\alpha^2$.
-> - The Fisher information is $I(\alpha) = 1/\alpha^2$, so the bound is $\alpha^2/n = 9/20 = 0.45$.
-> - The variance of the estimator is $\alpha^2/(n - 2) = 9/18 = 0.5$.
-> - The efficiency is $0.45/0.5 = 0.9$.
+> [!example]- What is the efficiency of $(n - 1)/G$ for $n = 20$ and $\alpha = 3$? {Example}
+> Claim sizes follow a [[Pareto Distribution|Pareto distribution]] with known $\theta$ and unknown $\alpha$, with density $f(x) = \alpha\theta^\alpha/(x + \theta)^{\alpha + 1}$. With $G = \sum \ln\left((x_i + \theta)/\theta\right)$, the maximum likelihood estimate of $\alpha$ is $n/G$, and $(n - 1)/G$ is unbiased with variance $\alpha^2/(n - 2)$.
+>
+> > [!answer]-
+> > - The log-density is $\ln\alpha + \alpha\ln\theta - (\alpha + 1)\ln(x + \theta)$, and its second derivative in $\alpha$ is $-1/\alpha^2$.
+> > - The Fisher information is $I(\alpha) = 1/\alpha^2$, so the bound is $\alpha^2/n = 9/20 = 0.45$.
+> > - The variance of the estimator is $\alpha^2/(n - 2) = 9/18 = 0.5$.
+> > - The efficiency is $0.45/0.5 = 0.9$.
 
 ## Biased estimators
 

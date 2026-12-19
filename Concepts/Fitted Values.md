@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6ae7d78141ab1eb17ee55940ddd0263508c1701ac6b7aecff78205e44ead1118
+  content_hash: sha256:b0beaac7b63ef737ce0387d83efd7fe3508683c82a9fb8875f9488fd9cca2c9d
   sources:
     - "Penn State STAT 501 Regression Methods (online course notes), Lesson 11 §11.2 yhat = Xb = Hy, yhat_i = h_i1 y_1 + ... + h_in y_n, sha256:6229ca1803f9d152028893131b323ac3ebdff7b49733518cc14a77a87200dbb9 — https://online.stat.psu.edu/stat501/Lesson11.html"
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.2.1 normal equations X'X b = X'y; §2.9.1 fitted values and residuals, PDF pp.6, 49, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
@@ -55,14 +55,20 @@ In a [[Generalized Linear Model|generalized linear model]] with [[Link Function|
 
 $\hat\eta_i$ is the fitted value on the link scale and $\hat\mu_i$ is the fitted value on the response scale. With a log link, $\hat\mu_i = e^{\hat\eta_i}$, so the log of a fitted mean is the sum of the intercept and the coefficients that apply to the observation. Taking logs of fitted means and differencing them therefore recovers the coefficients.
 
-> [!example]- A Poisson model with a log link has $\hat\eta = \ln(\text{exposure}) - 2.0 + 0.4\,I_{\text{urban}}$. What is the fitted claim count of a rural policy with 0.5 years of exposure and of an urban policy with 1 year? {Example}
-> - For the rural policy, $\hat\eta = \ln 0.5 - 2.0 = -2.6931$, so $\hat\mu = e^{-2.6931} = 0.0677$.
-> - For the urban policy, $\hat\eta = \ln 1 - 2.0 + 0.4 = -1.6$, so $\hat\mu = e^{-1.6} = 0.2019$.
+> [!example]- What is the fitted claim count of a rural policy with 0.5 years of exposure and of an urban policy with 1 year? {Example}
+> A Poisson model with a log link has $\hat\eta = \ln(\text{exposure}) - 2.0 + 0.4\,I_{\text{urban}}$.
+>
+> > [!answer]-
+> > - For the rural policy, $\hat\eta = \ln 0.5 - 2.0 = -2.6931$, so $\hat\mu = e^{-2.6931} = 0.0677$.
+> > - For the urban policy, $\hat\eta = \ln 1 - 2.0 + 0.4 = -1.6$, so $\hat\mu = e^{-1.6} = 0.2019$.
 
-> [!example]- A log-link model with two indicators, $R$ and $F$, and their interaction has fitted means 0.10 for the base cell, 0.15 when only $R = 1$, 0.12 when only $F = 1$ and 0.24 when both are 1. What is the interaction coefficient? {Example}
-> - With a log link, $\ln \hat\mu$ is the intercept plus the coefficients that apply to the cell.
-> - The interaction coefficient is what the cell with both indicators adds beyond the two separate effects:
+> [!example]- What is the interaction coefficient? {Example}
+> A log-link model with two indicators, $R$ and $F$, and their interaction has fitted means 0.10 for the base cell, 0.15 when only $R = 1$, 0.12 when only $F = 1$ and 0.24 when both are 1.
 >
-> $$\hat\beta_{RF} = \ln \hat\mu_{RF} - \ln \hat\mu_R - \ln \hat\mu_F + \ln \hat\mu_{\text{base}}$$
->
-> - The coefficient is $\ln \frac{0.24 \times 0.10}{0.15 \times 0.12} = \ln 1.3333$, which is $0.2877$.
+> > [!answer]-
+> > - With a log link, $\ln \hat\mu$ is the intercept plus the coefficients that apply to the cell.
+> > - The interaction coefficient is what the cell with both indicators adds beyond the two separate effects:
+> >
+> > $$\hat\beta_{RF} = \ln \hat\mu_{RF} - \ln \hat\mu_R - \ln \hat\mu_F + \ln \hat\mu_{\text{base}}$$
+> >
+> > - The coefficient is $\ln \frac{0.24 \times 0.10}{0.15 \times 0.12} = \ln 1.3333$, which is $0.2877$.

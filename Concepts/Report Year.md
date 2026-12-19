@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-13
   last_checked_by: agent:validate-v1
-  content_hash: sha256:757b96195357deeeb44552bbe954b095d314454f536bf699cbe6a5a20c0b6136
+  content_hash: sha256:6e1079efb7de46ca76f4ce3f4d3c2aad26f63b41034d2ee3d3336c64d0989a5d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.42-43 (PDF pp.48-49), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 p.44 (PDF p.56), Ch. 6 p.93 (PDF p.105), Ch. 16 pp.313-318 (PDF pp.325-330), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
@@ -19,11 +19,14 @@ A **Report Year** of data is every claim reported to the insurer during a twelve
 
 The time from a claim's accident date to its report date is its report lag. The time from its report date to its closure is its settlement lag. A report year's claims all have their report lag behind them, so only settlement lag remains.
 
-> [!example]- A general liability loss occurs on 11/15/2023 and is reported on 2/3/2024. It is paid $\$20{,}000$ and closed on 9/1/2025. Which report year and which accident year does it belong to, and what are its report lag and settlement lag? {Example}
-> - It was reported in 2024, so it belongs to report year 2024.
-> - It occurred in 2023, so it belongs to [[Accident Year|accident year]] 2023, where at 12/31/2023 it was an unreported claim.
-> - Its report lag is the 80 days from 11/15/2023 to 2/3/2024.
-> - Its settlement lag is the 19 months from 2/3/2024 to 9/1/2025.
+> [!example]- Which report year and which accident year does it belong to, and what are its report lag and settlement lag? {Example}
+> A general liability loss occurs on 11/15/2023 and is reported on 2/3/2024. It is paid $\$20{,}000$ and closed on 9/1/2025.
+>
+> > [!answer]-
+> > - It was reported in 2024, so it belongs to report year 2024.
+> > - It occurred in 2023, so it belongs to [[Accident Year|accident year]] 2023, where at 12/31/2023 it was an unreported claim.
+> > - Its report lag is the 80 days from 11/15/2023 to 2/3/2024.
+> > - Its settlement lag is the 19 months from 2/3/2024 to 9/1/2025.
 
 ## Report year and claims-made coverage
 
@@ -37,10 +40,13 @@ An annual [[Occurrence Coverage|occurrence]] policy written at the start of year
 
 In a table of $L(Y, i)$ with a row for each report year and a column for each lag, a claims-made policy is a row and an occurrence policy is a diagonal. Report year aggregation therefore matches claims-made losses to the premium of the policy that covers them, and it is typically used for commercial lines written on claims-made policies, such as medical malpractice. The two triggers group the same claims differently, so claims-made and occurrence experience are not combined in one cohort. A claims-made policy also has a retroactive date, and it covers only claims that occur on or after that date.
 
-> [!example]- A physician buys a claims-made policy for 2026 with a retroactive date of 1/1/2025. Which of these claims does it cover: one occurring in 2025 and reported in 2026, one occurring in 2026 and reported in 2026, and one occurring in 2026 and reported in 2027? {Example}
-> - The 2025 accident reported in 2026 is covered, because it is reported in the policy period and occurred after the retroactive date.
-> - The 2026 accident reported in 2026 is covered for the same reasons.
-> - The 2026 accident reported in 2027 is not covered by the 2026 policy, because it is reported after the policy period. It falls to the policy in force in 2027.
+> [!example]- Which of these three claims does the policy cover? {Example}
+> A physician buys a claims-made policy for 2026 with a retroactive date of 1/1/2025. One claim occurs in 2025 and is reported in 2026, one occurs in 2026 and is reported in 2026, and one occurs in 2026 and is reported in 2027.
+>
+> > [!answer]-
+> > - The 2025 accident reported in 2026 is covered, because it is reported in the policy period and occurred after the retroactive date.
+> > - The 2026 accident reported in 2026 is covered for the same reasons.
+> > - The 2026 accident reported in 2027 is not covered by the 2026 policy, because it is reported after the policy period. It falls to the policy in force in 2027.
 
 ## Report year development
 
@@ -60,11 +66,14 @@ The average severity of a cohort at an age is
 
 On a report year basis the reported claim count is fixed once the year closes, so a change in average reported severity is development on the same claims.
 
-> [!example]- Report year 2024 has 820 claims, with reported losses of $\$6{,}150{,}000$ at 12 months and $\$7{,}380{,}000$ at 24 months. What is its average reported severity at each age, and what does the change measure? {Example}
-> - At 12 months the average reported severity is $6{,}150{,}000/820 = \$7{,}500$.
-> - No claim enters a report year after it closes, so the count is still 820 at 24 months.
-> - At 24 months the average reported severity is $7{,}380{,}000/820 = \$9{,}000$.
-> - The 20% increase is development on the same 820 claims, not a change in the claims counted.
+> [!example]- What is its average reported severity at each age, and what does the change measure? {Example}
+> Report year 2024 has 820 claims, with reported losses of $\$6{,}150{,}000$ at 12 months and $\$7{,}380{,}000$ at 24 months.
+>
+> > [!answer]-
+> > - At 12 months the average reported severity is $6{,}150{,}000/820 = \$7{,}500$.
+> > - No claim enters a report year after it closes, so the count is still 820 at 24 months.
+> > - At 24 months the average reported severity is $7{,}380{,}000/820 = \$9{,}000$.
+> > - The 20% increase is development on the same 820 claims, not a change in the claims counted.
 
 > [!trap] Using report year data for occurrence reserves
 > A report year triangle developed to ultimate gives the ultimate value of the claims already reported. On occurrence business, the claims that have occurred but not yet been reported are still missing. Add a separate estimate of pure IBNR, or use accident year data.

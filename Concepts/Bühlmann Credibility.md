@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:082abb18b487b2a9fa3b3b9c5637e98444638d1b71285a5325ffaad32280f283
+  content_hash: sha256:a879d2b008708a3363b2d7929af78cda58a4ac6e7adc207a39e84b2179fd3f15
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
@@ -47,12 +47,15 @@ A larger VHM lowers $k$ and raises $Z$, and a larger EPV raises $k$ and lowers $
 
 When the risks fall into types with known probabilities, $\mu$, $v$ and $a$ are found by weighting each type's hypothetical mean $\mu(\theta)$ and process variance $v(\theta)$ by its probability.
 
-> [!example]- 60% of drivers have Poisson claim counts with mean 0.1 a year and 40% with mean 0.3. A driver has 1 claim in 2 years. What is the Bühlmann estimate of the driver's claims next year? {Example}
-> - For a Poisson risk the hypothetical mean and the process variance both equal its mean.
-> - $\mu = 0.6(0.1) + 0.4(0.3) = 0.18$, and $v = 0.18$.
-> - $a = 0.6(0.1 - 0.18)^2 + 0.4(0.3 - 0.18)^2 = 0.0096$.
-> - $k = 0.18/0.0096 = 18.75$, and $Z = 2/(2 + 18.75) = 0.0964$.
-> - The driver's mean is $\bar{X} = 0.5$, so the estimate is $0.0964(0.5) + 0.9036(0.18) = 0.211$.
+> [!example]- What is the Bühlmann estimate of the driver's claims next year? {Example}
+> 60% of drivers have Poisson claim counts with mean 0.1 a year and 40% with mean 0.3. A driver has 1 claim in 2 years.
+>
+> > [!answer]-
+> > - For a Poisson risk the hypothetical mean and the process variance both equal its mean.
+> > - $\mu = 0.6(0.1) + 0.4(0.3) = 0.18$, and $v = 0.18$.
+> > - $a = 0.6(0.1 - 0.18)^2 + 0.4(0.3 - 0.18)^2 = 0.0096$.
+> > - $k = 0.18/0.0096 = 18.75$, and $Z = 2/(2 + 18.75) = 0.0964$.
+> > - The driver's mean is $\bar{X} = 0.5$, so the estimate is $0.0964(0.5) + 0.9036(0.18) = 0.211$.
 
 ## Bühlmann and Bayesian credibility
 

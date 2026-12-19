@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d2d87046281fccc364e6bd16914b1cd3971c7735820db6a1b6569a517b22987b
+  content_hash: sha256:9eeeb389fbba22b5c57376243d2364fadb2d992aa5c5d2c9e7debd7da4258eea
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,7 +57,7 @@ verification:
 > [!example]- Benefit law and regulation {20%}
 >
 > 1. Understand the effects of applicable legislation and regulation, including (but not limited to) [[Privacy Law|privacy]], [[Human Rights Legislation|human rights]], and non-discrimination on the following: (B2)
->    - a. Allowable benefits and exclusions.
+>    - a. Allowable benefits and [[Exclusion|exclusions]].
 >    - b. [[Plan Design|Benefit plan design]] and pricing.
 >    - c. [[Plan Administration|Plan administration]].
 >    - d. [[Claims Handling|Claims management]] and administration.

@@ -58,5 +58,8 @@ jobs:
           # (is_report_admin), and by its email's Keep it private link, which
           # carries no JWT: the link is signed instead.
           deploy report-reply --no-verify-jwt
+          # Called by quiz/scripts/extend-pro.mjs with its own x-admin-secret
+          # (PRO_GRANT_SECRET), not a user's session.
+          deploy extend-pro --no-verify-jwt
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

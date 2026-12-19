@@ -145,6 +145,23 @@ test.describe('tools', () => {
     }
   })
 
+  // The simple card (lib/toolSimple.ts): title, picture, sliders; the rest behind More.
+  test('draws a simple tool as its title, picture and sliders, with the rest under More', async ({ page }) => {
+    await page.goto('/tools/limited-expected-value')
+    const card = page.getByTestId('tool-card')
+    await expect(card.getByRole('heading', { name: 'Limited Expected Value' })).toBeVisible()
+    await expect(card.getByTestId('tool-figure')).toBeVisible()
+    await expect(card.getByRole('slider')).not.toHaveCount(0)
+    await expect(card.getByTestId('tool-tile')).toHaveCount(0)
+    await expect(card.getByText('Show working')).toHaveCount(0)
+    await card.getByTestId('tool-more').click()
+    const sheet = page.getByTestId('tool-more-sheet')
+    await expect(sheet.getByRole('region', { name: 'Answer' })).toBeVisible()
+    await expect(sheet.getByRole('region', { name: 'Formula' })).toBeVisible()
+    await expect(sheet.getByRole('region', { name: 'Working' })).toBeVisible()
+    await expect(sheet.getByRole('button', { name: 'Download .xlsx' })).toBeVisible()
+  })
+
   test('draws a figure that follows the inputs, and sets an input when its point is dragged', async ({ page }) => {
     await page.goto('/tools/partial-credibility')
     const card = page.getByTestId('tool-card')

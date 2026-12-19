@@ -248,6 +248,19 @@ and on 2026-12-09 the badge's last pieces — `lib/todayPlanCount.ts`,
 Today's session card now says how many questions the plan's quiz holds
 (`lib/todaySession.ts`).
 
+## What a question covers
+
+Since 2026-12-16 a question covers only the concepts an answer on it would move a level of:
+its main concept and the tagged concepts fewer than five questions in its bank mainly test
+(`Question.credited`, `lib/masteryCredit.ts`), never every concept it is tagged with. The cover
+therefore takes more questions than it did, and a plan session sized to cover its concepts is
+longer by the same amount. Today's session also counts a question as covering a concept only if
+it is fresh for the concept's level (`isFreshFor`: a day at New, 3 days at Level 1, 7 at Level 2,
+14 at Level 3), and offers as Learn and Review only the concepts some question would move today
+(`movableConcepts` in `lib/sessionDraw.ts`). Without that, a concept whose few questions were all
+answered recently stayed first in Learn and held up every concept after it. See
+[Concept Learning Progression](concept-learning-progression.md), "What an answer counts for".
+
 ## Fresh questions on a re-launch
 
 The greedy cover is deterministic, so on its own a second launch of the same plan would hand

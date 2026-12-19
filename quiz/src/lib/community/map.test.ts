@@ -6,6 +6,11 @@ import detailData from '@/data/communityMapDetail.json'
 import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
+  countLine,
+  MIN_SPAN,
+  panView,
+  sameView,
+  zoomAt,
   cityView,
   placeView,
   PLACE_SPAN,
@@ -22,6 +27,9 @@ import {
   reachDegrees,
   ringsToGeometry,
   viewBetween,
+  flightBetween,
+  flightMs,
+  isLongFlight,
   viewScale,
   wrapLng,
 } from './map'
@@ -154,5 +162,78 @@ describe('a place opened from a popup', () => {
     const v = placeView({ lat: 45.5, lng: -73.57 })
     expect(v).toEqual({ lat: 45.5, lng: -73.57, span: PLACE_SPAN })
     expect(v.span).toBeLessThan(cityView({ lat: 45.5, lng: -73.57 }, null).span)
+  })
+})
+
+describe('zoom and pan', () => {
+  it('zooms in and out within its limits', () => {
+    const v = cityView(TORONTO, 100)
+    expect(zoomAt(v, 0.5).span).toBeCloseTo(v.span / 2)
+    expect(zoomAt(v, 0.0001).span).toBe(MIN_SPAN)
+    expect(zoomAt(globeView(0), 2).span).toBe(90)
+  })
+
+  it('keeps the anchor under the cursor as it zooms', () => {
+    const v = { lng: -79, lat: 43, span: 4 }
+    const anchor = { lng: -78, lat: 43 }
+    const before = angleBetween(v, anchor) / Math.sin((v.span * Math.PI) / 180)
+    const z = zoomAt(v, 0.5, anchor)
+    const after = angleBetween(z, anchor) / Math.sin((z.span * Math.PI) / 180)
+    // Its distance from the centre on screen (angle × scale) hardly changes.
+    expect(after).toBeCloseTo(before, 1)
+    expect(angleBetween(z, anchor)).toBeLessThan(angleBetween(v, anchor))
+  })
+
+  it('moves the land with the finger', () => {
+    const v = { lng: -79, lat: 43, span: 2 }
+    const right = panView(v, 50, 0, 100)
+    expect(right.lng).toBeLessThan(v.lng)
+    expect(right.lat).toBe(v.lat)
+    const down = panView(v, 0, 50, 100)
+    expect(down.lat).toBeGreaterThan(v.lat)
+    // Never over the pole.
+    expect(panView(globeView(0), 0, 10_000, 100).lat).toBeLessThanOrEqual(75)
+  })
+
+  it('zooms evenly with no lift', () => {
+    const a = { lng: 0, lat: 0, span: 8 }
+    const b = { lng: 0, lat: 0, span: 2 }
+    expect(viewBetween(a, b, 0.5, false).span).toBeCloseTo(4)
+  })
+
+  it('says what a city holds', () => {
+    expect(countLine(1, 'events')).toBe('1 event')
+    expect(countLine(3, 'groups')).toBe('3 groups')
+    expect(countLine(1, 'both')).toBe('1 group or event')
+    expect(countLine(4, 'both')).toBe('4 groups and events')
+    expect(sameView(cityView(TORONTO, 100), cityView(TORONTO, 100))).toBe(true)
+  })
+})
+
+describe('flightBetween', () => {
+  const baltimore = { lng: -76.6, lat: 39.3, span: 4 }
+  const london = { lng: -0.1, lat: 51.5, span: 4 }
+  const dc = { lng: -77, lat: 38.9, span: 4 }
+  it('starts and lands on the two places', () => {
+    expect(flightBetween(baltimore, london, 0)).toEqual(expect.objectContaining({ span: 4 }))
+    const end = flightBetween(baltimore, london, 1)
+    expect(end.lng).toBeCloseTo(london.lng)
+    expect(end.lat).toBeCloseTo(london.lat)
+    expect(end.span).toBeCloseTo(4)
+  })
+  it('climbs higher across an ocean than for a hop', () => {
+    expect(flightBetween(baltimore, london, 0.5).span).toBeGreaterThan(60)
+    expect(flightBetween(baltimore, dc, 0.5).span).toBeLessThan(6)
+  })
+  it('climbs before it moves', () => {
+    const early = flightBetween(baltimore, london, 0.1)
+    expect(early.lng).toBeCloseTo(baltimore.lng)
+    expect(early.span).toBeGreaterThan(baltimore.span)
+  })
+  it('takes longer the farther it goes, never past 2.8 s', () => {
+    expect(flightMs(baltimore, dc)).toBeLessThan(flightMs(baltimore, london))
+    expect(flightMs(baltimore, { lng: 151, lat: -34, span: 4 })).toBe(2800)
+    expect(isLongFlight(baltimore, london)).toBe(true)
+    expect(isLongFlight(baltimore, dc)).toBe(false)
   })
 })

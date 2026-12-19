@@ -217,12 +217,18 @@ export function questionPagesByConcept<T extends { question: Question }>(pages: 
   return byConcept
 }
 
-/** The questions before and after `q` in its run. */
-export function questionNeighbours(runs: Map<string, Question[]>, q: Question): { previous?: Question; next?: Question } {
+/**
+ * The questions before and after `q` in its run, and where `q` stands in it
+ * (`position` from 1, of `total`; both absent for a question in no run).
+ */
+export function questionNeighbours(
+  runs: Map<string, Question[]>,
+  q: Question,
+): { previous?: Question; next?: Question; position?: number; total?: number } {
   const run = runs.get(runKey(q)) ?? []
   const i = run.findIndex(r => r.id === q.id)
   if (i < 0) return {}
-  return { previous: run[i - 1], next: run[i + 1] }
+  return { previous: run[i - 1], next: run[i + 1], position: i + 1, total: run.length }
 }
 
 /** The concept pages a question is tagged with — `Concepts/Bayes+Theorem` → `Bayes Theorem`. */

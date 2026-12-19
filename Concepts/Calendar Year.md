@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e98ed6032b9e50347b9a1b6e739296fb015417d7b6082b9de30a5d18f0a30747
+  content_hash: sha256:e03b4544dba54ef2466d51f137fb419393e541ac71a7b727ef29d29ef5195d16
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 pp.42-44 (PDF pp.54-56); Ch. 5 p.69 (PDF p.81), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.36, 39-40 (PDF pp.42, 45-46), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -25,11 +25,14 @@ A **Calendar Year** of data is every premium and loss transaction that occurs du
 
 A case reserve is a balance at a point in time, so only the latest reserve on a claim counts at a date. Payments are summed over the year. A fall in case reserves during the year reduces the calendar year's reported losses, because the payments release reserves already held.
 
-> [!example]- In 2024 an insurer has three claims. Claim A had a case reserve of $\$10{,}000$ at the start of the year, is paid $\$4{,}000$ and ends the year reserved at $\$8{,}000$. Claim B had $\$6{,}000$ reserved and closes with a payment of $\$5{,}000$. Claim C is reported in 2024, is paid $\$1{,}000$ and ends the year reserved at $\$7{,}000$. What are the calendar year 2024 reported losses? {Example}
-> - Claim A contributes $4{,}000 + 8{,}000 - 10{,}000 = \$2{,}000$.
-> - Claim B closes, so its ending reserve is zero and it contributes $5{,}000 + 0 - 6{,}000 = -\$1{,}000$.
-> - Claim C is new, so its beginning reserve is zero and it contributes $1{,}000 + 7{,}000 - 0 = \$8{,}000$.
-> - The calendar year 2024 reported losses are $2{,}000 - 1{,}000 + 8{,}000 = \$9{,}000$, whatever the claims' accident years.
+> [!example]- What are the calendar year 2024 reported losses? {Example}
+> In 2024 an insurer has three claims. Claim A had a case reserve of $\$10{,}000$ at the start of the year, is paid $\$4{,}000$ and ends the year reserved at $\$8{,}000$. Claim B had $\$6{,}000$ reserved and closes with a payment of $\$5{,}000$. Claim C is reported in 2024, is paid $\$1{,}000$ and ends the year reserved at $\$7{,}000$.
+>
+> > [!answer]-
+> > - Claim A contributes $4{,}000 + 8{,}000 - 10{,}000 = \$2{,}000$.
+> > - Claim B closes, so its ending reserve is zero and it contributes $5{,}000 + 0 - 6{,}000 = -\$1{,}000$.
+> > - Claim C is new, so its beginning reserve is zero and it contributes $1{,}000 + 7{,}000 - 0 = \$8{,}000$.
+> > - The calendar year 2024 reported losses are $2{,}000 - 1{,}000 + 8{,}000 = \$9{,}000$, whatever the claims' accident years.
 
 ## Calendar year earned premium
 
@@ -47,21 +50,27 @@ Calendar year exposures follow the same rule. A policy's written exposure falls 
 > - It is $5{,}000{,}000 + 1{,}800{,}000 - 2{,}400{,}000 = \$4{,}400{,}000$.
 > - Earned premium is below written premium because the unearned premium reserve grew, as it does in a growing book.
 
-> [!example]- A one-car annual policy is effective 7/1/2011 and is cancelled on 3/31/2012. What written and earned exposure does it contribute to calendar years 2011 and 2012? {Example}
-> - The policy is written in 2011, so it contributes one written exposure to calendar year 2011.
-> - The cancellation is a 2012 transaction removing the last quarter of the term, so it contributes $-0.25$ written exposure to calendar year 2012.
-> - Half the term falls in 2011, so it earns $0.5$ exposure in calendar year 2011.
-> - From 1/1/2012 to the cancellation it earns another $0.25$ exposure in calendar year 2012.
+> [!example]- What written and earned exposure does it contribute to calendar years 2011 and 2012? {Example}
+> A one-car annual policy is effective 7/1/2011 and is cancelled on 3/31/2012.
+>
+> > [!answer]-
+> > - The policy is written in 2011, so it contributes one written exposure to calendar year 2011.
+> > - The cancellation is a 2012 transaction removing the last quarter of the term, so it contributes $-0.25$ written exposure to calendar year 2012.
+> > - Half the term falls in 2011, so it earns $0.5$ exposure in calendar year 2011.
+> > - From 1/1/2012 to the cancellation it earns another $0.25$ exposure in calendar year 2012.
 
 ## Calendar year losses from a development triangle
 
 In an [[Accident Year|accident year]] [[Development Triangle|triangle]] of cumulative reported losses, each diagonal is a valuation date. A calendar year's reported losses are the sum over accident years of the increase along the latest diagonal: each accident year's latest value less its value one year earlier, with an accident year new in the calendar year taken in full. The same difference on claim counts gives the actual emergence of each accident year in the calendar year.
 
-> [!example]- Cumulative reported losses by accident year were $\$800$ for 2022 and $\$600$ for 2023 at 12/31/2023. At 12/31/2024 they are $\$900$ for 2022, $\$750$ for 2023 and $\$400$ for 2024. What are the calendar year 2024 reported losses? {Example}
-> - Accident year 2022 increased by $900 - 800 = \$100$.
-> - Accident year 2023 increased by $750 - 600 = \$150$.
-> - Accident year 2024 is new, so its $\$400$ is taken in full.
-> - The calendar year 2024 reported losses are $100 + 150 + 400 = \$650$.
+> [!example]- What are the calendar year 2024 reported losses? {Example}
+> Cumulative reported losses by accident year were $\$800$ for 2022 and $\$600$ for 2023 at 12/31/2023. At 12/31/2024 they are $\$900$ for 2022, $\$750$ for 2023 and $\$400$ for 2024.
+>
+> > [!answer]-
+> > - Accident year 2022 increased by $900 - 800 = \$100$.
+> > - Accident year 2023 increased by $750 - 600 = \$150$.
+> > - Accident year 2024 is new, so its $\$400$ is taken in full.
+> > - The calendar year 2024 reported losses are $100 + 150 + 400 = \$650$.
 
 ## Calendar year incurred losses including IBNR
 

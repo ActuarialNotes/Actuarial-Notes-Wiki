@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:77183e1c600722fc909a31bf3a76f66adeac7ff3b073e902a972e2d89e7c57f1
+  content_hash: sha256:b77521611afcafb929a5ca76a8a5182dc7ea37cb78fb28fd969de86bef2fc4e4
   sources:
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; rescinded Dec 2020, reinstated May 2021), pp.1-5, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp.125, 138 (PDF pp.137, 150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -45,11 +45,14 @@ The total profit of an insurer is its [[Underwriting Profit|underwriting profit]
 
 The actuary typically determines the underwriting profit needed to achieve the target total rate of return after consideration of investment income. The provision therefore reflects the time value of money between the receipt of premium and the payment of losses. [[Long Tail Lines|Long-tail lines]] hold reserves for years and earn substantial investment income on them, so they can support a low or even negative underwriting provision and still achieve the target total return. [[Short Tail Insurance|Short-tail lines]] earn little investment income, so underwriting profit is a larger part of their return. Robbin's study note derives the provision from a target return on equity, from a discounted cash flow or internal rate of return model, or by offsetting calendar year investment income.
 
-> [!example]- Workers compensation claims are settled years after the premium is paid, while auto collision claims are settled within months. Which line can price at a lower underwriting profit provision for the same target total return? {Example}
-> - Workers compensation is long-tailed, so the insurer holds and invests its loss reserves for years.
-> - That investment income supplies much of the target return, so the underwriting provision can be low or even negative.
-> - Auto collision is short-tailed, so it earns little investment income and needs a higher underwriting provision.
-> - Workers compensation can price at the lower provision.
+> [!example]- Which line can price at a lower underwriting profit provision for the same target total return? {Example}
+> Workers compensation claims are settled years after the premium is paid, while auto collision claims are settled within months.
+>
+> > [!answer]-
+> > - Workers compensation is long-tailed, so the insurer holds and invests its loss reserves for years.
+> > - That investment income supplies much of the target return, so the underwriting provision can be low or even negative.
+> > - Auto collision is short-tailed, so it earns little investment income and needs a higher underwriting provision.
+> > - Workers compensation can price at the lower provision.
 
 ## Selecting the provision
 

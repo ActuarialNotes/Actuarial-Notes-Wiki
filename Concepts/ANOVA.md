@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:30cec5245a185a6ca609ab3668488b8e9617abb635f6e6649b0b9801f47b96a7
+  content_hash: sha256:c7204527b9a7a17aa4b6798b24bbbcb51ce4e8402096d992a93c93b326f2692a
   sources:
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.3.4 hierarchical anova Table 2.2, PDF p.14; §2.5 Tables 2.7-2.8, PDF pp.24-25; §2.6.4 one-way anova Table 2.12, PDF p.31; §2.8 'Analysis of Covariance Models' ('models where some of the predictors are continuous variates and some are discrete factors'), PDF p.42, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B 'Generalized Linear Model Theory', §B.3.2 likelihood ratio tests, scaled deviance, exact F for normal errors, phi = 1 for binomial/Poisson, PDF pp.6-7, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
@@ -54,11 +54,14 @@ One-way ANOVA tests whether the means of $J$ groups are equal. It is the regress
 
 When $H_0$ is rejected, [[Multiple Comparisons|multiple comparison]] procedures find which means differ. Adding a continuous covariate to the group indicators gives an [[Analysis of Covariance|analysis of covariance]].
 
-> [!example]- Claim severities from three territories, 10 claims each, give a between-group sum of squares of 1,200 and a within-group sum of squares of 5,400. Do the mean severities differ at the 5% level? {Example}
-> - The between-group mean square is $1{,}200/(3 - 1) = 600$.
-> - The within-group mean square is $5{,}400/(30 - 3) = 200$.
-> - $F = 600/200 = 3.0$.
-> - The 5% critical value of $F$ with 2 and 27 degrees of freedom is $3.354$, so $H_0$ is not rejected: the data do not show different mean severities.
+> [!example]- Do the mean severities differ at the 5% level? {Example}
+> Claim severities from three territories, 10 claims each, give a between-group sum of squares of 1,200 and a within-group sum of squares of 5,400.
+>
+> > [!answer]-
+> > - The between-group mean square is $1{,}200/(3 - 1) = 600$.
+> > - The within-group mean square is $5{,}400/(30 - 3) = 200$.
+> > - $F = 600/200 = 3.0$.
+> > - The 5% critical value of $F$ with 2 and 27 degrees of freedom is $3.354$, so $H_0$ is not rejected: the data do not show different mean severities.
 
 ## F test for nested models
 
@@ -71,10 +74,13 @@ To test whether $q$ of the coefficients of a model with $p$ predictors are all z
 
 The overall test is the case $q = p$, in which the restricted model has only the intercept and $\text{RSS}_0 = \text{TSS}$. A sequential ANOVA table lists, for each predictor in the order it entered the model, the drop in RSS from adding it, so a predictor's row depends on the predictors entered before it.
 
-> [!example]- With 24 observations, a model with 1 predictor has $\text{RSS}_0 = 18.0$. Adding a 3-level factor, as 2 indicators, gives $\text{RSS} = 12.0$. Is the factor significant at the 5% level? {Example}
-> - The full model has $p = 3$ predictors, so its residual degrees of freedom are $24 - 3 - 1 = 20$.
-> - The numerator is $(18.0 - 12.0)/2 = 3.0$ and the denominator is $12.0/20 = 0.6$, so $F = 5.0$.
-> - The 5% critical value of $F$ with 2 and 20 degrees of freedom is $3.493$, so the factor is significant.
+> [!example]- Is the factor significant at the 5% level? {Example}
+> With 24 observations, a model with 1 predictor has $\text{RSS}_0 = 18.0$. Adding a 3-level factor, as 2 indicators, gives $\text{RSS} = 12.0$.
+>
+> > [!answer]-
+> > - The full model has $p = 3$ predictors, so its residual degrees of freedom are $24 - 3 - 1 = 20$.
+> > - The numerator is $(18.0 - 12.0)/2 = 3.0$ and the denominator is $12.0/20 = 0.6$, so $F = 5.0$.
+> > - The 5% critical value of $F$ with 2 and 20 degrees of freedom is $3.493$, so the factor is significant.
 
 ## Analysis of deviance
 
@@ -87,7 +93,10 @@ A [[Generalized Linear Model|generalized linear model]] is compared with a small
 
 A categorical predictor with $J$ levels adds $J - 1$ parameters. For the Poisson and binomial distributions $\phi = 1$, so the change in deviance itself is compared with the chi-squared critical value. When $\phi$ is estimated, the statistic $F = (D_0 - D)/(q\hat\phi)$ is compared with an $F$ distribution. A significant drop in deviance means the added terms are needed, and otherwise they can be dropped.
 
-> [!example]- A Poisson log-linear model has deviance 25.3 on 12 degrees of freedom. Adding an interaction gives deviance 14.1 on 9 degrees of freedom. Is the interaction needed at the 5% level? {Example}
-> - The change in deviance is $25.3 - 14.1 = 11.2$ on $12 - 9 = 3$ degrees of freedom.
-> - The 5% critical value of $\chi^2_3$ is $7.815$.
-> - $11.2 > 7.815$, so the interaction is needed.
+> [!example]- Is the interaction needed at the 5% level? {Example}
+> A Poisson log-linear model has deviance 25.3 on 12 degrees of freedom. Adding an interaction gives deviance 14.1 on 9 degrees of freedom.
+>
+> > [!answer]-
+> > - The change in deviance is $25.3 - 14.1 = 11.2$ on $12 - 9 = 3$ degrees of freedom.
+> > - The 5% critical value of $\chi^2_3$ is $7.815$.
+> > - $11.2 > 7.815$, so the interaction is needed.

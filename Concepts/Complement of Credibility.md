@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:661f19dd251fefb7d337dcc7b6fc64bdab5525418877c18c000868ae6ba0e830
+  content_hash: sha256:1c61c460b489a61abab9200550eac64c58599a5565d624e0ee005039cb29e4a3
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 pp.193-198 (PDF pp.205-210); Ch. 12 pp.223-235 (PDF pp.235-247), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 9 p.156 (PDF p.162), Ch. 10 p.174 (PDF p.180), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -24,10 +24,13 @@ A **Complement of Credibility** is the estimate that receives the weight $1 - Z$
 
 When $Z$ is low (a small class, a new territory, an excess layer) the complement, not the data, determines the answer.
 
-> [!example]- A territory's experience indicates a rate change of $+25\%$ but earns only $Z = 0.20$. The complement is the statewide indicated change applied to the territory's present rates, $+6\%$. What is the credibility-weighted change, and how much of it comes from the complement? {Example}
-> - The weighted change is $0.20(25\%) + 0.80(6\%) = 5.0\% + 4.8\% = +9.8\%$.
-> - Nearly half the answer, $4.8$ of $9.8$ points, comes from the complement.
-> - The result moves $0.8$ points for every point the complement moves: a complement of $+12\%$ would give $+14.6\%$.
+> [!example]- What is the credibility-weighted change, and how much of it comes from the complement? {Example}
+> A territory's experience indicates a rate change of $+25\%$ but earns only $Z = 0.20$. The complement is the statewide indicated change applied to the territory's present rates, $+6\%$.
+>
+> > [!answer]-
+> > - The weighted change is $0.20(25\%) + 0.80(6\%) = 5.0\% + 4.8\% = +9.8\%$.
+> > - Nearly half the answer, $4.8$ of $9.8$ points, comes from the complement.
+> > - The result moves $0.8$ points for every point the complement moves: a complement of $+12\%$ would give $+14.6\%$.
 
 > [!idea] The idea
 > With low credibility, most of the rate is driven by the complement, so the complement can be more important than the observed data.

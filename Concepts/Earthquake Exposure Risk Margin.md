@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fc93120ef9772202dfaa93f51b861eb54eefb596faa5e67c1a1a30ef67d5a8f5
+  content_hash: sha256:f89f7d4ae64fa83e807add7d8cdae92b52b4abf8e3b388074a6fc861406ee97d
   sources:
     - "OSFI, Minimum Capital Test Guideline (2024), Guideline A, §1.1.1, §1.1.2, §1.2.1, sha256:ec08c0d9b998c17749d099bdc0e96aeb4508a912b9a5d4eb390335602b03fd0e — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024"
     - "OSFI Guideline A-4, Regulatory Capital and Internal Capital Targets (December 2017), p.3, sha256:f68346b481f701b9a9ccac13cac872c8e7c009c96d2a7a51b66e523c00e6b1fa — https://www.casact.org/sites/default/files/2021-03/6C_OSFI_Target_Capital.pdf"
@@ -45,7 +45,7 @@ Earthquake insurance penetration in high-hazard Canadian regions is low, so a ma
 
 ## PML data quality
 
-OSFI treats PML data quality as a supervisory matter. It expects documented exposure data, model validation, an understanding of model limitations and a stated basis for the selected PML (see [[Model Risk]]). An insurer that cannot demonstrate the quality of its exposure data cannot demonstrate its PML.
+OSFI treats PML data quality as a supervisory matter. It expects documented exposure data, model validation, an understanding of [[Model Risk|model limitations]] and a stated basis for the selected PML. An insurer that cannot demonstrate the quality of its exposure data cannot demonstrate its PML.
 
 ## Reinstatement and the second event
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e3489f7697021e4e80437e1d407f4fdfa6a2779b3fba5061fc27f83c7c9528fb
+  content_hash: sha256:e1fc23bd0158888575e06d2c07be231a4540a51da20e3d51b92c439fb6f724e3
   sources:
     - "Hartman, Stat 344 Life Contingencies I, Chapter 5 (BYU), slide 6 (ä_x = (1 - A_x)/d, holding between the random variables), slide 7 (Var(Y) = (2A_x - A_x^2)/d^2; ä_x = 1 + v p_x ä_x+1), slide 17 (immediate Y* = Y - 1, same variance), slide 18 (a_x:n = ä_x:n + nE_x - 1), slide 27 (Y = (1 - v^(K(m)+1/m))/d(m), ä(m)_x = (1 - A(m)_x)/d(m)), sha256:3cceb4a4ae537548e470a22a01a01f62e1de16319c9669ddeeb17bed4c9509cf — https://hartman.byu.edu/docs/344Files/Stat344_Chapter5.pdf"
     - "SOA Exam FAM-L Sample Solutions (2024-10, rev. Aug 2026), Q6.4 p.35 (Var(X) = (2A(12)_62 - (A(12)_62)^2)/(d(12))^2), Q6.36 p.52 (constant force: ā_x:20 = (1 - e^(-20(mu+delta)))/(mu+delta)), sha256:9e7f7b03e0252ccb8f69e4f453d443d8d7cb43ef3945d05c935fdf234cae72ab — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-l-sample-solutions.pdf"
@@ -68,10 +68,13 @@ A temporary life annuity-due pays at the start of each year for at most $n$ year
 
 Premiums paid for at most $n$ years are valued with $\ddot{a}_{x:\overline{n}|}$. It also satisfies the recursion $\ddot{a}_{x:\overline{n}|} = 1 + v\,p_x\,\ddot{a}_{x+1:\overline{n-1}|}$.
 
-> [!example]- The Illustrative Life Table at $i = 0.06$ gives $l_{40} = 9{,}313{,}166$, $l_{65} = 7{,}533{,}964$, $\ddot{a}_{40} = 14.8166$ and $\ddot{a}_{65} = 9.8969$. What is the actuarial present value of an annuity-due of 1 a year on $(40)$ that stops at death or at age 65? {Example}
-> - The pure endowment factor is ${}_{25}E_{40} = 1.06^{-25} \times \frac{7{,}533{,}964}{9{,}313{,}166} = 0.23300 \times 0.80896 = 0.18849$.
-> - The deferred annuity from age 65 is worth $0.18849 \times 9.8969 = 1.8654$.
-> - The temporary annuity-due is $\ddot{a}_{40:\overline{25}|} = 14.8166 - 1.8654 = 12.9512$.
+> [!example]- What is the actuarial present value of an annuity-due of 1 a year on $(40)$ that stops at death or at age 65? {Example}
+> The Illustrative Life Table at $i = 0.06$ gives $l_{40} = 9{,}313{,}166$, $l_{65} = 7{,}533{,}964$, $\ddot{a}_{40} = 14.8166$ and $\ddot{a}_{65} = 9.8969$.
+>
+> > [!answer]-
+> > - The pure endowment factor is ${}_{25}E_{40} = 1.06^{-25} \times \frac{7{,}533{,}964}{9{,}313{,}166} = 0.23300 \times 0.80896 = 0.18849$.
+> > - The deferred annuity from age 65 is worth $0.18849 \times 9.8969 = 1.8654$.
+> > - The temporary annuity-due is $\ddot{a}_{40:\overline{25}|} = 14.8166 - 1.8654 = 12.9512$.
 
 ## Certain and life annuity
 
@@ -81,7 +84,7 @@ A certain and life annuity-due pays at the start of each year for $n$ years whet
 
 - $\ddot{a}_{\overline{n}|} = (1 - v^n)/d$ is the annuity-due certain for $n$ years.
 
-> [!example]- With the life table in the first example at $i = 0.05$, what is the actuarial present value of a certain and life annuity-due on $(60)$ with 2 years certain? {Example}
+> [!example]- What is the actuarial present value of a 2-year certain and life annuity-due on $(60)$, with the first example's life table at $i = 0.05$? {Example}
 > - The annuity-due certain is $\ddot{a}_{\overline{2}|} = 1 + v = 1.9524$.
 > - The annuity-due at age 62 is $\ddot{a}_{62} = 1 + v \times \frac{740}{870} = 1.8101$, and ${}_2E_{60} = v^2 \times 0.87 = 0.7891$.
 > - The actuarial present value is $1.9524 + 0.7891 \times 1.8101 = 3.3807$.
@@ -107,10 +110,13 @@ The present value of the whole life annuity-due is $Y = \ddot{a}_{\overline{K_x+
 
 The annuity-immediate has the same variance, because it differs from the annuity-due by the constant 1.
 
-> [!example]- For the life table in the first example at $i = 0.05$, $A_{60} = 0.84128$ and ${}^2A_{60} = 0.70904$. What is the variance of the present value of the life annuity-due on $(60)$? {Example}
-> - The variance of $Z$ is $0.70904 - 0.84128^2 = 0.0012846$.
-> - The discount rate is $d = 0.05/1.05 = 0.047619$.
-> - The variance of $Y$ is $0.0012846/0.047619^2 = 0.5665$.
+> [!example]- What is the variance of the present value of the life annuity-due on $(60)$? {Example}
+> For the life table in the first example at $i = 0.05$, $A_{60} = 0.84128$ and ${}^2A_{60} = 0.70904$.
+>
+> > [!answer]-
+> > - The variance of $Z$ is $0.70904 - 0.84128^2 = 0.0012846$.
+> > - The discount rate is $d = 0.05/1.05 = 0.047619$.
+> > - The variance of $Y$ is $0.0012846/0.047619^2 = 0.5665$.
 
 > [!trap] Discounting a deferred annuity for interest only
 > A deferred annuity pays only if $(x)$ survives to the deferral age, so it carries the survival probability as well as the discount. With the Illustrative Life Table, the annuity on $(40)$ deferred to age 65 is $0.18849 \times 9.8969 = 1.8654$, not $1.06^{-25} \times 9.8969 = 2.3060$.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:035b88169b9cc7a8b0d971fc6fd7607dd1344e13c2cc8f2e7302b3b593ae3d5e
+  content_hash: sha256:c77e850406ab682d3ed5ee4c8fe82e891010237a1cbeae13191d668962c95ade
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), sec.2.6 Offsets (printed pp.17-19, PDF pp.27-29), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Rodriguez, GLM lecture notes (Princeton), ch.4 sec.4.3 offset log(n) for group totals (PDF p.10), sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
@@ -34,10 +34,13 @@ The expected claim count of a policy is its exposure multiplied by its frequency
 
 The expected claim count is then proportional to exposure, and $\mu_i / \text{Exposure}_i$ is the expected [[Frequency|frequency]]. Entering exposure as an ordinary predictor instead, with an estimated coefficient, gives a different model, one that drops the assumption that expected claims are proportional to exposure. The model with the offset is nested in that model, because it fixes the coefficient at 1.
 
-> [!example]- A Poisson GLM for claim counts has $\ln(\text{Exposure})$ as an offset and $\hat{\eta} = -2.5 + 0.01x$, where $x$ is driver age. What are the expected claim count and the expected frequency for a 40-year-old driver with 2 car-years of exposure? {Example}
-> - The linear predictor, with the offset, is $\ln 2 - 2.5 + 0.01 \times 40 = -1.4069$.
-> - The expected claim count is $e^{-1.4069} = 0.2449$.
-> - The expected frequency is $0.2449 / 2 = 0.1225$ claims per car-year.
+> [!example]- What are the expected claim count and the expected frequency for a 40-year-old driver with 2 car-years of exposure? {Example}
+> A Poisson GLM for claim counts has $\ln(\text{Exposure})$ as an offset and $\hat{\eta} = -2.5 + 0.01x$, where $x$ is driver age.
+>
+> > [!answer]-
+> > - The linear predictor, with the offset, is $\ln 2 - 2.5 + 0.01 \times 40 = -1.4069$.
+> > - The expected claim count is $e^{-1.4069} = 0.2449$.
+> > - The expected frequency is $0.2449 / 2 = 0.1225$ claims per car-year.
 
 ## Relativities determined outside the model
 
@@ -47,10 +50,13 @@ A relativity determined outside the model, such as a deductible factor or an inc
 
 The total offset is the sum of the logarithms of the factors, which is the logarithm of their product.
 
-> [!example]- A pure premium GLM with a log link carries a deductible factor of 0.90 and an increased limit factor of 1.20 as offsets. What is the offset? {Example}
-> - The deductible factor contributes $\ln 0.90 = -0.1054$.
-> - The increased limit factor contributes $\ln 1.20 = 0.1823$.
-> - The offset is $-0.1054 + 0.1823 = 0.0770$, which equals $\ln(0.90 \times 1.20) = \ln 1.08$.
+> [!example]- What is the offset? {Example}
+> A pure premium GLM with a log link carries a deductible factor of 0.90 and an increased limit factor of 1.20 as offsets.
+>
+> > [!answer]-
+> > - The deductible factor contributes $\ln 0.90 = -0.1054$.
+> > - The increased limit factor contributes $\ln 1.20 = 0.1823$.
+> > - The offset is $-0.1054 + 0.1823 = 0.0770$, which equals $\ln(0.90 \times 1.20) = \ln 1.08$.
 
 ## Offsets under other links
 
@@ -60,10 +66,13 @@ To refine an existing model with a new variable, without re-estimating the exist
 
 - $\beta_0$ and $\beta_1$ are the intercept and coefficient of the model that adds the new variable $x_1$.
 
-> [!example]- A logistic model gives a policy a probability of 0.20 of renewing. A new model adds a variable with the old model's logit as an offset, and fits an intercept of $-0.10$ and a coefficient of $0.30$ on the new variable, which is 1 for this policy. What is the revised probability? {Example}
-> - The offset is the logit of the old probability, $\ln\frac{0.20}{0.80} = -1.3863$.
-> - The linear predictor is $-1.3863 - 0.10 + 0.30 = -1.1863$.
-> - The revised probability is $\frac{1}{1 + e^{1.1863}} = 0.2339$.
+> [!example]- What is the revised probability? {Example}
+> A logistic model gives a policy a probability of 0.20 of renewing. A new model adds a variable with the old model's logit as an offset, and fits an intercept of $-0.10$ and a coefficient of $0.30$ on the new variable, which is 1 for this policy.
+>
+> > [!answer]-
+> > - The offset is the logit of the old probability, $\ln\frac{0.20}{0.80} = -1.3863$.
+> > - The linear predictor is $-1.3863 - 0.10 + 0.30 = -1.1863$.
+> > - The revised probability is $\frac{1}{1 + e^{1.1863}} = 0.2339$.
 
 > [!trap] Entering the factor instead of its logarithm
 > Under a log link the offset is on the scale of the linear predictor. An exposure of 2 car-years enters as $\ln 2 = 0.6931$, not as 2, and a deductible factor of 0.90 enters as $\ln 0.90 = -0.1054$, not as 0.90.

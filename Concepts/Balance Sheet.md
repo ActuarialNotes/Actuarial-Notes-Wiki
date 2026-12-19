@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8de71728fbeffb39a5e5f4b13a21d341934a0fb313e7074632c4451686183095
+  content_hash: sha256:24d970fdec9db06c25fd271fb60ee95f8911ad0b7daf7b84d327404abdbd7bef
   sources: []
   open_findings: 0
   open_critical: 0
@@ -69,8 +69,8 @@ Surplus comprises capital stock, gross paid-in and contributed surplus, surplus 
 > Gross unpaid losses are $\$1{,}000$M, of which $\$300$M is ceded to an authorised reinsurer. Gross unearned premium is $\$500$M, of which $\$100$M is ceded.
 >
 > > [!answer]-
-> > - **SAP:** loss reserves $\$700$M and unearned premium $\$400$M — net. The ceded amounts appear on no line of the balance sheet and are visible only in [[Schedule F]].
-> > - **GAAP:** liabilities $\$1{,}000$M and $\$500$M gross; assets of $\$300$M reinsurance recoverable (less a credit-loss allowance) and $\$100$M prepaid reinsurance premium.
+> > - **SAP:** loss reserves $\$700$M and unearned premium $\$400$M, both net. The ceded amounts appear on no line of the balance sheet and are visible only in [[Schedule F]].
+> > - **GAAP:** liabilities $\$1{,}000$M and $\$500$M gross. Assets are $\$300$M reinsurance recoverable (less a credit-loss allowance) and $\$100$M prepaid reinsurance premium.
 > > - **IFRS 17:** gross insurance contract liabilities, discounted and with a risk adjustment, and a separately measured reinsurance contract asset reduced for non-performance risk.
 > > - Net of reinsurance, SAP and GAAP agree, but only the grossed-up presentations show the $\$400$M of counterparty exposure on the face of the statement.
 

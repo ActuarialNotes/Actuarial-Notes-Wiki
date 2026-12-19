@@ -3,9 +3,10 @@ import { useBack } from '@/hooks/useBack'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { Loader2, X, AlertCircle } from 'lucide-react'
 import { Notice } from '@/components/ui/Notice'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
-import { useQuizStore } from '@/stores/quizStore'
+import { useQuizStore, perfectScoreTransitions } from '@/stores/quizStore'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { SelfGrade } from '@/components/QuestionCard'
@@ -19,7 +20,7 @@ import { IncompletePartsDialog } from '@/components/IncompletePartsDialog'
 import { GradePartsDialog } from '@/components/GradePartsDialog'
 import { SelfGradeScreen } from '@/components/SelfGradeScreen'
 import { KeyboardShortcutsHelp } from '@/components/KeyboardShortcutsHelp'
-import { PreQuizConcepts } from '@/components/PreQuizConcepts'
+import { PreQuizConcepts, type PreQuizLevelUp } from '@/components/PreQuizConcepts'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useConceptHighlight } from '@/hooks/useConceptHighlight'
@@ -35,6 +36,7 @@ import { loadRevealMode, parseRevealMode } from '@/lib/revealMode'
 import { DIFFICULTY_LEVELS, difficultyFromParam, difficultyLevelsFromParam } from '@/lib/quizDifficulty'
 import { practiceExamSeconds, timeAllowanceSeconds } from '@/lib/quizTiming'
 import { QuizTimer } from '@/components/QuizTimer'
+import { ExamLogo } from '@/components/ExamLogo'
 import { QuizSettingsDialog, type QuizSettings } from '@/components/QuizSettingsButton'
 import { moveScreen, REPLACE_AS_PUSH } from '@/lib/viewTransition'
 import { SWIPE_EVENT, type SwipeDirection } from '@/lib/swipeNav'
@@ -42,7 +44,6 @@ import type { Question, QuestionFilter, Difficulty, QuizMode } from '@/lib/parse
 import { decayIfStale } from '@/lib/mastery'
 import { useTodayPlanConcepts } from '@/hooks/useTodayPlanConcepts'
 import { TOPIC_TO_EXAM_ID } from '@/hooks/useExamProgress'
-import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { slugForLink } from '@/lib/conceptMatch'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { usePageKeyboard } from '@/hooks/useKeyboard'
@@ -295,31 +296,23 @@ export default function Quiz() {
   const [isChangingAnswer, setIsChangingAnswer] = useState(false)
 
   // ── Pre-quiz concept list ────────────────────────────────────────────────
-  // The concepts this quiz introduces — those still at New — listed before the
-  // first question, each one openable in the concept popup so the reader can
-  // look it over first. A right answer on one levels it to Level 1 and collects
-  // its card (docs/flashcard-collection.md). Only applies to ordinary quizzes
-  // (never mock exams). Whether it has been read past is the store's
-  // `conceptListDismissed`, so a resumed quiz doesn't show it twice.
+  // Every concept this quiz could level up: what a perfect score would move,
+  // each from its level now to the next (a New one to Level 1, which collects
+  // its card — docs/flashcard-collection.md). Read off the store's own
+  // simulation (`perfectScoreTransitions`), so the list agrees with the
+  // results' Levelled up. Only applies to ordinary quizzes (never mock exams).
+  // Whether it has been read past is the store's `conceptListDismissed`, so a
+  // resumed quiz doesn't show it twice.
 
-  const newQuizConcepts = useMemo(() => {
+  const levelUpConcepts = useMemo<PreQuizLevelUp[]>(() => {
     if (mode !== 'quiz') return []
-    const lookup = new Map<string, ConceptMasteryRecord>()
-    for (const r of masteryRecords) lookup.set(r.concept_slug.toLowerCase(), r)
-    const now = new Date()
     const seen = new Set<string>()
-    const result: string[] = []
-    for (const q of storeQuestions) {
-      for (const link of q.wiki_link) {
-        const slug = slugForLink(link)
-        if (!slug) continue
-        const key = slug.toLowerCase()
-        if (seen.has(key)) continue
-        seen.add(key)
-        const rec = lookup.get(key)
-        const state = rec ? decayIfStale(rec, now).state : 'new'
-        if (state === 'new') result.push(slug)
-      }
+    const result: PreQuizLevelUp[] = []
+    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords)) {
+      const key = t.conceptSlug.toLowerCase()
+      if (seen.has(key)) continue
+      seen.add(key)
+      result.push({ name: t.conceptSlug, from: t.from, to: t.to })
     }
     return result
   }, [storeQuestions, masteryRecords, mode])
@@ -362,7 +355,7 @@ export default function Quiz() {
     !masteryLoading &&
     status === 'active' &&
     Object.keys(responses).length === 0 &&
-    newQuizConcepts.length > 0
+    levelUpConcepts.length > 0
 
   // Whether the list decision is still pending: at the very start of a quiz
   // session, `showConceptList` depends on mastery, so if mastery is still
@@ -825,7 +818,7 @@ export default function Quiz() {
     return (
       <div className="contents" style={examKey ? examAccentStyle(examKey) : undefined}>
         <PreQuizConcepts
-          concepts={newQuizConcepts}
+          concepts={levelUpConcepts}
           planConcepts={planConcepts}
           questionCount={storeQuestions.length}
           onStart={dismissConceptList}
@@ -879,6 +872,11 @@ export default function Quiz() {
       : { locked: true as const, onOpen: () => setSheetProPrompt(true) }
 
   const examWord = mode === 'mock-exam' ? 'exam' : 'quiz'
+  // The exam's name for the header's logo: the bank's label where it names the
+  // exam ("Exam 6C"), else the key ("Probability" → "Exam P", CAS-5 → "Exam 5").
+  const examName = currentQuestion.exam.startsWith('Exam ')
+    ? currentQuestion.exam
+    : examLogoKey ? `Exam ${examLogoKey.replace(/^CAS-/, '')}` : currentQuestion.exam
 
   return (
     <>
@@ -901,6 +899,18 @@ export default function Quiz() {
         >
           <X aria-hidden="true" strokeWidth={2.5} className="h-[22px] w-[22px]" />
         </button>
+        {/* The exam this quiz or Practice Exam is on, as its logo. */}
+        {examLogoKey && (
+          <span
+            role="img"
+            aria-label={examName}
+            title={examName}
+            data-testid="session-exam"
+            className="-ml-1 flex shrink-0"
+          >
+            <ExamLogo examKey={examLogoKey} size="sm" />
+          </span>
+        )}
         <SessionProgress
           segments={segments}
           groups={groups}
@@ -1053,8 +1063,14 @@ export default function Quiz() {
 
       {/* The foot: one filled button. Check before the answer is in; after it,
           Next, beside Try a similar one after a miss, or Change Answer while
-          answers are held to the end (design review D-DR4). */}
-      <div className="mt-auto flex gap-2.5 pt-8">
+          answers are held to the end (design review D-DR4). Held at the bottom
+          while the question and its explanation scroll under it. */}
+      <div aria-hidden className="h-8 shrink-0" />
+      <StickyFoot
+        // Below lg a concept read from the question docks as a bottom sheet;
+        // the foot rides above it rather than under it.
+        className={cn('-mx-5 -mb-6 px-5', conceptPopupOpen && 'max-lg:bottom-[var(--concept-split-height,50vh)]')}
+        innerClassName="max-w-none flex-row" testId="quiz-foot">
         {!isLocked && (
           <Button
             onClick={handleConfirmAnswer}
@@ -1091,7 +1107,7 @@ export default function Quiz() {
             {isLastQuestion ? finishLabel : 'Next'}
           </Button>
         )}
-      </div>
+      </StickyFoot>
     </div>
     </div>
     {sheetOpen && sheetProfile && sheetAllowed && (

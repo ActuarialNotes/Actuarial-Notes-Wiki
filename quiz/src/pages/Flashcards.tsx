@@ -37,8 +37,6 @@ import {
   otherExamsLabel,
   reorderDeck,
   scopeCards,
-  yourExamsFor,
-  type ConceptExamIndex,
   type DeckScope,
   type DeckSection,
 } from '@/lib/flashcardScope'
@@ -59,7 +57,7 @@ import { DeckMenu, TodayDeckDone, TodayDeckPopup, type DeckChoice, type DeckView
 import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
 import { ExamLogo } from '@/components/ExamLogo'
 import { AddCardsSheet } from '@/components/flashcards/AddCardsSheet'
-import { wikiExamIdToProgressKey, type WikiExamSyllabus } from '@/lib/wikiParser'
+import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { Button } from '@/components/ui/button'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -538,39 +536,6 @@ export default function Flashcards() {
     <AddFlashcardsSheetHost>
       <FlashcardsDeck />
     </AddFlashcardsSheetHost>
-  )
-}
-
-/**
- * Where the card on screen sits, in one muted line under the bar: on the exam
- * in focus, its session step and learning objective (the top row already
- * names the exam); with all exams, the reader's exams it is on (or, on none of
- * them, the exam it is from).
- */
-function CardContext({
-  card, viewScope, focusExamId, yourExams, index, step,
-}: {
-  card: FlashCard
-  viewScope: DeckScope
-  focusExamId: string | null
-  yourExams: readonly WikiExamSyllabus[]
-  index: ConceptExamIndex
-  /** On Today's deck: the session step the card is from. */
-  step?: 'Learn' | 'Review'
-}) {
-  const places = index.get(card.name.toLowerCase()) ?? []
-  let text: string
-  if (viewScope === 'exam' && focusExamId) {
-    const objective = places.find(p => p.examId === focusExamId)?.objective
-    text = [step, objective].filter(Boolean).join(' · ')
-  } else {
-    const mine = yourExamsFor(card, yourExams, index)
-    text = mine.length > 0 ? mine.map(e => e.examLabel).join(', ') : otherExamsLabel(card, index)
-  }
-  return (
-    <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-muted-foreground" data-testid="flashcard-exam">
-      {text}
-    </p>
   )
 }
 
@@ -1238,9 +1203,6 @@ function FlashcardsDeck() {
       ...(todayNames.learn.length > 0 ? [{ start: 1, label: 'Learn' }] : []),
       ...(todayNames.review.length > 0 ? [{ start: todayNames.learn.length + 1, label: 'Review' }] : []),
     ]
-  const activeStep = isToday
-    ? (todayNames.learn.some(n => n.toLowerCase() === activeCard.name.toLowerCase()) ? 'Learn' as const : 'Review' as const)
-    : undefined
 
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
@@ -1285,23 +1247,8 @@ function FlashcardsDeck() {
             trackClassName="rounded-full bg-border"
             fillClassName={isToday ? 'rounded-full bg-tint' : 'rounded-full bg-foreground dark:bg-foreground'}
             segmentClassName="rounded-full bg-border"
+            thick
           />
-          {/* Under the bar: where the card sits, and its place in the deck,
-              which opens the deck's list (what the Deck button did). */}
-          <div className="mt-1.5 flex min-h-8 items-center gap-3">
-            <CardContext card={activeCard} viewScope={isToday ? 'exam' : viewScope} focusExamId={focusExamId} yourExams={yourExams} index={examIndex} step={activeStep} />
-            <button
-              type="button"
-              data-testid="flashcards-deck"
-              aria-haspopup="dialog"
-              aria-label={isToday ? `Deck, ${deckCountLabel(orderedCards.length)} today` : `Deck, ${deckCountLabel(orderedCards.length)}`}
-              onClick={() => (isToday ? setTodayListOpen(true) : setDeckOpen(true))}
-              className="-mr-2 flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-[13px] font-semibold tabular-nums hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {position}
-              <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-            </button>
-          </div>
         </div>
       )}
 
@@ -1502,6 +1449,8 @@ function FlashcardsDeck() {
           onClose={() => setMoreOpen(false)}
           conceptName={activeCard.name}
           onRead={() => useConceptPopup.getState().openAt(orderedCards, activeIndex)}
+          onDeck={() => (isToday ? setTodayListOpen(true) : setDeckOpen(true))}
+          deckLabel={isToday ? `${deckCountLabel(orderedCards.length)} today` : deckCountLabel(orderedCards.length)}
           shuffled={groupBy === 'shuffle'}
           onShuffle={handleShuffle}
           backFirst={globalFlip}

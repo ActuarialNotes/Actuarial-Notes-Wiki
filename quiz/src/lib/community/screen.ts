@@ -2,12 +2,14 @@
 // tabs, the one filter Posts carries, and what each tab lists under which
 // heading. Pure and tested; `pages/Community.tsx` draws it.
 //
-// Four tabs, one question each: Events (what is coming up), Groups (where to
+// Six tabs, one question each: Events (what is coming up), People (who has a
+// live profile on the reader's exam — docs/community-makeover.md §4), Groups (where to
 // join), Calendar (when, on the reader's own calendar or a group's —
-// lib/community/calendarView.ts) and Posts (what people are saying). Posts has a topic filter, its
+// lib/community/calendarView.ts), Media (what to listen to, watch and read —
+// lib/community/media.ts) and Posts (what people are saying). Posts has a topic filter, its
 // hundred posts being many; Groups has a kind filter, since the catalogue holds
 // societies, sections, clubs, affinity groups, webinars and volunteering side by
-// side. Events fit on a screen or two once sorted by distance.
+// side. Events fit on a screen or two, each list soonest first.
 
 import { postsForYou, postsInTopic, type CommunityPost } from './feed'
 import {
@@ -24,14 +26,27 @@ import {
 } from './places'
 import { ROOT_TOPICS, isTopicId, type TopicId } from './topics'
 
-export type CommunityTab = 'events' | 'groups' | 'calendar' | 'posts'
+export type CommunityTab = 'events' | 'people' | 'groups' | 'calendar' | 'media' | 'posts'
 
-export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = [
+/**
+ * People is off the tab row for now (2026-12-15): its screen, the profile
+ * sheet and the functions behind them are all still here, and `true` puts the
+ * tab back. While it is off, `?tab=people` opens Events.
+ */
+export const PEOPLE_TAB_SHOWN: boolean = false
+
+const ALL_TABS: readonly { value: CommunityTab; label: string }[] = [
   { value: 'events', label: 'Events' },
+  { value: 'people', label: 'People' },
   { value: 'groups', label: 'Groups' },
   { value: 'calendar', label: 'Calendar' },
+  { value: 'media', label: 'Media' },
   { value: 'posts', label: 'Posts' },
 ]
+
+export const COMMUNITY_TABS: readonly { value: CommunityTab; label: string }[] = ALL_TABS.filter(
+  t => PEOPLE_TAB_SHOWN || t.value !== 'people',
+)
 
 function isTab(raw: unknown): raw is CommunityTab {
   return COMMUNITY_TABS.some(t => t.value === raw)
@@ -116,7 +131,7 @@ export interface Placed<T> {
 
 /** Events, by where the reader can get to them. */
 export interface EventLists {
-  /** In person within reach, nearest first. Empty with no city. */
+  /** In person within reach, soonest first. Empty with no city. */
   near: Placed<CommunityEvent>[]
   /** Online, or in person out of reach but joinable online. Soonest first. */
   online: Placed<CommunityEvent>[]
@@ -132,7 +147,7 @@ export function eventLists(events: readonly CommunityEvent[], today: string, hom
   // joined online is listed with the online ones.
   const reachable = (e: CommunityEvent) => !home && e.hybrid
   return {
-    near: split.near.map(n => ({ item: n.item, km: n.km })),
+    near: split.near.map(n => ({ item: n.item, km: n.km })).sort(soonest),
     online: [
       ...split.online.map(item => ({ item, km: null })),
       ...split.farther.filter(n => reachable(n.item)).map(n => ({ item: n.item, km: null })),

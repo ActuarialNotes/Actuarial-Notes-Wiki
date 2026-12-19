@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6465f09cbd9449981d2ddb311e580548147bf5e6ffa1aa3a7c9d7d5c9830bcb0
+  content_hash: sha256:04dccb5367695da625704e24e327895974e04f0f7a270e1caa7e3ad8405296e0
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 printed pp.94 (order of adjustments: a catastrophe model's ultimate losses for the future policy period are added to non-catastrophe losses already trended and developed; adding first and then trending and developing over-adjusts), 98-99 (catastrophe losses removed and replaced with an average expected provision; non-modeled: long-term ratio of cat to non-cat losses, or a cat pure premium; exposure concentration grown; models for hurricanes and earthquakes, thirty years may not suffice; model estimates the expected annual catastrophe loss on the insurer's exposure, added to non-cat losses; profit provision may reflect the cost of capital for concentrated exposure), Ch.8 printed p.141 (pure premium method), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Clark, Basics of Reinsurance Pricing (CAS Study Note, rev. 2014), PDF p.5 (payback: 'A 1-in-20-year event would be included as a loading of 5% of the loss amount'; now a reasonability check for property), PDF p.44 (payback approach; four components: event sets, local intensity, damage, insured loss; inputs: insured values, construction types, occupancies, geocoded location — zip-code or state aggregation gives less precise results — deductible and coinsurance), PDF p.45 (AAL of the layer with its standard deviation as a starting point for the loss cost; items not modeled added subjectively: workers compensation, inuring terms, fire following earthquake, increased demand for materials and labour after a major event), PDF pp.26, 50 (risk load), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf"
@@ -62,7 +62,7 @@ The AAL is only the expectation. Catastrophe business also consumes a great deal
 
 ## Payback pricing of a catastrophe layer
 
-Reinsurers once loaded by *payback* — a 1-in-20-year event as a $5\%$ loading of its amount — before models displaced it ([[Reinsurance Pricing]]). A layer with a payback period of $n$ years, the reciprocal of the annual probability of a full-limit loss, is priced at
+Reinsurers once loaded by *payback* before models displaced it ([[Reinsurance Pricing]]). Under payback, a 1-in-20-year event is a $5\%$ loading of its amount. A layer with a payback period of $n$ years, the reciprocal of the annual probability of a full-limit loss, is priced at
 
 > $$\text{Payback premium} = \frac{\text{Layer limit}}{n}$$
 

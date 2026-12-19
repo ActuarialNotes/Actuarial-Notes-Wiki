@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8b0839cd4e6c1fb7baee07b46cf7e37e08d5e90958423654645f6f5e0a71e927
+  content_hash: sha256:10edf1f28392c46035fb06e16fc9be3806ca0ad7fbf9f134a16d11e87ecfd420
   sources:
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.4.7 'How can we make multiple comparisons?' (repeated pairwise tests do not hold the overall level; Tukey for all pairs, Scheffé for all contrasts, Bonferroni for a pre-selected set), sha256:892f9bcd3cedeea1b5fef1abe94cabebd821262c7f8953965f4d36dff6a778d9 (HTML with the per-request Cloudflare challenge <script> removed) — https://www.itl.nist.gov/div898/handbook/prc/section4/prc47.htm"
     - "NIST/SEMATECH e-Handbook, §7.4.7.1 Tukey's method: exactly 1 - alpha for equal sample sizes, conservative for unequal; studentized range q = w/s; limits ybar_i - ybar_j ± (1/sqrt2) q(alpha; r, N-r) sigma_hat sqrt(2/n), sha256:32b171afa0472cdb878836b6686e71bd88d1dc45b80ab34d3ad1fa1ce55e43ae (Cloudflare <script> removed) — https://www.itl.nist.gov/div898/handbook/prc/section4/prc471.htm"
@@ -26,10 +26,13 @@ verification:
 
 If $g$ independent tests are each run at level $\alpha$, the family-wise error rate is $1 - (1 - \alpha)^g$, which grows quickly with $g$.
 
-> [!example]- An actuary tests 10 candidate rating variables, each at significance level 0.05. If none of them affects losses and the tests are independent, what is the probability that at least one variable is found significant? {Example}
-> - Each test fails to reject a true $H_0$ with probability 0.95.
-> - The probability that all 10 tests fail to reject is $0.95^{10} = 0.599$.
-> - The family-wise error rate is $1 - 0.599 = 0.401$.
+> [!example]- If none of them affects losses and the tests are independent, what is the probability that at least one variable is found significant? {Example}
+> An actuary tests 10 candidate rating variables, each at significance level 0.05.
+>
+> > [!answer]-
+> > - Each test fails to reject a true $H_0$ with probability 0.95.
+> > - The probability that all 10 tests fail to reject is $0.95^{10} = 0.599$.
+> > - The family-wise error rate is $1 - 0.599 = 0.401$.
 
 ## Contrasts of group means
 
@@ -55,11 +58,14 @@ For $g$ contrasts chosen before the data are seen, the Bonferroni method builds 
 
 The Bonferroni inequality guarantees that all $g$ intervals hold together with probability at least $1 - \alpha$, whether or not the comparisons are independent and whether or not the group sizes are equal.
 
-> [!example]- Six territories have 4 claims each, and the ANOVA gives $\hat{\sigma}^2 = 2.25$ on 18 degrees of freedom. Before seeing the data, the actuary planned to compare territories B to F with territory A at 90% family confidence. The differences from A are 1.1, 3.8, $-0.6$, 2.9 and 0.8. Which territories differ from A by the Bonferroni method? {Example}
-> - For a pairwise difference, $\sum a_i^2 / n_i = 1/4 + 1/4$, so $\text{SE}(\hat{\psi}) = \sqrt{2.25 \times 0.5} = 1.061$.
-> - There are $g = 5$ comparisons, so each interval uses two-sided tail area $0.10/5 = 0.02$, and the $t$ table with 18 degrees of freedom gives 2.552.
-> - The half-width is $2.552 \times 1.061 = 2.71$.
-> - Territories C (3.8) and E (2.9) differ from A by more than 2.71.
+> [!example]- Which territories differ from A by the Bonferroni method? {Example}
+> Six territories have 4 claims each, and the ANOVA gives $\hat{\sigma}^2 = 2.25$ on 18 degrees of freedom. Before seeing the data, the actuary planned to compare territories B to F with territory A at 90% family confidence. The differences from A are 1.1, 3.8, $-0.6$, 2.9 and 0.8.
+>
+> > [!answer]-
+> > - For a pairwise difference, $\sum a_i^2 / n_i = 1/4 + 1/4$, so $\text{SE}(\hat{\psi}) = \sqrt{2.25 \times 0.5} = 1.061$.
+> > - There are $g = 5$ comparisons, so each interval uses two-sided tail area $0.10/5 = 0.02$, and the $t$ table with 18 degrees of freedom gives 2.552.
+> > - The half-width is $2.552 \times 1.061 = 2.71$.
+> > - Territories C (3.8) and E (2.9) differ from A by more than 2.71.
 
 ## Scheffé method
 
@@ -86,11 +92,14 @@ For all pairwise differences when every group has the same size $n$, the Tukey m
 
 The family confidence is exactly $1 - \alpha$ over all pairwise differences.
 
-> [!example]- Four groups have 6 observations each, with means 10.2, 11.0, 12.5 and 9.8, and $\hat{\sigma}^2 = 1.5$ on 20 degrees of freedom. With $q_{0.05,4,20} = 3.958$, which pairs differ at 95% family confidence? {Example}
-> - The half-width is $3.958 \sqrt{1.5 / 6} = 3.958 \times 0.5 = 1.979$.
-> - Group 3 differs from group 1 by $12.5 - 10.2 = 2.3$ and from group 4 by $12.5 - 9.8 = 2.7$, both more than 1.979.
-> - Every other difference is at most $12.5 - 11.0 = 1.5$.
-> - Only the pairs of group 3 with groups 1 and 4 differ.
+> [!example]- With $q_{0.05,4,20} = 3.958$, which pairs differ at 95% family confidence? {Example}
+> Four groups have 6 observations each, with means 10.2, 11.0, 12.5 and 9.8, and $\hat{\sigma}^2 = 1.5$ on 20 degrees of freedom.
+>
+> > [!answer]-
+> > - The half-width is $3.958 \sqrt{1.5 / 6} = 3.958 \times 0.5 = 1.979$.
+> > - Group 3 differs from group 1 by $12.5 - 10.2 = 2.3$ and from group 4 by $12.5 - 9.8 = 2.7$, both more than 1.979.
+> > - Every other difference is at most $12.5 - 11.0 = 1.5$.
+> > - Only the pairs of group 3 with groups 1 and 4 differ.
 
 ## Choosing a method
 

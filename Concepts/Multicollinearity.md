@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-islr-a
-  content_hash: sha256:c047b21dc680bf428620d579c8c8d7965f0cbfff7e6c9c94ebc5b2c194f72ac3
+  content_hash: sha256:465d5983b5e95c4113d56c0ff506b6c0587a5b77caafb660f9e41b341c9d2e7b
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §3.3.3 item 6 'Collinearity' incl. Figures 3.14-3.15 and Table 3.11, inflated SEs, failure to reject H0, masked importance, VIF, printed pp.99-103 (PDF pp.109-113), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Shalizi, C. R., CMU 36-401 Modern Regression, Lecture 17 'Multicollinearity' (Fall 2015), §2 eq. (6) p.5 Var[beta-hat] = sigma^2 (x'x)^-1 and §2.1 p.6 the inverse of n^-1 x'x for p = 2, whose beta1-beta2 entry is -Cov[X1,X2]/det, sha256:d8115efaaad92aacf470b4ba842b184c2906aba30816c4f6ae2a13b8c1327380 — https://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/lecture-17.pdf"
@@ -27,10 +27,13 @@ verification:
 
 $\text{VIF}_j$ is the factor by which the variance of $\hat\beta_j$ is inflated, compared with a model in which $x_j$ is uncorrelated with the other predictors. Its smallest value is 1, and a VIF above 5 or 10 indicates a problematic amount of collinearity.
 
-> [!example]- Regressing vehicle value on the other predictors gives $R^2 = 0.92$. What is the VIF of the vehicle value coefficient, and what does it do to the standard error? {Example}
-> - $\text{VIF} = 1/(1 - 0.92) = 12.5$, above the usual threshold of 10.
-> - The variance of the coefficient is 12.5 times what it would be without collinearity.
-> - Its standard error is $\sqrt{12.5} = 3.54$ times as large.
+> [!example]- What is the VIF of the vehicle value coefficient, and what does it do to the standard error? {Example}
+> Regressing vehicle value on the other predictors gives $R^2 = 0.92$.
+>
+> > [!answer]-
+> > - $\text{VIF} = 1/(1 - 0.92) = 12.5$, above the usual threshold of 10.
+> > - The variance of the coefficient is 12.5 times what it would be without collinearity.
+> > - Its standard error is $\sqrt{12.5} = 3.54$ times as large.
 
 ## Variance of a coefficient under multicollinearity
 
@@ -42,8 +45,11 @@ In linear regression the variance of the estimated coefficient $\hat\beta_j$ is
 
 The first factor is the variance of the slope in a simple regression on $x_j$ alone, which has no collinearity. With the same error variance, the VIF is therefore the square of the ratio of the coefficient's standard error in the multiple regression to its standard error in the simple regression.
 
-> [!example]- The coefficient of a predictor has standard error 0.40 in a simple regression on that predictor alone and 1.10 in the multiple regression. What is its VIF, assuming the same error variance? {Example}
-> - The VIF is the squared ratio of the standard errors, $(1.10/0.40)^2 = 7.56$.
+> [!example]- What is its VIF, assuming the same error variance? {Example}
+> The coefficient of a predictor has standard error 0.40 in a simple regression on that predictor alone and 1.10 in the multiple regression.
+>
+> > [!answer]-
+> > - The VIF is the squared ratio of the standard errors, $(1.10/0.40)^2 = 7.56$.
 
 ## Effects of multicollinearity
 
@@ -53,10 +59,13 @@ The first factor is the variance of the slope in a simple regression on $x_j$ al
 
 Removing one predictor changes the estimates and $p$-values of the others, so a predictor that was insignificant can become significant after refitting. Insignificant predictors are therefore removed one at a time, not all at once.
 
-> [!example]- A severity model includes vehicle age and vehicle value, whose correlation is $-0.94$. Alone, vehicle age has coefficient $-0.08$. With vehicle value in the model, it becomes $+0.05$. Is the positive sign a real effect? {Example}
-> - The two predictors carry nearly the same information, so the fit can raise one coefficient and offset it through the other with little change in the RSS.
-> - The split of the effect between the two coefficients is therefore poorly determined, and the sign of either one is not reliable.
-> - The usual remedy is to keep one of the two predictors, or to combine them into a single variable.
+> [!example]- Is the positive sign a real effect? {Example}
+> A severity model includes vehicle age and vehicle value, whose correlation is $-0.94$. Alone, vehicle age has coefficient $-0.08$. With vehicle value in the model, it becomes $+0.05$.
+>
+> > [!answer]-
+> > - The two predictors carry nearly the same information, so the fit can raise one coefficient and offset it through the other with little change in the RSS.
+> > - The split of the effect between the two coefficients is therefore poorly determined, and the sign of either one is not reliable.
+> > - The usual remedy is to keep one of the two predictors, or to combine them into a single variable.
 
 ## Detecting and removing multicollinearity
 

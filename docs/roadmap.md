@@ -232,7 +232,17 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    idle; syllabi parsed at build time, `virtual:exam-syllabi`; the YAML reader, the SEO
    builder and the focus overlays off the entry; Practice's count at build time,
    `virtual:question-counts`, so `/` no longer downloads the bank). The full e2e suite
-   passes locally (269, 4 skipped).
+   passes locally (269, 4 skipped). 2026-12-18: red again on all three counts, now fixed. Verify
+   Check: the new *Exclusion* page left "exclusions" unlinked on four CIA pages (linked; F1PC's
+   "vulnerability" recorded plain, since *Vulnerability* is the IPCC sense). Unit: two vault-scale
+   tests past the 5 s default on CI's runner (given 60 s). E2E: two real bugs behind flaky tests.
+   `holdInPlace` let go of a tapped objective card after a fixed 320 ms while the opened card was
+   still landing (it now holds until the page is still, capped at 1.5 s), and Today could build a
+   Pro reader's session before Analytics' answers arrived, so the Biggest win didn't go first
+   (`useAccuracyTrend` reports loading from its first render). Left: the CI-only click hang
+   (a different few tests each run, each click stuck at "performing click action", not reproduced
+   locally even at 6× CPU throttling, `E2E_CPU_THROTTLE`). CI now writes the HTML report, so the
+   next hang's first-retry trace is uploaded to be read.
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~
    ✅ 2026-10-17: `fetchAllQuestions` dynamic-imports the bank; the entry is 730 kB gzip
    (from 3,667), and `npm run size` holds first paint to 900 kB in CI. E12 is unblocked.
@@ -445,6 +455,16 @@ order below stands.
 ### 3.4 Proposed (not yet ranked)
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
+
+- **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
+  Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
+  tile on a map of the venue city), a People tab and opt-in **live profiles** to connect and, in
+  a later phase, post, under the community guidelines with every post checked. Decided by the
+  maintainer: the colour rule is reversed (colour with intention), and profiles are off by
+  default. `docs/community-makeover.md` is the plan, `docs/community-content-policy.md` the
+  guidelines; the design and 100 further ideas are on its canvas. **Phase 1 built 2026-12-15**
+  (live profile, People tab, follows, face piles, reports and the moderator screen;
+  `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
@@ -1306,7 +1326,7 @@ gates through `--hold` in CI.
 
 | C19 | The CIA's own route to Fellowship | ✅ 2026-10-19 | — | 29 study guides transcribed from the CIA's syllabi by a CIA reader in `syllabus_extract.py`: ACIA Modules 1 and 2 and the ACIA Capstone Exam (its background readings linked by ISBN), and for each of the five FCIA tracks (PC, ILA, GB, RET, FIE) its two modules and three exams, F3BNK the banking option — all `development`, with a `Resources/Books/` page for each of the six syllabus documents and for Boudreault & Renaud and McDonald. ACIA and FCIA credential tracks (`data/tracks.ts`, the FCIA's five tracks as pathways) and a **CIA** choice on the Study Guides tab's two pages (`GuideBody` in `lib/bodyFilter.ts`). Not covered: the CIA Professionalism Workshop and the APLC (no syllabus published), the FCIA and Capstone exam dates, questions; and the exam pages now put ~85 kB gzip more into first paint (`virtual:exam-pages`), leaving 16 kB of the budget. |
 | C20 | Answerability: a content check, then the gate G8 | 🟡 G8 built 2026-10-25 | **Now** | `simulations/check-answerable` merges each run into a committed record per bank (`simulations/answerability/<bank>.json`), and `publication_readiness.py` re-reads it in code as **G8** (`scripts/answerability_lib.py`, D29): every served question checked since its text last changed, every requirement quoted on a page in reach (tagged, one link away, or a prerequisite exam's page) or recorded not required. MAS-II's record was rebuilt from its report: 74 of 141 answerable, 141 items open. P and FM pass (30 Oct). MAS-I passes (30 Oct): 281 of 281 answerable, 8 / 8 gates, awaiting promotion. Exam 7 and the DISCs: partly run. The runs and items ride Phase 2 (steps 0–10). |
-| C21 | Every concept page in the standard shape | 🟡 Exam P's 24 worst pages ✅ 2026-11-04 | Proposed (§3.4) | Content plan §3.3a. **2026-11-06: the short shape** (Exam P, MAS-I and Exam 5 converted) staled every converted page and moved the quotes G8 reads, and by 2026-12-07 no exam was ready; the content plan's Phase R restores them, and rule 13 keeps the next conversion from doing it again. 26 of 1,298 exam-linked concept pages had the full shape. Exam P batch: 24 pages restructured (opening order, idea card, the two closing sections; headings kept, every answerability quote verbatim) and re-verified by different agents, ~60k tokens a page; then rewritten to the skill's new sentence rules (the page's own terms, one clause a sentence) and re-checked, the same day. Left: 49 more Exam P pages, then FM, the 14 broken pages, the rest. |
+| C21 | Every concept page in the standard shape | ✅ 2026-12-18, every page (`shape_check.py`: 1,432 of 1,434; two left for the maintainer) | Proposed (§3.4) | Content plan §3.3a. **2026-11-06: the short shape** (Exam P, MAS-I and Exam 5 converted) staled every converted page and moved the quotes G8 reads, and by 2026-12-07 no exam was ready; the content plan's Phase R restores them, and rule 13 keeps the next conversion from doing it again. 26 of 1,298 exam-linked concept pages had the full shape. Exam P batch: 24 pages restructured (opening order, idea card, the two closing sections; headings kept, every answerability quote verbatim) and re-verified by different agents, ~60k tokens a page; then rewritten to the skill's new sentence rules (the page's own terms, one clause a sentence) and re-checked, the same day. Left: 49 more Exam P pages, then FM, the 14 broken pages, the rest. **2026-12-18:** every page measured and closed: 750 long example titles split, 12 pre-November pages rewritten, 116 sentences split; 9 pages verified → stale; 286 answerability items re-quoted, none newly open (content plan §3.3a). |
 
 ### 4.4 V: Fact Check (VERIFY)
 
@@ -1386,7 +1406,7 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 | X5 | Simulated learner: a first live run | ✅ 2026-10-25, MAS-II | Later | 86% over 21 questions, against 90% for the control learner with no pages: the model knew the material, so studying added nothing measurable. Its real finding came from comparing solutions with pages, which C20 now does for every question. Next: run it only on questions the control learner misses, as a before-and-after for a fixed page. |
 | X6 | Projects: more briefs and exams | ✅ 3 PCPA briefs | Later | Another exam's project is one entry in `data/projects.ts`. |
 | X7 | Store: Amazon prices | 🟢 | Later | Needs the `AMAZON_CREATORS_*` environment variables, or stays `price: null`. |
-| X9 | **Community** | 🟡 built 2026-10-19, Preview | Next | `community.md`. The `/community` tab: r/actuary's newest posts (live, through the Arctic Shift archive, as posted), 26 upcoming meetings and 39 communities (forums, the CAS regional affiliates, local clubs) transcribed from their own pages, sorted by distance from a chosen city. Redesigned 2026-11-30 in the redesign's base: three tabs (Events, Groups, Posts), one city in the top row, Posts filtered by topic and opening on the reader's exams, a popup per row; following and the topic pages removed. 2026-12-14: a post opens with its top replies and leads into the app (the study guide and questions of each exam it names, the concepts it names); a Top sort. Next: a refresh routine for the events table, more sources in the feed (GoActuary's Discourse JSON), a server table for the city once it leaves Preview (D26). |
+| X9 | **Community** | 🟡 built 2026-10-19, Preview | Next | `community.md`. The `/community` tab: r/actuary's newest posts (live, through the Arctic Shift archive, as posted), 26 upcoming meetings and 39 communities (forums, the CAS regional affiliates, local clubs) transcribed from their own pages, sorted by distance from a chosen city. Redesigned 2026-11-30 in the redesign's base: three tabs (Events, Groups, Posts), one city in the top row, Posts filtered by topic and opening on the reader's exams, a popup per row; following and the topic pages removed. 2026-12-14: a post opens with its top replies and leads into the app (the study guide and questions of each exam it names, the concepts it names); a Top sort. 2026-12-15: a **Media** tab — the SOA's and Akur8's podcasts, five bodies' YouTube channels and Actuarial Review, read off their own feeds and played, embedded or read in the app. Next: a refresh routine for the events table, more sources in the feed (GoActuary's Discourse JSON), a server table for the city once it leaves Preview (D26). |
 | X10 | Quiz Battle redesign: the Deck | 🟡 phases 1–2 built 2026-11-09 | Proposed | `quiz-battle-redesign.md`. Phase 1 the look and flow (built), phase 2 the pairs draft (built; a coin settles most rounds on random hands, §4), phase 3 stats and tiers (waits on D36). |
 | X8 | The visual-noise backlog | 🟡 §3.1, §3.2 and §3.9 done | Next | §3.3–§3.8 are open (the line references in the doc are stale), plus the style-guide edits in §6. The "Hover the graph" hint is false on touch screens. |
 
@@ -1473,6 +1493,11 @@ Where a default is given, sessions build with it until the decision is made.
 | D45 | Accept a percentage typed as a decimal; keep writing ordering questions for SOA and CAS banks | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **no, and no** (existing ones stay) |
 | D46 | Build Enhanced Matching as plain matching until the CAS's samples show the difference | `question-formats.md` §6 | L37 | ✅ settled 2026-12-12 by the maintainer: **yes** |
 | D47 | Send the **exam countdown email** to accounts that never opted into email (one email per exam date the reader set, one-click opt-out; CASL / CAN-SPAM) | `exam-countdown-email.md` | G12 | Don't send: the function runs as a dry run until `EXAM_COUNTDOWN_EMAIL_LIVE=on` |
+| D48 | Who can make a **live Community profile** in the pilot: invited readers, Pro, or every signed-in reader | `community-makeover.md` §6 | X18 | Invited readers in one cohort |
+| D49 | ~~Minimum age for a live profile: 16 or 18~~ **Settled 2026-12-15: 18** | `community-content-policy.md` §3 | X18 | 18 |
+| D50 | ~~Who moderates Community besides the maintainer~~ **Settled 2026-12-15: the maintainer alone** | `community-content-policy.md` §2 | X18 | Maintainer only |
+| D51 | Whether Community gets free-text posts (Phase 3) or stays structured | `community-makeover.md` §4 | X18 | Phases 1–2 only |
+| D52 | How long a paused profile's posts are kept before deletion | `community-makeover.md` §4 | X18 | 30 days |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1559,6 +1584,8 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
+| `docs/community-makeover.md` | Plan: pictures, People and live profiles | X18 | Phase 1 built | 2026-12-15 |
+| `docs/community-content-policy.md` | Draft: the community guidelines and how they are kept | X18 | Draft | 2026-12-15 |
 | `docs/community-strategy.md` | Review: leagues, live classes and Community together | X14, D38–D41 | Active: Coming soon built | 2026-11-30 |
 | `docs/visual-noise-review.md` | Backlog: UI copy | X8 | Active. Its line references are stale | 2026-10-05 |
 | `docs/syllabus-pipeline-review.md` | Record: the pipeline's design review | C12 | Record; its open packages are in the content plan §3.4 | 2026-10-18 |

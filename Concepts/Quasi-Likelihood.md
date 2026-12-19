@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f770554e7e406dd93a3e190894f613292b0dbfab46939f125b93f1e7e280fbcb
+  content_hash: sha256:11a9f9f244fc733b715c199caea09bb7bb7ac1863e93c1eea5ebd883f457041a
   sources:
     - "Larsen, 'Generalized Linear Models', CAS Study Note (Dec 2015, rev. June 2016; MAS-I reading), 'Quasi-Likelihood' (p.1), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
     - "Rodriguez, GLM lecture notes (Princeton), addendum 'Models for Count Data With Overdispersion' (rev. Oct 2022), sec.1 The Over-Dispersed Poisson Model (PDF pp.1-3), sha256:956c3ad4849787d3a60c6d0f42b8c7e60d23e80be1da988417f9e9a42c73121e — https://grodri.github.io/glms/notes/c4a.pdf"
@@ -47,11 +47,14 @@ A quasi-Poisson model keeps the Poisson mean and log link of [[Poisson Regressio
 
 The Wald statistic $\hat\beta_j / \text{SE}_{\text{quasi}}(\hat\beta_j)$ is the Poisson statistic divided by $\sqrt{\hat\phi}$, and it is compared with a $t$ distribution on $n - (p+1)$ degrees of freedom. The same adjustment gives a quasi-binomial model from a binomial one.
 
-> [!example]- A Poisson frequency model on 500 residual degrees of freedom has Pearson $X^2 = 1{,}450$. A vacant-building coefficient is $\hat\beta = 0.25$ with standard error $0.08$. After refitting as quasi-Poisson, is the coefficient significant at the $5\%$ level? {Example}
-> - The dispersion estimate is $\hat\phi = 1{,}450/500 = 2.90$.
-> - The estimate stays $0.25$, and its standard error becomes $0.08\sqrt{2.90} = 0.136$.
-> - The test statistic is $0.25/0.136 = 1.84$, below the critical value $1.96$, so the coefficient is not significant.
-> - The Poisson fit gave $0.25/0.08 = 3.13$, which looked significant only because the overdispersion was ignored.
+> [!example]- After refitting as quasi-Poisson, is the coefficient significant at the $5\%$ level? {Example}
+> A Poisson frequency model on 500 residual degrees of freedom has Pearson $X^2 = 1{,}450$. A vacant-building coefficient is $\hat\beta = 0.25$ with standard error $0.08$.
+>
+> > [!answer]-
+> > - The dispersion estimate is $\hat\phi = 1{,}450/500 = 2.90$.
+> > - The estimate stays $0.25$, and its standard error becomes $0.08\sqrt{2.90} = 0.136$.
+> > - The test statistic is $0.25/0.136 = 1.84$, below the critical value $1.96$, so the coefficient is not significant.
+> > - The Poisson fit gave $0.25/0.08 = 3.13$, which looked significant only because the overdispersion was ignored.
 
 ## Comparing nested models
 
@@ -64,10 +67,13 @@ Two nested quasi-likelihood models are compared by the drop in [[Deviance|devian
 
 It is compared with an [[F-Distribution|F distribution]] with $\text{df}_0 - \text{df}_1$ and $\text{df}_1$ degrees of freedom.
 
-> [!example]- In the same model, adding a territory variable with 5 levels lowers the residual deviance from $1{,}560$ on 504 degrees of freedom to $1{,}520$ on 500, with $\hat\phi = 2.90$. The 95th percentile of $F_{4,500}$ is $2.39$. Does territory belong in the model? {Example}
-> - The drop in deviance per degree of freedom is $(1{,}560 - 1{,}520)/4 = 10$.
-> - The test statistic is $F = 10/2.90 = 3.45$.
-> - Because $3.45 > 2.39$, territory is significant after allowing for overdispersion.
+> [!example]- Does territory belong in the model? {Example}
+> In the same model, adding a territory variable with 5 levels lowers the residual deviance from $1{,}560$ on 504 degrees of freedom to $1{,}520$ on 500, with $\hat\phi = 2.90$. The 95th percentile of $F_{4,500}$ is $2.39$.
+>
+> > [!answer]-
+> > - The drop in deviance per degree of freedom is $(1{,}560 - 1{,}520)/4 = 10$.
+> > - The test statistic is $F = 10/2.90 = 3.45$.
+> > - Because $3.45 > 2.39$, territory is significant after allowing for overdispersion.
 
 > [!trap] Reading lack of fit as overdispersion
 > A large $X^2$ is overdispersion only if the predictors and the link are right. A missing predictor, a missing interaction or a wrong link also inflates $X^2$, and a quasi-likelihood fit only widens the standard errors of that misspecified model. Fix the model before estimating $\phi$.

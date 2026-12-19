@@ -15,10 +15,10 @@ import { inkChip } from '@/components/ui/ink'
 import { CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { teamWrites } from '@/hooks/useTeamProjects'
 import {
-  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, MILESTONE_STATUS_LABEL, TASK_STATUSES, TASK_STATUS_LABEL,
+  DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, MILESTONE_STATUS_LABEL,
   deliverableMoves, isLink, linkResetsReview, milestoneDate, milestoneMoves, requestDatesError, weekStart,
   type DataRequest, type DeliverableState, type DeliverableStatus, type MilestoneState, type MilestoneStatus,
-  type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone, type TeamTask, type TeamUpdate,
+  type TeamDataSource, type TeamDeliverable, type TeamMilestone, type TeamUpdate,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
 import { SectionLabel } from './TeamParts'
@@ -96,59 +96,23 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-// ── A task ──────────────────────────────────────────────────────────────────
-
-export function TaskSheet({ projectId, task, status, assignees, team, userId, onClose }: {
-  projectId: string
-  task: TeamTask
-  status: TaskStatus
-  assignees: string[]
-  team: TeamMembership[]
-  userId: string
-  onClose: () => void
-}) {
-  const [next, setNext] = useState(status)
-  const [who, setWho] = useState(() => assignees.filter(id => team.some(m => m.userId === id)))
-  const { busy, error, run } = useSaving(onClose)
-  const toggle = (id: string) => setWho(w => (w.includes(id) ? w.filter(x => x !== id) : [...w, id]))
-  return (
-    <EditPopup
-      title={task.title}
-      onClose={onClose}
-      onSubmit={() => void run(() => teamWrites.saveTask(projectId, task.id, next, who))}
-      error={error}
-      testId="team-task-sheet"
-      foot={<Button type="submit" size="main" className="w-full" disabled={busy}>Save</Button>}
-    >
-      <Choices label="Status" value={next} options={TASK_STATUSES} labels={TASK_STATUS_LABEL} onChange={setNext} />
-      {team.length > 0 && (
-        <fieldset className="flex flex-col gap-1">
-          <legend className="mb-1"><SectionLabel>Who's on it</SectionLabel></legend>
-          {team.map(m => (
-            <label key={m.userId} className="flex min-h-11 items-center gap-3 border-t border-border text-[15px] first:border-t-0">
-              <input type="checkbox" checked={who.includes(m.userId)} onChange={() => toggle(m.userId)} className="h-5 w-5 accent-foreground" />
-              <span>{m.displayName || 'A member'}{m.userId === userId ? ' (you)' : ''}</span>
-            </label>
-          ))}
-        </fieldset>
-      )}
-    </EditPopup>
-  )
-}
-
 // ── This week's update ──────────────────────────────────────────────────────
 
-export function UpdateSheet({ projectId, existing, author, userId, now, onClose }: {
+export function UpdateSheet({ projectId, existing, draft, author, userId, now, onClose }: {
   projectId: string
   existing: TeamUpdate | null
+  /** A new update starts from what the week's record says (`draftUpdate`). */
+  draft?: { done: string; next: string; blockers: string }
   author: string
   userId: string
   now: number
   onClose: () => void
 }) {
-  const [done, setDone] = useState(existing?.done ?? '')
-  const [next, setNext] = useState(existing?.next ?? '')
-  const [blockers, setBlockers] = useState(existing?.blockers ?? '')
+  const start = existing ?? draft
+  const drafted = !existing && !!draft && !!(draft.done || draft.next || draft.blockers)
+  const [done, setDone] = useState(start?.done ?? '')
+  const [next, setNext] = useState(start?.next ?? '')
+  const [blockers, setBlockers] = useState(start?.blockers ?? '')
   const { busy, error, run } = useSaving(onClose)
   const weekOf = existing?.weekOf ?? weekStart(now)
   const empty = !done.trim() && !next.trim() && !blockers.trim()
@@ -172,9 +136,10 @@ export function UpdateSheet({ projectId, existing, author, userId, now, onClose 
       )}
     >
       <p className="text-[15px]">{milestoneDate({ date: weekOf, week: true })} · posted as {existing?.author || author || 'you'}</p>
+      {drafted && <p className="text-sm leading-snug" data-testid="team-update-drafted">Filled in from this week's tasks and data. Change anything before you post.</p>}
       {area('Done', done, setDone, 3, 'team-update-done')}
       {area('Next', next, setNext, 3, 'team-update-next')}
-      {area('Blockers', blockers, setBlockers, 2, 'team-update-blockers')}
+      {area('Blockers', blockers, setBlockers, 3, 'team-update-blockers')}
       <p className="text-sm leading-snug">Your mentors and the rest of the cohort read it under Team. One update a week, and whoever posts it can edit it.</p>
     </EditPopup>
   )

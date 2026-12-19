@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:eaf52e7cb10899606bc67abdcdae777fc325f8532f0a7068736f0b446272d9c1
+  content_hash: sha256:7ab76bd2d557fdb08429904448ddc2c262672ef71bd3ab194d8dc253f9b04325
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.5 Conditional Distributions: g(x|y) = f(x,y)/h(y) for fixed y; the denominator is the normalizing constant, HTML fetched 2026-11-06, sha256:ad76250f09b0c4438869894ebb75a07a5cf0465944d7b5ff2b3c270fcc3b369e — https://www.randomservices.org/random/dist/Conditional.html"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.2.3 Conditioning and Independence: f_X|Y = f_XY/f_Y; E[X|Y=y], Var(X|Y=y); independence gives f_X|Y = f_X, E[XY] = EX EY and E[g(X)h(Y)] = E[g(X)]E[h(Y)], HTML fetched 2026-11-06, sha256:5d697207bda40aa9ff1ce9a59db1231fe112d2fd061fed5ce08921d8c889c03a — https://www.probabilitycourse.com/chapter5/5_2_3_conditioning_independence.php"
@@ -29,7 +29,9 @@ For continuous random variables, the same formula divides the [[Joint Probabilit
 > [!idea] The idea
 > Knowing $Y = y$ leaves only the slice of the joint distribution at that $y$, and dividing by the slice's total makes it add to 1.
 
-> [!example]- $X$ and $Y$ are the numbers of auto and home claims, with the joint probability function below. Given one auto claim, what is the distribution of home claims? {Example}
+> [!example]- Given one auto claim, what is the distribution of home claims? {Example}
+> $X$ and $Y$ are the numbers of auto and home claims, with the joint probability function below.
+>
 > The joint probability function:
 >
 > | | $Y = 0$ | $Y = 1$ | $Y = 2$ |
@@ -37,9 +39,10 @@ For continuous random variables, the same formula divides the [[Joint Probabilit
 > | $X = 0$ | 0.30 | 0.15 | 0.05 |
 > | $X = 1$ | 0.20 | 0.20 | 0.10 |
 >
-> - Only the row $X = 1$ can still happen. It adds to $f_X(1) = 0.50$.
-> - Dividing each value by 0.50 gives 0.40, 0.40 and 0.20.
-> - So $P(Y = 2 \mid X = 1) = 0.20$, and the three probabilities add to 1.
+> > [!answer]-
+> > - Only the row $X = 1$ can still happen. It adds to $f_X(1) = 0.50$.
+> > - Dividing each value by 0.50 gives 0.40, 0.40 and 0.20.
+> > - So $P(Y = 2 \mid X = 1) = 0.20$, and the three probabilities add to 1.
 
 > [!trap] Dividing by the wrong total
 > $P(Y = 2 \mid X = 1)$ divides by $f_X(1) = 0.50$, the total of the row that is given. Dividing by $f_Y(2) = 0.15$ gives $\frac{0.10}{0.15} = 0.67$, which answers the reverse question, $P(X = 1 \mid Y = 2)$.

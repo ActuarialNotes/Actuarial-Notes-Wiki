@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9a857c2105c2e5e6e1d9a865776d897099c75b69be7929304ad0db23acc14868
+  content_hash: sha256:515af9a47daf6e92720904a1c1476f4c5e96f588d940d16b5219d4034ecf6977
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §6.2 Method of Moments (matching sample and distribution moments; mean/variance matching; T² bias −σ²/n and 'no simple, general relationship between mse(T²) and mse(S²)', T² smaller MSE for normal samples; negative binomial U = M²/(T² − M); uniform MoM 2M), sha256:43755b5bee6179fca8d7c1c964e7c6a9bb1a9de6f3916130100c69e666a3194e — https://www.randomservices.org/random/point/Moments.html"
@@ -31,10 +31,13 @@ The **Method of Moments** is a method of [[Parameter Estimation|parameter estima
 
 A parameter whose value is given rather than estimated needs no equation. Method of moments estimates are easy to compute, and they are used as starting values for the numerical search for a [[Maximum Likelihood Estimation|maximum likelihood estimate]].
 
-> [!example]- Losses follow a [[Pareto Distribution|Pareto distribution]] with $\alpha = 3$ and unknown $\theta$, so $E[X] = \theta/(\alpha - 1)$. The sample mean of the losses is 500. What is the method of moments estimate of $\theta$? {Example}
-> - There is one unknown parameter, so one equation is needed: $E[X] = \bar{x}$.
-> - The equation is $\theta/2 = 500$.
-> - The method of moments estimate is $\hat{\theta} = 1{,}000$.
+> [!example]- What is the method of moments estimate of $\theta$? {Example}
+> Losses follow a [[Pareto Distribution|Pareto distribution]] with $\alpha = 3$ and unknown $\theta$, so $E[X] = \theta/(\alpha - 1)$. The sample mean of the losses is 500.
+>
+> > [!answer]-
+> > - There is one unknown parameter, so one equation is needed: $E[X] = \bar{x}$.
+> > - The equation is $\theta/2 = 500$.
+> > - The method of moments estimate is $\hat{\theta} = 1{,}000$.
 
 ## Matching the mean and the variance
 
@@ -67,12 +70,15 @@ For [[Grouped Data|grouped data]], only the number of observations $n_j$ in each
 
 - $t_j = (c_{j-1} + c_j)/2$ is the midpoint of interval $j$.
 
-> [!example]- Of 100 losses, 60 are in $(0, 1{,}000]$, 30 are in $(1{,}000, 3{,}000]$ and 10 are in $(3{,}000, 5{,}000]$. Losses are uniform within each interval. An exponential distribution is fitted by the method of moments. What is the fitted probability that a loss exceeds 2,000? {Example}
-> - The midpoints of the intervals are 500, 2,000 and 4,000.
-> - The counts multiplied by the midpoints are 30,000, 60,000 and 40,000, which sum to 130,000.
-> - The sample mean is $130{,}000/100 = 1{,}300$.
-> - The exponential mean equals the sample mean, so $\hat{\theta} = 1{,}300$.
-> - The fitted probability is $e^{-2{,}000/1{,}300} = 0.2147$.
+> [!example]- What is the fitted probability that a loss exceeds 2,000? {Example}
+> Of 100 losses, 60 are in $(0, 1{,}000]$, 30 are in $(1{,}000, 3{,}000]$ and 10 are in $(3{,}000, 5{,}000]$. Losses are uniform within each interval. An exponential distribution is fitted by the method of moments.
+>
+> > [!answer]-
+> > - The midpoints of the intervals are 500, 2,000 and 4,000.
+> > - The counts multiplied by the midpoints are 30,000, 60,000 and 40,000, which sum to 130,000.
+> > - The sample mean is $130{,}000/100 = 1{,}300$.
+> > - The exponential mean equals the sample mean, so $\hat{\theta} = 1{,}300$.
+> > - The fitted probability is $e^{-2{,}000/1{,}300} = 0.2147$.
 
 > [!trap] An estimate below the largest observation
 > The method of moments ignores which values of a parameter the data allow. For a uniform distribution on $(0, \theta)$, $E[X] = \theta/2$, so the estimate is $2\bar{x}$. A sample with $\bar{x} = 6$ and largest value 14 gives $\hat{\theta} = 12$, which is impossible because a value of 14 was observed. The [[Maximum Likelihood Estimation#Maximum at a boundary|maximum likelihood estimate]] is the largest observation, 14.

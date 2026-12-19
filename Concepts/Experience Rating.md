@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0b882464ce7199e034e238b4e7f7156fc6eb5f642fdbe0e4c783eef245d9e5a0
+  content_hash: sha256:528650e41f0870b6d10993f77f05a96a9a549c170aa8d919efb1ea906d768e73
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 p.201 (PDF p.213); Ch. 15 pp.295-296, Tables 15.4-15.5 (PDF pp.307-308); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 1
@@ -58,13 +58,16 @@ Process variance is purely random and should not be charged to the risk. The var
 
 Losses are **capped** at a per-claim limit before entering $A$. A single catastrophic claim should not dominate a mod, so a Maximum Single Loss (MSL) caps individual large losses when they enter the risk's actual experience. A minimum and maximum mod are a final measure to keep the adjustment from being too extreme. The MSL, the minimum and maximum mods and $Z$ itself all vary with the size of the risk. The expected losses are capped on the same basis as the actual losses.
 
-> [!example]- Two insureds each have $\$200{,}000$ of expected losses and a credibility of 0.50. Insured A had 40 claims totalling $\$300{,}000$, the largest $\$25{,}000$. Insured B had 4 claims totalling $\$300{,}000$, one of them $\$250{,}000$. With a $\$50{,}000$ per-claim cap, the capped expected losses are $\$150{,}000$. What are their mods with and without the cap? {Example}
-> - Uncapped, both have $A = \$300{,}000$ and a mod of $0.50 \times 1.50 + 0.50 = 1.25$.
-> - Capped, A's losses are unchanged, and its mod is $0.50 \times 300/150 + 0.50 = 1.50$.
-> - Capped, B's large claim falls to $\$50{,}000$, its losses to $\$100{,}000$, and its mod to $0.50 \times 100/150 + 0.50 = 0.83$.
-> - **A has a frequency problem**, forty claims where the class expects far fewer, which is persistent, controllable and highly predictive of next year.
-> - **B had one bad accident**, which is largely luck and says little about its future.
-> - Capping is what lets the mod respond to the signal (frequency) rather than the noise (one severity outcome).
+> [!example]- What are their mods with and without the cap? {Example}
+> Two insureds each have $\$200{,}000$ of expected losses and a credibility of 0.50. Insured A had 40 claims totalling $\$300{,}000$, the largest $\$25{,}000$. Insured B had 4 claims totalling $\$300{,}000$, one of them $\$250{,}000$. With a $\$50{,}000$ per-claim cap, the capped expected losses are $\$150{,}000$.
+>
+> > [!answer]-
+> > - Uncapped, both have $A = \$300{,}000$ and a mod of $0.50 \times 1.50 + 0.50 = 1.25$.
+> > - Capped, A's losses are unchanged, and its mod is $0.50 \times 300/150 + 0.50 = 1.50$.
+> > - Capped, B's large claim falls to $\$50{,}000$, its losses to $\$100{,}000$, and its mod to $0.50 \times 100/150 + 0.50 = 0.83$.
+> > - **A has a frequency problem**, forty claims where the class expects far fewer, which is persistent, controllable and highly predictive of next year.
+> > - **B had one bad accident**, which is largely luck and says little about its future.
+> > - Capping is what lets the mod respond to the signal (frequency) rather than the noise (one severity outcome).
 
 ## The ISO experience rating plan
 
@@ -86,10 +89,13 @@ A positive result is a debit, which increases premium, and a negative one a cred
 
 Capping every loss at the basic limit makes the ISO plan respond mostly to frequency.
 
-> [!example]- A risk's projected ultimate losses and ALAE, at basic limits and limited by the MSL, are $\$200{,}262$, and its company subject basic limits loss and ALAE costs are $\$181{,}366$. Its expected experience ratio is 0.888 and its credibility 0.44. What is its experience credit or debit? {Example}
-> - The actual experience ratio is $200{,}262/181{,}366 = 1.104$.
-> - The deviation from expected is $(1.104 - 0.888)/0.888 = 0.243$.
-> - The debit is $0.243 \times 0.44 = 0.107$, so **the premium rises 10.7%**.
+> [!example]- What is its experience credit or debit? {Example}
+> A risk's projected ultimate losses and ALAE, at basic limits and limited by the MSL, are $\$200{,}262$, and its company subject basic limits loss and ALAE costs are $\$181{,}366$. Its expected experience ratio is 0.888 and its credibility 0.44.
+>
+> > [!answer]-
+> > - The actual experience ratio is $200{,}262/181{,}366 = 1.104$.
+> > - The deviation from expected is $(1.104 - 0.888)/0.888 = 0.243$.
+> > - The debit is $0.243 \times 0.44 = 0.107$, so **the premium rises 10.7%**.
 
 ## Split loss plans
 
@@ -113,12 +119,15 @@ The expected losses are the actual payroll in hundreds of dollars, by class, for
 
 A split plan is a linear approximation to assigning credibility to the logarithm of the loss amount, which suits heavy-tailed loss distributions. It has been found to produce empirically better results for the NCCI plan than a total or limited loss plan.
 
-> [!example]- A risk has expected primary losses of $\$40{,}000$ and expected excess losses of $\$60{,}000$. The split point is $\$10{,}000$, $B = \$100{,}000$ and $w = 0.4$. Its claims were $\$8{,}000$, $\$4{,}000$, $\$10{,}000$, $\$15{,}000$, $\$25{,}000$ and $\$31{,}000$. What is its mod? {Example}
-> - The primary losses are $8{,}000 + 4{,}000 + 10{,}000 + 3 \times 10{,}000 = \$52{,}000$.
-> - The excess losses are $5{,}000 + 15{,}000 + 21{,}000 = \$41{,}000$.
-> - The numerator is $52{,}000 + 0.4(41{,}000) + 0.6(60{,}000) + 100{,}000 = \$204{,}400$.
-> - The mod is $204{,}400/200{,}000 = 1.022$.
-> - In the credibility form, $Z_p = 0.5$ and $Z_e = 0.2$, and $1 + 0.5(12{,}000/100{,}000) + 0.2(-19{,}000/100{,}000) = 1.022$.
+> [!example]- What is its mod? {Example}
+> A risk has expected primary losses of $\$40{,}000$ and expected excess losses of $\$60{,}000$. The split point is $\$10{,}000$, $B = \$100{,}000$ and $w = 0.4$. Its claims were $\$8{,}000$, $\$4{,}000$, $\$10{,}000$, $\$15{,}000$, $\$25{,}000$ and $\$31{,}000$.
+>
+> > [!answer]-
+> > - The primary losses are $8{,}000 + 4{,}000 + 10{,}000 + 3 \times 10{,}000 = \$52{,}000$.
+> > - The excess losses are $5{,}000 + 15{,}000 + 21{,}000 = \$41{,}000$.
+> > - The numerator is $52{,}000 + 0.4(41{,}000) + 0.6(60{,}000) + 100{,}000 = \$204{,}400$.
+> > - The mod is $204{,}400/200{,}000 = 1.022$.
+> > - In the credibility form, $Z_p = 0.5$ and $Z_e = 0.2$, and $1 + 0.5(12{,}000/100{,}000) + 0.2(-19{,}000/100{,}000) = 1.022$.
 
 ## Evaluating an experience rating plan
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-11-06
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fcab7a286cb2307356981de0f092f28bac96dceb86815a0058e43dca9c780e4f
+  content_hash: sha256:0452d8be61382f2b413028dc552846b26a1501dff88f341aceac001b77de9b65
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 6.6 Order Statistics: f_k(x) = n!/((k-1)!(n-k)!) F^(k-1)(1-F)^(n-k) f; joint f_{j,k}; uniform sample X_(k) beta(k, n-k+1) with mean k/(n+1), sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 3.7 Transformations, Minimum and Maximum: independent X_i with CDFs F_i, max has F_1...F_n, min has 1 - prod(1 - F_i), sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
@@ -84,10 +84,13 @@ The exponential distribution is memoryless, so after the first failure the survi
 
 > $$E[X_{(k)}] = \theta\left(\frac{1}{n} + \cdots + \frac{1}{n-k+1}\right)$$
 
-> [!example]- A system fails as soon as either of two independent components fails. The lifetimes are exponential with means 10 and 15. What is the mean lifetime of the system? {Example}
-> - The system's lifetime is the minimum of the two lifetimes.
-> - The rates are $\frac{1}{10}$ and $\frac{1}{15}$, which add to $\frac{1}{6}$.
-> - The minimum is exponential with rate $\frac{1}{6}$, so the mean lifetime is 6.
+> [!example]- What is the mean lifetime of the system? {Example}
+> A system fails as soon as either of two independent components fails. The lifetimes are exponential with means 10 and 15.
+>
+> > [!answer]-
+> > - The system's lifetime is the minimum of the two lifetimes.
+> > - The rates are $\frac{1}{10}$ and $\frac{1}{15}$, which add to $\frac{1}{6}$.
+> > - The minimum is exponential with rate $\frac{1}{6}$, so the mean lifetime is 6.
 
 > [!example]- Three components have i.i.d. exponential lifetimes with mean 10. What is the expected time until all three have failed? {Example}
 > - All three have failed at the maximum, $X_{(3)}$.

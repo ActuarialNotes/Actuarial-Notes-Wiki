@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { NO_FOLLOWS, parseFollows, toggled, withRsvp, type Follows, type Rsvp } from '@/lib/community/calendar'
-import { parseHome, type Home } from '@/lib/community/places'
+import { DEFAULT_RADIUS_KM, parseHome, reachForCity, type Home } from '@/lib/community/places'
 
 /**
  * The reader's own corner of the Community screen: their city and how far
@@ -30,10 +30,12 @@ interface Persisted {
   topic: string | null
   /** The Groups tab's kind filter, last chosen. */
   kind: string | null
+  /** The reader shrank the map to its tile; it opens grown until they do. */
+  mapShrunk: boolean
   follows: Follows
 }
 
-const EMPTY: Persisted = { home: null, radiusKm: 250, tab: null, topic: null, kind: null, follows: NO_FOLLOWS }
+const EMPTY: Persisted = { home: null, radiusKm: DEFAULT_RADIUS_KM, tab: null, topic: null, kind: null, mapShrunk: false, follows: NO_FOLLOWS }
 
 function load(): Persisted {
   try {
@@ -46,6 +48,7 @@ function load(): Persisted {
       tab: typeof parsed.tab === 'string' ? parsed.tab : null,
       topic: typeof parsed.topic === 'string' ? parsed.topic : null,
       kind: typeof parsed.kind === 'string' ? parsed.kind : null,
+      mapShrunk: parsed.mapShrunk === true,
       follows: parseFollows(parsed.follows),
     }
   } catch {
@@ -60,30 +63,40 @@ function persist(state: Persisted) {
 }
 
 interface CommunityState extends Persisted {
-  setHome: (home: Home | null) => void
+  /**
+   * Choose the city. The list refilters to it: a reach of Anywhere drops to the
+   * default (`reachForCity`) unless `keepReach` says the reader just chose it.
+   */
+  setHome: (home: Home | null, opts?: { keepReach?: boolean }) => void
   setRadius: (km: number | null) => void
   setTab: (tab: string) => void
   setTopic: (topic: string) => void
   setKind: (kind: string) => void
+  /** Shrink the map to its tile (true) or grow it again (false), remembered. */
+  setMapShrunk: (shrunk: boolean) => void
   /** Reply to an event, or clear the reply (null, or the reply already given). */
   setRsvp: (id: string, reply: Rsvp | null) => void
   /** Follow a group, or stop. */
   toggleGroup: (id: string) => void
+  /** Replace every reply and group follow: the account's, once they are read (hooks/useCommunityFollowSync.ts). */
+  replaceFollows: (follows: Follows) => void
 }
 
 export const useCommunity = create<CommunityState>((set, get) => {
   const commit = (patch: Partial<Persisted>) => {
-    const { home, radiusKm, tab, topic, kind, follows } = { ...get(), ...patch }
-    persist({ home, radiusKm, tab, topic, kind, follows })
+    const { home, radiusKm, tab, topic, kind, mapShrunk, follows } = { ...get(), ...patch }
+    persist({ home, radiusKm, tab, topic, kind, mapShrunk, follows })
     set(patch)
   }
   return {
     ...load(),
-    setHome: home => commit({ home }),
+    setHome: (home, opts) =>
+      commit(home ? { home, radiusKm: reachForCity(get().radiusKm, opts?.keepReach) } : { home }),
     setRadius: radiusKm => commit({ radiusKm }),
     setTab: tab => commit({ tab }),
     setTopic: topic => commit({ topic }),
     setKind: kind => commit({ kind }),
+    setMapShrunk: mapShrunk => commit({ mapShrunk }),
     setRsvp: (id, reply) => {
       const { follows } = get()
       commit({ follows: { ...follows, rsvp: withRsvp(follows.rsvp, id, reply) } })
@@ -92,5 +105,6 @@ export const useCommunity = create<CommunityState>((set, get) => {
       const { follows } = get()
       commit({ follows: { ...follows, groups: toggled(follows.groups, id) } })
     },
+    replaceFollows: follows => commit({ follows }),
   }
 })

@@ -832,5 +832,147 @@ export const COMMUNITY_EVENTS: readonly CommunityEvent[] = [
     "summary": "The 34th International Congress of Actuaries, hosted by the Actuarial Society of Kenya.",
     "source": "https://actuaries.org/event/ica2029-nairobi/",
     "checked": "2026-12-14"
+  },
+  {
+    "id": "cca-annual-meeting-2027",
+    "title": "2027 CCA Annual Meeting",
+    "host": "cca",
+    "start": "2027-10-24",
+    "end": "2027-10-27",
+    "venue": "JW Marriott Orlando Grande Lakes",
+    "location": {
+      "city": "Orlando",
+      "region": "FL",
+      "country": "US",
+      "lat": 28.5384,
+      "lng": -81.3789
+    },
+    "virtual": false,
+    "hybrid": false,
+    "url": "https://my.ccactuaries.org/Events/Calendar-of-Events",
+    "summary": "The Conference of Consulting Actuaries' annual meeting for consulting actuaries.",
+    "audience": "Consulting actuaries",
+    "registration": {
+      "how": "Register through the CCA."
+    },
+    "source": "https://my.ccactuaries.org/Events/Calendar-of-Events",
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "iaba-annual-meeting-2027",
+    "title": "2027 IABA Annual Meeting",
+    "host": "iaba",
+    "start": "2027-07-29",
+    "end": "2027-08-01",
+    "venue": null,
+    "location": {
+      "city": "Las Vegas",
+      "region": "NV",
+      "country": "US",
+      "lat": 36.1699,
+      "lng": -115.1398
+    },
+    "virtual": false,
+    "hybrid": false,
+    "url": "https://www.blackactuaries.org/events/2027-annual-meeting/",
+    "summary": "The International Association of Black Actuaries' annual meeting, which includes a career networking event.",
+    "audience": "Members, students and employers",
+    "registration": {
+      "how": "Register on the meeting’s EventMobi site."
+    },
+    "source": "https://www.blackactuaries.org/annual-meeting/",
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ifoa-finance-investment-symposium-2027",
+    "title": "IFoA Finance and Investment Symposium",
+    "host": "ifoa",
+    "start": "2027-03-04",
+    "end": null,
+    "venue": "Staple Inn",
+    "location": {
+      "city": "London",
+      "region": null,
+      "country": "GB",
+      "lat": 51.5072,
+      "lng": -0.1276
+    },
+    "virtual": false,
+    "hybrid": false,
+    "url": "https://actuaries.org.uk/learn/events/events-calendar/",
+    "summary": "The IFoA's annual symposium for actuaries working in finance and investment.",
+    "audience": "Investment and finance actuaries",
+    "source": "https://actuaries.org.uk/learn/events/events-calendar/",
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "iaa-council-committee-may-2027",
+    "title": "IAA Council and Committee Meetings",
+    "host": "iaa",
+    "start": "2027-05-12",
+    "end": "2027-05-16",
+    "venue": "Sheraton Rome Parco de' Medici",
+    "location": {
+      "city": "Rome",
+      "region": null,
+      "country": "IT",
+      "lat": 41.9028,
+      "lng": 12.4964
+    },
+    "virtual": false,
+    "hybrid": false,
+    "url": "https://actuaries.org/council-committee-meetings/",
+    "summary": "The International Actuarial Association's twice-yearly council and committee meetings, for the delegates of its member associations.",
+    "audience": "Delegates of member associations",
+    "registration": {
+      "how": "Through your member association’s delegation."
+    },
+    "source": "https://actuaries.org/events/",
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "actuaries-institute-sydney-graduation-dinner-2027",
+    "title": "Sydney Graduation Dinner",
+    "host": "actuaries-institute",
+    "start": "2027-02-16",
+    "end": null,
+    "venue": null,
+    "location": {
+      "city": "Sydney",
+      "region": "NSW",
+      "country": "AU",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "virtual": false,
+    "hybrid": false,
+    "url": "https://www.actuaries.asn.au/event-listing",
+    "summary": "The Actuaries Institute's annual graduation dinner in Sydney for new graduates and members.",
+    "audience": "New graduates and members",
+    "registration": {
+      "how": "RSVP to the Actuaries Institute.",
+      "closes": "2027-01-29"
+    },
+    "source": "https://www.actuaries.asn.au/event-listing",
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ifoa-greater-china-webinar-2027-01",
+    "title": "IFoA Greater China webinar: T-copula credit risk",
+    "host": "ifoa",
+    "start": "2027-01-07",
+    "end": null,
+    "venue": null,
+    "location": null,
+    "virtual": true,
+    "hybrid": false,
+    "url": "https://actuaries.org.uk/learn/events/events-calendar/",
+    "summary": "A webinar in the IFoA's Greater China series, on T-copula credit risk.",
+    "audience": "Greater China members",
+    "registration": {
+      "how": "Register online."
+    },
+    "source": "https://actuaries.org.uk/learn/events/events-calendar/",
+    "checked": "2026-12-15"
   }
 ]

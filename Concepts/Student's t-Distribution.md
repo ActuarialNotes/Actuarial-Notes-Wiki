@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:490b11fa68fc61f14178a80e6e12c4bd925450e3d101afefb21fc4f0cad05e75
+  content_hash: sha256:54070489be8b888373bcebc5f69ed6576bb2a26434e52b1de9cb17845e11e466
   sources:
     - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.4.3 t-distribution eq. (1.6) T = Z/(X^2/n)^(1/2) with Z ~ N(0,1), X^2 ~ chi-squared(n) independent; §1.4.4 item 2 eq. (1.8) T^2 ~ F(1, n), printed pp.10-11 (PDF pp.27-28), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
     - "CAS Exam MAS-I Tables, 'Tail areas (two-sided) for t-distributions', columns 0.20, 0.10, 0.05, 0.02, 0.01; df 1-30, 35-60 by 5, 70, 80, 90, 100, 120, 400, Inf (df 15: 1.753, 2.947; df 18: 2.101, 2.552, 2.878), PDF p.16, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
@@ -49,11 +49,14 @@ For a random sample of size $n$ from a normal distribution with mean $\mu$, the 
 
 The CAS MAS-I $t$ table gives two-sided tail areas 0.20, 0.10, 0.05, 0.02 and 0.01. The entry $c$ in a column satisfies $P(|T| > c)$ equal to the column heading. A one-sided test at level $\alpha$ reads the column $2\alpha$. When the direction of a one-sided alternative matches the sign of the statistic, its [[p-Value|p-value]] is half the two-sided p-value. A p-value is bounded by finding the two critical values in the row that bracket the absolute value of the statistic.
 
-> [!example]- Last year's mean claim severity was 1,000. A random sample of 16 claims this year has $\bar{x} = 1{,}150$ and $s = 200$, and claim sizes are normal. Is $H_0: \mu = 1{,}000$ rejected in favour of $H_1: \mu > 1{,}000$ at the 5% level, and what bound is there on the p-value? {Example}
-> - The statistic is $(1{,}150 - 1{,}000)/(200/\sqrt{16}) = 150/50 = 3.0$, with $16 - 1 = 15$ degrees of freedom.
-> - The one-sided 5% critical value is in the two-sided 0.10 column, 1.753.
-> - The statistic exceeds 1.753, so $H_0$ is rejected.
-> - The two-sided 0.01 column gives 2.947, which the statistic also exceeds, so the one-sided p-value is below 0.005.
+> [!example]- Is $H_0: \mu = 1{,}000$ rejected in favour of $H_1: \mu > 1{,}000$ at the 5% level, and what bound is there on the p-value? {Example}
+> Last year's mean claim severity was 1,000. A random sample of 16 claims this year has $\bar{x} = 1{,}150$ and $s = 200$, and claim sizes are normal.
+>
+> > [!answer]-
+> > - The statistic is $(1{,}150 - 1{,}000)/(200/\sqrt{16}) = 150/50 = 3.0$, with $16 - 1 = 15$ degrees of freedom.
+> > - The one-sided 5% critical value is in the two-sided 0.10 column, 1.753.
+> > - The statistic exceeds 1.753, so $H_0$ is rejected.
+> > - The two-sided 0.01 column gives 2.947, which the statistic also exceeds, so the one-sided p-value is below 0.005.
 
 ## The paired t test
 
@@ -65,12 +68,15 @@ When each of $n$ subjects is measured twice, the test uses the differences $d_1,
 
 For a one-sided alternative, the differences are taken in the direction that makes the alternative a mean difference greater than 0, and the p-value is the upper tail.
 
-> [!example]- Six claims are each estimated by two adjusters. The differences, adjuster A less adjuster B, are 10, 6, 14, $-4$, 8 and 8. Is there evidence at the 5% level that adjuster A's estimates are higher on average, and what bound is there on the p-value? {Example}
-> - The mean difference is $\bar{d} = 42/6 = 7$.
-> - The sample variance of the differences is $s_d^2 = (476 - 6 \times 7^2)/5 = 36.4$, so $s_d = 6.033$.
-> - The statistic is $t = 7/(6.033/\sqrt{6}) = 2.842$, with 5 degrees of freedom.
-> - The one-sided 5% critical value is 2.015, which the statistic exceeds, so $H_0$ is rejected.
-> - The statistic lies between 2.571 (two-sided 0.05) and 3.365 (two-sided 0.02), so the one-sided p-value is between 0.01 and 0.025.
+> [!example]- Is there evidence at the 5% level that adjuster A's estimates are higher on average, and what bound is there on the p-value? {Example}
+> Six claims are each estimated by two adjusters. The differences, adjuster A less adjuster B, are 10, 6, 14, $-4$, 8 and 8.
+>
+> > [!answer]-
+> > - The mean difference is $\bar{d} = 42/6 = 7$.
+> > - The sample variance of the differences is $s_d^2 = (476 - 6 \times 7^2)/5 = 36.4$, so $s_d = 6.033$.
+> > - The statistic is $t = 7/(6.033/\sqrt{6}) = 2.842$, with 5 degrees of freedom.
+> > - The one-sided 5% critical value is 2.015, which the statistic exceeds, so $H_0$ is rejected.
+> > - The statistic lies between 2.571 (two-sided 0.05) and 3.365 (two-sided 0.02), so the one-sided p-value is between 0.01 and 0.025.
 
 ## The t statistic for a regression coefficient
 
@@ -83,11 +89,14 @@ In a [[Linear Regression|linear regression]] with $p$ predictors and an intercep
 
 A $100(1-\alpha)\%$ [[Confidence Interval|confidence interval]] for $\beta_j$ is $\hat{\beta}_j \pm c\,\text{SE}(\hat{\beta}_j)$, where $c$ is the two-sided $\alpha$ critical value of $t(n - p - 1)$. For the same statistic, fewer degrees of freedom give heavier tails and a larger p-value.
 
-> [!example]- A simple linear regression fitted to 20 territories gives $\hat{\beta}_1 = 0.42$ with standard error 0.15. What bound is there on the two-sided p-value for $\beta_1 = 0$, and what is a 95% confidence interval for $\beta_1$? {Example}
-> - The statistic is $t = 0.42/0.15 = 2.8$, with $20 - 1 - 1 = 18$ degrees of freedom.
-> - In the 18 degrees of freedom row, the 0.02 column is 2.552 and the 0.01 column is 2.878, so the p-value is between 0.01 and 0.02.
-> - The 0.05 column is 2.101, so the interval is $0.42 \pm 2.101 \times 0.15 = 0.42 \pm 0.315$.
-> - The 95% confidence interval for $\beta_1$ is $(0.105, 0.735)$.
+> [!example]- What bound is there on the two-sided p-value for $\beta_1 = 0$, and what is a 95% confidence interval for $\beta_1$? {Example}
+> A simple linear regression fitted to 20 territories gives $\hat{\beta}_1 = 0.42$ with standard error 0.15.
+>
+> > [!answer]-
+> > - The statistic is $t = 0.42/0.15 = 2.8$, with $20 - 1 - 1 = 18$ degrees of freedom.
+> > - In the 18 degrees of freedom row, the 0.02 column is 2.552 and the 0.01 column is 2.878, so the p-value is between 0.01 and 0.02.
+> > - The 0.05 column is 2.101, so the interval is $0.42 \pm 2.101 \times 0.15 = 0.42 \pm 0.315$.
+> > - The 95% confidence interval for $\beta_1$ is $(0.105, 0.735)$.
 
 > [!trap] Using the two-sided column for a one-sided test
 > The CAS $t$ table's columns are two-sided areas. A one-sided test at the 5% level uses the 0.10 column. With 15 degrees of freedom its critical value is 1.753, not the 2.131 in the 0.05 column.

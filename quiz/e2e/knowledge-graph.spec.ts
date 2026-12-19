@@ -44,4 +44,27 @@ test.describe('knowledge graph', () => {
     await page.getByTestId('knowledge-graph-read').click()
     await expect(page.getByRole('complementary', { name: /^Concept: Bayes/ })).toBeVisible()
   })
+
+  test('lists a concept\'s links and walks from one to the next and back', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P')
+    await page.getByTestId('knowledge-graph-find-open').click()
+    await page.getByTestId('knowledge-graph-find').fill('Bayes')
+    await page.keyboard.press('Enter')
+    const card = page.getByTestId('knowledge-graph-node')
+    const first = await card.getByRole('heading', { level: 2 }).textContent()
+
+    await page.getByTestId('knowledge-graph-links').click()
+    const list = page.getByTestId('knowledge-graph-links-list')
+    await expect(list).toBeVisible()
+    const row = list.getByRole('button').first()
+    const next = (await row.locator('span.truncate').textContent())!
+    await row.click()
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText(next)
+    // The list stays open for the next step.
+    await expect(list).toBeVisible()
+
+    await page.getByTestId('knowledge-graph-node-back').click()
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText(first!)
+    await expect(page.getByTestId('knowledge-graph-node-back')).toHaveCount(0)
+  })
 })

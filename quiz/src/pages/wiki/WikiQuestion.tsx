@@ -298,14 +298,12 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
   // The concept rows under the solution open the reader over the page.
   const openTagged = (links: string[], index: number) =>
     openConceptOverlay(links.map(link => slugForLink(link) ?? link), index)
-  // The foot: Check until the question is answered (or its solution shown),
-  // then the way on — the next question, with the concept's quiz under it.
-  const practice = concept && (
-    <Link to={conceptQuizUrl(concept)} className={buttonVariants(next ? { variant: 'edge', size: 'lg', className: 'min-w-0 sm:h-[58px] sm:flex-1' } : { size: 'main', className: 'min-w-0' })}>
-      <span className="truncate">Practice {concept}</span>
-    </Link>
-  )
-
+  // The foot keeps one shape from question to question (‹ one button ›), so
+  // stepping along a paper never moves it: Check until the question is
+  // answered (or its solution shown), then the next question, or the
+  // concept's quiz where there is no next. With a next, the concept's quiz is
+  // a row under the solution rather than a second button in the foot.
+  const practiceTo = concept ? conceptQuizUrl(concept) : null
   return (
     <>
       <div className="space-y-4">
@@ -354,6 +352,11 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
                 </Suspense>
               </QuietBoundary>
             )}
+            {next && practiceTo && (
+              <Link to={practiceTo} className={buttonVariants({ variant: 'edge', size: 'lg', className: 'w-full min-w-0' })}>
+                <span className="truncate">Practice {concept}</span>
+              </Link>
+            )}
             {answered && !user && (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                 Your answers are only saved in this browser.
@@ -366,8 +369,8 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
         )}
       </div>
 
-      {(!done || next || practice || stepper) && (
-        <StickyFoot className="-mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot" innerClassName={done && next && practice ? 'sm:max-w-2xl' : undefined}>
+      {(!done || next || practiceTo || stepper) && (
+        <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot">
           {stepper && (
             <p className="-mb-1 text-center text-xs font-semibold tabular-nums">
               {stepper.position}<span className="font-normal text-muted-foreground"> of {stepper.total}</span>
@@ -375,7 +378,7 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
           )}
           <nav aria-label={stepper ? 'More questions from this set' : undefined} className="flex items-center gap-2.5">
             {stepper && <StepLink to={stepper.previous} dir="prev" nameOf={stepper.nameOf} />}
-            <div className={cn('flex min-w-0 flex-1 flex-col gap-2.5', done && next && practice && 'sm:flex-row')}>
+            <div className="flex h-[58px] min-w-0 flex-1 flex-col">
               {!done ? (
                 <Button
                   size="main"
@@ -384,16 +387,15 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
                 >
                   Check
                 </Button>
-              ) : (
-                <>
-                  {next && (
-                    <Link to={questionRoute(next.id)} state={STEP_NEXT} className={buttonVariants({ size: 'main', className: 'min-w-0 sm:flex-1' })}>
-                      Next question <ChevronRight className="h-4 w-4 shrink-0" />
-                    </Link>
-                  )}
-                  {practice}
-                </>
-              )}
+              ) : next ? (
+                <Link to={questionRoute(next.id)} state={STEP_NEXT} className={buttonVariants({ size: 'main', className: 'min-w-0' })}>
+                  Next question <ChevronRight className="h-4 w-4 shrink-0" />
+                </Link>
+              ) : practiceTo ? (
+                <Link to={practiceTo} className={buttonVariants({ size: 'main', className: 'min-w-0' })}>
+                  <span className="truncate">Practice {concept}</span>
+                </Link>
+              ) : null}
             </div>
             {stepper && <StepLink to={stepper.next} dir="next" nameOf={stepper.nameOf} />}
           </nav>

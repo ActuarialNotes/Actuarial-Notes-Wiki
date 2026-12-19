@@ -2154,6 +2154,11 @@ summary .katex-display,
 /* The Tutor (docs/tutor.md §9) is chrome the same way: it sits in the corner
    of every page and belongs to none of them. */
 .paper-chrome-tutor { view-transition-name: paper-tutor; }
+/* A question page's foot (‹ Check ›, pages/wiki/WikiQuestion.tsx) is chrome
+   for a step along its paper: the questions slide under it while it stays
+   where the reader's thumb is. Only named for a step, so going into or out of
+   the question still carries the foot with its page. */
+:root:is([data-paper="next"], [data-paper="prev"]) .paper-chrome-foot { view-transition-name: paper-foot; }
 /* A phone's top row is chrome too where it doesn't change: the profile button
    (or a visitor's Sign in) and the exam at the left stand in the same place on
    every page (PlaceTopRow, Learn's search bar), so they stay put while the page
@@ -2171,7 +2176,8 @@ summary .katex-display,
 ::view-transition-group(paper-rail),
 ::view-transition-group(paper-bar),
 ::view-transition-group(paper-resume),
-::view-transition-group(paper-tutor) {
+::view-transition-group(paper-tutor),
+::view-transition-group(paper-foot) {
   z-index: 10;
   animation: none;
 }
@@ -2183,6 +2189,8 @@ summary .katex-display,
 ::view-transition-new(paper-resume),
 ::view-transition-old(paper-tutor),
 ::view-transition-new(paper-tutor),
+::view-transition-old(paper-foot),
+::view-transition-new(paper-foot),
 ::view-transition-old(paper-profile),
 ::view-transition-new(paper-profile),
 ::view-transition-old(paper-search),

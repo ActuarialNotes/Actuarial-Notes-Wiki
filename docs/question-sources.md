@@ -295,7 +295,8 @@ any in-development exam's would be.
 
 ### Step 4. The CIA's exams
 
-D34 is settled (its default, 29 Nov). Twenty-seven papers, English first: the two Capstone sittings, then
+D34 was settled on its default on 29 Nov and revised on 19 Dec: a paper with no published solution
+is converted too, and Actuarial Notes answers it. Twenty-seven papers, English first: the two Capstone sittings, then
 each track's F1, F2 and F3, property and casualty first. Ids `cia-<exam>-<year><s|f>-q<n>`. The
 zips' contents were not read (only F3PC's file list was), so the first task is opening all of
 them and recording which questions have a sample solution.
@@ -305,7 +306,9 @@ papers come with the CIA's sample solutions: the May 2025 Capstone, F1FIE Spring
 "June 2025" FIE zip is the same paper with no solutions), F2FIE Fall 2025, and for GB, ILA, PC
 and RET the June 2025 F1, the Fall 2025 F2 and the April 2025 F3. Every 2024 sitting (the
 September 2024 Capstone and the F1/F2 papers, F2's with Excel answer sheets) and F3FIE May 2025
-are questions alone, and stay out of the bank until a solution is published (D34). The May 2025
+are questions alone. Until 19 Dec they were to stay out of the bank until a solution was
+published. Under the revised D34 they are converted, and every part is answered by Actuarial Notes
+(below). The May 2025
 Capstone's R data set is not published, so its data questions can't be sat as printed.
 
 **The converter**, `scripts/cia_extract.py` (tests `scripts/test_cia_extract.py`). The other
@@ -384,21 +387,61 @@ development. Its sixteen French answers are translated and no translation or err
 checked by a person yet. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC
 April 2025).
 
+**The questions-only papers** (D34 revised, 19 Dec 2026). Then the twelve papers the CIA
+published without solutions: the September 2024 Capstone, each track's Fall 2024 F1 and F2, and
+F3FIE May 2025. Each is converted by `cia_extract.py` as the others are, and every part's answer
+is an entry in `scripts/cia_solutions/<manifest id>.json`, under the same rules as F1PC's: a
+calculation part computed by a solver in `cia_solve.py` from the question's own tables, a written
+part citing documents `verify_sources.py` can fetch, and the note "Solution by Actuarial Notes
+(not yet checked by a person)" until someone sets `reviewed`. Since there is no participant's
+answer to sit beside it, the explanation says that the CIA published none for the sitting rather
+than the "No solutions deemed sufficient" sentence. Two limits to check per paper before it is
+served: the Fall 2024 F2 papers' data are in their published Excel zips, but no Excel zip is
+published for the Fall 2024 F1 papers, which name data workbooks (F1PC Question 7), so a part
+whose data is only in an unpublished workbook stays out of draws; and the same holds for any
+Capstone part that needs a data set the CIA didn't publish. Order: PC's two (F1PC October 2024,
+F2PC November 2024), then the other tracks, then the Capstone.
+
 ### Step 5. What stays vault-written
 
-PCPA (already Phase 2's), and question sets on the concepts of the requirements that have no
-exam, if they are wanted at all. Exam 6T, F3BNK and the CIA modules get nothing until a source
-exists (D35).
+**Decided 19 Dec 2026 (maintainer): every requirement gets practice questions, whether or not it
+has an exam.** A reader working towards VEE credit, a module or a course still learns the material
+by practising it. These banks are the vault's own (`-an-` ids, the Actuarial Notes source),
+written with the `question-writer` skill against the requirement page's learning objectives and
+checked by a different agent from the writer, like the DISC banks (content plan, Appendix A.2.3).
+Where no exam sets the format, the format is the one that fits the objective's verb: multiple
+choice and short answer for recall and calculation, written parts for explain and evaluate.
+
+A question needs a written page to be answerable (G8), so each requirement's concept pages come
+first. Measured on 19 Dec by file name (an alias may resolve more), the share of a page's
+learning-objective links that land on a concept page: VEE-MS 18/21, FAP 27/49, VEE-AF 8/16,
+PAF 5/18, ASF 4/10, COP 2/5, FAC 1/9, APC 1/4, DMAC 2/26, VEE-ECON 1/25; the CIA modules between
+a third and a half (PC-M1 45/133, ACIA-M1 29/69). The order:
+
+1. **PCPA** (already Phase 2's): its 29 concepts, beta and failing G6.
+2. **VEE Mathematical Statistics**: nearly every page is written, and most are shared with Exam P
+   and MAS-I.
+3. **The SOA modules and courses with the most pages**: FAP, then PAF and ASF; VEE-AF next.
+4. **The CIA modules**, property and casualty first (PC-M1, PC-M2), then ACIA-M1 and M2 and the
+   other tracks, each once its pages are written.
+5. **The rest** (VEE-ECON, DMAC, FAC, APC, COP), each once its pages are written.
+
+Each bank is wired through as the DISCs' were (`scripts/exam_catalog.json`'s `bank`,
+`EXAM_LABEL_TO_ID`, `EXAM_BODIES`, the quiz builder's `QUIZ_EXAMS`), and the requirement stays
+`development` until it passes the gates.
+
+Exam 6T and F3BNK still get nothing until a source exists: 6T's material is the AICT's, which D35
+rules out translating, and F3BNK has never been sat.
 
 ## 4. Decisions for the maintainer
 
-Numbered on from the content plan's §6. Each has a default the plan above is written to. **All six were settled on 29 Nov 2026 as their defaults.**
+Numbered on from the content plan's §6. Each has a default the plan above is written to. **All six were settled on 29 Nov 2026 as their defaults; D34 was revised on 19 Dec 2026.**
 
 | # | Question | Default |
 |---|---|---|
 | D32 | Convert Exam 6U's fourteen papers instead of writing its bank (overturns C7's "vault-written bank") | **Yes** |
 | D33 | The FSA banks: the SOA's curated sets, or the original Fall 2022 to Spring 2025 papers? The curated sets are sorted, pruned and updated by the SOA and reach two years further back; the papers are the questions as sat | **The curated sets.** The original papers are not converted separately; the new-code sittings are |
-| D34 | The CIA publishes no model solution, only candidates' passing answers, "unedited", which it says may be inaccurate. Serve a question with one as its sample answer? | **Yes, labelled as a candidate's answer in the CIA's words**, and a question with no published solution is kept out of draws. The other choice is questions only, which a reader cannot grade |
+| D34 | The CIA publishes no model solution, only candidates' passing answers, "unedited", which it says may be inaccurate. Serve a question with one as its sample answer? | **Yes, labelled as a candidate's answer in the CIA's words.** **Revised 19 Dec 2026 (maintainer):** a question with no published solution is no longer kept out of draws. It is converted like the rest and answered by Actuarial Notes, the way F1PC's unsolved parts were (Step 4, *Solutions to the parts with none*), so the twelve questions-only papers join the bank |
 | D35 | Use another body's papers: India's SP7 / SP8 / SA3 for Exam 6I, Taipei's 6GA3 / 6GB3 for 6T? | **No.** India's papers are set on another syllabus, so each question would need a judgment the pipeline exists to avoid. Taipei's are in Chinese, and a translation is a model retyping the paper |
 | D36 | No body grants a licence to reproduce its exams; each file carries a plain copyright line. The vault already serves SOA and CAS questions on that footing. The CIA would be a third publisher | **Proceed as with the SOA and CAS**, every question linked to the publisher's own file. Worth a decision because it is a new body. Confirmed 13 Dec 2026: the CIA appears as a publisher (the Source filter) |
 | D37 | Order: 6U, then the CAS workbooks, then the FSA courses, then the CIA | **As written.** 6U is the nearest to the pipeline as it stands and the only one that needs no new tooling |

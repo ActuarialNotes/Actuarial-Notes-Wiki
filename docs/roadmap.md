@@ -674,7 +674,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   decisions (D32 to D37). **Step 0 built and the 6U pilot converted (28 Nov)**: the source
   manifest (`scripts/question_sources.json`, 354 documents hashed), the `exam-6u` bank wired
   through, and Spring 2017's 27 questions (1 `off_syllabus`), awaiting review before the other
-  thirteen papers.
+  thirteen papers. **19 Dec (maintainer):** D34 revised, so the CIA's twelve questions-only papers are converted
+  and answered by Actuarial Notes; and every requirement with no exam (the VEEs, the SOA's modules
+  and courses, the Course on Professionalism, the CIA's modules) gets a bank of the vault's own
+  questions once its concept pages are written (`question-sources.md` Steps 4 and 5).
 
 - **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
   job is to build an audience of actuaries. The product to build a business on is **Workflows**:

@@ -634,7 +634,14 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; then Fall 2015 (26), Spring 2015 (26), Fall 2014 (25) and Spring 2014 (27), unverified, then Fall 2013 (29) and Fall 2012 (31): all fourteen papers, 376 questions. Their fact checks are next.
 - **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
   PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
-  by a different agent from its writer.
+  by a different agent from its writer. **Since 19 Dec 2026 (maintainer) every requirement gets a
+  bank, exam or not**: the VEEs, the SOA's modules and courses (PAF, ASF, FAP, DMAC, FAC, APC),
+  the Course on Professionalism and the CIA's modules, each after its concept pages are written.
+  The order and the measure of what is written are in `docs/question-sources.md`, Step 5: PCPA,
+  then VEE Mathematical Statistics, then FAP, PAF and ASF.
+- **The CIA's questions-only papers** (D34 revised, 19 Dec 2026): the twelve papers the CIA
+  published without solutions are converted and answered by Actuarial Notes, under the rules F1PC's
+  unsolved parts were (`docs/question-sources.md`, Step 4).
 - **SOA published material** — where the SOA publishes sample questions or past written-answer
   papers for an ASA prelim (Phase 3 lists which, from the SOA's own pages), convert them with `soa-exam-converter` (Phase 3), never retyped.
 - **`standardize_questions.py` is unsafe to run** (found 18 Oct): it applies `ontology_map.py` to

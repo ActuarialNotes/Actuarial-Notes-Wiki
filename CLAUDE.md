@@ -569,6 +569,17 @@ before touching that area**:
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
   disappears and never counts nothing.
+  The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
+  open to every reader): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
+  full screen, only the cities with a posting marked; a city tapped (or picked from **Cities**) opens
+  its postings in a popup, each a link out. The postings are `quiz/api/jobs-feed.js`: the CAS's and
+  the Academy's career-centre RSS, employers' Greenhouse and Ashby boards, and DW Simpson's sitemap
+  and JobPosting pages (`api/_jobs/sources.js`), titles with "actuar" only, each placed by
+  `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth, written by
+  `scripts/jobs-gazetteer.mjs`; never hand-edit it). One naming no city the gazetteer has (Remote,
+  Nationwide) is **Off the map**, never guessed onto it. **Where to look** keeps the career centres,
+  boards and recruiters, transcribed with the day read (`data/jobPlaces.ts`). Tests:
+  `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers), `e2e/apply.spec.ts`.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice
   area with the level square of each tool's concept, and a row for Data Sources. **A tool has

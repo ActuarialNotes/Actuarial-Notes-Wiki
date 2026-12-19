@@ -232,6 +232,13 @@ export const PROJECTS_OPEN_TO_ALL: boolean = import.meta.env.VITE_PROJECTS_PREVI
 export const TOOLS_ENABLED: boolean = true
 
 /**
+ * **Jobs** (`/apply/jobs`, lib/jobs.ts): the career centres, job boards and
+ * recruiters, a card of Apply open to every reader. Off hides the card and
+ * sends `/apply/jobs` to Apply.
+ */
+export const JOBS_ENABLED: boolean = true
+
+/**
  * Tools and Data Sources open to every viewer, rather than to
  * `TOOLS_APPROVED_EMAILS` alone (`canUseTools` in `lib/toolsAccess.ts`): the
  * Tools card on Apply, the search's Tools tab, `/tools…` and `/data-sources…`.

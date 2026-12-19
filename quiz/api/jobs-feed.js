@@ -1,0 +1,60 @@
+// Vercel serverless function — the Jobs map's postings (lib/jobs.ts,
+// pages/Jobs.tsx): actuarial jobs from the sources in api/_jobs/sources.js,
+// each placed in its city by api/_jobs/locate.js.
+//
+//   GET /api/jobs-feed
+//   → { jobs: [{ id, title, employer, source, url, posted, location,
+//                places: [{ lat, lng, label, country }] }],
+//       sources: [{ id, name, ok, count }], asOf }
+//
+// A posting with no city the gazetteer knows (Remote, Nationwide, a state
+// alone) keeps `places: []`: the app lists it under Remote and elsewhere,
+// never on the map. Why a function: none of the sources sends CORS headers,
+// the gazetteer is a megabyte the browser shouldn't fetch, and a CDN entry
+// means the sources are read a few times a day rather than once a reader.
+
+import { createRequire } from 'node:module'
+import { SOURCES, readSource } from './_jobs/sources.js'
+import { locate } from './_jobs/locate.js'
+
+const require = createRequire(import.meta.url)
+const { places: GAZETTEER } = require('./_jobs/gazetteer.json')
+
+// Six hours at the edge, a day stale while the next is read; a failure only briefly.
+const CACHE_FOUND = 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400'
+const CACHE_FAILED = 'public, max-age=0, s-maxage=120'
+const BUDGET_MS = 8500
+
+/** The postings of every source, placed, one per job (the CAS and the Academy share postings). */
+export function assemble(results, gazetteer = GAZETTEER) {
+  const seen = new Set()
+  const jobs = []
+  for (const r of results) for (const job of r.jobs) {
+    // One posting listed by two sources: the same id, or the same title, employer and place.
+    const twin = `${job.title.toLowerCase()}|${(job.employer ?? '').toLowerCase()}|${(job.location ?? '').toLowerCase()}`
+    if (seen.has(job.id) || seen.has(twin)) continue
+    seen.add(job.id)
+    seen.add(twin)
+    const places = []
+    for (const parts of job.parts) {
+      const at = locate(parts, gazetteer)
+      if (at && !places.some(p => p.label === at.label)) places.push(at)
+    }
+    const { parts: _parts, ...rest } = job
+    jobs.push({ ...rest, places })
+  }
+  return jobs.sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''))
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD')
+    return res.status(405).json({ error: 'Method not allowed' })
+  }
+  const deadline = Date.now() + BUDGET_MS
+  const results = await Promise.all(SOURCES.map(s => readSource(s, { deadline }).then(r => ({ ...r, source: s }))))
+  const jobs = assemble(results)
+  const sources = results.map(r => ({ id: r.source.id, name: r.source.name, ok: r.ok, count: jobs.filter(j => j.source === r.source.id).length }))
+  res.setHeader('Cache-Control', results.some(r => r.ok) ? CACHE_FOUND : CACHE_FAILED)
+  return res.status(200).json({ jobs, sources, asOf: new Date().toISOString() })
+}

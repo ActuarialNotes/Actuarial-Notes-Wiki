@@ -542,6 +542,14 @@ An exam's header strip draws its tools as **labelled tiles** (`inkToolTile`: an 
 an 11px word — Info, Syllabus, Quiz, Project, Study Guide), solid while the panel each opens
 is open (`aria-expanded`).
 
+### 7.0a Parameters are underlined
+
+A control that **sets a value** this screen runs on (Today's session length, a span of days) is a
+*parameter*, not a way somewhere. It is drawn as the value itself, underlined (`PARAMETER` in
+`components/ui/ink.ts`): no outline, no fill, no chevron. An outlined or chevroned control goes to
+another place or opens more information; an underlined value is changed where it stands. Today's
+`45 min` is the first (2026-12-19).
+
 ### 7.1 Buttons (`button.tsx`)
 
 Variants: `default` (inverted solid), `destructive`, `outline`, `secondary`, `ghost`, `link`.

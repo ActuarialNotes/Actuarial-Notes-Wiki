@@ -20,6 +20,7 @@ import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, typ
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
+import { PARAMETER } from '@/components/ui/ink'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import {
@@ -76,6 +77,13 @@ export interface SessionCardProps {
   /** The week row, drawn under the card's title: the days to pick a plan from. */
   week?: ReactNode
   /**
+   * With this, the week row is folded under the card's actions behind a
+   * "This week" button (Today's first glance is the session, not the
+   * calendar); `weekOpen` says whether it is unfolded.
+   */
+  onWeek?: () => void
+  weekOpen?: boolean
+  /**
    * Ticks new since Today was last on screen (`hooks/useDoneReveal.ts`), each
    * key's place in the run: `<step kind>:<item key>`, and `session` for the
    * card's own check. Drawn ticking off, one after another.
@@ -94,7 +102,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, onWrapUp, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, week, reveal, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, week, onWeek, weekOpen = false, reveal, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -119,21 +127,22 @@ export function SessionCard({
         <h1 className="text-xl font-bold lg:text-[26px]">{otherDay ? otherDay.title : 'Today'}</h1>
         {/* Done is said by the celebration and the struck steps, not a check here. */}
         {otherDay || view.finished ? null : (
-          <Button
-            variant="edge"
-            size="sm"
+          // A parameter, not a place or more information: the value itself,
+          // underlined (style guide §7.0a).
+          <button
+            type="button"
             onClick={onLength}
             aria-haspopup="dialog"
             aria-label={`Session length, ${view.minutes} minutes. Change`}
-            className="gap-1.5 px-3 text-[15px] lg:h-10 lg:px-3.5 lg:text-base"
+            data-testid="today-length"
+            className={cn(PARAMETER, 'min-h-11 text-[17px] lg:text-lg')}
           >
-            <span className="tabular-nums">{view.minutes} min</span>
-            <ChevronDown className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+            {view.minutes} min
+          </button>
         )}
       </div>
 
-      {week}
+      {!onWeek && week}
 
       {/* One bar for the whole session, filling as its items are got right. */}
       <div aria-hidden="true" className={cn('h-2 overflow-hidden rounded bg-border transition-opacity', dim && 'opacity-30')}>
@@ -233,7 +242,32 @@ export function SessionCard({
       {listen && !otherDay && (
         <div className={cn('-mt-1.5 transition-opacity lg:-mt-2', dim && 'opacity-30')}>{listen}</div>
       )}
+
+      {week && onWeek && (
+        <WeekFold open={weekOpen} onToggle={onWeek} dim={dim}>{week}</WeekFold>
+      )}
     </section>
+  )
+}
+
+/** The week row, folded behind one quiet button at the foot of the card. */
+function WeekFold({ open, onToggle, dim, children }: { open: boolean; onToggle: () => void; dim: boolean; children: ReactNode }) {
+  const id = useId()
+  return (
+    <div className={cn('-mt-1 flex flex-col gap-2 transition-opacity', dim && 'opacity-30')}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={id}
+        data-testid="today-week-toggle"
+        className="mx-auto flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        This week
+        <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
+      </button>
+      <div id={id} hidden={!open}>{open && children}</div>
+    </div>
   )
 }
 

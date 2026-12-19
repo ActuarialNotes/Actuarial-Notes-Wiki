@@ -95,7 +95,6 @@ const ConceptPopup = lazy(() => import('@/components/wiki/ConceptPopup').then(m 
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
-const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
 const QuizHistoryOverlay = lazy(() => import('@/components/today/QuizHistoryOverlay').then(m => ({ default: m.QuizHistoryOverlay })))
 const DaysOverlay = lazy(() => import('@/components/today/DaysOverlay').then(m => ({ default: m.DaysOverlay })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
@@ -110,6 +109,8 @@ const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').th
 const TILE_SPAN = 30
 /** The span the phone's Analytics tile covers: the past week. */
 const WEEK_SPAN = 7
+/** Whether the reader left the week row unfolded on Today's card. */
+const WEEK_OPEN_KEY = 'actuarial_today_week_open'
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -151,6 +152,9 @@ export default function Dashboard() {
   const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
   // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
   const [refreshedFrom, setRefreshedFrom] = useState<StudyPlan | null>(null)
+  const [weekOpen, setWeekOpen] = useState(() => {
+    try { return localStorage.getItem(WEEK_OPEN_KEY) === '1' } catch { return false }
+  })
   /** Today is a study vacation day and the reader chose to study anyway. */
   const [studyAnyway, setStudyAnyway] = useState(false)
   // The daily email's footer links to /dashboard?reminders=1. The email's
@@ -540,6 +544,14 @@ export default function Dashboard() {
   const weekRow = (
     <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-2.5 -my-1.5', dim)} />
   )
+  // On today's card the week is folded at its foot (progressive disclosure:
+  // the first glance is the session). It unfolds by itself while today's
+  // circle has a tick landing, and the reader's choice is remembered.
+  const weekUnfolded = weekOpen || reveal.get('week') !== undefined
+  const toggleWeek = () => setWeekOpen(o => {
+    try { localStorage.setItem(WEEK_OPEN_KEY, o ? '0' : '1') } catch { /* private mode */ }
+    return !o
+  })
   const weekInCard = !!(otherDay || vacationToday || session.view)
   const weekOutside = weekInCard ? null : <div className={cn('pt-4', dim)}>{weekRow}</div>
 
@@ -553,7 +565,6 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={0}
       onFixMissed={() => {}}
-      expanded={wide}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
       reading={otherDayReading}
       week={weekRow}
@@ -586,11 +597,12 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={session.missedToday.length}
       onFixMissed={session.fixMissed}
-      expanded={wide}
       reading={todayReading}
       reveal={reveal}
       listen={podcast}
       week={weekRow}
+      onWeek={toggleWeek}
+      weekOpen={weekUnfolded}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
@@ -622,15 +634,13 @@ export default function Dashboard() {
 
   // Quiz history (Pro, docs/quiz-history.md): the exam in focus's last 30 days,
   // read only for Pro; a free reader gets one row to Upgrade.
-  const historyCard = (layout: 'tile' | 'panel') => {
+  const historyCard = () => {
     if (subscriptionLoading) return null
     if (!isPro || !user) return <QuizHistoryLockedRow to={upgradePath('history')} />
     if (!examLabel) return null
     return (
-      <Suspense fallback={<div className={layout === 'tile' ? 'h-[92px]' : 'h-[160px]'} />}>
-        {layout === 'tile'
-          ? <QuizHistoryTile userId={user.id} examLabel={examLabel} onOpen={() => openHistory()} />
-          : <QuizHistoryPanel userId={user.id} examLabel={examLabel} onOpen={() => openHistory()} onOpenEntry={id => openHistory(id)} />}
+      <Suspense fallback={<div className="h-[92px]" />}>
+        <QuizHistoryTile userId={user.id} examLabel={examLabel} onOpen={() => openHistory()} />
       </Suspense>
     )
   }
@@ -741,26 +751,29 @@ export default function Dashboard() {
                   {subscriptionLoading ? null : !isPro ? (
                     <AnalyticsLockedPanel to={upgradePath('analytics')} />
                   ) : trends && answerRows && accuracyPct !== null && examLabel ? (
-                    <div className="flex flex-col gap-4" data-testid="today-analytics-panel">
-                      <button
-                        type="button"
-                        onClick={() => setOverlay('analytics')}
-                        aria-haspopup="dialog"
-                        aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
-                        data-testid="today-analytics"
-                        className="flex items-center gap-2 self-start rounded-lg text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Analytics
-                        <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                      </button>
-                      <Suspense fallback={<div className="h-[220px]" />}>
+                    <div className="flex flex-col gap-3" data-testid="today-analytics-panel">
+                      <div className="flex items-center justify-between gap-4">
+                        <h2 className="text-xl font-bold">Biggest win</h2>
+                        <button
+                          type="button"
+                          onClick={() => setOverlay('analytics')}
+                          aria-haspopup="dialog"
+                          aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
+                          data-testid="today-analytics"
+                          className="flex min-h-11 items-center gap-1.5 rounded-lg text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          <span className="tabular-nums">{accuracyPct}% right, past {TILE_SPAN} days</span>
+                          <span aria-hidden="true">·</span>
+                          Analytics
+                          <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                        </button>
+                      </div>
+                      <Suspense fallback={<div className="h-[96px]" />}>
                         <AnalyticsPanel
-                          trends={trends}
                           rows={answerRows}
                           examLabel={examLabel}
                           syllabus={activeSyllabus}
                           questions={allQuestions}
-                          onOpen={() => setOverlay('analytics')}
                           onConcept={openSyllabusConcept}
                         />
                       </Suspense>
@@ -769,7 +782,7 @@ export default function Dashboard() {
                     <div className="max-w-[240px]">{analyticsTile}</div>
                   )}
                 </div>
-                <div className="border-t border-border pt-7" data-arrive="cascade">{historyCard('panel')}</div>
+                <div className="border-t border-border pt-7" data-arrive="cascade">{historyCard()}</div>
               </section>
             </div>
           ) : (
@@ -784,7 +797,7 @@ export default function Dashboard() {
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
-              <div className={cn('mt-2.5', dim)} data-arrive="cascade">{historyCard('tile')}</div>
+              <div className={cn('mt-2.5', dim)} data-arrive="cascade">{historyCard()}</div>
             </>
           )}
 

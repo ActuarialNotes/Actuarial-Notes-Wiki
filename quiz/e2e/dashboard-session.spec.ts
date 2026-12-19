@@ -44,6 +44,8 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await expect(start).toBeVisible({ timeout: 30_000 })
   // The acceptance test for the layout: Start is on the first screen.
   await expect(start).toBeInViewport({ ratio: 1 })
+  // The week is folded under Start, and unfolds in place.
+  await page.getByTestId('today-week-toggle').click()
   await expect(page.getByRole('group', { name: /^This week: \d+ days? studied, today not yet$/ })).toBeVisible()
   await expect(page.getByText('68', { exact: true })).toBeVisible()
 
@@ -226,7 +228,8 @@ test('on desktop a square names its concept when pointed at, and opens it', asyn
   await setUp(page, true)
   await page.goto('/dashboard')
   await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
-  const square = page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').nth(3)
+  await page.getByTestId('today-syllabus').click()
+  const square = page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').first()
   const name = await square.getAttribute('data-concept-square')
   await square.hover()
   await expect(page.getByRole('tooltip')).toHaveText(name!)
@@ -242,6 +245,10 @@ test('a day in the week row takes the card, under its date, and Back to today re
   await page.goto('/dashboard')
   await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
   const card = page.getByTestId('today-session')
+  // The week is folded at the foot of the card; it unfolds on this week.
+  const toggle = page.getByTestId('today-week-toggle')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await toggle.click()
   // 2026-11-07 is a Saturday: tomorrow is in the week showing.
   await page.locator('[data-day="2026-11-08"]').click()
   await expect(card.getByRole('heading', { level: 1 })).toHaveText('Sun, Nov 8')
@@ -341,16 +348,25 @@ test.describe('the session intro', () => {
 test.describe('on a wide screen', () => {
   test.use({ viewport: { width: 1280, height: 900 } })
 
-  test('the syllabus is on the page, and its heading goes to the study guide rather than an overlay repeating it', async ({ page }) => {
+  test('the syllabus is folded to its bar, unfolds on the page rather than in an overlay, and links the study guide', async ({ page }) => {
     await setUp(page, true)
     await page.goto('/dashboard')
     const heading = page.getByTestId('today-syllabus')
     await expect(heading).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').first()).toBeVisible()
-    await expect(heading).toHaveAttribute('href', /\/wiki\/exam\//)
-    await page.screenshot({ path: 'test-results/today-syllabus-desktop.png' })
+    const region = page.getByRole('region', { name: 'Syllabus' })
+    // Folded: the bar and one line, no squares.
+    await expect(heading).toHaveAttribute('aria-expanded', 'false')
+    await expect(region.locator('[data-concept-square]')).toHaveCount(0)
+    await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+    await page.screenshot({ path: 'test-results/today-desktop-folded.png' })
     await heading.click()
-    await expect(page).toHaveURL(/\/wiki\/exam\//, { timeout: 30_000 })
+    await expect(heading).toHaveAttribute('aria-expanded', 'true')
+    await expect(region.locator('[data-concept-square]').first()).toBeVisible()
     await expect(page.getByRole('dialog', { name: 'Syllabus' })).toHaveCount(0)
+    await page.screenshot({ path: 'test-results/today-syllabus-desktop.png' })
+    const guide = region.getByRole('link', { name: /study guide/ })
+    await expect(guide).toHaveAttribute('href', /\/wiki\/exam\//)
+    await guide.click()
+    await expect(page).toHaveURL(/\/wiki\/exam\//, { timeout: 30_000 })
   })
 })

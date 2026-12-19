@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  checkedLabel, groupPlaces, hostOf, jobsCount, openingCountry, servesCountry, visiblePlaces, type JobPlace,
+  groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, postedLabel, postingFrom, postingsCount, servesCountry, unplacedJobs, visiblePlaces,
+  type JobPlace, type JobPosting,
 } from './jobs'
 
 const place = (over: Partial<JobPlace>): JobPlace => ({
@@ -46,20 +47,65 @@ describe('groupPlaces', () => {
   })
 })
 
-describe('openingCountry', () => {
-  it('opens on the reader’s country only when a place names it', () => {
-    expect(openingCountry(ALL, 'CA')).toBe('CA')
-    expect(openingCountry(ALL, 'GB')).toBeNull()
-    expect(openingCountry(ALL, null)).toBeNull()
+
+describe('hostOf', () => {
+  it('names the host', () => expect(hostOf('https://www.dwsimpson.com/jobs')).toBe('dwsimpson.com'))
+})
+
+const posting = (over: Partial<JobPosting>): JobPosting => ({
+  id: 'a', title: 'Actuarial Analyst', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-17', location: null, places: [], ...over,
+})
+const chicago = { lat: 41.88, lng: -87.63, label: 'Chicago, IL', country: 'US' }
+const nyc = { lat: 40.71, lng: -74, label: 'New York, NY', country: 'US' }
+
+describe('the postings', () => {
+  const jobs = [
+    posting({ id: '1', places: [chicago] }),
+    posting({ id: '2', places: [chicago, nyc] }),
+    posting({ id: '3', places: [] }),
+  ]
+  it('marks each city with a posting, the busiest first, a posting in two cities in each', () => {
+    expect(jobCities(jobs).map(c => [c.home.label, c.count])).toEqual([['Chicago, IL', 2], ['New York, NY', 1]])
+  })
+  it('lists a city’s postings, and the ones with no city apart', () => {
+    expect(jobsIn(jobs, 'New York, NY').map(j => j.id)).toEqual(['2'])
+    expect(unplacedJobs(jobs).map(j => j.id)).toEqual(['3'])
+  })
+  it('counts', () => {
+    expect(postingsCount(96, 47)).toBe('96 jobs in 47 cities')
+    expect(postingsCount(1, 1)).toBe('1 job in 1 city')
+    expect(postingsCount(0, 0)).toBe('')
+  })
+  it('dates a posting', () => {
+    const now = new Date(2026, 11, 19, 15)
+    expect(postedLabel('2026-12-19', now)).toBe('Posted today')
+    expect(postedLabel('2026-12-18', now)).toBe('Posted yesterday')
+    expect(postedLabel('2026-12-03', now)).toBe('Posted Dec 3')
+    expect(postedLabel('2025-07-31', now)).toBe('Posted Jul 31, 2025')
+    expect(postedLabel(null, now)).toBe('')
+  })
+  it('says who a posting is from, a recruiter’s through it', () => {
+    const sources = [{ id: 'dwsimpson', name: 'DW Simpson', ok: true, count: 1 }]
+    expect(postingFrom(posting({}), sources)).toBe('Acme')
+    expect(postingFrom(posting({ employer: null, source: 'dwsimpson' }), sources)).toBe('Through DW Simpson')
   })
 })
 
-describe('words', () => {
-  it('counts, dates and names the host', () => {
-    expect(jobsCount(1)).toBe('1 place to look')
-    expect(jobsCount(9)).toBe('9 places to look')
-    expect(checkedLabel('2026-12-19')).toBe('Read Dec 19, 2026')
-    expect(checkedLabel('nope')).toBe('')
-    expect(hostOf('https://www.dwsimpson.com/jobs')).toBe('dwsimpson.com')
+describe('parseJobsFeed', () => {
+  it('keeps what is well formed and drops the rest', () => {
+    const feed = parseJobsFeed({
+      jobs: [
+        { id: '1', title: 'Actuary', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-01', location: 'Chicago, IL', places: [chicago, { lat: 999, lng: 0, label: 'Bad' }] },
+        { id: '2', title: 'Actuary', source: 'cas', url: 'javascript:alert(1)', places: [] },
+        { id: '3', title: '', source: 'cas', url: 'https://x.org/3' },
+        'nonsense',
+      ],
+      sources: [{ id: 'cas', name: 'CAS Career Center', ok: true, count: 1 }, { id: 'x' }],
+      asOf: '2026-12-19T00:00:00Z',
+    })
+    expect(feed.jobs.map(j => j.id)).toEqual(['1'])
+    expect(feed.jobs[0].places).toEqual([chicago])
+    expect(feed.sources.map(s => s.id)).toEqual(['cas'])
+    expect(parseJobsFeed(null)).toEqual({ jobs: [], sources: [], asOf: null })
   })
 })

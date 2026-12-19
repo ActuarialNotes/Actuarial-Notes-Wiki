@@ -161,18 +161,18 @@ export function sameView(a: MapView, b: MapView): boolean {
   return Math.abs(a.span - b.span) < a.span * 0.01 && angleBetween(a, b) < a.span * 0.01
 }
 
-/** What the map's marks stand for: the events, the groups, or both layers at once. */
-export type MapWhat = 'events' | 'groups' | 'both'
+/** What the map's marks stand for: the events, the groups, or both layers at once; or job postings (the Jobs map, lib/jobs.ts). */
+export type MapWhat = 'events' | 'groups' | 'both' | 'jobs'
 
-/** "events", "groups", or "groups and events". */
+/** "events", "groups", "groups and events" or "actuarial jobs". */
 export function whatWords(what: MapWhat): string {
-  return what === 'both' ? 'groups and events' : what
+  return what === 'both' ? 'groups and events' : what === 'jobs' ? 'actuarial jobs' : what
 }
 
 /** What a city on the map holds, in words: "2 events", "1 group", "5 groups and events". */
 export function countLine(count: number, what: MapWhat): string {
   if (what === 'both') return count === 1 ? '1 group or event' : `${count} groups and events`
-  const one = what === 'events' ? 'event' : 'group'
+  const one = what === 'events' ? 'event' : what === 'jobs' ? 'job' : 'group'
   return count === 1 ? `1 ${one}` : `${count} ${one}s`
 }
 
@@ -326,7 +326,7 @@ export function townsInView(towns: readonly StoredTown[], view: MapView, taken: 
 
 /** What the map says to a screen reader. */
 export function mapLabel(home: Home | null, marks: number, what: MapWhat, radiusKm: number | null, cities: number): string {
-  if (!home) return `A globe turning slowly, with the ${cities} cities that have actuarial groups or events marked.`
+  if (!home) return `A globe turning slowly, with the ${cities} cities that have ${what === 'jobs' ? 'actuarial jobs' : 'actuarial groups or events'} marked.`
   const reach = radiusKm === null ? 'around it' : `within ${radiusKm.toLocaleString('en-US')} km`
   const n = marks === 1 ? `1 city with ${whatWords(what)}` : `${marks} cities with ${whatWords(what)}`
   return `Map of ${home.label}, with ${n} ${reach}.`

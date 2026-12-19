@@ -34,8 +34,8 @@ import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { JOBS_ENABLED, TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
-import { JOB_PLACES } from '@/data/jobPlaces'
-import { jobsCount } from '@/lib/jobs'
+import { useJobsFeed } from '@/hooks/useJobsFeed'
+import { jobCities, postingsCount, unplacedJobs } from '@/lib/jobs'
 import { useTeamProjects } from '@/hooks/useTeamProjects'
 import { ProgressBar, useProjectPicture } from '@/components/team/TeamParts'
 import { ProjectPhoto, VaultPicture } from '@/components/team/TeamMedia'
@@ -192,6 +192,13 @@ function WorkflowsCard() {
   )
 }
 
+/** Jobs: how many postings the map has, once they are in. */
+function JobsCard() {
+  const { jobs } = useJobsFeed()
+  const count = useMemo(() => postingsCount(jobs.length - unplacedJobs(jobs).length, jobCities(jobs).length), [jobs])
+  return <PlaceCard to="/apply/jobs" icon={Briefcase} title="Jobs" count={count} testId="apply-jobs" />
+}
+
 export default function Apply() {
   const workflows = useWorkflowsAccess()
   const projects = useProjectsAccess()
@@ -209,9 +216,7 @@ export default function Apply() {
           : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}
         {tools && <ToolsCard />}
         {workflows && <WorkflowsCard />}
-        {JOBS_ENABLED && (
-          <PlaceCard to="/apply/jobs" icon={Briefcase} title="Jobs" count={jobsCount(JOB_PLACES.length)} testId="apply-jobs" />
-        )}
+        {JOBS_ENABLED && <JobsCard />}
       </div>
     </div>
   )

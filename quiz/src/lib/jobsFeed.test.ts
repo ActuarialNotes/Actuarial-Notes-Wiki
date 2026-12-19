@@ -1,0 +1,112 @@
+// The Jobs map's server half (api/jobs-feed.js, api/_jobs/): the sources read
+// the way they publish, every location placed or left off the map. The
+// endpoint is plain JS, exercised from here the way passRate*.test.ts do theirs.
+import { describe, expect, it } from 'vitest'
+import { foldName, locate, parseAddress, parseLocation } from '../../api/_jobs/locate.js'
+import { isActuarial, parseAshby, parseGreenhouse, parseJobPostingPage, parseYmRss, sitemapJobUrls } from '../../api/_jobs/sources.js'
+import { assemble } from '../../api/jobs-feed.js'
+
+const GAZ: Record<string, [number, number]> = {
+  'US|IL|bloomington': [4048, -8899],
+  'US|IN|bloomington': [4916, -8653],
+  'US|NY|new york': [4071, -7401],
+  'US|IL|schaumburg': [4203, -8808],
+  'CA|MB|winnipeg': [4988, -9714],
+  'CA|QC|montreal': [4550, -7360],
+  'NL||amsterdam': [5237, 489],
+}
+
+describe('parseLocation', () => {
+  it('reads city, state or province, and country', () => {
+    expect(parseLocation('Bloomington, Illinois')).toEqual({ city: 'Bloomington', region: 'IL', country: 'US' })
+    expect(parseLocation('Winnipeg, Manitoba, Canada')).toEqual({ city: 'Winnipeg', region: 'MB', country: 'CA' })
+    expect(parseLocation('New York, New York, United States')).toEqual({ city: 'New York', region: 'NY', country: 'US' })
+    expect(parseLocation('Toronto or Mississauga, Ontario, Canada')).toEqual({ city: 'Toronto', region: 'ON', country: 'CA' })
+    expect(parseLocation('Amsterdam, Netherlands')).toEqual({ city: 'Amsterdam', region: null, country: 'NL' })
+    expect(parseLocation('Arlington, VA')).toEqual({ city: 'Arlington', region: 'VA', country: 'US' })
+    expect(parseLocation('US-IL-Bloomington;US-TX-Dallas')).toEqual({ city: 'Bloomington', region: 'IL', country: 'US' })
+  })
+  it('places nothing that names no city', () => {
+    for (const text of ['Remote', 'Remote US', 'Nationwide', 'United States', 'NC', 'Multiple U.S. Locations | Remote', '', 'Paris']) {
+      expect(parseLocation(text), text).toBeNull()
+    }
+  })
+})
+
+describe('locate', () => {
+  it('finds a city by its state, never another state’s town of the same name', () => {
+    expect(locate(parseLocation('Bloomington, Illinois'), GAZ)).toMatchObject({ lat: 40.48, label: 'Bloomington, IL' })
+    expect(locate(parseLocation('Montréal, Quebec, Canada'), GAZ)).toMatchObject({ label: 'Montréal, QC' })
+    expect(locate(parseAddress('New York City', 'New York', 'United States'), GAZ)).toMatchObject({ label: 'New York, NY' })
+    expect(locate(parseLocation('Amsterdam, North Holland, Netherlands'), GAZ)).toMatchObject({ label: 'Amsterdam, Netherlands' })
+    expect(locate(parseLocation('Bloomington, Ohio'), GAZ)).toBeNull()
+    expect(locate(null, GAZ)).toBeNull()
+  })
+  it('folds names', () => {
+    expect(foldName('St. Petersburg')).toBe(foldName('Saint Petersburg'))
+    expect(foldName('Montréal')).toBe('montreal')
+  })
+})
+
+describe('the sources', () => {
+  it('keeps only actuarial titles', () => {
+    expect(isActuarial('Senior Actuarial Analyst')).toBe(true)
+    expect(isActuarial('Conseiller en actuariat')).toBe(true)
+    expect(isActuarial('Marketing Manager')).toBe(false)
+  })
+
+  it('reads a YM Careers feed: title and employer split, the place off the description', () => {
+    const xml = `<rss><channel>
+      <item><link>https://careers.casact.org/jobs/rss/22802288/senior-p-c-actuarial-analyst</link>
+        <title>Senior P&amp;C Actuarial Analyst | State Farm</title>
+        <description>Bloomington, Illinois,  Location  US-IL-Bloomington</description>
+        <pubDate>Thu, 03 Dec 2026 16:39:21 -0500</pubDate></item>
+      <item><link>https://careers.casact.org/jobs/rss/1/x</link><title>Marketing Manager | Casualty Actuarial Society</title>
+        <description>Arlington, VA, text</description><pubDate>Fri, 11 Dec 2026 12:07:21 -0500</pubDate></item>
+      <item><link>https://careers.casact.org/jobs/rss/2/y</link><title>Summer Intern - Actuarial | Admiral</title>
+        <description>Moorestown, New Jersey,  As a Summer Intern in our department</description><pubDate>Wed, 14 Oct 2026 18:06:31 -0400</pubDate></item>
+    </channel></rss>`
+    const jobs = parseYmRss(xml, { id: 'cas' })
+    expect(jobs.map(j => j.title)).toEqual(['Senior P&C Actuarial Analyst', 'Summer Intern - Actuarial'])
+    expect(jobs[0]).toMatchObject({ id: 'ym:22802288', employer: 'State Farm', posted: '2026-12-03', location: 'Bloomington, Illinois' })
+    expect(jobs[1].location).toBe('Moorestown, New Jersey')
+  })
+
+  it('reads Greenhouse and Ashby boards', () => {
+    const gh = parseGreenhouse({ jobs: [
+      { id: 1, title: 'Senior Actuarial Analyst', location: { name: 'New York, New York, United States' }, absolute_url: 'https://x.com/1', first_published: '2026-10-16T11:56:12-04:00', company_name: 'Oscar Health' },
+      { id: 2, title: 'Engineer', location: { name: 'Remote' }, absolute_url: 'https://x.com/2' },
+    ] }, 'oscar')
+    expect(gh).toHaveLength(1)
+    expect(gh[0]).toMatchObject({ employer: 'Oscar Health', posted: '2026-10-16' })
+    const ashby = parseAshby({ jobs: [{
+      id: 'f', title: 'Pricing Actuary', location: 'New York City', jobUrl: 'https://jobs.ashbyhq.com/akur8/f', publishedAt: '2026-10-23T15:15:58Z',
+      address: { postalAddress: { addressLocality: 'New York City', addressRegion: 'New York', addressCountry: 'United States' } },
+      secondaryLocations: [{ location: 'Chicago', address: { postalAddress: { addressLocality: 'Chicago', addressRegion: 'Illinois', addressCountry: 'United States' } } }],
+    }] }, 'akur8', 'Akur8')
+    expect(ashby[0].parts.map(p => p.city)).toEqual(['New York City', 'Chicago'])
+    expect(ashby[0].location).toBe('New York City · Chicago')
+  })
+
+  it('reads a recruiter’s sitemap and each posting’s JobPosting', () => {
+    expect(sitemapJobUrls('<loc>https://jobs.dwsimpson.com/jb/Actuary-Jobs-in-Chicago-Illinois/1</loc><loc>https://jobs.dwsimpson.com/about</loc>'))
+      .toEqual(['https://jobs.dwsimpson.com/jb/Actuary-Jobs-in-Chicago-Illinois/1'])
+    const page = (title: string, extra = '') => `<script type="application/ld+json">{"@type":"Organization"}</script>
+      <script type="application/ld+json">{"@type":"JobPosting","title":"${title}","datePosted":"2026-12-17"${extra},
+      "jobLocation":{"@type":"Place","address":{"addressLocality":"Schaumburg","addressRegion":"IL","addressCountry":"US"}}}</script>`
+    const job = parseJobPostingPage(page('Actuarial Property Lead'), 'https://jobs.dwsimpson.com/jb/x/14462940', { id: 'dwsimpson' })
+    expect(job).toMatchObject({ id: 'dwsimpson:14462940', employer: null, posted: '2026-12-17', location: 'Schaumburg, IL' })
+    expect(parseJobPostingPage(page('Quick Apply'), 'https://x/1', { id: 'dwsimpson' })).toBeNull()
+    expect(parseJobPostingPage(page('Actuary', ',"validThrough":"2020-01-01"'), 'https://x/1', { id: 'dwsimpson' })).toBeNull()
+  })
+
+  it('places each posting once, the CAS’s and the Academy’s copy of one posting kept once', () => {
+    const one = { id: 'ym:1', title: 'Actuary', employer: 'Acme', source: 'cas', url: 'https://a/1', posted: '2026-12-01', location: 'Schaumburg, Illinois', parts: [parseLocation('Schaumburg, Illinois')] }
+    const jobs = assemble([
+      { jobs: [one] },
+      { jobs: [{ ...one, source: 'academy' }, { ...one, id: 'ym:2', title: 'Pricing Actuary', location: 'Remote', parts: [] }] },
+    ], GAZ)
+    expect(jobs.map(j => [j.id, j.places.map(p => p.label)])).toEqual([['ym:1', ['Schaumburg, IL']], ['ym:2', []]])
+    expect('parts' in jobs[0]).toBe(false)
+  })
+})

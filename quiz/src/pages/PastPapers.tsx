@@ -13,6 +13,7 @@ import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_LABEL, ANSWER_STATES } from '@/lib/answerState'
 import { loadPaperResults, paperKey } from '@/lib/paperResults'
+import { loadPaperScope, paperScopeCounts, paperScopePool, savePaperScope, type PaperScope } from '@/lib/paperSyllabus'
 import { filterQuestions } from '@/lib/parser'
 import { applyPassRates } from '@/lib/passRates'
 import { buildPastExamRows, examSourceLabel, formatPassRate, type PastExamRow } from '@/lib/pastExams'
@@ -57,10 +58,21 @@ export default function PastPapers() {
   const [openKey, setOpenKey] = useState<string | null>(() => searchParams.get('paper'))
   const open = rows.find(r => r.key === openKey) ?? null
 
-  const openPool = useMemo(
+  const paperPool = useMemo(
     () => (open ? filterQuestions(questions, papersFilter(topic, { year: open.year, session: open.session })) : []),
     [open, questions, topic],
   )
+  // A paper sat on today's syllabus by default; the reader may sit it whole.
+  const [scope, setScope] = useState<PaperScope>(loadPaperScope)
+  const scopeCounts = useMemo(() => paperScopeCounts(paperPool), [paperPool])
+  const mixed = scopeCounts.current > 0 && scopeCounts.current < scopeCounts.all
+  // A paper with nothing on today's syllabus is sat whole.
+  const sitScope: PaperScope = mixed ? scope : 'all'
+  const openPool = useMemo(() => paperScopePool(paperPool, sitScope), [paperPool, sitScope])
+  function changeScope(next: PaperScope) {
+    setScope(next)
+    savePaperScope(next)
+  }
 
   if (!topic) return <Navigate to={QUIZ_SCREEN} replace />
   // An exam with no released sittings has no shelf: its sample set is a row on Practice.
@@ -73,7 +85,7 @@ export default function PastPapers() {
 
   function start(row: PastExamRow) {
     navigate(quizLaunchUrl(
-      { kind: 'exam', exam: topic, sitting: { year: row.year, session: row.session }, levels: null, count: openPool.length },
+      { kind: 'exam', exam: topic, sitting: { year: row.year, session: row.session }, syllabusOnly: sitScope === 'current', levels: null, count: openPool.length },
       { mode: 'mock-exam', reveal: settings.reveal, links: settings.conceptLinks ? '1' : '0', timed: settings.timed },
     ))
   }
@@ -158,6 +170,7 @@ export default function PastPapers() {
           documents={documents}
           documentSubtitle={`${examLabel} · ${open.label}`}
           settings={settings}
+          scope={mixed ? { value: scope, counts: scopeCounts, onChange: changeScope } : null}
           timedPace={pace ? formatPace(pace) : undefined}
           canStart={openPool.length > 0}
           onStart={() => start(open)}

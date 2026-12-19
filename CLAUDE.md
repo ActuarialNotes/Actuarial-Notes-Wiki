@@ -13,7 +13,7 @@ button (`components/nav/Places.tsx`, `lib/places.ts` below; `docs/redesign-spec.
 F). There is no sidebar and no hamburger. What was **Cowork** — a second mode behind a
 Study / Cowork pill until 2026-11-14 — is part of Apply: **Workflows** (`/workflows`, one of
 its three cards) and **Data Sources** (`/data-sources`: one catalogue of
-values, tables and documents, open to everyone, the row at the foot of Tools). Workflows is open only to approved accounts
+values, tables and documents, the row at the foot of Tools). Workflows is open only to approved accounts, and so (since 2026-12-19) are Tools and Data Sources (`TOOLS_APPROVED_EMAILS` in `lib/toolsAccess.ts`; anyone else is sent to Apply) and Projects (`lib/projectsAccess.ts`)
 (`PREVIEW_APPROVED_EMAILS` in `lib/workflowsAccess.ts`) — see "Workflows and Data Sources" at the end of this file and
 `docs/cowork.md`. "Study Mode" below means the study product (guides, quizzes, flashcards).
 
@@ -961,7 +961,9 @@ before touching that area**:
   projection all call it. Read before changing `lib/readiness.ts` or any readiness readout.
 - `docs/team-projects.md` — **Community Projects** (the code's *team projects*; `TEAM_PROJECTS_ENABLED`, Phases 1 and 2; feature-wide admins are `team_admins`, made program admin in every cohort by `claim_team_admin()`): student teams
   working a partner's real project in Apply (CARE: program → cohort → project). Access is cohort
-  membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing.
+  membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing. In
+  Preview since 2026-12-19, also only for `PROJECTS_APPROVED_EMAILS` (`lib/projectsAccess.ts`, Projects' rule):
+  anyone else has no team card and `/apply/team…` redirects to Apply.
   `/apply/team/<cohort>` and `/apply/team/<cohort>/<project>?view=…` (`pages/Team/`), rules in
   `lib/teamProjects.ts`, RLS in `20261215_team_projects.sql` (tested by `supabase/tests/team_projects.sql`).
   The **Code** view is the PCPA workspace on the team's shared files (`team:<project>` →
@@ -975,7 +977,7 @@ before touching that area**:
   milestones, only the lead mentor recording a partner's review; the rules are triggers in
   `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read
   before touching anything named `team*`.
-- `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
+- `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home; Preview since 2026-12-19, open only to `PROJECTS_APPROVED_EMAILS` in `lib/projectsAccess.ts` — anyone else sees only the Coming soon card (its popup without *See the PCPA project*), no PCPA Project row and no search result, and `/project…` redirects to Apply; the e2e build opens it with `VITE_PROJECTS_PREVIEW=on` — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**
   behind it: every brief is a card grouped by the exam it is a project for (`data/projects.ts`
@@ -2702,7 +2704,7 @@ part of Apply: **Workflows** (`/workflows`) and **Tools** (`/tools`) are two of 
 Sources** (`/data-sources`) is the row at the foot of Tools. Workflows is in **Preview**, gated by `COWORK_ENABLED`
 and open only to the approved accounts in `PREVIEW_APPROVED_EMAILS` (`lib/workflowsAccess.ts`);
 anyone else has no Workflows card on Apply, and `/workflows` redirects them to
-Today. Data Sources is open to everyone. The word *Cowork* is on no screen;
+Today. Tools and Data Sources are open only to `TOOLS_APPROVED_EMAILS` (`lib/toolsAccess.ts`, 2026-12-19): anyone else has no Tools card or search results, and `/tools…` and `/data-sources…` redirect to Apply. The word *Cowork* is on no screen;
 the code keeps its `cowork*` names.
 
 **Decided 2026-11-29, not built** (roadmap §3.4: A14, A15, X12): Workflows is the product for

@@ -43,6 +43,8 @@ import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
 import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
@@ -442,11 +444,12 @@ function RequireAuth({ children }: { children: ReactNode }) {
 
 
 /**
- * Data Sources: open to everyone (its assumptions, sources and documents). It runs on the
- * Actuarial Tools engine, so it is behind that flag.
+ * Data Sources: in Preview with Tools, for the accounts `lib/toolsAccess.ts` approves
+ * (the hook folds in the Tools flag); anyone else lands on Apply.
  */
 function DataSourcesRoute() {
-  if (!TOOLS_ENABLED) return <Navigate to="/dashboard" replace />
+  const allowed = useToolsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -524,7 +527,8 @@ function CommunityRoute({ moderate = false }: { moderate?: boolean }) {
 }
 
 function ToolsRoute() {
-  if (!TOOLS_ENABLED) return <Navigate to="/dashboard" replace />
+  const allowed = useToolsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -551,7 +555,17 @@ function WorkflowRoute() {
   )
 }
 
+// Community Projects share the Projects rule (lib/projectsAccess.ts): anyone
+// else, cohort member or not, is sent back to Apply.
+function TeamRoute() {
+  const allowed = useProjectsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
+  return <ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>
+}
+
 function ProjectRoute() {
+  const allowed = useProjectsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -673,7 +687,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                     was the PCPA portal before projects were a tab of their own. */}
                 <Route path="/apply" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Apply /></Suspense></ErrorBoundary>} />
                 {TEAM_PROJECTS_ENABLED && ['/apply/team', '/apply/team/join', '/apply/team/:cohortId', '/apply/team/:cohortId/:projectId'].map(path => (
-                  <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>} />
+                  <Route key={path} path={path} element={<TeamRoute />} />
                 ))}
                 <Route path="/project" element={<ProjectRoute />} />
                 <Route path="/project/brief/:caseId" element={<ProjectRoute />} />

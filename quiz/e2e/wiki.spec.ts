@@ -26,6 +26,16 @@ test.describe('wiki', () => {
     await expect(page.locator('[data-objective]').first()).toBeVisible()
   })
 
+  test('Study Guides lists only the credentials that take the reader\'s exams', async ({ page }) => {
+    await studying(page, [{ exam_id: 'PA' }])
+    await page.goto('/wiki')
+    await expect(page.getByTestId('credential-ASA')).toBeVisible()
+    await expect(page.getByTestId('credential-FSA')).toBeVisible()
+    await expect(page.getByTestId('credential-ACAS')).toHaveCount(0)
+    await page.getByTestId('credentials-show-all').click()
+    await expect(page.getByTestId('credential-FCIA')).toBeVisible()
+  })
+
   test('with no exams, Study Guides offers Add an exam and keeps the credentials', async ({ page }) => {
     await page.goto('/wiki')
     await expect(page.getByTestId('study-guides-exam').locator('a[href^="/wiki/exam/"]')).toHaveCount(0)

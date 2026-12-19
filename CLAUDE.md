@@ -995,7 +995,7 @@ before touching that area**:
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**
   behind it: every brief is a card grouped by the exam it is a project for (`data/projects.ts`
-  — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts`, Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
+  — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts`, Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, MAS-I's three, `data/masIProjects.ts` over `lib/masIData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
   (each exam's briefs in that exam's colour), and its second step asks only what
   changes the attempt — **Rehearsal** (the real 16-day window, feedback after submission) or
   **Practice** (no deadline, the report checked as it is written), the language, and for a
@@ -1300,8 +1300,8 @@ Other important `lib/` modules:
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
   focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, two
-  buttons — **Topics**, saying the topics picked, and **Settings**, marked with how many settings are
-  changed (`settingPills`; simplified 2026-12-14) — **Shuffle**, which draws the questions now at random
+  buttons — **Topics**, saying the topics picked, and **Settings**, with no count on it
+  (`settingPills`; simplified 2026-12-14, count removed 2026-12-19) — **Shuffle**, which draws the questions now at random
   (`drawIdsAtRandom`), lists them and is what Start then sits (a stored-ids launch; any change to the card
   clears the draw), and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
@@ -2749,7 +2749,8 @@ the bank and the source catalogue: a **value** (a bank figure; a figure per acci
 row), a **table** (a document a tool reads, `SourceResource.tool`, or whose own table a workflow
 takes, `.table`) or a **document** (the rest). The page leads with **what the model needs**
 (`DATA_NEEDS`: trend and inflation, loss development, expenses and profit, mortality, interest
-rates, capital, company results), then one row of filters — the Type switch, Region, Publisher,
+rates, capital, company results), then **Who published it?** — the publishers as logo tiles
+with their counts, each opening its page (`publisherShelf`) — then one row of filters — the Type switch, Region, Publisher,
 **Ready to use**, My Library — and **the frame never changes**: a filter changes the rows and
 nothing else, and all of it rides the query (`?need=…&type=…&region=…&ready=1&set=…&item=…`).
 A row opens **beside the list** (`components/datasources/CatalogueDetail.tsx`; a sheet below

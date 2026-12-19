@@ -78,15 +78,13 @@ export interface SettingPill {
   /** What a screen reader hears: "Topics: All topics", "Settings: All levels, untimed, …". */
   name: string
   section: PillSection
-  /** How many settings are off their default; 0 for the topics. */
-  changed: number
 }
 
 /**
  * The card's two buttons (R16, simplified 2026-12-14): **Topics**, saying the
  * topics picked, and **Settings**, for the difficulty, the reader's record,
- * the timer and when the answers show, marked with how many of those are off
- * their default so a changed quiz still says so.
+ * the timer and when the answers show (named in full in its accessible label;
+ * no count on the button, 2026-12-19).
  */
 export function settingPills(input: {
   /** `topicPills`' labels and overflow, or one concept's name. */
@@ -94,22 +92,19 @@ export function settingPills(input: {
   levels: readonly Difficulty[]
   timed: boolean
   revealDuring: boolean
-  /** The All / Not tried / Tried choice; absent for a visitor. */
-  tried?: 'all' | 'new' | 'tried'
 }): SettingPill[] {
-  const { topics, levels, timed, revealDuring, tried = 'all' } = input
+  const { topics, levels, timed, revealDuring } = input
   const picked = topics.labels.length + topics.more
   const topicValue = picked === 1 ? topics.labels[0] : `${picked} topics`
   const levelsValue = difficultySummary(levels)
-  const changed = [levelsValue !== 'All levels', timed, !revealDuring, tried !== 'all'].filter(Boolean).length
   const summary = [
     levelsValue,
     timed ? 'timed' : 'untimed',
     revealDuring ? 'answers as you go' : 'answers at the end',
   ].join(', ')
   return [
-    { id: 'topics', value: topicValue, name: `Topics: ${topicValue}`, section: 'topics', changed: 0 },
-    { id: 'settings', value: 'Settings', name: `Settings: ${summary}`, section: 'settings', changed },
+    { id: 'topics', value: topicValue, name: `Topics: ${topicValue}`, section: 'topics' },
+    { id: 'settings', value: 'Settings', name: `Settings: ${summary}`, section: 'settings' },
   ]
 }
 

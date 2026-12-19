@@ -124,6 +124,11 @@ export interface QuestionFilter {
    * rather than draw a quiz from it.
    */
   includeOffSyllabus?: boolean
+  /**
+   * Leave out questions no current syllabus covers even where a sitting asks
+   * for them: a past paper sat on what is still examined (`syllabus=current`).
+   */
+  syllabusOnly?: boolean
 }
 
 export type SelfGrade = 'correct' | 'partial' | 'incorrect'
@@ -495,6 +500,7 @@ export function filterQuestions(questions: Question[], filters: QuestionFilter):
     // A question kept only for the record: it belongs to its paper, so a
     // sitting filter still finds it, and so does a search — but a quiz drawn
     // from an exam, a topic or a concept never serves it.
+    if (q.off_syllabus && filters.syllabusOnly) return false
     if (q.off_syllabus && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
     if (filters.exam && q.exam.toLowerCase() !== filters.exam.toLowerCase()) return false
     if (filters.topic && q.topic.toLowerCase() !== filters.topic.toLowerCase()) return false

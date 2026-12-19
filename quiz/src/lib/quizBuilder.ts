@@ -555,6 +555,8 @@ export type QuizLaunch =
       kind: 'exam'
       exam: string
       sitting?: QuizSitting
+      /** A sitting's questions still on the syllabus only (`syllabus=current`). */
+      syllabusOnly?: boolean
       concepts?: readonly string[]
       levels: string | null
       count: number
@@ -594,6 +596,7 @@ export function quizLaunchUrl(launch: QuizLaunch, s: LaunchSettings): string {
           params.set('year', String(launch.sitting.year))
           if (launch.sitting.session) params.set('session', launch.sitting.session)
         }
+        if (launch.syllabusOnly) params.set('syllabus', 'current')
       } else if (launch.concepts && launch.concepts.length > 0) {
         params.set('concepts', launch.concepts.join(','))
       }

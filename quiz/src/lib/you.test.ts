@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { TOP_TIER_INDEX, demoteCount, promoteCount } from './leagues'
 import {
+  monthsBetween,
+  proLength,
+  proThanks,
   dailyEmailValue,
   examDateValue,
   hourValue,
@@ -176,5 +179,31 @@ describe('proRowText', () => {
     expect(proRowText('From a code', null)).toBe('From a code')
     expect(proRowText('Manage', 'Feb 15, 2027')).toBe('Manage')
     expect(proRowText('Beta tester', 'Dec 31, 2099')).toBe('Beta tester')
+  })
+})
+
+describe('the Pro tag\'s thanks', () => {
+  const now = new Date(2026, 11, 19)
+  it('counts whole calendar months', () => {
+    expect(monthsBetween(new Date(2026, 8, 19).toISOString(), now)).toBe(3)
+    expect(monthsBetween(new Date(2026, 8, 20).toISOString(), now)).toBe(2)
+    expect(monthsBetween(new Date(2026, 11, 1).toISOString(), now)).toBe(0)
+    expect(monthsBetween(null, now)).toBeNull()
+    expect(monthsBetween('nonsense', now)).toBeNull()
+    expect(monthsBetween(new Date(2027, 0, 1).toISOString(), now)).toBeNull()
+  })
+  it('says months and years', () => {
+    expect(proLength(1)).toBe('1 month')
+    expect(proLength(11)).toBe('11 months')
+    expect(proLength(12)).toBe('1 year')
+    expect(proLength(14)).toBe('1 year and 2 months')
+    expect(proLength(25)).toBe('2 years and 1 month')
+    expect(proLength(36)).toBe('3 years')
+  })
+  it('thanks for the length when it is known', () => {
+    expect(proThanks(new Date(2025, 9, 2).toISOString(), now).thanks).toBe('Thank you for having Pro for 1 year and 2 months.')
+    expect(proThanks(new Date(2026, 9, 2).toISOString(), now).since).toBe('Pro since October 2, 2026')
+    expect(proThanks(new Date(2026, 11, 10).toISOString(), now).thanks).toBe('Thank you for having Pro.')
+    expect(proThanks(null, now)).toEqual({ thanks: 'Thank you for having Pro.', since: null })
   })
 })

@@ -11,7 +11,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, MessageSquare, Plus } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
-import { ProBadge } from '@/components/ProBadge'
+import { PRO_BADGE_SM } from '@/components/ProBadge'
+import { ProTag } from '@/components/you/ProTag'
 import { BannerPill } from '@/components/BannerArt'
 import { ProfileButton, ProfileRing, UnreadDot, useProfileName } from '@/components/nav/ProfileButton'
 import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
@@ -320,29 +321,36 @@ function RailYou() {
     : null
   return (
     <div className="flex items-center gap-2">
-      <Link
-        to={YOU_PATH}
-        aria-label={`${user ? `You, ${name}` : 'You'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
-        aria-current={pathname === YOU_PATH ? 'page' : undefined}
-        data-testid="rail-you"
-        className={cn('flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-base font-medium hover:bg-foreground/10', FOCUS)}
-      >
-        <span className="relative shrink-0">
+      {/* The whole row is the link to You (stretched over it), and the Pro tag
+          is a button of its own on top: a button can't sit inside a link. */}
+      <div className="relative flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-base font-medium has-[a:hover]:bg-foreground/10">
+        <Link
+          to={YOU_PATH}
+          aria-label={`${user ? `You, ${name}` : 'You'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
+          aria-current={pathname === YOU_PATH ? 'page' : undefined}
+          data-testid="rail-you"
+          className={cn('absolute inset-0 rounded-xl', FOCUS)}
+        />
+        <span className="pointer-events-none relative shrink-0">
           <ProfileRing size={34} />
           {unread > 0 && <UnreadDot className="-right-0.5 -top-0.5" />}
         </span>
         {/* The name is never cut short: it has the line to itself, wrapping if it
             must, and the designation and Pro tags sit on the line under it. */}
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="pointer-events-none relative flex min-w-0 flex-1 flex-col gap-1">
           <span className="break-words leading-tight" data-testid="rail-you-name">{name}</span>
           {user && (bannerLabel || isPro) && (
             <span className="flex flex-wrap items-center gap-1.5">
               {bannerLabel && banner && <BannerPill id={banner.id} label={bannerLabel} title={designation?.fullName} />}
-              {isPro && <ProBadge title={isBetaTester ? 'Beta Tester' : undefined} />}
+              {isPro && (
+                <span className="pointer-events-auto">
+                  <ProTag className={PRO_BADGE_SM} title={isBetaTester ? 'Beta Tester' : undefined} />
+                </span>
+              )}
             </span>
           )}
         </span>
-      </Link>
+      </div>
       {!user && (
         <Link
           to="/auth"

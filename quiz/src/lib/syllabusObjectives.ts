@@ -91,3 +91,16 @@ export function planShare(
   }
   return done + left > 0 ? { done, left } : null
 }
+
+/** The closed panel's one line: where today's session is on the syllabus. */
+export function syllabusSummary(objectives: readonly Pick<SyllabusObjective, 'name' | 'today'>[]): string {
+  const withToday = objectives.filter(o => o.today.size > 0)
+  if (withToday.length === 0) {
+    return objectives.length === 1 ? '1 learning objective' : `${objectives.length} learning objectives`
+  }
+  const count = withToday.reduce((n, o) => n + o.today.size, 0)
+  const names = withToday.length <= 2
+    ? withToday.map(o => o.name).join(' and ')
+    : `${withToday[0].name} and ${withToday.length - 1} more`
+  return `Today: ${count === 1 ? '1 concept' : `${count} concepts`} in ${names}`
+}

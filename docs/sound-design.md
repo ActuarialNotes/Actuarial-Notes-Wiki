@@ -29,7 +29,12 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    second, the felt of the stamp and the contact of its edge. Only `press`
    lands with a body; no everyday cue carries a third of its weight.
 4. **Ticks are pencil, switches are a latch.** `tick` is a tick drawn in
-   pencil, two strokes, the second rising as the lead lifts. The toggles are a
+   pencil, two strokes, the second rising as the lead lifts; `untick` is the
+   same tick rubbed out with the eraser on the pencil's end, two duller rubs
+   falling, so a list of picks says which way each press went. A topic that
+   ticks every question under it is `tickAll`, the pencil run down a column,
+   and clearing a group or every pick is `untickAll`, the eraser swept across.
+   The toggles are a
    brass latch: the snap, then the tongue clicking home higher (on) or lower
    (off).
 5. **Paper moves on filtered noise, and lands.** `open`, `close`, `page`,
@@ -314,7 +319,10 @@ rather than bunching notes together.
 | `press` | A committing action: the solid `Button` variants, or `data-sound="press"`. A rubber stamp |
 | `check` | Check, under a quiz question (the button or Enter): a thump and then a click, the stamp brought down and its catch locking |
 | `select` | Picking one of several — an answer option, a tab, a radio |
-| `tick` | Ticking an item in a list of choices — a topic, a concept, a question. A pencil tick, the same either way |
+| `tick` | Ticking an item in a list of choices — a topic, a concept, a question. A pencil tick |
+| `untick` | Unticking one: the tick rubbed out with the eraser. Played for a box already ticked (`aria-checked`, `aria-pressed`, or `data-checked` on a row with no role), never for a tab or radio pressed again |
+| `tickAll` | Ticking a group at once: a topic row in the quiz setup's Topics. The pencil run down a column |
+| `untickAll` | Clearing a group or every pick: a ticked topic row, the one search's and Practice's **Clear**. The eraser swept across |
 | `toggleOn` / `toggleOff` | Switches, pitched up or down to match |
 | `navigate` | A change of page that lays a sheet over the one being read (`push`) |
 | `back` | Back, or a link up a place: the top sheet lifted off (`pop`). `navigate` falling |
@@ -348,6 +356,7 @@ rather than bunching notes together.
 | `levelUpStep` | One card landing in the grid when a *run* of concepts levels up on the same ceremony — a rung higher per card instead of repeating `levelUp`. Climbs — see "The combo" |
 | `crank`, then `levelClick` / `tick`, on Your concepts | The results' Your concepts played in turn (`YourConcepts` in `pages/Review.tsx`, `conceptFillPlan` in `lib/sessionResults.ts`): as each square fills, a crank's tooth (`crank`, a pawl over a wooden ratchet, no note) clicks each time it climbs a twelfth of the square, placed on the fill's own curve (`CONCEPT_FILL_CURVE`, which the CSS reads) so a tooth sounds as the fill passes it; a level up fills to the top and its new square pops in on a hard click (`levelClick`: two snaps, no note) with the level-up chime (`levelUpStep`, a rung higher for each level up in the list), its check after on the pencil `tick`. The cues start on the frame the animations do. The syllabus counts after the last has settled |
 | `syllabusTick` | One point of the syllabus counted up on the results screen (`components/session/SyllabusGain.tsx`): a tally counter's wheel clicking over, a short wooden note a rung higher per point. Climbs — see "The combo" |
+| `checkOff` | One of Today's ticks landing after a quiz (`hooks/useDoneReveal.ts`): a crisp snap of a wooden checkbox clicking shut and a short wooden note a rung higher per tick, so a session's concepts ticking off one after another climb. A concept's line still has the ruler's `strikeThrough` under it. Climbs — see "The combo" |
 | `reward` | Gems paid out — quest collect, study-plan bonus, a store purchase. Glass beads in a dish |
 | `streak` | The daily streak growing. A match struck |
 | `complete` | A quiz or study session finishing. The book closed, the desk bell rung once |
@@ -839,11 +848,17 @@ Silent on purpose, and added to "Silent by design":
 ## Wiring a new interaction
 
 Most of the time you don't: a `<button>` gets `click` for free from the
-delegated listener, and a `role="checkbox"` gets `tick`. Beyond that,
+delegated listener, and a `role="checkbox"` gets `tick` (or `untick` when it
+is already ticked). Nothing pressable goes unheard: a press on a `<label>` is
+a press on its control, and an element that is none of the tags or roles the
+listener knows but is drawn with the pointer cursor (a row with its own click
+handler) gets `click` too. Beyond that,
 
 - **A different cue for one control** — add `data-sound="ruffle"` (any cue name).
 - **A row in a picker that isn't a checkbox** — the topic and concept lists are
-  built from plain `<button>`s, so they carry `data-sound="tick"` to join the
+  built from plain `<button>`s, so they carry `data-sound="tick"` (or
+  `tickAll` for a row that picks a group) and state their ticked state, so a
+  press on a ticked row rubs it out, to join the
   checkboxes. Do the same for any new list of choices.
 - **A press that should land with weight** — `data-sound="press"`. The `Button`
   component already does this for its solid variants, so only raw `<button>`s

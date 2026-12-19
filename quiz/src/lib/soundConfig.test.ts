@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { REVEAL_STEP_MS } from './doneReveal'
 import {
   BELL_PARTIALS,
   KEY,
@@ -26,7 +27,7 @@ function climbing(): Array<[SoundEvent, SoundRecipe]> {
 }
 
 /** The cues that celebrate something, as opposed to acknowledging a press. */
-const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'syllabusTick', 'reward', 'streak',
+const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'syllabusTick', 'checkOff', 'reward', 'streak',
   'complete', 'begin', 'launch'] as const
 
 /**
@@ -38,7 +39,7 @@ const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 's
 const LAUNCHES = ['begin', 'launch', 'study'] as const
 
 /** Everything a user hears dozens of times an hour. */
-const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
+const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
   'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
   'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'draw', 'fileAway', 'fileIn', 'loading', 'loaded', 'crank', 'levelClick'] as const
 
@@ -686,7 +687,7 @@ describe('sound catalogue', () => {
       // answers, a deck of finished cards clearing one after another, and a
       // run of concepts leveling up on the same completion ceremony, and the
       // syllabus counting up a point at a time on the results.
-      expect(climbing().map(([event]) => event).sort()).toEqual(['correct', 'fileAway', 'levelUpStep', 'syllabusTick'])
+      expect(climbing().map(([event]) => event).sort()).toEqual(['checkOff', 'correct', 'fileAway', 'levelUpStep', 'syllabusTick'])
     })
   })
 
@@ -710,6 +711,12 @@ describe('sound catalogue', () => {
         const steps = recipe.combo!.steps
         expect(steps[steps.length - 1], `${event} reaches the wrap`).toBeLessThan(12)
       }
+    })
+  })
+
+  describe("Today's ticks landing", () => {
+    it('keeps climbing across the stagger between ticks', () => {
+      expect(SOUND_RECIPES.checkOff.combo!.resetMs).toBeGreaterThan(REVEAL_STEP_MS)
     })
   })
 
@@ -854,7 +861,7 @@ describe('sound catalogue', () => {
         .filter(isThump).map(t => (t.gain ?? 1) * SOUND_RECIPES[event].gain))
       const press = weight('press')
       expect(press, 'press lost its body').toBeGreaterThan(0)
-      for (const event of ['click', 'select', 'tick', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
+      for (const event of ['click', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
         expect(weight(event), `${event} has a body thumping under it`).toBeLessThan(press / 3)
       }
     })

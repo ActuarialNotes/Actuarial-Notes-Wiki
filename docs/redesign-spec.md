@@ -693,6 +693,15 @@ building it:
   the Exam Readiness popup and the registration nudge are off Today (the nudge is still on the
   quiz builder). The daily podcast's button (Pro) is an outlined row under the Today card; it is
   not on the canvas.
+- **Progressive disclosure (2026-12-19).** Today's first glance is the session and one figure each
+  for where the reader stands; the rest unfolds in place, one fold at a time. The session's steps
+  are folded at every width (the wide layout no longer lists them open); the week row is folded
+  under Start behind **This week** (remembered in the browser, unfolded by itself while today's
+  tick lands); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
+  tapped, then one objective at a time opens to its squares, with the key and the study guide
+  link; Analytics is **Biggest win**, one sentence with Practice and Read it, the accuracy and
+  the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,
+  drawn underlined (style guide §7.0a).
 - **The week row scrolls** (`weeksAround`), a week at a time, from the first day studied to the
   exam date; a week that isn't this one shows dates in place of the letters. A day picked in it
   takes the session card under its date: a paid plan's concepts for a day ahead (`planDayView`),

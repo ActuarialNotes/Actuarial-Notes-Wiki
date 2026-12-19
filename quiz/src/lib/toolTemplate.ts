@@ -419,3 +419,16 @@ export function keypadValue(text: string): number | null {
   const n = Number(text)
   return Number.isFinite(n) ? n : null
 }
+
+/**
+ * Whether a breadcrumb step leads to the page the reader just left, so the
+ * step can be the browser's Back (scroll and history intact) rather than a new
+ * entry. Same path, and the same practice area: `/tools?area=finance` is not
+ * the whole catalogue, nor the whole catalogue an area of it.
+ */
+export function isCrumbPage(left: string, to: string): boolean {
+  const a = new URL(left, 'https://x.invalid')
+  const b = new URL(to, 'https://x.invalid')
+  const path = (u: URL) => u.pathname.replace(/\/+$/, '') || '/'
+  return path(a) === path(b) && a.searchParams.get('area') === b.searchParams.get('area')
+}

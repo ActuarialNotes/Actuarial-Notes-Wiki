@@ -47,7 +47,7 @@ export function useDoneReveal(scope: string | null, day: string, done: readonly 
         // check and today's circle are ticks alone).
         if (key.includes(':')) timers.current.push(window.setTimeout(() => playSound('strikeThrough'), revealDelay(i)))
         // The session's own key draws no mark: the celebration's bell is its sound.
-        if (key !== 'session') timers.current.push(window.setTimeout(() => playSound('tick'), revealDelay(i) + REVEAL_LAND_MS))
+        if (key !== 'session') timers.current.push(window.setTimeout(() => playSound('checkOff'), revealDelay(i) + REVEAL_LAND_MS))
       })
     }
     setReveal(prev => {

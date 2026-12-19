@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { AlertCircle, Gem, Loader2, Lock, Sparkles } from 'lucide-react'
+import { AlertCircle, ChevronDown, Gem, Loader2, Lock, Sparkles } from 'lucide-react'
 import { Notice } from '@/components/ui/Notice'
 import { useAuth } from '@/hooks/useAuth'
 import { useGems } from '@/hooks/useGems'
@@ -59,6 +59,7 @@ import {
 } from '@/lib/gemShop'
 import { MAX_STREAK_FREEZES, STREAK_FREEZE_PRICE, daysAway } from '@/lib/gemEconomy'
 import { useGemPace } from '@/hooks/useGemPace'
+import { earnedLines, recentAwards, reasonLabel, spentLines, type LedgerAward, type LedgerLine } from '@/lib/gemLedger'
 import { useStreak } from '@/hooks/useStreak'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
@@ -169,7 +170,7 @@ export default function GemShop() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const { isPro, isBetaTester, loading: subLoading } = useSubscription()
-  const { balance, loading: gemsLoading, refresh: refreshGems } = useGems()
+  const { balance, totalEarned, totalSpent, loading: gemsLoading, refresh: refreshGems } = useGems()
   const { progress } = useExamProgress()
   const [searchParams] = useSearchParams()
 
@@ -193,6 +194,9 @@ export default function GemShop() {
   const [openId, setOpenId] = useState<string | null>(null)
   const [justBought, setJustBought] = useState<string | null>(null)
   const [pinned, setPinned] = useState<string | null>(() => loadGoal())
+  const [ledgerOpen, setLedgerOpen] = useState(false)
+  // Only what the balance buys now (the shelves' tiles in state 'affordable').
+  const [affordOnly, setAffordOnly] = useState(() => searchParams.get('afford') === '1')
 
   const userId = user?.id
   const signedIn = !!user
@@ -273,6 +277,13 @@ export default function GemShop() {
   const goal = signedIn ? savingGoal(ownedIds, balance, pinned, ALL_ITEMS) : null
   const buyable = signedIn ? affordableCount(ownedIds, balance, ALL_ITEMS) : 0
   const stateCtx = { signedIn, owned: ownedIds, wearing, balance, isPro }
+  const filtering = signedIn && affordOnly
+  const shelf = (items: readonly ShopItem[]) => filtering ? items.filter(i => itemState(i, stateCtx) === 'affordable') : items
+  const nothingAffordable = (
+    <p className="py-6 text-center text-[17px]" data-testid="gem-afford-empty">
+      Nothing here is within reach yet.
+    </p>
+  )
 
   function signIn() { navigate('/auth', { state: { from: '/store/gems' } }) }
 
@@ -394,15 +405,20 @@ export default function GemShop() {
       to="/store"
       label="Store"
       testId="gem-shop"
+      sticky
       trailing={signedIn && (
-        <span
-          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3.5 text-[17px] font-bold tabular-nums"
-          aria-label={`${balance} gems`}
+        <button
+          type="button"
+          onClick={() => setLedgerOpen(true)}
+          aria-haspopup="dialog"
+          className={cn('inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3.5 text-[17px] font-bold tabular-nums', FOCUS)}
+          aria-label={`${balance} gems. Where they came from and went`}
           data-testid="gem-balance"
         >
           <Gem className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden="true" />
           {gemsLoading ? '…' : <AnimatedNumber value={balance} />}
-        </span>
+          <ChevronDown className="-mr-1 h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        </button>
       )}
     >
       <div className="flex flex-col gap-7 px-5 pb-[calc(var(--place-bar-height,0px)+3rem)] pt-4">
@@ -446,6 +462,8 @@ export default function GemShop() {
             pace={pace}
             buyable={buyable}
             complete={tally.owned === tally.total}
+            showing={affordOnly}
+            onShowAffordable={() => { setAffordOnly(true); if (shownTab === 'banners') setActiveTab('characters') }}
             onOpen={id => setOpenId(id)}
             onUnpin={() => pin(null)}
           />
@@ -453,6 +471,7 @@ export default function GemShop() {
 
         {/* The shelf. */}
         <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-2">
           <div role="group" aria-label="Shelf" className="flex gap-1 self-start rounded-full border-[1.5px] border-foreground p-[3px]">
             {STORE_TABS.map(tab => {
               const on = shownTab === tab.value
@@ -469,35 +488,55 @@ export default function GemShop() {
               )
             })}
           </div>
+          {signedIn && shownTab !== 'banners' && (
+            <button
+              type="button"
+              aria-pressed={affordOnly}
+              onClick={() => setAffordOnly(on => !on)}
+              data-testid="gem-afford-filter"
+              className={cn(
+                'flex h-[42px] items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[15px] tabular-nums',
+                FOCUS,
+                affordOnly ? 'bg-foreground font-bold text-ground' : 'font-semibold',
+              )}
+            >
+              Can afford
+              <span className={cn('font-bold', !affordOnly && 'opacity-70')}>{buyable}</span>
+            </button>
+          )}
+          </div>
 
           {shownTab === 'characters' && (
             <div className="flex flex-col gap-7">
               <section aria-labelledby="gem-characters" className="flex flex-col gap-3">
                 <ShelfHeading id="gem-characters" title="Characters" count={collection(ownedIds, REAL_CHARACTERS)} />
+                {shelf(REAL_CHARACTERS).length === 0 ? nothingAffordable : (
                 <div className="grid grid-cols-3 gap-2.5">
-                  {REAL_CHARACTERS.map(item => (
+                  {shelf(REAL_CHARACTERS).map(item => (
                     <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
                   ))}
                 </div>
+                )}
               </section>
-              <MythicalShelf
+              {(!filtering || shelf(MYTHICAL_CHARACTERS).length > 0) && <MythicalShelf
                 open={mythOpen}
                 opening={mythOpening}
                 collected={collection(ownedIds, REAL_CHARACTERS).owned}
-                tiles={MYTHICAL_CHARACTERS.map(item => (
+                tiles={shelf(MYTHICAL_CHARACTERS).map(item => (
                   <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
                 ))}
-              />
+              />}
             </div>
           )}
 
           {shownTab === 'skins' && (
             <div className="flex flex-col gap-6">
-              {SHOP_FAMILIES.map(family => (
+              {filtering && SHOP_FAMILIES.every(f => shelf(f.items).length === 0) && nothingAffordable}
+              {SHOP_FAMILIES.filter(f => shelf(f.items).length > 0).map(family => (
                 <section key={family.animal} aria-labelledby={`gem-family-${family.animal}`} className="flex flex-col gap-3">
                   <ShelfHeading id={`gem-family-${family.animal}`} title={family.name} count={collection(ownedIds, family.items)} />
                   <div className="grid grid-cols-3 gap-2.5">
-                    {family.items.map(item => (
+                    {shelf(family.items).map(item => (
                       <ItemTile
                         key={item.id}
                         item={item}
@@ -514,13 +553,16 @@ export default function GemShop() {
 
           {shownTab === 'items' && (
             <div className="flex flex-col gap-6">
+              {filtering && shelf(ACCESSORY_ITEMS).length === 0 && nothingAffordable}
               {SLOTS.map(({ slot, title }) => {
-                const shelf = ACCESSORY_ITEMS.filter(i => i.accessory!.slot === slot)
+                const slotItems = ACCESSORY_ITEMS.filter(i => i.accessory!.slot === slot)
+                const shown = shelf(slotItems)
+                if (shown.length === 0) return null
                 return (
                   <section key={slot} aria-labelledby={`gem-slot-${slot}`} className="flex flex-col gap-3">
-                    <ShelfHeading id={`gem-slot-${slot}`} title={title} count={collection(ownedIds, shelf)} />
+                    <ShelfHeading id={`gem-slot-${slot}`} title={title} count={collection(ownedIds, slotItems)} />
                     <div className="grid grid-cols-3 gap-2.5">
-                      {shelf.map(item => (
+                      {shown.map(item => (
                         <ItemTile key={item.id} item={item} state={itemState(item, stateCtx)} onOpen={() => setOpenId(item.id)} />
                       ))}
                     </div>
@@ -572,6 +614,17 @@ export default function GemShop() {
           </RowGroup>
         )}
       </div>
+
+      {ledgerOpen && signedIn && (
+        <GemLedgerPopup
+          userId={userId!}
+          balance={balance}
+          totalEarned={totalEarned}
+          totalSpent={totalSpent}
+          owned={ownedIds}
+          onClose={() => setLedgerOpen(false)}
+        />
+      )}
 
       {openItem && (
         <ItemPopup
@@ -713,7 +766,7 @@ function tileWords(item: ShopItem, state: ItemState): string {
 
 /** The next thing out of reach, and how many of the reader's days of study away it is. */
 function GoalCard({
-  goal, pinned, balance, pace, buyable, complete, onOpen, onUnpin,
+  goal, pinned, balance, pace, buyable, complete, showing, onShowAffordable, onOpen, onUnpin,
 }: {
   goal: ShopItem | null
   pinned: boolean
@@ -722,9 +775,29 @@ function GoalCard({
   pace: number | null
   buyable: number
   complete: boolean
+  /** The shelf already shows only what the balance buys. */
+  showing: boolean
+  onShowAffordable: () => void
   onOpen: (id: string) => void
   onUnpin: () => void
 }) {
+  if (!goal && !complete && buyable > 0 && !showing) {
+    return (
+      <button
+        type="button"
+        onClick={onShowAffordable}
+        className={cn(OUTLINE_CARD, OUTLINE_TILE_PRESSABLE, 'flex w-full items-center gap-4 p-5 text-left', FOCUS)}
+        aria-label={`Your gems buy ${buyable === 1 ? 'the next thing' : `${buyable} things`} on the shelf. Show them`}
+        data-testid="gem-goal"
+      >
+        <Sparkles className="h-7 w-7 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">
+          Your gems buy {buyable === 1 ? 'the next thing' : `${buyable} things`} on the shelf.
+        </span>
+        <span className="shrink-0 text-[15px] font-bold underline underline-offset-4">Show</span>
+      </button>
+    )
+  }
   if (!goal) {
     return (
       <section className={cn(OUTLINE_CARD, 'flex items-center gap-4 p-5')} aria-label="Saving for" data-testid="gem-goal">
@@ -1081,5 +1154,111 @@ function FreezeRow({
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : full ? 'Full' : <>Buy for <Price gems={STREAK_FREEZE_PRICE} /></>}
       </Button>
     </div>
+  )
+}
+
+/**
+ * The balance, explained: what the reader has earned and spent, each split by
+ * where it came from or went (lib/gemLedger.ts), and the latest payments.
+ */
+function GemLedgerPopup({
+  userId, balance, totalEarned, totalSpent, owned, onClose,
+}: {
+  userId: string
+  balance: number
+  totalEarned: number
+  totalSpent: number
+  owned: ReadonlySet<string>
+  onClose: () => void
+}) {
+  const [awards, setAwards] = useState<LedgerAward[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      const { data, error } = await supabase
+        .from('gem_awards')
+        .select('reason, amount, created_at, exam')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(1000)
+      if (cancelled) return
+      if (error) { setFailed(true); setAwards([]); return }
+      setAwards((data ?? []) as LedgerAward[])
+    })()
+    return () => { cancelled = true }
+  }, [userId])
+
+  const earned = awards ? earnedLines(failed ? [] : awards, totalEarned) : []
+  const spent = spentLines(owned, totalSpent)
+  const recent = awards ? recentAwards(awards) : []
+  const day = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })
+
+  return (
+    <Popup onClose={onClose} labelledBy="gem-ledger-title" className="sm:max-w-[420px]">
+      <div className="flex flex-col gap-6 px-6 pb-6 pt-4" data-testid="gem-ledger">
+        <div className="text-center">
+          <PopupTitle id="gem-ledger-title">Your gems</PopupTitle>
+          <p className="mt-2 inline-flex items-center gap-2 text-[34px] font-bold tabular-nums leading-none">
+            <Gem className="h-7 w-7" strokeWidth={2.25} aria-hidden="true" />
+            {formatGems(balance)}
+          </p>
+          <p className="mt-2 text-[15px] tabular-nums">
+            {formatGems(totalEarned)} earned, {formatGems(totalSpent)} spent
+          </p>
+        </div>
+
+        <LedgerGroup title="Earned" total={totalEarned} lines={earned} loading={!awards} testId="gem-ledger-earned" />
+        <LedgerGroup title="Spent" total={totalSpent} lines={spent} sign="−" testId="gem-ledger-spent" />
+
+        {recent.length > 0 && (
+          <section className="flex flex-col" aria-label="Latest">
+            <h3 className="mb-1 text-[15px] font-bold">Latest</h3>
+            <ul className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border px-4')}>
+              {recent.map((a, i) => (
+                <li key={i} className="flex min-h-[48px] items-center gap-3 text-[15px]">
+                  <span className="min-w-0 flex-1 truncate">
+                    {reasonLabel(a.reason)}{a.exam ? ` · ${a.exam}` : ''}
+                  </span>
+                  <span className="shrink-0">{day.format(new Date(a.created_at))}</span>
+                  <span className="w-16 shrink-0 text-right font-bold tabular-nums">+{formatGems(a.amount)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {failed && <p className="text-[15px]">The breakdown didn’t load. The totals above are still right.</p>}
+      </div>
+    </Popup>
+  )
+}
+
+function LedgerGroup({
+  title, total, lines, loading = false, sign = '+', testId,
+}: { title: string; total: number; lines: LedgerLine[]; loading?: boolean; sign?: string; testId: string }) {
+  return (
+    <section className="flex flex-col" aria-label={title} data-testid={testId}>
+      <div className="mb-1 flex items-baseline justify-between">
+        <h3 className="text-[15px] font-bold">{title}</h3>
+        <span className="text-[15px] font-bold tabular-nums">{formatGems(total)}</span>
+      </div>
+      <div className={cn(OUTLINE_TILE, 'flex flex-col px-4 py-2')}>
+        {loading ? (
+          <Loader2 className="my-2 h-5 w-5 animate-spin self-center" aria-label="Loading" />
+        ) : lines.length === 0 ? (
+          <p className="py-2 text-[15px]">Nothing yet.</p>
+        ) : lines.map(line => (
+          <div key={line.key} className="py-2">
+            <div className="flex items-baseline justify-between gap-3 text-[15px]">
+              <span className="min-w-0 truncate">
+                {line.label}{line.count > 1 ? <span className="tabular-nums"> · {line.count}</span> : null}
+              </span>
+              <span className="shrink-0 font-semibold tabular-nums">{sign}{formatGems(line.gems)}</span>
+            </div>
+            <Meter ratio={total > 0 ? line.gems / total : 0} className="mt-1.5" />
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }

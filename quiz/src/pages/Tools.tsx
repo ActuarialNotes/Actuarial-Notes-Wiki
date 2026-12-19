@@ -15,7 +15,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, X } from 'lucide-react'
 import { AREAS, decodeRunInput, toolBySlug, toolPath, toolSlug, type PracticeArea, type ToolSpec } from '@/lib/tools'
 import { searchTools } from '@/lib/toolSearch'
 import { CATALOGUE_AREAS, CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
@@ -34,7 +34,7 @@ import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
 import { ToolTemplate, type PinnedAnswer } from '@/components/tools/ToolTemplate'
-import { FROM_PARAM } from '@/lib/toolTemplate'
+import { FROM_PARAM, isCrumbPage } from '@/lib/toolTemplate'
 import { examForConcepts, toolConcept, toolsForExam } from '@/lib/toolExam'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import type { MasteryState } from '@/lib/mastery'
@@ -144,6 +144,21 @@ function Catalogue() {
           </Link>
           <h1 className="text-[22px] font-bold">Tools</h1>
         </header>
+        {/* One practice area, as a breadcrumb opens it: say so, with the way to every tool. */}
+        {area && !searching && (
+          <div className="flex flex-wrap gap-2 pt-3" data-testid="tool-area-filter">
+            <button
+              type="button"
+              aria-pressed
+              onClick={() => setParam('area', null)}
+              aria-label={`${CATALOGUE_AREAS.find(a => a.id === area)?.label ?? area}, show every tool`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-pick px-3.5 text-[15px] font-semibold text-pick-foreground"
+            >
+              {CATALOGUE_AREAS.find(a => a.id === area)?.label ?? area}
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+        )}
 
         {searching ? (
           <div className="pt-5">
@@ -233,14 +248,13 @@ function ToolRow({ spec, query = '', level }: { spec: ToolSpec; query?: string; 
   )
 }
 
-/** A table's first breadcrumb step: Back when the page left was Data Sources, else a link to it. */
-function dataSourcesCrumb(back: Back): Crumb {
-  return back.fromTrail && /^\/data-sources\/?(\?|$)/.test(back.to) ? { label: 'Data Sources', back } : { label: 'Data Sources', to: '/data-sources' }
-}
-
-/** The breadcrumb's first step: Back when the page left was the catalogue, else a link to it. */
-function toolsCrumb(back: Back): Crumb {
-  return back.fromTrail && /^\/tools\/?(\?|$)/.test(back.to) ? { label: 'Tools', back } : { label: 'Tools', to: '/tools' }
+/**
+ * A breadcrumb step up to `to`: the browser's Back when that is the page the
+ * reader just left, else a move up that replaces this page, so the page it
+ * leads to never has this one behind it to come back to.
+ */
+function crumbTo(label: string, to: string, back: Back): Crumb {
+  return back.fromTrail && isCrumbPage(back.to, to) ? { label, back } : { label, to }
 }
 
 /**
@@ -274,11 +288,9 @@ export function ToolPage({ slug }: { slug: string }) {
   const senderPath = sender ? toolPath(sender) : null
   const crumbs: Crumb[] = [
     ...(table
-      ? [dataSourcesCrumb(back)]
-      : [toolsCrumb(back), { label: areaLabel, to: `/tools?area=${spec.area}` }]),
-    ...(sender && senderPath
-      ? [back.fromTrail && back.to.split(/[?#]/)[0] === senderPath ? { label: sender.name, back } : { label: sender.name, to: senderPath }]
-      : []),
+      ? [crumbTo('Data Sources', '/data-sources', back)]
+      : [crumbTo('Tools', '/tools', back), crumbTo(areaLabel, `/tools?area=${spec.area}`, back)]),
+    ...(sender && senderPath ? [crumbTo(sender.name, senderPath, back)] : []),
     { label: spec.name },
   ]
   return (

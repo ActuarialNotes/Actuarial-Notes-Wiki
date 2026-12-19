@@ -10,13 +10,14 @@
 // Practice. The view, the resources layer and the selected node ride the URL.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Network, Plus, Search, X } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
+import { useAnalysisReveal } from '@/hooks/useAnalysisReveal'
 import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
 import { HeaderBack, PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { SwitchMark } from '@/components/you/rows'
@@ -41,10 +42,12 @@ import {
   nodeKind,
   nodeName,
   nodesInView,
+  placeToRestore,
   readExams,
   readGroup,
   readView,
   type GraphGroup,
+  type GraphPlace,
 } from '@/lib/knowledgeGraph'
 import {
   CENTRALITY_ABOUT,
@@ -57,6 +60,7 @@ import {
   relativeScores,
   type CentralityMetric,
 } from '@/lib/graphCentrality'
+import { revealLine, type RevealFrame } from '@/lib/analysisReveal'
 import { cn } from '@/lib/utils'
 
 interface ExamChoice {
@@ -72,6 +76,17 @@ const ROUND_BUTTON = 'flex h-11 w-11 items-center justify-center bg-ground text-
 /** How many concepts the analysis lists and names on the map. */
 const ANALYSIS_TOP = 10
 const TOP_BUTTON = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+/** The graph's address as last left, with the exam in focus then: a plain link back returns to it. */
+const PLACE_KEY = 'actuarial_knowledge_graph_place'
+
+function readPlace(): GraphPlace | null {
+  try {
+    const raw = sessionStorage.getItem(PLACE_KEY)
+    const place = raw ? JSON.parse(raw) as GraphPlace : null
+    return place && typeof place.query === 'string' ? place : null
+  } catch { return null }
+}
 
 export default function KnowledgeGraph() {
   const [params, setParams] = useSearchParams()
@@ -198,8 +213,20 @@ export default function KnowledgeGraph() {
     const scores = centrality[metric]
     const ranked = rankBy(scores, pool, i => nodeName(graph.paths[i]))
     const top = ranked.slice(0, ANALYSIS_TOP).filter(i => scores[i] > 0)
-    return { scores, top, score: relativeScores(scores, pool) }
-  }, [metric, centrality, nodes, faded, focusGroup, groupOf])
+    const inPool = new Set(pool)
+    let linkCount = 0
+    for (let k = 0; k < links.length; k += 2) if (inPool.has(links[k]) && inPool.has(links[k + 1])) linkCount++
+    return { scores, top, score: relativeScores(scores, pool), concepts: pool.length, links: linkCount }
+  }, [metric, centrality, nodes, faded, focusGroup, groupOf, links])
+  // Shown as it is worked out: the squares grow to their scores, then the rows come in one by one.
+  const reveal = useAnalysisReveal(metric, analysis?.top.length ?? 0, `${examKey}|${view}|${focusGroup}|${nodes.length}`)
+  const emphasis = useMemo(() => {
+    if (!analysis) return null
+    if (reveal.step === 'done') return { score: analysis.score, top: analysis.top }
+    const score = new Float32Array(analysis.score.length)
+    for (let i = 0; i < score.length; i++) score[i] = analysis.score[i] * reveal.grow
+    return { score, top: analysis.top.slice(0, reveal.rows) }
+  }, [analysis, reveal.step, reveal.grow, reveal.rows])
   const setMetric = (m: CentralityMetric | null) => update(p => { if (m === null) p.delete('analyze'); else p.set('analyze', m) })
 
   // ─── Find a concept ───────────────────────────────────────────────────────
@@ -251,7 +278,18 @@ export default function KnowledgeGraph() {
     if (selectedPath && selected === null) select(null)
   }, [selectedPath, selected, select])
 
+  // Keep the address, so coming back by a plain link lands where the reader was.
+  const address = params.toString()
+  const [restoreTo, setRestoreTo] = useState(() => address ? null : placeToRestore(readPlace(), activeKey))
+  useEffect(() => { if (restoreTo) setRestoreTo(null) }, [restoreTo])
+  useEffect(() => {
+    if (restoreTo) return
+    try { sessionStorage.setItem(PLACE_KEY, JSON.stringify({ query: address, focus: activeKey } satisfies GraphPlace)) } catch { /* storage full or off */ }
+  }, [address, activeKey, restoreTo])
+
   const graphLabel = `Knowledge graph. ${levelSquaresSummary(nodes.filter(i => nodeKind(graph.paths[i]) === 'concept').map(i => levels[i]), 0)}`
+
+  if (restoreTo) return <Navigate to={`/wiki/graph?${restoreTo}`} replace />
 
   return (
     <div className="flex h-[100dvh] flex-col bg-ground" data-testid="knowledge-graph">
@@ -301,7 +339,9 @@ export default function KnowledgeGraph() {
             testId="knowledge-graph-exam"
             className={TOP_ROW_EDGES}
             profile={false}
-            desk
+            // On a wide screen the rail already names the exam in focus: the row names the exam
+            // only when the graph shows another (a visit, or Exam P for a reader with none).
+            desk={!!exam && exam.key !== activeKey}
           >
             <button
               type="button"
@@ -384,7 +424,7 @@ export default function KnowledgeGraph() {
           groupOf={groupOf}
           clustered={clustered}
           focusGroup={focusGroup}
-          emphasis={analysis ? { score: analysis.score, top: analysis.top } : null}
+          emphasis={emphasis}
         />
         {nodes.length === 0 && (
           <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-muted-foreground">No concepts to show.</p>
@@ -399,6 +439,9 @@ export default function KnowledgeGraph() {
             metric={metric}
             scores={analysis.scores}
             top={analysis.top}
+            reveal={reveal}
+            concepts={analysis.concepts}
+            links={analysis.links}
             levels={levels}
             today={today}
             scope={focusGroup !== null ? groups[focusGroup].name : exam?.label ?? null}
@@ -471,11 +514,16 @@ export default function KnowledgeGraph() {
 /** Centrality analysis at the foot of the map: the measures as chips, what the chosen one finds,
  *  and the concepts it ranks highest, each a row that picks it on the map. */
 function AnalysisPanel({
-  metric, scores, top, levels, today, scope, onMetric, onPick, onClose,
+  metric, scores, top, reveal, concepts, links, levels, today, scope, onMetric, onPick, onClose,
 }: {
   metric: CentralityMetric
   scores: Float64Array
   top: readonly number[]
+  /** How far the analysis has been worked out on screen (lib/analysisReveal.ts). */
+  reveal: RevealFrame
+  /** What it reads: the concepts measured and the links between them. */
+  concepts: number
+  links: number
   levels: readonly MasteryState[]
   today: ReadonlySet<number>
   /** What was analysed: the exam, or the learning objective picked. */
@@ -486,9 +534,12 @@ function AnalysisPanel({
 }) {
   const about = CENTRALITY_ABOUT[metric]
   const max = top.length > 0 ? scores[top[0]] : 0
+  const working = reveal.step !== 'done'
+  const ranked = top.slice(0, reveal.rows)
   return (
     <section
       aria-label="Centrality analysis"
+      aria-busy={working}
       className="absolute inset-x-3 bottom-3 flex max-h-[min(55%,32rem)] flex-col gap-3 rounded-3xl border-[1.5px] border-foreground bg-ground px-[18px] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:bottom-4 lg:left-auto lg:right-4 lg:max-h-[calc(100%-12rem)] lg:w-[400px]"
       data-testid="knowledge-graph-analysis"
     >
@@ -519,18 +570,29 @@ function AnalysisPanel({
       <p className="shrink-0 text-[15px]">
         <span className="font-bold">{about.finds}.</span> {about.how}
       </p>
+      <div className={cn('kg-working shrink-0', working && 'kg-working-on')} aria-hidden={!working}>
+        <div className="min-h-0 overflow-hidden">
+          <p role="status" className="flex items-center gap-2 text-[14px] text-muted-foreground" data-testid="knowledge-graph-working">
+            <span className="kg-working-dots" aria-hidden><span /><span /><span /></span>
+            <span key={reveal.step} className="kg-working-line">{revealLine(reveal.step, CENTRALITY_LABEL[metric], concepts, links)}</span>
+          </p>
+          <span className="mt-2 block h-[3px] overflow-hidden rounded-full bg-foreground/10" aria-hidden>
+            <span className="block h-full origin-left bg-foreground" style={{ transform: `scaleX(${reveal.progress})` }} />
+          </span>
+        </div>
+      </div>
       {top.length === 0 ? (
         <p className="text-[15px] text-muted-foreground">No concept on this map has a link to measure.</p>
       ) : (
         <ol className="-mx-[18px] min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-border" data-testid="knowledge-graph-ranking">
-          {top.map((i, rank) => (
-            <li key={i}>
+          {ranked.map((i, rank) => (
+            <li key={`${metric}-${i}`} className="kg-row-in">
               <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(i)} data-result>
                 <span className="w-5 shrink-0 text-right text-[13px] tabular-nums text-muted-foreground">{rank + 1}</span>
                 <NodeMark node={i} levels={levels} today={today} />
                 <span className="min-w-0 flex-1 truncate">{nodeName(graph.paths[i])}</span>
                 <span className="hidden h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-foreground/10 sm:block" aria-hidden>
-                  <span className="block h-full bg-foreground" style={{ width: `${max > 0 ? (scores[i] / max) * 100 : 0}%` }} />
+                  <span className="kg-bar-fill block h-full origin-left bg-foreground" style={{ width: `${max > 0 ? (scores[i] / max) * 100 : 0}%` }} />
                 </span>
                 <span className="w-12 shrink-0 text-right text-[14px] font-semibold tabular-nums">{formatScore(metric, scores[i])}</span>
               </button>

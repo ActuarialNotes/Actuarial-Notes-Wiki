@@ -31,7 +31,9 @@ the neighbour rows, Next to learn) and a phone's zoom buttons are gone.
 ## 2. One exam, and what More adds
 
 The map shows **the exam in focus** (a visitor with no exam: Exam P). The top row is the way back,
-the **exam switcher** (the app's own, `PlaceTopRow`), **Find** and **More**. An address that names
+the **exam switcher** (the app's own, `PlaceTopRow`), **Find** and **More**. On a wide screen the
+rail already names the exam in focus, so the row drops its switcher there unless the map shows
+another exam (a visit, or Exam P for a reader with none). An address that names
 an exam (`?exams=MAS-I`, the first one it names) opens that exam as a visit; changing the exam in
 the switcher drops it. Exam 6's variants share one map, as they share one progress key.
 
@@ -87,6 +89,15 @@ which reads which page links which (`KnowledgeGraphData.dir`, written by `buildK
 | **Size** | Most connected | Pages in view it links to or is linked from |
 | **Leverage** | Levers | Size × torque |
 
+**The analysis is shown as it is worked out** (`lib/analysisReveal.ts`, pure and tested;
+`hooks/useAnalysisReveal.ts`). The measures are computed at once, but the card paces what it shows:
+a working line under the sentence names each step ("Reading 41 concepts and 104 links", "Measuring
+leverage", "Ranking concepts") over a progress line, the map's squares start small and grow to their
+scores, then the ten rows come in one at a time, each named on the map as its row is written, and the
+working line folds away. About two seconds on opening; switching measures, or changing the map, skips
+the reading and takes about one. It is heard on the desk's own cues: `loading` as it starts, a pencil
+`tick` per row, `loaded` when done. A reader who asked for less motion gets the result at once, silently.
+
 ## 3. The foot and the card
 
 With nothing picked, the foot is one line: **Learned**, "68 of 180" and a bar in the Level 3 / 2 / 1
@@ -133,6 +144,12 @@ at the top right.
   row and back arrow (`useBack({ to: '/wiki' })`); no place bar on a phone (`showsPlaceBar`). The
   whole-vault switch, a visited exam, the resources layer and the selection ride the URL
   (`?view=everything&exams=MAS-I&res=1&node=…`), written with replace.
+- **Its place is kept.** The address is remembered in sessionStorage with the exam in focus, and a
+  plain `/wiki/graph` (the Study Guides row, the rail) redirects to it (`placeToRestore`; the exam,
+  group and concept are dropped if the exam in focus has changed). The canvas keeps the settled
+  layout and camera of the view it left (`savedLayout`, matched by `viewSignature`) and puts them
+  back when that view is drawn again, so leaving and returning lands on the same picture. A view
+  redrawn with the same nodes (levels loading) keeps the map where it is.
 - **The way in**: `components/wiki/KnowledgeGraphRow.tsx`, a `ListRow` under Resources on Study
   Guides' home: *Knowledge graph*, a strip of ten level squares as the exam in focus's mix
   (`levelStrip`) and "214 learned".

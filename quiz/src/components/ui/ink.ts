@@ -21,6 +21,16 @@ import { cn } from '@/lib/utils'
 /** The fill of what is chosen. */
 export const PICK = 'bg-pick text-pick-foreground'
 
+/**
+ * A **parameter**: a value that sets how something on this screen behaves
+ * (a session's length, a span of days), changed where it stands. It is drawn
+ * as the value itself, underlined, with no outline, fill or chevron, so it
+ * never reads as a button to another place or to more information
+ * (style guide §7.0a).
+ */
+export const PARAMETER =
+  'inline-flex items-center rounded-md font-semibold tabular-nums underline decoration-2 underline-offset-[5px] transition-colors hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
 const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 

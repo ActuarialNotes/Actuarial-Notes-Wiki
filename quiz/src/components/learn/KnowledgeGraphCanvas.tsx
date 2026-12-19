@@ -29,6 +29,7 @@ import {
   ringPositions,
   settleStep,
   spread,
+  viewSignature,
   zoomAbout,
   type GraphCamera,
   type GraphGroup,
@@ -38,6 +39,23 @@ import {
 
 /** A view this size or under settles live; a bigger one keeps the build's layout. */
 const LIVE_LIMIT = 700
+
+/**
+ * The map as the reader left it: where every node had settled, the camera and
+ * the selected node, for the view it was laid out for. Kept for the app's
+ * session, so going to another page and coming back lands on the same picture.
+ */
+interface SavedLayout {
+  sig: string
+  x: Float32Array
+  y: Float32Array
+  pinned: Uint8Array
+  anchors: [number, number][]
+  cam: GraphCamera
+  alpha: number
+  selected: number | null
+}
+let savedLayout: SavedLayout | null = null
 
 export interface KnowledgeGraphHandle {
   zoomIn: () => void
@@ -130,6 +148,10 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     dirty: true,
     palette: null as Palette | null,
     anchors: [] as [number, number][],
+    /** The view laid out now (`viewSignature`), null before the first. */
+    viewSig: null as string | null,
+    /** The first fit after a restore is skipped: the camera is the one the reader left. */
+    skipGroupFit: false,
     props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis },
   })
   live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis }
@@ -178,6 +200,31 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const gather = clustered && groups.length > 0
     const linked = nodes.filter(i => degree[i] > 0 || (gather && groupOf[i] >= 0))
     const unlinked = nodes.filter(i => !(degree[i] > 0 || (gather && groupOf[i] >= 0)))
+    const hubsOf = () => linked.filter(i => !faded.has(i) && degree[i] >= 3).sort((a, b) => degree[b] - degree[a]).slice(0, 24)
+    const sig = viewSignature(nodes, clustered, groups.length)
+    // The same view drawn again (levels loaded, say): keep the map where it is.
+    if (sig === L.viewSig) { L.hubs = hubsOf(); L.dirty = true; return }
+    // The view the reader left: put it back as it was, camera and all.
+    const saved = savedLayout
+    if (saved && saved.sig === sig && saved.x.length === s.x.length) {
+      savedLayout = null
+      s.x.set(saved.x); s.y.set(saved.y); s.vx.fill(0); s.vy.fill(0)
+      L.pinned.set(saved.pinned)
+      L.anchors = saved.anchors
+      L.linked = linked
+      L.unlinked = unlinked
+      L.hubs = hubsOf()
+      L.alpha = saved.alpha
+      L.cam = saved.cam
+      L.camTo = null
+      L.viewSig = sig
+      L.skipGroupFit = true
+      // Arriving on another concept than the one left selected: the fit centres on it.
+      L.moved = !(L.follow >= 0 && L.follow !== saved.selected)
+      L.dirty = true
+      return
+    }
+    L.viewSig = sig
     L.pinned.fill(0)
     // Every view starts from the build's layout; a small one then settles,
     // drawing its own nodes together. Reduced motion keeps the layout as it is.
@@ -192,7 +239,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     }
     L.linked = linked
     // The names drawn at rest: the most-linked concepts in view, full strength ones only.
-    L.hubs = linked.filter(i => !faded.has(i) && degree[i] >= 3).sort((a, b) => degree[b] - degree[a]).slice(0, 24)
+    L.hubs = hubsOf()
     L.unlinked = unlinked
     placeRing()
     L.alpha = nodes.length <= LIVE_LIMIT && !reduceMotion() ? 1 : 0
@@ -205,10 +252,27 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
   // A group picked or let go: fit the map to it, or to the whole view.
   useEffect(() => {
     const L = live.current
+    if (L.skipGroupFit) { L.skipGroupFit = false; return }
     L.moved = false
     L.camTo = null
     fit()
   }, [focusGroup, fit])
+
+  // Leaving the page: keep the map as it is for the way back.
+  useEffect(() => () => {
+    const L = live.current, s = L.sim
+    if (!s || L.viewSig === null) return
+    savedLayout = {
+      sig: L.viewSig,
+      x: Float32Array.from(s.x),
+      y: Float32Array.from(s.y),
+      pinned: Uint8Array.from(L.pinned),
+      anchors: L.anchors,
+      cam: L.camTo ?? L.cam,
+      alpha: L.alpha,
+      selected: L.props.selected,
+    }
+  }, [])
 
   useImperativeHandle(ref, () => ({
     zoomIn: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1.4); L.dirty = true },

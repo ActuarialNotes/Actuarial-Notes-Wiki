@@ -133,6 +133,12 @@ at the top right.
   row and back arrow (`useBack({ to: '/wiki' })`); no place bar on a phone (`showsPlaceBar`). The
   whole-vault switch, a visited exam, the resources layer and the selection ride the URL
   (`?view=everything&exams=MAS-I&res=1&node=…`), written with replace.
+- **Its place is kept.** The address is remembered in sessionStorage with the exam in focus, and a
+  plain `/wiki/graph` (the Study Guides row, the rail) redirects to it (`placeToRestore`; the exam,
+  group and concept are dropped if the exam in focus has changed). The canvas keeps the settled
+  layout and camera of the view it left (`savedLayout`, matched by `viewSignature`) and puts them
+  back when that view is drawn again, so leaving and returning lands on the same picture. A view
+  redrawn with the same nodes (levels loading) keeps the map where it is.
 - **The way in**: `components/wiki/KnowledgeGraphRow.tsx`, a `ListRow` under Resources on Study
   Guides' home: *Knowledge graph*, a strip of ten level squares as the exam in focus's mix
   (`levelStrip`) and "214 learned".

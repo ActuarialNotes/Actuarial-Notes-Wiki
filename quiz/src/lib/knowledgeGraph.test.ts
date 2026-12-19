@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import {
+  placeToRestore,
+  viewSignature,
   conceptGraphHref,
   adjacency,
   buildKnowledgeGraph,
@@ -224,5 +226,27 @@ describe('conceptGraphHref', () => {
   })
   it('opens a concept on no syllabus on the whole vault', () => {
     expect(conceptGraphHref('Bayes Theorem')).toBe('/wiki/graph?view=everything&node=Concepts%2FBayes+Theorem.md')
+  })
+})
+
+describe('placeToRestore', () => {
+  it('returns the address left, or nothing when there was none', () => {
+    expect(placeToRestore(null, 'FM')).toBeNull()
+    expect(placeToRestore({ query: '', focus: 'FM' }, 'FM')).toBeNull()
+    expect(placeToRestore({ query: 'group=2&node=Concepts%2FLoans', focus: 'FM' }, 'FM')).toBe('group=2&node=Concepts%2FLoans')
+  })
+  it('drops the exam, group and concept once the exam in focus has changed', () => {
+    expect(placeToRestore({ query: 'group=2&node=x&res=1', focus: 'FM' }, 'P')).toBe('res=1')
+    expect(placeToRestore({ query: 'group=2', focus: 'FM' }, 'P')).toBeNull()
+    // Not known yet: kept.
+    expect(placeToRestore({ query: 'group=2', focus: 'FM' }, null)).toBe('group=2')
+  })
+})
+
+describe('viewSignature', () => {
+  it('tells views apart by their nodes and grouping', () => {
+    expect(viewSignature([1, 2], true, 3)).toBe(viewSignature([1, 2], true, 3))
+    expect(viewSignature([1, 2], true, 3)).not.toBe(viewSignature([1, 2], false, 3))
+    expect(viewSignature([1, 2], true, 3)).not.toBe(viewSignature([1, 3], true, 3))
   })
 })

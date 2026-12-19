@@ -33,6 +33,7 @@ import {
   withLength,
   type ConceptStanding,
   type SessionFacts,
+  finishedSummary,
 } from './todaySession'
 import { EXAM_PACE } from './quizTiming'
 
@@ -492,5 +493,20 @@ describe('the plan\'s tick', () => {
     expect(planTickPct(null)).toBeNull()
     expect(planTickPct({ dayNumber: 5, totalDays: 10, status: 'target_passed' })).toBeNull()
     expect(planTickPct({ dayNumber: 5, totalDays: 10, status: 'review_mode' })).toBeNull()
+  })
+})
+
+describe('finishedSummary', () => {
+  const step = (kind: 'fix' | 'learn' | 'review', achieved: number) =>
+    ({ kind, items: [], count: achieved, of: null, attempted: achieved, achieved, finished: true })
+  it('says what each step got done, in order', () => {
+    expect(finishedSummary([step('fix', 1), step('learn', 1), step('review', 2)]))
+      .toBe('You fixed 1 mistake, learned 1 concept and reviewed 2 concepts.')
+  })
+  it('leaves out a step with nothing got right', () => {
+    expect(finishedSummary([step('fix', 0), step('review', 3)])).toBe('You reviewed 3 concepts.')
+  })
+  it('falls back when nothing was got right', () => {
+    expect(finishedSummary([step('fix', 0)])).toBe("You worked through today's plan.")
   })
 })

@@ -623,6 +623,24 @@ export function countsSummary(counts: SessionCounts): string {
   return line[0].toUpperCase() + line.slice(1)
 }
 
+/**
+ * "You fixed 1 mistake, learned 1 concept and reviewed 2.": what the session
+ * got done, for the popup that marks it done. Counts what was got right, so a
+ * day wrapped up with misses left says only what was fixed.
+ */
+export function finishedSummary(steps: readonly SessionStep[]): string {
+  const parts: string[] = []
+  for (const step of steps) {
+    if (step.achieved === 0) continue
+    if (step.kind === 'fix') parts.push(`fixed ${plural(step.achieved, 'mistake')}`)
+    else if (step.kind === 'learn') parts.push(`learned ${plural(step.achieved, 'concept')}`)
+    else parts.push(`reviewed ${plural(step.achieved, 'concept')}`)
+  }
+  if (parts.length === 0) return "You worked through today's plan."
+  const line = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
+  return `You ${line}.`
+}
+
 // ── The week ─────────────────────────────────────────────────────────────────
 
 export type WeekDayState = 'studied' | 'today' | 'open'

@@ -2,7 +2,8 @@
 // length, one progress bar, up to three steps that unfold their
 // concepts in place, and Start, the screen's one filled button. Once
 // everything has been got right it is the Done state: the bar full and the
-// steps as Fixed / Learned / Reviewed. Once everything has been tried, "Wrap up
+// steps as Fixed / Learned / Reviewed (the header has no check: the first
+// time Done is reached Today plays `SessionCelebration`). Once everything has been tried, "Wrap up
 // today" under Start reaches Done with misses left, shown as "Fixed 1 of 2".
 // Either way, "Fix the N you missed" when something was missed today.
 //
@@ -116,11 +117,8 @@ export function SessionCard({
     >
       <div className={cn('flex min-h-9 items-center justify-between transition-opacity lg:min-h-10', dim && 'opacity-30')}>
         <h1 className="text-xl font-bold lg:text-[26px]">{otherDay ? otherDay.title : 'Today'}</h1>
-        {otherDay ? null : view.finished ? (
-          <span className="flex" {...revealProps(reveal?.get('session'))}>
-            <CheckMark className="done-mark h-8 w-8 text-foreground" label="Today's session is done" />
-          </span>
-        ) : (
+        {/* Done is said by the celebration and the struck steps, not a check here. */}
+        {otherDay || view.finished ? null : (
           <Button
             variant="edge"
             size="sm"

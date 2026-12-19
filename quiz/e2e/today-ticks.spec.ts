@@ -57,3 +57,46 @@ test('a tick new since Today was last open lands once, and is still on the next 
   await expect(page.locator('.done-reveal')).toHaveCount(0)
   await expect(page.getByTestId('today-week').getByRole('button', { name: /today, studied/ })).toHaveCount(0)
 })
+
+test('the session newly done is celebrated once: confetti, a popup, and no check in the header', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-07T10:00:00'))
+  await signIn(page, { pro: false, examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2027-01-14' }] })
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('actuarial_session_length_v1')) {
+      localStorage.setItem('actuarial_session_length_v1', JSON.stringify({ everyDay: 10 }))
+    }
+  })
+  await page.goto('/dashboard')
+  const card = page.getByTestId('today-session')
+  await expect(card.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+
+  // Every concept in today's session got right.
+  await page.evaluate(userId => {
+    const key = Object.keys(localStorage).find(k => k.endsWith(`:${userId}:P`) && k.includes('session'))
+    const stored = JSON.parse(localStorage.getItem(key!)!) as { learn: string[]; review: string[] }
+    const at = new Date().toISOString()
+    const mastery: Record<string, unknown> = {}
+    for (const name of [...stored.learn, ...stored.review]) {
+      mastery[`P::${name}`] = {
+        user_id: userId, exam_id: 'P', concept_slug: name, state: 'level1',
+        correct_count: 1, incorrect_streak: 0, hard_correct_count: 0,
+        last_correct_at: at, last_attempted_at: at,
+      }
+    }
+    localStorage.setItem('actuarial_local_mastery_v1', JSON.stringify(mastery))
+  }, USER_ID)
+
+  await page.reload()
+  const popup = page.getByRole('dialog', { name: "Today's session is done" })
+  await expect(popup).toBeVisible({ timeout: 30_000 })
+  await expect(page.locator('.today-confetti').first()).toBeAttached()
+  await expect(card.getByRole('img', { name: "Today's session is done" })).toHaveCount(0)
+  await popup.getByRole('button', { name: 'Done' }).click()
+  await expect(popup).toHaveCount(0)
+
+  // Seen: the next visit doesn't celebrate again.
+  await page.reload()
+  await expect(card).toBeVisible({ timeout: 30_000 })
+  await page.waitForTimeout(2_500)
+  await expect(page.getByRole('dialog', { name: "Today's session is done" })).toHaveCount(0)
+})

@@ -21,6 +21,9 @@ import { NavProgressBar } from '@/components/NavProgressBar'
 import { chapterAt } from '@/lib/pdfChapters'
 import { zoomCue } from '@/lib/soundInteractions'
 import { pdfDownloadUrl, pdfProxyUrl, pdfSourceHost } from '@/lib/examPdf'
+import { registerClipSource } from '@/lib/clipExtract'
+import { pdfItemBox, splitRun, wordInside, type ClipWord } from '@/lib/clip'
+import { ClipButton } from '@/components/clip/ClipButton'
 import {
   anchoredScroll,
   canvasPixelRatio,
@@ -183,6 +186,9 @@ export function PdfDocumentView({
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  // The title a clip of this page is filed under, read when the clip is taken.
+  const titleRef = useRef(title)
+  titleRef.current = title
   // The box the page occupies in the layout. It is sized for the zoom the
   // reader has asked for, not for the bitmap inside it, which is what makes the
   // scrollable area grow with the gesture instead of at the end of it.
@@ -437,6 +443,7 @@ export function PdfDocumentView({
     if (!zoomed && renderZoom !== minZoom) return
     let cancelled = false
     let task: { cancel: () => void } | null = null
+    const clipRegistration: { off: (() => void) | null } = { off: null }
     setRendering(true)
     setPageError(null)
 
@@ -499,6 +506,29 @@ export function PdfDocumentView({
         })
         task = renderTask
         await renderTask.promise
+        // The clipping tool reads the page's own text runs, which a canvas
+        // doesn't carry (docs/actuarial-tools.md §20): each placed where it is
+        // drawn, scaled by whatever stretch the zoom has the bitmap under now.
+        if (!cancelled) {
+          clipRegistration.off?.()
+          const pageNumber = clampPage(renderPage, doc.numPages)
+          clipRegistration.off = registerClipSource(canvas, {
+            words: async box => {
+              const content = await pdfPage.getTextContent()
+              const r = canvas.getBoundingClientRect()
+              const k = r.width / viewport.width
+              const words: ClipWord[] = []
+              for (const item of content.items) {
+                if (!('str' in item) || !item.str.trim()) continue
+                const b = pdfItemBox(viewport.transform, item.transform, item.width)
+                const onScreen = { x: r.left + b.x * k, y: r.top + b.y * k, w: b.w * k, h: b.h * k }
+                for (const w of splitRun(item.str, onScreen)) if (wordInside(w, box)) words.push(w)
+              }
+              return words
+            },
+            source: () => ({ title: titleRef.current, document: url, page: pageNumber }),
+          })
+        }
         if (!cancelled) {
           setRendering(false)
           setPageError(null)
@@ -516,8 +546,9 @@ export function PdfDocumentView({
     return () => {
       cancelled = true
       task?.cancel()
+      clipRegistration.off?.()
     }
-  }, [doc, renderPage, renderZoom, containerWidth, pageBase, zoomed, minZoom])
+  }, [doc, renderPage, renderZoom, containerWidth, pageBase, zoomed, minZoom, url])
 
   // Each page starts at its top — landing halfway down page 12 because page 11
   // was scrolled is disorienting. Keyed on the drawn page, so a scrub resets the
@@ -659,6 +690,7 @@ export function PdfDocumentView({
             <Download className="h-5 w-5" />
           </a>
         )}
+        {status === 'ready' && <ClipButton className={HEADER_ICON} />}
         {controls}
       </div>
 

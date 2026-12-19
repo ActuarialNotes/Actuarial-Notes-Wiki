@@ -46,6 +46,8 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { usePageHead } from '@/hooks/usePageHead'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { TOOLS_HEAD, toolHead } from '@/lib/seo'
+import ClipsPage from '@/pages/Clips'
+import { useClips } from '@/stores/clips'
 
 /**
  * Open a tool's method — its concept pages — in the concept popup. The wiki
@@ -66,6 +68,8 @@ export default function Tools() {
   // The Assumptions Bank and the published tables moved to Data Sources; an
   // old link (a share, an agent's app_url) lands there with its run.
   if (slug === 'assumptions') return <Navigate to={`/data-sources${location.search}`} replace />
+  // The clipping tool's saved clips (docs/actuarial-tools.md §20).
+  if (slug === 'clips') return <ClipsPage />
   const spec = slug ? toolBySlug(slug) : undefined
   if (spec && spec.area === 'data') return <Navigate to={`${toolPath(spec)}${location.search}${location.hash}`} replace />
   // One root, as every page has: the popup beside the page in a fragment
@@ -102,6 +106,7 @@ function Catalogue() {
   const results = useMemo(() => searchTools(query, area), [query, area])
   const searching = query.trim().length > 0
   const back = useBack({ to: '/apply', label: 'Apply' })
+  const clipCount = useClips(st => st.clips.length)
 
   // The exam in focus, and the tools its syllabus covers (`lib/toolExam.ts`).
   const { active } = useExamInFocus()
@@ -167,7 +172,13 @@ function Catalogue() {
               )
             })}
             {/* The published tables and figures a calculator reads from are a page of their own. */}
-            {!area && <ApplyRow to="/data-sources" label="Data Sources" testId="data-sources-row" />}
+            {/* …and what the reader clipped off any page, to use in a tool (§20). */}
+            {!area && (
+              <div>
+                <ApplyRow to="/data-sources" label="Data Sources" testId="data-sources-row" />
+                <ApplyRow to="/tools/clips" label="Clips" value={clipCount ? String(clipCount) : undefined} testId="clips-row" />
+              </div>
+            )}
           </div>
         )}
       </div>

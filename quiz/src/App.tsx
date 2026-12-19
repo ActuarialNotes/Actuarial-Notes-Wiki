@@ -27,6 +27,7 @@ import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
 import { CreditCheckerHost } from '@/components/credits/CreditCheckerHost'
 import { YourPathHost } from '@/components/credits/YourPathHost'
 import { FeedbackHost } from '@/components/feedback/FeedbackHost'
+import { ClipHost } from '@/components/clip/ClipHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
@@ -759,6 +760,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             <ErrorBoundary fallback={null}><YourPathHost /></ErrorBoundary>
             {/* Send feedback, from the profile menu, the rail and Help. */}
             <ErrorBoundary fallback={null}><FeedbackHost /></ErrorBoundary>
+            {/* The clipping tool: a box drawn over any page, read for a tool (docs/actuarial-tools.md §20). */}
+            <ErrorBoundary fallback={null}><ClipHost /></ErrorBoundary>
             {/* Today's plan in the exam in focus's colour, on every screen. */}
             <PlanTint />
             <PracticeOverlayHost />

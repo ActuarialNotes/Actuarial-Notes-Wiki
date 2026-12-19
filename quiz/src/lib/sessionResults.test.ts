@@ -4,6 +4,7 @@ import {
   askLine,
   ceremonyMoves,
   conceptName,
+  conceptFillPlan,
   conceptRows,
   type ConceptStanding,
   levelledUp,
@@ -187,5 +188,33 @@ describe('Your concepts (conceptRows)', () => {
     ])
     expect(rows).toHaveLength(1)
     expect(rows[0].to).toBe('level3')
+  })
+})
+
+describe('Your concepts, played in turn (conceptFillPlan)', () => {
+  const st = (over: Partial<ConceptStanding>): ConceptStanding => ({
+    conceptSlug: 'Alpha', from: 'level1', to: 'level1', pointsBefore: 1, pointsAfter: 1, missed: false, ...over,
+  })
+
+  it('fills each row that gained, in order, a level up landing on the climbing note', () => {
+    const rows = conceptRows([
+      st({ conceptSlug: 'Up', from: 'level1', to: 'level2', pointsBefore: 1.5, pointsAfter: 2 }),
+      st({ conceptSlug: 'Half', pointsAfter: 1.5 }),
+      st({ conceptSlug: 'Miss', missed: true }),
+    ])
+    expect(rows[0].fromToward).toBe(0.5)
+    const { steps, totalMs } = conceptFillPlan(rows)
+    expect(steps.map(s => [rows[s.row].conceptSlug, s.cue])).toEqual([['Up', 'levelUpStep'], ['Half', 'tick']])
+    expect(steps[0].startMs).toBe(300)
+    expect(steps[0].landMs).toBe(300 + 520)
+    // The level up's new square pops in before the next row fills.
+    expect(steps[1].startMs).toBe(300 + 520 + 420)
+    expect(totalMs).toBe(steps[1].landMs + 120)
+  })
+
+  it('plays only the rows shown, and nothing when nothing gained', () => {
+    const rows = conceptRows([st({ conceptSlug: 'A', pointsAfter: 1.5 }), st({ conceptSlug: 'B', pointsAfter: 1.5 })])
+    expect(conceptFillPlan(rows, 1).steps).toHaveLength(1)
+    expect(conceptFillPlan(conceptRows([st({ missed: true })]))).toEqual({ steps: [], totalMs: 0 })
   })
 })

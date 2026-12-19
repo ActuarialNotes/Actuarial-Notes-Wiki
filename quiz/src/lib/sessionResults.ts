@@ -65,6 +65,8 @@ export interface ConceptRow {
   gain: string
   /** How far toward the next level, 0 to 1, for the square's fill. */
   toward: number
+  /** The same before the quiz, on the `from` level: where the fill starts. */
+  fromToward: number
   /** Where it stands: "Level 3 tomorrow", "½ point to Level 2", "Down from Level 3". */
   note: string
 }
@@ -116,8 +118,50 @@ export function conceptRows(standings: readonly ConceptStanding[] | undefined): 
       to: s.to,
       gain: pointsGain(s.pointsAfter - s.pointsBefore),
       toward: s.to === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsAfter - levelNumber(s.to))),
+      fromToward: s.from === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsBefore - levelNumber(s.from))),
       note: standingNote(s),
     }))
+}
+
+/** A pause after the list comes into view, so the eye lands before the first square fills. */
+export const CONCEPT_FILL_LEAD_IN_MS = 300
+/** How long one square takes to fill. */
+export const CONCEPT_FILL_MS = 520
+/** The gap after a row that only gained points, before the next fills. */
+const CONCEPT_FILL_GAP_MS = 120
+/** After a level up: the new square and its tick pop in, then the next row. */
+const CONCEPT_LEVEL_UP_MS = 420
+
+/** One row's part in the fill: when it starts, when it lands and what it plays then. */
+export interface ConceptFillStep {
+  /** Row index in the list. */
+  row: number
+  /** When the square starts filling, from the list coming into view. */
+  startMs: number
+  /** When the fill lands: the cue plays, and a level up's new square pops in. */
+  landMs: number
+  /** The pencil `tick` for points, the climbing `levelUpStep` for a level up. */
+  cue: 'tick' | 'levelUpStep'
+}
+
+/**
+ * Your concepts, played in turn (the rows shown before Show more): each row
+ * whose points went up fills its square from where it stood to where it
+ * stands, one after another, a level up's square filling to the top before
+ * the new level pops in beside it. A row that missed or went down doesn't
+ * play. `totalMs` is when the last one has settled, for what plays next.
+ */
+export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length): { steps: ConceptFillStep[]; totalMs: number } {
+  const steps: ConceptFillStep[] = []
+  let at = CONCEPT_FILL_LEAD_IN_MS
+  rows.slice(0, shown).forEach((row, i) => {
+    const up = isLevelUp(row)
+    if (!up && !row.gain) return
+    const landMs = at + CONCEPT_FILL_MS
+    steps.push({ row: i, startMs: at, landMs, cue: up ? 'levelUpStep' : 'tick' })
+    at = landMs + (up ? CONCEPT_LEVEL_UP_MS : CONCEPT_FILL_GAP_MS)
+  })
+  return { steps, totalMs: steps.length ? at : 0 }
 }
 
 /** A concept's name as a page shows it, from a `wiki_link` entry or a slug. */

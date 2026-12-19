@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useSyncExternalStore } from 'react'
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import bank from 'virtual:assumption-bank'
 import { ChevronLeft, ChevronRight, ExternalLink, Plus, X } from 'lucide-react'
@@ -34,6 +34,7 @@ import {
   itemSubtitle,
   needOptions,
   publisherOptions,
+  publisherShelf,
   readCatalogueFilters,
   regionOptions,
   setsOfResource,
@@ -201,6 +202,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
   const types = useMemo(() => typeOptions(ITEMS, filters), [filters])
   const regions = useMemo(() => regionOptions(ITEMS, filters), [filters])
   const publishers = useMemo(() => publisherOptions(ITEMS, filters), [filters])
+  const shelf = useMemo(() => (entity ? [] : publisherShelf(ITEMS, filters)), [entity, filters])
   const everything = useMemo(() => filterCatalogue(ITEMS, filters, 'need').length, [filters])
 
   const choose = useCallback(
@@ -314,6 +316,8 @@ function Catalogue({ entityId }: { entityId: string | null }) {
             ))}
           </div>
         </section>
+
+        {shelf.length > 0 && <PublisherShelf shelf={shelf} onChoose={choosePublisher} />}
 
         <div className="flex flex-wrap items-center gap-2 border-y border-border py-2" data-testid="catalogue-filters">
           <div role="group" aria-label="Type" className="inline-flex gap-0.5 rounded-full border-[1.5px] border-foreground p-0.5">
@@ -456,7 +460,7 @@ function withoutItem(params: URLSearchParams): string {
   return rest.toString()
 }
 
-/** One item: its type, its name over who published it, where and when, and its value. */
+/** One item: its publisher's logo, its name over its type, who published it, where and when, and its value. */
 function CatalogueRow({ item, selected, onOpen }: { item: CatalogueItem; selected: boolean; onOpen: () => void }) {
   const subtitle = itemSubtitle(item)
   return (
@@ -473,11 +477,16 @@ function CatalogueRow({ item, selected, onOpen }: { item: CatalogueItem; selecte
         data-testid="catalogue-row"
         data-type={item.type}
       >
-        <span className="hidden w-20 shrink-0 text-[13px] font-medium text-foreground sm:block">{item.typeLabel}</span>
+        {item.entity ? (
+          <EntityLogo entity={item.entity} size="md" />
+        ) : (
+          <span aria-hidden className="h-[34px] w-[34px] shrink-0" />
+        )}
         <span className="min-w-0 flex-1">
           <span className={cn('block text-[15px] font-semibold', item.type !== 'document' && !item.ready && 'font-medium')}>{item.name}</span>
           <span className="block text-[13px] text-foreground">
-            <span className="sm:hidden">{item.typeLabel}{subtitle ? ' · ' : ''}</span>
+            {item.typeLabel}
+            {subtitle ? ' · ' : ''}
             {subtitle}
           </span>
         </span>
@@ -489,6 +498,60 @@ function CatalogueRow({ item, selected, onOpen }: { item: CatalogueItem; selecte
         <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       </button>
     </li>
+  )
+}
+
+/** How many publishers the shelf shows before a row opens the rest. */
+const SHELF_AT = 8
+const SHELF_AT_PHONE = 4
+
+/**
+ * Browse by source: every publisher with something under the other filters,
+ * as its logo, its short name and how many items it has, most first. A tile
+ * opens the publisher's page, the catalogue narrowed to it.
+ */
+function PublisherShelf({ shelf, onChoose }: { shelf: { entity: SourceEntity; count: number }[]; onChoose: (id: string) => void }) {
+  const [open, setOpen] = useState(false)
+  const shown = open ? shelf : shelf.slice(0, SHELF_AT)
+  return (
+    <section aria-label="Publishers" className="space-y-2" data-testid="catalogue-publishers">
+      <h2 className="text-[15px] font-bold text-foreground">Who published it?</h2>
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {shown.map(({ entity, count }, i) => (
+          // A phone shows the first four until the rest are opened, so the list isn't pushed off the screen.
+          <li key={entity.id} className={cn(!open && i >= SHELF_AT_PHONE && 'max-sm:hidden')}>
+            <button
+              type="button"
+              onClick={() => onChoose(entity.id)}
+              title={entity.name}
+              data-sound="open"
+              className={cn(OUTLINE_TILE, 'flex w-full items-center gap-2.5 px-2.5 py-2 text-left transition-colors hover:bg-foreground/5')}
+              data-testid={`catalogue-publisher-${entity.id}`}
+            >
+              <EntityLogo entity={entity} size="md" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold">{entity.short}</span>
+                <span className="block text-[13px] tabular-nums text-foreground">
+                  {count} {count === 1 ? 'item' : 'items'}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {shelf.length > SHELF_AT_PHONE && (
+        <button
+          type="button"
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
+          className={cn('inline-flex h-9 items-center gap-1 px-1 text-[15px] font-semibold text-foreground hover:underline', shelf.length <= SHELF_AT && 'sm:hidden')}
+          data-testid="catalogue-publishers-more"
+        >
+          {open ? 'Fewer publishers' : `All ${shelf.length} publishers`}
+          <ChevronRight className={cn('h-4 w-4 transition-transform', open && '-rotate-90', !open && 'rotate-90')} aria-hidden />
+        </button>
+      )}
+    </section>
   )
 }
 

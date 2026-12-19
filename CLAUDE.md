@@ -2742,7 +2742,8 @@ the bank and the source catalogue: a **value** (a bank figure; a figure per acci
 row), a **table** (a document a tool reads, `SourceResource.tool`, or whose own table a workflow
 takes, `.table`) or a **document** (the rest). The page leads with **what the model needs**
 (`DATA_NEEDS`: trend and inflation, loss development, expenses and profit, mortality, interest
-rates, capital, company results), then one row of filters — the Type switch, Region, Publisher,
+rates, capital, company results), then **Who published it?** — the publishers as logo tiles
+with their counts, each opening its page (`publisherShelf`) — then one row of filters — the Type switch, Region, Publisher,
 **Ready to use**, My Library — and **the frame never changes**: a filter changes the rows and
 nothing else, and all of it rides the query (`?need=…&type=…&region=…&ready=1&set=…&item=…`).
 A row opens **beside the list** (`components/datasources/CatalogueDetail.tsx`; a sheet below

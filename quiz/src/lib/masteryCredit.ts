@@ -229,3 +229,42 @@ export function laterAnswer(a: string | undefined, b: string | undefined): strin
   if (!b) return a
   return a > b ? a : b
 }
+
+/**
+ * What a right answer on `q` gives each of `concepts` (concept names, any
+ * case), for a list of questions shown for those concepts: a concept's
+ * practice, a search filtered to it, its Learning Progress. A concept the
+ * question isn't tagged with is left out, since an answer gives it nothing.
+ */
+export function pointsForConcepts(
+  q: Pick<CreditSource, 'wiki_link' | 'credited'>,
+  concepts: Iterable<string>,
+  practised: ReadonlySet<string> = new Set(),
+): { concept: string; credit: number }[] {
+  const byKey = new Map(conceptCredits(q, practised).map(c => [linkKey(c.link), c.credit]))
+  const out: { concept: string; credit: number }[] = []
+  const seen = new Set<string>()
+  for (const concept of concepts) {
+    const key = linkKey(concept)
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    const credit = byKey.get(key)
+    if (credit !== undefined) out.push({ concept, credit })
+  }
+  return out
+}
+
+/** The concepts a quiz started from a list filtered on `concepts` practises, as `practisedConcepts` reads them. */
+export function practisedSet(concepts: Iterable<string>): Set<string> {
+  return new Set([...concepts].map(linkKey).filter(Boolean))
+}
+
+/** "+1 pt" for a full point, "+½ pt" for half. */
+export function creditShort(credit: number): string {
+  return credit >= FULL_CREDIT ? '+1 pt' : '+½ pt'
+}
+
+/** "1 point" or "half a point", for a screen reader and a title. */
+export function creditWords(credit: number): string {
+  return credit >= FULL_CREDIT ? '1 point' : 'half a point'
+}

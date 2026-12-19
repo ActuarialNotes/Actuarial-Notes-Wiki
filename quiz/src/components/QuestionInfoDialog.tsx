@@ -19,7 +19,7 @@ import type { Question } from '@/lib/parser'
 import { playSound } from '@/lib/soundEngine'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { ConceptPageIcon } from '@/components/ConceptPageIcon'
-import { conceptCredits, FULL_CREDIT } from '@/lib/masteryCredit'
+import { conceptCredits, creditShort, creditWords } from '@/lib/masteryCredit'
 
 /**
  * **Question info** — where the question on screen came from.
@@ -308,12 +308,3 @@ function QuestionConcepts({
   )
 }
 
-/** "+1 pt" for a full point, "+½ pt" for half. */
-function creditShort(credit: number): string {
-  return credit >= FULL_CREDIT ? '+1 pt' : '+½ pt'
-}
-
-/** "1 point" or "half a point", for a screen reader and the row's title. */
-function creditWords(credit: number): string {
-  return credit >= FULL_CREDIT ? '1 point' : 'half a point'
-}

@@ -15,6 +15,7 @@ import type { Question } from '@/lib/parser'
 import { matchedRun, questionPreview } from '@/lib/questionPreview'
 import { cn } from '@/lib/utils'
 import { readingStem } from '@/lib/fillBlanks'
+import { creditShort, creditWords, pointsForConcepts } from '@/lib/masteryCredit'
 
 export const ROW_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 /** A row shows two lines of a question, so the preview is cut to about that much. */
@@ -62,6 +63,32 @@ function Preview({ result, query }: { result: QuestionResult; query: string }) {
       {/^\s/.test(after) && ' '}
       {after.trim() && <MarkdownText inline>{after}</MarkdownText>}
     </>
+  )
+}
+
+/**
+ * What a right answer gives the concepts the list is about: "+1 pt", or one
+ * figure a concept when the list is about several. Nothing when there are none.
+ */
+export function ConceptPoints({ question, concepts, practised }: {
+  question: Question
+  concepts: readonly string[]
+  practised?: ReadonlySet<string>
+}) {
+  const points = pointsForConcepts(question, concepts, practised)
+  if (points.length === 0) return null
+  const words = points.map(p => `${p.concept} ${creditWords(p.credit)}`).join(', ')
+  return (
+    <span
+      className="shrink-0 font-bold tabular-nums"
+      aria-label={`A right answer gives ${words}`}
+      title={`A right answer gives ${words}`}
+      data-testid="concept-points"
+    >
+      {points.length === 1
+        ? creditShort(points[0].credit)
+        : points.map(p => `${creditShort(p.credit)} ${p.concept}`).join(' · ')}
+    </span>
   )
 }
 
@@ -118,6 +145,8 @@ export const QuestionRow = memo(function QuestionRow({
   dot,
   picked,
   onTogglePick,
+  pointConcepts,
+  practised,
 }: {
   result: QuestionResult
   query: string
@@ -126,6 +155,10 @@ export const QuestionRow = memo(function QuestionRow({
   /** Whether it is ticked for practice. */
   picked: boolean
   onTogglePick: (id: string) => void
+  /** The concepts the list is about: each row says what a right answer gives them. */
+  pointConcepts?: readonly string[]
+  /** The concepts a quiz started here practises (lib/masteryCredit.ts): a full point from every question. */
+  practised?: ReadonlySet<string>
 }) {
   const [infoOpen, setInfoOpen] = useState(false)
   const [expanded, setExpanded] = useState(false)
@@ -158,7 +191,12 @@ export const QuestionRow = memo(function QuestionRow({
           ) : null}
           <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
             {!expanded && <span className="line-clamp-2 text-[16px] leading-[1.45]"><Preview result={result} query={query} /></span>}
-            <span className="truncate text-[14px]">{questionMetaLine(result)}</span>
+            <span className="flex min-w-0 items-baseline gap-2 text-[14px]">
+              <span className="min-w-0 truncate">{questionMetaLine(result)}</span>
+              {pointConcepts && pointConcepts.length > 0 && (
+                <ConceptPoints question={question} concepts={pointConcepts} practised={practised} />
+              )}
+            </span>
           </span>
         </button>
         <button

@@ -19,6 +19,10 @@ import {
   practiseQuery,
   pruneSeen,
   withCreditedLinks,
+  pointsForConcepts,
+  practisedSet,
+  creditShort,
+  creditWords,
 } from './masteryCredit'
 import { parseAllQuestions } from './questionParser'
 
@@ -184,5 +188,25 @@ describe('the question bank', () => {
     expect(credited).toBeLessThan(tagged)
     // withCreditedLinks is what parseAllQuestions applies.
     expect(withCreditedLinks(bank)[0].credited).toEqual(bank[0].credited)
+  })
+})
+
+describe('pointsForConcepts', () => {
+  const q = { wiki_link: ['Concepts/Life+Annuity', 'Concepts/Continuous+Annuity'], credited: ['Concepts/Life+Annuity'] }
+  it('gives the main concept a full point and a side tag half', () => {
+    expect(pointsForConcepts(q, ['Continuous Annuity'])).toEqual([{ concept: 'Continuous Annuity', credit: 0.5 }])
+    expect(pointsForConcepts(q, ['life annuity'])).toEqual([{ concept: 'life annuity', credit: 1 }])
+  })
+  it('gives a practised concept a full point', () => {
+    expect(pointsForConcepts(q, ['Continuous Annuity'], practisedSet(['Continuous Annuity'])))
+      .toEqual([{ concept: 'Continuous Annuity', credit: 1 }])
+  })
+  it('leaves out a concept the question is not tagged with', () => {
+    expect(pointsForConcepts(q, ['Bayes Theorem'])).toEqual([])
+  })
+  it('words a credit', () => {
+    expect(creditShort(1)).toBe('+1 pt')
+    expect(creditShort(0.5)).toBe('+½ pt')
+    expect(creditWords(0.5)).toBe('half a point')
   })
 })

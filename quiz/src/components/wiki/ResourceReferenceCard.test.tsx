@@ -101,6 +101,14 @@ describe('ResourceReferenceCard', () => {
     expect(foot(ROSS)).toContain('Get a copy')
   })
 
+  it('keeps a web link’s label on one line', () => {
+    const page = ASOP.replace(/Available from: ".*"/, 'Available from: "https://www.ccir-ccrra.org/report"')
+    const html = renderToStaticMarkup(<ResourceCopyAction meta={parseResourceMeta(page)} main />)
+    expect(html).toContain('View on ccir-ccrra.org')
+    expect(html).toContain('whitespace-nowrap')
+    expect(html).toContain('truncate')
+  })
+
   it('groups the exams under On the syllabus and the facts in one strip', () => {
     const html = render(ROSS, 'Ross')
     expect(html).toContain('On the syllabus')

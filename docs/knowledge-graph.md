@@ -87,6 +87,15 @@ which reads which page links which (`KnowledgeGraphData.dir`, written by `buildK
 | **Size** | Most connected | Pages in view it links to or is linked from |
 | **Leverage** | Levers | Size × torque |
 
+**The analysis is shown as it is worked out** (`lib/analysisReveal.ts`, pure and tested;
+`hooks/useAnalysisReveal.ts`). The measures are computed at once, but the card paces what it shows:
+a working line under the sentence names each step ("Reading 41 concepts and 104 links", "Measuring
+leverage", "Ranking concepts") over a progress line, the map's squares start small and grow to their
+scores, then the ten rows come in one at a time, each named on the map as its row is written, and the
+working line folds away. About two seconds on opening; switching measures, or changing the map, skips
+the reading and takes about one. It is heard on the desk's own cues: `loading` as it starts, a pencil
+`tick` per row, `loaded` when done. A reader who asked for less motion gets the result at once, silently.
+
 ## 3. The foot and the card
 
 With nothing picked, the foot is one line: **Learned**, "68 of 180" and a bar in the Level 3 / 2 / 1

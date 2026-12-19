@@ -80,3 +80,11 @@ export function figureScore(grades: readonly FigureGrade[]): { correct: number; 
     total: grades.length,
   }
 }
+
+/** How far a figures brief's answers are: what the Deliver tab, the Work view's bar and the foot say. */
+export function figuresProgress(attempt: { answers: Record<string, string> }, projectCase: { questions: readonly { id: string; figure?: { unit: FigureUnit } }[] }) {
+  const figures = projectCase.questions.filter(q => q.figure)
+  const filled = figures.filter(q => parseFigure(attempt.answers[q.id] ?? '', q.figure!.unit) !== null).length
+  const noteWords = (attempt.answers.note ?? '').trim().split(/\s+/).filter(Boolean).length
+  return { total: figures.length, filled, noteWords, ready: filled === figures.length && noteWords > 0 }
+}

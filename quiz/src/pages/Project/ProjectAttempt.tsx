@@ -8,7 +8,9 @@ import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ReportView } from '@/components/project/ReportView'
 import { SubmitView } from '@/components/project/SubmitView'
 import { ResultsView } from '@/components/project/ResultsView'
-import { AttemptOverviewView } from '@/components/project/AttemptOverviewView'
+import { AnswersDock } from '@/components/project/AnswersDock'
+import { figuresProgress } from '@/lib/figureGrade'
+import { Button } from '@/components/ui/button'
 import { ProjectTopBar, WindowPill } from '@/components/project/ProjectTopBar'
 import { queueOpenFile } from '@/components/project/workspaceTabs'
 import { FiguresSubmitView } from '@/components/project/FiguresSubmitView'
@@ -19,15 +21,15 @@ import { useAuth } from '@/hooks/useAuth'
 import { useAttempt, usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { usePcpaWorkspace, type SeedFile } from '@/hooks/usePcpaWorkspace'
 import { useProjectRuntime } from '@/hooks/useProjectRuntime'
-import { attemptPhase, attemptRoute, starterScript, type ProjectAttempt } from '@/lib/pcpaAttempt'
-import { ATTEMPT_VIEW_ICON, ATTEMPT_VIEW_LABEL, attemptViewTab, attemptViews, resolveAttemptView, type AttemptView } from '@/lib/attemptViews'
+import { attemptPhase, starterScript, type ProjectAttempt } from '@/lib/pcpaAttempt'
+import { ATTEMPT_VIEW_ICON, ATTEMPT_VIEW_LABEL, attemptViewTab, attemptViews, loadLastView, resolveAttemptView, saveLastView, type AttemptView } from '@/lib/attemptViews'
 import { generateCase } from '@/lib/pcpaData'
 import { toCsv } from '@/lib/csv'
 
 /**
- * One project attempt: its overview (the way in, while it is open —
- * `AttemptOverviewView`), the materials, the workspace, the report, submission
- * and — once submitted — the results. They are views of one page (the
+ * One project attempt: the brief, the workspace, the report, delivery and —
+ * once submitted — the results. It opens on the brief the first time and on
+ * the view it was left on after that. They are views of one page (the
  * `view` search parameter), not pages of their own: switching between them is the
  * candidate moving between windows of one project, and a query-only change
  * doesn't slide the sheet (`lib/viewTransition.ts`).
@@ -72,7 +74,7 @@ export default function ProjectAttemptPage() {
   const phase = attempt ? attemptPhase(attempt, now) : 'open'
   const briefCase = attempt ? findCase(attempt.caseId) : undefined
   const kind = briefCase ? projectKind(briefCase) : 'model'
-  const view = resolveAttemptView(params.get('view'), phase, kind)
+  const view = resolveAttemptView(params.get('view'), phase, kind, attempt?.briefReadAt !== undefined ? loadLastView(attempt.id) : null)
   const tab = attemptViewTab(view, phase)
 
   const setView = useCallback((next: AttemptView) => {
@@ -89,6 +91,14 @@ export default function ProjectAttemptPage() {
     // Only the attempt's identity matters here; its record changes constantly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt?.id, openWorkspace])
+
+  useEffect(() => {
+    if (attempt?.id) saveLastView(attempt.id, view)
+  }, [attempt?.id, view])
+
+  // Whether the candidate has been past the brief: what its foot button says.
+  const [started, setStarted] = useState(() => !!attemptId && !['brief', null].includes(loadLastView(attemptId)))
+  useEffect(() => { if (view !== 'brief') setStarted(true) }, [view])
 
   useEffect(() => () => {
     closeWorkspace()
@@ -134,29 +144,28 @@ export default function ProjectAttemptPage() {
 
   const figures = kind === 'figures'
   const programme = programmeOf(projectCase.id)
+  const progress = figures ? figuresProgress(attempt, projectCase) : null
   const tabs = attemptViews(phase, kind).map(value => {
     const Icon = ATTEMPT_VIEW_ICON[value]
     const name = ATTEMPT_VIEW_LABEL[value]
-    return { value, label: <><Icon className="h-4 w-4" /><span className="hidden sm:inline">{name}</span></>, ariaLabel: name }
+    const count = value === 'submit' && progress ? `${progress.filled}/${progress.total}` : null
+    return {
+      value,
+      label: <><Icon className="hidden h-4 w-4 sm:inline" /><span>{name}</span>{count && <span className="text-xs font-bold tabular-nums" data-testid="deliver-count">{count}</span>}</>,
+      ariaLabel: name,
+    }
   })
-
-  if (view === 'overview') {
-    return (
-      <div className="h-[100dvh] overflow-y-auto">
-        <AttemptOverviewView attempt={attempt} projectCase={projectCase} phase={phase} now={now} onOpen={setView} />
-      </div>
-    )
-  }
+  // Practice has no clock to watch, and the brief says so: on a phone the tabs take the row.
+  const quietPill = phase === 'open' && attempt.deadline === null
 
   return (
     <div className="flex h-[100dvh] flex-col">
       <ProjectTopBar
-        overviewTo={phase === 'submitted' ? undefined : attemptRoute(attempt.id)}
         backTo="/project"
         backLabel="Projects"
         title={projectCase.title}
         subtitle={`${programme?.label ?? 'PCPA'} Project · ${projectCase.company}`}
-        right={<WindowPill attempt={attempt} now={now} compact />}
+        right={quietPill ? <span className="hidden md:inline-flex"><WindowPill attempt={attempt} now={now} compact /></span> : <WindowPill attempt={attempt} now={now} compact />}
       >
         <SegmentedControl<AttemptView>
           size="sm"
@@ -180,9 +189,23 @@ export default function ProjectAttemptPage() {
             <Loader2 className="h-4 w-4 animate-spin" /> Preparing the project files…
           </div>
         ) : view === 'brief' ? (
-          <BriefView attempt={attempt} projectCase={projectCase} onOpenFile={path => { queueOpenFile(attempt.id, path); setView('workspace') }} />
+          <div className="flex min-h-full flex-col">
+            <div className="flex-1">
+              <BriefView attempt={attempt} projectCase={projectCase} onOpenFile={path => { queueOpenFile(attempt.id, path); setView('workspace') }} />
+            </div>
+            {phase === 'open' && (
+              <div className="sticky bottom-0 shrink-0 border-t border-border bg-ground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
+                <Button size="main" className="mx-auto flex w-full max-w-xl" onClick={() => setView('workspace')} data-testid="brief-continue">
+                  {started ? 'Continue work' : 'Start work'}
+                </Button>
+              </div>
+            )}
+          </div>
         ) : view === 'workspace' ? (
-          <WorkspaceView attempt={attempt} />
+          <div className="flex h-full min-h-0 flex-col">
+            <div className="min-h-0 flex-1"><WorkspaceView attempt={attempt} /></div>
+            {figures && phase === 'open' && <AnswersDock attempt={attempt} projectCase={projectCase} onDeliver={() => setView('submit')} />}
+          </div>
         ) : view === 'report' ? (
           <ReportView attempt={attempt} projectCase={projectCase} locked={locked} />
         ) : view === 'submit' ? (

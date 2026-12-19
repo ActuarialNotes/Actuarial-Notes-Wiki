@@ -24,13 +24,7 @@ export function ProjectTopBar({
   subtitle,
   children,
   right,
-  overviewTo,
 }: {
-  /**
-   * The attempt's overview. Given, the arrow leads there, in place: the views
-   * of an attempt are one history entry, and the overview is the way out of them.
-   */
-  overviewTo?: string
   /** The page's parent, for a reader who came in from outside the app. */
   backTo: string
   /** The parent's name. */
@@ -44,15 +38,9 @@ export function ProjectTopBar({
   usePageLabel(title)
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-ground px-2 text-foreground sm:px-3">
-      {overviewTo ? (
-        <Link to={overviewTo} replace aria-label="Back to the overview" title="Back to the overview" data-testid="attempt-overview-link" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
-        </Link>
-      ) : (
-        <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabelOf(back)} title={backLabelOf(back)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
-        </Link>
-      )}
+      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabelOf(back)} title={backLabelOf(back)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
+      </Link>
       <div className={cn('min-w-0', children ? 'hidden flex-1 md:block' : 'flex-1')}>
         <p className="truncate text-[17px] font-semibold leading-tight">{title}</p>
         {subtitle && <p className="truncate text-[13px] leading-tight">{subtitle}</p>}

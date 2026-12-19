@@ -71,28 +71,27 @@ The candidate attestation is made once, at submission, as on the real project.
 
 ## An attempt's views
 
-An attempt is one page, `pages/Project/ProjectAttempt.tsx`. While it is open it is entered
-through its **overview** (`components/project/AttemptOverviewView.tsx`, the default view):
-the brief's title and company, Rehearsal or Practice as a tag, the four steps as one bar with
-the current one dashed, the submission checklist with its figures (Brief read, Code runs
-clean, Report words against 1,250, Appendices against 5, Submission questions), each row a
-button to the view where it is done, a row to read the brief, and one filled button,
-**Continue in <step>**. What each row and step says is `lib/attemptOverview.ts`, held to the
-Submit view's own rules; two fields on the attempt's record feed it, `briefReadAt` (set the
-first time the brief is on screen) and `cleanRun` (the last clean run's result, set by the
-Submit view's check). A view's top-bar arrow leads back to the overview; a submitted attempt
-has none and opens on its results.
-
-Under the overview are four views chosen by the
-`view` search parameter: **Brief**, **Workspace**, **Report** and **Submit** — **Results** in
-Submit's place once the attempt is submitted. The switcher in the attempt's top bar lists
-them, from `lib/attemptViews.ts` — which views an attempt offers, which one a `?view=`
-opens, their names and icons.
+An attempt is one page, `pages/Project/ProjectAttempt.tsx`, with no overview screen (removed
+2026-12-19; `lib/attemptOverview.ts` still feeds the step bar on Apply's and Projects' cards).
+It opens on its **Brief** the first time and on the view it was left on after that
+(`resolveAttemptView`'s `resume`, kept per attempt in the browser), and the top bar's arrow
+leads back to Projects. The views are chosen by the
+`view` search parameter: **Brief**, **Work**, **Report** and **Deliver** — **Results** in
+Deliver's place once the attempt is submitted (the ids are still `workspace` and `submit`).
+The switcher in the attempt's top bar lists them by name at every width, from
+`lib/attemptViews.ts` — which views an attempt offers, which one a `?view=`
+opens, their names and icons. On a figures brief the Deliver tab carries how many figures are
+in ("1/3"). The Brief ends in a held **Start work** (later **Continue work**). On a figures
+brief the Work view has an **Answers** bar at its foot (`components/project/AnswersDock.tsx`),
+which opens the figures' fields in a popup over the editor (`FigureFields.tsx`, the same fields
+the Deliver view draws); Deliver has no checklist: a line over its held button says what is in
+(`figuresProgress` in `lib/figureGrade.ts`). In Practice the mode pill is left off the top row
+below `md`; a Rehearsal's countdown stays.
 Switching views replaces the history entry: the views are windows of one project,
 not pages of it.
 
 The navigation lists the four places and nothing under them, so an attempt's views are
-reached from its overview and the switcher in its top bar alone. `lib/attemptViews.ts`
+reached from the switcher in its top bar alone. `lib/attemptViews.ts`
 imports nothing from `lib/pcpaAttempt.ts` but a type.
 
 ## The brief

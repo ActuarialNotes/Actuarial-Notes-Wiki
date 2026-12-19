@@ -36,8 +36,8 @@ describe('the steps', () => {
   it('moves to the workspace once the brief is read', () => {
     const o = overview(attempt({ briefReadAt: 5 }))
     expect(o.current).toBe('workspace')
-    expect(stepSummary(o, label)).toBe('Step 2 of 4: Workspace')
-    expect(overviewAction(o, 'open', label)).toEqual({ view: 'workspace', label: 'Continue in Workspace' })
+    expect(stepSummary(o, label)).toBe('Step 2 of 4: Work')
+    expect(overviewAction(o, 'open', label)).toEqual({ view: 'workspace', label: 'Continue in Work' })
   })
   it('stays on the workspace while the code has not run clean, whatever is written', () => {
     const o = overview(attempt({ briefReadAt: 5, report: { body: words(400), appendices: [] } }))

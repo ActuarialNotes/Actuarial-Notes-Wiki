@@ -17,7 +17,7 @@ async function startAttempt(page: Page) {
   const sheet = page.getByRole('dialog', { name: BRIEF })
   await sheet.getByRole('radio', { name: /^Practice/ }).click()
   await sheet.getByRole('button', { name: 'Start project' }).click()
-  await expect(page.getByTestId('attempt-overview')).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Brief' })).toBeChecked()
 }
 
 test.describe('apply', () => {
@@ -109,7 +109,7 @@ test.describe('projects, on Apply', () => {
     await expect(page.getByTestId('project-preview-exam')).toContainText('Triangle workbench')
   })
 
-  test('shows the attempt in progress with its four steps, and opens its overview', async ({ page }) => {
+  test('shows the attempt in progress with its four steps, and opens it on its brief', async ({ page }) => {
     await signIn(page, { pro: true, examProgress: PCPA })
     await startAttempt(page)
     await page.goto('/apply')
@@ -118,7 +118,7 @@ test.describe('projects, on Apply', () => {
     await expect(attempt).toContainText(BRIEF)
     await expect(attempt.getByTestId('step-bar')).toHaveAttribute('aria-label', 'Step 1 of 4: Brief')
     await attempt.click()
-    await expect(page.getByTestId('attempt-overview')).toBeVisible()
+    await expect(page.getByRole('radio', { name: 'Brief' })).toBeChecked()
   })
 
   test('shows Exam P\'s briefs, not Coming soon', async ({ page }) => {

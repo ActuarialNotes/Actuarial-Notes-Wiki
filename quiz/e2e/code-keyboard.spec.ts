@@ -18,8 +18,7 @@ test.beforeEach(async ({ page }) => {
   const sheet = page.getByRole('dialog', { name: 'Small Business Claim Frequency' })
   await sheet.getByRole('radio', { name: /^Practice/ }).click()
   await sheet.getByRole('button', { name: 'Start project' }).click()
-  await page.getByTestId('overview-continue').click()
-  await page.getByRole('radio', { name: 'Workspace' }).click()
+  await page.getByRole('radio', { name: 'Work' }).click()
 })
 
 test('types code into the editor from the keys, at 16px', async ({ page }) => {

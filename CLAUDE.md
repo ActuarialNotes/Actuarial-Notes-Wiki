@@ -577,13 +577,12 @@ before touching that area**:
   own page), while its sheets' colour is still the earliest exam's (`examForConcepts`). On a
   tool's page three things changed and nothing else: the answer card is an outline, **Learn the
   method** is a row with the reader's level, and **Practice** is fixed to the foot (the
-  concept page's button, not drawn for a concept with no questions). An **attempt opens on its
-  overview** (`components/project/AttemptOverviewView.tsx` over `lib/attemptOverview.ts`): title
-  and company, Rehearsal or Practice as a tag, the four-step bar (`StepBar` in
-  `components/apply/StepBar.tsx`), the submission checklist with its figures, each row a
-  button to the view where it is done, **Continue in <step>** and a row to read the brief. The
-  overview is a view of the attempt's page (`?view=overview`), so going into a view replaces the
-  history entry; `briefReadAt` and `cleanRun` on the attempt's record feed it. **Anyone can read
+  concept page's button, not drawn for a concept with no questions). An **attempt has no overview screen** (removed 2026-12-19): it opens on its
+  Brief, then on the view it was left on, its views named Brief, Work, Report and Deliver in the
+  top bar (`docs/pcpa-project.md`, "An attempt's views"); a figures brief's Work view has an
+  **Answers** bar at its foot (`components/project/AnswersDock.tsx`) and its Deliver tab counts
+  the figures in. `lib/attemptOverview.ts` still feeds `StepBar` on Apply's and Projects' cards.
+  **Anyone can read
   a brief** (`/project/brief/<case id>`, `pages/Project/BriefPage.tsx`); starting one is Pro's
   (**Upgrade to start**). **Phase H, You, is built** (§7b and §8; style guide §13.9): three
   pages. The profile, `/you` (`pages/You.tsx`): the reader's character,
@@ -977,8 +976,8 @@ before touching that area**:
   milestones, only the lead mentor recording a partner's review; the rules are triggers in
   `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read
   before touching anything named `team*`.
-- `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home; Preview since 2026-12-19, open only to `PROJECTS_APPROVED_EMAILS` in `lib/projectsAccess.ts` — anyone else sees only the Coming soon card (its popup without *See the PCPA project*), no PCPA Project row and no search result, and `/project…` redirects to Apply; the e2e build opens it with `VITE_PROJECTS_PREVIEW=on` — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
-  its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
+- `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home; Preview since 2026-12-19, open only to `PROJECTS_APPROVED_EMAILS` in `lib/projectsAccess.ts` — anyone else sees only the Coming soon card (its popup without *See the PCPA project*), no PCPA Project row and no search result, and `/project…` redirects to Apply; the e2e build opens it with `VITE_PROJECTS_PREVIEW=on` — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its brief, with
+  its Brief / Work / Report / Deliver views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**
   behind it: every brief is a card grouped by the exam it is a project for (`data/projects.ts`
   — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts`, Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
@@ -1501,7 +1500,7 @@ Other important `lib/` modules:
   §7c). `apply.ts` is what the home's cards say: the attempts still open
   (`openAttempts`), each card's count (`projectsCount`, `toolsCount`, `workflowsCount`), the
   recent tools still in the catalogue (`recentTools`) and which of the Tools screen's tabs a
-  `?tab=` opens (`resolveToolsTab`). `attemptOverview.ts` is an attempt's overview: the four
+  `?tab=` opens (`resolveToolsTab`). `attemptOverview.ts` is an attempt's progress, for the cards' step bar: the four
   steps and which is current, and the checklist's rows with their figures, held to the Submit
   view's rules (`MIN_BODY_WORDS`, the word and appendix limits, the Tweedie power question
   never counted); `recordTally` counts the report off the record alone, for a surface with no

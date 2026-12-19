@@ -81,7 +81,7 @@ function sectionsFor(projectCase: ProjectCase): SectionSpec[] {
       { id: 'stakeholders', title: 'Information from colleagues', short: 'Colleagues', icon: Users, summary: `${plural(stakeholders.length, 'note', 'notes')} to weigh for relevance`, count: stakeholders.length },
       { id: 'scope', title: 'Scope', short: 'Scope', icon: Crosshair, summary: `${plural(scope.length, 'parameter', 'parameters')} the figures must keep to`, count: scope.length },
       { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
-      { id: 'submit', title: 'What to hand back', short: 'Hand back', icon: Send, summary: `${plural(figures, 'figure', 'figures')} and a short note` },
+      { id: 'submit', title: 'What you deliver', short: 'Deliver', icon: Send, summary: `${plural(figures, 'figure', 'figures')} and a short note` },
       ...(concepts.length > 0
         ? [{ id: 'syllabus' as const, title: 'On the syllabus', short: 'Syllabus', icon: GraduationCap, summary: concepts.join(' · '), count: concepts.length }]
         : []),
@@ -172,7 +172,7 @@ export function BriefView({
   const files = usePcpaWorkspace(s => s.files)
   const [openDict, setOpenDict] = useState<string | null>(null)
   const sections = sectionsFor(projectCase)
-  const [open, setOpen] = useState<Set<SectionId>>(() => new Set(openByAttempt.get(memoryKey) ?? []))
+  const [open, setOpen] = useState<Set<SectionId>>(() => new Set(openByAttempt.get(memoryKey) ?? (projectKind(projectCase) === 'figures' ? ['problem', 'submit'] : [])))
   const [active, setActive] = useState<SectionId>(sections[0].id)
   const { memo } = projectCase
   const figures = projectKind(projectCase) === 'figures'
@@ -260,7 +260,7 @@ export function BriefView({
   const spec = (id: SectionId) => sections.find(s => s.id === id)!
 
   return (
-    <div ref={rootRef} className={cn(GROUND, 'mx-auto max-w-5xl px-5 py-6 pb-24 lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10')}>
+    <div ref={rootRef} className={cn(GROUND, 'mx-auto max-w-5xl px-5 py-6 pb-10 lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10')}>
       <aside className="hidden lg:block">
         <nav aria-label="Brief outline" className="sticky top-6 space-y-3">
           <p className="text-[13px] font-bold">In this brief</p>

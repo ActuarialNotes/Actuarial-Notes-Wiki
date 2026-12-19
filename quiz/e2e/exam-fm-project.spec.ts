@@ -9,7 +9,7 @@ import { signIn } from './fixtures/signedIn'
 
 const BRIEF = 'The Serial Bond Issue'
 
-test('an Exam FM brief is started, handed back and graded', async ({ page }) => {
+test('an Exam FM brief is started, delivered and graded', async ({ page }) => {
   await signIn(page, { pro: true, examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-05-01' }] })
   await page.goto('/project')
   await page.getByRole('button', { name: 'New project' }).first().click()
@@ -18,20 +18,18 @@ test('an Exam FM brief is started, handed back and graded', async ({ page }) => 
   await expect(sheet).toContainText('No deadline')
   await sheet.getByRole('button', { name: 'Start project' }).click()
 
-  await expect(page.getByTestId('attempt-overview')).toBeVisible()
-  await page.getByTestId('overview-continue').click()
-  await expect(page).toHaveURL(/view=brief/)
+  await expect(page.getByRole('radio', { name: 'Brief' })).toBeChecked()
   await page.getByRole('button', { name: /On the syllabus/ }).click()
   await expect(page.getByRole('link', { name: 'Spot Rate' })).toBeVisible()
 
-  await page.goto(page.url().replace('view=brief', 'view=submit'))
+  await page.getByRole('radio', { name: 'Deliver' }).click()
   await expect(page.getByLabel('1. Five-year spot rate')).toHaveAttribute('placeholder', 'A rate, like 5.812%')
   await page.getByLabel('1. Five-year spot rate').fill('1%')
   await page.getByLabel('2. One-year forward rate from year 4 to year 5').fill('1%')
   await page.getByLabel(/3\. Most a buyer/).fill('50')
   await page.getByLabel(/Your note to Marcus/).fill('Price the bonds to the call.')
-  await page.getByRole('button', { name: 'Hand back' }).click()
-  await page.getByRole('dialog', { name: 'Hand back your figures?' }).getByRole('button', { name: 'Hand back' }).click()
+  await page.getByRole('button', { name: 'Deliver', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Deliver your figures?' }).getByRole('button', { name: 'Deliver', exact: true }).click()
 
   await expect(page.getByRole('heading', { name: 'Results', level: 1 })).toBeVisible()
   await expect(page.getByText('0 of 3 figures right.')).toBeVisible()

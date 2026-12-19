@@ -962,11 +962,10 @@ while building it (the first four with the maintainer, 2026-11-23):
   inputs and opens the concept in the reader, as the icon did. Practice this is fixed to the
   foot. The exam's colour is still on the template's sheets, chain strip and figure marks: the
   three changes were the scope.
-- **An attempt opens on its overview**, a view of the attempt's page like the four it leads
-  to (`?view=overview`, the default while the attempt is open). Going into a view replaces the
-  history entry, as switching views always has, so the browser's Back leaves the attempt; a
-  view's arrow leads back to the overview. A submitted attempt has no overview and opens on
-  its results. The switcher in a view's top bar and the sidebar's rows stay.
+- **An attempt has no overview screen** (it opened on one until 2026-12-19, when the
+  maintainer removed it as a step that added nothing). It opens on its Brief, then on the view
+  it was left on; the views are named Brief, Work, Report and Deliver in the top bar's switcher,
+  and the arrow leads back to Projects. See `docs/pcpa-project.md`, "An attempt's views".
 - **The steps**: Brief is done once the brief has been opened (`briefReadAt`, new on the
   attempt's record; an older attempt counts once it holds any work), Workspace once a clean
   run has passed (`cleanRun`, recorded by the Submit view's check, where the row leads),

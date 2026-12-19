@@ -26,17 +26,24 @@ describe('resolveAttemptView', () => {
     expect(resolveAttemptView('report', 'submitted')).toBe('report')
   })
 
-  it('opens the overview, or the results once submitted, when none is asked for', () => {
-    expect(resolveAttemptView(null, 'open')).toBe('overview')
-    expect(resolveAttemptView('nonsense', 'closed')).toBe('overview')
+  it('opens the brief, or the results once submitted, when none is asked for', () => {
+    expect(resolveAttemptView(null, 'open')).toBe('brief')
+    expect(resolveAttemptView('nonsense', 'closed')).toBe('brief')
+    expect(resolveAttemptView('overview', 'open')).toBe('brief')
     expect(resolveAttemptView(null, 'submitted')).toBe('results')
   })
 
-  it('has no results before submission, and no overview after it', () => {
-    expect(resolveAttemptView('results', 'open')).toBe('overview')
-    expect(resolveAttemptView('results', 'closed')).toBe('overview')
-    expect(resolveAttemptView('overview', 'submitted')).toBe('results')
-    expect(resolveAttemptView('overview', 'open')).toBe('overview')
+  it('returns to the view the attempt was left on', () => {
+    expect(resolveAttemptView(null, 'open', 'model', 'workspace')).toBe('workspace')
+    expect(resolveAttemptView('report', 'open', 'model', 'workspace')).toBe('report')
+    expect(resolveAttemptView(null, 'open', 'figures', 'report')).toBe('brief')
+    expect(resolveAttemptView(null, 'open', 'model', 'results')).toBe('brief')
+    expect(resolveAttemptView(null, 'submitted', 'model', 'workspace')).toBe('results')
+  })
+
+  it('has no results before submission', () => {
+    expect(resolveAttemptView('results', 'open')).toBe('brief')
+    expect(resolveAttemptView('results', 'closed')).toBe('brief')
   })
 })
 
@@ -46,8 +53,8 @@ describe('a figures brief', () => {
     expect(attemptViews('submitted', 'figures')).toEqual(['brief', 'workspace', 'results'])
   })
 
-  it('opens the overview in place of a report', () => {
-    expect(resolveAttemptView('report', 'open', 'figures')).toBe('overview')
+  it('opens the brief in place of a report', () => {
+    expect(resolveAttemptView('report', 'open', 'figures')).toBe('brief')
     expect(resolveAttemptView('workspace', 'open', 'figures')).toBe('workspace')
   })
 })
@@ -59,7 +66,7 @@ describe('attemptViewTab', () => {
     expect(attemptViewTab('brief', 'submitted')).toBe('brief')
   })
 
-  it('lands every view but the overview on one the switcher lists', () => {
+  it('lands every view on one the switcher lists', () => {
     for (const phase of ['open', 'closed', 'submitted'] as const) {
       for (const requested of ['brief', 'workspace', 'report', 'submit']) {
         expect(attemptViews(phase)).toContain(attemptViewTab(resolveAttemptView(requested, phase), phase))

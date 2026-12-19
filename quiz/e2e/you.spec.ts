@@ -424,7 +424,7 @@ test.describe('the ways in to You', () => {
     await expect(page).toHaveURL(/\/dashboard$/)
   })
 
-  test('the foot of the rail opens the profile, and holds no theme or sound button', async ({ page }) => {
+  test('the foot of the rail opens the account menu, and You from it', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await account(page)
     await page.goto('/dashboard')
@@ -432,6 +432,16 @@ test.describe('the ways in to You', () => {
     await expect(row).toBeVisible({ timeout: 30_000 })
     await expect(page.getByRole('button', { name: /Switch to (light|dark) mode/ })).toHaveCount(0)
     await row.click()
+    // The menu, not a page: the address stays, and the menu sits above the row.
+    await expect(page).toHaveURL(/\/dashboard$/)
+    const menu = page.getByTestId('profile-menu')
+    await expect(menu.getByRole('radio', { name: 'Dark' })).toBeVisible()
+    const [menuBox, rowBox] = [await menu.boundingBox(), await row.boundingBox()]
+    expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(rowBox!.y)
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveCount(0)
+    await row.click()
+    await menu.getByTestId('profile-menu-you').click()
     await expect(page).toHaveURL(/\/you$/)
     await expect(page.getByTestId('you-name')).toHaveText('Ada')
   })

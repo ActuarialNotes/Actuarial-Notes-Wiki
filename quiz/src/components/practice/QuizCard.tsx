@@ -16,8 +16,7 @@ import { cn } from '@/lib/utils'
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
  * reader's own quiz as an outline. The count between a minus and a plus, the
  * time it should take under it, two buttons — **Topics**, saying the topics
- * picked, and **Settings**, marked with how many settings are changed —
- * Shuffle, and Start, the page's one filled button. Each button opens its own
+ * picked, and **Settings** — Shuffle, and Start, the page's one filled button. Each button opens its own
  * popup; the count itself can be typed. Shuffle draws the questions now and
  * lists them, and Start then sits that draw.
  */
@@ -86,11 +85,6 @@ export function QuizCard({
               ? <List className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
               : <SlidersHorizontal className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />}
             <span className="truncate">{pill.value}</span>
-            {pill.changed > 0 && (
-              <span aria-hidden="true" className={cn(PICK, 'flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold tabular-nums')}>
-                {pill.changed}
-              </span>
-            )}
           </button>
         ))}
       </div>

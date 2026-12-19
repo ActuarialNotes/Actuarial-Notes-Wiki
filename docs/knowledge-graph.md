@@ -87,6 +87,11 @@ at the top right.
 - **The way in**: `components/wiki/KnowledgeGraphRow.tsx`, a `ListRow` under Resources on Study
   Guides' home: *Knowledge graph*, a strip of ten level squares as the exam in focus's mix
   (`levelStrip`) and "214 learned".
+- **From a concept**: the *Knowledge graph* pill under *Open in Study Guide* in a concept's More
+  menu (`components/ConceptActionMenu.tsx`) opens `conceptGraphHref` — the concept selected, on
+  the exam its first guide is for (a visit), or the whole vault for a concept on no syllabus. The
+  canvas holds an arriving node centred while the view settles (`follow`), until the reader picks
+  another node, moves the map or fits it.
 - Levels from `hooks/useConceptLevels.ts` (`latestMasteryStates`), so a visitor sees the browser's
   levels; today's plan from `useInTodaysPlan()`.
 

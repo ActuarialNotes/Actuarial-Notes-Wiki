@@ -185,3 +185,13 @@ review, and no page is marked verified on an AI's word alone.
 
 This is study material, not professional actuarial advice. The official syllabus and its
 readings always have the final say, and every page points to them.
+
+## License
+
+Actuarial Notes is open source. The code is licensed under the
+[GNU Affero General Public License v3.0 or later](LICENSE), and the content we wrote (concept
+pages, guides, the vault's own questions, the figures) under
+[Creative Commons Attribution-ShareAlike 4.0](LICENSE-CONTENT). Past exam questions, syllabus
+wording, quotations, published data, photos and other organizations' logos belong to their owners
+and are not covered by either license. [`NOTICE.md`](NOTICE.md) lists which license applies to
+what and how to credit the content.

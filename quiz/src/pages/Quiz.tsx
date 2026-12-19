@@ -142,6 +142,7 @@ export default function Quiz() {
       concept: searchParams.get('concept') ?? undefined,
       year: yearParam ? Number(yearParam) : undefined,
       session: sessionParam ?? undefined,
+      syllabusOnly: searchParams.get('syllabus') === 'current' || undefined,
     }
   }, [searchParams])  // eslint-disable-line react-hooks/exhaustive-deps
 

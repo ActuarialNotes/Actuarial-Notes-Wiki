@@ -31,6 +31,8 @@ import { examStatus } from '@/lib/examStatus'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { AddExamPanel, examScopeFrom } from '@/components/switcher/ExamScope'
+import { relevantCredentials } from '@/lib/relevantCredentials'
+import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 
 const AllExamsList = lazy(() => import('@/components/switcher/AllExamsList'))
 
@@ -58,7 +60,7 @@ export default function WikiHome() {
   const { loading } = useWikiSyllabus()
   const { setPageRefs, setExamId, setHeaderBack } = useWikiPage()
   useWikiPageHead('hub', '')
-  const { targetDates } = useExamProgress()
+  const { targetDates, selectedTrack } = useExamProgress()
   const { records: masteryRecords } = useConceptMastery()
   const openAt = useConceptPopup(s => s.openAt)
   const { active, activeKey, exams, loading: examsLoading } = useExamInFocus()
@@ -98,10 +100,16 @@ export default function WikiHome() {
     }
   }, [active, activeKey, masteryRecords, targetDates])
 
-  const credentials = useMemo(
-    () => CREDENTIALS.map(key => TRACKS.find(t => t.key === key)).filter(t => t != null && t.conceptPage != null),
-    [],
-  )
+  // Only the credentials whose route takes one of the reader's exams (or the
+  // one chosen on Your path); the rest behind one row.
+  const [allCredentials, setAllCredentials] = useState(false)
+  const credentials = useMemo(() => {
+    const tracks = CREDENTIALS.map(key => TRACKS.find(t => t.key === key)).filter(
+      (t): t is (typeof TRACKS)[number] => t != null && t.conceptPage != null,
+    )
+    return relevantCredentials(tracks, exams.map(e => wikiExamIdToProgressKey(e.examId)), selectedTrack)
+  }, [exams, selectedTrack])
+  const shownCredentials = allCredentials ? [...credentials.shown, ...credentials.hidden] : credentials.shown
 
   return (
     <div className="space-y-8">
@@ -130,7 +138,7 @@ export default function WikiHome() {
         {loading || examsLoading ? (
           <p className="text-[15px]">Loading exams…</p>
         ) : exams.length === 0 ? (
-          <AddExamPanel testId="study-guides-add-exam" />
+          <AddExamPanel testId="study-guides-add-exam" browseTo="/wiki?exams=all" />
         ) : (
           // The exam in focus and the way to the others, as one card.
           <ListPanel className="sm:max-w-md">
@@ -195,7 +203,7 @@ export default function WikiHome() {
       <section>
         <SectionHeading>Credentials</SectionHeading>
         <ListPanel columns={2}>
-          {credentials.map(track => track && (
+          {shownCredentials.map(track => (
             <ListRow
               key={track.key}
               onClick={() => openAt([{ kind: 'concept', name: track.conceptPage! }], 0, '/wiki')}
@@ -206,6 +214,16 @@ export default function WikiHome() {
             />
           ))}
         </ListPanel>
+        {!allCredentials && credentials.hidden.length > 0 && (
+          <ListPanel className="mt-3 sm:max-w-md">
+            <ListRow
+              onClick={() => setAllCredentials(true)}
+              data-testid="credentials-show-all"
+              title="All credentials"
+              trailing={<span className="text-[15px] tabular-nums">{credentials.hidden.length} more</span>}
+            />
+          </ListPanel>
+        )}
       </section>
     </div>
   )

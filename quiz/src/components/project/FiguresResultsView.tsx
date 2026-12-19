@@ -11,7 +11,7 @@ import { ANSWER_LABEL, ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
 
 /**
- * The results of a figures brief (an Exam P or FM project): each figure against what
+ * The results of a figures brief (an Exam P, FM or MAS-I project): each figure against what
  * this attempt's data give, a wrong one that matches a missed problem named as
  * that problem, then the examiner's notes: what was planted in the data, the
  * model's own figures, and what a strong answer does.
@@ -34,7 +34,7 @@ export function FiguresResultsView({
   })
   const score = figureScore(rows.map(r => r.grade))
   const issueTitle = (id: string) => generated.issues.find(i => i.id === id)?.title ?? id
-  // A sampled case (Exam P) has a model behind its data whose figures differ from the sample's; an FM case is worked from fixed terms, so its figures are the model's.
+  // A sampled case (Exam P, MAS-I) has a model behind its data whose figures differ from the sample's; an FM case is worked from fixed terms, so its figures are the model's.
   const sampled = rows.some(r => r.truth.model !== r.truth.value)
   const note = (attempt.answers.note ?? '').trim()
 

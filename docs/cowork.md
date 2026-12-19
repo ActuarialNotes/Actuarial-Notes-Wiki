@@ -106,14 +106,19 @@ catalogue:
 - **Three types, one row.** A **value** is a figure from the bank; a run of them that is one
   figure per year (GISA's ULAE factor for each accident year) is one row (`groupSetRows`). A
   **table** is a document a Data Sources tool reads (`SourceResource.tool`) or whose own table
-  a workflow takes (`.table`). A **document** is every other entry. Each row: its type, its
-  name over publisher · region · year, and its value on the right.
+  a workflow takes (`.table`). A **document** is every other entry. Each row: its publisher's
+  logo (`EntityLogo`; the monogram where the publisher has none), its name over type ·
+  publisher · region · year, and its value on the right.
 - **Filed under what the model needs.** Seven needs lead the page (`DATA_NEEDS`: trend and
   inflation, loss development, expenses and profit, mortality, interest rates, capital, company
   results). A value's need is its kind's (`NEED_BY_KIND`), a table's is its tool's
   (`NEEDS_BY_TABLE_TOOL`, `NEEDS_BY_TABLE_DOCUMENT`), and a document's is that of the values it
   gives; a document that gives none is under *Other documents*, folded to its first few with a
   row to all of them. The tests fail a kind or a table with no need.
+- **Browsed by publisher.** Under the needs, *Who published it?* lists the publishers with
+  something under the other filters as logo tiles with their counts, most first
+  (`publisherShelf`; eight on a wide screen, four on a phone, then *All N publishers*). A tile
+  opens the publisher's page with the filters carried over. A publisher's own page has no shelf.
 - **The frame never changes.** The needs, the Type switch (All · Values · Tables · Documents),
   Region, Publisher, **Ready to use** (only an entered value or a table a tool reads) and My
   Library stay where they are; a filter only changes the rows, each option counting what

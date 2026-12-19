@@ -43,8 +43,9 @@ The first step lists every brief, grouped by the exam it is a project for. The g
 from `data/projects.ts` (`PROJECT_PROGRAMMES`): an exam's key, its published rules as a row of
 facts, where they come from, the next real window, and its briefs. Three programmes so far,
 in ladder order: **Exam P** and **Exam FM** (three figures briefs each; see "Exam P projects"
-and "Exam FM projects" below) and **PCPA**; another exam's project is an entry there with its
-briefs authored the way `data/pcpaProjects.ts` or `data/examPProjects.ts` authors theirs. **Each group wears its exam's colour** —
+and "Exam FM projects" below), **MAS-I** (three figures briefs; see "MAS-I projects") and
+**PCPA**; another exam's project is an entry there with its briefs authored the way
+`data/pcpaProjects.ts`, `data/examPProjects.ts` or `data/masIProjects.ts` authors theirs. **Each group wears its exam's colour** —
 `examAccentStyle(programme.examKey)` scopes the group, so the exam logo, the brief tiles
 (`components/project/BriefTile.tsx`, the line-of-business icon on an `--exam-accent-vivid`
 fill) and the hover wash are all that exam's hue. PCPA's hue sits halfway between Exam 5's and
@@ -335,6 +336,34 @@ percent) and `years`.
   wrong, the refinance to amortizing to zero, the settlement match to being immunized (value
   and duration matched, convexity greater) and the callable price to the price to the call.
 
+## MAS-I projects
+
+Built 2026-12-19, on Exam P's figures briefs, from a brainstorm of a hundred MAS-I projects
+cut to three, one per section of the syllabus. Everything above about figures briefs holds:
+the same views, grader, submit and results screens, always Practice. What MAS-I adds is the
+`number` unit (`FigureUnit`: a relativity, a count, an α, read and printed as a plain number)
+beside `probability`, `dollars`, `rate` and `years`.
+
+| Brief | Syllabus | The figures | Planted in the data |
+|---|---|---|---|
+| Auto Rating Plan | C, extended linear models | Relativities for a driver under 25, urban territory and a sports car, from a Poisson GLM | Short policies, mostly young drivers' (no offset reads them as safe); glass claims, mostly urban, in the claims file |
+| Storm-Season Staffing | A, probability models | Expected property claims in a week of the busiest month, its 95th percentile, adjusters at 25 claims each | Auto reports in the same feed (thinning); a week of web reports sent twice; the season (one rate for the year) |
+| The Excess Layer | B, statistics | A single-parameter Pareto α, P(a loss over $50K reaches $1M), the expected $1M xs $1M cost per loss over $50K | Losses seen only above each policy's deductible (truncation); losses stopped at their limit (censoring) |
+
+- **The material** is `data/masIProjects.ts` (`MAS_I_CASES`), written like Exam P's: every
+  company (Northfield Mutual), person and row is invented, and each brief has one colleague
+  who suggests the mistake (claims per policy as frequency, the yearly average, fitting from
+  $10,000 up).
+- **The data** is `lib/masIData.ts`, through `generateCase`. The GLM is fitted in the app
+  (`fitPoissonGlm`, Newton's method on the rating cells, which is the same fit as one row per
+  policy), the busiest month and its Poisson percentile by `stormFigures` and
+  `poissonQuantile`, and the Pareto in closed form (`paretoAlpha`: given X > d, X/d is Pareto
+  with the same α, so α̂ = known losses / Σ ln(x/d)). A trap that doesn't move a figure on that
+  sample by more than three tolerances is left off it (the offset doesn't move the urban
+  relativity, since exposure doesn't depend on territory). `masIData.test.ts` reads every
+  figure again from the CSV rows a candidate is handed, the way the scope says, and holds
+  every planted problem to a trap on every seed it tries.
+
 ## Where things are
 
 | | |
@@ -342,6 +371,7 @@ percent) and `years`.
 | The Projects tab's catalogue | `quiz/src/data/projects.ts` |
 | Authored material & published rules | `quiz/src/data/pcpaProjects.ts` (Exam P's: `examPProjects.ts`; Exam FM's: `examFMProjects.ts`) |
 | Exam P's and FM's data and figures; grading a figure | `quiz/src/lib/examPData.ts`, `quiz/src/lib/examFMData.ts`, `quiz/src/lib/figureGrade.ts` |
+| MAS-I's briefs, data and figures | `quiz/src/data/masIProjects.ts`, `quiz/src/lib/masIData.ts` |
 | Data generator | `quiz/src/lib/pcpaData.ts` |
 | Attempts, modes, windows, paths, who sees what | `quiz/src/lib/pcpaAttempt.ts` |
 | An attempt's views (the top-bar switcher) | `quiz/src/lib/attemptViews.ts` |

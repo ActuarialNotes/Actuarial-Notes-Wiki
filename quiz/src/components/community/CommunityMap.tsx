@@ -64,6 +64,8 @@ import {
 } from '@/lib/community/map'
 import type { GeoPoint } from '@/lib/community/places'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
+import { zoomCue } from '@/lib/soundInteractions'
 
 interface Geometry {
   land: GeoPermissibleObjects
@@ -276,9 +278,12 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     s.moveStart = performance.now()
     s.moveMs = flightMs(s.view, target)
     s.zoomOut = true
-    s.trail = !s.still && isLongFlight(s.view, target)
+    const long = isLongFlight(s.view, target)
+    s.trail = !s.still && long
       ? { from: { lng: s.view.lng, lat: s.view.lat }, to: { lng: target.lng, lat: target.lat }, start: s.moveStart, ms: s.moveMs }
       : null
+    // A trip across the globe is the desk globe spun to the place; a step nearby is the press alone.
+    if (long && !mini) playSound('globeSpin')
     s.dirty = true
     syncRef.current()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -401,11 +406,17 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     setTip(null)
   }
   /** Zoom by `factor` round a point of the canvas (the centre when none), animated or at once. */
+  /** A zoom is the loupe moving: heard as it crosses a step (`zoomCue`), so a pinch or a wheel is a ratchet. */
+  function heardZoom(from: MapView, to: MapView) {
+    const cue = zoomCue(90 / from.span, 90 / to.span)
+    if (cue) playSound(cue)
+  }
   function zoomBy(factor: number, x?: number, y?: number, animate = true) {
     const s = live.current
     const base = s.to ?? s.view
     const anchor = x === undefined || y === undefined ? null : pointAt(x, y)
     const next = zoomAt(base, factor, anchor)
+    heardZoom(base, next)
     takeOver()
     if (animate && !s.still) {
       s.from = s.view
@@ -470,7 +481,9 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     if (s.pinch && s.pointers.size >= 2) {
       const now = pinchOf(s)
       const anchor = pointAt(now.mx, now.my)
-      s.view = zoomAt(s.view, s.pinch.dist / now.dist, anchor)
+      const zoomed = zoomAt(s.view, s.pinch.dist / now.dist, anchor)
+      heardZoom(s.view, zoomed)
+      s.view = zoomed
       s.view = panView(s.view, now.mx - s.pinch.mx, now.my - s.pinch.my, radiusPx())
       s.pinch = now
       s.dirty = true
@@ -681,6 +694,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
             onClick={() => zoomBy(1 / ZOOM_STEP)}
             disabled={ui.atMin}
             data-testid="community-map-zoom-in"
+            data-sound="none"
             aria-label="Zoom in"
             title="Zoom in"
             className={ZOOM_BUTTON}
@@ -693,6 +707,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
             onClick={() => zoomBy(ZOOM_STEP)}
             disabled={ui.atMax}
             data-testid="community-map-zoom-out"
+            data-sound="none"
             aria-label="Zoom out"
             title="Zoom out"
             className={ZOOM_BUTTON}

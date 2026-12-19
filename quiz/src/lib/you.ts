@@ -53,6 +53,20 @@ export function readerName(user: { email?: string | null; user_metadata?: Record
   return user?.email?.split('@')[0] || 'You'
 }
 
+/**
+ * The initials a reader with no character is drawn as: the first letter of the
+ * first and last words of their name ("Jordan Thiessen" → "JT"), one letter for
+ * a one-word name. An email's first part splits at dots, dashes and underscores
+ * too ("jordan.thiessen" → "JT").
+ */
+export function readerInitials(name: string): string {
+  const words = name.trim().split(/[\s._-]+/).filter(w => /\p{L}|\p{N}/u.test(w))
+  if (words.length === 0) return '?'
+  const first = [...words[0]][0]
+  const last = words.length > 1 ? [...words[words.length - 1]][0] : ''
+  return (first + last).toUpperCase()
+}
+
 /** What the profile's League row says: the tier and rank, or the way in. */
 export function leagueRowValue(league: { optedIn: boolean; tierLabel: string; rank: number | null }): string {
   if (!league.optedIn) return 'Join'

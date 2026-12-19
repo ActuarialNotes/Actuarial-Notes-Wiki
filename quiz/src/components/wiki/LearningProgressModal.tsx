@@ -58,12 +58,14 @@ interface PanelProps {
   inPlan?: boolean
   /** What the empty state says, in place of the default line. */
   emptyNote?: string
+  /** The concept: its question list says what a right answer gives it. */
+  conceptName?: string
 }
 
 export function LearningProgressPanel({ conceptName, ...props }: PanelProps & { conceptName: string }) {
   const history = useConceptLearningHistory(conceptName)
   const inPlan = useInTodaysPlan()
-  return <LearningProgressPanelView history={history} inPlan={inPlan(conceptName)} {...props} />
+  return <LearningProgressPanelView history={history} inPlan={inPlan(conceptName)} conceptName={conceptName} {...props} />
 }
 
 // Same panel, driven by an already-loaded history. Callers that need the
@@ -77,6 +79,7 @@ export function LearningProgressPanelView({
   onLevelChange,
   inPlan = false,
   emptyNote = 'No answers on this concept yet.',
+  conceptName,
 }: PanelProps & { history: ConceptLearningHistory }) {
   const { levelEvents, attemptDots, questions, currentLevel, loading, error } = history
   const [hoveredLevel, setHoveredLevel] = useState<MasteryState | null>(null)
@@ -188,6 +191,7 @@ export function LearningProgressPanelView({
                 summaries={attemptSummaries}
                 selectedQuestionId={selectedQuestionId}
                 onClearSelection={() => setSelectedQuestionId(null)}
+                conceptName={conceptName}
               />
             </>
           )}
@@ -265,6 +269,7 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
       <LearningProgressPanelView
         inPlan={inPlan(conceptName)}
         history={history}
+        conceptName={conceptName}
         showLevelRow={false}
         onLevelChange={setShownLevel}
         emptyNote={questionCount === 0 ? 'No practice questions on this concept yet.' : undefined}

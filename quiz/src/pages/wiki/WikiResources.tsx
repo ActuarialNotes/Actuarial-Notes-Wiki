@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Search as SearchIcon, X } from 'lucide-react'
+import { useOwnPageSearch } from '@/stores/pageSearch'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { backLabel, useBack } from '@/hooks/useBack'
@@ -20,6 +21,9 @@ import {
   resourceFacetOptions,
   resourceFacetsFromParams,
   resourceFacetsToParams,
+  resourceQueryFromParams,
+  resourceQueryToParams,
+  searchResources,
   shelfExams,
   toggleResourceFacet,
   type ResourceFacet,
@@ -173,6 +177,40 @@ export default function WikiResources() {
   // first frame rather than one "Loading…" later.
   const [index, setIndex] = useState<WikiIndexItem[]>(() => bundledWikiIndex() ?? [])
   const [searchParams, setSearchParams] = useSearchParams()
+  // The shelf's own search (`?q=`): the header's search opens this field rather
+  // than the one search's overlay (stores/pageSearch.ts), so what is typed
+  // filters the shelf already on screen.
+  const urlQuery = resourceQueryFromParams(searchParams)
+  const [query, setQuery] = useState(urlQuery)
+  const [searching, setSearching] = useState(urlQuery !== '')
+  const fieldRef = useRef<HTMLInputElement>(null)
+  const shownQuery = useDeferredValue(query)
+  useOwnPageSearch(() => {
+    setSearching(true)
+    // The field is drawn on the next frame the first time.
+    requestAnimationFrame(() => {
+      fieldRef.current?.focus()
+      fieldRef.current?.select()
+    })
+  })
+  // The address follows the field after a pause, never per keystroke.
+  useEffect(() => {
+    if (query.trim() === urlQuery) return
+    const timer = window.setTimeout(() => {
+      setSearchParams(prev => resourceQueryToParams(query, prev), { replace: true })
+    }, 300)
+    return () => window.clearTimeout(timer)
+  }, [query, urlQuery, setSearchParams])
+  // Back or a link to another query brings the field with it.
+  useEffect(() => {
+    setQuery(current => (current.trim() === urlQuery ? current : urlQuery))
+    if (urlQuery) setSearching(true)
+  }, [urlQuery])
+  function closeSearch() {
+    setQuery('')
+    setSearching(false)
+    setSearchParams(prev => resourceQueryToParams('', prev), { replace: true })
+  }
   // The shelf opens on the exam in focus; its address can name another exam,
   // or every exam (lib/resourceFilters.ts, `shelfExams`).
   const { focusId, setFocusId } = useExamProgress()
@@ -230,12 +268,12 @@ export default function WikiResources() {
   )
   const filtered = useMemo(() => {
     const kept = new Set(filterResources(pool, facetSelection))
-    return entries.filter(e => kept.has(e.item))
-  }, [entries, pool, facetSelection])
+    return searchResources(entries.filter(e => kept.has(e.item)), shownQuery, e => e.item)
+  }, [entries, pool, facetSelection, shownQuery])
   // A page of the shelf at a time; the body and the filters make it a different shelf.
-  const paged = usePagedList(filtered, `resources:${[...shelf.exams].join('|')}:${searchParams.toString()}`)
+  const paged = usePagedList(filtered, `resources:${[...shelf.exams].join('|')}:${searchParams.toString()}:${shownQuery}`)
   // A filter rearranges the shelf: the cards that stay slide to their new places.
-  const shelfRef = useFlipList<HTMLDivElement>(`${[...shelf.exams].join('|')}:${searchParams.toString()}`)
+  const shelfRef = useFlipList<HTMLDivElement>(`${[...shelf.exams].join('|')}:${searchParams.toString()}:${shownQuery}`)
   const options = useMemo(
     () => Object.fromEntries(DROPDOWN_FACETS.map(facet => [
       facet,
@@ -301,8 +339,10 @@ export default function WikiResources() {
   }
 
   function clearFilters() {
+    setQuery('')
+    setSearching(false)
     setSearchParams(
-      vintageToParams(null, false, resourceFacetsToParams({ ...emptyResourceFacets(), exam: urlSelection.exam }, searchParams)),
+      resourceQueryToParams('', vintageToParams(null, false, resourceFacetsToParams({ ...emptyResourceFacets(), exam: urlSelection.exam }, searchParams))),
       { replace: true },
     )
   }
@@ -313,6 +353,40 @@ export default function WikiResources() {
         <ResourcesBack />
         <h1 className="truncate text-2xl font-bold tracking-tight">Resources</h1>
       </header>
+
+      {searching && (
+        <div
+          className="-mt-2 flex h-12 items-center gap-2 rounded-full border-[1.5px] border-foreground pl-4 pr-1 focus-within:ring-2 focus-within:ring-ring"
+          data-testid="resource-search"
+        >
+          <SearchIcon className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+          <input
+            ref={fieldRef}
+            type="search"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Escape') {
+                e.preventDefault()
+                closeSearch()
+              }
+            }}
+            placeholder="Search these resources"
+            aria-label="Search these resources"
+            enterKeyHint="search"
+            autoComplete="off"
+            className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+          />
+          <button
+            type="button"
+            onClick={closeSearch}
+            aria-label="Close search"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* The filters every list of questions offers in the search: Exam and
           Sitting (here, the edition of one exam's syllabus), then Publisher
@@ -374,7 +448,9 @@ export default function WikiResources() {
         <p className="text-[15px]">Loading resources…</p>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-[22px] border border-dashed border-border px-4 py-10 text-center">
-          <p className="text-[15px]">No resources match these filters.</p>
+          <p className="text-[15px]">
+            {shownQuery.trim() ? `No resources match “${shownQuery.trim()}”.` : 'No resources match these filters.'}
+          </p>
           <button
             type="button"
             onClick={clearFilters}

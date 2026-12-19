@@ -65,6 +65,28 @@ concept page on the map is left out; Exam 6's pages join in order.
   other node is faded, its concepts are named and the foot counts its concepts ("Learned ·
   General Probability (23–30%)"). The chip again, or All, lets it go. Changing the exam drops it.
 
+## 2b. Analyze: centrality
+
+Added 2026-12-19. **Analyze**, in the top row beside Find, ranks the concepts on the map by how much
+they hold it together (`lib/graphCentrality.ts`, pure and tested; `?analyze=<measure>`). A card at
+the foot (bottom right on a wide screen) offers six measures as chips, says in a sentence what the
+chosen one finds, and lists the ten highest concepts with their scores; a row picks its concept on
+the map. While it is open every square is sized by its score, the ten are named and the rest are
+dimmed. With a learning objective picked at the foot, the list is that objective's concepts.
+
+Every measure is worked out over the pages the map shows (faded ones left out), so a concept scores
+differently on one exam's map and on the whole vault. Links run both ways except for in-degree,
+which reads which page links which (`KnowledgeGraphData.dir`, written by `buildKnowledgeGraph`).
+
+| Measure | Finds | Worked out |
+|---|---|---|
+| **Reach efficiency** | Low-hanging fruit | Reach (the share of the other pages within two links) ÷ size |
+| **In-degree** | Influencers | Pages in view linking to it |
+| **Torque** | Both of the above | Reach efficiency × in-degree |
+| **Betweenness** | Bottlenecks | Share of the pairs of other pages whose shortest paths pass through it (Brandes) |
+| **Size** | Most connected | Pages in view it links to or is linked from |
+| **Leverage** | Levers | Size × torque |
+
 ## 3. The foot and the card
 
 With nothing picked, the foot is one line: **Learned**, "68 of 180" and a bar in the Level 3 / 2 / 1

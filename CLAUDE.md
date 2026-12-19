@@ -392,7 +392,7 @@ before touching that area**:
   note, a brass latch for a switch, paper for anything that moves, glass beads for gems and a
   brass desk bell when a session ends (the only metal, and the only bright cues). The rules:
   quiet dry interface, silent mistakes, one key (every note and thud from C major's pentatonic),
-  nothing playing the same twice, no ambience, and every thud paired with something a phone
+  nothing playing the same twice, no ambience unless asked for, and every thud paired with something a phone
   speaker still plays. The loudness order is tested as an ear hears it (A-weighted, over a tenth
   of a second). Also what keeps the synth from sounding synthesized (rounded attacks, pink
   noise, per-play drift, a small room that darkens as it rings), the delegated `data-sound`
@@ -403,7 +403,18 @@ before touching that area**:
   `slide` by its shape), **waiting** (one more observer, `components/LoadingSound.tsx` over
   `lib/loadingSound.ts`: a wait long enough to show the loading mark is a drawer pulled out,
   `loading`, and pushed home when it ends, `loaded`; nothing in between), what stays silent by design, how to wire a new interaction, and Quiz
-  Battle's own cues and music (unchanged by the desk). Read before adding or changing a
+  Battle's own cues and music (unchanged by the desk). **The soundtrack** (2026-12-19, built but
+  not shipped: `SOUNDTRACK_ENABLED` is off): generative music for the rest of the app, a mood per place (`moodFor`
+  in `lib/soundtrack.ts`, pure and tested) that builds through a run of right answers by hearing the
+  cues the app plays (`onSoundPlayed` in `soundEngine.ts`), played by `lib/soundtrackPlayer.ts` (a
+  chunk fetched only once the switch is on, `components/Soundtrack.tsx`) as a documentary score —
+  marimba, strings, cellos, pizzicato (`lib/musicVoices.ts`) — with a *question* motif when a page
+  opens and an *answer* when something is learned; it rests after two idle minutes, under a battle
+  and under a voice (`audioClaimed` in `lib/audioFocus.ts`). Shipped on its own, **the voice** (off by
+  default, Settings → Sound → Voice at key moments; `components/GuideVoice.tsx`, `lib/guideListener.ts`): one fixed line
+  at a few moments (a quiz starting, a run of five, a level, a session ending; `GUIDE_BRIDGES` in
+  `lib/guideLines.ts`, the rules in `lib/soundtrackGuide.ts`), recorded as podcast bridges in Ami's
+  voice, the browser's voice until recorded (`lib/guideVoice.ts`). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at
@@ -572,7 +583,9 @@ before touching that area**:
   The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
   open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
   full screen, only the cities with a posting marked; a city tapped (or picked from **Cities**) opens
-  its postings in a popup, each a link out. **Filter** picks a level (co-op or internship, entry,
+  its postings in a popup, opening on a photo of the city, each row led by its employer's logo
+  (`lib/jobMedia.ts`: `public/job-photos/` by `scripts/job-city-photos.mjs`, `public/job-logos/`);
+  a row opens the posting's own page (`?job=<id>`), whose one filled button at the foot goes out. **Filter** picks a level (co-op or internship, entry,
   experienced) and a practice area, riding the address (`?level=&area=`), and each row prints the
   posting's **tags**, an exam linking to its study guide and a designation to its credential page
   (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js`: employers'
@@ -735,7 +748,7 @@ before touching that area**:
   The exam's **learning objectives are its subgroups**: each gathered into a region of its own,
   outlined and named, and a row of chips at the foot that picks one (`?group=<n>`; `graphGroups`). The foot says how much of the exam is
   learned; a concept tapped is centred, its neighbours named, and one card gives Read and Practice.
-  The most-linked concepts are named at rest. The layout is computed at build time into
+  The most-linked concepts are named at rest. **Analyze** in the top row ranks the map's concepts by six centrality measures (reach efficiency, in-degree, torque, betweenness, size, leverage — `lib/graphCentrality.ts`, `?analyze=`), sizing each square by its score. The layout is computed at build time into
   `virtual:concept-graph` (`layoutGraph` in `lib/knowledgeGraph.ts`, pure and tested) and settles
   live for views of 700 nodes or fewer. The flow is `e2e/knowledge-graph.spec.ts`.
 - `docs/workflows.md` — **Workflows** (`/workflows`, the third card of Apply, Preview — `lib/workflowsAccess.ts`; it was the Tools tab's *Workflow Builder*, then

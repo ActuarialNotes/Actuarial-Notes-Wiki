@@ -8,6 +8,7 @@ import { captureBox, CLIP_IGNORE } from '@/lib/clipExtract'
 import type { Clip } from '@/lib/clipStore'
 import { useClips } from '@/stores/clips'
 import { useToast } from '@/hooks/useToast'
+import { playSound } from '@/lib/soundEngine'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { ClipView } from './ClipView'
@@ -70,6 +71,8 @@ function ClipBox() {
       style={{ cursor: 'crosshair' }}
       role="application"
       aria-label="Drag over what you want to clip. Escape to stop."
+      // Heard as the loupe set down and lifted off (OverlaySound); Cancel is that leaving.
+      data-overlay-sound="lens"
       data-testid="clip-layer"
       onPointerDown={e => {
         if (reading) return
@@ -84,7 +87,10 @@ function ClipBox() {
         if (!from) return
         const r = rectFrom(from, { x: e.clientX, y: e.clientY })
         setFrom(null)
-        if (bigEnough(r)) void finish(r)
+        if (bigEnough(r)) {
+          playSound('snip') // the scissors closing on what the box holds
+          void finish(r)
+        }
         else setBox(null)
       }}
     >
@@ -105,6 +111,7 @@ function ClipBox() {
             type="button"
             onPointerDown={e => e.stopPropagation()}
             onClick={cancel}
+            data-sound="none"
             className="h-9 rounded-full px-3.5 text-[15px] font-bold hover:bg-foreground/10"
             data-testid="clip-cancel"
           >

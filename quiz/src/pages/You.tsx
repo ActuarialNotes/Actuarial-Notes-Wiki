@@ -32,10 +32,9 @@ import { useYourPath } from '@/stores/yourPath'
 import { credentialSteps, doneSet, pathValue } from '@/lib/examCreditClaims'
 import { usePageLabel } from '@/hooks/useBack'
 import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
-import { serializeAvatar } from '@/lib/avatar'
 import { STICKERS } from '@/data/stickers'
 import { unlockedCount } from '@/lib/stickers'
-import { ABOUT_PATH, NOTIFICATIONS_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
+import { ABOUT_PATH, NOTIFICATIONS_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerInitials, readerName } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { CharacterSkinSelector } from '@/components/MascotWidget'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -77,17 +76,15 @@ export default function You() {
   const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | 'name' | null>(null)
 
   const name = readerName(user)
-  // A visitor is drawn as the first free character, the fox.
-  const avatarUrl = user
-    ? ((user.user_metadata?.avatar_url as string | undefined) ?? '')
-    : serializeAvatar({ type: 'animal', value: 'fox' })
+  // An account with no character is drawn as its initials; a visitor, as an empty ring.
+  const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined) ?? ''
   const levelRatio = xp.xpForLevel > 0 ? xp.xpIntoLevel / xp.xpForLevel : 0
   // The sticker unlocked last leads the Stickers row.
   const latestSticker = STICKERS
     .filter(st => stickers.unlocked[st.id])
     .reduce<(typeof STICKERS)[number] | null>((a, b) => (!a || stickers.unlocked[b.id] >= stickers.unlocked[a.id] ? b : a), null)
 
-  const character = <AvatarDisplay avatarUrl={avatarUrl} initials={name.slice(0, 2).toUpperCase()} size={64} />
+  const character = <AvatarDisplay avatarUrl={avatarUrl} initials={readerInitials(name)} size={64} />
   const frame = 'flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-foreground'
 
   return (
@@ -106,7 +103,7 @@ export default function You() {
               {character}
             </button>
           ) : (
-            <span className={frame} aria-hidden="true">{character}</span>
+            <span className={cn(frame, 'border-dashed')} aria-hidden="true" data-testid="you-visitor-ring" />
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             {user ? (

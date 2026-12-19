@@ -88,6 +88,9 @@ interface Props {
   clustered: boolean
   /** The group picked at the foot: its region marked, every other node faded, the map fitted to it. */
   focusGroup: number | null
+  /** Centrality analysis: each node's score as a share of the highest (sizes the squares), and the
+   *  top-ranked nodes, highest first (named, the rest dimmed). */
+  emphasis?: { score: Float32Array; top: readonly number[] } | null
 }
 
 interface Palette {
@@ -118,7 +121,7 @@ function readPalette(el: Element): Palette {
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(function KnowledgeGraphCanvas(
-  { data, adj, nodes, links, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup },
+  { data, adj, nodes, links, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup, emphasis = null },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -149,11 +152,16 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     viewSig: null as string | null,
     /** The first fit after a restore is skipped: the camera is the one the reader left. */
     skipGroupFit: false,
-    props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup },
+    props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis },
   })
-  live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup }
+  live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis }
   live.current.follow = follow ?? -1
   live.current.dirty = true
+  // A node's half-width: by its links, or, while an analysis is shown, by its score.
+  const radiusOf = useCallback((i: number) => {
+    const em = live.current.props.emphasis
+    return em ? nodeRadius(4) * (0.45 + 2.2 * Math.sqrt(em.score[i])) : nodeRadius(adj[i].length)
+  }, [adj])
 
   if (!live.current.sim || live.current.sim.x.length !== data.paths.length) {
     const n = data.paths.length
@@ -343,7 +351,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const x = canvas.getContext('2d')
     if (!x) return
     const P = L.palette, { k, tx, ty } = L.cam
-    const { nodes: V, links: E, faded: F, levels: lv, today: T, selected: sel, groups: G, groupOf: GO, clustered: C, focusGroup: FG } = L.props
+    const { nodes: V, links: E, faded: F, levels: lv, today: T, selected: sel, groups: G, groupOf: GO, clustered: C, focusGroup: FG, emphasis: EM } = L.props
+    const topSet = EM ? new Set(EM.top) : null
     x.setTransform(L.dpr, 0, 0, L.dpr, 0, 0)
     x.clearRect(0, 0, L.width, L.height)
     const focus = L.hover >= 0 ? L.hover : sel ?? -1
@@ -360,7 +369,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         const on = g.nodes.filter(i => inView.has(i))
         if (on.length === 0) return
         const hull = convexHull(on.map(i => [sx(i), sy(i)] as [number, number]))
-        const rMax = Math.max(...on.map(i => Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)))
+        const rMax = Math.max(...on.map(i => Math.max(2.5, radiusOf(i) * k * 0.9)))
         const pad = rMax + 12
         const picked = gk === FG
         roundedHull(x, hull, pad)
@@ -392,8 +401,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     for (const i of V) {
       const cx = sx(i), cy = sy(i)
       if (cx < -30 || cy < -30 || cx > L.width + 30 || cy > L.height + 30) continue
-      const r = Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)
-      const dim = (focus >= 0 && !near.has(i)) || F.has(i) || (focus < 0 && FG !== null && GO[i] !== FG)
+      const r = Math.max(2.5, radiusOf(i) * k * 0.9)
+      const dim = (focus >= 0 && !near.has(i)) || F.has(i) || (focus < 0 && FG !== null && GO[i] !== FG) || (focus < 0 && topSet !== null && !topSet.has(i))
       x.globalAlpha = dim ? 0.16 : 1
       x.setLineDash([])
       if (nodeKind(data.paths[i]) === 'resource') {
@@ -431,6 +440,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const shownSet = new Set(V)
     const wanted = focus >= 0
       ? [focus, ...(sel !== null && sel !== focus ? [sel] : []), ...adj[focus].filter(j => shownSet.has(j)).sort((a, b) => adj[b].length - adj[a].length)]
+      : EM
+        ? EM.top.filter(i => shownSet.has(i))
       : FG !== null && G[FG]
         ? G[FG].nodes.filter(i => shownSet.has(i)).sort((a, b) => adj[b].length - adj[a].length)
         : L.hubs
@@ -460,9 +471,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     }
     let drawn = 0
     for (const i of wanted) {
-      if (drawn >= (focus >= 0 || FG !== null ? 16 : 8)) break
+      if (drawn >= (focus >= 0 || FG !== null || EM ? 16 : 8)) break
       const lead = i === focus || i === sel
-      const r = Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)
+      const r = Math.max(2.5, radiusOf(i) * k * 0.9)
       const text = nodeName(data.paths[i])
       const cx = sx(i), ly = sy(i) + r + 16
       if (cx < 0 || ly < 0 || cx > L.width || ly > L.height) continue
@@ -494,7 +505,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       let best = -1, bestD = Infinity
       for (const i of L.props.nodes) {
         const dx = s.x[i] * k + tx - mx, dy = s.y[i] * k + ty - my, d = dx * dx + dy * dy
-        const r = Math.max(10, nodeRadius(adj[i].length) * k)
+        const r = Math.max(10, radiusOf(i) * k)
         if (d < r * r && d < bestD) { bestD = d; best = i }
       }
       return best
@@ -581,7 +592,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       canvas.removeEventListener('pointerleave', leave)
       canvas.removeEventListener('wheel', wheel)
     }
-  }, [adj])
+  }, [adj, radiusOf])
 
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect

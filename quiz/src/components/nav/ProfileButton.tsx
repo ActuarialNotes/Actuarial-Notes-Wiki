@@ -25,6 +25,7 @@ import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { startClip } from '@/stores/clips'
 import { cn } from '@/lib/utils'
+import { readerInitials } from '@/lib/you'
 
 /** The name You is opened under: the account's, or "You" for a visitor. */
 export function useProfileName(): { name: string; avatarUrl: string; initials: string; signedIn: boolean } {
@@ -37,7 +38,7 @@ export function useProfileName(): { name: string; avatarUrl: string; initials: s
   return {
     name,
     avatarUrl: (user?.user_metadata?.avatar_url as string | undefined) ?? '',
-    initials: name.slice(0, 2).toUpperCase(),
+    initials: readerInitials(name),
     signedIn: !!user,
   }
 }

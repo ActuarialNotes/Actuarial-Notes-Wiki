@@ -84,7 +84,7 @@ import type { MasteryState } from '@/lib/mastery'
 import { loadRecentSearches, saveRecentSearches, withRecentSearch } from '@/lib/recentSearches'
 import { emptyFacets, toggleFacet, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
-import { PRACTISE_PARAM } from '@/lib/masteryCredit'
+import { PRACTISE_PARAM, practisedSet } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { buildWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -306,6 +306,10 @@ export default function Search() {
   // New results start at their top. Not on arrival: coming Back to the search
   // returns to where it was left (lib/routeScrollMemory.ts).
   const facetKey = searchParamsFromState({ query: '', tab: 'all', facets, onExams }).toString()
+  // Filtered on concepts, each row says what a right answer gives them, as a
+  // quiz started here counts it (practised: a full point from every question).
+  const pointConcepts = useMemo(() => [...facets.concept], [facets.concept])
+  const practised = useMemo(() => practisedSet(pointConcepts), [pointConcepts])
   const arrived = useRef(false)
   useEffect(() => {
     if (!arrived.current) { arrived.current = true; return }
@@ -408,6 +412,8 @@ export default function Search() {
       dot={tracked ? attemptDot(attempts.get(r.question.id)) : null}
       picked={picked.has(r.question.id)}
       onTogglePick={togglePick}
+      pointConcepts={pointConcepts}
+      practised={practised}
     />
   )
 

@@ -16,6 +16,7 @@
 // This half is the index, the episode and its playback — light enough for the
 // main bundle, where the player lives. Making scripts is podcastScripts.ts.
 
+import { GUIDE_BRIDGES } from './guideLines'
 import { narrationHash } from './listenNarration'
 import type { EpisodeChapter, EpisodeEntry } from './podcastPlayback'
 
@@ -57,9 +58,15 @@ export const CLASS_BRIDGES = {
 
 export type ClassBridge = keyof typeof CLASS_BRIDGES
 
-/** A bridge's sentence, the podcast's or a class's. */
+/** The soundtrack voice's sentences (lib/guideLines.ts), recorded as bridges like a class's. */
+export { GUIDE_BRIDGES }
+
+/** A bridge's sentence, the podcast's, a class's or the soundtrack voice's. */
 export function bridgeText(id: string): string | null {
-  return (PODCAST_BRIDGES as Record<string, string>)[id] ?? (CLASS_BRIDGES as Record<string, string>)[id] ?? null
+  return (PODCAST_BRIDGES as Record<string, string>)[id]
+    ?? (CLASS_BRIDGES as Record<string, string>)[id]
+    ?? (GUIDE_BRIDGES as Record<string, string>)[id]
+    ?? null
 }
 
 /** A script's hash — the same hash Listen recordings are named by. */

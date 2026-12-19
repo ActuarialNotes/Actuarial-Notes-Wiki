@@ -682,52 +682,113 @@ the sound on as well; the app's mute silences it. The player is a chunk of its
 own, fetched only once the switch is on, so a reader who never asks for music
 downloads none of it.
 
-It is the battle score's instruments (`musicVoices.ts`) and harmony (the four
-pentatonic chords, `CHORDS` in `battleMusic.ts`) written for the rest of the
-app, at the same 84 bpm the session intro keeps time to, and it is **dynamic**
-in two ways:
+It is written as a **documentary score**: a small ensemble that sounds like
+someone working something out. A marimba keeps a figure of eight eighths going
+(it mutates one step a bar, about a bar in three, so it is never quite the same
+twice); a string section holds the chord, bowed in slowly, three detuned saws
+with a low-pass that follows the pitch and a vibrato that arrives late; cellos
+sit under it; pizzicato walks when the music has somewhere to go
+(`musicVoices.ts`: `marimba`, `strings`, `cello`, `pizz`, beside the battle's
+voices). The harmony is six pentatonic chords, quartal and suspended, so
+nothing ever fully resolves until it is asked to (`CHORDS` in
+`lib/soundtrack.ts`), at the same 84 bpm the session intro keeps time to.
 
-**Where the reader is** sets the mood (`moodFor` in `lib/soundtrack.ts`):
+**Curiosity** is two motifs. A **question** is four string notes rising and
+stopping off the root, so the ear waits for the rest; an **answer** falls onto
+the root, with a pizzicato under its last note. Opening a page (`navigate`,
+`pageStack`) asks; something learned (`levelUp`, `collect`, `planForm`,
+`streak`, `addToDeck`) answers. Learn also asks on its own every eight bars, as
+a reader turns things over. A finished session (`complete`) owes a
+**cadence**: the whole section on C, the cellos low, the answer falling home,
+on the next bar line. What is owed waits for a beat that can take it, and a
+cadence outranks an answer, which outranks a question.
+
+**Where the reader is** sets the mood (`moodFor`, `SCORES`):
 
 | Mood | Where | What plays |
 | --- | --- | --- |
-| `read` | Learn | The sparest: a chord held four bars, a low bass, a note of the line now and then on the beat. The darkest low-pass |
-| `desk` | Today, Apply, You and the rest | A chord every two bars, held bass, a sparse line |
-| `practice` | Practice and its sheets | A chord every bar, bass on one and three, the line a little busier |
-| `session` | A quiz | As Practice, and the energy below |
-| `results` | The results | A cadence when the session finishes, then a slow desk |
+| `read` | Learn | The sparest and darkest: Am, Esus, C, a question chord, two bars each, the marimba on one and three, and the question every eight bars |
+| `today` | Today, You and the rest | C, G6, Am, Dsus, two bars each, the figure light |
+| `practice` | Practice and its sheets | A chord every bar, the figure on every beat |
+| `session` | A quiz | Eight chords, a bar each, and the run below |
+| `results` | The results | The cadence, then a slow two-bar walk home |
+| `apply` | Apply, Tools, Workflows | A chord every bar from Dsus, a little brighter |
 | none | Quiz Battle, a class | The battle has its own score and a class its voice |
 
-A move between places changes the mood on the next bar line, starting the new
-mood's form from its top, with its level and low-pass eased over two beats: a
-page move is heard as the next phrase, never a cut.
+A move between places changes the mood on the next bar line, from the new
+mood's top, its first two bars at half intensity: a page move is heard as the
+next phrase, never a cut.
 
-**What the desk just did** moves it within a mood. The player hears every cue
-the app plays (`onSoundPlayed` in `soundEngine.ts`), so nothing is wired twice:
+**The ensemble comes in by layers** as the intensity rises (`composeScoreBeat`):
 
-- each `correct` or `fix` lifts a quiz's **energy**, which reaches the top after
-  eight in a row (`STREAK_FULL`): the line fills in, then a pulse on one and
-  three, then on every beat, then a shaker on the off-beats. It climbs a
-  quarter a beat and falls twice as fast;
-- a miss is heard the way the `correct` climb hears it (`resetSoundCombo`), and
-  the energy falls back with it. Still no cue for a miss (rule 8): the music
-  only stops building;
-- a timed quiz turning amber (`clockTick`) is **pressure**: the pulse on every
-  beat and the shaker, whatever the run;
-- `complete` lands the next bar on a **cadence**: the home chord held, and the
-  line rising G, C, E to the G above, held. `begin` clears all of it.
+| From | What joins |
+| --- | --- |
+| 0 | The strings, the cellos, the marimba on one and three |
+| 0.3 | The marimba on every beat |
+| 0.45 | Pizzicato on one and three; the figure in eighths at 0.5 |
+| 0.6 | Violins an octave over the chord; a felt pulse in a quiz |
+| 0.7 | Pizzicato on every beat; in a quiz the cellos drive in eighths |
+| 0.8 | Sixteenths echoing the figure; the pulse on every beat |
+| 0.9 | A shaker on the off-beats (a quiz, or pressure) |
+
+In a quiz each `correct` or `fix` lifts the **energy**, which reaches the top
+after eight in a row (`STREAK_FULL`), climbing a quarter a beat and falling
+twice as fast. A miss is heard the way the `correct` climb hears it
+(`resetSoundCombo`) and the energy falls back; still no cue for a miss (rule 8),
+the music only stops building. A timed quiz turning amber (`clockTick`) is
+**pressure**: 0.85 or more, whatever the run. `begin` clears all of it.
+
+**The time of day** colours it (`timeOfDay`): a touch brighter before 11, softer
+after 10 at night, the marimba's figure a fifth lower.
 
 It rests whenever any of these fail: the switch on, the app's sound on, the tab
 showing, a touch, key or scroll in the last two minutes (`IDLE_MS`), no battle
 score playing, and no voice holding the speaker (the podcast, a class, a
 Community episode; `audioClaimed()` in `lib/audioFocus.ts`). It fades in over
-three seconds and out over a second and a half.
+three seconds and out over a second and a half, and ducks to 0.3 under the
+guide's voice.
 
 It keeps every rule the battle score does, and `soundtrack.test.ts` pins them:
-every note from the pentatonic, nothing held above 1 kHz, the off switch by
-default, the moods' order of busyness (reading the sparest, a quiz the
-busiest), and the run building the line. Its bus sits at 0.1, under the battle
-score's 0.13, and each mood under that (Learn at 0.55 of it).
+every note from the pentatonic in every mood and time of day, nothing held
+above 1 kHz (`TOP_MIDI`), the off switch by default, the moods' order of
+busyness (reading the sparest, a quiz on a run the busiest), the layers coming
+in, the question ending off the root and the answer on it. Its bus sits at 0.1,
+under the battle score's 0.13.
+
+### The voice
+
+With the soundtrack on, a voice says one short line at a few moments (Settings
+→ Sound → *Voice at key moments*, on with the soundtrack unless turned off;
+`isGuideOn` in `soundtrackSwitch.ts`). Every line is a fixed sentence,
+`GUIDE_BRIDGES` in `lib/guideLines.ts`; no model writes anything. The moments
+(`momentForCue`, `momentForMood` in `lib/soundtrackGuide.ts`):
+
+| Moment | When |
+| --- | --- |
+| `today`, `learn` | Arriving on Today or in Learn |
+| `begin` | A quiz starts |
+| `run5`, `run10` | Five and ten right in a row |
+| `level` | A concept goes up a level |
+| `finish` | A session ends |
+| `plan` | A study plan forms |
+| `streak` | The streak grows |
+| `back` | The music starts again after ten minutes away |
+
+It is meant to be rare. A minute between lines (twenty seconds before one that
+ends something: `finish`, `level`, `streak`), each moment only so often a day
+(`DAILY`), twelve lines a day in all, and a moment's lines taken in turn; the
+diary is kept in the browser (`actuarial-notes-guide-diary`). It never speaks
+over another voice, a hidden tab, a muted app or the browser's own speech, and
+nothing is said for a miss. Each line waits for its cue to ring out
+(`DELAY_MS`), and the music ducks under it.
+
+The voice is Ami's, the podcast's: the lines are `bridge/guide-…` clips that
+`quiz/scripts/podcast-segments.mjs sync` records with the rest, checked against
+their text's hash like every clip (`bridgeText` in `lib/podcast.ts`). Until a
+line is recorded, or where the bucket can't be reached, the browser's own voice
+says it, preferring a natural English one (`pickVoice` in `lib/guideVoice.ts`).
+`soundtrackGuide.test.ts` holds the rules: every moment has a line, every line
+is a bridge, short and without an exclamation mark.
 
 ## Concept Craft
 

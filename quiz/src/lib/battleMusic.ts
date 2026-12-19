@@ -27,7 +27,10 @@ export const BEATS_PER_BAR = 4
 /** Seconds per beat at the score's tempo. */
 export const SECONDS_PER_BEAT = 60 / MUSIC_BPM
 
-export type MusicVoice = 'pad' | 'bass' | 'arp' | 'pulse' | 'shaker'
+export type MusicVoice =
+  | 'pad' | 'bass' | 'arp' | 'pulse' | 'shaker'
+  // The soundtrack's documentary instruments (soundtrack.ts, musicVoices.ts).
+  | 'marimba' | 'strings' | 'cello' | 'pizz'
 
 export interface MusicNote {
   voice: MusicVoice
@@ -41,6 +44,8 @@ export interface MusicNote {
   glide?: number
   /** Level within the music bus, 0–1. */
   gain: number
+  /** For the strings: how long the bow takes to reach full, in seconds. */
+  attack?: number
 }
 
 // The pentatonic of C major — C D E G A — across the registers the score uses.

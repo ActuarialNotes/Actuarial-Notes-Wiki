@@ -11,7 +11,8 @@
 //       Record what is missing or out of date, most needed first, until the
 //       budget runs out, then rewrite the index:
 //         1. the fixed bridges: the podcast's three (intro, the refreshers'
-//            link, outro) and a class's seven (docs/classes.md §4.3);
+//            link, outro), a class's (docs/classes.md §4.3) and the
+//            soundtrack voice's (lib/guideLines.ts);
 //         2. --plans: every concept on a Pro reader's plan in the next 7 days,
 //            and their refreshers (read with the service role — needs
 //            SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY);
@@ -145,7 +146,7 @@ function allScripts(app, pages) {
     const text = lines.map(l => l.text).join('\n')
     scripts.set(key, { text, lines, hash: app.scriptHash(text), label })
   }
-  for (const [id, text] of [...Object.entries(app.PODCAST_BRIDGES), ...Object.entries(app.CLASS_BRIDGES)]) {
+  for (const [id, text] of [...Object.entries(app.PODCAST_BRIDGES), ...Object.entries(app.CLASS_BRIDGES), ...Object.entries(app.GUIDE_BRIDGES)]) {
     add(app.podcastClipKey('bridge', id), [{ role: 'body', markdown: text, text }], `bridge: ${id}`)
   }
   for (const { name, markdown } of pages) {
@@ -461,7 +462,7 @@ async function sync(app, flags) {
     if (kind !== 'bridge' && !kinds.has(kind)) return
     if (scripts.has(key) && !wanted.includes(key)) wanted.push(key)
   }
-  for (const id of [...Object.keys(app.PODCAST_BRIDGES), ...Object.keys(app.CLASS_BRIDGES)]) want(app.podcastClipKey('bridge', id))
+  for (const id of [...Object.keys(app.PODCAST_BRIDGES), ...Object.keys(app.CLASS_BRIDGES), ...Object.keys(app.GUIDE_BRIDGES)]) want(app.podcastClipKey('bridge', id))
   if (flags.plans) {
     const { briefs, refreshers } = await planConcepts(app)
     for (const n of briefs) want(app.podcastClipKey('brief', n))

@@ -407,9 +407,13 @@ before touching that area**:
   default, Settings → Sound): generative music for the rest of the app, a mood per place (`moodFor`
   in `lib/soundtrack.ts`, pure and tested) that builds through a run of right answers by hearing the
   cues the app plays (`onSoundPlayed` in `soundEngine.ts`), played by `lib/soundtrackPlayer.ts` (a
-  chunk fetched only once the switch is on, `components/Soundtrack.tsx`) on the battle score's
-  instruments (`lib/musicVoices.ts`); it rests after two idle minutes, under a battle and under a
-  voice (`audioClaimed` in `lib/audioFocus.ts`). Read before adding or changing a
+  chunk fetched only once the switch is on, `components/Soundtrack.tsx`) as a documentary score —
+  marimba, strings, cellos, pizzicato (`lib/musicVoices.ts`) — with a *question* motif when a page
+  opens and an *answer* when something is learned; it rests after two idle minutes, under a battle
+  and under a voice (`audioClaimed` in `lib/audioFocus.ts`). With it, **the voice**: one fixed line
+  at a few moments (a quiz starting, a run of five, a level, a session ending; `GUIDE_BRIDGES` in
+  `lib/guideLines.ts`, the rules in `lib/soundtrackGuide.ts`), recorded as podcast bridges in Ami's
+  voice, the browser's voice until recorded (`lib/guideVoice.ts`). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at

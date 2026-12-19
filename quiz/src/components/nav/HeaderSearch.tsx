@@ -2,7 +2,8 @@
 // a phone and a row at the head of the rail on a wide screen, on every page
 // that draws either. Both open the one search (pages/Search.tsx) over the page
 // they were pressed on, which stays underneath, so what that page is about
-// comes first and closing the search goes back to it where it was left.
+// comes first and closing the search goes back to it where it was left. A page
+// that searches its own list (stores/pageSearch.ts) opens its own field instead.
 
 import type { MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -12,6 +13,7 @@ import { bankLabelFor } from '@/lib/examIds'
 import { examDisplayName } from '@/lib/wikiRoutes'
 import { SEARCH_NO_FOCUS, SEARCH_PATH, headerSearchHref, opensWithoutFocus, searchOverState } from '@/lib/searchContext'
 import { cn } from '@/lib/utils'
+import { openPageSearch } from '@/stores/pageSearch'
 
 /** The id of the search's own field, which a press on the search itself goes to. */
 export const SEARCH_FIELD_ID = 'one-search-field'
@@ -25,6 +27,11 @@ export function useHeaderSearch() {
   const { active } = useExamInFocus()
   const onSearch = pathname === SEARCH_PATH
   const onClick = (e: MouseEvent) => {
+    // A page with a search of its own (the Resources shelf) filters in place.
+    if (!onSearch && openPageSearch()) {
+      e.preventDefault()
+      return
+    }
     if (!onSearch) return
     e.preventDefault()
     const field = document.getElementById(SEARCH_FIELD_ID) as HTMLInputElement | null

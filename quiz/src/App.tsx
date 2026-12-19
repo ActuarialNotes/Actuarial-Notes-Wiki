@@ -51,6 +51,7 @@ import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, JOBS_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
 import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
+import { openPageSearch } from '@/stores/pageSearch'
 import { useHeaderSearch } from '@/components/nav/HeaderSearch'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { captureError } from '@/lib/errorMonitoring'
@@ -415,6 +416,8 @@ function GlobalKeyHandler() {
         // The search answers it itself, by going to its field (pages/Search.tsx).
         if (window.location.pathname === SEARCH_PATH) return
         e.preventDefault()
+        // A page that searches its own list (the Resources shelf) opens its field.
+        if (openPageSearch()) return
         // Opened over the page it was pressed on, which orders what it finds.
         navigate(headerRef.current.to, { state: headerRef.current.state })
       }

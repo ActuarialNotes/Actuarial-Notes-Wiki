@@ -22,7 +22,7 @@ import { LEAGUES_ENABLED, LEAGUES_OPEN } from '@/lib/featureFlags'
 import { COHORT_CAP } from '@/lib/leagues'
 import { playSound } from '@/lib/soundEngine'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
-import { SETTINGS_PATH, YOU_PATH, leagueResultLine, leagueTable, readerName, weekLeftLabel } from '@/lib/you'
+import { SETTINGS_PATH, YOU_PATH, leagueResultLine, leagueTable, readerInitials, readerName, weekLeftLabel } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { CheckMark } from '@/components/CheckMark'
@@ -160,7 +160,7 @@ export default function League() {
             that week. On Monday the top of the table moves up a league, and the bottom, with anyone on 0 XP, moves down.
           </p>
           <div className={cn(OUTLINE_TILE, 'flex items-center gap-3.5 px-4 py-3.5')}>
-            <AvatarDisplay avatarUrl={avatarUrl} initials={name.slice(0, 2).toUpperCase()} size={44} />
+            <AvatarDisplay avatarUrl={avatarUrl} initials={readerInitials(name)} size={44} />
             <span className="min-w-0 truncate text-[17px] font-semibold" data-testid="league-appear-as">{name}</span>
           </div>
           <p className="text-[17px] leading-normal">

@@ -102,6 +102,7 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   // Team projects: the cohort a sheet over Apply, a project's workspace a
   // sheet over the cohort (`teamDepth`, by the address's segments).
   { prefix: '/apply/team', tab: 3, depth: 1, below: 2 },
+  { prefix: '/apply/jobs', tab: 3, depth: 1 },
   { prefix: '/data-sources', tab: 3, depth: 2, below: 3 },
   // You: the profile, with the league, Settings, the Store, Community and
   // Upgrade each a sheet laid over it.

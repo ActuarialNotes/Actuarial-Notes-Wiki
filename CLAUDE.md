@@ -172,7 +172,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `components/ConceptTile.tsx` is **the** concept tile — a concept as a small static card, its
   foil edge its level (`lib/flashcardFoil.ts`), a padlock while uncollected, the green wash and
   tick when picked. Quiz Battle's draw and Concept Craft's deck
-  draw it (levels read through `latestMasteryStates` in `lib/mastery.ts` — for the latter
+  draw it (levels read through `bestMasteryStates` in `lib/mastery.ts` — for the latter
   two via `hooks/useConceptLevels.ts`), so one concept is the same card in each. The craft deck
   passes `showLock={false}`: every card in hand can be played.
 - `lib/` — core logic, mostly pure/testable modules (this is where the interesting algorithms live)
@@ -569,6 +569,17 @@ before touching that area**:
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
   disappears and never counts nothing.
+  The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
+  open to every reader): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
+  full screen, only the cities with a posting marked; a city tapped (or picked from **Cities**) opens
+  its postings in a popup, each a link out. The postings are `quiz/api/jobs-feed.js`: the CAS's and
+  the Academy's career-centre RSS, employers' Greenhouse and Ashby boards, and DW Simpson's sitemap
+  and JobPosting pages (`api/_jobs/sources.js`), titles with "actuar" only, each placed by
+  `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth, written by
+  `scripts/jobs-gazetteer.mjs`; never hand-edit it). One naming no city the gazetteer has (Remote,
+  Nationwide) is **Off the map**, never guessed onto it. **Where to look** keeps the career centres,
+  boards and recruiters, transcribed with the day read (`data/jobPlaces.ts`). Tests:
+  `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers), `e2e/apply.spec.ts`.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice
   area with the level square of each tool's concept, and a row for Data Sources. **A tool has
@@ -711,8 +722,10 @@ before touching that area**:
   Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
   reader's level squares and the wiki links between them, on one canvas that is the whole screen
   (`components/learn/KnowledgeGraphCanvas.tsx`; simplified 2026-12-19). The exam is the exam in
-  focus, changed through the exam switcher in the top row, beside Find and **More** (two switches:
-  Whole vault, `?view=everything`, and Resources, `?res=1`). The foot says how much of the exam is
+  focus, changed through the exam switcher in the top row, beside Find and **More** (three switches:
+  Whole vault, `?view=everything`, Resources, `?res=1`, and Learning objectives, on unless `?groups=0`).
+  The exam's **learning objectives are its subgroups**: each gathered into a region of its own,
+  outlined and named, and a row of chips at the foot that picks one (`?group=<n>`; `graphGroups`). The foot says how much of the exam is
   learned; a concept tapped is centred, its neighbours named, and one card gives Read and Practice.
   The most-linked concepts are named at rest. The layout is computed at build time into
   `virtual:concept-graph` (`layoutGraph` in `lib/knowledgeGraph.ts`, pure and tested) and settles
@@ -946,6 +959,13 @@ before touching that area**:
   (`lib/toolChains.ts`) and the catalogue's recent tools (`lib/toolRecent.ts`, drawn on
   Apply's Tools card since the redesign's Phase I, which also made the answer card an outline
   and the catalogue the Tools screen).
+  **Clips** (§20, 2026-12-19) is the clipping tool: Ctrl/⌘ Shift X, the profile menu's Clip or the
+  PDF reader's scissors dims the screen, a box is dragged over anything, and what is under it is
+  read (`lib/clipExtract.ts`: words with their places, a formula's TeX, a PDF page's text runs
+  through `registerClipSource`, a picture of the canvases and images) into text, a table and
+  figures (`lib/clip.ts`, pure). Saved clips (`lib/clipStore.ts`, `stores/clips.ts`, localStorage)
+  are at `/tools/clips` (`pages/Clips.tsx`), their figures on every value sheet under *From your
+  clips*, a table opened in a tool through Workflows' CSV mapping. Same accounts as Tools.
   **Template v4, the simplified page** (`docs/tool-template-v4.md`, built 2026-12-19) is what a
   tool's page draws now: the answer bare (label, one big figure, the rest on one line), the
   picture, the inputs one line each, **Use in <tool>** rows (`UseIn`) and Practice at the foot.
@@ -988,7 +1008,7 @@ before touching that area**:
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**
   behind it: every brief is a card grouped by the exam it is a project for (`data/projects.ts`
-  — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts`, Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
+  — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts`, Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, MAS-I's three, `data/masIProjects.ts` over `lib/masIData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
   (each exam's briefs in that exam's colour), and its second step asks only what
   changes the attempt — **Rehearsal** (the real 16-day window, feedback after submission) or
   **Practice** (no deadline, the report checked as it is written), the language, and for a
@@ -1293,8 +1313,8 @@ Other important `lib/` modules:
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
   focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
   outline (the count between a minus and a plus, typed when pressed, the time it should take, two
-  buttons — **Topics**, saying the topics picked, and **Settings**, marked with how many settings are
-  changed (`settingPills`; simplified 2026-12-14) — **Shuffle**, which draws the questions now at random
+  buttons — **Topics**, saying the topics picked, and **Settings**, with no count on it
+  (`settingPills`; simplified 2026-12-14, count removed 2026-12-19) — **Shuffle**, which draws the questions now at random
   (`drawIdsAtRandom`), lists them and is what Start then sits (a stored-ids launch; any change to the card
   clears the draw), and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
@@ -1719,6 +1739,15 @@ Other important `lib/` modules:
   content open and shut, a global rule in `index.css` makes every control give under a press
   (`data-press="none"` for a board), and a sheet let go keeps its speed (`settleMs`,
   `coastHeight`, `rubberBand` in `sheetDrag.ts`). Use these before writing a new animation.
+- `spotlight.ts` — **Spotlight** (2026-12-19): on a concept's page and in the reader, one block
+  at full contrast and the rest dimmed (Gentle, Medium or Strong — `--spotlight-dim`), from the
+  rows under Listen in the concept's More menu (`components/learn/SpotlightRows.tsx`); off by
+  default, kept in the browser. The block in focus is the first whose top shows under the page's
+  top edge (the header, or a pinned section heading), with 12px of grace; a clicked or tapped
+  block holds the focus while it is on screen; a fast scroll lifts the dimming until the page
+  settles. The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
+  blocks (`data-spotlight`), through `WikiArticle`'s `spotlight` / `spotlightScroll` props, and
+  `.spotlight` in `index.css` dims them (headings by colour, since a pinned one has a background).
 - `routeScrollMemory.ts` — **the reader's place** across pages: `PaperRouter` records the
   window's scroll as a page is *left* (keyed by history entry, mirrored to sessionStorage)
   and `arrivalScroll` decides on arrival — Back/Forward return to where that entry was left,
@@ -1834,12 +1863,11 @@ Other important `lib/` modules:
   the concept popup.
 - `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
-  plan by) draws today's session as one quiz. A question covers only the concepts an answer on it
-  would move (`credited`, and only those it is fresh for at the concept's level — `isFreshFor` in
-  `lib/masteryCredit.ts`, below), and a concept by a question that **mainly tests it** whenever one would move it today, a side credit only when none does (`coverLinks`): the misses, a fresh one crediting its concepts and a recent one covering nothing; the
+  plan by) draws today's session as one quiz. A question covers only the concepts it gives a full
+  point (`credited`, `lib/masteryCredit.ts` below) and not answered today, and a concept by a question that **mainly tests it** whenever one would, a side credit only when none does (`coverLinks`): the misses, one answered today covering nothing; the
   fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
-  pick), reaching first for one never answered or fresh again, then one **answered
-  too recently** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
+  pick), reaching first for one never answered, then one answered before (the longest ago first),
+  then one that covers nothing (`repeat`), then
   one answered today (`QuestionHistory` from `useQuestionAttempts` and the browser's record); and a top-up only for a
   length in minutes (`fill`). `planSessionQuiz` (`sessionIntro.ts`) names each question and
   returns the record the intro plays (the pool, each pick and what it covered first, the
@@ -1863,20 +1891,21 @@ Other important `lib/` modules:
   and is no part of Done. A resource page's link is a mention, not always where a concept is
   taught, which is the open content item (roadmap L30). Pure and tested;
   `e2e/today-readings.spec.ts`.
-- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "What an
-  answer counts for"): an answer moves a question's **main concept** (the one its `topic` names, else
-  its first link) and any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
-  mainly test — never every tagged concept — worked out when the bank is parsed (`withCreditedLinks`
-  in `parseAllQuestions`, carried as `Question.credited`; nothing is written to a question file).
-  And only a **fresh** answer moves a level: the window grows with the concept's level
-  (`FRESH_AFTER_DAYS`: another day at New, 3 days at Level 1, 7 at Level 2, 14 at Level 3, each
-  shorter than the level's decay; `isFreshFor`, read by `applyAnswer` from `lastAnsweredAt`), judged
-  from `question_responses` and this browser's own record (`localAnsweredAt`). A second fresh miss in
-  a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). Coverage
-  (`selectQuestionsForCoverage`, `drawSessionQuiz`) counts only credited, fresh concepts, and Today
-  offers only concepts some question would move (`movableConcepts`). Don't lengthen a window past
-  its level's decay: a concept with few questions could then never reach Level 3.
-  `masteryCredit.test.ts` holds the bank to leaving no tagged concept that no answer can move.
+- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "Points"
+  and "What an answer counts for"): a concept's level is **points** (1 reaches Level 1, 2 Level 2, 3
+  Level 3; `points` and `level_up_at` on `concept_mastery`, `pointsOf` in `mastery.ts`), and a right
+  answer gives a **full point** (`FULL_CREDIT`) to a question's **main concept** (its `topic`, else
+  its first link), to any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
+  mainly test (both worked out when the bank is parsed, `withCreditedLinks`, carried as
+  `Question.credited`; nothing is written to a question file) and to the concept the reader chose
+  to practise (`practise=` in the quiz's address, `practiseQuery` / `practisedConcepts`), and
+  **half a point** (`HALF_CREDIT`) to every other tag (`conceptCredits`). Every answer counts, one
+  answered again included (the waiting times of 2026-12-16 to 12-18 are gone); one level a day still
+  holds, the points past it carried to the next day. A miss counts only at full credit; a second in
+  a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). A concept's level on screen is
+  the best of its ladders across exams (`bestMasteryRecord`, `hooks/useConceptStanding.ts`), and the
+  results list **Your concepts** with the points each gained (`conceptRows` in `sessionResults.ts`).
+  `masteryCredit.test.ts` holds the bank to leaving no tagged concept without a full point somewhere.
 - `examFocus.ts` — the **exam in focus** and the **exam switcher** (`docs/redesign-spec.md` §6
   and §8, Phase E, built). One exam every place opens on: always one of the reader's exams, the
   one last used (`resolveFocus`; the nearest date the first time), kept on the account
@@ -2742,7 +2771,8 @@ the bank and the source catalogue: a **value** (a bank figure; a figure per acci
 row), a **table** (a document a tool reads, `SourceResource.tool`, or whose own table a workflow
 takes, `.table`) or a **document** (the rest). The page leads with **what the model needs**
 (`DATA_NEEDS`: trend and inflation, loss development, expenses and profit, mortality, interest
-rates, capital, company results), then one row of filters — the Type switch, Region, Publisher,
+rates, capital, company results), then **Who published it?** — the publishers as logo tiles
+with their counts, each opening its page (`publisherShelf`) — then one row of filters — the Type switch, Region, Publisher,
 **Ready to use**, My Library — and **the frame never changes**: a filter changes the rows and
 nothing else, and all of it rides the query (`?need=…&type=…&region=…&ready=1&set=…&item=…`).
 A row opens **beside the list** (`components/datasources/CatalogueDetail.tsx`; a sheet below

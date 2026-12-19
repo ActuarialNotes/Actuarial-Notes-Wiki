@@ -254,8 +254,8 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [examQuestions, todayAnsweredIds])
 
   const movable = useMemo(
-    () => movableConcepts(examQuestions, standings, history, todayAnsweredIds, now),
-    [examQuestions, standings, history, todayAnsweredIds, now],
+    () => movableConcepts(examQuestions, standings, todayAnsweredIds),
+    [examQuestions, standings, todayAnsweredIds],
   )
 
   // Got right today, and nothing left could move it today: done for the
@@ -265,9 +265,9 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     return settledConcepts(examQuestions, todayAnsweredIds, missed, movable)
   }, [mistakes, today, examQuestions, todayAnsweredIds, movable])
 
-  // Latest answer today right: done for the session, though an answer on a
-  // question already answered today moves no level (`rightToday`). So getting
-  // every question right always finishes what it covers.
+  // Latest answer today right: done for the session, though one level a day
+  // may have kept the concept where it was (`rightToday`). So getting every
+  // question right always finishes what it covers.
   const todayResults = useTodayResults()
   const rightTodaySet = useMemo(() => rightToday(examQuestions, todayResults), [examQuestions, todayResults])
 

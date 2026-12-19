@@ -2,14 +2,21 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import {
+  conceptGraphHref,
   adjacency,
   buildKnowledgeGraph,
+  convexHull,
+  gatherGroups,
+  graphGroups,
+  groupAnchors,
+  groupIndex,
   edgesInView,
   fitBounds,
   layoutGraph,
   levelStrip,
   linkTarget,
   nodesInView,
+  readGroup,
   readView,
   ringPositions,
   zoomAbout,
@@ -158,5 +165,62 @@ describe('the vault', () => {
     const { x, y } = layoutGraph(g.paths.length, g.links)
     expect(Date.now() - started).toBeLessThan(20000)
     expect(x.every(Number.isFinite) && y.every(Number.isFinite)).toBe(true)
+  })
+})
+
+describe('groups', () => {
+  const index = new Map([['a', 0], ['b', 1], ['c', 2], ['d', 3]])
+  const at = (n: string) => index.get(n.toLowerCase())
+  const topics = [
+    { name: 'One', weight: '20–30%', concepts: [{ name: 'A' }, { name: 'B' }, { name: 'Missing' }] },
+    { name: 'Two', concepts: [{ name: 'B' }, { name: 'C' }] },
+    { name: 'Three', concepts: [{ name: 'Missing' }] },
+  ]
+
+  it('puts a concept in the first objective naming it, and leaves out an objective with none on the map', () => {
+    const g = graphGroups(topics, at)
+    expect(g).toEqual([
+      { name: 'One', weight: '20–30%', nodes: [0, 1] },
+      { name: 'Two', weight: undefined, nodes: [2] },
+    ])
+    expect([...groupIndex(g, 4)]).toEqual([0, 0, 1, -1])
+  })
+
+  it('reads ?group= by its place, and nothing out of range', () => {
+    expect(readGroup('1', 2)).toBe(1)
+    expect(readGroup('2', 2)).toBeNull()
+    expect(readGroup('x', 2)).toBeNull()
+    expect(readGroup(null, 2)).toBeNull()
+  })
+
+  it('anchors the groups round a circle from the top, one in the middle', () => {
+    expect(groupAnchors(1, [5, 5], 10)).toEqual([[5, 5]])
+    const [first, second] = groupAnchors(4, [0, 0], 10)
+    expect(first[0]).toBeCloseTo(0); expect(first[1]).toBeCloseTo(-10)
+    expect(second[0]).toBeCloseTo(10); expect(second[1]).toBeCloseTo(0)
+  })
+
+  it('gathers each group round its anchor, keeping its shape', () => {
+    const s = { x: Float64Array.from([0, 10, 100]), y: Float64Array.from([0, 0, 50]), vx: new Float64Array(3), vy: new Float64Array(3) }
+    gatherGroups(s, [{ name: 'g', nodes: [0, 1] }], [[200, 200]], 0.5)
+    expect([s.x[0], s.x[1], s.y[0]]).toEqual([197.5, 202.5, 200])
+    expect(s.x[2]).toBe(100)
+  })
+
+  it('finds the convex hull', () => {
+    const hull = convexHull([[0, 0], [2, 0], [1, 1], [2, 2], [0, 2], [1, 0]])
+    expect(hull).toHaveLength(4)
+    expect(hull).toEqual(expect.arrayContaining([[0, 0], [2, 0], [2, 2], [0, 2]]))
+    expect(convexHull([[1, 1], [0, 0]])).toEqual([[0, 0], [1, 1]])
+  })
+})
+
+describe('conceptGraphHref', () => {
+  it('opens a concept on its exam, selected', () => {
+    expect(conceptGraphHref('Pure Premium', 'CAS-5'))
+      .toBe('/wiki/graph?exams=CAS-5&node=Concepts%2FPure+Premium.md')
+  })
+  it('opens a concept on no syllabus on the whole vault', () => {
+    expect(conceptGraphHref('Bayes Theorem')).toBe('/wiki/graph?view=everything&node=Concepts%2FBayes+Theorem.md')
   })
 })

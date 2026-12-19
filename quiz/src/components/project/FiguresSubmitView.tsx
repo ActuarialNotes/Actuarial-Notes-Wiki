@@ -18,10 +18,11 @@ const FIGURE_HINT: Record<FigureUnit, string> = {
   dollars: 'In dollars, like 412.50',
   rate: 'A rate, like 5.812%',
   years: 'In years, like 5.256',
+  number: 'A number, like 1.42',
 }
 
 /**
- * Handing back a figures brief (an Exam P or FM project): each figure the brief asks
+ * Handing back a figures brief (an Exam P, FM or MAS-I project): each figure the brief asks
  * for, and the note. Every figure must read as a number and the note must say
  * something before Submit is on; once submitted, the answers are final and the
  * results open.

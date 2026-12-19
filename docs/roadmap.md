@@ -466,6 +466,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
+- **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
+  (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on
+  the Tools screen's **Clips** page, and used in a tool: the figures on every value sheet under
+  *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
+  `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
+
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
   code, never Pro, held by row-level security. Built: the model (`lib/teamProjects.ts`), the
@@ -758,6 +764,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     The Serial Bond Issue (spot and forward rates from a par curve, a callable bond priced to
     the call) (`docs/pcpa-project.md`, "Exam FM projects"). Exam FM's Projects card shows its
     briefs instead of *Coming soon*.
+  - **Built 2026-12-19: MAS-I's projects**, on Exam P's figures briefs: Auto Rating Plan (a
+    Poisson GLM with an exposure offset, section C), Storm-Season Staffing (a nonhomogeneous
+    Poisson process, A) and The Excess Layer (a Pareto fitted to truncated, censored losses,
+    B), each from a brainstorm of a hundred cut to three (`docs/pcpa-project.md`, "MAS-I
+    projects"). MAS-I's Projects card shows its briefs instead of *Coming soon*.
   - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
     switch between that exam's cards and all of them; the Deck popup grouped by learning
     objective (or by the reader's exams, then *Not on your exams*), each card's level square

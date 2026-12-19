@@ -172,19 +172,33 @@ describe('a visitor\'s mastery is kept in the browser', () => {
 })
 
 describe('what an answer counts for (lib/masteryCredit.ts, guest)', () => {
-  it('moves only the concepts a question credits', async () => {
-    const q = { ...question('q1', 'Accumulation Function'), wiki_link: ['Accumulation Function', 'Annuity'], credited: ['Accumulation Function'] }
-    await finish([[q, 'A']])
-    expect(readLocalMastery(GUEST_MASTERY_ID).map(r => r.concept_slug)).toEqual(['Accumulation Function'])
+  const sideTagged = () => ({ ...question('q1', 'Accumulation Function'), wiki_link: ['Accumulation Function', 'Annuity'], credited: ['Accumulation Function'] })
+  const byConcept = () => new Map(readLocalMastery(GUEST_MASTERY_ID).map(r => [r.concept_slug, r]))
+
+  it('gives a full point to the concept a question credits and half to its other tags', async () => {
+    await finish([[sideTagged(), 'A']])
+    const records = byConcept()
+    expect(records.get('Accumulation Function')).toMatchObject({ state: 'level1', points: 1 })
+    expect(records.get('Annuity')).toMatchObject({ state: 'new', points: 0.5 })
+    const outcomes = readLastSession()?.conceptOutcomes ?? []
+    expect(outcomes.map(o => [o.conceptSlug, o.pointsBefore, o.pointsAfter])).toEqual([
+      ['Accumulation Function', 0, 1],
+      ['Annuity', 0, 0.5],
+    ])
   })
 
-  it('moves nothing on a question answered again inside the window', async () => {
+  it('gives a full point to a concept the quiz practises', async () => {
+    useQuizStore.setState({ search: '?topic=FM&practise=Annuity' })
+    await finish([[sideTagged(), 'A']])
+    expect(byConcept().get('Annuity')).toMatchObject({ state: 'level1', points: 1 })
+    expect(readLastSession()?.practised).toEqual(['annuity'])
+  })
+
+  it('counts a question answered again, keeping one level a day', async () => {
     await finish([[question('q1', 'Accumulation Function'), 'A']])
     const first = readLocalMastery(GUEST_MASTERY_ID)
     await finish([[question('q1', 'Accumulation Function'), 'A']], first)
-    expect(readLocalMastery(GUEST_MASTERY_ID)[0]).toMatchObject({ correct_count: 1 })
-    // The quiz waiting to be synced carries when it was last answered before.
-    expect(Object.keys(readLastSession()?.answeredBefore ?? {})).toEqual(['q1'])
+    expect(readLocalMastery(GUEST_MASTERY_ID)[0]).toMatchObject({ state: 'level1', correct_count: 2, points: 2 })
   })
 })
 
@@ -229,14 +243,10 @@ describe('perfectScoreTransitions (the pre-quiz Level up list)', () => {
     expect(perfectScoreTransitions([question('q1', 'Duration')], [record('Duration', 'level1', 1, now)])).toEqual([])
   })
 
-  it('promises nothing on a question answered too recently, as the results will give nothing', () => {
-    const old = new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString()
-    const prior = [record('Immunization', 'level1', 1, old)]
-    const qs = [question('q1', 'Immunization')]
-    // Answered an hour ago: not fresh, no level.
-    const recent = new Map([['q1', new Date(Date.now() - 60 * 60 * 1000).toISOString()]])
-    expect(perfectScoreTransitions(qs, prior, recent)).toEqual([])
-    // Answered four days ago: fresh at Level 1 (3 days).
-    expect(perfectScoreTransitions(qs, prior, new Map([['q1', old]])).map(m => m.to)).toEqual(['level2'])
+  it('promises a side tag a level only when the quiz practises it', () => {
+    const qs = [{ ...question('q1', 'Duration'), wiki_link: ['Duration', 'Immunization'], credited: ['Duration'] }]
+    const prior = [record('Duration', 'level3', 3), record('Immunization', 'level1', 1)]
+    expect(perfectScoreTransitions(qs, prior)).toEqual([])
+    expect(perfectScoreTransitions(qs, prior, new Set(['immunization'])).map(m => [m.conceptSlug, m.to])).toEqual([['Immunization', 'level2']])
   })
 })

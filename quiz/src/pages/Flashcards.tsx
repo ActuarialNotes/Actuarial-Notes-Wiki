@@ -19,7 +19,7 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath } from '@/lib/wikiRoutes'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
-import { latestMasteryStates, type MasteryState } from '@/lib/mastery'
+import { bestMasteryStates, type MasteryState } from '@/lib/mastery'
 import {
   nextIncompleteIndex,
   resolveActiveIndex,
@@ -753,7 +753,7 @@ function FlashcardsDeck() {
   }, [popupCurrentName, setActiveIndex])
 
   // concept name → best mastery state
-  const conceptMasteryMap = useMemo(() => latestMasteryStates(masteryRecords, new Date()), [masteryRecords])
+  const conceptMasteryMap = useMemo(() => bestMasteryStates(masteryRecords, new Date()), [masteryRecords])
 
   // Sync customOrder when new cards are added
   useEffect(() => {

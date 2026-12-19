@@ -22,6 +22,7 @@ import {
 } from './pcpaProjects'
 import { EXAM_P_CASES } from './examPProjects'
 import { EXAM_FM_CASES } from './examFMProjects'
+import { MAS_I_CASES } from './masIProjects'
 import { nextRealWindow } from '@/lib/pcpaAttempt'
 
 export interface ProjectProgramme {
@@ -80,6 +81,22 @@ export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
       { label: 'Graded', value: 'Each figure against what the files give' },
     ],
     briefs: EXAM_FM_CASES,
+  },
+  {
+    id: 'mas-i',
+    examKey: 'MAS-I',
+    body: 'CAS',
+    label: 'MAS-I',
+    name: 'Modern Actuarial Statistics I',
+    examPage: 'Exam MAS-I (CAS)',
+    facts: ['3 figures and a note', 'About 4 hours', 'R, Python or a spreadsheet'],
+    rules: [
+      { label: 'Hand back', value: '3 figures and a short note' },
+      { label: 'Time', value: 'About 4 hours' },
+      { label: 'Work in', value: 'R, Python or a spreadsheet' },
+      { label: 'Graded', value: 'Each figure against what the data gives' },
+    ],
+    briefs: MAS_I_CASES,
   },
   {
     id: 'pcpa',

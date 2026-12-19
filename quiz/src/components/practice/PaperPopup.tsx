@@ -1,7 +1,9 @@
 import { AnswerDot } from '@/components/AnswerDot'
+import { PICK } from '@/components/ui/ink'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { ANSWER_FILL, ANSWER_LABEL, ANSWER_STATES } from '@/lib/answerState'
 import { paperResultLabel, type PaperResult } from '@/lib/paperResults'
+import type { PaperScope } from '@/lib/paperSyllabus'
 import { PRACTICE_EXAM_LABEL } from '@/lib/pastExams'
 import { questionsWord } from '@/lib/quizSetup'
 import type { RevealMode } from '@/lib/revealMode'
@@ -28,6 +30,57 @@ export interface SittingSettings {
   onConceptLinksChange: (next: boolean) => void
 }
 
+/** A paper with questions no current syllabus covers: which of them to sit. */
+export interface PaperScopeChoice {
+  value: PaperScope
+  counts: Record<PaperScope, number>
+  onChange: (next: PaperScope) => void
+}
+
+const SCOPE_OPTIONS: readonly { id: PaperScope; label: string }[] = [
+  { id: 'current', label: 'On the syllabus' },
+  { id: 'all', label: 'All questions' },
+]
+
+/** The paper's questions on today's syllabus, then the choice of what to sit. */
+function ScopeChoices({ scope }: { scope: PaperScopeChoice }) {
+  const { value, counts, onChange } = scope
+  return (
+    <section aria-labelledby="paper-scope" className="flex flex-col border-t border-border pt-3.5" data-testid="paper-scope">
+      <p id="paper-scope" className="text-[15px] leading-normal">
+        {counts.current} of {counts.all} {questionsWord(counts.all)} are still on the syllabus.
+      </p>
+      <div
+        role="radiogroup"
+        aria-labelledby="paper-scope"
+        className="mt-2.5 grid grid-cols-2 gap-1 rounded-2xl border-[1.5px] border-border p-1"
+      >
+        {SCOPE_OPTIONS.map(option => {
+          const on = option.id === value
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              disabled={counts[option.id] === 0}
+              data-sound="tick"
+              onClick={() => onChange(option.id)}
+              className={cn(
+                'flex min-h-11 flex-col items-center justify-center rounded-xl px-1 py-1 text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40',
+                on ? PICK : 'hover:bg-foreground/10',
+              )}
+            >
+              <span className="whitespace-nowrap">{option.label}</span>
+              <span className="text-xs font-medium tabular-nums opacity-80">{counts[option.id]}</span>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 /**
  * What a past paper opens to (decided with the maintainer, 2026-11-23; the
  * canvas draws no screen for it): its size and time, the pass rate where one
@@ -46,6 +99,7 @@ export function PaperPopup({
   documentSubtitle,
   note,
   settings,
+  scope,
   timedPace,
   canStart,
   onStart,
@@ -64,6 +118,8 @@ export function PaperPopup({
   /** One sentence under the facts: where a drawn exam's questions come from. */
   note?: string
   settings: SittingSettings
+  /** Offered only where some of the paper's questions are off today's syllabus. */
+  scope?: PaperScopeChoice | null
   timedPace?: string
   canStart: boolean
   onStart: () => void
@@ -88,6 +144,8 @@ export function PaperPopup({
         <p className="text-[17px] font-semibold">Not added yet</p>
       )}
       {note && <p className="text-[15px] leading-normal">{note}</p>}
+
+      {scope && canStart && <ScopeChoices scope={scope} />}
 
       {(passRate || result) && (
         <dl className="flex flex-col border-t border-border">

@@ -33,7 +33,7 @@ test.describe('practice home', () => {
     const settings = page.getByRole('dialog', { name: 'Settings' })
     await expect(settings.getByRole('switch')).toHaveCount(3)
 
-    // Difficulty is a filter, and each change is counted on the button.
+    // Difficulty is a filter; the button's label names each change.
     const hard = settings.getByRole('group', { name: 'Difficulty' }).getByRole('checkbox', { name: /Hard/ })
     await hard.click()
     await expect(hard).toHaveAttribute('aria-checked', 'false')
@@ -44,7 +44,7 @@ test.describe('practice home', () => {
     await settings.getByRole('button', { name: 'Close' }).click()
     await expect(settings).toBeHidden()
     await expect(settingsButton).toHaveAccessibleName(/Easy \+ Medium, timed/)
-    await expect(settingsButton).toContainText('2')
+    await expect(settingsButton).toHaveText('Settings')
   })
 
   test('the minus and plus step the count, and the count takes any number', async ({ page }) => {

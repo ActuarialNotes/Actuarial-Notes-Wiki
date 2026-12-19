@@ -1689,3 +1689,47 @@ Practice at the foot. The method, the working, what it was tested against, its c
 and download actions are in the More sheet. The ◆ marks, the Solve for strip (now *Solve for this
 instead* on an open row) and the Data Sources' question-first order went with it, and Trend Fit
 reads its points a year from the period labels (1.2.0).
+
+## 20. Clips: a figure or a table taken off any page (2026-12-19)
+
+The clipping tool lets a reader take what a tool needs straight off the page it is printed on: an
+exhibit in a PDF, a triangle in a concept's worked example, a rate in a sentence. It is open to the
+same accounts as Tools (`useToolsAccess`).
+
+**Starting a clip.** The scissors in the PDF reader's header, **Clip** in the profile menu, or
+Ctrl/⌘ Shift X on any page. The screen dims and the reader drags a box (mouse or finger); Escape
+or Cancel stops. `components/clip/ClipHost.tsx` is mounted once in `App` and fetches the box and the
+popup (`ClipLayer.tsx`) only when a clip is started; the state is `stores/clips.ts`.
+
+**What is read** (`lib/clipExtract.ts`, the DOM half):
+
+- the page's own words whose middle is in the box, one `Range` per word, a formula read as its TeX
+  (KaTeX's annotation), never its glyphs;
+- an element that knows its words better than the DOM: the PDF reader's page is a canvas, so
+  `PdfDocumentView` registers it with `registerClipSource`, and a clip reads the page's text runs
+  from pdf.js (`getTextContent`), each placed where it is drawn (`pdfItemBox`, `splitRun`). A scanned
+  page has no text layer, so its clip is a picture only, and says so;
+- a picture: the part of every canvas and image under the box, drawn onto one PNG (a JPEG past
+  600 KB). A picture from another site can't be read back and is left out.
+
+**What a clip becomes** (`lib/clip.ts`, pure and tested): its **text** in reading order; a **table**
+when two lines or more cut into cells at wide gaps (lined up under the columns of the widest line,
+a title above or a sentence below left out); and its **figures**, read as printed (a percent stays
+a percent, brackets make a figure negative, "50 million" is 50,000,000; ordinals and codes are not
+figures), each labelled by the words before it or, in a table, by its row and column ("2019 · 24").
+Nothing is computed from a clip.
+
+**Where it is used.**
+
+- Every number field's keypad sheet lists **From your clips** (`ClipFigures` in `ValueSheet.tsx`):
+  the newest clips' figures that the field can take: only percents for a rate, nothing outside
+  the field's range, a percent into any other field as its decimal.
+- A clipped table opens in a tool (`toolsForTable` in `ClipView.tsx`) through the CSV mapping
+  Workflows uses (`guessMapping`, `csvInput`): a triangle-shaped clip in the tools that take a
+  triangle, any other table in the tools whose table it fills. The run opens as `#input=…`.
+- **Copy text** and **Copy as CSV**, for anything else.
+
+**Kept** in this browser (`lib/clipStore.ts`, `actuarial_clips_v1`): the newest 40, a picture past
+about 900 KB dropped rather than the clip. They are listed on **Clips** (`/tools/clips`,
+`pages/Clips.tsx`), the row under Data Sources on the Tools screen, where each opens again with
+Delete. Not yet: clips kept with the account, and clips as a Workflows data step.

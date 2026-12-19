@@ -1,47 +1,36 @@
-// Which answers move a concept's level, and on which concepts
+// What an answer is worth to each concept it is tagged with
 // (docs/concept-learning-progression.md, "What an answer counts for").
 //
-// A question is tagged with every concept it touches — two to six of them, as
-// often as not — but it mainly tests one: the concept its `topic` names, else
-// its first link (4,339 of the bank's 4,426 questions list their topic first).
-// An answer moves that concept, and with it any tagged concept that fewer than
-// MIN_MAIN_QUESTIONS questions in the same bank mainly test: more than half of
-// the tagged concepts are never a question's main one, and crediting only main
-// concepts would leave them at New for good, or unable to reach Level 3 with so
-// few questions to answer. The other tagged concepts are left alone.
+// A level is a number of points (lib/mastery.ts). A question is tagged with
+// every concept it touches — two to six of them, as often as not — but it
+// mainly tests one: the concept its `topic` names, else its first link (4,339
+// of the bank's 4,426 questions list their topic first). A right answer gives a
+// full point to that concept, to any tagged concept that fewer than
+// MIN_MAIN_QUESTIONS questions in the same bank mainly test (more than half of
+// the tagged concepts are never a question's main one, and would otherwise
+// climb on half points alone), and to the concept the reader chose to practise
+// (`practisedConcepts`). Every other tagged concept gets half a point. A miss
+// counts only where a right answer would have given a full point.
 //
-// And an answer moves a level only on a question that is fresh for the
-// concept (`isFreshFor`): never answered, or last answered long enough ago for
-// the concept's level — a day at New, 3 days at Level 1, 7 at Level 2, 14 at
-// Level 3. Each is shorter than the time that level takes to fade, so one
-// question answered at growing gaps can carry a concept to Level 3, while the
-// same quiz taken again every day earns nothing: that is remembered, not
-// worked out.
+// When a question was last answered doesn't matter (2026-12-19): one level a
+// day and the points pace the ladder. The browser still keeps when each
+// question was last answered, for Today's draw to reach for older questions
+// first (lib/sessionDraw.ts).
 //
 // Nothing here is written into a question file — that would put every fact
-// check out of date (docs/verification.md, P4). The credited links are worked
-// out when the bank is parsed (`withCreditedLinks`) and carried on the
+// check out of date (docs/verification.md, P4). The full-credit links are
+// worked out when the bank is parsed (`withCreditedLinks`) and carried on the
 // question as `credited`.
 
-import type { MasteryState } from './mastery'
-
-/**
- * Days since a question was last answered before an answer on it counts again,
- * by the concept's level. New and Forgotten need only another day. Each is
- * shorter than the level's decay window in lib/mastery.ts (7, 14 and 30 days).
- */
-export const FRESH_AFTER_DAYS: Readonly<Record<MasteryState, number>> = {
-  new: 0,
-  forgotten: 0,
-  level1: 3,
-  level2: 7,
-  level3: 14,
-}
-
-/** The longest window: how far back an answer can still make a question not fresh. */
+/** How long the browser keeps when a question was last answered. */
 export const FRESH_LOOKBACK_DAYS = 14
 
-/** A concept mainly tested by fewer questions than this is credited by every question tagged with it. */
+/** A right answer's worth to the concept it mainly tests, and to the practised concept. */
+export const FULL_CREDIT = 1
+/** A right answer's worth to any other concept the question is tagged with. */
+export const HALF_CREDIT = 0.5
+
+/** A concept mainly tested by fewer questions than this gets a full point from every question tagged with it. */
 export const MIN_MAIN_QUESTIONS = 5
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000
@@ -87,8 +76,9 @@ export function mainConceptsByExam(questions: readonly CreditSource[]): Map<stri
 }
 
 /**
- * The links an answer on `q` credits: its main concept, and every other tagged
- * concept that fewer than MIN_MAIN_QUESTIONS questions in its bank mainly test.
+ * The links a right answer on `q` gives a full point: its main concept, and
+ * every other tagged concept that fewer than MIN_MAIN_QUESTIONS questions in
+ * its bank mainly test.
  * In the question's own order, each concept once.
  */
 export function creditedLinksFor(q: CreditSource, mainByExam: ReadonlyMap<string, ReadonlyMap<string, number>>): string[] {
@@ -115,7 +105,7 @@ export function withCreditedLinks<T extends CreditSource>(questions: readonly T[
 }
 
 /**
- * The links an answer on `q` credits. A question made outside the parsed bank
+ * The links a right answer on `q` gives a full point. A question made outside the parsed bank
  * (a Tutor part, a session saved before this rule) carries no `credited`, and
  * credits what it is tagged with: the Tutor already tags a part with only the
  * part's own concepts.
@@ -124,28 +114,63 @@ export function creditedLinks(q: Pick<CreditSource, 'wiki_link' | 'credited'>): 
   return q.credited ?? q.wiki_link
 }
 
-/** The reader's own calendar day, as the mastery ladder counts days (lib/streak's localDayKey). */
-function localDay(d: Date): string {
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
-}
-
-/**
- * Whether an answer at `at`, on a question last answered at `lastAnsweredAt`,
- * moves a concept at `state`: the question was never answered, or last answered
- * on an earlier day and at least FRESH_AFTER_DAYS[state] days ago.
- */
-export function isFreshFor(state: MasteryState, lastAnsweredAt: string | null | undefined, at: Date): boolean {
-  if (!lastAnsweredAt) return true
-  const then = new Date(lastAnsweredAt)
-  if (Number.isNaN(then.getTime())) return true
-  if (localDay(then) === localDay(at)) return false
-  return at.getTime() - then.getTime() >= FRESH_AFTER_DAYS[state] * MS_PER_DAY
-}
-
 /** Whether an answer is old enough that it is fresh at every level: what the records keep. */
 function pastLookback(lastAnsweredAt: string, at: Date): boolean {
   const then = new Date(lastAnsweredAt).getTime()
   return Number.isNaN(then) || at.getTime() - then >= FRESH_LOOKBACK_DAYS * MS_PER_DAY
+}
+
+/** The query parameter naming the concept a quiz practises: `/quiz?…&practise=Bayes+Theorem`. */
+export const PRACTISE_PARAM = 'practise'
+
+/**
+ * The concepts a quiz was started to practise, lower-cased, from its address:
+ * every `practise=`, and a quiz on one concept (`concept=`). Each gets a full
+ * point from every question it is tagged on.
+ */
+export function practisedConcepts(search: string): Set<string> {
+  const out = new Set<string>()
+  try {
+    const params = new URLSearchParams(search)
+    for (const name of [...params.getAll(PRACTISE_PARAM), ...params.getAll('concept')]) {
+      const key = linkKey(name)
+      if (key) out.add(key)
+    }
+  } catch {
+    // An address that doesn't parse practises nothing in particular.
+  }
+  return out
+}
+
+/** `&practise=…` for each of `concepts`, to append to a quiz's address. */
+export function practiseQuery(concepts: Iterable<string>): string {
+  return [...concepts].map(c => `&${PRACTISE_PARAM}=${encodeURIComponent(c)}`).join('')
+}
+
+/**
+ * What a right answer on `q` is worth to each concept it is tagged with, in
+ * the question's order, each concept once: FULL_CREDIT for the credited links
+ * (`creditedLinks`) and the practised concepts, HALF_CREDIT for the rest.
+ */
+export function conceptCredits(
+  q: Pick<CreditSource, 'wiki_link' | 'credited'>,
+  practised: ReadonlySet<string> = new Set(),
+): { link: string; credit: number }[] {
+  const full = new Set(creditedLinks(q).map(linkKey))
+  const seen = new Set<string>()
+  const out: { link: string; credit: number }[] = []
+  for (const link of q.wiki_link) {
+    const key = linkKey(link)
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    out.push({ link, credit: full.has(key) || practised.has(key) ? FULL_CREDIT : HALF_CREDIT })
+  }
+  // A question made outside the bank can credit a link it isn't tagged with.
+  for (const link of creditedLinks(q)) {
+    const key = linkKey(link)
+    if (key && !seen.has(key)) { seen.add(key); out.push({ link, credit: FULL_CREDIT }) }
+  }
+  return out
 }
 
 // ── When each question was last answered, as this browser saw it ───────────

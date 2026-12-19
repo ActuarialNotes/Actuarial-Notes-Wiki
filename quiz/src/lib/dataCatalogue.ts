@@ -316,6 +316,25 @@ export function publisherOptions(items: readonly CatalogueItem[], filters: Catal
     .map(e => ({ value: e.id, label: e.name, count: pool.filter(i => i.entity?.id === e.id).length }))
 }
 
+/**
+ * The publishers as the catalogue's shelf draws them, to browse by source: each
+ * one with something under the other filters, most first, then by name.
+ */
+export function publisherShelf(
+  items: readonly CatalogueItem[],
+  filters: CatalogueFilters,
+): { entity: SourceEntity; count: number }[] {
+  const pool = filterCatalogue(items, filters, 'publisher')
+  const counts = new Map<string, { entity: SourceEntity; count: number }>()
+  for (const item of pool) {
+    if (!item.entity) continue
+    const entry = counts.get(item.entity.id) ?? { entity: item.entity, count: 0 }
+    entry.count += 1
+    counts.set(item.entity.id, entry)
+  }
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.entity.name.localeCompare(b.entity.name))
+}
+
 export interface CatalogueGroup {
   need: DataNeed | null
   label: string

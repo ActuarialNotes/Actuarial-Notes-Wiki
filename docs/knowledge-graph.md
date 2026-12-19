@@ -44,6 +44,27 @@ the switcher drops it. Exam 6's variants share one map, as they share one progre
 
 An old `?view=learned` link opens the exam's map.
 
+**Learning objectives** is a third switch, on by default (`?groups=0` turns it off). See §2a.
+
+## 2a. Learning objectives as groups
+
+Added 2026-12-19. The exam's learning objectives are the map's **subgroups** (`graphGroups` in
+`lib/knowledgeGraph.ts`). A concept belongs to the first objective that names it, the exam page's
+rule, so no concept is in two groups and each can be drawn as one region. An objective with no
+concept page on the map is left out; Exam 6's pages join in order.
+
+- **On the map.** On the exam's own map, with two or more groups, each group gathers round an
+  anchor of its own, set round a circle from the top in syllabus order (`groupAnchors`): the view
+  starts gathered (`gatherGroups`, so reduced motion sees it too) and the live settle keeps a pull
+  toward the anchor (`groupPull`). Each group is drawn as its convex hull grown round its squares, in
+  ink at low strength (no hue), with the objective's name over its top edge; the concepts' names
+  keep clear of it. A concept in a group with no link in view stays in its group, not on the ring.
+  The whole vault keeps its build layout and draws no regions.
+- **At the foot.** A row of chips, **All** and each objective, above *Learned*. A chip picks its
+  group (`?group=<n>`, its place in the list): the map fits to it, its region is outlined, every
+  other node is faded, its concepts are named and the foot counts its concepts ("Learned ·
+  General Probability (23–30%)"). The chip again, or All, lets it go. Changing the exam drops it.
+
 ## 3. The foot and the card
 
 With nothing picked, the foot is one line: **Learned**, "68 of 180" and a bar in the Level 3 / 2 / 1
@@ -87,6 +108,11 @@ at the top right.
 - **The way in**: `components/wiki/KnowledgeGraphRow.tsx`, a `ListRow` under Resources on Study
   Guides' home: *Knowledge graph*, a strip of ten level squares as the exam in focus's mix
   (`levelStrip`) and "214 learned".
+- **From a concept**: the *Knowledge graph* pill under *Open in Study Guide* in a concept's More
+  menu (`components/ConceptActionMenu.tsx`) opens `conceptGraphHref` — the concept selected, on
+  the exam its first guide is for (a visit), or the whole vault for a concept on no syllabus. The
+  canvas holds an arriving node centred while the view settles (`follow`), until the reader picks
+  another node, moves the map or fits it.
 - Levels from `hooks/useConceptLevels.ts` (`latestMasteryStates`), so a visitor sees the browser's
   levels; today's plan from `useInTodaysPlan()`.
 
@@ -105,8 +131,8 @@ at the top right.
 - `quiz/vite.config.ts`: `virtual:concept-graph`.
 - `quiz/src/pages/wiki/KnowledgeGraph.tsx`, `quiz/src/components/learn/KnowledgeGraphCanvas.tsx`,
   `quiz/src/components/wiki/KnowledgeGraphRow.tsx`.
-- `quiz/e2e/knowledge-graph.spec.ts`: the row opens it on an exam, More's two switches, Find picks
-  a concept, its card, Read opens the popup.
+- `quiz/e2e/knowledge-graph.spec.ts`: the row opens it on an exam, More's switches, Find picks
+  a concept, its card, Read opens the popup, a learning objective's chip picks its group.
 
 ## 8. Decided (2026-12-19)
 

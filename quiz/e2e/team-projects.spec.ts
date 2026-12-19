@@ -226,7 +226,7 @@ test.describe('team projects', () => {
     await page.goto('/apply')
     const projectsCard = page.getByTestId('apply-projects').or(page.getByTestId('apply-projects-soon'))
     await expect(projectsCard.getByTestId('apply-team-project')).toContainText('Flood prices')
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Workflows', 'Tools'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Workflows', 'Tools', 'Jobs'])
   })
 
   test('the Team tab says how to reach everyone', async ({ page }) => {

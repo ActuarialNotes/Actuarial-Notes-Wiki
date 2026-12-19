@@ -240,6 +240,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The national statistical agency. The CPI series behind a severity trend and the population life tables behind a mortality basis both come from here, which makes it the one source an external reviewer can always re-derive a trend selection from.',
     site: 'https://www.statcan.gc.ca',
+    logo: 'https://www.statcan.gc.ca/themes/custom/stc_bootstrap/favicon.ico',
     /** transcribed: “Statistics Canada emerged … in 1971, when a new Statistics Act was passed by Parliament”; the Dominion Bureau of Statistics it replaced dates from 1918 (statcan.gc.ca/en/about/history) */
     established: '1971',
     practiceAreas: ['pc', 'life', 'pensions', 'erm'],
@@ -253,6 +254,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The health statistics agency of the United States, part of the Centers for Disease Control and Prevention. Its United States Life Tables, published in the National Vital Statistics Reports, give period mortality for the US population by single year of age, for the total population, males and females.',
     site: 'https://www.cdc.gov/nchs/',
+    logo: 'https://www.cdc.gov/favicon.ico',
     practiceAreas: ['life', 'pensions'],
   },
   {
@@ -264,6 +266,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The US federal agency for labor economics and statistics. It publishes the Consumer Price Index monthly and the Employment Cost Index quarterly: the indexes loss-trend work sets beside its own severity data, such as medical care for bodily injury and motor vehicle repair for physical damage.',
     site: 'https://www.bls.gov',
+    logo: 'https://www.bls.gov/favicon.ico',
     practiceAreas: ['pc', 'life', 'pensions'],
   },
   {
@@ -275,6 +278,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The US finance ministry. It publishes par yield curve rates for Treasury securities each trading day, read off the most recently auctioned securities: the US government curve a discounting exercise starts from.',
     site: 'https://home.treasury.gov',
+    logo: 'https://home.treasury.gov/images/favicon.png',
     practiceAreas: ['life', 'pensions', 'erm'],
   },
   {
@@ -286,6 +290,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The Canadian catastrophe loss aggregator. It is what turns “a bad storm year” into a figure with a definition behind it — an event threshold, a peril attribution and an insured-loss estimate that the rest of the industry, including IBC, cites rather than re-estimates.',
     site: 'https://www.catiq.com',
+    logo: 'https://www.catiq.com/favicon.ico',
     practiceAreas: ['pc', 'erm'],
   },
   {
@@ -431,6 +436,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'A global management consultancy, owned and governed by its partners. Its insurance-practice reports on industry economics, growth and risk are a common outside view a strategy or ERM discussion cites.',
     site: 'https://www.mckinsey.com',
+    logo: 'https://www.mckinsey.com/favicon.ico',
     practiceAreas: ['pc', 'life', 'erm'],
   },
   {
@@ -493,6 +499,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The regulator of Bermuda’s financial services sector, which supervises, regulates and inspects the insurers operating there. A large share of the world’s reinsurance and capital-market risk transfer is written out of Bermuda, so its solvency regime and capital rules govern a large share of the reinsurance a P&C deliverable relies on.',
     site: 'https://www.bma.bm',
+    logo: 'https://www.bma.bm/favicon.ico',
     /** transcribed: “The Authority was established by statute in 1969” (bma.bm/about-us) */
     established: '1969',
     practiceAreas: ['pc', 'life', 'erm'],
@@ -518,6 +525,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The research agency in the Library of Congress that serves as shared staff to congressional committees and Members of Congress. Its nonpartisan reports set out the federal statutes behind flood insurance, terrorism risk insurance and retirement plans, with their history, in plain terms.',
     site: 'https://www.congress.gov',
+    logo: 'https://www.congress.gov/favicon.ico',
     practiceAreas: ['pc', 'life', 'pensions'],
   },
   {
@@ -529,6 +537,7 @@ export const COWORK_ENTITIES: SourceEntity[] = [
     about:
       'The independent, private-sector standard setter for US GAAP. Long-duration targeted improvements (LDTI), short-duration contract disclosures and pension accounting all come from FASB updates, so a US GAAP reserve or benefit-obligation figure is measured under its standards.',
     site: 'https://www.fasb.org',
+    logo: 'https://www.fasb.org/favicon.ico',
     /** transcribed: “Established in 1973, the Financial Accounting Standards Board (FASB) is the independent, private-sector, not-for-profit organization …” (About the FASB, storage.fasb.org, April 2025) */
     established: '1973',
     practiceAreas: ['life', 'pc', 'pensions'],

@@ -110,6 +110,8 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname.startsWith('/project/')) return true
   // Team projects: the cohort page, a workspace and the join screen (their top bars).
   if (isUnder(pathname, '/apply/team')) return true
+  // Jobs: a back arrow to Apply.
+  if (pathname === '/apply/jobs') return true
   // The Concept Craft board, and the topic links that open it.
   if (isUnder(pathname, '/craft')) return true
   // The Store's search bar, and the Gem Shop's back arrow, title and balance.
@@ -147,4 +149,26 @@ export function learnTarget(pathname: string, lastPath: string | null, home: str
   }
   if (lastPath && placeOf(bare(lastPath)) === 'learn') return lastPath
   return home ?? '/wiki'
+}
+
+export type LearnSubplaceId = 'exams' | 'resources' | 'graph'
+
+/**
+ * Learn's pages, listed under it in the wide screen's rail: the exams (Study
+ * Guides' home, every exam and concept page), the Resources shelf and the
+ * knowledge graph. The phone reaches the same pages from Study Guides' home.
+ */
+export const LEARN_SUBPLACES: readonly { id: LearnSubplaceId; label: string; to: string }[] = [
+  { id: 'exams', label: 'Exams', to: '/wiki' },
+  { id: 'resources', label: 'Resources', to: '/wiki/resources' },
+  { id: 'graph', label: 'Knowledge graph', to: '/wiki/graph' },
+]
+
+/** Which of Learn's pages a path is on, or null outside Learn. */
+export function learnSubplace(pathname: string): LearnSubplaceId | null {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (isUnder(path, '/wiki/graph')) return 'graph'
+  if (path === '/wiki/resources' || path.startsWith('/wiki/resource/')) return 'resources'
+  if (isUnder(path, '/wiki')) return 'exams'
+  return null
 }

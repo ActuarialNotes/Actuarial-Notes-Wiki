@@ -5,7 +5,7 @@
 // The cards, in order (R19): **Projects** (the exam in focus's briefs and the
 // attempt in progress; for an exam with no project yet, or no exam in focus, a card marked Coming
 // soon whose popup previews the projects being built, roadmap X13), the
-// reader's cohort team project under it, then **Workflows** and **Tools**
+// reader's cohort team project as a row inside it, then **Workflows** and **Tools**
 // (2026-12-19: the order work is done in — a project, the workflow it runs,
 // the calculators a workflow is built from). Both are also opened inside a
 // project's workspace (`lib/project/workspaceApps.ts`). Projects came back here from Practice (roadmap X12,
@@ -13,10 +13,10 @@
 // each card says is `lib/apply.ts`. Apply is the fourth of the places
 // (lib/places.ts).
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Calculator, FlaskConical, Users, Workflow as WorkflowIcon } from 'lucide-react'
-import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
+import { ApplyRow, CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
@@ -53,11 +53,12 @@ import { libraryWorkflows } from '@/lib/workflowLibrary'
 import { cn } from '@/lib/utils'
 
 /**
- * A team project the reader is on (docs/team-projects.md): drawn only for a
- * member of a cohort, so for everyone else Apply is unchanged. The way in for
- * a new student is the invite link their lead mentor sends.
+ * The reader's cohort and team project (docs/team-projects.md), for the
+ * Projects card: null for anyone who is not a member of a cohort, so for
+ * everyone else the card is unchanged. The way in for a new student is the
+ * invite link their lead mentor sends.
  */
-function TeamProjectsCard() {
+function useHomeTeam() {
   const { userId, ready, data } = useTeamProjects()
   if (!ready || !userId) return null
   const cohortId = homeCohort(data.memberships, userId)
@@ -67,8 +68,23 @@ function TeamProjectsCard() {
   const ownId = ownProjectId(data.memberships, userId, cohortId)
   const project = ownId ? data.projects.find(p => p.id === ownId) : undefined
   const progress = project ? projectProgress(project, data.state) : null
+  return { cohortId, cohort, program, project, progress }
+}
+
+type HomeTeam = NonNullable<ReturnType<typeof useHomeTeam>>
+
+/** The cohort as a row inside the Projects card, and the reader's team project under it. */
+function TeamProjectRow({ team }: { team: HomeTeam }) {
+  const { cohortId, cohort, program, project, progress } = team
   return (
-    <PlaceCard to={cohortRoute(cohortId)} icon={Users} title={cohortName(cohort, program)} count="" testId="apply-team">
+    <div className="flex flex-col gap-3" data-testid="apply-team">
+      <ApplyRow
+        to={cohortRoute(cohortId)}
+        leading={<Users className="h-5 w-5 shrink-0" aria-hidden />}
+        label={cohortName(cohort, program)}
+        className="min-h-0 font-semibold"
+        testId="apply-team-open"
+      />
       {project && progress && (
         <Link to={teamProjectRoute(cohortId, project.id)} className={cn('flex items-center gap-3.5 rounded-lg', FOCUS)} data-testid="apply-team-project">
           <TeamProjectPicture title={project.title} photo={project.brief.photos[0]} concepts={project.brief.objectives.flatMap(o => o.tasks.flatMap(t => t.concepts))} />
@@ -80,7 +96,7 @@ function TeamProjectsCard() {
           </span>
         </Link>
       )}
-    </PlaceCard>
+    </div>
   )
 }
 
@@ -99,7 +115,7 @@ function TeamProjectPicture({ title, concepts, photo }: { title: string; concept
   )
 }
 
-function ProjectsCard({ examKey }: { examKey: string }) {
+function ProjectsCard({ examKey, team }: { examKey: string; team: HomeTeam | null }) {
   const { user } = useAuth()
   const userId = user?.id ?? null
   const { isPro } = useSubscription()
@@ -114,17 +130,23 @@ function ProjectsCard({ examKey }: { examKey: string }) {
 
   return (
     <PlaceCard to="/project" icon={FlaskConical} title="Projects" count={projectsCount(open.length, briefs)} testId="apply-projects">
-      {latest && brief && (
-        <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">
-          <span className="truncate text-base font-semibold">{brief.title}</span>
-          <StepBar overview={attemptOverview(latest, brief, recordTally(latest))} size="sm" />
-        </Link>
-      )}
+      {(latest && brief) || team ? (
+        <div className="flex flex-col gap-3.5">
+          {latest && brief && (
+            <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">
+              <span className="truncate text-base font-semibold">{brief.title}</span>
+              <StepBar overview={attemptOverview(latest, brief, recordTally(latest))} size="sm" />
+            </Link>
+          )}
+          {latest && brief && team && <div className="border-t border-border" aria-hidden />}
+          {team && <TeamProjectRow team={team} />}
+        </div>
+      ) : null}
     </PlaceCard>
   )
 }
 
-function ProjectsComingSoon({ examKey, examLabel }: { examKey: string | null; examLabel: string | null }) {
+function ProjectsComingSoon({ examKey, examLabel, team }: { examKey: string | null; examLabel: string | null; team: HomeTeam | null }) {
   const { isPro } = useSubscription()
   const [open, setOpen] = useState(false)
   return (
@@ -136,7 +158,9 @@ function ProjectsComingSoon({ examKey, examLabel }: { examKey: string | null; ex
         tag={<ComingSoonTag />}
         count=""
         testId="apply-projects-soon"
-      />
+      >
+        {team ? <TeamProjectRow team={team} /> : null}
+      </PlaceCard>
       {open && <ProjectPreview examKey={examKey} examLabel={examLabel} isPro={isPro} onClose={() => setOpen(false)} />}
     </>
   )
@@ -193,22 +217,33 @@ function WorkflowsCard() {
   )
 }
 
+/** Reads the cohort only where it can be shown, so no one else's Apply loads it. */
+function TeamAware({ children }: { children: (team: HomeTeam | null) => ReactNode }) {
+  return <>{children(useHomeTeam())}</>
+}
+
+/** The Projects card: the exam in focus's briefs, or Coming soon; the cohort's row inside either. */
+function Projects({ projects, team }: { projects: boolean; team: HomeTeam | null }) {
+  const { active, activeKey } = useExamInFocus()
+  const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
+  return projects && activeKey && hasProject
+    ? <ProjectsCard examKey={activeKey} team={team} />
+    : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} team={team} />
+}
+
 export default function Apply() {
   const workflows = useWorkflowsAccess()
   const projects = useProjectsAccess()
   const tools = useToolsAccess()
-  const { active, activeKey } = useExamInFocus()
-  const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10" data-arrive="cascade">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
-        {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card. */}
-        {projects && activeKey && hasProject
-          ? <ProjectsCard examKey={activeKey} />
-          : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}
-        {/* A cohort's team project is a project too, so it sits under Projects. */}
-        {TEAM_PROJECTS_ENABLED && projects && <TeamProjectsCard />}
+        {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card.
+            A cohort's team project is a project too, so it is a row inside the card. */}
+        {TEAM_PROJECTS_ENABLED && projects
+          ? <TeamAware>{team => <Projects projects={projects} team={team} />}</TeamAware>
+          : <Projects projects={projects} team={null} />}
         {workflows && <WorkflowsCard />}
         {tools && <ToolsCard />}
       </div>

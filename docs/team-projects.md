@@ -10,13 +10,13 @@ Coverage and Affordability.
 Behind `TEAM_PROJECTS_ENABLED` (`lib/featureFlags.ts`, on since 2026-12-14).
 **Access comes from
 cohort membership, not Pro.** An account with no membership sees nothing: no
-card on Apply, no cohort, no project.
+row on Apply, no cohort, no project.
 
 ## The screens
 
 | Address | What it is |
 | --- | --- |
-| Apply, `TeamProjectsCard` | Only for a member: the cohort, the reader's project, its next milestone and progress. |
+| Apply, `TeamProjectRow` | Only for a member: a row inside the Projects card (since 2026-12-19) naming the cohort, then the reader's project, its next milestone and progress. |
 | `/apply/team` | Redirects to the reader's cohort, or the join screen. |
 | `/apply/team/join?code=…&as=…` | Joining, in three steps: who the reader is joining as, the invite code (prefilled from the link the lead mentor sends), then their contact details. Signs in before the last step if needed. See "Joining". |
 | `/apply/team/<cohort>` | The term as a headline, one line with a dot a milestone, and the next milestone (the rest folded under one row), the reader's project first, the others tagged *Read only*. |
@@ -195,7 +195,7 @@ tested; the drawing is `components/team/TeamMedia.tsx` and `teamPictures.ts`).
   seven seconds with its own credit (a reader who asked for less motion sees the
   first, still). The frame runs across the top of the project's card on the cohort
   page (taller and outlined in ink for the reader's own project) and heads the
-  Brief. Apply's card, titled with the cohort's name ("CARE Winter 2027",
+  Brief. Apply's row in the Projects card, named for the cohort ("CARE Winter 2027",
   `cohortName`), shows the first photo small. Every photo's credit is listed in
   *Ask*, linked to its source page and marked cropped, as a CC BY-SA licence asks.
   When no photo can be loaded the frame falls back to the figure.

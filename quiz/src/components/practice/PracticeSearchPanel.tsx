@@ -25,6 +25,7 @@ import {
 import type { Question } from '@/lib/parser'
 import { QUESTION_FACETS, emptyFacets, toggleFacet, type FacetSelection, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
+import { practiseQuery } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { useFlipList } from '@/hooks/useFlipList'
 
@@ -124,7 +125,9 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
         timed: quizSettings.timed,
       },
     )
-    navigate(`${url}&run=${Date.now().toString(36)}`)
+    // The concepts filtered on are the ones being practised: each takes a full
+    // point from every question tagged with it (lib/masteryCredit.ts).
+    navigate(`${url}${practiseQuery(facets.concept)}&run=${Date.now().toString(36)}`)
   }
 
   return (

@@ -1,12 +1,15 @@
-// Concept mastery state machine.
+// Concept mastery state machine (docs/concept-learning-progression.md).
 //
-// States advance as a learner answers questions, driven purely by correct-answer
-// counts and the one-advance-per-day rule. Difficulty does not gate promotion:
-// many concepts have no hard questions in the bank at all, so requiring one made
-// level3 unreachable for them. `hard_correct_count` is still tracked as a
-// statistic. Stale concepts and runs of three failures both flip back toward
-// `forgotten`, which then re-enters the Learning track on the next correct
-// answer — level3 must be re-earned.
+// A level is a number of points (2026-12-19): 1 point reaches Level 1, 2 reach
+// Level 2 and 3 reach Level 3. A right answer adds a point to the concept its
+// question mainly tests and to the concept the reader chose to practise, and
+// half a point to every other concept the question is tagged with
+// (lib/masteryCredit.ts). A concept still moves at most one level a day; points
+// past the day's level are kept and move it on the next day. Difficulty does not
+// gate promotion: `hard_correct_count` is a statistic. A miss counts only for a
+// concept the answer would have given a full point. Stale concepts and runs of
+// three failures both flip back toward `forgotten`, which re-enters the ladder
+// at no points: Level 3 must be re-earned.
 //
 // Decay ladder (Ebbinghaus expanding-interval principle — SM-2):
 //   Each successful recall strengthens the memory trace, so the interval before
@@ -19,10 +22,11 @@
 //
 //   A fully mastered topic thus takes 51 days of total neglect to reach
 //   Forgotten, reflecting that well-recalled material is genuinely more durable.
-//   Adjust DECAY_DAYS_* below to tune the intervals.
+//   A level that fades takes its points down to the lower level's (Level 2
+//   fading to Level 1 leaves 1 point). Adjust DECAY_DAYS_* below to tune the
+//   intervals.
 
 import { localDayKey } from '@/lib/streak'
-import { isFreshFor } from '@/lib/masteryCredit'
 
 export type MasteryState = 'new' | 'level1' | 'level2' | 'level3' | 'forgotten'
 
@@ -46,6 +50,14 @@ export interface ConceptMasteryRecord {
   hard_correct_count: number
   last_correct_at: string | null
   last_attempted_at: string | null
+  /**
+   * Points toward the next level: 1 for Level 1, 2 for Level 2, 3 for Level 3,
+   * in halves. Absent on a record written before points existed (and on a
+   * database without the column), when `pointsOf` works it out.
+   */
+  points?: number
+  /** When the concept last moved up a level, ISO. Absent or null: never, or before this was kept. */
+  level_up_at?: string | null
 }
 
 // Days without a correct answer before each level steps down one rung.
@@ -56,8 +68,11 @@ export const DECAY_DAYS_LEVEL1 = 7   // level1 → forgotten
 /** @deprecated Use DECAY_DAYS_LEVEL1. Kept for any existing imports. */
 export const FORGET_AFTER_DAYS = DECAY_DAYS_LEVEL1
 
+/** Points that reach each level. */
 export const LEVEL2_CORRECT_THRESHOLD = 2
 export const LEVEL3_CORRECT_THRESHOLD = 3
+/** The most points a concept holds: Level 3's. */
+export const MAX_POINTS = 3
 export const FORGET_FAIL_STREAK = 3
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000
@@ -77,7 +92,38 @@ export function emptyRecord(
     hard_correct_count: 0,
     last_correct_at: null,
     last_attempted_at: null,
+    points: 0,
+    level_up_at: null,
   }
+}
+
+/** A level as a number: New and Forgotten 0, then 1 to 3. */
+export function levelNumber(state: MasteryState): number {
+  return state === 'level1' ? 1 : state === 'level2' ? 2 : state === 'level3' ? 3 : 0
+}
+
+const STATE_AT: readonly MasteryState[] = ['new', 'level1', 'level2', 'level3']
+
+/**
+ * A record's points. A record written before points existed has none, and
+ * holds what its count of right answers earned, inside its level: at least
+ * the level's own points, at most Level 3's. New and Forgotten hold none.
+ */
+export function pointsOf(record: Pick<ConceptMasteryRecord, 'state' | 'correct_count' | 'points'>): number {
+  const level = levelNumber(record.state)
+  if (level === 0) return typeof record.points === 'number' ? Math.max(0, Math.min(record.points, 1)) : 0
+  const raw = typeof record.points === 'number' ? record.points : record.correct_count
+  return Math.max(level, Math.min(MAX_POINTS, raw))
+}
+
+/**
+ * How far a concept is toward its next level, 0 to 1: the points past its own
+ * level's. Level 3 is the top, so 0. Drawn as the fill of a level square.
+ */
+export function towardNextLevel(record: Pick<ConceptMasteryRecord, 'state' | 'correct_count' | 'points'>): number {
+  const level = levelNumber(record.state)
+  if (level >= 3) return 0
+  return Math.max(0, Math.min(1, pointsOf(record) - level))
 }
 
 interface AnswerInput {
@@ -85,22 +131,20 @@ interface AnswerInput {
   isHard: boolean
   at: Date
   /**
-   * When this question was last answered before now, ISO; null or absent if
-   * never. Whether the answer is fresh for the concept depends on its level
-   * (`isFreshFor`, lib/masteryCredit.ts). Only a fresh answer moves the level up
-   * or drops it; three misses in a row forget a concept either way.
+   * What the answer is worth to this concept: 1 for the concept the question
+   * mainly tests or the one being practised, 0.5 for another it is tagged with
+   * (lib/masteryCredit.ts). A miss counts only at full credit. Default 1.
    */
-  lastAnsweredAt?: string | null
+  credit?: number
 }
 
 /**
- * Whether a wrong answer drops `state` one level: a fresh question that is the
- * second miss in a row (one miss is often a slip; the run is dropped once, and
- * the three-in-a-row rule takes it from there), on a concept at Level 2 or 3
- * learned on an earlier day, and only while the lower level's decay window since
- * the last right answer is still open — past it, decay would take the concept
- * down a second level at once. Level 1 never drops this way: that is the
- * three-in-a-row rule's.
+ * Whether a wrong answer drops `state` one level: the second miss in a row
+ * (one miss is often a slip; the run is dropped once, and the three-in-a-row
+ * rule takes it from there), on a concept at Level 2 or 3 learned on an earlier
+ * day, and only while the lower level's decay window since the last right
+ * answer is still open — past it, decay would take the concept down a second
+ * level at once. Level 1 never drops this way: that is the three-in-a-row rule's.
  */
 function dropsOnMiss(record: ConceptMasteryRecord, at: Date, learnedToday: boolean): MasteryState | null {
   if (learnedToday || record.incorrect_streak !== 1 || !record.last_correct_at) return null
@@ -110,92 +154,77 @@ function dropsOnMiss(record: ConceptMasteryRecord, at: Date, learnedToday: boole
   return null
 }
 
+/** Whether the concept already moved up a level on `todayDate`, the reader's local day. */
+function movedUpOn(record: ConceptMasteryRecord, todayDate: string): boolean {
+  // A record from before `level_up_at` was kept: its last right answer stands in,
+  // as it did when the first right answer of a day was the only one that could move it.
+  const when = record.level_up_at ?? record.last_correct_at
+  return !!when && localDayKey(new Date(when)) === todayDate
+}
+
 export function applyAnswer(
   prev: ConceptMasteryRecord,
-  { isCorrect, isHard, at, lastAnsweredAt = null }: AnswerInput,
+  { isCorrect, isHard, at, credit = 1 }: AnswerInput,
 ): ConceptMasteryRecord {
   // Decay first so a stale Strong record doesn't skip the Forgotten checkpoint
   // when the user finally gets back to it.
   const decayed = decayIfStale(prev, at)
-  const fresh = isFreshFor(decayed.state, lastAnsweredAt, at)
+  const full = credit >= 1
 
   const atIso = at.toISOString()
   // "Today" is the learner's local calendar day, the day every other day key in
   // the app (the study plan, daily_completions, the Today card) is written in.
-  // A UTC day would roll over in the early evening west of Greenwich, letting a
-  // concept advance twice in one evening and refusing an advance the next morning
-  // that the study plan has scheduled.
   const todayDate = localDayKey(at)
   const localDayOf = (iso: string | null) => (iso ? localDayKey(new Date(iso)) : undefined)
   const next: ConceptMasteryRecord = {
     ...decayed,
+    points: pointsOf(decayed),
+    // A record from before `level_up_at` was kept reads its last right answer as
+    // its last move; written down here so a right answer that moves nothing
+    // doesn't later read as a move made today.
+    level_up_at: decayed.level_up_at ?? decayed.last_correct_at,
     last_attempted_at: atIso,
   }
 
-  if (isCorrect && !fresh) {
-    // A question answered again too soon for the concept's level: remembered,
-    // not worked out. It ends a run of misses and moves nothing else — not the count, not
-    // the level, and not the decay clock, which only a fresh right answer resets.
-    next.incorrect_streak = 0
-  } else if (isCorrect) {
-    // A concept may only advance one level per calendar day. If the concept
-    // was already answered correctly today (last_correct_at is today's date),
-    // it already used its daily advance — lock the state until tomorrow.
-    // new/forgotten→level1 is always allowed because last_correct_at is null
-    // or stale, never today.
-    const prevCorrectDate = localDayOf(decayed.last_correct_at)
-    const alreadyAdvancedToday = prevCorrectDate === todayDate
-
+  if (isCorrect) {
     next.correct_count = decayed.correct_count + 1
     next.incorrect_streak = 0
     // Tracked as a statistic only — it no longer gates any promotion.
     next.hard_correct_count = decayed.hard_correct_count + (isHard ? 1 : 0)
     next.last_correct_at = atIso
-    next.state = nextStateOnCorrect(decayed.state, next.correct_count, alreadyAdvancedToday)
-  } else {
+    next.points = Math.min(MAX_POINTS, pointsOf(decayed) + Math.max(0, credit))
+    const level = levelNumber(decayed.state)
+    // One level a day: New and Forgotten always reach Level 1 on their first
+    // point; any other move waits for a day the concept hasn't moved on.
+    const canMove = level === 0 || !movedUpOn(decayed, todayDate)
+    if (canMove && Math.floor(next.points) > level) {
+      next.state = STATE_AT[level + 1]
+      next.level_up_at = atIso
+    }
+  } else if (full) {
     next.incorrect_streak = decayed.incorrect_streak + 1
     // Only forget a concept that was learned on a previous day. If last_correct_at
     // is today the level came from the current session — a concept that was 'new'
     // before this quiz cannot skip straight to 'forgotten' just because the user
     // answered correctly once and then failed the streak threshold.
     const lastCorrectDate = localDayOf(decayed.last_correct_at)
-    const dropped = fresh ? dropsOnMiss(decayed, at, lastCorrectDate === todayDate) : null
-    if (dropped) next.state = dropped
+    const dropped = dropsOnMiss(decayed, at, lastCorrectDate === todayDate)
+    if (dropped) {
+      next.state = dropped
+      next.points = levelNumber(dropped)
+    }
     if (
       next.incorrect_streak >= FORGET_FAIL_STREAK &&
       decayed.state !== 'new' &&
       lastCorrectDate !== todayDate
     ) {
       next.state = 'forgotten'
+      next.points = 0
     }
   }
+  // A side-tag miss (half credit) changes nothing but when it was last tried.
 
   return next
-}
-
-function nextStateOnCorrect(
-  state: MasteryState,
-  correctCount: number,
-  alreadyAdvancedToday: boolean,
-): MasteryState {
-  // A correct answer always earns level1 from new or forgotten. Reaching level1
-  // is also what collects a concept's flashcard (see
-  // docs/flashcard-collection.md) — the quiz store does that, not this module.
-  if (state === 'forgotten' || state === 'new') return 'level1'
-  // Enforce one-level-per-day: if the concept was already answered correctly
-  // today it already used its single daily advance.
-  if (alreadyAdvancedToday) return state
-  if (state === 'level1') {
-    if (correctCount >= LEVEL2_CORRECT_THRESHOLD) return 'level2'
-    return 'level1'
-  }
-  if (state === 'level2') {
-    // Correct count alone — difficulty is deliberately not a factor, because
-    // plenty of concepts have no hard question in the bank.
-    if (correctCount >= LEVEL3_CORRECT_THRESHOLD) return 'level3'
-    return 'level2'
-  }
-  return state // level3 stays level3
 }
 
 export function decayIfStale(
@@ -232,24 +261,44 @@ export function decayIfStale(
     state = 'forgotten'
   }
 
-  return { ...record, state, incorrect_streak: 0 }
+  return { ...record, state, incorrect_streak: 0, points: Math.min(pointsOf(record), levelNumber(state)) }
 }
 
+/** Levels in order, Forgotten just above New: it was learned once. */
+const RANK: Record<MasteryState, number> = { new: 0, forgotten: 0.5, level1: 1, level2: 2, level3: 3 }
+
 /**
- * Each concept's level as a card shows it: the most recently attempted record
- * across exams, decayed to `now`, keyed by the lower-cased concept name. The
- * flashcard picker, the deck and Quiz Battle's topic picker all read a card's
- * foil off this, so one concept wears the same edge wherever it is drawn.
+ * A concept's record as every screen shows it: of its records across exams
+ * (a concept on two syllabi has a ladder on each), the one at the highest
+ * level once decayed to `now`, the more points breaking a tie. The concept
+ * page's level button, a card's foil, the knowledge graph and Learning
+ * Progress's line all read this, so one concept is one level wherever it is
+ * drawn. Null with no record.
  */
-export function latestMasteryStates(records: readonly ConceptMasteryRecord[], now: Date): Map<string, MasteryState> {
-  const best = new Map<string, ConceptMasteryRecord>()
+export function bestMasteryRecord(
+  records: readonly ConceptMasteryRecord[],
+  concept: string,
+  now: Date,
+): ConceptMasteryRecord | null {
+  const lower = concept.toLowerCase()
+  let best: ConceptMasteryRecord | null = null
+  for (const r of records) {
+    if (r.concept_slug.toLowerCase() !== lower) continue
+    const d = decayIfStale(r, now)
+    if (!best || RANK[d.state] > RANK[best.state] || (RANK[d.state] === RANK[best.state] && pointsOf(d) > pointsOf(best))) best = d
+  }
+  return best
+}
+
+/** Each concept's level by `bestMasteryRecord`'s rule, keyed by the lower-cased concept name. */
+export function bestMasteryStates(records: readonly ConceptMasteryRecord[], now: Date): Map<string, MasteryState> {
+  const states = new Map<string, MasteryState>()
   for (const r of records) {
     const slug = r.concept_slug.toLowerCase()
-    const existing = best.get(slug)
-    if (!existing || (r.last_attempted_at ?? '') > (existing.last_attempted_at ?? '')) best.set(slug, r)
+    const state = decayIfStale(r, now).state
+    const had = states.get(slug)
+    if (had === undefined || RANK[state] > RANK[had]) states.set(slug, state)
   }
-  const states = new Map<string, MasteryState>()
-  for (const [slug, r] of best) states.set(slug, decayIfStale(r, now).state)
   return states
 }
 

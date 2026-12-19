@@ -2,6 +2,8 @@ import { cn } from '@/lib/utils'
 import type { MasteryState } from '@/lib/mastery'
 import {
   LEVEL_SQUARE_LOOK,
+  LEVEL_SQUARE_NEXT_FILL,
+  levelSquareFill,
   LEVEL_SQUARE_ORDER,
   LEVEL_SQUARE_SIZE,
   LEVEL_SQUARE_TODAY,
@@ -21,6 +23,11 @@ interface LevelSquareProps {
    * level written out, or inside a grid that carries one summary.
    */
   decorative?: boolean
+  /**
+   * Points past the level's own toward the next, 0 to 1 (`towardNextLevel` in
+   * lib/mastery.ts): the next level's shade fills the square from the bottom.
+   */
+  toward?: number
   className?: string
 }
 
@@ -28,21 +35,27 @@ interface LevelSquareProps {
  * The one drawing of a concept's level on a redesigned screen (style guide
  * §13.2). Use it wherever a level is shown; don't shade a square by hand.
  */
-export function LevelSquare({ state, size = 'md', today = false, decorative = false, className }: LevelSquareProps) {
+export function LevelSquare({ state, size = 'md', today = false, decorative = false, toward = 0, className }: LevelSquareProps) {
+  const next = LEVEL_SQUARE_NEXT_FILL[state]
+  const fill = next ? levelSquareFill(toward) : 0
   return (
     <span
       role={decorative ? undefined : 'img'}
-      aria-label={decorative ? undefined : levelSquareLabel(state, today)}
+      aria-label={decorative ? undefined : levelSquareLabel(state, today, fill > 0 ? toward : 0)}
       aria-hidden={decorative || undefined}
       data-level={state}
+      data-toward={fill > 0 ? toward : undefined}
       className={cn(
         'inline-block shrink-0 box-border',
+        fill > 0 && 'relative overflow-hidden',
         LEVEL_SQUARE_SIZE[size],
         LEVEL_SQUARE_LOOK[state],
         today && LEVEL_SQUARE_TODAY,
         className,
       )}
-    />
+    >
+      {fill > 0 && <span className={cn('absolute inset-x-0 bottom-0', next)} style={{ height: `${fill * 100}%` }} />}
+    </span>
   )
 }
 

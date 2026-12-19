@@ -4,6 +4,8 @@ import {
   askLine,
   ceremonyMoves,
   conceptName,
+  conceptRows,
+  type ConceptStanding,
   levelledUp,
   recordsBefore,
   resultRows,
@@ -11,6 +13,7 @@ import {
   syllabusGain,
   syllabusCountMs,
   syllabusTickMs,
+  standingNote,
   timeTaken,
   toFix,
 } from './sessionResults'
@@ -149,5 +152,40 @@ describe('syllabusCountMs', () => {
     expect(syllabusCountMs(1)).toBe(300 + 260)
     // The last point lands at 300 + 9 × 140; the count is over a tick later.
     expect(syllabusCountMs(10)).toBe(300 + 10 * 140)
+  })
+})
+
+describe('Your concepts (conceptRows)', () => {
+  const st = (over: Partial<ConceptStanding>): ConceptStanding => ({
+    conceptSlug: 'Alpha', from: 'level1', to: 'level1', pointsBefore: 1, pointsAfter: 1, missed: false, ...over,
+  })
+
+  it('says how far each concept is from its next level', () => {
+    expect(standingNote(st({ pointsAfter: 1.5 }))).toBe('½ point to Level 2')
+    expect(standingNote(st({ from: 'new', to: 'level1', pointsBefore: 0, pointsAfter: 1 }))).toBe('1 point to Level 2')
+    expect(standingNote(st({ pointsAfter: 2 }))).toBe('Level 2 tomorrow: one level a day')
+    expect(standingNote(st({ from: 'level3', to: 'level3', pointsBefore: 3, pointsAfter: 3 }))).toBe('Kept at Level 3')
+    expect(standingNote(st({ from: 'level3', to: 'level2', pointsBefore: 3, pointsAfter: 2, missed: true }))).toBe('Down from Level 3')
+    expect(standingNote(st({ missed: true }))).toBe('Missed · 1 point to Level 2')
+  })
+
+  it('lists moves up first, then the most points gained, and leaves out what nothing changed', () => {
+    const rows = conceptRows([
+      st({ conceptSlug: 'Half', pointsAfter: 1.5 }),
+      st({ conceptSlug: 'Same' }),
+      st({ conceptSlug: 'Up', from: 'new', to: 'level1', pointsBefore: 0, pointsAfter: 1 }),
+      st({ conceptSlug: 'Full', pointsAfter: 2 }),
+    ])
+    expect(rows.map(r => [r.conceptSlug, r.gain])).toEqual([['Up', '+1'], ['Full', '+1'], ['Half', '+½']])
+    expect(rows.find(r => r.conceptSlug === 'Half')?.toward).toBe(0.5)
+  })
+
+  it('shows a concept on two exams once, at its better standing', () => {
+    const rows = conceptRows([
+      st({ examId: 'P', pointsAfter: 1.5 }),
+      st({ examId: 'FM', from: 'level2', to: 'level3', pointsBefore: 2, pointsAfter: 3 }),
+    ])
+    expect(rows).toHaveLength(1)
+    expect(rows[0].to).toBe('level3')
   })
 })

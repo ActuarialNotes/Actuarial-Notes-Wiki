@@ -172,7 +172,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `components/ConceptTile.tsx` is **the** concept tile — a concept as a small static card, its
   foil edge its level (`lib/flashcardFoil.ts`), a padlock while uncollected, the green wash and
   tick when picked. Quiz Battle's draw and Concept Craft's deck
-  draw it (levels read through `latestMasteryStates` in `lib/mastery.ts` — for the latter
+  draw it (levels read through `bestMasteryStates` in `lib/mastery.ts` — for the latter
   two via `hooks/useConceptLevels.ts`), so one concept is the same card in each. The craft deck
   passes `showLock={false}`: every card in hand can be played.
 - `lib/` — core logic, mostly pure/testable modules (this is where the interesting algorithms live)
@@ -1841,12 +1841,11 @@ Other important `lib/` modules:
   the concept popup.
 - `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
-  plan by) draws today's session as one quiz. A question covers only the concepts an answer on it
-  would move (`credited`, and only those it is fresh for at the concept's level — `isFreshFor` in
-  `lib/masteryCredit.ts`, below), and a concept by a question that **mainly tests it** whenever one would move it today, a side credit only when none does (`coverLinks`): the misses, a fresh one crediting its concepts and a recent one covering nothing; the
+  plan by) draws today's session as one quiz. A question covers only the concepts it gives a full
+  point (`credited`, `lib/masteryCredit.ts` below) and not answered today, and a concept by a question that **mainly tests it** whenever one would, a side credit only when none does (`coverLinks`): the misses, one answered today covering nothing; the
   fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
-  pick), reaching first for one never answered or fresh again, then one **answered
-  too recently** (the longest ago first, so only when nothing else covers the concept: `repeat`), then
+  pick), reaching first for one never answered, then one answered before (the longest ago first),
+  then one that covers nothing (`repeat`), then
   one answered today (`QuestionHistory` from `useQuestionAttempts` and the browser's record); and a top-up only for a
   length in minutes (`fill`). `planSessionQuiz` (`sessionIntro.ts`) names each question and
   returns the record the intro plays (the pool, each pick and what it covered first, the
@@ -1870,20 +1869,21 @@ Other important `lib/` modules:
   and is no part of Done. A resource page's link is a mention, not always where a concept is
   taught, which is the open content item (roadmap L30). Pure and tested;
   `e2e/today-readings.spec.ts`.
-- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "What an
-  answer counts for"): an answer moves a question's **main concept** (the one its `topic` names, else
-  its first link) and any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
-  mainly test — never every tagged concept — worked out when the bank is parsed (`withCreditedLinks`
-  in `parseAllQuestions`, carried as `Question.credited`; nothing is written to a question file).
-  And only a **fresh** answer moves a level: the window grows with the concept's level
-  (`FRESH_AFTER_DAYS`: another day at New, 3 days at Level 1, 7 at Level 2, 14 at Level 3, each
-  shorter than the level's decay; `isFreshFor`, read by `applyAnswer` from `lastAnsweredAt`), judged
-  from `question_responses` and this browser's own record (`localAnsweredAt`). A second fresh miss in
-  a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). Coverage
-  (`selectQuestionsForCoverage`, `drawSessionQuiz`) counts only credited, fresh concepts, and Today
-  offers only concepts some question would move (`movableConcepts`). Don't lengthen a window past
-  its level's decay: a concept with few questions could then never reach Level 3.
-  `masteryCredit.test.ts` holds the bank to leaving no tagged concept that no answer can move.
+- `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "Points"
+  and "What an answer counts for"): a concept's level is **points** (1 reaches Level 1, 2 Level 2, 3
+  Level 3; `points` and `level_up_at` on `concept_mastery`, `pointsOf` in `mastery.ts`), and a right
+  answer gives a **full point** (`FULL_CREDIT`) to a question's **main concept** (its `topic`, else
+  its first link), to any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
+  mainly test (both worked out when the bank is parsed, `withCreditedLinks`, carried as
+  `Question.credited`; nothing is written to a question file) and to the concept the reader chose
+  to practise (`practise=` in the quiz's address, `practiseQuery` / `practisedConcepts`), and
+  **half a point** (`HALF_CREDIT`) to every other tag (`conceptCredits`). Every answer counts, one
+  answered again included (the waiting times of 2026-12-16 to 12-18 are gone); one level a day still
+  holds, the points past it carried to the next day. A miss counts only at full credit; a second in
+  a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). A concept's level on screen is
+  the best of its ladders across exams (`bestMasteryRecord`, `hooks/useConceptStanding.ts`), and the
+  results list **Your concepts** with the points each gained (`conceptRows` in `sessionResults.ts`).
+  `masteryCredit.test.ts` holds the bank to leaving no tagged concept without a full point somewhere.
 - `examFocus.ts` — the **exam in focus** and the **exam switcher** (`docs/redesign-spec.md` §6
   and §8, Phase E, built). One exam every place opens on: always one of the reader's exams, the
   one last used (`resolveFocus`; the nearest date the first time), kept on the account

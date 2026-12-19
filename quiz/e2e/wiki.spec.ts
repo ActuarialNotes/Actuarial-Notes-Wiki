@@ -182,6 +182,26 @@ test.describe('wiki', () => {
     await expect(page).toHaveURL(/\/wiki$/)
   })
 
+  // The header's search filters the shelf in place rather than opening the
+  // one search over it (stores/pageSearch.ts).
+  test('the header search filters the Resources shelf in place', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/wiki/resources?exam=all')
+    const rows = page.getByTestId('resource-shelf').getByRole('button')
+    await expect.poll(() => rows.count()).toBeGreaterThan(1)
+    await page.getByTestId('header-search').click()
+    await expect(page.getByTestId('search-overlay')).toHaveCount(0)
+    const field = page.getByRole('searchbox', { name: 'Search these resources' })
+    await expect(field).toBeFocused()
+    await field.fill('Friedland')
+    await expect(page).toHaveURL(/[?&]q=Friedland/)
+    await expect.poll(() => rows.count()).toBeGreaterThan(0)
+    await expect(rows.first()).toContainText('Friedland')
+    await field.press('Escape')
+    await expect(field).toHaveCount(0)
+    await expect(page).not.toHaveURL(/[?&]q=/)
+  })
+
   // An address naming an exam's regions together shows both on the Exam filter.
   test('shows the regions of Exam 6 an address names', async ({ page }) => {
     await page.goto('/wiki/resources?exam=Exam+6C&exam=Exam+6U')

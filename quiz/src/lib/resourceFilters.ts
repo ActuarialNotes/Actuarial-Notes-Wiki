@@ -1,5 +1,6 @@
 import type { WikiIndexItem } from './wikiIndex'
 import { compareExamLabels } from './resourceExams'
+import { searchBy } from './appSearch'
 
 // The filters on the Study Guides tab's **Resources** page — Exam, Publisher
 // and Year — as one definition: what each matches, the options each offers
@@ -166,4 +167,38 @@ export function shelfExams(selected: ReadonlySet<string>, focusLabel: string | n
   if (selected.size > 0) return { exams: new Set(selected), all: false, fromFocus: false }
   if (focusLabel) return { exams: new Set([focusLabel]), all: false, fromFocus: true }
   return { exams: new Set(), all: true, fromFocus: false }
+}
+
+// ── Searching the shelf ──────────────────────────────────────────────────────
+
+/** The shelf's own search rides the address as `?q=`. */
+export const RESOURCE_QUERY_PARAM = 'q'
+
+/** The query an address carries, trimmed; '' for none. */
+export function resourceQueryFromParams(params: URLSearchParams): string {
+  return (params.get(RESOURCE_QUERY_PARAM) ?? '').trim()
+}
+
+/** `params` with the query replaced (removed when blank), everything else kept. */
+export function resourceQueryToParams(query: string, params = new URLSearchParams()): URLSearchParams {
+  const next = new URLSearchParams(params)
+  const q = query.trim()
+  if (q) next.set(RESOURCE_QUERY_PARAM, q)
+  else next.delete(RESOURCE_QUERY_PARAM)
+  return next
+}
+
+export type ResourceSearchItem = Pick<WikiIndexItem, 'name' | 'title' | 'author' | 'publisher' | 'year' | 'edition'>
+
+/**
+ * The resources on the shelf that match `query`, best first — on the title,
+ * then the authors, the publisher, the year and the edition, ranked as every
+ * search in the app is (`searchBy`). A blank query keeps the shelf as it is.
+ */
+export function searchResources<T>(entries: readonly T[], query: string, itemOf: (entry: T) => ResourceSearchItem): T[] {
+  if (!query.trim()) return [...entries]
+  return searchBy(entries, query, entry => {
+    const item = itemOf(entry)
+    return [item.title ?? item.name, item.name, item.author, item.publisher, item.year != null ? String(item.year) : null, item.edition]
+  }, Number.POSITIVE_INFINITY)
 }

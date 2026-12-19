@@ -62,9 +62,30 @@ dropped before the answer is sent), or the same title, employer and place.
   postings it would leave (`filterCounts`). The filter rides the address (`?level=&area=`) and
   narrows the map, the city lists and Off the map alike. A posting whose words name no area shows
   only with no area chosen.
-- Each posting's row prints its tags on one line (`tagPieces`): "Entry level · Life · 2+ exams ·
-  Exam P · ASA". An exam opens its study guide and a designation its credential page. The title is
-  the link out to the posting.
+- A city's popup opens on a **photo of the city**, its credit small under it (see *Pictures*). Each
+  posting's row leads with **who it is from**, as a logo, then its title, its tags on one line
+  (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", and when it was posted.
+- A row opens the **posting's page** (`?job=<id>`, so Back closes it and it can be shared): the
+  city's photo, the logo and title, its facts as one outlined list (where, level, practice area,
+  exams, credentials, posted), an exam opening its study guide and a credential its page, and the
+  way out as the one filled button at the foot, **Open on <host>**. Nothing on the page is more
+  than the feed keeps.
+
+### Pictures
+
+`lib/jobMedia.ts`, kept out of `lib/jobs.ts` (which Apply's home reads) so the photo table rides
+only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
+
+- **City photos** (`public/job-photos/`, `data/jobCityPhotos.json`): the lead photo of each city's
+  Wikipedia article, kept only when it is freely licensed on Wikimedia Commons and is a photo (not
+  a map, seal or flag), credited with its author and licence and linked to the file. Written by
+  `scripts/job-city-photos.mjs`, which reuses Community's lookup (`scripts/community-photos.mjs`);
+  never hand-edit the JSON. The map's cities change with the postings, so the script covers the
+  cities actuaries work in most plus, with `--feed <url>`, every city the feed names: re-run it now
+  and then. A city with no photo shows none.
+- **Logos** (`public/job-logos/`): each employer's own site icon, keyed by the board it is read from
+  (`BOARD_LOGOS`, held to `SOURCES` by `jobMedia.test.ts`), and the recruiter's for a recruiter's
+  posting, which names no employer. A new board needs its logo, or it gets a monogram.
 
 ## Rules
 

@@ -41,9 +41,10 @@ dialog, two steps, so Back is a step and not a second scrim.
 
 The first step lists every brief, grouped by the exam it is a project for. The groups come
 from `data/projects.ts` (`PROJECT_PROGRAMMES`): an exam's key, its published rules as a row of
-facts, where they come from, the next real window, and its briefs. PCPA is the only programme
-yet; another exam's project is an entry there with its briefs authored the way
-`data/pcpaProjects.ts` authors PCPA's. **Each group wears its exam's colour** —
+facts, where they come from, the next real window, and its briefs. Two programmes so far:
+**Exam P** (three figures briefs, first, since it is the first exam; see "Exam P projects"
+below) and **PCPA**; another exam's project is an entry there with its briefs authored the way
+`data/pcpaProjects.ts` or `data/examPProjects.ts` authors theirs. **Each group wears its exam's colour** —
 `examAccentStyle(programme.examKey)` scopes the group, so the exam logo, the brief tiles
 (`components/project/BriefTile.tsx`, the line-of-business icon on an `--exam-accent-vivid`
 fill) and the hover wash are all that exam's hue. PCPA's hue sits halfway between Exam 5's and
@@ -264,12 +265,55 @@ browser made before.
 On submission the code is snapshotted to `submission/` (read-only) and the report locks. A
 rehearsal whose window closes unsubmitted can't be submitted, as on the real project.
 
+## Exam P projects
+
+Built 2026-12-19, from a brainstorm of a hundred Exam P projects cut to three, one per part of
+the syllabus. They are **figures briefs** (`ProjectCase.kind = 'figures'`): the candidate
+works a few figures out of invented data and hands them back with a short note, in place of
+PCPA's GLM and report. They reuse everything an attempt has (the record, the sync, the
+workspace with R, Python and the spreadsheet, the brief's page, Pro to start one); what
+differs is three views instead of four and how it is graded.
+
+| Brief | Company | Syllabus | The figures | Planted in the data |
+|---|---|---|---|---|
+| The Fraud Flag | Northgate Auto Insurance | General probability | P(fraud \| flagged), P(fraud \| cleared), P(fraud \| flagged by the model and the checklist) | Fraud cases written back twice since September; open reviews (mostly flagged claims) with no outcome; an audit that is half fraud by design |
+| The Deductible Menu | Pawsure Pet Insurance | Univariate | Expected payment per bill at a $250 and a $1,000 deductible, and per payment at $250, a year on | Only bills over $250 recorded (truncation); declined bills at $0; 6% inflation |
+| Will the Pool Hold? | Riverbend School District | Multivariate | The 95% fund treating staff as independent, what the couples add to it, P(the largest cost passes the $3,000 stop-loss) | Rehired staff listed twice; each couple listed from both sides; the one-sided 1.645 |
+
+- **The material** is `data/examPProjects.ts` (`EXAM_P_CASES`): memo, colleagues' notes that
+  point at the planted problems (and one that is simply wrong, like the board member who reads
+  "catches 85%" as "85% of what it flags is fraud"), scope, dictionary, the questions (each
+  figure with its `unit` and relative `tolerance`), what a strong answer does, and the concept
+  pages it puts to work, which the brief lists under **On the syllabus**.
+- **The data** is `lib/examPData.ts`, reached through `generateCase` like PCPA's. Each case is
+  drawn per attempt from a known model, seeded, and returns `figures`: per question, the value
+  the data give read the way the scope says (the truth), the model's population value (for the
+  examiner's notes), and **traps**, the value a candidate gets by missing a planted problem
+  (`duplicates`, or two at once, `duplicates+open-reviews`). The truths are computed from the
+  rounded rows actually written. `examPData.test.ts` holds every planted problem to moving some
+  figure by more than twice its tolerance on every seed it tries, so missing one can't still
+  score.
+- **Grading** is `lib/figureGrade.ts`: a figure as typed (`$1,234.50`, `0.247`, `24.7%`, and a
+  probability typed as 24.7 read as a percentage) is right within its tolerance, close within
+  five times it, else wrong; a wrong figure within tolerance of a trap names that problem. The
+  results (`components/project/FiguresResultsView.tsx`) show each figure with what the data
+  give, the trap named in words, the note given back to read against what a strong answer does,
+  then the examiner's notes. There is no fresh assessment draw (`generateAssessment` throws for
+  these cases).
+- **The views** are Brief, Workspace and Submit (then Results): `attemptViews(phase, kind)`
+  drops the report, and the overview (`attemptOverview`, given the brief) has three steps and a
+  checklist of Brief read, Figures n / 3 and Note. Submit is
+  `components/project/FiguresSubmitView.tsx`: the figures, the note, and Hand back once every
+  figure reads as a number and the note says something. An Exam P attempt is always Practice
+  (no window): the start sheet hides the Rehearsal choice.
+
 ## Where things are
 
 | | |
 |---|---|
 | The Projects tab's catalogue | `quiz/src/data/projects.ts` |
-| Authored material & published rules | `quiz/src/data/pcpaProjects.ts` |
+| Authored material & published rules | `quiz/src/data/pcpaProjects.ts` (Exam P's: `examPProjects.ts`) |
+| Exam P's data and figures; grading a figure | `quiz/src/lib/examPData.ts`, `quiz/src/lib/figureGrade.ts` |
 | Data generator | `quiz/src/lib/pcpaData.ts` |
 | Attempts, modes, windows, paths, who sees what | `quiz/src/lib/pcpaAttempt.ts` |
 | An attempt's views (the top-bar switcher) | `quiz/src/lib/attemptViews.ts` |

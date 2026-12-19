@@ -19,7 +19,7 @@ import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPrev
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { PROJECT_PROGRAMMES } from '@/data/projects'
+import { PROJECT_PROGRAMMES, programmeOf } from '@/data/projects'
 import { projectCase } from '@/data/pcpaProjects'
 import { useAuth } from '@/hooks/useAuth'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
@@ -104,7 +104,7 @@ function ProjectsCard({ examKey }: { examKey: string }) {
   useProjectSync(isPro ? userId : null)
   const attempts = usePcpaAttempts(s => s.attempts)
   // Attempts are Pro's: a reader without it has briefs to read, and nothing in progress.
-  const open = useMemo(() => (isPro ? openAttempts(attempts.filter(a => visibleTo(a, userId))) : []), [attempts, userId, isPro])
+  const open = useMemo(() => (isPro ? openAttempts(attempts.filter(a => visibleTo(a, userId) && programmeOf(a.caseId)?.examKey === examKey)) : []), [attempts, userId, isPro, examKey])
   const briefs = PROJECT_PROGRAMMES.filter(p => p.examKey === examKey).reduce((n, p) => n + p.briefs.length, 0)
   const latest = open[0]
   const brief = latest ? projectCase(latest.caseId) : undefined
@@ -114,7 +114,7 @@ function ProjectsCard({ examKey }: { examKey: string }) {
       {latest && brief && (
         <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">
           <span className="truncate text-base font-semibold">{brief.title}</span>
-          <StepBar overview={attemptOverview(latest, brief.questions, recordTally(latest))} size="sm" />
+          <StepBar overview={attemptOverview(latest, brief, recordTally(latest))} size="sm" />
         </Link>
       )}
     </PlaceCard>

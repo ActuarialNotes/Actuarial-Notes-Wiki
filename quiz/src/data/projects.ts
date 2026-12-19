@@ -1,14 +1,14 @@
 /**
- * The **Projects** tab's catalogue: every exam that is sat as a project rather
- * than a paper, and the briefs the app offers for it (`docs/pcpa-project.md`).
+ * The **Projects** tab's catalogue: every exam the app has projects for, and
+ * the briefs it offers for each (`docs/pcpa-project.md`).
  *
  * A project is its own kind of study — a business problem, a data set and a
- * deadline, not a bank of questions — so it is its own tab beside Quiz and
- * Flashcards, and an exam with a project appears here as one group of brief
- * cards. PCPA is the only one today. Adding another is an entry here, with its
- * briefs authored the way `data/pcpaProjects.ts` authors PCPA's: the rules the
- * examining body publishes transcribed with their source, the cases invented
- * and saying so.
+ * deadline, not a bank of questions — and an exam with a project appears here
+ * as one group of brief cards, in ladder order. Two kinds so far
+ * (`ProjectKind`): PCPA, which is sat as a project, has *model* briefs, with
+ * the rules the CAS publishes transcribed with their source; Exam P, which is
+ * sat as a paper, has *figures* briefs written for the app, with no published
+ * rules to follow and so no `source`. Every case is invented and says so.
  */
 
 import {
@@ -20,6 +20,7 @@ import {
   WORD_LIMIT,
   type ProjectCase,
 } from './pcpaProjects'
+import { EXAM_P_CASES } from './examPProjects'
 import { nextRealWindow } from '@/lib/pcpaAttempt'
 
 export interface ProjectProgramme {
@@ -36,14 +37,33 @@ export interface ProjectProgramme {
   facts: string[]
   /** The same rules as label and value, for the programme's popup. */
   rules: { label: string; value: string }[]
-  /** Where the facts come from. */
-  source: { label: string; url: string }
+  /**
+   * Where the facts come from. Absent for a programme the app wrote itself
+   * (Exam P is sat as a paper, so its projects follow no published rules).
+   */
+  source?: { label: string; url: string }
   /** The next real window, when the examining body publishes a calendar. */
   nextWindow?: (now: Date) => { opens: Date; closes: Date; registrationDeadline: Date }
   briefs: ProjectCase[]
 }
 
 export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
+  {
+    id: 'exam-p',
+    examKey: 'P',
+    body: 'SOA',
+    label: 'Exam P',
+    name: 'Probability',
+    examPage: 'Exam P-1 (SOA)',
+    facts: ['3 figures and a note', 'About 2 hours', 'R, Python or a spreadsheet'],
+    rules: [
+      { label: 'Hand back', value: '3 figures and a short note' },
+      { label: 'Time', value: 'About 2 hours' },
+      { label: 'Work in', value: 'R, Python or a spreadsheet' },
+      { label: 'Graded', value: 'Each figure against what the data gives' },
+    ],
+    briefs: EXAM_P_CASES,
+  },
   {
     id: 'pcpa',
     examKey: 'CAS-PCPA',

@@ -10,6 +10,7 @@ import {
   FileText,
   FolderOpen,
   Send,
+  GraduationCap,
   ShieldCheck,
   Users,
   type LucideIcon,
@@ -22,8 +23,12 @@ import {
   CONTENT_OUTLINE_URL,
   FINAL_CHECKLIST,
   WORD_LIMIT,
+  projectKind,
   type ProjectCase,
 } from '@/data/pcpaProjects'
+import { wikiRoute } from '@/lib/wikiRoutes'
+import { Link } from 'react-router-dom'
+import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
 import type { ProjectAttempt } from '@/lib/pcpaAttempt'
 import { activeSectionIndex } from '@/lib/scrollSpy'
@@ -51,7 +56,7 @@ import { cn } from '@/lib/utils'
  * to the workspace and back leaves the brief as it was.
  */
 
-type SectionId = 'problem' | 'stakeholders' | 'scope' | 'data' | 'submit' | 'attestation'
+type SectionId = 'problem' | 'stakeholders' | 'scope' | 'data' | 'submit' | 'attestation' | 'syllabus'
 
 interface SectionSpec {
   id: SectionId
@@ -68,6 +73,20 @@ interface SectionSpec {
 function sectionsFor(projectCase: ProjectCase): SectionSpec[] {
   const { memo, stakeholders, scope, dictionary } = projectCase
   const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+  if (projectKind(projectCase) === 'figures') {
+    const figures = projectCase.questions.filter(q => q.figure).length
+    const concepts = projectCase.concepts ?? []
+    return [
+      { id: 'problem', title: 'The problem', short: 'Problem', icon: FileText, summary: `${memo.subject}, from ${memo.from.split(',')[0]}` },
+      { id: 'stakeholders', title: 'Information from colleagues', short: 'Colleagues', icon: Users, summary: `${plural(stakeholders.length, 'note', 'notes')} to weigh for relevance`, count: stakeholders.length },
+      { id: 'scope', title: 'Scope', short: 'Scope', icon: Crosshair, summary: `${plural(scope.length, 'parameter', 'parameters')} the figures must keep to`, count: scope.length },
+      { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
+      { id: 'submit', title: 'What to hand back', short: 'Hand back', icon: Send, summary: `${plural(figures, 'figure', 'figures')} and a short note` },
+      ...(concepts.length > 0
+        ? [{ id: 'syllabus' as const, title: 'On the syllabus', short: 'Syllabus', icon: GraduationCap, summary: concepts.join(' · '), count: concepts.length }]
+        : []),
+    ]
+  }
   return [
     { id: 'problem', title: 'Statement of the business problem', short: 'Business problem', icon: FileText, summary: `${memo.subject}, from ${memo.from.split(',')[0]}` },
     { id: 'stakeholders', title: 'Information from stakeholders', short: 'Stakeholders', icon: Users, summary: `${plural(stakeholders.length, 'note', 'notes')} from colleagues, to weigh for relevance`, count: stakeholders.length },
@@ -156,6 +175,7 @@ export function BriefView({
   const [open, setOpen] = useState<Set<SectionId>>(() => new Set(openByAttempt.get(memoryKey) ?? []))
   const [active, setActive] = useState<SectionId>(sections[0].id)
   const { memo } = projectCase
+  const figures = projectKind(projectCase) === 'figures'
 
   const rootRef = useRef<HTMLDivElement>(null)
   const chipsRef = useRef<HTMLElement>(null)
@@ -350,7 +370,9 @@ export function BriefView({
         <BriefSection spec={spec('data')} open={open.has('data')} onToggle={() => toggle('data')} sectionRef={setRef('data')}>
           <p>
             In the workspace's <span className="font-mono">data/</span> folder, read-only. Missing values are blank fields.
-            The data are the property of the CAS: they are not submitted, and may not be shared.
+            {figures
+              ? ' The company and its data are invented for this project, drawn for this attempt alone.'
+              : ' The data are the property of the CAS: they are not submitted, and may not be shared.'}
           </p>
           <div className="space-y-2">
             {projectCase.dictionary.map(d => {
@@ -412,6 +434,17 @@ export function BriefView({
           </div>
         </BriefSection>
 
+        {figures ? (
+          <BriefSection spec={spec('submit')} open={open.has('submit')} onToggle={() => toggle('submit')} sectionRef={setRef('submit')}>
+            <ol className="list-decimal space-y-1.5 pl-5">
+              {projectCase.questions.map(q => <li key={q.id}>{q.prompt}</li>)}
+            </ol>
+            <p>
+              Each figure is checked against what this attempt's data give. Close counts as right, and a figure that
+              matches a known slip (a problem in the data left in) is named as that slip in your results.
+            </p>
+          </BriefSection>
+        ) : (
         <BriefSection spec={spec('submit')} open={open.has('submit')} onToggle={() => toggle('submit')} sectionRef={setRef('submit')}>
           <p>
             A brief technical report that describes how you explored the data and managed its problems, how you built,
@@ -430,6 +463,32 @@ export function BriefView({
           </p>
         </BriefSection>
 
+        )}
+
+        {figures && sections.some(s => s.id === 'syllabus') && (
+          <BriefSection spec={spec('syllabus')} open={open.has('syllabus')} onToggle={() => toggle('syllabus')} sectionRef={setRef('syllabus')}>
+            <p>The concepts this project puts to work. Each opens its page.</p>
+            <ul className="flex flex-wrap gap-2">
+              {(projectCase.concepts ?? []).map((name, i, names) => (
+                <li key={name}>
+                  <Link
+                    to={wikiRoute({ kind: 'concept', name })}
+                    onClick={e => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                      e.preventDefault()
+                      openConceptOverlay(names, i)
+                    }}
+                    className="inline-flex h-9 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-semibold hover:bg-foreground/10"
+                  >
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </BriefSection>
+        )}
+
+        {!figures && (
         <BriefSection spec={spec('attestation')} open={open.has('attestation')} onToggle={() => toggle('attestation')} sectionRef={setRef('attestation')}>
           <p>At submission you will affirm that:</p>
           <ul className="list-disc space-y-1.5 pl-5">
@@ -439,6 +498,7 @@ export function BriefView({
             The full policy, in the CAS PCPA Content Outline <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </BriefSection>
+        )}
       </div>
     </div>
   )

@@ -128,8 +128,14 @@ function ProgrammeRow({ programme }: { programme: ProjectProgramme }) {
             </Group>
           )}
           <p className="text-[13px] leading-relaxed">
-            From the{' '}
-            <a href={programme.source.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">{programme.source.label}</a>.{' '}
+            {programme.source ? (
+              <>
+                From the{' '}
+                <a href={programme.source.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">{programme.source.label}</a>.{' '}
+              </>
+            ) : (
+              <>Written for Actuarial Notes. The companies and their data are invented, drawn afresh for each attempt.{' '}</>
+            )}
             <Link to={wikiRoute({ kind: 'exam', name: programme.examPage })} className="font-semibold underline underline-offset-4">Read the {programme.label} study guide</Link>
           </p>
         </Popup>
@@ -188,7 +194,7 @@ function BriefsCatalogue() {
     <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="briefs-catalogue">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-8 pt-6 sm:px-6 lg:pt-10">
         <PageHeader />
-        <p className="text-base leading-normal">Practice for PCPA on a business problem with real-sized data.</p>
+        <p className="text-base leading-normal">Work a business problem on real-sized data, with the methods your exam teaches.</p>
         {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
       </div>
       <Foot>
@@ -209,7 +215,7 @@ function DeleteButton({ onDelete }: { onDelete: () => void }) {
 /** An attempt still open, as a card: its brief, time left, the four steps, and where it carries on. */
 function OpenAttemptCard({ attempt, now, onDelete }: { attempt: ProjectAttempt; now: number; onDelete: () => void }) {
   const c = findCase(attempt.caseId)
-  const overview = c ? attemptOverview(attempt, c.questions, recordTally(attempt)) : null
+  const overview = c ? attemptOverview(attempt, c, recordTally(attempt)) : null
   const rehearsal = attempt.deadline !== null
   const status = !rehearsal ? null : attemptPhase(attempt, now) === 'closed' ? 'Window closed' : timeLeft(attempt.deadline!, now).label
   return (
@@ -297,7 +303,7 @@ function AttemptsHome() {
 
         {attempts.length === 0 ? (
           <>
-            <p className="text-base leading-normal">Pick a brief, then build and report on a GLM in R or Python.</p>
+            <p className="text-base leading-normal">Pick a brief, then work it in R, Python or a spreadsheet.</p>
             {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
           </>
         ) : (

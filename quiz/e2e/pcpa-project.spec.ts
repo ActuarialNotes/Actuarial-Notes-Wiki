@@ -45,14 +45,14 @@ test.describe('pcpa project, without Pro', () => {
     await expect(page.getByRole('heading', { name: /^Projects/, level: 1 })).toBeVisible()
     await expect(page.getByRole('button', { name: 'New project' })).toHaveCount(0)
     const briefs = page.getByTestId('briefs-catalogue')
-    for (const title of [BRIEF, 'Collision Claim Severity', 'Homeowners Water Damage Loss Cost']) {
+    for (const title of [BRIEF, 'Collision Claim Severity', 'Homeowners Water Damage Loss Cost', 'The Fraud Flag']) {
       await expect(briefs.getByRole('link', { name: new RegExp(title) })).toBeVisible()
     }
     await expect(page.getByTestId('projects-upgrade')).toHaveText('Upgrade to Pro')
     await expect(page.getByTestId('projects-upgrade')).toHaveAttribute('href', '/upgrade?for=project')
 
     // The exam's rules sit behind one row, in a popup.
-    await page.getByTestId('programme-row').click()
+    await page.getByTestId('programme-row').filter({ hasText: 'PCPA' }).click()
     const rules = page.getByRole('dialog', { name: 'How PCPA works' })
     await expect(rules.getByText('1,250 words at most')).toBeVisible()
     await page.keyboard.press('Escape')

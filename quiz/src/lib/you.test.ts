@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { TOP_TIER_INDEX, demoteCount, promoteCount } from './leagues'
 import {
   monthsBetween,
+  readerInitials,
   proLength,
   proThanks,
   dailyEmailValue,
@@ -205,5 +206,20 @@ describe('the Pro tag\'s thanks', () => {
     expect(proThanks(new Date(2026, 9, 2).toISOString(), now).since).toBe('Pro since October 2, 2026')
     expect(proThanks(new Date(2026, 11, 10).toISOString(), now).thanks).toBe('Thank you for having Pro.')
     expect(proThanks(null, now)).toEqual({ thanks: 'Thank you for having Pro.', since: null })
+  })
+})
+
+describe('readerInitials', () => {
+  it('takes the first and last words of a name', () => {
+    expect(readerInitials('Jordan Thiessen')).toBe('JT')
+    expect(readerInitials('ana maria de souza')).toBe('AS')
+  })
+  it('splits an email’s first part at dots, dashes and underscores', () => {
+    expect(readerInitials('jordan.thiessen')).toBe('JT')
+    expect(readerInitials('jordan_thiessen-2')).toBe('J2')
+  })
+  it('gives one letter for one word, and ? for none', () => {
+    expect(readerInitials('jordan')).toBe('J')
+    expect(readerInitials('  ')).toBe('?')
   })
 })

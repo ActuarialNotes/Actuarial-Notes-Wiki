@@ -31,7 +31,9 @@ the neighbour rows, Next to learn) and a phone's zoom buttons are gone.
 ## 2. One exam, and what More adds
 
 The map shows **the exam in focus** (a visitor with no exam: Exam P). The top row is the way back,
-the **exam switcher** (the app's own, `PlaceTopRow`), **Find** and **More**. An address that names
+the **exam switcher** (the app's own, `PlaceTopRow`), **Find** and **More**. On a wide screen the
+rail already names the exam in focus, so the row drops its switcher there unless the map shows
+another exam (a visit, or Exam P for a reader with none). An address that names
 an exam (`?exams=MAS-I`, the first one it names) opens that exam as a visit; changing the exam in
 the switcher drops it. Exam 6's variants share one map, as they share one progress key.
 

@@ -138,7 +138,7 @@ export default function WikiHome() {
         {loading || examsLoading ? (
           <p className="text-[15px]">Loading exams…</p>
         ) : exams.length === 0 ? (
-          <AddExamPanel testId="study-guides-add-exam" />
+          <AddExamPanel testId="study-guides-add-exam" browseTo="/wiki?exams=all" />
         ) : (
           // The exam in focus and the way to the others, as one card.
           <ListPanel className="sm:max-w-md">

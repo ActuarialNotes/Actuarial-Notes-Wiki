@@ -23,8 +23,11 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    a second, dry, and sits under every reward.
 3. **A click is a wooden key; a committing press is a stamp.** `click` is the
    snap of a key's edge and the hollow knock of the key, a narrow band at
-   750 Hz, with the faintest knock of wood under it (25 ms, too short to be a
-   note). `press` (the solid `Button` variants: Start, Check, Finish, Save,
+   780 Hz, then, 11 ms later, the duller knock of the key bottoming out on
+   its bed (520 Hz), with a short knock of wood under both (26 ms, too short
+   to be a note). Every tick and untick starts with the same key
+   (`CLICK_KEY` in `soundConfig.ts`), so checking a box is a press first and a
+   pencil mark after. `press` (the solid `Button` variants: Start, Check, Finish, Save,
    Delete) is a rubber stamp brought down: a low thud gone inside a tenth of a
    second, the felt of the stamp and the contact of its edge. Only `press`
    lands with a body; no everyday cue carries a third of its weight.
@@ -315,7 +318,7 @@ rather than bunching notes together.
 
 | Cue | When |
 | --- | --- |
-| `click` | Any button, link or menu item — a wooden key |
+| `click` | Any button, link or menu item — a wooden key, pressed and bottoming out |
 | `press` | A committing action: the solid `Button` variants, or `data-sound="press"`. A rubber stamp |
 | `check` | Check, under a quiz question (the button or Enter): a thump and then a click, the stamp brought down and its catch locking |
 | `select` | Picking one of several — an answer option, a tab, a radio |

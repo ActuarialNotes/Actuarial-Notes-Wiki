@@ -760,6 +760,18 @@ const BATTLE_RECIPES: Record<
   },
 }
 
+/**
+ * The wooden key: `click`'s voices, shared by every tick so a box ticked or
+ * unticked is a press of the key first and the pencil or eraser after it.
+ */
+const CLICK_NOISE: NoiseSpec[] = [
+  { at: 0, dur: 0.004, from: 5200, type: 'highpass', gain: 0.26, swell: 0 },
+  { at: 0, dur: 0.026, from: 780, type: 'bandpass', q: 6, gain: 0.56, swell: 0 },
+  { at: 0.011, dur: 0.022, from: 520, type: 'bandpass', q: 5, gain: 0.34, swell: 0 },
+]
+const CLICK_TONES: ToneSpec[] = [{ at: 0.008, dur: 0.026, freq: G3, glide: C3, type: 'sine', gain: 0.1, attack: 0.002 }]
+const CLICK_KEY = { gain: 0.62, noise: CLICK_NOISE, tones: CLICK_TONES }
+
 export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
   // ---- interface ----------------------------------------------------------
   //
@@ -767,17 +779,15 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
   // hundredths of a second, dry, and made of noise with at most a knock of
   // wood under it too short to carry a pitch.
   click: {
-    // The default for every button, link and menu item: a wooden key. The
-    // snap of its edge, the hollow knock of the key (a narrow band at 750 Hz,
-    // where a laptop speaker still plays it) and the faintest low body.
-    gain: 0.6,
+    // The default for every button, link and menu item: a wooden key, pressed
+    // and bottoming out. The snap of its edge as it starts down, the hollow
+    // knock of the key (a narrow band at 780 Hz, where a laptop speaker still
+    // plays it), then, a hundredth of a second later, the duller knock of the
+    // key landing on its bed, and a short wooden body under both. Two knocks
+    // close together are what a good key feels like under a finger.
+    ...CLICK_KEY,
     throttleMs: 35,
     lowpass: 9000,
-    noise: [
-      { at: 0, dur: 0.005, from: 4500, type: 'highpass', gain: 0.22, swell: 0 },
-      { at: 0, dur: 0.03, from: 750, type: 'bandpass', q: 6, gain: 0.53, swell: 0 },
-    ],
-    tones: [{ at: 0, dur: 0.025, freq: E3, glide: A2, type: 'sine', gain: 0.07, attack: 0.002 }],
   },
   press: {
     // A committing action (start, finish, save, delete, Check): a rubber
@@ -806,7 +816,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     noise: [
       { at: 0, dur: 0.06, from: 700, type: 'lowpass', gain: 0.6, swell: 0 },
       { at: 0.018, dur: 0.005, from: 4500, type: 'highpass', gain: 0.26, swell: 0 },
-      { at: 0.018, dur: 0.028, from: 750, type: 'bandpass', q: 6, gain: 0.6, swell: 0 },
+      { at: 0.018, dur: 0.028, from: 780, type: 'bandpass', q: 6, gain: 0.6, swell: 0 },
     ],
     tones: [{ at: 0, dur: 0.11, freq: A2, glide: A1, type: 'sine', gain: 0.56, attack: 0.003 }],
   },
@@ -822,13 +832,16 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     ],
   },
   tick: {
-    // Ticking a row in a list — a topic, a concept, a question: a tick drawn
-    // in pencil. Two strokes, the short one down and the long one up, the
-    // second rising as the lead lifts off the paper. No tone in it.
+    // Ticking a row in a list — a topic, a concept, a question: the wooden
+    // key pressed, then a tick drawn in pencil. Two strokes, the short one
+    // down and the long one up, the second rising as the lead lifts off the
+    // paper. Every tick and untick starts with the key (`CLICK_KEY`).
     gain: 0.6,
     throttleMs: 30,
     lowpass: 9000,
+    tones: CLICK_TONES,
     noise: [
+      ...CLICK_NOISE,
       { at: 0, dur: 0.04, from: 3000, to: 2200, type: 'bandpass', q: 1.4, gain: 0.26, swell: 0.2 },
       { at: 0.045, dur: 0.09, from: 2200, to: 4200, type: 'bandpass', q: 1.4, gain: 0.31, swell: 0.2 },
     ],
@@ -837,11 +850,13 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     // Unticking a row: the tick rubbed out with the eraser on the pencil's
     // end. Two short rubs, back and forth, lower and duller than the lead,
     // the second falling as the eraser lifts, so it is heard as the tick
-    // undone. No tone in it, like the tick.
+    // undone. The key's click first, like the tick.
     gain: 0.6,
     throttleMs: 30,
     lowpass: 6000,
+    tones: CLICK_TONES,
     noise: [
+      ...CLICK_NOISE,
       { at: 0, dur: 0.035, from: 1700, to: 1400, type: 'bandpass', q: 1.1, gain: 0.24, swell: 0.3 },
       { at: 0.04, dur: 0.05, from: 1500, to: 1000, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.3 },
     ],
@@ -853,7 +868,9 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     gain: 0.6,
     throttleMs: 60,
     lowpass: 9000,
+    tones: CLICK_TONES,
     noise: [
+      ...CLICK_NOISE,
       { at: 0, dur: 0.025, from: 2800, to: 2400, type: 'bandpass', q: 1.4, gain: 0.2, swell: 0.2 },
       { at: 0.04, dur: 0.025, from: 3000, to: 2600, type: 'bandpass', q: 1.4, gain: 0.22, swell: 0.2 },
       { at: 0.08, dur: 0.025, from: 3200, to: 2800, type: 'bandpass', q: 1.4, gain: 0.24, swell: 0.2 },
@@ -866,7 +883,9 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     gain: 0.6,
     throttleMs: 60,
     lowpass: 6000,
+    tones: CLICK_TONES,
     noise: [
+      ...CLICK_NOISE,
       { at: 0, dur: 0.14, from: 1800, to: 1000, type: 'bandpass', q: 1, gain: 0.26, swell: 0.4 },
       { at: 0.15, dur: 0.06, from: 3200, to: 2400, type: 'bandpass', q: 0.8, gain: 0.1, swell: 0.3 },
     ],

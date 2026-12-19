@@ -617,10 +617,13 @@ describe('sound catalogue', () => {
   describe('the click', () => {
     it('is a wooden key, not a note', () => {
       // At most a knock of wood under the snap, too short to carry a pitch.
-      // The pencil tick has no tone at all.
+      // The ticks carry the key and nothing else that rings: no note in the pencil.
       for (const tone of SOUND_RECIPES.click.tones ?? []) expect(tone.dur).toBeLessThanOrEqual(0.03)
       expect(SOUND_RECIPES.click.noise?.length ?? 0).toBeGreaterThan(0)
-      expect(SOUND_RECIPES.tick.tones ?? [], 'the tick has a tone in it').toHaveLength(0)
+      for (const event of ['tick', 'untick', 'tickAll', 'untickAll'] as const) {
+        expect(SOUND_RECIPES[event].tones, `${event} lost the key's body`).toEqual(SOUND_RECIPES.click.tones)
+        for (const knock of SOUND_RECIPES.click.noise!) expect(SOUND_RECIPES[event].noise, `${event} has no click`).toContainEqual(knock)
+      }
       // The press's thud is too short to be a note either.
       for (const tone of SOUND_RECIPES.press.tones ?? []) expect(tone.dur).toBeLessThanOrEqual(0.1)
     })

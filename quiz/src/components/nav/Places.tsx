@@ -11,7 +11,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, MessageSquare, Plus } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
-import { ProBadge } from '@/components/ProBadge'
+import { PRO_BADGE_SM } from '@/components/ProBadge'
+import { ProTag } from '@/components/you/ProTag'
 import { BannerPill } from '@/components/BannerArt'
 import { ProfileButton, ProfileRing, UnreadDot, useAccountMenu, useProfileName } from '@/components/nav/ProfileButton'
 import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
@@ -329,36 +330,47 @@ function RailYou() {
   }))
   return (
     <div className="flex items-center gap-2">
-      <button
-        ref={buttonRef}
-        type="button"
-        onClick={toggle}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label={`${user ? `${name}, account` : 'Account'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
-        data-testid="rail-you"
+      {/* The whole row is the button that opens the account menu, and the
+          character, name and tags lie over it in the same grid cell, so the Pro
+          tag can be a button of its own: a button can't sit inside another. */}
+      <div
         className={cn(
-          'flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-left text-base font-medium hover:bg-foreground/10',
+          'grid min-h-[52px] min-w-0 flex-1 rounded-xl text-base font-medium has-[>button:hover]:bg-foreground/10',
           (open || pathname === YOU_PATH) && 'bg-foreground/10',
-          FOCUS,
         )}
       >
-        <span className="relative shrink-0">
-          <ProfileRing size={34} />
-          {unread > 0 && <UnreadDot className="-right-0.5 -top-0.5" />}
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={toggle}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-label={`${user ? `${name}, account` : 'Account'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
+          data-testid="rail-you"
+          className={cn('rounded-xl [grid-area:1/1]', FOCUS)}
+        />
+        <span className="pointer-events-none flex min-w-0 items-center gap-3 px-2 py-1.5 [grid-area:1/1]">
+          <span className="relative shrink-0">
+            <ProfileRing size={34} />
+            {unread > 0 && <UnreadDot className="-right-0.5 -top-0.5" />}
+          </span>
+          {/* The name is never cut short: it has the line to itself, wrapping if it
+              must, and the designation and Pro tags sit on the line under it. */}
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="break-words leading-tight" data-testid="rail-you-name">{name}</span>
+            {user && (bannerLabel || isPro) && (
+              <span className="flex flex-wrap items-center gap-1.5">
+                {bannerLabel && banner && <BannerPill id={banner.id} label={bannerLabel} title={designation?.fullName} />}
+                {isPro && (
+                  <span className="pointer-events-auto flex">
+                    <ProTag className={PRO_BADGE_SM} title={isBetaTester ? 'Beta Tester' : undefined} />
+                  </span>
+                )}
+              </span>
+            )}
+          </span>
         </span>
-        {/* The name is never cut short: it has the line to itself, wrapping if it
-            must, and the designation and Pro tags sit on the line under it. */}
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="break-words leading-tight" data-testid="rail-you-name">{name}</span>
-          {user && (bannerLabel || isPro) && (
-            <span className="flex flex-wrap items-center gap-1.5">
-              {bannerLabel && banner && <BannerPill id={banner.id} label={bannerLabel} title={designation?.fullName} />}
-              {isPro && <ProBadge title={isBetaTester ? 'Beta Tester' : undefined} />}
-            </span>
-          )}
-        </span>
-      </button>
+      </div>
       {menu}
       {!user && (
         <Link

@@ -58,6 +58,9 @@ export function subscriptionRow(userId: string, subscription: Stripe.Subscriptio
     // Cancelled on the billing page but paid to the end of the period: the app
     // says "Ends <date>" instead of "Renews <date>".
     cancel_at_period_end: subscription.cancel_at_period_end === true,
+    // When the subscription began: the app's Pro tag thanks the reader for
+    // that long (20261219_subscription_pro_since.sql).
+    pro_since: new Date(subscription.start_date * 1000).toISOString(),
     updated_at: new Date().toISOString(),
   }
 }
@@ -70,9 +73,9 @@ export function subscriptionRow(userId: string, subscription: Stripe.Subscriptio
  */
 export async function writeSubscriptionRow(admin: Admin, row: ReturnType<typeof subscriptionRow>) {
   const { error } = await admin.from('user_subscriptions').upsert(row, { onConflict: 'user_id' })
-  if (error && (error.code === 'PGRST204' || /cancel_at_period_end/.test(error.message ?? ''))) {
-    console.error('user_subscriptions has no cancel_at_period_end column yet; apply 20261207_subscription_cancel_at_period_end.sql')
-    const { cancel_at_period_end: _dropped, ...rest } = row
+  if (error && (error.code === 'PGRST204' || /cancel_at_period_end|pro_since/.test(error.message ?? ''))) {
+    console.error('user_subscriptions is missing a column; apply 20261207_subscription_cancel_at_period_end.sql and 20261219_subscription_pro_since.sql')
+    const { cancel_at_period_end: _dropped, pro_since: _since, ...rest } = row
     const retry = await admin.from('user_subscriptions').upsert(rest, { onConflict: 'user_id' })
     return retry.error
   }

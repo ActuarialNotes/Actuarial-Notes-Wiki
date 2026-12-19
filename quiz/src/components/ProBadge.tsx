@@ -23,6 +23,9 @@ export interface ProBadgeProps {
  *  height. A fixed height, not padding, so a border or glow can't change it. */
 export const NAME_PILL = 'inline-flex h-[18px] shrink-0 items-center justify-center rounded-full px-2 text-[10px] font-bold leading-none tracking-wide'
 
+/** The small chip's look, for the reader's own Pro tag drawn as a button (`ProTag`). */
+export const PRO_BADGE_SM = 'inline-flex h-[18px] shrink-0 items-center rounded-full bg-foreground px-2 text-[10px] font-extrabold leading-none tracking-wide text-background'
+
 export function ProBadge({ size = 'sm', title, className }: ProBadgeProps) {
   return (
     <span

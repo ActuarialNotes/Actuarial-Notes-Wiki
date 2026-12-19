@@ -12,7 +12,7 @@ import { loadCachedStudyPlan } from '@/lib/studyPlan'
 import { QuestionCard } from '@/components/QuestionCard'
 import { AnswerDot } from '@/components/AnswerDot'
 import { LevelSquare } from '@/components/LevelSquare'
-import { LEVEL_SQUARE_LOOK, LEVEL_SQUARE_NEXT_FILL, levelSquareFill, levelSquareLabel } from '@/lib/levelSquare'
+import { LEVEL_SQUARE_LOOK, LEVEL_SQUARE_NEXT_FILL, levelSquareLabel } from '@/lib/levelSquare'
 import { CheckMark } from '@/components/CheckMark'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { motionAllowed } from '@/lib/viewTransition'
@@ -55,6 +55,9 @@ import {
   toFix,
   type ConceptRow,
   conceptFillPlan,
+  CONCEPT_FILL_EASE,
+  CONCEPT_FILL_MS,
+  CONCEPT_TICK_AFTER_MS,
   type FixRow,
 } from '@/lib/sessionResults'
 import { playSound } from '@/lib/soundEngine'
@@ -697,9 +700,10 @@ const CONCEPT_ROWS_SHOWN = 5
  *
  * Once nothing is drawn over the results (`ready`) and the list is on screen,
  * the rows shown play in turn (`conceptFillPlan`): each square fills from
- * where the concept stood to where it stands, its gain popping in, landing on
- * the pencil `tick`; a level up fills to the top, then the new level's square
- * pops in over it and its tick on `levelUpStep`, a rung higher each time.
+ * where the concept stood to where it stands, its gain popping in, a crank's
+ * tooth clicking each twelfth it climbs; a level up fills to the top, then
+ * the new level's square pops in over it on the latch (`toggleOn`) and its
+ * check after on the pencil `tick`. Each sound is timed to its animation.
  * `onPlayed` says when the last has settled, so the syllabus counts after.
  * A reader who asked for less motion sees the end at once, in silence.
  */
@@ -718,7 +722,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
   const [inView, setInView] = useState(false)
   const [playing, setPlaying] = useState(false)
   const listRef = useRef<HTMLUListElement>(null)
-  const { play, resetCombo } = useSoundEffects()
+  const { play } = useSoundEffects()
   const played = useRef(false)
 
   useEffect(() => {
@@ -735,19 +739,31 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
   }, [animate, inView])
 
   useEffect(() => {
-    if (!animate || !ready || !inView || played.current) return
-    played.current = true
+    if (!animate || !ready || !inView) return
     setPlaying(true)
-    resetCombo('levelUpStep')
-    const timers = plan.steps.map(step => window.setTimeout(() => play(step.cue), step.landMs))
-    timers.push(window.setTimeout(onPlayed, plan.totalMs))
+  }, [animate, ready, inView])
+
+  // The sounds start with the animations: once the class that plays them is
+  // on the page, on the frame its styles are drawn, so every cue lands on the
+  // moment it goes with (`conceptFillPlan` places them on the fill's curve).
+  useEffect(() => {
+    if (!playing || played.current) return
+    played.current = true
+    const timers: number[] = []
+    const frame = window.requestAnimationFrame(() => {
+      for (const step of plan.steps) {
+        for (const sound of step.sounds) timers.push(window.setTimeout(() => play(sound.cue), sound.atMs))
+      }
+      timers.push(window.setTimeout(onPlayed, plan.totalMs))
+    })
     return () => {
+      window.cancelAnimationFrame(frame)
       timers.forEach(t => window.clearTimeout(t))
       // Interrupted (a remount): the next run plays it again.
       played.current = false
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [animate, ready, inView])
+  }, [playing])
 
   const stepOf = new Map(animate ? plan.steps.map(step => [step.row, step]) : [])
   return (
@@ -757,6 +773,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
         ref={listRef}
         data-testid="your-concepts"
         className={cn(animate && (playing ? 'concept-fill-play' : 'concept-fill-wait'))}
+        style={{ '--fill-ease': CONCEPT_FILL_EASE, '--fill-ms': `${CONCEPT_FILL_MS}ms`, '--tick-after': `${CONCEPT_TICK_AFTER_MS}ms` } as CSSProperties}
       >
         {shown.map((row, i) => {
           const step = stepOf.get(i)
@@ -770,13 +787,13 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
               </span>
               {row.gain && <span className={cn('shrink-0 text-sm font-semibold tabular-nums', step && 'concept-fill-gain')}>{row.gain}</span>}
               {up
-                ? <LevelUp from={row.from} to={row.to} toward={row.toward} fromToward={step ? row.fromToward : undefined} />
+                ? <LevelUp from={row.from} to={row.to} toward={row.toward} fromToward={step?.from} />
                 : row.to !== row.from
                 ? <LevelMove from={row.from} to={row.to} toward={row.toward} />
                 : (
                   <span role="img" aria-label={levelSquareLabel(row.to, false, row.toward)} className="flex shrink-0">
                     {step
-                      ? <FillingSquare state={row.to} from={row.fromToward} to={levelSquareFill(row.toward)} />
+                      ? <FillingSquare state={row.to} from={step.from} to={step.to} />
                       : <LevelSquare state={row.to} size="md" toward={row.toward} decorative className={RESULT_SQUARE} />}
                   </span>
                 )}

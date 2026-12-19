@@ -40,7 +40,7 @@ const LAUNCHES = ['begin', 'launch', 'study'] as const
 /** Everything a user hears dozens of times an hour. */
 const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
   'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
-  'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'draw', 'fileAway', 'fileIn', 'loading', 'loaded'] as const
+  'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'draw', 'fileAway', 'fileIn', 'loading', 'loaded', 'crank'] as const
 
 /**
  * A thud: the low body of a stamp, a knock or a closing book. A falling sine

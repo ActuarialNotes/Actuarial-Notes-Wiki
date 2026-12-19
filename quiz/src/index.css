@@ -2854,7 +2854,7 @@ summary .katex-display,
   to { height: var(--fill-to); }
 }
 .concept-fill-play .concept-fill {
-  animation: concept-fill 520ms var(--paper-ease, ease-out) var(--fill-delay, 0ms) both;
+  animation: concept-fill var(--fill-ms, 520ms) var(--fill-ease, ease-out) var(--fill-delay, 0ms) both;
 }
 .concept-fill-play .concept-fill-gain {
   animation: done-pop 340ms var(--paper-ease, ease-out) var(--fill-delay, 0ms) both;
@@ -2863,7 +2863,7 @@ summary .katex-display,
   animation: done-pop 340ms var(--paper-ease, ease-out) var(--land-delay, 0ms) both;
 }
 .concept-fill-play .concept-fill-tick {
-  animation: done-pop 340ms var(--paper-ease, ease-out) calc(var(--land-delay, 0ms) + 140ms) both;
+  animation: done-pop 340ms var(--paper-ease, ease-out) calc(var(--land-delay, 0ms) + var(--tick-after, 140ms)) both;
 }
 
 /* ── Feedback, read ──────────────────────────────────────────────────────

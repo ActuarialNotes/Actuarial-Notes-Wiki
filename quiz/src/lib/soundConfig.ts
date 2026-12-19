@@ -139,6 +139,11 @@ export type SoundEvent =
    * counter's wheel clicking over. Climbs a rung per point — see `combo`.
    */
   | 'syllabusTick'
+  /**
+   * One tooth of a crank turned as a level square fills on the results (Your
+   * concepts): the pawl snapping over a wooden ratchet. No note.
+   */
+  | 'crank'
   /** Gems / quest rewards paid out. */
   | 'reward'
   /** The daily streak grows. */
@@ -1355,6 +1360,19 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0, 0.2),
     ],
     tones: [...bar(C5, { at: 0.004, dur: 0.18, gain: 0.42 })],
+  },
+  crank: {
+    // A level square filling on the results, turned like a crank: each tooth
+    // of a wooden ratchet passing under the pawl, a dry snap and a small
+    // knock, played a tooth at a time on the fill's own curve. No note, and
+    // quieter than the latch that ends a level up.
+    gain: 0.38,
+    throttleMs: 12,
+    lowpass: 7000,
+    noise: [
+      { at: 0, dur: 0.004, from: 3600, type: 'highpass', gain: 0.24, swell: 0 },
+      { at: 0.001, dur: 0.014, from: 1500, type: 'bandpass', q: 5, gain: 0.4, swell: 0 },
+    ],
   },
   reward: {
     // Gems paid out: glass beads dropped into a dish. Six of them, uneven, in

@@ -4,8 +4,9 @@
 // home, the route guard, the exam page and the search all read this one rule.
 //
 // While in Preview Projects is open only to the accounts below. To everyone
-// else it doesn't exist: no Projects card on Apply, no Project row on the PCPA
-// page, no Projects result in the search, and `/project…` redirects to Apply.
+// else Apply shows only the Coming soon card (its popup without the way into
+// `/project`), the PCPA page has no Project row, the search has no Projects
+// result, and `/project…` redirects to Apply.
 //
 // This is a UI gate, not a security boundary: the briefs are bundled data and
 // an attempt's rows are the account's own (RLS), so there is nothing shared

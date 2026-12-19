@@ -19,6 +19,11 @@ describe('sessionQuizSteps', () => {
     expect(steps.l1).toBe('fix')
     expect(ids).toEqual(['l1', 'r1', 'r2'])
   })
+
+  it('reads a question as Learn only when its answer would move a Learn concept', () => {
+    const mentions = [{ id: 'm1', wiki_link: ['Concepts/Annuity', 'Concepts/Bayes+Theorem'], credited: ['Concepts/Annuity'] }]
+    expect(sessionQuizSteps([], mentions, ['Bayes Theorem']).steps).toEqual({ m1: 'review' })
+  })
 })
 
 describe('orderBySteps', () => {

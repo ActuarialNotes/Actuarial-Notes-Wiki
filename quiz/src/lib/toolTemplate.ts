@@ -21,6 +21,34 @@ export function tilesInOrder<T extends { symbol: string }>(toolId: string, tiles
   return k <= 0 ? [...tiles] : [tiles[k], ...tiles.slice(0, k), ...tiles.slice(k + 1)]
 }
 
+/**
+ * What a tool can solve for, read off its spec (docs/tool-template-v4.md): the
+ * choice named by `solveFor`, and for each input the option that makes it the
+ * answer (the option under which the input is no longer drawn). The page
+ * offers "Solve for this instead" on that input's row. An option no input
+ * stands for (a loan's balance) is `loose`, and is offered as a row of its own.
+ */
+export interface SolveChoices {
+  key: string
+  fallback: string
+  /** Input key → the option that solves for it. */
+  byField: Record<string, string>
+  loose: { value: string; label: string }[]
+}
+
+export function solveChoices(spec: ToolSpec): SolveChoices | null {
+  const field = spec.solveFor ? spec.fields.find(f => f.key === spec.solveFor) : undefined
+  if (!field || field.kind !== 'choice') return null
+  const byField: Record<string, string> = {}
+  const loose: SolveChoices['loose'] = []
+  for (const o of field.options) {
+    const hidden = spec.fields.find(f => f.showWhen?.field === field.key && !f.showWhen.in.includes(o.value))
+    if (hidden) byField[hidden.key] = o.value
+    else loose.push({ value: o.value, label: o.label })
+  }
+  return { key: field.key, fallback: field.default, byField, loose }
+}
+
 export type ScalarField = NumberField | ChoiceField | DateField
 
 export const isScalar = (f: ToolField): f is ScalarField => f.kind === 'number' || f.kind === 'choice' || f.kind === 'date'
@@ -30,7 +58,7 @@ export const isScalar = (f: ToolField): f is ScalarField => f.kind === 'number' 
  * template, docs/tool-template-v3.md §2.3): the **choices** first, since a
  * choice can change which other inputs exist, then the numbers and dates in
  * the order the formula takes them (the spec's). Judgments stay among them,
- * marked ◆, so the card doesn't re-lay itself when a choice adds an input.
+ * so the card doesn't re-lay itself when a choice adds an input.
  */
 export function inputGroups(fields: readonly ScalarField[]): { choices: ScalarField[]; inputs: ScalarField[] } {
   return {

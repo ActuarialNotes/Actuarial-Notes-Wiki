@@ -631,7 +631,7 @@ describe('readerMessage', () => {
 
   it('names the field by its label on the card, and leaves the engine message for agents', () => {
     const spec = toolById('ratemaking.trend_fit')!
-    const err = caught('ratemaking.trend_fit', { ...defaultInput(spec), per_year: 0 })
+    const err = caught('ratemaking.trend_fit', { ...defaultInput(spec), per_year: -1 })
     expect(err.message).toContain('"per_year"')
     expect(readerMessage(spec, err)).toBe(err.message.replace('"per_year"', 'Points a year'))
   })

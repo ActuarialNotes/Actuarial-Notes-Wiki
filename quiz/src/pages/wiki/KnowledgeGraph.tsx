@@ -173,6 +173,12 @@ export default function KnowledgeGraph() {
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc) }
   }, [more])
 
+  // Arriving on a node (a concept's "Knowledge graph" in its More menu): the
+  // camera holds it centred until another node is picked or the map is moved.
+  const [arrival, setArrival] = useState(selectedPath)
+  useEffect(() => { if (arrival && selectedPath !== arrival) setArrival(null) }, [arrival, selectedPath])
+  const follow = arrival && selectedPath === arrival ? selected : null
+
   // A node selected by an old link that this view no longer shows is dropped from the URL.
   useEffect(() => {
     if (selectedPath && selected === null) select(null)
@@ -280,6 +286,7 @@ export default function KnowledgeGraph() {
           levels={levels}
           today={today}
           selected={selected}
+          follow={follow}
           onSelect={pick}
           label={graphLabel}
         />

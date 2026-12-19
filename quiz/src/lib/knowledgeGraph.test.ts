@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import {
+  conceptGraphHref,
   adjacency,
   buildKnowledgeGraph,
   edgesInView,
@@ -158,5 +159,15 @@ describe('the vault', () => {
     const { x, y } = layoutGraph(g.paths.length, g.links)
     expect(Date.now() - started).toBeLessThan(20000)
     expect(x.every(Number.isFinite) && y.every(Number.isFinite)).toBe(true)
+  })
+})
+
+describe('conceptGraphHref', () => {
+  it('opens a concept on its exam, selected', () => {
+    expect(conceptGraphHref('Pure Premium', 'CAS-5'))
+      .toBe('/wiki/graph?exams=CAS-5&node=Concepts%2FPure+Premium.md')
+  })
+  it('opens a concept on no syllabus on the whole vault', () => {
+    expect(conceptGraphHref('Bayes Theorem')).toBe('/wiki/graph?view=everything&node=Concepts%2FBayes+Theorem.md')
   })
 })

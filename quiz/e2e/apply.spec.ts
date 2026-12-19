@@ -21,12 +21,32 @@ async function startAttempt(page: Page) {
 }
 
 test.describe('apply', () => {
+  test('Jobs lists the places to look, each going out from its popup', async ({ page }) => {
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-jobs-count')).toHaveText(/^\d+ places to look$/)
+    await page.getByTestId('apply-jobs-open').click()
+    await expect(page).toHaveURL(/\/apply\/jobs$/)
+    await expect(page.getByRole('heading', { name: 'Jobs', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Career centres', 'Job boards', 'Recruiters'])
+    const all = await page.getByTestId('job-place').count()
+    await page.getByTestId('jobs-students').click()
+    expect(await page.getByTestId('job-place').count()).toBeLessThan(all)
+
+    await page.getByTestId('job-place').first().click()
+    const open = page.getByRole('dialog').getByTestId('job-place-open')
+    await expect(open).toHaveAttribute('target', '_blank')
+    await expect(open).toHaveAttribute('href', /^https:\/\//)
+    await page.keyboard.press('Escape')
+    await page.getByTestId('jobs-back').click()
+    await expect(page).toHaveURL(/\/apply$/)
+  })
+
   test('opens from the places on its cards, in order, each tapped into', async ({ page }) => {
     await page.goto('/dashboard')
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows', 'Jobs'])
 
     // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)

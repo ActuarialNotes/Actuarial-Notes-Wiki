@@ -569,6 +569,11 @@ before touching that area**:
   level square of each tool's concept) and **Workflows** (how many are saved and the latest;
   only for accounts that can use Workflows). What each card says is `lib/apply.ts`; a card never
   disappears and never counts nothing.
+  The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
+  open to every reader): the societies' career centres, job boards and recruiters, never a posting,
+  each transcribed from its own page with the day read (`data/jobPlaces.ts`, held to the shape by
+  `jobPlaces.test.ts`), filtered by the reader's country (`useCopyCountry`) and by roles for students,
+  the exam in focus's society first; a row's popup goes out to the place in a new tab.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice
   area with the level square of each tool's concept, and a row for Data Sources. **A tool has

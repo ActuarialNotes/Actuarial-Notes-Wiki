@@ -110,6 +110,8 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname.startsWith('/project/')) return true
   // Team projects: the cohort page, a workspace and the join screen (their top bars).
   if (isUnder(pathname, '/apply/team')) return true
+  // Jobs: a back arrow to Apply.
+  if (pathname === '/apply/jobs') return true
   // The Concept Craft board, and the topic links that open it.
   if (isUnder(pathname, '/craft')) return true
   // The Store's search bar, and the Gem Shop's back arrow, title and balance.

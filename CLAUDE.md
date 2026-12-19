@@ -823,9 +823,18 @@ before touching that area**:
   document) and *there is no second reader* (a Cowork resource opens in `ConceptPopup`; its own
   documents are registered as virtual vault files to keep that true). Read before touching
   anything named `cowork*`, `DataSources`, `dataSources` or `workflowsAccess`.
-- `docs/community.md` — **Community** (`/community`, a row of You, Preview: one
-  approved account — `COMMUNITY_APPROVED_EMAILS` in `lib/community/access.ts`, behind
-  `COMMUNITY_ENABLED`): where actuaries gather — r/actuary's newest posts, read live through the
+- `docs/community.md` — **Community** (`/community`, a row of the account menu and of You, and a
+  card on Today once out of Preview — `COMMUNITY_TODAY_CARD`, `components/today/CommunityTodayRow.tsx`;
+  Preview: one approved account — `COMMUNITY_APPROVED_EMAILS` in `lib/community/access.ts`, behind
+  `COMMUNITY_ENABLED`). **Since 2026-12-19 it is map first**: the map behind three tabs, **Nearby**
+  (layers Events / Groups / Your sitting and *Next 3 months*, the map and the list pointing at each
+  other), **Following** (one list by kind, Events as List or Month, unfollow in place) and the **Feed**
+  (posts and media together, Your exams first); the logic is `lib/community/hub.ts`, old tabs land
+  through `resolveHubTab`, every event and group has an address (`/community/event|group/<id>`),
+  readers on a sitting are counted per city from 5 (`20261220_community_presence.sql`,
+  `hooks/useCommunityPresence.ts`), the city is kept on the account (`user_metadata.community_city`).
+  Some of what follows describes the tabs before that and is kept for its parts. Where actuaries
+  gather — r/actuary's newest posts, read live through the
   Arctic Shift archive by `quiz/api/community-feed.js` and shown as posted; upcoming meetings and
   the communities themselves (forums, the CAS regional affiliates, local clubs, student
   associations), transcribed from their own pages into `data/communityEvents.ts` /

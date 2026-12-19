@@ -161,8 +161,16 @@ export function sameView(a: MapView, b: MapView): boolean {
   return Math.abs(a.span - b.span) < a.span * 0.01 && angleBetween(a, b) < a.span * 0.01
 }
 
+/** What the map's marks stand for: the events, the groups, or both layers at once. */
+export type MapWhat = 'events' | 'groups' | 'both'
+
+/** "events", "groups", or "groups and events". */
+export function whatWords(what: MapWhat): string {
+  return what === 'both' ? 'groups and events' : what
+}
+
 /** What a city on the map holds, in words: "2 events", "1 group", "5 groups and events". */
-export function countLine(count: number, what: 'events' | 'groups' | 'both'): string {
+export function countLine(count: number, what: MapWhat): string {
   if (what === 'both') return count === 1 ? '1 group or event' : `${count} groups and events`
   const one = what === 'events' ? 'event' : 'group'
   return count === 1 ? `1 ${one}` : `${count} ${one}s`
@@ -317,9 +325,30 @@ export function townsInView(towns: readonly StoredTown[], view: MapView, taken: 
 }
 
 /** What the map says to a screen reader. */
-export function mapLabel(home: Home | null, marks: number, what: 'events' | 'groups', radiusKm: number | null, cities: number): string {
+export function mapLabel(home: Home | null, marks: number, what: MapWhat, radiusKm: number | null, cities: number): string {
   if (!home) return `A globe turning slowly, with the ${cities} cities that have actuarial groups or events marked.`
   const reach = radiusKm === null ? 'around it' : `within ${radiusKm.toLocaleString('en-US')} km`
-  const n = marks === 1 ? `1 city with ${what}` : `${marks} cities with ${what}`
+  const n = marks === 1 ? `1 city with ${whatWords(what)}` : `${marks} cities with ${whatWords(what)}`
   return `Map of ${home.label}, with ${n} ${reach}.`
+}
+
+/**
+ * The readers counted on the reader's exam and sitting, by city, as marks
+ * (`community_sitting_counts`, migration 20261220). The function returns a city
+ * only from five readers up; a city key the map has no city for is left out.
+ */
+export function crowdMarks(counts: readonly { cityKey: string; readers: number }[], cities: readonly MapCity[]): MapMark[] {
+  const byLabel = new Map(cities.map(c => [c.home.label, c.home]))
+  const out: MapMark[] = []
+  for (const c of counts) {
+    const home = byLabel.get(c.cityKey)
+    if (!home || c.readers < 5) continue
+    out.push({ label: home.label.split(',')[0], lat: home.lat, lng: home.lng, count: c.readers })
+  }
+  return out.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+}
+
+/** "12 on your sitting". */
+export function crowdLine(count: number): string {
+  return `${count} on your sitting`
 }

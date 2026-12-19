@@ -639,6 +639,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/tools/:slug" element={<ToolsRoute />} />
                 <Route path="/community" element={<CommunityRoute />} />
                 <Route path="/community/topic/:topicId" element={<CommunityRoute />} />
+                {/* An event's or a group's own address: the screen with its popup up. */}
+                <Route path="/community/:itemKind/:itemId" element={<CommunityRoute />} />
                 <Route path="/community/moderate" element={<CommunityRoute moderate />} />
                 <Route path="/store/gems" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><GemShop /></Suspense></ErrorBoundary>} />
                 <Route path="/research" element={

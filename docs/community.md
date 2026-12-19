@@ -1,17 +1,17 @@
 # Community
 
-Community (`/community`, a row of You) is a hub for connecting with other actuaries. It doesn't
-host a conversation of its own. It links to the places where actuaries already gather and
-answers three questions, one tab each:
+Community (`/community`, a row of the account menu and of You) is a hub for connecting with other
+actuaries. It doesn't host a conversation of its own. It links to the places where actuaries already
+gather and answers three questions, one tab each under **the map**, which is the screen:
 
-1. **Events:** what is coming up near me? Upcoming meetings, sorted by distance from the
-   reader's city.
-2. **Groups:** where can I join in? Forums, the CAS regional affiliates, local actuaries'
-   clubs and student associations.
-3. **Posts:** what are actuaries saying? The newest posts on r/actuary, exactly as they were
-   posted.
-4. **Media:** what can I listen to, watch and read? The newest podcast episodes, videos and
-   articles from the feeds the actuarial bodies publish, played and read in the app (below).
+1. **Nearby:** what is near me? The meetings and groups around the reader's city, and the readers
+   on their sitting there, on the map and listed under it.
+2. **Following:** what have I said I care about? Every event replied to, group, reader and feed
+   followed, in one place, each with a way to stop.
+3. **Feed:** what are actuaries saying? The newest posts on r/actuary, exactly as posted, and the
+   episodes, videos and articles the actuarial bodies publish, in one list (below).
+
+Once Community is out of Preview it is also a card on **Today** (below).
 
 The screen is in **Preview**. It is open only to the accounts on `COMMUNITY_APPROVED_EMAILS` in
 `quiz/src/lib/community/access.ts`, which is one account today. Anyone else sees no row on You,
@@ -103,76 +103,82 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 
 ## The screen
 
-Redesigned on 2026-11-30 in the redesign's base (`docs/redesign-spec.md` §2; consistency review
-§3.9). The proposal and its demo are at <https://claude.ai/artifact/8KP3fZWGCTfeMXZjcUThBr>.
+Rebuilt map first on 2026-12-19, from a review against the Laws of UX (the proposal and its demo:
+<https://claude.ai/artifact/R9cFiSLppH1jHC4KfJdF68>). It replaced six tabs (Events, Groups,
+Calendar, Media, Posts, and People off the row) with three, put the map behind all of them, and made
+Following one list. The pure logic is `lib/community/hub.ts` (tested in `hub.test.ts`); the page is
+`pages/Community.tsx`.
 
-- **The top row** is You's: a back arrow, the title and the Preview tag. The reader's **city** is
-  changed where it is used (2026-12-15): the *Near <city>* heading on Events and Groups is its
-  button, a pin and a chevron, with the count and the reach under it ("21 events · within 250 km").
-  With no city, the *Where are you?* card's Choose a city is the button. It opens the city popup:
-  search, *Use my location*, the reach (50 km, 250 km, 1,000 km, Anywhere) and the list of cities.
-  Choosing a city refilters the lists to it: a reach left on Anywhere drops to 250 km
-  (`reachForCity` in `lib/community/places.ts`), unless Anywhere was tapped in the same popup.
-- **Five tabs** (Calendar added 2026-12-14, between Groups and Posts; **People** 2026-12-15,
-  after Events: readers with a live profile on the exam in focus — `community-makeover.md` §4.1; taken off the tab row the same day, `PEOPLE_TAB_SHOWN` in `lib/community/screen.ts`, so `?tab=people` opens Events until it is switched back on), drawn as a line of text tabs under the title, the chosen one bold and underlined, held at the top while the page scrolls, its end faded to say it scrolls (2026-12-15; it was a row of pills in an outlined capsule). The address carries the tab (`?tab=`); with none, the
-  screen opens on the tab last used, and on Events the first time (`resolveTab`).
-- **Events** lists *Near <city>* (in person within reach, soonest first), *Online* (online, or
-  out of reach but joinable online) and *Farther away*, folded under one row with its count. With
-  no city the tab first asks *Where are you?*, once.
-- **Groups** opens on a row of **kinds** (2026-12-14): All, Societies, Local clubs (with the CAS
-  affiliates), Sections, Affinity groups, Students, Forums and chats, Webinars and media and
-  Volunteering, each with its count and only where the catalogue holds one (`groupFilterOptions`).
-  The choice rides the address (`?kind=`) and is remembered. Then *Near <city>*, which holds the
-  clubs in reach, the CAS regional affiliates whose territory takes in the city's province or
-  state and the national bodies of the city's country (`servingCountry`), then *Online*, then
-  *Everywhere else*, folded (`groupLists`). A group's tile is its kind as an icon; a national body
-  with no city reads *Society · Germany*. Its popup adds the facts the source gives: who it is
-  *For*, *How often*, *Cost* and *How to join*.
-- **Each kind has a colour** (2026-12-14): a coloured circle leads a group's line, its popup's
-  *Kind* and its filter chip, so the chips are the key (`GROUP_FILTER_COLOUR`, `kindColour`;
-  `KindDot` in `CommunityRows.tsx`). An event's line and its *Organiser* take its organiser's
-  colour, the organiser matched by id or by name (`eventColour`); an organiser not in the
-  catalogue gets no circle. One colour per filter, none of them green or red, which mean right
-  and wrong elsewhere in the app.
-- **Posts** is the one list with a filter: a row of topics, led by **Your exams** (the topics of
-  the exams the reader studies, the exam in focus first: `examTopics`), then All and the
-  top-level topics. A reader with no exam a topic names opens on All. The choice rides the address
-  (`?topic=`) and is remembered; a sort steps through Newest, Top (by score) and Most discussed
-  (`?sort=top`, `?sort=discussed`). A row's line says *No replies yet* for a post nobody has
-  answered, and its score when sorted by Top.
-- **A post's popup** (2026-12-14) holds its start, score and comments, then **In Actuarial
-  Notes** — the study guide and questions of each exam it names, and the concepts it names, each
-  opening in the concept reader — then its **Top replies** (up to three, fetched when the popup
-  opens and not for a post with no comments), then *Read the thread* (*Answer it* when nobody
-  has).
-- **A row opens a popup** (`CommunityPopups.tsx`), never another site: the facts as an outlined
-  list, the page's own words, one filled button out (*Open the organiser's page*, *Visit <group>*,
-  *Read the thread on r/actuary*), and a line saying where it was read and when. An event's
-  organiser, when it is a group in the catalogue, opens that group; a group's next meeting opens
-  the event. **A popup opened from a popup is laid over it** (2026-12-15): the page keeps a stack
-  (`stack` in `pages/Community.tsx`; `push` from inside a popup, `setOpen` from a row of the page),
-  and the popup on top leads with a row back to the one under it, named by its title (`Popup`'s
-  `back`, `components/ui/Popup.tsx`). Closing (Esc, the backdrop, pulling the sheet down) closes them
-  all. The same goes for a reader opened from a face pile, a group from a feed's popup and a feed item
-  from a group's Latest.
-- **Signing up** (2026-12-15): an event may carry `time`, `audience`, `cost`, `credits` and
-  `registration` (`how`, and the page's own `url`, `opens`, `closes`), each only where the
-  organiser's page states it, the long fee tables cut to their headline figures. The popup shows
-  the time under *When* and a *Signing up* section (Who can go, Cost, Credit, Registration, then
-  the steps); `registrationStatus` in `lib/community/places.ts` reads the dates against today
-  (Opens, Open until, Closed). With a registration page still open, the filled button is
-  *Register* and the organiser's page an outlined one. The time and the steps also go into the
-  calendar entry's description (`details` in `calendar.ts`); the entry stays all-day, since the
-  time is the page's words, not a parsed clock.
-- **No colour.** One text colour on the ground, outlined lists, nothing under 13px, at most one
-  filled button on screen. The topic hues, the gradient hero, each author's colour, the flame and
-  the Live dot were removed with the redesign.
-  **Reversed 2026-12-15 by the maintainer:** Community will use colour and pictures again, with
-  intention (`community-makeover.md` §2: colour carries identity, never a verdict). Until that is
-  built, the kind colours below are the only colour on the screen.
-- **Topics are not followed.** Following a topic fed a For you list that *Your exams* replaces,
-  and it was removed, as was the screen's own search box (R18, one search) and each topic's page:
-  `/community/topic/<id>` opens Posts on that topic. Events and groups are followed (below).
+- **The top row** is its own: a back arrow (to You, or wherever the reader came from: `useBack`), the
+  title and the Preview tag.
+- **The map is the screen.** It sits under everything (`CommunityMap`, 46% of a phone's height,
+  sticky; the right of a wide screen, full height), and the tabs are a **sheet** with rounded top
+  corners laid over its foot that scrolls up over it. At the map's lower edge sit the reader's
+  sitting total ("38 on the Spring 2027 sitting") and **N online**, which scrolls the sheet to the
+  Online list (`MapEdge`).
+- **Three tabs** (`HUB_TABS`): Nearby, Following (with how many things are followed), Feed. The tab
+  rides the address (`?tab=`) and is remembered. An old tab still lands (`resolveHubTab`): events
+  and groups on Nearby, calendar and people on Following, media and posts on the Feed. An old topic
+  page (`/community/topic/<id>`) opens the Feed searched for the topic.
+- **Nearby** leads with the **layers** (`community-layers`): Events, Groups and, for a signed-in
+  reader with an exam, Your sitting, each a toggle that changes the map and the lists together
+  (`?layers=`, `toggleLayer`: turning the last of events and groups off turns the other on, so the map
+  is never empty), and **Next 3 months** (`soon`, on by default, `withinMonths`). Then *Near <city>*:
+  its heading is the city button, and its line says *From your time zone · tap to change* while the
+  city is only guessed. Under it the sitting line, then **Events** and **Groups**, the groups ranked
+  so the reader's own body comes first (`rankGroups`, `groupBody`: SOA, CAS or CIA, read from the
+  name) and paged. Then **Online**, then *Events farther away* and *Groups everywhere else*, folded.
+- **The map and the list point at each other.** A mark tapped on the map narrows the lists to that
+  city (a chip, *Toronto ×*, to undo it), and the mark is ringed; a row pointed at rings its city on
+  the map (`selected`, `onPickMark` on `CommunityMap`).
+- **The city** is the one chosen, else the one kept on the account (`user_metadata.community_city`,
+  `cityKey` / `cityFromKey`), else a guess from the browser's time zone (`cityFromTimeZone`: the
+  zone's city if the catalogue has it). There is no location request until *Use my location* is
+  tapped. Choosing a city saves it on the account, and moves the reader's count (below) with it.
+- **Following** opens on four tiles, Events, Groups, People and Feeds, each with its count
+  (`followCounts`, `?kind=`). Events is a **List** or a **Month** (the calendar, below; `?view=month`);
+  Groups the groups followed; People the readers followed (`community_followed_readers()`; a visitor
+  is asked to sign in), with *Your profile*; Feeds the podcasts, channels and magazines followed. Every
+  row has an **×** that stops following it in place (`community-unfollow`). An empty kind says how to
+  follow one and offers the way there.
+- **The Feed** is posts and media in one list, newest first (`feedEntries`), with one search field
+  (`searchFeed`: title, excerpt, the show) and one filter (`feedFilterOptions`): **Your exams** (the
+  topics of the reader's exams, and anything from a feed followed; the default when the reader has
+  an exam), All, Posts, **Listen and watch**. Query and filter ride the address (`?q=`, `?feed=`).
+- **Links into Community.** A concept's **more** menu has *Discussed on r/actuary*, the Feed searched
+  for its name (`conceptFeedPath`, `ConceptMoreButton`); an exam page's foot has *Actuarial groups
+  near you* (`EXAM_GROUPS_PATH`); a post's popup still leads out into the app (below).
+- **Every event and group has an address**: `/community/event/<id>` and `/community/group/<id>`
+  (`itemPath`) open the screen with its popup, and closing it leaves the reader on `/community`. Each
+  popup has **Copy link**.
+- **A popup ends in the app.** The way out to the organiser's or group's page is an outlined button;
+  the filled one is what the reader does here: *Follow* on a group (last, after *Add to calendar*),
+  *Follow* on a feed's item, the replies on an event. An event shows **Going: N readers** once three
+  or more have replied Going (`community_event_going`).
+- **The sitting layer.** A signed-in reader can be **counted on the map** (the city popup's *Count me
+  on the map*): one row in `community_presence` (their exam, sitting and city, never shown with who
+  they are). The map draws the readers on the exam and sitting in focus per city as blue dots with a
+  count, a city only from **five** readers (`community_sitting_counts`), and the total from **three**.
+  Blue (`#3b82f6`) is presence; it is not a verdict colour.
+- **Each kind has a colour** (2026-12-14): a coloured circle leads a group's line and its popup's
+  *Kind* (`kindColour`; `KindDot` in `CommunityRows.tsx`). An event's line and its *Organiser* take
+  its organiser's colour (`eventColour`). None of them green or red.
+- **A post's popup** holds its start, score and comments, then **In Actuarial Notes** (the study guide
+  and questions of each exam it names, and the concepts it names), then its **Top replies** (up to
+  three), then *Read the thread*.
+- **A popup opened from a popup is laid over it** (`stack` in `pages/Community.tsx`), and the popup on
+  top leads with a row back to the one under it (`Popup`'s `back`). Closing closes them all.
+- **Signing up**: an event may carry `time`, `audience`, `cost`, `credits` and `registration`, each
+  only where the organiser's page states it; the popup shows them under *Signing up*
+  (`registrationStatus`: Opens, Open until, Closed).
+
+### Today's card
+
+`components/today/CommunityTodayRow.tsx`, lazy, after the class row on Today. It is drawn only while
+`COMMUNITY_TODAY_CARD` is on, which is `COMMUNITY_ENABLED && COMMUNITY_OPEN_TO_ALL`: once Community
+is out of Preview. It names the next meeting near the reader's city in the next three months with
+when and where, else how many groups meet near it, else *Meetings and groups of actuaries near you*
+(`todayCardLine`), and opens Community. The e2e build, which opens Community to all, draws it.
 
 ## Following and calendars
 
@@ -188,8 +194,7 @@ events on their own calendar. The logic is `lib/community/calendar.ts` (pure, te
 - **Follow** on a group sits under the popup's button out, so the button out stays the one filled
   button. It reads *Following* with a tick while on (`aria-pressed`). Under it, **View its
   calendar** opens the Calendar tab on that group.
-- **Following** comes after the city question and *Near <city>* on Events and Groups (2026-12-15:
-  what is near leads). On Events it lists, soonest
+- **Following** is its own tab since 2026-12-19 (above). Its Events list holds, soonest
   first and still to come, every event followed and every meeting of a group followed, each once
   (`followedEvents`), then one row, *Add all N to your calendar*, that downloads them as one file.
   On Groups it lists the groups followed (`followedGroups`). A followed item stays in its usual
@@ -209,7 +214,7 @@ events on their own calendar. The logic is `lib/community/calendar.ts` (pure, te
 ## The calendar
 
 Added 2026-12-14 (`lib/community/calendarView.ts`, `components/community/CommunityCalendar.tsx`).
-The Calendar tab shows one calendar as a month, Sunday first, with no city button. Its list's
+Since 2026-12-19 it is Following's **Month** view of Events (it was a tab). It shows one calendar as a month, Sunday first, with no city button. Its list's
 heading carries the map's tile when the day or month listed has an event in person (see "The map").
 
 - **Which calendar** is the first chip row, on the address as `?cal=` (`resolveSource`): **Yours**
@@ -251,7 +256,8 @@ than as a post with no replies.
 
 ## Media
 
-Added 2026-12-15. The **Media** tab (between Calendar and Posts) lists, newest first, what the
+Added 2026-12-15; since 2026-12-19 it is part of the **Feed** (*Listen and watch*), not a tab of its
+own, and a feed is followed from any of its items. It lists, newest first, what the
 publishers' own RSS and Atom feeds hold, a page at a time, under a kind filter (All, Podcasts,
 Videos, Articles; `?media=`). A row is the item's picture (an episode's artwork, a video's frame),
 its title, and the show, when, and an episode's length. A row opens a popup:
@@ -393,15 +399,19 @@ isn't in the catalogue.
 - **A refresh routine for the events table.** Events go stale fastest.
 - **More sources in the feed.** GoActuary is a Discourse forum, and Discourse serves
   `latest.json`.
-- **A server table for the city and filter.** Replies and group follows are kept with the account
+- **Feed follows on the account.** Feeds followed are kept in the browser only (`feeds` in
+  `community.v1`).
+- **One handle across League, Classes and Battle**, waiting on D48.
+- **A server table for the filter.** The city is on the account since 2026-12-19. Replies and group follows are kept with the account
   since 2026-12-15 (`community_rsvps`, `community_group_follows`, `hooks/useCommunityFollowSync.ts`).
 - **A calendar feed to subscribe to** (`webcal://`), so a followed event's change reaches the reader's
   calendar on its own. It needs the follows on the server first.
 
 ## The map
 
-Events and Groups open on a map (2026-12-14, `components/community/CommunityMap.tsx` over
-`lib/community/map.ts`), above the lists.
+Since 2026-12-19 the map is behind the whole screen (see "The screen"); what follows about the tile
+(`mini`) and the grown map in a section applies to the maps inside popups. It was added 2026-12-14
+(`components/community/CommunityMap.tsx` over `lib/community/map.ts`).
 
 **The map opens grown** (2026-12-15, reversing the tile-first layout of the same morning): above the
 *Where are you?* card with no city, above the *Near* list with one, and on Calendar above the day's or

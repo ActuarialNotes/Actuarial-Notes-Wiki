@@ -275,6 +275,14 @@ export const COMMUNITY_ENABLED: boolean = true
 export const COMMUNITY_OPEN_TO_ALL: boolean = import.meta.env.VITE_COMMUNITY_PREVIEW === 'on'
 
 /**
+ * Community's card on Today (`components/today/CommunityTodayRow.tsx`): drawn
+ * only once Community is out of Preview, which is when it is open to everyone.
+ * Until then the way in is the account menu's Community row alone; the e2e
+ * build, which opens Community to all, draws it.
+ */
+export const COMMUNITY_TODAY_CARD: boolean = COMMUNITY_ENABLED && COMMUNITY_OPEN_TO_ALL
+
+/**
  * Games — Quiz Battle and Concept Craft — are still under development, so the
  * Quiz tab's Games row (`components/landing/QuizGamesPanel.tsx`) is hidden.
  * The pages themselves (`/games`, `/battle`, `/craft`) are left intact and still

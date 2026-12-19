@@ -12,6 +12,7 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { foldText } from '@/lib/appSearch'
 import { nearestCity, RADIUS_OPTIONS, type Home } from '@/lib/community/places'
+import { SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 
 export function CitySheet({
@@ -20,8 +21,15 @@ export function CitySheet({
   radiusKm,
   onHome,
   onRadius,
+  counted,
   onClose,
 }: {
+  /**
+   * "Count me on the map": the reader counted among the readers on their exam
+   * and sitting in this city (`community_presence`). Absent for a visitor or a
+   * reader with no exam; `on` null while it is read.
+   */
+  counted?: { on: boolean; examName: string; onChange: (on: boolean) => void }
   cities: readonly Home[]
   home: Home | null
   radiusKm: number | null
@@ -110,6 +118,17 @@ export function CitySheet({
           )
         })}
       </div>
+
+      {counted && home && (
+        <div className="flex flex-col gap-1.5" data-testid="community-count-me">
+          <ListPanel>
+            <SwitchRow label="Count me on the map" on={counted.on} onChange={counted.onChange} testId="community-count-me-switch" />
+          </ListPanel>
+          <p className="text-sm leading-normal">
+            Adds one to the readers on {counted.examName} in {home.label.split(',')[0]}. No one sees who: a city shows from five readers up.
+          </p>
+        </div>
+      )}
 
       {shown.length > 0 ? (
         <ListPanel>

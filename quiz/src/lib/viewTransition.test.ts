@@ -3,6 +3,9 @@ import {
   viewTransitionsSupported,
   motionAllowed,
   startViewTransition,
+  steppedMove,
+  STEP_NEXT,
+  STEP_PREV,
   canTransition,
   deskPlace,
   paperMove,
@@ -352,3 +355,20 @@ describe('isPageMove', () => {
   })
 })
 
+
+describe('steppedMove', () => {
+  it('slides a step the way it goes', () => {
+    expect(steppedMove('PUSH', null, STEP_NEXT)).toBe('next')
+    expect(steppedMove('PUSH', null, STEP_PREV)).toBe('prev')
+  })
+  it('reverses the step on Back and repeats it on Forward', () => {
+    expect(steppedMove('POP', STEP_NEXT, null, -1)).toBe('prev')
+    expect(steppedMove('POP', STEP_PREV, null, -1)).toBe('next')
+    expect(steppedMove('POP', null, STEP_NEXT, 1)).toBe('next')
+  })
+  it('leaves any other move to paperMove', () => {
+    expect(steppedMove('PUSH', null, null)).toBeNull()
+    expect(steppedMove('POP', null, null, -1)).toBeNull()
+    expect(steppedMove('REPLACE', null, STEP_NEXT)).toBeNull()
+  })
+})

@@ -23,6 +23,8 @@ import { useWikiPage } from '@/hooks/useWikiPage'
 import { usePageHead } from '@/hooks/usePageHead'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
+import { STEP_NEXT, STEP_PREV } from '@/lib/viewTransition'
+import { cn } from '@/lib/utils'
 import { MarkdownText, READING_MD_CLASS } from '@/components/MarkdownText'
 import { QuestionCard } from '@/components/QuestionCard'
 import { ExaminerReportCard, SampleAnswerCards } from '@/components/AnswerReference'
@@ -140,15 +142,15 @@ export default function WikiQuestion() {
                 <p className="text-sm text-muted-foreground">Not on a current syllabus. Kept for the record.</p>
               )}
             </div>
-            {total !== undefined && total > 1 && (
-              <RunStepper previous={previous} next={next} position={position!} total={total} nameOf={nameOf} />
-            )}
           </header>
 
           <QuestionPractice
             key={question.id}
             question={question}
             next={next}
+            stepper={total !== undefined && total > 1
+              ? { previous, next, position: position!, total, nameOf }
+              : undefined}
             concepts={concepts}
             examPage={examPageByBank.get(question.exam)}
           />
@@ -158,31 +160,33 @@ export default function WikiQuestion() {
   )
 }
 
-/**
- * Where the question stands in its paper or set, with a step either way:
- * "‹ 4 of 40 ›". It stands in for the old foot of links to the questions
- * either side, so moving along the paper never needs an answer first.
- */
-function RunStepper({ previous, next, position, total, nameOf }: {
+interface Stepper {
   previous?: Question
   next?: Question
   position: number
   total: number
   nameOf: (q: Question) => string
-}) {
+}
+
+/**
+ * One step along the question's paper or set, either side of the foot's
+ * button: "‹ Check ›". Moving along the paper never needs an answer first,
+ * and each step slides the way it goes (`STEP_NEXT` / `STEP_PREV`).
+ */
+function StepLink({ to, dir, nameOf }: { to?: Question; dir: 'prev' | 'next'; nameOf: (q: Question) => string }) {
+  const Icon = dir === 'prev' ? ChevronLeft : ChevronRight
   // 44px steps, outlined as the redesign's controls are (style guide §13.4).
-  const step = 'inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-foreground text-foreground transition-colors hover:bg-foreground/10'
-  const off = 'inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border text-muted-foreground/40'
+  const shape = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px]'
+  if (!to) return <span aria-hidden className={cn(shape, 'border-border text-muted-foreground/40')}><Icon className="h-5 w-5" /></span>
   return (
-    <nav aria-label="More questions from this set" className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tabular-nums">
-      {previous
-        ? <Link to={questionRoute(previous.id)} aria-label={`Previous: ${nameOf(previous)}`} className={step}><ChevronLeft className="h-5 w-5" /></Link>
-        : <span aria-hidden className={off}><ChevronLeft className="h-5 w-5" /></span>}
-      <span className="min-w-[3.5rem] text-center">{position}<span className="font-normal text-muted-foreground"> of {total}</span></span>
-      {next
-        ? <Link to={questionRoute(next.id)} aria-label={`Next: ${nameOf(next)}`} className={step}><ChevronRight className="h-5 w-5" /></Link>
-        : <span aria-hidden className={off}><ChevronRight className="h-5 w-5" /></span>}
-    </nav>
+    <Link
+      to={questionRoute(to.id)}
+      state={dir === 'prev' ? STEP_PREV : STEP_NEXT}
+      aria-label={`${dir === 'prev' ? 'Previous' : 'Next'}: ${nameOf(to)}`}
+      className={cn(shape, 'border-foreground text-foreground transition-colors hover:bg-foreground/10')}
+    >
+      <Icon className="h-5 w-5" />
+    </Link>
   )
 }
 
@@ -200,9 +204,11 @@ function RunStepper({ previous, next, position, total, nameOf }: {
  * answer, count with it. "Show solution" without an answer banks nothing: a
  * skip is not a miss.
  */
-function QuestionPractice({ question, next, concepts, examPage }: {
+function QuestionPractice({ question, next, stepper, concepts, examPage }: {
   question: Question
   next?: Question
+  /** Where the question stands in its paper or set: the foot's steps either way. */
+  stepper?: Stepper
   /** The concepts the question is tagged with; the first is the "Practice" quiz. The solution lists them all. */
   concepts: string[]
   /** The study guide whose bank holds the question: whose date is asked after an answer. */
@@ -360,26 +366,37 @@ function QuestionPractice({ question, next, concepts, examPage }: {
         )}
       </div>
 
-      {(!done || next || practice) && (
-        <StickyFoot className="-mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot" innerClassName={done && next && practice ? 'sm:max-w-2xl sm:flex-row' : undefined}>
-          {!done ? (
-            <Button
-              size="main"
-              disabled={!canConfirm}
-              onClick={() => pendingAnswer !== null && commit(pendingAnswer)}
-            >
-              Check
-            </Button>
-          ) : (
-            <>
-              {next && (
-                <Link to={questionRoute(next.id)} className={buttonVariants({ size: 'main', className: 'min-w-0 sm:flex-1' })}>
-                  Next question <ChevronRight className="h-4 w-4 shrink-0" />
-                </Link>
-              )}
-              {practice}
-            </>
+      {(!done || next || practice || stepper) && (
+        <StickyFoot className="-mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot" innerClassName={done && next && practice ? 'sm:max-w-2xl' : undefined}>
+          {stepper && (
+            <p className="-mb-1 text-center text-xs font-semibold tabular-nums">
+              {stepper.position}<span className="font-normal text-muted-foreground"> of {stepper.total}</span>
+            </p>
           )}
+          <nav aria-label={stepper ? 'More questions from this set' : undefined} className="flex items-center gap-2.5">
+            {stepper && <StepLink to={stepper.previous} dir="prev" nameOf={stepper.nameOf} />}
+            <div className={cn('flex min-w-0 flex-1 flex-col gap-2.5', done && next && practice && 'sm:flex-row')}>
+              {!done ? (
+                <Button
+                  size="main"
+                  disabled={!canConfirm}
+                  onClick={() => pendingAnswer !== null && commit(pendingAnswer)}
+                >
+                  Check
+                </Button>
+              ) : (
+                <>
+                  {next && (
+                    <Link to={questionRoute(next.id)} state={STEP_NEXT} className={buttonVariants({ size: 'main', className: 'min-w-0 sm:flex-1' })}>
+                      Next question <ChevronRight className="h-4 w-4 shrink-0" />
+                    </Link>
+                  )}
+                  {practice}
+                </>
+              )}
+            </div>
+            {stepper && <StepLink to={stepper.next} dir="next" nameOf={stepper.nameOf} />}
+          </nav>
         </StickyFoot>
       )}
     </>

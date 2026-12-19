@@ -114,7 +114,7 @@ const OPTION = cn(
 )
 
 export function ExamDateStep({
-  exam, current, mode, onBack, onClose, onConfirm, error, confirmLabel,
+  exam, current, mode, onBack, onClose, onConfirm, error, confirmLabel, later,
 }: {
   exam: ExamChoice
   /** Closes the popup the step is drawn in. */
@@ -127,6 +127,8 @@ export function ExamDateStep({
   error?: string | null
   /** The button's words, when the flow goes on past this screen. */
   confirmLabel?: string
+  /** The footer's second button, which leaves this question for later. */
+  later?: { label: string; onLater: () => void | Promise<void> }
 }) {
   const titleId = useId()
   const today = useMemo(() => new Date(), [])
@@ -247,17 +249,29 @@ export function ExamDateStep({
 
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
 
-      <Button
-        size="main"
-        className="mt-auto w-full shrink-0"
-        disabled={!ready || saving}
-        onClick={confirm}
-        // A date set is a pin pushed into the calendar; "Not sure yet" is a plain press.
-        data-sound={date ? 'examDatePin' : undefined}
-      >
-        {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
-      </Button>
+      <div className="mt-auto flex shrink-0 flex-col gap-2.5">
+        <Button
+          size="main"
+          className="w-full shrink-0"
+          disabled={!ready || saving}
+          onClick={confirm}
+          // A date set is a pin pushed into the calendar; "Not sure yet" is a plain press.
+          data-sound={date ? 'examDatePin' : undefined}
+        >
+          {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
+        </Button>
+        {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
+      </div>
     </div>
+  )
+}
+
+/** The footer's second button: leave the question for later without answering it. */
+function LaterButton({ label, onLater, disabled }: { label: string; onLater: () => void | Promise<void>; disabled?: boolean }) {
+  return (
+    <Button variant="edge" size="main" className="w-full shrink-0" disabled={disabled} onClick={() => void onLater()} data-testid="set-later">
+      {label}
+    </Button>
   )
 }
 
@@ -339,7 +353,7 @@ type ReadyChoice = { kind: 'preset'; preset: ReadyPreset } | { kind: 'other' }
 // ── When do you want to be ready? ────────────────────────────────────────────
 
 export function ReadyDateStep({
-  exam, examDate, initial, onBack, onClose, onConfirm, confirmLabel = 'Next',
+  exam, examDate, initial, onBack, onClose, onConfirm, confirmLabel = 'Next', later,
 }: {
   exam: ExamChoice
   examDate: string
@@ -349,6 +363,8 @@ export function ReadyDateStep({
   onBack?: () => void
   onClose?: () => void
   onConfirm: (readyDate: string) => void
+  /** The footer's second button, which leaves this question for later. */
+  later?: { label: string; onLater: () => void | Promise<void> }
 }) {
   const titleId = useId()
   const today = todayISO()
@@ -415,9 +431,12 @@ export function ReadyDateStep({
           </label>
         )}
       </div>
-      <Button size="main" className="mt-auto w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
-        {confirmLabel}
-      </Button>
+      <div className="mt-auto flex shrink-0 flex-col gap-2.5">
+        <Button size="main" className="w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
+          {confirmLabel}
+        </Button>
+        {later && <LaterButton label={later.label} onLater={later.onLater} />}
+      </div>
     </div>
   )
 }
@@ -436,7 +455,7 @@ const STRATEGIES = [
 ] as const
 
 export function StrategyStep({
-  exam, initial, onBack, onClose, onConfirm, error, confirmLabel,
+  exam, initial, onBack, onClose, onConfirm, error, confirmLabel, later,
 }: {
   exam: ExamChoice
   initial: TargetStrengthLevel
@@ -446,6 +465,8 @@ export function StrategyStep({
   onClose?: () => void
   onConfirm: (strategy: TargetStrengthLevel) => void | Promise<void>
   error?: string | null
+  /** The footer's second button, which leaves this question for later. */
+  later?: { label: string; onLater: () => void | Promise<void> }
 }) {
   const titleId = useId()
   const [strategy, setStrategy] = useState<TargetStrengthLevel>(initial)
@@ -486,9 +507,12 @@ export function StrategyStep({
         })}
       </div>
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
-      <Button size="main" className="mt-auto w-full shrink-0" disabled={saving} onClick={confirm}>
-        {confirmLabel ?? `Add ${exam.name}`}
-      </Button>
+      <div className="mt-auto flex shrink-0 flex-col gap-2.5">
+        <Button size="main" className="w-full shrink-0" disabled={saving} onClick={confirm}>
+          {confirmLabel ?? `Add ${exam.name}`}
+        </Button>
+        {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
+      </div>
     </div>
   )
 }
@@ -952,6 +976,9 @@ export function AddExamFlow({
   const today = todayISO()
   const hasReadyStep = (d: string | null) => !!d && defaultReadyPreset(d, today) !== null
 
+  // Leaving the plan's questions for later adds the exam with its date and no plan settings.
+  const planLater = { label: 'Set study plan later', onLater: () => add(picked, date, null) }
+
   if (step === 'forming' && planChoice) {
     return (
       <PlanFormingStep
@@ -972,6 +999,7 @@ export function AddExamFlow({
         onBack={() => setStep('date')}
         onClose={onClose}
         onConfirm={r => { setReadyDate(r); setStep('strategy') }}
+        later={planLater}
       />
     )
   }
@@ -985,6 +1013,7 @@ export function AddExamFlow({
         onBack={() => setStep(hasReadyStep(date) ? 'ready' : 'date')}
         onClose={onClose}
         onConfirm={strategy => add(picked, date, { readyDate: hasReadyStep(date) ? readyDate : null, strategy })}
+        later={planLater}
       />
     )
   }
@@ -996,6 +1025,7 @@ export function AddExamFlow({
       current={date ?? undefined}
       error={error}
       confirmLabel={isPro ? 'Next' : undefined}
+      later={{ label: 'Set exam date later', onLater: () => { setError(null); return add(picked, null, null) } }}
       onBack={initial ? onBack : () => setPicked(null)}
       onClose={onClose}
       onConfirm={async d => {

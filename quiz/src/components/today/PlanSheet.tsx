@@ -188,6 +188,7 @@ export function PlanStepSheet({
           onBack={onBack}
           onClose={onClose}
           onConfirm={onReadyDate}
+          later={{ label: 'Set study plan later', onLater: onClose }}
         />
       ) : step === 'order' ? (
         <StrategyStep
@@ -197,6 +198,7 @@ export function PlanStepSheet({
           onBack={onBack}
           onClose={onClose}
           onConfirm={onOrder}
+          later={{ label: 'Set study plan later', onLater: onClose }}
         />
       ) : (
         <ExamDateStep
@@ -207,6 +209,7 @@ export function PlanStepSheet({
           onBack={onBack}
           onClose={onClose}
           onConfirm={onExamDate}
+          later={{ label: 'Set exam date later', onLater: onClose }}
         />
       )}
     </Popup>

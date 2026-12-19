@@ -752,6 +752,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     figure by figure against what the attempt's data give, a wrong figure named as the planted
     problem it missed (`docs/pcpa-project.md`, "Exam P projects"). Exam P's Projects card now
     shows its briefs instead of *Coming soon*.
+  - **Built 2026-12-19: MAS-I's projects**, on Exam P's figures briefs: Auto Rating Plan (a
+    Poisson GLM with an exposure offset, section C), Storm-Season Staffing (a nonhomogeneous
+    Poisson process, A) and The Excess Layer (a Pareto fitted to truncated, censored losses,
+    B), each from a brainstorm of a hundred cut to three (`docs/pcpa-project.md`, "MAS-I
+    projects"). MAS-I's Projects card shows its briefs instead of *Coming soon*.
   - **Built with it: Flashcards follows the exam in focus** (decided with the maintainer): a
     switch between that exam's cards and all of them; the Deck popup grouped by learning
     objective (or by the reader's exams, then *Not on your exams*), each card's level square

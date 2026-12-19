@@ -65,7 +65,7 @@ export function FiguresSubmitView({
         {figures.map((q, i) => {
           const value = attempt.answers[q.id] ?? ''
           const bad = typedBad.includes(q)
-          const hint = q.figure!.unit === 'dollars' ? 'In dollars, like 412.50' : 'A probability, like 0.247 or 24.7%'
+          const hint = q.figure!.unit === 'dollars' ? 'In dollars, like 412.50' : q.figure!.unit === 'number' ? 'A number, like 1.42' : 'A probability, like 0.247 or 24.7%'
           return (
             <div key={q.id} className="space-y-2">
               <label htmlFor={`figure-${q.id}`} className="block text-[15px] font-medium">{i + 1}. {q.prompt}</label>

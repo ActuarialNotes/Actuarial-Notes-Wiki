@@ -58,9 +58,10 @@ export function gradeFigure(input: string | undefined, truth: FigureTruth, figur
   return { mark: within(value, truth.value, figure.tolerance * CLOSE_FACTOR) ? 'partial' : 'incorrect', value }
 }
 
-/** The figure as the results print it: `0.247`, `$1,234.56`. */
+/** The figure as the results print it: `0.247`, `$1,234.56`, `1.608`, `162`. */
 export function formatFigure(value: number, unit: FigureUnit): string {
   if (unit === 'dollars') return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  if (unit === 'number') return Number.isInteger(value) ? value.toLocaleString('en-US') : value.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
   return value < 0.01 ? value.toPrecision(3) : value.toFixed(value < 0.1 ? 4 : 3)
 }
 

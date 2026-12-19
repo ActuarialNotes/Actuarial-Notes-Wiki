@@ -179,3 +179,69 @@ export function readMetric(value: string | null): CentralityMetric | null {
   if (value === null) return null
   return (CENTRALITY_METRICS as readonly string[]).includes(value) ? value as CentralityMetric : 'leverage'
 }
+
+// ─── What is analysed ────────────────────────────────────────────────────────
+
+/** The analysis's scope: the exams picked (`?exams=P,FM`), or the whole knowledge base (`?scope=vault`). */
+export type AnalysisScope = 'exams' | 'vault'
+
+export function readScope(value: string | null): AnalysisScope {
+  return value === 'vault' ? 'vault' : 'exams'
+}
+
+/** An exam's label without its "Exam " prefix, for a list of several: "Exam MAS-I" → "MAS-I". */
+export function shortExam(label: string): string {
+  return label.replace(/^Exam\s+/, '')
+}
+
+/** The exams analysed, named: "Exam P", "Exam P + FM", "Exam P + 2 exams". */
+export function scopeLabel(labels: readonly string[]): string {
+  if (labels.length === 0) return ''
+  if (labels.length === 1) return labels[0]
+  if (labels.length === 2) return `${labels[0]} + ${shortExam(labels[1])}`
+  return `${labels[0]} + ${labels.length - 1} exams`
+}
+
+/** The exams a URL's list toggles one in or out of, kept in the order picked; the last one stays. */
+export function toggleExam(picked: readonly string[], key: string): string[] {
+  if (picked.includes(key)) return picked.length > 1 ? picked.filter(k => k !== key) : [...picked]
+  return [...picked, key]
+}
+
+/** A level the reader still has to learn: New, or learned once and Forgotten. */
+export function isGap(state: string): boolean {
+  return state === 'new' || state === 'forgotten'
+}
+
+export interface PoolInput {
+  nodes: readonly number[]
+  /** Nodes drawn faded, which the analysis leaves out. */
+  faded: ReadonlySet<number>
+  isConcept: (node: number) => boolean
+  /** The learning objective picked at the foot, and each node's (-1 for none). */
+  focusGroup: number | null
+  groupOf: ArrayLike<number>
+  /** With `gaps`, only the concepts the reader has still to learn are ranked. */
+  levels: readonly string[]
+  gaps: boolean
+}
+
+/**
+ * The concepts the analysis ranks: every concept measured, narrowed to the
+ * objective picked and, with **Gaps**, to the ones not learned. Narrowing
+ * changes the list, never the scores: a concept is measured on the whole map.
+ */
+export function analysisPool({ nodes, faded, isConcept, focusGroup, groupOf, levels, gaps }: PoolInput): number[] {
+  return nodes.filter(i =>
+    !faded.has(i)
+    && isConcept(i)
+    && (focusGroup === null || groupOf[i] === focusGroup)
+    && (!gaps || isGap(levels[i])))
+}
+
+/** Where a concept stands among `pool` by one measure, 1 for the highest, ties sharing the better place. */
+export function placeAmong(scores: Float64Array, pool: readonly number[], node: number): number {
+  let above = 0
+  for (const i of pool) if (scores[i] > scores[node]) above++
+  return above + 1
+}

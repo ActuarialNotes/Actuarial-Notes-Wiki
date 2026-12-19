@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { formatScore, graphCentrality, rankBy, readMetric, relativeScores } from './graphCentrality'
+import {
+  analysisPool, formatScore, graphCentrality, isGap, placeAmong, rankBy, readMetric, readScope, relativeScores, scopeLabel, shortExam, toggleExam,
+} from './graphCentrality'
 
 // A star with a tail: 0 is the hub of 1, 2 and 3, and 3 leads on to 4.
 //   1 → 0, 2 → 0, 0 ↔ 3, 3 → 4
@@ -79,5 +81,57 @@ describe('ranking and printing', () => {
     expect(readMetric(null)).toBeNull()
     expect(readMetric('torque')).toBe('torque')
     expect(readMetric('')).toBe('leverage')
+  })
+})
+
+describe('the scope analysed', () => {
+  it('reads the whole knowledge base only when named', () => {
+    expect(readScope('vault')).toBe('vault')
+    expect(readScope(null)).toBe('exams')
+    expect(readScope('everything')).toBe('exams')
+  })
+
+  it('names one exam, two, or the first and a count', () => {
+    expect(scopeLabel([])).toBe('')
+    expect(scopeLabel(['Exam MAS-I'])).toBe('Exam MAS-I')
+    expect(scopeLabel(['Exam MAS-I', 'Exam MAS-II'])).toBe('Exam MAS-I + MAS-II')
+    expect(scopeLabel(['Exam P', 'Exam FM', 'Exam 5'])).toBe('Exam P + 2 exams')
+    expect(shortExam('DISC-DA')).toBe('DISC-DA')
+  })
+
+  it('toggles an exam in or out, keeping the last one', () => {
+    expect(toggleExam(['P'], 'FM')).toEqual(['P', 'FM'])
+    expect(toggleExam(['P', 'FM'], 'P')).toEqual(['FM'])
+    expect(toggleExam(['P'], 'P')).toEqual(['P'])
+  })
+})
+
+describe('analysisPool', () => {
+  const levels = ['level2', 'new', 'forgotten', 'level1', 'new']
+  const base = {
+    nodes: [0, 1, 2, 3, 4],
+    faded: new Set([4]),
+    isConcept: (i: number) => i !== 3,
+    focusGroup: null,
+    groupOf: [0, 0, 1, 1, 1],
+    levels,
+    gaps: false,
+  }
+
+  it('ranks the concepts measured, not the faded or the resources', () => {
+    expect(analysisPool(base)).toEqual([0, 1, 2])
+  })
+
+  it('narrows to an objective and to the gaps', () => {
+    expect(analysisPool({ ...base, focusGroup: 0 })).toEqual([0, 1])
+    expect(analysisPool({ ...base, gaps: true })).toEqual([1, 2])
+    expect(isGap('level1')).toBe(false)
+  })
+
+  it('places a concept among the pool, ties sharing the better place', () => {
+    const scores = Float64Array.from([3, 5, 3, 1])
+    expect(placeAmong(scores, [0, 1, 2, 3], 1)).toBe(1)
+    expect(placeAmong(scores, [0, 1, 2, 3], 2)).toBe(2)
+    expect(placeAmong(scores, [0, 1, 2, 3], 3)).toBe(4)
   })
 })

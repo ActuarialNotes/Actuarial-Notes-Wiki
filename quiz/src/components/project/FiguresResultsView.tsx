@@ -11,7 +11,7 @@ import { ANSWER_LABEL, ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
 
 /**
- * The results of a figures brief (an Exam P project): each figure against what
+ * The results of a figures brief (an Exam P or FM project): each figure against what
  * this attempt's data give, a wrong one that matches a missed problem named as
  * that problem, then the examiner's notes: what was planted in the data, the
  * model's own figures, and what a strong answer does.
@@ -33,7 +33,9 @@ export function FiguresResultsView({
     return [{ q, truth, grade: gradeFigure(attempt.answers[q.id], truth, q.figure!) }]
   })
   const score = figureScore(rows.map(r => r.grade))
-  const issueTitle = (id: string) => generated.issues.find(i => i.id === id)?.title.toLowerCase() ?? id
+  const issueTitle = (id: string) => generated.issues.find(i => i.id === id)?.title ?? id
+  // A sampled case (Exam P) has a model behind its data whose figures differ from the sample's; an FM case is worked from fixed terms, so its figures are the model's.
+  const sampled = rows.some(r => r.truth.model !== r.truth.value)
   const note = (attempt.answers.note ?? '').trim()
 
   return (
@@ -65,7 +67,7 @@ export function FiguresResultsView({
               </dl>
               {grade.trap && (
                 <p className="pl-5">
-                  That is the figure with the {trapIssues(grade.trap).map(issueTitle).join(' and the ')} left in.
+                  That is the figure you get by missing {trapIssues(grade.trap).length > 1 ? 'these' : 'this'}: {trapIssues(grade.trap).map(issueTitle).join('; ')}.
                 </p>
               )}
             </div>
@@ -98,12 +100,14 @@ export function FiguresResultsView({
           </div>
         </div>
         <div className="space-y-2">
-          <h3 className="text-[15px] font-bold">The model behind the data</h3>
-          <p className="text-[15px]">
-            Your data are one draw from this model, so its figures differ from your sample's by sampling noise.
-          </p>
+          <h3 className="text-[15px] font-bold">{sampled ? 'The model behind the data' : 'Along the way'}</h3>
+          {sampled && (
+            <p className="text-[15px]">
+              Your data are one draw from this model, so its figures differ from your sample's by sampling noise.
+            </p>
+          )}
           <dl className="grid gap-x-4 gap-y-1 text-[15px] sm:grid-cols-[1fr_auto]">
-            {rows.map(({ q, truth }) => (
+            {sampled && rows.map(({ q, truth }) => (
               <div key={q.id} className="contents">
                 <dt>{q.prompt}</dt>
                 <dd className="font-semibold tabular-nums">{formatFigure(truth.model, q.figure!.unit)}</dd>

@@ -41,10 +41,10 @@ dialog, two steps, so Back is a step and not a second scrim.
 
 The first step lists every brief, grouped by the exam it is a project for. The groups come
 from `data/projects.ts` (`PROJECT_PROGRAMMES`): an exam's key, its published rules as a row of
-facts, where they come from, the next real window, and its briefs. Two programmes so far:
-**Exam P** (three figures briefs, first, since it is the first exam; see "Exam P projects"
-below) and **PCPA**; another exam's project is an entry there with its briefs authored the way
-`data/pcpaProjects.ts` or `data/examPProjects.ts` authors theirs. **Each group wears its exam's colour** —
+facts, where they come from, the next real window, and its briefs. Three programmes so far,
+in ladder order: **Exam P** and **Exam FM** (three figures briefs each; see "Exam P projects"
+and "Exam FM projects" below) and **PCPA**; another exam's project is an entry there with its
+briefs authored the way `data/pcpaProjects.ts` or `data/examPProjects.ts` authors theirs. **Each group wears its exam's colour** —
 `examAccentStyle(programme.examKey)` scopes the group, so the exam logo, the brief tiles
 (`components/project/BriefTile.tsx`, the line-of-business icon on an `--exam-accent-vivid`
 fill) and the hover wash are all that exam's hue. PCPA's hue sits halfway between Exam 5's and
@@ -307,13 +307,41 @@ differs is three views instead of four and how it is graded.
   figure reads as a number and the note says something. An Exam P attempt is always Practice
   (no window): the start sheet hides the Rehearsal choice.
 
+## Exam FM projects
+
+Built 2026-12-19, from a brainstorm of a hundred Exam FM projects cut to three. They are
+figures briefs on Exam P's framework, everything above applying unchanged, with two differences: the
+data are a client's own records rather than a sample, so a figure's `model` is its `value` and
+the results show **Along the way** (the facts) in place of the model behind the data; and two
+more units, `rate` (typed as `5.812%`, `5.812` or `0.05812`, shown to three decimals of a
+percent) and `years`.
+
+| Brief | Client | Syllabus | The figures | Planted in the data |
+|---|---|---|---|---|
+| The Refinance | Ortega household | Loans, nominal and effective rates | The balance right after the latest payment, the new loan's monthly payment, its effective annual cost with the points and closing costs | One payment carried an extra prepayment of principal; the offer prints an APR that is not the rate charged; the points are paid in cash, so they raise the cost without raising the loan |
+| Fund the Settlement | Halden Life Assurance | Annuities, duration and convexity, immunization | The present value and Macaulay duration of the payments still owed, the face of the shorter zero-coupon bond in a Redington match | The first payment was made at signing; the valuation rate is per half-year; the bond menu's best yield is callable |
+| The Serial Bond Issue | City of Riverton | Yield curves, bonds | The five-year spot rate bootstrapped from the par curve, the one-year forward from year 4 to 5, what a buyer wanting the minimum yield pays for the callable five-year bond | Par yields are not spot rates; the bond is callable at par in year 4, so a premium price is the price to the call |
+
+- **The material** is `data/examFMProjects.ts` (`EXAM_FM_CASES`), written the same way as
+  Exam P's: a memo, colleagues' notes that point at the planted problems (and one that is
+  simply wrong, like the broker reading the APR as the rate), scope, dictionary, questions,
+  a strong answer and the concept pages under **On the syllabus**.
+- **The data** is `lib/examFMData.ts`: each case is drawn per attempt from a seed (loan
+  terms and history, a settlement schedule and bond menu, a par curve and term sheet), with
+  the interest-theory helpers it needs (annuities, a level payment, a rate by bisection, PV
+  with duration and convexity, bootstrapped discount factors, a bond's price). The truths are
+  worked from the rounded values the files print; a trap closer to the truth than twice its
+  tolerance is dropped. `examFMData.test.ts` holds every figure to keeping a trap that grades
+  wrong, the refinance to amortizing to zero, the settlement match to being immunized (value
+  and duration matched, convexity greater) and the callable price to the price to the call.
+
 ## Where things are
 
 | | |
 |---|---|
 | The Projects tab's catalogue | `quiz/src/data/projects.ts` |
-| Authored material & published rules | `quiz/src/data/pcpaProjects.ts` (Exam P's: `examPProjects.ts`) |
-| Exam P's data and figures; grading a figure | `quiz/src/lib/examPData.ts`, `quiz/src/lib/figureGrade.ts` |
+| Authored material & published rules | `quiz/src/data/pcpaProjects.ts` (Exam P's: `examPProjects.ts`; Exam FM's: `examFMProjects.ts`) |
+| Exam P's and FM's data and figures; grading a figure | `quiz/src/lib/examPData.ts`, `quiz/src/lib/examFMData.ts`, `quiz/src/lib/figureGrade.ts` |
 | Data generator | `quiz/src/lib/pcpaData.ts` |
 | Attempts, modes, windows, paths, who sees what | `quiz/src/lib/pcpaAttempt.ts` |
 | An attempt's views (the top-bar switcher) | `quiz/src/lib/attemptViews.ts` |

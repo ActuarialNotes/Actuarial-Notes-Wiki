@@ -13,6 +13,13 @@ describe('parseFigure', () => {
     expect(parseFigure('24.7', 'probability')).toBeCloseTo(0.247, 10)
   })
 
+  it('reads a rate as a percent or a decimal, and years as typed', () => {
+    expect(parseFigure('5.812%', 'rate')).toBeCloseTo(0.05812, 10)
+    expect(parseFigure('5.812', 'rate')).toBeCloseTo(0.05812, 10)
+    expect(parseFigure('0.05812', 'rate')).toBeCloseTo(0.05812, 10)
+    expect(parseFigure('5.256', 'years')).toBe(5.256)
+  })
+
   it('gives null for nothing, or for words', () => {
     expect(parseFigure('', 'dollars')).toBeNull()
     expect(parseFigure('about half', 'probability')).toBeNull()
@@ -51,6 +58,8 @@ describe('the rest', () => {
     expect(formatFigure(1234.5, 'dollars')).toBe('$1,234.50')
     expect(formatFigure(0.2471, 'probability')).toBe('0.247')
     expect(formatFigure(0.0471, 'probability')).toBe('0.0471')
+    expect(formatFigure(0.058123, 'rate')).toBe('5.812%')
+    expect(formatFigure(5.2561, 'years')).toBe('5.256 years')
     expect(trapIssues('duplicates+open-reviews')).toEqual(['duplicates', 'open-reviews'])
     expect(figureScore([{ mark: 'correct', value: 1 }, { mark: 'partial', value: 1 }, { mark: 'unanswered', value: null }])).toEqual({ correct: 1, close: 1, total: 3 })
   })

@@ -17,7 +17,11 @@
 
 export type CentralityMetric = 'reachEfficiency' | 'inDegree' | 'torque' | 'betweenness' | 'size' | 'leverage'
 
-export const CENTRALITY_METRICS: readonly CentralityMetric[] = ['reachEfficiency', 'inDegree', 'torque', 'betweenness', 'size', 'leverage']
+/** In the order a learner meets them: where to start first, the measures' own names folded away. */
+export const CENTRALITY_METRICS: readonly CentralityMetric[] = ['torque', 'inDegree', 'reachEfficiency', 'betweenness', 'leverage', 'size']
+
+/** The measure Analyze opens on: the best place to start. */
+export const FIRST_METRIC: CentralityMetric = 'torque'
 
 export const CENTRALITY_LABEL: Record<CentralityMetric, string> = {
   reachEfficiency: 'Reach efficiency',
@@ -28,32 +32,70 @@ export const CENTRALITY_LABEL: Record<CentralityMetric, string> = {
   leverage: 'Leverage',
 }
 
-/** What each measure finds, in a few words, and how it is worked out. */
-export const CENTRALITY_ABOUT: Record<CentralityMetric, { finds: string; how: string }> = {
+/**
+ * What each measure means to a learner: the kind of concept it finds (`finds`,
+ * the panel's heading), what that kind of concept is (`what`), what to do with
+ * the list (`use`), and how the number is worked out (`how`, folded away).
+ */
+export const CENTRALITY_ABOUT: Record<CentralityMetric, { finds: string; what: string; use: string; how: string }> = {
   reachEfficiency: {
-    finds: 'Low-hanging fruit',
-    how: 'The share of the map within two links, divided by the concept\u2019s own links. A change here spreads fast.',
+    finds: 'Quick wins',
+    what: 'Small topics with few links of their own that still lead to much of the map.',
+    use: 'Good for a short session: one of these makes many other pages easier to read.',
+    how: 'The share of the map within two links, divided by the concept\u2019s own links.',
   },
   inDegree: {
-    finds: 'Influencers',
-    how: 'How many pages link to it. Other pages lean on it.',
+    finds: 'Foundations',
+    what: 'Many other pages link to these, so they assume you know them.',
+    use: 'Learn these before the pages that use them.',
+    how: 'How many pages on the map link to it.',
   },
   torque: {
-    finds: 'Low-hanging and influential',
-    how: 'Reach efficiency times in-degree.',
+    finds: 'Start here',
+    what: 'Quick to learn and many pages rely on them.',
+    use: 'If you are not sure where to begin, start at the top of this list.',
+    how: 'Reach efficiency times the number of pages linking to it.',
   },
   betweenness: {
-    finds: 'Bottlenecks',
+    finds: 'Bridges',
+    what: 'These join parts of the syllabus that would otherwise not meet.',
+    use: 'When two topics feel unrelated, the bridge between them is the one to learn.',
     how: 'How often it lies on the shortest path between two other concepts.',
   },
   size: {
-    finds: 'Most connected',
+    finds: 'Hubs',
+    what: 'The concepts with the most links to and from other pages.',
+    use: 'Read a hub to see how its part of the syllabus fits together.',
     how: 'How many pages it links to or is linked from.',
   },
   leverage: {
-    finds: 'Levers',
-    how: 'Size times torque. These move the most of the map, though they can be hard to move.',
+    finds: 'Big levers',
+    what: 'Linked to most of the map and relied on by many pages. Each is a big topic.',
+    use: 'Give each a full session. Learning one pays off across the exam.',
+    how: 'Its links times its torque.',
   },
+}
+
+/**
+ * Why a concept ranks where it does, in plain facts a learner can check on the
+ * map: its links, the pages linking to it, how much of the map is within two
+ * links, and for betweenness the share of shortest paths through it.
+ */
+export function rankReason(metric: CentralityMetric, c: Centrality, node: number): string {
+  const links = Math.round(c.size[node])
+  const from = Math.round(c.inDegree[node])
+  const reach = `reaches ${Math.round(c.reach[node] * 100)}% of the map`
+  const linkWord = `${links} ${links === 1 ? 'link' : 'links'}`
+  const fromWord = `linked from ${from} ${from === 1 ? 'page' : 'pages'}`
+  const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
+  switch (metric) {
+    case 'inDegree': return cap(fromWord)
+    case 'size': return `${linkWord} \u00b7 ${fromWord}`
+    case 'reachEfficiency': return `Only ${linkWord} \u00b7 ${reach}`
+    case 'betweenness': return `On ${formatScore('betweenness', c.betweenness[node])} of shortest paths \u00b7 ${linkWord}`
+    case 'torque': return `${cap(fromWord)} \u00b7 ${reach}`
+    case 'leverage': return `${linkWord} \u00b7 ${reach}`
+  }
 }
 
 /** One array a measure, indexed by node; a node not in view scores 0. */
@@ -174,10 +216,10 @@ export function formatScore(metric: CentralityMetric, value: number): string {
   }
 }
 
-/** The measure an address names (`?analyze=torque`), else none; a bare `?analyze` opens on leverage. */
+/** The measure an address names (`?analyze=torque`), else none; a bare `?analyze` opens on the first. */
 export function readMetric(value: string | null): CentralityMetric | null {
   if (value === null) return null
-  return (CENTRALITY_METRICS as readonly string[]).includes(value) ? value as CentralityMetric : 'leverage'
+  return (CENTRALITY_METRICS as readonly string[]).includes(value) ? value as CentralityMetric : FIRST_METRIC
 }
 
 // ─── What is analysed ────────────────────────────────────────────────────────

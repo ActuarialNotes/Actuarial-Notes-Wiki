@@ -1,44 +1,45 @@
 import { test, expect } from './test'
 
-// The knowledge graph (docs/knowledge-graph.md): every concept the vault links,
-// drawn as a map at /wiki/graph, reached from Study Guides' Knowledge graph row.
-// The checks: the row opens it, the three views change what is counted, an exam
-// chip narrows the map, Find selects a concept, and Read opens it in the reader.
+// The knowledge graph (docs/knowledge-graph.md): one exam's concepts drawn as a
+// map at /wiki/graph, reached from Study Guides' Knowledge graph row. The
+// checks: the row opens it on an exam, More holds the whole vault and the
+// resources layer, Find picks a concept, its card shows, and Read opens it in
+// the reader.
 test.describe('knowledge graph', () => {
-  test('opens from Study Guides and switches views', async ({ page }) => {
+  test('opens from Study Guides on one exam, with the rest under More', async ({ page }) => {
     await page.goto('/wiki')
     await page.getByTestId('study-guides-link-graph').click()
     await expect(page).toHaveURL(/\/wiki\/graph/)
-    await expect(page.getByRole('heading', { name: 'Knowledge graph' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Knowledge graph' })).toBeAttached()
     await expect(page.getByTestId('knowledge-graph-canvas')).toBeVisible()
 
-    // A visitor with no exams opens on Exam P.
-    await expect(page.getByTestId('knowledge-graph-exam-P')).toHaveAttribute('aria-pressed', 'true')
-    const headline = page.getByTestId('knowledge-graph-headline')
-    await expect(headline).toHaveText(/^0 of \d+ concepts learned$/)
-    const byExam = Number((await headline.textContent())!.match(/of (\d+)/)![1])
+    // A visitor with no exams opens on Exam P, and the foot counts its concepts.
+    await expect(page.getByTestId('knowledge-graph-exam')).toContainText('Exam P')
+    await expect(page.getByTestId('knowledge-graph-headline')).toHaveText(/^0 of \d+$/)
 
-    await page.getByRole('radio', { name: 'Everything' }).click()
+    // The whole vault and the resources layer are switches under More, kept in the address.
+    await page.getByTestId('knowledge-graph-more').click()
+    await page.getByTestId('knowledge-graph-everything').click()
     await expect(page).toHaveURL(/view=everything/)
-    await expect.poll(async () => Number((await headline.textContent())!.match(/of (\d+)/)![1])).toBeGreaterThan(byExam)
-
-    await page.getByRole('radio', { name: 'Learned' }).click()
-    await expect(headline).toHaveText('0 concepts learned')
-
-    // The resources layer is a switch, kept in the address.
+    await expect(page.getByTestId('knowledge-graph-everything')).toHaveAttribute('aria-checked', 'true')
     await page.getByTestId('knowledge-graph-resources').click()
     await expect(page).toHaveURL(/res=1/)
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('knowledge-graph-resources')).toHaveCount(0)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
-  test('finds a concept, shows it in the panel and reads it', async ({ page }) => {
-    await page.goto('/wiki/graph?view=exam&exams=P')
+  test('finds a concept, shows its card and reads it', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P')
+    await page.getByTestId('knowledge-graph-find-open').click()
     await page.getByTestId('knowledge-graph-find').fill('Bayes')
     await page.keyboard.press('Enter')
-    const panel = page.getByTestId('knowledge-graph-node')
-    await expect(panel.getByRole('heading', { level: 2 })).toHaveText(/Bayes/)
-    await expect(panel).toContainText(/On .*Exam P/)
+    const card = page.getByTestId('knowledge-graph-node')
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText(/Bayes/)
+    await expect(card).toContainText(/linked, \d+ learned/)
     await expect(page).toHaveURL(/node=Concepts/)
+    // The card takes the foot's place.
+    await expect(page.getByTestId('knowledge-graph-foot')).toHaveCount(0)
 
     await page.getByTestId('knowledge-graph-read').click()
     await expect(page.getByRole('complementary', { name: /^Concept: Bayes/ })).toBeVisible()

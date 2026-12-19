@@ -9,7 +9,6 @@ import {
   layoutGraph,
   levelStrip,
   linkTarget,
-  nextToLearn,
   nodesInView,
   readView,
   ringPositions,
@@ -113,13 +112,6 @@ describe('edges, the ring and what to learn next', () => {
     expect(ax).toBeCloseTo(0)
     expect(ay).toBeCloseTo(-100)
     expect(ring.get(0)![1]).toBeCloseTo(100)
-  })
-
-  it('ranks new concepts by how many learned concepts they link', () => {
-    const paths = ['Concepts/A.md', 'Concepts/B.md', 'Concepts/C.md', 'Concepts/D.md']
-    const adj = adjacency(4, [0, 2, 1, 2, 0, 3])
-    const levels: MasteryState[] = ['level3', 'level1', 'new', 'new']
-    expect(nextToLearn([0, 1, 2, 3], paths, adj, levels)).toEqual([{ node: 2, known: 2 }, { node: 3, known: 1 }])
   })
 })
 

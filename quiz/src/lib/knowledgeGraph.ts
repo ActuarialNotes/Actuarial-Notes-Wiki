@@ -12,7 +12,7 @@
  *   relative, since the vite config pulls this module into its own Node graph.
  * - **Read in the browser**: which nodes a view shows (`nodesInView`), the
  *   links among them (`edgesInView`), the ring the unlinked ones sit on
- *   (`ringPositions`), what to learn next (`nextToLearn`), the live settle of a
+ *   (`ringPositions`), the live settle of a
  *   smaller view (`settleStep`) and the camera's fit (`fitBounds`).
  *
  * Edges are links rather than Concept Craft's strength (lib/conceptGraph.ts):
@@ -242,12 +242,6 @@ export function layoutGraph(count: number, links: readonly number[], steps = 400
  */
 export type GraphView = 'learned' | 'exam' | 'everything'
 
-export const GRAPH_VIEWS: readonly { id: GraphView; label: string }[] = [
-  { id: 'learned', label: 'Learned' },
-  { id: 'exam', label: 'By exam' },
-  { id: 'everything', label: 'Everything' },
-]
-
 /** The view a URL's `?view=` names, else By exam. */
 export function readView(value: string | null): GraphView {
   return value === 'learned' || value === 'everything' ? value : 'exam'
@@ -364,37 +358,6 @@ export function spread(points: readonly [number, number][]): { centre: [number, 
   return { centre: [cx, cy], radius: d[Math.min(d.length - 1, Math.floor(d.length * 0.95))] }
 }
 
-// ─── What to learn next ──────────────────────────────────────────────────────
-
-export interface NextConcept {
-  node: number
-  /** How many of its linked concepts the reader has learned. */
-  known: number
-}
-
-/**
- * New concepts in view with the most links to learned ones: the next step out
- * from what the reader knows. Ties go to the concept with more links, then by
- * name. Derived, never a plan: Today owns the plan.
- */
-export function nextToLearn(
-  nodes: readonly number[],
-  paths: readonly string[],
-  adj: readonly (readonly number[])[],
-  levels: readonly MasteryState[],
-  limit = 7,
-): NextConcept[] {
-  const out: (NextConcept & { degree: number })[] = []
-  for (const i of nodes) {
-    if (nodeKind(paths[i]) !== 'concept' || levels[i] !== 'new') continue
-    const known = adj[i].filter(j => nodeKind(paths[j]) === 'concept' && isLearned(levels[j])).length
-    if (known > 0) out.push({ node: i, known, degree: adj[i].length })
-  }
-  out.sort((a, b) => b.known - a.known || b.degree - a.degree || nodeName(paths[a.node]).localeCompare(nodeName(paths[b.node])))
-  return out.slice(0, limit).map(({ node, known }) => ({ node, known }))
-}
-
-/** How many of a set of concepts sit at each level. */
 export function levelCounts(nodes: readonly number[], levels: readonly MasteryState[], paths: readonly string[]): Record<MasteryState, number> {
   const counts: Record<MasteryState, number> = { new: 0, level1: 0, level2: 0, level3: 0, forgotten: 0 }
   for (const i of nodes) if (nodeKind(paths[i]) === 'concept') counts[levels[i]]++

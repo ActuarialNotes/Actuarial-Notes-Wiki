@@ -1,9 +1,12 @@
 // The knowledge graph's map (docs/knowledge-graph.md): one canvas, every node
 // in view as the reader's level square (a resource page as an outlined circle),
 // the links among them faint, a hovered or selected node's links and
-// neighbours lit and the rest faded. A node's name is drawn only while it is
-// hovered or selected (maintainer, 2026-12-19). Nodes with no link in view sit
-// on a ring outside the rest.
+// neighbours lit and the rest faded. At rest the most-linked concepts in view
+// are named, so a phone (no hover) never shows a field of blank squares; with a
+// node hovered or selected, it and its neighbours are named. A name that would
+// run into one already drawn is left out. Nodes with no link in view sit on a
+// ring outside the rest. A tap on the ground clears the selection and a second
+// one fits the map.
 //
 // A view of 700 nodes or fewer settles live from the build's positions
 // (`settleStep`); a bigger one keeps them as they are. The camera refits while a
@@ -102,6 +105,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     linked: [] as number[],
     unlinked: [] as number[],
     frames: 0,
+    hubs: [] as number[],
+    camTo: null as GraphCamera | null,
+    lastGroundTap: 0,
     dirty: true,
     palette: null as Palette | null,
     props: { nodes, links, degree, faded, levels, today, selected },
@@ -140,22 +146,29 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     // drawing its own nodes together. Reduced motion keeps the layout as it is.
     for (const i of linked) { s.x[i] = data.x[i]; s.y[i] = data.y[i]; s.vx[i] = 0; s.vy[i] = 0 }
     L.linked = linked
+    // The names drawn at rest: the most-linked concepts in view, full strength ones only.
+    L.hubs = linked.filter(i => !faded.has(i) && degree[i] >= 3).sort((a, b) => degree[b] - degree[a]).slice(0, 24)
     L.unlinked = unlinked
     placeRing()
     L.alpha = nodes.length <= LIVE_LIMIT && !reduceMotion() ? 1 : 0
     L.moved = false
     fit()
+    // `faded` changes only with `nodes`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, degree, data, fit, placeRing])
 
   useImperativeHandle(ref, () => ({
     zoomIn: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1.4); L.dirty = true },
     zoomOut: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1 / 1.4); L.dirty = true },
-    fit: () => { live.current.moved = false; fit() },
+    fit: () => { live.current.moved = false; live.current.camTo = null; fit() },
     centre: (node: number) => {
       const L = live.current, s = L.sim!
       const k = Math.max(L.cam.k, 2.4)
       L.moved = true
-      L.cam = { k, tx: L.width / 2 - s.x[node] * k, ty: L.height / 2 - s.y[node] * k }
+      // A little above the middle: the node's card covers the foot of the map.
+      const to = { k, tx: L.width / 2 - s.x[node] * k, ty: L.height * 0.4 - s.y[node] * k }
+      if (reduceMotion()) L.cam = to
+      else L.camTo = to
       L.dirty = true
     },
   }), [fit])
@@ -172,6 +185,13 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         // The view draws together as it settles: keep the ring just outside it.
         if (L.unlinked.length > 0 && (++L.frames % 10 === 0 || L.alpha < ALPHA_MIN)) placeRing()
         if (!L.moved) fit()
+        L.dirty = true
+      }
+      if (L.camTo) {
+        const c = L.cam, t = L.camTo
+        const close = Math.abs(t.k - c.k) < 0.01 && Math.abs(t.tx - c.tx) < 0.5 && Math.abs(t.ty - c.ty) < 0.5
+        L.cam = close ? t : { k: c.k + (t.k - c.k) * 0.22, tx: c.tx + (t.tx - c.tx) * 0.22, ty: c.ty + (t.ty - c.ty) * 0.22 }
+        if (close) L.camTo = null
         L.dirty = true
       }
       if (L.dirty) { draw(); L.dirty = false }
@@ -268,19 +288,37 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       }
     }
 
-    // Names only for the hovered and the selected node.
+    // Names: the focused node and its neighbours, else the most-linked in view.
+    // Each is drawn only where it clears the names already drawn.
     x.globalAlpha = 1
-    x.font = '600 13px Inter, system-ui, sans-serif'
     x.textAlign = 'center'
     x.lineJoin = 'round'
-    for (const i of new Set([L.hover, sel ?? -1])) {
-      if (i < 0) continue
+    const shownSet = new Set(V)
+    const wanted = focus >= 0
+      ? [focus, ...(sel !== null && sel !== focus ? [sel] : []), ...adj[focus].filter(j => shownSet.has(j)).sort((a, b) => adj[b].length - adj[a].length)]
+      : L.hubs
+    const boxes: [number, number, number, number][] = []
+    let drawn = 0
+    for (const i of wanted) {
+      if (drawn >= (focus >= 0 ? 16 : 8)) break
+      const lead = i === focus || i === sel
       const r = Math.max(2.5, nodeRadius(adj[i].length) * k * 0.9)
       const text = nodeName(data.paths[i])
-      const lx = sx(i), ly = sy(i) + r + 16
+      const cx = sx(i), ly = sy(i) + r + 16
+      if (cx < 0 || ly < 0 || cx > L.width || ly > L.height) continue
+      x.font = `${lead ? 700 : 500} ${lead ? 13 : 12}px Inter, system-ui, sans-serif`
+      const w = x.measureText(text).width / 2 + 6
+      // Kept whole inside the pane's edges.
+      const lx = Math.min(Math.max(cx, w), Math.max(w, L.width - w))
+      const box: [number, number, number, number] = [lx - w, ly - 14, lx + w, ly + 6]
+      if (!lead && boxes.some(o => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue
+      boxes.push(box)
+      drawn++
+      x.globalAlpha = lead || focus < 0 ? 1 : 0.85
       x.lineWidth = 5; x.strokeStyle = P.ground; x.strokeText(text, lx, ly)
       x.fillStyle = P.ink; x.fillText(text, lx, ly)
     }
+    x.globalAlpha = 1
   }
 
   // Pointer: drag the ground to pan, drag a node to pull it, tap a node to select it, wheel to zoom.
@@ -325,7 +363,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p)
       if (pinch && pointers.size === 2) {
         const [a, b] = [...pointers.values()]
-        L.moved = true
+        L.moved = true; L.camTo = null
         L.cam = zoomAbout(pinch.cam, pinch.mid, Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(1, pinch.d))
         L.dirty = true
         return
@@ -343,7 +381,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         s.y[press.node] = (p[1] - L.cam.ty) / L.cam.k
         if (L.props.nodes.length <= LIVE_LIMIT && !reduceMotion()) { L.alpha = Math.max(L.alpha, 0.3); L.moved = true }
       } else {
-        L.moved = true
+        L.moved = true; L.camTo = null
         L.cam = { ...press.cam, tx: press.cam.tx + p[0] - press.at[0], ty: press.cam.ty + p[1] - press.at[1] }
       }
       L.dirty = true
@@ -351,7 +389,13 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const up = (e: PointerEvent) => {
       pointers.delete(e.pointerId)
       if (pointers.size < 2) pinch = null
-      if (press && !press.moved) onSelectRef.current(press.node >= 0 ? press.node : null)
+      if (press && !press.moved) {
+        onSelectRef.current(press.node >= 0 ? press.node : null)
+        // A second tap on the ground fits the map again.
+        const L = live.current, now = performance.now()
+        if (press.node < 0 && now - L.lastGroundTap < 350) { L.moved = false; L.camTo = null; fitRef.current() }
+        L.lastGroundTap = press.node < 0 ? now : 0
+      }
       press = null
       live.current.dragging = -1
     }
@@ -359,7 +403,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
       const L = live.current
-      L.moved = true
+      L.moved = true; L.camTo = null
       L.cam = zoomAbout(L.cam, at(e), Math.exp(-e.deltaY * 0.0015))
       L.dirty = true
     }
@@ -381,6 +425,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
 
   const onSelectRef = useRef(onSelect)
   onSelectRef.current = onSelect
+  const fitRef = useRef(fit)
+  fitRef.current = fit
 
   return (
     <div ref={wrapRef} className="absolute inset-0" data-no-swipe data-press="none">

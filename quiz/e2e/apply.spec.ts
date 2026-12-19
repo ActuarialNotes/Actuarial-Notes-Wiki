@@ -2,7 +2,7 @@ import { test, expect, type Page } from './test'
 import { signIn } from './fixtures/signedIn'
 
 /**
- * Apply's home (docs/redesign-spec.md §7c.1): Projects, Tools and Workflows as
+ * Apply's home (docs/redesign-spec.md §7c.1): Projects, Workflows and Tools as
  * cards, in that order, each tapped into, each with one count and what the
  * reader last touched. It is the fourth of the places. An exam with no project
  * yet has a Projects card marked Coming soon, which opens a preview.
@@ -72,7 +72,7 @@ test.describe('apply', () => {
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows', 'Jobs'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Workflows', 'Tools', 'Jobs'])
 
     // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)
@@ -186,6 +186,22 @@ test.describe('projects, on Apply', () => {
     await page.goto('/apply')
     await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
     await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
+  })
+
+  test('chooses the exam to do a project for from Exams, inside the Projects card', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'SRM', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    const exams = page.getByTestId('apply-projects-soon').getByTestId('apply-project-exams')
+    await expect(exams).toContainText('4 exams')
+    await exams.click()
+    const menu = page.getByRole('dialog', { name: 'Choose an exam' })
+    await expect(menu.getByTestId('apply-project-exam')).toHaveCount(4)
+    await menu.getByTestId('apply-project-exam').filter({ hasText: 'Exam FM' }).click()
+    await expect(page).toHaveURL(/\/project\?exam=exam-fm$/)
+    await expect(page.getByTestId('projects-exam-scope')).toContainText('Exam FM projects')
+    await expect(page.getByRole('region', { name: 'Exam P projects' })).toHaveCount(0)
+    await page.getByTestId('projects-exam-scope').getByRole('link', { name: 'All exams' }).click()
+    await expect(page.getByRole('region', { name: 'Exam P projects' })).toBeVisible()
   })
 
   test('keeps a reader without Pro to the briefs', async ({ page }) => {

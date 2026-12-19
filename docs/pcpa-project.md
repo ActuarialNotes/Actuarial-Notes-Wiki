@@ -70,6 +70,16 @@ Choosing one moves the sheet to its second step, which asks only what changes th
 
 The candidate attestation is made once, at submission, as on the real project.
 
+### The Exams menu on Apply
+
+Apply's Projects card holds an **Exams** row (one per exam with projects, counted: "4 exams", 2026-12-19) for an
+account Projects is open to, in the full card and the Coming soon one alike. It
+opens a popup, *Choose an exam*: every exam with projects, its logo, name and
+number of briefs. A choice goes to `/project?exam=<programme id>`
+(`projectExamRoute` in `lib/apply.ts`), where the page shows only that exam's
+briefs under a line naming it with **All exams** beside it, and **New project**
+offers only its briefs. An id no programme has is ignored (`resolveProjectExam`).
+
 ## An attempt's views
 
 An attempt is one page, `pages/Project/ProjectAttempt.tsx`. While it is open it is entered
@@ -206,6 +216,26 @@ paths agree:
 
 The data sets are the CAS's: **read-only**. A run that overwrites one is told so and the original
 is restored before the next run.
+
+### Tools and workflows in the workspace
+
+The workspace's **+** also adds Apply's own apps beside the files (2026-12-19):
+a **Calculator** or a **Data Source** from Tools, and a saved **Workflow**, each
+offered only to an account that can open it there (`useToolsAccess`,
+`useWorkflowsAccess`). An app opens as a tab in the editor's strip — its path is
+`tool:<slug>` or `workflow:<id>`, which no file can have — and is listed under
+the folders as *apps*, removed from its ✕. A calculator draws the tool's own card
+(`ToolCard`, the same engine as `/tools`); a workflow lists its calculations in
+run order with their figures (`evaluateWorkflow`) and a link to its board.
+
+Nothing an app computes enters the project until the candidate saves it: **Save
+result to output** writes the tool's table (or its headline figures as
+`result,value` rows) to `output/<name>.csv`, and a workflow's figures go one row
+a figure as `step,result,value`, so R's `read.csv` or pandas reads them like any
+other table. The logic is `lib/project/workspaceApps.ts` (pure, tested); the
+panes are `components/project/WorkspaceApps.tsx`. The list of apps is kept per
+attempt in the browser (`pcpa.apps.<attempt>`). A team's Code view is the same
+workspace, so it has them too.
 
 ## Where an attempt is kept
 

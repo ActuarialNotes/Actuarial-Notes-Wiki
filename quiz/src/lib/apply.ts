@@ -28,6 +28,23 @@ export function projectsCount(inProgress: number, briefs: number): string {
   return inProgress > 0 ? `${inProgress} in progress` : plural(briefs, 'brief', 'briefs')
 }
 
+/** The Exams row inside the Projects card: how many exams have a project. */
+export function projectExamsCount(exams: number): string {
+  return plural(exams, 'exam', 'exams')
+}
+
+/**
+ * The Projects page narrowed to one exam's briefs (`?exam=<programme id>`),
+ * which the Exams menu on Apply leads to. An id no programme has is no filter.
+ */
+export function projectExamRoute(programmeId: string): string {
+  return `/project?exam=${encodeURIComponent(programmeId)}`
+}
+
+export function resolveProjectExam<T extends { id: string }>(programmes: readonly T[], param: string | null): T | null {
+  return (param && programmes.find(p => p.id === param)) || null
+}
+
 // ── Tools ───────────────────────────────────────────────────────────────────
 
 /**

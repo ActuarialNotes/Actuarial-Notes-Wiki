@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
 import { Chevron } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
@@ -23,6 +23,7 @@ import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { upgradePath } from '@/lib/upgradeBenefits'
+import { resolveProjectExam } from '@/lib/apply'
 
 /**
  * The **Projects** page (`docs/pcpa-project.md`, `docs/redesign-spec.md` §7c),
@@ -64,6 +65,26 @@ function PageHeader({ children }: { children?: ReactNode }) {
       <h1 className="min-w-0 flex-1 text-[22px] font-bold">Projects</h1>
       {children}
     </header>
+  )
+}
+
+/**
+ * The exam the page is narrowed to (`?exam=`, from Apply's Exams menu), or
+ * null for every exam's briefs.
+ */
+function useProjectExam(): ProjectProgramme | null {
+  const [params] = useSearchParams()
+  return resolveProjectExam(PROJECT_PROGRAMMES, params.get('exam'))
+}
+
+/** Says which exam the page shows, with the way back to all of them. */
+function ExamScope({ programme }: { programme: ProjectProgramme }) {
+  return (
+    <p className="flex items-center gap-2.5 text-[15px]" data-testid="projects-exam-scope">
+      <ExamLogo examKey={programme.examKey} size="sm" />
+      <span className="min-w-0 flex-1 truncate font-semibold">{programme.label} projects</span>
+      <Link to="/project" replace className={cn('shrink-0 font-semibold underline underline-offset-4', FOCUS)}>All exams</Link>
+    </p>
   )
 }
 
@@ -190,12 +211,14 @@ const MAIN = cn('mx-auto flex h-[58px] w-full max-w-xl items-center justify-cent
 
 /** The page for a reader without Pro: the briefs, each to be read. */
 function BriefsCatalogue() {
+  const exam = useProjectExam()
   return (
     <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="briefs-catalogue">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-8 pt-6 sm:px-6 lg:pt-10">
         <PageHeader />
         <p className="text-base leading-normal">Work a business problem on real-sized data, with the methods your exam teaches.</p>
-        {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
+        {exam && <ExamScope programme={exam} />}
+        {(exam ? [exam] : PROJECT_PROGRAMMES).map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
       </div>
       <Foot>
         <Link to={upgradePath('project')} className={MAIN} data-testid="projects-upgrade">Upgrade to Pro</Link>
@@ -265,6 +288,7 @@ function AttemptsHome() {
   const userId = user?.id ?? null
   const allAttempts = usePcpaAttempts(s => s.attempts)
   const remove = usePcpaAttempts(s => s.remove)
+  const exam = useProjectExam()
   const [creating, setCreating] = useState(false)
   const [deleting, setDeleting] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -301,7 +325,12 @@ function AttemptsHome() {
           </section>
         )}
 
-        {attempts.length === 0 ? (
+        {exam ? (
+          <>
+            <ExamScope programme={exam} />
+            <ProgrammeBriefs programme={exam} />
+          </>
+        ) : attempts.length === 0 ? (
           <>
             <p className="text-base leading-normal">Pick a brief, then work it in R, Python or a spreadsheet.</p>
             {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
@@ -329,7 +358,7 @@ function AttemptsHome() {
         </button>
       </Foot>
 
-      {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} onClose={() => setCreating(false)} />}
+      {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} programmes={exam ? [exam] : undefined} onClose={() => setCreating(false)} />}
 
       {deleting && (
         <ProjectDialog

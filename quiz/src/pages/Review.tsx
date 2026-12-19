@@ -589,7 +589,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
                 {moves.map(move => (
                   <li key={`${move.examId ?? ''}:${move.conceptSlug}`} className="flex min-h-[42px] items-center gap-2.5">
                     <span className="min-w-0 flex-1 text-base">{conceptName(move.conceptSlug)}</span>
-                    <LevelMove from={move.from} to={move.to} />
+                    <LevelUp from={move.from} to={move.to} />
                   </li>
                 ))}
               </ul>
@@ -692,14 +692,14 @@ const CONCEPT_ROWS_SHOWN = 5
 
 /**
  * Your concepts: every concept the quiz's answers touched, its level (a move
- * drawn as two squares), the points gained and where it stands
+ * drawn as the new level's square with a tick; a move down as two), the points gained and where it stands
  * (lib/sessionResults.ts, `conceptRows`).
  *
  * Once nothing is drawn over the results (`ready`) and the list is on screen,
  * the rows shown play in turn (`conceptFillPlan`): each square fills from
  * where the concept stood to where it stands, its gain popping in, landing on
  * the pencil `tick`; a level up fills to the top, then the new level's square
- * and its tick pop in beside it on `levelUpStep`, a rung higher each time.
+ * pops in over it and its tick on `levelUpStep`, a rung higher each time.
  * `onPlayed` says when the last has settled, so the syllabus counts after.
  * A reader who asked for less motion sees the end at once, in silence.
  */
@@ -769,8 +769,10 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
                 {row.note && <span className="text-sm text-muted-foreground">{row.note}</span>}
               </span>
               {row.gain && <span className={cn('shrink-0 text-sm font-semibold tabular-nums', step && 'concept-fill-gain')}>{row.gain}</span>}
-              {up || row.to !== row.from
-                ? <LevelMove from={row.from} to={row.to} toward={row.toward} fromToward={step ? row.fromToward : undefined} up={up} />
+              {up
+                ? <LevelUp from={row.from} to={row.to} toward={row.toward} fromToward={step ? row.fromToward : undefined} />
+                : row.to !== row.from
+                ? <LevelMove from={row.from} to={row.to} toward={row.toward} />
                 : (
                   <span role="img" aria-label={levelSquareLabel(row.to, false, row.toward)} className="flex shrink-0">
                     {step
@@ -819,31 +821,38 @@ function FillingSquare({ state, from, to }: { state: MasteryState; from: number;
 }
 
 /**
- * A concept's move: its level before, an arrow, its level after, and a tick
- * when the move was up. With `fromToward` the move plays: the first square
- * fills to the top, then the arrow, the new square and the tick pop in.
+ * A concept's move down (or sideways): its level before, an arrow, its level after.
  */
-function LevelMove({ from, to, toward = 0, fromToward, up = false }: {
+function LevelMove({ from, to, toward = 0 }: { from: MasteryState; to: MasteryState; toward?: number }) {
+  return (
+    <span role="img" aria-label={`${MASTERY_LABEL[from]} to ${MASTERY_LABEL[to]}`} className="flex shrink-0 items-center gap-1.5">
+      <LevelSquare state={from} size="md" decorative className={RESULT_SQUARE} />
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      <LevelSquare state={to} size="md" toward={toward} decorative className={RESULT_SQUARE} />
+    </span>
+  )
+}
+
+/**
+ * A concept's move up, as one square: the new level, with a tick on its
+ * corner. With `fromToward` it plays: the old level's square fills to the
+ * top, then the new one pops in over it and the tick after.
+ */
+function LevelUp({ from, to, toward = 0, fromToward }: {
   from: MasteryState
   to: MasteryState
   toward?: number
   fromToward?: number
-  up?: boolean
 }) {
   const plays = fromToward !== undefined
   return (
-    <span role="img" aria-label={`${MASTERY_LABEL[from]} to ${MASTERY_LABEL[to]}`} className="flex shrink-0 items-center gap-1.5">
-      {plays
-        ? <FillingSquare state={from} from={fromToward} to={1} />
-        : <LevelSquare state={from} size="md" decorative className={RESULT_SQUARE} />}
-      <svg aria-hidden="true" className={cn(plays && 'concept-fill-land')} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      <span className={cn('relative flex', plays && 'concept-fill-land')}>
+    <span role="img" aria-label={`${MASTERY_LABEL[from]} to ${MASTERY_LABEL[to]}`} className="relative flex shrink-0">
+      {plays && <FillingSquare state={from} from={fromToward} to={1} />}
+      <span className={cn('flex', plays && 'concept-fill-land absolute inset-0')}>
         <LevelSquare state={to} size="md" toward={toward} decorative className={RESULT_SQUARE} />
-        {up && (
-          <span className={cn('absolute -right-1.5 -top-1.5 flex rounded-full bg-background', plays && 'concept-fill-tick')}>
-            <CheckMark className="h-3 w-3" />
-          </span>
-        )}
+      </span>
+      <span className={cn('absolute -right-1.5 -top-1.5 flex rounded-full bg-background', plays && 'concept-fill-tick')}>
+        <CheckMark className="h-3 w-3" />
       </span>
     </span>
   )

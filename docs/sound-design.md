@@ -346,7 +346,7 @@ rather than bunching notes together.
 | `collect` | A flashcard landing in the deck via the collect ceremony — a lone card; in a grid of several, each landing is a `levelUpStep` rung |
 | `levelUp` | A concept climbing the mastery ladder — a lone one, on the quiz-completion ceremony |
 | `levelUpStep` | One card landing in the grid when a *run* of concepts levels up on the same ceremony — a rung higher per card instead of repeating `levelUp`. Climbs — see "The combo" |
-| `tick` / `levelUpStep` on Your concepts | The results' Your concepts played in turn (`YourConcepts` in `pages/Review.tsx`, `conceptFillPlan` in `lib/sessionResults.ts`): each square that gained fills, landing on the pencil `tick`; a level up fills to the top and its new square and tick pop in on `levelUpStep`, a rung higher each time. The syllabus counts after the last has settled |
+| `tick` / `levelUpStep` on Your concepts | The results' Your concepts played in turn (`YourConcepts` in `pages/Review.tsx`, `conceptFillPlan` in `lib/sessionResults.ts`): each square that gained fills, landing on the pencil `tick`; a level up fills to the top, the new level pops in over it and its tick after, on `levelUpStep`, a rung higher each time. The syllabus counts after the last has settled |
 | `syllabusTick` | One point of the syllabus counted up on the results screen (`components/session/SyllabusGain.tsx`): a tally counter's wheel clicking over, a short wooden note a rung higher per point. Climbs — see "The combo" |
 | `reward` | Gems paid out — quest collect, study-plan bonus, a store purchase. Glass beads in a dish |
 | `streak` | The daily streak growing. A match struck |

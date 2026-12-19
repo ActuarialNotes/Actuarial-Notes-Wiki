@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { drawSessionQuiz, movableConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
+import { drawSessionQuiz, movableConcepts, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
 
 function q(id: string, concepts: string[]): Question {
   return {
@@ -199,5 +199,19 @@ describe('movableConcepts', () => {
       ['q2', right('2026-11-17T00:00:00Z')], // 4 days: Beta is Level 1, 3 days
     ])
     expect(movableConcepts(qs, standings, history, new Set(['q3']), NOW)).toEqual(new Set(['beta']))
+  })
+})
+
+describe('settledConcepts', () => {
+  const qs = [q('q1', ['Alpha']), q('q2', ['Beta']), q('q3', ['Gamma'])]
+
+  it('is a concept answered today that no question left could move', () => {
+    // q1 and q2 answered today; only Beta could still move.
+    expect(settledConcepts(qs, new Set(['q1', 'q2']), new Set(), new Set(['beta', 'gamma']))).toEqual(new Set(['alpha']))
+  })
+
+  it('leaves out a concept answered wrong today, and one not answered today', () => {
+    expect(settledConcepts(qs, new Set(['q1']), new Set(['q1']), new Set())).toEqual(new Set())
+    expect(settledConcepts(qs, new Set(), new Set(), new Set())).toEqual(new Set())
   })
 })

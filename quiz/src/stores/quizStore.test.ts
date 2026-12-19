@@ -227,4 +227,15 @@ describe('perfectScoreTransitions (the pre-quiz Level up list)', () => {
     const now = new Date().toISOString()
     expect(perfectScoreTransitions([question('q1', 'Duration')], [record('Duration', 'level1', 1, now)])).toEqual([])
   })
+
+  it('promises nothing on a question answered too recently, as the results will give nothing', () => {
+    const old = new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString()
+    const prior = [record('Immunization', 'level1', 1, old)]
+    const qs = [question('q1', 'Immunization')]
+    // Answered an hour ago: not fresh, no level.
+    const recent = new Map([['q1', new Date(Date.now() - 60 * 60 * 1000).toISOString()]])
+    expect(perfectScoreTransitions(qs, prior, recent)).toEqual([])
+    // Answered four days ago: fresh at Level 1 (3 days).
+    expect(perfectScoreTransitions(qs, prior, new Map([['q1', old]])).map(m => m.to)).toEqual(['level2'])
+  })
 })

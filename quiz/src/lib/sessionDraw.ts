@@ -305,3 +305,32 @@ export function movableConcepts(
   }
   return out
 }
+
+/**
+ * Lower-cased names of the concepts today's session should count as done
+ * though no answer moved their level: each was answered today on a question
+ * crediting it, no question answered today and still missed (`missedToday`)
+ * credits it, and no question left could move it today (`movable`). Without
+ * this, a concept whose only questions were answered too recently stays open
+ * however often it is got right, and Start asks the same questions forever.
+ */
+export function settledConcepts(
+  questions: readonly Question[],
+  todayAnsweredIds: ReadonlySet<string>,
+  missedToday: ReadonlySet<string>,
+  movable: ReadonlySet<string>,
+): Set<string> {
+  const answered = new Set<string>()
+  const missed = new Set<string>()
+  for (const q of questions) {
+    if (!todayAnsweredIds.has(q.id)) continue
+    for (const link of creditedLinks(q)) {
+      const key = linkedConcept(link)
+      answered.add(key)
+      if (missedToday.has(q.id)) missed.add(key)
+    }
+  }
+  const out = new Set<string>()
+  for (const key of answered) if (!missed.has(key) && !movable.has(key)) out.add(key)
+  return out
+}

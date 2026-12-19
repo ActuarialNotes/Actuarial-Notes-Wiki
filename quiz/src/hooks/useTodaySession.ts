@@ -60,7 +60,7 @@ import { focusFirst } from '@/lib/analyticsInsights'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
-import { drawSessionQuiz, movableConcepts, type QuestionHistory } from '@/lib/sessionDraw'
+import { drawSessionQuiz, movableConcepts, settledConcepts, type QuestionHistory } from '@/lib/sessionDraw'
 import { localAnsweredAt } from '@/lib/masteryCredit'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
@@ -255,6 +255,13 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     [examQuestions, standings, history, todayAnsweredIds, now],
   )
 
+  // Got right today, and nothing left could move it today: done for the
+  // session, though the answer moved no level (`settledConcepts`).
+  const settledToday = useMemo(() => {
+    const missed = new Set(mistakes.filter(m => localDayKey(new Date(m.answeredAt)) === today).map(m => m.question.id))
+    return settledConcepts(examQuestions, todayAnsweredIds, missed, movable)
+  }, [mistakes, today, examQuestions, todayAnsweredIds, movable])
+
   const supply = useMemo<SessionSupply>(() => {
     // Oldest first (the hook hands the misses newest first), with the Biggest
     // win's misses ahead of the rest.
@@ -277,7 +284,10 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       // rest of the syllabus, and to what is due for review.
       // Only what the bank can ask: the plan is built that way (lib/bankConcepts.ts),
       // and a plan cached before it was is held to it here.
-      const askable = (n: string) => quizzable.size === 0 || quizzable.has(n.toLowerCase())
+      // A concept no question would move today is left out, as for a free
+      // session: its questions were all answered too recently, so asking
+      // them again would move nothing and leave the session open.
+      const askable = (n: string) => quizzable.size === 0 || (quizzable.has(n.toLowerCase()) && movable.has(n.toLowerCase()))
       const planConcepts = planConceptsToday(plan).filter(n => !planDone.has(n.toLowerCase()) && askable(n))
       const scheduledNew = new Set(
         plan.assignments
@@ -408,10 +418,10 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       isOutstanding: id => mistakesLoading || mistakeById.has(id),
       answeredToday: id => todayAnsweredIds.has(id),
       conceptAttempted: name => attemptedToday.has(name.toLowerCase()),
-      conceptAchieved: name => achievedToday.has(name.toLowerCase()),
+      conceptAchieved: name => achievedToday.has(name.toLowerCase()) || settledToday.has(name.toLowerCase()),
       conceptOfMistake: id => mistakeById.get(id)?.problemConcepts[0]?.name ?? null,
     })
-  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday])
+  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday])
 
   /**
    * What Start would draw now from what is left of the session: the same

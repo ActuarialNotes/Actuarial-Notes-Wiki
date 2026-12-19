@@ -103,7 +103,11 @@ function creditedConceptsForQuestion(q: Question): string[] {
  * answer counts toward a level only on a question fresh for the concept's level
  * (`isFreshFor`). A failed read leaves the browser's record.
  */
-async function answeredBefore(userId: string | null, questions: readonly Question[]): Promise<Map<string, string>> {
+/**
+ * When each of `questions` was last answered before now, from this browser's
+ * record and (signed in) the database: what decides whether an answer is fresh.
+ */
+export async function answeredBefore(userId: string | null, questions: readonly Question[]): Promise<Map<string, string>> {
   const local = localAnsweredAt(userId ?? '')
   const ids = new Set(questions.map(q => q.id))
   const seen = new Map([...local].filter(([id]) => ids.has(id)))
@@ -498,8 +502,10 @@ function computeMasteryTransitions(
 export function perfectScoreTransitions(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],
+  /** When each question was last answered: a question answered too recently promises nothing. */
+  answeredAt: ReadonlyMap<string, string> = new Map(),
 ): MasteryTransition[] {
-  return simulateTransitions(questions, priorRecords, () => true)
+  return simulateTransitions(questions, priorRecords, () => true, undefined, answeredAt)
 }
 
 function simulateTransitions(

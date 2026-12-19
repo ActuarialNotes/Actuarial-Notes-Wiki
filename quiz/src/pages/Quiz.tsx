@@ -6,7 +6,7 @@ import { Notice } from '@/components/ui/Notice'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
-import { useQuizStore, perfectScoreTransitions } from '@/stores/quizStore'
+import { useQuizStore, perfectScoreTransitions, answeredBefore } from '@/stores/quizStore'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { SelfGrade } from '@/components/QuestionCard'
@@ -304,18 +304,33 @@ export default function Quiz() {
   // Whether it has been read past is the store's `conceptListDismissed`, so a
   // resumed quiz doesn't show it twice.
 
+  // When each question was last answered: an answer on one answered too
+  // recently moves no level, so the list mustn't promise one. Null while it
+  // loads, and the list waits for it rather than promising too much.
+  const [answeredAt, setAnsweredAt] = useState<ReadonlyMap<string, string> | null>(null)
+  const userId = user?.id ?? null
+  useEffect(() => {
+    let cancelled = false
+    setAnsweredAt(null)
+    answeredBefore(userId, storeQuestions).then(
+      seen => { if (!cancelled) setAnsweredAt(seen) },
+      () => { if (!cancelled) setAnsweredAt(new Map()) },
+    )
+    return () => { cancelled = true }
+  }, [userId, storeQuestions])
+
   const levelUpConcepts = useMemo<PreQuizLevelUp[]>(() => {
-    if (mode !== 'quiz') return []
+    if (mode !== 'quiz' || !answeredAt) return []
     const seen = new Set<string>()
     const result: PreQuizLevelUp[] = []
-    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords)) {
+    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords, answeredAt)) {
       const key = t.conceptSlug.toLowerCase()
       if (seen.has(key)) continue
       seen.add(key)
       result.push({ name: t.conceptSlug, from: t.from, to: t.to })
     }
     return result
-  }, [storeQuestions, masteryRecords, mode])
+  }, [storeQuestions, masteryRecords, mode, answeredAt])
 
   // The quiz's concepts that had decayed to Forgotten when it began: the first
   // right answer on one blows the dust off its card (`dustOff`) in place of
@@ -365,7 +380,7 @@ export default function Quiz() {
   const awaitingConceptListDecision =
     mode === 'quiz' &&
     !conceptListDismissed &&
-    masteryLoading &&
+    (masteryLoading || answeredAt === null) &&
     status === 'active' &&
     Object.keys(responses).length === 0
 

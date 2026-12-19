@@ -65,10 +65,14 @@ describe('showsPlaceBar', () => {
     expect(showsPlaceBar('/upgrade')).toBe(false)
   })
 
-  it('is off a screen whose foot is its own: a concept, a resource, a question, a tool, the flashcards, the search', () => {
-    for (const path of ['/wiki/concept/Bayes+Theorem', '/wiki/resource/Basic+Ratemaking', '/wiki/question/p-006', '/tools/chain-ladder', '/flashcards', '/search']) {
+  it('is off a screen whose foot is its own: a concept, a resource, a tool, the flashcards, the search', () => {
+    for (const path of ['/wiki/concept/Bayes+Theorem', '/wiki/resource/Basic+Ratemaking', '/tools/chain-ladder', '/flashcards', '/search']) {
       expect(showsPlaceBar(path)).toBe(false)
     }
+  })
+
+  it('is on a question\'s page, its Check foot above it', () => {
+    expect(showsPlaceBar('/wiki/question/cas7-2018s-q13')).toBe(true)
   })
 
   it('is off a project being worked and a workflow\'s board', () => {

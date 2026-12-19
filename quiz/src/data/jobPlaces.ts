@@ -6,6 +6,11 @@
 // `entryLevel` only where the page offers entry-level or internship roles in
 // its own words. `jobPlaces.test.ts` holds every entry to the shape.
 //
+// The employers are their own Workday job searches, opened on actuarial roles
+// (the research doc's "Where the jobs are", 2026-12-19); the map can't read
+// them, since Workday answers anything but a browser with a bot check, so they
+// are links (docs/jobs.md).
+//
 // Left out on 2026-12-19: the SOA's Jobs Center (the SOA's page says it has
 // closed), Actuary.com (none of its pages could be read), and The Jacobson
 // Group (its pages say nothing of actuarial work).
@@ -69,6 +74,64 @@ export const JOB_PLACES: readonly JobPlace[] = [
     "entryLevel": true,
     "description": "A guide from the Society of Actuaries and the Casualty Actuarial Society on finding actuarial internships and first jobs, linking to the actuarial organizations' job boards.",
     "source": "https://www.beanactuary.org/jobs-and-internships/actuarial-internships/",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "intact-careers",
+    "name": "Intact",
+    "kind": "employer",
+    "url": "https://intactfc.wd3.myworkdayjobs.com/intactfc?q=actuarial",
+    "countries": [
+      "CA"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "Intact Financial Corporation's own job search, opened on actuarial roles, including co-op terms in English and French.",
+    "source": "https://intactfc.wd3.myworkdayjobs.com/intactfc?q=actuarial",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "manulife-careers",
+    "name": "Manulife / John Hancock",
+    "kind": "employer",
+    "url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs?q=actuarial",
+    "countries": [
+      "CA",
+      "US"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "Manulife's and John Hancock's own job search, opened on actuarial roles in Canada, the US and Asia.",
+    "source": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs?q=actuarial",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "sunlife-careers",
+    "name": "Sun Life",
+    "kind": "employer",
+    "url": "https://sunlife.wd3.myworkdayjobs.com/en-US/Experienced-Jobs?q=actuarial",
+    "countries": [
+      "CA"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "Sun Life's own job search for experienced hires, opened on actuarial roles in Canada and Asia.",
+    "source": "https://sunlife.wd3.myworkdayjobs.com/en-US/Experienced-Jobs?q=actuarial",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "travelers-careers",
+    "name": "Travelers",
+    "kind": "employer",
+    "url": "https://travelers.wd5.myworkdayjobs.com/External?q=actuarial",
+    "countries": [
+      "US",
+      "GB"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "Travelers' own job search, opened on actuarial roles in the US and the UK.",
+    "source": "https://travelers.wd5.myworkdayjobs.com/External?q=actuarial",
     "checked": "2026-12-19"
   },
   {

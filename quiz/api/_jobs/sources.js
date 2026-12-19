@@ -1,25 +1,49 @@
 // The sources of the Jobs map (api/jobs-feed.js), each read the way it
-// publishes: the CAS's and the Academy's career centres as RSS (YM Careers),
-// actuarial employers' job boards on Greenhouse and Ashby through their public
-// job board APIs, and DW Simpson's postings through its sitemap and each
-// posting's schema.org JobPosting. **Transcribed, never constructed**: a
-// title, employer, link and date are passed through as the source states them;
-// only a posting whose title says actuarial work is kept (`isActuarial`), from
-// every source (DW Simpson lists analytics and pension roles too).
+// publishes: actuarial employers' job boards on Greenhouse and Ashby through
+// their public job board APIs, and DW Simpson's postings through its sitemap
+// and each posting's schema.org JobPosting. **Transcribed, never constructed**:
+// a title, employer, link and date are passed through as the source states
+// them; only a posting whose title says actuarial work is kept (`isActuarial`),
+// from every source (DW Simpson lists analytics and pension roles too). Each
+// posting's description is read for its tags (tags.js) and then dropped: the
+// map keeps facts and a link, never the employer's text (docs/jobs.md).
+//
+// Not read: the CAS's and the Academy's career centres. Both publish RSS, but
+// their terms bar using the site to find jobs for anyone but yourself, so a
+// public feed of their postings waits for their permission (`permission:
+// false`, skipped by api/jobs-feed.js; the parser stays for that day). Nor
+// employers' Workday sites, whose search answers anything but a browser with a
+// bot check: those are links under Where to look (data/jobPlaces.ts).
 //
 // The parsers are pure and tested (src/lib/jobsFeed.test.ts); the fetchers
 // take `fetch` so the tests can hand them a page.
 
 import { parseAddress, parseLocation } from './locate.js'
+import { jobTags } from './tags.js'
 
+// A board's `area` is the employer's own line of business, used for a posting
+// only when its words name none (tags.js, `jobArea`).
 export const SOURCES = [
-  { id: 'cas', name: 'CAS Career Center', kind: 'rss', url: 'https://careers.casact.org/jobs/?display=rss' },
-  { id: 'academy', name: 'American Academy of Actuaries Career Center', kind: 'rss', url: 'https://careercenter.actuary.org/jobs/?display=rss' },
+  { id: 'cas', name: 'CAS Career Center', kind: 'rss', url: 'https://careers.casact.org/jobs/?display=rss', permission: false },
+  { id: 'academy', name: 'American Academy of Actuaries Career Center', kind: 'rss', url: 'https://careercenter.actuary.org/jobs/?display=rss', permission: false },
   { id: 'dwsimpson', name: 'DW Simpson', kind: 'sitemap', url: 'https://jobs.dwsimpson.com/sitemap/102685/sitemap.xml', recruiter: true },
-  { id: 'greenhouse', name: 'Greenhouse', kind: 'greenhouse', boards: ['oscar', 'ethoslife', 'pieinsurance', 'cloverhealth'] },
+  {
+    id: 'greenhouse', name: 'Greenhouse', kind: 'greenhouse',
+    boards: { oscar: 'health', ethoslife: 'life', pieinsurance: 'pc', cloverhealth: 'health', coalition: 'pc' },
+  },
   // Ashby's job board API names no employer: each board's name as the employer writes it.
-  { id: 'ashby', name: 'Ashby', kind: 'ashby', boards: { lemonade: 'Lemonade', akur8: 'Akur8', kin: 'Kin Insurance', steadily: 'Steadily' } },
+  {
+    id: 'ashby', name: 'Ashby', kind: 'ashby',
+    boards: {
+      lemonade: { name: 'Lemonade', area: 'pc' }, akur8: { name: 'Akur8', area: 'pc' }, kin: { name: 'Kin Insurance', area: 'pc' },
+      steadily: { name: 'Steadily', area: 'pc' }, openly: { name: 'Openly', area: 'pc' }, ladder: { name: 'Ladder', area: 'life' },
+      bestow: { name: 'Bestow', area: 'life' },
+    },
+  },
 ]
+
+/** The sources the map reads: every one but those waiting for permission. */
+export const READ_SOURCES = SOURCES.filter(s => s.permission !== false)
 
 /** A title that says actuarial work: "Actuary", "Actuarial Analyst", "Actuariat". */
 export function isActuarial(title) {
@@ -80,6 +104,7 @@ export function parseYmRss(xml, source) {
       posted: isoDate(tag(item, 'pubDate')),
       location: written || null,
       parts: place ? [place.parts] : [],
+      tags: jobTags({ title, description }),
     })
   }
   return out
@@ -96,7 +121,7 @@ function bestParts(parts) {
 }
 
 /** A Greenhouse board's postings (`/v1/boards/<board>/jobs`). */
-export function parseGreenhouse(json, board) {
+export function parseGreenhouse(json, board, area = null) {
   const jobs = Array.isArray(json?.jobs) ? json.jobs : []
   return jobs.flatMap(j => {
     const title = clean(j?.title ?? '')
@@ -111,13 +136,16 @@ export function parseGreenhouse(json, board) {
       url,
       posted: isoDate(j.first_published ?? j.updated_at),
       location,
+      reqId: typeof j.requisition_id === 'string' && j.requisition_id.trim() ? j.requisition_id.trim() : null,
       parts: [parseLocation(location ?? '')].filter(Boolean),
+      // Greenhouse sends the description as escaped HTML: decoded once into HTML, read by tags.js.
+      tags: jobTags({ title, description: decodeEntities(j.content ?? ''), employerArea: area }),
     }]
   })
 }
 
 /** An Ashby board's postings (`posting-api/job-board/<board>`): the main address and every other one. */
-export function parseAshby(json, board, employer) {
+export function parseAshby(json, board, employer, area = null) {
   const jobs = Array.isArray(json?.jobs) ? json.jobs : []
   return jobs.flatMap(j => {
     const title = clean(j?.title ?? '')
@@ -139,6 +167,7 @@ export function parseAshby(json, board, employer) {
       posted: isoDate(j.publishedAt),
       location: written.length ? written.join(' · ') : null,
       parts,
+      tags: jobTags({ title, description: j.descriptionPlain ?? j.descriptionHtml ?? '', employerArea: area }),
     }]
   })
 }
@@ -169,7 +198,9 @@ export function parseJobPostingPage(html, url, source, now = new Date()) {
       url,
       posted: isoDate(posting.datePosted),
       location: written.join(' · ') || null,
+      reqId: typeof posting.identifier?.value === 'string' ? posting.identifier.value : null,
       parts,
+      tags: jobTags({ title, description: decodeEntities(posting.description ?? '') }),
     }
   }
   return null
@@ -195,11 +226,11 @@ export async function readSource(source, { fetchFn = fetch, deadline = Date.now(
   try {
     if (source.kind === 'rss') return { jobs: parseYmRss(await get(fetchFn, source.url, left()), source), ok: true }
     if (source.kind === 'greenhouse') {
-      const lists = await Promise.allSettled(source.boards.map(async b => parseGreenhouse(JSON.parse(await get(fetchFn, `https://boards-api.greenhouse.io/v1/boards/${b}/jobs`, left())), b)))
+      const lists = await Promise.allSettled(Object.entries(source.boards).map(async ([b, area]) => parseGreenhouse(JSON.parse(await get(fetchFn, `https://boards-api.greenhouse.io/v1/boards/${b}/jobs?content=true`, left())), b, area)))
       return { jobs: lists.flatMap(r => (r.status === 'fulfilled' ? r.value : [])), ok: lists.some(r => r.status === 'fulfilled') }
     }
     if (source.kind === 'ashby') {
-      const lists = await Promise.allSettled(Object.entries(source.boards).map(async ([b, name]) => parseAshby(JSON.parse(await get(fetchFn, `https://api.ashbyhq.com/posting-api/job-board/${b}`, left())), b, name)))
+      const lists = await Promise.allSettled(Object.entries(source.boards).map(async ([b, { name, area }]) => parseAshby(JSON.parse(await get(fetchFn, `https://api.ashbyhq.com/posting-api/job-board/${b}`, left())), b, name, area)))
       return { jobs: lists.flatMap(r => (r.status === 'fulfilled' ? r.value : [])), ok: lists.some(r => r.status === 'fulfilled') }
     }
     if (source.kind === 'sitemap') {

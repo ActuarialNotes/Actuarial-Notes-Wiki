@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, postedLabel, postingFrom, postingsCount, servesCountry, unplacedJobs, visiblePlaces,
+  filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
+  postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
 
@@ -53,7 +54,7 @@ describe('hostOf', () => {
 })
 
 const posting = (over: Partial<JobPosting>): JobPosting => ({
-  id: 'a', title: 'Actuarial Analyst', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-17', location: null, places: [], ...over,
+  id: 'a', title: 'Actuarial Analyst', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-17', location: null, places: [], tags: { level: 'experienced' }, ...over,
 })
 const chicago = { lat: 41.88, lng: -87.63, label: 'Chicago, IL', country: 'US' }
 const nyc = { lat: 40.71, lng: -74, label: 'New York, NY', country: 'US' }
@@ -107,5 +108,44 @@ describe('parseJobsFeed', () => {
     expect(feed.jobs[0].places).toEqual([chicago])
     expect(feed.sources.map(s => s.id)).toEqual(['cas'])
     expect(parseJobsFeed(null)).toEqual({ jobs: [], sources: [], asOf: null })
+  })
+})
+
+describe('tags and filters', () => {
+  it('parses tags field by field, leaving out what the app doesn’t know', () => {
+    expect(parseTags({ level: 'student', area: 'life', exams: ['P', 'XYZ', 'P'], designations: ['ASA', 'CFA'], examCount: 2, french: true }))
+      .toEqual({ level: 'student', area: 'life', exams: ['P'], designations: ['ASA'], examCount: 2, french: true })
+    expect(parseTags(null)).toEqual({ level: 'experienced' })
+    expect(parseTags({ level: 'ceo', area: 'cyber', examCount: 99 })).toEqual({ level: 'experienced' })
+  })
+
+  it('filters by level and area, counts each choice and rides the address', () => {
+    const jobs = [
+      posting({ id: '1', tags: { level: 'student', area: 'pc' } }),
+      posting({ id: '2', tags: { level: 'entry', area: 'life' } }),
+      posting({ id: '3', tags: { level: 'student' } }),
+    ]
+    expect(filterJobs(jobs, { level: 'student', area: null }).map(j => j.id)).toEqual(['1', '3'])
+    expect(filterJobs(jobs, { level: null, area: 'pc' }).map(j => j.id)).toEqual(['1'])
+    const counts = filterCounts(jobs, { level: 'student', area: null })
+    expect(counts.area).toEqual({ pc: 1, life: 0, health: 0, pension: 0 })
+    expect(counts.level.entry).toBe(1)
+    const filter = readJobFilter(new URLSearchParams('level=entry&area=nope&x=1'))
+    expect(filter).toEqual({ level: 'entry', area: null })
+    expect(writeJobFilter(new URLSearchParams('x=1'), { level: null, area: 'life' }).toString()).toBe('x=1&area=life')
+    expect(filterLabel({ level: null, area: null })).toBe('Filter')
+    expect(filterLabel({ level: 'entry', area: 'life' })).toBe('Entry level · Life')
+  })
+
+  it('prints the tags in reading order, an exam and a designation as links', () => {
+    expect(tagPieces({ level: 'student', area: 'pc', examCount: 2, exams: ['P', '6'], designations: ['ACAS'], french: true })).toEqual([
+      { kind: 'text', text: 'Co-op or internship' },
+      { kind: 'text', text: 'Property and casualty' },
+      { kind: 'text', text: '2+ exams' },
+      { kind: 'exam', text: 'Exam P', page: 'Exam P-1 (SOA)' },
+      { kind: 'text', text: 'Exam 6' },
+      { kind: 'designation', text: 'ACAS', page: 'Associate of the Casualty Actuarial Society (ACAS)' },
+      { kind: 'text', text: 'In French' },
+    ])
   })
 })

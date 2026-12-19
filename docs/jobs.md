@@ -1,0 +1,85 @@
+# Jobs
+
+Jobs is the fourth card of Apply (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`). It shows
+real actuarial postings on the Community globe, with **Where to look** listing the places that
+publish postings. This page covers where the postings come from, what is kept of each one, and the
+rules behind both. The research behind it is the doc *Actuarial job data sources* (2026-12-19).
+
+## Where the postings come from
+
+`quiz/api/jobs-feed.js` reads every source in `api/_jobs/sources.js` (`READ_SOURCES`), keeps the
+titles that say actuarial work (`isActuarial`), places each posting in its city
+(`api/_jobs/locate.js`) and caches the result at the edge for six hours.
+
+| Source | How it is read | Notes |
+| --- | --- | --- |
+| Employers' Greenhouse boards (Oscar, Ethos, Pie, Clover, Coalition) | Public job board API, `?content=true` | The description is read for tags, then dropped |
+| Employers' Ashby boards (Lemonade, Akur8, Kin, Steadily, Openly, Ladder, Bestow) | Public posting API | Same |
+| DW Simpson | Sitemap, then each posting's schema.org `JobPosting` | A recruiter: rows say "Through DW Simpson" |
+
+A board's `area` in `SOURCES` is the employer's own line of business. It is used for a posting only
+when the posting's words name no area.
+
+### What is not read, and why
+
+- **The CAS's and the Academy's career centres.** Both publish RSS, but their terms bar using the
+  site to find jobs for anyone but yourself. Their entries stay in `SOURCES` with `permission: false`
+  (the parser and its test stay too). Change that only once the society has agreed in writing.
+- **The CIA's board.** Its terms prohibit extraction and derivative use.
+- **Employers' Workday sites** (Intact, Manulife, Sun Life, Travelers). Their search answers anything
+  but a browser with a bot check. Don't work around it. They are rows under **Employers** in Where to
+  look, each opening the employer's own search on "actuarial".
+
+Where to look (`data/jobPlaces.ts`) lists the career centres, the employers, the job boards and the
+recruiters. Each entry is transcribed from its own page with the day it was read.
+
+## What is kept of a posting
+
+Facts and a link: title, employer, place, posted date (as the source states it), the source's URL,
+and the **tags**. The description is never stored or sent to the browser.
+
+The tags are `api/_jobs/tags.js`, read off the title and description and never guessed:
+
+| Tag | Read from |
+| --- | --- |
+| `level` | `student` (co-op, internship, stage), `entry` (analyst, assistant, associate, or "entry-level" / "new grad" in the text) or `experienced` |
+| `area` | `pc`, `life`, `health` or `pension`: the title, then the employer's line, then a clear majority of the description |
+| `exams` | Exam ids the words name: P, FM, FAM, SRM, PA, ALTAM, ASTAM, ATPA, MAS-I, MAS-II, the CAS's 5 to 9 |
+| `designations` | ACAS, FCAS, ASA, FSA, ACIA, FCIA |
+| `examCount` | The fewest exams asked for ("2+ exams", "at least three actuarial exams") |
+| `french` | The title is in French |
+
+`lib/jobs.ts` holds the app's half: `JOB_EXAMS` (each exam's label and study guide; Exam 6 is named
+but not linked, since a posting rarely says which region's version) and `JOB_DESIGNATIONS` (each
+credential page). `jobsTags.test.ts` holds the two tables together and checks every page exists.
+
+One posting listed twice is kept once: the same id, the same employer and requisition (`reqId`,
+dropped before the answer is sent), or the same title, employer and place.
+
+## On screen
+
+- **Filter** (a floating button) picks one level and one practice area, each choice showing how many
+  postings it would leave (`filterCounts`). The filter rides the address (`?level=&area=`) and
+  narrows the map, the city lists and Off the map alike. A posting whose words name no area shows
+  only with no area chosen.
+- Each posting's row prints its tags on one line (`tagPieces`): "Entry level · Life · 2+ exams ·
+  Exam P · ASA". An exam opens its study guide and a designation its credential page. The title is
+  the link out to the posting.
+
+## Rules
+
+1. Keep facts and a link. Never a description, never pay the employer doesn't state.
+2. Read a source only where its terms allow it, and never past a bot check.
+3. A tag is set only where the posting's words support it.
+4. A posting that names no city is under **Off the map**, never guessed onto the globe.
+5. Don't add Google's `JobPosting` markup to these pages: it requires the full description.
+
+## Next
+
+- Ask the CAS, the Academy, the SOA and the CIA for permission to show their postings.
+- Grow the employer boards: find more actuarial employers on Greenhouse, Ashby, Lever and
+  SmartRecruiters, each checked by hand first.
+- Let employers post directly, with consent and the full text.
+
+Tests: `src/lib/jobs.test.ts`, `src/lib/jobsFeed.test.ts`, `src/lib/jobsTags.test.ts`,
+`src/data/jobPlaces.test.ts`, `e2e/apply.spec.ts`.

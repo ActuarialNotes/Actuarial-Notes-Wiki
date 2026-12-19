@@ -3,7 +3,7 @@
 // endpoint is plain JS, exercised from here the way passRate*.test.ts do theirs.
 import { describe, expect, it } from 'vitest'
 import { foldName, locate, parseAddress, parseLocation } from '../../api/_jobs/locate.js'
-import { isActuarial, parseAshby, parseGreenhouse, parseJobPostingPage, parseYmRss, sitemapJobUrls } from '../../api/_jobs/sources.js'
+import { READ_SOURCES, isActuarial, parseAshby, parseGreenhouse, parseJobPostingPage, parseYmRss, sitemapJobUrls } from '../../api/_jobs/sources.js'
 import { assemble } from '../../api/jobs-feed.js'
 
 const GAZ: Record<string, [number, number]> = {
@@ -108,5 +108,27 @@ describe('the sources', () => {
     ], GAZ)
     expect(jobs.map(j => [j.id, j.places.map(p => p.label)])).toEqual([['ym:1', ['Schaumburg, IL']], ['ym:2', []]])
     expect('parts' in jobs[0]).toBe(false)
+  })
+
+  it('reads no career centre whose terms bar it', () => {
+    expect(READ_SOURCES.map(s => s.id)).not.toContain('cas')
+    expect(READ_SOURCES.map(s => s.id)).not.toContain('academy')
+  })
+
+  it('tags a Greenhouse posting from its escaped description, keeps its requisition and drops the text', () => {
+    const [job] = parseGreenhouse({ jobs: [{
+      id: 9, title: 'Actuarial Analyst', location: { name: 'Remote' }, absolute_url: 'https://x.com/9', company_name: 'Oscar Health', requisition_id: 'R0009204',
+      content: '&lt;p&gt;Passed Exam P and 2+ exams; ASA preferred.&lt;/p&gt;',
+    }] }, 'oscar', 'health')
+    expect(job.reqId).toBe('R0009204')
+    expect(job.tags).toEqual({ level: 'entry', area: 'health', exams: ['P'], designations: ['ASA'], examCount: 2 })
+    expect(JSON.stringify(job)).not.toContain('preferred')
+  })
+
+  it('keeps one posting an employer lists twice under one requisition', () => {
+    const one = { id: 'gh:a:1', title: 'Actuary', employer: 'Acme', source: 'greenhouse', url: 'https://a/1', posted: null, location: 'Remote', reqId: 'R1', parts: [], tags: { level: 'experienced' } }
+    const jobs = assemble([{ jobs: [one, { ...one, id: 'gh:a:2', title: 'Actuary (Remote)', location: 'Remote US' }] }], GAZ)
+    expect(jobs.map(j => j.id)).toEqual(['gh:a:1'])
+    expect('reqId' in jobs[0]).toBe(false)
   })
 })

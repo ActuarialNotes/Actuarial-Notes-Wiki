@@ -13,10 +13,10 @@ const BRIEF = 'Collision Claim Severity'
 const CHICAGO = { lat: 41.88, lng: -87.63, label: 'Chicago, IL', country: 'US' }
 const JOBS_FEED = {
   jobs: [
-    { id: 'a', title: 'Senior Actuarial Analyst', employer: 'Acme Insurance', source: 'cas', url: 'https://careers.casact.org/jobs/1', posted: '2026-12-17', location: 'Chicago, Illinois', places: [CHICAGO] },
-    { id: 'b', title: 'Pricing Actuary', employer: null, source: 'dwsimpson', url: 'https://jobs.dwsimpson.com/jb/x/2', posted: '2026-12-10', location: 'Chicago, IL', places: [CHICAGO] },
-    { id: 'c', title: 'Reserving Actuary', employer: 'Beta Re', source: 'ashby', url: 'https://jobs.ashbyhq.com/beta/3', posted: '2026-12-01', location: 'New York City', places: [{ lat: 40.71, lng: -74.01, label: 'New York, NY', country: 'US' }] },
-    { id: 'd', title: 'Actuary', employer: 'Gamma', source: 'greenhouse', url: 'https://boards.greenhouse.io/gamma/4', posted: '2026-11-20', location: 'Remote', places: [] },
+    { id: 'a', title: 'Senior Actuarial Analyst', employer: 'Acme Insurance', source: 'cas', url: 'https://careers.casact.org/jobs/1', posted: '2026-12-17', location: 'Chicago, Illinois', places: [CHICAGO], tags: { level: 'experienced', area: 'pc', exams: ['5'], designations: ['ACAS'] } },
+    { id: 'b', title: 'Pricing Actuary', employer: null, source: 'dwsimpson', url: 'https://jobs.dwsimpson.com/jb/x/2', posted: '2026-12-10', location: 'Chicago, IL', places: [CHICAGO], tags: { level: 'experienced' } },
+    { id: 'c', title: 'Reserving Actuary', employer: 'Beta Re', source: 'ashby', url: 'https://jobs.ashbyhq.com/beta/3', posted: '2026-12-01', location: 'New York City', places: [{ lat: 40.71, lng: -74.01, label: 'New York, NY', country: 'US' }], tags: { level: 'entry', area: 'pc' } },
+    { id: 'd', title: 'Actuary', employer: 'Gamma', source: 'greenhouse', url: 'https://boards.greenhouse.io/gamma/4', posted: '2026-11-20', location: 'Remote', places: [], tags: { level: 'entry' } },
   ],
   sources: [{ id: 'dwsimpson', name: 'DW Simpson', ok: true, count: 1 }],
   asOf: '2026-12-19T00:00:00Z',
@@ -49,7 +49,9 @@ test.describe('apply', () => {
     await page.getByTestId('jobs-city').first().click()
     const city = page.getByRole('dialog', { name: 'Chicago, IL' })
     await expect(city.getByTestId('job-posting')).toHaveCount(2)
-    await expect(city.getByTestId('job-posting').first()).toHaveAttribute('target', '_blank')
+    await expect(city.getByTestId('job-posting-link').first()).toHaveAttribute('target', '_blank')
+    await expect(city.getByTestId('job-posting').first().getByTestId('job-tags')).toHaveText('Experienced · Property and casualty · Exam 5 · ACAS')
+    await expect(city.getByTestId('job-posting').first().getByRole('link', { name: 'ACAS' })).toHaveAttribute('href', /\/wiki\/concept\/Associate\+of\+the\+Casualty/)
     await expect(city.getByTestId('job-posting').nth(1)).toContainText('Through DW Simpson')
     await city.getByTestId('popup-back').click()
     await page.keyboard.press('Escape')
@@ -59,8 +61,22 @@ test.describe('apply', () => {
     await expect(page.getByRole('dialog', { name: 'Off the map' }).getByTestId('job-posting')).toHaveText([/Actuary.*Remote/])
     await page.keyboard.press('Escape')
 
+    // The filter narrows the map and rides the address.
+    await page.getByTestId('jobs-filter').click()
+    const filter = page.getByRole('dialog', { name: 'Filter' })
+    await expect(filter.getByTestId('jobs-level-entry')).toContainText('2')
+    await filter.getByTestId('jobs-level-entry').click()
+    await expect(page).toHaveURL(/level=entry/)
+    await filter.getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-count')).toHaveText('1 job in 1 city')
+    await expect(page.getByTestId('jobs-filter')).toHaveText('Entry level')
+    await page.getByTestId('jobs-filter').click()
+    await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-level-any').click()
+    await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+
     await page.getByTestId('jobs-where').click()
-    await expect(page.getByRole('dialog', { name: 'Where to look' }).getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Job boards', 'Recruiters'])
+    await expect(page.getByRole('dialog', { name: 'Where to look' }).getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters'])
     await page.keyboard.press('Escape')
     await page.getByTestId('jobs-back').click()
     await expect(page).toHaveURL(/\/apply$/)

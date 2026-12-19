@@ -1,18 +1,21 @@
 /**
- * **Jobs**, a card of Apply (`/apply/jobs`): where actuaries and students find
- * work. Not postings: the places that list them, the societies' own career
- * centres, the job boards and the recruiters, each transcribed from its own
- * page in `data/jobPlaces.ts` with the day it was read. The app lists no job
- * itself, because a posting copied here would go stale on a page that can't
- * say so; the place's own page is always current.
+ * **Jobs**, a card of Apply (`/apply/jobs`, docs/jobs.md): actuarial postings
+ * on a globe, and **Where to look**, the places that list them.
  *
- * What this module decides: which places a reader sees (their country, or
- * everywhere; only the places with roles for students, or all), the order
- * (the society that sets the exam in focus first among the societies) and
- * the groups the list is drawn in. Pure and tested; `pages/Jobs.tsx` draws it.
+ * The postings are `/api/jobs-feed`: employers' job boards read through their
+ * public APIs and DW Simpson's postings, each kept as facts and a link (title,
+ * employer, place, date) with the **tags** its own words support: the level,
+ * the practice area, the exams and designations it names, how many exams it
+ * asks for, and French. A reader filters the map by level and area, and an
+ * exam or designation a posting names links to its study guide or credential
+ * page. The places are the societies' career centres, employers' own job
+ * searches, the job boards and the recruiters, each transcribed from its own
+ * page in `data/jobPlaces.ts` with the day it was read.
+ *
+ * Pure and tested; `pages/Jobs.tsx` draws it.
  */
 
-export type JobPlaceKind = 'society' | 'board' | 'recruiter'
+export type JobPlaceKind = 'society' | 'employer' | 'board' | 'recruiter'
 
 export interface JobPlace {
   id: string
@@ -36,10 +39,11 @@ export interface JobPlace {
   checked: string
 }
 
-export const KIND_ORDER: readonly JobPlaceKind[] = ['society', 'board', 'recruiter']
+export const KIND_ORDER: readonly JobPlaceKind[] = ['society', 'employer', 'board', 'recruiter']
 
 export const KIND_HEADING: Readonly<Record<JobPlaceKind, string>> = {
   society: 'Career centres',
+  employer: 'Employers',
   board: 'Job boards',
   recruiter: 'Recruiters',
 }
@@ -99,6 +103,56 @@ export interface JobLocation {
   country: string
 }
 
+/** Student (co-op, internship), entry-level or experienced. */
+export type JobLevel = 'student' | 'entry' | 'experienced'
+/** The practice area: property and casualty, life, health or pension. */
+export type JobArea = 'pc' | 'life' | 'health' | 'pension'
+
+/** What a posting's own words say it asks for (api/_jobs/tags.js); a tag with nothing behind it is absent. */
+export interface JobTags {
+  level: JobLevel
+  area?: JobArea
+  /** Exam ids (`JOB_EXAMS`). */
+  exams?: string[]
+  designations?: string[]
+  /** The fewest exams it asks for ("2+ exams"). */
+  examCount?: number
+  french?: boolean
+}
+
+export const LEVEL_LABEL: Readonly<Record<JobLevel, string>> = { student: 'Co-op or internship', entry: 'Entry level', experienced: 'Experienced' }
+export const AREA_LABEL: Readonly<Record<JobArea, string>> = { pc: 'Property and casualty', life: 'Life', health: 'Health', pension: 'Pension' }
+
+/** The exams a posting can name (api/_jobs/tags.js), each with its name and study guide. */
+export const JOB_EXAMS: Readonly<Record<string, { label: string; page: string | null }>> = {
+  P: { label: 'Exam P', page: 'Exam P-1 (SOA)' },
+  FM: { label: 'Exam FM', page: 'Exam FM-2 (SOA)' },
+  FAM: { label: 'Exam FAM', page: 'Exam FAM (SOA)' },
+  SRM: { label: 'Exam SRM', page: 'Exam SRM (SOA)' },
+  PA: { label: 'Exam PA', page: 'Exam PA (SOA)' },
+  ALTAM: { label: 'Exam ALTAM', page: 'Exam ALTAM (SOA)' },
+  ASTAM: { label: 'Exam ASTAM', page: 'Exam ASTAM (SOA)' },
+  ATPA: { label: 'ATPA', page: 'ATPA (SOA)' },
+  'MAS-I': { label: 'MAS-I', page: 'Exam MAS-I (CAS)' },
+  'MAS-II': { label: 'MAS-II', page: 'Exam MAS-II (CAS)' },
+  5: { label: 'Exam 5', page: 'Exam 5 (CAS)' },
+  // Exam 6 is sat in a region's version (6C, 6U…), which a posting rarely says: named, not linked.
+  6: { label: 'Exam 6', page: null },
+  7: { label: 'Exam 7', page: 'Exam 7 (CAS)' },
+  8: { label: 'Exam 8', page: 'Exam 8 (CAS)' },
+  9: { label: 'Exam 9', page: 'Exam 9 (CAS)' },
+}
+
+/** The designations a posting can ask for, each with its credential page. */
+export const JOB_DESIGNATIONS: Readonly<Record<string, string>> = {
+  ACAS: 'Associate of the Casualty Actuarial Society (ACAS)',
+  FCAS: 'Fellow of the Casualty Actuarial Society (FCAS)',
+  ASA: 'Associate of the Society of Actuaries (ASA)',
+  FSA: 'Fellow of the Society of Actuaries (FSA)',
+  ACIA: 'Associate of the Canadian Institute of Actuaries (ACIA)',
+  FCIA: 'Fellow of the Canadian Institute of Actuaries (FCIA)',
+}
+
 export interface JobPosting {
   id: string
   title: string
@@ -113,6 +167,7 @@ export interface JobPosting {
   location: string | null
   /** The cities it is placed in; none for Remote, Nationwide or a city not found. */
   places: JobLocation[]
+  tags: JobTags
 }
 
 export interface JobSource { id: string; name: string; ok: boolean; count: number }
@@ -121,6 +176,24 @@ export interface JobsFeed { jobs: JobPosting[]; sources: JobSource[]; asOf: stri
 
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null)
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+
+const LEVELS: readonly JobLevel[] = ['student', 'entry', 'experienced']
+const AREAS: readonly JobArea[] = ['pc', 'life', 'health', 'pension']
+
+/** A posting's tags, field by field: an unknown exam, designation, level or area is left out. */
+export function parseTags(raw: unknown): JobTags {
+  const t = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
+  const tags: JobTags = { level: LEVELS.includes(t.level as JobLevel) ? t.level as JobLevel : 'experienced' }
+  if (AREAS.includes(t.area as JobArea)) tags.area = t.area as JobArea
+  const exams = (Array.isArray(t.exams) ? t.exams : []).filter((e): e is string => typeof e === 'string' && e in JOB_EXAMS)
+  if (exams.length) tags.exams = [...new Set(exams)]
+  const designations = (Array.isArray(t.designations) ? t.designations : []).filter((d): d is string => typeof d === 'string' && d in JOB_DESIGNATIONS)
+  if (designations.length) tags.designations = [...new Set(designations)]
+  const count = num(t.examCount)
+  if (count !== null && Number.isInteger(count) && count >= 1 && count <= 12) tags.examCount = count
+  if (t.french === true) tags.french = true
+  return tags
+}
 
 /** The function's answer, field by field; anything malformed is left out. */
 export function parseJobsFeed(json: unknown): JobsFeed {
@@ -138,7 +211,7 @@ export function parseJobsFeed(json: unknown): JobsFeed {
       places.push({ lat, lng, label, country: str(q.country) ?? '' })
     }
     const posted = str(j.posted)
-    jobs.push({ id, title, employer: str(j.employer), source, url, posted: posted && /^\d{4}-\d{2}-\d{2}$/.test(posted) ? posted : null, location: str(j.location), places })
+    jobs.push({ id, title, employer: str(j.employer), source, url, posted: posted && /^\d{4}-\d{2}-\d{2}$/.test(posted) ? posted : null, location: str(j.location), places, tags: parseTags(j.tags) })
   }
   const sources: JobSource[] = []
   for (const raw of Array.isArray(o.sources) ? o.sources : []) {
@@ -205,4 +278,72 @@ export function postingFrom(job: Pick<JobPosting, 'employer' | 'source'>, source
 export function postingsCount(jobs: number, cities: number): string {
   if (jobs === 0) return ''
   return `${jobs} ${jobs === 1 ? 'job' : 'jobs'} in ${cities} ${cities === 1 ? 'city' : 'cities'}`
+}
+
+// ── Filters ─────────────────────────────────────────────────────────────────
+
+/** What the map shows: one level and one area, or every one (null). Rides the address as `?level=&area=`. */
+export interface JobFilter { level: JobLevel | null; area: JobArea | null }
+
+export const NO_FILTER: JobFilter = { level: null, area: null }
+
+/** The filter an address asks for; an unknown value is no filter. */
+export function readJobFilter(params: URLSearchParams): JobFilter {
+  const level = params.get('level'), area = params.get('area')
+  return {
+    level: LEVELS.includes(level as JobLevel) ? level as JobLevel : null,
+    area: AREAS.includes(area as JobArea) ? area as JobArea : null,
+  }
+}
+
+/** The address's query with the filter written in (and nothing else changed). */
+export function writeJobFilter(params: URLSearchParams, filter: JobFilter): URLSearchParams {
+  const next = new URLSearchParams(params)
+  if (filter.level) next.set('level', filter.level); else next.delete('level')
+  if (filter.area) next.set('area', filter.area); else next.delete('area')
+  return next
+}
+
+/** The postings a filter keeps. A posting whose words name no area is kept only with no area chosen. */
+export function filterJobs(jobs: readonly JobPosting[], filter: JobFilter): JobPosting[] {
+  return jobs.filter(j => (!filter.level || j.tags.level === filter.level) && (!filter.area || j.tags.area === filter.area))
+}
+
+/** How many postings each choice would leave, the other filter applied. */
+export function filterCounts(jobs: readonly JobPosting[], filter: JobFilter): { level: Record<JobLevel, number>; area: Record<JobArea, number> } {
+  const level = Object.fromEntries(LEVELS.map(l => [l, filterJobs(jobs, { ...filter, level: l }).length])) as Record<JobLevel, number>
+  const area = Object.fromEntries(AREAS.map(a => [a, filterJobs(jobs, { ...filter, area: a }).length])) as Record<JobArea, number>
+  return { level, area }
+}
+
+/** The filter button's words: "Filter", or what is chosen ("Entry level · Life"). */
+export function filterLabel(filter: JobFilter): string {
+  const parts = [filter.level && LEVEL_LABEL[filter.level], filter.area && AREA_LABEL[filter.area]].filter(Boolean)
+  return parts.length ? parts.join(' · ') : 'Filter'
+}
+
+/**
+ * A posting's tags as the pieces its row prints, in reading order: the level,
+ * the area, how many exams, then each exam and designation (these link), then
+ * French. "Co-op or internship · Life · 2+ exams · Exam P · ASA · In French".
+ */
+export type TagPiece =
+  | { kind: 'text'; text: string }
+  | { kind: 'exam'; text: string; page: string }
+  | { kind: 'designation'; text: string; page: string }
+
+export function tagPieces(tags: JobTags): TagPiece[] {
+  const out: TagPiece[] = [{ kind: 'text', text: LEVEL_LABEL[tags.level] }]
+  if (tags.area) out.push({ kind: 'text', text: AREA_LABEL[tags.area] })
+  if (tags.examCount) out.push({ kind: 'text', text: `${tags.examCount}+ ${tags.examCount === 1 ? 'exam' : 'exams'}` })
+  for (const id of tags.exams ?? []) {
+    const exam = JOB_EXAMS[id]
+    if (exam) out.push(exam.page ? { kind: 'exam', text: exam.label, page: exam.page } : { kind: 'text', text: exam.label })
+  }
+  for (const d of tags.designations ?? []) {
+    const page = JOB_DESIGNATIONS[d]
+    if (page) out.push({ kind: 'designation', text: d, page })
+  }
+  if (tags.french) out.push({ kind: 'text', text: 'In French' })
+  return out
 }

@@ -144,6 +144,11 @@ export type SoundEvent =
    * concepts): the pawl snapping over a wooden ratchet. No note.
    */
   | 'crank'
+  /**
+   * A level square's new level landing on the results (Your concepts): a
+   * mechanism snapping home. Sharper and louder than the switch latch.
+   */
+  | 'levelClick'
   /** Gems / quest rewards paid out. */
   | 'reward'
   /** The daily streak grows. */
@@ -1373,6 +1378,23 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0, dur: 0.004, from: 3600, type: 'highpass', gain: 0.24, swell: 0 },
       { at: 0.001, dur: 0.014, from: 1500, type: 'bandpass', q: 5, gain: 0.4, swell: 0 },
     ],
+  },
+  levelClick: {
+    // The crank's ratchet reaching its stop as a new level lands: a hard
+    // snap with no note. Two strikes close together, the trigger and the
+    // part it releases, each a hard edge (highpass) over a narrow, bright
+    // knock, and a dry low body under the first so a phone speaker still
+    // hears the weight.
+    gain: 0.6,
+    throttleMs: 60,
+    lowpass: 12000,
+    noise: [
+      { at: 0, dur: 0.003, from: 5000, type: 'highpass', gain: 0.55, swell: 0 },
+      { at: 0, dur: 0.012, from: 2400, type: 'bandpass', q: 9, gain: 0.6, swell: 0 },
+      { at: 0.018, dur: 0.002, from: 6000, type: 'highpass', gain: 0.45, swell: 0 },
+      { at: 0.018, dur: 0.01, from: 3200, type: 'bandpass', q: 10, gain: 0.5, swell: 0 },
+    ],
+    tones: [{ at: 0, dur: 0.03, freq: E3, glide: A2, type: 'sine', gain: 0.12, attack: 0.001 }],
   },
   reward: {
     // Gems paid out: glass beads dropped into a dish. Six of them, uneven, in

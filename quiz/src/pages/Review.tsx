@@ -702,7 +702,7 @@ const CONCEPT_ROWS_SHOWN = 5
  * the rows shown play in turn (`conceptFillPlan`): each square fills from
  * where the concept stood to where it stands, its gain popping in, a crank's
  * tooth clicking each twelfth it climbs; a level up fills to the top, then
- * the new level's square pops in over it on the latch (`toggleOn`) and its
+ * the new level's square pops in over it on a hard click (`levelClick`) and its
  * check after on the pencil `tick`. Each sound is timed to its animation.
  * `onPlayed` says when the last has settled, so the syllabus counts after.
  * A reader who asked for less motion sees the end at once, in silence.

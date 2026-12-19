@@ -213,7 +213,7 @@ describe('Your concepts, played in turn (conceptFillPlan)', () => {
     expect(totalMs).toBe(steps[1].landMs + 120)
   })
 
-  it('cranks a tooth per twelfth climbed, on the fill, then the latch and the pencil for a level up', () => {
+  it('cranks a tooth per twelfth climbed, on the fill, then the click and the pencil for a level up', () => {
     const [up, half] = conceptFillPlan(conceptRows([
       st({ conceptSlug: 'Up', from: 'level1', to: 'level2', pointsBefore: 1.5, pointsAfter: 2 }),
       st({ conceptSlug: 'Half', pointsAfter: 1.5 }),
@@ -231,7 +231,7 @@ describe('Your concepts, played in turn (conceptFillPlan)', () => {
     // Quick to get going and slowing to the top: the gaps grow.
     const gaps = cranks(half).slice(1).map((t, i) => t - cranks(half)[i])
     expect(gaps.at(-1)!).toBeGreaterThan(gaps[0])
-    expect(up.sounds.slice(-2)).toEqual([{ atMs: up.landMs, cue: 'toggleOn' }, { atMs: up.landMs + 140, cue: 'tick' }])
+    expect(up.sounds.slice(-2)).toEqual([{ atMs: up.landMs, cue: 'levelClick' }, { atMs: up.landMs + 140, cue: 'tick' }])
     expect(half.sounds.some(x => x.cue !== 'crank')).toBe(false)
   })
 

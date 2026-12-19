@@ -163,8 +163,8 @@ export function easeTimeAt(curve: readonly [number, number, number, number], pro
 /** A sound in the fill: when, from the list coming into view, and which cue. */
 export interface ConceptFillSound {
   atMs: number
-  /** A crank's tooth as the square rises, the latch as a new level lands, the pencil as its check appears. */
-  cue: 'crank' | 'toggleOn' | 'tick'
+  /** A crank's tooth as the square rises, a hard click as a new level lands, the pencil as its check appears. */
+  cue: 'crank' | 'levelClick' | 'tick'
 }
 
 /** One row's part in the fill. */
@@ -189,7 +189,7 @@ export interface ConceptFillStep {
  * the new level pops in over it and then its check. A row that missed or went
  * down doesn't play. Every sound is placed on the animation it goes with:
  * a crank's tooth each time the fill climbs a twelfth of the square (on the
- * fill's own curve), the latch as a new level lands, the pencil as the check
+ * fill's own curve), a hard click as a new level lands, the pencil as the check
  * appears. `totalMs` is when the last one has settled, for what plays next.
  */
 export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length): { steps: ConceptFillStep[]; totalMs: number } {
@@ -209,7 +209,7 @@ export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length
       sounds.push({ atMs: Math.round(startMs + CONCEPT_FILL_MS * easeTimeAt(CONCEPT_FILL_CURVE, k / teeth)), cue: 'crank' })
     }
     if (up) {
-      sounds.push({ atMs: landMs, cue: 'toggleOn' })
+      sounds.push({ atMs: landMs, cue: 'levelClick' })
       sounds.push({ atMs: landMs + CONCEPT_TICK_AFTER_MS, cue: 'tick' })
     }
     steps.push({ row: i, startMs, landMs, from, to, levelUp: up, sounds })

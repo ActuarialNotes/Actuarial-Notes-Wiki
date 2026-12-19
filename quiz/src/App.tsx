@@ -44,6 +44,7 @@ import { ProCelebration } from '@/components/ProCelebration'
 import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
 import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
@@ -441,11 +442,12 @@ function RequireAuth({ children }: { children: ReactNode }) {
 
 
 /**
- * Data Sources: open to everyone (its assumptions, sources and documents). It runs on the
- * Actuarial Tools engine, so it is behind that flag.
+ * Data Sources: in Preview with Tools, for the accounts `lib/toolsAccess.ts` approves
+ * (the hook folds in the Tools flag); anyone else lands on Apply.
  */
 function DataSourcesRoute() {
-  if (!TOOLS_ENABLED) return <Navigate to="/dashboard" replace />
+  const allowed = useToolsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -523,7 +525,8 @@ function CommunityRoute({ moderate = false }: { moderate?: boolean }) {
 }
 
 function ToolsRoute() {
-  if (!TOOLS_ENABLED) return <Navigate to="/dashboard" replace />
+  const allowed = useToolsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>

@@ -232,12 +232,11 @@ export const PROJECTS_OPEN_TO_ALL: boolean = import.meta.env.VITE_PROJECTS_PREVI
 export const TOOLS_ENABLED: boolean = true
 
 /**
- * The Tools card on Apply's home (`pages/Apply.tsx`) is hidden for now. The
- * pages themselves (`/tools`, a tool's page, `/data-sources`) still open by
- * address, so the connector's `app_url` links keep working. Only the e2e
- * suite's build sets `VITE_TOOLS_PREVIEW=on` (playwright.config.ts), so its
- * flows through the card keep running. Re-enabling is a one-line change: set
- * this to `true`.
+ * Tools and Data Sources open to every viewer, rather than to
+ * `TOOLS_APPROVED_EMAILS` alone (`canUseTools` in `lib/toolsAccess.ts`): the
+ * Tools card on Apply, the search's Tools tab, `/tools…` and `/data-sources…`.
+ * Only the e2e suite's build sets `VITE_TOOLS_PREVIEW=on`
+ * (playwright.config.ts); setting this to `true` opens them to everyone.
  */
 export const TOOLS_LISTED: boolean = import.meta.env.VITE_TOOLS_PREVIEW === 'on'
 

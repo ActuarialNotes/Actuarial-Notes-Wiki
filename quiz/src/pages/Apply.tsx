@@ -30,9 +30,10 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useWorkflows } from '@/hooks/useWorkflows'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
-import { TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
 import { useTeamProjects } from '@/hooks/useTeamProjects'
 import { ProgressBar, useProjectPicture } from '@/components/team/TeamParts'
 import { ProjectPhoto, VaultPicture } from '@/components/team/TeamMedia'
@@ -192,6 +193,7 @@ function WorkflowsCard() {
 export default function Apply() {
   const workflows = useWorkflowsAccess()
   const projects = useProjectsAccess()
+  const tools = useToolsAccess()
   const { active, activeKey } = useExamInFocus()
   const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
   return (
@@ -203,7 +205,7 @@ export default function Apply() {
         {projects && activeKey && hasProject
           ? <ProjectsCard examKey={activeKey} />
           : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}
-        {TOOLS_ENABLED && TOOLS_LISTED && <ToolsCard />}
+        {tools && <ToolsCard />}
         {workflows && <WorkflowsCard />}
       </div>
     </div>

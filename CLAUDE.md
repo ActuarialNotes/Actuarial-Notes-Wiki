@@ -13,7 +13,7 @@ button (`components/nav/Places.tsx`, `lib/places.ts` below; `docs/redesign-spec.
 F). There is no sidebar and no hamburger. What was **Cowork** — a second mode behind a
 Study / Cowork pill until 2026-11-14 — is part of Apply: **Workflows** (`/workflows`, one of
 its three cards) and **Data Sources** (`/data-sources`: one catalogue of
-values, tables and documents, open to everyone, the row at the foot of Tools). Workflows is open only to approved accounts
+values, tables and documents, the row at the foot of Tools). Workflows is open only to approved accounts, and so (since 2026-12-19) are Tools and Data Sources (`TOOLS_APPROVED_EMAILS` in `lib/toolsAccess.ts`; anyone else is sent to Apply) and Projects (`lib/projectsAccess.ts`)
 (`PREVIEW_APPROVED_EMAILS` in `lib/workflowsAccess.ts`) — see "Workflows and Data Sources" at the end of this file and
 `docs/cowork.md`. "Study Mode" below means the study product (guides, quizzes, flashcards).
 
@@ -2694,7 +2694,7 @@ part of Apply: **Workflows** (`/workflows`) and **Tools** (`/tools`) are two of 
 Sources** (`/data-sources`) is the row at the foot of Tools. Workflows is in **Preview**, gated by `COWORK_ENABLED`
 and open only to the approved accounts in `PREVIEW_APPROVED_EMAILS` (`lib/workflowsAccess.ts`);
 anyone else has no Workflows card on Apply, and `/workflows` redirects them to
-Today. Data Sources is open to everyone. The word *Cowork* is on no screen;
+Today. Tools and Data Sources are open only to `TOOLS_APPROVED_EMAILS` (`lib/toolsAccess.ts`, 2026-12-19): anyone else has no Tools card or search results, and `/tools…` and `/data-sources…` redirect to Apply. The word *Cowork* is on no screen;
 the code keeps its `cowork*` names.
 
 **Decided 2026-11-29, not built** (roadmap §3.4: A14, A15, X12): Workflows is the product for

@@ -117,6 +117,9 @@ const { Component: League, preload: loadLeague } = lazyRoute(() => import('@/pag
 const { Component: Stickers, preload: loadStickers } = lazyRoute(() => import('@/pages/Stickers'))
 const { Component: Notifications, preload: loadNotifications } = lazyRoute(() => import('@/pages/Notifications'))
 const { Component: About, preload: loadAbout } = lazyRoute(() => import('@/pages/About'))
+// Reader reports (docs/verification.md): the reader's own, and an admin's inbox.
+const { Component: YourReports, preload: loadYourReports } = lazyRoute(() => import('@/pages/YourReports'))
+const { Component: ReportInbox, preload: loadReportInbox } = lazyRoute(() => import('@/pages/ReportInbox'))
 const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pages/Search'))
 const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
 const { Component: Games, preload: loadGames } = lazyRoute(() => import('@/pages/Games'))
@@ -176,6 +179,8 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you/stickers') return loadStickers()
   if (route === '/you/notifications') return loadNotifications()
   if (route === '/you/about' || route.startsWith('/you/about/')) return loadAbout()
+  if (route === '/you/reports') return loadYourReports()
+  if (route.startsWith('/you/reports/inbox')) return loadReportInbox()
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
   if (route === '/practice/history') return loadQuizHistory()
@@ -621,6 +626,9 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you/notifications" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Notifications /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about/:section" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
+                <Route path="/you/reports" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><YourReports /></Suspense></ErrorBoundary>} />
+                <Route path="/you/reports/inbox" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><ReportInbox /></Suspense></ErrorBoundary>} />
+                <Route path="/you/reports/inbox/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><ReportInbox /></Suspense></ErrorBoundary>} />
                 <Route path="/upgrade" element={<Suspense fallback={<WikiFallback />}><Upgrade /></Suspense>} />
                 {/* The Store: real products, each bought on its seller's own
                     page. The gem shop is a corner of it. */}

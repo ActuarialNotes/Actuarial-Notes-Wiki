@@ -5,17 +5,17 @@ import {
   Calculator,
   CalendarClock,
   FileDiff,
-  Globe,
   HelpCircle,
   ImageOff,
   Link2Off,
+  Lock,
+  Mail,
   MessageCircle,
   Puzzle,
-  ScanSearch,
   Send,
   Sigma,
   Type,
-  Wrench,
+  Users,
   X,
   XCircle,
   type LucideIcon,
@@ -24,7 +24,6 @@ import { Popup } from '@/components/ui/Popup'
 import { OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
 import { CheckMark } from '@/components/CheckMark'
-import { TickBox } from '@/components/ui/TickBox'
 import { NavProgressBar } from '@/components/NavProgressBar'
 import { useContentReports } from '@/hooks/useContentReports'
 import {
@@ -47,12 +46,10 @@ import { playSound } from '@/lib/soundEngine'
  * A student working a question line by line is the best-placed error detector
  * this project has, so the form asks them for as little as it can: three pages,
  * one decision each. What kind of problem it is; what's wrong, in their own
- * words; and whether their name goes on it. The last page shows the report
- * exactly as it will be published and says what happens to it next — it is
- * appended to the page's *public* fact-check log and read in full by the next
- * review — and Send stays off until the reader has agreed to that. A reader
- * deciding whether to put their name on something should know where it goes
- * before it goes there, not find out from the thank-you.
+ * words; and the report as it will be sent, with what happens to it next. A
+ * report is private when sent. It is answered on You › Your reports and by
+ * email, and only then is the reader asked whether to publish it
+ * (`pages/YourReports.tsx`, `lib/reportReplies.ts`).
  *
  * The categories, the steps and the credit name are data, in `lib/reportIssue.ts`.
  */
@@ -97,12 +94,10 @@ const STEP_SEGMENTS = [
 /** Past this many characters the count appears; below it, it's only noise. */
 const SHOW_COUNT_FROM = REPORT_MAX_LENGTH - 500
 
-// Anonymous by default: the log is a public repository, so putting a name on
-// a report is the thing a reader opts into, not out of.
-const EMPTY_DRAFT: ReportDraft = { category: null, body: '', anonymous: true, consent: false }
+const EMPTY_DRAFT: ReportDraft = { category: null, body: '' }
 
 export function ReportIssueModal({ open, onClose, contentPath, contentName, onSent }: ReportIssueModalProps) {
-  const { submit, submitting, error, submitted, reset, canReport, creditName } = useContentReports()
+  const { submit, submitting, error, submitted, reset, canReport } = useContentReports()
   const [stepIndex, setStepIndex] = useState(0)
   const [draft, setDraft] = useState<ReportDraft>(EMPTY_DRAFT)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -113,8 +108,6 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
   const step = REPORT_STEPS[stepIndex]
   const categories = useMemo(() => reportCategoriesFor(contentPath), [contentPath])
   const chosen = reportCategory(draft.category)
-  // No name on the account means nothing to credit, whatever the box says.
-  const anonymous = draft.anonymous || !creditName
 
   useEffect(() => {
     if (!open) return
@@ -142,12 +135,7 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
   if (!open) return null
 
   function update(patch: Partial<ReportDraft>) {
-    setDraft((d) => {
-      const nextDraft = { ...d, ...patch }
-      // Consent is to *this* report. Change what it says and it is asked again.
-      if (patch.body !== undefined || patch.category !== undefined) nextDraft.consent = false
-      return nextDraft
-    })
+    setDraft((d) => ({ ...d, ...patch }))
   }
 
   function goNext() {
@@ -160,7 +148,7 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
 
   function send() {
     if (!canContinue('send', draft) || !draft.category || submitting) return
-    void submit({ contentPath, body: draft.body, category: draft.category, anonymous })
+    void submit({ contentPath, body: draft.body, category: draft.category })
       .then((sent) => { if (sent) onSent?.(sent) })
   }
 
@@ -203,8 +191,7 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
           <div className="space-y-3 py-4 text-center">
             <CheckMark className="mx-auto h-8 w-8 text-foreground" />
             <p className="text-[15px]">
-              Thank you. It's listed on this page's Fact Check as Being reviewed, and
-              will be added to its public log and read in full at the next review.
+              Thank you. You’ll get a reply under You › Your reports and by email.
             </p>
           </div>
         ) : step === 'category' ? (
@@ -269,46 +256,28 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
           </div>
         ) : (
           <div className="space-y-4">
-            {/* The report exactly as it will appear in the log — what the
-                reader is agreeing to publish, not a description of it. */}
             <figure className="rounded-[18px] border border-border p-4">
               {chosen && <CategoryPill category={chosen.value} label={chosen.label} />}
               <blockquote className="mt-2 line-clamp-5 whitespace-pre-wrap break-words text-[15px]">
                 {draft.body.trim()}
               </blockquote>
-              <figcaption className="mt-2 text-[13px]">
-                — {anonymous ? 'Anonymous' : creditName}
-              </figcaption>
             </figure>
-
-            <CheckRow
-              checked={anonymous}
-              disabled={!creditName}
-              onToggle={() => update({ anonymous: !draft.anonymous })}
-              detail={creditName ? undefined : 'No display name is set on your account'}
-            >
-              Report anonymously
-            </CheckRow>
 
             <section aria-label="What happens next">
               <h3 className="mb-2 text-[15px] font-semibold">What happens next</h3>
               <ol className="space-y-2.5">
-                <NextStep icon={Globe} title="It's published">
-                  Added to this page's public fact-check log on GitHub. Your email and account
-                  are never included, so leave out anything private.
+                <NextStep icon={Lock} title="It stays private">
+                  Only you and Actuarial Notes can see it.
                 </NextStep>
-                <NextStep icon={ScanSearch} title="It's reviewed">
-                  The next fact-check review reads it in full and checks it against the source.
+                <NextStep icon={Mail} title="You get a reply">
+                  We check it against the source and reply under You › Your reports and by email.
                 </NextStep>
-                <NextStep icon={Wrench} title="It's fixed if it holds up">
-                  A confirmed problem is corrected, and shows up in this page's Fact Check record.
+                <NextStep icon={Users} title="You choose whether to publish it">
+                  If it helps other readers, the reply asks whether to add your report to this
+                  page’s Fact Check record, with your name or without it.
                 </NextStep>
               </ol>
             </section>
-
-            <CheckRow checked={draft.consent} onToggle={() => update({ consent: !draft.consent })}>
-              I agree to this report being published as shown
-            </CheckRow>
 
             {error && (
               <p className="text-[13px] text-destructive" role="alert">{error}</p>
@@ -368,44 +337,6 @@ function CategoryPill({ category, label }: { category: ReportCategory; label: st
       <Icon className="h-3.5 w-3.5" aria-hidden />
       {label}
     </span>
-  )
-}
-
-/** A checkbox drawn with the app's check mark — the same row the quiz settings menu ticks. */
-function CheckRow({
-  checked,
-  onToggle,
-  disabled,
-  detail,
-  children,
-}: {
-  checked: boolean
-  onToggle: () => void
-  disabled?: boolean
-  /** A line under the label, for why a locked row is locked. */
-  detail?: string
-  children: ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={checked}
-      disabled={disabled}
-      data-sound="tick"
-      onClick={onToggle}
-      className={cn(
-        'flex w-full items-start gap-3 rounded-[18px] border border-border px-4 py-3 text-left text-[15px] transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        disabled ? 'cursor-not-allowed opacity-60' : 'hover:bg-foreground/5',
-      )}
-    >
-      <TickBox state={checked ? 'all' : 'none'} />
-      <span className="min-w-0 flex-1">
-        <span className="block font-semibold leading-snug">{children}</span>
-        {detail && <span className="block text-[13px]">{detail}</span>}
-      </span>
-    </button>
   )
 }
 

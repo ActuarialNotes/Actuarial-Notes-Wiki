@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
+import type { SentReport } from '@/lib/reportIssue'
 
 // The panel's Report button reaches Supabase through the report modal.
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
@@ -124,33 +126,49 @@ describe('SentReports', () => {
     reporterName: null,
     createdAt: '2026-12-14T07:35:00Z',
     inLog: false,
+    outcome: null,
+    reply: null,
+    repliedAt: null,
+    askPublish: false,
+    publishChoice: null,
+    replySeen: false,
   }
+  const draw = (reports: SentReport[], now?: Date) =>
+    renderToStaticMarkup(<MemoryRouter><SentReports reports={reports} now={now} /></MemoryRouter>)
 
   it('lists a sent report straight away, tagged Being reviewed', () => {
-    const html = renderToStaticMarkup(<SentReports reports={[report]} />)
+    const html = draw([report])
     expect(html).toContain('Your reports')
     expect(html).toContain('Being reviewed')
     expect(html).toContain('Wrong answer')
     expect(html).toContain('I get C, not B.')
-    expect(html).toContain('14 Dec 2026 · Anonymous')
+    expect(html).toContain('14 Dec 2026')
+    expect(html).toContain('href="/you/reports?report=r1"')
+  })
+
+  it('shows the reply, tagged with what was done, and no estimate', () => {
+    const html = draw([{ ...report, outcome: 'fixed', reply: 'Added the missing step.', repliedAt: '2026-12-15T00:00:00Z' }])
+    expect(html).toContain('Fixed')
+    expect(html).toContain('Added the missing step.')
+    expect(html).toContain('Open the reply')
+    expect(html).not.toContain('progressbar')
   })
 
   it('gives a waiting report an estimate and a bar, and a recorded one neither', () => {
-    const waiting = renderToStaticMarkup(
-      <SentReports reports={[report]} now={new Date('2026-12-16T07:35:00Z')} />)
+    const waiting = draw([report], new Date('2026-12-16T07:35:00Z'))
     expect(waiting).toContain('Estimated · About 5 days left')
     expect(waiting).toContain('role="progressbar"')
-    const recorded = renderToStaticMarkup(<SentReports reports={[{ ...report, inLog: true }]} />)
+    const recorded = draw([{ ...report, inLog: true }])
     expect(recorded).not.toContain('progressbar')
   })
 
   it('says In the record once the report is in the log', () => {
-    const html = renderToStaticMarkup(<SentReports reports={[{ ...report, inLog: true }]} />)
+    const html = draw([{ ...report, inLog: true }])
     expect(html).toContain('In the record')
     expect(html).not.toContain('Being reviewed')
   })
 
   it('draws nothing when the reader has sent none', () => {
-    expect(renderToStaticMarkup(<SentReports reports={[]} />)).toBe('')
+    expect(draw([])).toBe('')
   })
 })

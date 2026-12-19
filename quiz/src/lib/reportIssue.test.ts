@@ -116,7 +116,7 @@ describe('reportCreditName', () => {
 })
 
 describe('canContinue', () => {
-  const empty: ReportDraft = { category: null, body: '', anonymous: true, consent: false }
+  const empty: ReportDraft = { category: null, body: '' }
 
   it('runs the three pages in order', () => {
     expect(REPORT_STEPS).toEqual(['category', 'details', 'send'])
@@ -132,15 +132,13 @@ describe('canContinue', () => {
     expect(canContinue('details', { ...empty, category: 'typo', body: 'teh' })).toBe(true)
   })
 
-  it('never sends without consent', () => {
-    const ready: ReportDraft = { category: 'typo', body: 'teh', anonymous: true, consent: false }
-    expect(canContinue('send', ready)).toBe(false)
-    expect(canContinue('send', { ...ready, consent: true })).toBe(true)
+  it('sends a whole report, with nothing to agree to: it is private until the reader chooses', () => {
+    expect(canContinue('send', { category: 'typo', body: 'teh' })).toBe(true)
   })
 
-  it('never sends a report with a hole in it, whatever the consent', () => {
-    expect(canContinue('send', { ...empty, consent: true })).toBe(false)
-    expect(canContinue('send', { ...empty, body: 'teh', consent: true })).toBe(false)
+  it('never sends a report with a hole in it', () => {
+    expect(canContinue('send', empty)).toBe(false)
+    expect(canContinue('send', { ...empty, body: 'teh' })).toBe(false)
   })
 })
 
@@ -160,6 +158,19 @@ describe('sent reports', () => {
     expect(report).toMatchObject({ category: 'wrong answer', inLog: false, reporterName: null })
     expect(sentReportStatus(report)).toEqual({ label: 'Being reviewed', tone: 'amber' })
     expect(sentReportStatus({ inLog: true }).label).toBe('In the record')
+  })
+
+  it('reads the reply, and tags a replied report with what was done', () => {
+    const report = sentReportFromRow({
+      ...row, outcome: 'not a mistake', reply: 'B is right.', replied_at: '2026-12-15T00:00:00Z',
+      ask_publish: true, publish_choice: 'anon', reply_seen_at: null,
+    })
+    expect(report).toMatchObject({ outcome: 'not a mistake', reply: 'B is right.', askPublish: true, publishChoice: 'anon', replySeen: false })
+    expect(sentReportStatus(report)).toEqual({ label: 'Not a mistake', tone: 'grey' })
+  })
+
+  it('reads a row from a database without the reply columns as unanswered', () => {
+    expect(sentReportFromRow(row)).toMatchObject({ outcome: null, reply: null, repliedAt: null, askPublish: false, publishChoice: null })
   })
 
   it('drops a category the app no longer offers rather than inventing a label', () => {

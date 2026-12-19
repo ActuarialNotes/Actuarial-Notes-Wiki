@@ -782,6 +782,39 @@ class ReaderReportTests(TempVault):
         self.S.append_report(self.report(reporter_name=None))
         self.assertEqual(self.log_for(self.rel).entries[0].author, "human:anon")
 
+    def test_a_reader_who_chose_anonymous_is_authored_anon_whatever_their_name(self) -> None:
+        self.S.append_report(self.report(publish_choice="anon"))
+        self.assertEqual(self.log_for(self.rel).entries[0].author, "human:anon")
+
+    def test_a_reader_who_chose_their_name_is_credited_by_it(self) -> None:
+        self.S.append_report(self.report(publish_choice="named"))
+        self.assertEqual(self.log_for(self.rel).entries[0].author, "human:Jordan-T")
+
+    def test_the_reply_travels_with_the_report(self) -> None:
+        self.S.append_report(self.report(publish_choice="anon", outcome="fixed", reply="Added the missing step.\nThanks."))
+        entry = self.log_for(self.rel).entries[0]
+        self.assertEqual(entry.fields["reply_outcome"], "fixed")
+        self.assertEqual(entry.fields["reply"], "Added the missing step. Thanks.")
+        problems = C.check_log_file(V.log_path_for(self.rel, self.root))
+        self.assertEqual([p.message for p in problems], [])
+
+    def test_only_reports_the_reader_chose_to_publish_are_read_from_a_file(self) -> None:
+        import json, tempfile, io, contextlib, sys as _sys
+        rows = [dict(id=f"r{i}", content_path=self.rel, reporter_name=None, locus=None, body="b",
+                     severity="typo", created_at="2026-12-01T00:00:00Z", publish_choice=c)
+                for i, c in enumerate(["private", None, "anon"])]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(rows, fh)
+        argv = _sys.argv
+        _sys.argv = ["sync_reports.py", "--from-json", fh.name, "--dry-run"]
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                self.S.main()
+        finally:
+            _sys.argv = argv
+        self.assertIn("1 unsynced report(s)", out.getvalue())
+
     def test_contact_details_are_stripped_on_the_way_into_a_public_repo(self) -> None:
         self.S.append_report(self.report(body="Reach me at reader@example.com about this."))
         note = self.log_for(self.rel).entries[0].fields["note"]

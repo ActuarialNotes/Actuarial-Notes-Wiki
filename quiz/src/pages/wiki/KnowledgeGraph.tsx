@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Maximize2, Minus, MoreHorizontal, Plus, Search, X } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Plus, Search, X } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -179,8 +179,23 @@ export default function KnowledgeGraph() {
     [nodes, query],
   )
   const closeFind = () => { setFinding(false); setQuery('') }
-  const goTo = (i: number) => { select(i); closeFind(); canvas.current?.centre(i) }
-  const pick = (i: number | null) => { select(i); if (i !== null) canvas.current?.centre(i) }
+  // The concepts walked through, newest last: the card's back arrow returns along them.
+  const [trail, setTrail] = useState<number[]>([])
+  const [linksOpen, setLinksOpen] = useState(false)
+  const pick = (i: number | null) => {
+    if (i === null) { setTrail([]); setLinksOpen(false) }
+    else if (selected !== null && i !== selected) setTrail(t => [...t, selected].slice(-50))
+    select(i)
+    if (i !== null) canvas.current?.centre(i)
+  }
+  const goTo = (i: number) => { pick(i); closeFind() }
+  const stepBack = () => {
+    const prev = trail[trail.length - 1]
+    if (prev === undefined) return
+    setTrail(t => t.slice(0, -1))
+    select(prev)
+    canvas.current?.centre(prev)
+  }
 
   // More: the two options that change what is drawn.
   const [more, setMore] = useState(false)
@@ -335,7 +350,19 @@ export default function KnowledgeGraph() {
           <button type="button" aria-label="Fit to screen" className={cn(ROUND_BUTTON, 'border-t border-border')} onClick={() => canvas.current?.fit()}><Maximize2 className="h-4 w-4" /></button>
         </div>
         {selected !== null && (
-          <NodeCard node={selected} adj={adj} shown={shown} levels={levels} today={today} onClose={() => select(null)} />
+          <NodeCard
+            node={selected}
+            adj={adj}
+            shown={shown}
+            levels={levels}
+            today={today}
+            previous={trail.length > 0 ? trail[trail.length - 1] : null}
+            linksOpen={linksOpen}
+            onToggleLinks={() => setLinksOpen(v => !v)}
+            onPick={pick}
+            onBack={stepBack}
+            onClose={() => pick(null)}
+          />
         )}
       </div>
 
@@ -391,9 +418,11 @@ function NodeMark({ node, levels, today }: { node: number; levels: readonly Mast
   return <LevelSquare state={levels[node]} size="sm" today={today.has(node)} />
 }
 
-/** The picked node, as one card at the foot of the map: its name, level and links, Read and Practice. */
+/** The picked node, as one card at the foot of the map: its name, level and links, Read and Practice.
+ *  Its links unfold into a list, and a row picked moves the map to that concept, so the reader can
+ *  walk from concept to concept; the back arrow returns to the one before. */
 function NodeCard({
-  node, adj, shown, levels, today, onClose,
+  node, adj, shown, levels, today, previous, linksOpen, onToggleLinks, onPick, onBack, onClose,
 }: {
   node: number
   adj: readonly (readonly number[])[]
@@ -401,39 +430,96 @@ function NodeCard({
   shown: ReadonlySet<number>
   levels: readonly MasteryState[]
   today: ReadonlySet<number>
+  /** The concept the reader came from, for the back arrow. */
+  previous: number | null
+  linksOpen: boolean
+  onToggleLinks: () => void
+  onPick: (node: number) => void
+  onBack: () => void
   onClose: () => void
 }) {
   const path = graph.paths[node]
   const name = nodeName(path)
   const concept = nodeKind(path) === 'concept'
-  const linked = adj[node].filter(j => shown.has(j) && nodeKind(graph.paths[j]) === 'concept')
+  const linked = useMemo(
+    () => adj[node]
+      .filter(j => shown.has(j) && nodeKind(graph.paths[j]) === 'concept')
+      .sort((a, b) => nodeName(graph.paths[a]).localeCompare(nodeName(graph.paths[b]))),
+    [adj, node, shown],
+  )
   const known = linked.filter(j => isLearned(levels[j])).length
+  const list = useRef<HTMLUListElement>(null)
+  // A new concept's links start at the top of the list.
+  useEffect(() => { list.current?.scrollTo({ top: 0 }) }, [node])
   const read = () => {
     if (concept) openConceptOverlay([name])
     else { const ref = pathToEntryRef(path); if (ref) openPagesOverlay([ref]) }
   }
+  const open = linksOpen && linked.length > 0
   return (
     <div
-      className="absolute inset-x-3 bottom-3 flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-foreground bg-ground p-[18px] pb-[max(1.125rem,env(safe-area-inset-bottom))] lg:left-auto lg:right-4 lg:bottom-4 lg:w-[380px]"
+      className="absolute inset-x-3 bottom-3 flex max-h-[calc(100%-1.5rem)] flex-col gap-3.5 rounded-3xl border-[1.5px] border-foreground bg-ground p-[18px] pb-[max(1.125rem,env(safe-area-inset-bottom))] lg:left-auto lg:right-4 lg:bottom-4 lg:w-[380px]"
       data-testid="knowledge-graph-node"
     >
       <div className="flex items-start gap-2">
+        {previous !== null && (
+          <button
+            type="button"
+            aria-label={`Back to ${nodeName(graph.paths[previous])}`}
+            onClick={onBack}
+            className="-ml-2.5 -mt-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]"
+            data-testid="knowledge-graph-node-back"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <h2 className="text-xl font-bold leading-tight">{name}</h2>
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <NodeMark node={node} levels={levels} today={today} />
             <span>
               {concept ? MASTERY_LABEL[levels[node]] : 'Resource'}
               {today.has(node) && ' \u00b7 in today\u2019s plan'}
-              {linked.length > 0 && ` \u00b7 ${linked.length} linked, ${known} learned`}
             </span>
-          </p>
+            {linked.length > 0 && (
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={onToggleLinks}
+                className="-my-1 inline-flex min-h-8 items-center gap-1 rounded-full font-semibold text-foreground underline decoration-1 underline-offset-4 hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                data-testid="knowledge-graph-links"
+              >
+                {linked.length} linked, {known} learned
+                <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden />
+              </button>
+            )}
+          </div>
         </div>
         <button type="button" aria-label="Close" onClick={onClose} className="-mr-2.5 -mt-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]">
           <X className="h-5 w-5" />
         </button>
       </div>
-      <div className="flex gap-2.5">
+      {open && (
+        <ul
+          ref={list}
+          aria-label={`Linked to ${name}`}
+          className="-mx-[18px] min-h-0 flex-1 overflow-y-auto overscroll-contain border-y border-border"
+          style={{ maxHeight: '40dvh' }}
+          data-testid="knowledge-graph-links-list"
+        >
+          {linked.map(j => (
+            <li key={j}>
+              <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(j)} data-result>
+                <NodeMark node={j} levels={levels} today={today} />
+                <span className="min-w-0 flex-1 truncate">{nodeName(graph.paths[j])}</span>
+                <span className="shrink-0 text-[13px] text-muted-foreground">{MASTERY_LABEL[levels[j]]}</span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex shrink-0 gap-2.5">
         <button
           type="button"
           onClick={read}

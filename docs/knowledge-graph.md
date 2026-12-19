@@ -78,6 +78,12 @@ filled button, `PracticeButton`). Read opens the page in the concept popup over 
 (`openConceptOverlay` / `openPagesOverlay`), so the map stays. Tapping a neighbour walks the graph;
 a tap on the ground, or the card's close, clears the pick.
 
+"34 linked, 12 learned" is a button (2026-12-19): it unfolds the linked concepts as rows in the card,
+A to Z, each with its level square and level. A row tapped picks that concept and centres the map on
+it, and the list stays open on the new concept's links, so the reader walks the graph from the list.
+Every move from one concept to another (a row, a tap on the map, Find) is kept as a trail, and a back
+arrow on the card returns along it; closing the card clears it.
+
 **Find** (the magnifier) turns the top row into a field that searches what is in view (the
 `appSearch.ts` ranking); Enter or a tap picks and centres a result. On a phone the map is pinched
 and dragged, and a second tap on the ground fits it again; a wide screen keeps zoom in / out / fit
@@ -141,5 +147,5 @@ at the top right.
 3. **Unlinked concepts**: on a ring at the edge.
 4. **Names**: the most-linked concepts at rest; a picked node and its neighbours. (Earlier the same
    day: only on hover or selection, which left a phone with no names at all.)
-5. **A picked concept**: one card with Read and Practice. Which exams it is on, its neighbours as
-   rows and Next to learn are not shown.
+5. **A picked concept**: one card with Read and Practice. Which exams it is on and Next to learn
+   are not shown. Its neighbours as rows came back on 2026-12-19, folded under the "linked" count.

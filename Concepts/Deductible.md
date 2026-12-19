@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3f3e0da9d0ce150719315bdb2052b41071c01b1931fd05db8b957b29dff57bce
+  content_hash: sha256:125bae63e4acbe4606276a9f52c2142a5558659fb8d625cc6d163eb47f3060d3
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 ordinary deductible, moral hazard, Y^L=(X-d)+, Y^P, F_YL, E(Y^L)=int_d^inf S, E(Y^P)=E(Y^L)/(1-F(d)), LER, exponential memoryless per payment; §3.4.2 X^u, Pr(Y=u)=1-F(u), E[(X^u)^k]=int_0^u x^k f + u^k(1-F(u)) = int_0^u k x^(k-1) S; §3.4.3 coinsurance alpha after deductible and limit, Y^L=alpha[(X^u)-(X^d)], maximum payment alpha(u-d) with u the maximum covered loss; inflation (1+r)X with d and u unchanged; exercise 'maximum covered loss of 25 (policy limit 20)' with deductible 5, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -16,7 +16,7 @@ verification:
     - "CAS Exam MAS-I Content Outline 2026 (re-issued), A task 'Calculate limited expected value' (PDF p.4); Tse sections 1.1, 2.2-2.5 (PDF p.6); 'loss elimination' not in the document, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "CAS Exam 7 Content Outline, Fall 2026 (re-issued), Siewert, A Model for Reserving Workers Compensation High Deductibles (PDF pp.2, 4), sha256:e95df415e1a47597af75da3b67ebac19b46b7d188c2dc9bfc7f8704b48118c21 — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf"
     - "CAS DISC-IA course outline, 3.d Applying Coinsurance and other Insurance to Value Provisions; 3.e Applying Property Insurance Limits and Deductibles; 5.e Examining HO-3 Property Conditions (PDF pp.2-3), sha256:e9ce8e88d95d49d9154b6aac841f04fec43c68392171d59ca1fca10b058dd50b — https://www.casact.org/sites/default/files/2022-12/DISC_IA.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Deductible.md
 ---
@@ -139,6 +139,6 @@ Inflate the loss first, then apply the deductible.
 
 ## Deductibles on other exams
 
-- **FAM, MAS-I and ASTAM** add the [[Loss Elimination Ratio|loss elimination ratio]], $\frac{E[X \wedge d]}{E[X]}$.
+- **FAM and ASTAM** add the [[Loss Elimination Ratio|loss elimination ratio]], $\frac{E[X \wedge d]}{E[X]}$.
 - **Exam 5 and the DISCs** state some deductibles as a percentage of the amount insured. For example, a 5% deductible on a home insured for \$500,000 is equivalent to a flat \$25,000 deductible.
 - **Exam 5 and Exam 7** price and reserve deductible policies. The rating procedure is on [[Deductible Rating]].

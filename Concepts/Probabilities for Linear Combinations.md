@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7b70742961d945274cabcd55e48ad2ddd1cce5832724049cce775c77b825d885
+  content_hash: sha256:3e1273ad9bb917f1545753c0b14b111c55807bd299d4ebc2a1316dbfb59bfe6f
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Def. 7.1 convolution m3(j)=sum_k m1(k)m2(j-k) (PDF p.294); Thm 7.1 (PDF p.299); Ex. 7.5 sum of independent normals normal with mean mu1+mu2 and variance s1^2+s2^2 (PDF p.302); Thms 9.4 and 9.6 CLT for independent variables with a common distribution with mean mu and variance sigma^2 (PDF pp.351, 365), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.4 The Poisson Distribution: N+M Poisson with parameter a+b for independent Poisson(a), Poisson(b), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
@@ -12,7 +12,7 @@ verification:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.4 Joint Distributions: P[(X,Y) in A] as the integral of the joint density over A, sha256:2192ffa7b60a3d5e969c74398a7c539483ce8d4e484febd66b251b19897f1f98 — https://www.randomservices.org/random/dist/Joint.html"
     - "SOA Exam P normal distribution table (rev. 4/29/21), Phi(0.71)=0.7611, Phi(1.00)=0.8413 (PDF p.1), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: amount an insurer pays given policy information incl. deductibles, coinsurance percentages, benefit limits, inflation (PDF p.3); Topic 3 Multivariate Random Variables outcomes (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Probabilities for Linear Combinations.md
 ---
@@ -73,7 +73,7 @@ A probability for $L$ is found by standardizing it, subtracting its mean and div
 > [!trap] Adding standard deviations
 > Variances add, standard deviations don't. Adding $30 + 40 = 70$ as the standard deviation of the total gives $P(Z > 0.71) = 0.2389$ in place of 0.1587.
 
-For a sum of many independent random variables of any distribution, the [[Central Limit Theorem]] makes the sum approximately normal. That is the [[Normal Approximation|normal approximation]].
+For a sum of many independent random variables with the same distribution and a finite variance, the [[Central Limit Theorem]] makes the sum approximately normal. That is the [[Normal Approximation|normal approximation]].
 
 ## Sums of continuous random variables
 

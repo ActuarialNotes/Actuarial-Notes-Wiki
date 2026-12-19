@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:27fab4535916bba2222dc4832deded319dd553dcdafc338d228116066a006f18
+  content_hash: sha256:fb332e2025e68135ab4ebb33b61a995ec3f8db6b2d46b920a9766ba05499bb1f
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.1 claim: demand to the insurer for indemnification; claimant an insured or a third party alleging injuries or damages covered by the policy; date of loss or accident date; report date; IBNR; open, closed, re-opened (PDF pp.14-15); loss: amount of compensation paid or payable to the claimant under the terms of the policy; case reserve (PDF p.15), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), claim life cycle: reported, open, closed and reopened claims; IBNR (PDF pp.20-21), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -16,7 +16,7 @@ verification:
     - "ISO Homeowners 3 Special Form HO 00 03 05 11 (Munich Re copy), Section I Conditions B.8 signed, sworn proof of loss (PDF p.14); I. Our Option, 30 days, like kind and quality; J. Loss Payment, 60 days after proof of loss and agreement, final judgment or appraisal award (PDF p.16), sha256:327bfafeb851d314170233bed729ffddc9a4dec97a8cfe089bf73f2611bf2685 — https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
     - "ISO Building and Personal Property Coverage Form CP 00 10 10 12, Coinsurance and loss payment examples: deductible subtracted, then the lesser of the result and the Limit of Insurance, sha256:b46b0929e7effc6cfcfde0493f5a363dc32053b3afd56632776432f596a1e106 — https://www.propertyinsurancecoveragelaw.com/wp-content/uploads/2017/05/CP00101012-1.pdf"
     - "CAS DISC-IA course outline, 3.d Applying Coinsurance and other Insurance to Value Provisions; 3.e Applying Property Insurance Limits and Deductibles; 5.e Examining HO-3 Property Conditions (PDF pp.2-3), sha256:e9ce8e88d95d49d9154b6aac841f04fec43c68392171d59ca1fca10b058dd50b — https://www.casact.org/sites/default/files/2022-12/DISC_IA.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claim.md
 ---
@@ -34,7 +34,7 @@ A claim comes with its own terms:
 >
 > > [!answer]-
 > > - The homeowner's demand that the insurer pay for the repairs is the claim.
-> > - The 18,000 the policy pays for is the loss, before any deductible.
+> > - The loss is what the policy pays for the repairs: the 18,000, less any deductible.
 > > - The accident date is 3 March, the day of the fire. The report date is 10 March.
 
 ## Aggregate claims

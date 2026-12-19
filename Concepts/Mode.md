@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c06ec5e808b70d19478e0ca9e261c49a0dbff0fbc3685a61caec1a398316bfd2
+  content_hash: sha256:d798e150d712f6452f402162c84f5ec148603d98cadd10c5a9412cded93aca9c
   sources:
     - "Siegrist (randomservices.org), 3.1 Discrete Distributions, an x that maximizes f is a mode, sha256:5e0c93156553d2ef42ae0822655df7b395f7b555f4e9940c2519be1ad294fc04 — https://www.randomservices.org/random/dist/Discrete.html"
     - "Siegrist (randomservices.org), 3.2 Continuous Distributions, an x that maximizes f is a mode, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
@@ -16,7 +16,7 @@ verification:
     - "Siegrist (randomservices.org), 5.8 The Gamma Distribution, mode at k-1 for shape k>1, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
     - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.2.1 Gamma mode = θ(α-1), PDF p.9; A.3.3.1 Exponential mode = 0, PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mode.md
 ---
@@ -36,7 +36,7 @@ For a [[Discrete Random Variable|discrete]] $X$, the mode is the most likely val
 
 ## The mode of a discrete distribution
 
-The probabilities of a discrete distribution rise while the ratio of each probability to the one before it is above 1:
+When the probabilities of a discrete distribution first rise and then fall, as the Poisson's and the binomial's do, they rise while the ratio of each probability to the one before it is above 1:
 
 > $$\frac{f(k)}{f(k-1)} > 1$$
 
@@ -53,7 +53,7 @@ For a [[Binomial Distribution|binomial]] with $n$ trials and success probability
 
 - When $(n + 1)p$ is a whole number, $(n + 1)p - 1$ is a mode as well.
 
-For a [[Geometric Distribution|geometric]] distribution, each probability is $1 - p$ times the one before it, so the probabilities only decrease. Its mode is the smallest value in its support, whatever $p$ is.
+For a [[Geometric Distribution|geometric]] distribution, each probability is $1 - p$ times the one before it, so the probabilities only decrease. Its mode is the smallest value in its support, whatever $p$ is. The ratio rule needs probabilities that rise and then fall: for probabilities 0.4, 0.1, 0.2 and 0.3 on 0, 1, 2 and 3, the last ratio of at least 1 is at 3, but the mode is 0.
 
 > [!example]- A fleet's monthly claim count $N$ is Poisson with mean 3.4. What is the most likely number of claims? {Example}
 > Each probability is the one before it times $\frac{3.4}{k}$:

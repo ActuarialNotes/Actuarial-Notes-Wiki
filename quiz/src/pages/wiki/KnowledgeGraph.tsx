@@ -339,7 +339,9 @@ export default function KnowledgeGraph() {
             testId="knowledge-graph-exam"
             className={TOP_ROW_EDGES}
             profile={false}
-            desk
+            // On a wide screen the rail already names the exam in focus: the row names the exam
+            // only when the graph shows another (a visit, or Exam P for a reader with none).
+            desk={!!exam && exam.key !== activeKey}
           >
             <button
               type="button"

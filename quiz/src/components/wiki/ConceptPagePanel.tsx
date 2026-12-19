@@ -17,6 +17,7 @@ import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
+import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 
 // The Assumptions Bank's card for a resource page (docs/assumptions-bank.md),
@@ -286,6 +287,7 @@ export function ConceptPagePanel({
                   {listenView ? 'Stop listening' : 'Listen'}
                 </MoreRow>
                 {pastPapers.row(close)}
+                {entry.kind === 'concept' && <SpotlightRows />}
               </>
             )}
           />
@@ -410,6 +412,8 @@ export function ConceptPagePanel({
                   return true
                 }}
                 factCheckMarks={factCheck.marks}
+                spotlight={entry.kind === 'concept'}
+                spotlightScroll={bodyRef}
               />
             </>
           )

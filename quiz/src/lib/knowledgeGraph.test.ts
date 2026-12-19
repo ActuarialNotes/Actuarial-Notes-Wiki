@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import {
+  conceptGraphHref,
   adjacency,
   buildKnowledgeGraph,
   convexHull,
@@ -211,5 +212,15 @@ describe('groups', () => {
     expect(hull).toHaveLength(4)
     expect(hull).toEqual(expect.arrayContaining([[0, 0], [2, 0], [2, 2], [0, 2]]))
     expect(convexHull([[1, 1], [0, 0]])).toEqual([[0, 0], [1, 1]])
+  })
+})
+
+describe('conceptGraphHref', () => {
+  it('opens a concept on its exam, selected', () => {
+    expect(conceptGraphHref('Pure Premium', 'CAS-5'))
+      .toBe('/wiki/graph?exams=CAS-5&node=Concepts%2FPure+Premium.md')
+  })
+  it('opens a concept on no syllabus on the whole vault', () => {
+    expect(conceptGraphHref('Bayes Theorem')).toBe('/wiki/graph?view=everything&node=Concepts%2FBayes+Theorem.md')
   })
 })

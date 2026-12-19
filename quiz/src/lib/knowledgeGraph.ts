@@ -412,6 +412,18 @@ export function readExams(value: string | null): string[] {
 /** The graph's address: a row of Study Guides' home. */
 export const KNOWLEDGE_GRAPH_PATH = '/wiki/graph'
 
+/**
+ * A concept on the graph: its node selected and centred, on the exam it is
+ * read for (a visit, `?exams=`), or on the whole vault for a concept on no syllabus.
+ */
+export function conceptGraphHref(name: string, examKey?: string | null): string {
+  const params = new URLSearchParams()
+  if (examKey) params.set('exams', examKey)
+  else params.set('view', 'everything')
+  params.set('node', `Concepts/${name}.md`)
+  return `${KNOWLEDGE_GRAPH_PATH}?${params.toString()}`
+}
+
 const STRIP_ORDER: readonly MasteryState[] = ['level3', 'level2', 'level1', 'forgotten', 'new']
 
 /**

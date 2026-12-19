@@ -6,13 +6,13 @@ import { useMemo } from 'react'
 import { Waypoints } from 'lucide-react'
 import { ListRow } from '@/components/ui/ListPanel'
 import { LevelSquare } from '@/components/LevelSquare'
-import { latestMasteryStates, type ConceptMasteryRecord } from '@/lib/mastery'
+import { bestMasteryStates, type ConceptMasteryRecord } from '@/lib/mastery'
 import { KNOWLEDGE_GRAPH_PATH, levelStrip } from '@/lib/knowledgeGraph'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 
 export function KnowledgeGraphListRow({ records, exam }: { records: readonly ConceptMasteryRecord[]; exam: WikiExamSyllabus | null }) {
   const { learned, strip } = useMemo(() => {
-    const states = latestMasteryStates(records, new Date())
+    const states = bestMasteryStates(records, new Date())
     let learned = 0
     for (const s of states.values()) if (s !== 'new') learned++
     const names = new Set<string>()

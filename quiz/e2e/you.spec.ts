@@ -247,6 +247,35 @@ test.describe('You, on a phone', () => {
     await expect(page.getByRole('heading', { name: 'Have a code?' })).toHaveCount(0)
   })
 
+  test('the Pro tag thanks the reader for how long they have had Pro', async ({ page }) => {
+    await account(page)
+    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    const row = {
+      tier: 'premium', status: 'active', current_period_end: '2099-03-03T00:00:00Z',
+      stripe_subscription_id: 'sub_e2e', cancel_at_period_end: false, pro_since: '2025-10-01T12:00:00Z',
+    }
+    await page.route(`${PLACEHOLDER}/rest/v1/user_subscriptions*`, route => {
+      const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? row : [row]) })
+    })
+    const popup = page.getByTestId('pro-tag-popup')
+
+    // On You.
+    await page.goto('/you')
+    await page.getByTestId('you').getByTestId('pro-tag').click({ timeout: 30_000 })
+    await expect(popup).toContainText('Thank you for having Pro for 1 year and 2 months.')
+    await expect(popup.getByRole('button', { name: 'Manage subscription' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(popup).toHaveCount(0)
+
+    // At the foot of the rail: the tag opens the popup, not the profile.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/dashboard')
+    await page.getByTestId('place-rail').getByTestId('pro-tag').click({ timeout: 30_000 })
+    await expect(popup).toContainText('1 year and 2 months')
+    await expect(page).toHaveURL(/\/dashboard$/)
+  })
+
   test('Pro extended through a sitting: a notice on Today, and the date on the Pro row', async ({ page }) => {
     await account(page)
     const sub = { tier: 'premium', status: 'active', current_period_end: '2027-02-16T11:59:59+00:00', stripe_subscription_id: null }
@@ -395,7 +424,7 @@ test.describe('the ways in to You', () => {
     await expect(page).toHaveURL(/\/dashboard$/)
   })
 
-  test('the foot of the rail opens the profile, and holds no theme or sound button', async ({ page }) => {
+  test('the foot of the rail opens the account menu, and You from it', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await account(page)
     await page.goto('/dashboard')
@@ -403,6 +432,16 @@ test.describe('the ways in to You', () => {
     await expect(row).toBeVisible({ timeout: 30_000 })
     await expect(page.getByRole('button', { name: /Switch to (light|dark) mode/ })).toHaveCount(0)
     await row.click()
+    // The menu, not a page: the address stays, and the menu sits above the row.
+    await expect(page).toHaveURL(/\/dashboard$/)
+    const menu = page.getByTestId('profile-menu')
+    await expect(menu.getByRole('radio', { name: 'Dark' })).toBeVisible()
+    const [menuBox, rowBox] = [await menu.boundingBox(), await row.boundingBox()]
+    expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(rowBox!.y)
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveCount(0)
+    await row.click()
+    await menu.getByTestId('profile-menu-you').click()
     await expect(page).toHaveURL(/\/you$/)
     await expect(page.getByTestId('you-name')).toHaveText('Ada')
   })

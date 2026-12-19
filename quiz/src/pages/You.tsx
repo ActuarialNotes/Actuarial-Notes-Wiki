@@ -24,6 +24,7 @@ import { useMyReports } from '@/hooks/useContentReports'
 import { useIsReportAdmin } from '@/hooks/useReportInbox'
 import { REPORT_INBOX_PATH, REPORTS_PATH, reportsRowValue } from '@/lib/reportReplies'
 import { useSubscription } from '@/hooks/useSubscription'
+import { ProTag } from '@/components/you/ProTag'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { ExamProgressContext } from '@/contexts/examProgress'
@@ -122,7 +123,7 @@ export default function You() {
                   <Pencil className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </button>
                 {isPro && (
-                  <span className="shrink-0 rounded-[10px] bg-foreground px-[9px] py-0.5 text-[13px] font-bold text-ground">Pro</span>
+                  <ProTag className="shrink-0 rounded-[10px] bg-foreground px-[9px] py-0.5 text-[13px] font-bold text-ground" />
                 )}
               </span>
             ) : !authLoading ? (

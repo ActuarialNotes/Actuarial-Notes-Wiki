@@ -6,12 +6,11 @@
 //
 // The draw:
 //
-// A question covers a concept only if an answer on it would move that
-// concept's level: the concepts it credits (`creditedLinks`, its main concept
-// and the tagged concepts few questions mainly test), not every one it is
-// tagged with — and only those it is fresh for: never answered, or last
-// answered long enough ago for the concept's level (`isFreshFor`,
-// lib/masteryCredit.ts).
+// A question covers a concept only if a right answer on it would give that
+// concept a full point: the concepts it credits (`creditedLinks`, its main
+// concept and the tagged concepts few questions mainly test), not every one it
+// is tagged with, which get half a point (lib/masteryCredit.ts). A question
+// answered today covers nothing: the session is for questions not yet seen today.
 //
 // And a concept is covered by a question that mainly tests it
 // (`mainConceptLink`) whenever one would move it today. A side credit covers
@@ -19,15 +18,12 @@
 // FM questions but the topic of one, and a session that asked a duration
 // question "for" Present Value gave a reader learning it nothing to answer.
 //
-// 1. **The misses come first, and an old one counts.** A missed question that
-//    is fresh again covers the concepts it is fresh for (by the rule above),
-//    so no second question is drawn for them. A miss answered too recently is asked to fix it, and
-//    covers nothing: answering it again moves no level.
+// 1. **The misses come first.** A missed question covers the concepts it
+//    credits (by the rule above), so no second question is drawn for them.
 // 2. **Then the fewest questions that touch every concept left**
 //    (`selectQuestionsForCoverage`, greedy), reaching for a question in this
-//    order: one never answered (winning a tie) or fresh again for a concept of
-//    today's; one answered too recently, the longest ago first (asked again
-//    only when nothing else covers the concept); one answered today.
+//    order: one never answered (winning a tie), then one answered before, the
+//    longest ago first, then one answered today.
 // 3. **No question brings in a New concept that isn't one of today's Learn
 //    concepts**, so the session's new concepts are the ones its card names. A
 //    question held back that way is used only when nothing else covers a
@@ -38,7 +34,7 @@
 
 import type { MasteryState } from './mastery'
 import type { Question } from './parser'
-import { creditedLinks, isFreshFor, mainConceptLink } from './masteryCredit'
+import { creditedLinks, mainConceptLink } from './masteryCredit'
 import { linkedConcept } from './quizBuilder'
 import { sessionQuizSteps, type QuizSteps } from './sessionSteps'
 import { selectQuestionsForCoverage, type CoveragePick } from './studyPlan'
@@ -128,10 +124,10 @@ export interface SessionDraw {
 }
 
 /**
- * The order a question is reached for: never answered, then fresh again for a
- * concept of today's, then answered too recently (the longest ago first), then
- * answered today. Only the first two can move a level, and in them a question
- * covers only the concepts it is fresh for (`freshLinks`).
+ * The order a question is reached for: never answered, then answered before
+ * (the longest ago first), then answered today. In the first two a question
+ * covers what it gives a full point (`coverLinks`); one that covers nothing of
+ * today's is reached for only to top a session up.
  */
 function preferenceTiers(
   qs: readonly Question[],
@@ -141,22 +137,22 @@ function preferenceTiers(
 ): { tier: Question[]; repeat: boolean }[] {
   const never: Question[] = []
   const old: Question[] = []
-  const recent: Question[] = []
+  const rest: Question[] = []
   const today: Question[] = []
   for (const q of qs) {
     if (seenIds.has(q.id)) { today.push(q); continue }
     const links = coverLinks(q)
-    if (!history.get(q.id)) { never.push({ ...q, credited: links }); continue }
-    if (links.length > 0) old.push({ ...q, credited: links })
-    else recent.push(q)
+    if (links.length === 0) { rest.push(q); continue }
+    if (!history.get(q.id)) never.push({ ...q, credited: links })
+    else old.push({ ...q, credited: links })
   }
   // Stable: questions answered at the same moment keep the bank's order.
-  recent.sort((a, b) => history.get(a.id)!.lastAnsweredAt.localeCompare(history.get(b.id)!.lastAnsweredAt))
-  // Never answered and fresh again are one tier, so the cover still takes the
-  // fewest questions; the never-answered come first and win a tie.
+  old.sort((a, b) => history.get(a.id)!.lastAnsweredAt.localeCompare(history.get(b.id)!.lastAnsweredAt))
+  // Never answered and answered before are one tier, so the cover still takes
+  // the fewest questions; the never-answered come first and win a tie.
   return [
     { tier: [...never, ...old], repeat: false },
-    { tier: recent, repeat: true },
+    { tier: rest, repeat: true },
     { tier: today, repeat: false },
   ]
 }
@@ -164,7 +160,6 @@ function preferenceTiers(
 /** Today's session as one quiz, with the record of how it was drawn. */
 export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
   const history = input.history ?? new Map<string, QuestionHistory>()
-  const now = input.now ?? new Date()
   const stateOf = new Map(input.standings.map(s => [s.name.toLowerCase(), s]))
   const learnKeys = new Set(input.learn.map(c => c.toLowerCase()))
   const concepts: DrawConcept[] = [
@@ -181,15 +176,11 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
     [...new Set(creditedLinks(q).map(linkedConcept).map(k => index.get(k)).filter((i): i is number => i !== undefined))]
       .sort((a, b) => a - b)
 
-  // The credited links of today's concepts an answer on `q` would move: those
-  // it is fresh for at the concept's level today.
+  // The links of today's concepts a right answer on `q` gives a full point,
+  // when it hasn't been answered today.
   const freshLinks = (q: Question): string[] => {
     if (input.seenIds.has(q.id)) return []
-    const last = history.get(q.id)?.lastAnsweredAt
-    return creditedLinks(q).filter(link => {
-      const i = index.get(linkedConcept(link))
-      return i !== undefined && isFreshFor(concepts[i].state, last, now)
-    })
+    return creditedLinks(q).filter(link => index.get(linkedConcept(link)) !== undefined)
   }
 
   // The concept `q` mainly tests, as an index into `concepts`, if it is one of today's.
@@ -205,7 +196,7 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
     if (i === undefined || hasMain.has(i)) continue
     if (freshLinks(q).some(link => index.get(linkedConcept(link)) === i)) hasMain.add(i)
   }
-  // What `q` covers: the fresh credited links of the concept it mainly tests,
+  // What `q` covers: the credited links of the concept it mainly tests,
   // and of any concept no question mainly testing it would move today.
   const coverLinks = (q: Question): string[] => {
     const main = mainOf(q)
@@ -215,8 +206,7 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
     })
   }
 
-  // A miss fresh again covers what it is fresh for, by the same rule; one
-  // answered too recently moves no level, so covers nothing.
+  // A miss covers what it credits, by the same rule; one answered today covers nothing.
   const covered = new Set<number>()
   const fix = input.fix.filter(f => byId.has(f.id)).map(f => {
     const fresh = new Set(coverLinks(byId.get(f.id)!).map(linkedConcept).map(k => index.get(k)))
@@ -306,29 +296,24 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
 }
 
 /**
- * The concepts, lower-cased, that some question would move today: one that
- * credits the concept and is fresh for it at its level (`isFreshFor`), not
- * answered today. Today offers only these as Learn and Review: a concept whose
- * every question was answered too recently would hold its place in Learn and
- * move nothing, and every concept after it would wait.
+ * The concepts, lower-cased, among `standings` that some question not
+ * answered today gives a full point. Today offers only these as Learn and
+ * Review: a concept whose every question was answered today would hold its
+ * place in Learn and have nothing left to ask, and every concept after it
+ * would wait.
  */
 export function movableConcepts(
   questions: readonly Question[],
   standings: readonly SessionStanding[],
-  history: ReadonlyMap<string, QuestionHistory>,
   seenIds: ReadonlySet<string>,
-  now: Date,
 ): Set<string> {
-  const stateOf = new Map(standings.map(s => [s.name.toLowerCase(), s.state]))
+  const known = new Set(standings.map(s => s.name.toLowerCase()))
   const out = new Set<string>()
   for (const q of questions) {
     if (seenIds.has(q.id)) continue
-    const last = history.get(q.id)?.lastAnsweredAt
     for (const link of creditedLinks(q)) {
       const key = linkedConcept(link)
-      if (out.has(key)) continue
-      const state = stateOf.get(key)
-      if (state && isFreshFor(state, last, now)) out.add(key)
+      if (known.has(key)) out.add(key)
     }
   }
   return out
@@ -338,9 +323,10 @@ export function movableConcepts(
  * Lower-cased names of the concepts today's session should count as done
  * though no answer moved their level: each was answered today on a question
  * crediting it, no question answered today and still missed (`missedToday`)
- * credits it, and no question left could move it today (`movable`). Without
- * this, a concept whose only questions were answered too recently stays open
- * however often it is got right, and Start asks the same questions forever.
+ * credits it, and no question left could give it a full point today
+ * (`movable`). Without this, a concept whose every question was answered
+ * today stays open however often it is got right, and Start asks the same
+ * questions forever.
  */
 export function settledConcepts(
   questions: readonly Question[],
@@ -369,11 +355,11 @@ export function settledConcepts(
  * answer moved their level. `results` are today's answers in the order they
  * were given (lib/dailyProgressStore.ts).
  *
- * A level moves only on a fresh answer (`isFreshFor`), so a question missed and
- * then answered right later the same day — Fix these N, Today's Fix mistakes,
- * the same question drawn again — moves nothing. Without this the reader gets
- * every question right and the concept stays open on Today. A right answer
- * followed by a wrong one on the same concept leaves it open.
+ * A concept moves at most one level a day, so a concept that already moved
+ * today, or whose points are short of its next level, can be answered right
+ * and still not move. Without this the reader gets every question right and
+ * the concept stays open on Today. A right answer followed by a wrong one on
+ * the same concept leaves it open.
  */
 export function rightToday(
   questions: readonly Question[],

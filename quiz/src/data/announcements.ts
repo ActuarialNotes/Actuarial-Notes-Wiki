@@ -11,13 +11,24 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-level-points',
+    date: '2026-12-19',
+    audience: 'existing',
+    title: 'Every right answer now counts toward a level',
+    body: [
+      'A concept’s level is now counted in points: 1 point reaches Level 1, 2 reach Level 2 and 3 reach Level 3. A right answer gives a full point to the concept the question tests and to the concept you chose to practise, and half a point to the other concepts on it.',
+      'A question you answered recently counts again, with no wait. A concept still moves up at most one level a day, and points past that carry over to the next day. The results after a quiz list Your concepts, with the points each one gained.',
+      'A concept on more than one exam now shows its best level everywhere. Before, its page and its card could show different levels.',
+    ],
+  },
+  {
     id: '2026-12-today-ticks',
     date: '2026-12-19',
     audience: 'existing',
     title: 'A concept on Today is ticked once you get it right',
     body: [
       'A concept in today’s session is now ticked when your latest answer on it today is right. Before, answering again a question you had missed that day, from Fix these or from Start, left the concept open however often you got it right.',
-      'Levels work as before: a question answered again the same day still doesn’t move a level, so the concept can be ticked and stay at its level until a question counts toward it.',
+      'A concept still moves up at most one level a day, so it can be ticked and stay at its level until tomorrow.',
     ],
   },
   {

@@ -213,6 +213,43 @@ export function proSheetText(plan: {
   }
 }
 
+/**
+ * Whole calendar months from `since` to `now`: Jan 31 to Feb 28 is not yet a
+ * month, Jan 15 to Feb 15 is one. Null for a date that can't be read or is
+ * still to come.
+ */
+export function monthsBetween(since: string | null, now: Date = new Date()): number | null {
+  if (!since) return null
+  const start = new Date(since)
+  if (Number.isNaN(start.getTime()) || start.getTime() > now.getTime()) return null
+  let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth())
+  if (now.getDate() < start.getDate()) months -= 1
+  return Math.max(0, months)
+}
+
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+/** How long, in words: "3 months", "1 year", "2 years and 5 months". */
+export function proLength(months: number): string {
+  const years = Math.floor(months / 12)
+  const rest = months % 12
+  if (years === 0) return count(rest, 'month')
+  return rest === 0 ? count(years, 'year') : `${count(years, 'year')} and ${count(rest, 'month')}`
+}
+
+/**
+ * What the Pro tag's popup says: thanks, for as long as the reader has had
+ * Pro when the account knows (`proSince`), and the day it began.
+ */
+export function proThanks(proSince: string | null, now: Date = new Date()): { thanks: string; since: string | null } {
+  const months = monthsBetween(proSince, now)
+  const since = months === null || !proSince
+    ? null
+    : `Pro since ${new Date(proSince).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`
+  if (months === null || months < 1) return { thanks: 'Thank you for having Pro.', since }
+  return { thanks: `Thank you for having Pro for ${proLength(months)}.`, since }
+}
+
 /** Who signs an account in, when it isn't a password: "Google", else null. */
 export function signInProvider(user: { app_metadata?: Record<string, unknown> | null } | null): string | null {
   const provider = user?.app_metadata?.provider

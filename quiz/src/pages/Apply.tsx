@@ -4,15 +4,15 @@
 //
 // The cards, in order (R19): **Projects** (the exam in focus's briefs and the
 // attempt in progress; for an exam with no project yet, or no exam in focus, a card marked Coming
-// soon whose popup previews the projects being built, roadmap X13), **Tools**
-// and **Workflows**. Projects came back here from Practice (roadmap X12,
+// soon whose popup previews the projects being built, roadmap X13), **Tools**,
+// **Workflows** and **Jobs** (the career centres, boards and recruiters, lib/jobs.ts). Projects came back here from Practice (roadmap X12,
 // revised 2026-11-29): a project is work, which is what Apply is for. What
 // each card says is `lib/apply.ts`. Apply is the fourth of the places
 // (lib/places.ts).
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calculator, FlaskConical, Users, Workflow as WorkflowIcon } from 'lucide-react'
+import { Briefcase, Calculator, FlaskConical, Users, Workflow as WorkflowIcon } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
@@ -33,7 +33,9 @@ import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
-import { TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
+import { JOBS_ENABLED, TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
+import { useJobsFeed } from '@/hooks/useJobsFeed'
+import { jobCities, postingsCount, unplacedJobs } from '@/lib/jobs'
 import { useTeamProjects } from '@/hooks/useTeamProjects'
 import { ProgressBar, useProjectPicture } from '@/components/team/TeamParts'
 import { ProjectPhoto, VaultPicture } from '@/components/team/TeamMedia'
@@ -190,6 +192,13 @@ function WorkflowsCard() {
   )
 }
 
+/** Jobs: how many postings the map has, once they are in. */
+function JobsCard() {
+  const { jobs } = useJobsFeed()
+  const count = useMemo(() => postingsCount(jobs.length - unplacedJobs(jobs).length, jobCities(jobs).length), [jobs])
+  return <PlaceCard to="/apply/jobs" icon={Briefcase} title="Jobs" count={count} testId="apply-jobs" />
+}
+
 export default function Apply() {
   const workflows = useWorkflowsAccess()
   const projects = useProjectsAccess()
@@ -207,6 +216,7 @@ export default function Apply() {
           : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}
         {tools && <ToolsCard />}
         {workflows && <WorkflowsCard />}
+        {JOBS_ENABLED && <JobsCard />}
       </div>
     </div>
   )

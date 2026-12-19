@@ -951,7 +951,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     })
     s.tips = []
     hits.forEach((p, i) => {
-      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, 'both'), pick: cities[i].home })
+      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, what === 'jobs' ? 'jobs' : 'both'), pick: cities[i].home })
     })
     const toName = view.span >= 60 ? NAMED_CITIES : view.span >= 25 ? 16 : 40
     hits.forEach((p, i) => {

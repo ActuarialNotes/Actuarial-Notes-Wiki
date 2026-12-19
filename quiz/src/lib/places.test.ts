@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { PLACES, drawsOwnTopRow, isSessionRoute, learnTarget, placeOf, showsPlaceBar } from './places'
+import { LEARN_SUBPLACES, PLACES, drawsOwnTopRow, isSessionRoute, learnSubplace, learnTarget, placeOf, showsPlaceBar } from './places'
 
 describe('the four places', () => {
   it('are Today, Learn, Practice and Apply, in the order of the path', () => {
@@ -149,5 +149,19 @@ describe('learnTarget', () => {
     expect(learnTarget(home, home, home)).toBe('/wiki')
     expect(learnTarget('/wiki/exam/Exam%20P-1%20(SOA)', null, '/wiki/exam/Exam P-1 (SOA)')).toBe('/wiki')
     expect(learnTarget('/wiki/exam/Exam+P-1+(SOA)', null, '/wiki/exam/Exam+P-1+(SOA).md')).toBe('/wiki')
+  })
+})
+
+describe("Learn's pages in the rail", () => {
+  it('are Exams, Resources and the knowledge graph', () => {
+    expect(LEARN_SUBPLACES.map(s => s.label)).toEqual(['Exams', 'Resources', 'Knowledge graph'])
+  })
+  it('says which one a path is on', () => {
+    expect(learnSubplace('/wiki')).toBe('exams')
+    expect(learnSubplace('/wiki/exam/Exam%20P-1%20(SOA)')).toBe('exams')
+    expect(learnSubplace('/wiki/resources')).toBe('resources')
+    expect(learnSubplace('/wiki/resource/Basic%20Ratemaking')).toBe('resources')
+    expect(learnSubplace('/wiki/graph')).toBe('graph')
+    expect(learnSubplace('/dashboard')).toBeNull()
   })
 })

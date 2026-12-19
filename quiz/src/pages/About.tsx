@@ -5,7 +5,8 @@
 // lib/mastery.ts, Fact Check against docs/verification.md, the question bank
 // against docs/pdf-question-pipeline.md, the fact-check agent against
 // docs/validation-agent.md). No list of exams or counts is typed
-// here: they go stale (docs/writing-style.md, rule 2).
+// here: they go stale (docs/writing-style.md, rule 2). The fact-check table's
+// numbers are counted off the vault at build time (`virtual:fact-check-coverage`).
 
 import type { ReactElement, ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
@@ -15,6 +16,8 @@ import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/m
 import { VAULT_REPO_URL } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
 import { Row, YouScreen } from '@/components/you/rows'
+import factCheckCoverage from 'virtual:fact-check-coverage'
+import { checkedPercent, coverageTotal } from '@/lib/factCheckCoverage'
 import { AboutVisual, HowItWorksIcon, type HowItWorksPart } from '@/components/about/AboutVisuals'
 
 const LINK = 'rounded-sm font-semibold underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -142,6 +145,47 @@ function HowItsMade() {
   )
 }
 
+const COUNT = new Intl.NumberFormat('en-US')
+
+/** How much of the vault is fact checked, by kind, as the last build counted it. */
+function FactCheckTable() {
+  const total = coverageTotal(factCheckCoverage)
+  const rows = [...factCheckCoverage.map(r => ({ ...r, key: r.kind })), { ...total, key: 'total', label: 'Total' }]
+  const num = 'px-2 py-2.5 text-right align-top tabular-nums'
+  const head = 'px-2 py-2 text-right align-bottom font-semibold'
+  return (
+    <div className="rounded-xl border border-border" data-testid="fact-check-coverage">
+      <table className="w-full text-[14px]">
+        <caption className="sr-only">How much of the wiki has been fact checked</caption>
+        <thead>
+          <tr className="text-left text-[12px] leading-tight text-muted-foreground">
+            <th scope="col" className="py-2 pl-3 pr-2 align-bottom font-semibold">Content</th>
+            <th scope="col" className={head}>Fact checked</th>
+            <th scope="col" className={head}>Re-check needed</th>
+            <th scope="col" className={`${head} pr-3`}>Not checked</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(r => (
+            <tr key={r.key} className={r.key === 'total' ? 'border-t border-border font-semibold' : 'border-t border-border'}>
+              <th scope="row" className="py-2.5 pl-3 pr-2 text-left align-top font-semibold">
+                <span className="block">{r.label}</span>
+                <span className="block text-[12px] font-normal tabular-nums text-muted-foreground">{COUNT.format(r.total)}</span>
+              </th>
+              <td className={num}>
+                <span className="block">{COUNT.format(r.checked)}</span>
+                <span className="block text-[12px] font-normal text-muted-foreground">{checkedPercent(r)}%</span>
+              </td>
+              <td className={num}>{COUNT.format(r.recheck)}</td>
+              <td className={`${num} pr-3`}>{COUNT.format(r.unchecked)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function HowItsChecked() {
   return (
     <>
@@ -150,6 +194,7 @@ function HowItsChecked() {
         only once the content has been checked against a source you can look up: the official exam
         material first, then the syllabus reading.
       </P>
+      <FactCheckTable />
       <P>
         A check covers the page as it was. Any edit marks it “Re-check needed” until it is checked
         again. A question

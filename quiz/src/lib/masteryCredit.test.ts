@@ -5,8 +5,9 @@ import { fileURLToPath } from 'url'
 import {
   creditedLinks,
   creditedLinksFor,
-  FRESH_AFTER_DAYS,
-  isFreshFor,
+  conceptCredits,
+  FULL_CREDIT,
+  HALF_CREDIT,
   MIN_MAIN_QUESTIONS,
   laterAnswer,
   linkKey,
@@ -14,6 +15,8 @@ import {
   mainConceptLink,
   mainConceptsByExam,
   noteLocalAnswered,
+  practisedConcepts,
+  practiseQuery,
   pruneSeen,
   withCreditedLinks,
 } from './masteryCredit'
@@ -82,33 +85,34 @@ describe('creditedLinksFor', () => {
   })
 })
 
-describe('isFreshFor', () => {
-  const at = new Date('2026-12-01T12:00:00Z')
-  const ago = (ms: number) => new Date(at.getTime() - ms).toISOString()
+describe('conceptCredits', () => {
+  const question = { wiki_link: ['Concepts/Bayes+Theorem', 'Concepts/Conditional+Probability', 'Concepts/Bayes+Theorem'], credited: ['Concepts/Bayes+Theorem'] }
 
-  it('counts a question never answered, at any level', () => {
-    expect(isFreshFor('level3', undefined, at)).toBe(true)
-    expect(isFreshFor('new', null, at)).toBe(true)
+  it('gives a full point to the credited links and half to the rest, each once', () => {
+    expect(conceptCredits(question)).toEqual([
+      { link: 'Concepts/Bayes+Theorem', credit: FULL_CREDIT },
+      { link: 'Concepts/Conditional+Probability', credit: HALF_CREDIT },
+    ])
   })
 
-  it('never counts a question answered earlier the same day', () => {
-    expect(isFreshFor('new', ago(60_000), at)).toBe(false)
+  it('gives a full point to a practised concept', () => {
+    const credits = conceptCredits(question, practisedConcepts('?practise=Conditional%20Probability'))
+    expect(credits.every(c => c.credit === FULL_CREDIT)).toBe(true)
+  })
+})
+
+describe('practisedConcepts', () => {
+  it('reads every practise and concept param, and round-trips practiseQuery', () => {
+    const query = `?topic=P${practiseQuery(['Bayes Theorem', 'Concepts/Conditional+Probability'])}&concept=Expected%20Value`
+    const keys = practisedConcepts(query)
+    expect(keys.has(linkKey('Bayes Theorem'))).toBe(true)
+    expect(keys.has(linkKey('Concepts/Conditional+Probability'))).toBe(true)
+    expect(keys.has(linkKey('Expected Value'))).toBe(true)
+    expect(keys.size).toBe(3)
   })
 
-  it('counts a question again after a day at New, and after its window at each level', () => {
-    expect(isFreshFor('new', ago(DAY), at)).toBe(true)
-    expect(isFreshFor('forgotten', ago(DAY), at)).toBe(true)
-    for (const state of ['level1', 'level2', 'level3'] as const) {
-      const days = FRESH_AFTER_DAYS[state]
-      expect(isFreshFor(state, ago(days * DAY), at)).toBe(true)
-      expect(isFreshFor(state, ago(days * DAY - 1), at)).toBe(false)
-    }
-  })
-
-  it('keeps every window shorter than the level takes to fade', () => {
-    expect(FRESH_AFTER_DAYS.level1).toBeLessThan(7)
-    expect(FRESH_AFTER_DAYS.level2).toBeLessThan(14)
-    expect(FRESH_AFTER_DAYS.level3).toBeLessThan(30)
+  it('practises nothing on an address with none', () => {
+    expect(practisedConcepts('?topic=P').size).toBe(0)
   })
 })
 

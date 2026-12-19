@@ -58,6 +58,8 @@ interface Props {
   /** Concepts in today's study plan: the tint outline. */
   today: ReadonlySet<number>
   selected: number | null
+  /** A node the camera keeps centred while the view settles, until the reader moves it (arriving on a concept). */
+  follow?: number | null
   onSelect: (node: number | null) => void
   label: string
   /** The exam's learning objectives on the map (lib/knowledgeGraph.ts `graphGroups`). */
@@ -98,7 +100,7 @@ function readPalette(el: Element): Palette {
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(function KnowledgeGraphCanvas(
-  { data, adj, nodes, links, degree, faded, levels, today, selected, onSelect, label, groups, groupOf, clustered, focusGroup },
+  { data, adj, nodes, links, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -120,6 +122,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     frames: 0,
     hubs: [] as number[],
     camTo: null as GraphCamera | null,
+    follow: -1,
     lastGroundTap: 0,
     dirty: true,
     palette: null as Palette | null,
@@ -127,6 +130,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup },
   })
   live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup }
+  live.current.follow = follow ?? -1
   live.current.dirty = true
 
   if (!live.current.sim || live.current.sim.x.length !== data.paths.length) {
@@ -150,6 +154,12 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     const on = g !== null && G[g] ? V.filter(i => L.props.groupOf[i] === g) : V
     const W = on.length > 0 ? on : V
     L.cam = fitBounds(W.map(i => s.x[i]), W.map(i => s.y[i]), L.width, L.height, 48)
+    // Arriving on a concept: the same zoom as `centre`, held on it while it settles.
+    const f = L.follow
+    if (f >= 0 && V.includes(f)) {
+      const k = Math.max(L.cam.k, 2.4)
+      L.cam = { k, tx: L.width / 2 - s.x[f] * k, ty: L.height * 0.4 - s.y[f] * k }
+    }
     L.dirty = true
   }, [])
 
@@ -195,7 +205,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
   useImperativeHandle(ref, () => ({
     zoomIn: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1.4); L.dirty = true },
     zoomOut: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1 / 1.4); L.dirty = true },
-    fit: () => { live.current.moved = false; live.current.camTo = null; fit() },
+    fit: () => { live.current.moved = false; live.current.camTo = null; live.current.follow = -1; fit() },
     centre: (node: number) => {
       const L = live.current, s = L.sim!
       const k = Math.max(L.cam.k, 2.4)
@@ -479,7 +489,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         onSelectRef.current(press.node >= 0 ? press.node : null)
         // A second tap on the ground fits the map again.
         const L = live.current, now = performance.now()
-        if (press.node < 0 && now - L.lastGroundTap < 350) { L.moved = false; L.camTo = null; fitRef.current() }
+        if (press.node < 0 && now - L.lastGroundTap < 350) { L.moved = false; L.camTo = null; L.follow = -1; fitRef.current() }
         L.lastGroundTap = press.node < 0 ? now : 0
       }
       press = null

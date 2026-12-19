@@ -10,6 +10,18 @@ import { signIn } from './fixtures/signedIn'
 
 const BRIEF = 'Collision Claim Severity'
 
+const CHICAGO = { lat: 41.88, lng: -87.63, label: 'Chicago, IL', country: 'US' }
+const JOBS_FEED = {
+  jobs: [
+    { id: 'a', title: 'Senior Actuarial Analyst', employer: 'Acme Insurance', source: 'cas', url: 'https://careers.casact.org/jobs/1', posted: '2026-12-17', location: 'Chicago, Illinois', places: [CHICAGO] },
+    { id: 'b', title: 'Pricing Actuary', employer: null, source: 'dwsimpson', url: 'https://jobs.dwsimpson.com/jb/x/2', posted: '2026-12-10', location: 'Chicago, IL', places: [CHICAGO] },
+    { id: 'c', title: 'Reserving Actuary', employer: 'Beta Re', source: 'ashby', url: 'https://jobs.ashbyhq.com/beta/3', posted: '2026-12-01', location: 'New York City', places: [{ lat: 40.71, lng: -74.01, label: 'New York, NY', country: 'US' }] },
+    { id: 'd', title: 'Actuary', employer: 'Gamma', source: 'greenhouse', url: 'https://boards.greenhouse.io/gamma/4', posted: '2026-11-20', location: 'Remote', places: [] },
+  ],
+  sources: [{ id: 'dwsimpson', name: 'DW Simpson', ok: true, count: 1 }],
+  asOf: '2026-12-19T00:00:00Z',
+}
+
 async function startAttempt(page: Page) {
   await page.goto('/project')
   await page.getByRole('button', { name: 'New project' }).first().click()
@@ -21,12 +33,46 @@ async function startAttempt(page: Page) {
 }
 
 test.describe('apply', () => {
+  test('Jobs puts the postings on a globe, a city’s in a popup, the rest apart', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-jobs-count')).toHaveText('3 jobs in 2 cities')
+    await page.getByTestId('apply-jobs-open').click()
+    await expect(page).toHaveURL(/\/apply\/jobs$/)
+    await expect(page.getByRole('heading', { name: 'Jobs', level: 1 })).toBeVisible()
+    await expect(page.getByTestId('jobs-map').getByTestId('community-map')).toBeVisible()
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+
+    // Every city on the globe is also a list, and a city opens its postings.
+    await page.getByTestId('jobs-cities').click()
+    await expect(page.getByTestId('jobs-city')).toHaveText([/Chicago, IL\s*2/, /New York, NY\s*1/])
+    await page.getByTestId('jobs-city').first().click()
+    const city = page.getByRole('dialog', { name: 'Chicago, IL' })
+    await expect(city.getByTestId('job-posting')).toHaveCount(2)
+    await expect(city.getByTestId('job-posting').first()).toHaveAttribute('target', '_blank')
+    await expect(city.getByTestId('job-posting').nth(1)).toContainText('Through DW Simpson')
+    await city.getByTestId('popup-back').click()
+    await page.keyboard.press('Escape')
+
+    // A posting that names no city is never on the map.
+    await page.getByTestId('jobs-elsewhere').click()
+    await expect(page.getByRole('dialog', { name: 'Off the map' }).getByTestId('job-posting')).toHaveText([/Actuary.*Remote/])
+    await page.keyboard.press('Escape')
+
+    await page.getByTestId('jobs-where').click()
+    await expect(page.getByRole('dialog', { name: 'Where to look' }).getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Job boards', 'Recruiters'])
+    await page.keyboard.press('Escape')
+    await page.getByTestId('jobs-back').click()
+    await expect(page).toHaveURL(/\/apply$/)
+  })
+
   test('opens from the places on its cards, in order, each tapped into', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await page.goto('/dashboard')
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows', 'Jobs'])
 
     // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)
@@ -91,13 +137,13 @@ test.describe('projects, on Apply', () => {
   })
 
   test('plays the case for the exam in focus', async ({ page }) => {
-    await signIn(page, { examProgress: [{ exam_id: 'MAS-I', status: 'in_progress', target_date: '2027-05-01' }] })
+    await signIn(page, { examProgress: [{ exam_id: 'MAS-II', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/apply')
     await page.getByTestId('apply-projects-soon-open').click()
     const scene = page.getByTestId('project-demo-scene')
-    await expect(scene).toContainText('auto_policies.csv')
+    await expect(scene).toContainText('fleet_claims.csv')
     await page.getByTestId('project-demo-step-2').click()
-    await expect(scene).toContainText('Young and urban: 1.52 × 1.20 → 1.82')
+    await expect(scene).toContainText('Posterior mean: (2 + 3) ÷ (4 + 3) → 0.71')
   })
 
   test('tells a Pro reader the preview is theirs when it opens', async ({ page }) => {
@@ -130,6 +176,13 @@ test.describe('projects, on Apply', () => {
 
   test('shows Exam FM\'s briefs, not Coming soon', async ({ page }) => {
     await signIn(page, { examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
+    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
+  })
+
+  test('shows MAS-I\'s briefs, not Coming soon', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'MAS-I', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/apply')
     await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
     await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')

@@ -6,7 +6,8 @@ import { Notice } from '@/components/ui/Notice'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
-import { useQuizStore, perfectScoreTransitions, answeredBefore } from '@/stores/quizStore'
+import { useQuizStore, perfectScoreTransitions } from '@/stores/quizStore'
+import { practisedConcepts } from '@/lib/masteryCredit'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { SelfGrade } from '@/components/QuestionCard'
@@ -142,6 +143,7 @@ export default function Quiz() {
       concept: searchParams.get('concept') ?? undefined,
       year: yearParam ? Number(yearParam) : undefined,
       session: sessionParam ?? undefined,
+      syllabusOnly: searchParams.get('syllabus') === 'current' || undefined,
     }
   }, [searchParams])  // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -304,33 +306,23 @@ export default function Quiz() {
   // Whether it has been read past is the store's `conceptListDismissed`, so a
   // resumed quiz doesn't show it twice.
 
-  // When each question was last answered: an answer on one answered too
-  // recently moves no level, so the list mustn't promise one. Null while it
-  // loads, and the list waits for it rather than promising too much.
-  const [answeredAt, setAnsweredAt] = useState<ReadonlyMap<string, string> | null>(null)
-  const userId = user?.id ?? null
-  useEffect(() => {
-    let cancelled = false
-    setAnsweredAt(null)
-    answeredBefore(userId, storeQuestions).then(
-      seen => { if (!cancelled) setAnsweredAt(seen) },
-      () => { if (!cancelled) setAnsweredAt(new Map()) },
-    )
-    return () => { cancelled = true }
-  }, [userId, storeQuestions])
+  // The concepts the quiz practises take a full point from every question
+  // tagged with them (lib/masteryCredit.ts), so the list counts them that way.
+  const practisedKey = searchParams.toString()
+  const practised = useMemo(() => practisedConcepts(practisedKey), [practisedKey])
 
   const levelUpConcepts = useMemo<PreQuizLevelUp[]>(() => {
-    if (mode !== 'quiz' || !answeredAt) return []
+    if (mode !== 'quiz') return []
     const seen = new Set<string>()
     const result: PreQuizLevelUp[] = []
-    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords, answeredAt)) {
+    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords, practised)) {
       const key = t.conceptSlug.toLowerCase()
       if (seen.has(key)) continue
       seen.add(key)
       result.push({ name: t.conceptSlug, from: t.from, to: t.to })
     }
     return result
-  }, [storeQuestions, masteryRecords, mode, answeredAt])
+  }, [storeQuestions, masteryRecords, mode, practised])
 
   // The quiz's concepts that had decayed to Forgotten when it began: the first
   // right answer on one blows the dust off its card (`dustOff`) in place of
@@ -380,7 +372,7 @@ export default function Quiz() {
   const awaitingConceptListDecision =
     mode === 'quiz' &&
     !conceptListDismissed &&
-    (masteryLoading || answeredAt === null) &&
+    masteryLoading &&
     status === 'active' &&
     Object.keys(responses).length === 0
 

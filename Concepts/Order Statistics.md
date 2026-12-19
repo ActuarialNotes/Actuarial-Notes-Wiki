@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
   content_hash: sha256:0452d8be61382f2b413028dc552846b26a1501dff88f341aceac001b77de9b65
   sources:
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 6.6 Order Statistics: f_k(x) = n!/((k-1)!(n-k)!) F^(k-1)(1-F)^(n-k) f; joint f_{j,k}; uniform sample X_(k) beta(k, n-k+1) with mean k/(n+1), sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 3.7 Transformations, Minimum and Maximum: independent X_i with CDFs F_i, max has F_1...F_n, min has 1 - prod(1 - F_i), sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 12.4 Order Statistics: P[X_(i) = x] = C(x-1,i-1)C(m-x,n-i)/C(m,n), sha256:8b4b38e1ca6a79fcc598b1bebf75fc7b9694f0592411d2ef539a6c727f139c77 — https://www.randomservices.org/random/urn/OrderStatistics.html"
-    - "Sheffield, MIT OCW 18.440 (Spring 2014), Lecture 20 Exponential random variables, slide 8 (min of independent exponentials has rate the sum of rates), slide 16 radioactive decay: T1 exponential nλ, T2 (n-1)λ, E[T] = λ^-1 Σ 1/j, sha256:394516321e47a5eae056e929d398075f82956f7711c449c8deca16abb56c175c — https://ocw.mit.edu/courses/18-440-probability-and-random-variables-spring-2014/9c364e256bcc2b34ba6dd73025e8bcb2_MIT18_440S14_Lecture20.pdf"
-    - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 Univariate Random Variables (PDF p.3); Topic 3 Multivariate Random Variables incl. order statistics (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Random Samples, Order Statistics, CDFs of max and min; f_k(x) = n!/((k-1)!(n-k)!) F^(k-1) (1-F)^(n-k) f with the counting argument; uniform on (a, a+h): E(X_(k)) = a + hk/(n+1), HTML fetched 2026-12-19, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Exponential Distribution, minimum of independent exponentials is exponential with rate sum r_i; memoryless property, HTML fetched 2026-12-19, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
+    - "Wikipedia, Order statistic, §2.2.3 exponential order statistics X_(i) = (1/lambda) sum_{j=1}^i Z_j/(n-j+1) with i.i.d. standard exponential Z_j (Renyi), HTML fetched 2026-12-19, sha256:eb765a8aba00bf61b1909efc69ee9d2b71b09e589183d28a62fe10808a5c47d0 — https://en.wikipedia.org/wiki/Order_statistic"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Finite Sampling Models, Order Statistics, P(X_(i) = x) = C(x-1,i-1) C(m-x,n-i)/C(m,n) for draws without replacement, HTML fetched 2026-12-19, sha256:8b4b38e1ca6a79fcc598b1bebf75fc7b9694f0592411d2ef539a6c727f139c77 — https://www.randomservices.org/random/urn/OrderStatistics.html"
+    - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables (23-30%), objective and outcomes a-i, PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Order Statistics.md

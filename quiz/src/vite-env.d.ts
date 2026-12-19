@@ -107,6 +107,12 @@ declare module 'virtual:question-counts' {
   export default counts
 }
 
+declare module 'virtual:fact-check-coverage' {
+  /** Every content file's fact-check status, counted by kind (lib/factCheckCoverage.ts). */
+  const rows: import('./lib/factCheckCoverage').CoverageRow[]
+  export default rows
+}
+
 declare module 'virtual:unaskable-concepts' {
   import type { UnaskableConcepts } from '@/lib/bankConcepts'
   /** Each syllabus's concepts its bank can't ask, by wiki exam id — see lib/bankConcepts.ts. */

@@ -1719,6 +1719,15 @@ Other important `lib/` modules:
   content open and shut, a global rule in `index.css` makes every control give under a press
   (`data-press="none"` for a board), and a sheet let go keeps its speed (`settleMs`,
   `coastHeight`, `rubberBand` in `sheetDrag.ts`). Use these before writing a new animation.
+- `spotlight.ts` — **Spotlight** (2026-12-19): on a concept's page and in the reader, one block
+  at full contrast and the rest dimmed (Gentle, Medium or Strong — `--spotlight-dim`), from the
+  rows under Listen in the concept's More menu (`components/learn/SpotlightRows.tsx`); off by
+  default, kept in the browser. The block in focus is the first whose top shows under the page's
+  top edge (the header, or a pinned section heading), with 12px of grace; a clicked or tapped
+  block holds the focus while it is on screen; a fast scroll lifts the dimming until the page
+  settles. The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
+  blocks (`data-spotlight`), through `WikiArticle`'s `spotlight` / `spotlightScroll` props, and
+  `.spotlight` in `index.css` dims them (headings by colour, since a pinned one has a background).
 - `routeScrollMemory.ts` — **the reader's place** across pages: `PaperRouter` records the
   window's scroll as a page is *left* (keyed by history entry, mirrored to sessionStorage)
   and `arrivalScroll` decides on arrival — Back/Forward return to where that entry was left,

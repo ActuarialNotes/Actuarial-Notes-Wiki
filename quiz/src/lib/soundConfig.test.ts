@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { REVEAL_STEP_MS } from './doneReveal'
 import {
   BELL_PARTIALS,
   KEY,
@@ -26,7 +27,7 @@ function climbing(): Array<[SoundEvent, SoundRecipe]> {
 }
 
 /** The cues that celebrate something, as opposed to acknowledging a press. */
-const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'syllabusTick', 'reward', 'streak',
+const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 'syllabusTick', 'checkOff', 'reward', 'streak',
   'complete', 'begin', 'launch'] as const
 
 /**
@@ -686,7 +687,7 @@ describe('sound catalogue', () => {
       // answers, a deck of finished cards clearing one after another, and a
       // run of concepts leveling up on the same completion ceremony, and the
       // syllabus counting up a point at a time on the results.
-      expect(climbing().map(([event]) => event).sort()).toEqual(['correct', 'fileAway', 'levelUpStep', 'syllabusTick'])
+      expect(climbing().map(([event]) => event).sort()).toEqual(['checkOff', 'correct', 'fileAway', 'levelUpStep', 'syllabusTick'])
     })
   })
 
@@ -710,6 +711,12 @@ describe('sound catalogue', () => {
         const steps = recipe.combo!.steps
         expect(steps[steps.length - 1], `${event} reaches the wrap`).toBeLessThan(12)
       }
+    })
+  })
+
+  describe("Today's ticks landing", () => {
+    it('keeps climbing across the stagger between ticks', () => {
+      expect(SOUND_RECIPES.checkOff.combo!.resetMs).toBeGreaterThan(REVEAL_STEP_MS)
     })
   })
 

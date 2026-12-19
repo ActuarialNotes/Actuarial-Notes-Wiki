@@ -347,6 +347,7 @@ rather than bunching notes together.
 | `levelUp` | A concept climbing the mastery ladder — a lone one, on the quiz-completion ceremony |
 | `levelUpStep` | One card landing in the grid when a *run* of concepts levels up on the same ceremony — a rung higher per card instead of repeating `levelUp`. Climbs — see "The combo" |
 | `syllabusTick` | One point of the syllabus counted up on the results screen (`components/session/SyllabusGain.tsx`): a tally counter's wheel clicking over, a short wooden note a rung higher per point. Climbs — see "The combo" |
+| `checkOff` | One of Today's ticks landing after a quiz (`hooks/useDoneReveal.ts`): a crisp snap of a wooden checkbox clicking shut and a short wooden note a rung higher per tick, so a session's concepts ticking off one after another climb. A concept's line still has the ruler's `strikeThrough` under it. Climbs — see "The combo" |
 | `reward` | Gems paid out — quest collect, study-plan bonus, a store purchase. Glass beads in a dish |
 | `streak` | The daily streak growing. A match struck |
 | `complete` | A quiz or study session finishing. The book closed, the desk bell rung once |

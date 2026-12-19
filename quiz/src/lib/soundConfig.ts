@@ -43,6 +43,12 @@ export type SoundEvent =
   | 'select'
   /** Ticking an item in a list of choices — a topic, a concept, a question. */
   | 'tick'
+  /** …and unticking it: the tick rubbed out with the pencil's eraser. */
+  | 'untick'
+  /** Ticking a whole group at once (a topic of many questions): the pencil run down a column. */
+  | 'tickAll'
+  /** …and clearing a group or every pick: the eraser swept across the column. */
+  | 'untickAll'
   | 'toggleOn'
   | 'toggleOff'
   /** Moving to a page deeper in: a sheet laid over the one being read. */
@@ -815,6 +821,44 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     noise: [
       { at: 0, dur: 0.04, from: 3000, to: 2200, type: 'bandpass', q: 1.4, gain: 0.26, swell: 0.2 },
       { at: 0.045, dur: 0.09, from: 2200, to: 4200, type: 'bandpass', q: 1.4, gain: 0.31, swell: 0.2 },
+    ],
+  },
+  untick: {
+    // Unticking a row: the tick rubbed out with the eraser on the pencil's
+    // end. Two short rubs, back and forth, lower and duller than the lead,
+    // the second falling as the eraser lifts, so it is heard as the tick
+    // undone. No tone in it, like the tick.
+    gain: 0.6,
+    throttleMs: 30,
+    lowpass: 6000,
+    noise: [
+      { at: 0, dur: 0.035, from: 1700, to: 1400, type: 'bandpass', q: 1.1, gain: 0.24, swell: 0.3 },
+      { at: 0.04, dur: 0.05, from: 1500, to: 1000, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.3 },
+    ],
+  },
+  tickAll: {
+    // Ticking a group (a topic and every question under it): the pencil run
+    // down a column, three quick marks and the lift off the last, each a
+    // little higher, so it is the tick, several times over.
+    gain: 0.6,
+    throttleMs: 60,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.025, from: 2800, to: 2400, type: 'bandpass', q: 1.4, gain: 0.2, swell: 0.2 },
+      { at: 0.04, dur: 0.025, from: 3000, to: 2600, type: 'bandpass', q: 1.4, gain: 0.22, swell: 0.2 },
+      { at: 0.08, dur: 0.025, from: 3200, to: 2800, type: 'bandpass', q: 1.4, gain: 0.24, swell: 0.2 },
+      { at: 0.115, dur: 0.08, from: 2400, to: 4400, type: 'bandpass', q: 1.4, gain: 0.3, swell: 0.2 },
+    ],
+  },
+  untickAll: {
+    // Clearing a group or every pick: the eraser swept down the column, one
+    // long rub that falls and fades, then the crumbs brushed off.
+    gain: 0.6,
+    throttleMs: 60,
+    lowpass: 6000,
+    noise: [
+      { at: 0, dur: 0.14, from: 1800, to: 1000, type: 'bandpass', q: 1, gain: 0.26, swell: 0.4 },
+      { at: 0.15, dur: 0.06, from: 3200, to: 2400, type: 'bandpass', q: 0.8, gain: 0.1, swell: 0.3 },
     ],
   },
   toggleOn: {

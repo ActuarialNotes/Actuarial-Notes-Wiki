@@ -550,6 +550,14 @@ function WorkflowRoute() {
   )
 }
 
+// Community Projects share the Projects rule (lib/projectsAccess.ts): anyone
+// else, cohort member or not, is sent back to Apply.
+function TeamRoute() {
+  const allowed = useProjectsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
+  return <ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>
+}
+
 function ProjectRoute() {
   const allowed = useProjectsAccess()
   if (!allowed) return <Navigate to="/apply" replace />
@@ -674,7 +682,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                     was the PCPA portal before projects were a tab of their own. */}
                 <Route path="/apply" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Apply /></Suspense></ErrorBoundary>} />
                 {TEAM_PROJECTS_ENABLED && ['/apply/team', '/apply/team/join', '/apply/team/:cohortId', '/apply/team/:cohortId/:projectId'].map(path => (
-                  <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>} />
+                  <Route key={path} path={path} element={<TeamRoute />} />
                 ))}
                 <Route path="/project" element={<ProjectRoute />} />
                 <Route path="/project/brief/:caseId" element={<ProjectRoute />} />

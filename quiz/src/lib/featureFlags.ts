@@ -324,5 +324,6 @@ export const CLASSES_OPEN_TO_ALL: boolean = import.meta.env.VITE_CLASSES_PREVIEW
 // comes from a cohort membership (Supabase), not from Pro: an account with
 // none never sees a card, and its reads come back empty. Off hides the card
 // and sends `/apply/team/…` back to Apply. On: the migrations are applied, and
-// membership is the gate, so a second lock in the build adds nothing.
+// membership is the gate. While in Preview they are also open only to
+// `PROJECTS_APPROVED_EMAILS` (lib/projectsAccess.ts), like Projects.
 export const TEAM_PROJECTS_ENABLED: boolean = true

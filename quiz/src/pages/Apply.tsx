@@ -198,7 +198,7 @@ export default function Apply() {
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10" data-arrive="cascade">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
-        {TEAM_PROJECTS_ENABLED && <TeamProjectsCard />}
+        {TEAM_PROJECTS_ENABLED && projects && <TeamProjectsCard />}
         {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card. */}
         {projects && activeKey && hasProject
           ? <ProjectsCard examKey={activeKey} />

@@ -10,8 +10,11 @@
 //
 // This is a UI gate, not a security boundary: the briefs are bundled data and
 // an attempt's rows are the account's own (RLS), so there is nothing shared
-// behind it to guard. Community Projects (`/apply/team`) keep their own rule,
-// cohort membership.
+// behind it to guard.
+//
+// Community Projects (`/apply/team`, docs/team-projects.md) are behind the same
+// rule, on top of their own (cohort membership): anyone else has no team card
+// on Apply, and `/apply/team…`, the invite link included, redirects to Apply.
 
 /** The accounts Projects is open to while in Preview, by sign-in email, compared case-insensitively. */
 export const PROJECTS_APPROVED_EMAILS: readonly string[] = [

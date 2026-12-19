@@ -951,7 +951,9 @@ before touching that area**:
   projection all call it. Read before changing `lib/readiness.ts` or any readiness readout.
 - `docs/team-projects.md` — **Community Projects** (the code's *team projects*; `TEAM_PROJECTS_ENABLED`, Phases 1 and 2; feature-wide admins are `team_admins`, made program admin in every cohort by `claim_team_admin()`): student teams
   working a partner's real project in Apply (CARE: program → cohort → project). Access is cohort
-  membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing.
+  membership, joined by invite code (`redeem_team_invite`), never Pro; a non-member sees nothing. In
+  Preview since 2026-12-19, also only for `PROJECTS_APPROVED_EMAILS` (`lib/projectsAccess.ts`, Projects' rule):
+  anyone else has no team card and `/apply/team…` redirects to Apply.
   `/apply/team/<cohort>` and `/apply/team/<cohort>/<project>?view=…` (`pages/Team/`), rules in
   `lib/teamProjects.ts`, RLS in `20261215_team_projects.sql` (tested by `supabase/tests/team_projects.sql`).
   The **Code** view is the PCPA workspace on the team's shared files (`team:<project>` →

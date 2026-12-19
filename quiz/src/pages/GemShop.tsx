@@ -641,7 +641,7 @@ export default function GemShop() {
           onWear={() => wear(openItem)}
           onPin={() => pin(openItem.id)}
           onSignIn={signIn}
-          onUpgrade={() => navigate('/upgrade')}
+          onUpgrade={() => { setOpenId(null); setJustBought(null); navigate('/upgrade') }}
           onOpenCharacter={() => { setJustBought(null); setOpenId(characterOf(openItem).id) }}
         />
       )}

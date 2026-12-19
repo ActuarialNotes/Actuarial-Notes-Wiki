@@ -14,6 +14,8 @@ type Mode = 'signin' | 'signup'
 
 interface LocationState {
   from?: string
+  /** The state `from` had, so Upgrade comes back over the page it was opened on. */
+  fromState?: unknown
   /** Open on the sign-up form (the guest save prompt's "Create an account"). */
   mode?: Mode
 }
@@ -40,6 +42,7 @@ export default function Auth() {
   const popupOrigin = searchParams.get('origin') ?? ''
 
   const returnTo = (location.state as LocationState)?.from ?? '/dashboard'
+  const returnState = (location.state as LocationState | null)?.fromState
 
   useEffect(() => {
     if (loading) return
@@ -58,9 +61,9 @@ export default function Auth() {
     }
 
     if (!isPopup && user) {
-      navigate(returnTo, { replace: true })
+      navigate(returnTo, { replace: true, state: returnState })
     }
-  }, [user, loading, navigate, returnTo, isPopup, popupOrigin])
+  }, [user, loading, navigate, returnTo, returnState, isPopup, popupOrigin])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

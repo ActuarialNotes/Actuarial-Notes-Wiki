@@ -7,7 +7,7 @@
 // is `lib/places.ts`.
 
 import { useEffect, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, MessageSquare, Plus } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
@@ -19,6 +19,7 @@ import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
 import { useAuth } from '@/hooks/useAuth'
 import { backLabel, type Back } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { usePageLocation } from '@/hooks/usePageLocation'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useNotifications } from '@/hooks/useNotifications'
 import { useExamSwitcher } from '@/stores/examSwitcher'
@@ -78,7 +79,7 @@ function lastLearnPath(): string | null {
 
 /** Each place with where it leads from the page showing, and whether the reader is in it. */
 export function usePlaceLinks() {
-  const { pathname, search } = useLocation()
+  const { pathname, search } = usePageLocation()
   const { active } = useExamInFocus()
   // The search is in the place it was opened from (lib/searchContext.ts).
   const current = placeShown(pathname, search)
@@ -187,7 +188,7 @@ export function PlaceHeader({ lead, back, search = true }: {
   /** The search in the header; off where the page's own field sits right under it (Learn). */
   search?: boolean
 } = {}) {
-  const { pathname } = useLocation()
+  const { pathname } = usePageLocation()
   const { active, activeKey } = useExamInFocus()
   const signingIn = pathname === '/auth' || pathname.startsWith('/auth/')
   return (
@@ -215,7 +216,7 @@ function usePlaceBarFlag(shown: boolean) {
 
 /** The four places as a bar at the bottom of a phone. */
 export function PlaceBar() {
-  const { pathname } = useLocation()
+  const { pathname } = usePageLocation()
   const links = usePlaceLinks()
   const shown = showsPlaceBar(pathname)
   usePlaceBarFlag(shown)
@@ -311,7 +312,7 @@ function RailYou() {
   const { isPro, isBetaTester } = useSubscription()
   const { name } = useProfileName()
   const { unread } = useNotifications()
-  const { pathname } = useLocation()
+  const { pathname } = usePageLocation()
   const banner = parseBanner(user?.user_metadata?.banner_data as string | undefined)
   const designation = DESIGNATION_BANNERS.find(b => b.id === banner?.id)
   const bannerLabel = banner?.id === 'custom'
@@ -387,7 +388,7 @@ function RailYou() {
 
 /** Learn's pages under it in the rail: Exams, Resources and the knowledge graph. */
 function RailLearnPages() {
-  const { pathname, search } = useLocation()
+  const { pathname, search } = usePageLocation()
   // The one search, opened over a Learn page, is not that page.
   const on = placeShown(pathname, search) === 'learn' ? learnSubplace(pathname) : null
   return (
@@ -414,7 +415,7 @@ function RailLearnPages() {
 
 /** The four places as a rail down the left of a wide screen. */
 export function PlaceRail() {
-  const { pathname } = useLocation()
+  const { pathname } = usePageLocation()
   const links = usePlaceLinks()
   if (isSessionRoute(pathname)) return null
   return (

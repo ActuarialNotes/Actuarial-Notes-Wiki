@@ -53,6 +53,9 @@ import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, JOBS_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
 import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
+import { upgradeUnder } from '@/lib/upgradeOver'
+import { usePageLocation } from '@/hooks/usePageLocation'
+import { UpgradeOverlay } from '@/components/UpgradeOverlay'
 import { openPageSearch } from '@/stores/pageSearch'
 import { useHeaderSearch } from '@/components/nav/HeaderSearch'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
@@ -357,25 +360,35 @@ function PageTracker() {
 }
 
 /**
- * The location the page is drawn from: the address, or, while the search is
- * laid over a page (lib/searchContext.ts), the page under it.
+ * The location the page is drawn from: the address, or, while the search
+ * (lib/searchContext.ts) or Upgrade (lib/upgradeOver.ts) is laid over a page,
+ * the page under it. The search can be opened over Upgrade, so both are looked
+ * under.
  */
 function useShownLocation() {
-  const location = useLocation()
+  const location = usePageLocation()
   return useMemo(() => {
-    const under = searchUnder(location)
-    return under ? { ...location, ...under } : location
+    const searched = searchUnder(location)
+    if (!searched) return location
+    return { ...location, ...searched, ...upgradeUnder(searched) }
   }, [location])
 }
 
-/** The routes, drawn from the page shown, with the search laid over it when it is open there. */
+/** The routes, drawn from the page shown, with the search or Upgrade laid over it when it is open there. */
 function ShownRoutes({ children }: { children: ReactNode }) {
   const location = useLocation()
   const shown = useShownLocation()
   return (
     <>
       <Routes location={shown}>{children}</Routes>
-      {shown !== location && <SearchOverlay />}
+      {searchUnder(location) && <SearchOverlay />}
+      {upgradeUnder(location) && (
+        // A chunk that fails to load leaves nothing over the page, so the
+        // reader is sent to Upgrade as a page, which can say so and try again.
+        <ErrorBoundary fallback={<Navigate to={`${location.pathname}${location.search}`} replace />}>
+          <Suspense fallback={null}><UpgradeOverlay Upgrade={Upgrade} /></Suspense>
+        </ErrorBoundary>
+      )}
     </>
   )
 }
@@ -656,7 +669,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you/reports" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><YourReports /></Suspense></ErrorBoundary>} />
                 <Route path="/you/reports/inbox" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><ReportInbox /></Suspense></ErrorBoundary>} />
                 <Route path="/you/reports/inbox/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><ReportInbox /></Suspense></ErrorBoundary>} />
-                <Route path="/upgrade" element={<Suspense fallback={<WikiFallback />}><Upgrade /></Suspense>} />
+                <Route path="/upgrade" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Upgrade /></Suspense></ErrorBoundary>} />
                 {/* The Store: real products, each bought on its seller's own
                     page. The gem shop is a corner of it. */}
                 <Route path="/store" element={<StoreRoute />} />

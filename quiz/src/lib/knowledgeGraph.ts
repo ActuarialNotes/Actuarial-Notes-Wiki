@@ -568,3 +568,23 @@ export function convexHull(points: readonly [number, number][]): [number, number
   }
   return [...lower.slice(0, -1), ...upper.slice(0, -1)]
 }
+
+/** The graph's address as the reader left it, and the exam in focus then. */
+export interface GraphPlace { query: string; focus: string | null }
+
+/**
+ * Where a plain `/wiki/graph` (no query) should land: the address left last,
+ * less the exam, group and concept if the exam in focus has changed since.
+ */
+export function placeToRestore(place: GraphPlace | null, focus: string | null): string | null {
+  if (!place || !place.query) return null
+  const q = new URLSearchParams(place.query)
+  if (place.focus && focus && place.focus !== focus) { q.delete('exams'); q.delete('group'); q.delete('node') }
+  const out = q.toString()
+  return out || null
+}
+
+/** What makes one view's layout another's: its nodes and how they are grouped. */
+export function viewSignature(nodes: readonly number[], clustered: boolean, groups: number): string {
+  return `${clustered ? 1 : 0}|${groups}|${nodes.join(',')}`
+}

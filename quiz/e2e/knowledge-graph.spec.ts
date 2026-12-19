@@ -86,4 +86,18 @@ test.describe('knowledge graph', () => {
     await expect(page).toHaveURL(/groups=0/)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
+
+  test('keeps its place when the reader leaves and comes back', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P')
+    await page.getByTestId('knowledge-graph-find-open').click()
+    await page.getByTestId('knowledge-graph-find').fill('Bayes')
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('knowledge-graph-node').getByRole('heading', { level: 2 })).toHaveText(/Bayes/)
+
+    // Away to Study Guides, then back by its plain Knowledge graph row.
+    await page.goto('/wiki')
+    await page.getByTestId('study-guides-link-graph').click()
+    await expect(page).toHaveURL(/node=Concepts/)
+    await expect(page.getByTestId('knowledge-graph-node').getByRole('heading', { level: 2 })).toHaveText(/Bayes/)
+  })
 })

@@ -10,7 +10,7 @@
 // Practice. The view, the resources layer and the selected node ride the URL.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Plus, Search, X } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
@@ -41,10 +41,12 @@ import {
   nodeKind,
   nodeName,
   nodesInView,
+  placeToRestore,
   readExams,
   readGroup,
   readView,
   type GraphGroup,
+  type GraphPlace,
 } from '@/lib/knowledgeGraph'
 import { cn } from '@/lib/utils'
 
@@ -59,6 +61,17 @@ interface ExamChoice {
 const ROW = 'flex min-h-12 w-full items-center gap-3 border-b border-border px-4 py-2.5 text-left text-[15px] last:border-b-0 hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 const ROUND_BUTTON = 'flex h-11 w-11 items-center justify-center bg-ground text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 const TOP_BUTTON = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+/** The graph's address as last left, with the exam in focus then: a plain link back returns to it. */
+const PLACE_KEY = 'actuarial_knowledge_graph_place'
+
+function readPlace(): GraphPlace | null {
+  try {
+    const raw = sessionStorage.getItem(PLACE_KEY)
+    const place = raw ? JSON.parse(raw) as GraphPlace : null
+    return place && typeof place.query === 'string' ? place : null
+  } catch { return null }
+}
 
 export default function KnowledgeGraph() {
   const [params, setParams] = useSearchParams()
@@ -220,7 +233,18 @@ export default function KnowledgeGraph() {
     if (selectedPath && selected === null) select(null)
   }, [selectedPath, selected, select])
 
+  // Keep the address, so coming back by a plain link lands where the reader was.
+  const address = params.toString()
+  const [restoreTo, setRestoreTo] = useState(() => address ? null : placeToRestore(readPlace(), activeKey))
+  useEffect(() => { if (restoreTo) setRestoreTo(null) }, [restoreTo])
+  useEffect(() => {
+    if (restoreTo) return
+    try { sessionStorage.setItem(PLACE_KEY, JSON.stringify({ query: address, focus: activeKey } satisfies GraphPlace)) } catch { /* storage full or off */ }
+  }, [address, activeKey, restoreTo])
+
   const graphLabel = `Knowledge graph. ${levelSquaresSummary(nodes.filter(i => nodeKind(graph.paths[i]) === 'concept').map(i => levels[i]), 0)}`
+
+  if (restoreTo) return <Navigate to={`/wiki/graph?${restoreTo}`} replace />
 
   return (
     <div className="flex h-[100dvh] flex-col bg-ground" data-testid="knowledge-graph">

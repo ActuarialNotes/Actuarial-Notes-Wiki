@@ -392,7 +392,7 @@ before touching that area**:
   note, a brass latch for a switch, paper for anything that moves, glass beads for gems and a
   brass desk bell when a session ends (the only metal, and the only bright cues). The rules:
   quiet dry interface, silent mistakes, one key (every note and thud from C major's pentatonic),
-  nothing playing the same twice, no ambience, and every thud paired with something a phone
+  nothing playing the same twice, no ambience unless asked for, and every thud paired with something a phone
   speaker still plays. The loudness order is tested as an ear hears it (A-weighted, over a tenth
   of a second). Also what keeps the synth from sounding synthesized (rounded attacks, pink
   noise, per-play drift, a small room that darkens as it rings), the delegated `data-sound`
@@ -403,7 +403,13 @@ before touching that area**:
   `slide` by its shape), **waiting** (one more observer, `components/LoadingSound.tsx` over
   `lib/loadingSound.ts`: a wait long enough to show the loading mark is a drawer pulled out,
   `loading`, and pushed home when it ends, `loaded`; nothing in between), what stays silent by design, how to wire a new interaction, and Quiz
-  Battle's own cues and music (unchanged by the desk). Read before adding or changing a
+  Battle's own cues and music (unchanged by the desk). **The soundtrack** (2026-12-19, off by
+  default, Settings → Sound): generative music for the rest of the app, a mood per place (`moodFor`
+  in `lib/soundtrack.ts`, pure and tested) that builds through a run of right answers by hearing the
+  cues the app plays (`onSoundPlayed` in `soundEngine.ts`), played by `lib/soundtrackPlayer.ts` (a
+  chunk fetched only once the switch is on, `components/Soundtrack.tsx`) on the battle score's
+  instruments (`lib/musicVoices.ts`); it rests after two idle minutes, under a battle and under a
+  voice (`audioClaimed` in `lib/audioFocus.ts`). Read before adding or changing a
   sound.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at

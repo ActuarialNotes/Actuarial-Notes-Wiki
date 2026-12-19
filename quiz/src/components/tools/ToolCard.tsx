@@ -47,6 +47,8 @@ import { openResourcePage } from './openResource'
 import { useToolCard } from './useToolCard'
 import { SimpleTool } from './SimpleTool'
 import { isSimpleTool } from '@/lib/toolSimple'
+import { isSliderDetent } from '@/lib/distributionPlot'
+import { playSound } from '@/lib/soundEngine'
 
 
 type ToolCardProps = Parameters<typeof FullToolCard>[0]
@@ -523,7 +525,7 @@ function NumberControl({
         max={sliderMax}
         step={field.step}
         value={value}
-        onChange={e => onChange(Number(e.target.value))}
+        onChange={e => { const next = Number(e.target.value); if (isSliderDetent(next)) playSound('sliderDetent'); onChange(next) }}
         className="sim-slider"
       />
       {figure && (

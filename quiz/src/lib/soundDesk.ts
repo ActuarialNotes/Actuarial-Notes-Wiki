@@ -302,6 +302,8 @@ export const DESK_RECIPES = {
   paperclip: cue([click(0, 0.24), T(0.005, 0.05, 2637, 0.05)]),
   /** Project submitted: An envelope through a mail slot. Submit. */
   mailSlot: cue([paper(0, 0.14, 0.2, 2000, 1000), knock(0.16, 0.3, 500), click(0.2, 0.18)]),
+  /** Clip taken: A pair of scissors closing on the box. Letting go of the clip box. */
+  snip: cue([N(0, 0.035, 2600, 4200, 2, 0.16, 0.3), click(0.032, 0.24), knock(0.036, 0.12, 1300)]),
 
   // ── You ──
   /** Sticker unlocked: Peeled off its backing and rubbed down. StickerToast. */

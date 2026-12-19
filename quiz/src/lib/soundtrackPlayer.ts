@@ -1,0 +1,206 @@
+// Plays the app's soundtrack (`soundtrack.ts`) on the app's own audio graph.
+//
+// One player for the whole app, told the mood the page wants
+// (`setSoundtrackMood`) and listening to every cue the desk plays
+// (`onSoundPlayed`). It schedules a beat at a time a third of a second ahead of
+// the audio clock, the same look-ahead as the battle score, reads the energy
+// fresh each beat and changes mood only on a bar line, so a move between places
+// is heard as the next phrase rather than a cut.
+//
+// It plays only while all of these hold: the soundtrack's switch is on (off by
+// default), the app's sound is on, the tab is showing, the reader has touched
+// something in the last two minutes, no battle score is playing, and no voice
+// (the podcast, a class, a Community episode) has the speaker.
+
+import { SECONDS_PER_BEAT } from './battleMusic'
+import { battleMusicPlaying } from './battleMusicPlayer'
+import { audioClaimed, subscribeAudioFocus } from './audioFocus'
+import { playNote } from './musicVoices'
+import { onSoundPlayed, soundGraph, subscribeSound, type SoundGraph } from './soundEngine'
+import {
+  SCORES,
+  START_STATE,
+  composeSoundtrackBeat,
+  easeEnergy,
+  energyTarget,
+  isIdle,
+  nextSoundtrackBeat,
+  onCue,
+  type SoundtrackBeat,
+  type SoundtrackMood,
+  type SoundtrackState,
+} from './soundtrack'
+import { isSoundtrackOn, subscribeSoundtrack } from './soundtrackSwitch'
+
+/** The music bus at full: under the battle score's 0.13, and so under every cue. */
+const SOUNDTRACK_LEVEL = 0.1
+const SPACE = 0.24
+const LOOKAHEAD = 0.35
+const TICK_MS = 90
+/** How often a quiet player checks whether it may play again (a battle ending, the reader idle). */
+const WATCH_MS = 1000
+const FADE_IN = 3
+const FADE_OUT = 1.6
+
+interface Running {
+  graph: SoundGraph
+  bus: GainNode
+  lowpass: BiquadFilterNode
+  timer: ReturnType<typeof setInterval>
+  mood: SoundtrackMood
+  beat: SoundtrackBeat
+  nextAt: number
+  energy: number
+}
+
+let running: Running | null = null
+let wanted: SoundtrackMood | null = null
+let state: SoundtrackState = START_STATE
+let lastActivity = Date.now()
+let watch: ReturnType<typeof setInterval> | null = null
+let wired = false
+
+/** The mood the page on screen wants, or null for a page with its own sound. */
+export function setSoundtrackMood(mood: SoundtrackMood | null): void {
+  wire()
+  wanted = mood
+  sync()
+}
+
+/** What is playing: the mood, or null. For tests and the demo. */
+export function soundtrackPlaying(): SoundtrackMood | null {
+  return running?.mood ?? null
+}
+
+function wire() {
+  if (wired) return
+  wired = true
+  subscribeSound(sync)
+  subscribeSoundtrack(sync)
+  subscribeAudioFocus(sync)
+  onSoundPlayed((event, kind) => {
+    state = onCue(state, event, kind)
+  })
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', sync)
+  if (typeof window !== 'undefined') {
+    const active = () => {
+      lastActivity = Date.now()
+      if (!running) sync()
+    }
+    for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'] as const) {
+      window.addEventListener(type, active, { passive: true, capture: true })
+    }
+  }
+}
+
+/** Whether everything that lets the soundtrack play holds right now. */
+function mayPlay(): boolean {
+  if (wanted === null || !isSoundtrackOn()) return false
+  if (typeof document !== 'undefined' && document.hidden) return false
+  if (isIdle(lastActivity, Date.now())) return false
+  if (battleMusicPlaying() !== null || audioClaimed()) return false
+  return true
+}
+
+function sync() {
+  if (mayPlay()) start()
+  else stop()
+  // While the switch is on, look in once a second for what no event announces:
+  // a battle score stopping, the reader going idle.
+  if (isSoundtrackOn() && wanted !== null) {
+    if (watch === null) watch = setInterval(() => (mayPlay() ? start() : stop()), WATCH_MS)
+  } else if (watch !== null) {
+    clearInterval(watch)
+    watch = null
+  }
+}
+
+function start() {
+  if (running || wanted === null) return
+  const graph = soundGraph()
+  if (!graph) return
+  const { audio } = graph
+  try {
+    const score = SCORES[wanted]
+    const bus = audio.createGain()
+    bus.gain.value = 0
+    const lowpass = audio.createBiquadFilter()
+    lowpass.type = 'lowpass'
+    lowpass.frequency.value = score.lowpass
+    lowpass.Q.value = 0.6
+    bus.connect(lowpass)
+    lowpass.connect(graph.out)
+    if (graph.room) {
+      const send = audio.createGain()
+      send.gain.value = SPACE
+      lowpass.connect(send)
+      send.connect(graph.room)
+    }
+    const now = audio.currentTime
+    bus.gain.setValueAtTime(0, now)
+    bus.gain.linearRampToValueAtTime(SOUNDTRACK_LEVEL * score.level, now + FADE_IN)
+    // A session that finished while the music was resting has nothing to land on.
+    state = { ...state, cadence: false }
+    running = {
+      graph,
+      bus,
+      lowpass,
+      timer: setInterval(schedule, TICK_MS),
+      mood: wanted,
+      beat: { bar: 0, beat: 0, lineIndex: 2 },
+      nextAt: now + 0.1,
+      energy: energyTarget(state),
+    }
+    schedule()
+  } catch {
+    running = null
+  }
+}
+
+function stop() {
+  if (!running) return
+  const { graph, bus, timer } = running
+  running = null
+  clearInterval(timer)
+  try {
+    const now = graph.audio.currentTime
+    bus.gain.cancelScheduledValues(now)
+    bus.gain.setValueAtTime(bus.gain.value, now)
+    bus.gain.linearRampToValueAtTime(0, now + FADE_OUT)
+  } catch { /* ignore */ }
+  // Long enough for the fade and the held chords under it.
+  setTimeout(() => {
+    try { bus.disconnect() } catch { /* ignore */ }
+  }, (FADE_OUT + 10) * 1000)
+}
+
+/** A new mood starts at the top of its form, on the next bar line, with its own level and colour. */
+function changeMood(r: Running, mood: SoundtrackMood, t: number) {
+  r.mood = mood
+  r.beat = { bar: 0, beat: 0, lineIndex: r.beat.lineIndex }
+  const score = SCORES[mood]
+  try {
+    r.bus.gain.cancelScheduledValues(t)
+    r.bus.gain.setValueAtTime(r.bus.gain.value, t)
+    r.bus.gain.linearRampToValueAtTime(SOUNDTRACK_LEVEL * score.level, t + SECONDS_PER_BEAT * 2)
+    r.lowpass.frequency.setTargetAtTime(score.lowpass, t, SECONDS_PER_BEAT)
+  } catch { /* ignore */ }
+}
+
+function schedule() {
+  const r = running
+  if (!r) return
+  const { audio, noise } = r.graph
+  if (r.nextAt < audio.currentTime - 0.5) r.nextAt = audio.currentTime + 0.05
+  while (r.nextAt < audio.currentTime + LOOKAHEAD) {
+    if (r.beat.beat === 0 && wanted !== null && wanted !== r.mood) changeMood(r, wanted, r.nextAt)
+    r.energy = easeEnergy(r.energy, energyTarget(state))
+    const { notes, lineIndex, cadenced } = composeSoundtrackBeat(r.beat, r.mood, r.energy, state.pressure, state.cadence)
+    if (cadenced) state = { ...state, cadence: false }
+    for (const note of notes) {
+      try { playNote({ audio, noise, bus: r.bus }, note, r.nextAt + note.at * SECONDS_PER_BEAT) } catch { /* ignore */ }
+    }
+    r.beat = nextSoundtrackBeat(r.beat, lineIndex)
+    r.nextAt += SECONDS_PER_BEAT
+  }
+}

@@ -15,6 +15,7 @@ import MathFocus from '@/components/MathFocus'
 import OverlayExit from '@/components/OverlayExit'
 import OverlaySound from '@/components/OverlaySound'
 import LoadingSound from '@/components/LoadingSound'
+import { Soundtrack } from '@/components/Soundtrack'
 import NewDaySound from '@/components/NewDaySound'
 import PickSlide from '@/components/PickSlide'
 import ArriveIn from '@/components/ArriveIn'
@@ -589,6 +590,7 @@ export default function App({ initialSession }: { initialSession: Session | null
       <SoundEffects />
       <OverlaySound />
       <LoadingSound />
+      <Soundtrack />
       <NewDaySound />
       <OverlayExit />
       <PickSlide />

@@ -7948,7 +7948,15 @@
        "page": "Binomial Distribution",
        "quote": "The **Binomial Distribution** $X \\sim \\text{Bin}(n, p)$ models the number of successes in $n$ independent Bernoulli trials, each with probability of success $p$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Binomial Distribution",
+      "quote": "**FAM** counts the survivors among $n$ independent lives with the same survival probability $p$ as $\\text{Bin}(n, p)$.",
+      "note": "Re-quoted after ALTAM was dropped from the bullet (Binomial Distribution F-001)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",

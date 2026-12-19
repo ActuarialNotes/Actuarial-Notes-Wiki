@@ -1,22 +1,21 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c06ec5e808b70d19478e0ca9e261c49a0dbff0fbc3685a61caec1a398316bfd2
+  content_hash: sha256:d798e150d712f6452f402162c84f5ec148603d98cadd10c5a9412cded93aca9c
   sources:
-    - "SOA, Tables for Exam C (Fall 2009; Loss Models 3rd ed. Appendices A-B excerpts), gamma mode = theta(alpha-1) (PDF p.9), exponential mode = 0 and lognormal mode = exp(mu - sigma^2) (PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
-    - "SOA Exam P Sample Solutions (2026-05 file), Q137 (PDF p.40: integer Poisson parameter gives equal modes at the parameter and one less; P(N<=4)=0.815 first above 0.75), Q143-Q144 (PDF pp.40-41: constant of proportionality not needed for the mode), Q176 (PDF p.41), sha256:e10d2649bdf708541f87849c85ef6cde195019cfc8a46ee9647f6733d74d04b2 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-solutions.pdf"
-    - "Siegrist, Random (randomservices.org), The Binomial Distribution: density maximal at floor((n+1)p); two consecutive modes m-1 and m when m=(n+1)p is an integer in 1..n, HTML fetched 2026-11-06, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
-    - "Siegrist, Random (randomservices.org), The Poisson Process / Poisson distribution: single mode at floor(a) if a not an integer, consecutive modes a-1 and a if it is, HTML fetched 2026-11-06, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
-    - "Siegrist, Random (randomservices.org), The Lognormal Distribution: mode exp(mu - sigma^2), median/quantile exp(mu + sigma Phi^-1(p)), HTML fetched 2026-11-06, sha256:cec8c0b516a0fcc03bb953f82c186e3faa8ec2eee2479caf48df2850bfe2c51c — https://www.randomservices.org/random/special/LogNormal.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, sec. 1.3.5.1 Measures of Location: mode the most frequent value, not necessarily unique; normal mean = median = mode; right tail heavier -> mean > median (exponential sample mean 1.001, median 0.684, mode 0.254), fetched 2026-11-06, sha256:33ce7517829e7097a99e8278bab71bc8ef71ac1d166edde5c07b8fa132466b98 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
-    - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05, 2005), PDF p.8 (premium based primarily on the expected value of the claim payments), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §4.1.1 PDF: range R_X = {x | f_X(x) > 0}, HTML fetched 2026-11-06, sha256:02e4d8947edff66799161896805adc05409f35f8774c1c912f5c5102b47cb3fd — https://www.probabilitycourse.com/chapter4/4_1_1_pdf.php"
-    - "Pishro-Nik, probabilitycourse.com, §4.1.3 Functions of continuous random variables: strictly increasing g, f_Y(y) = f_X(x_1)/|g'(x_1)|, HTML fetched 2026-11-06, sha256:6ae3f48e0b435b90ce40f8c0ea72d109e655677fffbd0ebacb0b385d5f155788 — https://www.probabilitycourse.com/chapter4/4_1_3_functions_continuous_var.php"
-    - "OpenStax Calculus Volume 1, §4.3 Maxima and Minima: absolute extrema at critical points or endpoints (endpoint extremum), HTML fetched 2026-11-06, sha256:ffdbe9045d9f5633b3a9364add16bde1cfbf3b1eb10f505c1982b73318e57de5 — https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima"
-    - "SOA Probability Exam syllabus, November 2026, Topic 2 learning outcomes c) (expected values incl. mode, median, percentiles) and e) (amount an insurance company pays to a policyholder given deductibles, coinsurance percentages, benefit limits, inflation), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist (randomservices.org), 3.1 Discrete Distributions, an x that maximizes f is a mode, sha256:5e0c93156553d2ef42ae0822655df7b395f7b555f4e9940c2519be1ad294fc04 — https://www.randomservices.org/random/dist/Discrete.html"
+    - "Siegrist (randomservices.org), 3.2 Continuous Distributions, an x that maximizes f is a mode, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.5.1 Measures of Location, mode of a sample is the most frequent value, sha256:a379d57df05f68449da82aa6115e08f349ba7ddfe1be3dcd3ea87f43471ad9a0 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+    - "Siegrist (randomservices.org), 14.4 The Poisson Distribution, single mode at floor(a) if a not an integer; modes a-1 and a if integer, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
+    - "Siegrist (randomservices.org), 11.2 The Binomial Distribution, f(k) > f(k-1) iff k < (n+1)p; two modes when (n+1)p is an integer, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
+    - "Siegrist (randomservices.org), 11.3 The Geometric Distribution, geometric PDFs decreasing, mode at the smallest value, sha256:505e140bf2af5fc070e9d1e4d1e7c49b9ff7b338d87a733deae797ae3ad82178 — https://www.randomservices.org/random/bernoulli/Geometric.html"
+    - "Siegrist (randomservices.org), 5.1 Location-Scale Families, mode of X = a + bZ is a + b z, sha256:d9bc65924c926bd13e91d33c7f63a368fff73aa005bddc1aeb595de5d0fbc738 — https://www.randomservices.org/random/special/LocationScale.html"
+    - "Siegrist (randomservices.org), 5.8 The Gamma Distribution, mode at k-1 for shape k>1, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
+    - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.2.1 Gamma mode = θ(α-1), PDF p.9; A.3.3.1 Exponential mode = 0, PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
+    - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mode.md
@@ -37,7 +36,7 @@ For a [[Discrete Random Variable|discrete]] $X$, the mode is the most likely val
 
 ## The mode of a discrete distribution
 
-The probabilities of a discrete distribution rise while the ratio of each probability to the one before it is above 1:
+When the probabilities of a discrete distribution first rise and then fall, as the Poisson's and the binomial's do, they rise while the ratio of each probability to the one before it is above 1:
 
 > $$\frac{f(k)}{f(k-1)} > 1$$
 
@@ -54,7 +53,7 @@ For a [[Binomial Distribution|binomial]] with $n$ trials and success probability
 
 - When $(n + 1)p$ is a whole number, $(n + 1)p - 1$ is a mode as well.
 
-For a [[Geometric Distribution|geometric]] distribution, each probability is $1 - p$ times the one before it, so the probabilities only decrease. Its mode is the smallest value in its support, whatever $p$ is.
+For a [[Geometric Distribution|geometric]] distribution, each probability is $1 - p$ times the one before it, so the probabilities only decrease. Its mode is the smallest value in its support, whatever $p$ is. The ratio rule needs probabilities that rise and then fall: for probabilities 0.4, 0.1, 0.2 and 0.3 on 0, 1, 2 and 3, the last ratio of at least 1 is at 3, but the mode is 0.
 
 > [!example]- A fleet's monthly claim count $N$ is Poisson with mean 3.4. What is the most likely number of claims? {Example}
 > Each probability is the one before it times $\frac{3.4}{k}$:

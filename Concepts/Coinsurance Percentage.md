@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4d9a7d835458edcd22ea7cc549a0c2f011a266849fe1deb73e11f30e8af32ef5
+  content_hash: sha256:5d5ba3f70cc683cb5c37fa7e259e2a9296d8b1a0579b6b6bad2f8d5484fcec90
   sources:
-    - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VI: only a certain percentage of each loss may be reimbursed, often referred to as coinsurance PDF p.7; 80% of the lesser of 5000 and the cost PDF pp.8-9, sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
-    - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.3 coinsurance factor alpha applied after the ordinary deductible: Y^L = alpha[(X^u) - (X^d)], maximum payment alpha(u - d) with u the maximum covered loss; k-th moment carries alpha^k, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.11 coinsurance clause: notation I, L (loss after deductible), F, V, c, a, e; a = min(F/cV, 1.0) PDF p.221; I = L x F/(cV), I <= F, I <= L; 500,000 home insured 300,000 at 80%: a = 0.75, 200,000 loss pays 150,000, penalty 50,000 PDF p.222, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Grinstead & Snell, Introduction to Probability, Ch.6 V(cX) = c^2 V(X) (PDF p.267), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: deductibles, coinsurance percentages, benefit limits, inflation, PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
+    - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 ordinary deductible, moral hazard, Y^L=(X-d)+, Y^P, F_YL, E(Y^L)=int_d^inf S, E(Y^P)=E(Y^L)/(1-F(d)), LER, exponential memoryless per payment; §3.4.2 X^u, Pr(Y=u)=1-F(u), E[(X^u)^k]=int_0^u x^k f + u^k(1-F(u)) = int_0^u k x^(k-1) S; §3.4.3 coinsurance alpha after deductible and limit, Y^L=alpha[(X^u)-(X^d)], maximum payment alpha(u-d) with u the maximum covered loss; inflation (1+r)X with d and u unchanged; exercise 'maximum covered loss of 25 (policy limit 20)' with deductible 5, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Thm 6.2 E(X+Y)=E(X)+E(Y), E(cX)=cE(X) (PDF p.239); Thms 6.7-6.8 V(cX)=c^2V(X), V(X+Y)=V(X)+V(Y) for independent (PDF p.267); Thm 6.9 V(Sn)=n sigma^2, V(An)=sigma^2/n (PDF p.268); Ex. 6.3.17 cov(X,Y)=E(XY)-E(X)E(Y), cov=0 if independent, converse not always true, V(X+Y)=V(X)+V(Y)+2cov (PDF p.289), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.11 coinsurance clause: notation I, L (loss after deductible), F, V, c, a, e; a=min(F/cV,1) (PDF p.221); I=L x F/(cV), I<=F, I<=L; e = L-I if L<=F, F-I if F<L<cV, 0 if cV<=L; 500,000 home insured 300,000 at 80%: 200,000 loss pays 150,000 (e 50,000), 350,000 loss pays 262,500 (e = F - I = 37,500) (PDF p.222), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS DISC-IA course outline, 3.d Applying Coinsurance and other Insurance to Value Provisions; 3.e Applying Property Insurance Limits and Deductibles; 5.e Examining HO-3 Property Conditions (PDF pp.2-3), sha256:e9ce8e88d95d49d9154b6aac841f04fec43c68392171d59ca1fca10b058dd50b — https://www.casact.org/sites/default/files/2022-12/DISC_IA.pdf"
+    - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: amount an insurer pays given policy information incl. deductibles, coinsurance percentages, benefit limits, inflation (PDF p.3); Topic 3 Multivariate Random Variables outcomes (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Coinsurance Percentage.md
@@ -87,7 +88,14 @@ The indemnity on a loss $L$, after any deductible, is
 
 > $$I = \min(a\,L,\ F)$$
 
-The coinsurance penalty is the part of a partial loss the insurer does not pay because of the clause, $(1 - a)\,L$. A policy that carries at least $cV$ has $a = 1$ and pays the whole loss up to $F$. The clause penalizes underinsurance ([[Insurance to Value]]). It is not a share of every loss, as the Exam P coinsurance percentage is. Pricing it is on [[Coinsurance Rating]].
+The coinsurance penalty is the part of a loss the insurer does not pay because of the clause. With no clause the policy would pay $\min(L, F)$, so the penalty is
+
+> $$\min(L,\ F) - I$$
+
+- For a loss of at most $F$, the penalty is $(1 - a)\,L$.
+- For a loss of at least $cV$, the penalty is 0.
+
+A policy that carries at least $cV$ has $a = 1$ and pays the whole loss up to $F$. The clause penalizes underinsurance ([[Insurance to Value]]). It is not a share of every loss, as the Exam P coinsurance percentage is. Pricing it is on [[Coinsurance Rating]].
 
 > [!example]- What is the indemnity on a loss of 100,000, and on a loss of 360,000? {Example}
 > A home worth 400,000 is insured for 240,000 under an 80% coinsurance clause.
@@ -96,4 +104,4 @@ The coinsurance penalty is the part of a partial loss the insurer does not pay b
 > > - The required insurance is $0.8 \times 400{,}000 = 320{,}000$.
 > > - The apportionment ratio is $a = 240{,}000 / 320{,}000$, which is $0.75$.
 > > - On the loss of 100,000, the indemnity is $0.75 \times 100{,}000 = 75{,}000$, and the coinsurance penalty is 25,000.
-> > - On the loss of 360,000, $0.75 \times 360{,}000 = 270{,}000$ is more than the amount of insurance, so the indemnity is 240,000.
+> > - On the loss of 360,000, $0.75 \times 360{,}000 = 270{,}000$ is more than the amount of insurance, so the indemnity is 240,000. The coinsurance penalty is $240{,}000 - 240{,}000 = 0$.

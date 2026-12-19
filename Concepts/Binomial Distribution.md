@@ -1,23 +1,24 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c73ea673b1681bab0dfeeee1bf13194862a1c5ab63ee06caa258fbe6e5837429
+  content_hash: sha256:e2fc63ed570b91e626bd51ac622e4f759a74314a3ca6ab983083a30a9182270d
   sources:
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §6.2 Bernoulli trials E(X_j)=p, V(X_j)=pq, E(S_n)=np, V(S_n)=npq p.261 (PDF p.269); §5.1 b(n,p,k)/b(n,p,k-1) p.189 (PDF p.197), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 11.2 The Binomial Distribution: f_n(k) > f_n(k-1) iff p/k > (1-p)/(n-k+1); given Y_n = k each outcome sequence has probability 1/C(n,k), not depending on p, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com, HTML fetched 2026-11-06), §1.4.2 Law of Total Probability, sha256:e670bbb6d9b77df6d4a0c8d7fa5d5317d0bc1991eb0f7fb8e4df15a2b41a3825 — https://www.probabilitycourse.com/chapter1/1_4_2_total_probability.php"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 11.4 The Negative Binomial Distribution: V_k trial number of the k-th success, E = k/p, var = k(1-p)/p^2; W_k = V_k - k failures, pdf C(n+k-1,n)p^k(1-p)^n, mode at floor((k-1)(1-p)/p) with two modes when integer; the problem of points, sha256:090f2543374cd589ff963f4addb35f897d0bd1c0c8ff5c08cc7086f659858916 — https://www.randomservices.org/random/bernoulli/NegativeBinomial.html"
-    - "CAS, Tables for Exam MAS-I (version date 01/15/2018, linked from the CAS MAS-I exam page), p.1 (tables used when writing MAS-I questions); p.15 Appendix B.2 (a,b,0) class: B.2.1.1 Poisson, B.2.1.2 geometric-beta, B.2.1.3 binomial-q,m, B.2.1.4 negative binomial-beta,r, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "SOA, Exam FAM syllabus (2027 February), Topic 2 outcomes e)-j) (a,b,0) frequency, individual risk model, normal approximation, p.3; readings Loss Models Ch. 6, p.8, sha256:da98474b74b0a9e9153b8ce198f30195dfbe394b3e300e785e58f12663b447e4 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-2-fam-syllabus.pdf"
-    - "SOA, Exam ASTAM syllabus (October 2026), Topic 2 a) aggregate claims with (a,b,0) or (a,b,1) frequency, p.2; Loss Models readings, p.6, sha256:6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba — https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
-    - "CAS, Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domains A (tasks 1-2, Poisson processes) and B (tasks 3, 5, 7), readings p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-11-06), 13.4 The Poisson Distribution: P(N_t=n) = e^{-rt}(rt)^n/n!; modes at a-1 and a for integer a; sum of independent Poissons; N_s given N_t = n is binomial(n, s/t), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
-    - "CAS Exam MAS-I Spring 2019 Q21 (Bernoulli sample, H0: q=0.5, binomial sum with normal approximation) and Fall 2019 Q12 (binomial deaths, normal approximation), as transcribed in questions/exam-mas-i/masi-2019s-021.md and masi-2019f-012.md (consistency, rank 4)"
-    - "CAS, Exam MAS-II Content Outlines 2026, Domain A Introduction to Credibility, task 1 Bayesian credibility, readings Tse Ch. 6-9, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
-    - "CAS Exam MAS-II Spring 2019 Q19, as transcribed in questions/exam-mas-ii/masii-2019s-019.md: beta prior conjugate to the binomial, posterior Beta (consistency, rank 4)"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Example 4.15 Bernoulli trials, P(S_n=j)=C(n,j)p^j q^{n−j} (p.145, PDF p.153); §5.1 b(n,p,k)/b(n,p,k−1) (p.189, PDF p.197), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Bernoulli Trials > The Binomial Distribution: f_n(k)>f_n(k−1) iff p/k>(1−p)/(n−k+1), mode; E(Y_n)=np, var(Y_n)=np(1−p) as sums of indicators, read 2026-12-19, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Random Samples > Order Statistics: N_x, the number of sample variables ≤ x, is binomial(n,F(x)); X_(k)≤x iff N_x≥k, read 2026-12-19, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Expected Value > Variance: variance of a sum of independent variables, var(a+bX)=b²var(X), read 2026-12-19, sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.4.2 Law of Total Probability, read 2026-12-19, sha256:5467fd75b385e174d251e5bdb1730e59300c2446de7ef9ae632c38a1fb255fb1 — https://www.probabilitycourse.com/chapter1/1_4_2_total_probability.php"
+    - "CAS, Tables for Exam MAS-I (version date 01/15/2018), p.1 (tables used when writing MAS-I questions); p.15 App. B.2.1.3 Binomial–q,m: p_k=C(m,k)q^k(1−q)^{m−k}, E=mq, Var=mq(1−q), read 2026-12-19, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "SOA, Exam FAM syllabus (2027 February), Topic 2 outcomes e-g (a,b,0) class and the normal approximation to aggregates (p.3); Loss Models Ch. 6 (p.8), read 2026-12-19, sha256:da98474b74b0a9e9153b8ce198f30195dfbe394b3e300e785e58f12663b447e4 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-2-fam-syllabus.pdf"
+    - "SOA, Exam ASTAM syllabus (October 2026), Topic 2 a) (a,b,0) or (a,b,1) frequency (p.2); Loss Models readings (p.6), read 2026-12-19, sha256:6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba — https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
+    - "SOA Exam FAM-L Sample Solutions (re-issued file), Q2.2 solution, PDF p.4: number of survivors among 100,000 independent lives is binomial, read 2026-12-19, sha256:68e8cc7c977cb44ab10909508a1c26d7e1cb02ccecee5761abaec1240f85d48f — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-l-sample-solutions.pdf"
+    - "CAS, Exam MAS-I Content Outline 2026, task 'Calculate order statistics of a sample' (PDF pp.1-5); Hogg et al. §4.4 assigned (PDF p.6), read 2026-12-19, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "CAS, Exam MAS-II Content Outlines 2026, Domain A task 1 Bayesian credibility, read 2026-12-19, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "CAS Exam MAS-I Fall 2019 Q12 (binomial deaths with a normal approximation) and MAS-II Spring 2019 Q19 (beta prior conjugate to the binomial), as transcribed in questions/exam-mas-i/masi-2019f-012.md and questions/exam-mas-ii/masii-2019s-019.md (rank 4, consistency only)"
+    - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 learning objective (binomial) (PDF p.3); Topic 3 learning objective and outcome f, order statistics (PDF p.4), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Binomial Distribution.md
@@ -102,9 +103,8 @@ If $n$ trials share the probability $p$ and one more trial has probability $q$, 
 
 ## The binomial distribution on other exams
 
-- **FAM and ALTAM** count the survivors among $n$ independent lives with the same survival probability $p$ as $\text{Bin}(n, p)$.
+- **FAM** counts the survivors among $n$ independent lives with the same survival probability $p$ as $\text{Bin}(n, p)$.
 - **Exam P and MAS-I** count the observations of an independent sample at or below $x$ as $\text{Bin}(n, F(x))$, which gives the distribution of [[Order Statistics|order statistics]].
 - **FAM, MAS-I and ASTAM** place the binomial in the $(a, b, 0)$ class of [[Frequency Distribution|frequency distributions]], with parameters written $m$ and $q$.
 - **FAM and MAS-I** approximate a binomial count by a normal distribution with mean $np$ and variance $np(1-p)$, through the [[Normal Approximation|normal approximation]].
 - **MAS-II** uses the binomial probability as the likelihood of $k$ successes in $n$ trials, and pairs it with a [[Beta|beta]] prior.
-- **Exam 9** counts the defaults among independent bonds as binomial.

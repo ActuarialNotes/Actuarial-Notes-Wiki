@@ -13,7 +13,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
 import { ProBadge } from '@/components/ProBadge'
 import { BannerPill } from '@/components/BannerArt'
-import { ProfileButton, ProfileRing, UnreadDot, useProfileName } from '@/components/nav/ProfileButton'
+import { ProfileButton, ProfileRing, UnreadDot, useAccountMenu, useProfileName } from '@/components/nav/ProfileButton'
 import { RailSearch, SearchButton } from '@/components/nav/HeaderSearch'
 import { useAuth } from '@/hooks/useAuth'
 import { backLabel, type Back } from '@/hooks/useBack'
@@ -300,7 +300,11 @@ function RailFeedback() {
   )
 }
 
-/** You at the foot of the rail: the character, the name and what the account carries. */
+/**
+ * You at the foot of the rail: the character, the name and what the account
+ * carries. Pressed, it opens the account menu above it, as the profile button
+ * does on a phone; You is the menu's first row.
+ */
 function RailYou() {
   const { user } = useAuth()
   const { isPro, isBetaTester } = useSubscription()
@@ -318,14 +322,26 @@ function RailYou() {
     : banner
     ? banner.id.toUpperCase()
     : null
+  // The menu opens above the row, its left edge on the row's.
+  const { open, toggle, buttonRef, menu } = useAccountMenu(rect => ({
+    bottom: window.innerHeight - rect.top + 6,
+    left: rect.left,
+  }))
   return (
     <div className="flex items-center gap-2">
-      <Link
-        to={YOU_PATH}
-        aria-label={`${user ? `You, ${name}` : 'You'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
-        aria-current={pathname === YOU_PATH ? 'page' : undefined}
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={toggle}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`${user ? `${name}, account` : 'Account'}${unread > 0 ? `, ${unread} unread ${unread === 1 ? 'notification' : 'notifications'}` : ''}`}
         data-testid="rail-you"
-        className={cn('flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-base font-medium hover:bg-foreground/10', FOCUS)}
+        className={cn(
+          'flex min-h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-left text-base font-medium hover:bg-foreground/10',
+          (open || pathname === YOU_PATH) && 'bg-foreground/10',
+          FOCUS,
+        )}
       >
         <span className="relative shrink-0">
           <ProfileRing size={34} />
@@ -342,7 +358,8 @@ function RailYou() {
             </span>
           )}
         </span>
-      </Link>
+      </button>
+      {menu}
       {!user && (
         <Link
           to="/auth"

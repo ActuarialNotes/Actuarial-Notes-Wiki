@@ -37,6 +37,7 @@ import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
 import { buildTeamMedia } from './src/lib/teamMedia'
+import { buildKnowledgeGraph, layoutGraph, type GraphPage } from './src/lib/knowledgeGraph'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 
@@ -662,6 +663,44 @@ async function collectTeamMedia() {
   return buildTeamMedia(figures, pages)
 }
 
+// The knowledge graph (docs/knowledge-graph.md): every concept page and every
+// resource page, the links between them, and the whole vault laid out once from
+// a fixed seed, so the map is the same on every visit. Read only by the graph's
+// lazy page.
+async function collectKnowledgeGraph() {
+  const pages: GraphPage[] = []
+  const conceptDir = path.join(REPO_ROOT, 'Concepts')
+  for (const name of await readdir(conceptDir).catch(() => [] as string[])) {
+    if (!name.endsWith('.md')) continue
+    pages.push({ path: `Concepts/${name}`, markdown: await readFile(path.join(conceptDir, name), 'utf8') })
+  }
+  for (const folder of RESOURCE_FOLDERS) {
+    const dir = path.join(REPO_ROOT, 'Resources', folder)
+    for (const name of await readdir(dir).catch(() => [] as string[])) {
+      if (!name.endsWith('.md')) continue
+      const repoPath = `Resources/${folder}/${name}`
+      const markdown = await readFile(path.join(dir, name), 'utf8')
+      if (isResourcePage(repoPath, markdown)) pages.push({ path: repoPath, markdown })
+    }
+  }
+  const { paths, links } = buildKnowledgeGraph(pages)
+  const { x, y } = layoutGraph(paths.length, links)
+  return { paths, x, y, links }
+}
+
+function knowledgeGraphPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:concept-graph'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'concept-graph',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectKnowledgeGraph()))})`
+    },
+  }
+}
+
 function teamMediaPlugin(): Plugin {
   const VIRTUAL_ID = 'virtual:team-media'
   const RESOLVED_ID = '\0' + VIRTUAL_ID
@@ -1199,7 +1238,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

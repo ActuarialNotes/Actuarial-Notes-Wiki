@@ -138,6 +138,7 @@ const { Component: WikiExam, preload: loadWikiExam } = lazyRoute(() => import('@
 const { Component: WikiConcept, preload: loadWikiConcept } = lazyRoute(() => import('@/pages/wiki/WikiConcept'))
 const { Component: WikiResource, preload: loadWikiResource } = lazyRoute(() => import('@/pages/wiki/WikiResource'))
 const { Component: WikiResources, preload: loadWikiResources } = lazyRoute(() => import('@/pages/wiki/WikiResources'))
+const { Component: KnowledgeGraph, preload: loadKnowledgeGraph } = lazyRoute(() => import('@/pages/wiki/KnowledgeGraph'))
 const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => import('@/pages/wiki/WikiQuestion'))
 // Today, the question screen and the results: each carries the markdown and
 // math renderer (react-markdown, KaTeX) and the concept reader, which together
@@ -190,6 +191,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (TOOLS_ENABLED && (route === '/tools' || route.startsWith('/tools/'))) return loadTools()
   if (route === '/wiki') return Promise.all([loadWikiLayout(), loadWikiHome()])
   if (route === '/wiki/resources') return Promise.all([loadWikiLayout(), loadWikiResources()])
+  if (route === '/wiki/graph') return loadKnowledgeGraph()
   if (route.startsWith('/wiki/exam/')) return Promise.all([loadWikiLayout(), loadWikiExam()])
   if (route.startsWith('/wiki/concept/')) return Promise.all([loadWikiLayout(), loadWikiConcept()])
   if (route.startsWith('/wiki/resource/')) return Promise.all([loadWikiLayout(), loadWikiResource()])
@@ -689,6 +691,9 @@ export default function App({ initialSession }: { initialSession: Session | null
                     <WikiLayout><WikiResources /></WikiLayout>
                   </Suspense>
                 } />
+                {/* Study Guides' knowledge graph (docs/knowledge-graph.md): its own
+                    top row and panel, so no WikiLayout and its search bar. */}
+                <Route path="/wiki/graph" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><KnowledgeGraph /></Suspense></ErrorBoundary>} />
                 <Route path="/wiki/exam/:slug" element={
                   <Suspense fallback={<WikiFallback />}>
                     <WikiLayout><WikiExam /></WikiLayout>

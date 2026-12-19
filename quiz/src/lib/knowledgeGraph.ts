@@ -32,6 +32,8 @@ export interface KnowledgeGraphData {
   y: number[]
   /** The links, as index pairs `[a0, b0, a1, b1, …]`, each pair once, `a < b`. */
   links: number[]
+  /** Which way each link runs, one entry a pair: 1 the page `a` links `b`, 2 `b` links `a`, 3 both. */
+  dir: number[]
 }
 
 export type GraphNodeKind = 'concept' | 'resource'
@@ -65,13 +67,14 @@ export function linkTarget(raw: string): string {
  * page outside `pages` (an exam page, a missing page) is dropped. Nodes come
  * sorted by path, so the build is the same whatever order the disk lists.
  */
-export function buildKnowledgeGraph(pages: readonly GraphPage[]): { paths: string[]; links: number[] } {
+export function buildKnowledgeGraph(pages: readonly GraphPage[]): { paths: string[]; links: number[]; dir: number[] } {
   const sorted = [...pages].sort((a, b) => a.path.localeCompare(b.path))
   const paths = sorted.map(p => p.path)
   const index = new Map<string, number>()
   sorted.forEach((p, i) => { if (!index.has(nodeName(p.path).toLowerCase())) index.set(nodeName(p.path).toLowerCase(), i) })
-  const seen = new Set<number>()
+  const seen = new Map<number, number>()
   const links: number[] = []
+  const dir: number[] = []
   const n = sorted.length
   sorted.forEach((page, i) => {
     for (const m of page.markdown.matchAll(LINK_RE)) {
@@ -80,12 +83,15 @@ export function buildKnowledgeGraph(pages: readonly GraphPage[]): { paths: strin
       if (j === undefined || j === i) continue
       const a = Math.min(i, j), b = Math.max(i, j)
       const key = a * n + b
-      if (seen.has(key)) continue
-      seen.add(key)
+      const way = i === a ? 1 : 2
+      const at = seen.get(key)
+      if (at !== undefined) { dir[at] |= way; continue }
+      seen.set(key, dir.length)
       links.push(a, b)
+      dir.push(way)
     }
   })
-  return { paths, links }
+  return { paths, links, dir }
 }
 
 /** Each node's neighbours, from the link pairs. */

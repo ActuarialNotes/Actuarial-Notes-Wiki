@@ -86,4 +86,30 @@ test.describe('knowledge graph', () => {
     await expect(page).toHaveURL(/groups=0/)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
+
+  test('analyzes the map: ranks concepts by a measure and picks one', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P')
+    await page.getByTestId('knowledge-graph-analyze').click()
+    await expect(page).toHaveURL(/analyze=leverage/)
+    const panel = page.getByTestId('knowledge-graph-analysis')
+    await expect(panel).toContainText('Levers')
+    const rows = page.getByTestId('knowledge-graph-ranking').getByRole('button')
+    await expect(rows).toHaveCount(10)
+
+    await page.getByTestId('knowledge-graph-metric-betweenness').click()
+    await expect(page).toHaveURL(/analyze=betweenness/)
+    await expect(panel).toContainText('Bottlenecks')
+    await expect(rows.first()).toContainText('%')
+
+    // A row picks its concept: the card takes the panel's place, and closing it brings the panel back.
+    const name = (await rows.first().locator('span.truncate').textContent()) ?? ''
+    await rows.first().click()
+    await expect(page.getByTestId('knowledge-graph-node').getByRole('heading', { level: 2 })).toHaveText(name)
+    await page.getByTestId('knowledge-graph-node').getByRole('button', { name: 'Close' }).click()
+    await expect(panel).toBeVisible()
+
+    await page.getByRole('button', { name: 'Close analysis' }).click()
+    await expect(page).not.toHaveURL(/analyze=/)
+    await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
+  })
 })

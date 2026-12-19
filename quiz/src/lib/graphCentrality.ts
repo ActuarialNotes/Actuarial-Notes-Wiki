@@ -1,0 +1,181 @@
+// Centrality analysis on the knowledge graph (docs/knowledge-graph.md §3a):
+// which concepts on the map matter most to how it hangs together, by six
+// measures read off the links alone.
+//
+// - **Size**: how many pages in view a page links to or is linked from.
+// - **In-degree**: how many pages in view link to it.
+// - **Reach**: the share of the other pages in view within two links of it,
+//   either way along a link. **Reach efficiency** is that share divided by its
+//   size: a page with few links that still reaches far.
+// - **Torque**: reach efficiency × in-degree.
+// - **Betweenness**: how often it lies on a shortest path between two other
+//   pages (Brandes, links taken both ways), as a share of the pairs it could.
+// - **Leverage**: size × torque.
+//
+// Every measure is computed over the pages the map shows, so the same concept
+// scores differently on one exam's map and on the whole vault. Pure and tested.
+
+export type CentralityMetric = 'reachEfficiency' | 'inDegree' | 'torque' | 'betweenness' | 'size' | 'leverage'
+
+export const CENTRALITY_METRICS: readonly CentralityMetric[] = ['reachEfficiency', 'inDegree', 'torque', 'betweenness', 'size', 'leverage']
+
+export const CENTRALITY_LABEL: Record<CentralityMetric, string> = {
+  reachEfficiency: 'Reach efficiency',
+  inDegree: 'In-degree',
+  torque: 'Torque',
+  betweenness: 'Betweenness',
+  size: 'Size',
+  leverage: 'Leverage',
+}
+
+/** What each measure finds, in a few words, and how it is worked out. */
+export const CENTRALITY_ABOUT: Record<CentralityMetric, { finds: string; how: string }> = {
+  reachEfficiency: {
+    finds: 'Low-hanging fruit',
+    how: 'The share of the map within two links, divided by the concept\u2019s own links. A change here spreads fast.',
+  },
+  inDegree: {
+    finds: 'Influencers',
+    how: 'How many pages link to it. Other pages lean on it.',
+  },
+  torque: {
+    finds: 'Low-hanging and influential',
+    how: 'Reach efficiency times in-degree.',
+  },
+  betweenness: {
+    finds: 'Bottlenecks',
+    how: 'How often it lies on the shortest path between two other concepts.',
+  },
+  size: {
+    finds: 'Most connected',
+    how: 'How many pages it links to or is linked from.',
+  },
+  leverage: {
+    finds: 'Levers',
+    how: 'Size times torque. These move the most of the map, though they can be hard to move.',
+  },
+}
+
+/** One array a measure, indexed by node; a node not in view scores 0. */
+export type Centrality = Record<CentralityMetric | 'reach', Float64Array>
+
+export function graphCentrality(
+  count: number,
+  nodes: readonly number[],
+  links: readonly number[],
+  dir: readonly number[],
+): Centrality {
+  const out: Centrality = {
+    size: new Float64Array(count),
+    inDegree: new Float64Array(count),
+    reach: new Float64Array(count),
+    reachEfficiency: new Float64Array(count),
+    torque: new Float64Array(count),
+    betweenness: new Float64Array(count),
+    leverage: new Float64Array(count),
+  }
+  const n = nodes.length
+  if (n === 0) return out
+  // Nodes in view renumbered 0..n-1.
+  const local = new Int32Array(count).fill(-1)
+  nodes.forEach((node, k) => { local[node] = k })
+  const adj: number[][] = Array.from({ length: n }, () => [])
+  for (let e = 0; e < links.length; e += 2) {
+    const a = local[links[e]], b = local[links[e + 1]]
+    if (a < 0 || b < 0) continue
+    adj[a].push(b); adj[b].push(a)
+    const way = dir[e / 2] ?? 3
+    if (way & 1) out.inDegree[links[e + 1]]++
+    if (way & 2) out.inDegree[links[e]]++
+  }
+
+  // Reach: the nodes within two links, as a share of the others.
+  const mark = new Int32Array(n).fill(-1)
+  for (let a = 0; a < n; a++) {
+    mark[a] = a
+    let within = 0
+    for (const b of adj[a]) {
+      if (mark[b] !== a) { mark[b] = a; within++ }
+      for (const c of adj[b]) if (mark[c] !== a) { mark[c] = a; within++ }
+    }
+    const node = nodes[a]
+    const size = adj[a].length
+    const reach = n > 1 ? within / (n - 1) : 0
+    out.size[node] = size
+    out.reach[node] = reach
+    out.reachEfficiency[node] = size > 0 ? reach / size : 0
+    out.torque[node] = out.reachEfficiency[node] * out.inDegree[node]
+    out.leverage[node] = size * out.torque[node]
+  }
+
+  // Betweenness (Brandes 2001), unweighted, links taken both ways.
+  const bc = new Float64Array(n)
+  const sigma = new Float64Array(n)
+  const dist = new Int32Array(n)
+  const delta = new Float64Array(n)
+  const stack = new Int32Array(n)
+  const queue = new Int32Array(n)
+  const preds: number[][] = Array.from({ length: n }, () => [])
+  for (let s = 0; s < n; s++) {
+    sigma.fill(0); dist.fill(-1); delta.fill(0)
+    for (const p of preds) p.length = 0
+    sigma[s] = 1; dist[s] = 0
+    let head = 0, tail = 0, top = 0
+    queue[tail++] = s
+    while (head < tail) {
+      const v = queue[head++]
+      stack[top++] = v
+      for (const w of adj[v]) {
+        if (dist[w] < 0) { dist[w] = dist[v] + 1; queue[tail++] = w }
+        if (dist[w] === dist[v] + 1) { sigma[w] += sigma[v]; preds[w].push(v) }
+      }
+    }
+    while (top > 0) {
+      const w = stack[--top]
+      for (const v of preds[w]) delta[v] += (sigma[v] / sigma[w]) * (1 + delta[w])
+      if (w !== s) bc[w] += delta[w]
+    }
+  }
+  // Each pair was counted from both ends; normalised by the pairs not involving the node.
+  const pairs = ((n - 1) * (n - 2)) / 2
+  for (let a = 0; a < n; a++) out.betweenness[nodes[a]] = pairs > 0 ? bc[a] / 2 / pairs : 0
+  return out
+}
+
+/** The nodes ranked by one measure, highest first, ties by name; nodes scoring 0 come last. */
+export function rankBy(
+  scores: Float64Array,
+  nodes: readonly number[],
+  nameOf: (node: number) => string,
+): number[] {
+  return [...nodes].sort((a, b) => scores[b] - scores[a] || nameOf(a).localeCompare(nameOf(b)))
+}
+
+/** Each node's score as a share of the highest in view, 0 to 1: what the map sizes by. */
+export function relativeScores(scores: Float64Array, nodes: readonly number[]): Float32Array {
+  const out = new Float32Array(scores.length)
+  let max = 0
+  for (const i of nodes) max = Math.max(max, scores[i])
+  if (max > 0) for (const i of nodes) out[i] = scores[i] / max
+  return out
+}
+
+/** A score as the panel prints it. */
+export function formatScore(metric: CentralityMetric, value: number): string {
+  switch (metric) {
+    case 'inDegree':
+    case 'size':
+      return String(Math.round(value))
+    case 'reachEfficiency':
+    case 'betweenness':
+      return `${(value * 100).toFixed(value * 100 >= 10 ? 0 : 1)}%`
+    default:
+      return value.toFixed(2)
+  }
+}
+
+/** The measure an address names (`?analyze=torque`), else none; a bare `?analyze` opens on leverage. */
+export function readMetric(value: string | null): CentralityMetric | null {
+  if (value === null) return null
+  return (CENTRALITY_METRICS as readonly string[]).includes(value) ? value as CentralityMetric : 'leverage'
+}

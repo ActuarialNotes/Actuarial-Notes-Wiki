@@ -48,6 +48,11 @@ export interface Question {
    * Worked out when the bank is parsed; absent on a question made elsewhere.
    */
   credited?: string[]
+  /**
+   * The link each lettered part mainly tests, by part label (lib/partCredit.ts).
+   * Worked out when the bank is parsed; absent on a question with no lettered parts.
+   */
+  partMains?: Record<string, string>
   answer: string       // '' for multi-part (answers live in parts[])
   explanation: string  // '' for multi-part
   points: number

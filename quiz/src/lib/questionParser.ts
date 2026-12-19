@@ -9,6 +9,7 @@ import { verificationFromAttributes } from './verification'
 import { blankKeys, matchKey, readMatches, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
 import { blankCount, blankNumbers } from './fillBlanks'
 import { withCreditedLinks } from './masteryCredit'
+import { withPartMains } from './partCredit'
 
 interface QuestionFrontmatter {
   id?: unknown
@@ -390,5 +391,5 @@ export function parseAllQuestions(rawFiles: string[]): Question[] {
     seen.add(q.id)
     result.push(q)
   }
-  return withCreditedLinks(result)
+  return withCreditedLinks(withPartMains(result))
 }

@@ -11,6 +11,16 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-part-levels',
+    date: '2026-12-19',
+    audience: 'existing',
+    title: 'Each part of a question counts toward its own concept',
+    body: [
+      'On a question with lettered parts, each part now counts toward the level of the concept its instruction names. A part that asks for the loss ratio method counts toward Loss Ratio Method, and a part that asks for the pure premium method toward Pure Premium Method. Before, only the question’s topic counted, and only when every part was right.',
+      'A part you get right moves its concept up even when another part is wrong. A written part counts once you grade it.',
+    ],
+  },
+  {
     id: '2026-12-session-questions',
     date: '2026-12-19',
     audience: 'existing',

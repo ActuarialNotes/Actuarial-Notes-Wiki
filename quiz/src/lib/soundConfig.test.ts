@@ -38,7 +38,7 @@ const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 's
 const LAUNCHES = ['begin', 'launch', 'study'] as const
 
 /** Everything a user hears dozens of times an hour. */
-const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
+const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
   'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
   'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'draw', 'fileAway', 'fileIn', 'loading', 'loaded'] as const
 
@@ -854,7 +854,7 @@ describe('sound catalogue', () => {
         .filter(isThump).map(t => (t.gain ?? 1) * SOUND_RECIPES[event].gain))
       const press = weight('press')
       expect(press, 'press lost its body').toBeGreaterThan(0)
-      for (const event of ['click', 'select', 'tick', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
+      for (const event of ['click', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
         expect(weight(event), `${event} has a body thumping under it`).toBeLessThan(press / 3)
       }
     })

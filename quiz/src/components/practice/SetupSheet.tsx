@@ -143,7 +143,8 @@ export function TopicChoices({
                 type="button"
                 role="checkbox"
                 aria-checked={tick === 'all' ? true : tick === 'some' ? 'mixed' : false}
-                data-sound="tick"
+                // A topic ticks every concept under it: the pencil run down the column.
+                data-sound="tickAll"
                 onClick={() => onToggleTopic(group.name)}
                 className={cn('flex min-h-[52px] min-w-0 flex-1 items-center gap-3.5 py-2 text-left', ROW_FOCUS)}
               >

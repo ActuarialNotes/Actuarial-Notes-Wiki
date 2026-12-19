@@ -181,6 +181,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
             <>
               <button
                 type="button"
+                data-sound="untickAll"
                 onClick={() => setPicked(new Set())}
                 className={cn('h-[58px] shrink-0 rounded-full border-[1.5px] border-foreground px-5 text-base font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
               >

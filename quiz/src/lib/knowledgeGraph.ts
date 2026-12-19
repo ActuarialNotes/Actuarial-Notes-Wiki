@@ -1,0 +1,469 @@
+/**
+ * **The knowledge graph** (docs/knowledge-graph.md): every concept page, and
+ * optionally every resource page, as a node, and the wiki links between them
+ * as edges, with the reader's level on each concept.
+ *
+ * Two halves, both pure:
+ *
+ * - **Built once, at build time** (`virtual:concept-graph`, vite.config.ts):
+ *   `buildKnowledgeGraph` reads the pages' `[[links]]` and `layoutGraph` lays the
+ *   whole vault out with a force layout from a fixed seed, so the map is the
+ *   same on every visit and a reader learns where things are. Imports here are
+ *   relative, since the vite config pulls this module into its own Node graph.
+ * - **Read in the browser**: which nodes a view shows (`nodesInView`), the
+ *   links among them (`edgesInView`), the ring the unlinked ones sit on
+ *   (`ringPositions`), what to learn next (`nextToLearn`), the live settle of a
+ *   smaller view (`settleStep`) and the camera's fit (`fitBounds`).
+ *
+ * Edges are links rather than Concept Craft's strength (lib/conceptGraph.ts):
+ * links are what Obsidian draws, and the strength graph is built per topic.
+ */
+
+import type { MasteryState } from './mastery'
+
+// ─── The data ────────────────────────────────────────────────────────────────
+
+/** The build's export: one entry per page, positions from `layoutGraph`. */
+export interface KnowledgeGraphData {
+  /** Each node's vault path: `Concepts/Expected Value.md`, `Resources/Books/….md`. */
+  paths: string[]
+  /** World positions, rounded to a tenth. */
+  x: number[]
+  y: number[]
+  /** The links, as index pairs `[a0, b0, a1, b1, …]`, each pair once, `a < b`. */
+  links: number[]
+}
+
+export type GraphNodeKind = 'concept' | 'resource'
+
+export function nodeKind(path: string): GraphNodeKind {
+  return path.startsWith('Concepts/') ? 'concept' : 'resource'
+}
+
+/** A node's name: its file name, without the folder or `.md`. */
+export function nodeName(path: string): string {
+  return (path.split('/').pop() ?? path).replace(/\.md$/i, '')
+}
+
+// ─── Building it ─────────────────────────────────────────────────────────────
+
+export interface GraphPage {
+  path: string
+  markdown: string
+}
+
+const LINK_RE = /(!?)\[\[([^\]|#\n]+)(?:#[^\]|\n]*)?(?:\|[^\]\n]*)?\]\]/g
+
+/** A link's target as the name it points to: the last path segment, `+` read as a space, no `.md`. */
+export function linkTarget(raw: string): string {
+  return nodeName(raw.trim().replace(/\+/g, ' ')).trim().toLowerCase()
+}
+
+/**
+ * The nodes and the links between them: a link from either page to the other
+ * is one edge. An embed (`![[…]]`, a figure) is not a link, and a link to a
+ * page outside `pages` (an exam page, a missing page) is dropped. Nodes come
+ * sorted by path, so the build is the same whatever order the disk lists.
+ */
+export function buildKnowledgeGraph(pages: readonly GraphPage[]): { paths: string[]; links: number[] } {
+  const sorted = [...pages].sort((a, b) => a.path.localeCompare(b.path))
+  const paths = sorted.map(p => p.path)
+  const index = new Map<string, number>()
+  sorted.forEach((p, i) => { if (!index.has(nodeName(p.path).toLowerCase())) index.set(nodeName(p.path).toLowerCase(), i) })
+  const seen = new Set<number>()
+  const links: number[] = []
+  const n = sorted.length
+  sorted.forEach((page, i) => {
+    for (const m of page.markdown.matchAll(LINK_RE)) {
+      if (m[1]) continue
+      const j = index.get(linkTarget(m[2]))
+      if (j === undefined || j === i) continue
+      const a = Math.min(i, j), b = Math.max(i, j)
+      const key = a * n + b
+      if (seen.has(key)) continue
+      seen.add(key)
+      links.push(a, b)
+    }
+  })
+  return { paths, links }
+}
+
+/** Each node's neighbours, from the link pairs. */
+export function adjacency(count: number, links: readonly number[]): number[][] {
+  const adj: number[][] = Array.from({ length: count }, () => [])
+  for (let k = 0; k < links.length; k += 2) {
+    adj[links[k]].push(links[k + 1])
+    adj[links[k + 1]].push(links[k])
+  }
+  return adj
+}
+
+// ─── The layout ──────────────────────────────────────────────────────────────
+
+/** The settle's constants, shared by the build's layout and the live one. */
+export const FORCE = {
+  /** How far apart two nodes are pushed: the repulsion's scale. */
+  repel: 40,
+  /** Beyond this distance two nodes don't push each other. */
+  reach: 80,
+  /** A link's rest length. */
+  rest: 22,
+  /** How hard a link pulls toward its rest length. */
+  spring: 0.04,
+  /** The pull toward the middle of a linked node, and of one with no links in view. */
+  gravity: 0.006,
+  /** Velocity kept from one step to the next. */
+  damping: 0.6,
+} as const
+
+/** A sunflower spiral: the starting place of node `i`, deterministic. */
+export function spiral(i: number, gap = 12): [number, number] {
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  const r = gap * Math.sqrt(i)
+  return [r * Math.cos(i * golden), r * Math.sin(i * golden)]
+}
+
+export interface SettleState {
+  x: Float64Array | Float32Array
+  y: Float64Array | Float32Array
+  vx: Float64Array | Float32Array
+  vy: Float64Array | Float32Array
+}
+
+/**
+ * One step of the force layout over the nodes `nodes`, linked by `links` (all
+ * of whose ends are in `nodes`). Repulsion is counted only between nodes in the
+ * same or a neighbouring cell of a grid `FORCE.reach` wide, so a step is about
+ * linear in the nodes rather than quadratic. `pinned` nodes take no step (the
+ * one being dragged, the unlinked ones on the ring). Returns the largest move.
+ */
+export function settleStep(
+  s: SettleState,
+  nodes: readonly number[],
+  links: readonly number[],
+  alpha: number,
+  pinned: (i: number) => boolean = () => false,
+  reach: number = FORCE.reach,
+): number {
+  const { x, y, vx, vy } = s
+  const cell = reach
+  const grid = new Map<string, number[]>()
+  for (const i of nodes) {
+    const key = `${Math.floor(x[i] / cell)},${Math.floor(y[i] / cell)}`
+    const list = grid.get(key)
+    if (list) list.push(i)
+    else grid.set(key, [i])
+  }
+  const reach2 = reach * reach
+  for (const i of nodes) {
+    let fx = 0, fy = 0
+    const cx = Math.floor(x[i] / cell), cy = Math.floor(y[i] / cell)
+    for (let gx = cx - 1; gx <= cx + 1; gx++) {
+      for (let gy = cy - 1; gy <= cy + 1; gy++) {
+        const list = grid.get(`${gx},${gy}`)
+        if (!list) continue
+        for (const j of list) {
+          if (j === i) continue
+          let dx = x[i] - x[j], dy = y[i] - y[j]
+          // Two nodes on one spot: part them along a direction fixed by their indices.
+          if (dx === 0 && dy === 0) { dx = Math.cos(i + j * 7); dy = Math.sin(i + j * 7) }
+          const d2 = dx * dx + dy * dy + 4
+          if (d2 > reach2) continue
+          fx += dx / d2 * FORCE.repel
+          fy += dy / d2 * FORCE.repel
+        }
+      }
+    }
+    vx[i] = (vx[i] + fx * alpha) * FORCE.damping
+    vy[i] = (vy[i] + fy * alpha) * FORCE.damping
+  }
+  for (let k = 0; k < links.length; k += 2) {
+    const i = links[k], j = links[k + 1]
+    const dx = x[j] - x[i], dy = y[j] - y[i]
+    const d = Math.sqrt(dx * dx + dy * dy) + 0.01
+    const f = (d - FORCE.rest) / d * FORCE.spring * alpha
+    vx[i] += dx * f; vy[i] += dy * f
+    vx[j] -= dx * f; vy[j] -= dy * f
+  }
+  let mx = 0, my = 0
+  for (const i of nodes) { mx += x[i]; my += y[i] }
+  mx /= nodes.length || 1; my /= nodes.length || 1
+  let moved = 0
+  for (const i of nodes) {
+    if (pinned(i)) { vx[i] = 0; vy[i] = 0; continue }
+    const dx = vx[i] + (mx - x[i]) * FORCE.gravity * alpha
+    const dy = vy[i] + (my - y[i]) * FORCE.gravity * alpha
+    x[i] += dx; y[i] += dy
+    moved = Math.max(moved, Math.abs(dx) + Math.abs(dy))
+  }
+  return moved
+}
+
+/**
+ * The build's repulsion reaches further than the live one: across the whole
+ * vault, a short reach leaves one even blob, and a longer one lets the
+ * clusters the links make pull apart.
+ */
+export const BUILD_REACH = 240
+
+/** How much a settle cools each step, and when it stops. */
+export const COOLING = 0.985
+export const ALPHA_MIN = 0.02
+
+/**
+ * The whole graph laid out, for the build: every node starts on the spiral, in
+ * index order, and settles for `steps` steps. Deterministic. Positions come back
+ * centred on the origin and rounded to a tenth (the export's size).
+ */
+export function layoutGraph(count: number, links: readonly number[], steps = 400, reach = BUILD_REACH): { x: number[]; y: number[] } {
+  const s: SettleState = { x: new Float64Array(count), y: new Float64Array(count), vx: new Float64Array(count), vy: new Float64Array(count) }
+  for (let i = 0; i < count; i++) [s.x[i], s.y[i]] = spiral(i)
+  const nodes = Array.from({ length: count }, (_, i) => i)
+  let alpha = 1
+  for (let t = 0; t < steps; t++) {
+    settleStep(s, nodes, links, Math.max(alpha, 0.1), undefined, reach)
+    alpha *= 0.99
+  }
+  let cx = 0, cy = 0
+  for (let i = 0; i < count; i++) { cx += s.x[i]; cy += s.y[i] }
+  cx /= count || 1; cy /= count || 1
+  const round = (v: number) => Math.round(v * 10) / 10
+  return {
+    x: Array.from(s.x, v => round(v - cx)),
+    y: Array.from(s.y, v => round(v - cy)),
+  }
+}
+
+// ─── A view ──────────────────────────────────────────────────────────────────
+
+/**
+ * What the graph shows: the concepts learned, the concepts of the exams picked,
+ * or every concept in the vault (docs/knowledge-graph.md §2).
+ */
+export type GraphView = 'learned' | 'exam' | 'everything'
+
+export const GRAPH_VIEWS: readonly { id: GraphView; label: string }[] = [
+  { id: 'learned', label: 'Learned' },
+  { id: 'exam', label: 'By exam' },
+  { id: 'everything', label: 'Everything' },
+]
+
+/** The view a URL's `?view=` names, else By exam. */
+export function readView(value: string | null): GraphView {
+  return value === 'learned' || value === 'everything' ? value : 'exam'
+}
+
+/** A level that counts as learned: Level 1 and up, and Forgotten (learned once, still drawn). */
+export function isLearned(state: MasteryState): boolean {
+  return state !== 'new'
+}
+
+export interface ViewInput {
+  view: GraphView
+  paths: readonly string[]
+  adj: readonly (readonly number[])[]
+  /** Each node's level; a resource's is read as New and never used. */
+  levels: readonly MasteryState[]
+  /** The concepts of each exam picked, as node indices. */
+  picked: readonly ReadonlySet<number>[]
+  /** Whether resource pages join the view. */
+  resources: boolean
+}
+
+export interface ViewNodes {
+  /** The nodes drawn, in index order. */
+  nodes: number[]
+  /** Nodes drawn faded: in Everything, those off every exam picked. */
+  faded: Set<number>
+}
+
+/**
+ * The nodes a view shows (docs/knowledge-graph.md §2):
+ *
+ * - **Learned**: every concept learned, on an exam picked (none picked: every exam).
+ * - **By exam**: every concept an exam picked links from its syllabus.
+ * - **Everything**: every concept; with exams picked, the rest are faded.
+ *
+ * With resources on, a resource page joins when it links (or is linked from) a
+ * concept the view shows; in Everything it is faded unless one of those is on
+ * an exam picked. A resource page no concept touches (about half of them) is
+ * never drawn: on the ring it would only be noise.
+ */
+export function nodesInView({ view, paths, adj, levels, picked, resources }: ViewInput): ViewNodes {
+  const onPicked = (i: number) => picked.some(set => set.has(i))
+  const shown = new Uint8Array(paths.length)
+  const faded = new Set<number>()
+  paths.forEach((path, i) => {
+    if (nodeKind(path) !== 'concept') return
+    if (view === 'everything') {
+      shown[i] = 1
+      if (picked.length > 0 && !onPicked(i)) faded.add(i)
+    } else if (view === 'exam') {
+      if (onPicked(i)) shown[i] = 1
+    } else if (isLearned(levels[i]) && (picked.length === 0 || onPicked(i))) {
+      shown[i] = 1
+    }
+  })
+  if (resources) {
+    paths.forEach((path, i) => {
+      if (nodeKind(path) !== 'resource') return
+      const touches = adj[i].filter(j => shown[j] && nodeKind(paths[j]) === 'concept')
+      if (touches.length === 0) return
+      shown[i] = 1
+      if (view === 'everything' && picked.length > 0 && !touches.some(j => !faded.has(j))) faded.add(i)
+    })
+  }
+  const nodes: number[] = []
+  shown.forEach((on, i) => { if (on) nodes.push(i) })
+  return { nodes, faded }
+}
+
+/** The links with both ends in view, and how many each node has. */
+export function edgesInView(links: readonly number[], count: number, nodes: readonly number[]): { links: number[]; degree: Uint16Array } {
+  const mask = new Uint8Array(count)
+  for (const i of nodes) mask[i] = 1
+  const out: number[] = []
+  const degree = new Uint16Array(count)
+  for (let k = 0; k < links.length; k += 2) {
+    const a = links[k], b = links[k + 1]
+    if (mask[a] && mask[b]) { out.push(a, b); degree[a]++; degree[b]++ }
+  }
+  return { links: out, degree }
+}
+
+/**
+ * Where the nodes with no link in view go: evenly round a ring just outside the
+ * linked ones, in name order from the top, clockwise. `centre` and `radius` are
+ * the linked nodes' middle and reach.
+ */
+export function ringPositions(
+  unlinked: readonly number[],
+  paths: readonly string[],
+  centre: [number, number],
+  radius: number,
+): Map<number, [number, number]> {
+  const sorted = [...unlinked].sort((a, b) => nodeName(paths[a]).localeCompare(nodeName(paths[b])))
+  const out = new Map<number, [number, number]>()
+  const n = sorted.length
+  // A ring for a few nodes would leave them bunched: at least the spacing of 24.
+  const r = Math.max(radius, (n * 24) / (2 * Math.PI))
+  sorted.forEach((i, k) => {
+    const angle = -Math.PI / 2 + (2 * Math.PI * k) / Math.max(n, 1)
+    out.set(i, [centre[0] + r * Math.cos(angle), centre[1] + r * Math.sin(angle)])
+  })
+  return out
+}
+
+/** The middle and reach of a set of points: the mean, and the distance holding 95% of them. */
+export function spread(points: readonly [number, number][]): { centre: [number, number]; radius: number } {
+  if (points.length === 0) return { centre: [0, 0], radius: 0 }
+  let cx = 0, cy = 0
+  for (const [x, y] of points) { cx += x; cy += y }
+  cx /= points.length; cy /= points.length
+  const d = points.map(([x, y]) => Math.hypot(x - cx, y - cy)).sort((a, b) => a - b)
+  return { centre: [cx, cy], radius: d[Math.min(d.length - 1, Math.floor(d.length * 0.95))] }
+}
+
+// ─── What to learn next ──────────────────────────────────────────────────────
+
+export interface NextConcept {
+  node: number
+  /** How many of its linked concepts the reader has learned. */
+  known: number
+}
+
+/**
+ * New concepts in view with the most links to learned ones: the next step out
+ * from what the reader knows. Ties go to the concept with more links, then by
+ * name. Derived, never a plan: Today owns the plan.
+ */
+export function nextToLearn(
+  nodes: readonly number[],
+  paths: readonly string[],
+  adj: readonly (readonly number[])[],
+  levels: readonly MasteryState[],
+  limit = 7,
+): NextConcept[] {
+  const out: (NextConcept & { degree: number })[] = []
+  for (const i of nodes) {
+    if (nodeKind(paths[i]) !== 'concept' || levels[i] !== 'new') continue
+    const known = adj[i].filter(j => nodeKind(paths[j]) === 'concept' && isLearned(levels[j])).length
+    if (known > 0) out.push({ node: i, known, degree: adj[i].length })
+  }
+  out.sort((a, b) => b.known - a.known || b.degree - a.degree || nodeName(paths[a.node]).localeCompare(nodeName(paths[b.node])))
+  return out.slice(0, limit).map(({ node, known }) => ({ node, known }))
+}
+
+/** How many of a set of concepts sit at each level. */
+export function levelCounts(nodes: readonly number[], levels: readonly MasteryState[], paths: readonly string[]): Record<MasteryState, number> {
+  const counts: Record<MasteryState, number> = { new: 0, level1: 0, level2: 0, level3: 0, forgotten: 0 }
+  for (const i of nodes) if (nodeKind(paths[i]) === 'concept') counts[levels[i]]++
+  return counts
+}
+
+// ─── The camera ──────────────────────────────────────────────────────────────
+
+export interface GraphCamera {
+  k: number
+  tx: number
+  ty: number
+}
+
+export const GRAPH_ZOOM = { min: 0.05, max: 12 } as const
+
+/**
+ * The camera that fits most of the points in a `width` × `height` pane with
+ * `pad` to spare: the box from the 2nd to the 98th percentile on each axis, so
+ * a few far nodes don't shrink the rest to dots.
+ */
+export function fitBounds(xs: readonly number[], ys: readonly number[], width: number, height: number, pad = 40): GraphCamera {
+  if (xs.length === 0 || width <= 0 || height <= 0) return { k: 1, tx: width / 2, ty: height / 2 }
+  const at = (sorted: number[], f: number) => sorted[Math.min(sorted.length - 1, Math.max(0, Math.round(f * (sorted.length - 1))))]
+  const sx = [...xs].sort((a, b) => a - b), sy = [...ys].sort((a, b) => a - b)
+  const x0 = at(sx, 0.02), x1 = at(sx, 0.98), y0 = at(sy, 0.02), y1 = at(sy, 0.98)
+  const k = Math.min(Math.max(1, width - 2 * pad) / (x1 - x0 + 1), Math.max(1, height - 2 * pad) / (y1 - y0 + 1), 4)
+  return { k, tx: width / 2 - k * (x0 + x1) / 2, ty: height / 2 - k * (y0 + y1) / 2 }
+}
+
+/** The camera zoomed by `factor` about a point on screen, within `GRAPH_ZOOM`. */
+export function zoomAbout(cam: GraphCamera, at: [number, number], factor: number): GraphCamera {
+  const k = Math.max(GRAPH_ZOOM.min, Math.min(GRAPH_ZOOM.max, cam.k * factor))
+  const f = k / cam.k
+  return { k, tx: at[0] - (at[0] - cam.tx) * f, ty: at[1] - (at[1] - cam.ty) * f }
+}
+
+/** A node's drawn half-width in world units, by how many links it has: hubs read as hubs. */
+export function nodeRadius(links: number): number {
+  return 2.2 + Math.sqrt(links) * 0.55
+}
+
+// ─── The URL ─────────────────────────────────────────────────────────────────
+
+/** The exams a URL's `?exams=` names, comma-separated progress keys. */
+export function readExams(value: string | null): string[] {
+  return (value ?? '').split(',').map(s => s.trim()).filter(Boolean)
+}
+
+// ─── The way in ──────────────────────────────────────────────────────────────
+
+/** The graph's address: a row of Study Guides' home. */
+export const KNOWLEDGE_GRAPH_PATH = '/wiki/graph'
+
+const STRIP_ORDER: readonly MasteryState[] = ['level3', 'level2', 'level1', 'forgotten', 'new']
+
+/**
+ * An exam's concepts as `slots` squares, in proportion to its levels and
+ * ordered Level 3 first. A level with any concepts keeps at least one square.
+ */
+export function levelStrip(states: readonly MasteryState[], slots = 10): MasteryState[] {
+  if (states.length === 0) return []
+  const counts = STRIP_ORDER.map(s => states.filter(x => x === s).length)
+  const shares = counts.map(c => (c / states.length) * slots)
+  const out = shares.map((v, i) => (counts[i] > 0 ? Math.max(1, Math.floor(v)) : 0))
+  // Hand out what rounding left, largest remainder first, or take back what the floor of one added.
+  let total = out.reduce((a, b) => a + b, 0)
+  const order = shares.map((v, i) => [v - Math.floor(v), i] as const).sort((a, b) => b[0] - a[0])
+  for (let k = 0; total < slots && k < order.length * 2; k++) { const i = order[k % order.length][1]; if (counts[i] > 0) { out[i]++; total++ } }
+  while (total > slots) { const i = out.indexOf(Math.max(...out)); out[i]--; total-- }
+  return STRIP_ORDER.flatMap((s, i) => Array.from({ length: out[i] }, () => s))
+}

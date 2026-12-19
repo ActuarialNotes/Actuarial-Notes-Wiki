@@ -61,6 +61,10 @@ describe('showsPlaceBar', () => {
     for (const path of ['/you', '/you/league', '/settings']) expect(showsPlaceBar(path)).toBe(false)
   })
 
+  it('is off the knowledge graph, whose map owns the screen', () => {
+    expect(showsPlaceBar('/wiki/graph')).toBe(false)
+  })
+
   it('is off Upgrade, whose foot is Get Pro', () => {
     expect(showsPlaceBar('/upgrade')).toBe(false)
   })

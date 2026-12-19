@@ -79,6 +79,8 @@ export function showsPlaceBar(pathname: string): boolean {
   if (pathname.startsWith('/wiki/concept/')) return false
   // A resource page ends in its Read PDF / Get a copy, as a concept ends in Practice.
   if (pathname.startsWith('/wiki/resource/')) return false
+  // The knowledge graph's map owns the screen, with its own way back.
+  if (pathname === '/wiki/graph') return false
   if (pathname.startsWith('/tools/')) return false
   if (pathname.startsWith('/project/')) return false
   // A team project's workspace, like an attempt; the cohort page keeps the bar.

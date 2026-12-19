@@ -1,0 +1,170 @@
+import { describe, expect, it } from 'vitest'
+import { readdirSync, readFileSync } from 'fs'
+import path from 'path'
+import {
+  adjacency,
+  buildKnowledgeGraph,
+  edgesInView,
+  fitBounds,
+  layoutGraph,
+  levelStrip,
+  linkTarget,
+  nextToLearn,
+  nodesInView,
+  readView,
+  ringPositions,
+  zoomAbout,
+  type GraphPage,
+} from './knowledgeGraph'
+import type { MasteryState } from './mastery'
+
+const page = (p: string, markdown: string): GraphPage => ({ path: p, markdown })
+
+describe('buildKnowledgeGraph', () => {
+  it('joins pages by their links, once a pair, either way', () => {
+    const g = buildKnowledgeGraph([
+      page('Concepts/B.md', 'See [[A]] and [[Concepts/C|the C page]] and [[A#Heading]].'),
+      page('Concepts/A.md', 'Back to [[b]].'),
+      page('Concepts/C.md', 'Nothing.'),
+    ])
+    expect(g.paths).toEqual(['Concepts/A.md', 'Concepts/B.md', 'Concepts/C.md'])
+    expect(g.links).toEqual([0, 1, 1, 2])
+  })
+
+  it('skips embeds, self-links and pages that are not nodes', () => {
+    const g = buildKnowledgeGraph([
+      page('Concepts/A.md', '![[B]] [[A]] [[Exam P-1 (SOA)]]'),
+      page('Concepts/B.md', ''),
+    ])
+    expect(g.links).toEqual([])
+  })
+
+  it('reads + as a space, as question tags write it', () => {
+    expect(linkTarget('Concepts/Bayes+Theorem')).toBe('bayes theorem')
+  })
+})
+
+describe('layoutGraph', () => {
+  it('is deterministic and centred', () => {
+    const links = [0, 1, 1, 2, 2, 3, 3, 0, 4, 5]
+    const a = layoutGraph(6, links, 120)
+    const b = layoutGraph(6, links, 120)
+    expect(a).toEqual(b)
+    const mean = a.x.reduce((s, v) => s + v, 0) / 6
+    expect(Math.abs(mean)).toBeLessThan(1)
+  })
+
+  it('pulls linked nodes closer than unlinked ones', () => {
+    const { x, y } = layoutGraph(4, [0, 1, 2, 3], 300)
+    const d = (i: number, j: number) => Math.hypot(x[i] - x[j], y[i] - y[j])
+    expect(d(0, 1)).toBeLessThan(d(0, 2))
+  })
+})
+
+describe('nodesInView', () => {
+  // 0 A (learned, exam X), 1 B (new, exam X), 2 C (learned, no exam), 3 a resource linked to B
+  const paths = ['Concepts/A.md', 'Concepts/B.md', 'Concepts/C.md', 'Resources/Books/R.md']
+  const links = [0, 1, 1, 3]
+  const adj = adjacency(4, links)
+  const levels: MasteryState[] = ['level2', 'new', 'forgotten', 'new']
+  const X = new Set([0, 1])
+  const base = { paths, adj, levels, resources: false }
+
+  it('Learned shows learned concepts, Forgotten included, narrowed by the exams picked', () => {
+    expect(nodesInView({ ...base, view: 'learned', picked: [] }).nodes).toEqual([0, 2])
+    expect(nodesInView({ ...base, view: 'learned', picked: [X] }).nodes).toEqual([0])
+  })
+
+  it('By exam shows the exams\u2019 concepts, learned or not', () => {
+    expect(nodesInView({ ...base, view: 'exam', picked: [X] }).nodes).toEqual([0, 1])
+  })
+
+  it('Everything shows every concept and fades those off the exams picked', () => {
+    const v = nodesInView({ ...base, view: 'everything', picked: [X] })
+    expect(v.nodes).toEqual([0, 1, 2])
+    expect([...v.faded]).toEqual([2])
+  })
+
+  it('adds a resource only where it touches a concept in view', () => {
+    expect(nodesInView({ ...base, resources: true, view: 'exam', picked: [X] }).nodes).toEqual([0, 1, 3])
+    expect(nodesInView({ ...base, resources: true, view: 'learned', picked: [] }).nodes).toEqual([0, 2])
+    const lonely = ['Concepts/A.md', 'Resources/Books/Alone.md']
+    expect(nodesInView({ ...base, paths: lonely, adj: [[], []], resources: true, view: 'everything', picked: [] }).nodes).toEqual([0])
+  })
+
+  it('reads the view off the URL, By exam by default', () => {
+    expect(readView(null)).toBe('exam')
+    expect(readView('learned')).toBe('learned')
+    expect(readView('junk')).toBe('exam')
+  })
+})
+
+describe('edges, the ring and what to learn next', () => {
+  it('keeps the links with both ends in view and counts them', () => {
+    const { links, degree } = edgesInView([0, 1, 1, 2, 2, 3], 4, [0, 1, 2])
+    expect(links).toEqual([0, 1, 1, 2])
+    expect(Array.from(degree)).toEqual([1, 2, 1, 0])
+  })
+
+  it('spaces the unlinked nodes round a ring in name order from the top', () => {
+    const paths = ['Concepts/Zeta.md', 'Concepts/Alpha.md']
+    const ring = ringPositions([0, 1], paths, [0, 0], 100)
+    const [ax, ay] = ring.get(1)!
+    expect(ax).toBeCloseTo(0)
+    expect(ay).toBeCloseTo(-100)
+    expect(ring.get(0)![1]).toBeCloseTo(100)
+  })
+
+  it('ranks new concepts by how many learned concepts they link', () => {
+    const paths = ['Concepts/A.md', 'Concepts/B.md', 'Concepts/C.md', 'Concepts/D.md']
+    const adj = adjacency(4, [0, 2, 1, 2, 0, 3])
+    const levels: MasteryState[] = ['level3', 'level1', 'new', 'new']
+    expect(nextToLearn([0, 1, 2, 3], paths, adj, levels)).toEqual([{ node: 2, known: 2 }, { node: 3, known: 1 }])
+  })
+})
+
+describe('the camera', () => {
+  it('fits the points in the pane', () => {
+    const cam = fitBounds([-100, 100], [-50, 50], 440, 440, 20)
+    expect(cam.k).toBeCloseTo(400 / 201, 2)
+    expect(cam.tx).toBeCloseTo(220)
+  })
+
+  it('zooms about a point, leaving that point where it was', () => {
+    const cam = zoomAbout({ k: 1, tx: 0, ty: 0 }, [100, 50], 2)
+    expect(cam.k).toBe(2)
+    expect((100 - cam.tx) / cam.k).toBeCloseTo(100)
+  })
+})
+
+describe('levelStrip', () => {
+  it('draws an exam as ten squares in proportion, Level 3 first, every level present kept', () => {
+    const states = [...Array(50).fill('level3'), ...Array(1).fill('level1'), ...Array(49).fill('new')]
+    const strip = levelStrip(states)
+    expect(strip).toHaveLength(10)
+    expect(strip[0]).toBe('level3')
+    expect(strip).toContain('level1')
+    expect(strip.filter(s => s === 'level3').length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('is empty for an exam with no concepts', () => {
+    expect(levelStrip([])).toEqual([])
+  })
+})
+
+describe('the vault', () => {
+  const root = path.resolve(__dirname, '../../..')
+  const pages: GraphPage[] = readdirSync(path.join(root, 'Concepts'))
+    .filter(n => n.endsWith('.md'))
+    .map(n => page(`Concepts/${n}`, readFileSync(path.join(root, 'Concepts', n), 'utf8')))
+
+  it('builds and lays out every concept page in good time', () => {
+    const g = buildKnowledgeGraph(pages)
+    expect(g.paths.length).toBe(pages.length)
+    expect(g.links.length / 2).toBeGreaterThan(pages.length)
+    const started = Date.now()
+    const { x, y } = layoutGraph(g.paths.length, g.links)
+    expect(Date.now() - started).toBeLessThan(20000)
+    expect(x.every(Number.isFinite) && y.every(Number.isFinite)).toBe(true)
+  })
+})

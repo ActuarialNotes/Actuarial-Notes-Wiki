@@ -149,3 +149,9 @@ declare module 'virtual:resource-timeline' {
   const timeline: TimelineRawEntry[]
   export default timeline
 }
+
+declare module 'virtual:concept-graph' {
+  /** Every concept and resource page, laid out, with the links between them (lib/knowledgeGraph.ts). */
+  const graph: import('./lib/knowledgeGraph').KnowledgeGraphData
+  export default graph
+}

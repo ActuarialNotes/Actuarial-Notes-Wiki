@@ -93,7 +93,7 @@ export function usePlaceLinks() {
 function Wordmark({ className }: { className?: string }) {
   return (
     <Link to="/dashboard" className={cn('flex h-11 min-w-0 items-center gap-2 rounded-xl text-[17px] font-semibold', FOCUS, className)}>
-      <img src="/favicon.png" alt="" className="h-6 w-6 shrink-0 brightness-0 dark:invert" />
+      <img src="/actuarialnotes-logo.svg" alt="" className="h-6 w-6 shrink-0 brightness-0 dark:invert" />
       <span className="truncate">Actuarial Notes</span>
     </Link>
   )

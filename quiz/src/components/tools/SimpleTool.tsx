@@ -24,6 +24,7 @@ import { ToolFigure } from './ToolFigure'
 import { MenuHeader, Sym } from './ToolCard'
 import type { ToolMenuItem } from './ToolMenu'
 import { useToolCard } from './useToolCard'
+import { isSliderDetent } from '@/lib/distributionPlot'
 
 const ICONS = { method: BookOpen, link: Link2, ai: Bot, json: Braces, download: Download, next: ArrowRight }
 
@@ -181,7 +182,7 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
         max={sliderMax}
         step={field.step}
         value={value}
-        onChange={e => onChange(Number(e.target.value))}
+        onChange={e => { const next = Number(e.target.value); if (isSliderDetent(next)) playSound('sliderDetent'); onChange(next) }}
         className="sim-slider sim-slider-thick"
         style={{ '--sim-fill': `${fill}%` } as CSSProperties}
       />

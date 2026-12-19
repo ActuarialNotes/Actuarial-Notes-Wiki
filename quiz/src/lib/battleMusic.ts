@@ -27,7 +27,10 @@ export const BEATS_PER_BAR = 4
 /** Seconds per beat at the score's tempo. */
 export const SECONDS_PER_BEAT = 60 / MUSIC_BPM
 
-export type MusicVoice = 'pad' | 'bass' | 'arp' | 'pulse' | 'shaker'
+export type MusicVoice =
+  | 'pad' | 'bass' | 'arp' | 'pulse' | 'shaker'
+  // The soundtrack's documentary instruments (soundtrack.ts, musicVoices.ts).
+  | 'marimba' | 'strings' | 'cello' | 'pizz'
 
 export interface MusicNote {
   voice: MusicVoice
@@ -41,6 +44,8 @@ export interface MusicNote {
   glide?: number
   /** Level within the music bus, 0–1. */
   gain: number
+  /** For the strings: how long the bow takes to reach full, in seconds. */
+  attack?: number
 }
 
 // The pentatonic of C major — C D E G A — across the registers the score uses.
@@ -78,6 +83,9 @@ const C: MusicChord = { name: 'C', bass: C2, pad: [C4, E4, G4], line: [G4, C5, D
 const AM: MusicChord = { name: 'Am', bass: A1, pad: [A3, C4, E4], line: [A4, C5, D5, E5, A5] }
 const DSUS: MusicChord = { name: 'Dsus', bass: D2, pad: [D4, G4, A4], line: [A4, D5, E5, G5, A5] }
 const G6: MusicChord = { name: 'G6', bass: G1, pad: [G3, D4, E4], line: [G4, A4, D5, E5, G5] }
+
+/** The four chords, for the app's soundtrack (`soundtrack.ts`), which writes its own forms from them. */
+export const CHORDS = { C, Am: AM, Dsus: DSUS, G6 } as const
 
 /** Eight bars, then round again: the progression, and its answer. */
 export const FORM: readonly MusicChord[] = [C, AM, DSUS, G6, AM, C, G6, DSUS]

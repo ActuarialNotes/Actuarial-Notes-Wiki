@@ -76,6 +76,8 @@ import { CapitalCard } from './LedgerParts'
 import { ChoiceSheet, NumberSheet } from './ValueSheet'
 import { ToolMoreSheet } from './ToolMoreSheet'
 import { useToolCard, type ToolCardModel } from './useToolCard'
+import { isSliderDetent } from '@/lib/distributionPlot'
+import { playSound } from '@/lib/soundEngine'
 
 /** What the page's title strip shows once the answer card has scrolled away. */
 export interface PinnedAnswer {
@@ -520,7 +522,7 @@ function InputRow({ model: m, field: f, open, onSlide, source, note, onToggle, o
           max={sliderMax}
           step={f.step}
           value={value}
-          onChange={e => m.set(f.key, Number(e.target.value))}
+          onChange={e => { const next = Number(e.target.value); if (isSliderDetent(next)) playSound('sliderDetent'); m.set(f.key, next) }}
           className="sim-slider mb-3"
         />
       )}

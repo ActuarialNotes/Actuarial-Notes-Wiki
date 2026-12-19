@@ -36,6 +36,8 @@ import { fromMode, labelledTriangle, parseClipboardBlock, pastedTriangle, toMode
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { cn } from '@/lib/utils'
 import { PICK } from '@/components/ui/ink'
+import { isSliderDetent } from '@/lib/distributionPlot'
+import { playSound } from '@/lib/soundEngine'
 
 export type DraftRow = Record<string, unknown>
 export interface DraftTriangle {
@@ -568,7 +570,7 @@ function CellStepper({
             max={range.max}
             step={range.step}
             value={n ?? range.min}
-            onChange={e => onChange(Number(e.target.value))}
+            onChange={e => { const next = Number(e.target.value); if (isSliderDetent(next)) playSound('sliderDetent'); onChange(next) }}
             className="sim-slider"
           />
         </>

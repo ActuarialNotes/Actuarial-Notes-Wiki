@@ -587,6 +587,26 @@ function advanceCombo(event: SoundEvent, recipe: SoundRecipe): { voices: ComboVo
  */
 export function resetSoundCombo(event: SoundEvent) {
   comboState.delete(event)
+  heard(event, 'reset')
+}
+
+type CueListener = (event: SoundEvent, kind: 'play' | 'reset') => void
+const cueListeners = new Set<CueListener>()
+
+/**
+ * Hear every cue as it plays, and every climb sent back to its root. The
+ * soundtrack (`soundtrackPlayer.ts`) follows the app through this rather than
+ * being wired into each surface: a right answer it hears lifts the music.
+ */
+export function onSoundPlayed(listener: CueListener): () => void {
+  cueListeners.add(listener)
+  return () => { cueListeners.delete(listener) }
+}
+
+function heard(event: SoundEvent, kind: 'play' | 'reset') {
+  for (const listener of cueListeners) {
+    try { listener(event, kind) } catch { /* a listener never breaks a cue */ }
+  }
 }
 
 /**
@@ -599,6 +619,7 @@ export function playSound(event: SoundEvent) {
   const recipe = SOUND_RECIPES[event]
   if (!recipe) return
   if (throttled(event, recipe)) return
+  heard(event, 'play')
 
   const override = SOUND_PATHS[event]
   if (override) {

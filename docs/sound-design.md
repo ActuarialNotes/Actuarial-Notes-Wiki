@@ -93,9 +93,11 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    book G2 → A1). However cues stack, no pair can clash. A climb transposes
    its cue but never leaves C major. A note's own partials are exempt.
 14. **Nothing plays the same twice.** See "Why it doesn't sound synthesized".
-15. **No ambience.** Nothing plays under the app while it is idle. If a room
-   tone is ever added, it is for a timed Practice Exam only, off by default,
-   and well under the quietest cue.
+15. **No ambience, and the soundtrack is asked for.** Nothing plays under
+   the app unless the reader turns the soundtrack on in Settings → Sound (off
+   by default, decided 2026-12-19), and even then nothing plays under an
+   *idle* app: two minutes without a tap, a key or a scroll and it fades out.
+   See "The soundtrack".
 
 ## The pieces
 
@@ -107,7 +109,9 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
 | `quiz/src/components/SoundEffects.tsx` | Mounted once in `App`. One delegated listener gives every control its press cue (see "When a press counts as a press"), and a change of page its cue (`navigate`, `back`, `slide`); also unlocks the AudioContext on the first gesture. |
 | `quiz/src/lib/overlaySound.ts` · `quiz/src/components/OverlaySound.tsx` | Every dialog, sheet, menu and the reader heard arriving and leaving: the pure decision (`overlayCue`), and the one observer that asks it. See "Windows, menus and folds". |
 | `quiz/src/hooks/useSoundEffects.ts` | `useSoundEffects()` (settings + `play`), plus `useSoundOnMount` / `useSoundOnToggle` for surfaces whose sound belongs to the surface (a celebration, never a popup's open or close). |
-| `SoundSheet` in `quiz/src/components/you/SettingsSheets.tsx` | Settings → Sound: the popup with the on/off switch and the volume. The row shows the volume, or Off. The sidebar's own sound button went with the redesign's You (`docs/redesign-spec.md` §7b); a quiz's More menu still mutes. |
+| `quiz/src/lib/soundtrack.ts` · `soundtrackPlayer.ts` · `soundtrackSwitch.ts` · `components/Soundtrack.tsx` | The soundtrack: the score as pure data, the player, its switch (off by default), and the one component that tells the player the page's mood. See "The soundtrack". |
+| `quiz/src/lib/musicVoices.ts` | The instruments both scores play on (pad, bass, struck bar, pulse, shaker). |
+| `SoundSheet` in `quiz/src/components/you/SettingsSheets.tsx` | Settings → Sound: the popup with the on/off switch, the volume and the Soundtrack switch. The row shows the volume, or Off. The sidebar's own sound button went with the redesign's You (`docs/redesign-spec.md` §7b); a quiz's More menu still mutes. |
 
 ## Why it doesn't sound synthesized
 
@@ -323,6 +327,7 @@ rather than bunching notes together.
 | `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a workflow card, a Concept Craft card dropped on the board |
 | `connect` | Two workflow steps joined: a wooden peg tapped home |
 | `copy` | Something copied to the clipboard (a link, a value, a brief, a room code): a slip torn off a carbon pad |
+| `snip` | A clip taken: letting go of the Clips box over something worth keeping. A pair of scissors closing |
 | `fileIn` | A file taken in: a CSV on a workflow (added or replaced), files uploaded into a project. A sheet dropped into the in-tray |
 | `loading` / `loaded` | A wait long enough to show: a desk drawer pulled out, and pushed home when what was waited for arrives. Played by `LoadingSound` — see "Waiting" |
 | `focusOpen` / `focusClose` | An image or an equation brought up to look at, and put away: a loupe set down on the page and lifted off. Played by `OverlaySound` for a `lens` overlay — see "The loupe" |
@@ -376,7 +381,9 @@ sounds like stepping through a reading.
   (`viewEdge`). A disabled button can't be pressed, so only the keys reach
   it. It's no mistake, so nothing sour. The PDF reader's page keys do the
   same; its page turns stay `ruffle`, because a PDF is read, not looked at.
-- **Zoom** is the lens moving (`lensIn`, `lensOut`). A pinch or a wheel zooms
+- **Zoom** is the lens moving (`lensIn`, `lensOut`), on the Community and Jobs
+  globe too (its + and − buttons are `data-sound="none"`, so the lens is the
+  one sound), where a flight across the globe to a city is `globeSpin`. A pinch or a wheel zooms
   sixty times a second, so `zoomCue` in `lib/soundInteractions.ts` cuts the
   range into half-octave steps (1×, 1.41×, 2×, 2.83×, 4×, counted from the
   page's fit in the PDF reader) and only crossing one is heard: a slow pinch is
@@ -443,6 +450,9 @@ something bigger (a connection in Concept Craft) that cue plays instead.
 | A timed quiz running out of time | The clock counts on; a sound there would be the buzzer rule 8 forbids |
 | Show more loading as the list nears its foot | Nothing the reader pressed |
 | A wait the loading mark doesn't show for | Under 300 ms nothing is drawn, so nothing is heard ("Waiting") |
+| A count tweening, content arriving, a list or a pick sliding | Each follows a press or a page move that already sounded (Audit, 2026-12-19) |
+| Spotlight's focus moving | It moves with the scroll |
+| Scrubbing the podcast | The voice moving is the feedback |
 
 ## Waiting
 
@@ -663,6 +673,131 @@ cue landing on the music can't clash with it) and nothing that sustains above
 competing with it. It is off with the app's mute, off with its own switch
 (`actuarial-notes-battle-music`), and off while the tab is hidden.
 
+## The soundtrack
+
+**Built, not shipped** (2026-12-19): `SOUNDTRACK_ENABLED` in
+`lib/featureFlags.ts` is off, so Settings has no Soundtrack row and the player
+is never fetched. The voice below ships without it. With the flag on:
+
+The rest of the app has music too, and it is **off until the reader turns it
+on** (Settings → Sound → Soundtrack; `soundtrackSwitch.ts`, stored under
+`actuarial-notes-soundtrack`). Turning it on with the app's sound off turns
+the sound on as well; the app's mute silences it. The player is a chunk of its
+own, fetched only once the switch is on, so a reader who never asks for music
+downloads none of it.
+
+It is written as a **documentary score**: a small ensemble that sounds like
+someone working something out. A marimba keeps a figure of eight eighths going
+(it mutates one step a bar, about a bar in three, so it is never quite the same
+twice); a string section holds the chord, bowed in slowly, three detuned saws
+with a low-pass that follows the pitch and a vibrato that arrives late; cellos
+sit under it; pizzicato walks when the music has somewhere to go
+(`musicVoices.ts`: `marimba`, `strings`, `cello`, `pizz`, beside the battle's
+voices). The harmony is six pentatonic chords, quartal and suspended, so
+nothing ever fully resolves until it is asked to (`CHORDS` in
+`lib/soundtrack.ts`), at the same 84 bpm the session intro keeps time to.
+
+**Curiosity** is two motifs. A **question** is four string notes rising and
+stopping off the root, so the ear waits for the rest; an **answer** falls onto
+the root, with a pizzicato under its last note. Opening a page (`navigate`,
+`pageStack`) asks; something learned (`levelUp`, `collect`, `planForm`,
+`streak`, `addToDeck`) answers. Learn also asks on its own every eight bars, as
+a reader turns things over. A finished session (`complete`) owes a
+**cadence**: the whole section on C, the cellos low, the answer falling home,
+on the next bar line. What is owed waits for a beat that can take it, and a
+cadence outranks an answer, which outranks a question.
+
+**Where the reader is** sets the mood (`moodFor`, `SCORES`):
+
+| Mood | Where | What plays |
+| --- | --- | --- |
+| `read` | Learn | The sparest and darkest: Am, Esus, C, a question chord, two bars each, the marimba on one and three, and the question every eight bars |
+| `today` | Today, You and the rest | C, G6, Am, Dsus, two bars each, the figure light |
+| `practice` | Practice and its sheets | A chord every bar, the figure on every beat |
+| `session` | A quiz | Eight chords, a bar each, and the run below |
+| `results` | The results | The cadence, then a slow two-bar walk home |
+| `apply` | Apply, Tools, Workflows | A chord every bar from Dsus, a little brighter |
+| none | Quiz Battle, a class | The battle has its own score and a class its voice |
+
+A move between places changes the mood on the next bar line, from the new
+mood's top, its first two bars at half intensity: a page move is heard as the
+next phrase, never a cut.
+
+**The ensemble comes in by layers** as the intensity rises (`composeScoreBeat`):
+
+| From | What joins |
+| --- | --- |
+| 0 | The strings, the cellos, the marimba on one and three |
+| 0.3 | The marimba on every beat |
+| 0.45 | Pizzicato on one and three; the figure in eighths at 0.5 |
+| 0.6 | Violins an octave over the chord; a felt pulse in a quiz |
+| 0.7 | Pizzicato on every beat; in a quiz the cellos drive in eighths |
+| 0.8 | Sixteenths echoing the figure; the pulse on every beat |
+| 0.9 | A shaker on the off-beats (a quiz, or pressure) |
+
+In a quiz each `correct` or `fix` lifts the **energy**, which reaches the top
+after eight in a row (`STREAK_FULL`), climbing a quarter a beat and falling
+twice as fast. A miss is heard the way the `correct` climb hears it
+(`resetSoundCombo`) and the energy falls back; still no cue for a miss (rule 8),
+the music only stops building. A timed quiz turning amber (`clockTick`) is
+**pressure**: 0.85 or more, whatever the run. `begin` clears all of it.
+
+**The time of day** colours it (`timeOfDay`): a touch brighter before 11, softer
+after 10 at night, the marimba's figure a fifth lower.
+
+It rests whenever any of these fail: the switch on, the app's sound on, the tab
+showing, a touch, key or scroll in the last two minutes (`IDLE_MS`), no battle
+score playing, and no voice holding the speaker (the podcast, a class, a
+Community episode; `audioClaimed()` in `lib/audioFocus.ts`). It fades in over
+three seconds and out over a second and a half, and ducks to 0.3 under the
+guide's voice.
+
+It keeps every rule the battle score does, and `soundtrack.test.ts` pins them:
+every note from the pentatonic in every mood and time of day, nothing held
+above 1 kHz (`TOP_MIDI`), the off switch by default, the moods' order of
+busyness (reading the sparest, a quiz on a run the busiest), the layers coming
+in, the question ending off the root and the answer on it. Its bus sits at 0.1,
+under the battle score's 0.13.
+
+### The voice
+
+A voice says one short line at a few moments. It is **off until the reader
+turns it on** (Settings → Sound → *Voice at key moments*; `isGuideOn` in
+`soundtrackSwitch.ts`, stored under `actuarial-notes-voice`), and it does not
+need the soundtrack. `components/GuideVoice.tsx` fetches its listener
+(`lib/guideListener.ts`) only once it is on; the listener hears the cues the
+app plays (`onSoundPlayed`), counts a run (`runAfter`) and tells it the page
+arrived on. Every line is a fixed sentence, `GUIDE_BRIDGES` in
+`lib/guideLines.ts`; no model writes anything. The moments (`momentForCue`,
+`momentForPath` in `lib/soundtrackGuide.ts`):
+
+| Moment | When |
+| --- | --- |
+| `today`, `learn` | Arriving on Today (`/dashboard`) or anywhere in Learn |
+| `begin` | A quiz starts |
+| `run5`, `run10` | Five and ten right in a row |
+| `level` | A concept goes up a level |
+| `finish` | A session ends |
+| `plan` | A study plan forms |
+| `streak` | The streak grows |
+| `back` | A tap, a key or the tab shown again after ten minutes without one |
+
+It is meant to be rare. A minute between lines (twenty seconds before one that
+ends something: `finish`, `level`, `streak`), each moment only so often a day
+(`DAILY`), twelve lines a day in all, and a moment's lines taken in turn; the
+diary is kept in the browser (`actuarial-notes-guide-diary`). It never speaks
+over another voice, a hidden tab, a muted app or the browser's own speech, and
+nothing is said for a miss. Each line waits for its cue to ring out
+(`DELAY_MS`), and the soundtrack, where it plays, ducks under it.
+
+The voice is Ami's, the podcast's: the lines are `bridge/guide-…` clips that
+`quiz/scripts/podcast-segments.mjs sync` records with the rest, checked against
+their text's hash like every clip (`bridgeText` in `lib/podcast.ts`). Until a
+line is recorded, or where the bucket can't be reached, the browser's own voice
+says it, preferring a natural English one (`pickVoice` in `lib/guideVoice.ts`).
+`soundtrackGuide.test.ts` holds the rules: every moment has a line, every line
+is a bridge, short and without an exclamation mark.
+
 ## Concept Craft
 
 The board (`docs/concept-craft.md`) adds no cues of its own; it says what
@@ -675,6 +810,30 @@ going back being the whole of the feedback. A topic's last connection is
 and dropped on the board, not on another card, is `pickUp` then `putDown`. The board's own cards, its strengths and the deck's tiles carry
 `data-sound="none"`: a tap and the start of a drag are the same press, and the
 cue belongs to what the press turns out to have done.
+
+## Audit, 2026-12-19
+
+A pass over every surface that moves (anything animating, dragging, zooming or
+counting) for one that moves in silence. The desk cues were already wired to
+all but two moments (`partTurn`, whose moment the app doesn't have, and
+`abacus`, whose Solve for strip Template v4 removed). What moved with no sound:
+
+| Moment | Now |
+| --- | --- |
+| Clips: the screen dimmed, a box dragged, the clip taken | The dimmed layer is a `lens` overlay (`focusOpen` / `focusClose`, Cancel silent so the leaving is its cue); letting go of a box is `snip` |
+| The Community and Jobs globe zoomed (wheel, pinch, double tap, + and −) | `lensIn` / `lensOut` through `zoomCue`, a ratchet for a pinch; the buttons are silent so the lens is the one sound |
+| The globe flying across the world to a city | `globeSpin` as it sets off (not on the small corner map) |
+| A tool's slider dragged (the template, the simple tool, the card and a grid's cell) | `sliderDetent` at a round value (1, 2, 5 × 10ⁿ), as the distribution simulator does; the answer settling is still `addingMachine` |
+
+Silent on purpose, and added to "Silent by design":
+
+| Moment | Why |
+| --- | --- |
+| A figure counting to a new value (`AnimatedNumber`) | The press that changed it sounded; a count is its echo |
+| Content rising in (`ArriveIn`), a list's items sliding (`useFlipList`), a pick's fill sliding (`PickSlide`) | Each follows a press or a page move that has its cue |
+| Spotlight moving to the next block | It moves with the scroll, and scrolling is silent |
+| Scrubbing the podcast or Read along | The voice moving is the feedback, as with play and pause |
+| The year range on the Resources heatmap | Behind the Research flag; it joins the slider rule when it returns |
 
 ## Wiring a new interaction
 
@@ -707,6 +866,12 @@ delegated listener, and a `role="checkbox"` gets `tick`. Beyond that,
   `playSound(...)` directly there, as Quiz does for its 1–4 answer keys.
 - **A zoom** — pass the old and new zoom through `zoomCue` and play what it
   returns; never a cue per change.
+- **A slider** — play `sliderDetent` when the value lands on a round one
+  (`isSliderDetent` in `lib/distributionPlot.ts`); the rest of the drag is
+  quiet.
+- **The soundtrack** — nothing to wire: it hears the cues. A new page gets the
+  mood of its place from `moodFor`; a page with its own audio returns null
+  there.
 - **A loading state** — nothing to wire: draw it with `LoadingMark` or a
   spinner outside a control, and `LoadingSound` hears it. A wait drawn some
   other way takes `data-loading-sound`; `"none"` opts one out.
@@ -736,6 +901,7 @@ itself, so a button inside a `data-sound="none"` card still clicks.
 - Everything degrades to silence: no Web Audio support, a blocked autoplay
   policy or a failed localStorage read never throws into a click handler.
 - Sound is on by default and persists in `actuarial-notes-sounds` /
-  `actuarial-notes-sound-volume`. `M` toggles it during a quiz.
+  `actuarial-notes-sound-volume`. The soundtrack is off by default
+  (`actuarial-notes-soundtrack`). `M` toggles it during a quiz.
 - To swap a synthesized cue for a real recording, drop the file into
   `quiz/public/sounds/` and add the path to `SOUND_PATHS` in `soundConfig.ts`.

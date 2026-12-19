@@ -58,7 +58,7 @@ import { accuracyPercent } from '@/lib/accuracyTrend'
 import { dailyCorrectFor, getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { useDoneReveal } from '@/hooks/useDoneReveal'
 import { questionExamLabel } from '@/lib/examIds'
-import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED } from '@/lib/featureFlags'
+import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, COMMUNITY_TODAY_CARD, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED } from '@/lib/featureFlags'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -101,6 +101,7 @@ const DaysOverlay = lazy(() => import('@/components/today/DaysOverlay').then(m =
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
+const CommunityTodayRow = lazy(() => import('@/components/today/CommunityTodayRow').then(m => ({ default: m.CommunityTodayRow })))
 const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
 const ExamDateAsk = lazy(() => import('@/components/question/ExamDateAsk'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
@@ -672,6 +673,12 @@ export default function Dashboard() {
       <ClassTodayRow syllabus={activeSyllabus} examKey={activeKey} pro={isPro} className={cn('mt-2.5', dim)} />
     </Suspense>
   ) : null
+  // Community's card: only once Community is out of Preview (COMMUNITY_TODAY_CARD).
+  const communityRow = COMMUNITY_TODAY_CARD ? (
+    <Suspense fallback={null}>
+      <CommunityTodayRow className={cn('mt-2.5', dim)} />
+    </Suspense>
+  ) : null
 
   return (
     <>
@@ -716,6 +723,7 @@ export default function Dashboard() {
                 {notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
                 {weekOutside}
                 {classRow}
+                {communityRow}
               </div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)} data-arrive="cascade">
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
@@ -774,6 +782,7 @@ export default function Dashboard() {
               <div className="pt-4" data-arrive="cascade">{notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
               {weekOutside}
               {classRow}
+              {communityRow}
               <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)} data-arrive="cascade">
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}

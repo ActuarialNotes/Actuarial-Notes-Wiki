@@ -46,13 +46,14 @@ import {
 import type { MediaStatus } from '@/hooks/useCommunityMedia'
 import { kindColour } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
+import { FollowButton } from './CommunityPopups'
 import { Row, Tile } from './CommunityRows'
 
 /** "10:39": where an episode was left. */
 const clockLabel = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
 const KIND_ICON: Record<MediaKind, typeof Play> = { episode: Headphones, video: Play, article: Newspaper }
-const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
+const OUT_LINK = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
 const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
 
 /** A row's picture: the episode's artwork, the video's frame, else the kind's icon. A small mark says which kind. */
@@ -307,10 +308,15 @@ export function MediaPopup({
   asOf,
   placeName,
   onOpenPlace,
+  following,
+  onFollow,
   back,
   onClose,
 }: {
   item: MediaItem
+  /** Whether the reader follows the feed it is from; its items then join Your exams in the Feed. */
+  following?: boolean
+  onFollow?: () => void
   /** The popup this one was opened from. */
   back?: { label: string; onBack: () => void }
   feed: MediaFeed | undefined
@@ -343,6 +349,7 @@ export function MediaPopup({
           About {placeName}
         </button>
       )}
+      {feed && onFollow && <FollowButton following={!!following} onToggle={onFollow} what={feed.title} filled />}
       {feed && (
         <p className="text-sm">
           From {feed.title}’s own feed, linked from{' '}

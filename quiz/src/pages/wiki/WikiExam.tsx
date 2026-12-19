@@ -35,6 +35,8 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useAuth } from '@/hooks/useAuth'
+import { useCommunityAccess } from '@/hooks/useCommunityAccess'
+import { EXAM_GROUPS_PATH } from '@/lib/community/hub'
 import { daysBetween, todayISO } from '@/lib/studyPlan'
 import CreditWays from '@/components/credits/CreditWays'
 import { hasCreditWays } from '@/lib/examCreditClaims'
@@ -150,6 +152,7 @@ function WikiExamPage() {
   const progressKey = useMemo(() => examProgressKeyFromFile(examFileName), [examFileName])
   const showPath = useYourPath(s => s.show)
   const { user } = useAuth()
+  const community = useCommunityAccess()
   const { progress, targetDates, focusId, setFocusId } = useExamProgress()
   // The page's own id (`P-1`, `6C`). An address that names one of the reader's
   // exams puts it in focus; any other exam is a visit, and the focus stays
@@ -699,6 +702,13 @@ function WikiExamPage() {
             {progressKey === 'CAS-PCPA' && (
               <Link to="/project" className={FOOT_LINK}>
                 <span className="min-w-0 flex-1">Project</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+            )}
+            {/* Where the people sitting it meet: Community's Nearby, groups and the readers on the sitting. */}
+            {community && (
+              <Link to={EXAM_GROUPS_PATH} className={FOOT_LINK} data-testid="exam-community-groups">
+                <span className="min-w-0 flex-1">Actuarial groups near you</span>
                 <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               </Link>
             )}

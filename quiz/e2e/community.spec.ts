@@ -1,7 +1,9 @@
 import { test, expect, type Page } from './test'
+import { studying } from './fixtures/visitor'
 
 /**
- * The Community tab, from a signed-out browser. The tab is open to one
+ * Community, from a signed-out browser: the map first, with three tabs on the
+ * sheet over it (Nearby, Following, Feed). The tab is open to one
  * approved account while in Preview; the suite's build opens it to every
  * viewer (`VITE_COMMUNITY_PREVIEW=on`, `COMMUNITY_OPEN_TO_ALL`). The lock is
  * pinned by `src/lib/community/access.test.ts`. The discussion feed is stubbed
@@ -72,339 +74,222 @@ async function stubFeed(page: Page) {
   await page.route('**/api/community-replies*', route => route.fulfill({ json: REPLIES }))
 }
 
+async function chooseToronto(page: Page) {
+  await page.getByTestId('community-city-button').click()
+  await page.getByTestId('community-city-search').fill('Toronto')
+  await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+  await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
+}
+
 test.describe('community', () => {
-  test('is a row of You and opens on Events, asking for a city', async ({ page }) => {
+  // A time zone the catalogue has no city for, so no city is guessed.
+  test.use({ timezoneId: 'UTC' })
+
+  test('opens from You on the map and Nearby, asking for a city', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/you')
     await page.getByTestId('you-community').click()
     await expect(page).toHaveURL(/\/community$/)
     await expect(page.getByRole('heading', { name: 'Community', level: 1 })).toBeVisible()
-    await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByRole('tab')).toHaveText(['Nearby', 'Following', 'Feed'])
+    await expect(page.getByRole('tab', { name: 'Nearby' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
     await expect(page.getByTestId('community-ask-city')).toBeVisible()
-    // With no city, the map is a small turning globe, grown in place by a tap.
-    // The map opens grown; shrunk, it is a tile that grows again by a tap, and stays as the reader left it.
-    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
-    await page.getByTestId('community-map-collapse').click()
-    await expect(page.getByTestId('community-map-mini')).toHaveAttribute('data-view', 'globe')
-    await page.reload()
-    await expect(page.getByTestId('community-map-mini')).toBeVisible()
-    await page.getByTestId('community-map-open').click()
-    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'globe')
+    // A visitor has no exam, so there is no sitting layer.
+    await expect(page.getByTestId('community-layer-sitting')).toHaveCount(0)
   })
 
-  test('sets the city once, and lists the CAS affiliate serving it under Groups', async ({ page }) => {
+  test('Today has a Community card that opens it', async ({ page }) => {
+    await stubFeed(page)
+    await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+    await page.goto('/dashboard')
+    const card = page.getByTestId('community-today')
+    await expect(card).toContainText('Meetings and groups of actuaries near you')
+    await card.click()
+    await expect(page).toHaveURL(/\/community$/)
+  })
+
+  test('sends the old tabs to the new ones', async ({ page }) => {
     await stubFeed(page)
     await page.goto('/community?tab=groups')
-    await page.getByTestId('community-city-button').click()
-    await page.getByTestId('community-city-search').fill('Toronto')
-    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
-    await expect(page.getByTestId('community-city-button')).toContainText('Toronto')
-    // With a city the map is grown above the Near list.
-    const map = page.getByTestId('community-map')
-    await expect(map).toHaveAttribute('data-view', 'city')
-    await expect(map.getByRole('img')).toHaveAttribute('aria-label', /^Map of Toronto, ON, with \d+ cit/)
+    await expect(page.getByRole('tab', { name: 'Nearby' })).toHaveAttribute('aria-selected', 'true')
+    await page.goto('/community?tab=calendar')
+    await expect(page.getByRole('tab', { name: 'Following' })).toHaveAttribute('aria-selected', 'true')
+    await page.goto('/community?tab=media')
+    await expect(page.getByRole('tab', { name: 'Feed' })).toHaveAttribute('aria-selected', 'true')
+    await page.goto('/community/topic/exams')
+    await expect(page).toHaveURL(/tab=feed&feed=all&q=Exams/)
+    await expect(page.getByTestId('community-feed-search')).toHaveValue('Exams')
+  })
+
+  test.describe('in Toronto', () => {
+    test.use({ timezoneId: 'America/Toronto' })
+
+    test('guesses the city from the time zone, and keeps a city once chosen', async ({ page }) => {
+      await stubFeed(page)
+      await page.goto('/community')
+      await expect(page.getByTestId('community-city-button')).toContainText('Near Toronto, ON')
+      await expect(page.getByTestId('community-city-button')).toContainText('From your time zone')
+      await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
+      await chooseToronto(page)
+      await expect(page.getByTestId('community-city-button')).not.toContainText('From your time zone')
+    })
+  })
+
+  test('lists Toronto’s events and groups under the map, and the layers change both', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community')
+    await chooseToronto(page)
     const near = page.getByRole('region', { name: 'Near Toronto, ON' })
-    await expect(near.getByTestId('community-map')).toBeVisible()
-    // Full screen covers the window; Esc puts it back in place.
-    await map.getByTestId('community-map-full').click()
-    await expect(map).toHaveAttribute('data-full', 'true')
-    const box = await map.boundingBox()
-    const viewport = page.viewportSize()!
-    expect(box).toMatchObject({ x: 0, y: 0, width: viewport.width, height: viewport.height })
-    await expect(map.getByTestId('community-map-collapse')).toHaveCount(0)
-    await page.keyboard.press('Escape')
-    await expect(map).not.toHaveAttribute('data-full', 'true')
-    await map.getByTestId('community-map-collapse').click()
-    await expect(page.getByTestId('community-map-open')).toBeVisible()
     await expect(near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()
 
-    // A row opens its popup, with one way out to the group's own page.
+    // Events off: the map and the list show groups alone, and the address keeps it.
+    await page.getByTestId('community-layer-events').click()
+    await expect(page).toHaveURL(/layers=groups/)
+    await expect(page.getByTestId('community-near-events')).toHaveCount(0)
+    await expect(page.getByTestId('community-soon')).toHaveCount(0)
+    // Turning groups off as well turns events back on: something is always on the map.
+    await page.getByTestId('community-layer-groups').click()
+    await expect(page.getByTestId('community-layer-events')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('community-soon')).toHaveAttribute('aria-pressed', 'true')
+    await page.getByTestId('community-layer-groups').click()
+
+    // A group's popup ends on Follow, with a link to copy; its page is a link of its own.
     await near.getByTestId('community-group').filter({ hasText: 'Ontario Conference of Casualty Actuaries' }).click()
     const popup = page.getByRole('dialog', { name: 'Ontario Conference of Casualty Actuaries' })
     await expect(popup.getByRole('link', { name: /Visit OCCA/ })).toBeVisible()
+    await expect(popup.getByTestId('community-copy-link')).toBeVisible()
+    await expect(popup.getByTestId('community-follow')).toBeVisible()
+  })
 
-    // The city is kept: Events opens on it too.
+  test('opens an event or a group from its own address', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community/group/occa')
+    await expect(page.getByRole('dialog', { name: 'Ontario Conference of Casualty Actuaries' })).toBeVisible()
     await page.keyboard.press('Escape')
-    await page.getByRole('tab', { name: 'Events' }).click()
-    await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
+    await expect(page).toHaveURL(/\/community$/)
   })
 
   test('shows an event on a map in its popup, and opens its organiser over it with a way back', async ({ page }) => {
     await stubFeed(page)
-    await page.goto('/community?tab=events')
-    await page.getByTestId('community-city-button').click()
-    await page.getByTestId('community-city-search').fill('Toronto')
-    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
-    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
-
-    // Where unfolds the venue's map inside the popup: the popup stays open.
-    await page.getByRole('button', { name: /^Farther away/ }).click()
+    await page.goto('/community')
+    await chooseToronto(page)
+    await page.getByRole('button', { name: /^Events farther away/ }).click()
     await page.getByTestId('community-event').filter({ hasText: 'ANÉA-ASNA 2027' }).first().click()
     const popup = page.getByRole('dialog')
     const title = await popup.getByRole('heading').first().textContent()
     await popup.getByTestId('community-view-in-map').click()
     await expect(popup).toBeVisible()
-    await expect(popup.getByTestId('community-view-in-map')).toHaveAttribute('aria-expanded', 'true')
     const inPopup = popup.getByTestId('community-popup-map').getByTestId('community-map')
     await expect(inPopup).toHaveAttribute('data-view', 'place')
-    await expect(inPopup.getByRole('img')).toHaveAttribute('aria-label', /^Map of /)
-    // The page's own map is left on the city.
-    await expect(page.getByRole('region', { name: 'Near Toronto, ON' }).getByTestId('community-map')).toHaveAttribute('data-view', 'city')
 
-    // The organiser opens over the event, with a row back to it.
     await popup.getByTestId('community-event-host').click()
     const back = page.getByRole('dialog').getByTestId('popup-back')
     await expect(back).toHaveText(title!.trim())
     await back.click()
     await expect(page.getByRole('dialog').getByRole('heading', { name: title!.trim() })).toBeVisible()
-    await expect(page.getByRole('dialog').getByTestId('popup-back')).toHaveCount(0)
   })
 
   test('zooms and moves the map, and goes back to the city', async ({ page }) => {
     await stubFeed(page)
-    await page.goto('/community?tab=events')
-    // On the whole globe there is nothing further out.
+    await page.goto('/community')
     await expect(page.getByTestId('community-map-zoom-out')).toBeDisabled()
-    await page.getByTestId('community-city-button').click()
-    await page.getByTestId('community-city-search').fill('Toronto')
-    await page.getByTestId('community-city').filter({ hasText: 'Toronto, ON' }).click()
+    await chooseToronto(page)
     const map = page.getByTestId('community-map')
-    await expect(map).toHaveAttribute('data-view', 'city')
     await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
-
     await map.getByTestId('community-map-zoom-in').click()
     await expect(map.getByTestId('community-map-recentre')).toBeVisible()
     await map.getByTestId('community-map-recentre').click()
     await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
-
-    // The keys work once the map has focus.
-    await map.focus()
-    await page.keyboard.press('ArrowLeft')
-    await expect(map.getByTestId('community-map-recentre')).toBeVisible()
-    await page.keyboard.press('0')
-    await expect(map.getByTestId('community-map-recentre')).toHaveCount(0)
   })
 
-  test('filters posts by topic and opens one', async ({ page }) => {
+  test('Following counts what is followed, lists it in one place and unfollows in place', async ({ page }) => {
     await stubFeed(page)
-    await page.goto('/community?tab=posts')
-    // A visitor has no exams, so Posts opens on All.
-    await expect(page.getByRole('radio', { name: 'All' })).toHaveAttribute('aria-checked', 'true')
-    await expect(page.getByTestId('community-post')).toHaveCount(2)
-    await page.getByRole('radio', { name: 'Careers' }).click()
-    await expect(page).toHaveURL(/topic=careers/)
-    await expect(page.getByTestId('community-post')).toHaveCount(1)
-    await page.getByTestId('community-post').click()
-    const popup = page.getByRole('dialog', { name: 'Entry level salary in Toronto?' })
-    await expect(popup.getByRole('link', { name: 'Read the thread on r/actuary' })).toHaveAttribute('href', FEED.posts[1].url)
-  })
+    await page.goto('/community?tab=following')
+    await expect(page.getByTestId('community-follow-events')).toContainText('0')
+    await expect(page.getByRole('button', { name: 'Find events nearby' })).toBeVisible()
 
-  test('opens a post with its top replies and where it leads in the app', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?tab=posts&topic=all')
-    await page.getByTestId('community-post').filter({ hasText: 'Passed Exam FM' }).click()
-    const popup = page.getByRole('dialog', { name: 'Passed Exam FM on the second try' })
-    await expect(popup.getByTestId('community-post-replies')).toContainText('The second sitting is where it clicks.')
-    const links = popup.getByTestId('community-post-links')
-    await expect(links.getByRole('link', { name: /Exam FM study guide/ })).toHaveAttribute('href', /\/wiki\/exam\//)
-    await expect(links.getByRole('link', { name: /Exam FM questions/ })).toBeVisible()
-  })
-
-  test('sorts posts by Top', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?tab=posts&topic=all')
-    await page.getByRole('button', { name: /Sorted by newest/ }).click()
-    await expect(page).toHaveURL(/sort=top/)
-    await expect(page.getByTestId('community-post').first()).toContainText('52 points')
-  })
-
-  test('sends an old topic page to Posts on that topic', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community/topic/exams')
-    await expect(page).toHaveURL(/\/community\?tab=posts&topic=exams$/)
-    await expect(page.getByRole('radio', { name: 'Exams', exact: true })).toHaveAttribute('aria-checked', 'true')
-  })
-
-  test('filters Groups by kind and shows what a group costs and how to join', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?tab=groups')
-    const kinds = page.getByTestId('community-group-filter')
-    await kinds.getByRole('radio', { name: /^Affinity groups/ }).click()
-    await expect(page).toHaveURL(/kind=affinity/)
-    await expect(page.getByTestId('community-group').filter({ hasText: 'Network of Actuarial Women and Allies' })).toBeVisible()
-    await expect(page.getByTestId('community-group').filter({ hasText: 'Actuarial Outpost' })).toHaveCount(0)
-
-    await kinds.getByRole('radio', { name: /^Local clubs/ }).click()
-    await page.getByRole('button', { name: /^In person/ }).click()
-    await page.getByTestId('community-group').filter({ hasText: 'Bristol Actuarial Society' }).click()
-    const popup = page.getByRole('dialog', { name: 'Bristol Actuarial Society' })
-    await expect(popup).toContainText('How often')
-    await expect(popup).toContainText('Free')
-  })
-
-  test('replies to an event, follows a group, and puts them on a calendar', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?tab=events')
-    await expect(page.getByRole('region', { name: 'Following' })).toHaveCount(0)
-
-    // Reply Going to one event; its popup offers the calendars. With no city, in-person events are folded.
-    await page.getByRole('button', { name: /^In person/ }).click()
+    // Reply Going to an event: it is on Following, and on a calendar.
+    await page.getByRole('tab', { name: 'Nearby' }).click()
+    // The seminar is in June: past the next three months, so the filter comes off.
+    await page.getByTestId('community-soon').click()
+    await page.getByRole('button', { name: /^Events in person/ }).click()
     await page.getByTestId('community-event').filter({ hasText: 'Seminar on Reinsurance' }).first().click()
     const popup = page.getByRole('dialog', { name: /Seminar on Reinsurance/ })
     await popup.getByTestId('community-rsvp-going').click()
-    await expect(popup.getByTestId('community-rsvp-going')).toHaveAttribute('aria-checked', 'true')
     await popup.getByTestId('community-add-calendar').click()
-    const choices = popup.getByTestId('community-calendar-choices')
-    await expect(choices.getByRole('link', { name: 'Google Calendar' })).toHaveAttribute('href', /calendar\.google\.com.*dates=20270601%2F20270604/)
-    const download = page.waitForEvent('download')
-    await choices.getByTestId('community-calendar-ics').click()
-    expect((await download).suggestedFilename()).toMatch(/\.ics$/)
+    await expect(popup.getByTestId('community-calendar-choices').getByRole('link', { name: 'Google Calendar' }))
+      .toHaveAttribute('href', /calendar\.google\.com.*dates=20270601%2F20270604/)
     await page.keyboard.press('Escape')
 
-    const following = page.getByRole('region', { name: 'Following' })
-    await expect(following.getByTestId('community-event')).toHaveCount(1)
-    await expect(following.getByTestId('community-event')).toContainText('Going')
-
-    // Follow a group: its meetings join Following on Events.
-    await page.getByRole('tab', { name: 'Groups' }).click()
-    await page.getByRole('button', { name: /^In person/ }).click()
+    // Follow a group from its popup.
+    await page.getByRole('button', { name: /^Groups in person and national/ }).click()
     await page.getByTestId('community-group').filter({ hasText: 'Chicago Actuarial Association' }).first().click()
     await page.getByRole('dialog', { name: 'Chicago Actuarial Association' }).getByTestId('community-follow').click()
     await page.keyboard.press('Escape')
-    await expect(page.getByRole('region', { name: 'Following' }).getByTestId('community-group')).toHaveCount(1)
-    await page.getByRole('tab', { name: 'Events' }).click()
-    await expect(following.getByTestId('community-event').filter({ hasText: 'Chicago' })).not.toHaveCount(0)
 
-    // Following is kept across a reload, and goes on a calendar in one file.
-    await page.reload()
-    const all = page.waitForEvent('download')
-    await page.getByTestId('community-following-calendar').click()
-    expect((await all).suggestedFilename()).toBe('actuarial-events-i-follow.ics')
+    await page.getByRole('tab', { name: /^Following/ }).click()
+    await expect(page.getByRole('tab', { name: /^Following/ })).not.toHaveText('Following')
+    await expect(page.getByTestId('community-follow-groups')).toContainText('1')
+    const events = page.getByRole('region', { name: 'Events you follow' })
+    await expect(events.getByTestId('community-event').filter({ hasText: 'Seminar on Reinsurance' })).toContainText('Going')
+    await expect(events.getByTestId('community-event').filter({ hasText: 'Chicago' })).not.toHaveCount(0)
+
+    // Month shows the same events on a calendar.
+    await page.getByTestId('community-follow-view').getByRole('radio', { name: 'Month' }).click()
+    await expect(page.getByTestId('community-calendar')).toBeVisible()
+
+    // Groups lists it, and X stops following it there.
+    await page.getByTestId('community-follow-groups').click()
+    await page.getByRole('button', { name: 'Stop following Chicago Actuarial Association' }).click()
+    await expect(page.getByTestId('community-follow-groups')).toContainText('0')
+    await expect(page.getByRole('button', { name: 'Find groups nearby' })).toBeVisible()
+
+    // People needs an account.
+    await page.getByTestId('community-follow-people').click()
+    await expect(page.getByText('Sign in to follow other readers.')).toBeVisible()
   })
 
-  test('shows your calendar, a group’s, and filters by reply', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?tab=calendar')
-    const calendar = page.getByTestId('community-calendar')
-    await expect(calendar).toContainText('Reply to an event or follow a group')
-
-    // Interested in the Seminar on Reinsurance: your calendar opens on its month, its days ringed.
-    await page.getByRole('tab', { name: 'Events' }).click()
-    await page.getByRole('button', { name: /^In person/ }).click()
-    await page.getByTestId('community-event').filter({ hasText: 'Seminar on Reinsurance' }).first().click()
-    await page.getByRole('dialog', { name: /Seminar on Reinsurance/ }).getByTestId('community-rsvp-interested').click()
-    await page.keyboard.press('Escape')
-    await page.getByRole('tab', { name: 'Calendar' }).click()
-    await expect(page.getByTestId('community-calendar-month')).toHaveText('June 2027')
-    await expect(page.locator('[data-testid="community-calendar-day"][data-mark="interested"]')).toHaveCount(3)
-    await expect(calendar.getByTestId('community-event')).toContainText('Interested')
-
-    // A day tapped lists its events; the reply filter narrows the calendar.
-    await page.locator('[data-day="2027-06-02"]').click()
-    await expect(calendar.getByRole('heading', { name: /Wednesday, June 2/ })).toBeVisible()
-    await page.getByTestId('community-calendar-rsvp').getByRole('radio', { name: /^Interested/ }).click()
-    await expect(page).toHaveURL(/rsvp=interested/)
-    await expect(calendar.getByTestId('community-event')).toHaveCount(1)
-
-    // A group's calendar, from its popup.
-    await page.getByRole('tab', { name: 'Groups' }).click()
-    await page.getByRole('button', { name: /^In person/ }).click()
-    await page.getByTestId('community-group').filter({ hasText: 'Chicago Actuarial Association' }).first().click()
-    await page.getByRole('dialog', { name: 'Chicago Actuarial Association' }).getByTestId('community-group-view-calendar').click()
-    await expect(page).toHaveURL(/cal=chicago-actuarial-association/)
-    await expect(page).not.toHaveURL(/rsvp=/)
-    await expect(page.getByTestId('community-calendar-source').getByRole('radio', { name: 'CAA' })).toHaveAttribute('aria-checked', 'true')
-    await expect(page.getByTestId('community-calendar-month')).toHaveText('May 2027')
-    await expect(page.locator('[data-day="2027-05-11"]')).toHaveAttribute('data-mark', 'event')
-
-    // The day's events are on the map above the list, the event pinned.
-    await page.locator('[data-day="2027-05-11"]').click()
-    await expect(calendar.getByTestId('community-map')).toHaveAttribute('data-view', 'place')
-    await expect(calendar.getByTestId('community-map').getByRole('img')).toHaveAttribute('aria-label', 'Map of Chicago')
-    // An event's map opens in its popup, and the page stays on Calendar.
-    await calendar.getByTestId('community-event').first().click()
-    await page.getByRole('dialog').getByTestId('community-view-in-map').click()
-    await expect(page.getByRole('dialog').getByTestId('community-popup-map').getByTestId('community-map')).toHaveAttribute('data-view', 'place')
-    await expect(page).toHaveURL(/tab=calendar/)
-  })
-
-  test('People is off the tab row, its address opens Events, and posts lead with their author’s pattern', async ({ page }) => {
-    await stubFeed(page)
-    await page.goto('/community?tab=people')
-    await expect(page.getByRole('tab', { name: 'People' })).toHaveCount(0)
-    await expect(page.getByRole('tab', { name: 'Events' })).toHaveAttribute('aria-selected', 'true')
-    await page.getByRole('tab', { name: 'Posts' }).click()
-    await expect(page.getByTestId('community-post').first().getByTestId('community-identicon')).toBeVisible()
-  })
-
-  test('Media plays an episode, plays a video muted, reads an article, and a group lists its latest', async ({ page }) => {
+  test('the Feed mixes posts and media, is searched, and a feed is followed from an item', async ({ page }) => {
     await stubFeed(page)
     await page.route('**/api/community-media', route => route.fulfill({ json: MEDIA }))
-    await page.goto('/community?tab=media')
-    await expect(page.getByRole('tab', { name: 'Media' })).toHaveAttribute('aria-selected', 'true')
-    const filter = page.getByTestId('community-media-filter')
-    await expect(filter.getByRole('radio', { name: /^All/ })).toHaveAttribute('aria-checked', 'true')
+    await page.route('https://traffic.libsyn.com/**', route => route.fulfill({ status: 404 }))
+    await page.goto('/community?tab=feed')
+    // A visitor has no exams, so the Feed opens on All.
+    const filter = page.getByTestId('community-feed-filter')
+    await expect(filter.getByRole('radio', { name: 'All' })).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('community-post')).toHaveCount(2)
     await expect(page.getByTestId('community-media')).toHaveCount(3)
 
-    // An episode plays in the app's podcast player, on the feed's own audio file.
-    await page.route('https://traffic.libsyn.com/**', route => route.fulfill({ status: 404 }))
-    await filter.getByRole('radio', { name: /^Podcasts/ }).click()
-    await expect(page).toHaveURL(/media=episode/)
-    await page.getByTestId('community-media').first().click()
+    await filter.getByRole('radio', { name: 'Posts' }).click()
+    await expect(page.getByTestId('community-media')).toHaveCount(0)
+    await page.getByTestId('community-post').filter({ hasText: 'Passed Exam FM' }).click()
+    const post = page.getByRole('dialog', { name: 'Passed Exam FM on the second try' })
+    await expect(post.getByTestId('community-post-replies')).toContainText('The second sitting is where it clicks.')
+    await page.keyboard.press('Escape')
+
+    await filter.getByRole('radio', { name: 'Listen and watch' }).click()
+    await expect(page.getByTestId('community-post')).toHaveCount(0)
+    await page.getByTestId('community-media').filter({ hasText: 'Asset Liability Management' }).click()
     const episode = page.getByRole('dialog', { name: 'Asset Liability Management' })
     await expect(episode.getByTestId('community-media-audio')).toHaveAttribute('data-audio', 'https://traffic.libsyn.com/secure/soapodcasts/alm.mp3')
-    await expect(episode.getByRole('link', { name: /Open the episode’s page/ })).toHaveAttribute('href', 'https://soapodcasts.libsyn.com/alm')
-    await episode.getByTestId('community-media-listen').click()
-    const panel = page.getByTestId('podcast-panel')
-    await expect(panel).toBeVisible()
-    await expect(page.getByRole('dialog', { name: 'Asset Liability Management' })).toHaveCount(1)
-    await expect(panel.getByRole('link', { name: 'Open the episode’s page' })).toHaveAttribute('href', 'https://soapodcasts.libsyn.com/alm')
-    await expect(panel.getByTestId('show-notes')).toContainText('About ALM.')
-    // Minimised, it is the pill in the dock; End episode there takes it away.
-    await page.keyboard.press('Escape')
-    await expect(panel).toHaveCount(0)
-    const pill = page.getByTestId('podcast-player')
-    await expect(pill).toBeVisible()
-    await pill.getByRole('button', { name: 'Stop and close the player' }).click()
-    await expect(pill).toHaveCount(0)
-
-    // A video plays as soon as its popup opens, muted.
-    await filter.getByRole('radio', { name: /^Videos/ }).click()
-    await page.getByTestId('community-media').first().click()
-    const video = page.getByRole('dialog', { name: 'Brand refresh' })
-    await expect(video.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?autoplay=1&mute=1&controls=0/)
-    await expect(video.getByTestId('community-media-sound')).toHaveText('Sound on')
+    await episode.getByTestId('community-follow').click()
     await page.keyboard.press('Escape')
 
-    // An article is read in the app.
-    await filter.getByRole('radio', { name: /^Articles/ }).click()
-    await page.getByTestId('community-media').first().click()
-    await expect(page.getByRole('dialog', { name: 'Volcanic risk' }).getByTestId('community-media-body')).toContainText('Second paragraph.')
-    await page.keyboard.press('Escape')
-
-    // The search and the Source filter narrow the list, and both ride the address.
-    await filter.getByRole('radio', { name: /^All/ }).click()
-    const search = page.getByTestId('community-media-search')
-    await search.fill('volcanic')
-    await expect(page.getByTestId('community-media')).toHaveCount(1)
+    await page.getByTestId('community-feed-search').fill('volcanic')
     await expect(page).toHaveURL(/q=volcanic/)
-    await search.fill('zzzz')
-    await expect(page.getByTestId('community-media-none')).toContainText('Nothing matches “zzzz”.')
-    await page.getByRole('button', { name: 'Clear the search and filters' }).click()
-    await expect(page.getByTestId('community-media')).toHaveCount(3)
-    const source = page.getByTestId('community-media-source')
-    await source.getByRole('button', { name: 'Source' }).click()
-    await source.getByRole('button', { name: /SOA Podcasts/ }).click()
-    await expect(page).toHaveURL(/source=soa-podcasts/)
     await expect(page.getByTestId('community-media')).toHaveCount(1)
-    await expect(filter.getByRole('radio', { name: /^Videos/ })).toHaveCount(0)
-    await page.keyboard.press('Escape')
-    await page.goto('/community?tab=media')
 
-    // A group that publishes a feed lists its latest.
-    await page.getByRole('tab', { name: 'Groups' }).click()
-    await page.getByTestId('community-group').filter({ hasText: 'Society of Actuaries' }).first().click()
-    const group = page.getByRole('dialog', { name: 'Society of Actuaries' })
-    await expect(group.getByTestId('community-group-media').getByTestId('community-media')).toHaveCount(1)
+    await page.getByRole('tab', { name: /^Following/ }).click()
+    await page.getByTestId('community-follow-feeds').click()
+    await expect(page.getByTestId('community-followed-feed')).toHaveText(/SOA Podcasts/)
+  })
+
+  test('a concept’s More menu leads to the Feed on it', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/wiki/concept/Loss+Ratio')
+    await page.getByRole('button', { name: /^More for / }).first().click()
+    await page.getByRole('menuitem', { name: 'Discussed on r/actuary' }).click()
+    await expect(page).toHaveURL(/\/community\?tab=feed&feed=all&q=Loss%20Ratio/)
   })
 })

@@ -1,7 +1,10 @@
 // What a Community row opens (docs/community.md, "The screen"): an event, a
 // group or a post in the redesign's popup. Each is the same shape: the facts
-// as an outlined list, the page's own words, then one filled button out to
-// where the thing lives. An event's organiser and a group's next meeting are
+// as an outlined list, the page's own words, then an outlined button out to
+// where the thing lives, and last the reader's own choice in the app (a reply,
+// Follow). An event and a group have an address of their own
+// (`/community/event/<id>`, `/community/group/<id>`), which Copy link beside the
+// title copies. An event's organiser and a group's next meeting are
 // rows of the list that open the other popup, laid over this one with a row
 // back to it (`back`), so the reader never loses the popup they were on.
 //
@@ -12,14 +15,14 @@
 // so an event has two rows of buttons, not five; on a group, **Follow** (its meetings then join both) and
 // **View its calendar**; and on either, **Add to calendar**
 // (Google Calendar, Outlook, or an iCalendar file for Apple Calendar and the
-// rest — `lib/community/calendar.ts`). Both are outlined: the button out stays
-// the one filled button.
+// rest — `lib/community/calendar.ts`). A group's Follow is filled until it is
+// followed: the popup ends on what the reader does here, not on a page elsewhere.
 //
 // Every fact is the catalogue's or the feed's, as transcribed (the rule in
 // docs/community.md); the line at the foot says where it was read and when.
 
 import { useId, useState, type ReactNode } from 'react'
-import { BookOpen, CalendarDays, CalendarPlus, Check, ChevronRight, Download, ExternalLink, Lightbulb, ListChecks, MapPin, Plus } from 'lucide-react'
+import { BookOpen, CalendarDays, CalendarPlus, Check, ChevronRight, Download, ExternalLink, Lightbulb, Link2, ListChecks, MapPin, Plus } from 'lucide-react'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -48,7 +51,7 @@ import { wikiRoute } from '@/lib/wikiRoutes'
 import { agoText, groupFacts, type GroupStats } from '@/lib/community/stats'
 import { cn } from '@/lib/utils'
 
-const OUT_LINK = cn(buttonVariants({ size: 'main' }), 'w-full')
+const OUT_LINK = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
 const FACT = 'flex min-h-[48px] w-full items-center justify-between gap-4 px-4 py-2.5 text-[15px]'
 
 /**
@@ -158,10 +161,35 @@ function OutLink({ href, children }: { href: string; children: ReactNode }) {
 
 const readOn = (day: string) => eventDateLabel(day, null)
 
+/** The popup's own address, copied: the title's row ends with it. */
+function CopyLink({ path }: { path: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${path}`)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch { /* the clipboard was refused; nothing to do */ }
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => void copy()}
+      data-testid="community-copy-link"
+      aria-label={copied ? 'Link copied' : 'Copy link'}
+      title={copied ? 'Link copied' : 'Copy link'}
+      className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-full border-[1.5px] border-border px-3 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {copied ? <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden /> : <Link2 className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
+      {copied ? 'Copied' : 'Copy link'}
+    </button>
+  )
+}
+
 const EDGE = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2 px-4')
 
 /** Follow, or Following with a tick; pressed while followed. */
-export function FollowButton({ following, onToggle, what }: { following: boolean; onToggle: () => void; what: string }) {
+export function FollowButton({ following, onToggle, what, filled = false }: { following: boolean; onToggle: () => void; what: string; filled?: boolean }) {
   return (
     <button
       type="button"
@@ -169,7 +197,7 @@ export function FollowButton({ following, onToggle, what }: { following: boolean
       aria-label={following ? `Following ${what}. Stop following` : `Follow ${what}`}
       onClick={onToggle}
       data-testid="community-follow"
-      className={EDGE}
+      className={filled && !following ? cn(buttonVariants({ size: 'main' }), 'w-full gap-2') : EDGE}
     >
       {following ? <Check className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden /> : <Plus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />}
       {following ? 'Following' : 'Follow'}
@@ -244,10 +272,16 @@ export function EventPopup({
   onOpenHost,
   map,
   people,
+  going,
+  link,
   back,
   onClose,
 }: {
   event: CommunityEvent
+  /** The popup's own address, for Copy link. */
+  link?: string
+  /** How many readers are going, from three up (`community_event_going`). */
+  going?: number | null
   /** The popup this one was opened from. */
   back?: PopupBack
   /** The readers going, as a face pile (components/community/People.tsx), from three up. */
@@ -281,7 +315,9 @@ export function EventPopup({
   return (
     <Popup onClose={onClose} labelledBy={titleId} back={back}>
       {photo && <PlacePhoto photo={photo} />}
-      <PopupTitle id={titleId}>{event.title}</PopupTitle>
+      <TitleRow link={link}>
+        <PopupTitle id={titleId}>{event.title}</PopupTitle>
+      </TitleRow>
       <Facts>
         <Fact label="When">{eventDateLabel(event.start, event.end)}</Fact>
         {event.time && <Fact label="Time">{event.time}</Fact>}
@@ -303,6 +339,11 @@ export function EventPopup({
           </Fact>
         )}
         {distance && <Fact label={`From ${home!.label}`}>{distance}</Fact>}
+        {going != null && going >= 3 && (
+          <Fact label="Going">
+            <span data-testid="community-event-going">{going} readers</span>
+          </Fact>
+        )}
         {host ? (
           <FactButton label="Organiser" onClick={onOpenHost} testId="community-event-host">
             <span className="inline-flex items-center gap-1.5">
@@ -367,6 +408,17 @@ export function EventPopup({
   )
 }
 
+/** The title, with Copy link beside it when the popup has an address. */
+function TitleRow({ link, children }: { link?: string; children: ReactNode }) {
+  if (!link) return <>{children}</>
+  return (
+    <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0">{children}</div>
+      <CopyLink path={link} />
+    </div>
+  )
+}
+
 /** The group's figures and its newest post, as its source gave them. */
 function GroupFigures({ stats, now }: { stats: GroupStats; now: Date }) {
   const facts = groupFacts(stats, now).filter(f => f.label !== 'Last post')
@@ -415,10 +467,13 @@ export function GroupPopup({
   onViewCalendar,
   people,
   media,
+  link,
   back,
   onClose,
 }: {
   place: CommunityPlace
+  /** The popup's own address, for Copy link. */
+  link?: string
   /** The popup this one was opened from. */
   back?: PopupBack
   /** The readers following, as a face pile, from three up. */
@@ -448,7 +503,9 @@ export function GroupPopup({
   return (
     <Popup onClose={onClose} labelledBy={titleId} back={back}>
       {photo && <PlacePhoto photo={photo} />}
-      <PopupTitle id={titleId}>{place.name}</PopupTitle>
+      <TitleRow link={link}>
+        <PopupTitle id={titleId}>{place.name}</PopupTitle>
+      </TitleRow>
       <Facts>
         <Fact label="Kind">
           <span className="inline-flex items-center gap-1.5">
@@ -486,16 +543,14 @@ export function GroupPopup({
         <CalendarDays className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         View its calendar
       </button>
-      <div className={cn('grid gap-2', meetings.length > 0 && 'grid-cols-2')}>
-        <FollowButton following={following} onToggle={onFollow} what={place.name} />
-        {meetings.length > 0 && (
-          <button type="button" onClick={() => downloadIcs(meetings, place.short ?? place.name)} className={EDGE} data-testid="community-group-calendar">
-            <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
-            {meetings.length === 1 ? 'Add its meeting' : `Add ${meetings.length} meetings`}
-          </button>
-        )}
-      </div>
-      {following && <p className="text-sm">Its meetings are listed under Following on Events and on your calendar.</p>}
+      {meetings.length > 0 && (
+        <button type="button" onClick={() => downloadIcs(meetings, place.short ?? place.name)} className={EDGE} data-testid="community-group-calendar">
+          <CalendarPlus className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
+          {meetings.length === 1 ? 'Add its meeting to your calendar' : `Add its ${meetings.length} meetings to your calendar`}
+        </button>
+      )}
+      <FollowButton following={following} onToggle={onFollow} what={place.name} filled />
+      {following && <p className="text-sm">It is on your Following list, with its meetings.</p>}
       <p className="text-sm">
         From its own page, read {readOn(place.checked)}.
         {stats && (

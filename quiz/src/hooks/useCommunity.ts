@@ -33,9 +33,29 @@ interface Persisted {
   /** The reader shrank the map to its tile; it opens grown until they do. */
   mapShrunk: boolean
   follows: Follows
+  /** The media feeds followed (a podcast, a channel): their items join Your exams in the Feed. This browser only for now. */
+  feeds: string[]
+  /** Nearby's layers, last chosen, as `layersParam` writes them. */
+  layers: string | null
+  /** Nearby lists only the next three months' events (on until the reader turns it off). */
+  soon: boolean
+  /** The Feed's filter, last chosen. */
+  feed: string | null
 }
 
-const EMPTY: Persisted = { home: null, radiusKm: DEFAULT_RADIUS_KM, tab: null, topic: null, kind: null, mapShrunk: false, follows: NO_FOLLOWS }
+const EMPTY: Persisted = {
+  home: null,
+  radiusKm: DEFAULT_RADIUS_KM,
+  tab: null,
+  topic: null,
+  kind: null,
+  mapShrunk: false,
+  follows: NO_FOLLOWS,
+  feeds: [],
+  layers: null,
+  soon: true,
+  feed: null,
+}
 
 function load(): Persisted {
   try {
@@ -50,6 +70,10 @@ function load(): Persisted {
       kind: typeof parsed.kind === 'string' ? parsed.kind : null,
       mapShrunk: parsed.mapShrunk === true,
       follows: parseFollows(parsed.follows),
+      feeds: Array.isArray(parsed.feeds) ? [...new Set(parsed.feeds.filter((x): x is string => typeof x === 'string'))] : [],
+      layers: typeof parsed.layers === 'string' ? parsed.layers : null,
+      soon: parsed.soon !== false,
+      feed: typeof parsed.feed === 'string' ? parsed.feed : null,
     }
   } catch {
     return EMPTY
@@ -80,12 +104,17 @@ interface CommunityState extends Persisted {
   toggleGroup: (id: string) => void
   /** Replace every reply and group follow: the account's, once they are read (hooks/useCommunityFollowSync.ts). */
   replaceFollows: (follows: Follows) => void
+  /** Follow a media feed, or stop. */
+  toggleFeed: (id: string) => void
+  setLayers: (layers: string | null) => void
+  setSoon: (soon: boolean) => void
+  setFeed: (feed: string) => void
 }
 
 export const useCommunity = create<CommunityState>((set, get) => {
   const commit = (patch: Partial<Persisted>) => {
-    const { home, radiusKm, tab, topic, kind, mapShrunk, follows } = { ...get(), ...patch }
-    persist({ home, radiusKm, tab, topic, kind, mapShrunk, follows })
+    const { home, radiusKm, tab, topic, kind, mapShrunk, follows, feeds, layers, soon, feed } = { ...get(), ...patch }
+    persist({ home, radiusKm, tab, topic, kind, mapShrunk, follows, feeds, layers, soon, feed })
     set(patch)
   }
   return {
@@ -106,5 +135,9 @@ export const useCommunity = create<CommunityState>((set, get) => {
       commit({ follows: { ...follows, groups: toggled(follows.groups, id) } })
     },
     replaceFollows: follows => commit({ follows }),
+    toggleFeed: id => commit({ feeds: toggled(get().feeds, id) }),
+    setLayers: layers => commit({ layers }),
+    setSoon: soon => commit({ soon }),
+    setFeed: feed => commit({ feed }),
   }
 })

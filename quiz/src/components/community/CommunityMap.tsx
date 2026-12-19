@@ -35,10 +35,13 @@ import type { Home } from '@/lib/community/places'
 import {
   cityView,
   countLine,
+  crowdLine,
   globeView,
   GLOBE_SPEED,
   hitTest,
   mapLabel,
+  whatWords,
+  type MapWhat,
   MIN_SPAN,
   panView,
   placeView,
@@ -103,6 +106,7 @@ const NAMED_TOWNS = 10
 /** How many of the busiest cities the globe names. */
 const NAMED_CITIES = 6
 const MOVE_MS = 1100
+const NO_MARKS: readonly MapMark[] = []
 const PAD = 14
 
 export interface CommunityMapProps {
@@ -111,8 +115,14 @@ export interface CommunityMapProps {
   radiusKm: number | null
   /** The cities in reach with what the open tab lists. */
   marks: readonly MapMark[]
-  what: 'events' | 'groups'
+  what: MapWhat
   onPickCity: (home: Home) => void
+  /** Readers counted on the reader's exam and sitting, by city (presence blue, each with its count). */
+  crowd?: readonly MapMark[]
+  /** The mark the list is narrowed to, ringed. */
+  selected?: string | null
+  /** A mark tapped: the list narrows to that city. */
+  onPickMark?: (label: string) => void
   /** One place to show, from a popup's View in map; the map flies there and pins it. */
   focus?: MapFocus | null
   /** Back from the place to the city or the globe. */
@@ -138,6 +148,8 @@ interface Tip {
   sub: string
   /** A city on the globe: tapping it chooses it. */
   pick?: Home
+  /** A mark of the list: tapping it narrows the list to its city. */
+  mark?: string
 }
 
 /** A zoom the reader asks for by button or key: twice as close, or twice as far. */
@@ -146,7 +158,7 @@ const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, focus = null, onClearFocus, onCollapse, mini = false, className }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, onPickMark, focus = null, onClearFocus, onCollapse, mini = false, className }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -200,10 +212,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     width: 0,
     height: 0,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule, mini },
+    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, onPickMark, focus, geo, detail, graticule, mini },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, focus, geo, detail, graticule, mini }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, onPickMark, focus, geo, detail, graticule, mini }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -518,7 +530,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     }
     const hit = s.tips[i]
     if (hit.pick && !s.props.home && !s.props.focus) s.props.onPickCity(hit.pick)
-    else setTip(hit)
+    else {
+      setTip(hit)
+      if (hit.mark) s.props.onPickMark?.(hit.mark)
+    }
   }
   const onPointerCancel = (e: React.PointerEvent) => {
     const s = live.current
@@ -732,7 +747,10 @@ type Live = {
     home: Home | null
     radiusKm: number | null
     marks: readonly MapMark[]
-    what: 'events' | 'groups'
+    what: MapWhat
+    crowd: readonly MapMark[]
+    selected: string | null
+    onPickMark?: (label: string) => void
     focus: MapFocus | null
     geo: Geometry | null
     detail: Detail | null
@@ -742,7 +760,7 @@ type Live = {
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
-  const { cities, home, radiusKm, marks, what, focus, geo, detail, graticule, mini } = s.props
+  const { cities, home, radiusKm, marks, what, crowd, selected, focus, geo, detail, graticule, mini } = s.props
   const canvas = ctx.canvas
   const style = getComputedStyle(canvas.parentElement ?? canvas)
   const ink = style.color
@@ -955,6 +973,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       if (!p || named >= toName) return
       if (place(cities[i].home.label.split(',')[0], p.x, p.y, 8, 600, 12)) named++
     })
+    drawCrowd(ctx, projection, facing, crowd, s, ground, font, mini)
     // Keep the pulse going while the globe is held (by a drag, or a pause after one).
     if (!s.still) s.dirty = true
     return
@@ -990,14 +1009,21 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     shown.push({ m, x: p[0], y: p[1] })
     taken.push({ x0: p[0] - 5, x1: p[0] + 5, y0: p[1] - 5, y1: p[1] + 5 })
   }
-  for (const { m, x, y } of shown) s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what) })
+  for (const { m, x, y } of shown) s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what), mark: m.label })
   if (homePt) {
     const own = marks.find(m => Math.abs(m.lat - home.lat) < 0.05 && Math.abs(m.lng - home.lng) < 0.05)
-    s.tips.push({ x: homePt[0], y: homePt[1], title: homeCity, sub: own ? countLine(own.count, what) : `No ${what} here` })
+    s.tips.push({ x: homePt[0], y: homePt[1], title: homeCity, sub: own ? countLine(own.count, what) : `No ${whatWords(what)} here`, mark: own?.label })
     taken.push({ x0: homePt[0] - 10, x1: homePt[0] + 10, y0: homePt[1] - 10, y1: homePt[1] + 10 })
     place(homeCity, homePt[0], homePt[1], 14, 700, 14)
   }
   for (const { m, x, y } of shown) {
+    if (m.label === selected) {
+      ctx.beginPath()
+      ctx.arc(x, y, 9, 0, Math.PI * 2)
+      ctx.strokeStyle = ink
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+    }
     dot(x, y, mini ? 2.5 : 4)
     place(m.label, x, y, 8, 600, 12)
   }
@@ -1027,6 +1053,55 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.lineWidth = 2
     ctx.stroke()
     dot(homePt[0], homePt[1], mini ? 3.5 : 5)
+  }
+  drawCrowd(ctx, projection, facing, crowd, s, ground, font, mini)
+}
+
+/** Presence blue: the colour of other readers, never a verdict (docs/community-makeover.md §2). */
+const PRESENCE = '#3b82f6'
+
+/**
+ * The readers counted on the reader's sitting: a blue dot beside each city,
+ * its count in a badge above and to the right, drawn last so no name covers it.
+ */
+function drawCrowd(
+  ctx: CanvasRenderingContext2D,
+  projection: ReturnType<typeof projectionFor>,
+  facing: (lng: number, lat: number) => boolean,
+  crowd: readonly MapMark[],
+  s: Live,
+  ground: string,
+  font: string,
+  mini: boolean,
+) {
+  for (const m of crowd) {
+    if (!facing(m.lng, m.lat)) continue
+    const p = projection([m.lng, m.lat])
+    if (!p) continue
+    const x = p[0] + (mini ? 3 : 7)
+    const y = p[1] - (mini ? 3 : 7)
+    ctx.beginPath()
+    ctx.arc(x, y, mini ? 3 : 6, 0, Math.PI * 2)
+    ctx.fillStyle = PRESENCE
+    ctx.fill()
+    ctx.lineWidth = 2
+    ctx.strokeStyle = ground
+    ctx.stroke()
+    if (mini) continue
+    const text = String(m.count)
+    ctx.font = `700 11px ${font}`
+    const w = Math.max(18, ctx.measureText(text).width + 10)
+    const bx = x + 4
+    const by = y - 20
+    ctx.beginPath()
+    ctx.roundRect(bx, by, w, 16, 8)
+    ctx.fillStyle = PRESENCE
+    ctx.fill()
+    ctx.fillStyle = '#ffffff'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(text, bx + w / 2, by + 8.5)
+    s.tips.push({ x, y, title: m.label, sub: crowdLine(m.count) })
   }
 }
 

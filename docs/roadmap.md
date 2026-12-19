@@ -149,7 +149,7 @@ are in Appendix A.
 
 | Bank | Questions | Concepts covered in its own bank | Exam status |
 |---|---:|---|---|
-| Exam P | 716 | 65 / 72 | **ready** (again since 2026-10-30, 8 / 8; beta 2026-10-25 to 30 for G8) |
+| Exam P | 733 | 72 / 72 | **ready** (again since 2026-12-19, 8 / 8; beta 2026-12-07 to 19 for G4 and G8) |
 | Exam FM | 461 | 91 / 91 | **ready** (again since 2026-10-30, 8 / 8; beta 2026-10-25 to 30 for G8) |
 | MAS-I | 281 | 178 / 178 | **ready** (again since 2026-10-31, 8 / 8; beta 2026-10-25 to 31 for G8) |
 | DISC-DA / RM / IA | 70 / 146 / 221 | 100% each | **ready** again since 2026-10-31 (8 / 8; beta 2026-10-25 to 31 for G8) |
@@ -1675,6 +1675,13 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-19, Exam P ready again (Phase R).** `publication_readiness.py --check P-1`: 8 / 8.
+  G4: all 72 concept pages re-checked in full by six agents, their findings fixed in the pages and
+  re-checked by different agents. G8: the 139 requirements whose quotes the rewrites had moved
+  quoted again from the pages as they read now (two on another page the question tags), and
+  p-001 to p-003 checked. G6: Discrete Mathematics got its first two questions, `p-an-013` and
+  `p-an-014`, fact checked by a different agent. P is in `READY_EXAMS` and `exam_catalog.json`.
 
 - **2026-12-09, quiz history (L35).** Asked for, designed on a canvas and built the same day, Pro:
   the list of finished quizzes and each one's results screen read back. One migration adds what the

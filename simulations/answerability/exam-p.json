@@ -70404,6 +70404,112 @@
     }
    ],
    "relocated": "relocate-20261113-p"
+  },
+  "p-an-013": {
+   "path": "questions/exam-p/p-an-013.md",
+   "run": "answerability-20261219-041051-p",
+   "input_hash": "sha256:9664f98d00811b53a53bfa200e139c8514e5134661c103259b2128456b302dd0",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "With n independent optional items each either included or excluded, the number of possible combinations is 2^n, and fixing some items leaves 2^(remaining) combinations for the free ones (multiplication principle).",
+     "concept": "Counting Principles (Multiplication Rule)",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "Each coverage is in or out of a policy, so there are $2^4 = 16$ possible policies, one for each [[Combination#Number of subsets of a set|subset]] of the 4 coverages."
+      },
+      {
+       "page": "Combination",
+       "quote": "Adding $\\binom{n}{k}$ over every size $k$ counts every subset of $n$ objects, because each object is either in a subset or not:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "A conditional rule 'if A then B' is violated only by outcomes that have A and lack B, so the allowed outcomes are all outcomes minus those with A and not B.",
+     "concept": "Conditional Statements (Implication) and Complement Counting",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "The statement fails only when $E$ occurs and $F$ does not."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "With equally likely outcomes, the probability of an event is the number of outcomes in the event divided by the total number of outcomes in the sample space, here restricted to the allowed outcomes.",
+     "concept": "Equally Likely Outcomes (Classical Probability)",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability",
+       "quote": "If all outcomes in a finite sample space $S$ are equally likely, then the probability of an event $E$ is"
+      },
+      {
+       "page": "Set Function",
+       "quote": "- The 6 outcomes are equally likely, so $P(E) = \\frac{|E|}{|S|} = \\frac{3}{6} = 0.5$."
+      },
+      {
+       "page": "Event",
+       "quote": "- The 6 outcomes are equally likely, so the [[Probability|probability]] is $P(E) = \\frac{|E|}{|S|} = \\frac{3}{6} = 0.5$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-014": {
+   "path": "questions/exam-p/p-an-014.md",
+   "run": "answerability-20261219-041051-p",
+   "input_hash": "sha256:afabfa40abd659d1b02d011a20259239177d615ec2d427fa6eb5363f33b6d219",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The contrapositive of 'if P then Q' is 'if not Q then not P', and it is logically equivalent to the original conditional statement.",
+     "concept": "Contrapositive",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "The statement fails only when $E$ occurs and $F$ does not. Its **contrapositive**, \"if not $F$, then not $E$\", is the same statement, $F^c \\subseteq E^c$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The converse of 'if P then Q' is 'if Q then P', and the inverse is 'if not P then not Q'; neither is logically equivalent to the original conditional.",
+     "concept": "Converse and Inverse of a Conditional Statement",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "\"If flood, then fire\" does not mean \"if fire, then flood\". A policy may have fire coverage without flood coverage. Only the contrapositive, \"if no fire, then no flood\", says the same thing."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "A universal rule 'if a member of A then a member of B' is the subset statement A ⊆ B, so 'if in A then not in B' is A ⊆ B^c.",
+     "concept": "Subset and Complement of Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "A statement \"if $E$, then $F$\" says that every outcome in $E$ is also in $F$:"
+      }
+     ]
+    }
+   ]
   }
  }
 }

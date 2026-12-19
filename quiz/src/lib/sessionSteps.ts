@@ -14,6 +14,7 @@
 
 import type { StepKind } from './sessionProgress'
 import { conceptKey } from './similarQuestion'
+import { creditedLinks } from './masteryCredit'
 
 export type QuizSteps = Record<string, StepKind>
 
@@ -21,19 +22,19 @@ const ORDER: Record<StepKind, number> = { fix: 0, learn: 1, review: 2 }
 
 /**
  * The session's questions in step order, and each one's step. A missed
- * question is Fix; a covering question tagged with a Learn concept is Learn;
- * the rest are Review. An id appears once, in the first step that claims it.
+ * question is Fix; a covering question an answer on which would move a Learn
+ * concept (`creditedLinks`, not every tag) is Learn; the rest are Review. An id appears once, in the first step that claims it.
  */
 export function sessionQuizSteps(
   fixIds: readonly string[],
-  cover: readonly { id: string; wiki_link: readonly string[] }[],
+  cover: readonly { id: string; wiki_link: readonly string[]; credited?: readonly string[] }[],
   learnConcepts: readonly string[],
 ): { ids: string[]; steps: QuizSteps } {
   const learn = new Set(learnConcepts.map(c => c.trim().toLowerCase()))
   const steps: QuizSteps = {}
   for (const id of fixIds) steps[id] ??= 'fix'
   for (const q of cover) {
-    steps[q.id] ??= q.wiki_link.some(link => learn.has(conceptKey(link))) ? 'learn' : 'review'
+    steps[q.id] ??= creditedLinks(q).some(link => learn.has(conceptKey(link))) ? 'learn' : 'review'
   }
   // A stable sort: within a step the questions keep the order they were given in.
   const ids = Object.keys(steps).sort((a, b) => ORDER[steps[a]] - ORDER[steps[b]])

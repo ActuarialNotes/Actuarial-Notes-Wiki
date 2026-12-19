@@ -55,11 +55,12 @@ describe('planSessionQuiz', () => {
   it('covers every concept with the fewest questions, then tops up to the count', () => {
     const plan = planSessionQuiz(input())
     const cover = plan.picks.filter(p => p.phase === 'cover')
-    expect(cover.map(p => p.id)).toEqual(['q1', 'q2'])
-    // The miss covers Alpha, so q1 covers the other two it tests.
+    expect(cover.map(p => p.id)).toEqual(['q1', 'q2', 'q5'])
+    // The miss covers Alpha. q1 covers Gamma, which no question mainly tests,
+    // but not Beta, which q5 mainly tests.
     expect(plan.fix[0].covered.map(i => plan.concepts[i].name)).toEqual(['Alpha'])
-    expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma', 'Beta'])
-    expect(plan.picks.filter(p => p.phase === 'fill').map(p => p.id)).toEqual(['q5', 'q6'])
+    expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma'])
+    expect(plan.picks.filter(p => p.phase === 'fill').map(p => p.id)).toEqual(['q6'])
     // Fix first, then Learn (tagged with a Learn concept), then Review.
     expect(plan.ids).toEqual(['m1', 'q1', 'q2', 'q5', 'q6'])
     expect(plan.steps).toEqual({ m1: 'fix', q1: 'learn', q2: 'learn', q5: 'review', q6: 'review' })
@@ -87,7 +88,7 @@ describe('planSessionQuiz', () => {
   it('tops up with a held-back question only once nothing else is left', () => {
     const plan = planSessionQuiz(input({ count: 6 }))
     const fills = plan.picks.filter(p => p.phase === 'fill')
-    expect(fills.map(p => [p.id, p.overCap])).toEqual([['q5', false], ['q6', false], ['q3', true], ['q4', true]])
+    expect(fills.map(p => [p.id, p.overCap])).toEqual([['q6', false], ['q3', true], ['q4', true]])
   })
 
   it('draws fresh questions before ones answered today', () => {

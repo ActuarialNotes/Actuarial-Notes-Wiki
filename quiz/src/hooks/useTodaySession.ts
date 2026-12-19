@@ -61,7 +61,7 @@ import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
 import { drawSessionQuiz, movableConcepts, settledConcepts, type QuestionHistory } from '@/lib/sessionDraw'
-import { localAnsweredAt } from '@/lib/masteryCredit'
+import { creditedLinks, localAnsweredAt } from '@/lib/masteryCredit'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 /** Outstanding misses read for Fix: everything waiting, bounded. */
@@ -245,7 +245,9 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     if (todayAnsweredIds.size === 0) return set
     for (const q of examQuestions) {
       if (!todayAnsweredIds.has(q.id)) continue
-      for (const link of q.wiki_link) set.add(linkedConcept(link))
+      // Only a concept the answer could move counts as tried: a question that
+      // merely mentions Accumulated Value leaves it untried.
+      for (const link of creditedLinks(q)) set.add(linkedConcept(link))
     }
     return set
   }, [examQuestions, todayAnsweredIds])

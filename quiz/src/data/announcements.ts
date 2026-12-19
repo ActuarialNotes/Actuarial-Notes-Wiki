@@ -11,6 +11,16 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-session-questions',
+    date: '2026-12-19',
+    audience: 'existing',
+    title: 'Today’s session asks a question on each concept itself',
+    body: [
+      'Start now asks, for each concept in Learn and Review, a question whose topic is that concept. Before, a question that only mentioned it could stand in, such as a duration question for Present Value, or a question you had missed on another topic.',
+      'A question that only mentions a concept is used when no question on the concept itself would count toward its level today.',
+    ],
+  },
+  {
     id: '2026-12-levels',
     date: '2026-12-18',
     audience: 'existing',

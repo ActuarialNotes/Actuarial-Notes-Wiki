@@ -1817,7 +1817,7 @@ Other important `lib/` modules:
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the
   plan by) draws today's session as one quiz. A question covers only the concepts an answer on it
   would move (`credited`, and only those it is fresh for at the concept's level — `isFreshFor` in
-  `lib/masteryCredit.ts`, below): the misses, a fresh one crediting its concepts and a recent one covering nothing; the
+  `lib/masteryCredit.ts`, below), and a concept by a question that **mainly tests it** whenever one would move it today, a side credit only when none does (`coverLinks`): the misses, a fresh one crediting its concepts and a recent one covering nothing; the
   fewest questions covering the rest (`selectQuestionsForCoverage`, whose `onPick` reports each
   pick), reaching first for one never answered or fresh again, then one **answered
   too recently** (the longest ago first, so only when nothing else covers the concept: `repeat`), then

@@ -65,32 +65,58 @@ describe('drawSessionQuiz', () => {
     // Every concept is covered.
     const covered = new Set(d.picks.flatMap(p => p.covered))
     expect(covered.size).toBe(d.concepts.length)
-    // q1 covers Alpha and Gamma, q3 Delta, and Beta needs one more: three, not four.
+    // Each concept is the main concept of a question of its own: four.
+    expect(d.ids).toHaveLength(4)
+  })
+
+  it('covers a concept with a question that mainly tests it, not one that only tags it', () => {
+    // q1 mainly tests Alpha and tags Gamma; q2 mainly tests Gamma, so Gamma gets q2.
+    const d = drawSessionQuiz(input())
+    const gamma = d.picks.find(p => p.covered.some(i => d.concepts[i].name === 'Gamma'))
+    expect(gamma?.id).toBe('q2')
+    expect(d.picks.find(p => p.id === 'q1')?.covered.map(i => d.concepts[i].name) ?? []).not.toContain('Gamma')
+  })
+
+  it('lets a tag cover a concept no question mainly tests, with the fewest questions', () => {
+    const d = drawSessionQuiz(input({ questions: [q('s1', ['Gamma', 'Delta']), q('s2', ['Alpha']), q('s3', ['Beta'])] }))
     expect(d.ids).toHaveLength(3)
+    expect(d.picks.find(p => p.id === 's1')?.covered.map(i => d.concepts[i].name)).toEqual(['Gamma', 'Delta'])
+  })
+
+  it('falls back to a tag when every question mainly testing a concept was answered too recently', () => {
+    // Delta's own q3 was answered today: q6, which only tags Delta, covers it.
+    const d = drawSessionQuiz(input({
+      questions: [...input().questions, q('q6', ['Beta', 'Delta'])],
+      seenIds: new Set(['q3']),
+    }))
+    const delta = d.picks.find(p => p.covered.some(i => d.concepts[i].name === 'Delta'))
+    expect(delta?.id).toBe('q6')
   })
 
   it('tops up to the count only when asked to fill', () => {
     const d = drawSessionQuiz(input({ fill: true, count: 5 }))
     expect(d.ids).toHaveLength(5)
-    expect(d.picks.filter(p => p.phase === 'fill')).toHaveLength(2)
+    expect(d.picks.filter(p => p.phase === 'fill')).toHaveLength(1)
   })
 
-  it('counts the concepts a miss is on as covered', () => {
+  it('counts the concept a miss mainly tests as covered, and not one it only tags', () => {
     const d = drawSessionQuiz(input({
       questions: withMiss(),
       fix: [{ id: 'm1', concept: 'Alpha' }],
       history: new Map([['m1', missed('2026-10-01T00:00:00Z')]]),
     }))
-    expect(d.fix[0].covered.map(i => d.concepts[i].name).sort()).toEqual(['Alpha', 'Beta'])
-    // Only Gamma and Delta are left: q2 or q1 for Gamma, q3 for Delta.
-    expect(coverIds(d)).toHaveLength(2)
+    // m1 mainly tests Alpha; Beta has q4 of its own.
+    expect(d.fix[0].covered.map(i => d.concepts[i].name)).toEqual(['Alpha'])
+    expect(coverIds(d).sort()).toEqual(['q2', 'q3', 'q4'])
     expect(d.ids).toEqual(['m1', ...coverIds(d)])
-    expect(d.ids).not.toContain('q4')
+    expect(d.ids).not.toContain('q1')
   })
 
   it('draws no question at all when the misses cover every concept', () => {
     const d = drawSessionQuiz(input({
       questions: withMiss(),
+      // Beta has no question of its own here, so the miss's tag covers it.
+      questions: [q('m1', ['Alpha', 'Beta']), q('q5', ['Alpha'])],
       fix: [{ id: 'm1', concept: 'Alpha' }],
       learn: [],
       review: ['Alpha', 'Beta'],
@@ -122,10 +148,15 @@ describe('drawSessionQuiz', () => {
   })
 
   it('treats a question answered outside the window like a fresh one, and keeps the fewest', () => {
-    // q1 was answered long ago: it still covers two concepts at once, so it is taken.
-    const d = drawSessionQuiz(input({ history: new Map([['q1', missed('2026-10-01T00:00:00Z')]]) }))
-    expect(coverIds(d)[0]).toBe('q1')
-    expect(d.ids).toHaveLength(3)
+    // q1 was answered long ago and q5 inside Alpha's window: q1 is taken for Alpha.
+    const d = drawSessionQuiz(input({ history: new Map([
+      ['q1', missed('2026-10-01T00:00:00Z')],
+      ['q5', right('2026-11-20T00:00:00Z')],
+    ]) }))
+    expect(coverIds(d)).toContain('q1')
+    expect(d.ids).not.toContain('q5')
+    expect(d.picks.some(p => p.repeat)).toBe(false)
+    expect(d.ids).toHaveLength(4)
   })
 
   it('reaches for a question missed inside the window only when nothing else covers its concept', () => {
@@ -167,18 +198,20 @@ describe('drawSessionQuiz', () => {
 
   it('fills with fresh questions before ones answered right', () => {
     const d = drawSessionQuiz(input({
+      questions: [...input().questions, q('q6', ['Gamma'])],
       fill: true,
-      count: 5,
+      count: 6,
       history: new Map([['q5', right('2026-11-20T00:00:00Z')]]),
     }))
     const fills = d.picks.filter(p => p.phase === 'fill')
-    expect(fills.map(p => [p.id, p.repeat])).toEqual([['q2', false], ['q5', true]])
+    expect(fills.map(p => [p.id, p.repeat])).toEqual([['q6', false], ['q5', true]])
   })
 
   it('lets a miss cover only the concepts its window has passed for', () => {
-    // Four days on: past Beta's 3 (Level 1), not Alpha's 7 (Level 2).
+    // Four days on: past Beta's 3 (Level 1), not Alpha's 7 (Level 2). Beta has
+    // no question of its own here, so the miss's tag covers it.
     const d = drawSessionQuiz(input({
-      questions: withMiss(),
+      questions: withMiss().filter(x => x.id !== 'q4'),
       fix: [{ id: 'm1', concept: 'Alpha' }],
       history: new Map([['m1', missed('2026-11-17T00:00:00Z')]]),
     }))

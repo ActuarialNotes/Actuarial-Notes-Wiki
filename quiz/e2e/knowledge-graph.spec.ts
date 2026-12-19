@@ -126,4 +126,33 @@ test.describe('knowledge graph', () => {
     await expect(page).not.toHaveURL(/analyze=/)
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
   })
+  test('analyzes several exams, the whole knowledge base, and only what is not learned', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=MAS-I&analyze=leverage')
+    const panel = page.getByTestId('knowledge-graph-analysis')
+    const scope = page.getByTestId('knowledge-graph-scope')
+    await expect(scope).toContainText('Exam MAS-I')
+
+    // A second exam joins the analysis: the scope names both and each row says which it is on.
+    await scope.click()
+    await page.getByTestId('knowledge-graph-scope-exam-MAS-II').click()
+    await expect(page).toHaveURL(/exams=MAS-I%2CMAS-II|exams=MAS-I,MAS-II/)
+    await expect(scope).toContainText('Exam MAS-I + MAS-II')
+    await page.keyboard.press('Escape')
+    const rows = page.getByTestId('knowledge-graph-ranking').getByRole('button')
+    await expect(rows).toHaveCount(10)
+    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText('MAS-I')
+
+    // Only what isn't learned: a signed-out reader has learned nothing, so every row stays, with its place on the map.
+    await page.getByTestId('knowledge-graph-gaps').click()
+    await expect(page).toHaveURL(/gaps=1/)
+    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText('#1 on the map')
+
+    // The whole knowledge base.
+    await scope.click()
+    await page.getByTestId('knowledge-graph-scope-vault').click()
+    await expect(page).toHaveURL(/scope=vault/)
+    await expect(scope).toContainText('Knowledge base')
+    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText(/On \d+ exams?|On no syllabus/)
+    await expect(panel).toBeVisible()
+  })
 })

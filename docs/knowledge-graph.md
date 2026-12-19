@@ -75,7 +75,21 @@ the map. While it is open every square is sized by its score, the ten are named 
 dimmed. With a learning objective picked at the foot, the list is that objective's concepts.
 
 Every measure is worked out over the pages the map shows (faded ones left out), so a concept scores
-differently on one exam's map and on the whole vault. Links run both ways except for in-degree,
+differently on one exam's map and on the whole vault.
+
+**What is analysed** (2026-12-19) is the card's heading, "Centrality · Exam MAS-I", a menu: **Whole
+knowledge base** (`?scope=vault`: every concept, none faded, every one measured) or any set of exams
+(`?exams=MAS-I,MAS-II`, `toggleExam`; the last one stays). Several exams draw their union and name
+it in the top row and the heading (`scopeLabel`: "Exam MAS-I + MAS-II", "Exam P + 2 exams"); the
+learning objectives group the map only for one exam. With more than one exam each row says which of
+them the concept is on ("MAS-I · MAS-II"), and on the whole knowledge base how many syllabi name it
+("On 9 exams"). Changing the exam in focus drops the scope.
+
+**Only what I haven't learned** (`?gaps=1`), a switch under the sentence, narrows the ranking to the
+concepts at New or Forgotten (`analysisPool`, `isGap`): the study list of the concepts that hold the
+map together. It narrows the list, never the scores, and each row gives its place among every
+concept measured ("#3 on the map", `placeAmong`). Off, the switch's line says how many of the top ten
+are still to learn. Links run both ways except for in-degree,
 which reads which page links which (`KnowledgeGraphData.dir`, written by `buildKnowledgeGraph`).
 
 | Measure | Finds | Worked out |

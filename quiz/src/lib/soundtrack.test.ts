@@ -65,9 +65,9 @@ describe('the switches', () => {
     expect(soundtrackFromStored('true')).toBe(true)
   })
 
-  it('has the voice on with the soundtrack unless turned off', () => {
-    expect(guideFromStored(null)).toBe(true)
-    expect(guideFromStored('false')).toBe(false)
+  it('keeps the voice off until the reader turns it on', () => {
+    expect(guideFromStored(null)).toBe(false)
+    expect(guideFromStored('true')).toBe(true)
   })
 })
 

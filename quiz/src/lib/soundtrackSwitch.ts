@@ -34,18 +34,18 @@ export function subscribeSoundtrack(listener: () => void): () => void {
 }
 
 // ── The voice ───────────────────────────────────────────────────────────────
-// The soundtrack's voice (docs/sound-design.md, "The voice") has its own switch
-// under the soundtrack's, on once the soundtrack is: someone who wants the
-// music may not want to be spoken to.
+// The voice at key moments (docs/sound-design.md, "The voice") has its own
+// switch, apart from the soundtrack's, and is **off until the reader turns it
+// on**.
 
-export const GUIDE_STORAGE_KEY = 'actuarial-notes-soundtrack-voice'
+export const GUIDE_STORAGE_KEY = 'actuarial-notes-voice'
 
-/** On unless the reader turned it off. */
+/** Off unless the reader turned it on. */
 export function guideFromStored(raw: string | null): boolean {
-  return raw !== 'false'
+  return raw === 'true'
 }
 
-let guideOn = true
+let guideOn = false
 try {
   guideOn = guideFromStored(typeof localStorage === 'undefined' ? null : localStorage.getItem(GUIDE_STORAGE_KEY))
 } catch { /* private mode */ }

@@ -16,6 +16,7 @@ import { ChoiceRow, SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 import { holdFollowUps, playSound } from '@/lib/soundEngine'
 import { isGuideOn, isSoundtrackOn, setGuideOn, setSoundtrackOn, subscribeSoundtrack } from '@/lib/soundtrackSwitch'
+import { SOUNDTRACK_ENABLED } from '@/lib/featureFlags'
 import type { SoundEvent } from '@/lib/soundConfig'
 
 const FIELD = 'h-12 w-full rounded-[14px] border-[1.5px] border-border bg-ground px-3.5 text-base text-foreground focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50'
@@ -111,7 +112,7 @@ export function SoundSheet({ onClose }: { onClose: () => void }) {
   const volumeId = useId()
   const { enabled, setEnabled, volume, setVolume, play } = useSoundEffects()
   const soundtrack = useSyncExternalStore(subscribeSoundtrack, isSoundtrackOn, () => false)
-  const guide = useSyncExternalStore(subscribeSoundtrack, isGuideOn, () => true)
+  const guide = useSyncExternalStore(subscribeSoundtrack, isGuideOn, () => false)
   const pct = Math.round(volume * 100)
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
@@ -142,29 +143,33 @@ export function SoundSheet({ onClose }: { onClose: () => void }) {
           />
           <span className="w-11 text-right text-[15px] font-bold tabular-nums" aria-hidden="true">{pct}%</span>
         </div>
+        {SOUNDTRACK_ENABLED && (
+          <SwitchRow
+            label="Soundtrack"
+            on={soundtrack && enabled}
+            sound="none"
+            onChange={next => {
+              setSoundtrackOn(next)
+              if (next && !enabled) setEnabled(true)
+              play(next ? 'toggleOn' : 'toggleOff')
+            }}
+            testId="soundtrack-switch"
+          />
+        )}
         <SwitchRow
-          label="Soundtrack"
-          on={soundtrack && enabled}
+          label="Voice at key moments"
+          on={guide && enabled}
           sound="none"
           onChange={next => {
-            setSoundtrackOn(next)
+            setGuideOn(next)
             if (next && !enabled) setEnabled(true)
             play(next ? 'toggleOn' : 'toggleOff')
           }}
-          testId="soundtrack-switch"
+          testId="voice-switch"
         />
-        {soundtrack && enabled && (
-          <SwitchRow
-            label="Voice at key moments"
-            on={guide}
-            sound="none"
-            onChange={next => { setGuideOn(next); play(next ? 'toggleOn' : 'toggleOff') }}
-            testId="soundtrack-voice-switch"
-          />
-        )}
       </div>
       <p className="text-[15px] leading-normal text-muted-foreground">
-        Music that follows what you are doing, with a voice when a session starts and ends, a run builds or a level goes up. It stops after two minutes without a tap.
+        The voice says one short line when a session starts and ends, a run builds or a level goes up. A few times a day at most.
       </p>
       <Button size="main" className="w-full" onClick={onClose}>Done</Button>
     </Popup>

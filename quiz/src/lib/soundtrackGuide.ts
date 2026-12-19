@@ -1,4 +1,4 @@
-// **The voice**: when the soundtrack's voice speaks (docs/sound-design.md,
+// **The voice**: when the voice at key moments speaks (docs/sound-design.md,
 // "The voice"). Pure: the cues and places it hears, the diary it keeps, and
 // the quiet rules that keep it rare. What it says is `guideLines.ts`; playing
 // it is `guideVoice.ts`.
@@ -17,7 +17,7 @@
 // - each moment's lines taken in turn, so no line is heard twice running.
 
 import { guideLines, type GuideLineId, type GuideMoment } from './guideLines'
-import type { SoundtrackMood } from './soundtrack'
+import { placeOf } from './places'
 
 /** Least time between two lines. */
 export const GAP_MS = 60_000
@@ -108,10 +108,20 @@ export function momentForCue(cue: string, streak: number): GuideMoment | null {
 }
 
 /** The moment arriving in a mood is: Today and Learn are greeted, once a day each. */
-export function momentForMood(mood: SoundtrackMood | null): GuideMoment | null {
-  if (mood === 'today') return 'today'
-  if (mood === 'read') return 'learn'
+/** The moment arriving on a page is: Today itself, or anywhere in Learn. */
+export function momentForPath(pathname: string): GuideMoment | null {
+  if (pathname === '/dashboard') return 'today'
+  if (placeOf(pathname) === 'learn') return 'learn'
   return null
+}
+
+/** A run of right answers as the cues tell it: a right answer or a fix adds one, a miss or a new quiz clears it. */
+export function runAfter(run: number, cue: string, kind: 'play' | 'reset'): number {
+  if (cue === 'correct' && kind === 'reset') return 0
+  if (kind !== 'play') return run
+  if (cue === 'correct' || cue === 'fix') return run + 1
+  if (cue === 'begin' || cue === 'complete') return 0
+  return run
 }
 
 /** Reads a stored diary, or the empty one for anything unreadable. */

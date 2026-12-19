@@ -675,6 +675,10 @@ competing with it. It is off with the app's mute, off with its own switch
 
 ## The soundtrack
 
+**Built, not shipped** (2026-12-19): `SOUNDTRACK_ENABLED` in
+`lib/featureFlags.ts` is off, so Settings has no Soundtrack row and the player
+is never fetched. The voice below ships without it. With the flag on:
+
 The rest of the app has music too, and it is **off until the reader turns it
 on** (Settings → Sound → Soundtrack; `soundtrackSwitch.ts`, stored under
 `actuarial-notes-soundtrack`). Turning it on with the app's sound off turns
@@ -757,22 +761,26 @@ under the battle score's 0.13.
 
 ### The voice
 
-With the soundtrack on, a voice says one short line at a few moments (Settings
-→ Sound → *Voice at key moments*, on with the soundtrack unless turned off;
-`isGuideOn` in `soundtrackSwitch.ts`). Every line is a fixed sentence,
-`GUIDE_BRIDGES` in `lib/guideLines.ts`; no model writes anything. The moments
-(`momentForCue`, `momentForMood` in `lib/soundtrackGuide.ts`):
+A voice says one short line at a few moments. It is **off until the reader
+turns it on** (Settings → Sound → *Voice at key moments*; `isGuideOn` in
+`soundtrackSwitch.ts`, stored under `actuarial-notes-voice`), and it does not
+need the soundtrack. `components/GuideVoice.tsx` fetches its listener
+(`lib/guideListener.ts`) only once it is on; the listener hears the cues the
+app plays (`onSoundPlayed`), counts a run (`runAfter`) and tells it the page
+arrived on. Every line is a fixed sentence, `GUIDE_BRIDGES` in
+`lib/guideLines.ts`; no model writes anything. The moments (`momentForCue`,
+`momentForPath` in `lib/soundtrackGuide.ts`):
 
 | Moment | When |
 | --- | --- |
-| `today`, `learn` | Arriving on Today or in Learn |
+| `today`, `learn` | Arriving on Today (`/dashboard`) or anywhere in Learn |
 | `begin` | A quiz starts |
 | `run5`, `run10` | Five and ten right in a row |
 | `level` | A concept goes up a level |
 | `finish` | A session ends |
 | `plan` | A study plan forms |
 | `streak` | The streak grows |
-| `back` | The music starts again after ten minutes away |
+| `back` | A tap, a key or the tab shown again after ten minutes without one |
 
 It is meant to be rare. A minute between lines (twenty seconds before one that
 ends something: `finish`, `level`, `streak`), each moment only so often a day
@@ -780,7 +788,7 @@ ends something: `finish`, `level`, `streak`), each moment only so often a day
 diary is kept in the browser (`actuarial-notes-guide-diary`). It never speaks
 over another voice, a hidden tab, a muted app or the browser's own speech, and
 nothing is said for a miss. Each line waits for its cue to ring out
-(`DELAY_MS`), and the music ducks under it.
+(`DELAY_MS`), and the soundtrack, where it plays, ducks under it.
 
 The voice is Ami's, the podcast's: the lines are `bridge/guide-…` clips that
 `quiz/scripts/podcast-segments.mjs sync` records with the rest, checked against

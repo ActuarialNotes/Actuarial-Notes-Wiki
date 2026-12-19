@@ -23,14 +23,13 @@ export const GUIDE_BRIDGES = {
   'guide-run5-1': 'Five in a row.',
   'guide-run5-2': "That's five straight.",
   'guide-run10-1': 'Ten in a row. Keep going.',
-  'guide-level-1': 'Up a level.',
+  'guide-level-1': 'Level up.',
   'guide-level-2': 'That one moved up.',
   'guide-finish-1': "That's the session. Here's what moved.",
   'guide-finish-2': 'Done. Have a look at what changed.',
   'guide-plan-1': "There's your plan, from today to exam day.",
   'guide-streak-1': 'Another day on your streak.',
-  'guide-back-1': 'Welcome back. Pick up where you left off.',
-  'guide-back-2': "You're back. The music picks up where it stopped.",
+  'guide-back-1': "Welcome back. Let's pick up where you left off.",
 } as const
 
 export type GuideLineId = keyof typeof GUIDE_BRIDGES

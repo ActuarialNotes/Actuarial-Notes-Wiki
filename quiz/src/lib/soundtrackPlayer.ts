@@ -17,7 +17,7 @@
 import { SECONDS_PER_BEAT } from './battleMusic'
 import { battleMusicPlaying } from './battleMusicPlayer'
 import { audioClaimed, subscribeAudioFocus } from './audioFocus'
-import { onGuideDuck, speakMoment } from './guideVoice'
+import { onGuideDuck } from './guideVoice'
 import { playNote } from './musicVoices'
 import { onSoundPlayed, soundGraph, subscribeSound, type SoundGraph } from './soundEngine'
 import {
@@ -34,7 +34,6 @@ import {
   type SoundtrackMood,
   type SoundtrackState,
 } from './soundtrack'
-import { BACK_AFTER_MS, momentForCue, momentForMood } from './soundtrackGuide'
 import { isSoundtrackOn, subscribeSoundtrack } from './soundtrackSwitch'
 
 /** The music bus at full: under the battle score's 0.13, and so under every cue. */
@@ -65,28 +64,19 @@ let running: Running | null = null
 let wanted: SoundtrackMood | null = null
 let state: SoundtrackState = START_STATE
 let lastActivity = Date.now()
-/** When the music last stopped, for "welcome back"; null before it ever played. */
-let stoppedAt: number | null = null
 let watch: ReturnType<typeof setInterval> | null = null
 let wired = false
 
 /** The mood the page on screen wants, or null for a page with its own sound. */
 export function setSoundtrackMood(mood: SoundtrackMood | null): void {
   wire()
-  const arriving = mood !== wanted
   wanted = mood
   sync()
-  if (arriving && running) greet(mood)
 }
 
 /** What is playing: the mood, or null. For tests and the demo. */
 export function soundtrackPlaying(): SoundtrackMood | null {
   return running?.mood ?? null
-}
-
-function greet(mood: SoundtrackMood | null) {
-  const moment = momentForMood(mood)
-  if (moment) speakMoment(moment)
 }
 
 function wire() {
@@ -98,9 +88,6 @@ function wire() {
   onGuideDuck(duck)
   onSoundPlayed((event, kind) => {
     state = onCue(state, event, kind)
-    if (kind !== 'play' || !running) return
-    const moment = momentForCue(event, state.streak)
-    if (moment) speakMoment(moment)
   })
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', sync)
   if (typeof window !== 'undefined') {
@@ -177,9 +164,6 @@ function start() {
       energy: energyTarget(state),
     }
     schedule()
-    const away = stoppedAt === null ? 0 : Date.now() - stoppedAt
-    if (away >= BACK_AFTER_MS) speakMoment('back')
-    else if (stoppedAt === null) greet(wanted)
   } catch {
     running = null
   }
@@ -189,7 +173,6 @@ function stop() {
   if (!running) return
   const { graph, bus, timer } = running
   running = null
-  stoppedAt = Date.now()
   clearInterval(timer)
   try {
     const now = graph.audio.currentTime

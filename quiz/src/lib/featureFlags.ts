@@ -306,6 +306,14 @@ export const COMMUNITY_TODAY_CARD: boolean = COMMUNITY_ENABLED && COMMUNITY_OPEN
  */
 export const GAMES_ENABLED: boolean = import.meta.env.VITE_GAMES_PREVIEW === 'on'
 
+/**
+ * The soundtrack (docs/sound-design.md, "The soundtrack") is built but not
+ * shipped: its Settings row is hidden and `components/Soundtrack.tsx` never
+ * fetches the player. The voice at key moments ships on its own switch.
+ * Re-enabling is a one-line change: set this to `true`.
+ */
+export const SOUNDTRACK_ENABLED: boolean = false
+
 
 // ── Classes, taught by Ami (docs/classes.md) ────────────────────────────────
 //

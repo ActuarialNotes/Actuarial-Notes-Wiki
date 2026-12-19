@@ -19,7 +19,7 @@ import {
   spoke,
   type GuideDiary,
 } from './soundtrackGuide'
-import { isGuideOn, isSoundtrackOn } from './soundtrackSwitch'
+import { isGuideOn } from './soundtrackSwitch'
 
 const DIARY_KEY = 'actuarial-notes-guide-diary'
 
@@ -42,7 +42,7 @@ function writeDiary(diary: GuideDiary) {
 }
 
 function quiet(): boolean {
-  if (!isSoundtrackOn() || !isGuideOn() || !soundAudible()) return true
+  if (!isGuideOn() || !soundAudible()) return true
   if (typeof document !== 'undefined' && document.hidden) return true
   if (audioClaimed()) return true
   if (typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking) return true // Listen is reading a page

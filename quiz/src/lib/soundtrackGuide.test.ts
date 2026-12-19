@@ -12,7 +12,8 @@ import {
   localDay,
   maySpeak,
   momentForCue,
-  momentForMood,
+  momentForPath,
+  runAfter,
   parseDiary,
   spoke,
 } from './soundtrackGuide'
@@ -51,9 +52,21 @@ describe('when it speaks', () => {
     expect(momentForCue('complete', 0)).toBe('finish')
     expect(momentForCue('levelUp', 0)).toBe('level')
     expect(momentForCue('click', 0)).toBeNull()
-    expect(momentForMood('today')).toBe('today')
-    expect(momentForMood('read')).toBe('learn')
-    expect(momentForMood('session')).toBeNull()
+    expect(momentForPath('/dashboard')).toBe('today')
+    expect(momentForPath('/wiki/concept/probability')).toBe('learn')
+    expect(momentForPath('/you')).toBeNull()
+    expect(momentForPath('/quiz')).toBeNull()
+  })
+
+  it('counts a run as the cues tell it', () => {
+    let run = 0
+    for (let i = 0; i < 4; i++) run = runAfter(run, 'correct', 'play')
+    run = runAfter(run, 'fix', 'play')
+    expect(run).toBe(5)
+    expect(momentForCue('fix', run)).toBe('run5')
+    expect(runAfter(run, 'click', 'play')).toBe(5)
+    expect(runAfter(run, 'correct', 'reset')).toBe(0)
+    expect(runAfter(run, 'begin', 'play')).toBe(0)
   })
 
   it('waits a minute between lines, twenty seconds before one that ends something', () => {

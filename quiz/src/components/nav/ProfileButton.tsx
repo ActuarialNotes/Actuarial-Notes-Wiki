@@ -3,14 +3,14 @@
 // You (or Sign in, for a visitor), Settings, Community (for the accounts that
 // have it), the Store, About, Send feedback, light or dark, and Sign out. Each
 // row leads with its icon, the one the app draws for the same thing elsewhere
-// (`MENU_ICON`). On a wide screen the rail's foot carries the way to You
-// (`PlaceRail`). A visitor, who has no character yet, gets an empty ring.
+// (`MENU_ICON`). On a wide screen the rail's foot opens the same menu
+// (`RailYou` in Places.tsx, through `useAccountMenu`). A visitor, who has no character yet, gets an empty ring.
 //
 // It is the same control on every page, in the same place (20px in from the
 // right, 12px down: `PlaceTopRow` and Learn's search bar both put it there),
 // and `paper-chrome-profile` holds it still while the page under it moves.
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { Bell, Info, LogOut, MessageSquare, Moon, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
@@ -107,25 +107,25 @@ function MenuIcon({ icon: Icon }: { icon: LucideIcon }) {
   )
 }
 
-export function ProfileButton({ className }: { className?: string }) {
-  const { name, signedIn } = useProfileName()
-  const { signOut } = useAuth()
-  const { pathname, search } = useLocation()
-  const navigate = useNavigate()
-  const { theme } = useTheme()
-  const showFeedback = useFeedback(s => s.show)
-  const showCommunity = useCommunityAccess()
-  const { unread } = useNotifications()
+/** Where the account menu hangs: fixed offsets from the viewport's edges. */
+export type AccountMenuPlace = { top?: number; bottom?: number; left?: number; right?: number }
+
+/**
+ * The account menu's open state, for any control that opens it: the phone's
+ * profile button (under it, right edges together) and the foot of the rail
+ * (above it, left edges together). `placeFor` reads the control's box.
+ */
+export function useAccountMenu(placeFor: (rect: DOMRect) => AccountMenuPlace) {
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const [place, setPlace] = useState<{ top: number; right: number } | null>(null)
+  const [place, setPlace] = useState<AccountMenuPlace | null>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
   const close = useCallback(() => setOpen(false), [])
-  // The menu hangs under the button, its right edge on the button's.
   const toggle = () => {
     const rect = buttonRef.current?.getBoundingClientRect()
-    if (rect) setPlace({ top: rect.bottom + 6, right: Math.max(8, window.innerWidth - rect.right) })
+    if (rect) setPlace(placeFor(rect))
     setOpen(o => !o)
   }
   useEffect(() => { setOpen(false) }, [pathname])
@@ -149,10 +149,147 @@ export function ProfileButton({ className }: { className?: string }) {
     }
   }, [open])
 
+  const menu = open && place ? <AccountMenu menuRef={menuRef} place={place} onClose={close} /> : null
+  return { open, toggle, buttonRef, menu }
+}
+
+/** The account menu itself: You (or Sign in), the rows, the theme and Sign out. */
+function AccountMenu({ menuRef, place, onClose }: {
+  menuRef: RefObject<HTMLDivElement>
+  place: AccountMenuPlace
+  onClose: () => void
+}) {
+  const { name, signedIn } = useProfileName()
+  const { signOut } = useAuth()
+  const { pathname, search } = useLocation()
+  const navigate = useNavigate()
+  const { theme } = useTheme()
+  const showFeedback = useFeedback(s => s.show)
+  const showCommunity = useCommunityAccess()
+  const { unread } = useNotifications()
+
   const go = (to: string, state?: unknown) => {
-    setOpen(false)
+    onClose()
     navigate(to, state ? { state } : undefined)
   }
+
+  return (
+    <OverlayPortal>
+      <div
+        ref={menuRef}
+        role="menu"
+        aria-label="Account"
+        data-overlay-sound="menu"
+        data-testid="profile-menu"
+        style={place}
+        className={cn('fixed z-[70] w-[min(17rem,calc(100vw-1rem))]', INK_MENU)}
+      >
+        {signedIn ? (
+          <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
+            <ProfileRing size={28} />
+            <span className="min-w-0 flex-1 truncate">{name}</span>
+          </button>
+        ) : (
+          <div className="p-3">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => go('/auth', { from: pathname + search })}
+              data-testid="profile-sign-in"
+              className="flex h-11 w-full items-center justify-center rounded-full bg-foreground text-[16px] font-bold text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              Sign in
+            </button>
+          </div>
+        )}
+        {!signedIn && (
+          <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
+            <ProfileRing size={28} />
+            <span className="flex-1">You</span>
+          </button>
+        )}
+        <button type="button" role="menuitem" onClick={() => go(NOTIFICATIONS_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-notifications">
+          <MenuIcon icon={MENU_ICON.notifications} />
+          <span className="flex-1">Notifications</span>
+          {unread > 0 && (
+            <span className="rounded-full bg-foreground px-2 text-[13px] font-bold leading-6 text-background tabular-nums" aria-label={`${unread} unread`}>{unread}</span>
+          )}
+        </button>
+        <button type="button" role="menuitem" onClick={() => go('/settings')} className={inkMenuItem(false)} data-testid="profile-menu-settings">
+          <MenuIcon icon={MENU_ICON.settings} />
+          <span className="flex-1">Settings</span>
+        </button>
+        {/* Preview, approved accounts (docs/community.md), as on You. */}
+        {showCommunity && (
+          <button type="button" role="menuitem" onClick={() => go('/community')} className={inkMenuItem(false)} data-testid="profile-menu-community">
+            <MenuIcon icon={MENU_ICON.community} />
+            <span className="flex-1">Community</span>
+          </button>
+        )}
+        <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)} data-testid="profile-menu-store">
+          <MenuIcon icon={MENU_ICON.store} />
+          <span className="flex-1">Store</span>
+        </button>
+        <button type="button" role="menuitem" onClick={() => go(ABOUT_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-about">
+          <MenuIcon icon={MENU_ICON.about} />
+          <span className="flex-1">About</span>
+        </button>
+        <button type="button" role="menuitem" onClick={() => { onClose(); showFeedback() }} className={inkMenuItem(false)} data-testid="profile-menu-feedback">
+          <MenuIcon icon={MENU_ICON.feedback} />
+          <span className="flex-1">Send feedback</span>
+        </button>
+        <div className="flex items-center gap-3 px-4 py-2.5">
+          {/* The theme showing now: the sun in light, the moon in dark. */}
+          <MenuIcon icon={theme === 'dark' ? Moon : Sun} />
+          <span className="flex-1 text-[17px] font-semibold">Theme</span>
+          <div role="radiogroup" aria-label="Theme" className="flex gap-1" data-testid="profile-menu-theme">
+            {THEMES.map(t => (
+              <button
+                key={t.value}
+                type="button"
+                role="radio"
+                aria-checked={theme === t.value}
+                // The desk lamp switched; the theme already chosen is a plain press.
+                data-sound={theme !== t.value ? 'lampSwitch' : undefined}
+                onClick={() => { if (theme !== t.value) toggleTheme() }}
+                className={cn(
+                  'h-9 rounded-full px-3.5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  theme === t.value ? 'bg-foreground font-bold text-background' : 'font-semibold hover:bg-foreground/10',
+                )}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {signedIn && (
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => { onClose(); void signOut() }}
+            // The drawer locked behind you: it stands for the menu closing
+            // and the page move too.
+            data-sound="lockShut"
+            data-sound-covers=""
+            className={inkMenuDanger()}
+          >
+            <MenuIcon icon={MENU_ICON.signOut} />
+            Sign out
+          </button>
+        )}
+      </div>
+    </OverlayPortal>
+  )
+}
+
+export function ProfileButton({ className }: { className?: string }) {
+  const { name, signedIn } = useProfileName()
+  const { unread } = useNotifications()
+  // The menu hangs under the button, its right edge on the button's.
+  const { open, toggle, buttonRef, menu } = useAccountMenu(rect => ({
+    top: rect.bottom + 6,
+    right: Math.max(8, window.innerWidth - rect.right),
+  }))
 
   return (
     // One element carries the name for a visitor and an account alike: a named
@@ -172,113 +309,7 @@ export function ProfileButton({ className }: { className?: string }) {
         <ProfileRing size={36} />
         {unread > 0 && <UnreadDot className="right-1 top-1" />}
       </button>
-      {open && place && (
-        <OverlayPortal>
-          <div
-            ref={menuRef}
-            role="menu"
-            aria-label="Account"
-            data-overlay-sound="menu"
-            data-testid="profile-menu"
-            style={{ top: place.top, right: place.right }}
-            className={cn('fixed z-[70] w-[min(17rem,calc(100vw-1rem))]', INK_MENU)}
-          >
-            {signedIn ? (
-              <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
-                <ProfileRing size={28} />
-                <span className="min-w-0 flex-1 truncate">{name}</span>
-              </button>
-            ) : (
-              <div className="p-3">
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => go('/auth', { from: pathname + search })}
-                  data-testid="profile-sign-in"
-                  className="flex h-11 w-full items-center justify-center rounded-full bg-foreground text-[16px] font-bold text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
-                  Sign in
-                </button>
-              </div>
-            )}
-            {!signedIn && (
-              <button type="button" role="menuitem" onClick={() => go(YOU_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-you">
-                <ProfileRing size={28} />
-                <span className="flex-1">You</span>
-              </button>
-            )}
-            <button type="button" role="menuitem" onClick={() => go(NOTIFICATIONS_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-notifications">
-              <MenuIcon icon={MENU_ICON.notifications} />
-              <span className="flex-1">Notifications</span>
-              {unread > 0 && (
-                <span className="rounded-full bg-foreground px-2 text-[13px] font-bold leading-6 text-background tabular-nums" aria-label={`${unread} unread`}>{unread}</span>
-              )}
-            </button>
-            <button type="button" role="menuitem" onClick={() => go('/settings')} className={inkMenuItem(false)} data-testid="profile-menu-settings">
-              <MenuIcon icon={MENU_ICON.settings} />
-              <span className="flex-1">Settings</span>
-            </button>
-            {/* Preview, approved accounts (docs/community.md), as on You. */}
-            {showCommunity && (
-              <button type="button" role="menuitem" onClick={() => go('/community')} className={inkMenuItem(false)} data-testid="profile-menu-community">
-                <MenuIcon icon={MENU_ICON.community} />
-                <span className="flex-1">Community</span>
-              </button>
-            )}
-            <button type="button" role="menuitem" onClick={() => go('/store')} className={inkMenuItem(false)} data-testid="profile-menu-store">
-              <MenuIcon icon={MENU_ICON.store} />
-              <span className="flex-1">Store</span>
-            </button>
-            <button type="button" role="menuitem" onClick={() => go(ABOUT_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-about">
-              <MenuIcon icon={MENU_ICON.about} />
-              <span className="flex-1">About</span>
-            </button>
-            <button type="button" role="menuitem" onClick={() => { close(); showFeedback() }} className={inkMenuItem(false)} data-testid="profile-menu-feedback">
-              <MenuIcon icon={MENU_ICON.feedback} />
-              <span className="flex-1">Send feedback</span>
-            </button>
-            <div className="flex items-center gap-3 px-4 py-2.5">
-              {/* The theme showing now: the sun in light, the moon in dark. */}
-              <MenuIcon icon={theme === 'dark' ? Moon : Sun} />
-              <span className="flex-1 text-[17px] font-semibold">Theme</span>
-              <div role="radiogroup" aria-label="Theme" className="flex gap-1" data-testid="profile-menu-theme">
-                {THEMES.map(t => (
-                  <button
-                    key={t.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={theme === t.value}
-                    // The desk lamp switched; the theme already chosen is a plain press.
-                    data-sound={theme !== t.value ? 'lampSwitch' : undefined}
-                    onClick={() => { if (theme !== t.value) toggleTheme() }}
-                    className={cn(
-                      'h-9 rounded-full px-3.5 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      theme === t.value ? 'bg-foreground font-bold text-background' : 'font-semibold hover:bg-foreground/10',
-                    )}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {signedIn && (
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => { close(); void signOut() }}
-                // The drawer locked behind you: it stands for the menu closing
-                // and the page move too.
-                data-sound="lockShut"
-                data-sound-covers=""
-                className={inkMenuDanger()}
-              >
-                <MenuIcon icon={MENU_ICON.signOut} />
-                Sign out
-              </button>
-            )}
-          </div>
-        </OverlayPortal>
-      )}
+      {menu}
     </span>
   )
 }

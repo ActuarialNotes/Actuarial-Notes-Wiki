@@ -447,9 +447,8 @@ export default function Landing() {
       levels: difficulties,
       timed: quizSettings.timed,
       revealDuring: quizSettings.reveal === 'during',
-      tried,
     }),
-    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal, tried],
+    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal],
   )
 
   // Each topic's questions under the levels picked, for the popup's counts.

@@ -1791,7 +1791,9 @@ Other important `lib/` modules:
   the concept's mark pops in and its line is struck through, one after another (its step unfolds),
   then the card's check and today's circle in the week, each with the pencil `tick` cue
   (`lib/doneReveal.ts`, `hooks/useDoneReveal.ts`, `.done-reveal` in `index.css`; what was seen is kept
-  per account, exam and day). It shows on the first frame because `useConceptMastery` opens on the
+  per account, exam and day). The first time the whole session is done, the card's header draws no check:
+  once the ticks land, Today plays `components/today/SessionCelebration.tsx` (confetti over the screen,
+  the desk bell `complete`, a popup saying what the day got done — `finishedSummary`). It shows on the first frame because `useConceptMastery` opens on the
   browser's copy of mastery, which a quiz writes before the database, and keeps a local record newer
   than the database's (`preferNewer` in `lib/localMasteryStore.ts`); the week counts a quiz finished
   on this device today the same way. `e2e/today-ticks.spec.ts`.

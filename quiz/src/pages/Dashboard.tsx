@@ -56,6 +56,8 @@ import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
 import { dailyCorrectFor, getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { useDoneReveal } from '@/hooks/useDoneReveal'
+import { revealDelay, REVEAL_LAND_MS } from '@/lib/doneReveal'
+import { SessionCelebration } from '@/components/today/SessionCelebration'
 import { questionExamLabel } from '@/lib/examIds'
 import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED } from '@/lib/featureFlags'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
@@ -380,6 +382,17 @@ export default function Dashboard() {
     return keys
   }, [session.view, studiedToday])
   const reveal = useDoneReveal(activeKey ? `${user?.id ?? 'guest'}:${activeKey}` : null, today, doneNow)
+
+  // Today's session newly done: once the concepts' ticks have landed, the
+  // celebration (confetti, the desk bell and a popup). Once a day and exam,
+  // because the `session` key is only new once.
+  const [celebrate, setCelebrate] = useState(false)
+  const sessionReveal = reveal.get('session')
+  useEffect(() => {
+    if (sessionReveal === undefined) return
+    const id = window.setTimeout(() => setCelebrate(true), revealDelay(sessionReveal) + REVEAL_LAND_MS + 250)
+    return () => window.clearTimeout(id)
+  }, [sessionReveal])
 
   // ── Another day in the card ───────────────────────────────────────────────
   const shownDay = pickedDay ?? today
@@ -826,6 +839,14 @@ export default function Dashboard() {
           onClose={() => { setOverlay(null); setHistoryEntry(null) }}
         />
       </Suspense>
+    )}
+    {celebrate && session.view?.finished && (
+      <SessionCelebration
+        view={session.view}
+        missed={session.missedToday.length}
+        onClose={() => setCelebrate(false)}
+        onFixMissed={session.fixMissed}
+      />
     )}
     {lengthOpen && (
       <SessionLengthSheet

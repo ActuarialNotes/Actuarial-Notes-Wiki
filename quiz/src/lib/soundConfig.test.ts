@@ -629,7 +629,21 @@ describe('sound catalogue', () => {
     })
 
     it('is over in a few hundredths of a second', () => {
-      expect(recipeDuration(SOUND_RECIPES.click)).toBeLessThanOrEqual(0.035)
+      // Down and back up: the key's release is the last thing heard.
+      expect(recipeDuration(SOUND_RECIPES.click)).toBeLessThanOrEqual(0.08)
+    })
+
+    it('is heard going down and coming back up', () => {
+      const noise = SOUND_RECIPES.click.noise!
+      const down = noise.filter(n => n.at < 0.03)
+      const up = noise.filter(n => n.at >= 0.04)
+      expect(up.length, 'no release').toBeGreaterThan(0)
+      // The release is brighter than the knock and quieter than it.
+      const knock = Math.max(...down.filter(n => n.type === 'bandpass').map(n => n.gain))
+      for (const n of up) {
+        expect(n.from).toBeGreaterThan(Math.max(...down.filter(d => d.type === 'bandpass').map(d => d.from)))
+        expect(n.gain).toBeLessThan(knock)
+      }
     })
   })
 

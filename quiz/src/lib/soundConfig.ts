@@ -764,10 +764,16 @@ const BATTLE_RECIPES: Record<
  * The wooden key: `click`'s voices, shared by every tick so a box ticked or
  * unticked is a press of the key first and the pencil or eraser after it.
  */
+/** When the key comes back up after the press: the second, higher click. */
+const CLICK_UP_AT = 0.06
 const CLICK_NOISE: NoiseSpec[] = [
   { at: 0, dur: 0.004, from: 5200, type: 'highpass', gain: 0.26, swell: 0 },
   { at: 0, dur: 0.026, from: 780, type: 'bandpass', q: 6, gain: 0.56, swell: 0 },
   { at: 0.011, dur: 0.022, from: 520, type: 'bandpass', q: 5, gain: 0.34, swell: 0 },
+  // …and the key springing back up: a smaller, brighter tick a moment later,
+  // so a press is heard as down and up, like a physical switch.
+  { at: CLICK_UP_AT, dur: 0.003, from: 7000, type: 'highpass', gain: 0.16, swell: 0 },
+  { at: CLICK_UP_AT, dur: 0.012, from: 2600, type: 'bandpass', q: 7, gain: 0.3, swell: 0 },
 ]
 const CLICK_TONES: ToneSpec[] = [{ at: 0.008, dur: 0.026, freq: G3, glide: C3, type: 'sine', gain: 0.1, attack: 0.002 }]
 const CLICK_KEY = { gain: 0.62, noise: CLICK_NOISE, tones: CLICK_TONES }
@@ -783,8 +789,9 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     // and bottoming out. The snap of its edge as it starts down, the hollow
     // knock of the key (a narrow band at 780 Hz, where a laptop speaker still
     // plays it), then, a hundredth of a second later, the duller knock of the
-    // key landing on its bed, and a short wooden body under both. Two knocks
-    // close together are what a good key feels like under a finger.
+    // key landing on its bed, and a short wooden body under both; then, 60 ms
+    // on, the key springing back up, a smaller and brighter tick. Down and up
+    // is what a good key feels like under a finger.
     ...CLICK_KEY,
     throttleMs: 35,
     lowpass: 9000,
@@ -836,7 +843,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     // key pressed, then a tick drawn in pencil. Two strokes, the short one
     // down and the long one up, the second rising as the lead lifts off the
     // paper. Every tick and untick starts with the key (`CLICK_KEY`).
-    gain: 0.6,
+    gain: 0.5,
     throttleMs: 30,
     lowpass: 9000,
     tones: CLICK_TONES,
@@ -851,7 +858,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     // end. Two short rubs, back and forth, lower and duller than the lead,
     // the second falling as the eraser lifts, so it is heard as the tick
     // undone. The key's click first, like the tick.
-    gain: 0.6,
+    gain: 0.5,
     throttleMs: 30,
     lowpass: 6000,
     tones: CLICK_TONES,
@@ -865,7 +872,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     // Ticking a group (a topic and every question under it): the pencil run
     // down a column, three quick marks and the lift off the last, each a
     // little higher, so it is the tick, several times over.
-    gain: 0.6,
+    gain: 0.5,
     throttleMs: 60,
     lowpass: 9000,
     tones: CLICK_TONES,
@@ -880,7 +887,7 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
   untickAll: {
     // Clearing a group or every pick: the eraser swept down the column, one
     // long rub that falls and fades, then the crumbs brushed off.
-    gain: 0.6,
+    gain: 0.5,
     throttleMs: 60,
     lowpass: 6000,
     tones: CLICK_TONES,

@@ -343,7 +343,7 @@ export function SyllabusTile({
 }
 
 export function AnalyticsTile({
-  onOpen, accuracyPct, days, chart,
+  onOpen, accuracyPct, days, peek,
 }: {
   /** Opens the Analytics overlay. */
   onOpen: () => void
@@ -351,8 +351,8 @@ export function AnalyticsTile({
   accuracyPct: number | null
   /** The span the figure covers, in days. */
   days: number
-  /** The tile's small chart; drawn only when there are answers. */
-  chart?: ReactNode
+  /** The figure and the answers as dots, drawn once the answers are read. */
+  peek?: ReactNode
 }) {
   return (
     <button
@@ -364,10 +364,12 @@ export function AnalyticsTile({
       className={TILE}
     >
       <TileHead>Analytics</TileHead>
-      <span className="text-2xl font-bold leading-none tabular-nums">{accuracyPct !== null ? `${accuracyPct}%` : '–'}</span>
-      {accuracyPct !== null && chart
-        ? chart
-        : <span aria-hidden="true" className="flex h-4 items-end"><span className="h-0.5 flex-1 bg-border" /></span>}
+      {peek ?? (
+        <>
+          <span className="text-2xl font-bold leading-none">–</span>
+          <span aria-hidden="true" className="flex h-4 items-end"><span className="h-0.5 flex-1 bg-border" /></span>
+        </>
+      )}
     </button>
   )
 }
@@ -402,27 +404,6 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
     >
       <Lock className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">{dateLabel ? `Pace my plan to ${dateLabel}` : 'Pace my plan to my exam date'}</span>
-      <ProBadge />
-    </Link>
-  )
-}
-
-/** The debrief for a reader without Pro: one row to Upgrade. */
-export function DebriefLockedRow({ to, className }: { to: string; className?: string }) {
-  return (
-    <Link
-      to={to}
-      aria-label="Your past 7 days, a Pro feature"
-      data-testid="today-debrief"
-      className={cn(
-        'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-border px-5 text-[15px] font-medium',
-        OUTLINE_TILE_PRESSABLE,
-        PRO_LOCKED_EDGE,
-        className,
-      )}
-    >
-      <Lock className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-      <span className="min-w-0 flex-1 truncate">Your past 7 days</span>
       <ProBadge />
     </Link>
   )

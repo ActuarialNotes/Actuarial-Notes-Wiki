@@ -5,7 +5,7 @@
 
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ChevronRight, Target } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
@@ -19,18 +19,49 @@ import type { Question } from '@/lib/parser'
 import { formatMarks } from '@/lib/analyticsSummary'
 import { clock, pacing, rowsInSpan, sectionLeaks } from '@/lib/performanceAnalytics'
 import { todayISO } from '@/lib/studyPlan'
-import { accuracyColumns, answerMarks, marksBars, paceReadout, tileColumns, totalMarksLost, winHeadline } from '@/lib/todayAnalytics'
+import { accuracyColumns, answerMarks, marksBars, paceReadout, totalMarksLost, winHeadline } from '@/lib/todayAnalytics'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { ANSWER_FILL } from '@/lib/answerState'
-import { AnalyticsTileChart, AnswerMarks, Columns } from './AnalyticsScreen'
-import { DEBRIEF_SPAN, debriefDays, debriefOf } from '@/lib/todayDebrief'
+import { AnswerMarks, Columns } from './AnalyticsScreen'
+import { DEBRIEF_SPAN, debriefOf } from '@/lib/todayDebrief'
 
 /** The span Today's tile and summary cover. */
 export const PEEK_SPAN = 30
 
-export function AnalyticsTilePeek({ trends }: { trends: AccuracyTrends }) {
-  const columns = useMemo(() => tileColumns(trends[PEEK_SPAN]), [trends])
-  return <AnalyticsTileChart columns={columns} />
+/**
+ * The Analytics tile's figure and dots: the past week's accuracy on the exam
+ * in focus, its change on the week before, and every answer as a dot (green
+ * right, red missed), oldest first.
+ */
+export function AnalyticsTilePeek({
+  trends, rows, examLabel, questions,
+}: {
+  trends: AccuracyTrends
+  rows: readonly AnswerRow[]
+  examLabel: string
+  questions: readonly Question[]
+}) {
+  const today = todayISO()
+  const d = useMemo(() => debriefOf(trends[DEBRIEF_SPAN]), [trends])
+  const marks = useMemo(() => {
+    const ids = new Set(questions.filter(q => q.exam === examLabel).map(q => q.id))
+    return answerMarks(rowsInSpan(rows, today, { span: DEBRIEF_SPAN }).filter(r => ids.has(r.question_id)))
+  }, [rows, questions, examLabel, today])
+  return (
+    <>
+      <span className="flex items-baseline gap-1.5">
+        <span className="text-2xl font-bold leading-none tabular-nums">{d.percent === null ? '–' : `${d.percent}%`}</span>
+        {d.change !== null && d.change !== 0 && (
+          <span aria-hidden="true" className={cn('text-sm font-bold tabular-nums', d.change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}>
+            {d.change > 0 ? '▲' : '▼'}{Math.abs(d.change)}
+          </span>
+        )}
+      </span>
+      {marks.length > 0
+        ? <span aria-hidden="true" className="w-full"><AnswerMarks small marks={marks} label="Answers" /></span>
+        : <span aria-hidden="true" className="flex h-4 items-end"><span className="h-0.5 flex-1 bg-border" /></span>}
+    </>
+  )
 }
 
 function Figure({ label, value }: { label: string; value: string }) {
@@ -198,110 +229,5 @@ export function AnalyticsPanel({
         )}
       </section>
     </div>
-  )
-}
-
-/**
- * The performance debrief at the top of Today (Pro), drawn rather than told:
- * the past week's accuracy with its change on the week before, the week's
- * days as circles (filled where studied), every answer as a dot (green right,
- * red missed) and the concept costing the most marks behind a target. The
- * heading, the accuracy and the dots open the Analytics overlay, the circles
- * the Days practised overlay, and the concept opens in the reader.
- */
-export function DebriefCard({
-  trends, rows, examLabel, syllabus, questions, onOpen, onDays, onConcept, className,
-}: {
-  trends: AccuracyTrends
-  rows: readonly AnswerRow[]
-  examLabel: string
-  syllabus: WikiExamSyllabus
-  questions: readonly Question[]
-  onOpen: () => void
-  /** Opens the Days practised overlay. */
-  onDays: () => void
-  onConcept?: (name: string) => void
-  className?: string
-}) {
-  const today = todayISO()
-  const trend = trends[DEBRIEF_SPAN]
-  const d = useMemo(() => debriefOf(trend), [trend])
-  const week = useMemo(() => debriefDays(trend, today), [trend, today])
-  const bank = useMemo(() => questions.filter(q => q.exam === examLabel), [questions, examLabel])
-  const spanRows = useMemo(() => {
-    const ids = new Set(bank.map(q => q.id))
-    return rowsInSpan(rows, today, { span: DEBRIEF_SPAN }).filter(r => ids.has(r.question_id))
-  }, [rows, bank, today])
-  const marks = useMemo(() => answerMarks(spanRows), [spanRows])
-  const win = useMemo(() => biggestWin(spanRows, bank, syllabus), [spanRows, bank, syllabus])
-
-  return (
-    <section aria-label="Your past 7 days" data-testid="today-debrief" className={cn(OUTLINE_TILE, 'flex flex-col gap-3 px-5 py-4', className)}>
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-haspopup="dialog"
-        className="-m-1 flex items-center justify-between rounded-md p-1 text-left text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        Your past {DEBRIEF_SPAN} days
-        <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-      </button>
-      <div className="flex items-stretch justify-between gap-4">
-        <button
-          type="button"
-          onClick={onOpen}
-          aria-haspopup="dialog"
-          aria-label={d.percent === null
-            ? 'Analytics: no answers this week'
-            : `Analytics: ${d.percent}% accuracy, ${d.correct} of ${d.answered} answers right${d.change ? `, ${d.change > 0 ? 'up' : 'down'} ${Math.abs(d.change)} points on the week before` : ''}`}
-          data-testid="today-debrief-accuracy"
-          className="-m-1 flex min-w-0 flex-1 flex-col items-start gap-2.5 rounded-lg p-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-[34px] font-bold leading-none tabular-nums">{d.percent === null ? '–' : `${d.percent}%`}</span>
-            {d.change !== null && d.change !== 0 && (
-              <span aria-hidden="true" className={cn('text-sm font-bold tabular-nums', d.change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}>
-                {d.change > 0 ? '▲' : '▼'}{Math.abs(d.change)}
-              </span>
-            )}
-          </span>
-          {marks.length > 0 && <span aria-hidden="true" className="w-full"><AnswerMarks small marks={marks} label="Answers" /></span>}
-        </button>
-        <button
-          type="button"
-          onClick={onDays}
-          aria-haspopup="dialog"
-          aria-label={`Days practised: ${d.daysStudied} of the past ${DEBRIEF_SPAN} days`}
-          data-testid="today-debrief-days"
-          className="-m-1 flex shrink-0 items-start gap-1.5 self-start rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {week.map((w, i) => (
-            <span key={w.day} aria-hidden="true" className="flex flex-col items-center gap-1">
-              <span
-                className={cn(
-                  'h-4 w-4 rounded-full border-[1.5px]',
-                  w.studied ? 'border-foreground bg-foreground' : 'border-border',
-                  i === week.length - 1 && !w.studied && 'border-foreground',
-                )}
-              />
-              <span className={cn('text-[11px] leading-none', i === week.length - 1 && 'font-bold')}>{w.letter}</span>
-            </span>
-          ))}
-        </button>
-      </div>
-      {win && (
-        <button
-          type="button"
-          onClick={() => onConcept?.(win.name)}
-          disabled={!onConcept}
-          aria-label={`Most marks lost: ${win.name}`}
-          className="-mx-1 flex items-center gap-2 rounded-md border-t border-border px-1 pt-3 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <Target className="h-4 w-4 shrink-0 text-answer-incorrect" strokeWidth={2.25} aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate font-semibold">{win.name}</span>
-          <ChevronRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-        </button>
-      )}
-    </section>
   )
 }

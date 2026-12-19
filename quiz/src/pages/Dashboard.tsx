@@ -22,7 +22,6 @@ import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/compon
 import {
   AnalyticsLockedPanel,
   AnalyticsLockedTile,
-  DebriefLockedRow,
   AnalyticsTile,
   QuizHistoryLockedRow,
   DaysLeft,
@@ -92,7 +91,6 @@ const ConceptPopup = lazy(() => import('@/components/wiki/ConceptPopup').then(m 
 
 // Lazy: none of these is on Today's first paint.
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
-const DebriefCard = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.DebriefCard })))
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
 const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
@@ -107,6 +105,8 @@ const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').th
 
 /** The span the Analytics tile's figure covers, in days. */
 const TILE_SPAN = 30
+/** The span the phone's Analytics tile covers: the past week. */
+const WEEK_SPAN = 7
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -447,6 +447,7 @@ export default function Dashboard() {
 
   // ── Analytics (Pro): read above, with the session ─────────────────────────
   const accuracyPct = trends ? accuracyPercent(trends[TILE_SPAN].total) : null
+  const weekPct = trends ? accuracyPercent(trends[WEEK_SPAN].total) : null
   // Written answers (Pro, the CAS's written papers): read once Analytics is open.
   const writtenRows = useWrittenGrades(
     isPro && overlay === 'analytics' && hasWrittenFeedback(examLabel) ? examLabel : null,
@@ -594,31 +595,16 @@ export default function Dashboard() {
   ) : (
     <AnalyticsTile
       onOpen={() => setOverlay('analytics')}
-      accuracyPct={accuracyPct}
-      days={TILE_SPAN}
-      chart={trends ? <Suspense fallback={<span className="h-4" />}><AnalyticsTilePeek trends={trends} /></Suspense> : undefined}
+      accuracyPct={weekPct}
+      days={WEEK_SPAN}
+      peek={trends && answerRows && examLabel ? (
+        <Suspense fallback={<span className="h-10" />}>
+          <AnalyticsTilePeek trends={trends} rows={answerRows} examLabel={examLabel} questions={allQuestions} />
+        </Suspense>
+      ) : undefined}
     />
   )
 
-
-  // The debrief (Pro): the past week on this exam, at the top of Today.
-  const debrief = subscriptionLoading || !user ? null : !isPro ? (
-    <DebriefLockedRow to={upgradePath('analytics')} className={dim} />
-  ) : trends && answerRows && examLabel && activeSyllabus ? (
-    <Suspense fallback={<div className="h-[132px]" />}>
-      <DebriefCard
-        trends={trends}
-        rows={answerRows}
-        examLabel={examLabel}
-        syllabus={activeSyllabus}
-        questions={allQuestions}
-        onOpen={() => setOverlay('analytics')}
-        onDays={() => setOverlay('days')}
-        onConcept={openSyllabusConcept}
-        className={dim}
-      />
-    </Suspense>
-  ) : null
 
   // Quiz history (Pro, docs/quiz-history.md): the exam in focus's last 30 days,
   // read only for Pro; a free reader gets one row to Upgrade.
@@ -712,7 +698,6 @@ export default function Dashboard() {
             // the reader stands on the right.
             <div className="flex items-start gap-10">
               <div className="w-full max-w-[460px] flex-1 basis-[380px]" data-arrive="cascade">
-                {debrief && <div className="mb-2.5" data-arrive="cascade">{debrief}</div>}
                 {notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
                 {weekOutside}
                 {classRow}
@@ -770,7 +755,6 @@ export default function Dashboard() {
             // Phone: everything down to Start on the first screen.
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
-              {debrief && <div className="pt-4" data-arrive="cascade">{debrief}</div>}
               <div className="pt-4" data-arrive="cascade">{notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
               {weekOutside}
               {classRow}

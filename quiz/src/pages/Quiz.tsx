@@ -964,6 +964,7 @@ export default function Quiz() {
             // they only join the panel once the answer is committed.
             showStudyMeta={isLocked}
             onOpenConcept={openTaggedConcept}
+            practised={practised}
             onClose={() => setShowQuestionInfo(false)}
           />
         </Suspense>

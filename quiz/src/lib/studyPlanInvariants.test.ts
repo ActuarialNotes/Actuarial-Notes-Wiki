@@ -686,7 +686,9 @@ describe('study plan — imperfect learners always get a valid plan', () => {
         // Mistakes or missed days never make the plan book an advance the
         // ladder refuses: what isn't learned is booked again, not skipped ahead.
         if (learner.accuracy === 1) expect(sim.refused).toEqual([])
-      })
+        // A 60-day simulation checked day by day: about a second alone, past
+        // vitest's 5 s default on a CI runner busy with the rest of the suite.
+      }, 20_000)
     }
   }
 

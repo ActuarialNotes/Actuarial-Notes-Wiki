@@ -216,6 +216,14 @@ export const COWORK_ENABLED: boolean = true
 export const COWORK_OPEN_TO_ALL: boolean = import.meta.env.VITE_COWORK_PREVIEW === 'on'
 
 /**
+ * The Projects preview override: Projects (Apply's card, `/project…`) open to
+ * every viewer rather than to `PROJECTS_APPROVED_EMAILS` alone
+ * (`canUseProjects` in `lib/projectsAccess.ts`). Only the e2e suite's build
+ * sets `VITE_PROJECTS_PREVIEW=on` (playwright.config.ts).
+ */
+export const PROJECTS_OPEN_TO_ALL: boolean = import.meta.env.VITE_PROJECTS_PREVIEW === 'on'
+
+/**
  * **Actuarial Tools** (docs/actuarial-tools.md) — the Tools tab (`/tools`):
  * calculators that each do one thing, the same engine the MCP connector's
  * `run_tool` runs. Off sends `/tools` to the

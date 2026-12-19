@@ -43,6 +43,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
 import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
@@ -550,6 +551,8 @@ function WorkflowRoute() {
 }
 
 function ProjectRoute() {
+  const allowed = useProjectsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>

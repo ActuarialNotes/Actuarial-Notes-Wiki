@@ -25,6 +25,7 @@ interface ImportMetaEnv {
    */
   readonly VITE_BATTLE_TRANSPORT?: string
   readonly VITE_COWORK_PREVIEW?: string
+  readonly VITE_PROJECTS_PREVIEW?: string
   readonly VITE_COMMUNITY_PREVIEW?: string
   readonly VITE_GAMES_PREVIEW?: string
   readonly VITE_LEAGUES_PREVIEW?: string

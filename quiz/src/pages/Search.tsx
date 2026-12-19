@@ -45,6 +45,7 @@ import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
 import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import type { AppPage } from '@/lib/appPages'
 import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
 import { PLACES } from '@/lib/places'
@@ -251,10 +252,12 @@ export default function Search() {
   // The query's questions, unfiltered: what the filters count their options
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
-  const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools }),
-    [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools],
-  )
+  // Projects is open to approved accounts alone (lib/projectsAccess.ts): no one else finds it under Go to.
+  const projectsAllowed = useProjectsAccess()
+  const results = useMemo(() => {
+    const found = runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools })
+    return projectsAllowed ? found : { ...found, pages: found.pages.filter(p => p.to !== '/project') }
+  }, [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools, projectsAllowed])
   const conceptExamOptions = useMemo(() => examFilterOptions(results.conceptPool), [results.conceptPool])
   const resourceExamOptions = useMemo(() => examFilterOptions(results.resourcePool), [results.resourcePool])
   // What a question is matched on is read the first time it is searched

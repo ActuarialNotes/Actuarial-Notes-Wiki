@@ -2,8 +2,8 @@ import { create } from 'zustand'
 import { questionCredit } from '@/lib/parser'
 import type { Question, QuizMode, SelfGrade } from '@/lib/parser'
 import { supabase } from '@/lib/supabase'
-import { creditedLinks, FRESH_LOOKBACK_DAYS, laterAnswer, localAnsweredAt, noteLocalAnswered } from '@/lib/masteryCredit'
-import { applyAnswer, decayIfStale, emptyRecord, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
+import { conceptCredits, noteLocalAnswered, practisedConcepts } from '@/lib/masteryCredit'
+import { applyAnswer, decayIfStale, emptyRecord, pointsOf, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { slugForLink } from '@/lib/conceptMatch'
 import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds, appendTodayResults } from '@/lib/dailyProgressStore'
@@ -86,49 +86,50 @@ function conceptsForQuestion(q: Question): string[] {
   return [...names]
 }
 
-// The concepts an answer on `q` moves: its main concept, and any tagged concept
-// no question in its bank mainly tests (lib/masteryCredit.ts).
-function creditedConceptsForQuestion(q: Question): string[] {
-  const names = new Set<string>()
-  for (const link of creditedLinks(q)) {
+// What a right answer on `q` is worth to each concept it is tagged with: a
+// full point to its main concept and to the concepts being practised, half to
+// the rest (lib/masteryCredit.ts). Each concept once, by its canonical name.
+function conceptCreditsForQuestion(q: Question, practised: ReadonlySet<string>): { slug: string; credit: number }[] {
+  const out = new Map<string, number>()
+  for (const { link, credit } of conceptCredits(q, practised)) {
     const slug = slugForLink(link)
-    if (slug) names.add(slug)
+    if (slug) out.set(slug, Math.max(out.get(slug) ?? 0, credit))
   }
-  return [...names]
+  return [...out].map(([slug, credit]) => ({ slug, credit }))
 }
 
 /**
- * When each of `questions` was last answered before now: this browser's record,
- * and for an account its answers in the database, the later of the two. An
- * answer counts toward a level only on a question fresh for the concept's level
- * (`isFreshFor`). A failed read leaves the browser's record.
+ * Where a concept stands after a quiz, for the results' Your concepts
+ * (lib/sessionResults.ts): its level and points before and after, on one
+ * exam's ladder. Every concept an answer touched has one, moved or not.
  */
-/**
- * When each of `questions` was last answered before now, from this browser's
- * record and (signed in) the database: what decides whether an answer is fresh.
- */
-export async function answeredBefore(userId: string | null, questions: readonly Question[]): Promise<Map<string, string>> {
-  const local = localAnsweredAt(userId ?? '')
-  const ids = new Set(questions.map(q => q.id))
-  const seen = new Map([...local].filter(([id]) => ids.has(id)))
-  if (!userId || ids.size === 0) return seen
-  try {
-    const since = new Date(Date.now() - FRESH_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString()
-    const { data, error } = await supabase
-      .from('question_responses')
-      .select('question_id, answered_at')
-      .eq('user_id', userId)
-      .in('question_id', [...ids])
-      .gte('answered_at', since)
-    if (error) throw new Error(error.message)
-    for (const row of (data ?? []) as { question_id: string; answered_at: string }[]) {
-      const later = laterAnswer(seen.get(row.question_id), row.answered_at)
-      if (later) seen.set(row.question_id, later)
-    }
-  } catch (err) {
-    console.warn('question_responses read for freshness failed, using this browser\'s record:', err)
+export interface ConceptOutcome {
+  conceptSlug: string
+  examId?: string
+  from: MasteryState
+  to: MasteryState
+  pointsBefore: number
+  pointsAfter: number
+  /** A full-credit answer on it was missed. */
+  missed: boolean
+}
+
+function outcomeFor(
+  before: ConceptMasteryRecord | undefined,
+  after: ConceptMasteryRecord,
+  now: Date,
+  missed: boolean,
+): ConceptOutcome {
+  const was = before ? decayIfStale(before, now) : null
+  return {
+    conceptSlug: after.concept_slug,
+    examId: after.exam_id || undefined,
+    from: was?.state ?? 'new',
+    to: after.state,
+    pointsBefore: was ? pointsOf(was) : 0,
+    pointsAfter: pointsOf(after),
+    missed,
   }
-  return seen
 }
 
 // The answered questions, in order, as the retention signal reads them
@@ -235,12 +236,12 @@ async function upsertMasteryFromResponses(
   responses: Record<string, { chosen: string }>,
   fallbackRecords: ConceptMasteryRecord[] = [],
   manualGrades: Record<string, SelfGrade> = {},
-  answeredAt: ReadonlyMap<string, string> = new Map(),
-): Promise<MasteryTransition[]> {
+  practised: ReadonlySet<string> = new Set(),
+): Promise<MasteryResult> {
   // Group answer events by (exam_id, concept_slug). Within a single quiz a
   // concept may be touched multiple times — fold them in question order so
   // streak/state arithmetic is deterministic.
-  const events: Array<{ examId: string; conceptSlug: string; isCorrect: boolean; isHard: boolean; lastAnsweredAt: string | null }> = []
+  const events: Array<{ examId: string; conceptSlug: string; isCorrect: boolean; isHard: boolean; credit: number }> = []
   for (const q of questions) {
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
@@ -248,12 +249,11 @@ async function upsertMasteryFromResponses(
     if (chosen === undefined) continue
     const isCorrect = effectiveIsCorrect(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
-    const lastAnsweredAt = answeredAt.get(q.id) ?? null
-    for (const conceptSlug of creditedConceptsForQuestion(q)) {
-      events.push({ examId, conceptSlug, isCorrect, isHard, lastAnsweredAt })
+    for (const { slug: conceptSlug, credit } of conceptCreditsForQuestion(q, practised)) {
+      events.push({ examId, conceptSlug, isCorrect, isHard, credit })
     }
   }
-  if (events.length === 0) return []
+  if (events.length === 0) return { transitions: [], outcomes: [] }
 
   const keys = [...new Set(events.map(e => `${e.examId}::${e.conceptSlug}`))]
 
@@ -314,10 +314,13 @@ async function upsertMasteryFromResponses(
   // Every state each row passes through, so a quiz that forgets a concept and
   // relearns it logs both steps rather than a net Level 3 → Level 1.
   const paths = new Map<string, MasteryState[]>()
+  const before = new Map([...touchedKeys].map(key => [key, byKey.get(key)!]))
+  const missed = new Set<string>()
   for (const ev of events) {
     const key = `${ev.examId}::${ev.conceptSlug}`
     const prev = byKey.get(key)!
-    const next = applyAnswer(prev, { isCorrect: ev.isCorrect, isHard: ev.isHard, at: now, lastAnsweredAt: ev.lastAnsweredAt })
+    const next = applyAnswer(prev, { isCorrect: ev.isCorrect, isHard: ev.isHard, at: now, credit: ev.credit })
+    if (!ev.isCorrect && ev.credit >= 1) missed.add(key)
     byKey.set(key, next)
     appendStep(paths, key, preStates.get(key)!, next.state)
   }
@@ -330,9 +333,17 @@ async function upsertMasteryFromResponses(
   // the Supabase write fails (e.g. table not yet migrated in production).
   mergeLocalMastery(rows)
 
-  const { error: upsertError } = await supabase
+  let { error: upsertError } = await supabase
     .from('concept_mastery')
     .upsert(rows, { onConflict: 'user_id,exam_id,concept_slug' })
+  if (upsertError && /points|level_up_at/.test(upsertError.message)) {
+    // A database without the points columns (20261219_mastery_points.sql not
+    // yet applied): write the rest, and the browser's copy keeps the points.
+    const bare = rows.map(({ points: _p, level_up_at: _l, ...rest }) => rest)
+    ;({ error: upsertError } = await supabase
+      .from('concept_mastery')
+      .upsert(bare, { onConflict: 'user_id,exam_id,concept_slug' }))
+  }
   if (upsertError) throw new Error(`concept_mastery upsert: ${upsertError.message}`)
 
   // Return DB-accurate transitions for daily_completions and session summary.
@@ -350,7 +361,14 @@ async function upsertMasteryFromResponses(
       })
     }
   }
-  return transitions
+  const outcomes = [...touchedKeys].map(key => outcomeFor(before.get(key), byKey.get(key)!, now, missed.has(key)))
+  return { transitions, outcomes }
+}
+
+/** What a quiz did to the reader's levels: the moves, and where every concept answered stands. */
+export interface MasteryResult {
+  transitions: MasteryTransition[]
+  outcomes: ConceptOutcome[]
 }
 
 function appendStep(paths: Map<string, MasteryState[]>, key: string, start: MasteryState, state: MasteryState): void {
@@ -409,11 +427,13 @@ export interface CompletedSession {
   // only written to localStorage and still needs to be persisted to Supabase
   // once the user signs in (see syncPendingSessionToCloud).
   needsCloudSync?: boolean
+  /** Where each concept answered stands after the quiz: the results' Your concepts. */
+  conceptOutcomes?: ConceptOutcome[]
   /**
-   * Set with needsCloudSync: when each question was last answered before this
-   * quiz, so the sync judges freshness as the quiz did (lib/masteryCredit.ts).
+   * The concepts the quiz practised, lower-cased (lib/masteryCredit.ts), so a
+   * quiz finished signed out is credited on sign-in as it was in the browser.
    */
-  answeredBefore?: Record<string, string>
+  practised?: string[]
 }
 
 export interface QuizStore {
@@ -479,44 +499,43 @@ export interface QuizStore {
   setSheetOpen: (open: boolean) => void
 }
 
-function computeMasteryTransitions(
+function computeMastery(
   questions: Question[],
   responses: Record<string, { chosen: string }>,
   priorRecords: ConceptMasteryRecord[],
   manualGrades: Record<string, SelfGrade> = {},
   /** Handed the records as they stand after the answers (a visitor's are kept in the browser). */
   keep?: (records: ConceptMasteryRecord[]) => void,
-  answeredAt: ReadonlyMap<string, string> = new Map(),
-): MasteryTransition[] {
-  return simulateTransitions(questions, priorRecords, q => {
+  practised: ReadonlySet<string> = new Set(),
+): MasteryResult {
+  return simulateMastery(questions, priorRecords, q => {
     const chosen = responses[q.id]?.chosen
     return chosen === undefined ? null : effectiveIsCorrect(q, chosen, manualGrades)
-  }, keep, answeredAt)
+  }, keep, practised)
 }
 
 /**
  * What a quiz would level up if every question in it were answered right: the
  * pre-quiz list (`PreQuizConcepts`). The same simulation the results screen's
- * Levelled up comes from, so the list promises nothing the results won't give.
+ * Your concepts comes from, so the list promises nothing the results won't give.
  */
 export function perfectScoreTransitions(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],
-  /** When each question was last answered: a question answered too recently promises nothing. */
-  answeredAt: ReadonlyMap<string, string> = new Map(),
+  /** The concepts the quiz practises (`practisedConcepts`): a full point from every question. */
+  practised: ReadonlySet<string> = new Set(),
 ): MasteryTransition[] {
-  return simulateTransitions(questions, priorRecords, () => true, undefined, answeredAt)
+  return simulateMastery(questions, priorRecords, () => true, undefined, practised).transitions
 }
 
-function simulateTransitions(
+function simulateMastery(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],
   /** Whether a question was answered right; null when it wasn't answered. */
   correctness: (q: Question) => boolean | null,
   keep?: (records: ConceptMasteryRecord[]) => void,
-  /** When each question was last answered before this quiz: an answer counts only when fresh. */
-  answeredAt: ReadonlyMap<string, string> = new Map(),
-): MasteryTransition[] {
+  practised: ReadonlySet<string> = new Set(),
+): MasteryResult {
   // Keyed by exam and concept: a concept on two exams has a record on each.
   const bySlug = new Map<string, ConceptMasteryRecord>()
   for (const r of priorRecords) {
@@ -526,6 +545,7 @@ function simulateTransitions(
   // Simulate answers in question order, accumulating state per concept
   const simulated = new Map<string, ConceptMasteryRecord>()
   const paths = new Map<string, MasteryState[]>()
+  const missed = new Set<string>()
   const now = new Date()
 
   for (const q of questions) {
@@ -534,12 +554,12 @@ function simulateTransitions(
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
     const isHard = q.difficulty === 'hard'
-    const lastAnsweredAt = answeredAt.get(q.id) ?? null
 
-    for (const conceptSlug of creditedConceptsForQuestion(q)) {
+    for (const { slug: conceptSlug, credit } of conceptCreditsForQuestion(q, practised)) {
       const key = `${examId}::${conceptSlug.toLowerCase()}`
       const current = simulated.get(key) ?? bySlug.get(key) ?? emptyRecord('', examId, conceptSlug)
-      const next = applyAnswer(current, { isCorrect, isHard, at: now, lastAnsweredAt })
+      const next = applyAnswer(current, { isCorrect, isHard, at: now, credit })
+      if (!isCorrect && credit >= 1) missed.add(key)
       simulated.set(key, next)
       const raw = bySlug.get(key)
       appendStep(paths, key, raw ? decayIfStale(raw, now).state : 'new', next.state)
@@ -547,6 +567,7 @@ function simulateTransitions(
   }
 
   const transitions: MasteryTransition[] = []
+  const outcomes: ConceptOutcome[] = []
   for (const [key, after] of simulated) {
     // Apply decay so that a concept stored as e.g. level1 but displayed as
     // forgotten (due to elapsed time) produces fromState='forgotten', not
@@ -564,9 +585,10 @@ function simulateTransitions(
         path: paths.get(key),
       })
     }
+    outcomes.push(outcomeFor(rawRecord, after, now, missed.has(key)))
   }
   keep?.([...simulated.values()])
-  return transitions
+  return { transitions, outcomes }
 }
 
 // A visitor has no database: their mastery lives in this browser, under
@@ -1032,7 +1054,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   },
 
   async completeQuiz(userId, priorMasteryRecords = []) {
-    const { questions, responses, mode, startedAt, manualGrades, steps } = get()
+    const { questions, responses, mode, startedAt, manualGrades, steps, search } = get()
     set({ status: 'complete' })
 
     const totalSeconds = startedAt
@@ -1053,10 +1075,11 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     trackConceptRetention(retentionAnswers(questions, responses, manualGrades), priorMasteryRecords)
     for (const review of mistakeReviews(questions, responses, manualGrades, steps)) trackMistakeReviewed(review)
 
-    // When each question was last answered before this quiz: only an answer on
-    // a question not answered in the last few weeks moves a level.
+    // The concepts the quiz was started to practise: a full point from every
+    // question tagged with them (lib/masteryCredit.ts).
+    const practised = practisedConcepts(search)
     const answered = questions.filter(q => responses[q.id]?.chosen !== undefined)
-    const answeredAt = await answeredBefore(userId, answered)
+    // Today's draw reaches for the questions answered longest ago first.
     noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
     // Today ticks a concept whose latest answer today was right (lib/sessionDraw.ts, `rightToday`).
     appendTodayResults(answered.map(q => [q.id, effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades)] as const))
@@ -1065,9 +1088,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       // Unauthenticated: no DB to fetch from, so compute transitions from the
       // caller-provided priorMasteryRecords (localStorage). Fire the level-up
       // event so TodayCard reflects progress, then return early.
-      const masteryTransitions = collectLevelledConcepts(
-        computeMasteryTransitions(questions, responses, priorMasteryRecords, manualGrades, keepGuestMastery, answeredAt),
-      )
+      const mastery = computeMastery(questions, responses, priorMasteryRecords, manualGrades, keepGuestMastery, practised)
+      const masteryTransitions = collectLevelledConcepts(mastery.transitions)
       const upward = masteryTransitions.filter(
         t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
       )
@@ -1083,8 +1105,9 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
         manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
         steps: steps ?? undefined,
         sitting: paperSitting(mode, questions),
+        conceptOutcomes: mastery.outcomes,
         needsCloudSync: true,
-        answeredBefore: Object.fromEntries(answeredAt),
+        practised: [...practised],
       }
       try {
         localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(completedSession))
@@ -1116,16 +1139,16 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     // caller-provided priorMasteryRecords) ensures daily_completions records the
     // correct from/to states even when the hook's cached records are stale — e.g.
     // when a prior quiz already changed the concept's state in this session.
-    let masteryTransitions: MasteryTransition[]
+    let mastery: MasteryResult
     try {
-      masteryTransitions = await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, answeredAt)
+      mastery = await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, practised)
     } catch (masteryErr) {
       console.error('concept_mastery upsert failed:', masteryErr)
       // Fall back to stale computation so the session record and daily_completions
       // still carry approximate data rather than being empty.
-      masteryTransitions = computeMasteryTransitions(questions, responses, priorMasteryRecords, manualGrades, undefined, answeredAt)
+      mastery = computeMastery(questions, responses, priorMasteryRecords, manualGrades, undefined, practised)
     }
-    masteryTransitions = collectLevelledConcepts(masteryTransitions)
+    const masteryTransitions = collectLevelledConcepts(mastery.transitions)
 
     const upward = masteryTransitions.filter(
       t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
@@ -1141,6 +1164,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       timeTakenSeconds: totalSeconds,
       completedAt: new Date().toISOString(),
       masteryTransitions,
+      conceptOutcomes: mastery.outcomes,
       manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
       steps: steps ?? undefined,
       sitting: paperSitting(mode, questions),
@@ -1270,14 +1294,14 @@ export async function syncPendingSessionToCloud(
   if (!session?.needsCloudSync) return false
 
   const { questions, responses, mode, correctCount, timeTakenSeconds, manualGrades = {} } = session
-  const answeredAt = new Map(Object.entries(session.answeredBefore ?? {}))
+  const practised = new Set(session.practised ?? [])
 
   let masteryTransitions: MasteryTransition[]
   try {
-    masteryTransitions = await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, answeredAt)
+    masteryTransitions = (await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, practised)).transitions
   } catch (masteryErr) {
     console.error('concept_mastery upsert failed during pending session sync:', masteryErr)
-    masteryTransitions = computeMasteryTransitions(questions, responses, priorMasteryRecords, manualGrades, undefined, answeredAt)
+    masteryTransitions = computeMastery(questions, responses, priorMasteryRecords, manualGrades, undefined, practised).transitions
   }
 
   const { error } = await persistSessionToCloud(userId, {
@@ -1348,20 +1372,19 @@ export async function recordReviewAnswers(
   // A missed question's concepts can be past their decay window too.
   trackConceptRetention(retentionAnswers(answered, responses, manualGrades), priorMasteryRecords)
 
-  const answeredAt = await answeredBefore(userId, answered)
   noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
   appendTodayResults(answered.map(q => [q.id, effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades)] as const))
 
   let masteryTransitions: MasteryTransition[]
   if (userId) {
     try {
-      masteryTransitions = await upsertMasteryFromResponses(userId, answered, responses, priorMasteryRecords, manualGrades, answeredAt)
+      masteryTransitions = (await upsertMasteryFromResponses(userId, answered, responses, priorMasteryRecords, manualGrades)).transitions
     } catch (masteryErr) {
       console.error('concept_mastery upsert failed during mistake review:', masteryErr)
-      masteryTransitions = computeMasteryTransitions(answered, responses, priorMasteryRecords, manualGrades, undefined, answeredAt)
+      masteryTransitions = computeMastery(answered, responses, priorMasteryRecords, manualGrades).transitions
     }
   } else {
-    masteryTransitions = computeMasteryTransitions(answered, responses, priorMasteryRecords, manualGrades, keepGuestMastery, answeredAt)
+    masteryTransitions = computeMastery(answered, responses, priorMasteryRecords, manualGrades, keepGuestMastery).transitions
   }
   masteryTransitions = collectLevelledConcepts(masteryTransitions)
 

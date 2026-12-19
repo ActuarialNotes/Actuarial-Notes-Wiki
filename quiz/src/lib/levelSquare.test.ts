@@ -3,7 +3,9 @@ import {
   LEVEL_SQUARE_LOOK,
   LEVEL_SQUARE_ORDER,
   levelSquareLabel,
+  levelSquareFill,
   levelSquaresSummary,
+  pointsWord,
 } from './levelSquare'
 import type { MasteryState } from './mastery'
 
@@ -41,5 +43,20 @@ describe('the level square', () => {
     )
     expect(levelSquaresSummary(['level1'])).toBe('1 concept: 1 at Level 1')
     expect(levelSquaresSummary([])).toBe('0 concepts')
+  })
+})
+
+describe('points', () => {
+  it('names points in halves', () => {
+    expect(pointsWord(0.5)).toBe('½ point')
+    expect(pointsWord(1)).toBe('1 point')
+    expect(pointsWord(1.5)).toBe('1½ points')
+    expect(pointsWord(2)).toBe('2 points')
+  })
+
+  it('never fills a square far enough to pass for the next level', () => {
+    expect(levelSquareFill(0)).toBe(0)
+    expect(levelSquareFill(0.5)).toBe(0.5)
+    expect(levelSquareFill(1)).toBe(0.75)
   })
 })

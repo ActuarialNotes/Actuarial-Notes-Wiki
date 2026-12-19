@@ -84,6 +84,7 @@ import type { MasteryState } from '@/lib/mastery'
 import { loadRecentSearches, saveRecentSearches, withRecentSearch } from '@/lib/recentSearches'
 import { emptyFacets, toggleFacet, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
+import { PRACTISE_PARAM } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { buildWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -365,6 +366,9 @@ export default function Search() {
     )
     // Quitting the quiz comes back here, to this query.
     url.searchParams.set('from', 'search')
+    // The concepts filtered on are the ones being practised: each takes a full
+    // point from every question tagged with it (lib/masteryCredit.ts).
+    for (const concept of facets.concept) url.searchParams.append(PRACTISE_PARAM, concept)
     navigate(`${url.pathname}${url.search}`)
   }
 

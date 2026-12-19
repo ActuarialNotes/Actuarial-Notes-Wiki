@@ -12,6 +12,7 @@ import { loadCachedStudyPlan } from '@/lib/studyPlan'
 import { QuestionCard } from '@/components/QuestionCard'
 import { AnswerDot } from '@/components/AnswerDot'
 import { LevelSquare } from '@/components/LevelSquare'
+import { levelSquareLabel } from '@/lib/levelSquare'
 import { ResultsBar } from '@/components/session/SessionProgress'
 import { SyllabusGain } from '@/components/session/SyllabusGain'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -40,6 +41,8 @@ import { answerCounts, countsLabel, finalSegments, partGradesOf, segmentGroups }
 import {
   ceremonyMoves,
   conceptName,
+  conceptRows,
+  isLevelUp,
   levelledUp,
   recordsBefore,
   resultRows,
@@ -47,6 +50,7 @@ import {
   syllabusGain,
   timeTaken,
   toFix,
+  type ConceptRow,
   type FixRow,
 } from '@/lib/sessionResults'
 import { playSound } from '@/lib/soundEngine'
@@ -59,6 +63,7 @@ import { PopupFoot } from '@/components/ui/Popup'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 import { FIX_PARAM } from '@/lib/sessionSteps'
+import { PRACTISE_PARAM } from '@/lib/masteryCredit'
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
 // MasteryAnalyticsCard write) — keeps the retry URL small for a long miss list.
@@ -346,6 +351,9 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   // Level-ups the quiz produced. Every one is a row under "Levelled up" and a
   // card in the full-screen ceremony (lib/sessionResults.ts).
   const moves = levelledUp(session.masteryTransitions)
+  // Where every concept answered stands (a session saved before points has
+  // only its moves, and keeps the Levelled up list).
+  const standingRows = session.conceptOutcomes ? conceptRows(session.conceptOutcomes) : null
   const ceremony = ceremonyMoves(session.masteryTransitions)
 
   // What "Fix these N" re-quizzes: the questions this session didn't get full
@@ -377,6 +385,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
     if (reveal) params.set('reveal', reveal)
     const from = searchParams.get('from')
     if (from) params.set('from', from)
+    // Fixing a practice's misses still practises its concepts.
+    for (const concept of searchParams.getAll(PRACTISE_PARAM)) params.append(PRACTISE_PARAM, concept)
     resetQuiz()
     navigate(`/quiz?${params.toString()}`)
   }
@@ -555,21 +565,28 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         </section>
       )}
 
-      {/* 4: what levelled up, and the syllabus with the gain. */}
-      {(moves.length > 0 || (syllabusFigures && fixRows.length === 0)) && (
+      {/* 4: where each concept stands (or, for an older session, what levelled
+          up), and the syllabus with the gain. */}
+      {((standingRows ? standingRows.length > 0 : moves.length > 0) || (syllabusFigures && fixRows.length === 0)) && (
         <section
           aria-labelledby="results-levelled-up"
           className={cn('flex flex-col', fixRows.length > 0 && 'border-t border-border pt-5')}
         >
-          {moves.length > 0 && <h2 id="results-levelled-up" className="mb-1 text-lg font-bold">Levelled up</h2>}
-          <ul>
-            {moves.map(move => (
-              <li key={`${move.examId ?? ''}:${move.conceptSlug}`} className="flex min-h-[42px] items-center gap-2.5">
-                <span className="min-w-0 flex-1 text-base">{conceptName(move.conceptSlug)}</span>
-                <LevelMove from={move.from} to={move.to} />
-              </li>
-            ))}
-          </ul>
+          {standingRows ? (
+            standingRows.length > 0 && <YourConcepts rows={standingRows} />
+          ) : (
+            <>
+              {moves.length > 0 && <h2 id="results-levelled-up" className="mb-1 text-lg font-bold">Levelled up</h2>}
+              <ul>
+                {moves.map(move => (
+                  <li key={`${move.examId ?? ''}:${move.conceptSlug}`} className="flex min-h-[42px] items-center gap-2.5">
+                    <span className="min-w-0 flex-1 text-base">{conceptName(move.conceptSlug)}</span>
+                    <LevelMove from={move.from} to={move.to} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {syllabusFigures && progressKey && (
             <SyllabusGain
               pct={syllabusFigures.pct}
@@ -662,12 +679,59 @@ function ResultRow({ row, open, onToggle, children }: {
 }
 
 /** A concept's move up: its level before, an arrow, its level after. */
-function LevelMove({ from, to }: { from: MasteryState; to: MasteryState }) {
+/** Rows shown before "Show N more". */
+const CONCEPT_ROWS_SHOWN = 5
+
+/**
+ * Your concepts: every concept the quiz's answers touched, its level (a move
+ * drawn as two squares), the points gained and where it stands
+ * (lib/sessionResults.ts, `conceptRows`).
+ */
+function YourConcepts({ rows }: { rows: ConceptRow[] }) {
+  const [all, setAll] = useState(false)
+  const shown = all ? rows : rows.slice(0, CONCEPT_ROWS_SHOWN)
+  return (
+    <>
+      <h2 id="results-levelled-up" className="mb-1 text-lg font-bold">Your concepts</h2>
+      <ul data-testid="your-concepts">
+        {shown.map(row => (
+          <li key={row.conceptSlug} className="flex min-h-[52px] items-center gap-2.5 py-1">
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-base">{conceptName(row.conceptSlug)}</span>
+              {row.note && <span className="text-sm text-muted-foreground">{row.note}</span>}
+            </span>
+            {row.gain && <span className="shrink-0 text-sm font-semibold tabular-nums">{row.gain}</span>}
+            {isLevelUp(row) || row.to !== row.from
+              ? <LevelMove from={row.from} to={row.to} toward={row.toward} />
+              : (
+                <span role="img" aria-label={levelSquareLabel(row.to, false, row.toward)} className="flex shrink-0">
+                  <LevelSquare state={row.to} size="md" toward={row.toward} decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
+                </span>
+              )}
+          </li>
+        ))}
+      </ul>
+      {rows.length > CONCEPT_ROWS_SHOWN && (
+        <button
+          type="button"
+          aria-expanded={all}
+          onClick={() => setAll(v => !v)}
+          className="mt-1 flex h-11 items-center gap-2 self-start rounded-md text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {all ? 'Show fewer' : `Show ${rows.length - CONCEPT_ROWS_SHOWN} more`}
+          <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 transition-transform', all && 'rotate-180')} />
+        </button>
+      )}
+    </>
+  )
+}
+
+function LevelMove({ from, to, toward = 0 }: { from: MasteryState; to: MasteryState; toward?: number }) {
   return (
     <span role="img" aria-label={`${MASTERY_LABEL[from]} to ${MASTERY_LABEL[to]}`} className="flex shrink-0 items-center gap-1.5">
       <LevelSquare state={from} size="md" decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      <LevelSquare state={to} size="md" decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
+      <LevelSquare state={to} size="md" toward={toward} decorative className="!h-[18px] !w-[18px] !rounded-[4px]" />
     </span>
   )
 }

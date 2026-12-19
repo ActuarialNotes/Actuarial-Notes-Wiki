@@ -1,12 +1,15 @@
 /**
  * What the results screen says (docs/redesign-spec.md §5.3), as data: the
- * questions to fix, the concepts that levelled up, which of those the
+ * questions to fix, where each concept answered stands (Your concepts), which
+ * of the concepts that levelled up the
  * full-screen ceremony plays for, and the mastery records as they stood before the quiz
  * (for the syllabus bar's gain). Pure; `pages/Review.tsx` draws it.
  */
 
 import type { AnswerState } from './answerState'
-import type { ConceptMasteryRecord, MasteryState } from './mastery'
+import { levelNumber, MAX_POINTS, type ConceptMasteryRecord, type MasteryState } from './mastery'
+import { MASTERY_LABEL } from './masteryBadge'
+import { pointsWord } from './levelSquare'
 import { questionPreview } from './questionPreview'
 import { conceptKey } from './similarQuestion'
 
@@ -37,6 +40,84 @@ export function levelledUp<T extends LevelMove>(transitions: readonly T[] | unde
  */
 export function ceremonyMoves<T extends LevelMove>(transitions: readonly T[] | undefined): T[] {
   return levelledUp(transitions)
+}
+
+// ── Your concepts ────────────────────────────────────────────────────────────
+
+/** Where a concept stood before a quiz and after it, on one exam's ladder (the store's `ConceptOutcome`). */
+export interface ConceptStanding {
+  conceptSlug: string
+  examId?: string
+  from: MasteryState
+  to: MasteryState
+  pointsBefore: number
+  pointsAfter: number
+  /** A full-credit answer on it was missed. */
+  missed: boolean
+}
+
+/** One row of Your concepts. */
+export interface ConceptRow {
+  conceptSlug: string
+  from: MasteryState
+  to: MasteryState
+  /** Points the quiz added, "+½"; empty when it added none. */
+  gain: string
+  /** How far toward the next level, 0 to 1, for the square's fill. */
+  toward: number
+  /** Where it stands: "Level 3 tomorrow", "½ point to Level 2", "Down from Level 3". */
+  note: string
+}
+
+/** "+½", "+1", "+1½". */
+export function pointsGain(points: number): string {
+  if (points <= 0) return ''
+  return `+${pointsWord(points).split(' ')[0]}`
+}
+
+/** What a row says under the concept's name. */
+export function standingNote(s: ConceptStanding): string {
+  const level = levelNumber(s.to)
+  if (RANK[s.to] < RANK[s.from]) return `Down from ${MASTERY_LABEL[s.from]}`
+  if (s.to === 'level3') return RANK[s.from] < 3 ? '' : 'Kept at Level 3'
+  const next = MASTERY_LABEL[(['level1', 'level2', 'level3'] as const)[level]]
+  // Points enough for the next level, held back by one level a day.
+  if (Math.floor(s.pointsAfter) > level) return `${next} tomorrow: one level a day`
+  const left = Math.max(0, Math.min(MAX_POINTS, level + 1) - s.pointsAfter)
+  const toGo = `${pointsWord(left)} to ${next}`
+  return s.missed && s.pointsAfter <= s.pointsBefore ? `Missed · ${toGo}` : toGo
+}
+
+/**
+ * The results' Your concepts: every concept the quiz's answers touched, once
+ * (a concept on two exams' ladders shows its better one), the moves up first
+ * in the order the quiz made them, then the most points gained, then the rest.
+ * A concept whose only answer was a missed side tag changed nothing and is
+ * left out.
+ */
+export function conceptRows(standings: readonly ConceptStanding[] | undefined): ConceptRow[] {
+  const best = new Map<string, ConceptStanding>()
+  for (const s of standings ?? []) {
+    const key = s.conceptSlug.toLowerCase()
+    const had = best.get(key)
+    if (!had || RANK[s.to] > RANK[had.to] || (RANK[s.to] === RANK[had.to] && s.pointsAfter > had.pointsAfter)) best.set(key, s)
+  }
+  const shown = [...best.values()].filter(s =>
+    s.to !== s.from || s.pointsAfter !== s.pointsBefore || s.missed)
+  const order = (s: ConceptStanding) => (isLevelUp(s) ? 0 : s.pointsAfter > s.pointsBefore ? 1 : 2)
+  return shown
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => order(a.s) - order(b.s)
+      || (order(a.s) === 1 ? (b.s.pointsAfter - b.s.pointsBefore) - (a.s.pointsAfter - a.s.pointsBefore) : 0)
+      || a.i - b.i)
+    .map(({ s }) => ({
+      conceptSlug: s.conceptSlug,
+      from: s.from,
+      to: s.to,
+      gain: pointsGain(s.pointsAfter - s.pointsBefore),
+      toward: s.to === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsAfter - levelNumber(s.to))),
+      note: standingNote(s),
+    }))
 }
 
 /** A concept's name as a page shows it, from a `wiki_link` entry or a slug. */

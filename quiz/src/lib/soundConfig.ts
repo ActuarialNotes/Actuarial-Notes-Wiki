@@ -139,6 +139,11 @@ export type SoundEvent =
    * counter's wheel clicking over. Climbs a rung per point — see `combo`.
    */
   | 'syllabusTick'
+  /**
+   * One of Today's ticks landing (`hooks/useDoneReveal.ts`): a snap and a
+   * wooden note a rung higher per tick, so a run of them climbs.
+   */
+  | 'checkOff'
   /** Gems / quest rewards paid out. */
   | 'reward'
   /** The daily streak grows. */
@@ -1338,6 +1343,25 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     combo: { steps: [0, 2, 4, 7, 9], resetMs: 2500 },
     noise: [mallet(0, 0.24)],
     tones: [...bar(C5, { at: 0, dur: 0.4, gain: 0.5, hold: 0.02 })],
+  },
+  checkOff: {
+    // Today's ticks landing, one after another: a box ticked with a crisp
+    // snap, like a wooden checkbox clicking shut. A bright, very short snap
+    // of the catch, a dry knock of the box under it, and a short wooden note
+    // a rung up the pentatonic per tick, so a session's concepts ticking off
+    // are heard as a run that climbs. The climb outlasts the stagger between
+    // ticks (REVEAL_STEP_MS) and is back at its root by the next visit.
+    gain: 0.5,
+    throttleMs: 40,
+    lowpass: 6000,
+    space: 0.12,
+    combo: { steps: [0, 2, 4, 7, 9], resetMs: 1500, bloom: 1.4 },
+    noise: [
+      { at: 0, dur: 0.004, from: 3600, type: 'highpass', gain: 0.34, swell: 0 },
+      { at: 0, dur: 0.022, from: 1600, type: 'bandpass', q: 7, gain: 0.4, swell: 0 },
+      mallet(0.006, 0.22),
+    ],
+    tones: [...bar(G4, { at: 0.008, dur: 0.22, gain: 0.44 })],
   },
   syllabusTick: {
     // The syllabus counted up on the results, one point at a time: the wheel

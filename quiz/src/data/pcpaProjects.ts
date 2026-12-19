@@ -18,6 +18,7 @@
 
 import type { CaseId } from '@/lib/pcpaData'
 import { EXAM_P_CASES } from './examPProjects'
+import { EXAM_FM_CASES } from './examFMProjects'
 import { MAS_I_CASES } from './masIProjects'
 
 export const CONTENT_OUTLINE_URL = 'https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf'
@@ -149,12 +150,16 @@ export interface SubmissionQuestion {
   figure?: { unit: FigureUnit; tolerance: number }
 }
 
-/** How a figure is read and written: a probability (0.247, or 24.7%), a sum of money, or a plain number (a relativity, a count). */
-export type FigureUnit = 'probability' | 'dollars' | 'number'
+/**
+ * How a figure is read and written: a probability (0.247, or 24.7%), a sum of
+ * money, an interest rate (0.05812, or 5.812%), a time in years, or a plain
+ * number (a relativity, a count).
+ */
+export type FigureUnit = 'probability' | 'dollars' | 'rate' | 'years' | 'number'
 
 /**
  * What a brief asks for. A `model` brief (PCPA's) is a GLM and a report, scored
- * on fresh data; a `figures` brief (Exam P's) is a few figures and a short
+ * on fresh data; a `figures` brief (Exam P's and FM's) is a few figures and a short
  * note, each figure checked against what the data gives.
  */
 export type ProjectKind = 'model' | 'figures'
@@ -438,8 +443,8 @@ export const PROJECT_CASES: ProjectCase[] = [
   },
 ]
 
-/** Every brief the Projects tab has: PCPA's, then Exam P's, then MAS-I's. */
-export const ALL_CASES: ProjectCase[] = [...PROJECT_CASES, ...EXAM_P_CASES, ...MAS_I_CASES]
+/** Every brief the Projects tab has: PCPA's, then Exam P's, Exam FM's and MAS-I's. */
+export const ALL_CASES: ProjectCase[] = [...PROJECT_CASES, ...EXAM_P_CASES, ...EXAM_FM_CASES, ...MAS_I_CASES]
 
 export function projectCase(id: string): ProjectCase | undefined {
   return ALL_CASES.find(c => c.id === id)

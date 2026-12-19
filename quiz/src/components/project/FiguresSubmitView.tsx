@@ -5,15 +5,24 @@ import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { Input } from '@/components/ui/input'
 import { CheckMark } from '@/components/CheckMark'
 import { ProjectDialog } from './shared'
-import type { ProjectCase } from '@/data/pcpaProjects'
+import type { FigureUnit, ProjectCase } from '@/data/pcpaProjects'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { attemptPhase, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { parseFigure } from '@/lib/figureGrade'
 import { ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
 
+/** What a figure's field says before anything is typed, by its unit. */
+const FIGURE_HINT: Record<FigureUnit, string> = {
+  probability: 'A probability, like 0.247 or 24.7%',
+  dollars: 'In dollars, like 412.50',
+  rate: 'A rate, like 5.812%',
+  years: 'In years, like 5.256',
+  number: 'A number, like 1.42',
+}
+
 /**
- * Handing back a figures brief (an Exam P project): each figure the brief asks
+ * Handing back a figures brief (an Exam P, FM or MAS-I project): each figure the brief asks
  * for, and the note. Every figure must read as a number and the note must say
  * something before Submit is on; once submitted, the answers are final and the
  * results open.
@@ -65,7 +74,7 @@ export function FiguresSubmitView({
         {figures.map((q, i) => {
           const value = attempt.answers[q.id] ?? ''
           const bad = typedBad.includes(q)
-          const hint = q.figure!.unit === 'dollars' ? 'In dollars, like 412.50' : q.figure!.unit === 'number' ? 'A number, like 1.42' : 'A probability, like 0.247 or 24.7%'
+          const hint = FIGURE_HINT[q.figure!.unit]
           return (
             <div key={q.id} className="space-y-2">
               <label htmlFor={`figure-${q.id}`} className="block text-[15px] font-medium">{i + 1}. {q.prompt}</label>

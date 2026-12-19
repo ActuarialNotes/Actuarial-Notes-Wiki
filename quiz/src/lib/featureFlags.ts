@@ -216,6 +216,14 @@ export const COWORK_ENABLED: boolean = true
 export const COWORK_OPEN_TO_ALL: boolean = import.meta.env.VITE_COWORK_PREVIEW === 'on'
 
 /**
+ * The Projects preview override: Projects (Apply's card, `/project…`) open to
+ * every viewer rather than to `PROJECTS_APPROVED_EMAILS` alone
+ * (`canUseProjects` in `lib/projectsAccess.ts`). Only the e2e suite's build
+ * sets `VITE_PROJECTS_PREVIEW=on` (playwright.config.ts).
+ */
+export const PROJECTS_OPEN_TO_ALL: boolean = import.meta.env.VITE_PROJECTS_PREVIEW === 'on'
+
+/**
  * **Actuarial Tools** (docs/actuarial-tools.md) — the Tools tab (`/tools`):
  * calculators that each do one thing, the same engine the MCP connector's
  * `run_tool` runs. Off sends `/tools` to the
@@ -224,12 +232,11 @@ export const COWORK_OPEN_TO_ALL: boolean = import.meta.env.VITE_COWORK_PREVIEW =
 export const TOOLS_ENABLED: boolean = true
 
 /**
- * The Tools card on Apply's home (`pages/Apply.tsx`) is hidden for now. The
- * pages themselves (`/tools`, a tool's page, `/data-sources`) still open by
- * address, so the connector's `app_url` links keep working. Only the e2e
- * suite's build sets `VITE_TOOLS_PREVIEW=on` (playwright.config.ts), so its
- * flows through the card keep running. Re-enabling is a one-line change: set
- * this to `true`.
+ * Tools and Data Sources open to every viewer, rather than to
+ * `TOOLS_APPROVED_EMAILS` alone (`canUseTools` in `lib/toolsAccess.ts`): the
+ * Tools card on Apply, the search's Tools tab, `/tools…` and `/data-sources…`.
+ * Only the e2e suite's build sets `VITE_TOOLS_PREVIEW=on`
+ * (playwright.config.ts); setting this to `true` opens them to everyone.
  */
 export const TOOLS_LISTED: boolean = import.meta.env.VITE_TOOLS_PREVIEW === 'on'
 
@@ -316,5 +323,6 @@ export const CLASSES_OPEN_TO_ALL: boolean = import.meta.env.VITE_CLASSES_PREVIEW
 // comes from a cohort membership (Supabase), not from Pro: an account with
 // none never sees a card, and its reads come back empty. Off hides the card
 // and sends `/apply/team/…` back to Apply. On: the migrations are applied, and
-// membership is the gate, so a second lock in the build adds nothing.
+// membership is the gate. While in Preview they are also open only to
+// `PROJECTS_APPROVED_EMAILS` (lib/projectsAccess.ts), like Projects.
 export const TEAM_PROJECTS_ENABLED: boolean = true

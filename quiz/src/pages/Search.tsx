@@ -45,8 +45,10 @@ import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
 import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import type { AppPage } from '@/lib/appPages'
-import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { TOOLS_ENABLED } from '@/lib/featureFlags'
 import { PLACES } from '@/lib/places'
 import { kindOrder, opensWithoutFocus, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
 import { AREAS, TOOLS, toolPath, toolSearchText } from '@/lib/tools'
@@ -128,11 +130,12 @@ function useSearchFocus(context: SearchContext): { focus: SearchFocus; syllabus:
 }
 
 /**
- * Every tool, as the search reads it. None while the Tools page is off, or
- * while the tools are kept off the app's lists (`TOOLS_LISTED`): the search
- * then has no Tools tab and finds no tool.
+ * Every tool, as the search reads it. None while the Tools page is off; and
+ * for a viewer Tools isn't open to (lib/toolsAccess.ts) the search uses
+ * `NO_TOOLS`, so it has no Tools tab and finds no tool.
  */
-const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED && TOOLS_LISTED
+const NO_TOOLS: readonly SearchTool[] = []
+const ALL_SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED
   ? TOOLS.map(t => ({
       id: t.id,
       name: t.name,
@@ -171,6 +174,8 @@ export default function Search() {
   entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
   const { facets, onExams } = state
+  const toolsAllowed = useToolsAccess()
+  const SEARCH_TOOLS = toolsAllowed ? ALL_SEARCH_TOOLS : NO_TOOLS
   // An old `?tab=tools` link lands on All while the tools are hidden.
   const tab = state.tab === 'tools' && SEARCH_TOOLS.length === 0 ? 'all' : state.tab
   const from = state.from
@@ -251,10 +256,14 @@ export default function Search() {
   // The query's questions, unfiltered: what the filters count their options
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
-  const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools }),
-    [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools],
-  )
+  // Projects is open to approved accounts alone (lib/projectsAccess.ts): no one else finds it under Go to.
+  const projectsAllowed = useProjectsAccess()
+  const results = useMemo(() => {
+    const found = runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools })
+    // Screens behind a preview gate are found only by the accounts it admits.
+    const hidden = new Set([...(projectsAllowed ? [] : ['/project']), ...(toolsAllowed ? [] : ['/tools', '/data-sources'])])
+    return hidden.size === 0 ? found : { ...found, pages: found.pages.filter(p => !hidden.has(p.to)) }
+  }, [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools, projectsAllowed, toolsAllowed, SEARCH_TOOLS])
   const conceptExamOptions = useMemo(() => examFilterOptions(results.conceptPool), [results.conceptPool])
   const resourceExamOptions = useMemo(() => examFilterOptions(results.resourcePool), [results.resourcePool])
   // What a question is matched on is read the first time it is searched
@@ -498,7 +507,7 @@ export default function Search() {
       rows.push({ key: 'tools', label: `All ${SEARCH_TOOLS.length} tools`, next: { tab: 'tools' } })
     }
     return rows
-  }, [context, focus])
+  }, [context, focus, SEARCH_TOOLS.length])
 
   const nothing = (kind: string, filtered = false) => (
     <p className="py-6 text-[16px]">

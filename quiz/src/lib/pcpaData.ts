@@ -34,15 +34,16 @@ import {
 } from './distributionMath'
 import type { CsvValue } from './csv'
 import { EXAM_P_CASE_IDS, generateExamPCase, isExamPCase, type ExamPCaseId, type FigureTruths } from './examPData'
+import { EXAM_FM_CASE_IDS, generateExamFMCase, isExamFMCase, type ExamFMCaseId } from './examFMData'
 import { MAS_I_CASE_IDS, generateMasICase, isMasICase, type MasICaseId } from './masIData'
 
 /** The PCPA cases: a GLM on a data set, scored on fresh data. */
 export type PcpaCaseId = 'bop-frequency' | 'auto-severity' | 'ho-water'
-/** Every brief the Projects tab has: PCPA's, Exam P's (`lib/examPData.ts`) and MAS-I's (`lib/masIData.ts`). */
-export type CaseId = PcpaCaseId | ExamPCaseId | MasICaseId
+/** Every brief the Projects tab has: PCPA's, Exam P's (`lib/examPData.ts`), Exam FM's (`lib/examFMData.ts`) and MAS-I's (`lib/masIData.ts`). */
+export type CaseId = PcpaCaseId | ExamPCaseId | ExamFMCaseId | MasICaseId
 
 export const PCPA_CASE_IDS: PcpaCaseId[] = ['bop-frequency', 'auto-severity', 'ho-water']
-export const CASE_IDS: CaseId[] = [...PCPA_CASE_IDS, ...EXAM_P_CASE_IDS, ...MAS_I_CASE_IDS]
+export const CASE_IDS: CaseId[] = [...PCPA_CASE_IDS, ...EXAM_P_CASE_IDS, ...EXAM_FM_CASE_IDS, ...MAS_I_CASE_IDS]
 
 export interface DataTable {
   /** File name, as it lands in the workspace's `data/` folder. */
@@ -1026,6 +1027,7 @@ function assessHo(seed: number): AssessmentData {
 /** The data sets handed out for an attempt, with the notes on what is in them. */
 export function generateCase(caseId: CaseId, seed: number): GeneratedCase {
   if (isExamPCase(caseId)) return generateExamPCase(caseId, seed)
+  if (isExamFMCase(caseId)) return generateExamFMCase(caseId, seed)
   if (isMasICase(caseId)) return generateMasICase(caseId, seed)
   switch (caseId) {
     case 'bop-frequency': return generateBop(seed)
@@ -1037,7 +1039,7 @@ export function generateCase(caseId: CaseId, seed: number): GeneratedCase {
 /** Fresh rows from the same model, with their outcomes and true expectations. */
 export function generateAssessment(caseId: CaseId, seed: number): AssessmentData {
   // A figures brief is graded figure by figure: it has no model to score on fresh data.
-  if (isExamPCase(caseId) || isMasICase(caseId)) throw new Error(`No assessment data for ${caseId}`)
+  if (isExamPCase(caseId) || isExamFMCase(caseId) || isMasICase(caseId)) throw new Error(`No assessment data for ${caseId}`)
   switch (caseId) {
     case 'bop-frequency': return assessBop(seed)
     case 'auto-severity': return assessAuto(seed)

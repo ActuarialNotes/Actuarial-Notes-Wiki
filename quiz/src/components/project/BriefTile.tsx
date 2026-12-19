@@ -1,4 +1,4 @@
-import { Building2, Car, CloudLightning, Droplets, FolderKanban, Gauge, PawPrint, ShieldAlert, Stethoscope, Store, type LucideIcon } from 'lucide-react'
+import { Building2, Car, CloudLightning, Droplets, FolderKanban, Gauge, Home, Landmark, PawPrint, Scale, ShieldAlert, Stethoscope, Store, type LucideIcon } from 'lucide-react'
 import { LogoTile } from '@/components/LogoTile'
 import type { LogoTileSize } from '@/lib/logoTile'
 import { programmeOf } from '@/data/projects'
@@ -23,6 +23,9 @@ const ICONS: Record<CaseId, LucideIcon> = {
   'p-fraud-flag': ShieldAlert,
   'p-deductible-menu': PawPrint,
   'p-dental-fund': Stethoscope,
+  'fm-refinance': Home,
+  'fm-settlement': Scale,
+  'fm-serial-bonds': Landmark,
   'masi-rating-glm': Gauge,
   'masi-storm-staffing': CloudLightning,
   'masi-excess-layer': Building2,

@@ -21,6 +21,7 @@ import { ExamDateMeta, ExamRow, ExamRowMeta } from '@/components/ExamRow'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { StudyGuidesPageListRow } from '@/components/wiki/StudyGuidesPageRow'
+import { KnowledgeGraphListRow } from '@/components/wiki/KnowledgeGraphRow'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -176,6 +177,8 @@ export default function WikiHome() {
             />
           ))}
           <StudyGuidesPageListRow page="resources" count={resourceCount} />
+          {/* Every concept and the links between them, with the reader's levels (docs/knowledge-graph.md). */}
+          <KnowledgeGraphListRow records={masteryRecords} exam={active ?? null} />
           {/* The flag-gated Research tab (docs/research-ai-disabled.md): its way in, when it is on. */}
           {RESEARCH_TAB_ENABLED && (
             <ListRow

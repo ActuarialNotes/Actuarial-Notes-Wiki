@@ -72,6 +72,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   // Resources is a row of Study Guides: the shelf is a sheet over it, and a
   // resource page a sheet over the shelf.
   { prefix: '/wiki/resources', tab: 1, depth: 1 },
+  // The knowledge graph is a row of Study Guides too: a sheet over it.
+  { prefix: '/wiki/graph', tab: 1, depth: 1 },
   { prefix: '/wiki/resource', tab: 1, depth: 2 },
   { prefix: '/research', tab: 1, depth: 1, below: 2 },
   { prefix: '/', tab: 2, depth: 0 },

@@ -752,6 +752,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     figure by figure against what the attempt's data give, a wrong figure named as the planted
     problem it missed (`docs/pcpa-project.md`, "Exam P projects"). Exam P's Projects card now
     shows its briefs instead of *Coming soon*.
+  - **Built 2026-12-19: Exam FM's projects**, on the same framework: The Refinance (a
+    mortgage's balance, a new payment and its effective cost against the printed APR), Fund
+    the Settlement (a structured settlement's value and duration, matched with two zeros) and
+    The Serial Bond Issue (spot and forward rates from a par curve, a callable bond priced to
+    the call) (`docs/pcpa-project.md`, "Exam FM projects"). Exam FM's Projects card shows its
+    briefs instead of *Coming soon*.
   - **Built 2026-12-19: MAS-I's projects**, on Exam P's figures briefs: Auto Rating Plan (a
     Poisson GLM with an exposure offset, section C), Storm-Season Staffing (a nonhomogeneous
     Poisson process, A) and The Excess Layer (a Pareto fitted to truncated, censored losses,

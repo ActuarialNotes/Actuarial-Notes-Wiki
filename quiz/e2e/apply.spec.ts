@@ -91,13 +91,13 @@ test.describe('projects, on Apply', () => {
   })
 
   test('plays the case for the exam in focus', async ({ page }) => {
-    await signIn(page, { examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-05-01' }] })
+    await signIn(page, { examProgress: [{ exam_id: 'MAS-II', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/apply')
     await page.getByTestId('apply-projects-soon-open').click()
     const scene = page.getByTestId('project-demo-scene')
-    await expect(scene).toContainText('loan_terms.pdf')
+    await expect(scene).toContainText('fleet_claims.csv')
     await page.getByTestId('project-demo-step-2').click()
-    await expect(scene).toContainText('=PMT(5%,4,-10000) → 2,820.12')
+    await expect(scene).toContainText('Posterior mean: (2 + 3) ÷ (4 + 3) → 0.71')
   })
 
   test('tells a Pro reader the preview is theirs when it opens', async ({ page }) => {
@@ -123,6 +123,20 @@ test.describe('projects, on Apply', () => {
 
   test('shows Exam P\'s briefs, not Coming soon', async ({ page }) => {
     await signIn(page, { examProgress: [{ exam_id: 'P', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
+    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
+  })
+
+  test('shows Exam FM\'s briefs, not Coming soon', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
+    await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
+  })
+
+  test('shows MAS-I\'s briefs, not Coming soon', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'MAS-I', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/apply')
     await expect(page.getByTestId('apply-projects-soon')).toHaveCount(0)
     await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')

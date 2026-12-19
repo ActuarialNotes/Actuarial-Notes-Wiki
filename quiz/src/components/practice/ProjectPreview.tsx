@@ -10,6 +10,7 @@ import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { upgradePath } from '@/lib/upgradeBenefits'
 import { projectPreview } from '@/lib/projectPreview'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { ProjectDemo } from '@/components/practice/ProjectDemo'
 import { cn } from '@/lib/utils'
 
@@ -34,6 +35,7 @@ export function ProjectPreview({
   onClose: () => void
 }) {
   const titleId = useId()
+  const canOpenProjects = useProjectsAccess()
   const preview = examKey ? projectPreview(examKey) : null
 
   return (
@@ -80,13 +82,15 @@ export function ProjectPreview({
             </Link>
           </>
         )}
-        <Link
-          to="/project"
-          className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}
-          data-testid="project-preview-pcpa"
-        >
-          See the PCPA project
-        </Link>
+        {canOpenProjects && (
+          <Link
+            to="/project"
+            className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}
+            data-testid="project-preview-pcpa"
+          >
+            See the PCPA project
+          </Link>
+        )}
       </PopupFoot>
     </Popup>
   )

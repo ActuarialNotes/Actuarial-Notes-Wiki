@@ -6,9 +6,9 @@
  * deadline, not a bank of questions — and an exam with a project appears here
  * as one group of brief cards, in ladder order. Two kinds so far
  * (`ProjectKind`): PCPA, which is sat as a project, has *model* briefs, with
- * the rules the CAS publishes transcribed with their source; Exam P, which is
- * sat as a paper, has *figures* briefs written for the app, with no published
- * rules to follow and so no `source`. Every case is invented and says so.
+ * the rules the CAS publishes transcribed with their source; Exams P and FM,
+ * which are sat as papers, have *figures* briefs written for the app, with no
+ * published rules to follow and so no `source`. Every case is invented and says so.
  */
 
 import {
@@ -21,6 +21,7 @@ import {
   type ProjectCase,
 } from './pcpaProjects'
 import { EXAM_P_CASES } from './examPProjects'
+import { EXAM_FM_CASES } from './examFMProjects'
 import { MAS_I_CASES } from './masIProjects'
 import { nextRealWindow } from '@/lib/pcpaAttempt'
 
@@ -40,7 +41,7 @@ export interface ProjectProgramme {
   rules: { label: string; value: string }[]
   /**
    * Where the facts come from. Absent for a programme the app wrote itself
-   * (Exam P is sat as a paper, so its projects follow no published rules).
+   * (Exams P and FM are sat as papers, so their projects follow no published rules).
    */
   source?: { label: string; url: string }
   /** The next real window, when the examining body publishes a calendar. */
@@ -64,6 +65,22 @@ export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
       { label: 'Graded', value: 'Each figure against what the data gives' },
     ],
     briefs: EXAM_P_CASES,
+  },
+  {
+    id: 'exam-fm',
+    examKey: 'FM',
+    body: 'SOA',
+    label: 'Exam FM',
+    name: 'Financial Mathematics',
+    examPage: 'Exam FM-2 (SOA)',
+    facts: ['3 figures and a note', 'About 2 hours', 'R, Python or a spreadsheet'],
+    rules: [
+      { label: 'Hand back', value: '3 figures and a short note' },
+      { label: 'Time', value: 'About 2 hours' },
+      { label: 'Work in', value: 'R, Python or a spreadsheet' },
+      { label: 'Graded', value: 'Each figure against what the files give' },
+    ],
+    briefs: EXAM_FM_CASES,
   },
   {
     id: 'mas-i',

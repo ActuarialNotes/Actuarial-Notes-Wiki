@@ -24,7 +24,7 @@ import { useExamSwitcher } from '@/stores/examSwitcher'
 import { useFeedback } from '@/stores/feedback'
 import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
 import { awardById } from '@/lib/awards'
-import { PLACES, isSessionRoute, learnTarget, showsPlaceBar, type PlaceId } from '@/lib/places'
+import { LEARN_SUBPLACES, PLACES, isSessionRoute, learnSubplace, learnTarget, showsPlaceBar, type PlaceId } from '@/lib/places'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { placeShown } from '@/lib/searchContext'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -356,6 +356,33 @@ function RailYou() {
   )
 }
 
+/** Learn's pages under it in the rail: Exams, Resources and the knowledge graph. */
+function RailLearnPages() {
+  const { pathname, search } = useLocation()
+  // The one search, opened over a Learn page, is not that page.
+  const on = placeShown(pathname, search) === 'learn' ? learnSubplace(pathname) : null
+  return (
+    <ul aria-label="Learn" data-testid="rail-learn-pages" className="-mt-0.5 mb-1 ml-[22px] flex flex-col gap-0.5 border-l border-border pl-3">
+      {LEARN_SUBPLACES.map(sub => (
+        <li key={sub.id}>
+          <Link
+            to={sub.to}
+            aria-current={on === sub.id ? 'page' : undefined}
+            data-testid={`rail-learn-${sub.id}`}
+            className={cn(
+              'flex h-9 items-center rounded-lg px-3 text-[15px]',
+              on === sub.id ? 'font-bold underline decoration-2 underline-offset-4' : 'font-medium hover:bg-foreground/10',
+              FOCUS,
+            )}
+          >
+            {sub.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** The four places as a rail down the left of a wide screen. */
 export function PlaceRail() {
   const { pathname } = useLocation()
@@ -369,7 +396,7 @@ export function PlaceRail() {
     >
       <RailExam />
       <RailSearch />
-      {links.map(place => (
+      {links.map(place => [
         <Link
           key={place.id}
           to={place.to}
@@ -383,8 +410,10 @@ export function PlaceRail() {
         >
           <PlaceIcon place={place.id} className="h-5 w-5 shrink-0" />
           {place.label}
-        </Link>
-      ))}
+        </Link>,
+        // Learn's own pages, one step in under it.
+        place.id === 'learn' && <RailLearnPages key="learn-pages" />,
+      ])}
       <RailFeedback />
       <RailYou />
     </nav>

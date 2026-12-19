@@ -16,7 +16,7 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 /** One of You's screens: the ground, at reading width, under its top row. */
 export function YouScreen({
-  title, way, to, label, trailing, children, testId,
+  title, way, to, label, trailing, children, testId, sticky = false,
 }: {
   title?: string
   /** A cross leaves You; an arrow goes back up it. */
@@ -27,13 +27,15 @@ export function YouScreen({
   trailing?: ReactNode
   children: ReactNode
   testId?: string
+  /** Keep the top row on screen as the page scrolls (the Gem Shop's balance). */
+  sticky?: boolean
 }) {
   const back = useBack({ to, label })
   const Icon = way === 'close' ? X : ChevronLeft
   return (
     <div className={cn(GROUND, 'min-h-dvh')} data-testid={testId}>
       <div className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col lg:max-w-[520px] lg:pt-6">
-        <div className="flex items-center gap-2 pl-2 pr-5 pt-3">
+        <div className={cn('flex items-center gap-2 pl-2 pr-5 pt-3', sticky && 'sticky top-0 z-20 bg-ground pb-2')} data-testid={sticky ? 'you-top-row' : undefined}>
           <Link
             to={back.to}
             state={RESTORE_SCROLL}

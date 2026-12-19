@@ -25,7 +25,7 @@ import {
 import type { Question } from '@/lib/parser'
 import { QUESTION_FACETS, emptyFacets, toggleFacet, type FacetSelection, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
-import { practiseQuery } from '@/lib/masteryCredit'
+import { practiseQuery, practisedSet } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { useFlipList } from '@/hooks/useFlipList'
 
@@ -72,6 +72,11 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
     // `facetKey` is the filters' content.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [facetKey, onFacets])
+
+  // Filtered on concepts (a concept's Practice), each row says what a right
+  // answer gives them, as the quiz started here counts it.
+  const pointConcepts = useMemo(() => [...facets.concept], [facets.concept])
+  const practised = useMemo(() => practisedSet(pointConcepts), [pointConcepts])
 
   const pool = useMemo(() => matchQuestions(questions, query), [questions, query])
   // The questions that stay through a change of query or filter slide to their new places.
@@ -160,6 +165,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
                   dot={tracked ? attemptDot(attempts.get(r.question.id)) : null}
                   picked={picked.has(r.question.id)}
                   onTogglePick={togglePick}
+                  pointConcepts={pointConcepts}
+                  practised={practised}
                 />
               ))}
             </ul>

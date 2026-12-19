@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fa250a0c235072b75d1284f6b7a081ec50cc4cea8e4b092842dd9dd6e6f2ac20
+  content_hash: sha256:0ea0f96332462c868acb396c3b06cb20a93515eb11ac31f1f2e7859bc895d244
   sources: []
   open_findings: 0
   open_critical: 0
@@ -164,7 +164,7 @@ verification:
 > [!example]- Third-party liability coverage; direct compensation-property damage coverage
 >
 > 1. Differentiate between [[Tort Law|tort]] and [[No-Fault Insurance|direct compensation systems]].
-> 2. Describe [[Third-Party Liability Coverage|third-party liability coverage]] and exclusions under third-party liability coverage.
+> 2. Describe [[Third-Party Liability Coverage|third-party liability coverage]] and [[Exclusion|exclusions]] under third-party liability coverage.
 > 3. Identify and explain additional coverage available under third-party liability coverage, including:
 >    - a. Amounts exceeding the [[Policy Limit|policy limit]].
 >    - b. Rented or leased automobiles.
@@ -186,7 +186,7 @@ verification:
 >    - e. Payment of other expenses.
 >    - f. [[Death and Funeral Benefits|Death and funeral benefits]].
 >    - g. [[Optional Accident Benefit|Optional benefits]].
-> 3. Identify and explain exclusions to [[Statutory Accident Benefits|accident benefits]] coverage.
+> 3. Identify and explain [[Exclusion|exclusions]] to [[Statutory Accident Benefits|accident benefits]] coverage.
 > 4. Describe the interaction of accident benefits coverage with other systems, including:
 >    - a. Accidents arising out of province.
 >    - b. Social-assistance payments.
@@ -203,7 +203,7 @@ verification:
 >    - a. What and who are covered.
 >    - b. Interpretation of “struck.”
 >    - c. Claims procedures.
->    - d. Limitations and exclusions.
+>    - d. Limitations and [[Exclusion|exclusions]].
 > 2. Explain coverage for damage caused by inadequately insured motorists, including the [[Family Protection Endorsement|family protection endorsement]].
 > 3. Identify and explain the operations of [[Motor Vehicle Accident Claims Fund|motor vehicle accident claims funds]].
 
@@ -214,7 +214,7 @@ verification:
 >    - b. Comprehensive.
 >    - c. Collision or upset.
 >    - d. All perils.
-> 2. Describe exclusions under loss or damage coverages, including consequences of [[Impaired Driving|impaired driving]] and cannabis use.
+> 2. Describe [[Exclusion|exclusions]] under loss or damage coverages, including consequences of [[Impaired Driving|impaired driving]] and cannabis use.
 > 3. Describe the [[Deductible Clause|deductible clause]] and deductible under loss or damage coverages.
 > 4. Identify and explain additional benefits under [[Loss or Damage Coverage|loss or damage coverages]], including:
 >    - a. Payment of charges.
@@ -239,12 +239,12 @@ verification:
 > 1. In the context of [[Canadian Automobile Insurance|automobile insurance]], define:
 >    - a. Occupant.
 >    - b. Automobile.
-> 2. Describe the following general provisions and exclusions of [[Canadian Automobile Insurance|automobile insurance]]:
+> 2. Describe the following general provisions and [[Exclusion|exclusions]] of [[Canadian Automobile Insurance|automobile insurance]]:
 >    - a. Territory.
 >    - b. Two or more automobiles insured.
 >    - c. Trailers and towing.
 >    - d. Inspection.
->    - e. General exclusions.
+>    - e. General [[Exclusion|exclusions]].
 > 3. Describe the environment for automobile and [[Transportation Network Company Insurance|transportation sharing]] and implications for automobile insurance.
 
 > [!example]- Endorsements for use with the owner’s policy, the driver’s policy

@@ -51,7 +51,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: process.env.CI ? [['github'], ['list']] : [['list']],
+  // On CI, the HTML report too: CI uploads it (playwright-report/), and it holds
+  // the trace of every first retry, which is how a click that hangs only on
+  // the runner can be read afterwards.
+  reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL,
     trace: 'on-first-retry',

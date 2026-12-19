@@ -232,7 +232,17 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    idle; syllabi parsed at build time, `virtual:exam-syllabi`; the YAML reader, the SEO
    builder and the focus overlays off the entry; Practice's count at build time,
    `virtual:question-counts`, so `/` no longer downloads the bank). The full e2e suite
-   passes locally (269, 4 skipped).
+   passes locally (269, 4 skipped). 2026-12-18: red again on all three counts, now fixed. Verify
+   Check: the new *Exclusion* page left "exclusions" unlinked on four CIA pages (linked; F1PC's
+   "vulnerability" recorded plain, since *Vulnerability* is the IPCC sense). Unit: two vault-scale
+   tests past the 5 s default on CI's runner (given 60 s). E2E: two real bugs behind flaky tests.
+   `holdInPlace` let go of a tapped objective card after a fixed 320 ms while the opened card was
+   still landing (it now holds until the page is still, capped at 1.5 s), and Today could build a
+   Pro reader's session before Analytics' answers arrived, so the Biggest win didn't go first
+   (`useAccuracyTrend` reports loading from its first render). Left: the CI-only click hang
+   (a different few tests each run, each click stuck at "performing click action", not reproduced
+   locally even at 6× CPU throttling, `E2E_CPU_THROTTLE`). CI now writes the HTML report, so the
+   next hang's first-retry trace is uploaded to be read.
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~
    ✅ 2026-10-17: `fetchAllQuestions` dynamic-imports the bank; the entry is 730 kB gzip
    (from 3,667), and `npm run size` holds first paint to 900 kB in CI. E12 is unblocked.

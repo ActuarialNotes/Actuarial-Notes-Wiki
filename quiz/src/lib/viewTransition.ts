@@ -170,6 +170,39 @@ export function effectiveAction(action: HistoryAction, state: unknown): HistoryA
 }
 
 /**
+ * Navigation state for a step along a run of pages that sit side by side — a
+ * paper's questions, one page each. The link says which way it steps, so the
+ * next question slides in from the right and the previous one from the left,
+ * rather than both being laid on top like a page deeper in the tab.
+ */
+export const STEP_NEXT = { paperStep: 'next' } as const
+export const STEP_PREV = { paperStep: 'prev' } as const
+
+function stepOf(state: unknown): 'next' | 'prev' | null {
+  const step = typeof state === 'object' && state !== null ? (state as { paperStep?: unknown }).paperStep : null
+  return step === 'next' || step === 'prev' ? step : null
+}
+
+/**
+ * The move a sideways step asks for, or null to let `paperMove` decide. A step
+ * forward (a link, or Forward onto an entry a step made) slides the way the
+ * step went; Back off an entry a step made slides the other way, so going back
+ * along the run reads as going back.
+ */
+export function steppedMove(
+  action: HistoryAction,
+  fromState: unknown,
+  toState: unknown,
+  delta?: number | null,
+): PaperMove | null {
+  if (action === 'PUSH') return stepOf(toState)
+  if (action !== 'POP' || delta == null || delta === 0) return null
+  if (delta > 0) return stepOf(toState)
+  const left = stepOf(fromState)
+  return left === 'next' ? 'prev' : left === 'prev' ? 'next' : null
+}
+
+/**
  * Which move takes the reader from `from` to `to`, or null when the change
  * isn't one to animate.
  *

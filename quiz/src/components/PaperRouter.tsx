@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { flushSync } from 'react-dom'
 import { Router } from 'react-router-dom'
 import { createBrowserHistory, type BrowserHistory, type Location, type Action } from '@remix-run/router'
-import { canTransition, effectiveAction, isPageMove, paperMove, sheetInset, startViewTransition } from '@/lib/viewTransition'
+import { canTransition, effectiveAction, isPageMove, paperMove, sheetInset, startViewTransition, steppedMove } from '@/lib/viewTransition'
 import { arrivalScroll, loadScrollMemory, rememberScroll, saveScrollMemory, type ScrollMemory } from '@/lib/routeScrollMemory'
 import { isSearchOverlayMove } from '@/lib/searchContext'
 import { currentHistoryIndex, recordNavigation, startNavTrail } from '@/hooks/useBack'
@@ -194,7 +194,9 @@ export default function PaperRouter({
       const byGesture = action === 'POP' && gestureDrewBack
       gestureDrewBack = false
       const overlay = isSearchOverlayMove(from, location)
-      const move = byGesture || overlay ? null : paperMove(from.pathname, location.pathname, effectiveAction(action, location.state), delta)
+      const move = byGesture || overlay ? null
+        : from.pathname !== location.pathname && steppedMove(action, from.state, location.state, delta)
+          || paperMove(from.pathname, location.pathname, effectiveAction(action, location.state), delta)
 
       if (!move || !canTransition()) {
         setState(next)

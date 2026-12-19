@@ -9,9 +9,9 @@
 // The rules are `lib/jobs.ts`; the map is the Community globe
 // (components/community/CommunityMap.tsx), drawn with `what="jobs"`.
 
-import { Fragment, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { ExternalLink, Globe2, List, Search, SlidersHorizontal } from 'lucide-react'
+import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { ChevronRight, ExternalLink, Globe2, List, Search, SlidersHorizontal } from 'lucide-react'
 import { CommunityMap } from '@/components/community/CommunityMap'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
@@ -19,12 +19,15 @@ import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { inkChip } from '@/components/ui/ink'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/buttonVariants'
+import { SellerLogo } from '@/components/store/SellerLogo'
 import { JOB_PLACES } from '@/data/jobPlaces'
 import { useBack } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useJobsFeed } from '@/hooks/useJobsFeed'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
+import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
   AREA_LABEL, LEVEL_LABEL, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
   postedLabel, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
@@ -39,52 +42,128 @@ function bodyOf(examKey: string | null): string | null {
 
 const FLOAT = 'inline-flex h-11 shrink-0 items-center whitespace-nowrap gap-2 rounded-full border-[1.5px] border-foreground bg-background px-4 text-[15px] font-bold shadow-sm hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-/** A posting's tags on one line; an exam or designation links to its page. */
-function PostingTags({ job }: { job: JobPosting }) {
-  const pieces = tagPieces(job.tags)
+/** A city's photo across the top of a popup, its credit small beneath it, linked to the file on Commons. */
+function CityPhoto({ photo, city }: { photo: JobCityPhoto; city: string }) {
   return (
-    <span className="mt-1 block text-sm leading-snug" data-testid="job-tags">
+    <figure className="-mt-1 flex flex-col gap-1" data-testid="jobs-city-photo">
+      <img
+        src={photo.src}
+        width={photo.width}
+        height={photo.height}
+        alt={city}
+        loading="eager"
+        decoding="async"
+        className="aspect-[2/1] w-full rounded-[14px] border-[1.5px] border-foreground bg-foreground/5 object-cover"
+      />
+      <figcaption className="truncate text-right text-[11px] leading-snug opacity-70">
+        <a href={photo.file} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{photoCredit(photo)}</a>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** One posting in a list: who it is from, its title and its tags; it opens the posting's page. */
+function PostingRow({ job, sources, now, showPlace, onOpen }: { job: JobPosting; sources: readonly JobSource[]; now: Date; showPlace: boolean; onOpen: () => void }) {
+  const from = postingFrom(job, sources)
+  const posted = postedLabel(job.posted, now)
+  const tags = tagPieces(job.tags).map(p => p.text).join(' · ')
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      data-testid="job-posting"
+      className="relative flex w-full items-start gap-3 py-3 pl-4 pr-3 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&+&]:before:absolute [&+&]:before:left-4 [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']"
+    >
+      <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[17px] font-semibold leading-snug">{job.title}</span>
+        {from && <span className="block text-[15px] leading-snug">{from}</span>}
+        {tags && <span className="mt-1 block text-sm leading-snug" data-testid="job-tags">{tags}</span>}
+        <span className="mt-1 block text-sm font-medium">
+          {[showPlace ? job.location : null, posted].filter(Boolean).join(' · ')}
+        </span>
+      </span>
+      <ChevronRight className="mt-3 h-5 w-5 shrink-0" aria-hidden />
+    </button>
+  )
+}
+
+/** A row of the posting's facts: its label and its value. */
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex min-h-[48px] items-center justify-between gap-4 px-4 py-2.5 text-[15px]">
+      <dt className="shrink-0 font-semibold">{label}</dt>
+      <dd className="min-w-0 text-right">{children}</dd>
+    </div>
+  )
+}
+
+/** Links to the exams' study guides and the credentials' pages, comma-separated. */
+function TagLinks({ pieces }: { pieces: ReturnType<typeof tagPieces> }) {
+  return (
+    <>
       {pieces.map((p, i) => (
-        <Fragment key={`${p.kind}-${p.text}`}>
-          {i > 0 && ' · '}
+        <Fragment key={p.text}>
+          {i > 0 && ', '}
           {p.kind === 'text'
             ? p.text
             : <Link to={wikiRoute({ kind: p.kind === 'exam' ? 'exam' : 'concept', name: p.page })} className="font-semibold underline underline-offset-2" data-testid="job-tag-link">{p.text}</Link>}
         </Fragment>
       ))}
-    </span>
+    </>
   )
 }
 
-/** One posting: its title goes out to its own page; its tags stay here. */
-function PostingRow({ job, sources, now, showPlace }: { job: JobPosting; sources: readonly JobSource[]; now: Date; showPlace: boolean }) {
+/**
+ * One posting's page, before the reader leaves for the source: the city, who
+ * it is from, what its words ask for, and the way out as the one filled button
+ * at the foot. Nothing here is more than the feed keeps (docs/jobs.md).
+ */
+function PostingPopup({ job, sources, onClose, back }: { job: JobPosting; sources: readonly JobSource[]; onClose: () => void; back?: { label: string; onBack: () => void } }) {
+  const now = useMemo(() => new Date(), [])
   const from = postingFrom(job, sources)
-  const posted = postedLabel(job.posted, now)
+  const city = job.places[0]?.label ?? null
+  const photo = city ? cityPhoto(city) : null
+  const pieces = tagPieces(job.tags)
+  const area = job.tags.area ? AREA_LABEL[job.tags.area] : null
+  // "2+ exams", then the exams it names ("Exam 6" names no one guide, so it stays text).
+  const exams = pieces.filter(p => p.kind === 'exam' || (p.kind === 'text' && (/^\d+\+ exams?$/.test(p.text) || p.text.startsWith('Exam '))))
+  const designations = pieces.filter(p => p.kind === 'designation')
+  const posted = postedLabel(job.posted, now).replace(/^Posted /, '')
+  const host = hostOf(job.url)
   return (
-    <div
-      data-testid="job-posting"
-      className="group relative flex items-start gap-3 py-3 pl-4 pr-3 [&+&]:before:absolute [&+&]:before:left-4 [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']"
-    >
-      <span className="min-w-0 flex-1">
+    <Popup onClose={onClose} labelledBy="job-title" back={back}>
+      {photo && city && <CityPhoto photo={photo} city={city} />}
+      <div className="flex items-start gap-3" data-testid="job-page">
+        <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <PopupTitle id="job-title">{job.title}</PopupTitle>
+          {from && <span className="text-[15px]">{from}</span>}
+        </div>
+      </div>
+      <dl className="flex flex-col divide-y divide-border overflow-hidden rounded-[18px] border border-border">
+        {job.location && <Fact label="Where">{job.location}</Fact>}
+        <Fact label="Level">{LEVEL_LABEL[job.tags.level]}</Fact>
+        {area && <Fact label="Practice area">{area}</Fact>}
+        {exams.length > 0 && <Fact label="Exams"><TagLinks pieces={exams} /></Fact>}
+        {designations.length > 0 && <Fact label="Credentials"><TagLinks pieces={designations} /></Fact>}
+        {job.tags.french && <Fact label="Language">French</Fact>}
+        {posted && <Fact label="Posted">{posted}</Fact>}
+      </dl>
+      <p className="px-1 text-sm">The full posting, with how to apply, is on {host}.</p>
+      <PopupFoot>
         <a
           href={job.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-start gap-3 rounded-md hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={buttonVariants({ size: 'main', className: 'w-full gap-2' })}
           data-testid="job-posting-link"
         >
-          <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">{job.title}</span>
-          <ExternalLink className="mt-1 h-4 w-4 shrink-0" aria-hidden />
+          Open on {host}
+          <ExternalLink className="h-4 w-4" aria-hidden />
         </a>
-        {from && <span className="block text-[15px] leading-snug">{from}</span>}
-        <PostingTags job={job} />
-        <span className="mt-1 flex flex-wrap gap-x-1.5 text-sm font-medium">
-          {showPlace && job.location && <span>{job.location} ·</span>}
-          {posted && <span>{posted} ·</span>}
-          <span>{hostOf(job.url)}</span>
-        </span>
-      </span>
-    </div>
+      </PopupFoot>
+    </Popup>
   )
 }
 
@@ -123,16 +202,17 @@ function FilterPopup({ jobs, filter, onChange, onClose }: { jobs: readonly JobPo
   )
 }
 
-function PostingsPopup({ title, note, jobs, sources, showPlace, onClose, back }: { title: string; note?: string; jobs: JobPosting[]; sources: readonly JobSource[]; showPlace: boolean; onClose: () => void; back?: { label: string; onBack: () => void } }) {
+function PostingsPopup({ title, note, jobs, sources, showPlace, photo, onOpen, onClose, back }: { title: string; note?: string; jobs: JobPosting[]; sources: readonly JobSource[]; showPlace: boolean; photo?: JobCityPhoto | null; onOpen: (job: JobPosting) => void; onClose: () => void; back?: { label: string; onBack: () => void } }) {
   const now = useMemo(() => new Date(), [])
   return (
     <Popup onClose={onClose} labelledBy="jobs-popup-title" back={back}>
+      {photo && <CityPhoto photo={photo} city={title} />}
       <div className="flex flex-col gap-1">
         <PopupTitle id="jobs-popup-title">{title}</PopupTitle>
         <span className="text-[15px]">{jobs.length} {jobs.length === 1 ? 'actuarial job' : 'actuarial jobs'}{note && <> · {note}</>}</span>
       </div>
       <div className="overflow-hidden rounded-[22px] border border-border" data-testid="jobs-popup-list">
-        {jobs.map(job => <PostingRow key={job.id} job={job} sources={sources} now={now} showPlace={showPlace} />)}
+        {jobs.map(job => <PostingRow key={job.id} job={job} sources={sources} now={now} showPlace={showPlace} onOpen={() => onOpen(job)} />)}
       </div>
     </Popup>
   )
@@ -202,6 +282,26 @@ export default function Jobs() {
   const elsewhere = useMemo(() => unplacedJobs(jobs), [jobs])
   const placed = jobs.length - elsewhere.length
 
+  // A posting's page rides the address (`?job=<id>`), so it can be shared and Back closes it.
+  const navigate = useNavigate()
+  const pushed = useRef(false)
+  const jobId = params.get('job')
+  const openJob = feed.jobs.find(j => j.id === jobId) ?? null
+  const showJob = (job: JobPosting) => {
+    const next = new URLSearchParams(params)
+    next.set('job', job.id)
+    pushed.current = true
+    setParams(next)
+  }
+  const leaveJob = () => {
+    if (pushed.current) { pushed.current = false; navigate(-1); return }
+    const next = new URLSearchParams(params)
+    next.delete('job')
+    setParams(next, { replace: true })
+  }
+  const jobBack = open?.kind === 'city' ? { label: open.label, onBack: leaveJob }
+    : open?.kind === 'elsewhere' ? { label: 'Off the map', onBack: leaveJob } : undefined
+
   return (
     <div
       className="fixed inset-x-0 top-0 bg-ground lg:left-[var(--sidebar-width,0px)]"
@@ -270,19 +370,24 @@ export default function Jobs() {
         </button>
       </div>
 
-      {open?.kind === 'city' && (
+      {openJob && (
+        <PostingPopup job={openJob} sources={feed.sources} back={jobBack} onClose={() => { setOpen(null); leaveJob() }} />
+      )}
+      {!openJob && open?.kind === 'city' && (
         <PostingsPopup
           title={open.label}
           jobs={jobsIn(jobs, open.label)}
           sources={feed.sources}
           showPlace={false}
+          photo={cityPhoto(open.label)}
+          onOpen={showJob}
           onClose={() => setOpen(null)}
           back={open.fromList ? { label: 'Cities', onBack: () => setOpen({ kind: 'cities' }) } : undefined}
         />
       )}
       {open?.kind === 'cities' && <CitiesPopup cities={cities} onPick={label => setOpen({ kind: 'city', label, fromList: true })} onClose={() => setOpen(null)} />}
-      {open?.kind === 'elsewhere' && (
-        <PostingsPopup title="Off the map" note="Remote, nationwide, or a city the map doesn’t have." jobs={elsewhere} sources={feed.sources} showPlace onClose={() => setOpen(null)} />
+      {!openJob && open?.kind === 'elsewhere' && (
+        <PostingsPopup title="Off the map" note="Remote, nationwide, or a city the map doesn’t have." jobs={elsewhere} sources={feed.sources} showPlace onOpen={showJob} onClose={() => setOpen(null)} />
       )}
       {open?.kind === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} onClose={() => setOpen(null)} />}
       {open?.kind === 'filter' && <FilterPopup jobs={feed.jobs} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} />}

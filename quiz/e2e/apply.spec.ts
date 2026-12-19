@@ -49,10 +49,21 @@ test.describe('apply', () => {
     await page.getByTestId('jobs-city').first().click()
     const city = page.getByRole('dialog', { name: 'Chicago, IL' })
     await expect(city.getByTestId('job-posting')).toHaveCount(2)
-    await expect(city.getByTestId('job-posting-link').first()).toHaveAttribute('target', '_blank')
+    await expect(city.getByTestId('jobs-city-photo')).toBeVisible()
     await expect(city.getByTestId('job-posting').first().getByTestId('job-tags')).toHaveText('Experienced · Property and casualty · Exam 5 · ACAS')
-    await expect(city.getByTestId('job-posting').first().getByRole('link', { name: 'ACAS' })).toHaveAttribute('href', /\/wiki\/concept\/Associate\+of\+the\+Casualty/)
     await expect(city.getByTestId('job-posting').nth(1)).toContainText('Through DW Simpson')
+
+    // A posting opens its own page, on the address; the way out is the foot's button.
+    await city.getByTestId('job-posting').first().click()
+    await expect(page).toHaveURL(/job=a/)
+    const job = page.getByRole('dialog', { name: 'Senior Actuarial Analyst' })
+    await expect(job.getByTestId('job-page')).toContainText('Acme Insurance')
+    await expect(job.getByRole('link', { name: 'ACAS' })).toHaveAttribute('href', /\/wiki\/concept\/Associate\+of\+the\+Casualty/)
+    await expect(job.getByTestId('job-posting-link')).toHaveAttribute('href', 'https://careers.casact.org/jobs/1')
+    await expect(job.getByTestId('job-posting-link')).toHaveAttribute('target', '_blank')
+    await job.getByTestId('popup-back').click()
+    await expect(page).not.toHaveURL(/job=/)
+    await expect(city.getByTestId('job-posting')).toHaveCount(2)
     await city.getByTestId('popup-back').click()
     await page.keyboard.press('Escape')
 

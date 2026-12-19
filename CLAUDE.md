@@ -572,7 +572,9 @@ before touching that area**:
   The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
   open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
   full screen, only the cities with a posting marked; a city tapped (or picked from **Cities**) opens
-  its postings in a popup, each a link out. **Filter** picks a level (co-op or internship, entry,
+  its postings in a popup, opening on a photo of the city, each row led by its employer's logo
+  (`lib/jobMedia.ts`: `public/job-photos/` by `scripts/job-city-photos.mjs`, `public/job-logos/`);
+  a row opens the posting's own page (`?job=<id>`), whose one filled button at the foot goes out. **Filter** picks a level (co-op or internship, entry,
   experienced) and a practice area, riding the address (`?level=&area=`), and each row prints the
   posting's **tags**, an exam linking to its study guide and a designation to its credential page
   (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js`: employers'

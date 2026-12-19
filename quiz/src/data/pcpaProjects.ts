@@ -17,6 +17,7 @@
  */
 
 import type { CaseId } from '@/lib/pcpaData'
+import { EXAM_P_CASES } from './examPProjects'
 
 export const CONTENT_OUTLINE_URL = 'https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf'
 export const POST_PROJECT_SUMMARY_URL = 'https://www.casact.org/sites/default/files/2026-03/PCPA_Post_Project_Summary_2026_Winter.pdf'
@@ -140,7 +141,22 @@ export interface SubmissionQuestion {
    * should appear in the report, the way a grader would look for it.
    */
   crossCheck?: boolean
+  /**
+   * A figures brief's figure (`kind: 'figures'`): graded against the value the
+   * data gives (`GeneratedCase.figures`), within `tolerance` of it, relative.
+   */
+  figure?: { unit: FigureUnit; tolerance: number }
 }
+
+/** How a figure is read and written: a probability (0.247, or 24.7%) or a sum of money. */
+export type FigureUnit = 'probability' | 'dollars'
+
+/**
+ * What a brief asks for. A `model` brief (PCPA's) is a GLM and a report, scored
+ * on fresh data; a `figures` brief (Exam P's) is a few figures and a short
+ * note, each figure checked against what the data gives.
+ */
+export type ProjectKind = 'model' | 'figures'
 
 export interface ProjectCase {
   id: CaseId
@@ -161,6 +177,10 @@ export interface ProjectCase {
   questions: SubmissionQuestion[]
   /** For the examiner's notes: what a passing report does on this case. */
   strongReport: string[]
+  /** Absent for a PCPA brief, which is a `model` brief. */
+  kind?: ProjectKind
+  /** The syllabus concepts the brief works, as concept page names. A figures brief lists them in its brief. */
+  concepts?: string[]
 }
 
 const VALIDATION_OPTIONS = ['A train/test (holdout) split', 'k-fold cross-validation', 'Both', 'Neither']
@@ -417,6 +437,14 @@ export const PROJECT_CASES: ProjectCase[] = [
   },
 ]
 
+/** Every brief the Projects tab has: PCPA's, then Exam P's. */
+export const ALL_CASES: ProjectCase[] = [...PROJECT_CASES, ...EXAM_P_CASES]
+
 export function projectCase(id: string): ProjectCase | undefined {
-  return PROJECT_CASES.find(c => c.id === id)
+  return ALL_CASES.find(c => c.id === id)
+}
+
+/** What a brief asks for: a model and a report, or a few figures and a note. */
+export function projectKind(c: Pick<ProjectCase, 'kind'>): ProjectKind {
+  return c.kind ?? 'model'
 }

@@ -1203,8 +1203,8 @@ Quiz is the one `main` button, held to the foot where Check sits on the next scr
 ceremony, the streak, Rewards and, for a visitor's first quiz, the save prompt. Each is a
 `Popup` with one `main` button; anything else is `edge` or the ✕. None carries a hue.
 
-- **The ceremony** (`ConceptLevelUpCeremony`, timed by `lib/levelUpCeremony.ts`), only for a card
-  collected for the first time or a concept reaching Level 3: each concept a card outlined in the
+- **The ceremony** (`ConceptLevelUpCeremony`, timed by `lib/levelUpCeremony.ts`), for every
+  concept the quiz levelled up: each concept a card outlined in the
   line colour, its edge traced in the text colour (`.ceremony-trace`), then its level square fills
   and "Collected" or its level shows under it. Several cards arrive a beat apart in a grid. Then
   the title names the run and Continue appears under the cards. No summary list: the results

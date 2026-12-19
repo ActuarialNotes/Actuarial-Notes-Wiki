@@ -363,7 +363,8 @@ Order, top to bottom (`Results`):
    syllabus bar with the gain. This replaces the full-screen `ConceptLevelUpCeremony` for an
    ordinary level change. Keep the ceremony only for a card collected for the first time
    (any concept's first move from New to Level 1) or a concept reaching Level 3
-   (`docs/design-review.md` §5.8; decided 2026-11-23, see §8, Phase C).
+   (`docs/design-review.md` §5.8; decided 2026-11-23, see §8, Phase C). Changed 2026-12-19:
+   the ceremony plays for every concept that levelled up.
 5. The questions answered right, folded under one row.
 6. **Back to Today**, outlined.
 
@@ -707,7 +708,8 @@ building it:
 - **The ceremony** (decided with the maintainer, 2026-11-23): the full-screen
   `ConceptLevelUpCeremony` plays only for a card collected for the first time (any concept's
   first move from New to Level 1) or a concept reaching Level 3, and shows only those concepts
-  (`ceremonyMoves`). Every move up is a row under Levelled up.
+  (`ceremonyMoves`). Every move up is a row under Levelled up. **Changed 2026-12-19:** the
+  ceremony plays a card for every concept that levelled up, not only those two.
 - **The overlays** stay overlays in this phase, in the order they had: the ceremony when it
   plays, the streak, the quests, the visitor's prompt to save, the plan bonus. With no ceremony
   the streak overlay opens at once.

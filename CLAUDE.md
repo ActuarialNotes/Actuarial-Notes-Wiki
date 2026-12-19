@@ -244,9 +244,9 @@ before touching that area**:
   `collectLevelledConcepts` in `stores/quizStore.ts` collects and decks it and marks the
   transition `collected`, which is what makes `ConceptLevelUpCeremony` play the collect
   animation on /review — each concept an outlined card whose edge is traced, one on its own
-  or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays only for a
-  card collected for the first time or a concept reaching Level 3 (`ceremonyMoves` in
-  `lib/sessionResults.ts`); every move up is a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists every concept a perfect
+  or several in one grid, then Continue; the pace is `lib/levelUpCeremony.ts`. The ceremony plays for every
+  concept the quiz levelled up (`ceremonyMoves` in `lib/sessionResults.ts`, since 2026-12-19); every
+  move up is also a row under the results' **Levelled up**. Before a quiz, `components/PreQuizConcepts.tsx` lists every concept a perfect
   score would level up (`perfectScoreTransitions`), its level now and the next, as plain text (no row opens anything; the quiz's concept popup has no Practice, `noPractice`).
 - `docs/verification.md` — **VERIFY**, the fact-check layer (**Fact Check** is what it is
   called on screen; the vault-side schema and toolchain keep the `verify`/`verification`
@@ -544,8 +544,8 @@ before touching that area**:
   **Levelled up**, the right answers folded, **Back to Today**; `lib/gradeWords.ts` is the words
   on a written part's grade buttons. Two decisions made with the maintainer: while answers are
   held to the end, no segment of the bar shows whether an answer was right; and the full-screen
-  `ConceptLevelUpCeremony` plays only for a card collected for the first time or a concept
-  reaching Level 3 (`ceremonyMoves`), every move up being a row under Levelled up. **Phase D,
+  `ConceptLevelUpCeremony` plays for every concept that levelled up (`ceremonyMoves`; until
+  2026-12-19 only for a first collection or Level 3), every move up also a row under Levelled up. **Phase D,
   Learn, is built** (§8 again): the exam page is `pages/wiki/WikiExam.tsx` over `lib/examPage.ts`
   — the page's markdown read into objectives, their lines and each line's concepts as pills, a
   concept once per objective under the first line that names it, the set `parseExamSyllabus`

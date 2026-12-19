@@ -19,9 +19,8 @@ function prefersReducedMotion(): boolean {
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
-// The ceremony (docs/redesign-spec.md §5.3; style guide §13.6), kept for a card
-// collected for the first time and a concept reaching Level 3
-// (`ceremonyMoves`). It is the redesign's popup: each concept a card outlined
+// The ceremony (docs/redesign-spec.md §5.3; style guide §13.6), played for
+// every concept the quiz levelled up (`ceremonyMoves`). It is the redesign's popup: each concept a card outlined
 // in the line colour, its edge traced in the text colour on the smear cut, and
 // when the trace closes its level square fills and "Collected" or its level
 // shows under it. One card traces on its own; several arrive a beat apart in a

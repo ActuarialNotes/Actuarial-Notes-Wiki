@@ -26,9 +26,9 @@ There is no separate step: no comprehension check, no collect modal, no lock.
    every write path that banks mastery: `completeQuiz` (guest and signed-in) and
    `recordReviewAnswers` (the Fix-Mistakes panel).
 3. **Celebrate.** On `/review`, `ConceptLevelUpCeremony` plays the **collect
-   animation**. Since 2026-11-23 the ceremony plays only for a card collected for
-   the first time or a concept reaching Level 3, and shows only those concepts
-   (`ceremonyMoves` in `lib/sessionResults.ts`); every move up is also a row
+   animation**. Since 2026-12-19 the ceremony plays a card for every concept the
+   quiz levelled up (`ceremonyMoves` in `lib/sessionResults.ts`; from 2026-11-23
+   it was kept for a first collection or Level 3); every move up is also a row
    under **Levelled up** on the results. Each concept is a card outlined in the
    line colour whose edge is traced in the text colour on the smear cut; when the
    trace closes its level square fills and **Collected** (or its new level) shows

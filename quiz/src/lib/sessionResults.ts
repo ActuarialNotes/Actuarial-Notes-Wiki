@@ -1,7 +1,7 @@
 /**
  * What the results screen says (docs/redesign-spec.md §5.3), as data: the
- * questions to fix, the concepts that levelled up, which of those earn the
- * full-screen ceremony, and the mastery records as they stood before the quiz
+ * questions to fix, the concepts that levelled up, which of those the
+ * full-screen ceremony plays for, and the mastery records as they stood before the quiz
  * (for the syllabus bar's gain). Pure; `pages/Review.tsx` draws it.
  */
 
@@ -32,12 +32,11 @@ export function levelledUp<T extends LevelMove>(transitions: readonly T[] | unde
 }
 
 /**
- * The moves the full-screen ceremony plays for: a card collected for the first
- * time, or a concept reaching Level 3. Every other move is a row on the
- * results and nothing more.
+ * The moves the full-screen ceremony plays for: every concept that levelled
+ * up, a card collected for the first time or any other move up the ladder.
  */
 export function ceremonyMoves<T extends LevelMove>(transitions: readonly T[] | undefined): T[] {
-  return levelledUp(transitions).filter(t => t.collected === true || t.to === 'level3')
+  return levelledUp(transitions)
 }
 
 /** A concept's name as a page shows it, from a `wiki_link` entry or a slug. */

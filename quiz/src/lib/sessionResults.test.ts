@@ -32,11 +32,12 @@ describe('level moves', () => {
     expect(levelledUp(undefined)).toEqual([])
   })
 
-  it('keeps the ceremony for a card collected and for Level 3', () => {
-    expect(ceremonyMoves(moves).map(m => m.conceptSlug)).toEqual(['Bayes Theorem', 'Moment'])
-    // A re-earned Level 1 collects nothing: no ceremony.
-    expect(ceremonyMoves([{ conceptSlug: 'Median', from: 'forgotten', to: 'level1' }])).toEqual([])
-    expect(ceremonyMoves([{ conceptSlug: 'Variance', from: 'level1', to: 'level2' }])).toEqual([])
+  it('plays the ceremony for every concept that levelled up', () => {
+    expect(ceremonyMoves(moves).map(m => m.conceptSlug)).toEqual(['Bayes Theorem', 'Variance', 'Moment', 'Median'])
+    expect(ceremonyMoves([{ conceptSlug: 'Variance', from: 'level1', to: 'level2' }]).map(m => m.conceptSlug)).toEqual(['Variance'])
+    // A move down plays nothing.
+    expect(ceremonyMoves([{ conceptSlug: 'Mode', from: 'level2', to: 'level1' }])).toEqual([])
+    expect(ceremonyMoves(undefined)).toEqual([])
   })
 })
 

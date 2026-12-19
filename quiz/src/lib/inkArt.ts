@@ -145,12 +145,12 @@ const mouth = (y: number): Shape => line(`M29.2 ${y}q2.8 2.4 5.6 0`, I.ink, 1.3,
 type Draw = (p: InkPalette, d: boolean) => Shape[]
 
 const fox: Draw = (p, d) => [
-  ...both([tri('10,9 28,20 13,31', p.primary), ...when(d, [tri('14,16 23,21 15,26', p.secondary)])]),
-  circle(32, 38, 19, p.primary),
-  path('M13.3 39Q22 33 32 40Q42 33 50.7 39Q49 54 32 57Q15 54 13.3 39Z', p.belly),
-  ...eyes(36, 7.5),
-  ell(32, 44.5, 2.6, 1.9, I.ink),
-  ...when(d, [mouth(47.6)]),
+  ...both([tri('13,13 27.5,22 15,30', p.primary), ...when(d, [tri('16,18 23.5,22.6 16.8,26.4', p.secondary)])]),
+  circle(32, 38, 18.5, p.primary),
+  path('M17 42Q24 38.5 32 43Q40 38.5 47 42Q45 54 32 56.5Q19 54 17 42Z', p.belly),
+  ...eyes(36.5, 7),
+  ell(32, 45, 2.5, 1.8, I.ink),
+  ...when(d, [mouth(48)]),
 ]
 
 const koala: Draw = (p, d) => [
@@ -177,12 +177,12 @@ const owl: Draw = (p, d) => [
 ]
 
 const wolf: Draw = (p, d) => [
-  ...both([tri('12,5 27,19 11,25', p.primary), ...when(d, [tri('15,11 22,18 14.5,21', p.secondary)])]),
-  path('M10 30Q10 20 20 20H44Q54 20 54 30V38Q52 54 32 58Q12 54 10 38Z', p.primary),
-  path('M19 41Q32 33 45 41Q42 55 32 57.5Q22 55 19 41Z', p.belly),
-  ...eyes(33, 9.5),
-  ell(32, 45, 3, 2, I.ink),
-  ...when(d, [mouth(48.6)]),
+  ...both([tri('14,10 27,21 13.5,26', p.primary), ...when(d, [tri('16.5,15 22.5,20.5 16,22.5', p.secondary)])]),
+  path('M12.5 31Q12.5 21 22 21H42Q51.5 21 51.5 31V38Q50 53 32 57Q14 53 12.5 38Z', p.primary),
+  path('M21 42Q32 35.5 43 42Q41 54 32 56.5Q23 54 21 42Z', p.belly),
+  ...eyes(34, 8.5),
+  ell(32, 45.5, 2.8, 1.9, I.ink),
+  ...when(d, [mouth(49)]),
 ]
 
 const octopus: Draw = (p, d) => [
@@ -293,11 +293,11 @@ export function markPlate(fill: string): Shape {
 }
 
 export const INK_ANCHORS: Record<AnimalType, AccessoryAnchor> = {
-  fox: { crownY: 20, eyeY: 36, eyeDX: 7.5, neckY: 56.5, hatScale: 0.9, neckDX: 12, neckRise: 6 },
+  fox: { crownY: 20, eyeY: 36.5, eyeDX: 7, neckY: 56.5, hatScale: 0.9, neckDX: 12, neckRise: 6 },
   koala: { crownY: 20, eyeY: 35, eyeDX: 9, neckY: 57.5, neckDX: 13, neckRise: 6 },
   frog: { crownY: 15, eyeY: 23, eyeDX: 11, neckY: 55.5, hatScale: 0.9, lensR: 7, neckDX: 15, neckRise: 5 },
   owl: { crownY: 16, eyeY: 34, eyeDX: 8, neckY: 58.5, lensR: 6.4, neckDX: 13, neckRise: 3 },
-  wolf: { crownY: 20, eyeY: 33, eyeDX: 9.5, neckY: 57.5, hatScale: 0.9, neckDX: 11, neckRise: 8 },
+  wolf: { crownY: 21, eyeY: 34, eyeDX: 8.5, neckY: 57, hatScale: 0.9, neckDX: 11, neckRise: 8 },
   octopus: { crownY: 10, eyeY: 29, eyeDX: 7, neckY: 44, hatScale: 0.95, lensR: 5.6, neckDX: 14, neckRise: 6 },
   bear: { crownY: 18, eyeY: 34, eyeDX: 8.5, neckY: 57.5, hatScale: 1.05, neckDX: 14, neckRise: 6 },
   penguin: { crownY: 13, eyeY: 32, eyeDX: 6, neckY: 50, hatScale: 0.95, lensR: 4.6, neckDX: 13, neckRise: 6.5 },
@@ -341,11 +341,11 @@ function hatRoom(a: AccessoryAnchor): number {
 export function inkIconShapes(animal: AnimalType, p: InkPalette, worn: Worn = {}, detail = true): Shape[] {
   const head = [...inkShapes(animal, p, detail), ...inkWornShapes(animal, worn, detail)]
   const room = worn.hat ? hatRoom(INK_ANCHORS[animal]) : 1
-  const zoom = worn.hat ? 0.98 : 1.04
+  const zoom = worn.hat ? 0.9 : 0.9
   return [
     markPlate(p.ground),
     group(room === 1 ? head : [group(head, { transform: `translate(32 64) scale(${room}) translate(-32 -64)` })],
-      { transform: `translate(32 ${32 + (worn.hat ? 2 : 1)}) scale(${zoom}) translate(-32 -32)` }),
+      { transform: `translate(32 ${32 + (worn.hat ? 2 : 2.5)}) scale(${zoom}) translate(-32 -32)` }),
   ]
 }
 

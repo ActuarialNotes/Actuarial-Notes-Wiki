@@ -3,6 +3,179 @@
  "exam": "Exam P-1 (SOA)",
  "bank": "exam-p",
  "questions": {
+  "p-001": {
+   "path": "questions/exam-p/p-001.md",
+   "run": "answerability-20261219-040801-p",
+   "input_hash": "sha256:33a3f7c22e6d13001776699875739f8bb4b7ea7cd03b12618f3ee30bf0814a30",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Inclusion-exclusion for three events: P(A∪B∪C) = P(A)+P(B)+P(C) − P(A∩B) − P(A∩C) − P(B∩C) + P(A∩B∩C).",
+     "concept": "Inclusion-Exclusion Principle",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Inclusion-Exclusion Principle",
+       "quote": "& P(E \\cup F \\cup G) \\\\ … + P(E \\cap F \\cap G)"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability that none of several events occurs equals 1 minus the probability of their union, since the complement of a union is the event that none occur.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set Theory",
+       "quote": "\"Neither\" is the complement of the union, so $P(\\text{neither}) = 1 - P(E \\cup F)$."
+      },
+      {
+       "page": "Set Operations",
+       "quote": "$$P(E^c \\cap F^c) = 1 - P(E \\cup F)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "Percentages of a group who exhibit a characteristic can be treated as probabilities that a randomly selected member does, so probability rules apply to them.",
+     "concept": "Probability Basics",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "Over a year, 30% of an insurer's policyholders file a property claim, 20% file a liability claim and 8% file both."
+      },
+      {
+       "page": "Independent Events",
+       "quote": "30% of an insurer's drivers are young, 13% have a claim, and 6% are young and have a claim."
+      }
+     ]
+    }
+   ]
+  },
+  "p-002": {
+   "path": "questions/exam-p/p-002.md",
+   "run": "answerability-20261219-040801-p",
+   "input_hash": "sha256:5056f11198a40c32f6cdae686cba8442bb6319d277eb0b572deb75553148ea0b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Inclusion-exclusion for two events: P[A ∪ B] = P[A] + P[B] − P[A ∩ B], so P[A ∩ B] = P[A] + P[B] − P[A ∪ B].",
+     "concept": "Probability of a Union (Inclusion-Exclusion)",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The complement rule: P[E^c] = 1 − P[E], so the probability of a union equals 1 minus the probability of the complement of the union.",
+     "concept": "Complement Rule",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "$$P(E^c \\cap F^c) = 1 - P(E \\cup F)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "De Morgan's law: the complement of a union equals the intersection of the complements, (A ∪ B)^c = A^c ∩ B^c, so 'neither A nor B' is the complement of 'A or B'.",
+     "concept": "De Morgan's Laws",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set Theory",
+       "quote": "$$(E \\cup F)^c = E^c \\cap F^c$$"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "The first law makes \"neither $E$ nor $F$\" the complement of \"$E$ or $F$\", so the probability that neither occurs is"
+      }
+     ]
+    }
+   ]
+  },
+  "p-003": {
+   "path": "questions/exam-p/p-003.md",
+   "run": "answerability-20261219-040801-p",
+   "input_hash": "sha256:c8ca48cc93d48130428b02d1c832ad65750e08caca066a7c66bbf35edb837494",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Inclusion-exclusion for two events: P[A ∪ B] = P[A] + P[B] − P[A ∩ B].",
+     "concept": "Probability of a Union of Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "An event and its complement have probabilities summing to 1: P[B] + P[B'] = 1.",
+     "concept": "Complement of an Event",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "For example, an event $E$ and its complement $E^c$ are mutually exclusive and together make up $S$. So the second and third axioms give $P(E) + P(E^c) = 1$."
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For any events A and B, A ∩ B and A ∩ B' are disjoint and their union is A, so P[A ∩ B] + P[A ∩ B'] = P[A] (law of total probability).",
+     "concept": "Law of Total Probability",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "$$P(E) = P(E \\cap F) + P(E \\cap F^c)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "Because the $F_i$ partition $S$, their probabilities sum to 1. Each term $P(E \\mid F_i)\\,P(F_i)$ is $P(E \\cap F_i)$."
+      }
+     ]
+    }
+   ]
+  },
   "p-004": {
    "path": "questions/exam-p/p-004.md",
    "run": "answerability-20261025-p",
@@ -92,7 +265,15 @@
        "page": "Venn Diagram",
        "quote": "The \"Auto Only\" region is actually $70 - 20 = 50$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E \\cap F^c) = P(E) - P(E \\cap F)$$",
+      "note": "probability that E occurs and F does not is P(E) minus the overlap",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -109,7 +290,15 @@
        "page": "Set Operations",
        "quote": "$$P(A^c \\cap B) = P(B) - P(A \\cap B) = 0.5 - 0.2 = 0.3$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Inclusion-Exclusion Principle",
+      "quote": "The same formula counts the elements of a union of sets, with $|E|$ in place of $P(E)$.",
+      "note": "three-set inclusion-exclusion (add back the triple) applied to counts",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -241,7 +430,15 @@
        "page": "Set Operations",
        "quote": "$A^c = S \\setminus A, \\qquad A \\setminus B = A \\cap B^c$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E \\cap F^c) = P(E) - P(E \\cap F)$$",
+      "note": "A but not B = P(A) - P(A and B), from the disjoint split of A",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -317,7 +514,15 @@
        "page": "Probability Rules",
        "quote": "By the complement rule, $P(\\text{neither}) = 1 - 0.80 = 0.20$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Theory",
+      "quote": "\"Neither\" is the complement of the union, so $P(\\text{neither}) = 1 - P(E \\cup F)$.",
+      "note": "neither = complement of the union, on the tagged page",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -388,7 +593,15 @@
        "page": "Set Operations",
        "quote": "De Morgan's laws relate them: $(A \\cup B)^c = A^c \\cap B^c$ and $(A \\cap B)^c = A^c \\cup B^c$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Theory",
+      "quote": "$$(E \\cup F)^c = E^c \\cap F^c$$",
+      "note": "De Morgan: complement of union = intersection of complements",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -557,7 +770,15 @@
        "page": "Set Operations",
        "quote": "De Morgan's laws relate them: $(A \\cup B)^c = A^c \\cap B^c$ and $(A \\cap B)^c = A^c \\cup B^c$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E^c \\cap F^c) = 1 - P(E \\cup F)$$",
+      "note": "neither = 1 - P(union)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r5",
@@ -643,7 +864,15 @@
        "page": "Conditional and Marginal Probability Functions",
        "quote": "The marginal is found by summing (or integrating, in the continuous case) the [[Joint Probability Function|joint PMF]] over the other variable."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "Laid out as a two-way table, each row and column total is the sum of its cells, so a missing cell is its total minus the known cells.",
+      "note": "two-way table, missing cell = total minus known cells",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -660,7 +889,15 @@
        "page": "Conditional and Marginal Probability Functions",
        "quote": "Marginals of $X$: $p_X(0) = 0.3 + 0.1 = 0.4$ and $p_X(1) = 0.2 + 0.4 = 0.6$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E) = P(E \\cap F) + P(E \\cap F^c)$$",
+      "note": "an event's probability is the sum of its pieces inside and outside the other event",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -707,7 +944,15 @@
        "page": "Venn Diagram",
        "quote": "If you just put \"70\" in the Auto circle, you've forgotten that 20 of those people also have Homeowners. The \"Auto Only\" region is actually $70 - 20 = 50$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Venn Diagram",
+      "quote": "Three events $E$, $F$ and $G$ cut $S$ into eight regions: three in one event only, three in exactly two events, one in all three, and one outside all three.",
+      "note": "disjoint Venn regions for three events (exactly one, two, all three)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -837,7 +1082,15 @@
        "page": "Probability Mass Function (PMF)",
        "quote": "It must satisfy $p(x) \\geq 0$ for all $x$ and $\\sum_{\\text{all } x} p(x) = 1$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Discrete Univariate Distributions",
+      "quote": "It is given by the [[Probability Mass Function (PMF)|probability mass function]] $f(k) = P(X = k)$, whose values over all $k$ add to 1:",
+      "note": "PMF values over all k add to 1 (the page's example solves for an unknown with it)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -849,10 +1102,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1-r}, \\quad |r| < 1$$",
-      "note": "passage on Calculus (prerequisite page): the geometric series sum; a first term a is a constant factor",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1-r}$$",
+      "note": "infinite geometric series sum for |r|<1 (scale by a)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -1038,7 +1291,15 @@
        "page": "Set Operations",
        "quote": "$$A^c = S \\setminus A, \\qquad A \\setminus B = A \\cap B^c$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "gives the probability of \"not $E$\", $P(E^c) = 1 - P(E)$.",
+      "note": "complement rule",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -3475,7 +3736,15 @@
        "page": "Probability Mass Function (PMF)",
        "quote": "A **Probability Mass Function (PMF)** gives the probability that a discrete [[Random Variable]] $X$ equals a specific value $x$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Mass Function (PMF)",
+      "quote": "A **Probability Mass Function (PMF)** is the function that gives the [[Probability|probability]] that a [[Discrete Random Variable|discrete random variable]] $X$ equals each of its possible values $x$.",
+      "note": "PMF gives P(X=x) for each possible value",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -3521,10 +3790,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "$\\lvert x \\rvert = -x$ for $x < 0$ and $\\lvert x \\rvert = x$ for $x \\geq 0$",
-      "note": "written from OpenStax Calculus Volume 1, 5.2 The Definite Integral, Properties of the Definite Integral (∫_a^b f = ∫_a^c f + ∫_c^b f) and total area ∫|f| — https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral; checked in the w4 fact check",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30/w4"
+      "quote": "An integrand that changes formula at a point, such as a [[Deductible|deductible]], a [[Benefit Limit|benefit limit]], $\\lvert x \\rvert$ or $\\max(x, c)$, is split there, and each piece uses the formula that holds on it.",
+      "note": "split the integral where |x| changes formula, each piece its own formula",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     }
    ],
@@ -4678,10 +4947,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Single-Parameter Pareto Distribution",
-      "quote": "$$F(x) = 1 - \\left(\\frac{\\theta}{x}\\right)^{\\alpha}, \\quad x > \\theta$$",
-      "note": "retagged with Single-Parameter Pareto Distribution; passage on that page",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "Solving $F(x) = p$ gives the $p$th percentile, $\\theta(1 - p)^{-1/\\alpha}$.",
+      "note": "percentile from the CDF 1-(theta/x)^alpha",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     }
    ],
@@ -4733,7 +5002,15 @@
        "page": "Variance",
        "quote": "$\\text{Var}(aX + b) = a^2 \\text{Var}(X)$ — scaling changes variance, shifts do not"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+      "note": "constant multiplier enters the variance squared",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -4818,7 +5095,15 @@
        "page": "Variance",
        "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2 = 310{,}000 - 500^2 = 310{,}000 - 250{,}000 = 60{,}000$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -4889,7 +5174,15 @@
        "page": "Variance",
        "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2 = 310{,}000 - 500^2 = 310{,}000 - 250{,}000 = 60{,}000$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -4953,7 +5246,15 @@
        "page": "Moment",
        "quote": "For a discrete variable the integral becomes $\\sum_x x^n\\,p(x)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Moment",
+      "quote": "- For a discrete $X$, the integral is the sum $\\sum_x x^n f(x)$.",
+      "note": "discrete nth moment, n=2 gives E[X^2]",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -4970,7 +5271,15 @@
        "page": "Standard Deviation",
        "quote": "$$= \\sqrt{E[X^2] - (E[X])^2}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -5098,7 +5407,15 @@
        "page": "Standard Deviation",
        "quote": "$$= \\sqrt{E[X^2] - (E[X])^2}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -5177,7 +5494,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "E[N^2] &= 0^2(0.6) + 1^2(0.3) + 2^2(0.1)"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$",
+      "note": "E[g(X)] as sum of g(x) times probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r5",
@@ -6649,7 +6974,15 @@
        "page": "Variance",
        "quote": "$\\text{Var}(aX + b) = a^2 \\text{Var}(X)$ — scaling changes variance, shifts do not"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The standard deviation is $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$. Adding $b$ moves the distribution without changing its spread.",
+      "note": "adding a constant leaves the spread unchanged; SD scales by |a|",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -6666,7 +6999,15 @@
        "page": "Linear Combinations of Random Variables",
        "quote": "Here $c_1 = 1$ and $c_2 = -1$, so the cross term picks up $2c_1c_2 = -2$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+      "note": "Var(aX) half of the requirement",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -6735,7 +7076,15 @@
        "page": "Expected Value",
        "quote": "$$E[X] = \\begin{cases} \\displaystyle\\sum_{k} k\\, f(k) & \\text{(discrete)} \\\\[6pt] \\displaystyle\\int_{-\\infty}^{\\infty} x\\, f(x)\\, dx & \\text{(continuous)} \\end{cases}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[X] = \\sum_x x\\,f(x)$$",
+      "note": "discrete expected value as sum of x times probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -6752,7 +7101,15 @@
        "page": "Discrete Random Variable",
        "quote": "Expectations are sums: $E[g(X)] = \\sum_x g(x)\\,p(x)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$E[X^2]$ is the second moment, $\\sum x^2 \\, P(X = x)$ for a discrete $X$ and $\\int x^2 f(x)\\,dx$ for a continuous $X$ with density $f$.",
+      "note": "second moment as sum of x^2 P(X=x) / integral",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -6769,7 +7126,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -7084,7 +7449,15 @@
        "page": "Covariance and Correlation Coefficient",
        "quote": "Covariance is bilinear: $\\text{Cov}(aX + bY,\\, Z) = a\\,\\text{Cov}(X, Z) + b\\,\\text{Cov}(Y, Z)$, adding a constant to either variable leaves it unchanged, and $\\text{Cov}(X, X) = \\text{Var}(X)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Covariance and Correlation Coefficient",
+      "quote": "The same expansion works in the second argument, so the covariance of two sums is the sum of the covariances of every pair of terms.",
+      "note": "bilinear expansion of covariance of two sums",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -8945,7 +9318,15 @@
        "page": "The Law of Total Probability",
        "quote": "Every term equals $P(B \\mid A_i)\\,P(A_i) = P(B \\cap A_i)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E) = P(E \\cap F) + P(E \\cap F^c)$$",
+      "note": "P(A) = P(A and B) + P(A and B^c)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -8987,7 +9368,15 @@
        "page": "Axioms of Probability",
        "quote": "Therefore $P(A^c) = 1 - P(A)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Theory",
+      "quote": "\"Neither\" is the complement of the union, so $P(\\text{neither}) = 1 - P(E \\cup F)$.",
+      "note": "neither = 1 - P(union) via De Morgan",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -9139,10 +9528,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1-r}, \\quad |r| < 1$$",
-      "note": "passage on Calculus (prerequisite page): the geometric series sum; a first term a is a constant factor",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1-r}$$",
+      "note": "infinite geometric series sum for |r|<1",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     }
    ],
@@ -9215,7 +9604,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$$= E[X^2] - \\mu^2$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -9291,10 +9688,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "a + ar + ar^2 + \\cdots + ar^{N-1} = \\frac{a\\,(1 - r^N)}{1 - r}, \\quad r \\neq 1",
-      "note": "written from OpenStax Calculus Volume 2, 5.2 Infinite Series, Geometric Series: S_k = a(1-r^k)/(1-r) for r≠1, → a/(1-r) for |r|<1 — https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series; checked in the w4 fact check",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30/w4"
+      "quote": "$$a + ar + \\cdots + ar^{N-1} = \\frac{a\\,(1 - r^N)}{1 - r}$$",
+      "note": "finite geometric series formula",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -10268,7 +10665,15 @@
        "page": "Standard Deviation",
        "quote": "$$= \\sqrt{E[X^2] - (E[X])^2}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -11113,7 +11518,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -11134,7 +11547,15 @@
        "page": "Continuous Random Variable",
        "quote": "Expectations replace sums with integrals: $E[g(X)] = \\int g(x)\\,f(x)\\,dx$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "- For a continuous $X$, the sum is the integral $\\int g(x)\\,f(x)\\,dx$.",
+      "note": "E[g(X)] for continuous X is the integral of g(x)f(x)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p-2"
@@ -11189,7 +11610,15 @@
        "page": "Set Operations",
        "quote": "De Morgan's laws relate them: $(A \\cup B)^c = A^c \\cap B^c$ and $(A \\cap B)^c = A^c \\cup B^c$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Theory",
+      "quote": "\"Neither\" is $E^c \\cap F^c = (E \\cup F)^c$, so at least one claim has probability $P(E \\cup F) = 1 - 0.75 = 0.25$.",
+      "note": "neither = complement of union, P(union) = 1 - P(neither)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -13074,10 +13503,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1-r}, \\quad |r| < 1$$",
-      "note": "passage on Calculus (prerequisite page): the geometric series sum, exactly as stated",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1-r}$$",
+      "note": "infinite geometric series sum for |r|<1",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -13425,7 +13854,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "E[X^2] &= \\int_0^1 x^2 \\cdot 3x^2\\,dx"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "- For a continuous $X$, the sum is the integral $\\int g(x)\\,f(x)\\,dx$.",
+      "note": "E[g(X)] for continuous X is the integral of g(x)f(x)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -13446,7 +13883,15 @@
        "page": "Variance",
        "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2 = 310{,}000 - 500^2 = 310{,}000 - 250{,}000 = 60{,}000$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -13468,7 +13913,15 @@
        "page": "Set Operations",
        "quote": "A \\cap B = \\{\\, \\omega : \\omega \\in A \\text{ and } \\omega \\in B \\,\\}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "An outcome $s$ belongs to $E \\cap F$ only if it is in both events, and to $E \\cup F$ if it is in at least one of them.",
+      "note": "definition of intersection as both conditions",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -15194,10 +15647,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "solve $g'(a) = 0$, confirm the type with the second derivative, and compare with the endpoints",
-      "note": "written from OpenStax Calculus Volume 1, 4.3 Maxima and Minima (Locating Absolute Extrema over a Closed Interval), 4.5 Derivatives and the Shape of a Graph (Second Derivative Test), 4.7 Applied Optimization Problems (Problem-Solving Strategy: use the constraint to write the objective as a function of one variable) — https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima ; .../4-5-derivatives-and-the-shape-of-a-graph ; .../4-7-applied-optimization-problems; checked in the w4 fact check",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30/w4"
+      "quote": "A differentiable function $g(a)$ has its maximum or minimum on an interval either at an endpoint or at a critical point, where",
+      "note": "extremes at critical points g'(a)=0 or endpoints",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -22169,10 +22622,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "A function monotone on the interval, such as an increasing linear one, has its minimum and maximum at the endpoints.…When the parameter is a probability, the feasible interval is where every probability in the model stays in $[0, 1]$.",
-      "note": "Re-quoted: taught in the rewritten page's wording",
-      "date": "2026-11-13",
-      "run": "claude/bold-gauss-49szop"
+      "quote": "A function monotone on the interval has its extremes at the endpoints. When the parameter is a probability, the interval is where every probability in the model stays in $[0, 1]$.",
+      "note": "monotone function: extreme at endpoint of feasible probability range",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     }
    ],
@@ -30953,7 +31406,15 @@
        "page": "Probability Rules",
        "quote": "P(A \\cap B) = P(A \\mid B)\\,P(B)"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Rules",
+      "quote": "$$P(E \\cap F) = P(E \\mid F)\\,P(F)$$",
+      "note": "multiplication rule, rearranged gives P(F) = P(E and F)/P(E|F)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -31044,7 +31505,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$$\\sigma = \\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -32001,7 +32470,15 @@
        "page": "Set Operations",
        "quote": "De Morgan's laws relate them: $(A \\cup B)^c = A^c \\cap B^c$ and $(A \\cap B)^c = A^c \\cup B^c$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Theory",
+      "quote": "$$(E \\cup F)^c = E^c \\cap F^c$$",
+      "note": "De Morgan's law",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -32055,7 +32532,15 @@
        "page": "Probability Rules",
        "quote": "The complement rule is the workhorse shortcut — \"at least one\" is almost always faster as $1 - P(\\text{none})$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "With $E$ \"needs a filling\" and $F$ \"needs a root canal\", which events are \"no fillings\", \"at least one of the two\" and \"neither\"?",
+      "note": "example translating these exact phrases into complement and union",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -32302,7 +32787,15 @@
        "page": "Set Operations",
        "quote": "Union means \"or\", intersection means \"and\", the complement $A^c$ means \"not $A$\", and the difference $A \\setminus B$ means \"in $A$ but not $B$\"."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "| $E$ or $F$ | union | $E \\cup F$ | in $E$, in $F$, or in both |",
+      "note": "'or' is the union, at least one occurs",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -32751,7 +33244,15 @@
        "page": "Marginal Probability Function",
        "quote": "The **marginal probability function** of $X$ is obtained from the [[Joint Probability Function]] $p(x,y)$ by summing over all values of $Y$, describing the behavior of each variable in isolation."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "$$f_X(x) = \\sum_y f(x, y)$$",
+      "note": "marginal pmf formula, sum of joint over y",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -32768,7 +33269,15 @@
        "page": "Discrete Random Variable",
        "quote": "Expectations are sums: $E[g(X)] = \\sum_x g(x)\\,p(x)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$",
+      "note": "E[g(X)] as sum of g(x) times probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -32785,7 +33294,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -32988,10 +33505,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Single-Parameter Pareto Distribution",
-      "quote": "$$F(x) = 1 - \\left(\\frac{\\theta}{x}\\right)^{\\alpha}, \\quad x > \\theta$$",
-      "note": "retagged with Single-Parameter Pareto Distribution; passage on that page",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "So the survival function is $S(x) = (\\theta/x)^{\\alpha}$ for $x > \\theta$.",
+      "note": "survival function of the single-parameter Pareto",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -34446,7 +34963,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+      "note": "constant multiplier enters the variance squared",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r6",
@@ -34463,7 +34988,15 @@
        "page": "Mixture Distribution",
        "quote": "$$E[X^m] = \\sum_{i=1}^{k} a_i\\, E[X_i^m] = E\\big[E[X^m \\mid \\Theta]\\big]$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "the variance identity half of the requirement",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -36094,7 +36627,15 @@
        "page": "Marginal Probability Function",
        "quote": "Similarly $p_Y(y) = \\sum_x p(x,y)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:",
+      "note": "marginal = sum of joint over the other variable",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -36107,7 +36648,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "E[N] &= 0(0.6) + 1(0.3) + 2(0.1) \\\\"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[X] = \\sum_x x\\,f(x)$$",
+      "note": "discrete expected value as sum of x times probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -36120,7 +36669,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "E[N^2] &= 0^2(0.6) + 1^2(0.3) + 2^2(0.1) \\\\"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$E[X^2]$ is the second moment, $\\sum x^2 \\, P(X = x)$ for a discrete $X$ and $\\int x^2 f(x)\\,dx$ for a continuous $X$ with density $f$.",
+      "note": "second moment as sum of x^2 P(X=x) / integral",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -36295,7 +36852,15 @@
        "page": "Probability Mass Function (PMF)",
        "quote": "It must satisfy $p(x) \\geq 0$ for all $x$ and $\\sum_{\\text{all } x} p(x) = 1$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Discrete Univariate Distributions",
+      "quote": "It is given by the [[Probability Mass Function (PMF)|probability mass function]] $f(k) = P(X = k)$, whose values over all $k$ add to 1:",
+      "note": "probabilities over all values add to 1",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -36823,7 +37388,15 @@
        "page": "Marginal Probability Function",
        "quote": "The **marginal probability function** of $X$ is obtained from the [[Joint Probability Function]] $p(x,y)$ by summing over all values of $Y$, describing the behavior of each variable in isolation."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:",
+      "note": "marginal = sum of joint over the other variable",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -36865,7 +37438,15 @@
        "page": "Variance",
        "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2 = 310{,}000 - 500^2 = 310{,}000 - 250{,}000 = 60{,}000$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -36882,7 +37463,15 @@
        "page": "Joint Probability Density Function",
        "quote": "$X$ and $Y$ are [[Independent Random Variables|independent]] **only if** $f(x,y) = f_X(x)f_Y(y)$ *and* the support is a rectangle."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Independent Random Variables",
+      "quote": "The variables of a joint probability function or density are independent when its support is a rectangle and it factors into a function of $x$ times a function of $y$. Each factor is then proportional to a marginal.",
+      "note": "factoring on rectangular support gives independence and proportional marginals",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r5",
@@ -37214,7 +37803,15 @@
        "page": "Venn Diagram",
        "quote": "$$P(\\text{Neither}) = 1 - P(A \\cup H) = 1 - 0.90 = 0.10$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "Two events cut the sample space into four regions: $E \\cap F$, $E \\cap F^c$, $E^c \\cap F$ and $E^c \\cap F^c$ (both, $E$ only, $F$ only, neither).",
+      "note": "partition into only A, only B, both, neither",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -37943,7 +38540,15 @@
        "page": "The Law of Total Probability",
        "quote": "Every term equals $P(B \\mid A_i)\\,P(A_i) = P(B \\cap A_i)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Rules",
+      "quote": "Each term $P(E \\mid F_i)\\,P(F_i)$ is $P(E \\cap F_i)$.",
+      "note": "law of total probability as a sum of P(E and F_i) over a partition",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -38044,7 +38649,15 @@
        "page": "Set Operations",
        "quote": "$$P(A^c \\cap B) = P(B) - P(A \\cap B) = 0.5 - 0.2 = 0.3$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E \\cap F^c) = P(E) - P(E \\cap F)$$",
+      "note": "P(A and not B) = P(A) - P(A and B)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -39705,7 +40318,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$$\\sigma = \\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -40009,7 +40630,15 @@
        "page": "Marginal Probability Function",
        "quote": "The **marginal probability function** of $X$ is obtained from the [[Joint Probability Function]] $p(x,y)$ by summing over all values of $Y$, describing the behavior of each variable in isolation."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "In a joint probability table, the marginals are the row and column totals.",
+      "note": "marginals from a joint table are row/column totals",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -40026,7 +40655,15 @@
        "page": "Discrete Random Variable",
        "quote": "Expectations are sums: $E[g(X)] = \\sum_x g(x)\\,p(x)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[X] = \\sum_x x\\,f(x)$$",
+      "note": "discrete expected value as sum of x times probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -40072,7 +40709,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "E[N^2] &= 0^2(0.6) + 1^2(0.3) + 2^2(0.1)"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E\\left[(X - \\mu)^2\\right]$$",
+      "note": "variance as expected squared deviation from the mean",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -41179,7 +41824,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Moments for Linear Combinations",
+      "quote": "With $n$ random variables, there is a term $a_i^2\\,\\text{Var}(X_i)$ for each variable and a term $2a_ia_j\\,\\text{Cov}(X_i, X_j)$ for each pair.",
+      "note": "variance of a linear combination with squared coefficients and 2ab Cov terms",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -41247,10 +41900,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "An upward-opening quadratic $g(a) = pa^2 + qa + r$ with $p > 0$ is minimized at its vertex $a = -q/(2p)$",
-      "note": "written from OpenStax Calculus Volume 1, 4.3 Maxima and Minima (Locating Absolute Extrema over a Closed Interval), 4.5 Derivatives and the Shape of a Graph (Second Derivative Test), 4.7 Applied Optimization Problems (Problem-Solving Strategy: use the constraint to write the objective as a function of one variable) — https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima ; .../4-5-derivatives-and-the-shape-of-a-graph ; .../4-7-applied-optimization-problems; checked in the w4 fact check",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30/w4"
+      "quote": "At a critical point, $g''(a) > 0$ is a minimum and $g''(a) < 0$ a maximum.",
+      "note": "second derivative test",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -41872,7 +42525,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$ — a shift $b$ moves the distribution without changing its spread."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Percentile",
+      "quote": "Multiplying a loss by a positive constant multiplies every percentile by that constant.",
+      "note": "percentiles (so the IQR) scale with the factor; with y_p=g(x_p) a shift moves quartiles equally; SD part is SD(aX+b)=|a|SD(X) on the variance page",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -42435,7 +43096,15 @@
        "page": "Variance",
        "quote": "$\\text{Var}(aX + b) = a^2 \\text{Var}(X)$ — scaling changes variance, shifts do not"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The standard deviation is $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$. Adding $b$ moves the distribution without changing its spread.",
+      "note": "adding a constant leaves the spread unchanged; SD scales by |a|",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -42461,7 +43130,15 @@
        "page": "Marginal Probability Function",
        "quote": "The **marginal probability function** of $X$ is obtained from the [[Joint Probability Function]] $p(x,y)$ by summing over all values of $Y$, describing the behavior of each variable in isolation."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:",
+      "note": "marginal = sum of joint over the other variable",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -42499,7 +43176,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -42923,11 +43608,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Discrete Univariate Distributions",
-      "quote": "The PMF must satisfy $f(k) \\geq 0$ for all $k$ and $\\sum_{k} f(k) = 1$",
-      "note": "passage on Discrete Univariate Distributions; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Probability Mass Function (PMF)",
+      "quote": "The second requirement is what solves for an unknown constant in a PMF, or for the probability of the one value a question leaves out.",
+      "note": "sum-to-1 used to get the omitted value's probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -43208,7 +43893,15 @@
        "page": "Independent Random Variables",
        "quote": "For independent random variables: $E[XY] = E[X]\\,E[Y]$ and $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "Standard deviations do **not** add: $\\text{SD}(X+Y) \\neq \\text{SD}(X) + \\text{SD}(Y)$. Add the variances, then take the square root.",
+      "note": "independent: add variances, SDs do not add",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -43225,7 +43918,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]], measuring the typical spread of a random variable $X$ around its mean in the same units as $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -43242,7 +43943,15 @@
        "page": "Probabilities for Linear Combinations",
        "quote": "$$\\mu_L = 100+200 = 300, \\qquad \\sigma_L = \\sqrt{10^2+15^2} = \\sqrt{325} \\approx 18.03$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "Square each standard deviation, add the variances, and take the square root at the end.",
+      "note": "procedure: square SDs, add variances, root",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ]
   },
@@ -43288,7 +43997,15 @@
        "page": "Standard Deviation (SD)",
        "quote": "The **standard deviation** ($\\sigma$) is the positive square root of the [[Variance]], measuring the spread of a [[Random Variable]] in the same units as the variable itself."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -43335,7 +44052,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -43656,7 +44381,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "For a sum, $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X,Y)$; the [[Covariance]] term drops out whenever $X$ and $Y$ are uncorrelated"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The covariance term drops out when $X$ and $Y$ are uncorrelated, $\\text{Cov}(X,Y) = 0$, for example when they are [[Independent Random Variables|independent]].",
+      "note": "variances of independent variables add",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -43968,7 +44701,15 @@
        "page": "Set Operations",
        "quote": "the complement $A^c$ means \"not $A$\""
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "gives the probability of \"not $E$\", $P(E^c) = 1 - P(E)$.",
+      "note": "complement rule",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -44029,7 +44770,15 @@
        "page": "Set Operations",
        "quote": "$A^c \\cap B$ is the part of $B$ that does not overlap $A$:…$$P(A^c \\cap B) = P(B) - P(A \\cap B) = 0.5 - 0.2 = 0.3$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E \\cap F^c) = P(E) - P(E \\cap F)$$",
+      "note": "the numerator P(A and not C) as the part of A outside C",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -44559,7 +45308,15 @@
        "page": "Marginal Probability Function",
        "quote": "The **marginal probability function** of $X$ is obtained from the [[Joint Probability Function]] $p(x,y)$ by summing over all values of $Y$, describing the behavior of each variable in isolation."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "In a joint probability table, the marginals are the row and column totals.",
+      "note": "marginal from a joint table by row/column totals",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -44677,10 +45434,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Binomial Distribution",
-      "quote": "$E[X] = np$ and $\\text{Var}(X) = np(1-p)$",
-      "note": "passage on Binomial Distribution: p = E[X]/n from E[X] = np, then Var = np(1−p); the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "$$E[X] = np$$",
+      "note": "mean np, solved for p given mean and n",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     }
    ],
@@ -44707,7 +45464,15 @@
        "page": "Variance",
        "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2 = 310{,}000 - 500^2 = 310{,}000 - 250{,}000 = 60{,}000$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -44765,7 +45530,15 @@
        "page": "Variance",
        "quote": "$\\text{Var}(aX + b) = a^2 \\text{Var}(X)$ — scaling changes variance, shifts do not"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "Adding $b$ moves the distribution without changing its spread.",
+      "note": "shift leaves variance unchanged",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r5",
@@ -46321,7 +47094,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -46457,7 +47238,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r6",
@@ -47012,7 +47801,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+      "note": "constant multiplier enters the variance squared",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -47723,7 +48520,15 @@
        "page": "Discrete Random Variable",
        "quote": "Expectations are sums: $E[g(X)] = \\sum_x g(x)\\,p(x)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$",
+      "note": "E[g(X)] as sum of g(x) times probability",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -47740,7 +48545,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r5",
@@ -47999,7 +48812,15 @@
        "page": "Set Operations",
        "quote": "De Morgan's laws relate them: $(A \\cup B)^c = A^c \\cap B^c$ and $(A \\cap B)^c = A^c \\cup B^c$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Set Operations",
+      "quote": "$$P(E^c \\cap F^c) = 1 - P(E \\cup F)$$",
+      "note": "neither = 1 - P(union)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -48685,7 +49506,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$ — a shift $b$ moves the distribution without changing its spread."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+      "note": "constant multiplier enters the variance squared",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -48778,7 +49607,15 @@
        "page": "Set Operations",
        "quote": "On [[Mutually Exclusive Events|disjoint]] events $A \\cap B = \\varnothing$, so $P(A \\cup B) = P(A) + P(B)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Mutually Exclusive Events",
+      "quote": "Two events $E$ and $F$ are mutually exclusive when they have no outcome in common:",
+      "note": "disjoint = no common outcome, intersection empty (formula follows)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -49307,7 +50144,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]], measuring the typical spread of a random variable $X$ around its mean in the same units as $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -49324,7 +50169,15 @@
        "page": "Independent Random Variables",
        "quote": "For independent random variables: $E[XY] = E[X]\\,E[Y]$ and $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "Standard deviations do **not** add: $\\text{SD}(X+Y) \\neq \\text{SD}(X) + \\text{SD}(Y)$. Add the variances, then take the square root.",
+      "note": "independent: add variances, SDs do not add",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -49427,7 +50280,15 @@
        "page": "Coinsurance Percentage",
        "quote": "It scales the expected payment by $\\alpha$ and the variance by $\\alpha^2$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$",
+      "note": "constant multiplier enters the variance squared",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -50467,7 +51328,15 @@
        "page": "Transformations of Random Variables",
        "quote": "A linear transformation $Y = aX + b$ gives $E[Y] = aE[X] + b$ and $\\text{Var}(Y) = a^2\\text{Var}(X)$ directly, with no integration needed."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The standard deviation is $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$. Adding $b$ moves the distribution without changing its spread.",
+      "note": "adding a constant leaves the spread unchanged; SD scales by |a|",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -50484,7 +51353,15 @@
        "page": "Uniform Discrete",
        "quote": "The variance depends only on **how many** values there are, not where the range sits — shifting a distribution never changes its spread."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The standard deviation is $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$. Adding $b$ moves the distribution without changing its spread.",
+      "note": "adding a constant leaves the spread unchanged; SD scales by |a|",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -50501,7 +51378,15 @@
        "page": "Transformations of Random Variables",
        "quote": "A linear transformation $Y = aX + b$ gives $E[Y] = aE[X] + b$ and $\\text{Var}(Y) = a^2\\text{Var}(X)$ directly, with no integration needed."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The bill is $1.1X + 50$.",
+      "note": "worked example writes fee + surcharge total as a linear function of X",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -51505,7 +52390,15 @@
        "page": "Expected Value",
        "quote": "\\displaystyle\\int_{-\\infty}^{\\infty} x\\, f(x)\\, dx & \\text{(continuous)}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "- For a continuous $X$, the sum is the integral $\\int g(x)\\,f(x)\\,dx$.",
+      "note": "E[g(X)] for continuous X is the integral of g(x)f(x)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -51742,7 +52635,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "The second form $E[X^2] - \\mu^2$ is the one to use in practice — it needs only two moments and avoids expanding a square."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Moment",
+      "quote": "So the second moment is $E[X^2] = \\text{Var}(X) + \\mu^2$.",
+      "note": "E[X^2] expressed through mean and variance, to solve for the parameter",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p-2"
@@ -51983,10 +52884,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Set Operations",
-      "quote": "De Morgan's laws relate them: $(A \\cup B)^c = A^c \\cap B^c$ and $(A \\cap B)^c = A^c \\cup B^c$.",
-      "note": "passage on Set Operations (De Morgan, with the complement rule)",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "$$(E \\cap F)^c = E^c \\cup F^c$$",
+      "note": "both occurring is the complement of the union of the 'absent' events (De Morgan), with the complement rule",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     },
     {
@@ -52382,7 +53283,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r5",
@@ -52647,7 +53556,15 @@
        "page": "Independent Random Variables",
        "quote": "For independent random variables: $E[XY] = E[X]\\,E[Y]$ and $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The covariance term drops out when $X$ and $Y$ are uncorrelated, $\\text{Cov}(X,Y) = 0$, for example when they are [[Independent Random Variables|independent]].",
+      "note": "variances of independent variables add",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -52853,7 +53770,15 @@
        "page": "Gamma",
        "quote": "For **integer** $\\alpha$ the CDF has a closed form via the [[Poisson Distribution|Poisson]] link (integrating the density by parts $\\alpha$ times):"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Calculus",
+      "quote": "A polynomial times an exponential, such as $x\\,e^{-\\lambda x}$, is integrated by parts, with $u$ the polynomial and $dv$ the exponential.",
+      "note": "integration by parts for polynomial times exponential",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -52983,7 +53908,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]]"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -53080,7 +54013,15 @@
        "page": "Covariance and Correlation Coefficient",
        "quote": "First the marginal means:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Moments for Joint Distributions",
+      "quote": "$$E[g(X, Y)] = \\sum_x \\sum_y g(x, y)\\,p(x, y)$$",
+      "note": "with g(x,y)=x, sum of values times joint probabilities",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -53148,7 +54089,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]], measuring the typical spread of a random variable $X$ around its mean in the same units as $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -53610,7 +54559,15 @@
        "page": "Marginal Probability Function",
        "quote": "Similarly $p_Y(y) = \\sum_x p(x,y)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Marginal Probability Function",
+      "quote": "For discrete $X$ and $Y$, the marginal probability function of $X$ adds the joint probability function over every value of $Y$:",
+      "note": "marginal = sum of joint over other variable",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -53669,7 +54626,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$$= E[X^2] - \\mu^2$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E\\left[(X - \\mu)^2\\right]$$",
+      "note": "variance as expected squared deviation from the mean",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -53730,7 +54695,15 @@
        "page": "Moments for Linear Combinations",
        "quote": "$$\\text{Var}(W) = \\sum_{i=1}^n a_i^2 \\,\\text{Var}(X_i)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "The covariance term drops out when $X$ and $Y$ are uncorrelated, $\\text{Cov}(X,Y) = 0$, for example when they are [[Independent Random Variables|independent]].",
+      "note": "variances of independent variables add",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -53747,7 +54720,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]], measuring the typical spread of a random variable $X$ around its mean in the same units as $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Standard Deviation",
+      "quote": "A **Standard Deviation** is the positive square root of the [[Variance|variance]] of a [[Random Variable|random variable]].",
+      "note": "definition",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -55045,10 +56026,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calculus",
-      "quote": "$\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C$, $n \\neq -1$…**Improper integrals** over $[0,\\infty)$ are essential for continuous distributions on an unbounded support:…$$\\int_0^\\infty f(x)\\,dx = \\lim_{b\\to\\infty}\\int_0^b f(x)\\,dx$$",
-      "note": "passage on Calculus (prerequisite page): power rule and the improper integral as a limit",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "A power $b^{m}$ with a negative exponent $m$ tends to 0 as $b \\to \\infty$, so the antiderivative's term at infinity drops out.",
+      "note": "improper integral of a power: term at infinity vanishes",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
      }
     }
    ],
@@ -55075,7 +56056,15 @@
        "page": "Probability Mass Function (PMF)",
        "quote": "It must satisfy $p(x) \\geq 0$ for all $x$ and $\\sum_{\\text{all } x} p(x) = 1$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Discrete Univariate Distributions",
+      "quote": "It is given by the [[Probability Mass Function (PMF)|probability mass function]] $f(k) = P(X = k)$, whose values over all $k$ add to 1:",
+      "note": "distribution assigns f(k)=P(X=k) to each value, summing to 1; nonnegativity is the next bullet",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -55452,7 +56441,15 @@
        "page": "Conditional Probability Function",
        "quote": "$$P(X = x \\mid Y = y) = \\frac{P(X = x, Y = y)}{P(Y = y)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$",
+      "note": "conditional = joint / marginal",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -56097,7 +57094,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$$\\sigma = \\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "$$E[X] = \\text{Var}(X) = \\lambda$$",
+      "note": "Poisson mean equals variance; SD = sqrt from the variance page",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -56316,7 +57321,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$$\\sigma = \\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "$$E[X] = \\text{Var}(X) = \\lambda$$",
+      "note": "Poisson mean equals variance; SD = sqrt from the variance page",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -56435,7 +57448,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "Variance is the expected squared deviation; standard deviation is its square root, restored to the original units of $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -56492,7 +57513,15 @@
        "page": "Conditional Probability Function",
        "quote": "$$P(X = x \\mid Y = y) = \\frac{P(X = x, Y = y)}{P(Y = y)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$",
+      "note": "conditional = joint / marginal",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -56509,7 +57538,15 @@
        "page": "Marginal Probability Function",
        "quote": "Similarly $p_Y(y) = \\sum_x p(x,y)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "The column total for $Y = 2$ is $f_Y(2) = 0.1 + 0.4 = 0.5$.",
+      "note": "marginal P(Y=y) as a column total of the joint table",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -57040,7 +58077,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]], measuring the typical spread of a random variable $X$ around its mean in the same units as $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -57711,7 +58756,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -57873,7 +58926,15 @@
        "page": "Conditional Probability Function",
        "quote": "$$P(X = x \\mid Y = y) = \\frac{P(X = x, Y = y)}{P(Y = y)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$",
+      "note": "conditional = joint / marginal of the conditioning variable",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -58636,7 +59697,15 @@
        "page": "Conditional Probability Function",
        "quote": "P(X = x \\mid Y = y) = \\frac{P(X = x, Y = y)}{P(Y = y)}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$",
+      "note": "conditional = joint / marginal of the conditioning variable",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -59045,7 +60114,15 @@
        "page": "Variance and Standard Deviation",
        "quote": "$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$ and $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$ — a shift $b$ moves the distribution without changing its spread."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "Adding $b$ moves the distribution without changing its spread.",
+      "note": "shift leaves variance unchanged",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r3",
@@ -59426,7 +60503,15 @@
        "page": "Probability Rules",
        "quote": "Enumerating one, two, three... claims is slow. Complement instead:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Rules",
+      "quote": "Each policy files no claim with probability $0.90$, and the policies are independent, so $P(\\text{no claims}) = 0.90^5 = 0.59049$.",
+      "note": "none over independent trials as a power, then 1 minus",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -59834,7 +60919,15 @@
        "page": "Discrete Random Variable",
        "quote": "[[Marginal Probability Function|Marginals]] are its row and column totals"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "In a joint probability table, the marginals are the row and column totals.",
+      "note": "marginals are row/column totals of the joint table",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -59939,7 +61032,15 @@
        "page": "Marginal Probability Function",
        "quote": "The **marginal probability function** of $X$ is obtained from the [[Joint Probability Function]] $p(x,y)$ by summing over all values of $Y$, describing the behavior of each variable in isolation."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional and Marginal Probability Functions",
+      "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:",
+      "note": "marginal of X sums joint over every value of Y",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",
@@ -59985,7 +61086,15 @@
        "page": "Expected Value",
        "quote": "$$E[X] = \\begin{cases} \\displaystyle\\sum_{k} k\\, f(k) & \\text{(discrete)} \\\\[6pt] \\displaystyle\\int_{-\\infty}^{\\infty} x\\, f(x)\\, dx & \\text{(continuous)} \\end{cases}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$E[X^2]$ is the second moment, $\\sum x^2 \\, P(X = x)$ for a discrete $X$ and $\\int x^2 f(x)\\,dx$ for a continuous $X$ with density $f$.",
+      "note": "second moment as sum of x^2 P(X=x) / integral",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -60002,7 +61111,15 @@
        "page": "Variance",
        "quote": "Efficient computation formula: $\\text{Var}(X) = E[X^2] - \\mu^2$ where $\\mu = E[X]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$",
+      "note": "states Var = E[X^2] - mean^2",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -60078,7 +61195,15 @@
        "page": "Probability Rules",
        "quote": "The complement rule is the workhorse shortcut — \"at least one\" is almost always faster as $1 - P(\\text{none})$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Rules",
+      "quote": "Read the other way, $P(E) = 1 - P(E^c)$. This is the faster route whenever the complement has fewer outcomes.",
+      "note": "1 minus the complement, when the complement is easier",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -60289,7 +61414,15 @@
        "page": "Standard Deviation (SD)",
        "quote": "The **standard deviation** ($\\sigma$) is the positive square root of the [[Variance]], measuring the spread of a [[Random Variable]] in the same units as the variable itself."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -60369,7 +61502,15 @@
        "page": "Axioms of Probability",
        "quote": "Therefore $P(A^c) = 1 - P(A)$. $\\square$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Rules",
+      "quote": "The probability that at least one of several events occurs is 1 minus the probability that none of them occurs.",
+      "note": "at least one = 1 - P(none)",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -60923,7 +62064,15 @@
        "page": "Probability Mass Function (PMF)",
        "quote": "A **Probability Mass Function (PMF)** gives the probability that a discrete [[Random Variable]] $X$ equals a specific value $x$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Probability Mass Function (PMF)",
+      "quote": "A **Probability Mass Function (PMF)** is the function that gives the [[Probability|probability]] that a [[Discrete Random Variable|discrete random variable]] $X$ equals each of its possible values $x$.",
+      "note": "PMF gives the probability of each value; examples add f(1)+f(2) for an event",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -62042,7 +63191,15 @@
        "page": "Covariance and Correlation Coefficient",
        "quote": "Covariance is bilinear: $\\text{Cov}(aX + bY,\\, Z) = a\\,\\text{Cov}(X, Z) + b\\,\\text{Cov}(Y, Z)$, adding a constant to either variable leaves it unchanged, and $\\text{Cov}(X, X) = \\text{Var}(X)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Covariance and Correlation Coefficient",
+      "quote": "The same expansion works in the second argument, so the covariance of two sums is the sum of the covariances of every pair of terms.",
+      "note": "bilinear expansion of covariance of two sums",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -62477,7 +63634,15 @@
        "page": "Standard Deviation",
        "quote": "**Standard Deviation** $\\sigma$ is the positive square root of [[Variance]], measuring the typical spread of a random variable $X$ around its mean in the same units as $X$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Variance and Standard Deviation",
+      "quote": "$$\\text{SD}(X) = \\sqrt{\\text{Var}(X)}$$",
+      "note": "SD is the square root of the variance",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r4",
@@ -66525,7 +67690,15 @@
        "page": "Lognormal Distribution",
        "quote": "The **Lognormal Distribution** $X \\sim \\text{Lognormal}(\\mu, \\sigma^2)$ applies when $\\ln X \\sim N(\\mu, \\sigma^2)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Lognormal Distribution",
+      "quote": "- $\\mu$ is the mean of $\\ln X$, and $\\sigma > 0$ is its standard deviation.",
+      "note": "parameters are mean and sd of ln X; the opening sentence defines ln X normal",
+      "date": "2026-12-19",
+      "run": "claude/blissful-pasteur-o2nlz1"
+     }
     },
     {
      "id": "r2",

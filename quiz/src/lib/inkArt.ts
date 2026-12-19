@@ -5,8 +5,8 @@
 //
 // It is drawn in the app's own terms: ink black and white (the redesign's
 // Ink controls) with one colour per character, taken from the same wheel the
-// exam accents step around. Every character is built on one template (the
-// same bust, head and face) with an ink outline, on the Actuarial Notes mark
+// exam accents step around. Every character is built on one template (just
+// the head, one face) with an ink outline, on the Actuarial Notes mark
 // itself, a disc with its top-right corner cut away; ears and horns rise into
 // the cut.
 //
@@ -127,8 +127,8 @@ export function inkPalette(animal: AnimalType, variant?: string): InkPalette {
 // ── Pieces ────────────────────────────────────────────────────────────────
 //
 // Every character is built the same way, which is what makes fifteen of them
-// read as one set: shoulders rising from the bottom of the plate, a head of
-// about the same size in the same place, and one face (big low eyes, a small
+// read as one set: just the head, like the Bauhaus set, about the same size in
+// the same place, and one face (big low eyes, a small
 // nose, a "w" mouth) at the same height. Animals differ by their ears,
 // markings and colour. Silhouettes carry an ink outline; markings inside them
 // don't.
@@ -164,12 +164,6 @@ const face = (d: boolean, y = FACE, noseFill: string = I.ink, dx = EDX): Shape[]
   ...when(d, [mouth(y + 7.6)]),
 ]
 
-/** Shoulders filling the bottom of the plate, cut along its edge. */
-const shoulders = (fill: string, top = 48): Shape =>
-  o(path(`M10.8 56C12.5 ${top + 2} 20 ${top} 32 ${top}S51.5 ${top + 2} 53.2 56A32 32 0 0 1 10.8 56Z`, fill))
-const chest = (fill: string): Shape => path('M25 51Q32 54 39 51Q42 57.5 38.6 63.3A32 32 0 0 1 25.4 63.3Q22 57.5 25 51Z', fill)
-/** Shoulders in the coat; `front` is kept for the two whose chest is their marking. */
-const bust = (coat: string, _front?: string): Shape[] => [shoulders(coat)]
 const HEAD = (fill: string, cy = 37, rx = 19.5, ry = 16.5): Shape => o(ell(32, cy, rx, ry, fill))
 
 // ── The characters ────────────────────────────────────────────────────────
@@ -177,7 +171,6 @@ const HEAD = (fill: string, cy = 37, rx = 19.5, ry = 16.5): Shape => o(ell(32, c
 type Draw = (p: InkPalette, d: boolean) => Shape[]
 
 const fox: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(path('M14 31L15 8.5L28.5 22Z', p.primary)), ...when(d, [path('M17.2 26L17.8 14.5L24.6 21.4Z', p.secondary)])]),
   o(path('M13 37Q13 20.5 32 20.5Q51 20.5 51 37L54.5 45.5Q45 54 32 54Q19 54 9.5 45.5L13 37Z', p.primary)),
   path('M11.6 45.2Q20 38.5 27 41.6Q30 43 32 43Q34 43 37 41.6Q44 38.5 52.4 45.2Q44.5 53.1 32 53.1Q19.5 53.1 11.6 45.2Z', p.belly),
@@ -185,7 +178,6 @@ const fox: Draw = (p, d) => [
 ]
 
 const wolf: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(path('M15 30L17.5 5L29 21Z', p.primary)), ...when(d, [path('M18.4 25L19.8 11.5L25.6 20.4Z', p.secondary)])]),
   o(path('M13 36Q13 20.5 32 20.5Q51 20.5 51 36L55.5 40.5L51.5 43L54.5 47Q44 54.5 32 54.5Q20 54.5 9.5 47L12.5 43L8.5 40.5Z', p.primary)),
   path('M19.5 45Q25.5 40.5 32 43.5Q38.5 40.5 44.5 45Q41.5 53.6 32 53.6Q22.5 53.6 19.5 45Z', p.belly),
@@ -193,7 +185,6 @@ const wolf: Draw = (p, d) => [
 ]
 
 const koala: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(circle(14, 27, 10, p.primary)), circle(14.6, 27.6, 6, p.belly)]),
   HEAD(p.primary, 38),
   ...eyes(FACE, 9),
@@ -202,7 +193,6 @@ const koala: Draw = (p, d) => [
 ]
 
 const frog: Draw = p => [
-  ...bust(p.primary, p.belly),
   ...both([o(circle(23, 29.5, 7.8, p.primary))]),
   o(ell(32, 41, 21.5, 13.5, p.primary)),
   ...both([circle(23, 29.5, 5, I.white), ...eye(23, 30, 0.9)]),
@@ -210,7 +200,6 @@ const frog: Draw = p => [
 ]
 
 const owl: Draw = p => [
-  shoulders(p.primary, 46),
   ...both([o(path('M13.5 27L12 8.5L26 19Z', p.primary))]),
   o(rect(12, 17, 40, 37, p.primary, 17)),
   ...both([o(circle(24.5, 37.5, 7.6, p.belly), 1.2)]),
@@ -227,7 +216,6 @@ const octopus: Draw = (p, d) => [
 ]
 
 const bear: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(circle(15.5, 22.5, 7.6, p.primary)), circle(15.8, 22.8, 4, p.belly)]),
   HEAD(p.primary),
   ...eyes(37.5, 8),
@@ -237,7 +225,6 @@ const bear: Draw = (p, d) => [
 ]
 
 const penguin: Draw = p => [
-  shoulders(p.primary), chest(p.belly),
   HEAD(p.primary, 36.5, 19.5, 17.5),
   path('M32 29Q26 21.5 20 26.5Q14.5 32.5 17 42Q21 52.5 32 53Q43 52.5 47 42Q49.5 32.5 44 26.5Q38 21.5 32 29Z', p.belly),
   ...eyes(),
@@ -245,7 +232,6 @@ const penguin: Draw = p => [
 ]
 
 const rabbit: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(rect(17.5, 2.5, 10, 31, p.primary, 5)), ...when(d, [rect(20, 6.5, 5, 22, p.secondary, 2.5)])]),
   HEAD(p.primary, 38.5, 19, 15.5),
   o(ell(32, 46.5, 6.5, 4.6, p.belly), 1.2),
@@ -253,7 +239,6 @@ const rabbit: Draw = (p, d) => [
 ]
 
 const cat: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(path('M12.5 32L13.5 8L28.5 21.5Z', p.primary)), ...when(d, [path('M16 26.5L16.8 14L24.5 20.8Z', p.secondary)])]),
   HEAD(p.primary, 38, 20.5, 16),
   ...both([circle(29, 45.5, 3.8, p.belly)]),
@@ -262,7 +247,6 @@ const cat: Draw = (p, d) => [
 ]
 
 const raccoon: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(path('M13 31L14 9.5L27.5 22Z', p.primary)), ...when(d, [path('M16.4 26L17 15L23.6 21.6Z', p.secondary)])]),
   o(path('M13 37Q13 20.5 32 20.5Q51 20.5 51 37L54.5 45.5Q45 54 32 54Q19 54 9.5 45.5L13 37Z', p.primary)),
   path('M10.8 38Q14 31.5 22 32Q28 32.5 32 35.5Q36 32.5 42 32Q50 31.5 53.2 38Q50 44.5 42 44.5Q36 44.5 32 41.5Q28 44.5 22 44.5Q14 44.5 10.8 38Z', p.secondary),
@@ -273,7 +257,6 @@ const raccoon: Draw = (p, d) => [
 ]
 
 const panda: Draw = (p, d) => [
-  shoulders(p.secondary), chest(p.primary),
   ...both([o(circle(15.5, 22.5, 7.6, p.secondary))]),
   HEAD(p.primary),
   ...both([ell(24.2, 38.8, 5.2, 6.6, p.secondary, 30)]),
@@ -283,7 +266,6 @@ const panda: Draw = (p, d) => [
 ]
 
 const dragon: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   ...both([o(path('M18.5 25Q10 15 12 5Q19 14 26 21Z', p.secondary))]),
   HEAD(p.primary),
   o(ell(32, 46, 10, 6.5, p.primary), 1.2),
@@ -292,7 +274,6 @@ const dragon: Draw = (p, d) => [
 ]
 
 const unicorn: Draw = (p, d) => [
-  ...bust(p.primary, p.belly),
   o(path('M31 21Q11 17 8.5 33Q7 46 14 56Q14 47 16 42Q11 47 11.5 41Q13 33 19 30Q23 26 31 25Z', p.secondary)),
   ...both([o(path('M18 29L20 12.5L28 22.5Z', p.primary)), ...when(d, [path('M20.6 24.5L21.6 17L25.4 22Z', p.belly)])]),
   o(path('M28.6 23L32 2.5L35.4 23Z', I.yellow)),
@@ -303,7 +284,6 @@ const unicorn: Draw = (p, d) => [
 ]
 
 const phoenix: Draw = p => [
-  shoulders(p.primary),
   ...both([o(path('M27 23Q17 17 17.5 6Q24 13 30 21Z', p.secondary))]),
   o(path('M32 23Q26.5 13 32 2Q37.5 13 32 23Z', I.yellow)),
   HEAD(p.primary),
@@ -368,19 +348,28 @@ export function inkWornShapes(animal: AnimalType, worn: Worn, detail = true): Sh
 
 const HAT_HEIGHT = 21
 
-function hatRoom(a: AccessoryAnchor): number {
-  const top = a.crownY - HAT_HEIGHT * (a.hatScale ?? 1)
-  return Math.min(0.9, (64 - 3.5) / (64 - top))
+/** How far up each head reaches, ears, horns and crests included. Its bottom is its anchor's neckY. */
+const TOP: Record<AnimalType, number> = {
+  fox: 8.5, koala: 17, frog: 21.5, owl: 8.5, wolf: 5, octopus: 12, bear: 15, penguin: 19,
+  rabbit: 2.5, cat: 8, raccoon: 9.5, panda: 15, dragon: 5, unicorn: 2.5, phoenix: 2,
+}
+const BOTTOM: Partial<Record<AnimalType, number>> = { octopus: 58 }
+/** The widest heads, whose ears would meet the plate's edge, stay smaller. */
+const MAX_SCALE: Partial<Record<AnimalType, number>> = { koala: 0.96, bear: 1, panda: 1, raccoon: 1.04, wolf: 1.04, fox: 1.06 }
+
+/** Fit the head (and its hat) into the plate, centred, no larger than 1.1×. */
+export function inkFrame(animal: AnimalType, worn: Worn = {}): string {
+  const a = INK_ANCHORS[animal]
+  const top = Math.min(TOP[animal], worn.hat ? a.crownY - HAT_HEIGHT * (a.hatScale ?? 1) : Infinity)
+  const bottom = BOTTOM[animal] ?? a.neckY
+  const scale = +Math.min(MAX_SCALE[animal] ?? 1.1, 54 / (bottom - top)).toFixed(3)
+  return `translate(32 32) scale(${scale}) translate(-32 ${-+((top + bottom) / 2).toFixed(2)})`
 }
 
-/** A whole icon: the mark, the head upright on it, and what it wears. */
+/** A whole icon: the mark, the head on it, and what it wears. */
 export function inkIconShapes(animal: AnimalType, p: InkPalette, worn: Worn = {}, detail = true): Shape[] {
   const head = [...inkShapes(animal, p, detail), ...inkWornShapes(animal, worn, detail)]
-  const room = worn.hat ? hatRoom(INK_ANCHORS[animal]) : 1
-  return [
-    markPlate(p.ground),
-    ...(room === 1 ? head : [group(head, { transform: `translate(32 64) scale(${room}) translate(-32 -64)` })]),
-  ]
+  return [markPlate(p.ground), group(head, { transform: inkFrame(animal, worn) })]
 }
 
 export { ANIMAL_TYPES as INK_ANIMALS }

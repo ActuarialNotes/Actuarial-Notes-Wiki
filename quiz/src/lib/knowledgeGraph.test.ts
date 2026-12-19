@@ -35,6 +35,8 @@ describe('buildKnowledgeGraph', () => {
     ])
     expect(g.paths).toEqual(['Concepts/A.md', 'Concepts/B.md', 'Concepts/C.md'])
     expect(g.links).toEqual([0, 1, 1, 2])
+    // A and B link each other; only B links C.
+    expect(g.dir).toEqual([3, 1])
   })
 
   it('skips embeds, self-links and pages that are not nodes', () => {

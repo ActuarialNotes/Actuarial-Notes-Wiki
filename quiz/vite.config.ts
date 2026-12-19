@@ -718,9 +718,9 @@ async function collectKnowledgeGraph() {
       if (isResourcePage(repoPath, markdown)) pages.push({ path: repoPath, markdown })
     }
   }
-  const { paths, links } = buildKnowledgeGraph(pages)
+  const { paths, links, dir } = buildKnowledgeGraph(pages)
   const { x, y } = layoutGraph(paths.length, links)
-  return { paths, x, y, links }
+  return { paths, x, y, links, dir }
 }
 
 function knowledgeGraphPlugin(): Plugin {

@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Plus, Search, X } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Network, Plus, Search, X } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -46,6 +46,17 @@ import {
   readView,
   type GraphGroup,
 } from '@/lib/knowledgeGraph'
+import {
+  CENTRALITY_ABOUT,
+  CENTRALITY_LABEL,
+  CENTRALITY_METRICS,
+  formatScore,
+  graphCentrality,
+  rankBy,
+  readMetric,
+  relativeScores,
+  type CentralityMetric,
+} from '@/lib/graphCentrality'
 import { cn } from '@/lib/utils'
 
 interface ExamChoice {
@@ -58,6 +69,8 @@ interface ExamChoice {
 
 const ROW = 'flex min-h-12 w-full items-center gap-3 border-b border-border px-4 py-2.5 text-left text-[15px] last:border-b-0 hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 const ROUND_BUTTON = 'flex h-11 w-11 items-center justify-center bg-ground text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
+/** How many concepts the analysis lists and names on the map. */
+const ANALYSIS_TOP = 10
 const TOP_BUTTON = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 export default function KnowledgeGraph() {
@@ -171,6 +184,24 @@ export default function KnowledgeGraph() {
   }, [exam, levels, groups, focusGroup])
   const pickGroup = (k: number | null) => update(p => { p.delete('node'); if (k === null) p.delete('group'); else p.set('group', String(k)) })
 
+  // ─── Centrality analysis (lib/graphCentrality.ts): `?analyze=<measure>` ────
+  const metric = readMetric(params.get('analyze'))
+  const centrality = useMemo(
+    () => metric ? graphCentrality(graph.paths.length, nodes.filter(i => !faded.has(i)), graph.links, graph.dir) : null,
+    // Worked out once a map, not once a measure: switching measures reuses it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [metric !== null, nodes, faded],
+  )
+  const analysis = useMemo(() => {
+    if (!metric || !centrality) return null
+    const pool = nodes.filter(i => !faded.has(i) && nodeKind(graph.paths[i]) === 'concept' && (focusGroup === null || groupOf[i] === focusGroup))
+    const scores = centrality[metric]
+    const ranked = rankBy(scores, pool, i => nodeName(graph.paths[i]))
+    const top = ranked.slice(0, ANALYSIS_TOP).filter(i => scores[i] > 0)
+    return { scores, top, score: relativeScores(scores, pool) }
+  }, [metric, centrality, nodes, faded, focusGroup, groupOf])
+  const setMetric = (m: CentralityMetric | null) => update(p => { if (m === null) p.delete('analyze'); else p.set('analyze', m) })
+
   // ─── Find a concept ───────────────────────────────────────────────────────
   const [finding, setFinding] = useState(false)
   const [query, setQuery] = useState('')
@@ -272,6 +303,19 @@ export default function KnowledgeGraph() {
             profile={false}
             desk
           >
+            <button
+              type="button"
+              aria-pressed={metric !== null}
+              onClick={() => setMetric(metric ? null : 'leverage')}
+              className={cn(
+                'flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                metric ? 'bg-pick text-pick-foreground' : 'hover:bg-foreground/[0.06]',
+              )}
+              data-testid="knowledge-graph-analyze"
+            >
+              <Network className="h-5 w-5" aria-hidden />
+              <span className="sr-only sm:not-sr-only">Analyze</span>
+            </button>
             <button type="button" aria-label="Find a concept" className={TOP_BUTTON} onClick={() => setFinding(true)} data-testid="knowledge-graph-find-open">
               <Search className="h-5 w-5" aria-hidden />
             </button>
@@ -340,6 +384,7 @@ export default function KnowledgeGraph() {
           groupOf={groupOf}
           clustered={clustered}
           focusGroup={focusGroup}
+          emphasis={analysis ? { score: analysis.score, top: analysis.top } : null}
         />
         {nodes.length === 0 && (
           <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-muted-foreground">No concepts to show.</p>
@@ -349,6 +394,19 @@ export default function KnowledgeGraph() {
           <button type="button" aria-label="Zoom out" className={cn(ROUND_BUTTON, 'border-t border-border')} onClick={() => canvas.current?.zoomOut()}><Minus className="h-5 w-5" /></button>
           <button type="button" aria-label="Fit to screen" className={cn(ROUND_BUTTON, 'border-t border-border')} onClick={() => canvas.current?.fit()}><Maximize2 className="h-4 w-4" /></button>
         </div>
+        {selected === null && metric && analysis && (
+          <AnalysisPanel
+            metric={metric}
+            scores={analysis.scores}
+            top={analysis.top}
+            levels={levels}
+            today={today}
+            scope={focusGroup !== null ? groups[focusGroup].name : exam?.label ?? null}
+            onMetric={setMetric}
+            onPick={pick}
+            onClose={() => setMetric(null)}
+          />
+        )}
         {selected !== null && (
           <NodeCard
             node={selected}
@@ -366,7 +424,7 @@ export default function KnowledgeGraph() {
         )}
       </div>
 
-      {selected === null && bar && exam && (
+      {selected === null && !metric && bar && exam && (
         <div className="flex flex-col gap-2.5 border-t-[1.5px] border-foreground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6" data-testid="knowledge-graph-foot">
           {groups.length > 1 && (
             <div
@@ -407,6 +465,80 @@ export default function KnowledgeGraph() {
         </div>
       )}
     </div>
+  )
+}
+
+/** Centrality analysis at the foot of the map: the measures as chips, what the chosen one finds,
+ *  and the concepts it ranks highest, each a row that picks it on the map. */
+function AnalysisPanel({
+  metric, scores, top, levels, today, scope, onMetric, onPick, onClose,
+}: {
+  metric: CentralityMetric
+  scores: Float64Array
+  top: readonly number[]
+  levels: readonly MasteryState[]
+  today: ReadonlySet<number>
+  /** What was analysed: the exam, or the learning objective picked. */
+  scope: string | null
+  onMetric: (m: CentralityMetric) => void
+  onPick: (node: number) => void
+  onClose: () => void
+}) {
+  const about = CENTRALITY_ABOUT[metric]
+  const max = top.length > 0 ? scores[top[0]] : 0
+  return (
+    <section
+      aria-label="Centrality analysis"
+      className="absolute inset-x-3 bottom-3 flex max-h-[min(55%,32rem)] flex-col gap-3 rounded-3xl border-[1.5px] border-foreground bg-ground px-[18px] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:bottom-4 lg:left-auto lg:right-4 lg:max-h-[calc(100%-12rem)] lg:w-[400px]"
+      data-testid="knowledge-graph-analysis"
+    >
+      <div className="flex shrink-0 items-center gap-2">
+        <h2 className="min-w-0 flex-1 truncate text-[17px] font-bold">
+          Centrality{scope && <span className="font-normal text-muted-foreground"> · {scope}</span>}
+        </h2>
+        <button type="button" aria-label="Close analysis" onClick={onClose} className="-mr-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]">
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+      <div role="radiogroup" aria-label="Measure" className="-mx-[18px] flex shrink-0 gap-2 overflow-x-auto px-[18px] pb-1 lg:flex-wrap lg:overflow-visible">
+        {CENTRALITY_METRICS.map(m => (
+          <button
+            key={m}
+            type="button"
+            role="radio"
+            aria-checked={metric === m}
+            className={cn(inkChip(metric === m), 'shrink-0 whitespace-nowrap')}
+            onClick={() => onMetric(m)}
+            ref={metric === m ? el => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
+            data-testid={`knowledge-graph-metric-${m}`}
+          >
+            {CENTRALITY_LABEL[m]}
+          </button>
+        ))}
+      </div>
+      <p className="shrink-0 text-[15px]">
+        <span className="font-bold">{about.finds}.</span> {about.how}
+      </p>
+      {top.length === 0 ? (
+        <p className="text-[15px] text-muted-foreground">No concept on this map has a link to measure.</p>
+      ) : (
+        <ol className="-mx-[18px] min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-border" data-testid="knowledge-graph-ranking">
+          {top.map((i, rank) => (
+            <li key={i}>
+              <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(i)} data-result>
+                <span className="w-5 shrink-0 text-right text-[13px] tabular-nums text-muted-foreground">{rank + 1}</span>
+                <NodeMark node={i} levels={levels} today={today} />
+                <span className="min-w-0 flex-1 truncate">{nodeName(graph.paths[i])}</span>
+                <span className="hidden h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-foreground/10 sm:block" aria-hidden>
+                  <span className="block h-full bg-foreground" style={{ width: `${max > 0 ? (scores[i] / max) * 100 : 0}%` }} />
+                </span>
+                <span className="w-12 shrink-0 text-right text-[14px] font-semibold tabular-nums">{formatScore(metric, scores[i])}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   )
 }
 

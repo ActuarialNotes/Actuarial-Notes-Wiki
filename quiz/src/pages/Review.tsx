@@ -343,9 +343,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const fixRows = resultRows(session.questions, states, toFix)
   const rightRows = resultRows(session.questions, states, state => state === 'correct')
 
-  // Level-ups the quiz produced. Every one is a row under "Levelled up"; the
-  // full-screen ceremony is kept for a card collected for the first time and
-  // for a concept reaching Level 3 (lib/sessionResults.ts).
+  // Level-ups the quiz produced. Every one is a row under "Levelled up" and a
+  // card in the full-screen ceremony (lib/sessionResults.ts).
   const moves = levelledUp(session.masteryTransitions)
   const ceremony = ceremonyMoves(session.masteryTransitions)
 

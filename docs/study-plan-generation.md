@@ -261,6 +261,13 @@ it is fresh for the concept's level (`isFreshFor`: a day at New, 3 days at Level
 answered recently stayed first in Learn and held up every concept after it. See
 [Concept Learning Progression](concept-learning-progression.md), "What an answer counts for".
 
+Since 2026-12-19 the session covers a concept with a question that **mainly tests it** whenever one
+would move it today, a miss included; a question that only tags the concept (a side credit) covers
+it only when none does (`coverLinks` in `drawSessionQuiz`). Present Value is tagged on 106 FM
+questions and the topic of one: before this, a Learn step on Present Value was often "covered" by a
+duration or annuity question, or by an old miss on one, which a reader learning Present Value had
+no way to answer, so the concept never moved.
+
 ## Fresh questions on a re-launch
 
 The greedy cover is deterministic, so on its own a second launch of the same plan would hand

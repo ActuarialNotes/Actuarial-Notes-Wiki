@@ -403,6 +403,7 @@ export default function Community() {
           selected={at ?? hover}
           onPickMark={pickMark}
           onPickCity={h => chooseHome(h)}
+          controlsClassName="bottom-9 lg:bottom-2.5"
           className="h-[46dvh] rounded-none border-x-0 border-b-0 sm:h-[46dvh] lg:h-dvh lg:border-y-0 lg:border-l"
         />
         <MapEdge

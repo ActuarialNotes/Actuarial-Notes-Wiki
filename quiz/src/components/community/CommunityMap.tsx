@@ -123,6 +123,8 @@ export interface CommunityMapProps {
   selected?: string | null
   /** A mark tapped: the list narrows to that city. */
   onPickMark?: (label: string) => void
+  /** Classes for the zoom controls' corner, to lift them clear of a sheet laid over the map's foot. */
+  controlsClassName?: string
   /** One place to show, from a popup's View in map; the map flies there and pins it. */
   focus?: MapFocus | null
   /** Back from the place to the city or the globe. */
@@ -158,7 +160,7 @@ const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, onPickMark, focus = null, onClearFocus, onCollapse, mini = false, className }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, onPickMark, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -660,7 +662,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           </button>
         )}
       </div>
-      <div className="absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2" style={full ? { bottom: 'max(10px, env(safe-area-inset-bottom))' } : undefined}>
+      <div className={cn("absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2", !full && controlsClassName)} style={full ? { bottom: 'max(10px, env(safe-area-inset-bottom))' } : undefined}>
         {ui.moved && (
           <button
             type="button"

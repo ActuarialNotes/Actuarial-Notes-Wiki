@@ -69,6 +69,16 @@ Choosing one moves the sheet to its second step, which asks only what changes th
 
 The candidate attestation is made once, at submission, as on the real project.
 
+### The Exams menu on Apply
+
+Apply's Projects card holds an **Exams** row ("3 exams", 2026-12-19) for an
+account Projects is open to, in the full card and the Coming soon one alike. It
+opens a popup, *Choose an exam*: every exam with projects, its logo, name and
+number of briefs. A choice goes to `/project?exam=<programme id>`
+(`projectExamRoute` in `lib/apply.ts`), where the page shows only that exam's
+briefs under a line naming it with **All exams** beside it, and **New project**
+offers only its briefs. An id no programme has is ignored (`resolveProjectExam`).
+
 ## An attempt's views
 
 An attempt is one page, `pages/Project/ProjectAttempt.tsx`. While it is open it is entered

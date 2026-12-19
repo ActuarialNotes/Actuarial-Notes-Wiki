@@ -217,8 +217,11 @@ export function NewProjectDialog({
   attempts,
   owner,
   initialBrief = null,
+  programmes = PROJECT_PROGRAMMES,
   onClose,
 }: {
+  /** The exams whose briefs it offers: one, when the Projects page is narrowed to an exam. */
+  programmes?: readonly ProjectProgramme[]
   /** Open on this brief's second step: the brief's own page starts a project from here. */
   initialBrief?: ProjectCase | null
   /** The reader's attempts, newest first — which briefs are under way, and whose data can be drawn again. */
@@ -259,7 +262,7 @@ export function NewProjectDialog({
   if (!brief) {
     return (
       <ProjectDialog title="New project" wide onClose={onClose}>
-        {PROJECT_PROGRAMMES.map(p => (
+        {programmes.map(p => (
           <ProgrammeGroup key={p.id} programme={p} attempts={attempts} onSelect={choose} />
         ))}
       </ProjectDialog>

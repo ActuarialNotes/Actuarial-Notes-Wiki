@@ -14,14 +14,17 @@
 // (lib/places.ts).
 
 import { useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { Calculator, FlaskConical, Users, Workflow as WorkflowIcon } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Calculator, FlaskConical, GraduationCap, Users, Workflow as WorkflowIcon } from 'lucide-react'
 import { ApplyRow, CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { GROUND } from '@/components/ui/OutlineCard'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { ListPanel, ListRow } from '@/components/ui/ListPanel'
+import { ExamLogo } from '@/components/ExamLogo'
 import { PROJECT_PROGRAMMES, programmeOf } from '@/data/projects'
 import { projectCase } from '@/data/pcpaProjects'
 import { useAuth } from '@/hooks/useAuth'
@@ -34,7 +37,7 @@ import { useWorkflows } from '@/hooks/useWorkflows'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
-import { openAttempts, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
+import { openAttempts, projectExamRoute, projectExamsCount, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
 import { useTeamProjects } from '@/hooks/useTeamProjects'
@@ -115,6 +118,63 @@ function TeamProjectPicture({ title, concepts, photo }: { title: string; concept
   )
 }
 
+/**
+ * What the Projects card holds under its heading, each part apart: the
+ * attempt in progress, the reader's cohort, and **Exams**, which opens a menu
+ * of the exams there are projects for and goes to the one chosen.
+ */
+function ProjectsBody({ team, exams, children }: { team: HomeTeam | null; exams: boolean; children?: ReactNode }) {
+  const parts = [
+    children || null,
+    team ? <TeamProjectRow key="team" team={team} /> : null,
+    exams ? <ProjectExamsRow key="exams" /> : null,
+  ].filter(Boolean)
+  return (
+    <div className="flex flex-col">
+      {parts.map((part, i) => (
+        <div key={i} className={cn(i > 0 && 'mt-3.5 border-t border-border pt-3.5')}>{part}</div>
+      ))}
+    </div>
+  )
+}
+
+/** The Exams row and its menu: every exam with projects, each opening its briefs. */
+function ProjectExamsRow() {
+  const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
+  return (
+    <>
+      <ApplyRow
+        onClick={() => setOpen(true)}
+        leading={<GraduationCap className="h-5 w-5 shrink-0" aria-hidden />}
+        label="Exams"
+        value={projectExamsCount(PROJECT_PROGRAMMES.length)}
+        className="min-h-0 font-semibold"
+        testId="apply-project-exams"
+      />
+      {open && (
+        <Popup onClose={() => setOpen(false)} label="Choose an exam">
+          <PopupTitle className="mb-1">Choose an exam</PopupTitle>
+          <p className="mb-4 text-[15px]">Pick the exam you want to do a project for.</p>
+          <ListPanel>
+            {PROJECT_PROGRAMMES.map(p => (
+              <ListRow
+                key={p.id}
+                onClick={() => { setOpen(false); navigate(projectExamRoute(p.id)) }}
+                leading={<ExamLogo examKey={p.examKey} size="md" />}
+                title={p.label}
+                subtitle={p.name}
+                meta={p.briefs.length === 1 ? '1 brief' : `${p.briefs.length} briefs`}
+                data-testid="apply-project-exam"
+              />
+            ))}
+          </ListPanel>
+        </Popup>
+      )}
+    </>
+  )
+}
+
 function ProjectsCard({ examKey, team }: { examKey: string; team: HomeTeam | null }) {
   const { user } = useAuth()
   const userId = user?.id ?? null
@@ -130,23 +190,19 @@ function ProjectsCard({ examKey, team }: { examKey: string; team: HomeTeam | nul
 
   return (
     <PlaceCard to="/project" icon={FlaskConical} title="Projects" count={projectsCount(open.length, briefs)} testId="apply-projects">
-      {(latest && brief) || team ? (
-        <div className="flex flex-col gap-3.5">
-          {latest && brief && (
-            <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">
-              <span className="truncate text-base font-semibold">{brief.title}</span>
-              <StepBar overview={attemptOverview(latest, brief, recordTally(latest))} size="sm" />
-            </Link>
-          )}
-          {latest && brief && team && <div className="border-t border-border" aria-hidden />}
-          {team && <TeamProjectRow team={team} />}
-        </div>
-      ) : null}
+      <ProjectsBody team={team} exams>
+        {latest && brief && (
+          <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">
+            <span className="truncate text-base font-semibold">{brief.title}</span>
+            <StepBar overview={attemptOverview(latest, brief, recordTally(latest))} size="sm" />
+          </Link>
+        )}
+      </ProjectsBody>
     </PlaceCard>
   )
 }
 
-function ProjectsComingSoon({ examKey, examLabel, team }: { examKey: string | null; examLabel: string | null; team: HomeTeam | null }) {
+function ProjectsComingSoon({ examKey, examLabel, team, exams }: { examKey: string | null; examLabel: string | null; team: HomeTeam | null; exams: boolean }) {
   const { isPro } = useSubscription()
   const [open, setOpen] = useState(false)
   return (
@@ -159,7 +215,7 @@ function ProjectsComingSoon({ examKey, examLabel, team }: { examKey: string | nu
         count=""
         testId="apply-projects-soon"
       >
-        {team ? <TeamProjectRow team={team} /> : null}
+        {team || exams ? <ProjectsBody team={team} exams={exams} /> : null}
       </PlaceCard>
       {open && <ProjectPreview examKey={examKey} examLabel={examLabel} isPro={isPro} onClose={() => setOpen(false)} />}
     </>
@@ -228,7 +284,7 @@ function Projects({ projects, team }: { projects: boolean; team: HomeTeam | null
   const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
   return projects && activeKey && hasProject
     ? <ProjectsCard examKey={activeKey} team={team} />
-    : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} team={team} />
+    : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} team={team} exams={projects} />
 }
 
 export default function Apply() {

@@ -135,6 +135,22 @@ test.describe('projects, on Apply', () => {
     await expect(page.getByTestId('apply-projects-count')).toHaveText('3 briefs')
   })
 
+  test('chooses the exam to do a project for from Exams, inside the Projects card', async ({ page }) => {
+    await signIn(page, { examProgress: [{ exam_id: 'SRM', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/apply')
+    const exams = page.getByTestId('apply-projects-soon').getByTestId('apply-project-exams')
+    await expect(exams).toContainText('3 exams')
+    await exams.click()
+    const menu = page.getByRole('dialog', { name: 'Choose an exam' })
+    await expect(menu.getByTestId('apply-project-exam')).toHaveCount(3)
+    await menu.getByTestId('apply-project-exam').filter({ hasText: 'Exam FM' }).click()
+    await expect(page).toHaveURL(/\/project\?exam=exam-fm$/)
+    await expect(page.getByTestId('projects-exam-scope')).toContainText('Exam FM projects')
+    await expect(page.getByRole('region', { name: 'Exam P projects' })).toHaveCount(0)
+    await page.getByTestId('projects-exam-scope').getByRole('link', { name: 'All exams' }).click()
+    await expect(page.getByRole('region', { name: 'Exam P projects' })).toBeVisible()
+  })
+
   test('keeps a reader without Pro to the briefs', async ({ page }) => {
     await signIn(page, { examProgress: PCPA })
     await page.goto('/apply')

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { CheckCheck, Play, Plus, TrendingUp } from 'lucide-react'
+import { CheckCheck, Network, Play, Plus, TrendingUp } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { filterQuestions } from '@/lib/parser'
@@ -31,6 +31,7 @@ import { studyGuideChoices, type StudyGuideChoice } from '@/lib/examMenu'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { ExamLogo } from '@/components/ExamLogo'
 import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { conceptGraphHref } from '@/lib/knowledgeGraph'
 
 /**
  * The concept action menu — the one menu a concept's actions live on, wherever
@@ -291,6 +292,7 @@ export function ConceptActionMenu({
           {guideChoices.length > 0 && (
             <StudyGuideRow
               choices={guideChoices}
+              graphHref={entry.kind === 'concept' ? conceptGraphHref(entry.name, guideChoices[0]?.examKey) : null}
               onOpen={href => { onClose(); closePopup(); routerNavigate(href) }}
             />
           )}
@@ -418,20 +420,27 @@ function shortExam(label: string): string {
   return /^\d/.test(rest) ? label : rest
 }
 
+/** A pill under Open in Study Guide: another exam's guide, or the knowledge graph. */
+const GUIDE_PILL = 'inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-foreground/25 pl-1.5 pr-3 text-[15px] font-semibold transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
 /**
  * Open in Study Guide: the row opens the likeliest guide, its logo the row's
  * icon and its name the row's value; a page on more than one exam lists the
- * others under it, each opening its own guide.
+ * others under it, each opening its own guide, and a concept's last pill
+ * opens it on the knowledge graph.
  */
 function StudyGuideRow({
   choices,
+  graphHref,
   onOpen,
 }: {
   choices: StudyGuideChoice[]
+  graphHref: string | null
   onOpen: (href: string) => void
 }) {
   const [first, ...rest] = choices
   if (!first) return null
+  const pills = rest.length > 0 || graphHref !== null
   return (
     <div role="group" aria-label="Open in Study Guide">
       <button
@@ -444,9 +453,9 @@ function StudyGuideRow({
       >
         <span className={ACTION_MENU_ICON}><ExamLogo examKey={first.examKey} size="xs" /></span>
         <span className="flex-1 whitespace-nowrap text-left">Open in Study Guide</span>
-        {rest.length > 0 && <span className={ACTION_MENU_VALUE}>{shortExam(first.label)}</span>}
+        {pills && <span className={ACTION_MENU_VALUE}>{shortExam(first.label)}</span>}
       </button>
-      {rest.length > 0 && (
+      {pills && (
         <div className="-mt-1 flex flex-wrap gap-2 pb-3 pl-12 pr-4">
           {rest.map(c => (
             <button
@@ -455,12 +464,25 @@ function StudyGuideRow({
               role="menuitem"
               aria-label={`Open in Study Guide: ${c.label}`}
               onClick={() => onOpen(c.href)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-foreground/25 pl-1.5 pr-3 text-[15px] font-semibold transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={GUIDE_PILL}
             >
               <ExamLogo examKey={c.examKey} size="xs" />
               {shortExam(c.label)}
             </button>
           ))}
+          {graphHref && (
+            <button
+              type="button"
+              role="menuitem"
+              data-testid="open-in-knowledge-graph"
+              aria-label="Open in Knowledge graph"
+              onClick={() => onOpen(graphHref)}
+              className={GUIDE_PILL}
+            >
+              <Network className="h-4 w-4" aria-hidden="true" />
+              Knowledge graph
+            </button>
+          )}
         </div>
       )}
     </div>

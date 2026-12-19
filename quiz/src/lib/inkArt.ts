@@ -5,9 +5,10 @@
 //
 // It is drawn in the app's own terms: ink black and white (the redesign's
 // Ink controls) with one colour per character, taken from the same wheel the
-// exam accents step around, every head shown whole and upright, on the
-// Actuarial Notes mark itself, a disc with its top-right corner cut away. The
-// head sits over the cut, the way the letters sit in the logo.
+// exam accents step around. Every character is built on one template (the
+// same bust, head and face) with an ink outline, on the Actuarial Notes mark
+// itself, a disc with its top-right corner cut away; ears and horns rise into
+// the cut.
 //
 // Same Shape data as lib/cosmeticArt.ts. Items reuse its drawings, recoloured
 // into this set (`inkWornShapes`). Every colour is one of `INK`. Not wired in yet.

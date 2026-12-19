@@ -163,8 +163,8 @@ export function easeTimeAt(curve: readonly [number, number, number, number], pro
 /** A sound in the fill: when, from the list coming into view, and which cue. */
 export interface ConceptFillSound {
   atMs: number
-  /** A crank's tooth as the square rises, a hard click as a new level lands, the pencil as its check appears. */
-  cue: 'crank' | 'levelClick' | 'tick'
+  /** A crank's tooth as the square rises, a hard click and the level-up chime (`levelUpStep`, a rung higher each time) as a new level lands, the pencil as its check appears. */
+  cue: 'crank' | 'levelClick' | 'levelUpStep' | 'tick'
 }
 
 /** One row's part in the fill. */
@@ -210,6 +210,7 @@ export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length
     }
     if (up) {
       sounds.push({ atMs: landMs, cue: 'levelClick' })
+      sounds.push({ atMs: landMs, cue: 'levelUpStep' })
       sounds.push({ atMs: landMs + CONCEPT_TICK_AFTER_MS, cue: 'tick' })
     }
     steps.push({ row: i, startMs, landMs, from, to, levelUp: up, sounds })

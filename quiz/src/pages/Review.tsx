@@ -702,7 +702,7 @@ const CONCEPT_ROWS_SHOWN = 5
  * the rows shown play in turn (`conceptFillPlan`): each square fills from
  * where the concept stood to where it stands, its gain popping in, a crank's
  * tooth clicking each twelfth it climbs; a level up fills to the top, then
- * the new level's square pops in over it on a hard click (`levelClick`) and its
+ * the new level's square pops in over it on a hard click (`levelClick`) and the level-up chime (`levelUpStep`, climbing a rung per level up) and its
  * check after on the pencil `tick`. Each sound is timed to its animation.
  * `onPlayed` says when the last has settled, so the syllabus counts after.
  * A reader who asked for less motion sees the end at once, in silence.
@@ -722,7 +722,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
   const [inView, setInView] = useState(false)
   const [playing, setPlaying] = useState(false)
   const listRef = useRef<HTMLUListElement>(null)
-  const { play } = useSoundEffects()
+  const { play, resetCombo } = useSoundEffects()
   const played = useRef(false)
 
   useEffect(() => {
@@ -750,6 +750,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
     if (!playing || played.current) return
     played.current = true
     const timers: number[] = []
+    resetCombo('levelUpStep')
     const frame = window.requestAnimationFrame(() => {
       for (const step of plan.steps) {
         for (const sound of step.sounds) timers.push(window.setTimeout(() => play(sound.cue), sound.atMs))

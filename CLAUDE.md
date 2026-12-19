@@ -722,8 +722,10 @@ before touching that area**:
   Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
   reader's level squares and the wiki links between them, on one canvas that is the whole screen
   (`components/learn/KnowledgeGraphCanvas.tsx`; simplified 2026-12-19). The exam is the exam in
-  focus, changed through the exam switcher in the top row, beside Find and **More** (two switches:
-  Whole vault, `?view=everything`, and Resources, `?res=1`). The foot says how much of the exam is
+  focus, changed through the exam switcher in the top row, beside Find and **More** (three switches:
+  Whole vault, `?view=everything`, Resources, `?res=1`, and Learning objectives, on unless `?groups=0`).
+  The exam's **learning objectives are its subgroups**: each gathered into a region of its own,
+  outlined and named, and a row of chips at the foot that picks one (`?group=<n>`; `graphGroups`). The foot says how much of the exam is
   learned; a concept tapped is centred, its neighbours named, and one card gives Read and Practice.
   The most-linked concepts are named at rest. The layout is computed at build time into
   `virtual:concept-graph` (`layoutGraph` in `lib/knowledgeGraph.ts`, pure and tested) and settles

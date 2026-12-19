@@ -67,4 +67,23 @@ test.describe('knowledge graph', () => {
     await expect(card.getByRole('heading', { level: 2 })).toHaveText(first!)
     await expect(page.getByTestId('knowledge-graph-node-back')).toHaveCount(0)
   })
+
+  test('shows the exam\'s learning objectives as groups, and picks one', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P')
+    const chips = page.getByTestId('knowledge-graph-group-chips')
+    await expect(chips.getByRole('radio', { name: 'All' })).toHaveAttribute('aria-checked', 'true')
+    const total = await page.getByTestId('knowledge-graph-headline').textContent()
+
+    await chips.getByRole('radio', { name: 'General Probability' }).click()
+    await expect(page).toHaveURL(/group=0/)
+    await expect(page.getByTestId('knowledge-graph-foot')).toContainText('General Probability')
+    await expect(page.getByTestId('knowledge-graph-headline')).not.toHaveText(total ?? '')
+
+    // The regions are a switch under More, on until turned off.
+    await page.getByTestId('knowledge-graph-more').click()
+    await expect(page.getByTestId('knowledge-graph-groups')).toHaveAttribute('aria-checked', 'true')
+    await page.getByTestId('knowledge-graph-groups').click()
+    await expect(page).toHaveURL(/groups=0/)
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
+  })
 })

@@ -20,6 +20,7 @@ import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
 import { HeaderBack, PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { SwitchMark } from '@/components/you/rows'
+import { inkChip } from '@/components/ui/ink'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { KnowledgeGraphCanvas, type KnowledgeGraphHandle } from '@/components/learn/KnowledgeGraphCanvas'
@@ -33,13 +34,17 @@ import type { MasteryState } from '@/lib/mastery'
 import {
   adjacency,
   edgesInView,
+  graphGroups,
+  groupIndex,
   isLearned,
   levelCounts,
   nodeKind,
   nodeName,
   nodesInView,
   readExams,
+  readGroup,
   readView,
+  type GraphGroup,
 } from '@/lib/knowledgeGraph'
 import { cn } from '@/lib/utils'
 
@@ -47,6 +52,8 @@ interface ExamChoice {
   key: string
   label: string
   nodes: Set<number>
+  /** Its learning objectives, each a group of its concepts (Exam 6's pages joined in order). */
+  groups: GraphGroup[]
 }
 
 const ROW = 'flex min-h-12 w-full items-center gap-3 border-b border-border px-4 py-2.5 text-left text-[15px] last:border-b-0 hover:bg-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
@@ -66,6 +73,8 @@ export default function KnowledgeGraph() {
   const everything = readView(params.get('view')) === 'everything'
   const view = everything ? 'everything' : 'exam'
   const showResources = params.get('res') === '1'
+  // Grouped by learning objective unless the reader switched it off (`?groups=0`).
+  const grouping = params.get('groups') !== '0'
   const selectedPath = params.get('node')
 
   const adj = useMemo(() => adjacency(graph.paths.length, graph.links), [])
@@ -80,11 +89,16 @@ export default function KnowledgeGraph() {
     const byKey = new Map<string, ExamChoice>()
     for (const s of syllabi) {
       const key = wikiExamIdToProgressKey(s.examId)
-      const choice = byKey.get(key) ?? { key, label: requirementDisplayName(s.examLabel), nodes: new Set<number>() }
+      const choice = byKey.get(key) ?? { key, label: requirementDisplayName(s.examLabel), nodes: new Set<number>(), groups: [] }
       for (const topic of s.topics) for (const c of topic.concepts) {
         const i = indexByName.get(c.name.toLowerCase())
         if (i !== undefined) choice.nodes.add(i)
       }
+      const taken = new Set(choice.groups.flatMap(g => g.nodes))
+      choice.groups.push(...graphGroups(s.topics, name => {
+        const i = indexByName.get(name.toLowerCase())
+        return i === undefined || taken.has(i) ? undefined : i
+      }))
       byKey.set(key, choice)
     }
     return [...byKey.values()].filter(c => c.nodes.size > 0)
@@ -95,6 +109,11 @@ export default function KnowledgeGraph() {
     ?? (activeKey && examChoices.some(c => c.key === activeKey) ? activeKey : (examChoices.find(c => c.key === 'P') ?? examChoices[0])?.key)
   const exam = examChoices.find(c => c.key === examKey)
   const pickedSets = useMemo(() => exam ? [exam.nodes] : [], [exam])
+  const groups = useMemo(() => exam?.groups ?? [], [exam])
+  const groupOf = useMemo(() => groupIndex(groups, graph.paths.length), [groups])
+  const focusGroup = readGroup(params.get('group'), groups.length)
+  // The regions are drawn on the exam's own map, which settles live; the whole vault keeps its build layout.
+  const clustered = grouping && !everything && groups.length > 1
 
   const levels = useMemo<MasteryState[]>(
     () => graph.paths.map(p => nodeKind(p) === 'concept' ? levelOf(nodeName(p)) : 'new'),
@@ -138,17 +157,19 @@ export default function KnowledgeGraph() {
     if (focusSeen.current === activeKey) return
     const first = focusSeen.current === null
     focusSeen.current = activeKey
-    if (!first) update(p => { p.delete('exams'); p.delete('node') })
+    if (!first) update(p => { p.delete('exams'); p.delete('node'); p.delete('group') })
   }, [activeKey, update])
 
   // ─── What the foot says ───────────────────────────────────────────────────
   const bar = useMemo(() => {
     if (!exam) return null
-    const c = levelCounts([...exam.nodes], levels, graph.paths)
-    const total = exam.nodes.size
+    const counted = focusGroup !== null ? groups[focusGroup].nodes : [...exam.nodes]
+    const c = levelCounts(counted, levels, graph.paths)
+    const total = counted.length
     const pct = (n: number) => `${(n / total) * 100}%`
     return { learned: total - c.new, total, w3: pct(c.level3), w2: pct(c.level2), w1: pct(c.level1 + c.forgotten) }
-  }, [exam, levels])
+  }, [exam, levels, groups, focusGroup])
+  const pickGroup = (k: number | null) => update(p => { p.delete('node'); if (k === null) p.delete('group'); else p.set('group', String(k)) })
 
   // ─── Find a concept ───────────────────────────────────────────────────────
   const [finding, setFinding] = useState(false)
@@ -282,6 +303,17 @@ export default function KnowledgeGraph() {
                     Resources
                     <SwitchMark on={showResources} />
                   </button>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={grouping}
+                    className={cn(ROW, 'justify-between font-medium')}
+                    onClick={() => update(p => { if (grouping) p.set('groups', '0'); else p.delete('groups') })}
+                    data-testid="knowledge-graph-groups"
+                  >
+                    Learning objectives
+                    <SwitchMark on={grouping} />
+                  </button>
                 </div>
               )}
             </div>
@@ -304,6 +336,10 @@ export default function KnowledgeGraph() {
           follow={follow}
           onSelect={pick}
           label={graphLabel}
+          groups={groups}
+          groupOf={groupOf}
+          clustered={clustered}
+          focusGroup={focusGroup}
         />
         {nodes.length === 0 && (
           <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-muted-foreground">No concepts to show.</p>
@@ -332,8 +368,35 @@ export default function KnowledgeGraph() {
 
       {selected === null && bar && exam && (
         <div className="flex flex-col gap-2.5 border-t-[1.5px] border-foreground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6" data-testid="knowledge-graph-foot">
+          {groups.length > 1 && (
+            <div
+              role="radiogroup"
+              aria-label="Learning objectives"
+              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-6 sm:px-6"
+              data-testid="knowledge-graph-group-chips"
+            >
+              <button type="button" role="radio" aria-checked={focusGroup === null} className={cn(inkChip(focusGroup === null), 'shrink-0')} onClick={() => pickGroup(null)}>
+                All
+              </button>
+              {groups.map((g, k) => (
+                <button
+                  key={g.name}
+                  type="button"
+                  role="radio"
+                  aria-checked={focusGroup === k}
+                  className={cn(inkChip(focusGroup === k), 'shrink-0 whitespace-nowrap')}
+                  onClick={() => pickGroup(focusGroup === k ? null : k)}
+                  ref={focusGroup === k ? el => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
+                >
+                  {g.name}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="flex items-baseline justify-between text-[15px]">
-            <span className="font-bold">Learned</span>
+            <span className="min-w-0 truncate font-bold">
+              Learned{focusGroup !== null && <span className="font-normal text-muted-foreground"> · {groups[focusGroup].name}{groups[focusGroup].weight ? ` (${groups[focusGroup].weight})` : ''}</span>}
+            </span>
             <span className="tabular-nums" data-testid="knowledge-graph-headline">{bar.learned} of {bar.total}</span>
           </div>
           <div className="flex h-2.5 overflow-hidden rounded-full border-[1.5px] border-foreground" aria-hidden>

@@ -2,7 +2,7 @@ import { test, expect, type Page } from './test'
 import { signIn } from './fixtures/signedIn'
 
 /**
- * Apply's home (docs/redesign-spec.md §7c.1): Projects, Tools and Workflows as
+ * Apply's home (docs/redesign-spec.md §7c.1): Projects, Workflows and Tools as
  * cards, in that order, each tapped into, each with one count and what the
  * reader last touched. It is the fourth of the places. An exam with no project
  * yet has a Projects card marked Coming soon, which opens a preview.
@@ -26,7 +26,7 @@ test.describe('apply', () => {
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
     await expect(page).toHaveURL(/\/apply$/)
     await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Tools', 'Workflows'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Workflows', 'Tools'])
 
     // With no exam in focus and nothing started: every tool, and no count of workflows.
     await expect(page.getByTestId('apply-tools-count')).toHaveText(/^\d+ tools$/)

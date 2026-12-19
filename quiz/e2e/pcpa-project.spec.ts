@@ -140,6 +140,25 @@ test.describe('pcpa project', () => {
     await expect(page.getByRole('table')).toBeVisible()
   })
 
+  test('adds a calculator beside the files and saves its result into output/', async ({ page }) => {
+    await startBrief(page)
+    await page.getByRole('radio', { name: 'Workspace' }).click()
+
+    await page.getByRole('button', { name: 'Add a file' }).click()
+    await page.getByRole('menuitem', { name: 'Calculator' }).click()
+    const picker = page.getByTestId('workspace-app-picker')
+    await page.getByRole('textbox', { name: 'Search' }).fill('bond price')
+    await picker.getByRole('button', { name: /^Bond Price/ }).first().click()
+
+    await expect(page.getByTestId('workspace-tool').getByTestId('tool-card')).toBeVisible()
+    await expect(page.getByRole('tab', { name: 'Bond Price' })).toBeVisible()
+    await expect(page.getByTestId('workspace-apps')).toContainText('Bond Price')
+
+    await page.getByTestId('workspace-app-save').click()
+    await expect(page.getByTestId('workspace-tool').getByRole('status')).toContainText('output/bond-price.csv')
+    await expect(page.getByRole('navigation', { name: 'Project files' }).getByText('bond-price.csv')).toBeVisible()
+  })
+
   test('counts the report against the 1,250-word limit', async ({ page }) => {
     await startBrief(page)
 

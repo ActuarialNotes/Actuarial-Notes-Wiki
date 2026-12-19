@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
+  Calculator,
   ChevronDown,
+  Database,
   ChevronRight,
   Download,
   File,
@@ -17,6 +19,7 @@ import {
   Table2,
   Trash2,
   Upload,
+  Workflow,
 } from 'lucide-react'
 import { fileKind, type FileKind } from '@/lib/pcpaAttempt'
 import type { WorkspaceFile } from '@/hooks/usePcpaWorkspace'
@@ -50,9 +53,14 @@ interface FileTreeProps {
   onDelete: (path: string) => void
   onDownload: (path: string) => void
   onOpenInSheet: (path: string) => void
+  /** Adds one of Apply's calculators, Data Sources or workflows beside the files. */
+  onAddApp?: (kind: 'tool' | 'data' | 'workflow') => void
+  appKinds?: { tools: boolean; workflows: boolean }
+  /** The apps already added, drawn under the folders. */
+  apps?: ReactNode
 }
 
-export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename, onDelete, onDownload, onOpenInSheet }: FileTreeProps) {
+export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename, onDelete, onDownload, onOpenInSheet, onAddApp, appKinds, apps }: FileTreeProps) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const upload = useRef<HTMLInputElement>(null)
 
@@ -73,6 +81,13 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
     { label: 'Python script', icon: <FileCode className="h-4 w-4" />, onSelect: () => onNew('python') },
     { label: 'Spreadsheet', icon: <Sheet className="h-4 w-4" />, onSelect: () => onNew('sheet') },
     { label: 'Markdown note', icon: <FileText className="h-4 w-4" />, onSelect: () => onNew('markdown') },
+    ...(onAddApp && appKinds?.tools ? [
+      { label: 'Calculator', icon: <Calculator className="h-4 w-4" />, onSelect: () => onAddApp('tool') },
+      { label: 'Data Source', icon: <Database className="h-4 w-4" />, onSelect: () => onAddApp('data') },
+    ] : []),
+    ...(onAddApp && appKinds?.workflows ? [
+      { label: 'Workflow', icon: <Workflow className="h-4 w-4" />, onSelect: () => onAddApp('workflow') },
+    ] : []),
   ]
 
   function row(f: WorkspaceFile, depth: number) {
@@ -153,6 +168,7 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
           )
         })}
         {groups.root.map(f => row(f, 0))}
+        {apps}
       </nav>
       <AddButton items={addItems} />
     </div>

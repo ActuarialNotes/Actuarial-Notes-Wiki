@@ -11,6 +11,10 @@ import { ConsolePanel, PlotsPanel, StatusDot, VariablesPanel } from './RuntimePa
 import { ProjectDialog } from './shared'
 import { downloadWorkspaceFile, useFileUrl } from './projectFiles'
 import { loadTabs, saveTabs } from './workspaceTabs'
+import { AppPicker, AppRows, AppTabName, ToolAppPane, WorkflowAppPane } from './WorkspaceApps'
+import { appTab, isAppTab, loadApps, parseAppTab, saveApps, withApp, withoutApp, type AppRef } from '@/lib/project/workspaceApps'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
+import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { fileText, usePcpaWorkspace, type WorkspaceFile } from '@/hooks/usePcpaWorkspace'
 import { useProjectRuntime } from '@/hooks/useProjectRuntime'
 import { useIsMobile } from '@/hooks/useIsMobile'
@@ -75,6 +79,12 @@ export function WorkspaceView({ attempt, onUpload }: {
   const files = useMemo(() => Object.values(filesMap), [filesMap])
 
   const [tabs, setTabs] = useState(() => loadTabs(attempt.id))
+  // Apply's calculators, Data Sources and workflows, added beside the files (lib/project/workspaceApps.ts).
+  const canTools = useToolsAccess()
+  const canWorkflows = useWorkflowsAccess()
+  const [apps, setApps] = useState(() => loadApps(attempt.id))
+  const [picker, setPicker] = useState<null | 'calculators' | 'data' | 'workflows'>(null)
+  const shownApps = useMemo(() => apps.filter(a => (a.kind === 'tool' ? canTools : canWorkflows)), [apps, canTools, canWorkflows])
   const [consoleLang, setConsoleLang] = useState<RuntimeLanguage>(attempt.language)
   const [bottom, setBottom] = useState<BottomTab>('console')
   const [side, setSide] = useState<'plots' | 'variables'>('plots')
@@ -91,7 +101,7 @@ export function WorkspaceView({ attempt, onUpload }: {
   // Open the starter script the first time; drop tabs whose file is gone.
   useEffect(() => {
     setTabs(t => {
-      const open = t.open.filter(p => filesMap[p])
+      const open = t.open.filter(p => filesMap[p] || isAppTab(p))
       if (open.length === 0) {
         const starter = files.find(f => f.path.startsWith('code/') && ['r', 'python'].includes(fileKind(f.path)))
         return starter ? { open: [starter.path], active: starter.path } : { open: [], active: null }
@@ -101,6 +111,7 @@ export function WorkspaceView({ attempt, onUpload }: {
   }, [filesMap, files])
 
   useEffect(() => { saveTabs(attempt.id, tabs) }, [tabs, attempt.id])
+  useEffect(() => { saveApps(attempt.id, apps) }, [apps, attempt.id])
 
   useEffect(() => {
     try { localStorage.setItem(SPLIT_KEY, String(split)) } catch { /* quota */ }
@@ -130,6 +141,20 @@ export function WorkspaceView({ attempt, onUpload }: {
   }
 
   const active = tabs.active ? filesMap[tabs.active] : undefined
+  const activeApp = tabs.active ? parseAppTab(tabs.active) : null
+  const taken = (path: string) => !!filesMap[path]
+  const saveOutput = (path: string, text: string) => write(path, text)
+
+  function addApp(ref: AppRef) {
+    setApps(a => withApp(a, ref))
+    setPicker(null)
+    open(appTab(ref))
+  }
+
+  function removeApp(ref: AppRef) {
+    setApps(a => withoutApp(a, ref))
+    close(appTab(ref))
+  }
 
   async function runCode(language: RuntimeLanguage, code: string, mode: 'source' | 'selection', path: string) {
     setConsoleLang(language)
@@ -247,15 +272,19 @@ export function WorkspaceView({ attempt, onUpload }: {
             )}
           >
             <button type="button" role="tab" aria-selected={tabs.active === path} onClick={() => setTabs(t => ({ ...t, active: path }))} className="py-2" title={path}>
-              {path.split('/').pop()}
+              {parseAppTab(path) ? <AppTabName appRef={parseAppTab(path)!} /> : path.split('/').pop()}
             </button>
-            <button type="button" aria-label={`Close ${path}`} onClick={() => close(path)} className="flex h-6 w-6 items-center justify-center rounded-full opacity-60 hover:bg-foreground/10 hover:opacity-100">
+            <button type="button" aria-label={`Close ${parseAppTab(path) ? parseAppTab(path)!.id : path}`} onClick={() => close(path)} className="flex h-6 w-6 items-center justify-center rounded-full opacity-60 hover:bg-foreground/10 hover:opacity-100">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
         ))}
       </div>
-      {active ? (
+      {activeApp ? (
+        activeApp.kind === 'tool'
+          ? <ToolAppPane key={activeApp.id} slug={activeApp.id} taken={taken} onSave={saveOutput} />
+          : <WorkflowAppPane key={activeApp.id} id={activeApp.id} taken={taken} onSave={saveOutput} />
+      ) : active ? (
         <FileEditor
           key={active.path}
           file={active}
@@ -318,6 +347,9 @@ export function WorkspaceView({ attempt, onUpload }: {
       onDelete={path => openDialog({ mode: 'delete', path })}
       onDownload={path => filesMap[path] && downloadWorkspaceFile(filesMap[path])}
       onOpenInSheet={openInSheet}
+      onAddApp={canTools || canWorkflows ? kind => setPicker(kind === 'workflow' ? 'workflows' : kind === 'data' ? 'data' : 'calculators') : undefined}
+      appKinds={{ tools: canTools, workflows: canWorkflows }}
+      apps={<AppRows apps={shownApps} activePath={tabs.active} onOpen={ref => open(appTab(ref))} onRemove={removeApp} />}
     />
   )
 
@@ -388,6 +420,10 @@ export function WorkspaceView({ attempt, onUpload }: {
           </aside>
         )}
       </div>
+
+      {picker && (
+        <AppPicker initial={picker} tools={canTools} workflows={canWorkflows} onPick={addApp} onClose={() => setPicker(null)} />
+      )}
 
       {dialog && (
         <ProjectDialog

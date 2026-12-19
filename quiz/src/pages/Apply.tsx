@@ -4,8 +4,11 @@
 //
 // The cards, in order (R19): **Projects** (the exam in focus's briefs and the
 // attempt in progress; for an exam with no project yet, or no exam in focus, a card marked Coming
-// soon whose popup previews the projects being built, roadmap X13), **Tools**
-// and **Workflows**. Projects came back here from Practice (roadmap X12,
+// soon whose popup previews the projects being built, roadmap X13), the
+// reader's cohort team project under it, then **Workflows** and **Tools**
+// (2026-12-19: the order work is done in — a project, the workflow it runs,
+// the calculators a workflow is built from). Both are also opened inside a
+// project's workspace (`lib/project/workspaceApps.ts`). Projects came back here from Practice (roadmap X12,
 // revised 2026-11-29): a project is work, which is what Apply is for. What
 // each card says is `lib/apply.ts`. Apply is the fourth of the places
 // (lib/places.ts).
@@ -200,13 +203,14 @@ export default function Apply() {
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10" data-arrive="cascade">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
-        {TEAM_PROJECTS_ENABLED && projects && <TeamProjectsCard />}
         {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card. */}
         {projects && activeKey && hasProject
           ? <ProjectsCard examKey={activeKey} />
           : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} />}
-        {tools && <ToolsCard />}
+        {/* A cohort's team project is a project too, so it sits under Projects. */}
+        {TEAM_PROJECTS_ENABLED && projects && <TeamProjectsCard />}
         {workflows && <WorkflowsCard />}
+        {tools && <ToolsCard />}
       </div>
     </div>
   )

@@ -206,6 +206,26 @@ paths agree:
 The data sets are the CAS's: **read-only**. A run that overwrites one is told so and the original
 is restored before the next run.
 
+### Tools and workflows in the workspace
+
+The workspace's **+** also adds Apply's own apps beside the files (2026-12-19):
+a **Calculator** or a **Data Source** from Tools, and a saved **Workflow**, each
+offered only to an account that can open it there (`useToolsAccess`,
+`useWorkflowsAccess`). An app opens as a tab in the editor's strip — its path is
+`tool:<slug>` or `workflow:<id>`, which no file can have — and is listed under
+the folders as *apps*, removed from its ✕. A calculator draws the tool's own card
+(`ToolCard`, the same engine as `/tools`); a workflow lists its calculations in
+run order with their figures (`evaluateWorkflow`) and a link to its board.
+
+Nothing an app computes enters the project until the candidate saves it: **Save
+result to output** writes the tool's table (or its headline figures as
+`result,value` rows) to `output/<name>.csv`, and a workflow's figures go one row
+a figure as `step,result,value`, so R's `read.csv` or pandas reads them like any
+other table. The logic is `lib/project/workspaceApps.ts` (pure, tested); the
+panes are `components/project/WorkspaceApps.tsx`. The list of apps is kept per
+attempt in the browser (`pcpa.apps.<attempt>`). A team's Code view is the same
+workspace, so it has them too.
+
 ## Where an attempt is kept
 
 The attempt's *record* — report, answers, ratings, timings — is small and lives in localStorage

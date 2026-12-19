@@ -131,7 +131,7 @@ results' "Levelled up" rows and (later) `ConceptTile`. Green now means "correct"
 | R16 | **The quiz card's settings are icons with their current value beside them** (topics, difficulty, timer, when answers show) | §7a. The icons alone were hard to read on a phone; the words alone were rejected |
 | R17 | **Flashcards is a row inside Practice**, not a place of its own | Confirms `docs/design-review.md` §5.2 |
 | R18 | **One search**, opened from Practice, covering concepts, resources and questions | §7a.4 |
-| R19 | **Apply opens on three entries, in this order: Projects, Tools, Workflows.** Each is tapped into; Apply does not open on the tools list | §7c |
+| R19 | **Apply opens on three entries, in this order: Projects, Workflows, Tools.** (Reordered 2026-12-19, the order work is done in; a cohort team project sits under Projects.) Each is tapped into; Apply does not open on the tools list | §7c |
 | R20 | **Delete account is plain red text** at the end of Settings, never a filled button | §7b |
 
 ---

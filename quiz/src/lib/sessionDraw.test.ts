@@ -77,6 +77,17 @@ describe('drawSessionQuiz', () => {
     expect(d.picks.find(p => p.id === 'q1')?.covered.map(i => d.concepts[i].name) ?? []).not.toContain('Gamma')
   })
 
+  it('counts the concept a lettered part mainly tests as mainly tested by its question', () => {
+    // q2 mainly tests Gamma, but so does p1's part b: p1 covers it beside Alpha.
+    const p1 = { ...q('p1', ['Alpha', 'Gamma', 'Delta']), partMains: { a: 'Concepts/Alpha', b: 'Concepts/Gamma' } }
+    const d = drawSessionQuiz(input({ questions: [p1, q('q2', ['Gamma']), q('q4', ['Beta'])] }))
+    expect(d.ids.sort()).toEqual(['p1', 'q4'])
+    expect(d.picks.find(p => p.id === 'p1')?.covered.map(i => d.concepts[i].name).sort()).toEqual(['Alpha', 'Delta', 'Gamma'])
+    // Without its parts p1 is only Alpha's, and Gamma takes q2.
+    expect(drawSessionQuiz(input({ questions: [q('p1', ['Alpha', 'Gamma', 'Delta']), q('q2', ['Gamma']), q('q4', ['Beta'])] })).ids.sort())
+      .toEqual(['p1', 'q2', 'q4'])
+  })
+
   it('lets a tag cover a concept no question mainly tests, with the fewest questions', () => {
     const d = drawSessionQuiz(input({ questions: [q('s1', ['Gamma', 'Delta']), q('s2', ['Alpha']), q('s3', ['Beta'])] }))
     expect(d.ids).toHaveLength(3)

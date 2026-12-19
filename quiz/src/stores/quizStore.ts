@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { questionCredit } from '@/lib/parser'
 import type { Question, QuizMode, SelfGrade } from '@/lib/parser'
 import { supabase } from '@/lib/supabase'
-import { creditedLinks, FRESH_LOOKBACK_DAYS, laterAnswer, localAnsweredAt, noteLocalAnswered } from '@/lib/masteryCredit'
+import { creditedAnswers, creditedLinks, FRESH_LOOKBACK_DAYS, laterAnswer, localAnsweredAt, noteLocalAnswered } from '@/lib/masteryCredit'
 import { applyAnswer, decayIfStale, emptyRecord, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { slugForLink } from '@/lib/conceptMatch'
@@ -86,15 +86,28 @@ function conceptsForQuestion(q: Question): string[] {
   return [...names]
 }
 
-// The concepts an answer on `q` moves: its main concept, and any tagged concept
-// no question in its bank mainly tests (lib/masteryCredit.ts).
-function creditedConceptsForQuestion(q: Question): string[] {
-  const names = new Set<string>()
-  for (const link of creditedLinks(q)) {
+// What an answer on `q` does to each concept it moves (lib/masteryCredit.ts):
+// its main concepts, each lettered part's moved by that part's own answer, and
+// any tagged concept no question in its bank mainly tests. One entry a concept;
+// two links to one concept are right only when both are.
+type ConceptAnswer = { conceptSlug: string; isCorrect: boolean }
+
+function conceptAnswers(answers: readonly { link: string; isCorrect: boolean }[]): ConceptAnswer[] {
+  const bySlug = new Map<string, boolean>()
+  for (const { link, isCorrect } of answers) {
     const slug = slugForLink(link)
-    if (slug) names.add(slug)
+    if (slug) bySlug.set(slug, (bySlug.get(slug) ?? true) && isCorrect)
   }
-  return [...names]
+  return [...bySlug].map(([conceptSlug, isCorrect]) => ({ conceptSlug, isCorrect }))
+}
+
+function answeredConcepts(q: Question, chosen: string, manualGrades: Record<string, SelfGrade>): ConceptAnswer[] {
+  return conceptAnswers(creditedAnswers(q, chosen, manualGrades))
+}
+
+/** Every concept an answer on `q` moves, each answered right: a perfect score. */
+function perfectConcepts(q: Question): ConceptAnswer[] {
+  return conceptAnswers(creditedLinks(q).map(link => ({ link, isCorrect: true })))
 }
 
 /**
@@ -246,10 +259,9 @@ async function upsertMasteryFromResponses(
     if (!examId) continue
     const chosen = responses[q.id]?.chosen
     if (chosen === undefined) continue
-    const isCorrect = effectiveIsCorrect(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
     const lastAnsweredAt = answeredAt.get(q.id) ?? null
-    for (const conceptSlug of creditedConceptsForQuestion(q)) {
+    for (const { conceptSlug, isCorrect } of answeredConcepts(q, chosen, manualGrades)) {
       events.push({ examId, conceptSlug, isCorrect, isHard, lastAnsweredAt })
     }
   }
@@ -490,7 +502,7 @@ function computeMasteryTransitions(
 ): MasteryTransition[] {
   return simulateTransitions(questions, priorRecords, q => {
     const chosen = responses[q.id]?.chosen
-    return chosen === undefined ? null : effectiveIsCorrect(q, chosen, manualGrades)
+    return chosen === undefined ? null : answeredConcepts(q, chosen, manualGrades)
   }, keep, answeredAt)
 }
 
@@ -505,14 +517,14 @@ export function perfectScoreTransitions(
   /** When each question was last answered: a question answered too recently promises nothing. */
   answeredAt: ReadonlyMap<string, string> = new Map(),
 ): MasteryTransition[] {
-  return simulateTransitions(questions, priorRecords, () => true, undefined, answeredAt)
+  return simulateTransitions(questions, priorRecords, perfectConcepts, undefined, answeredAt)
 }
 
 function simulateTransitions(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],
-  /** Whether a question was answered right; null when it wasn't answered. */
-  correctness: (q: Question) => boolean | null,
+  /** What the answer on a question did to each concept it moves; null when it wasn't answered. */
+  answers: (q: Question) => ConceptAnswer[] | null,
   keep?: (records: ConceptMasteryRecord[]) => void,
   /** When each question was last answered before this quiz: an answer counts only when fresh. */
   answeredAt: ReadonlyMap<string, string> = new Map(),
@@ -529,14 +541,14 @@ function simulateTransitions(
   const now = new Date()
 
   for (const q of questions) {
-    const isCorrect = correctness(q)
-    if (isCorrect === null) continue
+    const concepts = answers(q)
+    if (concepts === null) continue
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
     const isHard = q.difficulty === 'hard'
     const lastAnsweredAt = answeredAt.get(q.id) ?? null
 
-    for (const conceptSlug of creditedConceptsForQuestion(q)) {
+    for (const { conceptSlug, isCorrect } of concepts) {
       const key = `${examId}::${conceptSlug.toLowerCase()}`
       const current = simulated.get(key) ?? bySlug.get(key) ?? emptyRecord('', examId, conceptSlug)
       const next = applyAnswer(current, { isCorrect, isHard, at: now, lastAnsweredAt })

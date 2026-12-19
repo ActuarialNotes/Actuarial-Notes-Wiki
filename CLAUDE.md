@@ -1846,9 +1846,11 @@ Other important `lib/` modules:
   `e2e/today-readings.spec.ts`.
 - `masteryCredit.ts` — **what an answer counts for** (`docs/concept-learning-progression.md`, "What an
   answer counts for"): an answer moves a question's **main concept** (the one its `topic` names, else
-  its first link) and any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
-  mainly test — never every tagged concept — worked out when the bank is parsed (`withCreditedLinks`
-  in `parseAllQuestions`, carried as `Question.credited`; nothing is written to a question file).
+  its first link), **each lettered part's main concept** (`lib/partCredit.ts`: the most specific tag
+  the part's instruction names, never one more general than the question's own; moved by that part's
+  own result, `creditedAnswers`) and any tagged concept fewer than `MIN_MAIN_QUESTIONS` (5) questions in its bank
+  mainly test — never every tagged concept — worked out when the bank is parsed (`withPartMains` then `withCreditedLinks`
+  in `parseAllQuestions`, carried as `Question.partMains` and `Question.credited`; nothing is written to a question file).
   And only a **fresh** answer moves a level: the window grows with the concept's level
   (`FRESH_AFTER_DAYS`: another day at New, 3 days at Level 1, 7 at Level 2, 14 at Level 3, each
   shorter than the level's decay; `isFreshFor`, read by `applyAnswer` from `lastAnsweredAt`), judged

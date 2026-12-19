@@ -18,12 +18,17 @@
 // same quiz taken again every day earns nothing: that is remembered, not
 // worked out.
 //
+// A question with lettered parts has a main concept per part as well
+// (lib/partCredit.ts): each part's main concept is mainly tested by the
+// question too, and is moved by that part's own answer (`creditedAnswers`).
+//
 // Nothing here is written into a question file — that would put every fact
 // check out of date (docs/verification.md, P4). The credited links are worked
 // out when the bank is parsed (`withCreditedLinks`) and carried on the
 // question as `credited`.
 
 import type { MasteryState } from './mastery'
+import { keyedAnswerIsRight, questionCredit, type Question, type SelfGrade } from './parser'
 
 /**
  * Days since a question was last answered before an answer on it counts again,
@@ -52,6 +57,7 @@ interface CreditSource {
   wiki_link: readonly string[]
   off_syllabus?: boolean
   credited?: readonly string[]
+  partMains?: Readonly<Record<string, string>>
 }
 
 /** A link's concept name, lower-cased: `Concepts/Bayes+Theorem` → `bayes theorem`. */
@@ -68,6 +74,18 @@ export function mainConceptLink(q: Pick<CreditSource, 'topic' | 'wiki_link'>): s
 }
 
 /**
+ * The links a question mainly tests: its main concept, then each lettered
+ * part's main concept (lib/partCredit.ts), each concept once.
+ */
+export function mainConceptLinks(q: Pick<CreditSource, 'topic' | 'wiki_link' | 'partMains'>): string[] {
+  const main = mainConceptLink(q)
+  if (!main) return []
+  const out = new Map<string, string>([[linkKey(main), main]])
+  for (const link of Object.values(q.partMains ?? {})) if (!out.has(linkKey(link))) out.set(linkKey(link), link)
+  return [...out.values()]
+}
+
+/**
  * Each bank's main concepts, by exam label: how many questions served from it
  * mainly test each concept. A question kept off the syllabus is never served,
  * so it counts for nothing.
@@ -76,12 +94,14 @@ export function mainConceptsByExam(questions: readonly CreditSource[]): Map<stri
   const byExam = new Map<string, Map<string, number>>()
   for (const q of questions) {
     if (q.off_syllabus) continue
-    const main = mainConceptLink(q)
-    if (!main) continue
+    const mains = mainConceptLinks(q)
+    if (mains.length === 0) continue
     let counts = byExam.get(q.exam)
     if (!counts) byExam.set(q.exam, (counts = new Map()))
-    const key = linkKey(main)
-    counts.set(key, (counts.get(key) ?? 0) + 1)
+    for (const link of mains) {
+      const key = linkKey(link)
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
   }
   return byExam
 }
@@ -92,15 +112,15 @@ export function mainConceptsByExam(questions: readonly CreditSource[]): Map<stri
  * In the question's own order, each concept once.
  */
 export function creditedLinksFor(q: CreditSource, mainByExam: ReadonlyMap<string, ReadonlyMap<string, number>>): string[] {
-  const main = mainConceptLink(q)
-  if (!main) return []
+  const own = new Set(mainConceptLinks(q).map(linkKey))
+  if (own.size === 0) return []
   const mains = mainByExam.get(q.exam)
   const seen = new Set<string>()
   const out: string[] = []
   for (const link of q.wiki_link) {
     const key = linkKey(link)
     if (!key || seen.has(key)) continue
-    if (link === main || key === linkKey(main) || (mains?.get(key) ?? 0) < MIN_MAIN_QUESTIONS) {
+    if (own.has(key) || (mains?.get(key) ?? 0) < MIN_MAIN_QUESTIONS) {
       seen.add(key)
       out.push(link)
     }
@@ -122,6 +142,48 @@ export function withCreditedLinks<T extends CreditSource>(questions: readonly T[
  */
 export function creditedLinks(q: Pick<CreditSource, 'wiki_link' | 'credited'>): readonly string[] {
   return q.credited ?? q.wiki_link
+}
+
+/**
+ * What an answer on `q` says about each concept it moves: right or wrong, per
+ * credited link, in `creditedLinks` order. A concept a lettered part mainly
+ * tests is right when every graded part that mainly tests it got full credit
+ * (an override of Full, or the keyed answer), and wrong when one of them
+ * didn't; a written part not yet graded says nothing. Any other concept, or
+ * one whose parts are all ungraded, takes the whole question's result: full
+ * credit or not.
+ */
+export function creditedAnswers(
+  q: Question,
+  chosen: string,
+  manualGrades: Record<string, SelfGrade> = {},
+): { link: string; isCorrect: boolean }[] {
+  const whole = questionCredit(q, chosen, manualGrades) >= 1
+  const links = creditedLinks(q)
+  const byPart = q.partMains
+  if (!byPart || q.type !== 'multi-part') return links.map(link => ({ link, isCorrect: whole }))
+  let chosenParts: Record<string, string> = {}
+  try {
+    chosenParts = JSON.parse(chosen) as Record<string, string>
+  } catch { /* nothing chosen reads as no part right */ }
+  const results = new Map<string, boolean[]>()
+  for (const part of q.parts ?? []) {
+    const main = byPart[part.label]
+    if (!main) continue
+    const override = manualGrades[`${q.id}__${part.label}`]
+    const right = override !== undefined
+      ? override === 'correct'
+      : part.answer === ''
+        ? null
+        : keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '')
+    if (right === null) continue
+    const key = linkKey(main)
+    results.set(key, [...(results.get(key) ?? []), right])
+  }
+  return links.map(link => {
+    const own = results.get(linkKey(link))
+    return { link, isCorrect: own && own.length > 0 ? own.every(Boolean) : whole }
+  })
 }
 
 /** The reader's own calendar day, as the mastery ladder counts days (lib/streak's localDayKey). */

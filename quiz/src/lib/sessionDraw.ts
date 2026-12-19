@@ -13,8 +13,9 @@
 // answered long enough ago for the concept's level (`isFreshFor`,
 // lib/masteryCredit.ts).
 //
-// And a concept is covered by a question that mainly tests it
-// (`mainConceptLink`) whenever one would move it today. A side credit covers
+// And a concept is covered by a question that mainly tests it — its main
+// concept, or the main concept of one of its lettered parts
+// (`mainConceptLinks`) — whenever one would move it today. A side credit covers
 // it only when no such question is left: Present Value is tagged on a hundred
 // FM questions but the topic of one, and a session that asked a duration
 // question "for" Present Value gave a reader learning it nothing to answer.
@@ -38,7 +39,7 @@
 
 import type { MasteryState } from './mastery'
 import type { Question } from './parser'
-import { creditedLinks, isFreshFor, mainConceptLink } from './masteryCredit'
+import { creditedLinks, isFreshFor, mainConceptLinks } from './masteryCredit'
 import { linkedConcept } from './quizBuilder'
 import { sessionQuizSteps, type QuizSteps } from './sessionSteps'
 import { selectQuestionsForCoverage, type CoveragePick } from './studyPlan'
@@ -192,26 +193,33 @@ export function drawSessionQuiz(input: SessionDrawInput): SessionDraw {
     })
   }
 
-  // The concept `q` mainly tests, as an index into `concepts`, if it is one of today's.
-  const mainOf = (q: Question): number | undefined => {
-    const main = mainConceptLink(q)
-    return main ? index.get(linkedConcept(main)) : undefined
+  // The concepts `q` mainly tests (its own and its parts'), as indexes into `concepts`.
+  const mainsOf = (q: Question): Set<number> => {
+    const out = new Set<number>()
+    for (const link of mainConceptLinks(q)) {
+      const i = index.get(linkedConcept(link))
+      if (i !== undefined) out.add(i)
+    }
+    return out
   }
   // Today's concepts some question that mainly tests them would move: misses
   // and the pool alike, held-back questions included.
   const hasMain = new Set<number>()
   for (const q of input.questions) {
-    const i = mainOf(q)
-    if (i === undefined || hasMain.has(i)) continue
-    if (freshLinks(q).some(link => index.get(linkedConcept(link)) === i)) hasMain.add(i)
+    const mains = mainsOf(q)
+    if (mains.size === 0) continue
+    for (const link of freshLinks(q)) {
+      const i = index.get(linkedConcept(link))
+      if (i !== undefined && mains.has(i)) hasMain.add(i)
+    }
   }
-  // What `q` covers: the fresh credited links of the concept it mainly tests,
+  // What `q` covers: the fresh credited links of the concepts it mainly tests,
   // and of any concept no question mainly testing it would move today.
   const coverLinks = (q: Question): string[] => {
-    const main = mainOf(q)
+    const mains = mainsOf(q)
     return freshLinks(q).filter(link => {
       const i = index.get(linkedConcept(link))!
-      return i === main || !hasMain.has(i)
+      return mains.has(i) || !hasMain.has(i)
     })
   }
 

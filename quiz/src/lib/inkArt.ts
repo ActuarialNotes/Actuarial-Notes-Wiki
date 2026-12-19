@@ -127,8 +127,8 @@ export function inkPalette(animal: AnimalType, variant?: string): InkPalette {
 // ── Pieces ────────────────────────────────────────────────────────────────
 //
 // Every character is built the same way, which is what makes fifteen of them
-// read as one set: just the head, like the Bauhaus set, about the same size in
-// the same place, and one face (big low eyes, a small
+// read as one set: just the head, filling the plate like the Bauhaus set, about
+// the same size in the same place, and one face (big low eyes, a small
 // nose, a "w" mouth) at the same height. Animals differ by their ears,
 // markings and colour. Silhouettes carry an ink outline; markings inside them
 // don't.
@@ -348,22 +348,20 @@ export function inkWornShapes(animal: AnimalType, worn: Worn, detail = true): Sh
 
 const HAT_HEIGHT = 21
 
-/** How far up each head reaches, ears, horns and crests included. Its bottom is its anchor's neckY. */
-const TOP: Record<AnimalType, number> = {
-  fox: 8.5, koala: 17, frog: 21.5, owl: 8.5, wolf: 5, octopus: 12, bear: 15, penguin: 19,
-  rabbit: 2.5, cat: 8, raccoon: 9.5, panda: 15, dragon: 5, unicorn: 2.5, phoenix: 2,
+/** The middle of each head (not its ears), which goes a little below the plate's centre to leave the ears room. */
+const MIDDLE: Partial<Record<AnimalType, number>> = { frog: 37, owl: 35.5, octopus: 35, rabbit: 38.5, cat: 38, unicorn: 39 }
+/** How much each head is enlarged: enough to fill the plate, the way the Bauhaus set does. */
+const SCALE: Partial<Record<AnimalType, number>> = {
+  octopus: 1.12, koala: 1.12, wolf: 1.12, rabbit: 1.08, dragon: 1.12, unicorn: 1.1, phoenix: 1.12, frog: 1.22, penguin: 1.22, owl: 1.2,
 }
-const BOTTOM: Partial<Record<AnimalType, number>> = { octopus: 58 }
-/** The widest heads, whose ears would meet the plate's edge, stay smaller. */
-const MAX_SCALE: Partial<Record<AnimalType, number>> = { koala: 0.96, bear: 1, panda: 1, raccoon: 1.04, wolf: 1.04, fox: 1.06 }
 
-/** Fit the head (and its hat) into the plate, centred, no larger than 1.1×. */
+/** Fill the plate with the head, centred; smaller under a hat, so the hat still shows whole. */
 export function inkFrame(animal: AnimalType, worn: Worn = {}): string {
   const a = INK_ANCHORS[animal]
-  const top = Math.min(TOP[animal], worn.hat ? a.crownY - HAT_HEIGHT * (a.hatScale ?? 1) : Infinity)
-  const bottom = BOTTOM[animal] ?? a.neckY
-  const scale = +Math.min(MAX_SCALE[animal] ?? 1.1, 54 / (bottom - top)).toFixed(3)
-  return `translate(32 32) scale(${scale}) translate(-32 ${-+((top + bottom) / 2).toFixed(2)})`
+  const mid = MIDDLE[animal] ?? 37
+  let scale = SCALE[animal] ?? 1.18
+  if (worn.hat) scale = Math.min(scale, (38 - 3) / (mid - (a.crownY - HAT_HEIGHT * (a.hatScale ?? 1))))
+  return `translate(32 38) scale(${+scale.toFixed(3)}) translate(-32 ${-mid})`
 }
 
 /** A whole icon: the mark, the head on it, and what it wears. */

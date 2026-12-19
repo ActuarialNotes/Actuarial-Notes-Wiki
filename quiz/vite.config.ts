@@ -38,6 +38,7 @@ import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
 import { buildTeamMedia } from './src/lib/teamMedia'
 import { buildKnowledgeGraph, layoutGraph, type GraphPage } from './src/lib/knowledgeGraph'
+import { buildCoverage, verificationStatusOf } from './src/lib/factCheckCoverage'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 
@@ -646,6 +647,40 @@ function questionCountsPlugin(): Plugin {
   }
 }
 
+// How much of the vault has been fact checked (lib/factCheckCoverage.ts): every
+// content file VERIFY covers — the root syllabus pages, questions/, Concepts/,
+// Resources/ and Assumptions/, as `verify_lib.iter_content_files` lists them —
+// counted by kind and status. A few hundred bytes, for About › How it's checked.
+async function collectFactCheckCoverage() {
+  const files: { path: string; status: ReturnType<typeof verificationStatusOf> }[] = []
+  for (const name of await readdir(REPO_ROOT)) {
+    if (!name.endsWith('.md') || !isSyllabusPage(name)) continue
+    files.push({ path: name, status: verificationStatusOf(await readFile(path.join(REPO_ROOT, name), 'utf8')) })
+  }
+  for (const dir of ['questions', 'Concepts', 'Resources', 'Assumptions']) {
+    const names = await readdir(path.join(REPO_ROOT, dir), { recursive: true }).catch(() => [] as string[])
+    for (const name of names) {
+      if (!name.endsWith('.md')) continue
+      const rel = `${dir}/${name.split(path.sep).join('/')}`
+      files.push({ path: rel, status: verificationStatusOf(await readFile(path.join(REPO_ROOT, rel), 'utf8')) })
+    }
+  }
+  return buildCoverage(files)
+}
+
+function factCheckCoveragePlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:fact-check-coverage'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'fact-check-coverage',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectFactCheckCoverage())}`
+    },
+  }
+}
+
 // The pictures a Community Project can show (lib/teamMedia.ts): the generated
 // concept figures by file name, and each resource page's first picture. A few
 // tens of KB, read only by the project screens' lazy chunk.
@@ -1238,7 +1273,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:afd8dc644e548f1cf8e13bc6d3ec58cd9a39dc37bac5cf6dc076c4e3a2c45ce4
+  content_hash: sha256:c0df7c28886695527c473a034f9b97351f2a9ce875ce78ceaa5dd3a808871272
   sources: []
   open_findings: 0
   open_critical: 0
@@ -148,12 +148,12 @@ verification:
 > [!example]- Professionalism and standards of practice relative to plan funding {10%}
 >
 > 1. Apply the standards related to [[Actuarial Communication|communications]] to [[Plan Sponsor|plan sponsors]] and others with an interest in an actuary’s results (i.e., participants, auditors, etc.). (C3)
-> 2. Explain and apply the [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B3)
+> 2. Explain and apply the [[CIA Rules of Professional Conduct|professional conduct]] guidelines. (B3)
 > 3. Explain and apply relevant [[Qualification Standard|qualification standards]]. (B3)
 > 4. Demonstrate compliance with requirements regarding the actuary’s responsibilities to participants, [[Plan Sponsor|plan sponsors]], etc. (B2)
 > 5. Explain and apply all of the applicable [[Standards of Practice|standards of practice]] related to valuing pension benefits. (C3)
-> 6. Recognize situations and actions that violate or compromise standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B2)
-> 7. Recommend a course of action to repair a violation of standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (D6)
+> 6. Recognize situations and actions that violate or compromise standards or [[CIA Rules of Professional Conduct|professional conduct]] guidelines. (B2)
+> 7. Recommend a course of action to repair a violation of standards or [[CIA Rules of Professional Conduct|professional conduct]] guidelines. (D6)
 > 8. Outline differences between [[Commuted Value|pension commuted values]] and [[Capitalized Value|capitalized value]] for [[Marriage Breakdown|marriage-breakdown]] purposes. (B2)
 > 9. Consider, assess, and decide on [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs) or statutory margins in [[Going-Concern Valuation|going-concern valuations]]. (C5)
 > 10. Describe and apply the techniques used in the development of going-concern [[Actuarial Assumptions|economic and demographic assumptions]]. (C5)

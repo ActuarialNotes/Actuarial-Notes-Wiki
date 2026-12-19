@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6ae03d6ab4d8cd1551d1840effd54e1bce632f2f3f2b9507eadb88660d43d26d
+  content_hash: sha256:61736f241fbee5e1a920aaba7ae56c5d3b902d598f0a7bf14099b6df69663e62
   sources: []
   open_findings: 0
   open_critical: 0
@@ -107,12 +107,12 @@ verification:
 > [!example]- Professionalism and standards of practice relative to plan accounting {10%}
 >
 > 1. Apply the standards related to [[Actuarial Communication|communications]] to [[Plan Sponsor|plan sponsors]] and others with an interest in an actuary’s results. (C3)
-> 2. Explain the [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B3)
+> 2. Explain the [[CIA Rules of Professional Conduct|professional conduct]] guidelines. (B3)
 > 3. Explain relevant [[Qualification Standard|qualification standards]]. (B3)
 > 4. Demonstrate compliance with requirements regarding an actuary’s responsibilities to [[Plan Sponsor|plan sponsors]], plan members, etc. (D5)
 > 5. Explain and apply all relevant [[Standards of Practice|standards of practice]] related to valuing retirement and other [[Defined Benefit Obligation|benefit obligations]]. (C3)
-> 6. Recognize situations and actions that violate or compromise standards of [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B2)
-> 7. Recommend a course of action to repair a violation of the standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (D5)
+> 6. Recognize situations and actions that violate or compromise standards of [[CIA Rules of Professional Conduct|professional conduct]] guidelines. (B2)
+> 7. Recommend a course of action to repair a violation of the standards or [[CIA Rules of Professional Conduct|professional conduct]] guidelines. (D5)
 
 ## Source Material
 > [!answer]- Source Material

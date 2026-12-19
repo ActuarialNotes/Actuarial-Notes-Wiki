@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e767a53b199a0a1ed4390dc04cd0e319e50f17d597b8b3b554f153d024123d5f
+  content_hash: sha256:071a62100aeaee88821f39dd8531c50fe2092882154379f20a88ea1f48a8c8fc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -150,7 +150,7 @@ verification:
 >    - a. Life products (e.g., [[Whole Life Insurance|whole]], [[Term Life Insurance|term]], [[Universal Life Insurance|universal]], [[Annuity Contract|annuities]], etc.).
 >    - b. [[Property and Casualty Insurance|P&C]] (e.g., [[Automobile Insurance|auto]], [[Homeowners Policy|homeowner]], [[Liability Insurance|liability]], etc.).
 >    - c. [[Group Insurance|Group insurance]] (e.g., [[Health Insurance|health]], [[Dental Insurance|dental]], [[Long-Term Disability|long-term disability]], [[Critical Illness Insurance|critical illness]], etc.).
-> 3. Describe and explain steps in the iterative [[Actuarial Control Cycle|control-cycle process]] within the context of [[Product Development|product development]]:
+> 3. Describe and explain steps in the iterative [[Actuarial Control Cycle|control-cycle process]] within the context of [[Product Development Process|product development]]:
 >    - a. [[Idea Generation|Idea generation]];
 >    - b. Feasibility;
 >    - c. Planning the design;
@@ -160,7 +160,7 @@ verification:
 >    - g. Regulatory issues;
 >    - h. Choice of model; and
 >    - i. Implementing and monitoring the experience of the product.
-> 4. Describe and explain interaction of the actuary with other [[Stakeholder|stakeholders]] within the [[Product Development|product development process]].
+> 4. Describe and explain interaction of the actuary with other [[Stakeholder|stakeholders]] within the [[Product Development Process|product development process]].
 
 > [!example]- Actuarial models
 >
@@ -184,7 +184,7 @@ verification:
 > 3. Describe the role conferred to actuaries by the [[Criminal Code]] of Canada in calculating the [[Criminal Rate of Interest|criminal rate of interest]].
 > 4. Describe and distinguish the roles of a [[Fact Witness|fact witness]], an [[Expert Witness|expert witness]], and a provider of [[Litigation Advice|litigation advice]].
 > 5. Describe the context provided by the common law, legislation, and the [[Rules of Civil Procedure|rules of civil procedure]] on [[Actuarial Evidence|actuarial evidence]] practice.
-> 6. Describe the role of [[CIA Rules of Professional Conduct|CIA Rules of Professional Conduct]] and the [[Standards of Practice]] and (Part 1000, general, and Part 4000, actuarial evidence) in guiding the professionalism of [[Actuarial Evidence|actuarial evidence]] practice. Show awareness of the importance of professionalism for actuaries whose [[Actuarial Evidence|actuarial evidence]] practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
+> 6. Describe the role of [[CIA Rules of Professional Conduct|CIA Rules of Professional Conduct]] and the [[Standards of Practice]] and (Part 1000, general, and Part 4000, actuarial evidence) in guiding the [[Professionalism|professionalism]] of [[Actuarial Evidence|actuarial evidence]] practice. Show awareness of the importance of [[Professionalism|professionalism]] for actuaries whose [[Actuarial Evidence|actuarial evidence]] practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
 > 7. Describe the functions fulfilled by other professionals in the litigation area, such as [[Life-Care Planner|life-care planners]], vocational experts, accountants, economists, engineers, personal financial planners, business valuators, appraisers, and [[Structured Settlement|structured settlement]] brokers, and how these professionals complement and compete with the function of actuaries in actuarial evidence.
 
 ## Source Material

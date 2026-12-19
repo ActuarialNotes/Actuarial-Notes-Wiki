@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:73cd8217212e16d2269da741e3ec093e88aaf7a8bee858211dc2bc4a31487f19
+  content_hash: sha256:aad2df10ed08d0295cff7061fc6a971236dee7bb0ddc5e2ad7e21ef9f90d3574
   sources: []
   open_findings: 0
   open_critical: 0
@@ -77,7 +77,7 @@ verification:
 > [!example]- Strategic decision-making
 >
 > 1. Analyze an organization’s [[External Environment|external environment]] and internal organization.
-> 2. Describe and apply [[Strategic Management|strategic management]] models, including [[Porter's Five Forces|Porter’s five forces]] and [[Value Chain Analysis|value-chain analysis]].
+> 2. Describe and apply [[Strategic Management Process|strategic management]] models, including [[Porter's Five Forces|Porter’s five forces]] and [[Value Chain Analysis|value-chain analysis]].
 > 3. Describe types of [[Business-Level Strategy|business-level strategies]] and recommend an appropriate [[Business-Level Strategy|business-level strategy]] for a given situation.
 > 4. Explain the impact of [[Competitive Dynamics|competitive dynamics]] on strategic management.
 > 5. Develop and apply [[Causal Loop Diagram|causal loop diagrams]] that model the feedback structure of [[Complex System|complex systems]].

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1db0a316f6317c5ca7e4ea903241291cd6a3c947de4525df4d4cc8a166009d8a
+  content_hash: sha256:c9cb2b61dc5ac2d81899aa8d848920dada934e811b0464d17da9e41f101cdede
   sources:
     - "SOA, Nov 2026/Mar 2027 syllabus PDF for GI-201, all pages, sha256:4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf"
   open_findings: 1
@@ -153,7 +153,7 @@ verification:
 >     - Ch. 13: General Insurance Financial Ratings (excluding sections 13.4.3-13.4.6.4, 13.5.2 and the first paragraph on page 376 after the Insight box)
 
 > [!example]- Responsibilities of the Actuary {5–10%}
-> The candidate will understand the [[Actuarial Standards of Practice|standards of practice]] and professionalism required of the actuary.
+> The candidate will understand the [[Actuarial Standards of Practice|standards of practice]] and [[Professionalism|professionalism]] required of the actuary.
 >
 > 1. Describe, interpret and apply [[Principles of Professionalism|professionalism principles]] as defined by the [[International Actuarial Association]] ([[International Actuarial Association|IAA]]).
 > 2. Describe, interpret and apply [[Actuarial Standards of Practice|Standards of Practice]] as defined by the [[International Actuarial Association|IAA]].

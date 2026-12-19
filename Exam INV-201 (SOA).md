@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9f2c9e7660b22aa9349f6401f5827602565d90a4c7d452c4ce38e354304b8857
+  content_hash: sha256:04e40ea52a9c1d82ae24d6dc846c1dd7d5eaf5340168b924e3602585ebcdcf82
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for INV-201, all pages, sha256:8b5d280585ae9d0e35943729f861ac13ada7462be850c328da93645b7bbd9bc1 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-201/2026-2027-inv-201-syllabus.pdf"
   open_findings: 0
@@ -45,7 +45,7 @@ verification:
 > 4. Understand the mechanics of derivatives trading including:
 >    - [[Exchange-Traded Derivative|Exchange traded]] vs [[Over-the-Counter Derivative|OTC]]
 >    - [[Central Clearing]]
->    - [[Variation Margin|Daily margin variation]] and [[Daily Settlement|daily settle]]
+>    - [[Daily Settlement|Daily margin variation]] and [[Daily Settlement|daily settle]]
 > 5. Understand basic [[Option Trading Strategy|derivatives strategies]] including:
 >    - [[Call Spread|Call spreads]]
 >    - [[Put Spread|Put spreads]]

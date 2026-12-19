@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0a094fcf0d949966ff3decb1b73d6b20b838ade568928aeb3767b2f12a5b5f24
+  content_hash: sha256:39ce062c96b432a777b11f3c17d49a2a1797fe1d004235a3f1398ec4d2328950
   sources: []
   open_findings: 0
   open_critical: 0
@@ -78,7 +78,7 @@ verification:
 >    - b. Identification of specialized-product LICAT requirements;
 >    - c. Interpreting results from a regulatory perspective; and
 >    - d. Compare and contrast to other [[Regulatory Capital|regulatory capital regimes]].
-> 2. Describe and explain the regulatory and tax environment for insurance and [[Annuity Contract|annuities]] in Canada, specifically: effect on [[Product Development|product development]], [[Reserve|reserving]], [[Pricing|pricing]], and business practices.
+> 2. Describe and explain the regulatory and tax environment for insurance and [[Annuity Contract|annuities]] in Canada, specifically: effect on [[Product Development Process|product development]], [[Reserve|reserving]], [[Pricing|pricing]], and business practices.
 > 3. Describe key [[IFRS 17]] financial concepts for written and [[Reinsurance Contracts Held|ceded coverages]] and how they are calculated.
 > 4. Describe [[IFRS 17 Measurement Model|IFRS 17 valuation methods]].
 > 5. Calculate [[Insurance Contract Liabilities|IFRS 17 liabilities]] for life and [[Annuity Contract|annuity products]] and their associated [[Rider|riders]].

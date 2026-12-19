@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6b71aa1e603d7e6a35d32daece229176b42567f3aa0c91a230d58e08cae4e12f
+  content_hash: sha256:41f95a4fdaae4400744cdeebd822b3344e5835e3cd2c246e1e9a8b401ad1619d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -119,7 +119,7 @@ verification:
 > 6. Interpret and analyze model results described in 5. (B4)
 > 7. Describe and apply methods for modelling guarantees linked to investment performance and their [[Hedging|hedges]] ([[Guaranteed Minimum Maturity Benefit|GMMB]], [[Guaranteed Minimum Death Benefit|GMDB]], [[Guaranteed Minimum Accumulation Benefit|GMAB]]) (C2)
 > 8. Draw insights from financial data to validate past decisions and support future proposals. (C3)
-> 9. Understand [[Analysis of Surplus|source-of-earnings analysis]] and its use in decision-making with regards to [[Product Development|product development]] and [[Pricing|pricing]] (C5).
+> 9. Understand [[Analysis of Surplus|source-of-earnings analysis]] and its use in decision-making with regards to [[Product Development Process|product development]] and [[Pricing|pricing]] (C5).
 > 10. Understand, explain, and use results for purposes of decision-making. (C3)
 > 11. Understand and describe Part 2700 of the [[Standards of Practice|CIA Standards of Practice]] – [[Policyholder Dividend|Policyholder Dividend Determination]]. (C2)
 

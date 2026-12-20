@@ -45,6 +45,20 @@ export const SOURCES = [
 /** The sources the map reads: every one but those waiting for permission. */
 export const READ_SOURCES = SOURCES.filter(s => s.permission !== false)
 
+/** A location written as remote work: "Remote", "Remote US", "Remote - USA", "Work from home". */
+export function saysRemote(text) {
+  return typeof text === 'string' && /\b(remote|work from home|wfh|telecommute|virtual)\b/i.test(text)
+}
+
+/**
+ * Remote, as the source flags it, unless the title says the role is hybrid and
+ * not remote: DW Simpson marks "Senior Actuary - Hybrid" as TELECOMMUTE, and the
+ * posting's own words win.
+ */
+export function remoteUnlessHybrid(flagged, title) {
+  return flagged && !(/\bhybrid\b/i.test(title) && !saysRemote(title))
+}
+
 /** A title that says actuarial work: "Actuary", "Actuarial Analyst", "Actuariat". */
 export function isActuarial(title) {
   return /actuar/i.test(title)
@@ -103,6 +117,7 @@ export function parseYmRss(xml, source) {
       url,
       posted: isoDate(tag(item, 'pubDate')),
       location: written || null,
+      remote: saysRemote(written),
       parts: place ? [place.parts] : [],
       tags: jobTags({ title, description }),
     })
@@ -137,6 +152,8 @@ export function parseGreenhouse(json, board, area = null) {
       posted: isoDate(j.first_published ?? j.updated_at),
       location,
       reqId: typeof j.requisition_id === 'string' && j.requisition_id.trim() ? j.requisition_id.trim() : null,
+      // Greenhouse has no remote field: the location as the employer writes it says so or not.
+      remote: remoteUnlessHybrid(saysRemote(location), title),
       parts: [parseLocation(location ?? '')].filter(Boolean),
       // Greenhouse sends the description as escaped HTML: decoded once into HTML, read by tags.js.
       tags: jobTags({ title, description: decodeEntities(j.content ?? ''), employerArea: area }),
@@ -166,6 +183,9 @@ export function parseAshby(json, board, employer, area = null) {
       url,
       posted: isoDate(j.publishedAt),
       location: written.length ? written.join(' · ') : null,
+      // Ashby's `workplaceType` says so (Remote, Hybrid or OnSite); its `isRemote` is true for a hybrid
+      // role too, so it counts only where no workplace type is given, as a written "Remote" does.
+      remote: remoteUnlessHybrid(j.workplaceType ? j.workplaceType === 'Remote' : j.isRemote === true || written.some(saysRemote), title),
       parts,
       tags: jobTags({ title, description: j.descriptionPlain ?? j.descriptionHtml ?? '', employerArea: area }),
     }]
@@ -198,6 +218,8 @@ export function parseJobPostingPage(html, url, source, now = new Date()) {
       url,
       posted: isoDate(posting.datePosted),
       location: written.join(' · ') || null,
+      // schema.org's own word for remote work, or the address written as remote.
+      remote: remoteUnlessHybrid([posting.jobLocationType].flat().includes('TELECOMMUTE') || written.some(saysRemote), title),
       reqId: typeof posting.identifier?.value === 'string' ? posting.identifier.value : null,
       parts,
       tags: jobTags({ title, description: decodeEntities(posting.description ?? '') }),

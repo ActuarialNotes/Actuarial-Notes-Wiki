@@ -16,7 +16,7 @@ const JOBS_FEED = {
     { id: 'a', title: 'Senior Actuarial Analyst', employer: 'Acme Insurance', source: 'cas', url: 'https://careers.casact.org/jobs/1', posted: '2026-12-17', location: 'Chicago, Illinois', places: [CHICAGO], tags: { level: 'experienced', area: 'pc', exams: ['5'], designations: ['ACAS'] } },
     { id: 'b', title: 'Pricing Actuary', employer: null, source: 'dwsimpson', url: 'https://jobs.dwsimpson.com/jb/x/2', posted: '2026-12-10', location: 'Chicago, IL', places: [CHICAGO], tags: { level: 'experienced' } },
     { id: 'c', title: 'Reserving Actuary', employer: 'Beta Re', source: 'ashby', url: 'https://jobs.ashbyhq.com/beta/3', posted: '2026-12-01', location: 'New York City', places: [{ lat: 40.71, lng: -74.01, label: 'New York, NY', country: 'US' }], tags: { level: 'entry', area: 'pc' } },
-    { id: 'd', title: 'Actuary', employer: 'Gamma', source: 'greenhouse', url: 'https://boards.greenhouse.io/gamma/4', posted: '2026-11-20', location: 'Remote', places: [], tags: { level: 'entry' } },
+    { id: 'd', title: 'Actuary', employer: 'Gamma', source: 'greenhouse', url: 'https://boards.greenhouse.io/gamma/4', posted: '2026-11-20', location: 'Remote', places: [], remote: true, tags: { level: 'entry' } },
   ],
   sources: [{ id: 'dwsimpson', name: 'DW Simpson', ok: true, count: 1 }],
   asOf: '2026-12-19T00:00:00Z',
@@ -37,12 +37,12 @@ test.describe('apply', () => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.route('https://careers.casact.org/**', route => route.fulfill({ body: 'posting' }))
     await page.goto('/apply')
-    await expect(page.getByTestId('apply-jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('apply-jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
     await page.getByTestId('apply-jobs-open').click()
     await expect(page).toHaveURL(/\/apply\/jobs$/)
     await expect(page.getByRole('heading', { name: 'Jobs', level: 1 })).toBeVisible()
     await expect(page.getByTestId('jobs-map').getByTestId('community-map')).toBeVisible()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
 
     // One list beside the globe, every posting in it, newest first.
     const rows = page.getByTestId('jobs-rows').getByTestId('job-posting')
@@ -60,7 +60,8 @@ test.describe('apply', () => {
     await page.getByTestId('jobs-search').fill('')
     await expect(rows).toHaveCount(4)
 
-    // A posting that names no city is never on the map: it is under Remote.
+    // A remote posting is under Remote; nothing else lacks a city, so Not on the map isn't drawn.
+    await expect(page.getByTestId('jobs-elsewhere')).toHaveCount(0)
     await page.getByTestId('jobs-remote').click()
     await expect(page.getByTestId('jobs-scope')).toContainText('Remote')
     await expect(rows).toHaveText([/Actuary.*Remote/])
@@ -107,7 +108,7 @@ test.describe('apply', () => {
   test('Jobs narrows the globe and the list by a filter, and lists where else to look', async ({ page }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await page.goto('/apply/jobs')
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
 
     // The filter narrows the map and rides the address.
     await page.getByTestId('jobs-filter').click()
@@ -115,13 +116,14 @@ test.describe('apply', () => {
     await expect(filter.getByTestId('jobs-level-entry')).toContainText('2')
     await filter.getByTestId('jobs-level-entry').click()
     await expect(page).toHaveURL(/level=entry/)
+    await expect(filter.getByTestId('jobs-filter-show')).toHaveText('Show 2 jobs')
     await filter.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('1 job in 1 city')
+    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs · 1 city · 1 remote')
     await expect(page.getByTestId('jobs-filter')).toHaveText('Entry level')
     await page.getByTestId('jobs-filter').click()
     await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-level-any').click()
     await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
 
     // A province or state narrows the map to its cities.
     await page.getByTestId('jobs-filter').click()
@@ -136,7 +138,7 @@ test.describe('apply', () => {
     await byRegion.getByTestId('jobs-region-toggle').click()
     await byRegion.getByTestId('jobs-region').getByRole('button', { name: /Everywhere/ }).click()
     await byRegion.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
 
     // A company narrows the map to its postings.
     await page.getByTestId('jobs-filter').click()
@@ -150,7 +152,7 @@ test.describe('apply', () => {
     await byRegion.getByTestId('jobs-company-toggle').click()
     await byRegion.getByTestId('jobs-company').getByRole('button', { name: /Any company/ }).click()
     await byRegion.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
 
     await page.getByTestId('jobs-where').click()
     const places = page.getByRole('dialog', { name: 'Where to look' })
@@ -198,7 +200,7 @@ test.describe('apply', () => {
     await set.getByTestId('jobs-area-any').click()
     await expect(set.getByTestId('jobs-filter-suggested')).toContainText('Your exams suggest Property and casualty')
     await set.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities · 3 new')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote · 3 new')
 
     // New: the three not seen before (one off the map), each marked in the list.
     const rows = page.getByTestId('jobs-rows').getByTestId('job-posting')
@@ -227,8 +229,41 @@ test.describe('apply', () => {
 
     // The reader's own choice of filter stands on the next visit.
     await page.goto('/apply/jobs')
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
     await expect(page).not.toHaveURL(/area=/)
+  })
+
+  test('Jobs keeps a posting with no city that isn’t remote under Not on the map', async ({ page }) => {
+    const country = { id: 'f', title: 'Director, Actuary', employer: 'Pie Insurance', source: 'greenhouse', url: 'https://boards.greenhouse.io/pie/6', posted: '2026-12-18', location: 'United States', places: [], remote: false, tags: { level: 'experienced', area: 'pc' } }
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs: [...JOBS_FEED.jobs, country] } }))
+    await page.goto('/apply/jobs')
+    await expect(page.getByTestId('jobs-count')).toHaveText('5 jobs · 2 cities · 1 remote')
+    await expect(page.getByTestId('jobs-remote')).toHaveText('Remote · 1')
+    await page.getByTestId('jobs-elsewhere').click()
+    await expect(page.getByTestId('jobs-scope')).toContainText('Not on the map')
+    await expect(page.getByTestId('jobs-rows').getByTestId('job-posting')).toHaveText([/Director, Actuary.*United States/])
+  })
+
+  test.describe('a reader in Canada', () => {
+    test.use({ timezoneId: 'America/Toronto' })
+    test('Jobs says when the reader’s country has no posting and opens where to look there', async ({ page }) => {
+      await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+      await page.goto('/apply/jobs')
+      await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
+      await expect(page.getByTestId('jobs-country-gap')).toHaveText('None in Canada · Where to look')
+      await page.getByTestId('jobs-country-gap').click()
+      const places = page.getByRole('dialog', { name: 'Where to look' })
+      await expect(places.getByTestId('jobs-places-gap')).toContainText('The map has no jobs in Canada')
+      await expect(places.getByTestId('jobs-places-country-toggle')).toContainText('Canada')
+      await expect(places.getByTestId('job-place').filter({ hasText: 'Intact' })).toHaveCount(1)
+    })
+    test('Jobs says nothing once a posting is in Canada', async ({ page }) => {
+      const toronto = { id: 'e', title: 'Pricing Actuary', employer: 'Maple Mutual', source: 'ashby', url: 'https://jobs.ashbyhq.com/maple/5', posted: '2026-12-18', location: 'Toronto, ON', places: [{ lat: 43.7, lng: -79.42, label: 'Toronto, ON', country: 'CA' }], tags: { level: 'experienced', area: 'pc' } }
+      await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs: [...JOBS_FEED.jobs, toronto] } }))
+      await page.goto('/apply/jobs')
+      await expect(page.getByTestId('jobs-count')).toHaveText('5 jobs · 3 cities · 1 remote')
+      await expect(page.getByTestId('jobs-country-gap')).toHaveCount(0)
+    })
   })
 
   test('Jobs finds the reader in one tap and keeps the map to what is in reach', async ({ page, context }) => {
@@ -253,7 +288,7 @@ test.describe('apply', () => {
     await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs within 50 km of Chicago')
     await sheet.getByRole('radio', { name: 'Anywhere' }).click()
     await expect(page.getByTestId('jobs-near')).toHaveText('Near me')
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
   })
 
   test('the resume builder lists the reader’s exams, reads LinkedIn’s export and fits a posting', async ({ page }) => {

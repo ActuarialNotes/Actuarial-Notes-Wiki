@@ -107,6 +107,21 @@ export function placesCountry(places: readonly Pick<JobPlace, 'countries'>[], re
   return reader && placeCountries(places).includes(reader) ? reader : null
 }
 
+/**
+ * The reader's country when the map has no posting in it and Where to look
+ * names places there, else null: the map's gap said out loud. Canada's large
+ * insurers post on their own sites, which the feed can't read, so a reader in
+ * Canada would otherwise find a globe with nothing on their side of it.
+ */
+export function countryWithoutPostings(
+  jobs: readonly Pick<JobPosting, 'places'>[],
+  places: readonly Pick<JobPlace, 'countries'>[],
+  reader: string | null,
+): string | null {
+  if (!reader || jobs.length === 0 || placesCountry(places, reader) === null) return null
+  return jobs.some(j => j.places.some(p => p.country === reader)) ? null : reader
+}
+
 export interface JobGroup { kind: JobPlaceKind; heading: string; places: JobPlace[] }
 
 /** The places under their headings, a heading with nothing under it left out. */
@@ -200,6 +215,8 @@ export interface JobPosting {
   location: string | null
   /** The cities it is placed in; none for Remote, Nationwide or a city not found. */
   places: JobLocation[]
+  /** The source says it is remote work (it may still name a city, its office). */
+  remote: boolean
   tags: JobTags
 }
 
@@ -244,7 +261,7 @@ export function parseJobsFeed(json: unknown): JobsFeed {
       places.push({ lat, lng, label, country: str(q.country) ?? '' })
     }
     const posted = str(j.posted)
-    jobs.push({ id, title, employer: str(j.employer), source, url, posted: posted && /^\d{4}-\d{2}-\d{2}$/.test(posted) ? posted : null, location: str(j.location), places, tags: parseTags(j.tags) })
+    jobs.push({ id, title, employer: str(j.employer), source, url, posted: posted && /^\d{4}-\d{2}-\d{2}$/.test(posted) ? posted : null, location: str(j.location), places, remote: j.remote === true, tags: parseTags(j.tags) })
   }
   const sources: JobSource[] = []
   for (const raw of Array.isArray(o.sources) ? o.sources : []) {
@@ -278,8 +295,18 @@ export function jobsIn(jobs: readonly JobPosting[], label: string): JobPosting[]
 }
 
 /** The postings the map can't show: Remote, Nationwide, a region alone, a city not found. */
-export function unplacedJobs(jobs: readonly JobPosting[]): JobPosting[] {
+export function unplacedJobs<T extends Pick<JobPosting, 'places'>>(jobs: readonly T[]): T[] {
   return jobs.filter(j => j.places.length === 0)
+}
+
+/** The postings their source calls remote, with or without an office on the map. */
+export function remoteJobs<T extends Pick<JobPosting, 'remote'>>(jobs: readonly T[]): T[] {
+  return jobs.filter(j => j.remote)
+}
+
+/** The postings with no city that their source doesn't call remote: "United States", a town the map doesn't have. */
+export function notOnMapJobs<T extends Pick<JobPosting, 'places' | 'remote'>>(jobs: readonly T[]): T[] {
+  return jobs.filter(j => j.places.length === 0 && !j.remote)
 }
 
 /** "Posted today", "Posted yesterday", "Posted Dec 3" or, another year, "Posted Jul 31, 2025". */
@@ -307,10 +334,18 @@ export function postingFrom(job: Pick<JobPosting, 'employer' | 'source'>, source
   return name ? `Through ${name}` : ''
 }
 
-/** The Jobs card's count once the postings are in: "118 jobs in 47 cities". */
-export function postingsCount(jobs: number, cities: number): string {
+/**
+ * The Jobs count once the postings are in: every posting, the same number the
+ * filter's Show button gives, then the cities the map marks and how many are
+ * remote: "118 jobs in 47 cities" when every one has a city and none is
+ * remote, else "17 jobs · 10 cities · 9 remote".
+ */
+export function postingsCount(jobs: number, cities: number, remote = 0, unplaced = 0): string {
   if (jobs === 0) return ''
-  return `${jobs} ${jobs === 1 ? 'job' : 'jobs'} in ${cities} ${cities === 1 ? 'city' : 'cities'}`
+  const total = `${jobs} ${jobs === 1 ? 'job' : 'jobs'}`
+  const where = `${cities} ${cities === 1 ? 'city' : 'cities'}`
+  if (remote === 0 && unplaced === 0) return `${total} in ${where}`
+  return [total, cities > 0 ? where : '', remote > 0 ? `${remote} remote` : ''].filter(Boolean).join(' · ')
 }
 
 // ── Filters ─────────────────────────────────────────────────────────────────

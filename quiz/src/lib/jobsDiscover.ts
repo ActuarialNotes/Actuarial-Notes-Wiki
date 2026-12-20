@@ -201,11 +201,12 @@ function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }): n
 
 /**
  * The postings with a city within `near.km` of the reader's place, the feed's
- * order kept. One with no city (Remote) is kept: it is open from anywhere.
+ * order kept. A remote posting is kept wherever its office is, since it is
+ * open from anywhere, and so is one with no city.
  */
 export function jobsNear(jobs: readonly JobPosting[], near: JobsNear | null): JobPosting[] {
   if (!near) return [...jobs]
-  return jobs.filter(j => j.places.length === 0 || j.places.some(p => km(near, p) <= near.km))
+  return jobs.filter(j => j.remote || j.places.length === 0 || j.places.some(p => km(near, p) <= near.km))
 }
 
 /** The cities within reach, the busiest first (as given). */
@@ -301,7 +302,7 @@ function searchText(job: JobPosting): string {
   const exams = (job.tags.exams ?? []).map(e => `${JOB_EXAMS[e]?.label ?? e} ${e}`)
   return foldText([
     job.title, job.employer ?? '', job.location ?? '', ...job.places.map(p => p.label),
-    job.places.length === 0 ? 'remote' : '', LEVEL_LABEL[job.tags.level], job.tags.area ? AREA_LABEL[job.tags.area] : '',
+    job.remote ? 'remote' : '', LEVEL_LABEL[job.tags.level], job.tags.area ? AREA_LABEL[job.tags.area] : '',
     ...exams, ...(job.tags.designations ?? []),
   ].join(' '))
 }
@@ -334,15 +335,15 @@ export function sortChoices(hasExams: boolean, hasPlace: boolean): JobSort[] {
 /**
  * The postings in an order. **For you** is `recommendJobs`' score, every
  * posting kept (the unrecommended after, newest first); **Newest** by the
- * posted day (none last); **Nearest** by distance from the place (Remote,
- * open from anywhere, first; then by the nearest city). Ties keep the feed's order.
+ * posted day (none last); **Nearest** by distance from the place (remote
+ * and cityless postings, open from anywhere, first; then by the nearest city). Ties keep the feed's order.
  */
 export function sortJobs(jobs: readonly JobPosting[], sort: JobSort, opts: { exams: ReaderExams; fresh?: ReadonlySet<string>; near?: { lat: number; lng: number } | null }): JobPosting[] {
   const at = new Map(jobs.map((j, i) => [j.id, i]))
   const posted = (j: JobPosting) => (j.posted ? Date.parse(j.posted) : -Infinity)
   const byNew = (a: JobPosting, b: JobPosting) => posted(b) - posted(a) || at.get(a.id)! - at.get(b.id)!
   if (sort === 'near' && opts.near) {
-    const d = (j: JobPosting) => (j.places.length === 0 ? -1 : Math.min(...j.places.map(p => km(opts.near!, p))))
+    const d = (j: JobPosting) => (j.remote || j.places.length === 0 ? -1 : Math.min(...j.places.map(p => km(opts.near!, p))))
     return [...jobs].sort((a, b) => d(a) - d(b) || at.get(a.id)! - at.get(b.id)!)
   }
   if (sort === 'fit' && hasReaderExams(opts.exams)) {

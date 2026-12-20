@@ -93,9 +93,26 @@ floating buttons that each opened a popup.
   when one of its postings names only exams they have passed and **hollow** otherwise, with a key
   under the globe ("Jobs you're ready for"; `strong` on `CommunityMap`). A city tapped turns
   the globe to it and narrows the list to it, its photo on top and **Every city** to widen it again;
-  a row pointed at on a wide screen rings its city. **Remote · N** under the globe narrows the list to
-  the postings that name no city, which are never guessed onto the map. **Spin** picks a city at
-  random (`spinCity`, never the one just shown) and narrows the list to it.
+  a row pointed at on a wide screen rings its city. **Spin** picks a city at random (`spinCity`, never
+  the one just shown) and narrows the list to it.
+- **Remote · N** under the globe narrows the list to the postings their source calls remote work:
+  Ashby's `workplaceType` (its `isRemote` is true for hybrid roles too, so it counts only where no
+  workplace type is given), schema.org's `TELECOMMUTE`, or a location written as remote ("Remote
+  US", `saysRemote` in `api/_jobs/sources.js`), carried as the feed's `remote`. A title that says
+  Hybrid and not Remote wins over the flag (`remoteUnlessHybrid`). A remote posting may also be on
+  the map at its office (Kin's, in St. Petersburg). A posting with no city that isn't called remote
+  ("United States", a town the gazetteer lacks) is under **Not on the map · N** beside it, drawn
+  only when there is one (`notOnMapJobs`). Neither is ever guessed onto the globe.
+- **The count** under the title is every posting the list holds, then its cities and how many are
+  remote: "17 jobs · 10 cities · 9 remote" (`postingsCount`).
+- **A country with none** (2026-12-20): when the reader's country (Get a copy's, guessed from the
+  time zone) has no posting on the map and Where to look serves it, a line under the count says so
+  ("None in Canada · Where to look") and opens Where to look on that country, with one sentence on
+  why (`countryWithoutPostings`). Canada is the case today: its insurers post on Workday, behind a
+  bot check, and the CIA's board answers 403; Job Bank's open data names no employer and no link.
+- **Places**: a country name Intl gives an old code too (FX and FR both "France", UK and GB) is read
+  as today's code, and a number after a city ("New York 17+") is dropped before the lookup
+  (`api/_jobs/locate.js`).
 - **The list's head** is a search field (title, company, city, level, area, exam or credential;
   every word must be found, accents and case aside: `matchJobs`, `?q=`), then three chips:
   **Near me**, **Ready for me** (only for a reader with exams: the postings every named exam of which
@@ -103,12 +120,13 @@ floating buttons that each opened a popup.
   marks after all of them.
 - **All, Saved, Applied** are the list's tabs (`?list=saved`), each with its count, and **the sort**
   beside them cycles **For you** (only with exams: `recommendJobs`' score), **Newest** and **Nearest**
-  (only with a place: Remote first, then by distance) (`sortJobs`, `sortChoices`, `?sort=`). With no
+  (only with a place: remote and cityless postings first, then by distance) (`sortJobs`, `sortChoices`, `?sort=`). With no
   exams the list opens Newest.
 - **Near me** asks the browser for the reader's location once and settles on the city with
   postings nearest it (`nearestJobCity`); the globe zooms in on it with a 250 km reach drawn round
   it, marks only the cities in reach and counts "12 jobs within 250 km of Toronto" (`jobsNear`,
-  `citiesNear`, `nearLine`). A remote posting is kept, since it is open from anywhere. Once set,
+  `citiesNear`, `nearLine`). A remote posting is kept wherever its office is, and so is one with no
+  city, since both are open from anywhere. Once set,
   the chip reads "Toronto · 250 km" and opens **Your city** (the Community `CitySheet`): Use my
   location, the reach (50, 250, 1,000 km; **Anywhere** lets the place go) and every city with a
   posting to search. Only the city and reach are kept, on this browser (`actuarial_jobs_near_v1`),
@@ -123,7 +141,7 @@ floating buttons that each opened a popup.
   leave (`filterCounts`). The filter rides the address (`?level=&area=`). A posting whose words name
   no area shows only with no area chosen. Its **Province or state** row (Canada's provinces and the
   US states the postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only
-  that region's cities; a remote posting shows only with no region chosen. Its **Company** row lists
+  that region's cities; a posting with no city shows only with no region chosen. Its **Company** row lists
   the employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`);
   a recruiter's posting that names no employer shows only with no company chosen.
 - **A row** leads with **who it is from**, as a logo, then its title, employer and place, its tags
@@ -217,7 +235,8 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
 1. Keep facts and a link. Never a description, never pay the employer doesn't state.
 2. Read a source only where its terms allow it, and never past a bot check.
 3. A tag is set only where the posting's words support it.
-4. A posting that names no city is under **Remote**, never guessed onto the globe.
+4. A posting that names no city is never guessed onto the globe: it is under **Remote** when its
+   source says so, else **Not on the map**.
 5. Don't add Google's `JobPosting` markup to these pages: it requires the full description.
 
 ## Next

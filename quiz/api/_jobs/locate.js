@@ -47,7 +47,9 @@ const COUNTRY_BY_NAME = (() => {
     const code = String.fromCharCode(a, b)
     try {
       const name = names.of(code)
-      if (name && name !== code) out[foldName(name)] = code
+      // An old code shares its name with today's (FX and FR are both "France", UK and GB "United Kingdom"): keep today's.
+      const now = Intl.getCanonicalLocales(`und-${code}`)[0].slice(4)
+      if (name && name !== code) out[foldName(name)] = now
     } catch { /* not a region */ }
   }
   out['netherlands'] = 'NL'
@@ -120,7 +122,9 @@ export function locate(parts, gazetteer) {
   if (!parts) return null
   const { country } = parts
   const region = parts.region ?? ''
-  const names = [foldName(parts.city)]
+  // A number after the name, as a recruiter's form writes it ("New York 17+"), is not part of it.
+  const written = parts.city.replace(/\s*\d+\+?$/, '') || parts.city
+  const names = [foldName(written)]
   if (names[0].endsWith(' city')) names.push(names[0].slice(0, -5))
   if (names[0] === 'nyc') names.push('new york')
   for (const name of names) {
@@ -130,7 +134,7 @@ export function locate(parts, gazetteer) {
     for (const key of keys) {
       const at = gazetteer[key]
       if (!at) continue
-      const city = parts.city.replace(/ city$/i, c => (name === names[0] ? c : ''))
+      const city = written.replace(/ city$/i, c => (name === names[0] ? c : ''))
       const label = country === 'US' || country === 'CA' ? `${city}, ${parts.region}` : `${city}, ${countryName(country)}`
       return { lat: at[0] / 100, lng: at[1] / 100, label, country }
     }

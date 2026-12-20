@@ -19,7 +19,7 @@
 
 import { Fragment, useContext, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowDownUp, BadgeCheck, Bookmark, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
+import { ArrowDownUp, BadgeCheck, Bookmark, Home, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { CitySheet } from '@/components/community/CitySheet'
 import { ExamProgressContext } from '@/contexts/examProgress'
@@ -47,7 +47,7 @@ import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
   AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter, countryWithoutPostings, notOnMapJobs, remoteJobs,
   type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
@@ -256,9 +256,9 @@ const flag = (country: string) => <span aria-hidden className="w-5 shrink-0 text
  * It opens on the country of the city the list is narrowed to, else the reader's country (the one Get a copy keeps, guessed from the
  * time zone) when a place names it, and a row of countries changes it.
  */
-function WhereToLookPopup({ body, near, onClose }: { body: string | null; near: string | null; onClose: () => void }) {
+function WhereToLookPopup({ body, near, gap, onClose }: { body: string | null; near: string | null; gap: string | null; onClose: () => void }) {
   const [reader] = useCopyCountry()
-  const [country, setCountry] = useState<string | null>(() => placesCountry(JOB_PLACES, near ?? reader))
+  const [country, setCountry] = useState<string | null>(() => placesCountry(JOB_PLACES, near ?? gap ?? reader))
   const [query, setQuery] = useState('')
   const [students, setStudents] = useState(false)
   const shown = visiblePlaces(JOB_PLACES, { country, students, body, query })
@@ -270,6 +270,11 @@ function WhereToLookPopup({ body, near, onClose }: { body: string | null; near: 
         <PopupTitle id="jobs-places-title">Where to look</PopupTitle>
         <span className="text-[15px]" data-testid="jobs-places-count">{shown.length} {shown.length === 1 ? 'place' : 'places'}</span>
       </div>
+      {gap && country === gap && (
+        <p className="px-1 text-[15px] leading-snug" data-testid="jobs-places-gap">
+          The map has no jobs in {copyCountry(gap).name}: its employers post on their own sites, which the map can’t read. These list jobs there.
+        </p>
+      )}
       <div className="flex gap-2">
         <input
           type="search"
@@ -324,6 +329,9 @@ function WhereToLookPopup({ body, near, onClose }: { body: string | null; near: 
 
 /** The list narrowed to the postings with no city. */
 const REMOTE = '\u0000remote'
+/** The list narrowed to the postings with no city that aren't called remote. */
+const ELSEWHERE = '\u0000elsewhere'
+const apart = (scope: string | null) => scope === REMOTE || scope === ELSEWHERE
 
 /** How far round the reader's place a first Near me looks. */
 const DEFAULT_REACH = 250
@@ -357,7 +365,7 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, onOpen, onSav
   const from = postingFrom(job, sources)
   const posted = postedLabel(job.posted, now)
   const tags = gone ? '' : tagPieces(job.tags).map(p => p.text).join(' · ')
-  const where = job.location ?? (job.places.length === 0 && !gone ? 'Remote' : null)
+  const where = job.location ?? (job.remote ? 'Remote' : null)
   const mark = status === 'applied' ? 'Applied' : gone ? 'No longer listed' : isNew ? 'New' : null
   return (
     <div
@@ -611,8 +619,15 @@ export default function Jobs() {
   const cities = useMemo(() => citiesNear(jobCities(shown).filter(c => !filter.region || regionOf({ label: c.home.label, country: c.home.country ?? '' }) === filter.region), near), [shown, filter.region, near])
   // The cities with a posting the reader has every exam for: filled on the globe.
   const strong = useMemo(() => withExams ? new Set(readyJobs(shown, exams).flatMap(j => j.places.map(p => p.label))) : null, [shown, exams, withExams])
-  const remote = useMemo(() => unplacedJobs(shown), [shown])
-  const placed = shown.length - remote.length
+  // Remote: what the source calls remote work, with or without an office on the map.
+  const remote = useMemo(() => remoteJobs(shown), [shown])
+  // Not on the map: no city, and not called remote ("United States", a town the map doesn't have).
+  const elsewhere = useMemo(() => notOnMapJobs(shown), [shown])
+  const unplaced = useMemo(() => unplacedJobs(shown), [shown])
+  const placed = shown.length - unplaced.length
+  // The reader's country with no posting on the map (Canada, today): said, with the way to its employers' own sites.
+  const [readerCountry] = useCopyCountry()
+  const gap = useMemo(() => countryWithoutPostings(feed.jobs, JOB_PLACES, readerCountry), [feed.jobs, readerCountry])
   // Every city with a posting, for Near me to settle on and the place popup to list.
   const allCities = useMemo(() => jobCities(feed.jobs), [feed.jobs])
   const pickCities = useMemo(() => allCities.map(c => c.home).sort((a, b) => a.label.localeCompare(b.label)), [allCities])
@@ -693,7 +708,7 @@ export default function Jobs() {
   const nextSort = () => setList({ sort: sorts[(sorts.indexOf(sort) + 1) % sorts.length] })
 
   // The rows: All is the scope's postings in order; Saved and Applied are the reader's, newest change first, filters aside.
-  const scoped = scope === REMOTE ? remote : scope ? jobsIn(shown, scope) : shown
+  const scoped = scope === REMOTE ? remote : scope === ELSEWHERE ? elsewhere : scope ? jobsIn(shown, scope) : shown
   const byId = useMemo(() => new Map(feed.jobs.map(j => [j.id, j])), [feed.jobs])
   const keptRows = (status: 'saved' | 'applied') => savedList(saved, status).map(r => ({ job: byId.get(r.id) ?? savedAsPosting(r), gone: feed.status === 'ready' && !byId.has(r.id) }))
   const rows = list.tab === 'all'
@@ -725,12 +740,12 @@ export default function Jobs() {
     setParams(next, { replace: true })
   }
 
-  const scopeCity = scope && scope !== REMOTE ? cities.find(c => c.home.label === scope) ?? allCities.find(c => c.home.label === scope) ?? null : null
+  const scopeCity = scope && !apart(scope) ? cities.find(c => c.home.label === scope) ?? allCities.find(c => c.home.label === scope) ?? null : null
   const scopeCountry = scopeCity?.home.country ?? null
   const countLine = feed.status === 'ready'
-    ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(placed, cities.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || list.ready || deferredQuery ? 'No jobs on the map match.' : ''))
+    ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(shown.length, cities.length, remote.length, unplaced.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || list.ready || deferredQuery ? 'No jobs on the map match.' : ''))
     : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''
-  const backLabel = list.tab !== 'all' ? TAB_LABEL[list.tab] : scope === REMOTE ? 'Remote' : scope ? scope.split(',')[0] : 'Jobs'
+  const backLabel = list.tab !== 'all' ? TAB_LABEL[list.tab] : scope === REMOTE ? 'Remote' : scope === ELSEWHERE ? 'Not on the map' : scope ? scope.split(',')[0] : 'Jobs'
 
   const chip = (on: boolean) => inkChip(on, 'h-10 gap-1.5 whitespace-nowrap')
 
@@ -848,8 +863,8 @@ export default function Jobs() {
                 {scopeCity && cityPhoto(scopeCity.home.label) && <CityPhoto photo={cityPhoto(scopeCity.home.label)!} city={scopeCity.home.label} />}
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="truncate text-[20px] font-bold tracking-tight">{scope === REMOTE ? 'Remote' : scope}</h2>
-                    <p className="text-sm">{scope === REMOTE ? 'Remote, nationwide, or a city the map doesn’t have.' : `${scoped.length} ${scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}`}</p>
+                    <h2 className="truncate text-[20px] font-bold tracking-tight">{scope === REMOTE ? 'Remote' : scope === ELSEWHERE ? 'Not on the map' : scope}</h2>
+                    <p className="text-sm">{scope === REMOTE ? 'The posting says the work is remote.' : scope === ELSEWHERE ? 'No city given, or a town the map doesn’t have.' : `${scoped.length} ${scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}`}</p>
                   </div>
                   <button type="button" onClick={clearScope} className={chip(false)} data-testid="jobs-scope-clear">Every city</button>
                 </div>
@@ -917,7 +932,7 @@ export default function Jobs() {
           focus={focus}
           onClearFocus={clearScope}
           onPickCity={home => pickCity(home.label)}
-          selected={pointed ?? (scope !== REMOTE ? scope : null)}
+          selected={pointed ?? (apart(scope) ? null : scope)}
           strong={strong}
           className="h-full rounded-none border-0 sm:h-full"
           controlsClassName="bottom-16"
@@ -930,6 +945,18 @@ export default function Jobs() {
             <h1 className="text-[28px] font-bold tracking-tight">Jobs</h1>
           </div>
           <p className="pl-1 text-[15px] font-medium" data-testid="jobs-count">{countLine}</p>
+          {feed.status === 'ready' && gap && (
+            <button
+              type="button"
+              className="pointer-events-auto flex items-center gap-1 self-start rounded-full pl-1 text-left text-[15px] font-semibold underline underline-offset-4"
+              onClick={() => setOpen('places')}
+              data-testid="jobs-country-gap"
+              aria-haspopup="dialog"
+            >
+              None in {copyCountry(gap).name} · Where to look
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+            </button>
+          )}
         </div>
 
         {feed.status === 'loading' && (
@@ -940,18 +967,19 @@ export default function Jobs() {
 
         {/* On the globe: the postings with no city, a city at random, and what a filled dot means. */}
         <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 overflow-x-auto px-4 pb-4 pt-1 [scrollbar-width:none]" data-no-swipe>
-          {remote.length > 0 && (
+          {([[REMOTE, remote, Home, 'Remote', 'jobs-remote'], [ELSEWHERE, elsewhere, Globe2, 'Not on the map', 'jobs-elsewhere']] as const).map(([key, these, Icon, label, testId]) => these.length > 0 && (
             <button
+              key={key}
               type="button"
-              className={scope === REMOTE ? `${FLOAT} bg-foreground text-background hover:bg-foreground/90` : FLOAT}
-              aria-pressed={scope === REMOTE}
-              onClick={() => { if (scope === REMOTE) clearScope(); else { setScope(REMOTE); setFocus(null); if (list.tab !== 'all') setList({ tab: 'all' }); if (!wide && sheet === 'peek') setSheet('half'); toTop() } }}
-              data-testid="jobs-remote"
+              className={scope === key ? `${FLOAT} bg-foreground text-background hover:bg-foreground/90` : FLOAT}
+              aria-pressed={scope === key}
+              onClick={() => { if (scope === key) clearScope(); else { setScope(key); setFocus(null); if (list.tab !== 'all') setList({ tab: 'all' }); if (!wide && sheet === 'peek') setSheet('half'); toTop() } }}
+              data-testid={testId}
             >
-              <Globe2 className="h-5 w-5" aria-hidden />
-              Remote · {remote.length}
+              <Icon className="h-5 w-5" aria-hidden />
+              {label} · {these.length}
             </button>
-          )}
+          ))}
           {cities.length > 1 && (
             <button type="button" className={FLOAT} onClick={spin} data-testid="jobs-spin">
               <Dices className="h-5 w-5" aria-hidden />
@@ -969,7 +997,7 @@ export default function Jobs() {
 
       {panel}
 
-      {open === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} near={scopeCountry} onClose={() => setOpen(null)} />}
+      {open === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} near={scopeCountry} gap={gap} onClose={() => setOpen(null)} />}
       {open === 'filter' && (
         <FilterPopup jobs={jobsNear(feed.jobs, near)} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
       )}

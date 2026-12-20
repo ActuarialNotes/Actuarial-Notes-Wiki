@@ -95,7 +95,7 @@ export function savedList(saved: SavedJobs, status: 'saved' | 'applied'): SavedJ
 
 /** A record as a posting, for one that has left the feed: no city, no tags. */
 export function savedAsPosting(job: SavedJob): JobPosting {
-  return { id: job.id, title: job.title, employer: job.employer, source: '', url: job.url, posted: null, location: job.location, places: [], tags: { level: 'experienced' } }
+  return { id: job.id, title: job.title, employer: job.employer, source: '', url: job.url, posted: null, location: job.location, places: [], remote: false, tags: { level: 'experienced' } }
 }
 
 // ── The row in `user_saved_jobs` ─────────────────────────────────────────────

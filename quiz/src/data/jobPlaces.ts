@@ -16,6 +16,13 @@
 // research doc *International actuarial job sources*: each is a link only.
 // None of their postings is read into the map until the society agrees.
 //
+// Philadelphia, Lagos, Accra, Douala and Bangkok were added on 2026-12-20,
+// where readers come from and the map had no postings: Independence Blue Cross,
+// Africa Re and Roojai (employers' own pages), Jobberman's Nigerian and
+// Ghanaian searches, MyJobMag, HotNigerianJobs and Cameroon Desk. Left out that
+// day: JobsDB Thailand (it refuses servers), Allianz Ayudhya (no careers page
+// found), GhanaCareers (now another site) and Activa (its site didn't answer).
+//
 // Left out on 2026-12-19: the SOA's Jobs Center (the SOA's page says it has
 // closed), Actuary.com (none of its pages could be read), and The Jacobson
 // Group (its pages say nothing of actuarial work).
@@ -210,6 +217,56 @@ export const JOB_PLACES: readonly JobPlace[] = [
     "checked": "2026-12-19"
   },
   {
+    "id": "ibx-actuarial",
+    "name": "Independence Blue Cross",
+    "kind": "employer",
+    "url": "https://www.ibx.com/careers/early-career-talent-programs/actuarial-development-program",
+    "countries": [
+      "US"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "Independence Blue Cross's Actuarial Development Program in Philadelphia, with rotations through its actuarial department, and its 10-week paid actuarial summer internship.",
+    "source": "https://www.ibx.com/careers/early-career-talent-programs/actuarial-development-program",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "africa-re-careers",
+    "name": "Africa Re",
+    "kind": "employer",
+    "url": "https://africa-re.com/career",
+    "countries": [
+      "NG",
+      "CI",
+      "ET",
+      "EG",
+      "MA",
+      "AE",
+      "MU",
+      "ZA",
+      "KE"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "The African Reinsurance Corporation's career page, listing openings at its head office in Lagos and its offices in eight other cities.",
+    "source": "https://africa-re.com/career",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roojai-jobs",
+    "name": "Roojai",
+    "kind": "employer",
+    "url": "https://www.roojai.com/jobs",
+    "countries": [
+      "TH"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "The Thai insurer Roojai's own job page, whose openings in Bangkok have included actuarial analyst and assistant actuarial manager roles.",
+    "source": "https://www.roojai.com/jobs",
+    "checked": "2026-12-20"
+  },
+  {
     "id": "actuary-info",
     "name": "actuary.info",
     "kind": "board",
@@ -231,6 +288,76 @@ export const JOB_PLACES: readonly JobPlace[] = [
     "entryLevel": true,
     "description": "A job board of handpicked actuarial roles around the world, searchable by country, experience and sector, from entry-level analysts to senior actuaries.",
     "source": "https://www.actuarylist.com/",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "jobberman-nigeria",
+    "name": "Jobberman Nigeria",
+    "kind": "board",
+    "url": "https://www.jobberman.com/jobs?q=actuarial",
+    "countries": [
+      "NG"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "Jobberman's job search in Nigeria, opened on actuarial roles.",
+    "source": "https://www.jobberman.com/jobs?q=actuarial",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "jobberman-ghana",
+    "name": "Jobberman Ghana",
+    "kind": "board",
+    "url": "https://www.jobberman.com.gh/jobs?q=actuarial",
+    "countries": [
+      "GH"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "Jobberman's job search in Ghana, opened on actuarial roles.",
+    "source": "https://www.jobberman.com.gh/jobs?q=actuarial",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "myjobmag",
+    "name": "MyJobMag",
+    "kind": "board",
+    "url": "https://www.myjobmag.com/",
+    "countries": [
+      "NG"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "A job site for Nigeria, based in Lagos, with sections for graduate jobs and internships.",
+    "source": "https://www.myjobmag.com/about",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "hot-nigerian-jobs",
+    "name": "HotNigerianJobs",
+    "kind": "board",
+    "url": "https://www.hotnigerianjobs.com/",
+    "countries": [
+      "NG"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "A Nigerian job site whose listings can be filtered by discipline, actuarial science among them, with entry-level, graduate trainee and internship jobs.",
+    "source": "https://www.hotnigerianjobs.com/",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "cameroon-desk",
+    "name": "Cameroon Desk",
+    "kind": "board",
+    "url": "https://www.cameroondesks.com/",
+    "countries": [
+      "CM"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "A site of job offers, competitions, scholarships and internships in Cameroon, in French.",
+    "source": "https://www.cameroondesks.com/",
     "checked": "2026-12-20"
   },
   {

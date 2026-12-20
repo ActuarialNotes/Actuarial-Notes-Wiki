@@ -44,6 +44,13 @@ Naukri, MyCareersFuture) bar scraping and reuse in their terms, and the Chinese 
 licence to republish, so none of them is read. A society's postings are read into the map only once
 it agrees in writing, as for the CAS and the Academy.
 
+Also on 2026-12-20, for the cities readers come from where the map had no postings, it lists
+Independence Blue Cross (Philadelphia), Africa Re (Lagos head office) and Roojai (Bangkok) under
+**Employers**, and Jobberman's searches in Nigeria and Ghana, MyJobMag, HotNigerianJobs and Cameroon
+Desk under the boards. A probe of some 170 likely Greenhouse, Ashby, Lever, Workable and Breezy
+boards found none with an actuarial posting in Philadelphia, Lagos, Accra, Douala or Bangkok, so
+none was added to the feed. These are links only, like the rest.
+
 The popup opens on the **reader's country**, the one Get a copy keeps (`useCopyCountry`, guessed
 from the time zone), when some place names it, and else on **Everywhere**; a row of countries
 changes it. A place that names no country shows under every country, after the ones that name it

@@ -137,6 +137,16 @@ test.describe('apply', () => {
       localStorage.setItem('quiz.browserExams', JSON.stringify([{ exam_id: 'CAS-5', status: 'completed', target_date: null }]))
     })
     await page.goto('/apply/jobs')
+    // Set for you: Exam 5 points to property and casualty, so the map opens on it, saying why.
+    await expect(page).toHaveURL(/area=pc/)
+    await expect(page.getByTestId('jobs-filter')).toHaveText('Property and casualty')
+    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs in 2 cities · 3 new')
+    await page.getByTestId('jobs-filter').click()
+    const set = page.getByRole('dialog', { name: 'Filter' })
+    await expect(set.getByTestId('jobs-filter-suggested')).toHaveText('Set from your exams: 1 passed')
+    await set.getByTestId('jobs-area-any').click()
+    await expect(set.getByTestId('jobs-filter-suggested')).toContainText('Your exams suggest Property and casualty')
+    await set.getByTestId('jobs-filter-show').click()
     await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities · 3 new')
 
     // New: the three not seen before (one off the map), each marked.
@@ -158,6 +168,36 @@ test.describe('apply', () => {
     await page.getByTestId('jobs-spin').click()
     await expect(page.getByRole('dialog').getByTestId('jobs-popup-list')).toBeVisible({ timeout: 5000 })
     await expect(page.getByRole('dialog').getByTestId('jobs-popup-list')).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    // The reader's own choice of filter stands on the next visit.
+    await page.goto('/apply/jobs')
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page).not.toHaveURL(/area=/)
+  })
+
+  test('Jobs finds the reader in one tap and keeps the map to what is in reach', async ({ page, context }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    await context.grantPermissions(['geolocation'])
+    await context.setGeolocation({ latitude: 41.9, longitude: -87.7 })
+    await page.goto('/apply/jobs')
+    await expect(page.getByTestId('jobs-near')).toHaveText('Near me')
+    await page.getByTestId('jobs-near').click()
+    await expect(page.getByTestId('jobs-near')).toHaveText('Chicago · 250 km')
+    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs within 250 km of Chicago')
+    // A remote posting is open from anywhere.
+    await expect(page.getByTestId('jobs-elsewhere')).toBeVisible()
+    // The place is kept; the popup changes the reach or lets it go.
+    await page.reload()
+    await expect(page.getByTestId('jobs-near')).toHaveText('Chicago · 250 km')
+    await page.getByTestId('jobs-near').click()
+    const sheet = page.getByRole('dialog', { name: 'Your city' })
+    await sheet.getByRole('radio', { name: '50 km', exact: true }).click()
+    await expect(page.getByTestId('jobs-near')).toHaveText('Chicago · 50 km')
+    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs within 50 km of Chicago')
+    await sheet.getByRole('radio', { name: 'Anywhere' }).click()
+    await expect(page.getByTestId('jobs-near')).toHaveText('Near me')
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
   })
 
   test('the resume builder lists the reader’s exams, reads LinkedIn’s export and fits a posting', async ({ page }) => {

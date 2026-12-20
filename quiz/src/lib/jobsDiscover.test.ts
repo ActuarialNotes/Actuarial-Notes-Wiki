@@ -95,3 +95,31 @@ describe('recommendJobs', () => {
     expect(readerLevels(readerExams([], ['ASA']))[0]).toBe('experienced')
   })
 })
+
+describe('set for you', () => {
+  const at = (label: string, lat: number, lng: number) => ({ label, lat, lng, country: 'CA' })
+  const placed = (id: string, tags: Partial<JobTags>, places: JobPosting['places'] = []): JobPosting => ({ ...job(id, tags), places })
+
+  it('suggests the level and the one area the exams point to, letting go of what would empty the map', async () => {
+    const { suggestedFilter } = await import('./jobsDiscover')
+    const pc = readerExams([{ exam_id: 'P', status: 'completed' }, { exam_id: 'FM', status: 'completed' }, { exam_id: 'MAS-I', status: 'in_progress' }])
+    const jobs = [placed('a', { level: 'entry', area: 'pc' }), placed('b', { level: 'student', area: 'life' })]
+    expect(suggestedFilter(jobs, pc)).toEqual({ level: 'entry', area: 'pc', region: null })
+    expect(suggestedFilter([placed('b', { level: 'entry', area: 'life' })], pc)).toEqual({ level: 'entry', area: null, region: null })
+    expect(suggestedFilter([placed('c', { level: 'experienced', area: 'pc' })], pc)).toEqual({ level: null, area: 'pc', region: null })
+    expect(suggestedFilter(jobs, readerExams([]))).toBeNull()
+  })
+
+  it('keeps the postings in reach, and the remote ones', async () => {
+    const { jobsNear, nearestJobCity, nearLine } = await import('./jobsDiscover')
+    const toronto = at('Toronto, ON', 43.65, -79.38)
+    const jobs = [placed('t', {}, [toronto]), placed('w', {}, [at('Waterloo, ON', 43.46, -80.52)]), placed('v', {}, [at('Vancouver, BC', 49.28, -123.12)]), placed('r', {})]
+    const near = { label: 'Toronto, ON', lat: 43.65, lng: -79.38, km: 250 }
+    expect(jobsNear(jobs, near).map(j => j.id)).toEqual(['t', 'w', 'r'])
+    expect(jobsNear(jobs, null)).toHaveLength(4)
+    const cities: JobCity[] = [{ home: toronto, count: 1 }, { home: at('Vancouver, BC', 49.28, -123.12), count: 1 }]
+    expect(nearestJobCity(cities, { lat: 43.8, lng: -79.5 })?.home.label).toBe('Toronto, ON')
+    expect(nearLine(2, near)).toBe('2 jobs within 250 km of Toronto')
+    expect(nearLine(0, near)).toBe('No jobs within 250 km of Toronto.')
+  })
+})

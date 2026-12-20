@@ -11,6 +11,11 @@
 // them, since Workday answers anything but a browser with a bot check, so they
 // are links (docs/jobs.md).
 //
+// The societies outside North America (the Philippines, Singapore, Hong Kong,
+// India, South Africa), Actuary List and SA3 were added on 2026-12-20 from the
+// research doc *International actuarial job sources*: each is a link only.
+// None of their postings is read into the map until the society agrees.
+//
 // Left out on 2026-12-19: the SOA's Jobs Center (the SOA's page says it has
 // closed), Actuary.com (none of its pages could be read), and The Jacobson
 // Group (its pages say nothing of actuarial work).
@@ -75,6 +80,76 @@ export const JOB_PLACES: readonly JobPlace[] = [
     "description": "A guide from the Society of Actuaries and the Casualty Actuarial Society on finding actuarial internships and first jobs, linking to the actuarial organizations' job boards.",
     "source": "https://www.beanactuary.org/jobs-and-internships/actuarial-internships/",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "asp-careers",
+    "name": "Actuarial Society of the Philippines",
+    "kind": "society",
+    "url": "https://www.actuary.org.ph/careers/",
+    "countries": [
+      "PH"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "The Actuarial Society of the Philippines' page of actuarial job postings that employers send to the society.",
+    "source": "https://www.actuary.org.ph/careers/",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "sas-find-a-job",
+    "name": "Singapore Actuarial Society",
+    "kind": "society",
+    "url": "https://actuaries.org.sg/find-a-job/",
+    "countries": [
+      "SG"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "The Singapore Actuarial Society's list of job opportunities and internships for actuarial positions.",
+    "source": "https://actuaries.org.sg/find-a-job/",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "ashk-career-resource",
+    "name": "Actuarial Society of Hong Kong",
+    "kind": "society",
+    "url": "https://www.actuaries.org.hk/pages/11/Career%20Resource",
+    "countries": [
+      "HK"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "The Actuarial Society of Hong Kong's list of actuarial employers in Hong Kong and its Actuary Internship Portal, which matches employers with actuarial students for internships.",
+    "source": "https://www.actuaries.org.hk/pages/11/Career%20Resource",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "iai-actujobs",
+    "name": "ActuJobs",
+    "kind": "society",
+    "url": "https://member.actuariesindia.org/actujobs/home",
+    "countries": [
+      "IN"
+    ],
+    "worldwide": false,
+    "entryLevel": true,
+    "description": "The Institute of Actuaries of India's actuarial career and recruitment platform, with internships, entry-level and experienced roles searchable by the papers a candidate has cleared.",
+    "source": "https://member.actuariesindia.org/actujobs/home",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "assa-job-board",
+    "name": "Actuarial Society of South Africa",
+    "kind": "society",
+    "url": "https://www.actuarialsociety.org.za/job-board/",
+    "countries": [
+      "ZA"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "The Actuarial Society of South Africa's job board, where employers publish job ads to the society's actuarial community and members.",
+    "source": "https://www.actuarialsociety.org.za/job-board/",
+    "checked": "2026-12-20"
   },
   {
     "id": "intact-careers",
@@ -145,6 +220,18 @@ export const JOB_PLACES: readonly JobPlace[] = [
     "description": "A list of open actuarial roles read each morning from employers' own careers pages, with a section for entry-level jobs.",
     "source": "https://actuary.info/careers/jobs/",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "actuary-list",
+    "name": "Actuary List",
+    "kind": "board",
+    "url": "https://www.actuarylist.com/",
+    "countries": [],
+    "worldwide": true,
+    "entryLevel": true,
+    "description": "A job board of handpicked actuarial roles around the world, searchable by country, experience and sector, from entry-level analysts to senior actuaries.",
+    "source": "https://www.actuarylist.com/",
+    "checked": "2026-12-20"
   },
   {
     "id": "dw-simpson",
@@ -219,5 +306,21 @@ export const JOB_PLACES: readonly JobPlace[] = [
     "description": "A recruiting firm that places actuaries and investment professionals.",
     "source": "https://www.andoverresearch.com/",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "sa3",
+    "name": "SA3",
+    "kind": "recruiter",
+    "url": "https://sa3.co.za/vacancies/",
+    "countries": [
+      "ZA",
+      "BW",
+      "NA"
+    ],
+    "worldwide": false,
+    "entryLevel": false,
+    "description": "An actuarial recruitment firm in South Africa whose vacancies, in South Africa, Botswana and Namibia, are listed by industry, qualification and location.",
+    "source": "https://sa3.co.za/vacancies/",
+    "checked": "2026-12-20"
   }
 ]

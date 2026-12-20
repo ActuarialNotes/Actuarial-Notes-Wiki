@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
-  postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
 
@@ -16,6 +16,23 @@ const cia = place({ id: 'cia', kind: 'society', body: 'CIA', countries: ['CA'] }
 const rec = place({ id: 'rec', kind: 'recruiter', countries: ['US'], entryLevel: true })
 const board = place({ id: 'board', kind: 'board' })
 const ALL = [rec, soa, cas, cia, board]
+
+describe('placesCountry', () => {
+  const asp = place({ id: 'asp', kind: 'society', countries: ['PH'] })
+  it('lists the countries the places name, once each', () => {
+    expect(placeCountries([...ALL, asp])).toEqual(['US', 'CA', 'PH'])
+  })
+  it('opens on the reader’s country only when a place names it', () => {
+    expect(placesCountry([...ALL, asp], 'PH')).toBe('PH')
+    expect(placesCountry([...ALL, asp], 'DE')).toBe(null)
+    expect(placesCountry([...ALL, asp], null)).toBe(null)
+  })
+  it('puts the places naming the country first within their kind', () => {
+    const anywhere = place({ id: 'anywhere', kind: 'society' })
+    expect(visiblePlaces([anywhere, ...ALL, asp], { country: 'PH', students: false, body: 'CAS' }).map(p => p.id))
+      .toEqual(['asp', 'anywhere', 'board'])
+  })
+})
 
 describe('servesCountry', () => {
   it('takes a place naming no country as anywhere', () => {

@@ -33,6 +33,22 @@ when the posting's words name no area.
 Where to look (`data/jobPlaces.ts`) lists the career centres, the employers, the job boards and the
 recruiters. Each entry is transcribed from its own page with the day it was read.
 
+### Outside North America
+
+Since 2026-12-20, Where to look also lists the actuarial societies of the Philippines (its Careers
+page), Singapore (Find a Job), Hong Kong (Career Resource and its internship portal), India (the
+IAI's ActuJobs) and South Africa (its Job Board), Actuary List (a worldwide board) and SA3 (a South
+African recruiter). The research doc *International actuarial job sources* (2026-12-19) is behind
+the choice. They are links only. The big boards in those markets (SEEK's JobStreet and Jobsdb,
+Naukri, MyCareersFuture) bar scraping and reuse in their terms, and the Chinese boards would need a
+licence to republish, so none of them is read. A society's postings are read into the map only once
+it agrees in writing, as for the CAS and the Academy.
+
+The popup opens on the **reader's country**, the one Get a copy keeps (`useCopyCountry`, guessed
+from the time zone), when some place names it, and else on **Everywhere**; a row of countries
+changes it. A place that names no country shows under every country, after the ones that name it
+(`placesCountry`, `placeCountries` and `visiblePlaces` in `lib/jobs.ts`).
+
 ## What is kept of a posting
 
 Facts and a link: title, employer, place, posted date (as the source states it), the source's URL,
@@ -98,6 +114,9 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
 ## Next
 
 - Ask the CAS, the Academy, the SOA and the CIA for permission to show their postings.
+- Ask the ASP, the Singapore Actuarial Society, the ASHK, the IAI and ASSA for permission to show
+  their postings, and look for Manulife's, Sun Life's and AIA's Asian roles on a source the map can
+  read.
 - Grow the employer boards: find more actuarial employers on Greenhouse, Ashby, Lever and
   SmartRecruiters, each checked by hand first.
 - Let employers post directly, with consent and the full text.

@@ -62,16 +62,37 @@ export function servesCountry(place: Pick<JobPlace, 'countries'>, country: strin
   return country === null || place.countries.length === 0 || place.countries.includes(country)
 }
 
-/** The places the view shows, in the order they are listed. */
+const names = (place: Pick<JobPlace, 'countries'>, country: string | null) => country !== null && place.countries.includes(country)
+
+/**
+ * The places the view shows, in the order they are listed: by kind, then (with
+ * a country) the places that name it before those that name none, then the
+ * exam's own society, then as authored.
+ */
 export function visiblePlaces(places: readonly JobPlace[], view: JobsView): JobPlace[] {
   return places
     .filter(p => servesCountry(p, view.country) && (!view.students || p.entryLevel))
     .map((p, i) => ({ p, i }))
     .sort((a, b) =>
       KIND_ORDER.indexOf(a.p.kind) - KIND_ORDER.indexOf(b.p.kind)
+      || Number(names(b.p, view.country)) - Number(names(a.p, view.country))
       || Number(b.p.body !== undefined && b.p.body === view.body) - Number(a.p.body !== undefined && a.p.body === view.body)
       || a.i - b.i)
     .map(x => x.p)
+}
+
+/** Every country a place names, as listed: the countries Where to look can narrow to. */
+export function placeCountries(places: readonly Pick<JobPlace, 'countries'>[]): string[] {
+  return [...new Set(places.flatMap(p => p.countries))]
+}
+
+/**
+ * The country Where to look opens on: the reader's, when some place names it
+ * (a list narrowed to a country nobody names would only drop the ones that do),
+ * else everywhere.
+ */
+export function placesCountry(places: readonly Pick<JobPlace, 'countries'>[], reader: string | null): string | null {
+  return reader && placeCountries(places).includes(reader) ? reader : null
 }
 
 export interface JobGroup { kind: JobPlaceKind; heading: string; places: JobPlace[] }

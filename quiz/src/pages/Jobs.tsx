@@ -25,12 +25,14 @@ import { JOB_PLACES } from '@/data/jobPlaces'
 import { useBack } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useJobsFeed } from '@/hooks/useJobsFeed'
+import { useCopyCountry } from '@/hooks/useCopyCountry'
+import { copyCountry, countryFlag } from '@/lib/copyPlaces'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
   AREA_LABEL, LEVEL_LABEL, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  postedLabel, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postedLabel, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 
@@ -218,12 +220,33 @@ function PostingsPopup({ title, note, jobs, sources, showPlace, photo, onOpen, o
   )
 }
 
-/** The career centres, boards and recruiters, each going out to its own site. */
+/** The countries Where to look narrows to: the reader's first, then as the places name them. */
+function countryChoices(reader: string): string[] {
+  const named = placeCountries(JOB_PLACES)
+  return named.includes(reader) ? [reader, ...named.filter(c => c !== reader)] : named
+}
+
+/**
+ * The career centres, boards and recruiters, each going out to its own site.
+ * It opens on the reader's country (the one Get a copy keeps, guessed from the
+ * time zone) when a place names it, and a row of countries changes it.
+ */
 function WhereToLookPopup({ body, onClose }: { body: string | null; onClose: () => void }) {
-  const groups = groupPlaces(visiblePlaces(JOB_PLACES, { country: null, students: false, body }))
+  const [reader] = useCopyCountry()
+  const [country, setCountry] = useState<string | null>(() => placesCountry(JOB_PLACES, reader))
+  const groups = groupPlaces(visiblePlaces(JOB_PLACES, { country, students: false, body }))
+  const choices = useMemo(() => countryChoices(reader), [reader])
   return (
     <Popup onClose={onClose} labelledBy="jobs-places-title">
       <PopupTitle id="jobs-places-title">Where to look</PopupTitle>
+      <div role="group" aria-label="Country" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" data-no-swipe data-testid="jobs-places-country">
+        <button type="button" aria-pressed={country === null} className={inkChip(country === null)} onClick={() => setCountry(null)}>Everywhere</button>
+        {choices.map(code => (
+          <button key={code} type="button" aria-pressed={country === code} className={inkChip(country === code)} onClick={() => setCountry(code)}>
+            <span aria-hidden>{countryFlag(code)}</span>{copyCountry(code).name}
+          </button>
+        ))}
+      </div>
       {groups.map(group => (
         <section key={group.kind} className="flex flex-col gap-2" data-testid={`jobs-${group.kind}`}>
           <h3 className="px-1 text-[17px] font-bold">{group.heading}</h3>

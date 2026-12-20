@@ -571,7 +571,8 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           <Bookmark className="h-5 w-5" fill={status ? 'currentColor' : 'none'} aria-hidden />
         </button>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4">
+      {/* Children keep their height: a flex child with overflow-hidden (the facts card) would otherwise be squeezed to fit. */}
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 [&>*]:shrink-0">
         {photo && city && <CityPhoto photo={photo} city={city} />}
         <div className="flex items-start gap-3" data-testid="job-page">
           <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
@@ -592,10 +593,12 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           {posted && <Fact label="Posted">{posted}</Fact>}
         </dl>
         <p className="px-1 text-sm">The full posting, with how to apply, is on {host}.</p>
-        <ListPanel>
-          {RESUME_ENABLED && <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />}
-          {status === 'applied' && <ListRow title="Take it off Applied" onClick={() => onStatus('removed')} data-testid="job-unapply" />}
-        </ListPanel>
+        {(RESUME_ENABLED || status === 'applied') && (
+          <ListPanel>
+            {RESUME_ENABLED && <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />}
+            {status === 'applied' && <ListRow title="Take it off Applied" onClick={() => onStatus('removed')} data-testid="job-unapply" />}
+          </ListPanel>
+        )}
       </div>
       <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-background px-4 pb-4 pt-3">
         {ask && status !== 'applied' && (

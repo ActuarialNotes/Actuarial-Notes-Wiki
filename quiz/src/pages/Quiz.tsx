@@ -753,7 +753,7 @@ export default function Quiz() {
       navigate(`/review?${searchParams.toString()}`, { replace: true, state: REPLACE_AS_PUSH })
     } catch (err) {
       console.error('quiz: completing the quiz failed:', err)
-      setSubmitError('Your answers couldn’t be saved just now. Check your connection and press Finish again.')
+      setSubmitError('The quiz couldn’t be finished just now. Your answers are kept: press Finish again.')
       setIsSubmitting(false)
     }
   }

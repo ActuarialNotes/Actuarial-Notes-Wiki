@@ -11,13 +11,14 @@
 
 import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronRight, ExternalLink, Globe2, List, Search, SlidersHorizontal } from 'lucide-react'
+import { ChevronDown, ChevronRight, ExternalLink, Globe2, List, Search, SlidersHorizontal } from 'lucide-react'
 import { CommunityMap } from '@/components/community/CommunityMap'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
-import { inkChip } from '@/components/ui/ink'
+import { INK_MENU_VALUE, inkChevron, inkChip, inkMenuItem } from '@/components/ui/ink'
+import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { SellerLogo } from '@/components/store/SellerLogo'
@@ -227,6 +228,51 @@ function countryChoices(reader: string): string[] {
 }
 
 /**
+ * Where to look's country, as one row: the country chosen, and a tap unfolds
+ * every choice under it, each with how many places serve it. A row of chips
+ * scrolled sideways hid most of the countries off the edge of a phone.
+ */
+function CountryPicker({ country, choices, count, onPick }: { country: string | null; choices: readonly string[]; count: (code: string | null) => number; onPick: (code: string | null) => void }) {
+  const [open, setOpen] = useState(false)
+  const label = (code: string | null) => code === null
+    ? <><Globe2 className="h-5 w-5 shrink-0" aria-hidden /><span className="min-w-0 flex-1 truncate">Everywhere</span></>
+    : <><span aria-hidden className="w-5 shrink-0 text-center text-lg leading-none">{countryFlag(code)}</span><span className="min-w-0 flex-1 truncate">{copyCountry(code).name}</span></>
+  return (
+    <div className="overflow-hidden rounded-[22px] border border-border" data-testid="jobs-places-country-picker">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="jobs-places-country"
+        onClick={() => setOpen(o => !o)}
+        className={inkMenuItem(false)}
+        data-testid="jobs-places-country-toggle"
+      >
+        <span className="shrink-0 text-[15px] font-normal">Country</span>
+        <span className="flex min-w-0 flex-1 items-center justify-end gap-2">{label(country)}</span>
+        <ChevronDown className={inkChevron(open)} aria-hidden />
+      </button>
+      {open && (
+        <div role="group" aria-label="Country" id="jobs-places-country" className="divide-y divide-border border-t border-border" data-testid="jobs-places-country">
+          {[null, ...choices].map(code => (
+            <button
+              key={code ?? 'all'}
+              type="button"
+              aria-pressed={country === code}
+              onClick={() => { onPick(code); setOpen(false) }}
+              className={inkMenuItem(country === code)}
+            >
+              {label(code)}
+              <span className={INK_MENU_VALUE}>{count(code)}</span>
+              <span className="flex w-5 shrink-0 justify-center">{country === code && <CheckMark className="h-5 w-5" />}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/**
  * The career centres, boards and recruiters, each going out to its own site.
  * It opens on the reader's country (the one Get a copy keeps, guessed from the
  * time zone) when a place names it, and a row of countries changes it.
@@ -239,14 +285,12 @@ function WhereToLookPopup({ body, onClose }: { body: string | null; onClose: () 
   return (
     <Popup onClose={onClose} labelledBy="jobs-places-title">
       <PopupTitle id="jobs-places-title">Where to look</PopupTitle>
-      <div role="group" aria-label="Country" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" data-no-swipe data-testid="jobs-places-country">
-        <button type="button" aria-pressed={country === null} className={inkChip(country === null)} onClick={() => setCountry(null)}>Everywhere</button>
-        {choices.map(code => (
-          <button key={code} type="button" aria-pressed={country === code} className={inkChip(country === code)} onClick={() => setCountry(code)}>
-            <span aria-hidden>{countryFlag(code)}</span>{copyCountry(code).name}
-          </button>
-        ))}
-      </div>
+      <CountryPicker
+        country={country}
+        choices={choices}
+        count={code => visiblePlaces(JOB_PLACES, { country: code, students: false, body }).length}
+        onPick={setCountry}
+      />
       {groups.map(group => (
         <section key={group.kind} className="flex flex-col gap-2" data-testid={`jobs-${group.kind}`}>
           <h3 className="px-1 text-[17px] font-bold">{group.heading}</h3>

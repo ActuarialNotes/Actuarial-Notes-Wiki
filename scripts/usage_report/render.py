@@ -1028,6 +1028,9 @@ def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
 .seg{{display:flex;gap:4px;flex-wrap:wrap}} .seg button{{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}}
 .seg button[aria-pressed="true"]{{background:var(--fg);color:var(--surface)}} .seg button:focus-visible,.tbar input:focus-visible{{outline:2px solid var(--fg);outline-offset:2px}}
 .tbar canvas{{display:block;width:100%;cursor:ew-resize;touch-action:none}} .tbar input{{width:100%;accent-color:var(--fg)}} .tbar input:disabled{{opacity:.35}}
+.zoom{{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}}
+.zoom button{{width:40px;height:40px;border-radius:999px;border:1.5px solid var(--fg);background:var(--surface);color:var(--fg);font:600 18px/1 var(--sans);cursor:pointer}}
+.zoom button:disabled{{opacity:.3;cursor:default}} .zoom button:focus-visible{{outline:2px solid var(--fg);outline-offset:2px}}
 .globe-tip{{position:absolute;pointer-events:none;background:var(--fg);color:var(--surface);font-size:13px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap}}
 </style></head><body class="place"><main>
 <header>
@@ -1073,7 +1076,8 @@ const TL = JSON.parse(document.getElementById('globe-timeline').textContent);
 const N = TL.days.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar = document.getElementById('tbar'), spark = bar.querySelector('canvas'), slider = document.getElementById('tl-start'), lab = document.getElementById('tl-label');
 let geo = null, rot = [40, -18], held = 0, drag = null, last = performance.now(), W = 0, H = 0, proj = null, shown = [];
-let win = 0, start = 0, PTS = [], big = 0.01;
+let win = 0, start = 0, PTS = [], big = 0.01, k = 1;
+const KMAX = 24, pts = new Map(); let pinch = null;
 const daily = new Array(N).fill(0);
 TL.rows.forEach(r => { daily[r[1]] += r[2] / 3600; });
 const fmt = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -1123,7 +1127,7 @@ function resize() {
 function draw() {
   if (!W) return;
   const ctx = cv.getContext('2d'), cs = getComputedStyle(wrap), ink = cs.color, ground = cs.backgroundColor;
-  proj = d3.geoOrthographic().rotate(rot).translate([W / 2, H / 2]).scale(H / 2 - 8).clipAngle(90);
+  proj = d3.geoOrthographic().rotate(rot).translate([W / 2, H / 2]).scale((H / 2 - 8) * k).clipAngle(90);
   const path = d3.geoPath(proj, ctx), centre = [-rot[0], -rot[1]];
   ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
   ctx.beginPath(); path({ type: 'Sphere' }); ctx.globalAlpha = .04; ctx.fillStyle = ink; ctx.fill();
@@ -1146,7 +1150,7 @@ function draw() {
   }
   const taken = [];
   ctx.font = '600 12px ' + cs.fontFamily; ctx.textBaseline = 'middle';
-  shown.slice().sort((a, b) => a.i - b.i).slice(0, 14).forEach(s => {
+  shown.slice().sort((a, b) => a.i - b.i).slice(0, Math.round(14 * Math.sqrt(k))).forEach(s => {
     const t = PTS[s.i].label, w = ctx.measureText(t).width, x = s.x + s.r + 5, y = s.y;
     const box = [x - 2, y - 8, x + w + 2, y + 8];
     if (x + w > W - 4 || taken.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) return;
@@ -1156,14 +1160,20 @@ function draw() {
 }
 function frame(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
-  if (!still && !drag && now > held) { rot = [rot[0] + 6 * dt, rot[1]]; draw(); }
+  if (!still && !drag && k < 1.05 && now > held) { rot = [rot[0] + 6 * dt, rot[1]]; draw(); }
   requestAnimationFrame(frame);
 }
-cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, rot: rot.slice() }; cv.setPointerCapture(e.pointerId); tip.hidden = true; });
+cv.addEventListener('pointerdown', e => {
+  pts.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); tip.hidden = true;
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), k }; drag = null; return; }
+  drag = { x: e.clientX, y: e.clientY, rot: rot.slice() };
+});
 cv.addEventListener('pointermove', e => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomTo(pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d); return; }
   if (drag) {
-    const k = 180 / (H || 1);
-    rot = [drag.rot[0] + (e.clientX - drag.x) * k, Math.max(-60, Math.min(60, drag.rot[1] - (e.clientY - drag.y) * k))];
+    const f = 180 / ((H || 1) * k);
+    rot = [drag.rot[0] + (e.clientX - drag.x) * f, Math.max(-80, Math.min(80, drag.rot[1] - (e.clientY - drag.y) * f))];
     draw(); return;
   }
   const b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
@@ -1173,8 +1183,21 @@ cv.addEventListener('pointermove', e => {
   tip.textContent = `${p.label}: ${hrs(p.hours)} on ${p.days} ${p.days === 1 ? 'day' : 'days'}`;
   tip.hidden = false; tip.style.left = Math.min(mx + 12, W - tip.offsetWidth - 4) + 'px'; tip.style.top = (my + 12) + 'px';
 });
-const release = () => { drag = null; held = performance.now() + 4000; };
+const release = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; drag = null; held = performance.now() + 4000; };
 cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+// Zoom: the buttons, a pinch, Ctrl or ⌘ with the wheel, or a double-click on a place to fly in on it.
+function zoomTo(z) { k = Math.max(1, Math.min(KMAX, z)); held = performance.now() + 4000; zoomOut.disabled = k <= 1; zoomIn.disabled = k >= KMAX; draw(); }
+const zoomIn = wrap.querySelector('[data-zoom="in"]'), zoomOut = wrap.querySelector('[data-zoom="out"]');
+zoomIn.addEventListener('click', () => zoomTo(k * 2));
+zoomOut.addEventListener('click', () => zoomTo(k / 2));
+wrap.querySelector('[data-zoom="reset"]').addEventListener('click', () => { rot = [40, -18]; zoomTo(1); });
+cv.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); zoomTo(k * Math.exp(-e.deltaY * 0.004)); }, { passive: false });
+cv.addEventListener('dblclick', e => {
+  const b = cv.getBoundingClientRect(), ll = proj && proj.invert([e.clientX - b.left, e.clientY - b.top]);
+  if (ll && d3.geoDistance(ll, [-rot[0], -rot[1]]) < Math.PI / 2) rot = [-ll[0], Math.max(-80, Math.min(80, -ll[1]))];
+  zoomTo(k * 2);
+});
+zoomOut.disabled = true;
 cv.addEventListener('pointerleave', () => { if (!drag) tip.hidden = true; });
 // The time bar: a window's length, then drag along the days (or use the slider) to place it.
 bar.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => {
@@ -1213,13 +1236,16 @@ def place_globe(F: dict) -> str:
     buttons = "".join(f'<button type="button" data-w="{w}" aria-pressed="{str(w == 0).lower()}">{t}</button>'
                       for w, t in ((7, "7 days"), (30, "30 days"), (90, "90 days"), (0, "All time")))
     return (f'<div class="globe" id="globe"><canvas aria-label="A globe of the cities readers are in, each dot sized by its engaged time"></canvas>'
-            f'<div class="globe-tip" hidden></div></div>'
+            f'<div class="globe-tip" hidden></div>'
+            f'<div class="zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button>'
+            f'<button type="button" data-zoom="out" aria-label="Zoom out">−</button>'
+            f'<button type="button" data-zoom="reset" aria-label="Back to the whole globe">⟲</button></div></div>'
             f'<div class="tbar" id="tbar"><div class="tbar-top"><div class="seg" role="group" aria-label="Window">{buttons}</div>'
             f'<span class="tl-label" id="tl-label" aria-live="polite"></span></div>'
             f'<canvas aria-label="Engaged hours a day; drag to move the window"></canvas>'
             f'<input type="range" id="tl-start" min="0" value="0" aria-label="Where the window starts"></div>'
             f'<p class="small muted">Each dot is a city, sized by its engaged time in the window shown (the largest dot is the window\'s busiest city). '
-            f'Pick a window, then drag along the days or the slider to move it; drag the globe to turn it and hover a dot for its figures. '
+            f'Pick a window, then drag along the days or the slider to move it; drag the globe to turn it, zoom with the buttons, a pinch, Ctrl or ⌘ and the wheel, or a double-click on a place, and hover a dot for its figures. '
             f'The globe is the app\'s own, from Jobs and Community (Natural Earth, public domain); cities are placed by the app\'s gazetteer. '
             f'{F.get("place_points_lost_pct", 0)}% of engaged time is from a city GA4 doesn\'t name or the gazetteer doesn\'t hold, and has no dot.</p>'
             f'<script type="application/json" id="globe-timeline">{data}</script>'

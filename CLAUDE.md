@@ -586,7 +586,7 @@ before touching that area**:
   its postings in a popup, opening on a photo of the city, each row led by its employer's logo
   (`lib/jobMedia.ts`: `public/job-photos/` by `scripts/job-city-photos.mjs`, `public/job-logos/`);
   a row opens the posting's own page (`?job=<id>`), whose one filled button at the foot goes out. **Filter** picks a level (co-op or internship, entry,
-  experienced) and a practice area, riding the address (`?level=&area=`), and each row prints the
+  experienced), a practice area and a province or state (`regionOf`), riding the address (`?level=&area=&region=`), and each row prints the
   posting's **tags**, an exam linking to its study guide and a designation to its credential page
   (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js`: employers'
   Greenhouse and Ashby boards and DW Simpson's sitemap and JobPosting pages (`api/_jobs/sources.js`,

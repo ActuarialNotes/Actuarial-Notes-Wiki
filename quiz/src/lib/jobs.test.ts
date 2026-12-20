@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
+  NO_FILTER, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
   placeCountries, placesCountry, postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
@@ -142,16 +142,40 @@ describe('tags and filters', () => {
       posting({ id: '2', tags: { level: 'entry', area: 'life' } }),
       posting({ id: '3', tags: { level: 'student' } }),
     ]
-    expect(filterJobs(jobs, { level: 'student', area: null }).map(j => j.id)).toEqual(['1', '3'])
-    expect(filterJobs(jobs, { level: null, area: 'pc' }).map(j => j.id)).toEqual(['1'])
-    const counts = filterCounts(jobs, { level: 'student', area: null })
+    expect(filterJobs(jobs, { level: 'student', area: null, region: null }).map(j => j.id)).toEqual(['1', '3'])
+    expect(filterJobs(jobs, { level: null, area: 'pc', region: null }).map(j => j.id)).toEqual(['1'])
+    const counts = filterCounts(jobs, { level: 'student', area: null, region: null })
     expect(counts.area).toEqual({ pc: 1, life: 0, health: 0, pension: 0 })
     expect(counts.level.entry).toBe(1)
     const filter = readJobFilter(new URLSearchParams('level=entry&area=nope&x=1'))
-    expect(filter).toEqual({ level: 'entry', area: null })
-    expect(writeJobFilter(new URLSearchParams('x=1'), { level: null, area: 'life' }).toString()).toBe('x=1&area=life')
-    expect(filterLabel({ level: null, area: null })).toBe('Filter')
-    expect(filterLabel({ level: 'entry', area: 'life' })).toBe('Entry level · Life')
+    expect(filter).toEqual({ level: 'entry', area: null, region: null })
+    expect(writeJobFilter(new URLSearchParams('x=1'), { level: null, area: 'life', region: null }).toString()).toBe('x=1&area=life')
+    expect(filterLabel({ level: null, area: null, region: null })).toBe('Filter')
+    expect(filterLabel({ level: 'entry', area: 'life', region: null })).toBe('Entry level · Life')
+  })
+
+  it('filters by province or state, read off the city', () => {
+    const at = (label: string, country: string) => ({ lat: 0, lng: 0, label, country })
+    const jobs = [
+      posting({ id: '1', places: [at('Toronto, ON', 'CA')] }),
+      posting({ id: '2', places: [at('Chicago, IL', 'US'), at('Waterloo, ON', 'CA')] }),
+      posting({ id: '3', places: [at('Bloomington, IL', 'US')] }),
+      posting({ id: '4', places: [at('London, United Kingdom', 'GB')] }),
+      posting({ id: '5', places: [] }),
+    ]
+    expect(regionOf(at('Toronto, ON', 'CA'))).toBe('CA-ON')
+    expect(regionOf(at('London, United Kingdom', 'GB'))).toBeNull()
+    expect(regionName('US-IL')).toBe('Illinois')
+    expect(regionName('CA-XX')).toBeNull()
+    expect(filterJobs(jobs, { ...NO_FILTER, region: 'CA-ON' }).map(j => j.id)).toEqual(['1', '2'])
+    expect(regionCounts(jobs, NO_FILTER)).toEqual([
+      { region: 'CA-ON', name: 'Ontario', count: 2 },
+      { region: 'US-IL', name: 'Illinois', count: 2 },
+    ])
+    expect(readJobFilter(new URLSearchParams('region=CA-ON')).region).toBe('CA-ON')
+    expect(readJobFilter(new URLSearchParams('region=ON')).region).toBeNull()
+    expect(writeJobFilter(new URLSearchParams(), { ...NO_FILTER, region: 'US-IL' }).toString()).toBe('region=US-IL')
+    expect(filterLabel({ level: 'entry', area: null, region: 'CA-ON' })).toBe('Entry level · Ontario')
   })
 
   it('prints the tags in reading order, an exam and a designation as links', () => {

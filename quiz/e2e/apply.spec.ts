@@ -86,6 +86,21 @@ test.describe('apply', () => {
     await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-filter-show').click()
     await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
 
+    // A province or state narrows the map to its cities.
+    await page.getByTestId('jobs-filter').click()
+    const byRegion = page.getByRole('dialog', { name: 'Filter' })
+    await byRegion.getByTestId('jobs-region-toggle').click()
+    await byRegion.getByTestId('jobs-region').getByRole('button', { name: /Illinois/ }).click()
+    await expect(page).toHaveURL(/region=US-IL/)
+    await byRegion.getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs in 1 city')
+    await expect(page.getByTestId('jobs-filter')).toHaveText('Illinois')
+    await page.getByTestId('jobs-filter').click()
+    await byRegion.getByTestId('jobs-region-toggle').click()
+    await byRegion.getByTestId('jobs-region').getByRole('button', { name: /Everywhere/ }).click()
+    await byRegion.getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+
     await page.getByTestId('jobs-where').click()
     const places = page.getByRole('dialog', { name: 'Where to look' })
     await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters'])

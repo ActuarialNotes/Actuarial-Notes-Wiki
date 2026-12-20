@@ -303,17 +303,70 @@ export function postingsCount(jobs: number, cities: number): string {
 
 // ── Filters ─────────────────────────────────────────────────────────────────
 
-/** What the map shows: one level and one area, or every one (null). Rides the address as `?level=&area=`. */
-export interface JobFilter { level: JobLevel | null; area: JobArea | null }
+/**
+ * What the map shows: one level, one area and one province or state, or every
+ * one (null). Rides the address as `?level=&area=&region=`; a region is its
+ * country and code, `CA-ON`, `US-IL`.
+ */
+export interface JobFilter { level: JobLevel | null; area: JobArea | null; region: string | null }
 
-export const NO_FILTER: JobFilter = { level: null, area: null }
+export const NO_FILTER: JobFilter = { level: null, area: null, region: null }
+
+/** Canada's provinces and territories and the US states (and DC), by the code a city's label ends in. */
+const REGION_NAMES: Readonly<Record<'CA' | 'US', Readonly<Record<string, string>>>> = {
+  CA: {
+    AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick', NL: 'Newfoundland and Labrador',
+    NS: 'Nova Scotia', NT: 'Northwest Territories', NU: 'Nunavut', ON: 'Ontario', PE: 'Prince Edward Island',
+    QC: 'Quebec', SK: 'Saskatchewan', YT: 'Yukon',
+  },
+  US: {
+    AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
+    DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois',
+    IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
+    MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana',
+    NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York',
+    NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania',
+    RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah',
+    VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+  },
+}
+
+/** A Canadian or US city's province or state (`CA-ON`), read off its label ("Toronto, ON"); null elsewhere. */
+export function regionOf(place: Pick<JobLocation, 'label' | 'country'>): string | null {
+  if (place.country !== 'CA' && place.country !== 'US') return null
+  const code = place.label.slice(place.label.lastIndexOf(', ') + 2)
+  return REGION_NAMES[place.country][code] ? `${place.country}-${code}` : null
+}
+
+/** A region's name ("Ontario"), or null for one that isn't a province or state. */
+export function regionName(region: string): string | null {
+  const [country, code] = region.split('-')
+  return (country === 'CA' || country === 'US') ? REGION_NAMES[country][code] ?? null : null
+}
+
+/** A posting is in a region when one of its cities is. */
+export function inRegion(job: Pick<JobPosting, 'places'>, region: string): boolean {
+  return job.places.some(p => regionOf(p) === region)
+}
+
+/** The provinces and states postings are in, Canada's first, then by name, each with how many the other filters leave. */
+export function regionCounts(jobs: readonly JobPosting[], filter: JobFilter): { region: string; name: string; count: number }[] {
+  const kept = filterJobs(jobs, { ...filter, region: null })
+  const counts = new Map<string, number>()
+  for (const job of kept) for (const r of new Set(job.places.map(regionOf))) if (r) counts.set(r, (counts.get(r) ?? 0) + 1)
+  if (filter.region && regionName(filter.region) && !counts.has(filter.region)) counts.set(filter.region, 0)
+  return [...counts]
+    .map(([region, count]) => ({ region, name: regionName(region)!, count }))
+    .sort((a, b) => Number(b.region.startsWith('CA')) - Number(a.region.startsWith('CA')) || a.name.localeCompare(b.name))
+}
 
 /** The filter an address asks for; an unknown value is no filter. */
 export function readJobFilter(params: URLSearchParams): JobFilter {
-  const level = params.get('level'), area = params.get('area')
+  const level = params.get('level'), area = params.get('area'), region = params.get('region')
   return {
     level: LEVELS.includes(level as JobLevel) ? level as JobLevel : null,
     area: AREAS.includes(area as JobArea) ? area as JobArea : null,
+    region: region && regionName(region) ? region : null,
   }
 }
 
@@ -322,12 +375,17 @@ export function writeJobFilter(params: URLSearchParams, filter: JobFilter): URLS
   const next = new URLSearchParams(params)
   if (filter.level) next.set('level', filter.level); else next.delete('level')
   if (filter.area) next.set('area', filter.area); else next.delete('area')
+  if (filter.region) next.set('region', filter.region); else next.delete('region')
   return next
 }
 
-/** The postings a filter keeps. A posting whose words name no area is kept only with no area chosen. */
+/**
+ * The postings a filter keeps. A posting whose words name no area is kept only
+ * with no area chosen; one with no city (Remote) only with no region chosen.
+ */
 export function filterJobs(jobs: readonly JobPosting[], filter: JobFilter): JobPosting[] {
-  return jobs.filter(j => (!filter.level || j.tags.level === filter.level) && (!filter.area || j.tags.area === filter.area))
+  return jobs.filter(j => (!filter.level || j.tags.level === filter.level) && (!filter.area || j.tags.area === filter.area)
+    && (!filter.region || inRegion(j, filter.region)))
 }
 
 /** How many postings each choice would leave, the other filter applied. */
@@ -337,9 +395,9 @@ export function filterCounts(jobs: readonly JobPosting[], filter: JobFilter): { 
   return { level, area }
 }
 
-/** The filter button's words: "Filter", or what is chosen ("Entry level · Life"). */
+/** The filter button's words: "Filter", or what is chosen ("Entry level · Life · Ontario"). */
 export function filterLabel(filter: JobFilter): string {
-  const parts = [filter.level && LEVEL_LABEL[filter.level], filter.area && AREA_LABEL[filter.area]].filter(Boolean)
+  const parts = [filter.level && LEVEL_LABEL[filter.level], filter.area && AREA_LABEL[filter.area], filter.region && regionName(filter.region)].filter(Boolean)
   return parts.length ? parts.join(' · ') : 'Filter'
 }
 

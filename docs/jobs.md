@@ -87,6 +87,24 @@ dropped before the answer is sent), or the same title, employer and place.
   way out as the one filled button at the foot, **Open on <host>**. Nothing on the page is more
   than the feed keeps.
 
+### Discovering
+
+`lib/jobsDiscover.ts` (pure and tested, in the Jobs chunk only) adds three ways in, each a floating
+button beside Filter:
+
+- **Spin** flies the globe to a city with postings, picked at random and never the one just shown
+  (`spinCity`), through the map's `focus`, then opens it. Closing the city flies back out.
+- **Your fit** holds each posting against the reader's own exams (exam progress: `completed` is
+  passed, `in_progress` studying; `jobExamId` maps `CAS-5` to `5`). A posting whose named exams are
+  all passed is *ready*, one with one left is *one to go*, saying the exam and whether the reader is
+  studying it; a posting that names only a count ("2+ exams") is held to how many exams are passed.
+  A posting that names neither has no fit. Each row and the posting's page say it (`fitLine`), and
+  the button (`?fit=1`) narrows the map to those postings, ready first. It shows only for a reader
+  with exams.
+- **New** lists the postings not seen on this browser before (`actuarial_jobs_seen_v1`, the ids of
+  the last visit, read once and rewritten when the feed arrives). Each is tagged New in every list and
+  counted under the title. A first visit marks nothing.
+
 ### Pictures
 
 `lib/jobMedia.ts`, kept out of `lib/jobs.ts` (which Apply's home reads) so the photo table rides

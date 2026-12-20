@@ -101,6 +101,38 @@ test.describe('apply', () => {
     await expect(page).toHaveURL(/\/apply$/)
   })
 
+  test('Jobs marks what is new, holds postings to the reader’s exams and spins the globe', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    // A return visit (posting a seen before) by a visitor who has passed Exam 5.
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return
+      sessionStorage.setItem('seeded', '1')
+      localStorage.setItem('actuarial_jobs_seen_v1', JSON.stringify(['a']))
+      localStorage.setItem('quiz.browserExams', JSON.stringify([{ exam_id: 'CAS-5', status: 'completed', target_date: null }]))
+    })
+    await page.goto('/apply/jobs')
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities · 3 new')
+
+    // New: the three not seen before (one off the map), each marked.
+    await page.getByTestId('jobs-new').click()
+    const fresh = page.getByRole('dialog', { name: 'New since your last visit' })
+    await expect(fresh.getByTestId('job-posting')).toHaveCount(3)
+    await expect(fresh.getByTestId('job-new')).toHaveCount(3)
+    await page.keyboard.press('Escape')
+
+    // Your fit: only the posting that names Exam 5.
+    await expect(page.getByTestId('jobs-fit')).toHaveText('Your fit · 1')
+    await page.getByTestId('jobs-fit').click()
+    await expect(page).toHaveURL(/fit=1/)
+    await expect(page.getByTestId('jobs-count')).toContainText('1 job in 1 city')
+    await page.getByTestId('jobs-fit').click()
+
+    // Spin: the globe flies to a city and opens it.
+    await page.getByTestId('jobs-spin').click()
+    await expect(page.getByRole('dialog').getByTestId('jobs-popup-list')).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('dialog').getByTestId('job-fit').first()).toHaveText('You have the exam it names')
+  })
+
   test('opens from the places on its cards, in order, each tapped into', async ({ page }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await page.goto('/dashboard')

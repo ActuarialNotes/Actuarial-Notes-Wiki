@@ -599,7 +599,8 @@ before touching that area**:
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
   Nationwide) is **Off the map**, never guessed onto it. **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
-  (`data/jobPlaces.ts`). Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
+  (`data/jobPlaces.ts`). **Spin**, **Your fit** (postings against the reader's passed exams, `?fit=1`) and **New** (postings not seen on this browser before) are `lib/jobsDiscover.ts`.
+  Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
   `lib/jobsTags.test.ts`, `e2e/apply.spec.ts`.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice

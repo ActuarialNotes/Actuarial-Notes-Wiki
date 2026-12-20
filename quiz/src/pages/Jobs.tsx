@@ -9,10 +9,11 @@
 // The rules are `lib/jobs.ts`; the map is the Community globe
 // (components/community/CommunityMap.tsx), drawn with `what="jobs"`.
 
-import { Fragment, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronRight, ExternalLink, Globe2, List, Search, SlidersHorizontal } from 'lucide-react'
-import { CommunityMap } from '@/components/community/CommunityMap'
+import { BadgeCheck, ChevronRight, Dices, ExternalLink, Globe2, List, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
+import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
@@ -35,6 +36,10 @@ import {
   placeCountries, placesCountry, postedLabel, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
+import {
+  fitLine, fittingJobs, hasReaderExams, jobFit, loadSeenJobs, newJobs, readerExams, saveSeenJobs, seenAfter, spinCity,
+  type JobFit, type ReaderExams,
+} from '@/lib/jobsDiscover'
 
 /** The body that sets an exam, by progress key. */
 function bodyOf(examKey: string | null): string | null {
@@ -65,7 +70,7 @@ function CityPhoto({ photo, city }: { photo: JobCityPhoto; city: string }) {
 }
 
 /** One posting in a list: who it is from, its title and its tags; it opens the posting's page. */
-function PostingRow({ job, sources, now, showPlace, onOpen }: { job: JobPosting; sources: readonly JobSource[]; now: Date; showPlace: boolean; onOpen: () => void }) {
+function PostingRow({ job, sources, now, showPlace, isNew, fit, onOpen }: { job: JobPosting; sources: readonly JobSource[]; now: Date; showPlace: boolean; isNew: boolean; fit: JobFit | null; onOpen: () => void }) {
   const from = postingFrom(job, sources)
   const posted = postedLabel(job.posted, now)
   const tags = tagPieces(job.tags).map(p => p.text).join(' · ')
@@ -78,15 +83,27 @@ function PostingRow({ job, sources, now, showPlace, onOpen }: { job: JobPosting;
     >
       <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" />
       <span className="min-w-0 flex-1">
+        {isNew && <span className="mb-1 inline-block rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-background" data-testid="job-new">New</span>}
         <span className="block text-[17px] font-semibold leading-snug">{job.title}</span>
         {from && <span className="block text-[15px] leading-snug">{from}</span>}
         {tags && <span className="mt-1 block text-sm leading-snug" data-testid="job-tags">{tags}</span>}
+        {fit && <FitLine fit={fit} />}
         <span className="mt-1 block text-sm font-medium">
           {[showPlace ? job.location : null, posted].filter(Boolean).join(' · ')}
         </span>
       </span>
       <ChevronRight className="mt-3 h-5 w-5 shrink-0" aria-hidden />
     </button>
+  )
+}
+
+/** Where the reader stands against a posting's exams, in words, with a badge when they have them all. */
+function FitLine({ fit }: { fit: JobFit }) {
+  return (
+    <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold leading-snug" data-testid="job-fit" data-fit={fit.kind}>
+      {fit.kind === 'ready' ? <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> : <span aria-hidden className="h-2 w-2 shrink-0 rounded-full border-[1.5px] border-foreground" />}
+      {fitLine(fit)}
+    </span>
   )
 }
 
@@ -121,7 +138,8 @@ function TagLinks({ pieces }: { pieces: ReturnType<typeof tagPieces> }) {
  * it is from, what its words ask for, and the way out as the one filled button
  * at the foot. Nothing here is more than the feed keeps (docs/jobs.md).
  */
-function PostingPopup({ job, sources, onClose, back }: { job: JobPosting; sources: readonly JobSource[]; onClose: () => void; back?: { label: string; onBack: () => void } }) {
+function PostingPopup({ job, sources, readerExams: mine, onClose, back }: { job: JobPosting; sources: readonly JobSource[]; readerExams: ReaderExams; onClose: () => void; back?: { label: string; onBack: () => void } }) {
+  const fit = jobFit(job, mine)
   const now = useMemo(() => new Date(), [])
   const from = postingFrom(job, sources)
   const city = job.places[0]?.label ?? null
@@ -148,6 +166,7 @@ function PostingPopup({ job, sources, onClose, back }: { job: JobPosting; source
         <Fact label="Level">{LEVEL_LABEL[job.tags.level]}</Fact>
         {area && <Fact label="Practice area">{area}</Fact>}
         {exams.length > 0 && <Fact label="Exams"><TagLinks pieces={exams} /></Fact>}
+        {fit && <Fact label="Your exams"><span data-testid="job-page-fit">{fitLine(fit)}</span></Fact>}
         {designations.length > 0 && <Fact label="Credentials"><TagLinks pieces={designations} /></Fact>}
         {job.tags.french && <Fact label="Language">French</Fact>}
         {posted && <Fact label="Posted">{posted}</Fact>}
@@ -204,7 +223,7 @@ function FilterPopup({ jobs, filter, onChange, onClose }: { jobs: readonly JobPo
   )
 }
 
-function PostingsPopup({ title, note, jobs, sources, showPlace, photo, onOpen, onClose, back }: { title: string; note?: string; jobs: JobPosting[]; sources: readonly JobSource[]; showPlace: boolean; photo?: JobCityPhoto | null; onOpen: (job: JobPosting) => void; onClose: () => void; back?: { label: string; onBack: () => void } }) {
+function PostingsPopup({ title, note, jobs, sources, showPlace, photo, fresh, exams, onOpen, onClose, back }: { title: string; note?: string; jobs: JobPosting[]; sources: readonly JobSource[]; showPlace: boolean; photo?: JobCityPhoto | null; fresh: ReadonlySet<string>; exams: ReaderExams; onOpen: (job: JobPosting) => void; onClose: () => void; back?: { label: string; onBack: () => void } }) {
   const now = useMemo(() => new Date(), [])
   return (
     <Popup onClose={onClose} labelledBy="jobs-popup-title" back={back}>
@@ -214,7 +233,7 @@ function PostingsPopup({ title, note, jobs, sources, showPlace, photo, onOpen, o
         <span className="text-[15px]">{jobs.length} {jobs.length === 1 ? 'actuarial job' : 'actuarial jobs'}{note && <> · {note}</>}</span>
       </div>
       <div className="overflow-hidden rounded-[22px] border border-border" data-testid="jobs-popup-list">
-        {jobs.map(job => <PostingRow key={job.id} job={job} sources={sources} now={now} showPlace={showPlace} onOpen={() => onOpen(job)} />)}
+        {jobs.map(job => <PostingRow key={job.id} job={job} sources={sources} now={now} showPlace={showPlace} isNew={fresh.has(job.id)} fit={jobFit(job, exams)} onOpen={() => onOpen(job)} />)}
       </div>
     </Popup>
   )
@@ -289,7 +308,7 @@ function CitiesPopup({ cities, onPick, onClose }: { cities: readonly JobCity[]; 
   )
 }
 
-type Open = { kind: 'city'; label: string; fromList?: boolean } | { kind: 'cities' } | { kind: 'elsewhere' } | { kind: 'places' } | { kind: 'filter' } | null
+type Open = { kind: 'city'; label: string; fromList?: boolean } | { kind: 'cities' } | { kind: 'elsewhere' } | { kind: 'new' } | { kind: 'places' } | { kind: 'filter' } | null
 
 export default function Jobs() {
   const back = useBack({ to: '/apply', label: 'Apply' })
@@ -300,10 +319,49 @@ export default function Jobs() {
   const filter = readJobFilter(params)
   const filtered = !!(filter.level || filter.area)
   const setFilter = (f: JobFilter) => setParams(writeJobFilter(params, f), { replace: true })
-  const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Your fit: the postings held against the reader's own exams; `?fit=1` keeps only those that fit.
+  const progressRows = useContext(ExamProgressContext)?.examRows
+  const exams = useMemo(() => readerExams(progressRows ?? []), [progressRows])
+  const fitOnly = params.get('fit') === '1' && hasReaderExams(exams)
+  const toggleFit = () => {
+    const next = new URLSearchParams(params)
+    if (fitOnly) next.delete('fit'); else next.set('fit', '1')
+    setParams(next, { replace: true })
+  }
+  const jobs = useMemo(() => {
+    const narrowed = filterJobs(feed.jobs, filter)
+    return fitOnly ? fittingJobs(narrowed, exams) : narrowed
+  }, [feed.jobs, filter.level, filter.area, fitOnly, exams]) // eslint-disable-line react-hooks/exhaustive-deps
+  const fitCount = useMemo(() => fittingJobs(filterJobs(feed.jobs, filter), exams).length, [feed.jobs, filter.level, filter.area, exams]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // New since the last visit: the ids seen before this visit, read once; this visit's are kept for the next.
+  const [seenBefore] = useState(loadSeenJobs)
+  const fresh = useMemo(() => newJobs(feed.jobs, seenBefore), [feed.jobs, seenBefore])
+  const freshIds = useMemo(() => new Set(fresh.map(j => j.id)), [fresh])
+  useEffect(() => {
+    if (feed.status === 'ready' && feed.jobs.length > 0) saveSeenJobs(seenAfter(feed.jobs, seenBefore))
+  }, [feed.status, feed.jobs, seenBefore])
+
+  // Spin the globe: fly to a city at random, then open it.
+  const [focus, setFocus] = useState<MapFocus | null>(null)
+  const lastSpin = useRef<string | null>(null)
+  const spinTimer = useRef<number | null>(null)
+  useEffect(() => () => { if (spinTimer.current !== null) window.clearTimeout(spinTimer.current) }, [])
   const cities = useMemo(() => jobCities(jobs), [jobs])
   const elsewhere = useMemo(() => unplacedJobs(jobs), [jobs])
   const placed = jobs.length - elsewhere.length
+  const spin = () => {
+    const city = spinCity(cities, Math.random, lastSpin.current)
+    if (!city) return
+    lastSpin.current = city.home.label
+    setOpen(null)
+    setFocus({ lat: city.home.lat, lng: city.home.lng, label: city.home.label })
+    const still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (spinTimer.current !== null) window.clearTimeout(spinTimer.current)
+    spinTimer.current = window.setTimeout(() => { spinTimer.current = null; setOpen({ kind: 'city', label: city.home.label }) }, still ? 0 : 2200)
+  }
+  const closeCity = () => { setOpen(null); setFocus(null) }
 
   // A posting's page rides the address (`?job=<id>`), so it can be shared and Back closes it.
   const navigate = useNavigate()
@@ -323,7 +381,8 @@ export default function Jobs() {
     setParams(next, { replace: true })
   }
   const jobBack = open?.kind === 'city' ? { label: open.label, onBack: leaveJob }
-    : open?.kind === 'elsewhere' ? { label: 'Off the map', onBack: leaveJob } : undefined
+    : open?.kind === 'elsewhere' ? { label: 'Off the map', onBack: leaveJob }
+    : open?.kind === 'new' ? { label: 'New', onBack: leaveJob } : undefined
 
   return (
     <div
@@ -337,6 +396,8 @@ export default function Jobs() {
         radiusKm={null}
         marks={[]}
         what="jobs"
+        focus={focus}
+        onClearFocus={() => setFocus(null)}
         onPickCity={home => setOpen({ kind: 'city', label: home.label })}
         className="h-full rounded-none border-0 sm:h-full"
         controlsClassName="bottom-20"
@@ -350,7 +411,7 @@ export default function Jobs() {
         </div>
         <p className="pl-1 text-[15px] font-medium" data-testid="jobs-count">
           {feed.status === 'ready'
-            ? (postingsCount(placed, cities.length) || (filtered ? 'No jobs on the map match the filter.' : ''))
+            ? ([postingsCount(placed, cities.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || fitOnly ? 'No jobs on the map match the filter.' : ''))
             : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''}
         </p>
       </div>
@@ -375,6 +436,30 @@ export default function Jobs() {
             {filterLabel(filter)}
           </button>
         )}
+        {cities.length > 1 && (
+          <button type="button" className={FLOAT} onClick={spin} data-testid="jobs-spin">
+            <Dices className="h-5 w-5" aria-hidden />
+            Spin
+          </button>
+        )}
+        {hasReaderExams(exams) && feed.jobs.length > 0 && (
+          <button
+            type="button"
+            aria-pressed={fitOnly}
+            className={fitOnly ? `${FLOAT} bg-foreground text-background hover:bg-foreground/90` : FLOAT}
+            onClick={toggleFit}
+            data-testid="jobs-fit"
+          >
+            <BadgeCheck className="h-5 w-5" aria-hidden />
+            Your fit · {fitCount}
+          </button>
+        )}
+        {fresh.length > 0 && (
+          <button type="button" className={FLOAT} onClick={() => setOpen({ kind: 'new' })} data-testid="jobs-new" aria-haspopup="dialog">
+            <Sparkles className="h-5 w-5" aria-hidden />
+            New · {fresh.length}
+          </button>
+        )}
         {cities.length > 0 && (
           <button type="button" className={FLOAT} onClick={() => setOpen({ kind: 'cities' })} data-testid="jobs-cities" aria-haspopup="dialog">
             <List className="h-5 w-5" aria-hidden />
@@ -394,7 +479,7 @@ export default function Jobs() {
       </div>
 
       {openJob && (
-        <PostingPopup job={openJob} sources={feed.sources} back={jobBack} onClose={() => { setOpen(null); leaveJob() }} />
+        <PostingPopup job={openJob} sources={feed.sources} readerExams={exams} back={jobBack} onClose={() => { closeCity(); leaveJob() }} />
       )}
       {!openJob && open?.kind === 'city' && (
         <PostingsPopup
@@ -403,14 +488,19 @@ export default function Jobs() {
           sources={feed.sources}
           showPlace={false}
           photo={cityPhoto(open.label)}
+          fresh={freshIds}
+          exams={exams}
           onOpen={showJob}
-          onClose={() => setOpen(null)}
+          onClose={closeCity}
           back={open.fromList ? { label: 'Cities', onBack: () => setOpen({ kind: 'cities' }) } : undefined}
         />
       )}
       {open?.kind === 'cities' && <CitiesPopup cities={cities} onPick={label => setOpen({ kind: 'city', label, fromList: true })} onClose={() => setOpen(null)} />}
       {!openJob && open?.kind === 'elsewhere' && (
-        <PostingsPopup title="Off the map" note="Remote, nationwide, or a city the map doesn’t have." jobs={elsewhere} sources={feed.sources} showPlace onOpen={showJob} onClose={() => setOpen(null)} />
+        <PostingsPopup title="Off the map" note="Remote, nationwide, or a city the map doesn’t have." jobs={elsewhere} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
+      )}
+      {!openJob && open?.kind === 'new' && (
+        <PostingsPopup title="New since your last visit" jobs={fresh} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
       )}
       {open?.kind === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} onClose={() => setOpen(null)} />}
       {open?.kind === 'filter' && <FilterPopup jobs={feed.jobs} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} />}

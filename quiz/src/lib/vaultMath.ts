@@ -187,3 +187,13 @@ export function normalizeVaultMath(markdown: string): string {
 
   return splitFormulaBoxes(out.join('\n'))
 }
+
+/**
+ * Escape every dollar sign that opens an amount (`$250`, `$1,000`) in text
+ * that holds no math: a business memo, a note. Unescaped, remark-math reads
+ * the run between two amounts ("$250 deductible and with a $") as inline
+ * math and typesets the sentence in italics. An escaped `\$` is left alone.
+ */
+export function escapeCurrency(text: string): string {
+  return text.replace(/(^|[^\\])\$(?=\d)/g, '$1\\$')
+}

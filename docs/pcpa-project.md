@@ -110,19 +110,23 @@ imports nothing from `lib/pcpaAttempt.ts` but a type.
 
 `components/project/BriefView.tsx` is the project portal's materials — the memo, the
 stakeholder notes, the scope, the data sets and their dictionaries, what to submit, the
-attestation. A candidate comes back to it many times, each time for one part, so it is laid out
-for finding rather than for reading straight through:
+attestation — laid out as **papers on a desk** (2026-12-20, chosen from two designs over the
+email thread it had been that morning):
 
-- **Every section starts folded**, as a card that names it and says in one line what is
-  inside (whom the memo is from, how many notes, which files). The card's header is the
-  button; the heading wraps it, so the section names stay headings.
-- **An outline** beside the brief — a row of chips pinned above it below `lg` — lists the
-  sections and marks the one being read (`aria-current="location"`), following the scroll.
-  `lib/scrollSpy.ts` decides which that is (the last section whose top has passed a line near
-  the top of the pane, or the last section once a scrolling pane reaches its end). Choosing a
-  section opens it and brings it into view; *Expand all* / *Collapse all* sits under it.
-- Which sections are open is remembered per attempt for the session, so going to the
-  workspace and back leaves the brief as it was.
+- **The memo** is a sheet with the company's letterhead (its monogram), a To / From / Date / Re
+  block (Date only in an attempt: its start), the body signed by the sender and the data sets
+  as the email attachments it came with: a tile each, previewing its first columns, with Open,
+  Download and its Dictionary (the table opens under the tiles). The body is prose, so its
+  dollar amounts are escaped (`escapeCurrency` in `lib/vaultMath.ts`): unescaped,
+  "$250 … $1,000" was typeset as math.
+- **The colleagues' notes are slips** the reader sorts, Relevant or Doubtful
+  (`lib/briefWeights.ts`, kept in the browser per attempt, or per brief when read before
+  starting). An unsorted slip lies at a slight tilt; a sorted one lies straight and is stamped.
+  They sit beside the papers from `lg`, and right under the memo on a phone.
+- **Scope** is the memo's second page. Under it, a figures brief's **What <sender> needs back**
+  lists its figures as a form still to be filled in; PCPA's brief has **What to submit** and
+  the **attestation** instead. A figures brief's syllabus concepts sit under the slips.
+- Nothing folds and there is no outline: the whole brief is on the page.
 
 ## Sources
 

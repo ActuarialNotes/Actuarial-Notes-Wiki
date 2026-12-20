@@ -61,7 +61,6 @@ test.describe('pcpa project, without Pro', () => {
     await briefs.getByRole('link', { name: new RegExp(BRIEF) }).click()
     await expect(page).toHaveURL(/\/project\/brief\/bop-frequency$/)
     await expect(page.getByRole('heading', { name: BRIEF, level: 1 })).toBeVisible()
-    await page.getByRole('button', { name: /^Scope parameters/ }).click()
     await expect(page.getByText(/Validate the model on data it was not fitted to/)).toBeVisible()
     // Nothing of an attempt: no deadline, and no files to open.
     await expect(page.getByText(/Submissions close|no deadline/)).toHaveCount(0)
@@ -104,7 +103,7 @@ test.describe('pcpa project', () => {
 
     await startBrief(page)
     await expect(page.getByRole('heading', { name: BRIEF, level: 1 })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Statement of the business problem/ })).toBeVisible()
+    await expect(page.getByTestId('brief-email')).toBeVisible()
     await expect(page.getByRole('heading', { name: /Scope parameters/ })).toBeVisible()
     await expect(page.getByText(/Submissions close/)).toBeVisible()
 
@@ -112,19 +111,24 @@ test.describe('pcpa project', () => {
     await expect(page.getByRole('link', { name: new RegExp(BRIEF) })).toBeVisible()
   })
 
-  test('folds every section of the brief, and opens one from the outline', async ({ page }) => {
+  test('lays the memo out with its attachments, and sorts the colleagues\' notes', async ({ page }) => {
     await startBrief(page)
-    const scope = page.getByRole('button', { name: /^Scope parameters/ })
-    await expect(scope).toHaveAttribute('aria-expanded', 'false')
-    await expect(page.getByRole('button', { name: /^Statement of the business problem/ })).toHaveAttribute('aria-expanded', 'false')
+    const memo = page.getByTestId('brief-email')
+    await expect(memo.getByRole('heading', { name: /attachments?$/ })).toBeVisible()
+    const attachment = memo.getByTestId('brief-attachment').first()
+    await attachment.getByRole('button', { name: /Dictionary/ }).click()
+    await expect(memo.getByRole('table')).toBeVisible()
+    await expect(memo.getByRole('table')).toContainText('Description')
 
-    const outline = page.getByRole('navigation', { name: 'Brief outline' })
-    await outline.getByRole('button', { name: /^Scope/ }).click()
-    await expect(scope).toHaveAttribute('aria-expanded', 'true')
-    await expect(outline.getByRole('button', { name: /^Scope/ })).toHaveAttribute('aria-current', 'location')
-
-    await scope.click()
-    await expect(scope).toHaveAttribute('aria-expanded', 'false')
+    const tally = page.getByTestId('brief-tally')
+    await expect(tally).toHaveText(/to sort$/)
+    const slip = page.getByTestId('brief-slip').first()
+    await slip.getByRole('button', { name: 'Relevant' }).click()
+    await expect(slip.getByRole('button', { name: 'Relevant' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(tally).toHaveText(/^1 sorted/)
+    // Kept for the attempt: a reload finds the slip where it was left.
+    await page.reload()
+    await expect(page.getByTestId('brief-slip').first().getByRole('button', { name: 'Relevant' })).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('puts the data sets in the workspace, read-only, beside a starter script', async ({ page }) => {
@@ -203,7 +207,7 @@ test.describe('pcpa project', () => {
     // A new attempt starts with the brief; reading it moves the attempt on.
     await expect(overview.getByTestId('overview-continue')).toHaveText('Read the brief')
     await overview.getByTestId('overview-continue').click()
-    await expect(page.getByRole('heading', { name: /Statement of the business problem/ })).toBeVisible()
+    await expect(page.getByTestId('brief-email')).toBeVisible()
     await page.getByTestId('attempt-overview-link').click()
     await expect(overview.getByTestId('step-bar')).toHaveAttribute('aria-label', 'Step 2 of 4: Workspace')
     await expect(overview.getByTestId('checklist-brief')).toHaveAttribute('data-done', 'true')

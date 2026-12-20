@@ -132,65 +132,86 @@ test.describe('knowledge graph', () => {
     await expect(page.getByTestId('knowledge-graph-node').getByRole('heading', { level: 2 })).toHaveText(/Bayes/)
   })
 
-  test('analyzes the map: lists what to learn first and picks one', async ({ page }) => {
+  test('puts the exam in a learning order and picks its first concept', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P')
     await page.getByTestId('knowledge-graph-analyze').click()
     await expect(page).toHaveURL(/analyze=torque/)
     const panel = page.getByTestId('knowledge-graph-analysis')
-    await expect(panel).toContainText('Learn these first')
-    const rows = page.getByTestId('knowledge-graph-ranking').getByRole('button')
-    await expect(rows).toHaveCount(10)
+    await expect(panel).toContainText('Learning order')
+    await expect(page.getByTestId('knowledge-graph-order-summary')).toContainText(/\d+ to learn/)
+    const rows = page.getByTestId('knowledge-graph-ranking').locator('[data-result]')
+    await expect(rows).toHaveCount(24)
+    // The first row is the next thing to learn, each row says why it sits there, and the foot reads it.
+    await expect(rows.first()).toContainText('Next')
+    await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toHaveText(/Nothing needed first|Ready now|After /)
+    const name = (await rows.first().getByTestId('knowledge-graph-row-name').textContent()) ?? ''
+    await expect(page.getByTestId('knowledge-graph-order-read')).toHaveText(`Read ${name}`)
+    await page.getByTestId('knowledge-graph-order-more').click()
+    await expect(rows).toHaveCount(48)
 
     // A row picks its concept: the card takes the panel's place, and closing it brings the panel back.
-    const name = (await rows.first().locator('span.truncate').textContent()) ?? ''
     await rows.first().click()
     await expect(page.getByTestId('knowledge-graph-node').getByRole('heading', { level: 2 })).toHaveText(name)
     await page.getByTestId('knowledge-graph-node').getByRole('button', { name: 'Close' }).click()
     await expect(panel).toBeVisible()
 
-    await page.getByRole('button', { name: 'Close analysis' }).click()
+    await page.getByRole('button', { name: 'Close learning order' }).click()
     await expect(page).not.toHaveURL(/analyze=/)
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
   })
 
-  test('shows the analysis behind the list: measures, scope and why each ranks', async ({ page }) => {
-    await page.goto('/wiki/graph?exams=MAS-I&analyze=torque')
-    const panel = page.getByTestId('knowledge-graph-analysis')
-    await expect(panel.getByTestId('knowledge-graph-metric-betweenness')).toHaveCount(0)
-    await page.getByTestId('knowledge-graph-details').click()
-    await expect(page).toHaveURL(/details=1/)
+  test('orders the learning objectives ticked, with a choice of what goes first', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P&analyze=torque')
+    const summary = page.getByTestId('knowledge-graph-order-summary')
+    await expect(summary).toContainText(/\d+ to learn/)
+    const whole = Number((await summary.textContent())!.match(/(\d+) to learn/)![1])
 
-    // The measures, with what each finds and why each concept ranks.
-    await page.getByTestId('knowledge-graph-metric-betweenness').click()
-    await expect(page).toHaveURL(/analyze=betweenness/)
-    await expect(panel).toContainText('When two topics feel unrelated')
-    const rows = page.getByTestId('knowledge-graph-ranking').getByRole('button')
-    await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toContainText('of shortest paths')
-    await page.getByTestId('knowledge-graph-how').click()
-    await expect(page.getByTestId('knowledge-graph-how-body')).toContainText('Betweenness')
+    // The objectives menu: one or several ticked. It is whole on screen, clipped by nothing.
+    const trigger = page.getByTestId('knowledge-graph-set-objectives')
+    await trigger.click()
+    const menu = page.getByTestId('knowledge-graph-objectives-menu')
+    const options = menu.getByRole('menuitemcheckbox')
+    await expect(options).toHaveCount(3)
+    const box = (await menu.boundingBox())!
+    const screen = page.viewportSize()!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.y).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(screen.width)
+    expect(box.y + box.height).toBeLessThanOrEqual(screen.height)
+    for (const option of await options.all()) {
+      const at = (await option.boundingBox())!
+      const top = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[role="menuitemcheckbox"]') !== null, [at.x + 12, at.y + at.height / 2])
+      expect(top).toBe(true)
+    }
 
-    // The list is the study list until the switch lets the learned concepts back in.
-    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText('#1 on the map')
-    await page.getByTestId('knowledge-graph-gaps').click()
-    await expect(page).toHaveURL(/gaps=0/)
-
-    // A second exam joins the analysis, and each row says which it is on.
-    const scope = page.getByTestId('knowledge-graph-scope')
-    await scope.click()
-    await page.getByTestId('knowledge-graph-scope-exam-MAS-II').click()
-    await expect(scope).toContainText('Exam MAS-I + MAS-II')
+    await options.nth(1).click()
+    await expect(page).toHaveURL(/objectives=1/)
+    await expect(trigger).toContainText('Univariate Random Variables')
+    await expect(summary).toContainText(/\d+ to learn/)
+    expect(Number((await summary.textContent())!.match(/(\d+) to learn/)![1])).toBeLessThan(whole)
+    // The objective leaves out concepts it builds on, and offers them.
+    await expect(page.getByTestId('knowledge-graph-missing')).toContainText('These build on')
+    await options.nth(2).click()
+    await expect(page).toHaveURL(/objectives=1(,|%2C)2/)
+    await expect(trigger).toContainText('2 learning objectives')
     await page.keyboard.press('Escape')
-    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText('MAS-I')
+    await expect(menu).toHaveCount(0)
+    await page.getByTestId('knowledge-graph-add-missing').click()
+    await expect(page).toHaveURL(/add=1/)
+    await expect(page.getByTestId('knowledge-graph-ranking')).toContainText('Added')
 
-    // The whole knowledge base.
-    await scope.click()
-    await page.getByTestId('knowledge-graph-scope-vault').click()
-    await expect(page).toHaveURL(/scope=vault/)
-    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText(/On \d+ exams?|On no syllabus/)
+    // What goes first among the concepts that are ready: three choices.
+    await expect(page.getByTestId('knowledge-graph-measures')).toHaveCount(0)
+    await page.getByTestId('knowledge-graph-measure').click()
+    await expect(page.getByTestId('knowledge-graph-measures').getByRole('radio')).toHaveCount(3)
+    await page.getByTestId('knowledge-graph-metric-inDegree').click()
+    await expect(page).toHaveURL(/analyze=inDegree/)
+    await expect(page.getByTestId('knowledge-graph-about')).toContainText('Foundations.')
+    await expect(page.getByTestId('knowledge-graph-measure')).toContainText('Foundations')
 
-    // Details off: back to the one list.
-    await page.getByTestId('knowledge-graph-details').click()
-    await expect(page).not.toHaveURL(/details=1/)
-    await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toHaveCount(0)
+    // Back to the whole exam.
+    await page.getByTestId('knowledge-graph-set-exam').click()
+    await expect(page).not.toHaveURL(/objectives=/)
+    await expect(summary).toContainText(`${whole} to learn`)
   })
 })

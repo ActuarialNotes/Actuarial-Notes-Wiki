@@ -43,7 +43,7 @@ the switcher drops it. Exam 6's variants share one map, as they share one progre
 |---|---|---|
 | **Whole vault** | `?view=everything` | Every concept; the exam's drawn full strength, the rest faded |
 | **Resources** | `?res=1` | Resource pages as outlined circles. Only one that links a concept in view, or that one links, is drawn |
-| **Concepts** | `?concepts=0` turns it off | The concept pages. Off, the resources and questions of the view's concepts are drawn alone, each concept's joined to the first of its questions (`via` in `nodesInView`) so they still gather; Analyze is off with it |
+| **Concepts** | `?concepts=0` turns it off | The concept pages. Off, the resources and questions of the view's concepts are drawn alone, each concept's joined to the first of its questions (`via` in `nodesInView`) so they still gather; the learning order is off with it |
 | **Questions** | `?questions=1` | Practice questions as small filled diamonds, each linked to the concepts its `wiki_link` tags. On an exam's map, that exam's own bank only; on the whole vault, every bank. A question with an open critical finding or `off_syllabus` is never drawn |
 
 Concepts, Resources and Questions are listed together under **Show**, each with the mark the map
@@ -52,7 +52,7 @@ build's layout (`attachQuestions`, each beside its concepts, named by `questionN
 map is the same with or without them. On a grouped map a question gathers with its first concept's
 objective (and, with the concepts off, a resource does too). A question's card says *Practice
 question* and its button, **Open question**, goes to its own page (`/wiki/question/<id>`). A
-concept's size and the centrality analysis count pages only, never questions.
+concept's size and the learning order's measures count pages only, never questions.
 
 An old `?view=learned` link opens the exam's map.
 
@@ -90,41 +90,65 @@ concept page on the map is left out; Exam 6's pages join in order.
   other node is faded, its concepts are named and the foot counts its concepts ("Learned ·
   General Probability (23–30%)"). The chip again, or All, lets it go. Changing the exam drops it.
 
-## 2b. Analyze: centrality
+## 2b. The learning order
 
-Added 2026-12-19, simplified 2026-12-20. **Analyze**, in the top row beside Find, opens one card at
-the foot of the map (bottom right on a wide screen) headed **Learn these first**: the ten concepts not
-learned yet (New or Forgotten, `analysisPool` with `gaps`) that most of the map leans on, ranked by
-torque (`lib/graphCentrality.ts`, pure and tested; `?analyze=<measure>`, `FIRST_METRIC`). Each row is
-the concept's level square and name; a row picks its concept on the map, and closing the concept's
-card brings the list back. A reader who has learned every concept on the map is told so. With a
-learning objective picked at the foot, the list is that objective's concepts. While the card is open
-every square is sized by its score, the ten are named and the rest are dimmed.
+Redesigned 2026-12-20 (it was *Analyze*, a list of the ten highest-ranked concepts). **Learning
+order**, in the top row beside Find, opens one card at the foot of the map (bottom right on a wide
+screen): the concepts of a set that are not learned yet (New or Forgotten), numbered in the order to
+learn them (`lib/learningOrder.ts`, pure and tested). The first row is tagged **Next** and the card's
+one filled button reads it. Each row says why it sits there (`orderReason`): the concepts ahead of it
+that it comes after, else the linked earlier concepts the reader has learned, else that nothing is
+needed first. A row picks its concept on the map, and closing the concept's card brings the list
+back. The list shows 24 rows at a time.
 
-Every measure is worked out over the pages the map shows (faded ones left out), so a concept scores
-differently on one exam's map and on the whole vault.
+**The rule.** A ranking says what matters, not what comes before what, and a page's links point
+forward as often as back (on Exam P, reading "A links to B" as "B first" opens on Deductible). So the
+syllabus settles each pair: when two concepts share a link, either way, the one the syllabus lists
+earlier comes first (`syllabusPositions`: the map's groups in order, each group's concepts in
+order). The order is built a concept at a time: of the concepts with nothing still ahead of them, the
+one scoring highest on the measure goes next (`learningOrder`). Syllabus position points one way, so
+the order never loops. A learned concept is left out and holds nothing back.
 
-**Details** in the card's header (`?details=1`) opens the analysis behind the list, for a reader who
-wants it: the six measures as chips (`CENTRALITY_ABOUT`: what each finds and how to use it, with a
-*How it's worked out* fold), the scope as a menu under the title (one exam, several, or the whole
-knowledge base: `?exams=MAS-I,MAS-II`, `?scope=vault`), the *Only what I haven't learned* switch (off is
-`?gaps=0`; it is always on without Details), and on each row its rank, the reason it ranks (`rankReason`),
-a bar for its score and where it stands on the whole map or which exams name it. Turning Details off
-drops `details` and `gaps` and leaves the simple list.
+**The set** is chosen by the chips under the title, and rides the address:
 
-| Measure | Finds | Worked out |
+| Chip | Address | What is ordered |
 |---|---|---|
-| **Reach efficiency** | Low-hanging fruit | Reach (the share of the other pages within two links) ÷ size |
-| **In-degree** | Influencers | Pages in view linking to it |
-| **Torque** | Both of the above | Reach efficiency × in-degree |
-| **Betweenness** | Bottlenecks | Share of the pairs of other pages whose shortest paths pass through it (Brandes) |
-| **Size** | Most connected | Pages in view it links to or is linked from |
-| **Leverage** | Levers | Size × torque |
+| The map's own name (Exam P, Exam P + FM, Knowledge base) | none | Every concept on the map |
+| **Today's plan** (only while today's plan has concepts on the map) | `?order=plan` | Those concepts |
+| **Learning objectives** (**Exams** on the whole knowledge base) | `?objectives=0,2` | The objectives ticked in its menu, one or several |
 
-**The ranking is shown on the map as it is worked out** (`lib/analysisReveal.ts`,
-`hooks/useAnalysisReveal.ts`): the squares start small and grow to their scores, and the ten are named
-one at a time, on the desk's cues (`loading`, a pencil `tick` per name, `loaded`). The card's list is
-there at once. A reader who asked for less motion gets the result at once, silently.
+An objective picked at the foot (`?group=`) when the card opens becomes the one ticked. The menu is
+drawn on the body, fixed to the screen and placed by `placeMenu`, so neither the card nor the edge of
+the screen cuts it off (`ObjectivesMenu`; the e2e test checks every option is whole and on top).
+
+A set smaller than the map can leave out concepts its own build on: the earlier concepts their pages
+link to, followed back (`buildsOn`, `missingFirst`). One notice names them and offers **Add them**
+(`?add=1`); added rows are tagged **Added**.
+
+**What goes first** is the button beside the title, which names the measure in use and opens three
+choices, each with its icon (`ORDER_METRICS`, `ORDER_ABOUT`; `?analyze=<measure>`, which is also what
+opens the card):
+
+| Choice | Measure | Puts first |
+|---|---|---|
+| **Recommended path** (the default) | Torque | What is quick to learn and many pages rely on |
+| **Foundations** | In-degree | What most other pages assume the reader knows |
+| **Quick wins** | Reach efficiency | Small topics that lead to much of the map |
+
+The measures are `lib/graphCentrality.ts`'s, unchanged, worked out over the pages the map shows
+(faded ones left out). Betweenness, leverage and size are still computed there and no longer offered;
+an old `?analyze=betweenness` link opens on the recommended path.
+
+**On the map**, the first twelve concepts of the order are numbered, named and joined by a line in
+the plan's tint (the route), each ringed in it; the rest of the set is drawn as usual and everything
+outside the set is dimmed (`emphasis` on `KnowledgeGraphCanvas`).
+
+**The order is shown as it is worked out** (`lib/analysisReveal.ts`, `hooks/useAnalysisReveal.ts`):
+the card says what it is doing ("Reading 72 concepts and 164 links", "Measuring torque", "Putting
+them in order") over a progress line, the set's squares swell to their scores, then the route is
+drawn a concept at a time as its row arrives in the card, on the desk's cues (`loading`, a pencil
+`tick` per row, `loaded`). It plays when the card opens and, shorter, when the set or the measure
+changes. A reader who asked for less motion gets the result at once, silently.
 
 ## 3. The foot and the card
 

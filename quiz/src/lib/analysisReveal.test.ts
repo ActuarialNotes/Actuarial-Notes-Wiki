@@ -49,7 +49,7 @@ describe('revealLine', () => {
   it('names each step', () => {
     expect(revealLine('reading', 'Torque', 48, 1)).toBe('Reading 48 concepts and 1 link')
     expect(revealLine('measuring', 'Reach efficiency', 0, 0)).toBe('Measuring reach efficiency')
-    expect(revealLine('ranking', 'Torque', 0, 0)).toBe('Ranking concepts')
+    expect(revealLine('ranking', 'Torque', 0, 0)).toBe('Putting them in order')
     expect(revealLine('done', 'Torque', 0, 0)).toBe('')
   })
 })

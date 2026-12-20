@@ -89,9 +89,10 @@ interface Props {
   clustered: boolean
   /** The group picked at the foot: its region marked, every other node faded, the map fitted to it. */
   focusGroup: number | null
-  /** Centrality analysis: each node's score as a share of the highest (sizes the squares), and the
-   *  top-ranked nodes, highest first (named, the rest dimmed). */
-  emphasis?: { score: Float32Array; top: readonly number[] } | null
+  /** The learning order (lib/learningOrder.ts): its first concepts in order (`top`: numbered, named
+   *  and joined by the route), every concept in the set ordered (`set`: the rest are dimmed), and,
+   *  while the order is being worked out, how far each square swells (`score`, 0 to 1). */
+  emphasis?: { score: Float32Array | null; top: readonly number[]; set: ReadonlySet<number> } | null
 }
 
 interface Palette {
@@ -161,10 +162,10 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
   // Each node's links to pages, questions not counted: a concept is sized as a page, however many questions it has.
   const pageLinks = useMemo(() => Uint16Array.from(adj, (ns, i) =>
     nodeKind(data.paths[i]) === 'question' ? 1 : ns.reduce((n, j) => n + (nodeKind(data.paths[j]) === 'question' ? 0 : 1), 0)), [adj, data])
-  // A node's half-width: by its links, or, while an analysis is shown, by its score.
+  // A node's half-width: by its links, swollen by its score while the learning order is worked out.
   const radiusOf = useCallback((i: number) => {
-    const em = live.current.props.emphasis
-    return em ? nodeRadius(4) * (0.45 + 2.2 * Math.sqrt(em.score[i])) : nodeRadius(pageLinks[i])
+    const score = live.current.props.emphasis?.score
+    return nodeRadius(pageLinks[i]) * (score ? 1 + 1.5 * Math.sqrt(score[i]) : 1)
   }, [pageLinks])
 
   if (!live.current.sim || live.current.sim.x.length !== data.paths.length) {
@@ -365,7 +366,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     if (!x) return
     const P = L.palette, { k, tx, ty } = L.cam
     const { nodes: V, links: E, faded: F, levels: lv, today: T, selected: sel, groups: G, groupOf: GO, clustered: C, focusGroup: FG, emphasis: EM } = L.props
-    const topSet = EM ? new Set(EM.top) : null
+    const inOrder = EM ? EM.set : null
+    const routeAt = new Map<number, number>(EM ? EM.top.map((i, n) => [i, n]) : [])
     x.setTransform(L.dpr, 0, 0, L.dpr, 0, 0)
     x.clearRect(0, 0, L.width, L.height)
     const focus = L.hover >= 0 ? L.hover : sel ?? -1
@@ -412,11 +414,20 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       x.stroke()
     }
 
+    // The learning order's route: a line through its first concepts, in order.
+    if (EM && EM.top.length > 1) {
+      x.globalAlpha = focus >= 0 ? 0.25 : 1
+      x.strokeStyle = P.tint; x.lineWidth = 2; x.lineJoin = 'round'
+      x.beginPath()
+      EM.top.forEach((i, n) => { if (n === 0) x.moveTo(sx(i), sy(i)); else x.lineTo(sx(i), sy(i)) })
+      x.stroke()
+    }
+
     for (const i of V) {
       const cx = sx(i), cy = sy(i)
       if (cx < -30 || cy < -30 || cx > L.width + 30 || cy > L.height + 30) continue
       const r = Math.max(2.5, radiusOf(i) * k * 0.9)
-      const dim = (focus >= 0 && !near.has(i)) || F.has(i) || (focus < 0 && FG !== null && GO[i] !== FG) || (focus < 0 && topSet !== null && !topSet.has(i))
+      const dim = (focus >= 0 && !near.has(i)) || F.has(i) || (focus < 0 && FG !== null && GO[i] !== FG) || (focus < 0 && inOrder !== null && !inOrder.has(i))
       x.globalAlpha = dim ? 0.16 : 1
       x.setLineDash([])
       const kind = nodeKind(data.paths[i])
@@ -441,7 +452,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
           x.fillStyle = state === 'level1' ? P.level1 : state === 'level2' ? P.level2 : P.ink
           x.fill()
         }
-        if (T.has(i)) {
+        if (T.has(i) || routeAt.has(i)) {
           x.beginPath(); x.roundRect(cx - r - 3, cy - r - 3, r * 2 + 6, r * 2 + 6, rr + 2)
           x.strokeStyle = P.tint; x.lineWidth = 2; x.stroke()
         }
@@ -494,15 +505,23 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       if (drawn >= (focus >= 0 || FG !== null || EM ? 16 : 8)) break
       const lead = i === focus || i === sel
       const r = Math.max(2.5, radiusOf(i) * k * 0.9)
-      const text = nodeTitle(data, i)
+      // A concept on the route is named with its place in the order.
+      const place = focus < 0 ? routeAt.get(i) : undefined
+      let text = place === undefined ? nodeTitle(data, i) : `${place + 1}  ${nodeTitle(data, i)}`
       const cx = sx(i), ly = sy(i) + r + 16
       if (cx < 0 || ly < 0 || cx > L.width || ly > L.height) continue
       x.font = `${lead ? 700 : 500} ${lead ? 13 : 12}px Inter, system-ui, sans-serif`
-      const w = x.measureText(text).width / 2 + 6
-      // Kept whole inside the pane's edges.
-      const lx = Math.min(Math.max(cx, w), Math.max(w, L.width - w))
-      const box: [number, number, number, number] = [lx - w, ly - 14, lx + w, ly + 6]
-      if (!lead && boxes.some(o => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue
+      const fit = (t: string) => {
+        const w = x.measureText(t).width / 2 + 6
+        // Kept whole inside the pane's edges.
+        const lx = Math.min(Math.max(cx, w), Math.max(w, L.width - w))
+        return { lx, box: [lx - w, ly - 14, lx + w, ly + 6] as [number, number, number, number] }
+      }
+      const clear = (b: [number, number, number, number]) => !boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])
+      let { lx, box } = fit(text)
+      // Where the name has no room, a concept on the route keeps its number.
+      if (!lead && !clear(box) && place !== undefined) { text = String(place + 1); ({ lx, box } = fit(text)) }
+      if (!lead && !clear(box)) continue
       boxes.push(box)
       drawn++
       x.globalAlpha = lead || focus < 0 ? 1 : 0.85

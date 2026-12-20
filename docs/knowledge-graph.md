@@ -79,10 +79,15 @@ learning objective picked at the foot, the list is that objective's concepts. Wh
 every square is sized by its score, the ten are named and the rest are dimmed.
 
 Every measure is worked out over the pages the map shows (faded ones left out), so a concept scores
-differently on one exam's map and on the whole vault. The card has no chips, explanations, scope menu
-or switch (all removed 2026-12-20 as too much for a phone); the other five measures (`CENTRALITY_ABOUT`)
-and the scopes (`?scope=vault`, `?exams=MAS-I,MAS-II`) still work from the address, and the list is
-always the study list.
+differently on one exam's map and on the whole vault.
+
+**Details** in the card's header (`?details=1`) opens the analysis behind the list, for a reader who
+wants it: the six measures as chips (`CENTRALITY_ABOUT`: what each finds and how to use it, with a
+*How it's worked out* fold), the scope as a menu under the title (one exam, several, or the whole
+knowledge base: `?exams=MAS-I,MAS-II`, `?scope=vault`), the *Only what I haven't learned* switch (off is
+`?gaps=0`; it is always on without Details), and on each row its rank, the reason it ranks (`rankReason`),
+a bar for its score and where it stands on the whole map or which exams name it. Turning Details off
+drops `details` and `gaps` and leaves the simple list.
 
 | Measure | Finds | Worked out |
 |---|---|---|

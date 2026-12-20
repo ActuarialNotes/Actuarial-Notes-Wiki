@@ -748,7 +748,7 @@ before touching that area**:
   The exam's **learning objectives are its subgroups**: each gathered into a region of its own,
   outlined and named, and a row of chips at the foot that picks one (`?group=<n>`; `graphGroups`). The foot says how much of the exam is
   learned; a concept tapped is centred, its neighbours named, and one card gives Read and Practice.
-  The most-linked concepts are named at rest. **Analyze** in the top row opens one card, **Learn these first**: the ten concepts not learned yet that most of the map leans on (torque, `lib/graphCentrality.ts`, `?analyze=`), each a row that picks it on the map, every square sized by its score (simplified 2026-12-20: no chips, scope menu or switch; the other measures and `?exams=` / `?scope=vault` still work from the address). The layout is computed at build time into
+  The most-linked concepts are named at rest. **Analyze** in the top row opens one card, **Learn these first**: the ten concepts not learned yet that most of the map leans on (torque, `lib/graphCentrality.ts`, `?analyze=`), each a row that picks it on the map, every square sized by its score (simplified 2026-12-20; **Details**, `?details=1`, opens the analysis behind it: the six measures, the scope menu, the not-learned switch `?gaps=0`, and each row's rank, reason and bar). The layout is computed at build time into
   `virtual:concept-graph` (`layoutGraph` in `lib/knowledgeGraph.ts`, pure and tested) and settles
   live for views of 700 nodes or fewer. The flow is `e2e/knowledge-graph.spec.ts`.
 - `docs/workflows.md` — **Workflows** (`/workflows`, the third card of Apply, Preview — `lib/workflowsAccess.ts`; it was the Tools tab's *Workflow Builder*, then

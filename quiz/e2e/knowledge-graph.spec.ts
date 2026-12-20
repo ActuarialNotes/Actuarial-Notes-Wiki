@@ -121,4 +121,45 @@ test.describe('knowledge graph', () => {
     await expect(page).not.toHaveURL(/analyze=/)
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
   })
+
+  test('shows the analysis behind the list: measures, scope and why each ranks', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=MAS-I&analyze=torque')
+    const panel = page.getByTestId('knowledge-graph-analysis')
+    await expect(panel.getByTestId('knowledge-graph-metric-betweenness')).toHaveCount(0)
+    await page.getByTestId('knowledge-graph-details').click()
+    await expect(page).toHaveURL(/details=1/)
+
+    // The measures, with what each finds and why each concept ranks.
+    await page.getByTestId('knowledge-graph-metric-betweenness').click()
+    await expect(page).toHaveURL(/analyze=betweenness/)
+    await expect(panel).toContainText('When two topics feel unrelated')
+    const rows = page.getByTestId('knowledge-graph-ranking').getByRole('button')
+    await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toContainText('of shortest paths')
+    await page.getByTestId('knowledge-graph-how').click()
+    await expect(page.getByTestId('knowledge-graph-how-body')).toContainText('Betweenness')
+
+    // The list is the study list until the switch lets the learned concepts back in.
+    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText('#1 on the map')
+    await page.getByTestId('knowledge-graph-gaps').click()
+    await expect(page).toHaveURL(/gaps=0/)
+
+    // A second exam joins the analysis, and each row says which it is on.
+    const scope = page.getByTestId('knowledge-graph-scope')
+    await scope.click()
+    await page.getByTestId('knowledge-graph-scope-exam-MAS-II').click()
+    await expect(scope).toContainText('Exam MAS-I + MAS-II')
+    await page.keyboard.press('Escape')
+    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText('MAS-I')
+
+    // The whole knowledge base.
+    await scope.click()
+    await page.getByTestId('knowledge-graph-scope-vault').click()
+    await expect(page).toHaveURL(/scope=vault/)
+    await expect(rows.first().getByTestId('knowledge-graph-row-note')).toContainText(/On \d+ exams?|On no syllabus/)
+
+    // Details off: back to the one list.
+    await page.getByTestId('knowledge-graph-details').click()
+    await expect(page).not.toHaveURL(/details=1/)
+    await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toHaveCount(0)
+  })
 })

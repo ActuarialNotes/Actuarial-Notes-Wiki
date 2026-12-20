@@ -60,3 +60,62 @@ export function feedbackMailto(draft: FeedbackDraft): string {
   const body = encodeURIComponent(draft.body.trim() + page)
   return `mailto:${FEEDBACK_EMAIL}?subject=${subject}&body=${body}`
 }
+
+/** A message the reader sent, as Your reports lists it. */
+export interface SentFeedback {
+  id: string
+  kind: FeedbackKind
+  body: string
+  page: string | null
+  /** ISO timestamp. */
+  createdAt: string
+  /** The maintainer has read it and marked it handled. */
+  handled: boolean
+}
+
+export interface AppFeedbackRow {
+  id: string
+  kind: string
+  body: string
+  page: string | null
+  created_at: string
+  handled: boolean | null
+}
+
+/** A row read back, or null for one this version can't name. */
+export function sentFeedbackFromRow(row: AppFeedbackRow): SentFeedback | null {
+  if (!FEEDBACK_KINDS.some(k => k.value === row.kind)) return null
+  return {
+    id: row.id,
+    kind: row.kind as FeedbackKind,
+    body: row.body,
+    page: row.page,
+    createdAt: row.created_at,
+    handled: Boolean(row.handled),
+  }
+}
+
+/** The label a kind is chosen by: "A problem", "An idea", "Praise". */
+export function feedbackKindLabel(kind: FeedbackKind): string {
+  return FEEDBACK_KINDS.find(k => k.value === kind)?.label ?? 'Feedback'
+}
+
+/** Where a message stands: sent, or read by the maintainer. */
+export function sentFeedbackStatus(feedback: Pick<SentFeedback, 'handled'>): string {
+  return feedback.handled ? 'Read' : 'Sent'
+}
+
+/**
+ * Reports and feedback as one list, newest first. Each entry keeps what it is,
+ * so the list draws a report and a message each in its own way.
+ */
+export function newestFirst<R extends { createdAt: string }, F extends { createdAt: string }>(
+  reports: readonly R[],
+  feedback: readonly F[],
+): ({ type: 'report'; item: R } | { type: 'feedback'; item: F })[] {
+  const all = [
+    ...reports.map(item => ({ type: 'report' as const, item })),
+    ...feedback.map(item => ({ type: 'feedback' as const, item })),
+  ]
+  return all.sort((a, b) => b.item.createdAt.localeCompare(a.item.createdAt))
+}

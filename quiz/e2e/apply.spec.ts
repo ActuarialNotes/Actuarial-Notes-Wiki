@@ -88,7 +88,14 @@ test.describe('apply', () => {
 
     await page.getByTestId('jobs-where').click()
     const places = page.getByRole('dialog', { name: 'Where to look' })
-    await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters'])
+    await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters', 'Government'])
+    // A search narrows every group; Students keeps the places offering student roles.
+    await places.getByTestId('jobs-places-search').fill('usajobs')
+    await expect(places.getByTestId('job-place')).toHaveCount(1)
+    await places.getByTestId('jobs-places-search').fill('')
+    await places.getByTestId('jobs-places-students').click()
+    await expect(places.getByTestId('job-place').filter({ hasText: 'CAS Career Center' })).toHaveCount(1)
+    await places.getByTestId('jobs-places-students').click()
     // A country narrows the places to those that serve it, its own society first.
     const countries = places.getByRole('group', { name: 'Country' })
     await countries.getByRole('button', { name: /Philippines/ }).click()
@@ -99,6 +106,74 @@ test.describe('apply', () => {
     await page.keyboard.press('Escape')
     await page.getByTestId('jobs-back').click()
     await expect(page).toHaveURL(/\/apply$/)
+  })
+
+  test('Jobs marks what is new, holds postings to the reader’s exams and spins the globe', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    // A return visit (posting a seen before) by a visitor who has passed Exam 5.
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return
+      sessionStorage.setItem('seeded', '1')
+      localStorage.setItem('actuarial_jobs_seen_v1', JSON.stringify(['a']))
+      localStorage.setItem('quiz.browserExams', JSON.stringify([{ exam_id: 'CAS-5', status: 'completed', target_date: null }]))
+    })
+    await page.goto('/apply/jobs')
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities · 3 new')
+
+    // New: the three not seen before (one off the map), each marked.
+    await page.getByTestId('jobs-new').click()
+    const fresh = page.getByRole('dialog', { name: 'New since your last visit' })
+    await expect(fresh.getByTestId('job-posting')).toHaveCount(3)
+    await expect(fresh.getByTestId('job-new')).toHaveCount(3)
+    await page.keyboard.press('Escape')
+
+    // Recommended for you: the posting that names Exam 5 first, saying why.
+    await expect(page.getByTestId('jobs-recommended')).toHaveText(/For you · \d+/)
+    await page.getByTestId('jobs-recommended').click()
+    const forYou = page.getByRole('dialog', { name: 'Recommended for you' })
+    await expect(forYou.getByTestId('job-posting').first()).toContainText('Senior Actuarial Analyst')
+    await expect(forYou.getByTestId('job-fit').first()).toHaveText('You have the exam it names')
+    await page.keyboard.press('Escape')
+
+    // Spin: the globe flies to a city and opens it.
+    await page.getByTestId('jobs-spin').click()
+    await expect(page.getByRole('dialog').getByTestId('jobs-popup-list')).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('dialog').getByTestId('jobs-popup-list')).toBeVisible()
+  })
+
+  test('the resume builder lists the reader’s exams, reads LinkedIn’s export and fits a posting', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return
+      sessionStorage.setItem('seeded', '1')
+      localStorage.setItem('quiz.browserExams', JSON.stringify([
+        { exam_id: 'CAS-5', status: 'completed', target_date: null },
+        { exam_id: 'P', status: 'completed', target_date: null },
+      ]))
+    })
+    // From a posting's page: its exams first, each said passed or not.
+    await page.goto('/apply/jobs?job=a')
+    await page.getByTestId('job-resume').click()
+    await expect(page).toHaveURL(/\/apply\/jobs\/resume\?job=a$/)
+    await expect(page.getByTestId('resume-job-exam')).toHaveText(['Exam 5, passed'])
+    await expect(page.getByTestId('resume-exam').first()).toContainText('Exam 5 (CAS)')
+    await expect(page.getByTestId('resume-linkedin-add').first()).toHaveAttribute('href', /linkedin\.com\/profile\/add\?startTask=CERTIFICATION_NAME/)
+
+    // LinkedIn's export, its CSVs picked one by one.
+    await page.getByTestId('resume-file').setInputFiles([
+      { name: 'Positions.csv', mimeType: 'text/csv', buffer: Buffer.from('Company Name,Title,Description,Location,Started On,Finished On\nAcme Insurance,Actuarial Intern,Built a GLM,Toronto,May 2025,Aug 2025\n') },
+      { name: 'Skills.csv', mimeType: 'text/csv', buffer: Buffer.from('Name\nR\nExcel\n') },
+    ])
+    await expect(page.getByTestId('resume-import-note')).toHaveText('Added from LinkedIn: positions, skills.')
+    await expect(page.getByTestId('resume-experience')).toHaveCount(1)
+    const sheet = page.getByTestId('resume-sheet')
+    await expect(sheet).toContainText('Actuarial Intern, Acme Insurance')
+    await expect(sheet).toContainText('R, Excel')
+
+    // Kept in the browser across a reload.
+    await page.getByTestId('resume-name').fill('Ada Lovelace')
+    await page.reload()
+    await expect(page.getByTestId('resume-sheet')).toContainText('Ada Lovelace')
   })
 
   test('opens from the places on its cards, in order, each tapped into', async ({ page }) => {

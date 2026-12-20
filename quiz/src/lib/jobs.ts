@@ -15,7 +15,7 @@
  * Pure and tested; `pages/Jobs.tsx` draws it.
  */
 
-export type JobPlaceKind = 'society' | 'employer' | 'board' | 'recruiter'
+export type JobPlaceKind = 'society' | 'employer' | 'board' | 'recruiter' | 'government'
 
 export interface JobPlace {
   id: string
@@ -39,13 +39,14 @@ export interface JobPlace {
   checked: string
 }
 
-export const KIND_ORDER: readonly JobPlaceKind[] = ['society', 'employer', 'board', 'recruiter']
+export const KIND_ORDER: readonly JobPlaceKind[] = ['society', 'employer', 'board', 'recruiter', 'government']
 
 export const KIND_HEADING: Readonly<Record<JobPlaceKind, string>> = {
   society: 'Career centres',
   employer: 'Employers',
   board: 'Job boards',
   recruiter: 'Recruiters',
+  government: 'Government',
 }
 
 export interface JobsView {
@@ -55,6 +56,8 @@ export interface JobsView {
   students: boolean
   /** The body that sets the exam in focus, whose career centre leads. */
   body: string | null
+  /** Words the place's name, description or address must hold, every one. */
+  query?: string
 }
 
 /** A place serves a country when it names it, or names none. */
@@ -69,9 +72,18 @@ const names = (place: Pick<JobPlace, 'countries'>, country: string | null) => co
  * a country) the places that name it before those that name none, then the
  * exam's own society, then as authored.
  */
+/** Whether every word of a query is in a place's name, description or address (case and accents ignored). */
+export function matchesPlace(place: Pick<JobPlace, 'name' | 'description' | 'url'>, query: string): boolean {
+  const fold = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  const words = fold(query).split(/\s+/).filter(Boolean)
+  if (words.length === 0) return true
+  const text = fold(`${place.name} ${place.description} ${hostOf(place.url)}`)
+  return words.every(w => text.includes(w))
+}
+
 export function visiblePlaces(places: readonly JobPlace[], view: JobsView): JobPlace[] {
   return places
-    .filter(p => servesCountry(p, view.country) && (!view.students || p.entryLevel))
+    .filter(p => servesCountry(p, view.country) && (!view.students || p.entryLevel) && matchesPlace(p, view.query ?? ''))
     .map((p, i) => ({ p, i }))
     .sort((a, b) =>
       KIND_ORDER.indexOf(a.p.kind) - KIND_ORDER.indexOf(b.p.kind)

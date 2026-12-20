@@ -166,3 +166,15 @@ describe('tags and filters', () => {
     ])
   })
 })
+
+describe('matchesPlace', () => {
+  const place = { name: 'Institut des actuaires', description: 'Offres d’emploi en actuariat.', url: 'https://www.institutdesactuaires.com/emploi' }
+  it('needs every word, in the name, description or address, ignoring case and accents', async () => {
+    const { matchesPlace } = await import('./jobs')
+    expect(matchesPlace(place, '')).toBe(true)
+    expect(matchesPlace(place, 'INSTITUT emploi')).toBe(true)
+    expect(matchesPlace(place, 'institutdesactuaires.com')).toBe(true)
+    expect(matchesPlace({ ...place, name: 'Société' }, 'societe')).toBe(true)
+    expect(matchesPlace(place, 'institut recruiter')).toBe(false)
+  })
+})

@@ -34,12 +34,37 @@ export interface KnowledgeGraphData {
   links: number[]
   /** Which way each link runs, one entry a pair: 1 the page `a` links `b`, 2 `b` links `a`, 3 both. */
   dir: number[]
+  /** The questions' names (`questionName`), one per question node, in order: question nodes are the last ones. */
+  qtitles?: string[]
+  /** Each question's bank label (`Probability`, `Exam 5`), parallel to `qtitles`. */
+  qexams?: string[]
 }
 
-export type GraphNodeKind = 'concept' | 'resource'
+export type GraphNodeKind = 'concept' | 'resource' | 'question'
 
 export function nodeKind(path: string): GraphNodeKind {
-  return path.startsWith('Concepts/') ? 'concept' : 'resource'
+  return path.startsWith('Concepts/') ? 'concept' : path.startsWith('questions/') ? 'question' : 'resource'
+}
+
+/** What a node is called on screen: a page's name, a question's name ("CAS Exam 5 Fall 2013, Question 1"). */
+export function nodeTitle(data: Pick<KnowledgeGraphData, 'paths' | 'qtitles'>, i: number): string {
+  const path = data.paths[i]
+  if (nodeKind(path) === 'question' && data.qtitles) {
+    const k = i - (data.paths.length - data.qtitles.length)
+    if (k >= 0 && data.qtitles[k]) return data.qtitles[k]
+  }
+  return nodeName(path)
+}
+
+/** A question node's bank label (`Probability`, `Exam 5`), or null for a page. */
+export function questionExam(data: Pick<KnowledgeGraphData, 'paths' | 'qexams'>, i: number): string | null {
+  if (nodeKind(data.paths[i]) !== 'question' || !data.qexams) return null
+  return data.qexams[i - (data.paths.length - data.qexams.length)] ?? null
+}
+
+/** A question node's id: its file name. */
+export function questionIdOf(path: string): string {
+  return nodeName(path)
 }
 
 /** A node's name: its file name, without the folder or `.md`. */
@@ -240,6 +265,54 @@ export function layoutGraph(count: number, links: readonly number[], steps = 400
   }
 }
 
+/** A question as the build reads it: its node path, its name and the concepts it is tagged with. */
+export interface GraphQuestion {
+  path: string
+  title: string
+  /** Its bank's label (`Question.exam`). */
+  exam: string
+  concepts: readonly string[]
+}
+
+/**
+ * The questions joined to a laid-out graph, after the layout: each question a
+ * node linked to the concept pages it is tagged with, placed beside them (the
+ * middle of its concepts, fanned round its first one), so the build's layout of
+ * the pages is the same with or without them. A question tagged with no concept
+ * page on the graph is left out. Question nodes come last, sorted by path.
+ */
+export function attachQuestions(
+  base: { paths: string[]; x: number[]; y: number[]; links: number[]; dir: number[] },
+  questions: readonly GraphQuestion[],
+): KnowledgeGraphData {
+  const paths = [...base.paths], x = [...base.x], y = [...base.y], links = [...base.links], dir = [...base.dir]
+  const concept = new Map<string, number>()
+  base.paths.forEach((p, i) => { if (nodeKind(p) === 'concept') concept.set(nodeName(p).toLowerCase(), i) })
+  const around = new Map<number, number>()
+  const qtitles: string[] = []
+  const qexams: string[] = []
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  for (const q of [...questions].sort((a, b) => a.path.localeCompare(b.path))) {
+    const ends = [...new Set(q.concepts.map(c => concept.get(c.toLowerCase())).filter((i): i is number => i !== undefined))]
+    if (ends.length === 0) continue
+    const i = paths.length
+    let mx = 0, my = 0
+    for (const j of ends) { mx += base.x[j]; my += base.y[j] }
+    mx /= ends.length; my /= ends.length
+    const k = around.get(ends[0]) ?? 0
+    around.set(ends[0], k + 1)
+    const r = 7 + 2.4 * Math.sqrt(k)
+    paths.push(q.path)
+    qtitles.push(q.title)
+    qexams.push(q.exam)
+    x.push(Math.round((mx + r * Math.cos(k * golden)) * 10) / 10)
+    y.push(Math.round((my + r * Math.sin(k * golden)) * 10) / 10)
+    // The question links its concepts: the concept is `a` (its index is lower), so the link runs `b` → `a`.
+    for (const j of ends) { links.push(j, i); dir.push(2) }
+  }
+  return { paths, x, y, links, dir, qtitles, qexams }
+}
+
 // ─── A view ──────────────────────────────────────────────────────────────────
 
 /**
@@ -268,6 +341,12 @@ export interface ViewInput {
   picked: readonly ReadonlySet<number>[]
   /** Whether resource pages join the view. */
   resources: boolean
+  /** Whether practice questions join the view. */
+  questions?: boolean
+  /** Which questions may join (an exam's map: its own bank); every one when left out. */
+  questionOk?: (i: number) => boolean
+  /** Whether the concept pages are drawn (default on). Off, the resources and questions of the view's concepts are drawn alone. */
+  concepts?: boolean
 }
 
 export interface ViewNodes {
@@ -275,6 +354,12 @@ export interface ViewNodes {
   nodes: number[]
   /** Nodes drawn faded: in Everything, those off every exam picked. */
   faded: Set<number>
+  /**
+   * With the concepts hidden, the links that stand in for them: the pages and
+   * questions of one concept joined to the first of them, so each concept's
+   * still gather. Pairs, as `links`.
+   */
+  via: number[]
 }
 
 /**
@@ -289,7 +374,7 @@ export interface ViewNodes {
  * an exam picked. A resource page no concept touches (about half of them) is
  * never drawn: on the ring it would only be noise.
  */
-export function nodesInView({ view, paths, adj, levels, picked, resources }: ViewInput): ViewNodes {
+export function nodesInView({ view, paths, adj, levels, picked, resources, questions = false, questionOk, concepts = true }: ViewInput): ViewNodes {
   const onPicked = (i: number) => picked.some(set => set.has(i))
   const shown = new Uint8Array(paths.length)
   const faded = new Set<number>()
@@ -304,29 +389,49 @@ export function nodesInView({ view, paths, adj, levels, picked, resources }: Vie
       shown[i] = 1
     }
   })
-  if (resources) {
+  // Resources and questions join by the concepts in scope, drawn or not.
+  const inScope = Uint8Array.from(shown)
+  const joins = (kind: GraphNodeKind, on: boolean) => {
+    if (!on) return
     paths.forEach((path, i) => {
-      if (nodeKind(path) !== 'resource') return
-      const touches = adj[i].filter(j => shown[j] && nodeKind(paths[j]) === 'concept')
+      if (nodeKind(path) !== kind) return
+      if (kind === 'question' && questionOk && !questionOk(i)) return
+      const touches = adj[i].filter(j => inScope[j] && nodeKind(paths[j]) === 'concept')
       if (touches.length === 0) return
       shown[i] = 1
       if (view === 'everything' && picked.length > 0 && !touches.some(j => !faded.has(j))) faded.add(i)
     })
   }
+  joins('resource', resources)
+  joins('question', questions)
+  const via: number[] = []
+  if (!concepts) {
+    paths.forEach((path, i) => {
+      if (nodeKind(path) !== 'concept' || !inScope[i]) return
+      shown[i] = 0
+      faded.delete(i)
+      const members = adj[i].filter(j => shown[j] && nodeKind(paths[j]) !== 'concept').sort((a, b) => a - b)
+      // The hub is a question where there is one: a resource spans many concepts, and would draw lines across the map.
+      const hub = members.find(j => nodeKind(paths[j]) === 'question') ?? members[0]
+      for (const j of members) if (j !== hub) via.push(hub, j)
+    })
+  }
   const nodes: number[] = []
   shown.forEach((on, i) => { if (on) nodes.push(i) })
-  return { nodes, faded }
+  return { nodes, faded, via }
 }
 
 /** The links with both ends in view, and how many each node has. */
-export function edgesInView(links: readonly number[], count: number, nodes: readonly number[]): { links: number[]; degree: Uint16Array } {
+export function edgesInView(links: readonly number[], count: number, nodes: readonly number[], via: readonly number[] = []): { links: number[]; degree: Uint16Array } {
   const mask = new Uint8Array(count)
   for (const i of nodes) mask[i] = 1
   const out: number[] = []
   const degree = new Uint16Array(count)
-  for (let k = 0; k < links.length; k += 2) {
-    const a = links[k], b = links[k + 1]
-    if (mask[a] && mask[b]) { out.push(a, b); degree[a]++; degree[b]++ }
+  for (const pairs of [links, via]) {
+    for (let k = 0; k < pairs.length; k += 2) {
+      const a = pairs[k], b = pairs[k + 1]
+      if (a !== b && mask[a] && mask[b]) { out.push(a, b); degree[a]++; degree[b]++ }
+    }
   }
   return { links: out, degree }
 }

@@ -24,6 +24,15 @@ test.describe('knowledge graph', () => {
     await expect(page.getByTestId('knowledge-graph-everything')).toHaveAttribute('aria-checked', 'true')
     await page.getByTestId('knowledge-graph-resources').click()
     await expect(page).toHaveURL(/res=1/)
+    // Questions join as a layer of their own, and the concepts can be hidden;
+    // the last layer left on can't be switched off.
+    await page.getByTestId('knowledge-graph-questions').click()
+    await expect(page).toHaveURL(/questions=1/)
+    await page.getByTestId('knowledge-graph-concepts').click()
+    await expect(page).toHaveURL(/concepts=0/)
+    await expect(page.getByTestId('knowledge-graph-analyze')).toBeDisabled()
+    await page.getByTestId('knowledge-graph-resources').click()
+    await expect(page.getByTestId('knowledge-graph-questions')).toBeDisabled()
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('knowledge-graph-resources')).toHaveCount(0)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)

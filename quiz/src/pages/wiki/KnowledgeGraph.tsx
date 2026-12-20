@@ -10,7 +10,7 @@
 // Practice. The view, the resources layer and the selected node ride the URL.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Navigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Check, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Network, Plus, Search, X } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
@@ -27,8 +27,10 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { KnowledgeGraphCanvas, type KnowledgeGraphHandle } from '@/components/learn/KnowledgeGraphCanvas'
 import { searchBy } from '@/lib/appSearch'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
+import { questionRoute } from '@/lib/seoQuestions'
 import { pathToEntryRef, requirementDisplayName } from '@/lib/wikiRoutes'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
+import { labelsForExamId } from '@/lib/examIds'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { levelSquaresSummary } from '@/lib/levelSquare'
 import type { MasteryState } from '@/lib/mastery'
@@ -41,7 +43,10 @@ import {
   levelCounts,
   nodeKind,
   nodeName,
+  nodeTitle,
   nodesInView,
+  questionExam,
+  questionIdOf,
   placeToRestore,
   readExams,
   readGroup,
@@ -112,7 +117,10 @@ export default function KnowledgeGraph() {
   // One switch: the exam's concepts, or the whole vault with the exam's drawn full strength.
   const everything = vault || readView(params.get('view')) === 'everything'
   const view = everything ? 'everything' : 'exam'
+  // What is drawn: concept pages (on unless `?concepts=0`), resource pages (`?res=1`) and practice questions (`?questions=1`).
+  const showConcepts = params.get('concepts') !== '0'
   const showResources = params.get('res') === '1'
+  const showQuestions = params.get('questions') === '1'
   // Grouped by learning objective unless the reader switched it off (`?groups=0`).
   const grouping = params.get('groups') !== '0'
   const selectedPath = params.get('node')
@@ -174,7 +182,21 @@ export default function KnowledgeGraph() {
     }
     return m
   }, [vault, exams, examChoices])
-  const groupOf = useMemo(() => groupIndex(groups, graph.paths.length), [groups])
+  // The groups as the map draws them: with questions on, a question gathers with the objective of its first concept.
+  const mapGroups = useMemo(() => {
+    if ((!showQuestions && showConcepts) || groups.length === 0) return groups
+    const conceptGroup = groupIndex(groups, graph.paths.length)
+    const extra: number[][] = groups.map(() => [])
+    graph.paths.forEach((p, i) => {
+      // Questions, and with the concepts hidden resources too, gather with their first concept's objective.
+      const kind = nodeKind(p)
+      if (kind === 'concept' || (kind === 'resource' && showConcepts)) return
+      const k = adj[i].map(j => conceptGroup[j]).find(g => g >= 0)
+      if (k !== undefined) extra[k].push(i)
+    })
+    return groups.map((g, k) => ({ ...g, nodes: [...g.nodes, ...extra[k]] }))
+  }, [groups, showQuestions, showConcepts, adj])
+  const groupOf = useMemo(() => groupIndex(mapGroups, graph.paths.length), [mapGroups])
   const focusGroup = readGroup(params.get('group'), groups.length)
   // The regions are drawn on the exam's own map, which settles live; the whole vault keeps its build layout.
   const clustered = grouping && !everything && groups.length > 1
@@ -189,11 +211,17 @@ export default function KnowledgeGraph() {
     return set
   }, [inPlan])
 
-  const { nodes, faded } = useMemo(
-    () => nodesInView({ view, paths: graph.paths, adj, levels, picked: pickedSets, resources: showResources }),
-    [view, adj, levels, pickedSets, showResources],
+  // On an exam's map, its own bank's questions; on the whole vault, every bank's.
+  const questionOk = useMemo(() => {
+    if (everything) return undefined
+    const banks = new Set(exams.flatMap(e => labelsForExamId(e.key)))
+    return (i: number) => banks.has(questionExam(graph, i) ?? '')
+  }, [everything, exams])
+  const { nodes, faded, via } = useMemo(
+    () => nodesInView({ view, paths: graph.paths, adj, levels, picked: pickedSets, resources: showResources, questions: showQuestions, questionOk, concepts: showConcepts }),
+    [view, adj, levels, pickedSets, showResources, showQuestions, questionOk, showConcepts],
   )
-  const { links, degree } = useMemo(() => edgesInView(graph.links, graph.paths.length, nodes), [nodes])
+  const { links, degree } = useMemo(() => edgesInView(graph.links, graph.paths.length, nodes, via), [nodes, via])
 
   const shown = useMemo(() => new Set(nodes), [nodes])
 
@@ -242,7 +270,7 @@ export default function KnowledgeGraph() {
   // ─── Centrality analysis (lib/graphCentrality.ts): `?analyze=<measure>` ────
   const metric = readMetric(params.get('analyze'))
   const centrality = useMemo(
-    () => metric ? graphCentrality(graph.paths.length, nodes.filter(i => !faded.has(i)), graph.links, graph.dir) : null,
+    () => metric ? graphCentrality(graph.paths.length, nodes.filter(i => !faded.has(i) && nodeKind(graph.paths[i]) !== 'question'), graph.links, graph.dir) : null,
     // Worked out once a map, not once a measure: switching measures reuses it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [metric !== null, nodes, faded],
@@ -304,7 +332,7 @@ export default function KnowledgeGraph() {
   const [finding, setFinding] = useState(false)
   const [query, setQuery] = useState('')
   const matches = useMemo(
-    () => query.trim().length < 2 ? [] : searchBy(nodes, query, i => [nodeName(graph.paths[i])], 6),
+    () => query.trim().length < 2 ? [] : searchBy(nodes, query, i => [nodeTitle(graph, i)], 6),
     [nodes, query],
   )
   const closeFind = () => { setFinding(false); setQuery('') }
@@ -378,8 +406,8 @@ export default function KnowledgeGraph() {
                   if (e.key === 'Enter' && matches[0] !== undefined) goTo(matches[0])
                   if (e.key === 'Escape') closeFind()
                 }}
-                placeholder="Find a concept"
-                aria-label="Find a concept"
+                placeholder={showConcepts ? 'Find a concept' : 'Find on the map'}
+                aria-label={showConcepts ? 'Find a concept' : 'Find on the map'}
                 data-testid="knowledge-graph-find"
                 className="h-11 w-full rounded-full border-[1.5px] border-foreground bg-ground pl-10 pr-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
@@ -389,7 +417,7 @@ export default function KnowledgeGraph() {
                     <li key={i}>
                       <button type="button" className={ROW} onClick={() => goTo(i)} data-result>
                         <NodeMark node={i} levels={levels} today={today} />
-                        <span className="min-w-0 flex-1 truncate">{nodeName(graph.paths[i])}</span>
+                        <span className="min-w-0 flex-1 truncate">{nodeTitle(graph, i)}</span>
                         {nodeKind(graph.paths[i]) === 'concept' && (
                           <span className="shrink-0 text-[13px] text-muted-foreground">{MASTERY_LABEL[levels[i]]}</span>
                         )}
@@ -418,10 +446,12 @@ export default function KnowledgeGraph() {
             <button
               type="button"
               aria-pressed={metric !== null}
+              disabled={!showConcepts}
               onClick={() => setMetric(metric ? null : FIRST_METRIC)}
               className={cn(
                 'flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 metric ? 'bg-pick text-pick-foreground' : 'hover:bg-foreground/[0.06]',
+                'disabled:pointer-events-none disabled:opacity-40',
               )}
               data-testid="knowledge-graph-analyze"
             >
@@ -448,17 +478,36 @@ export default function KnowledgeGraph() {
                     Whole vault
                     <SwitchMark on={everything} />
                   </button>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={showResources}
-                    className={cn(ROW, 'justify-between font-medium')}
-                    onClick={() => update(p => { if (showResources) p.delete('res'); else p.set('res', '1') })}
-                    data-testid="knowledge-graph-resources"
-                  >
-                    Resources
-                    <SwitchMark on={showResources} />
-                  </button>
+                  <p className="border-b border-border px-4 pb-1.5 pt-3 text-[13px] font-semibold text-muted-foreground">Show</p>
+                  {LAYERS.map(layer => {
+                    const on = layer.key === 'concepts' ? showConcepts : layer.key === 'res' ? showResources : showQuestions
+                    // At least one layer stays on: the last one can't be switched off.
+                    const last = on && [showConcepts, showResources, showQuestions].filter(Boolean).length === 1
+                    return (
+                      <button
+                        key={layer.key}
+                        type="button"
+                        role="switch"
+                        aria-checked={on}
+                        disabled={last}
+                        className={cn(ROW, 'justify-between font-medium disabled:opacity-50')}
+                        onClick={() => update(p => {
+                          if (layer.key === 'concepts') { if (on) { p.set('concepts', '0'); p.delete('analyze') } else p.delete('concepts') }
+                          else if (on) p.delete(layer.key)
+                          else p.set(layer.key, '1')
+                          p.delete('node')
+                        })}
+                        data-testid={`knowledge-graph-${layer.testId}`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <LayerMark kind={layer.kind} />
+                          {layer.label}
+                        </span>
+                        <SwitchMark on={on} />
+                      </button>
+                    )
+                  })}
+                  <p className="border-b border-border px-4 pb-1.5 pt-3 text-[13px] font-semibold text-muted-foreground">Layout</p>
                   <button
                     type="button"
                     role="switch"
@@ -492,14 +541,14 @@ export default function KnowledgeGraph() {
           follow={follow}
           onSelect={pick}
           label={graphLabel}
-          groups={groups}
+          groups={mapGroups}
           groupOf={groupOf}
           clustered={clustered}
           focusGroup={focusGroup}
           emphasis={emphasis}
         />
         {nodes.length === 0 && (
-          <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-muted-foreground">No concepts to show.</p>
+          <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-muted-foreground">Nothing to show.</p>
         )}
         <div className="absolute right-4 top-3 hidden flex-col overflow-hidden rounded-2xl border-[1.5px] border-foreground lg:flex">
           <button type="button" aria-label="Zoom in" className={ROUND_BUTTON} onClick={() => canvas.current?.zoomIn()}><Plus className="h-5 w-5" /></button>
@@ -861,10 +910,23 @@ function AnalysisPanel({
 
 /** A node as a small mark in a list: the level square, or a resource's circle. */
 function NodeMark({ node, levels, today }: { node: number; levels: readonly MasteryState[]; today: ReadonlySet<number> }) {
-  if (nodeKind(graph.paths[node]) === 'resource') {
-    return <span aria-label="Resource" className="h-3.5 w-3.5 shrink-0 rounded-full border-[1.5px] border-foreground" />
-  }
+  const kind = nodeKind(graph.paths[node])
+  if (kind !== 'concept') return <LayerMark kind={kind} />
   return <LevelSquare state={levels[node]} size="sm" today={today.has(node)} />
+}
+
+/** The three layers More switches, each in the shape the map draws it. */
+const LAYERS = [
+  { key: 'concepts', kind: 'concept', label: 'Concepts', testId: 'concepts' },
+  { key: 'res', kind: 'resource', label: 'Resources', testId: 'resources' },
+  { key: 'questions', kind: 'question', label: 'Questions', testId: 'questions' },
+] as const
+
+/** A layer's mark: a concept's square, a resource's circle, a question's diamond. */
+function LayerMark({ kind }: { kind: 'concept' | 'resource' | 'question' }) {
+  if (kind === 'resource') return <span aria-label="Resource" className="h-3.5 w-3.5 shrink-0 rounded-full border-[1.5px] border-foreground" />
+  if (kind === 'question') return <span aria-label="Question" className="mx-0.5 h-2.5 w-2.5 shrink-0 rotate-45 bg-foreground" />
+  return <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-[3px] border-[1.5px] border-foreground" />
 }
 
 /** The picked node, as one card at the foot of the map: its name, level and links, Read and Practice.
@@ -888,12 +950,14 @@ function NodeCard({
   onClose: () => void
 }) {
   const path = graph.paths[node]
-  const name = nodeName(path)
-  const concept = nodeKind(path) === 'concept'
+  const name = nodeTitle(graph, node)
+  const kind = nodeKind(path)
+  const concept = kind === 'concept'
+  const navigate = useNavigate()
   const linked = useMemo(
     () => adj[node]
       .filter(j => shown.has(j) && nodeKind(graph.paths[j]) === 'concept')
-      .sort((a, b) => nodeName(graph.paths[a]).localeCompare(nodeName(graph.paths[b]))),
+      .sort((a, b) => nodeTitle(graph, a).localeCompare(nodeTitle(graph, b))),
     [adj, node, shown],
   )
   const known = linked.filter(j => isLearned(levels[j])).length
@@ -902,6 +966,7 @@ function NodeCard({
   useEffect(() => { list.current?.scrollTo({ top: 0 }) }, [node])
   const read = () => {
     if (concept) openConceptOverlay([name])
+    else if (kind === 'question') navigate(questionRoute(questionIdOf(path)))
     else { const ref = pathToEntryRef(path); if (ref) openPagesOverlay([ref]) }
   }
   const open = linksOpen && linked.length > 0
@@ -914,7 +979,7 @@ function NodeCard({
         {previous !== null && (
           <button
             type="button"
-            aria-label={`Back to ${nodeName(graph.paths[previous])}`}
+            aria-label={`Back to ${nodeTitle(graph, previous)}`}
             onClick={onBack}
             className="-ml-2.5 -mt-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]"
             data-testid="knowledge-graph-node-back"
@@ -927,7 +992,7 @@ function NodeCard({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <NodeMark node={node} levels={levels} today={today} />
             <span>
-              {concept ? MASTERY_LABEL[levels[node]] : 'Resource'}
+              {concept ? MASTERY_LABEL[levels[node]] : kind === 'question' ? 'Practice question' : 'Resource'}
               {today.has(node) && ' \u00b7 in today\u2019s plan'}
             </span>
             {linked.length > 0 && (
@@ -960,7 +1025,7 @@ function NodeCard({
             <li key={j}>
               <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(j)} data-result>
                 <NodeMark node={j} levels={levels} today={today} />
-                <span className="min-w-0 flex-1 truncate">{nodeName(graph.paths[j])}</span>
+                <span className="min-w-0 flex-1 truncate">{nodeTitle(graph, j)}</span>
                 <span className="shrink-0 text-[13px] text-muted-foreground">{MASTERY_LABEL[levels[j]]}</span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
               </button>
@@ -975,7 +1040,7 @@ function NodeCard({
           className="h-[52px] min-w-0 flex-1 rounded-full border-[1.5px] border-foreground text-base font-semibold hover:bg-foreground/[0.06]"
           data-testid="knowledge-graph-read"
         >
-          Read
+          {kind === 'question' ? 'Open question' : 'Read'}
         </button>
         {concept && (
           <PracticeButton to={conceptPracticeUrl(name)} concept={name} size="foot" className="min-w-0 flex-1">Practice</PracticeButton>

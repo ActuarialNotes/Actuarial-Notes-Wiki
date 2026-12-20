@@ -158,7 +158,7 @@ declare module 'virtual:resource-timeline' {
 }
 
 declare module 'virtual:concept-graph' {
-  /** Every concept and resource page, laid out, with the links between them (lib/knowledgeGraph.ts). */
+  /** Every concept and resource page, laid out, with the links between them, and the practice questions beside their concepts (lib/knowledgeGraph.ts). */
   const graph: import('./lib/knowledgeGraph').KnowledgeGraphData
   export default graph
 }

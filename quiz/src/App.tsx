@@ -50,7 +50,7 @@ import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
-import { COMMUNITY_ENABLED, JOBS_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
+import { COMMUNITY_ENABLED, JOBS_ENABLED, RESEARCH_TAB_ENABLED, RESUME_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
 import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
 import { upgradeUnder } from '@/lib/upgradeOver'
@@ -179,7 +179,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
   if (route === '/apply') return loadApply()
   if (JOBS_ENABLED && route === '/apply/jobs') return loadJobs()
-  if (JOBS_ENABLED && route === '/apply/jobs/resume') return loadResume()
+  if (RESUME_ENABLED && route === '/apply/jobs/resume') return loadResume()
   if (TEAM_PROJECTS_ENABLED && route.startsWith('/apply/team')) return loadTeam()
   if (route === '/practice/quiz') return loadQuizScreen()
   if (route === '/project' || route.startsWith('/project/')) return loadProject()
@@ -713,7 +713,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* The Projects tab: the briefs, and one attempt. `/project/pcpa`
                     was the PCPA portal before projects were a tab of their own. */}
                 <Route path="/apply" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Apply /></Suspense></ErrorBoundary>} />
-                <Route path="/apply/jobs/resume" element={JOBS_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Resume /></Suspense></ErrorBoundary> : <Navigate to="/apply" replace />} />
+                <Route path="/apply/jobs/resume" element={RESUME_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Resume /></Suspense></ErrorBoundary> : <Navigate to={JOBS_ENABLED ? '/apply/jobs' : '/apply'} replace />} />
                 <Route path="/apply/jobs" element={JOBS_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Jobs /></Suspense></ErrorBoundary> : <Navigate to="/apply" replace />} />
                 {TEAM_PROJECTS_ENABLED && ['/apply/team', '/apply/team/join', '/apply/team/:cohortId', '/apply/team/:cohortId/:projectId'].map(path => (
                   <Route key={path} path={path} element={<TeamRoute />} />

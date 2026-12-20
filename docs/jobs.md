@@ -141,6 +141,10 @@ button beside Filter:
 
 ### Resume
 
+**Hidden for now** (2026-12-20): `RESUME_ENABLED` in `lib/featureFlags.ts` is off, so neither way in
+below is drawn and `/apply/jobs/resume` redirects to Jobs. The e2e build opens it
+(`VITE_RESUME_PREVIEW=on`). Nothing is deleted.
+
 `/apply/jobs/resume` (`pages/Resume.tsx` over `lib/resume.ts`), the **Resume** button on the map and
 **Make a resume for this job** on a posting's page (`?job=<id>`). A one-page resume kept in the
 browser alone (`actuarial_resume_v1`), started with the account's name and email.

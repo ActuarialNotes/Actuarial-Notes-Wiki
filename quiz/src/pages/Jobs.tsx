@@ -34,6 +34,7 @@ import { copyCountry, countryFlag } from '@/lib/copyPlaces'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
+import { RESUME_ENABLED } from '@/lib/featureFlags'
 import {
   AREA_LABEL, LEVEL_LABEL, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
   placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
@@ -177,9 +178,11 @@ function PostingPopup({ job, sources, readerExams: mine, onClose, back }: { job:
         {posted && <Fact label="Posted">{posted}</Fact>}
       </dl>
       <p className="px-1 text-sm">The full posting, with how to apply, is on {host}.</p>
-      <ListPanel>
-        <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />
-      </ListPanel>
+      {RESUME_ENABLED && (
+        <ListPanel>
+          <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />
+        </ListPanel>
+      )}
       <PopupFoot>
         <a
           href={job.url}
@@ -647,10 +650,12 @@ export default function Jobs() {
             Off the map · {elsewhere.length}
           </button>
         )}
-        <Link to="/apply/jobs/resume" className={FLOAT} data-testid="jobs-resume">
-          <FileText className="h-5 w-5" aria-hidden />
-          Resume
-        </Link>
+        {RESUME_ENABLED && (
+          <Link to="/apply/jobs/resume" className={FLOAT} data-testid="jobs-resume">
+            <FileText className="h-5 w-5" aria-hidden />
+            Resume
+          </Link>
+        )}
         <button type="button" className={FLOAT} onClick={() => setOpen({ kind: 'places' })} data-testid="jobs-where" aria-haspopup="dialog">
           <Search className="h-5 w-5" aria-hidden />
           Where to look

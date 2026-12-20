@@ -1,30 +1,25 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { CheckMark, CompletionCornerBadge } from './CheckMark'
+import { CheckMark, CompletionCornerBadge, checkMaskImage } from './CheckMark'
 
 describe('CheckMark', () => {
   it('cuts the tick out of the disc rather than painting it on top', () => {
     const html = renderToStaticMarkup(<CheckMark />)
     // The one painted shape is a disc taking its colour from the surface…
-    expect(html).toMatch(/<circle[^>]*fill="currentColor"[^>]*mask="url\(#/)
-    // …and the tick only ever appears inside the mask, as the black that
-    // subtracts it. Nothing paints a tick on top, which is what would stop the
-    // void showing whatever the mark is sitting on.
-    const mask = html.match(/<mask[\s\S]*?<\/mask>/)?.[0] ?? ''
-    expect(mask).toContain('stroke="black"')
-    expect(html.replace(mask, '')).not.toContain('<path')
+    expect(html).toMatch(/<circle[^>]*fill="currentColor"/)
+    // …masked by a picture of the disc with the tick cut out. Nothing paints a
+    // tick on top, which is what would stop the void showing the surface.
+    expect(html).toContain('mask-image:url(&quot;data:image/svg+xml,')
+    expect(html).not.toContain('<path')
+    const mask = decodeURIComponent(checkMaskImage('check', 2.75))
+    expect(mask).toContain("stroke='black'")
   })
 
-  it('gives every instance its own mask id', () => {
-    const html = renderToStaticMarkup(
-      <>
-        <CheckMark />
-        <CheckMark />
-      </>,
-    )
-    const ids = [...html.matchAll(/<mask[^>]*id="([^"]+)"/g)].map(m => m[1])
-    expect(ids).toHaveLength(2)
-    expect(new Set(ids).size).toBe(2)
+  it('needs no id in the page, so no mark can lose its cut-out to another', () => {
+    // An SVG <mask> referenced by id vanished in Safari under an animation.
+    const html = renderToStaticMarkup(<CheckMark />)
+    expect(html).not.toContain('<mask')
+    expect(html).not.toMatch(/url\(#/)
   })
 
   it('is the text colour by default, with no exam colour or green', () => {

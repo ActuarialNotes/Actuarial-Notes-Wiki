@@ -18,7 +18,7 @@
 // Sizing is the caller's: pass `h-4 w-4` (row), `h-5 w-5` (group row) or
 // `h-7 w-7` (card corner). See `CompletionCornerBadge` for the corner overlay.
 
-import { useId } from 'react'
+import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface CheckMarkProps {
@@ -46,32 +46,54 @@ const GLYPHS: Record<CheckGlyph, string> = {
 /** The exam's accent where one is in scope, else the "done" green. */
 export const CHECK_COLOR = 'text-foreground'
 
+/**
+ * The cut-out, as a CSS mask: a picture of the disc with the glyph cut out of
+ * it. It used to be an SVG `<mask>` referenced by id, and Safari drops such a
+ * mask (and with it the whole disc) once the mark sits in a layer it
+ * composites, as it does under any transform or opacity animation: the
+ * results' level-up tick popped in as an empty notch. A mask image is drawn
+ * as a picture, so nothing around the mark can lose it.
+ */
+const maskCache = new Map<string, string>()
+export function checkMaskImage(glyph: CheckGlyph, strokeWidth: number): string {
+  const key = `${glyph}:${strokeWidth}`
+  let url = maskCache.get(key)
+  if (!url) {
+    const svg =
+      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>" +
+      "<mask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'>" +
+      "<circle cx='12' cy='12' r='12' fill='white'/>" +
+      `<path d='${GLYPHS[glyph]}' fill='none' stroke='black' stroke-width='${strokeWidth}' stroke-linecap='round' stroke-linejoin='round'/>` +
+      '</mask>' +
+      "<circle cx='12' cy='12' r='12' fill='black' mask='url(#m)'/>" +
+      '</svg>'
+    url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+    maskCache.set(key, url)
+  }
+  return url
+}
+
 export function CheckMark({ className, strokeWidth = 2.75, label, glyph = 'check' }: CheckMarkProps) {
-  // One mask per instance: ids are document-global, and two marks with the
-  // same id would share whichever definition rendered last.
-  const maskId = `checkmark-void-${useId().replace(/:/g, '')}`
+  const mask = checkMaskImage(glyph, strokeWidth)
+  const style: CSSProperties = {
+    maskImage: mask,
+    WebkitMaskImage: mask,
+    maskSize: '100% 100%',
+    WebkitMaskSize: '100% 100%',
+    maskRepeat: 'no-repeat',
+    WebkitMaskRepeat: 'no-repeat',
+  }
   return (
     <svg
       viewBox="0 0 24 24"
       className={cn(CHECK_COLOR, 'shrink-0', className)}
+      style={style}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
       focusable="false"
     >
-      <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-        {/* White keeps the disc, black cuts the tick back out of it. */}
-        <circle cx="12" cy="12" r="12" fill="white" />
-        <path
-          d={GLYPHS[glyph]}
-          fill="none"
-          stroke="black"
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </mask>
-      <circle cx="12" cy="12" r="12" fill="currentColor" mask={`url(#${maskId})`} />
+      <circle cx="12" cy="12" r="12" fill="currentColor" />
     </svg>
   )
 }

@@ -189,6 +189,53 @@ test('a free account with its exam within 60 days sees the plan it would follow'
   await expect(page).toHaveURL(/\/upgrade\?for=plan/)
 })
 
+test('Pro opens over Today, and closing it leaves Today as it was', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setUp(page, false)
+  await page.goto('/dashboard')
+  const start = page.getByTestId('today-start')
+  await expect(start).toBeVisible({ timeout: 30_000 })
+  const pace = page.getByRole('link', { name: /Pace my plan/ })
+  const pro = page.getByRole('dialog', { name: /^Pace your .* study plan to your exam date\.$/ })
+
+  // The address is Upgrade's, and Today is still drawn under it.
+  await pace.click()
+  await expect(pro).toBeVisible()
+  await expect(page).toHaveURL(/\/upgrade\?for=plan$/)
+  await expect(start).toBeAttached()
+  await expect(page.getByTestId('place-bar')).toBeAttached()
+  await expect(pro.getByTestId('upgrade-get-pro')).toBeInViewport({ ratio: 1 })
+
+  // The way out stays on screen at the foot of the list.
+  await pro.getByRole('heading', { name: 'Have a code?' }).scrollIntoViewIfNeeded()
+  await expect(pro.getByTestId('upgrade-close')).toBeInViewport({ ratio: 1 })
+  await page.screenshot({ path: 'test-results/upgrade-overlay.png' })
+  await pro.getByTestId('upgrade-close').click()
+  await expect(pro).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(start).toBeVisible()
+
+  // The browser's Back closes it too, and so does Escape.
+  await pace.click()
+  await expect(pro).toBeVisible()
+  await page.goBack()
+  await expect(pro).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await pace.click()
+  await expect(pro).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(pro).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard$/)
+})
+
+test('Upgrade opened by its address is a page of its own', async ({ page }) => {
+  await setUp(page, false)
+  await page.goto('/upgrade?for=plan')
+  await expect(page.getByRole('heading', { level: 1, name: /^Pace your / })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('upgrade-back')).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
 test('the Syllabus tile opens the squares by learning objective, and a square opens its concept', async ({ page }) => {
   await setUp(page, true)
   await page.goto('/dashboard')

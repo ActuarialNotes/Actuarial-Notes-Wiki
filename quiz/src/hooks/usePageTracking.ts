@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
+import { usePageLocation } from '@/hooks/usePageLocation'
 import { fallbackHead } from '@/lib/seoHead'
 import { applyPageHead, currentCanonical } from '@/lib/documentHead'
 import { trackPageView } from '@/lib/analytics'
@@ -16,6 +17,8 @@ const PAGE_VIEW_SETTLE_MS = 250
 
 export function usePageTracking() {
   const location = useLocation()
+  // Upgrade over a page leaves the page's own head: the page doesn't run again to write it back.
+  const { pathname: headPath } = usePageLocation()
   const action = useNavigationType()
   const headWritten = useRef(false)
   const counted = useRef<PageAddress | null>(null)
@@ -30,12 +33,12 @@ export function usePageTracking() {
   // that fuller record already in the head; the first pass leaves it alone
   // rather than blank it while the page's chunk loads.
   useLayoutEffect(() => {
-    const head = fallbackHead(location.pathname)
+    const head = fallbackHead(headPath)
     const firstPass = !headWritten.current
     headWritten.current = true
     if (firstPass && head.canonical && currentCanonical() === head.canonical) return
     applyPageHead(head)
-  }, [location.pathname])
+  }, [headPath])
 
   // One page view per page the reader settles on — the first included, since
   // the tag is configured not to send its own (lib/analytics.ts). A page that

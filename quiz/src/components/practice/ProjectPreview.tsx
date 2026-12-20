@@ -75,6 +75,7 @@ export function ProjectPreview({
             <p className="text-[15px]">Working a project is part of Pro. Reading a brief stays free.</p>
             <Link
               to={upgradePath('project')}
+              onClick={onClose}
               className={cn(buttonVariants({ size: 'main' }), 'w-full')}
               data-testid="project-preview-upgrade"
             >

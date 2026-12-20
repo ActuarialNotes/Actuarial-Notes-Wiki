@@ -1150,6 +1150,14 @@ closes on Escape and a press outside, keeps Tab inside itself and gives focus ba
 closes. `PopupTitle` is its heading. An info popup (`InfoSheet`, §7.2c) is drawn in the same
 shape since 2026-11-24 and keeps its own shell for its keys.
 
+**Upgrade is a popup over the page it was opened from** (since 2026-12-19), up to 760px wide, its
+title row and Get Pro held in place while the rest scrolls. Its address is still `/upgrade?for=…`:
+the browser's Back closes it, and a shared link or a new tab opens the whole page. A link to
+Upgrade does nothing special: `PaperRouter` puts the page it was pressed on into the history
+entry's state (`lib/upgradeOver.ts`), as the header's search does. A link to it inside another
+popup closes that popup (`onClick={onClose}`), so one popup is up at a time. Chrome outside the
+routes reads `hooks/usePageLocation.ts`, never the address, or it changes behind the popup.
+
 ### 13.6 The session
 
 The quiz's question screen and its results (`pages/Quiz.tsx`, `pages/Review.tsx`,

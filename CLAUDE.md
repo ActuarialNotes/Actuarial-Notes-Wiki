@@ -1703,6 +1703,12 @@ Other important `lib/` modules:
   height `--place-bar-height` (0 where it isn't drawn; `index.css`), which the resume dock, the
   toast, the Tutor and a page's own fixed foot read to stay clear of them. Pure and tested. See
   `docs/style-guide.md` §5.0.
+- `upgradeOver.ts` — **Upgrade opens over the page it was pressed on** (2026-12-19), from any link
+  or `navigate('/upgrade')` in the app: `PaperRouter` adds the page under to every push to it,
+  `App.tsx` keeps drawing that page and lays `components/UpgradeOverlay.tsx` over it, and the same
+  `pages/Upgrade.tsx` draws the popup (`onClose`) or, opened by its address, the page. Signing in from it comes back to
+  it over the same page. Chrome outside the routes reads `hooks/usePageLocation.ts`. Pure and
+  tested; the flow is in `e2e/dashboard-session.spec.ts`. See `docs/style-guide.md` §13.5.
 - `viewTransition.ts` — **paper on a desk**, the app's motion between states: every page is a
   sheet and the app is the desk. The four places lie side by side in the navigation's order, with You after them, so a move between places
   slides the desk (`next`/`prev`); a link deeper into a tab lays a sheet over the current

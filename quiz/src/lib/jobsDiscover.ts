@@ -16,7 +16,7 @@
 // Kept out of `lib/jobs.ts`, which Apply's home reads, so it rides only in the
 // Jobs chunk. Pure but for the two storage wrappers at the foot.
 
-import { JOB_EXAMS, LEVEL_LABEL, type JobArea, type JobCity, type JobLevel, type JobPosting } from './jobs'
+import { JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, readJobFilter, type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting } from './jobs'
 
 /** The exam a posting names (`JOB_EXAMS`' id) for an exam progress key: `CAS-5` → `5`, `FM` → `FM`. */
 export function jobExamId(progressKey: string): string | null {
@@ -166,7 +166,113 @@ export function spinCity(cities: readonly JobCity[], random: () => number, avoid
   return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))]
 }
 
+// ── Set for you: the filter and the place ───────────────────────────────────
+
+/**
+ * The filter a reader's exams suggest: the level their exams passed point to
+ * first (`readerLevels`) and, when their exams point to one practice area, that
+ * area. Never one that would leave the map empty: the area is let go first,
+ * then the level. Null for a reader with no exams, or nothing to suggest.
+ */
+export function suggestedFilter(jobs: readonly JobPosting[], exams: ReaderExams): JobFilter | null {
+  if (!hasReaderExams(exams)) return null
+  const level = readerLevels(exams)[0]
+  const areas = readerAreas(exams)
+  const area = areas.length === 1 ? areas[0] : null
+  const tries: JobFilter[] = [{ ...NO_FILTER, level, area }, { ...NO_FILTER, level }, { ...NO_FILTER, area }]
+  for (const f of tries) if ((f.level || f.area) && filterJobs(jobs, f).length > 0) return f
+  return null
+}
+
+/** Whether the address already names a filter (the reader's, or a shared link's), which always wins. */
+export function namesFilter(params: URLSearchParams): boolean {
+  return ['level', 'area', 'region'].some(k => params.has(k))
+}
+
+/** The reader's place: a city the map has, and how far round it to look. */
+export interface JobsNear { label: string; lat: number; lng: number; km: number }
+
+const toRad = (d: number) => (d * Math.PI) / 180
+function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const h = Math.sin(toRad(b.lat - a.lat) / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(toRad(b.lng - a.lng) / 2) ** 2
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)))
+}
+
+/**
+ * The postings with a city within `near.km` of the reader's place, the feed's
+ * order kept. One with no city (Remote) is kept: it is open from anywhere.
+ */
+export function jobsNear(jobs: readonly JobPosting[], near: JobsNear | null): JobPosting[] {
+  if (!near) return [...jobs]
+  return jobs.filter(j => j.places.length === 0 || j.places.some(p => km(near, p) <= near.km))
+}
+
+/** The cities within reach, the busiest first (as given). */
+export function citiesNear(cities: readonly JobCity[], near: JobsNear | null): JobCity[] {
+  return near ? cities.filter(c => km(near, c.home) <= near.km) : [...cities]
+}
+
+/** The city with postings nearest a point: what "Near me" settles on. */
+export function nearestJobCity(cities: readonly JobCity[], at: { lat: number; lng: number }): JobCity | null {
+  let best: { city: JobCity; d: number } | null = null
+  for (const city of cities) {
+    const d = km(at, city.home)
+    if (!best || d < best.d) best = { city, d }
+  }
+  return best?.city ?? null
+}
+
+/** The count line with a place: "12 jobs within 250 km of Toronto", or none in reach. */
+export function nearLine(jobs: number, near: JobsNear): string {
+  const city = near.label.split(',')[0]
+  const reach = `${near.km.toLocaleString('en-US')} km of ${city}`
+  return jobs === 0 ? `No jobs within ${reach}.` : `${jobs} ${jobs === 1 ? 'job' : 'jobs'} within ${reach}`
+}
+
+/** The words for where the filter came from: "Set from your exams: 2 passed, studying MAS-I". */
+export function suggestionLine(exams: ReaderExams): string {
+  const parts: string[] = []
+  const passed = exams.passed.size
+  if (passed > 0) parts.push(`${passed} passed`)
+  const studying = [...exams.studying].map(e => JOB_EXAMS[e]?.label ?? e)
+  if (studying.length > 0) parts.push(`studying ${studying.join(', ')}`)
+  return parts.length ? `Set from your exams: ${parts.join(', ')}` : 'Set from your exams'
+}
+
+const NEAR_KEY = 'actuarial_jobs_near_v1'
+const CHOICE_KEY = 'actuarial_jobs_filter_v1'
+
+export function parseNear(raw: unknown): JobsNear | null {
+  if (!raw || typeof raw !== 'object') return null
+  const o = raw as Record<string, unknown>
+  const ok = typeof o.label === 'string' && [o.lat, o.lng, o.km].every(v => typeof v === 'number' && Number.isFinite(v)) && (o.km as number) > 0
+  return ok ? { label: o.label as string, lat: o.lat as number, lng: o.lng as number, km: o.km as number } : null
+}
+
+/** The place kept on this browser, or null. */
+export function loadJobsNear(): JobsNear | null {
+  try { return parseNear(JSON.parse(localStorage.getItem(NEAR_KEY) ?? 'null')) } catch { return null }
+}
+
+export function saveJobsNear(near: JobsNear | null): void {
+  try { if (near) localStorage.setItem(NEAR_KEY, JSON.stringify(near)); else localStorage.removeItem(NEAR_KEY) } catch { /* off: the place lasts the visit */ }
+}
+
+/** The filter the reader last chose themselves (an empty one included), or null when they never have. */
+export function loadFilterChoice(): JobFilter | null {
+  try {
+    const o = JSON.parse(localStorage.getItem(CHOICE_KEY) ?? 'null')
+    if (!o || typeof o !== 'object') return null
+    return readJobFilter(new URLSearchParams(Object.entries(o).filter((e): e is [string, string] => typeof e[1] === 'string')))
+  } catch { return null }
+}
+
+export function saveFilterChoice(filter: JobFilter): void {
+  try { localStorage.setItem(CHOICE_KEY, JSON.stringify(filter)) } catch { /* off */ }
+}
+
 const SEEN_KEY = 'actuarial_jobs_seen_v1'
+
 
 /** The ids seen on this browser, or null on a first visit. */
 export function loadSeenJobs(): Set<string> | null {

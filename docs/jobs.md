@@ -9,7 +9,9 @@ rules behind both. The research behind it is the doc *Actuarial job data sources
 
 `quiz/api/jobs-feed.js` reads every source in `api/_jobs/sources.js` (`READ_SOURCES`), keeps the
 titles that say actuarial work (`isActuarial`), places each posting in its city
-(`api/_jobs/locate.js`) and caches the result at the edge for six hours.
+(`api/_jobs/locate.js`) and caches the result at the edge for six hours. A read that ran out of
+time (DW Simpson's postings are fetched a page at a time) or lost a source is cached for five
+minutes instead (`cacheControl`), so a short list isn't served all afternoon.
 
 | Source | How it is read | Notes |
 | --- | --- | --- |
@@ -82,6 +84,21 @@ dropped before the answer is sent), or the same title, employer and place.
 
 ## On screen
 
+- **Near me** is the first floating button. One tap asks the browser for the reader's location and
+  settles on the city with postings nearest it (`nearestJobCity`); the map zooms in on it with a
+  250 km reach drawn round it, marks only the cities in reach and counts "12 jobs within 250 km of
+  Toronto" (`jobsNear`, `citiesNear`, `nearLine`). A posting with no city (Remote) is kept, since it is
+  open from anywhere. Once set, the button reads "Toronto · 250 km" and opens **Your city** (the
+  Community `CitySheet`): Use my location, the reach (50, 250, 1,000 km; **Anywhere** lets the place
+  go) and every city with a posting to search. Only the city and reach are kept, on this browser
+  (`actuarial_jobs_near_v1`), never the location itself. A browser that won't share one opens the
+  popup instead.
+- **Set for you**: until the reader picks a filter themselves, the map opens on the one their exams
+  suggest (`suggestedFilter`: the first of `readerLevels`, and the area when `readerAreas` names one),
+  letting go of the area, then the level, rather than leave the map empty. The Filter popup says so
+  ("Set from your exams: 2 passed, studying MAS-I"); once the reader changes it, their choice is kept
+  (`actuarial_jobs_filter_v1`, an empty one included) and opens next time, the suggestion offered as
+  *Use it*. A filter in the address always wins.
 - **Filter** (a floating button) picks one level and one practice area, each choice showing how many
   postings it would leave (`filterCounts`). The filter rides the address (`?level=&area=`) and
   narrows the map, the city lists and Off the map alike. A posting whose words name no area shows

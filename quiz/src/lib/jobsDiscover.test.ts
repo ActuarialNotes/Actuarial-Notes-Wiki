@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { JobCity, JobPosting, JobTags } from './jobs'
-import { fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, newJobs, readerExams, seenAfter, spinCity } from './jobsDiscover'
+import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, newJobs, readerExams, seenAfter, spinCity } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
   id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [],
@@ -71,5 +71,27 @@ describe('spinCity', () => {
     for (const r of [0, 0.5, 0.99]) expect(spinCity(cities, () => r, 'Boston')?.home.label).toBe('Austin')
     expect(spinCity([city('Boston')], () => 0.3, 'Boston')?.home.label).toBe('Boston')
     expect(spinCity([], () => 0)).toBeNull()
+  })
+})
+
+describe('recommendJobs', () => {
+  it('ranks by fit, then level and area, and needs a score of 2', () => {
+    const exams = readerExams([{ exam_id: 'P', status: 'completed' }, { exam_id: 'MAS-I', status: 'in_progress' }])
+    expect(readerLevels(exams)).toEqual(['student', 'entry'])
+    expect(readerAreas(exams)).toEqual(['pc'])
+    const jobs = [
+      job('levelOnly', { level: 'entry', area: 'life' }),
+      job('levelArea', { level: 'entry', area: 'pc' }),
+      job('fit', { level: 'experienced', exams: ['P'] }),
+      job('best', { level: 'entry', area: 'pc', exams: ['P'] }),
+    ]
+    const recs = recommendJobs(jobs, exams, new Set(['levelArea']))
+    expect(recs.map(r => r.job.id)).toEqual(['best', 'fit', 'levelArea'])
+    expect(recs[0].reasons).toEqual(['You have the exam it names', 'Entry level', 'P&C, like your exams'])
+    expect(recs[2].reasons).toContain('New')
+  })
+  it('recommends nothing to a reader with no exams, and experienced roles to a designation holder', () => {
+    expect(recommendJobs([job('a', { exams: ['P'] })], readerExams([]))).toEqual([])
+    expect(readerLevels(readerExams([], ['ASA']))[0]).toBe('experienced')
   })
 })

@@ -3036,3 +3036,11 @@ tr.fc-current { outline-offset: -2px; }
     transition: none;
   }
 }
+
+/* The resume builder (pages/Resume.tsx): printing shows the sheet alone. */
+@media print {
+  body.printing-resume * { visibility: hidden; }
+  body.printing-resume [data-resume-sheet],
+  body.printing-resume [data-resume-sheet] * { visibility: visible; }
+  body.printing-resume [data-resume-sheet] { position: absolute; inset: 0 auto auto 0; width: 100%; background: #fff; color: #000; }
+}

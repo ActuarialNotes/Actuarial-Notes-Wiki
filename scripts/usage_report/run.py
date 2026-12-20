@@ -89,6 +89,8 @@ def globe_data(F: dict, data: dict, out: Path) -> None:
         return
     F["place_points"], F["place_points_lost_pct"] = place.locate(
         data["ga"].get("geo_points") or [], json.loads(gaz)["places"], place.region_codes(loc))
+    F["place_timeline"] = place.locate_daily(data["ga"].get("geo_points_daily") or [], json.loads(gaz)["places"],
+                                             place.region_codes(loc))
     m = json.loads(land)
     (out / "place-map.json").write_text(json.dumps({k: m[k] for k in ("publisher", "licence", "land", "lakes", "borders")},
                                                    separators=(",", ":")))

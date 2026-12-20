@@ -190,3 +190,48 @@ def locate(rows: list, places: dict, regions: dict[str, str]) -> tuple[list[dict
     for p in out:
         p["hours"] = round(p["hours"], 2)
     return out, round(100 * lost / ((placed + lost) or 1))
+
+
+def _find(cc: str, region: str, city: str, places: dict, regions: dict[str, str]):
+    if "(not set)" in city:
+        return None
+    c, r = fold_name(city), fold_name(region)
+    if cc in ("US", "CA"):
+        r = regions.get(r, r)
+    for name in city_forms(c):
+        hit = places.get(f"{cc}|{r}|{name}") or places.get(f"{cc}||{name}")
+        if hit:
+            return hit
+    return None
+
+
+def locate_daily(rows: list, places: dict, regions: dict[str, str]) -> dict:
+    """GA4 (countryId, region, city, date, people, seconds) rows → the globe's timeline:
+    the cities, the days, and one [city, day, seconds, people] row per city and day with engaged time."""
+    cities: dict[tuple, int] = {}
+    out_cities, cells = [], collections.defaultdict(lambda: [0, 0])
+    seen = sorted({r[3] for r in rows if float(r[5]) > 0})
+    days = []
+    if seen:   # every calendar day from the first to the last, so a window of 7 is a week
+        d, last = dt.datetime.strptime(seen[0], "%Y%m%d").date(), dt.datetime.strptime(seen[-1], "%Y%m%d").date()
+        while d <= last:
+            days.append(d.strftime("%Y%m%d"))
+            d += dt.timedelta(days=1)
+    day_ix = {d: k for k, d in enumerate(days)}
+    for cc, region, city, date, users, secs in rows:
+        s = float(secs)
+        if s <= 0:
+            continue
+        hit = _find(cc, region, city, places, regions)
+        if not hit:
+            continue
+        key = (hit[0], hit[1])
+        if key not in cities:
+            cities[key] = len(out_cities)
+            label = _re.sub(r"\s+(?:[IVX]+|\d+)(?:e|er|ème)?$", "", city)
+            out_cities.append({"label": label, "lat": hit[0] / 100, "lng": hit[1] / 100})
+        cell = cells[(cities[key], day_ix[date])]
+        cell[0] += round(s)
+        cell[1] += int(users)
+    iso = [f"{d[:4]}-{d[4:6]}-{d[6:]}" for d in days]
+    return {"cities": out_cities, "days": iso, "rows": [[c, d, v[0], v[1]] for (c, d), v in sorted(cells.items(), key=lambda x: x[0][1])]}

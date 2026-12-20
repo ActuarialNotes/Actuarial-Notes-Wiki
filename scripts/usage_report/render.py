@@ -1023,6 +1023,11 @@ def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
 .place main{{max-width:900px}} .place .figure{{margin:16px 0 6px}}
 .globe{{position:relative;margin:16px 0 8px;background:var(--surface);color:var(--fg);border-radius:var(--radius);overflow:hidden;touch-action:none}}
 .globe canvas{{display:block;width:100%;cursor:grab}} .globe canvas:active{{cursor:grabbing}}
+.tbar{{background:var(--surface);color:var(--fg);border-radius:var(--radius);padding:12px 14px;margin:0 0 8px;display:grid;gap:8px}}
+.tbar-top{{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}} .tl-label{{font-size:13px;font-weight:600}}
+.seg{{display:flex;gap:4px;flex-wrap:wrap}} .seg button{{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}}
+.seg button[aria-pressed="true"]{{background:var(--fg);color:var(--surface)}} .seg button:focus-visible,.tbar input:focus-visible{{outline:2px solid var(--fg);outline-offset:2px}}
+.tbar canvas{{display:block;width:100%;cursor:ew-resize;touch-action:none}} .tbar input{{width:100%;accent-color:var(--fg)}} .tbar input:disabled{{opacity:.35}}
 .globe-tip{{position:absolute;pointer-events:none;background:var(--fg);color:var(--surface);font-size:13px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap}}
 </style></head><body class="place"><main>
 <header>
@@ -1064,20 +1069,56 @@ def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
 GLOBE_JS = r"""
 {
 const wrap = document.getElementById('globe'), cv = wrap.querySelector('canvas'), tip = wrap.querySelector('.globe-tip');
-const PTS = JSON.parse(document.getElementById('globe-points').textContent);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TL = JSON.parse(document.getElementById('globe-timeline').textContent);
+const N = TL.days.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar = document.getElementById('tbar'), spark = bar.querySelector('canvas'), slider = document.getElementById('tl-start'), lab = document.getElementById('tl-label');
 let geo = null, rot = [40, -18], held = 0, drag = null, last = performance.now(), W = 0, H = 0, proj = null, shown = [];
+let win = 0, start = 0, PTS = [], big = 0.01;
+const daily = new Array(N).fill(0);
+TL.rows.forEach(r => { daily[r[1]] += r[2] / 3600; });
+const fmt = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
+const hrs = h => h >= 1 ? h.toFixed(1) + ' h' : Math.round(h * 60) + ' min';
+function select() {
+  const lo = win ? start : 0, hi = win ? Math.min(N - 1, start + win - 1) : N - 1;
+  const by = new Map();
+  TL.rows.forEach(([c, d, s, u]) => {
+    if (d < lo || d > hi) return;
+    const p = by.get(c) || { ...TL.cities[c], hours: 0, people: 0, days: 0 };
+    p.hours += s / 3600; p.people += u; p.days += 1; by.set(c, p);
+  });
+  PTS = [...by.values()].sort((a, b) => b.hours - a.hours);
+  big = Math.max(...PTS.map(p => p.hours), 0.01);
+  const total = PTS.reduce((t, p) => t + p.hours, 0);
+  lab.textContent = (win ? `${fmt(TL.days[lo])} – ${fmt(TL.days[hi])}` : `All time, ${fmt(TL.days[0])} – ${fmt(TL.days[N - 1])}`)
+    + ` · ${hrs(total)} in ${PTS.length} ${PTS.length === 1 ? 'city' : 'cities'}`;
+  slider.disabled = !win; slider.max = Math.max(0, N - (win || N)); slider.value = lo;
+  bar.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.w === win)));
+  drawSpark(lo, hi); draw();
+}
+function drawSpark(lo, hi) {
+  const dpr = window.devicePixelRatio || 1, w = spark.clientWidth, h = 56;
+  spark.width = w * dpr; spark.height = h * dpr; spark.style.height = h + 'px';
+  const ctx = spark.getContext('2d'), cs = getComputedStyle(bar), ink = cs.color;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  const mx = Math.max(...daily, 0.01), bw = w / N;
+  ctx.fillStyle = ink; ctx.globalAlpha = .07; ctx.fillRect(lo * bw, 0, (hi - lo + 1) * bw, h);
+  daily.forEach((v, d) => {
+    const bh = Math.max(v ? 2 : 0, (h - 6) * Math.sqrt(v / mx));
+    ctx.globalAlpha = d >= lo && d <= hi ? .9 : .22;
+    ctx.fillRect(d * bw + bw * .1, h - bh, Math.max(1, bw * .8), bh);
+  });
+  ctx.globalAlpha = 1;
+}
+const grat = d3.geoGraticule10();
 const dec = f => { const o = []; let x = 0, y = 0; for (let i = 0; i + 1 < f.length; i += 2) { x += f[i]; y += f[i + 1]; o.push([x / 100, y / 100]); } return o; };
 const ring = f => { const o = dec(f); if (o.length && (o[0][0] !== o[o.length - 1][0] || o[0][1] !== o[o.length - 1][1])) o.push(o[0].slice()); return o; };
-const big = Math.max(...PTS.map(p => p.hours), 0.01);
 const size = p => 2.5 + 15 * Math.sqrt(p.hours / big);
-const grat = d3.geoGraticule10();
 function resize() {
   const dpr = window.devicePixelRatio || 1;
   W = wrap.clientWidth; H = Math.min(W, 520);
   cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
   cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-  draw();
+  select();
 }
 function draw() {
   if (!W) return;
@@ -1094,7 +1135,7 @@ function draw() {
     ctx.beginPath(); path(geo.borders); ctx.globalAlpha = .3; ctx.stroke();
   }
   shown = [];
-  for (let i = PTS.length - 1; i >= 0; i--) {           // smallest first, so the big ones sit on top
+  for (let i = PTS.length - 1; i >= 0; i--) {
     const p = PTS[i];
     if (d3.geoDistance([p.lng, p.lat], centre) > Math.PI / 2 - .02) continue;
     const [x, y] = proj([p.lng, p.lat]), r = size(p);
@@ -1129,12 +1170,27 @@ cv.addEventListener('pointermove', e => {
   const hit = shown.filter(s => Math.hypot(s.x - mx, s.y - my) <= Math.max(s.r, 6)).sort((a, b) => a.r - b.r)[0];
   if (!hit) { tip.hidden = true; return; }
   const p = PTS[hit.i];
-  tip.textContent = `${p.label}: ${p.hours >= 1 ? p.hours.toFixed(1) + ' h' : Math.round(p.hours * 60) + ' min'} · ${p.people} ${p.people === 1 ? 'person' : 'people'}`;
+  tip.textContent = `${p.label}: ${hrs(p.hours)} on ${p.days} ${p.days === 1 ? 'day' : 'days'}`;
   tip.hidden = false; tip.style.left = Math.min(mx + 12, W - tip.offsetWidth - 4) + 'px'; tip.style.top = (my + 12) + 'px';
 });
 const release = () => { drag = null; held = performance.now() + 4000; };
 cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
 cv.addEventListener('pointerleave', () => { if (!drag) tip.hidden = true; });
+// The time bar: a window's length, then drag along the days (or use the slider) to place it.
+bar.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => {
+  win = +b.dataset.w; start = win ? Math.max(0, N - win) : 0; select();
+}));
+slider.addEventListener('input', () => { start = +slider.value; select(); });
+let scrub = false;
+const scrubTo = e => {
+  if (!win) { win = 30; }
+  const b = spark.getBoundingClientRect(), d = Math.floor((e.clientX - b.left) / b.width * N);
+  start = Math.max(0, Math.min(N - win, d - Math.floor(win / 2))); select();
+};
+spark.addEventListener('pointerdown', e => { scrub = true; spark.setPointerCapture(e.pointerId); scrubTo(e); });
+spark.addEventListener('pointermove', e => { if (scrub) scrubTo(e); });
+spark.addEventListener('pointerup', () => { scrub = false; });
+spark.addEventListener('pointercancel', () => { scrub = false; });
 const ro = new ResizeObserver(resize); ro.observe(wrap);
 fetch('place-map.json').then(r => r.json()).then(m => {
   geo = { land: { type: 'MultiPolygon', coordinates: m.land.map(r => [ring(r)]) },
@@ -1148,17 +1204,24 @@ requestAnimationFrame(frame);
 
 
 def place_globe(F: dict) -> str:
-    """The app's Jobs and Community globe, turning, with each city a dot sized by its engaged time."""
-    pts = F.get("place_points")
-    if not pts:
+    """The app's Jobs and Community globe, turning, with each city a dot sized by its engaged time,
+    and a time bar under it to show any 7, 30 or 90 days, or all of them."""
+    tl = F.get("place_timeline")
+    if not tl or not tl.get("rows"):
         return ""
-    data = json.dumps([{k: p[k] for k in ("label", "lat", "lng", "hours", "people")} for p in pts[:400]],
-                      separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps(tl, separators=(",", ":")).replace("</", "<\\/")
+    buttons = "".join(f'<button type="button" data-w="{w}" aria-pressed="{str(w == 0).lower()}">{t}</button>'
+                      for w, t in ((7, "7 days"), (30, "30 days"), (90, "90 days"), (0, "All time")))
     return (f'<div class="globe" id="globe"><canvas aria-label="A globe of the cities readers are in, each dot sized by its engaged time"></canvas>'
             f'<div class="globe-tip" hidden></div></div>'
-            f'<p class="small muted">Each dot is a city, sized by its engaged time; drag to turn the globe, hover a dot for its figures. '
+            f'<div class="tbar" id="tbar"><div class="tbar-top"><div class="seg" role="group" aria-label="Window">{buttons}</div>'
+            f'<span class="tl-label" id="tl-label" aria-live="polite"></span></div>'
+            f'<canvas aria-label="Engaged hours a day; drag to move the window"></canvas>'
+            f'<input type="range" id="tl-start" min="0" value="0" aria-label="Where the window starts"></div>'
+            f'<p class="small muted">Each dot is a city, sized by its engaged time in the window shown (the largest dot is the window\'s busiest city). '
+            f'Pick a window, then drag along the days or the slider to move it; drag the globe to turn it and hover a dot for its figures. '
             f'The globe is the app\'s own, from Jobs and Community (Natural Earth, public domain); cities are placed by the app\'s gazetteer. '
             f'{F.get("place_points_lost_pct", 0)}% of engaged time is from a city GA4 doesn\'t name or the gazetteer doesn\'t hold, and has no dot.</p>'
-            f'<script type="application/json" id="globe-points">{data}</script>'
+            f'<script type="application/json" id="globe-timeline">{data}</script>'
             f'<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>'
             f'<script>{GLOBE_JS}</script>')

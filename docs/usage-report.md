@@ -174,7 +174,9 @@ Natural Earth land in `quiz/src/data/communityMap.json`, written beside the page
 dot sized by its engaged time, placed by the Jobs gazetteer (`quiz/api/_jobs/gazetteer.json`,
 looked up as `country|region|city` with the app's `foldName`; `place.locate`). Both files are
 read from the working tree, or from `origin/main` while this branch doesn't carry them; the page
-says what share of time had no city to place. Published to https://claude.ai/artifact/2wqQ4Bu5QW1WQ98R5Tn6rP.
+says what share of time had no city to place. Under it, a time bar: 7, 30 or 90 days or all
+time, placed anywhere by dragging along the day-by-day bars or the slider, the dots resized to
+the window (`place.locate_daily`: one `[city, day, seconds, people]` row per city and day). Published to https://claude.ai/artifact/2wqQ4Bu5QW1WQ98R5Tn6rP.
 
 ## The brief
 

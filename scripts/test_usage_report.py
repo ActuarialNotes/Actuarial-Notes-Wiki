@@ -200,6 +200,17 @@ class Compute(unittest.TestCase):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))
 
+    def test_globe_timeline(self):
+        import place
+        places = {"CM||douala": [406, 971], "NG||lagos": [645, 339]}
+        rows = [["CM", "Littoral", "Douala IIIe", "20261201", "1", "3600"], ["NG", "Lagos", "Lagos", "20261203", "2", "60"],
+                ["NG", "Lagos", "Lagos", "20261203", "1", "0"], ["XX", "", "Nowhere", "20261202", "1", "30"]]
+        T = place.locate_daily(rows, places, {})
+        self.assertEqual(T["days"], ["2026-12-01", "2026-12-02", "2026-12-03"])   # every calendar day
+        self.assertEqual([c["label"] for c in T["cities"]], ["Douala", "Lagos"])
+        self.assertEqual(T["rows"], [[0, 0, 3600, 1], [1, 2, 60, 2]])
+        self.assertEqual(place.locate_daily([], places, {})["rows"], [])
+
     def test_globe_points(self):
         import place
         self.assertEqual(place.fold_name("Saint-Jérôme"), "st jerome")

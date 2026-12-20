@@ -16,6 +16,8 @@ import html
 import json
 from pathlib import Path
 
+import place as place_mod
+
 CSS = (Path(__file__).resolve().parent / "report.css").read_text()
 
 
@@ -933,4 +935,123 @@ def render_exec(F: dict, actions_html: str = "", generated: str = "") -> str:
 <h3>What to do next</h3>
 {actions}
 <p class="small muted" style="margin-top:40px">The full report, with every figure, the watchlist and how each number is made, is the detailed edition, generated with this one by <code>scripts/usage_report/run.py</code>.</p>
+</main></body></html>"""
+
+
+# ── the time-and-place edition ─────────────────────────────────────────────────
+
+def place_heatmap(grid: list[list[float]]) -> str:
+    """Weekday × local hour, each cell's shade its engaged hours."""
+    mx = max((v for row in grid for v in row), default=0) or 1
+    L, T, cw, ch = 44, 22, 29, 26
+    W, H = L + 24 * cw + 4, T + 7 * ch + 6
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Engaged hours by weekday and local hour" class="chart">']
+    for h in range(0, 24, 3):
+        s.append(f'<text x="{L + h*cw + cw/2:.1f}" y="{T-8}" class="tick" text-anchor="middle">{place_mod.hour_label(h)}</text>')
+    for d, row in enumerate(grid):
+        y = T + d * ch
+        s.append(f'<text x="{L-8}" y="{y + ch/2 + 4:.1f}" class="tick" text-anchor="end">{place_mod.DAYS[d]}</text>')
+        for h, v in enumerate(row):
+            op = (v / mx) ** 0.6 if v else 0
+            s.append(f'<rect x="{L + h*cw + 1:.1f}" y="{y+1}" width="{cw-2}" height="{ch-2}" rx="3" '
+                     f'fill="{"var(--fg)" if v else "var(--surface)"}" fill-opacity="{max(op, 0.06) if v else 1:.2f}">'
+                     f'<title>{place_mod.DAYS[d]} {place_mod.hour_label(h)}: {v:.1f} h</title></rect>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def place_hour_bars(hours: list[float]) -> str:
+    """Engaged hours by local hour of day."""
+    mx = nice_max(int(max(hours + [1])) + 1)
+    W, H, L, T, B = 760, 200, 40, 14, 26
+    pw, ph = W - L - 8, H - T - B
+    bw = pw / 24
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Engaged hours by local hour" class="chart">']
+    for v in (0, mx // 2, mx):
+        y = T + ph - ph * v / mx
+        s.append(f'<line x1="{L}" x2="{W-8}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
+                 f'<text x="{L-6}" y="{y+4:.1f}" class="tick" text-anchor="end">{v} h</text>')
+    for h, v in enumerate(hours):
+        x, w = L + h * bw + bw * 0.15, bw * 0.7
+        y = T + ph - ph * v / mx
+        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{T+ph-y:.1f}" rx="3" class="bar-b">'
+                 f'<title>{place_mod.hour_label(h)}: {v} h</title></rect>')
+        if h % 3 == 0:
+            s.append(f'<text x="{x+w/2:.1f}" y="{H-8}" class="tick" text-anchor="middle">{place_mod.hour_label(h)}</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
+    """Time and place: where readers are, how that is changing, and when they study."""
+    css = (Path(__file__).parent / "report.css").read_text()
+    window = f'{fmt_day(F["start"], False)} – {fmt_day(F["end"], False)}'
+    conts = F.get("place_continents") or []
+    top = conts[0][1] if conts else 1
+    total_h = sum(h for _c, h in conts) or 1
+    cont_bars = _hbars([(c, h / top, f'<tspan font-weight="700">{h:g} h</tspan> · {round(100*h/total_h)}%') for c, h in conts],
+                       label_w=130)
+    # continents, week by week (the last 12 weeks), on one scale each
+    cw = F.get("place_continent_weeks") or []
+    weeks = []
+    for w in cw[-12:]:
+        monday = dt.date.fromisocalendar(int(w["week"][:4]), int(w["week"][4:]), 1)
+        weeks.append({**w, "monday": monday.isoformat()})
+    partial = bool(weeks) and dt.date.fromisoformat(weeks[-1]["monday"]) + dt.timedelta(days=6) >= dt.date.fromisoformat(F["end"])
+    mults = "".join(
+        f'<div class="mult"><div class="mult-head"><span>{esc(c)}</span><b>{sum(w.get(c, 0) for w in weeks):.0f} h</b></div>'
+        f'<div class="mult-sub">engaged hours a week; {len(weeks)} weeks in all</div>{activity_panel([{**w, c: round(w.get(c, 0))} for w in weeks], c, c, partial)}</div>'
+        for c, h in conts[:4] if h >= 0.05 * total_h)
+    peaks = F.get("place_country_peak") or {}
+    cs = F.get("geo_countries") or []
+    ctab = table(["Country", "People", "Engaged sessions", "Time", "Min per person", "Busiest local hour"],
+                 [[esc(c), u, e, f"{h} h", round(h * 60 / u) if u else "–",
+                   place_mod.hour_label(peaks[c]) if c in peaks else "–"] for c, u, e, h, _p in cs])
+    city = table(["City", "People", "Engaged sessions", "Time"],
+                 [[esc(c), u, e, f"{h} h"] for c, u, e, h in F.get("geo_cities") or []])
+    ph = F.get("place_peak_hour")
+    kpis = [(F.get("geo_n_countries", 0), "countries with an engaged reader"),
+            (f'{F.get("geo_outside_na_pct", 0)}%', "of engaged time from outside the US and Canada"),
+            (place_mod.hour_label(ph) if ph is not None else "–", "busiest hour, on the reader's own clock"),
+            (f'{F.get("place_evening_pct", 0) + F.get("place_late_pct", 0)}%', "of engaged time after 6 pm local"),
+            (f'{F.get("place_weekend_pct", 0)}%', "of engaged time on weekends")]
+    kpi_html = '<div class="kpis">' + "".join(f'<div class="kpi"><b>{v}</b><span>{esc(t)}</span></div>' for v, t in kpis) + "</div>"
+    lead_cont = ", ".join(f"{c} {round(100*h/total_h)}%" for c, h in conts[:3])
+    notes = notes_html.strip() or ""
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time and place</title><meta name="claude:search" content="A usage report on where a study site's readers are and when they study: engaged time by continent, country and city, each continent week by week, and a weekday by hour heatmap on readers' local clocks. Also called a geography and time-of-day analytics report."><style>{css}{EXTRA_CSS}
+.place main{{max-width:900px}} .place .figure{{margin:16px 0 6px}}
+</style></head><body class="place"><main>
+<header>
+  <div class="eyebrow">Time and place · {window} · generated {esc(generated)}</div>
+  <h1>Where readers are, and when they study</h1>
+  <p class="muted">Engaged readers only, with bots and the team taken out. Time is engaged time; hours are on each reader's own clock.</p>
+</header>
+{kpi_html}
+{('<section class="notes">' + notes + '</section>') if notes else ''}
+
+<section>
+  <h2>Where the time comes from</h2>
+  <p>By continent: {lead_cont}.</p>
+  <div class="figure">{cont_bars}</div>
+  <h3>Each continent, week by week</h3>
+  <p class="small muted">Engaged hours a week over the last 12 weeks, each on its own scale{"; the last week is still in progress" if partial else ""}.</p>
+  <div class="multiples">{mults}</div>
+  <h3>Countries</h3>
+  <p class="small muted">Ranked by engaged time. Minutes per person shows who comes back: a high figure is a few people reading often.</p>
+  {ctab}
+  <h3>Cities</h3>
+  <p class="small muted">A city is where GA4 places the connection, so a phone network or a cloud host (Ashburn, Virginia) can stand in for the reader's town.</p>
+  {city}
+</section>
+
+<section>
+  <h2>When they study</h2>
+  <p>On their own clocks, readers study most at {place_mod.hour_label(ph) if ph is not None else "–"} and on {place_mod.DAY_NAMES.get(F.get("place_peak_day"), "–")}. {F.get("place_evening_pct", 0)}% of engaged time falls between 6 pm and midnight, {F.get("place_late_pct", 0)}% between midnight and 6 am, {F.get("place_morning_pct", 0)}% in the morning and {F.get("place_afternoon_pct", 0)}% in the afternoon.</p>
+  <div class="figure">{place_hour_bars(F.get("place_hours") or [0]*24)}</div>
+  <h3>Weekday and hour</h3>
+  <div class="figure">{place_heatmap(F.get("place_grid") or [[0]*24 for _ in range(7)])}</div>
+  <p class="small muted">GA4 reports the hour in the property's time zone (Toronto); each hour is moved to the reader's clock by their country's zone, or their state or province where a country has several. {F.get("place_unplaced_pct", 0)}% of engaged time is from places with no zone on file and is left out of these two charts.</p>
+</section>
+<p class="small muted" style="margin-top:40px">The third edition of the usage report, generated with the others by <code>scripts/usage_report/run.py</code>. How each number is made: <code>docs/usage-report.md</code>.</p>
 </main></body></html>"""

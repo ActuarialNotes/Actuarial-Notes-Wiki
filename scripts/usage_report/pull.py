@@ -113,6 +113,9 @@ def pull_ga(p: Puller) -> dict:
     geo = ["totalUsers", "engagedSessions", "userEngagementDuration"]
     g["geo_country"] = p.ga(["country"], geo, limit=100)
     g["geo_city"] = p.ga(["country", "city"], geo, limit=500)
+    # time and place: when (property time) and where, to the state, and each continent by week
+    g["when_where"] = p.ga(["country", "region", "dateHour"], ["engagedSessions", "userEngagementDuration"], limit=100000)
+    g["continent_week"] = p.ga(["isoYearIsoWeek", "continent"], ["totalUsers", "engagedSessions", "userEngagementDuration"], limit=5000)
     g["first_quiz_pages"] = p.ga(["pagePath"], ["totalUsers"], extra=[event("first_quiz")], limit=200)
     g["question_landings"] = p.ga(["sessionSource"], ["sessions", "engagedSessions", "totalUsers"],
                                   extra=[f_begins("landingPage", "/wiki/question/")])

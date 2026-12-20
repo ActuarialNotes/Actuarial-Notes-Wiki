@@ -159,6 +159,17 @@ engaged session and the share of time from outside the US and Canada (`figures.g
 A city is where GA4 places the connection, so a phone network or a cloud host can stand in for
 the reader's town; `(not set)` rows are left out of the ranking.
 
+## Time and place
+
+The third edition, `place.html`, written with the other two (`render.render_place`, the
+computation in `scripts/usage_report/place.py`): engaged time by continent and its last twelve
+weeks, the countries (people, sessions, minutes per person and the busiest hour on the
+reader's clock) and cities, and when readers study, by hour of the day and as a weekday × hour
+grid. GA4 reports the hour in the property's zone (Toronto); `place.zone_for` moves each row to
+the reader's clock through their country's zone, or their state or province in the US, Canada
+and Australia, and the page says how much time had no zone on file. Its reading is hand-written
+and passed with `--place-notes`. Published to https://claude.ai/artifact/2wqQ4Bu5QW1WQ98R5Tn6rP.
+
 ## The brief
 
 Every run also writes `brief.html`, the executive edition: three graphics told as situation → complication → resolution — engaged people per week, the ladder from engaged reader to paying subscriber, and how many accounts practised again by how far off their exam was at sign-up — with headlines worked out from the same figures. Its **What to do next** is the one hand-written part, passed with `--exec-notes`. It is published to its own artifact beside the detailed report.

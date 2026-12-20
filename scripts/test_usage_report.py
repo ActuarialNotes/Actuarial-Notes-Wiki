@@ -200,6 +200,23 @@ class Compute(unittest.TestCase):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))
 
+    def test_place(self):
+        import place
+        self.assertEqual(place.zone_for("United States", "California"), "America/Los_Angeles")
+        self.assertEqual(place.zone_for("United States", "Ohio"), "America/New_York")
+        self.assertEqual(place.zone_for("Canada", "Manitoba"), "America/Winnipeg")
+        self.assertIsNone(place.zone_for("Atlantis", ""))
+        # 9 am Toronto on a Monday in December is 3 pm in Lagos
+        self.assertEqual(place.local_time("2026121409", "Africa/Lagos", "America/Toronto").hour, 15)
+        g = {"when_where": [["Nigeria", "Lagos", "2026121409", "1", "3600"], ["Atlantis", "", "2026121409", "1", "3600"]],
+             "continent_week": [["202651", "Africa", "2", "3", "7200"], ["202651", "(not set)", "1", "1", "60"]]}
+        P = place.place(g)
+        self.assertEqual(P["place_peak_hour"], 15)
+        self.assertEqual(P["place_peak_day"], "Mon")
+        self.assertEqual(P["place_unplaced_pct"], 50)
+        self.assertEqual(P["place_continents"], [("Africa", 2.0)])
+        self.assertEqual(place.place({})["place_peak_hour"], None)
+
     def test_geography(self):
         g = {"geo_country": [["Canada", "5", "8", "3600"], ["Nigeria", "2", "3", "7200"], ["(not set)", "9", "0", "10"],
                              ["Singapore", "40", "0", "0"]],

@@ -11,6 +11,8 @@ import collections
 import datetime as dt
 from urllib.parse import unquote_plus
 
+import place as place_mod
+
 # ── small helpers ──────────────────────────────────────────────────────────────
 
 
@@ -223,6 +225,7 @@ def compute(data: dict) -> dict:
     F["exam_pages"] = sorted(((k, v[0], hours(v[1])) for k, v in exams.items()), key=lambda x: -x[1])[:12]
     F.update(reading(g))
     F.update(geography(g))
+    F.update(place_mod.place(g))
     fq = [(r[0], i(r[1])) for r in g["first_quiz_pages"]]
     S["first_quiz_from_builder"] = sum(n for p, n in fq if p == "/")
     S["first_quiz_from_question_pages"] = sum(n for p, n in fq if p.startswith("/wiki/question/"))

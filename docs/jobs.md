@@ -9,7 +9,9 @@ rules behind both. The research behind it is the doc *Actuarial job data sources
 
 `quiz/api/jobs-feed.js` reads every source in `api/_jobs/sources.js` (`READ_SOURCES`), keeps the
 titles that say actuarial work (`isActuarial`), places each posting in its city
-(`api/_jobs/locate.js`) and caches the result at the edge for six hours.
+(`api/_jobs/locate.js`) and caches the result at the edge for six hours. A read that ran out of
+time (DW Simpson's postings are fetched a page at a time) or lost a source is cached for five
+minutes instead (`cacheControl`), so a short list isn't served all afternoon.
 
 | Source | How it is read | Notes |
 | --- | --- | --- |

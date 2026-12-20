@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  analysisPool, formatScore, graphCentrality, isGap, placeAmong, rankBy, readMetric, readScope, relativeScores, scopeLabel, shortExam, toggleExam,
+  analysisPool, CENTRALITY_ABOUT, CENTRALITY_METRICS, formatScore, rankReason, graphCentrality, isGap, placeAmong, rankBy, readMetric, readScope, relativeScores, scopeLabel, shortExam, toggleExam,
 } from './graphCentrality'
 
 // A star with a tail: 0 is the hub of 1, 2 and 3, and 3 leads on to 4.
@@ -77,10 +77,23 @@ describe('ranking and printing', () => {
     expect(formatScore('reachEfficiency', 0.0425)).toBe('4.3%')
     expect(formatScore('leverage', 1.234)).toBe('1.23')
   })
+  it('says why a concept ranks, in facts a reader can check on the map', () => {
+    expect(rankReason('size', c, 0)).toBe('3 links \u00b7 linked from 3 pages')
+    expect(rankReason('inDegree', c, 3)).toBe('Linked from 1 page')
+    expect(rankReason('leverage', c, 0)).toMatch(/^3 links · reaches \d+% of the map$/)
+    expect(rankReason('betweenness', c, 0)).toMatch(/^On \d+(\.\d)?% of shortest paths · 3 links$/)
+    expect(rankReason('reachEfficiency', c, 4)).toMatch(/^Only 1 link · /)
+  })
+  it('tells a learner what each measure finds and what to do with it', () => {
+    for (const m of CENTRALITY_METRICS) {
+      const a = CENTRALITY_ABOUT[m]
+      expect(a.finds && a.what && a.use && a.how).toBeTruthy()
+    }
+  })
   it('reads the measure from the address', () => {
     expect(readMetric(null)).toBeNull()
     expect(readMetric('torque')).toBe('torque')
-    expect(readMetric('')).toBe('leverage')
+    expect(readMetric('')).toBe('torque')
   })
 })
 

@@ -103,6 +103,18 @@ which reads which page links which (`KnowledgeGraphData.dir`, written by `buildK
 | **Size** | Most connected | Pages in view it links to or is linked from |
 | **Leverage** | Levers | Size × torque |
 
+**Written for a learner** (2026-12-19). The card is headed *Where to focus*, and its six chips name
+what each measure finds rather than the measure (`CENTRALITY_ABOUT`, in `CENTRALITY_METRICS`' order):
+**Start here** (torque, what Analyze opens on, `FIRST_METRIC`), **Foundations** (in-degree), **Quick
+wins** (reach efficiency), **Bridges** (betweenness), **Big levers** (leverage), **Hubs** (size). Under
+them, what that kind of concept is and what to do with the list, then a **How to use this** fold: the
+four steps, and the measure's own name and how it is worked out. Each row says *why* it ranks in facts
+a reader can check on the map (`rankReason`: "12 links · reaches 64% of the map", "Linked from 9 pages", "On 8% of shortest
+paths · 9 links") with a bar for its score against the top; the raw score is left to screen readers.
+On a phone the card is a sheet over the bottom of the map, its chips in a 3 × 2 grid so all six show;
+its handle (tapped or pulled up) or the arrows beside Close expand it to the whole screen, and pulled
+down it shrinks, then closes. One scroll holds everything under the heading.
+
 **The analysis is shown as it is worked out** (`lib/analysisReveal.ts`, pure and tested;
 `hooks/useAnalysisReveal.ts`). The measures are computed at once, but the card paces what it shows:
 a working line under the sentence names each step ("Reading 41 concepts and 104 links", "Measuring

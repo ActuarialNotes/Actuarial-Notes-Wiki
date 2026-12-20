@@ -104,16 +104,21 @@ test.describe('knowledge graph', () => {
   test('analyzes the map: ranks concepts by a measure and picks one', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P')
     await page.getByTestId('knowledge-graph-analyze').click()
-    await expect(page).toHaveURL(/analyze=leverage/)
+    await expect(page).toHaveURL(/analyze=torque/)
     const panel = page.getByTestId('knowledge-graph-analysis')
-    await expect(panel).toContainText('Levers')
+    await expect(panel).toContainText('If you are not sure where to begin')
     const rows = page.getByTestId('knowledge-graph-ranking').getByRole('button')
     await expect(rows).toHaveCount(10)
 
     await page.getByTestId('knowledge-graph-metric-betweenness').click()
     await expect(page).toHaveURL(/analyze=betweenness/)
-    await expect(panel).toContainText('Bottlenecks')
-    await expect(rows.first()).toContainText('%')
+    await expect(panel).toContainText('When two topics feel unrelated')
+    await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toContainText('of shortest paths')
+
+    // How to use it unfolds, and on a phone the sheet expands to the whole screen.
+    await page.getByTestId('knowledge-graph-how').click()
+    await expect(page.getByTestId('knowledge-graph-how-body')).toContainText('Betweenness')
+    await page.getByTestId('knowledge-graph-how').click()
 
     // A row picks its concept: the card takes the panel's place, and closing it brings the panel back.
     const name = (await rows.first().locator('span.truncate').textContent()) ?? ''

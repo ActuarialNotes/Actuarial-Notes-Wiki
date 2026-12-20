@@ -16,7 +16,7 @@ import { ChoiceRow, SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 import { holdFollowUps, playSound } from '@/lib/soundEngine'
 import { isGuideOn, isSoundtrackOn, setGuideOn, setSoundtrackOn, subscribeSoundtrack } from '@/lib/soundtrackSwitch'
-import { SOUNDTRACK_ENABLED } from '@/lib/featureFlags'
+import { GUIDE_VOICE_ENABLED, SOUNDTRACK_ENABLED } from '@/lib/featureFlags'
 import type { SoundEvent } from '@/lib/soundConfig'
 
 const FIELD = 'h-12 w-full rounded-[14px] border-[1.5px] border-border bg-ground px-3.5 text-base text-foreground focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50'
@@ -156,21 +156,25 @@ export function SoundSheet({ onClose }: { onClose: () => void }) {
             testId="soundtrack-switch"
           />
         )}
-        <SwitchRow
-          label="Voice at key moments"
-          on={guide && enabled}
-          sound="none"
-          onChange={next => {
-            setGuideOn(next)
-            if (next && !enabled) setEnabled(true)
-            play(next ? 'toggleOn' : 'toggleOff')
-          }}
-          testId="voice-switch"
-        />
+        {GUIDE_VOICE_ENABLED && (
+          <SwitchRow
+            label="Voice at key moments"
+            on={guide && enabled}
+            sound="none"
+            onChange={next => {
+              setGuideOn(next)
+              if (next && !enabled) setEnabled(true)
+              play(next ? 'toggleOn' : 'toggleOff')
+            }}
+            testId="voice-switch"
+          />
+        )}
       </div>
-      <p className="text-[15px] leading-normal text-muted-foreground">
-        The voice says one short line when a session starts and ends, a run builds or a level goes up. A few times a day at most.
-      </p>
+      {GUIDE_VOICE_ENABLED && (
+        <p className="text-[15px] leading-normal text-muted-foreground">
+          The voice says one short line when a session starts and ends, a run builds or a level goes up. A few times a day at most.
+        </p>
+      )}
       <Button size="main" className="w-full" onClick={onClose}>Done</Button>
     </Popup>
   )

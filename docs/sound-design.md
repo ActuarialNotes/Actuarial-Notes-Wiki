@@ -771,6 +771,11 @@ under the battle score's 0.13.
 
 ### The voice
 
+**Not shipped for now (2026-12-20):** `GUIDE_VOICE_ENABLED` in
+`lib/featureFlags.ts` is off, so the Settings row is hidden and
+`GuideVoice.tsx` never fetches the listener, whatever the stored choice says.
+With the flag on, everything below holds.
+
 A voice says one short line at a few moments. It is **off until the reader
 turns it on** (Settings → Sound → *Voice at key moments*; `isGuideOn` in
 `soundtrackSwitch.ts`, stored under `actuarial-notes-voice`), and it does not

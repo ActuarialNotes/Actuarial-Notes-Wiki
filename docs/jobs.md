@@ -30,8 +30,9 @@ when the posting's words name no area.
   but a browser with a bot check. Don't work around it. They are rows under **Employers** in Where to
   look, each opening the employer's own search on "actuarial".
 
-Where to look (`data/jobPlaces.ts`) lists the career centres, the employers, the job boards and the
-recruiters. Each entry is transcribed from its own page with the day it was read.
+Where to look (`data/jobPlaces.ts`) lists the career centres, the employers, the job boards, the
+recruiters and government employers, with a search field (`matchesPlace`) and a **Students** switch
+(the places that offer internships or entry-level roles in their own words). Each entry is transcribed from its own page with the day it was read.
 
 ### Outside North America
 
@@ -86,6 +87,46 @@ dropped before the answer is sent), or the same title, employer and place.
   exams, credentials, posted), an exam opening its study guide and a credential its page, and the
   way out as the one filled button at the foot, **Open on <host>**. Nothing on the page is more
   than the feed keeps.
+
+### Discovering
+
+`lib/jobsDiscover.ts` (pure and tested, in the Jobs chunk only) adds three ways in, each a floating
+button beside Filter:
+
+- **Spin** flies the globe to a city with postings, picked at random and never the one just shown
+  (`spinCity`), through the map's `focus`, then opens it. Closing the city flies back out.
+- **For you** (*Recommended for you*) ranks the postings by the reader's own exams
+  (`recommendJobs`): its **fit** scores 3 when every exam the posting names is passed (exam progress:
+  `completed` is passed, `in_progress` studying; `jobExamId` maps `CAS-5` to `5`), 2 with one to go
+  (a half more when the reader is studying that one); a posting that names only a count ("2+ exams")
+  is held to how many exams are passed. Its **level** scores 1 when it suits how far along the reader
+  is (`readerLevels`: up to one exam passed, co-op or entry; two to four, entry or co-op; five or a
+  designation held, experienced or entry), its **practice area** 1 when the reader's exams point to it
+  (`readerAreas`: a CAS exam or ASTAM to P&C, FAM or ALTAM to life; P and FM to none), and being new a
+  half. A posting is recommended at 2 or more, and each says why. Every row anywhere also says its fit
+  (`fitLine`). The button shows only for a reader with exams.
+- **New** lists the postings not seen on this browser before (`actuarial_jobs_seen_v1`, the ids of
+  the last visit, read once and rewritten when the feed arrives). Each is tagged New in every list and
+  counted under the title. A first visit marks nothing.
+
+### Resume
+
+`/apply/jobs/resume` (`pages/Resume.tsx` over `lib/resume.ts`), the **Resume** button on the map and
+**Make a resume for this job** on a posting's page (`?job=<id>`). A one-page resume kept in the
+browser alone (`actuarial_resume_v1`), started with the account's name and email.
+
+- **Actuarial exams are read, never typed** (`examLines`): designations held (the credit record),
+  then requirements passed ("Passed"), then those being studied ("Sitting May 2027" from the exam date,
+  else "Studying"). Opened from a posting, the exams it names go first and a card says which are passed.
+- **LinkedIn.** LinkedIn's API gives a third-party app only a member's name, email and photo, so a
+  profile comes in through LinkedIn's own **data export** (Settings, *Get a copy of your data*): the
+  ZIP is read in the browser (`lib/zipRead.ts`, the browser's DecompressionStream) and its Profile,
+  Positions, Education, Skills and Certifications CSVs fill the resume (`readLinkedInExport`), only
+  fields that are empty and only entries not already there (`mergeImport`). Nothing is sent. The other
+  way, each exam passed or designation held has **Add to LinkedIn**: LinkedIn's public *Add to profile*
+  link (`linkedInAddUrl`), which opens LinkedIn's own certification form filled in.
+- **Print or save as PDF** prints the sheet alone (`body.printing-resume` in `index.css`); **Copy as
+  text** writes it plain (`resumeText`) for an application form.
 
 ### Pictures
 

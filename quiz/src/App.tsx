@@ -83,6 +83,8 @@ const { Component: Project, preload: loadProject } = lazyRoute(() => import('@/p
 const { Component: Apply, preload: loadApply } = lazyRoute(() => import('@/pages/Apply'))
 // Jobs, a card of Apply (lib/jobs.ts): the places actuaries find work.
 const { Component: Jobs, preload: loadJobs } = lazyRoute(() => import('@/pages/Jobs'))
+// The resume builder, a row of Jobs (lib/resume.ts).
+const { Component: Resume, preload: loadResume } = lazyRoute(() => import('@/pages/Resume'))
 // Team projects (docs/team-projects.md): a cohort's page and its projects, one chunk.
 const { Component: Team, preload: loadTeam } = lazyRoute(() => import('@/pages/Team'))
 // The Quiz screen, opened from Practice's Quiz card: out of first paint since Practice's home is `/`.
@@ -177,6 +179,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
   if (route === '/apply') return loadApply()
   if (JOBS_ENABLED && route === '/apply/jobs') return loadJobs()
+  if (JOBS_ENABLED && route === '/apply/jobs/resume') return loadResume()
   if (TEAM_PROJECTS_ENABLED && route.startsWith('/apply/team')) return loadTeam()
   if (route === '/practice/quiz') return loadQuizScreen()
   if (route === '/project' || route.startsWith('/project/')) return loadProject()
@@ -710,6 +713,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* The Projects tab: the briefs, and one attempt. `/project/pcpa`
                     was the PCPA portal before projects were a tab of their own. */}
                 <Route path="/apply" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Apply /></Suspense></ErrorBoundary>} />
+                <Route path="/apply/jobs/resume" element={JOBS_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Resume /></Suspense></ErrorBoundary> : <Navigate to="/apply" replace />} />
                 <Route path="/apply/jobs" element={JOBS_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Jobs /></Suspense></ErrorBoundary> : <Navigate to="/apply" replace />} />
                 {TEAM_PROJECTS_ENABLED && ['/apply/team', '/apply/team/join', '/apply/team/:cohortId', '/apply/team/:cohortId/:projectId'].map(path => (
                   <Route key={path} path={path} element={<TeamRoute />} />

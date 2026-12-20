@@ -86,6 +86,8 @@ export function showsPlaceBar(pathname: string): boolean {
   // A team project's workspace, like an attempt; the cohort page keeps the bar.
   if (/^\/apply\/team\/[^/]+\/[^/]+/.test(pathname)) return false
   if (pathname.startsWith('/workflows/')) return false
+  // The resume builder ends in its own foot: print and copy.
+  if (pathname === '/apply/jobs/resume') return false
   return true
 }
 
@@ -111,7 +113,7 @@ export function drawsOwnTopRow(pathname: string): boolean {
   // Team projects: the cohort page, a workspace and the join screen (their top bars).
   if (isUnder(pathname, '/apply/team')) return true
   // Jobs: a back arrow to Apply.
-  if (pathname === '/apply/jobs') return true
+  if (pathname === '/apply/jobs' || pathname === '/apply/jobs/resume') return true
   // The Concept Craft board, and the topic links that open it.
   if (isUnder(pathname, '/craft')) return true
   // The Store's search bar, and the Gem Shop's back arrow, title and balance.

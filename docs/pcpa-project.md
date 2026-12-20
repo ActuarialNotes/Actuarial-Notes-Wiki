@@ -113,9 +113,15 @@ stakeholder notes, the scope, the data sets and their dictionaries, what to subm
 attestation. A candidate comes back to it many times, each time for one part, so it is laid out
 for finding rather than for reading straight through:
 
-- **Every section starts folded**, as a card that names it and says in one line what is
-  inside (whom the memo is from, how many notes, which files). The card's header is the
-  button; the heading wraps it, so the section names stay headings.
+- **The memo is an email** (2026-12-20): the subject, the sender's initials, name and role,
+  whom it is to (and, in an attempt, when it came: the attempt's start), the body signed with
+  the sender's first name, and the data sets as its attachments (each with Open, CSV and its
+  Dictionary). The stakeholders' notes are the replies under it. The thread is always open.
+  The body is prose, so its dollar amounts are escaped (`escapeCurrency` in
+  `lib/vaultMath.ts`): unescaped, "$250 … $1,000" was typeset as math.
+- **Every other section starts folded**, as a card that names it and says in one line what
+  is inside. The card's header is the button; the heading wraps it, so the section names
+  stay headings.
 - **An outline** beside the brief — a row of chips pinned above it below `lg` — lists the
   sections and marks the one being read (`aria-current="location"`), following the scroll.
   `lib/scrollSpy.ts` decides which that is (the last section whose top has passed a line near

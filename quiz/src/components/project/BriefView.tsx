@@ -7,7 +7,10 @@ import {
   Database,
   Download,
   ExternalLink,
+  FileSpreadsheet,
   FileText,
+  Inbox,
+  Paperclip,
   FolderOpen,
   Send,
   GraduationCap,
@@ -17,6 +20,7 @@ import {
 } from 'lucide-react'
 import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { MarkdownText } from '@/components/MarkdownText'
+import { escapeCurrency } from '@/lib/vaultMath'
 import {
   APPENDIX_LIMIT,
   ATTESTATION,
@@ -45,9 +49,13 @@ import { cn } from '@/lib/utils'
  * it — the scope, a column of the dictionary — so it is laid out for finding
  * rather than for reading straight through:
  *
- * - **Every section starts folded**, as a card that names it and says in a
- *   line what is inside (whom the memo is from, how many notes, which files).
- *   Opening one is a click on the card; the rest stay out of the way.
+ * - **The memo reads as an email**: subject, sender, recipient, the body and
+ *   the data sets as its attachments, with the stakeholders' notes as replies
+ *   under it. The thread is always open. Its body is prose, so a dollar amount
+ *   is escaped (`escapeCurrency`) rather than read as the start of math.
+ * - **Every other section starts folded**, as a card that names it and says
+ *   in a line what is inside. Opening one is a click on the card; the rest
+ *   stay out of the way.
  * - **An outline** beside the brief (a row of chips above it on a phone) lists
  *   the sections and marks the one being read, following the scroll
  *   (`lib/scrollSpy.ts`). Choosing one opens it and brings it into view.
@@ -78,9 +86,9 @@ function sectionsFor(projectCase: ProjectCase): SectionSpec[] {
     const concepts = projectCase.concepts ?? []
     return [
       { id: 'problem', title: 'The problem', short: 'Problem', icon: FileText, summary: `${memo.subject}, from ${memo.from.split(',')[0]}` },
+      { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
       { id: 'stakeholders', title: 'Information from colleagues', short: 'Colleagues', icon: Users, summary: `${plural(stakeholders.length, 'note', 'notes')} to weigh for relevance`, count: stakeholders.length },
       { id: 'scope', title: 'Scope', short: 'Scope', icon: Crosshair, summary: `${plural(scope.length, 'parameter', 'parameters')} the figures must keep to`, count: scope.length },
-      { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
       { id: 'submit', title: 'What to hand back', short: 'Hand back', icon: Send, summary: `${plural(figures, 'figure', 'figures')} and a short note` },
       ...(concepts.length > 0
         ? [{ id: 'syllabus' as const, title: 'On the syllabus', short: 'Syllabus', icon: GraduationCap, summary: concepts.join(' · '), count: concepts.length }]
@@ -89,12 +97,57 @@ function sectionsFor(projectCase: ProjectCase): SectionSpec[] {
   }
   return [
     { id: 'problem', title: 'Statement of the business problem', short: 'Business problem', icon: FileText, summary: `${memo.subject}, from ${memo.from.split(',')[0]}` },
+    { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
     { id: 'stakeholders', title: 'Information from stakeholders', short: 'Stakeholders', icon: Users, summary: `${plural(stakeholders.length, 'note', 'notes')} from colleagues, to weigh for relevance`, count: stakeholders.length },
     { id: 'scope', title: 'Scope parameters', short: 'Scope', icon: Crosshair, summary: `${plural(scope.length, 'parameter', 'parameters')} the analysis must keep to`, count: scope.length },
-    { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
     { id: 'submit', title: 'What to submit', short: 'What to submit', icon: Send, summary: `A technical report of at most ${WORD_LIMIT.toLocaleString('en-US')} words and ${APPENDIX_LIMIT} appendices, with your code` },
     { id: 'attestation', title: 'Candidate attestation and AI use', short: 'Attestation', icon: ShieldCheck, summary: `${plural(ATTESTATION.length, 'affirmation', 'affirmations')} you make at submission` },
   ]
+}
+
+/** The parts of the brief laid out as the email thread: always open, never folded. */
+const THREAD: readonly SectionId[] = ['problem', 'data', 'stakeholders']
+
+const CHIP = 'flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10'
+
+/** "Priya Natarajan, Manager, Special Investigations" → name and role. */
+function splitSender(from: string): { name: string; role: string } {
+  const at = from.indexOf(', ')
+  return at < 0 ? { name: from, role: '' } : { name: from.slice(0, at), role: from.slice(at + 2) }
+}
+
+function initials(name: string): string {
+  const words = name.split(/\s+/).filter(Boolean)
+  return ((words[0]?.[0] ?? '') + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase()
+}
+
+function formatSent(ms: number): string {
+  return new Date(ms).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+}
+
+/** An email's sender row: who it is from, their role, whom it is to and when it came. */
+function EmailHeader({ from, role, to, sent, compact = false }: { from: string; role: string; to?: string; sent?: string; compact?: boolean }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span
+        aria-hidden
+        className={cn(
+          'flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground font-bold',
+          compact ? 'h-9 w-9 text-[13px]' : 'h-10 w-10 text-sm',
+        )}
+      >
+        {initials(from)}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-semibold">{from}</span>
+          {role && <span className="text-sm">{role}</span>}
+          {sent && <span className="ml-auto text-[13px] tabular-nums">{sent}</span>}
+        </p>
+        {to && <p className="text-sm">to {to}</p>}
+      </div>
+    </div>
+  )
 }
 
 /** Open sections per attempt, for the session: switching views keeps the brief as it was. */
@@ -174,7 +227,11 @@ export function BriefView({
   const sections = sectionsFor(projectCase)
   const [open, setOpen] = useState<Set<SectionId>>(() => new Set(openByAttempt.get(memoryKey) ?? []))
   const [active, setActive] = useState<SectionId>(sections[0].id)
+  /** Bumped by the outline, so choosing the section already marked still scrolls to it. */
+  const [jump, setJump] = useState(0)
   const { memo } = projectCase
+  const sender = splitSender(memo.from)
+  const sent = attempt ? formatSent(attempt.startedAt) : undefined
   const figures = projectKind(projectCase) === 'figures'
 
   const rootRef = useRef<HTMLDivElement>(null)
@@ -224,7 +281,7 @@ export function BriefView({
     pendingScroll.current = null
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     sectionEls.current.get(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-  }, [open, active])
+  }, [open, active, jump])
 
   // Keep the phone outline's current chip in view.
   useEffect(() => {
@@ -238,7 +295,8 @@ export function BriefView({
     holdUntil.current = Date.now() + 700
     pendingScroll.current = id
     setActive(id)
-    setOpen(prev => (prev.has(id) ? new Set(prev) : new Set(prev).add(id)))
+    setJump(n => n + 1)
+    if (!THREAD.includes(id)) setOpen(prev => (prev.has(id) ? prev : new Set(prev).add(id)))
   }, [])
 
   const toggle = useCallback((id: SectionId) => {
@@ -251,8 +309,9 @@ export function BriefView({
     setActive(id)
   }, [])
 
-  const allOpen = open.size === sections.length
-  const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(s => s.id)))
+  const folds = sections.filter(s => !THREAD.includes(s.id)).map(s => s.id)
+  const allOpen = folds.every(id => open.has(id))
+  const toggleAll = () => setOpen(allOpen ? new Set() : new Set(folds))
   const setRef = (id: SectionId) => (el: HTMLElement | null) => {
     if (el) sectionEls.current.set(id, el)
     else sectionEls.current.delete(id)
@@ -338,100 +397,130 @@ export function BriefView({
           </button>
         </nav>
 
-        <BriefSection spec={spec('problem')} open={open.has('problem')} onToggle={() => toggle('problem')} sectionRef={setRef('problem')}>
-          <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1 text-[15px] [&_dt]:font-bold">
-            <dt>From</dt><dd>{memo.from}</dd>
-            <dt>To</dt><dd>{memo.to}</dd>
-            <dt>Subject</dt><dd className="font-medium">{memo.subject}</dd>
-          </dl>
-          <div className="border-t border-border pt-4">
-            <MarkdownText className="prose max-w-none text-foreground dark:prose-invert">{memo.body}</MarkdownText>
-          </div>
-        </BriefSection>
+        <section
+          ref={setRef('problem')}
+          id="brief-problem"
+          aria-labelledby="brief-subject"
+          className="scroll-mt-16 lg:scroll-mt-6"
+          data-testid="brief-email"
+        >
+          <article className={cn(OUTLINE_TILE, 'overflow-hidden')}>
+            <h2 className="sr-only">{spec('problem').title}</h2>
+            <div className="border-b border-border px-4 py-4 sm:px-6">
+              <p id="brief-subject" className="text-[22px] font-bold leading-tight tracking-tight">{memo.subject}</p>
+              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[13px] font-semibold">
+                <span className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5"><Inbox className="h-3.5 w-3.5" aria-hidden /> Inbox</span>
+                <span className="rounded-md border border-border px-2 py-0.5">{projectCase.company}</span>
+              </p>
+            </div>
+            <div className="px-4 py-4 sm:px-6 sm:py-5">
+              <EmailHeader from={sender.name} role={sender.role} to={memo.to} sent={sent} />
+              <div className="mt-4 sm:pl-[3.25rem]">
+                <MarkdownText className="prose max-w-none text-foreground dark:prose-invert">{escapeCurrency(memo.body)}</MarkdownText>
+                <p className="mt-4">{sender.name.split(' ')[0]}</p>
 
-        <BriefSection spec={spec('stakeholders')} open={open.has('stakeholders')} onToggle={() => toggle('stakeholders')} sectionRef={setRef('stakeholders')}>
-          <p>Weigh each note for its relevance to the problem. Not everything a stakeholder expects is true.</p>
-          <div className="space-y-2">
-            {projectCase.stakeholders.map((s, i) => (
-              <div key={i} className="border-l-2 border-foreground py-1 pl-4">
-                <p>{s.note}</p>
-                <p className="mt-1.5 text-sm font-semibold">{s.from}, {s.role}</p>
+                <section ref={setRef('data')} id="brief-data" aria-labelledby="brief-attachments" className="mt-6 scroll-mt-16 border-t border-border pt-4 lg:scroll-mt-6">
+                  <h2 className="sr-only">{spec('data').title}</h2>
+                  <p id="brief-attachments" className="flex items-center gap-1.5 text-sm font-semibold">
+                    <Paperclip className="h-4 w-4" aria-hidden />
+                    {projectCase.dictionary.length === 1 ? '1 attachment' : `${projectCase.dictionary.length} attachments`}
+                  </p>
+                  <p className="mt-1 text-sm">
+                    In the workspace's <span className="font-mono">data/</span> folder, read-only. Missing values are blank fields.
+                    {figures
+                      ? ' The company and its data are invented for this project, drawn for this attempt alone.'
+                      : ' The data are the property of the CAS: they are not submitted, and may not be shared.'}
+                  </p>
+                  <div className="mt-3 space-y-2">
+                    {projectCase.dictionary.map(d => {
+                      const path = `data/${d.file}`
+                      const file = files[path]
+                      const expanded = openDict === d.file
+                      return (
+                        <div key={d.file} className="overflow-hidden rounded-xl border border-border">
+                          <div className="flex flex-wrap items-center gap-2 p-3">
+                            <FileSpreadsheet className="h-8 w-8 shrink-0" strokeWidth={1.5} aria-hidden />
+                            {/* Wide enough to read; on a phone the buttons wrap below it instead. */}
+                            <div className="min-w-[min(100%,12rem)] flex-1">
+                              <p className="truncate font-mono text-sm font-semibold">{d.file}</p>
+                              <p className="text-[13px]">{d.rows} rows · {d.entries.length} columns</p>
+                            </div>
+                            {onOpenFile && (
+                              <button type="button" onClick={() => onOpenFile(path)} className={CHIP}>
+                                <FolderOpen className="h-3.5 w-3.5" /> Open
+                              </button>
+                            )}
+                            {file && (
+                              <button type="button" onClick={() => downloadWorkspaceFile(file)} className={CHIP}>
+                                <Download className="h-3.5 w-3.5" /> CSV
+                              </button>
+                            )}
+                            <button type="button" onClick={() => setOpenDict(expanded ? null : d.file)} aria-expanded={expanded} className={CHIP}>
+                              Dictionary <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-180')} />
+                            </button>
+                          </div>
+                          <p className="border-t border-border px-3 py-2 text-sm">{d.description}</p>
+                          {expanded && (
+                            <div className="overflow-x-auto border-t border-border">
+                              <table className="w-full text-sm">
+                                <thead className="border-b border-border text-left text-[13px]">
+                                  <tr>
+                                    <th className="px-4 py-2 font-semibold">Column</th>
+                                    <th className="px-4 py-2 font-semibold">Type</th>
+                                    <th className="px-4 py-2 font-semibold">Description</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {d.entries.map(e => (
+                                    <tr key={e.column} className="border-t border-border align-top">
+                                      <td className="whitespace-nowrap px-4 py-1.5 font-mono text-[13px]">{e.column}</td>
+                                      <td className="whitespace-nowrap px-4 py-1.5 text-[13px]">{e.type}</td>
+                                      <td className="px-4 py-1.5">{e.description}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                </section>
               </div>
-            ))}
+            </div>
+          </article>
+        </section>
+
+        <section
+          ref={setRef('stakeholders')}
+          id="brief-stakeholders"
+          aria-labelledby="brief-replies"
+          className="scroll-mt-16 lg:scroll-mt-6"
+        >
+          <h2 className="sr-only">{spec('stakeholders').title}</h2>
+          <div className={cn(OUTLINE_TILE, 'overflow-hidden')}>
+            <div className="border-b border-border px-4 py-3 sm:px-6">
+              <p id="brief-replies" className="font-semibold">
+                {projectCase.stakeholders.length === 1 ? '1 reply' : `${projectCase.stakeholders.length} replies`} from colleagues
+              </p>
+              <p className="text-sm">Weigh each for its relevance to the problem. Not everything a colleague expects is true.</p>
+            </div>
+            <ol>
+              {projectCase.stakeholders.map((s, i) => (
+                <li key={i} className="border-b border-border px-4 py-4 last:border-b-0 sm:px-6">
+                  <EmailHeader from={s.from} role={s.role} to={sender.name === s.from ? undefined : 'you'} compact />
+                  <p className="mt-2 sm:pl-[3.25rem]">{s.note}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </BriefSection>
+        </section>
 
         <BriefSection spec={spec('scope')} open={open.has('scope')} onToggle={() => toggle('scope')} sectionRef={setRef('scope')}>
           <ul className="list-disc space-y-1.5 pl-5">
             {projectCase.scope.map(s => <li key={s}>{s}</li>)}
           </ul>
-        </BriefSection>
-
-        <BriefSection spec={spec('data')} open={open.has('data')} onToggle={() => toggle('data')} sectionRef={setRef('data')}>
-          <p>
-            In the workspace's <span className="font-mono">data/</span> folder, read-only. Missing values are blank fields.
-            {figures
-              ? ' The company and its data are invented for this project, drawn for this attempt alone.'
-              : ' The data are the property of the CAS: they are not submitted, and may not be shared.'}
-          </p>
-          <div className="space-y-2">
-            {projectCase.dictionary.map(d => {
-              const path = `data/${d.file}`
-              const file = files[path]
-              const expanded = openDict === d.file
-              return (
-                <div key={d.file} className="overflow-hidden rounded-xl border border-border">
-                  <div className="flex flex-wrap items-center gap-2 p-3">
-                    {/* Wide enough to read; on a phone the buttons wrap below it instead. */}
-                    <div className="min-w-[min(100%,14rem)] flex-1">
-                      <p className="font-mono text-sm font-medium">{d.file}</p>
-                      <p className="text-sm">{d.description} {d.rows} rows, {d.entries.length} columns.</p>
-                    </div>
-                    {onOpenFile && (
-                      <button type="button" onClick={() => onOpenFile(path)} className="flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10">
-                        <FolderOpen className="h-3.5 w-3.5" /> Open
-                      </button>
-                    )}
-                    {file && (
-                      <button type="button" onClick={() => downloadWorkspaceFile(file)} className="flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10">
-                        <Download className="h-3.5 w-3.5" /> CSV
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setOpenDict(expanded ? null : d.file)}
-                      aria-expanded={expanded}
-                      className="flex h-9 items-center gap-1 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10"
-                    >
-                      Dictionary <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-180')} />
-                    </button>
-                  </div>
-                  {expanded && (
-                    <div className="overflow-x-auto border-t border-border">
-                      <table className="w-full text-sm">
-                        <thead className="border-b border-border text-left text-[13px]">
-                          <tr>
-                            <th className="px-4 py-2 font-semibold">Column</th>
-                            <th className="px-4 py-2 font-semibold">Type</th>
-                            <th className="px-4 py-2 font-semibold">Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {d.entries.map(e => (
-                            <tr key={e.column} className="border-t border-border align-top">
-                              <td className="whitespace-nowrap px-4 py-1.5 font-mono text-[13px]">{e.column}</td>
-                              <td className="whitespace-nowrap px-4 py-1.5 text-[13px]">{e.type}</td>
-                              <td className="px-4 py-1.5">{e.description}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
         </BriefSection>
 
         {figures ? (

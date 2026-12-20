@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normalizeVaultMath, promoteEscapedDollarMath } from './vaultMath'
+import { escapeCurrency, normalizeVaultMath, promoteEscapedDollarMath } from './vaultMath'
 
 describe('promoteEscapedDollarMath', () => {
   it('promotes a span that holds an escaped dollar', () => {
@@ -86,5 +86,18 @@ describe('normalizeVaultMath', () => {
     ].join('\n')
     const once = normalizeVaultMath(md)
     expect(normalizeVaultMath(once)).toBe(once)
+  })
+})
+
+describe('escapeCurrency', () => {
+  it('escapes a dollar that opens an amount', () => {
+    expect(escapeCurrency('with a $250 deductible and with a $1,000 one'))
+      .toBe('with a \\$250 deductible and with a \\$1,000 one')
+  })
+  it('escapes an amount at the start of the text', () => {
+    expect(escapeCurrency('$5,000 limit')).toBe('\\$5,000 limit')
+  })
+  it('leaves an escaped dollar and a lone dollar alone', () => {
+    expect(escapeCurrency('\\$400 and a $ sign')).toBe('\\$400 and a $ sign')
   })
 })

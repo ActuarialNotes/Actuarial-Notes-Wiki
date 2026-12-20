@@ -104,7 +104,7 @@ test.describe('pcpa project', () => {
 
     await startBrief(page)
     await expect(page.getByRole('heading', { name: BRIEF, level: 1 })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Statement of the business problem/ })).toBeVisible()
+    await expect(page.getByTestId('brief-email')).toBeVisible()
     await expect(page.getByRole('heading', { name: /Scope parameters/ })).toBeVisible()
     await expect(page.getByText(/Submissions close/)).toBeVisible()
 
@@ -112,11 +112,12 @@ test.describe('pcpa project', () => {
     await expect(page.getByRole('link', { name: new RegExp(BRIEF) })).toBeVisible()
   })
 
-  test('folds every section of the brief, and opens one from the outline', async ({ page }) => {
+  test('shows the memo as an email, folds the rest, and opens one from the outline', async ({ page }) => {
     await startBrief(page)
     const scope = page.getByRole('button', { name: /^Scope parameters/ })
     await expect(scope).toHaveAttribute('aria-expanded', 'false')
-    await expect(page.getByRole('button', { name: /^Statement of the business problem/ })).toHaveAttribute('aria-expanded', 'false')
+    // The memo reads as an email, always open, with its data sets as attachments.
+    await expect(page.getByTestId('brief-email').getByText(/attachments?$/)).toBeVisible()
 
     const outline = page.getByRole('navigation', { name: 'Brief outline' })
     await outline.getByRole('button', { name: /^Scope/ }).click()
@@ -203,7 +204,7 @@ test.describe('pcpa project', () => {
     // A new attempt starts with the brief; reading it moves the attempt on.
     await expect(overview.getByTestId('overview-continue')).toHaveText('Read the brief')
     await overview.getByTestId('overview-continue').click()
-    await expect(page.getByRole('heading', { name: /Statement of the business problem/ })).toBeVisible()
+    await expect(page.getByTestId('brief-email')).toBeVisible()
     await page.getByTestId('attempt-overview-link').click()
     await expect(overview.getByTestId('step-bar')).toHaveAttribute('aria-label', 'Step 2 of 4: Workspace')
     await expect(overview.getByTestId('checklist-brief')).toHaveAttribute('data-done', 'true')

@@ -88,7 +88,14 @@ test.describe('apply', () => {
 
     await page.getByTestId('jobs-where').click()
     const places = page.getByRole('dialog', { name: 'Where to look' })
-    await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters'])
+    await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters', 'Government'])
+    // A search narrows every group; Students keeps the places offering student roles.
+    await places.getByTestId('jobs-places-search').fill('usajobs')
+    await expect(places.getByTestId('job-place')).toHaveCount(1)
+    await places.getByTestId('jobs-places-search').fill('')
+    await places.getByTestId('jobs-places-students').click()
+    await expect(places.getByTestId('job-place').filter({ hasText: 'CAS Career Center' })).toHaveCount(1)
+    await places.getByTestId('jobs-places-students').click()
     // A country narrows the places to those that serve it, its own society first.
     const countries = places.getByRole('group', { name: 'Country' })
     await countries.getByRole('button', { name: /Philippines/ }).click()

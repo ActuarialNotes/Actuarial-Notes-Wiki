@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { foldName, locate, parseAddress, parseLocation } from '../../api/_jobs/locate.js'
 import { READ_SOURCES, isActuarial, parseAshby, parseGreenhouse, parseJobPostingPage, parseYmRss, sitemapJobUrls } from '../../api/_jobs/sources.js'
-import { assemble } from '../../api/jobs-feed.js'
+import { assemble, cacheControl } from '../../api/jobs-feed.js'
 
 const GAZ: Record<string, [number, number]> = {
   'US|IL|bloomington': [4048, -8899],
@@ -130,5 +130,21 @@ describe('the sources', () => {
     const jobs = assemble([{ jobs: [one, { ...one, id: 'gh:a:2', title: 'Actuary (Remote)', location: 'Remote US' }] }], GAZ)
     expect(jobs.map(j => j.id)).toEqual(['gh:a:1'])
     expect('reqId' in jobs[0]).toBe(false)
+  })
+})
+
+describe('cacheControl', () => {
+  const long = (r: object[]) => /s-maxage=21600/.test(cacheControl(r))
+  it('keeps a whole read for six hours', () => {
+    expect(long([{ ok: true }, { ok: true, partial: false }])).toBe(true)
+  })
+  it('keeps a read that ran out of time only a few minutes', () => {
+    expect(cacheControl([{ ok: true }, { ok: true, partial: true }])).toMatch(/s-maxage=300$/)
+  })
+  it('keeps a read that lost a source only a few minutes', () => {
+    expect(cacheControl([{ ok: true }, { ok: false }])).toMatch(/s-maxage=300$/)
+  })
+  it('keeps a failure briefly', () => {
+    expect(cacheControl([{ ok: false }, { ok: false }])).toMatch(/s-maxage=120$/)
   })
 })

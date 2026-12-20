@@ -6,7 +6,7 @@
 //   → { jobs: [{ id, title, employer, source, url, posted, location,
 //                places: [{ lat, lng, label, country }],
 //                tags: { level, area?, exams?, designations?, examCount?, french? } }],
-//       sources: [{ id, name, ok, count }], asOf }
+//       sources: [{ id, name, ok, partial?, count }], asOf }
 //
 // A posting with no city the gazetteer knows (Remote, Nationwide, a state
 // alone) keeps `places: []`: the app lists it under Remote and elsewhere,
@@ -21,9 +21,20 @@ import { locate } from './_jobs/locate.js'
 const require = createRequire(import.meta.url)
 const { places: GAZETTEER } = require('./_jobs/gazetteer.json')
 
-// Six hours at the edge, a day stale while the next is read; a failure only briefly.
+// Six hours at the edge, a day stale while the next is read. A read that ran out
+// of time (DW Simpson's pages are fetched one by one) or lost a source is kept
+// only a few minutes, so a short list isn't served for six hours; a failure
+// only briefly.
 const CACHE_FOUND = 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400'
+const CACHE_INCOMPLETE = 'public, max-age=0, s-maxage=300'
 const CACHE_FAILED = 'public, max-age=0, s-maxage=120'
+
+/** How long the edge keeps this answer: long only when every source was read whole. */
+export function cacheControl(results) {
+  if (!results.some(r => r.ok)) return CACHE_FAILED
+  if (results.some(r => !r.ok || r.partial)) return CACHE_INCOMPLETE
+  return CACHE_FOUND
+}
 const BUDGET_MS = 8500
 
 /**
@@ -59,7 +70,7 @@ export default async function handler(req, res) {
   const deadline = Date.now() + BUDGET_MS
   const results = await Promise.all(READ_SOURCES.map(s => readSource(s, { deadline }).then(r => ({ ...r, source: s }))))
   const jobs = assemble(results)
-  const sources = results.map(r => ({ id: r.source.id, name: r.source.name, ok: r.ok, count: jobs.filter(j => j.source === r.source.id).length }))
-  res.setHeader('Cache-Control', results.some(r => r.ok) ? CACHE_FOUND : CACHE_FAILED)
+  const sources = results.map(r => ({ id: r.source.id, name: r.source.name, ok: r.ok, ...(r.partial ? { partial: true } : {}), count: jobs.filter(j => j.source === r.source.id).length }))
+  res.setHeader('Cache-Control', cacheControl(results))
   return res.status(200).json({ jobs, sources, asOf: new Date().toISOString() })
 }

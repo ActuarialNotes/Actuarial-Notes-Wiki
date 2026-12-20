@@ -14,6 +14,8 @@ const GAZ: Record<string, [number, number]> = {
   'CA|MB|winnipeg': [4988, -9714],
   'CA|QC|montreal': [4550, -7360],
   'NL||amsterdam': [5237, 489],
+  'FR||paris': [4887, 233],
+  'GB||london': [5150, -12],
 }
 
 describe('parseLocation', () => {
@@ -39,6 +41,11 @@ describe('locate', () => {
     expect(locate(parseLocation('Montréal, Quebec, Canada'), GAZ)).toMatchObject({ label: 'Montréal, QC' })
     expect(locate(parseAddress('New York City', 'New York', 'United States'), GAZ)).toMatchObject({ label: 'New York, NY' })
     expect(locate(parseLocation('Amsterdam, North Holland, Netherlands'), GAZ)).toMatchObject({ label: 'Amsterdam, Netherlands' })
+    // Intl names an old code like today's (FX and FR are both "France", UK and GB "United Kingdom"): today's is kept.
+    expect(locate(parseAddress('Paris', 'Ile-de-France', 'France'), GAZ)).toMatchObject({ label: 'Paris, France', country: 'FR' })
+    expect(locate(parseLocation('London, England, United Kingdom'), GAZ)).toMatchObject({ label: 'London, United Kingdom', country: 'GB' })
+    // A number a recruiter's form puts after the city is not part of its name.
+    expect(locate(parseAddress('New York 17+', 'New York', 'US'), GAZ)).toMatchObject({ label: 'New York, NY' })
     expect(locate(parseLocation('Bloomington, Ohio'), GAZ)).toBeNull()
     expect(locate(null, GAZ)).toBeNull()
   })

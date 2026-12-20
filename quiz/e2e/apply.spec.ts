@@ -191,6 +191,28 @@ test.describe('apply', () => {
     await expect(page).not.toHaveURL(/area=/)
   })
 
+  test.describe('a reader in Canada', () => {
+    test.use({ timezoneId: 'America/Toronto' })
+    test('Jobs says when the reader’s country has no posting and opens where to look there', async ({ page }) => {
+      await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+      await page.goto('/apply/jobs')
+      await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
+      await expect(page.getByTestId('jobs-country-gap')).toHaveText('None in Canada · Where to look')
+      await page.getByTestId('jobs-country-gap').click()
+      const places = page.getByRole('dialog', { name: 'Where to look' })
+      await expect(places.getByTestId('jobs-places-gap')).toContainText('The map has no jobs in Canada')
+      await expect(places.getByTestId('jobs-places-country-toggle')).toContainText('Canada')
+      await expect(places.getByTestId('job-place').filter({ hasText: 'Intact' })).toHaveCount(1)
+    })
+    test('Jobs says nothing once a posting is in Canada', async ({ page }) => {
+      const toronto = { id: 'e', title: 'Pricing Actuary', employer: 'Maple Mutual', source: 'ashby', url: 'https://jobs.ashbyhq.com/maple/5', posted: '2026-12-18', location: 'Toronto, ON', places: [{ lat: 43.7, lng: -79.42, label: 'Toronto, ON', country: 'CA' }], tags: { level: 'experienced', area: 'pc' } }
+      await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs: [...JOBS_FEED.jobs, toronto] } }))
+      await page.goto('/apply/jobs')
+      await expect(page.getByTestId('jobs-count')).toHaveText('5 jobs · 3 cities · 1 off the map')
+      await expect(page.getByTestId('jobs-country-gap')).toHaveCount(0)
+    })
+  })
+
   test('Jobs finds the reader in one tap and keeps the map to what is in reach', async ({ page, context }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.grantPermissions(['geolocation'])

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  NO_FILTER, companyCounts, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
+  NO_FILTER, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
   placeCountries, placesCountry, postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
@@ -16,6 +16,21 @@ const cia = place({ id: 'cia', kind: 'society', body: 'CIA', countries: ['CA'] }
 const rec = place({ id: 'rec', kind: 'recruiter', countries: ['US'], entryLevel: true })
 const board = place({ id: 'board', kind: 'board' })
 const ALL = [rec, soa, cas, cia, board]
+
+describe('countryWithoutPostings', () => {
+  const at = (country: string) => ({ places: [{ label: 'x', lat: 0, lng: 0, country }] })
+  it('names the reader’s country when no posting is in it and a place to look is', () => {
+    expect(countryWithoutPostings([at('US'), at('NL')], ALL, 'CA')).toBe('CA')
+  })
+  it('says nothing when a posting is there, nothing names the country, or nothing is in yet', () => {
+    expect(countryWithoutPostings([at('US'), at('CA')], ALL, 'CA')).toBe(null)
+    expect(countryWithoutPostings([at('US')], ALL, 'DE')).toBe(null)
+    expect(countryWithoutPostings([], ALL, 'CA')).toBe(null)
+    expect(countryWithoutPostings([at('US')], ALL, null)).toBe(null)
+    // A posting off the map names no country: it doesn't count as one there.
+    expect(countryWithoutPostings([{ places: [] }], ALL, 'CA')).toBe('CA')
+  })
+})
 
 describe('placesCountry', () => {
   const asp = place({ id: 'asp', kind: 'society', countries: ['PH'] })

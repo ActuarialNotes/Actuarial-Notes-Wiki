@@ -107,6 +107,21 @@ export function placesCountry(places: readonly Pick<JobPlace, 'countries'>[], re
   return reader && placeCountries(places).includes(reader) ? reader : null
 }
 
+/**
+ * The reader's country when the map has no posting in it and Where to look
+ * names places there, else null: the map's gap said out loud. Canada's large
+ * insurers post on their own sites, which the feed can't read, so a reader in
+ * Canada would otherwise find a globe with nothing on their side of it.
+ */
+export function countryWithoutPostings(
+  jobs: readonly Pick<JobPosting, 'places'>[],
+  places: readonly Pick<JobPlace, 'countries'>[],
+  reader: string | null,
+): string | null {
+  if (!reader || jobs.length === 0 || placesCountry(places, reader) === null) return null
+  return jobs.some(j => j.places.some(p => p.country === reader)) ? null : reader
+}
+
 export interface JobGroup { kind: JobPlaceKind; heading: string; places: JobPlace[] }
 
 /** The places under their headings, a heading with nothing under it left out. */

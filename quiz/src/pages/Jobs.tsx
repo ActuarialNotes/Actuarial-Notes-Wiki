@@ -35,7 +35,7 @@ import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
-  AREA_LABEL, LEVEL_LABEL, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
+  AREA_LABEL, LEVEL_LABEL, companyCounts, countryWithoutPostings, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
   placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
@@ -347,7 +347,7 @@ const flag = (country: string) => <span aria-hidden className="w-5 shrink-0 text
  * It opens on the reader's country (the one Get a copy keeps, guessed from the
  * time zone) when a place names it, and a row of countries changes it.
  */
-function WhereToLookPopup({ body, onClose }: { body: string | null; onClose: () => void }) {
+function WhereToLookPopup({ body, gap, onClose }: { body: string | null; gap: string | null; onClose: () => void }) {
   const [reader] = useCopyCountry()
   const [country, setCountry] = useState<string | null>(() => placesCountry(JOB_PLACES, reader))
   const [query, setQuery] = useState('')
@@ -361,6 +361,11 @@ function WhereToLookPopup({ body, onClose }: { body: string | null; onClose: () 
         <PopupTitle id="jobs-places-title">Where to look</PopupTitle>
         <span className="text-[15px]" data-testid="jobs-places-count">{shown.length} {shown.length === 1 ? 'place' : 'places'}</span>
       </div>
+      {gap && country === gap && (
+        <p className="px-1 text-[15px] leading-snug" data-testid="jobs-places-gap">
+          The map has no jobs in {copyCountry(gap).name}: its employers post on their own sites, which the map can’t read. These list jobs there.
+        </p>
+      )}
       <div className="flex gap-2">
         <input
           type="search"
@@ -512,6 +517,9 @@ export default function Jobs() {
     )
   }
   const elsewhere = useMemo(() => unplacedJobs(jobs), [jobs])
+  // The reader's country with no posting on the map (Canada, today): said, with the way to its employers' own sites.
+  const [readerCountry] = useCopyCountry()
+  const gap = useMemo(() => countryWithoutPostings(feed.jobs, JOB_PLACES, readerCountry), [feed.jobs, readerCountry])
   const placed = jobs.length - elsewhere.length
   const spin = () => {
     const city = spinCity(cities, Math.random, lastSpin.current)
@@ -578,6 +586,18 @@ export default function Jobs() {
             ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(jobs.length, cities.length, elsewhere.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
             : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''}
         </p>
+        {feed.status === 'ready' && gap && (
+          <button
+            type="button"
+            className="pointer-events-auto flex items-center gap-1 self-start rounded-full pl-1 text-left text-[15px] font-semibold underline underline-offset-4"
+            onClick={() => setOpen({ kind: 'places' })}
+            data-testid="jobs-country-gap"
+            aria-haspopup="dialog"
+          >
+            None in {copyCountry(gap).name} · Where to look
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+          </button>
+        )}
       </div>
 
       {feed.status === 'loading' && (
@@ -695,7 +715,7 @@ export default function Jobs() {
       {!openJob && open?.kind === 'new' && (
         <PostingsPopup title="New since your last visit" jobs={fresh} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
       )}
-      {open?.kind === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} onClose={() => setOpen(null)} />}
+      {open?.kind === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} gap={gap} onClose={() => setOpen(null)} />}
       {open?.kind === 'filter' && (
         <FilterPopup jobs={jobsNear(feed.jobs, near)} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
       )}

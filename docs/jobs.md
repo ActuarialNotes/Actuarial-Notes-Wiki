@@ -109,6 +109,16 @@ dropped before the answer is sent), or the same title, employer and place.
   recruiter's posting that names no employer shows only with no company chosen.
 - **Where to look**'s country is one row that unfolds every country with how many places serve it
   (`FoldPicker` in `pages/Jobs.tsx`, which the province row uses too).
+- **The count** is every posting, the number the filter's Show button gives, with those off the map
+  named: "17 jobs · 10 cities · 8 off the map" (`postingsCount`).
+- **A country with none** (2026-12-20): when the reader's country (Get a copy's, guessed from the
+  time zone) has no posting on the map and Where to look serves it, a line under the count says so
+  ("None in Canada · Where to look") and opens Where to look on that country, with one sentence on
+  why (`countryWithoutPostings`). Canada is the case today: its insurers post on Workday, behind a
+  bot check, and the CIA's board answers 403; Job Bank's open data names no employer and no link.
+- **Places**: a country name Intl gives an old code too (FX and FR both "France", UK and GB) is read
+  as today's code, and a number after a city ("New York 17+") is dropped before the lookup
+  (`api/_jobs/locate.js`).
 - A city's popup opens on a **photo of the city**, its credit small under it (see *Pictures*). Each
   posting's row leads with **who it is from**, as a logo, then its title, its tags on one line
   (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", and when it was posted.

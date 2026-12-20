@@ -21,7 +21,7 @@ import {
   convexHull,
   fitBounds,
   gatherGroups,
-  groupAnchors,
+  groupLayout,
   groupPull,
   nodeKind,
   nodeRadius,
@@ -29,6 +29,7 @@ import {
   ringPositions,
   settleStep,
   spread,
+  pushOutside,
   viewSignature,
   zoomAbout,
   type GraphCamera,
@@ -182,9 +183,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
 
   const fit = useCallback(() => {
     const L = live.current, s = L.sim!
-    const { nodes: V, groups: G, focusGroup: g } = L.props
-    // A group picked: fit to it.
-    const on = g !== null && G[g] ? V.filter(i => L.props.groupOf[i] === g) : V
+    const { nodes: V, groups: G, focusGroup: g, faded: F } = L.props
+    // A group picked: fit to it. The whole vault round one exam: fit to the exam, the rest faded round it.
+    const on = g !== null && G[g] ? V.filter(i => L.props.groupOf[i] === g) : F.size > 0 ? V.filter(i => !F.has(i)) : V
     const W = on.length > 0 ? on : V
     L.cam = fitBounds(W.map(i => s.x[i]), W.map(i => s.y[i]), L.width, L.height, 48)
     // Arriving on a concept: the same zoom as `centre`, held on it while it settles.
@@ -236,9 +237,18 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     L.anchors = []
     if (gather) {
       const { centre, radius } = spread(linked.map(i => [s.x[i], s.y[i]] as [number, number]))
-      L.anchors = groupAnchors(groups.length, centre, Math.max(80, radius * 1.1))
+      const R = Math.max(80, radius * 1.1)
       const inLayout = new Set(linked)
-      gatherGroups(s, groups.map(g => ({ ...g, nodes: g.nodes.filter(i => inLayout.has(i)) })), L.anchors)
+      const placed = groups.map(g => ({ ...g, nodes: g.nodes.filter(i => inLayout.has(i)) }))
+      const { anchors, room } = groupLayout(placed.map(g => g.nodes.length), centre, R)
+      L.anchors = anchors
+      gatherGroups(s, placed, anchors, { room })
+      // The nodes in no group (the rest of the vault round one exam's groups) ring the groups, out of their way.
+      const loose = linked.filter(i => groupOf[i] < 0)
+      if (loose.length > 0) {
+        const edge = Math.max(...L.anchors.map(([ax, ay], k) => Math.hypot(ax - centre[0], ay - centre[1]) + room[k]))
+        pushOutside(s, loose, centre, edge * 1.08, edge * 1.4)
+      }
     }
     L.linked = linked
     // The names drawn at rest: the most-linked concepts in view, full strength ones only.
@@ -373,7 +383,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         if (on.length === 0) return
         const hull = convexHull(on.map(i => [sx(i), sy(i)] as [number, number]))
         const rMax = Math.max(...on.map(i => Math.max(2.5, radiusOf(i) * k * 0.9)))
-        const pad = rMax + 12
+        // Zoomed far out (the whole vault), a smaller margin, or neighbouring regions run together.
+        const pad = rMax + 12 * Math.min(1, k / 0.6)
         const picked = gk === FG
         roundedHull(x, hull, pad)
         x.globalAlpha = picked ? 0.09 : FG !== null ? 0.02 : 0.045

@@ -590,6 +590,43 @@ export function graphGroups(
   return groups
 }
 
+/** One exam's groups, for joining several. */
+export interface ExamGroups { label: string; groups: readonly GraphGroup[] }
+
+/**
+ * Several exams' learning objectives as one list of groups, exam by exam in the
+ * order given, each named with its exam ("FM · Interest"). A concept stays in
+ * the first objective that names it, across every exam, so no two groups share
+ * a node.
+ */
+export function examObjectiveGroups(exams: readonly ExamGroups[], short: (label: string) => string): GraphGroup[] {
+  if (exams.length === 1) return [...exams[0].groups]
+  const taken = new Set<number>()
+  const out: GraphGroup[] = []
+  for (const e of exams) for (const g of e.groups) {
+    const nodes = g.nodes.filter(i => !taken.has(i))
+    for (const i of nodes) taken.add(i)
+    if (nodes.length > 0) out.push({ name: `${short(e.label)} \u00b7 ${g.name}`, weight: g.weight, nodes })
+  }
+  return out
+}
+
+/**
+ * The whole knowledge base's groups: one an exam, in the order given, each
+ * holding the concepts no exam before it names. Every exam's objectives would
+ * be hundreds of regions; an exam is the field they are the subfields of.
+ */
+export function examGroups(exams: readonly ExamGroups[]): GraphGroup[] {
+  const taken = new Set<number>()
+  const out: GraphGroup[] = []
+  for (const e of exams) {
+    const nodes = e.groups.flatMap(g => g.nodes).filter(i => !taken.has(i))
+    for (const i of nodes) taken.add(i)
+    if (nodes.length > 0) out.push({ name: e.label, nodes })
+  }
+  return out
+}
+
 /** Each node's group, by index into `groups`; -1 for a node in none. */
 export function groupIndex(groups: readonly GraphGroup[], count: number): Int16Array {
   const of = new Int16Array(count).fill(-1)
@@ -616,29 +653,117 @@ export function groupAnchors(count: number, centre: [number, number], radius: nu
   })
 }
 
+/** The most groups set round a circle; more are packed as discs from the middle out. */
+export const RING_GROUPS = 8
+
+/**
+ * Where each group gathers and how far it may spread round that point (its
+ * room), so no two groups overlap. Up to eight groups sit round a circle
+ * (`groupAnchors`), each with room to half the gap to its neighbour, never more
+ * than the layout's radius × 0.45. More are packed: each a disc sized by its
+ * share of the nodes, laid in order on a spiral out from the middle at the
+ * first place it clears every disc before it, so the first group is in the
+ * middle and the rest wind round it.
+ */
+export function groupLayout(
+  sizes: readonly number[],
+  centre: [number, number],
+  radius: number,
+): { anchors: [number, number][]; room: number[] } {
+  const n = sizes.length
+  if (n === 0) return { anchors: [], room: [] }
+  const cap = radius * 0.45
+  if (n <= RING_GROUPS) {
+    const anchors = groupAnchors(n, centre, radius)
+    if (n === 1) return { anchors, room: [cap] }
+    const gap = 2 * radius * Math.sin(Math.PI / n)
+    const mean = sizes.reduce((a, b) => a + b, 0) / n || 1
+    return { anchors, room: sizes.map(size => Math.min(cap, (gap / 2) * 0.9 * Math.sqrt(Math.max(size, 1) / mean))) }
+  }
+  const total = sizes.reduce((a, b) => a + Math.max(b, 1), 0)
+  const room = sizes.map(size => radius * 0.8 * Math.sqrt(Math.max(size, 1) / total))
+  const least = Math.min(...room)
+  const margin = least * 0.7
+  // The spiral: r = pitch × t, stepped about a fifth of the smallest disc along its length.
+  const pitch = least / Math.PI
+  const anchors: [number, number][] = []
+  for (let k = 0; k < n; k++) {
+    let t = 0
+    for (let step = 0; step < 200000; step++) {
+      const r = pitch * t
+      const a = -Math.PI / 2 + t
+      const x = centre[0] + r * Math.cos(a), y = centre[1] + r * Math.sin(a)
+      if (anchors.every(([ax, ay], j) => Math.hypot(x - ax, y - ay) >= room[k] + room[j] + margin)) {
+        anchors.push([x, y])
+        break
+      }
+      t += Math.min(0.5, (least * 0.2) / Math.max(r, least))
+    }
+    if (anchors.length === k) anchors.push([centre[0] + pitch * t, centre[1]])
+  }
+  return { anchors, room }
+}
+
 /**
  * Move each grouped node from the build's layout to its group's anchor,
- * keeping its place relative to the rest of its group (shrunk by `keep`), so a
- * view starts gathered and a reader who asked for less motion still sees the
- * groups apart.
+ * keeping its place relative to the rest of its group, so a view starts
+ * gathered and a reader who asked for less motion still sees the groups apart.
+ * `keep` shrinks each group's spread: one number for all, or a room for each
+ * (`groupLayout`), a group then scaled so its spread (`spread`) fills its own.
  */
 export function gatherGroups(
   s: SettleState,
   groups: readonly GraphGroup[],
   anchors: readonly [number, number][],
-  keep = 0.45,
+  keep: number | { room: readonly number[] } = 0.45,
 ): void {
   groups.forEach((g, k) => {
     if (g.nodes.length === 0) return
     let mx = 0, my = 0
     for (const i of g.nodes) { mx += s.x[i]; my += s.y[i] }
     mx /= g.nodes.length; my /= g.nodes.length
+    let scale: number
+    if (typeof keep === 'number') scale = keep
+    else {
+      // By the group's spread, not its farthest node: one concept far across the vault would shrink the rest to a point.
+      const { radius } = spread(g.nodes.map(i => [s.x[i], s.y[i]] as [number, number]))
+      // Grown or shrunk: a group drawn tight in the build's layout fills its room as much as a scattered one.
+      scale = radius > 0 ? keep.room[k] / radius : 1
+    }
     const [ax, ay] = anchors[k]
     for (const i of g.nodes) {
-      s.x[i] = ax + (s.x[i] - mx) * keep
-      s.y[i] = ay + (s.y[i] - my) * keep
+      s.x[i] = ax + (s.x[i] - mx) * scale
+      s.y[i] = ay + (s.y[i] - my) * scale
     }
   })
+}
+
+/**
+ * Move the nodes in no group out of the groups' way: from where they lie, onto
+ * a band round the outside (`inner` to `outer` from the centre), each at its
+ * own angle and in the same order outward. The whole vault drawn with one
+ * exam's groups keeps the rest of the vault round them, faded.
+ */
+export function pushOutside(
+  s: SettleState,
+  nodes: readonly number[],
+  centre: [number, number],
+  inner: number,
+  outer: number,
+): void {
+  if (nodes.length === 0) return
+  const [cx, cy] = centre
+  let far = 0
+  for (const i of nodes) far = Math.max(far, Math.hypot(s.x[i] - cx, s.y[i] - cy))
+  if (far === 0) far = 1
+  for (const i of nodes) {
+    const dx = s.x[i] - cx, dy = s.y[i] - cy
+    const d = Math.hypot(dx, dy)
+    const a = d > 0 ? Math.atan2(dy, dx) : (i * 2.399963) % (Math.PI * 2)
+    const r = inner + (outer - inner) * (d / far)
+    s.x[i] = cx + r * Math.cos(a)
+    s.y[i] = cy + r * Math.sin(a)
+  }
 }
 
 /** One step's pull of each grouped node toward its group's anchor. */

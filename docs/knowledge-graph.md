@@ -65,13 +65,26 @@ Added 2026-12-19. The exam's learning objectives are the map's **subgroups** (`g
 rule, so no concept is in two groups and each can be drawn as one region. An objective with no
 concept page on the map is left out; Exam 6's pages join in order.
 
-- **On the map.** On the exam's own map, with two or more groups, each group gathers round an
-  anchor of its own, set round a circle from the top in syllabus order (`groupAnchors`): the view
-  starts gathered (`gatherGroups`, so reduced motion sees it too) and the live settle keeps a pull
-  toward the anchor (`groupPull`). Each group is drawn as its convex hull grown round its squares, in
-  ink at low strength (no hue), with the objective's name over its top edge; the concepts' names
-  keep clear of it. A concept in a group with no link in view stays in its group, not on the ring.
-  The whole vault keeps its build layout and draws no regions.
+- **On the map.** With two or more groups, each group gathers round an anchor of its own
+  (`groupLayout`): up to eight set round a circle from the top in syllabus order, more packed as
+  discs sized by their share of the concepts, laid on a spiral out from the middle wherever each
+  clears the ones before it. A group is scaled to fill its room (`gatherGroups`, by its spread, so
+  one concept far across the vault doesn't shrink the rest to a point). The view starts gathered (so
+  reduced motion sees it too) and the live settle keeps a pull toward the anchor (`groupPull`). Each
+  group is drawn as its convex hull grown round its squares, in ink at low strength (no hue), with
+  the objective's name over its top edge; the concepts' names keep clear of it. A concept in a group
+  with no link in view stays in its group, not on the ring.
+- **On several maps** (2026-12-20). The groups follow what is drawn:
+  - **One exam, whole vault on** (`?view=everything`): the exam's objectives, gathered in the
+    middle; every other concept, in no group, is moved onto a faded band round them
+    (`pushOutside`), and the map fits to the exam's own concepts.
+  - **Several exams** (`?exams=P,FM`): each exam's objectives in turn, named with the exam
+    ("FM · Interest"), a concept in the first objective of the first exam that names it
+    (`examObjectiveGroups`).
+  - **The whole knowledge base** (`?scope=vault`): one group an exam, since every exam's
+    objectives would be hundreds of regions (`examGroups`). The exams go in ladder order, the order
+    the tracks list them (`LADDER` in the page), so a concept is in the earliest exam naming it; a
+    concept on no syllabus is on the band round them. Here the More switch reads *Group by exam*.
 - **At the foot.** A row of chips, **All** and each objective, above *Learned*. A chip picks its
   group (`?group=<n>`, its place in the list): the map fits to it, its region is outlined, every
   other node is faded, its concepts are named and the foot counts its concepts ("Learned ·

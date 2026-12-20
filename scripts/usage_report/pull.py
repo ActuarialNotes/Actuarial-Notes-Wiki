@@ -110,6 +110,9 @@ def pull_ga(p: Puller) -> dict:
     g["read_paths"] = p.ga(["pagePath"], ["totalUsers", "userEngagementDuration"], limit=5000)
     g["read_groups"] = p.ga(["contentGroup"], ["totalUsers"], limit=40)
     g["popup_views"] = p.ga(["contentType"], ["totalUsers", "eventCount"], extra=[event("content_view")], limit=20)
+    geo = ["totalUsers", "engagedSessions", "userEngagementDuration"]
+    g["geo_country"] = p.ga(["country"], geo, limit=100)
+    g["geo_city"] = p.ga(["country", "city"], geo, limit=500)
     g["first_quiz_pages"] = p.ga(["pagePath"], ["totalUsers"], extra=[event("first_quiz")], limit=200)
     g["question_landings"] = p.ga(["sessionSource"], ["sessions", "engagedSessions", "totalUsers"],
                                   extra=[f_begins("landingPage", "/wiki/question/")])

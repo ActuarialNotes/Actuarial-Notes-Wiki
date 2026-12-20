@@ -200,6 +200,18 @@ class Compute(unittest.TestCase):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))
 
+    def test_geography(self):
+        g = {"geo_country": [["Canada", "5", "8", "3600"], ["Nigeria", "2", "3", "7200"], ["(not set)", "9", "0", "10"],
+                             ["Singapore", "40", "0", "0"]],
+             "geo_city": [["Nigeria", "Lagos", "2", "3", "7200"], ["Canada", "(not set)", "1", "1", "60"]]}
+        G = figures.geography(g)
+        self.assertEqual(G["geo_countries"][0][0], "Nigeria")
+        self.assertEqual(G["geo_countries"][0][4], 67)
+        self.assertEqual(G["geo_n_countries"], 2)
+        self.assertEqual(G["geo_outside_na_pct"], 67)
+        self.assertEqual([c[0] for c in G["geo_cities"]], ["Lagos, Nigeria"])
+        self.assertEqual(figures.geography({})["geo_countries"], [])
+
     def test_reading(self):
         g = {"read_paths": [["/wiki/concept/Loss+Ratio", "5", "120"], ["/wiki/concept/Exposure", "2", "30"],
                             ["/wiki/exam/Exam+P-1+(SOA)", "4", "600"], ["/quiz", "3", "900"], ["/", "9", "60"]],

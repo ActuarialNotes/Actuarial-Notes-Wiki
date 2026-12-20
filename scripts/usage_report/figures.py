@@ -85,6 +85,21 @@ def reading(g: dict) -> dict:
             "top_questions": top("/wiki/question/")}
 
 
+def geography(g: dict, k=15) -> dict:
+    """Where people are: countries and cities, ranked by engaged time."""
+    def rows(src, name):
+        out = [(name(r), i(r[-3]), i(r[-2]), i(r[-1])) for r in src or []]
+        return [r for r in out if "(not set)" not in r[0]]
+    countries = sorted(rows(g.get("geo_country"), lambda r: r[0]), key=lambda r: (-r[3], -r[1]))
+    cities = sorted(rows(g.get("geo_city"), lambda r: f"{r[1]}, {r[0]}"), key=lambda r: (-r[3], -r[1]))
+    total = sum(r[3] for r in countries) or 1
+    na = sum(r[3] for r in countries if r[0] in ("United States", "Canada"))
+    return {"geo_countries": [(c, u, e, hours(t), round(100 * t / total)) for c, u, e, t in countries[:k]],
+            "geo_cities": [(c, u, e, hours(t)) for c, u, e, t in cities[:k]],
+            "geo_n_countries": sum(1 for r in countries if r[2] > 0),
+            "geo_outside_na_pct": round(100 * (total - na) / total) if countries else 0}
+
+
 # ── the computation ────────────────────────────────────────────────────────────
 
 FUNNEL_GROUPS = [  # (label, GA4 channel groups) for the channel table
@@ -207,6 +222,7 @@ def compute(data: dict) -> dict:
         e[1] += i(secs)
     F["exam_pages"] = sorted(((k, v[0], hours(v[1])) for k, v in exams.items()), key=lambda x: -x[1])[:12]
     F.update(reading(g))
+    F.update(geography(g))
     fq = [(r[0], i(r[1])) for r in g["first_quiz_pages"]]
     S["first_quiz_from_builder"] = sum(n for p, n in fq if p == "/")
     S["first_quiz_from_question_pages"] = sum(n for p, n in fq if p.startswith("/wiki/question/"))

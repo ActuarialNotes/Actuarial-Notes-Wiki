@@ -151,6 +151,14 @@ dimension, so the report can count popup opens but not name the concept. Registe
 (Admin → Custom definitions, event scope) names them from that day on. `figures.reading` is the
 computation; a `data.json` pulled before it existed renders the fold empty.
 
+## Where people are
+
+A fold under *More detail*: countries and cities ranked by engaged time, with people, engaged
+sessions and each country's share of time, and a lead line counting the countries with an
+engaged session and the share of time from outside the US and Canada (`figures.geography`).
+A city is where GA4 places the connection, so a phone network or a cloud host can stand in for
+the reader's town; `(not set)` rows are left out of the ranking.
+
 ## The brief
 
 Every run also writes `brief.html`, the executive edition: three graphics told as situation → complication → resolution — engaged people per week, the ladder from engaged reader to paying subscriber, and how many accounts practised again by how far off their exam was at sign-up — with headlines worked out from the same figures. Its **What to do next** is the one hand-written part, passed with `--exec-notes`. It is published to its own artifact beside the detailed report.

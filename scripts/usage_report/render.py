@@ -198,6 +198,22 @@ def reading_section(F: dict) -> str:
     <div class="two">{top("Concept page", F.get("top_concepts"))}{top("Resource page", F.get("top_resources"))}</div>
     <div class="two">{top("Question page", F.get("top_questions"))}</div>"""
 
+
+def geography_section(F: dict) -> str:
+    """Countries and cities, ranked by engaged time."""
+    cs = F.get("geo_countries") or []
+    if not cs:
+        return '<p class="small muted">Not in this run\'s data: re-pull to fill it in.</p>'
+    lead = (f'<p class="small">People from {F["geo_n_countries"]} countries had an engaged session; '
+            f'{F["geo_outside_na_pct"]}% of engaged time came from outside the US and Canada. Ranked by engaged time. '
+            'A city is where GA4 places the connection, so a phone network or a cloud host (Ashburn, Virginia) can stand in for the reader\'s town; '
+            'people are counted per city, so a reader who travels counts in each.</p>')
+    c = table(["Country", "People", "Engaged sessions", "Time", "Share of time"],
+              [[esc(n), u, e, f"{h} h", f"{p}%"] for n, u, e, h, p in cs])
+    t = table(["City", "People", "Engaged sessions", "Time"],
+              [[esc(n), u, e, f"{h} h"] for n, u, e, h in F.get("geo_cities") or []])
+    return f'{lead}<div class="two">{c}{t}</div>'
+
 def cohort_table(F: dict, N=14) -> str:
     size, back = F["cohort_size"], F["cohort_back"]
     head = "<tr><th>First visit</th><th class=\"n\">New</th>" + "".join(f'<th class="n">D{k}</th>' for k in range(1, N + 1)) + '<th class="n">D15+</th></tr>'
@@ -644,6 +660,7 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
     countries = ", ".join(f"{esc(c)} {u}" for c, u, _ in F["countries"][:5])
     topics = table(["Exam picked in the quiz builder", "People"], [[esc(t), u] for t, u in F["topics"]])
     read_section = reading_section(F)
+    geo_section = geography_section(F)
     exams = table(["Exam study guide read", "People", "Time"], [[esc(e), u, f"{h} h"] for e, u, h in F["exam_pages"]])
     exc_pages = ", ".join(f"<code>{esc(p)}</code> ({u})" for p, _, u in F["exception_pages"][:3])
     exc_browsers = "; ".join(f"{esc(b)}: {k} of {u} people" for b, k, u in F["exception_browsers"][:4])
@@ -754,6 +771,9 @@ def render(F: dict, notes_html: str = "", generated: str = "") -> str:
   </details>
   <details><summary>What people read</summary>
     {read_section}
+  </details>
+  <details><summary>Where people are</summary>
+    {geo_section}
   </details>
   <details><summary>Returns by first-visit day</summary>
     <p class="small">Each row is the people whose first visit fell on that day; D<i>n</i> counts how many were back <i>n</i> days later. {S['cohort_d1']} of {n(S['cohort_new'])} ({S['next_day_pct']}%) came back the next day.</p>

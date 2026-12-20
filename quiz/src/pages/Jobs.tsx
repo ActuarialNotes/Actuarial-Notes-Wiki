@@ -380,7 +380,7 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="Search cities"
-          className="h-full min-w-0 flex-1 bg-transparent text-base outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent text-base outline-none [&::-webkit-search-cancel-button]:hidden"
           data-testid="jobs-city-search"
         />
       </label>

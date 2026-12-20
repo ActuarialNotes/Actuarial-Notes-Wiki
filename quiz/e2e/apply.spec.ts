@@ -101,6 +101,20 @@ test.describe('apply', () => {
     await byRegion.getByTestId('jobs-filter-show').click()
     await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
 
+    // A company narrows the map to its postings.
+    await page.getByTestId('jobs-filter').click()
+    await byRegion.getByTestId('jobs-company-toggle').click()
+    await byRegion.getByTestId('jobs-company').getByRole('button', { name: /Beta Re/ }).click()
+    await expect(page).toHaveURL(/company=Beta(\+|%20)Re/)
+    await byRegion.getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-count')).toHaveText('1 job in 1 city')
+    await expect(page.getByTestId('jobs-filter')).toHaveText('Beta Re')
+    await page.getByTestId('jobs-filter').click()
+    await byRegion.getByTestId('jobs-company-toggle').click()
+    await byRegion.getByTestId('jobs-company').getByRole('button', { name: /Any company/ }).click()
+    await byRegion.getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+
     await page.getByTestId('jobs-where').click()
     const places = page.getByRole('dialog', { name: 'Where to look' })
     await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters', 'Government'])

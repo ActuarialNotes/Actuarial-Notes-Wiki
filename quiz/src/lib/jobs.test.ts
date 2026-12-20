@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  NO_FILTER, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
+  NO_FILTER, companyCounts, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
   placeCountries, placesCountry, postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
@@ -148,7 +148,7 @@ describe('tags and filters', () => {
     expect(counts.area).toEqual({ pc: 1, life: 0, health: 0, pension: 0 })
     expect(counts.level.entry).toBe(1)
     const filter = readJobFilter(new URLSearchParams('level=entry&area=nope&x=1'))
-    expect(filter).toEqual({ level: 'entry', area: null, region: null })
+    expect(filter).toEqual({ level: 'entry', area: null, region: null, company: null })
     expect(writeJobFilter(new URLSearchParams('x=1'), { level: null, area: 'life', region: null }).toString()).toBe('x=1&area=life')
     expect(filterLabel({ level: null, area: null, region: null })).toBe('Filter')
     expect(filterLabel({ level: 'entry', area: 'life', region: null })).toBe('Entry level · Life')
@@ -176,6 +176,22 @@ describe('tags and filters', () => {
     expect(readJobFilter(new URLSearchParams('region=ON')).region).toBeNull()
     expect(writeJobFilter(new URLSearchParams(), { ...NO_FILTER, region: 'US-IL' }).toString()).toBe('region=US-IL')
     expect(filterLabel({ level: 'entry', area: null, region: 'CA-ON' })).toBe('Entry level · Ontario')
+  })
+
+  it('filters by company, the employer as the source names it', () => {
+    const jobs = [
+      posting({ id: '1', employer: 'Intact' }),
+      posting({ id: '2', employer: 'Aviva' }),
+      posting({ id: '3', employer: 'Intact', tags: { level: 'student' } }),
+      posting({ id: '4', employer: null }),
+    ]
+    expect(filterJobs(jobs, { ...NO_FILTER, company: 'Intact' }).map(j => j.id)).toEqual(['1', '3'])
+    expect(companyCounts(jobs, NO_FILTER)).toEqual([{ company: 'Intact', count: 2 }, { company: 'Aviva', count: 1 }])
+    expect(companyCounts(jobs, { ...NO_FILTER, level: 'student', company: 'Aviva' })).toEqual([{ company: 'Intact', count: 1 }, { company: 'Aviva', count: 0 }])
+    expect(readJobFilter(new URLSearchParams('company=Intact')).company).toBe('Intact')
+    expect(readJobFilter(new URLSearchParams('company=%20')).company).toBeNull()
+    expect(writeJobFilter(new URLSearchParams(), { ...NO_FILTER, company: 'Aviva' }).toString()).toBe('company=Aviva')
+    expect(filterLabel({ ...NO_FILTER, level: 'entry', company: 'Intact' })).toBe('Entry level · Intact')
   })
 
   it('prints the tags in reading order, an exam and a designation as links', () => {

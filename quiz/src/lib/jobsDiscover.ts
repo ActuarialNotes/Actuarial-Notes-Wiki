@@ -186,7 +186,7 @@ export function suggestedFilter(jobs: readonly JobPosting[], exams: ReaderExams)
 
 /** Whether the address already names a filter (the reader's, or a shared link's), which always wins. */
 export function namesFilter(params: URLSearchParams): boolean {
-  return ['level', 'area', 'region'].some(k => params.has(k))
+  return ['level', 'area', 'region', 'company'].some(k => params.has(k))
 }
 
 /** The reader's place: a city the map has, and how far round it to look. */

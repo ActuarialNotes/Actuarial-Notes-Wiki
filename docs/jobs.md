@@ -104,7 +104,9 @@ dropped before the answer is sent), or the same title, employer and place.
   narrows the map, the city lists and Off the map alike. A posting whose words name no area shows
   only with no area chosen. Its **Province or state** row (Canada's provinces and the US states the
   postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only that region's
-  cities; a posting with no city (Remote) shows only with no region chosen.
+  cities; a posting with no city (Remote) shows only with no region chosen. Its **Company** row lists the
+  employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`); a
+  recruiter's posting that names no employer shows only with no company chosen.
 - **Where to look**'s country is one row that unfolds every country with how many places serve it
   (`FoldPicker` in `pages/Jobs.tsx`, which the province row uses too).
 - A city's popup opens on a **photo of the city**, its credit small under it (see *Pictures*). Each

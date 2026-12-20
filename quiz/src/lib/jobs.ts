@@ -323,7 +323,7 @@ export function postingsCount(jobs: number, cities: number): string {
  */
 export interface JobFilter { level: JobLevel | null; area: JobArea | null; region: string | null; company?: string | null }
 
-export const NO_FILTER: JobFilter = { level: null, area: null, region: null, company: null }
+export const NO_FILTER: JobFilter = { level: null, area: null, region: null }
 
 /** Canada's provinces and territories and the US states (and DC), by the code a city's label ends in. */
 const REGION_NAMES: Readonly<Record<'CA' | 'US', Readonly<Record<string, string>>>> = {

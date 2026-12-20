@@ -11,8 +11,9 @@
 
 import { Fragment, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BadgeCheck, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
+import { BadgeCheck, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, LocateFixed, MapPin, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
+import { CitySheet } from '@/components/community/CitySheet'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
@@ -39,8 +40,9 @@ import {
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
-  fitLine, hasReaderExams, jobFit, loadSeenJobs, newJobs, readerExams, recommendJobs, saveSeenJobs, seenAfter, spinCity,
-  type JobFit, type ReaderExams,
+  citiesNear, fitLine, hasReaderExams, jobFit, jobsNear, loadFilterChoice, loadJobsNear, loadSeenJobs, namesFilter, nearLine, nearestJobCity,
+  newJobs, readerExams, recommendJobs, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, spinCity, suggestedFilter, suggestionLine,
+  type JobFit, type JobsNear, type ReaderExams,
 } from '@/lib/jobsDiscover'
 
 /** The body that sets an exam, by progress key. */
@@ -195,7 +197,12 @@ function PostingPopup({ job, sources, readerExams: mine, onClose, back }: { job:
 }
 
 /** The filter: one level, practice area, province or state and company, each choice with how many postings it would leave. */
-function FilterPopup({ jobs, sources, filter, onChange, onClose }: { jobs: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void }) {
+function FilterPopup({ jobs, sources, filter, onChange, onClose, suggestion, auto, because }: {
+  jobs: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void
+  /** What the reader's exams suggest, and whether the filter on screen is still that suggestion. */
+  suggestion: JobFilter | null; auto: boolean; because: string
+}) {
+  const same = (a: JobFilter, b: JobFilter) => a.level === b.level && a.area === b.area && a.region === b.region && (a.company ?? null) === (b.company ?? null)
   const counts = filterCounts(jobs, filter)
   const regions = regionCounts(jobs, filter)
   const companies = companyCounts(jobs, filter)
@@ -214,6 +221,17 @@ function FilterPopup({ jobs, sources, filter, onChange, onClose }: { jobs: reado
   return (
     <Popup onClose={onClose} labelledBy="jobs-filter-title">
       <PopupTitle id="jobs-filter-title">Filter</PopupTitle>
+      {suggestion && (
+        <div className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-border px-4 py-3" data-testid="jobs-filter-suggested">
+          <Star className="h-5 w-5 shrink-0" aria-hidden />
+          <p className="min-w-0 flex-1 text-[15px] leading-snug">
+            {auto && same(filter, suggestion) ? because : `Your exams suggest ${filterLabel(suggestion)}`}
+          </p>
+          {!(auto && same(filter, suggestion)) && !same(filter, suggestion) && (
+            <button type="button" className={inkChip(false)} onClick={() => onChange(suggestion)} data-testid="jobs-filter-use-suggested">Use it</button>
+          )}
+        </div>
+      )}
       <section className="flex flex-col gap-2">
         <h3 className="px-1 text-[17px] font-bold">Level</h3>
         <div className="flex flex-wrap gap-2">
@@ -409,7 +427,10 @@ function CitiesPopup({ cities, onPick, onClose }: { cities: readonly JobCity[]; 
   )
 }
 
-type Open = { kind: 'city'; label: string; fromList?: boolean } | { kind: 'cities' } | { kind: 'elsewhere' } | { kind: 'new' } | { kind: 'recommended' } | { kind: 'places' } | { kind: 'filter' } | null
+/** How far round the reader's place a first Near me looks. */
+const DEFAULT_REACH = 250
+
+type Open = { kind: 'city'; label: string; fromList?: boolean } | { kind: 'near' } | { kind: 'cities' } | { kind: 'elsewhere' } | { kind: 'new' } | { kind: 'recommended' } | { kind: 'places' } | { kind: 'filter' } | null
 
 export default function Jobs() {
   const back = useBack({ to: '/apply', label: 'Apply' })
@@ -419,13 +440,37 @@ export default function Jobs() {
   const [params, setParams] = useSearchParams()
   const filter = readJobFilter(params)
   const filtered = !!(filter.level || filter.area || filter.region || filter.company)
-  const setFilter = (f: JobFilter) => setParams(writeJobFilter(params, f), { replace: true })
+  // Set for you: until the reader picks a filter themselves, the map opens on the one their exams suggest.
+  const [auto, setAuto] = useState(false)
+  const setFilter = (f: JobFilter) => {
+    saveFilterChoice(f)
+    setAuto(false)
+    setParams(writeJobFilter(params, f), { replace: true })
+  }
+
+  // Near me: the reader's place, kept on this browser. One tap asks the browser; the popup picks a city or the reach.
+  const [near, setNearState] = useState<JobsNear | null>(loadJobsNear)
+  const setNear = (n: JobsNear | null) => { saveJobsNear(n); setNearState(n) }
+  const [locating, setLocating] = useState(false)
 
   // The reader's own exams (and designations held), which each posting is held against.
   const progressRows = useContext(ExamProgressContext)?.examRows
   const designations = useExamCredits().record.designations
+  const loadingExams = useContext(ExamProgressContext)?.loadingExams ?? false
   const exams = useMemo(() => readerExams(progressRows ?? [], designations), [progressRows, designations])
-  const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area, filter.region, filter.company]) // eslint-disable-line react-hooks/exhaustive-deps
+  const suggestion = useMemo(() => suggestedFilter(feed.jobs, exams), [feed.jobs, exams])
+  const settled = useRef(false)
+  useEffect(() => {
+    if (settled.current || feed.status !== 'ready' || loadingExams) return
+    settled.current = true
+    if (namesFilter(params)) return
+    const chosen = loadFilterChoice()
+    const next = chosen ?? suggestion
+    if (!next) return
+    if (!chosen) setAuto(true)
+    setParams(writeJobFilter(params, next), { replace: true })
+  }, [feed.status, loadingExams, suggestion, params, setParams])
+  const jobs = useMemo(() => jobsNear(filterJobs(feed.jobs, filter), near), [feed.jobs, filter.level, filter.area, filter.region, filter.company, near]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // New since the last visit: the ids seen before this visit, read once; this visit's are kept for the next.
   const [seenBefore] = useState(loadSeenJobs)
@@ -449,7 +494,23 @@ export default function Jobs() {
   const spinTimer = useRef<number | null>(null)
   useEffect(() => () => { if (spinTimer.current !== null) window.clearTimeout(spinTimer.current) }, [])
   // With a province or state chosen, only its cities are marked (a posting in two places keeps its other city off the map).
-  const cities = useMemo(() => jobCities(jobs).filter(c => !filter.region || regionOf({ label: c.home.label, country: c.home.country ?? '' }) === filter.region), [jobs, filter.region])
+  const cities = useMemo(() => citiesNear(jobCities(jobs).filter(c => !filter.region || regionOf({ label: c.home.label, country: c.home.country ?? '' }) === filter.region), near), [jobs, filter.region, near])
+  // Every city with a posting, for Near me to settle on and the place popup to list.
+  const allCities = useMemo(() => jobCities(feed.jobs), [feed.jobs])
+  const pickCities = useMemo(() => allCities.map(c => c.home).sort((a, b) => a.label.localeCompare(b.label)), [allCities])
+  const locate = () => {
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) { setOpen({ kind: 'near' }); return }
+    setLocating(true)
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        setLocating(false)
+        const city = nearestJobCity(allCities, { lat: pos.coords.latitude, lng: pos.coords.longitude })
+        if (city) setNear({ label: city.home.label, lat: city.home.lat, lng: city.home.lng, km: near?.km ?? DEFAULT_REACH })
+      },
+      () => { setLocating(false); setOpen({ kind: 'near' }) },
+      { maximumAge: 3_600_000, timeout: 10_000 },
+    )
+  }
   const elsewhere = useMemo(() => unplacedJobs(jobs), [jobs])
   const placed = jobs.length - elsewhere.length
   const spin = () => {
@@ -494,9 +555,10 @@ export default function Jobs() {
     >
       <CommunityMap
         cities={cities}
-        home={null}
-        radiusKm={null}
-        marks={[]}
+        home={near ? { label: near.label, lat: near.lat, lng: near.lng } : null}
+        radiusKm={near?.km ?? null}
+        marks={near ? cities.map(c => ({ label: c.home.label, lat: c.home.lat, lng: c.home.lng, count: c.count })) : []}
+        onPickMark={label => setOpen({ kind: 'city', label })}
         what="jobs"
         focus={focus}
         onClearFocus={() => setFocus(null)}
@@ -513,7 +575,7 @@ export default function Jobs() {
         </div>
         <p className="pl-1 text-[15px] font-medium" data-testid="jobs-count">
           {feed.status === 'ready'
-            ? ([postingsCount(placed, cities.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
+            ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(placed, cities.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
             : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''}
         </p>
       </div>
@@ -526,6 +588,23 @@ export default function Jobs() {
 
       {/* One row, scrolled sideways where it doesn't fit, so the globe keeps the screen. */}
       <div className="absolute inset-x-0 bottom-0 flex gap-2 overflow-x-auto px-4 pb-4 pt-1 [scrollbar-width:none]" data-no-swipe>
+        {feed.jobs.length > 0 && (near ? (
+          <button
+            type="button"
+            className={`${FLOAT} bg-foreground text-background hover:bg-foreground/90`}
+            onClick={() => setOpen({ kind: 'near' })}
+            data-testid="jobs-near"
+            aria-haspopup="dialog"
+          >
+            <MapPin className="h-5 w-5" aria-hidden />
+            {near.label.split(',')[0]} · {near.km.toLocaleString('en-US')} km
+          </button>
+        ) : (
+          <button type="button" className={FLOAT} onClick={locate} disabled={locating} data-testid="jobs-near">
+            <LocateFixed className="h-5 w-5" aria-hidden />
+            {locating ? 'Finding you…' : 'Near me'}
+          </button>
+        ))}
         {feed.jobs.length > 0 && (
           <button
             type="button"
@@ -617,7 +696,22 @@ export default function Jobs() {
         <PostingsPopup title="New since your last visit" jobs={fresh} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
       )}
       {open?.kind === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} onClose={() => setOpen(null)} />}
-      {open?.kind === 'filter' && <FilterPopup jobs={feed.jobs} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} />}
+      {open?.kind === 'filter' && (
+        <FilterPopup jobs={jobsNear(feed.jobs, near)} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
+      )}
+      {open?.kind === 'near' && (
+        <CitySheet
+          cities={pickCities}
+          home={near ? { label: near.label, lat: near.lat, lng: near.lng } : null}
+          radiusKm={near?.km ?? DEFAULT_REACH}
+          onHome={h => setNear({ label: h.label, lat: h.lat, lng: h.lng, km: near?.km ?? DEFAULT_REACH })}
+          onRadius={reach => {
+            if (reach === null) { setNear(null); setOpen(null) }
+            else if (near) setNear({ ...near, km: reach })
+          }}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </div>
   )
 }

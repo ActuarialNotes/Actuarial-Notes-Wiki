@@ -6,7 +6,10 @@ import {
   viewSignature,
   conceptGraphHref,
   adjacency,
+  attachQuestions,
   buildKnowledgeGraph,
+  nodeKind,
+  nodeTitle,
   convexHull,
   gatherGroups,
   graphGroups,
@@ -100,6 +103,31 @@ describe('nodesInView', () => {
     expect(nodesInView({ ...base, resources: true, view: 'learned', picked: [] }).nodes).toEqual([0, 2])
     const lonely = ['Concepts/A.md', 'Resources/Books/Alone.md']
     expect(nodesInView({ ...base, paths: lonely, adj: [[], []], resources: true, view: 'everything', picked: [] }).nodes).toEqual([0])
+  })
+
+  it('adds a question only where it tags a concept in scope', () => {
+    // 4 a question on A, 5 a question on B and C, 6 a question on C alone
+    const qp = [...paths, 'questions/q1.md', 'questions/q2.md', 'questions/q3.md']
+    const qadj = adjacency(7, [...links, 0, 4, 1, 5, 2, 5, 2, 6])
+    const qbase = { ...base, paths: qp, adj: qadj, levels: [...levels, 'new', 'new', 'new'] as MasteryState[] }
+    expect(nodesInView({ ...qbase, view: 'exam', picked: [X] }).nodes).toEqual([0, 1])
+    expect(nodesInView({ ...qbase, questions: true, view: 'exam', picked: [X] }).nodes).toEqual([0, 1, 4, 5])
+    const all = nodesInView({ ...qbase, questions: true, view: 'everything', picked: [X] })
+    expect(all.nodes).toEqual([0, 1, 2, 4, 5, 6])
+    expect([...all.faded].sort()).toEqual([2, 6])
+    // An exam's map keeps to its own bank.
+    expect(nodesInView({ ...qbase, questions: true, questionOk: i => i !== 5, view: 'exam', picked: [X] }).nodes).toEqual([0, 1, 4])
+  })
+
+  it('with the concepts off, draws their resources and questions alone, joined by concept', () => {
+    const qp = [...paths, 'questions/q1.md', 'questions/q2.md']
+    const qadj = adjacency(6, [...links, 1, 4, 1, 5])
+    const qbase = { ...base, paths: qp, adj: qadj, levels: [...levels, 'new', 'new'] as MasteryState[] }
+    const v = nodesInView({ ...qbase, resources: true, questions: true, concepts: false, view: 'exam', picked: [X] })
+    expect(v.nodes).toEqual([3, 4, 5])
+    // B's resource and its other question hang off its first question.
+    expect(v.via).toEqual([4, 3, 4, 5])
+    expect(edgesInView(links, 6, v.nodes, v.via).links).toEqual([4, 3, 4, 5])
   })
 
   it('reads the view off the URL, By exam by default', () => {
@@ -248,5 +276,28 @@ describe('viewSignature', () => {
     expect(viewSignature([1, 2], true, 3)).toBe(viewSignature([1, 2], true, 3))
     expect(viewSignature([1, 2], true, 3)).not.toBe(viewSignature([1, 2], false, 3))
     expect(viewSignature([1, 2], true, 3)).not.toBe(viewSignature([1, 3], true, 3))
+  })
+})
+
+describe('attachQuestions', () => {
+  const base = { paths: ['Concepts/A.md', 'Concepts/B.md', 'Resources/Books/R.md'], x: [0, 100, 50], y: [0, 0, 50], links: [0, 1], dir: [1] }
+
+  it('appends each question after the pages, linked to its concepts and placed beside them', () => {
+    const g = attachQuestions(base, [
+      { path: 'questions/q2.md', title: 'Question 2', exam: 'Probability', concepts: ['A', 'B'] },
+      { path: 'questions/q1.md', title: 'Question 1', exam: 'Probability', concepts: ['a'] },
+      { path: 'questions/q3.md', title: 'Question 3', exam: 'Probability', concepts: ['Nowhere'] },
+    ])
+    expect(g.paths).toEqual([...base.paths, 'questions/q1.md', 'questions/q2.md'])
+    expect(g.links).toEqual([0, 1, 0, 3, 0, 4, 1, 4])
+    expect(g.dir).toEqual([1, 2, 2, 2])
+    expect(nodeKind(g.paths[3])).toBe('question')
+    expect(nodeTitle(g, 4)).toBe('Question 2')
+    expect(nodeTitle(g, 0)).toBe('A')
+    // q1 beside A; q2 between A and B
+    expect(Math.hypot(g.x[3], g.y[3])).toBeLessThan(10)
+    expect(Math.abs(g.x[4] - 50)).toBeLessThan(10)
+    // The pages keep their places.
+    expect(g.x.slice(0, 3)).toEqual(base.x)
   })
 })

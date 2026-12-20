@@ -13,7 +13,7 @@
 // view settles, until the reader pans or zooms. Colours are read off the
 // theme's tokens, so light and dark both follow.
 
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import type { MasteryState } from '@/lib/mastery'
 import {
   ALPHA_MIN,
@@ -24,8 +24,8 @@ import {
   groupAnchors,
   groupPull,
   nodeKind,
-  nodeName,
   nodeRadius,
+  nodeTitle,
   ringPositions,
   settleStep,
   spread,
@@ -157,11 +157,14 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
   live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis }
   live.current.follow = follow ?? -1
   live.current.dirty = true
+  // Each node's links to pages, questions not counted: a concept is sized as a page, however many questions it has.
+  const pageLinks = useMemo(() => Uint16Array.from(adj, (ns, i) =>
+    nodeKind(data.paths[i]) === 'question' ? 1 : ns.reduce((n, j) => n + (nodeKind(data.paths[j]) === 'question' ? 0 : 1), 0)), [adj, data])
   // A node's half-width: by its links, or, while an analysis is shown, by its score.
   const radiusOf = useCallback((i: number) => {
     const em = live.current.props.emphasis
-    return em ? nodeRadius(4) * (0.45 + 2.2 * Math.sqrt(em.score[i])) : nodeRadius(adj[i].length)
-  }, [adj])
+    return em ? nodeRadius(4) * (0.45 + 2.2 * Math.sqrt(em.score[i])) : nodeRadius(pageLinks[i])
+  }, [pageLinks])
 
   if (!live.current.sim || live.current.sim.x.length !== data.paths.length) {
     const n = data.paths.length
@@ -405,7 +408,13 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       const dim = (focus >= 0 && !near.has(i)) || F.has(i) || (focus < 0 && FG !== null && GO[i] !== FG) || (focus < 0 && topSet !== null && !topSet.has(i))
       x.globalAlpha = dim ? 0.16 : 1
       x.setLineDash([])
-      if (nodeKind(data.paths[i]) === 'resource') {
+      const kind = nodeKind(data.paths[i])
+      if (kind === 'question') {
+        // A question: a small diamond, filled.
+        const q = Math.max(2, r * 0.75)
+        x.beginPath(); x.moveTo(cx, cy - q); x.lineTo(cx + q, cy); x.lineTo(cx, cy + q); x.lineTo(cx - q, cy); x.closePath()
+        x.fillStyle = P.ink; x.fill()
+      } else if (kind === 'resource') {
         x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2)
         x.fillStyle = P.ground; x.fill()
         x.strokeStyle = P.ink; x.lineWidth = 1.5; x.stroke()
@@ -474,7 +483,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       if (drawn >= (focus >= 0 || FG !== null || EM ? 16 : 8)) break
       const lead = i === focus || i === sel
       const r = Math.max(2.5, radiusOf(i) * k * 0.9)
-      const text = nodeName(data.paths[i])
+      const text = nodeTitle(data, i)
       const cx = sx(i), ly = sy(i) + r + 16
       if (cx < 0 || ly < 0 || cx > L.width || ly > L.height) continue
       x.font = `${lead ? 700 : 500} ${lead ? 13 : 12}px Inter, system-ui, sans-serif`

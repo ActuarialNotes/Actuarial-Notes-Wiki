@@ -43,6 +43,16 @@ the switcher drops it. Exam 6's variants share one map, as they share one progre
 |---|---|---|
 | **Whole vault** | `?view=everything` | Every concept; the exam's drawn full strength, the rest faded |
 | **Resources** | `?res=1` | Resource pages as outlined circles. Only one that links a concept in view, or that one links, is drawn |
+| **Concepts** | `?concepts=0` turns it off | The concept pages. Off, the resources and questions of the view's concepts are drawn alone, each concept's joined to the first of its questions (`via` in `nodesInView`) so they still gather; Analyze is off with it |
+| **Questions** | `?questions=1` | Practice questions as small filled diamonds, each linked to the concepts its `wiki_link` tags. On an exam's map, that exam's own bank only; on the whole vault, every bank. A question with an open critical finding or `off_syllabus` is never drawn |
+
+Concepts, Resources and Questions are listed together under **Show**, each with the mark the map
+draws it in; the last one on can't be switched off. Questions are joined to the graph **after** the
+build's layout (`attachQuestions`, each beside its concepts, named by `questionName`), so the pages'
+map is the same with or without them. On a grouped map a question gathers with its first concept's
+objective (and, with the concepts off, a resource does too). A question's card says *Practice
+question* and its button, **Open question**, goes to its own page (`/wiki/question/<id>`). A
+concept's size and the centrality analysis count pages only, never questions.
 
 An old `?view=learned` link opens the exam's map.
 

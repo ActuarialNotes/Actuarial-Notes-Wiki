@@ -29,7 +29,7 @@ import { buildZip } from './src/lib/xlsx'
 import { VAULT_MEDIA_DIR, vaultMediaUrl } from './src/lib/vaultAssets'
 import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
-import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questionMarkdown, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
+import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
 import { filterQuestions, type Question } from './src/lib/parser'
 import { parseAllQuestions } from './src/lib/questionParser'
 import { contentPathFromVerification } from './src/lib/verification'
@@ -37,7 +37,7 @@ import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
 import { buildTeamMedia } from './src/lib/teamMedia'
-import { buildKnowledgeGraph, layoutGraph, type GraphPage } from './src/lib/knowledgeGraph'
+import { attachQuestions, buildKnowledgeGraph, layoutGraph, type GraphPage, type GraphQuestion } from './src/lib/knowledgeGraph'
 import { buildCoverage, verificationStatusOf } from './src/lib/factCheckCoverage'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
@@ -720,7 +720,13 @@ async function collectKnowledgeGraph() {
   }
   const { paths, links, dir } = buildKnowledgeGraph(pages)
   const { x, y } = layoutGraph(paths.length, links)
-  return { paths, x, y, links, dir }
+  // The practice questions join after the layout, each beside its concepts, so the
+  // pages' map is the same with them or without. A question no quiz may serve
+  // (an open critical finding) or no syllabus covers is left off.
+  const questions: GraphQuestion[] = (await parseBankOnce())
+    .filter(q => hasQuestionPage(q) && !q.off_syllabus)
+    .map(q => ({ path: `questions/${q.id}.md`, title: questionName(q), exam: q.exam, concepts: questionConcepts(q) }))
+  return attachQuestions({ paths, x, y, links, dir }, questions)
 }
 
 function knowledgeGraphPlugin(): Plugin {

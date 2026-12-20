@@ -46,6 +46,8 @@ const buildEnv = {
   VITE_TOOLS_PREVIEW: 'on',
   // Classes with Ami are open to one approved account; the suite opens them (`CLASSES_OPEN_TO_ALL`).
   VITE_CLASSES_PREVIEW: 'on',
+  // The resume builder is hidden from Jobs for now (`RESUME_ENABLED`); the suite opens it.
+  VITE_RESUME_PREVIEW: 'on',
 }
 
 export default defineConfig({

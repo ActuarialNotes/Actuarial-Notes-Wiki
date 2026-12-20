@@ -55,6 +55,7 @@ import {
   newJobs, readJobList, readerExams, readyJobs, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, sortChoices, sortJobs, spinCity, suggestedFilter, suggestionLine,
   writeJobList, type JobFit, type JobListState, type JobSort, type JobTab, type JobsNear, type ReaderExams,
 } from '@/lib/jobsDiscover'
+import { RESUME_ENABLED } from '@/lib/featureFlags'
 import { savedAsPosting, savedList, savedStatus } from '@/lib/jobsSaved'
 
 /** The body that sets an exam, by progress key. */
@@ -510,7 +511,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
         </dl>
         <p className="px-1 text-sm">The full posting, with how to apply, is on {host}.</p>
         <ListPanel>
-          <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />
+          {RESUME_ENABLED && <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />}
           {status === 'applied' && <ListRow title="Take it off Applied" onClick={() => onStatus('removed')} data-testid="job-unapply" />}
         </ListPanel>
       </div>
@@ -905,7 +906,7 @@ export default function Jobs() {
                   onClick={() => setOpen('places')}
                   data-testid="jobs-where"
                 />
-                <ListRow title="Your resume" to="/apply/jobs/resume" data-testid="jobs-resume" />
+                {RESUME_ENABLED && <ListRow title="Your resume" to="/apply/jobs/resume" data-testid="jobs-resume" />}
               </ListPanel>
             </div>
           </div>

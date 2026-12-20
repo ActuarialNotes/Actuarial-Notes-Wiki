@@ -155,7 +155,7 @@ floating buttons that each opened a popup.
   job*, and the way out as the one filled button at the foot, **Apply on <host>**. After it is
   pressed the foot asks **Did you apply?**: Yes puts the posting under Applied, Not yet saves it.
   Nothing on the page is more than the feed keeps.
-- **Where to look** and **Your resume** are the two rows at the foot of the list. With a city
+- **Where to look** and **Your resume** (while `RESUME_ENABLED` is on) are the rows at the foot of the list. With a city
   chosen, Where to look opens on that city's country. Its country is one row that unfolds every
   country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the province row
   uses too).
@@ -197,7 +197,11 @@ Signing out keeps the browser's copy. Nothing about a reader's applications is r
 
 ### Resume
 
-`/apply/jobs/resume` (`pages/Resume.tsx` over `lib/resume.ts`), the **Resume** button on the map and
+**Hidden for now** (2026-12-20): `RESUME_ENABLED` in `lib/featureFlags.ts` is off, so neither way in
+below is drawn and `/apply/jobs/resume` redirects to Jobs. The e2e build opens it
+(`VITE_RESUME_PREVIEW=on`). Nothing is deleted.
+
+`/apply/jobs/resume` (`pages/Resume.tsx` over `lib/resume.ts`), the **Your resume** row at the foot of the list and
 **Make a resume for this job** on a posting's page (`?job=<id>`). A one-page resume kept in the
 browser alone (`actuarial_resume_v1`), started with the account's name and email.
 

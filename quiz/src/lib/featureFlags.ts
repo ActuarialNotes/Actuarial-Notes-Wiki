@@ -239,6 +239,15 @@ export const TOOLS_ENABLED: boolean = true
 export const JOBS_ENABLED: boolean = true
 
 /**
+ * The **resume builder** (`/apply/jobs/resume`, pages/Resume.tsx, lib/resume.ts),
+ * hidden for now: off drops Jobs' Resume button and a posting's "Make a resume
+ * for this job" row, and sends `/apply/jobs/resume` to Jobs. Nothing is deleted.
+ * Only the e2e suite's build sets `VITE_RESUME_PREVIEW=on` (playwright.config.ts),
+ * so its flow keeps running. Re-enabling is a one-line change: set this to `true`.
+ */
+export const RESUME_ENABLED: boolean = JOBS_ENABLED && import.meta.env.VITE_RESUME_PREVIEW === 'on'
+
+/**
  * Tools and Data Sources open to every viewer, rather than to
  * `TOOLS_APPROVED_EMAILS` alone (`canUseTools` in `lib/toolsAccess.ts`): the
  * Tools card on Apply, the search's Tools tab, `/tools…` and `/data-sources…`.

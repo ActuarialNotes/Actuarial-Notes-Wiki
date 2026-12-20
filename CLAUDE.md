@@ -606,7 +606,7 @@ before touching that area**:
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
   Nationwide) is never guessed onto it: one its source calls remote is under **Remote** (with any remote posting, `remoteJobs`), the rest under **Not on the map**. **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
-  (`data/jobPlaces.ts`). **Spin**, **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
+  (`data/jobPlaces.ts`). **Spin**, **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`; hidden for now behind `RESUME_ENABLED`, its address sent to Jobs, open only in the e2e build, `VITE_RESUME_PREVIEW=on`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
   Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
   `lib/jobsTags.test.ts`, `lib/jobsDiscover.test.ts`, `lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,
   `e2e/apply.spec.ts`.

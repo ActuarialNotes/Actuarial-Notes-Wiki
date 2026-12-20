@@ -11,7 +11,7 @@
 
 import { Fragment, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BadgeCheck, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
+import { BadgeCheck, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
@@ -34,7 +34,7 @@ import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
-  AREA_LABEL, LEVEL_LABEL, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
+  AREA_LABEL, LEVEL_LABEL, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
   placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
@@ -194,10 +194,17 @@ function PostingPopup({ job, sources, readerExams: mine, onClose, back }: { job:
   )
 }
 
-/** The filter: one level and one practice area, each choice with how many postings it would leave. */
-function FilterPopup({ jobs, filter, onChange, onClose }: { jobs: readonly JobPosting[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void }) {
+/** The filter: one level, practice area, province or state and company, each choice with how many postings it would leave. */
+function FilterPopup({ jobs, sources, filter, onChange, onClose }: { jobs: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void }) {
   const counts = filterCounts(jobs, filter)
   const regions = regionCounts(jobs, filter)
+  const companies = companyCounts(jobs, filter)
+  // Each company led by its logo, read off one of its postings.
+  const companyLogo = (company: string) => {
+    const job = jobs.find(j => j.employer === company)
+    const seller = job ? postingLogo(job, postingFrom(job, sources)) : { name: company, short: company.slice(0, 2).toUpperCase() }
+    return <SellerLogo seller={seller} size="sm" className="shrink-0" />
+  }
   const shown = filterJobs(jobs, filter).length
   const chip = (on: boolean, label: string, count: number | null, onClick: () => void, testId: string) => (
     <button type="button" aria-pressed={on} className={inkChip(on, 'gap-1.5')} onClick={onClick} data-testid={testId}>
@@ -232,6 +239,20 @@ function FilterPopup({ jobs, filter, onChange, onClose }: { jobs: readonly JobPo
             ]}
             onPick={region => onChange({ ...filter, region })}
             testId="jobs-region"
+          />
+        </section>
+      )}
+      {companies.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <FoldPicker
+            name="Company"
+            value={filter.company ?? null}
+            options={[
+              { value: null, label: foldLabel(<Building2 className="h-5 w-5 shrink-0" aria-hidden />, 'Any company'), count: filterJobs(jobs, { ...filter, company: null }).length },
+              ...companies.map(c => ({ value: c.company, label: foldLabel(companyLogo(c.company), c.company), count: c.count })),
+            ]}
+            onPick={company => onChange({ ...filter, company })}
+            testId="jobs-company"
           />
         </section>
       )}
@@ -397,14 +418,14 @@ export default function Jobs() {
   const [open, setOpen] = useState<Open>(null)
   const [params, setParams] = useSearchParams()
   const filter = readJobFilter(params)
-  const filtered = !!(filter.level || filter.area || filter.region)
+  const filtered = !!(filter.level || filter.area || filter.region || filter.company)
   const setFilter = (f: JobFilter) => setParams(writeJobFilter(params, f), { replace: true })
 
   // The reader's own exams (and designations held), which each posting is held against.
   const progressRows = useContext(ExamProgressContext)?.examRows
   const designations = useExamCredits().record.designations
   const exams = useMemo(() => readerExams(progressRows ?? [], designations), [progressRows, designations])
-  const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area, filter.region]) // eslint-disable-line react-hooks/exhaustive-deps
+  const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area, filter.region, filter.company]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // New since the last visit: the ids seen before this visit, read once; this visit's are kept for the next.
   const [seenBefore] = useState(loadSeenJobs)
@@ -596,7 +617,7 @@ export default function Jobs() {
         <PostingsPopup title="New since your last visit" jobs={fresh} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
       )}
       {open?.kind === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} onClose={() => setOpen(null)} />}
-      {open?.kind === 'filter' && <FilterPopup jobs={feed.jobs} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} />}
+      {open?.kind === 'filter' && <FilterPopup jobs={feed.jobs} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} />}
     </div>
   )
 }

@@ -316,13 +316,14 @@ export function postingsCount(jobs: number, cities: number): string {
 // ── Filters ─────────────────────────────────────────────────────────────────
 
 /**
- * What the map shows: one level, one area and one province or state, or every
- * one (null). Rides the address as `?level=&area=&region=`; a region is its
- * country and code, `CA-ON`, `US-IL`.
+ * What the map shows: one level, one area, one province or state and one
+ * company, or every one (null). Rides the address as
+ * `?level=&area=&region=&company=`; a region is its country and code, `CA-ON`,
+ * `US-IL`, and a company the employer's name as the source writes it.
  */
-export interface JobFilter { level: JobLevel | null; area: JobArea | null; region: string | null }
+export interface JobFilter { level: JobLevel | null; area: JobArea | null; region: string | null; company?: string | null }
 
-export const NO_FILTER: JobFilter = { level: null, area: null, region: null }
+export const NO_FILTER: JobFilter = { level: null, area: null, region: null, company: null }
 
 /** Canada's provinces and territories and the US states (and DC), by the code a city's label ends in. */
 const REGION_NAMES: Readonly<Record<'CA' | 'US', Readonly<Record<string, string>>>> = {
@@ -372,13 +373,31 @@ export function regionCounts(jobs: readonly JobPosting[], filter: JobFilter): { 
     .sort((a, b) => Number(b.region.startsWith('CA')) - Number(a.region.startsWith('CA')) || a.name.localeCompare(b.name))
 }
 
+/**
+ * The employers postings are from, the most postings first (ties by name), each
+ * with how many the other filters leave. A recruiter's posting that names no
+ * employer is under none. A company chosen that the other filters empty stays
+ * listed, at 0, so the choice can be seen and undone.
+ */
+export function companyCounts(jobs: readonly JobPosting[], filter: JobFilter): { company: string; count: number }[] {
+  const kept = filterJobs(jobs, { ...filter, company: null })
+  const counts = new Map<string, number>()
+  for (const job of kept) if (job.employer) counts.set(job.employer, (counts.get(job.employer) ?? 0) + 1)
+  if (filter.company && !counts.has(filter.company)) counts.set(filter.company, 0)
+  return [...counts]
+    .map(([company, count]) => ({ company, count }))
+    .sort((a, b) => b.count - a.count || a.company.localeCompare(b.company))
+}
+
 /** The filter an address asks for; an unknown value is no filter. */
 export function readJobFilter(params: URLSearchParams): JobFilter {
   const level = params.get('level'), area = params.get('area'), region = params.get('region')
+  const company = params.get('company')?.trim().slice(0, 120)
   return {
     level: LEVELS.includes(level as JobLevel) ? level as JobLevel : null,
     area: AREAS.includes(area as JobArea) ? area as JobArea : null,
     region: region && regionName(region) ? region : null,
+    company: company || null,
   }
 }
 
@@ -388,16 +407,18 @@ export function writeJobFilter(params: URLSearchParams, filter: JobFilter): URLS
   if (filter.level) next.set('level', filter.level); else next.delete('level')
   if (filter.area) next.set('area', filter.area); else next.delete('area')
   if (filter.region) next.set('region', filter.region); else next.delete('region')
+  if (filter.company) next.set('company', filter.company); else next.delete('company')
   return next
 }
 
 /**
  * The postings a filter keeps. A posting whose words name no area is kept only
- * with no area chosen; one with no city (Remote) only with no region chosen.
+ * with no area chosen; one with no city (Remote) only with no region chosen;
+ * one naming no employer only with no company chosen.
  */
 export function filterJobs(jobs: readonly JobPosting[], filter: JobFilter): JobPosting[] {
   return jobs.filter(j => (!filter.level || j.tags.level === filter.level) && (!filter.area || j.tags.area === filter.area)
-    && (!filter.region || inRegion(j, filter.region)))
+    && (!filter.region || inRegion(j, filter.region)) && (!filter.company || j.employer === filter.company))
 }
 
 /** How many postings each choice would leave, the other filter applied. */
@@ -407,9 +428,9 @@ export function filterCounts(jobs: readonly JobPosting[], filter: JobFilter): { 
   return { level, area }
 }
 
-/** The filter button's words: "Filter", or what is chosen ("Entry level · Life · Ontario"). */
+/** The filter button's words: "Filter", or what is chosen ("Entry level · Life · Ontario · Intact"). */
 export function filterLabel(filter: JobFilter): string {
-  const parts = [filter.level && LEVEL_LABEL[filter.level], filter.area && AREA_LABEL[filter.area], filter.region && regionName(filter.region)].filter(Boolean)
+  const parts = [filter.level && LEVEL_LABEL[filter.level], filter.area && AREA_LABEL[filter.area], filter.region && regionName(filter.region), filter.company].filter(Boolean)
   return parts.length ? parts.join(' · ') : 'Filter'
 }
 

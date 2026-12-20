@@ -78,7 +78,11 @@ dropped before the answer is sent), or the same title, employer and place.
 - **Filter** (a floating button) picks one level and one practice area, each choice showing how many
   postings it would leave (`filterCounts`). The filter rides the address (`?level=&area=`) and
   narrows the map, the city lists and Off the map alike. A posting whose words name no area shows
-  only with no area chosen.
+  only with no area chosen. Its **Province or state** row (Canada's provinces and the US states the
+  postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only that region's
+  cities; a posting with no city (Remote) shows only with no region chosen.
+- **Where to look**'s country is one row that unfolds every country with how many places serve it
+  (`FoldPicker` in `pages/Jobs.tsx`, which the province row uses too).
 - A city's popup opens on a **photo of the city**, its credit small under it (see *Pictures*). Each
   posting's row leads with **who it is from**, as a logo, then its title, its tags on one line
   (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", and when it was posted.

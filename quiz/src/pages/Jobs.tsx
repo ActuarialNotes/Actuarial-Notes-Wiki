@@ -11,14 +11,15 @@
 
 import { Fragment, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BadgeCheck, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
+import { BadgeCheck, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
-import { inkChip } from '@/components/ui/ink'
+import { INK_MENU_VALUE, inkChevron, inkChip, inkMenuItem } from '@/components/ui/ink'
+import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { SellerLogo } from '@/components/store/SellerLogo'
@@ -34,7 +35,7 @@ import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
   AREA_LABEL, LEVEL_LABEL, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  placeCountries, placesCountry, postedLabel, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
@@ -196,6 +197,7 @@ function PostingPopup({ job, sources, readerExams: mine, onClose, back }: { job:
 /** The filter: one level and one practice area, each choice with how many postings it would leave. */
 function FilterPopup({ jobs, filter, onChange, onClose }: { jobs: readonly JobPosting[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void }) {
   const counts = filterCounts(jobs, filter)
+  const regions = regionCounts(jobs, filter)
   const shown = filterJobs(jobs, filter).length
   const chip = (on: boolean, label: string, count: number | null, onClick: () => void, testId: string) => (
     <button type="button" aria-pressed={on} className={inkChip(on, 'gap-1.5')} onClick={onClick} data-testid={testId}>
@@ -219,6 +221,20 @@ function FilterPopup({ jobs, filter, onChange, onClose }: { jobs: readonly JobPo
           {(Object.keys(AREA_LABEL) as JobArea[]).map(a => chip(filter.area === a, AREA_LABEL[a], counts.area[a], () => onChange({ ...filter, area: a }), `jobs-area-${a}`))}
         </div>
       </section>
+      {regions.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <FoldPicker
+            name="Province or state"
+            value={filter.region}
+            options={[
+              { value: null, label: everywhere, count: filterJobs(jobs, { ...filter, region: null }).length },
+              ...regions.map(r => ({ value: r.region, label: foldLabel(flag(r.region.slice(0, 2)), r.name), count: r.count })),
+            ]}
+            onPick={region => onChange({ ...filter, region })}
+            testId="jobs-region"
+          />
+        </section>
+      )}
       <PopupFoot>
         <Button size="main" className="w-full" onClick={onClose} data-testid="jobs-filter-show">
           Show {shown} {shown === 1 ? 'job' : 'jobs'}
@@ -251,6 +267,43 @@ function countryChoices(reader: string): string[] {
 }
 
 /**
+ * One choice as one row: the choice made, and a tap unfolds every option under
+ * it, each with its count. Where to look's country and the filter's province
+ * or state use it: a row of chips scrolled sideways hid most of them off the
+ * edge of a phone.
+ */
+interface FoldOption { value: string | null; label: ReactNode; count: number }
+
+function FoldPicker({ name, value, options, onPick, testId }: { name: string; value: string | null; options: readonly FoldOption[]; onPick: (value: string | null) => void; testId: string }) {
+  const [open, setOpen] = useState(false)
+  const chosen = options.find(o => o.value === value) ?? options[0]
+  return (
+    <div className="overflow-hidden rounded-[22px] border border-border" data-testid={`${testId}-picker`}>
+      <button type="button" aria-expanded={open} aria-controls={testId} onClick={() => setOpen(o => !o)} className={inkMenuItem(false)} data-testid={`${testId}-toggle`}>
+        <span className="shrink-0 text-[15px] font-normal">{name}</span>
+        <span className="flex min-w-0 flex-1 items-center justify-end gap-2">{chosen.label}</span>
+        <ChevronDown className={inkChevron(open)} aria-hidden />
+      </button>
+      {open && (
+        <div role="group" aria-label={name} id={testId} className="divide-y divide-border border-t border-border" data-testid={testId}>
+          {options.map(o => (
+            <button key={o.value ?? 'all'} type="button" aria-pressed={value === o.value} onClick={() => { onPick(o.value); setOpen(false) }} className={inkMenuItem(value === o.value)}>
+              {o.label}
+              <span className={INK_MENU_VALUE}>{o.count}</span>
+              <span className="flex w-5 shrink-0 justify-center">{value === o.value && <CheckMark className="h-5 w-5" />}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const foldLabel = (lead: ReactNode, text: string) => <>{lead}<span className="min-w-0 flex-1 truncate">{text}</span></>
+const everywhere = foldLabel(<Globe2 className="h-5 w-5 shrink-0" aria-hidden />, 'Everywhere')
+const flag = (country: string) => <span aria-hidden className="w-5 shrink-0 text-center text-lg leading-none">{countryFlag(country)}</span>
+
+/**
  * The career centres, boards and recruiters, each going out to its own site.
  * It opens on the reader's country (the one Get a copy keeps, guessed from the
  * time zone) when a place names it, and a row of countries changes it.
@@ -281,14 +334,17 @@ function WhereToLookPopup({ body, onClose }: { body: string | null; onClose: () 
         />
         <button type="button" aria-pressed={students} className={inkChip(students, 'h-11')} onClick={() => setStudents(s => !s)} data-testid="jobs-places-students">Students</button>
       </div>
-      <div role="group" aria-label="Country" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" data-no-swipe data-testid="jobs-places-country">
-        <button type="button" aria-pressed={country === null} className={inkChip(country === null)} onClick={() => setCountry(null)}>Everywhere</button>
-        {choices.map(code => (
-          <button key={code} type="button" aria-pressed={country === code} className={inkChip(country === code)} onClick={() => setCountry(code)}>
-            <span aria-hidden>{countryFlag(code)}</span>{copyCountry(code).name}
-          </button>
-        ))}
-      </div>
+      <FoldPicker
+        name="Country"
+        value={country}
+        options={[null, ...choices].map(code => ({
+          value: code,
+          label: code === null ? everywhere : foldLabel(flag(code), copyCountry(code).name),
+          count: visiblePlaces(JOB_PLACES, { country: code, students, body, query }).length,
+        }))}
+        onPick={setCountry}
+        testId="jobs-places-country"
+      />
       {groups.length === 0 && <p className="px-1 text-[15px]" data-testid="jobs-places-none">No place matches.</p>}
       {groups.map(group => (
         <section key={group.kind} className="flex flex-col gap-2" data-testid={`jobs-${group.kind}`}>
@@ -341,14 +397,14 @@ export default function Jobs() {
   const [open, setOpen] = useState<Open>(null)
   const [params, setParams] = useSearchParams()
   const filter = readJobFilter(params)
-  const filtered = !!(filter.level || filter.area)
+  const filtered = !!(filter.level || filter.area || filter.region)
   const setFilter = (f: JobFilter) => setParams(writeJobFilter(params, f), { replace: true })
 
   // The reader's own exams (and designations held), which each posting is held against.
   const progressRows = useContext(ExamProgressContext)?.examRows
   const designations = useExamCredits().record.designations
   const exams = useMemo(() => readerExams(progressRows ?? [], designations), [progressRows, designations])
-  const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area]) // eslint-disable-line react-hooks/exhaustive-deps
+  const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area, filter.region]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // New since the last visit: the ids seen before this visit, read once; this visit's are kept for the next.
   const [seenBefore] = useState(loadSeenJobs)
@@ -371,7 +427,8 @@ export default function Jobs() {
   const lastSpin = useRef<string | null>(null)
   const spinTimer = useRef<number | null>(null)
   useEffect(() => () => { if (spinTimer.current !== null) window.clearTimeout(spinTimer.current) }, [])
-  const cities = useMemo(() => jobCities(jobs), [jobs])
+  // With a province or state chosen, only its cities are marked (a posting in two places keeps its other city off the map).
+  const cities = useMemo(() => jobCities(jobs).filter(c => !filter.region || regionOf({ label: c.home.label, country: c.home.country ?? '' }) === filter.region), [jobs, filter.region])
   const elsewhere = useMemo(() => unplacedJobs(jobs), [jobs])
   const placed = jobs.length - elsewhere.length
   const spin = () => {

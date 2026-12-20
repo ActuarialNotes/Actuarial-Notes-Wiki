@@ -999,8 +999,10 @@ phone has no pointer over a link before the tap.
 The one exception to "lucide only": a check is not decoration, it is a verdict — *this is
 done*, or *this is picked* — and the app draws exactly one of them, `components/CheckMark.tsx`.
 It is a **filled disc with the tick cut out of it**, not lucide's `Check` / `CheckCircle2`
-(whose tick is a drawn stroke). The tick is genuinely void: the disc is masked, so whatever
-the mark sits on shows through it. That is what lets the same mark ride a card, a tinted
+(whose tick is a drawn stroke). The tick is genuinely void: the disc and the tick's outline
+are one path filled even-odd, so whatever the mark sits on shows through it. It is geometry,
+not a mask: a mask image is rasterised at the mark's small size in Safari and blurs when
+scaled (the results' level-up tick, zoomed in, read as a smudge). That is what lets the same mark ride a card, a tinted
 row, a pill or an overhung corner without carrying a background of its own — and it is why
 the old "green circle, white tick" pattern is gone, since a white tick is only invisible
 against one surface.

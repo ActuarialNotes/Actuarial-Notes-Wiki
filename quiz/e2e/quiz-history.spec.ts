@@ -111,16 +111,19 @@ test('Today has a Quiz history card', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(overlay).toHaveCount(0)
 
-  // A wide screen: the last quizzes, each opening its results again.
+  // A wide screen draws the same tile, opening the history over Today.
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/dashboard')
-  const panel = page.getByTestId('today-quiz-history-panel')
-  await expect(panel.getByTestId('today-quiz-history-entry')).toHaveCount(2, { timeout: 30_000 })
-  await expect(panel).toContainText('1 of 3')
-  await panel.scrollIntoViewIfNeeded()
+  const wide = page.getByTestId('today-quiz-history')
+  await expect(wide).toHaveAttribute('aria-label', 'Quiz history: 2 quizzes in 30 days, 70% of points kept', { timeout: 30_000 })
+  await wide.scrollIntoViewIfNeeded()
   await page.screenshot({ path: 'test-results/today-quiz-history-wide.png' })
-  await panel.getByTestId('today-quiz-history-entry').first().click()
-  await expect(page.getByTestId('quiz-history-overlay').getByTestId('past-results-heading')).toBeVisible({ timeout: 30_000 })
+  await wide.click()
+  const wideOverlay = page.getByTestId('quiz-history-overlay')
+  await expect(wideOverlay.locator('[data-testid="quiz-history-entry"]:visible')).toHaveCount(2, { timeout: 30_000 })
+  // A wide screen's history is a table; a row's own button opens its results.
+  await wideOverlay.getByRole('button', { name: /^Open the results of / }).first().click()
+  await expect(wideOverlay.getByTestId('past-results-heading')).toBeVisible({ timeout: 30_000 })
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/today-quiz-history-wide-result.png' })
 })

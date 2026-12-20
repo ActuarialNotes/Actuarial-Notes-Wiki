@@ -4,10 +4,13 @@ import { test, expect } from './test'
 // is no comprehension check to pass (docs/flashcard-collection.md). This walks
 // that path signed out: the pre-quiz list names the concepts it could level up (as
 // text, opening nothing), a right answer levels them up, and the
-// results screen's ceremony plays the collect animation for them — two
-// concepts, so both cards trace in one grid — and Continue closes it.
+// results screen's ceremony plays the collect animation for them, and
+// Continue closes it.
 //
 // p-004 links Independent Events and Probability Addition Rule; its answer is A.
+// A right answer gives its main concept, Independent Events, a full point (Level 1,
+// collected) and Probability Addition Rule half of one, since ten questions mainly
+// test that (lib/masteryCredit.ts): one card is collected.
 test.describe('flashcard collection', () => {
   // The suite resolves animations instantly; this one is about the animation.
   test.use({ reducedMotion: 'no-preference' })
@@ -29,12 +32,13 @@ test.describe('flashcard collection', () => {
     await page.getByRole('button', { name: /Finish Quiz/i }).click()
 
     await expect(page).toHaveURL(/\/review/)
-    // Both cards trace in and land collected; the title then names the run and
-    // Continue appears under the cards (there is no second list: the results
-    // page behind lists every level-up).
+    // The card traces in and lands collected; the title then says so and
+    // Continue appears under it (there is no second list: the results page
+    // behind lists every level-up).
     const ceremony = page.getByRole('dialog', { name: 'Concepts levelled up' })
-    await expect(ceremony.getByRole('img', { name: /: Collected$/ })).toHaveCount(2)
-    await expect(ceremony.getByRole('heading', { name: '2 concepts levelled up' })).toBeVisible()
+    await expect(ceremony.getByRole('img', { name: /: Collected$/ })).toHaveCount(1)
+    await expect(ceremony.getByRole('img', { name: /Independent Events/ })).toHaveCount(1)
+    await expect(ceremony.getByRole('heading', { name: 'Card collected' })).toBeVisible()
     await ceremony.getByRole('button', { name: 'Continue' }).click()
     await expect(ceremony).toHaveCount(0)
   })

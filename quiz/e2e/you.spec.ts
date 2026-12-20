@@ -321,8 +321,9 @@ test.describe('You, on a phone', () => {
 
   test('a change to the app: a notice on Today, a dot on the profile button, and the notifications to read again', async ({ page }) => {
     await account(page)
-    // The account dates from January; the change is announced on December 18.
-    await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
+    // The account dates from January; the change is announced on December 18. The day is
+    // that one, so the changes announced after it don't come first on Today.
+    await page.clock.setFixedTime(new Date('2026-12-18T10:00:00Z'))
     await page.goto('/dashboard')
     const notice = page.getByTestId('notification-notice')
     await expect(notice).toContainText('Levels now move only for what a question tests', { timeout: 30_000 })

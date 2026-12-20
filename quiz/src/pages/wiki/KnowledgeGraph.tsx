@@ -35,6 +35,8 @@ import type { MasteryState } from '@/lib/mastery'
 import {
   adjacency,
   edgesInView,
+  examGroups,
+  examObjectiveGroups,
   graphGroups,
   groupIndex,
   isLearned,
@@ -72,6 +74,7 @@ import {
 } from '@/lib/graphCentrality'
 import { revealLine, type RevealFrame } from '@/lib/analysisReveal'
 import { cn } from '@/lib/utils'
+import { TRACKS } from '@/data/tracks'
 
 interface ExamChoice {
   key: string
@@ -89,6 +92,19 @@ const TOP_BUTTON = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-
 
 /** The graph's address as last left, with the exam in focus then: a plain link back returns to it. */
 const PLACE_KEY = 'actuarial_knowledge_graph_place'
+
+/**
+ * Each requirement's place on the credential ladder: where it first appears
+ * walking the tracks in order (every exam we cover first, P before FM). The
+ * whole knowledge base's groups go in this order, so a concept is in the
+ * earliest exam that names it.
+ */
+const LADDER = (() => {
+  const m = new Map<string, number>()
+  for (const t of TRACKS) for (const sec of t.sections) for (const item of sec.items) if (!m.has(item.id)) m.set(item.id, m.size)
+  return m
+})()
+const ladderRank = (key: string) => LADDER.get(key) ?? LADDER.size
 
 function readPlace(): GraphPlace | null {
   try {
@@ -154,8 +170,12 @@ export default function KnowledgeGraph() {
   )
   const exam = exams[0]
   const pickedSets = useMemo(() => vault ? [] : exams.map(e => e.nodes), [vault, exams])
-  // Learning objectives group the map only when one exam is on it.
-  const groups = useMemo(() => !vault && exams.length === 1 ? exams[0].groups : [], [vault, exams])
+  // The map's groups: one exam's learning objectives; several exams' objectives, each named with its
+  // exam; on the whole knowledge base, one group an exam (every exam's objectives would be hundreds).
+  const groups = useMemo(
+    () => vault ? examGroups([...examChoices].sort((a, b) => ladderRank(a.key) - ladderRank(b.key))) : examObjectiveGroups(exams, shortExam),
+    [vault, exams, examChoices],
+  )
   const scopeName = vault ? 'Knowledge base' : scopeLabel(exams.map(e => e.label))
   // Which exams each concept is on, when the analysis reads more than one: the exams analysed
   // that it is on, or on the whole knowledge base how many syllabi name it.
@@ -176,8 +196,8 @@ export default function KnowledgeGraph() {
   }, [vault, exams, examChoices])
   const groupOf = useMemo(() => groupIndex(groups, graph.paths.length), [groups])
   const focusGroup = readGroup(params.get('group'), groups.length)
-  // The regions are drawn on the exam's own map, which settles live; the whole vault keeps its build layout.
-  const clustered = grouping && !everything && groups.length > 1
+  // Every view is gathered into its groups: the rest of the vault, in none, rings them.
+  const clustered = grouping && groups.length > 1
 
   const levels = useMemo<MasteryState[]>(
     () => graph.paths.map(p => nodeKind(p) === 'concept' ? levelOf(nodeName(p)) : 'new'),
@@ -464,7 +484,7 @@ export default function KnowledgeGraph() {
                     onClick={() => update(p => { if (grouping) p.set('groups', '0'); else p.delete('groups') })}
                     data-testid="knowledge-graph-groups"
                   >
-                    Learning objectives
+                    {vault ? 'Group by exam' : 'Learning objectives'}
                     <SwitchMark on={grouping} />
                   </button>
                 </div>
@@ -552,7 +572,7 @@ export default function KnowledgeGraph() {
           {groups.length > 1 && (
             <div
               role="radiogroup"
-              aria-label="Learning objectives"
+              aria-label={vault ? 'Exams' : 'Learning objectives'}
               className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-6 sm:px-6"
               data-testid="knowledge-graph-group-chips"
             >

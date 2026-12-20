@@ -87,6 +87,28 @@ test.describe('knowledge graph', () => {
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
+  test('groups several exams by their objectives, and the whole knowledge base by exam', async ({ page }) => {
+    // Several exams: each exam's objectives, named with the exam.
+    await page.goto('/wiki/graph?exams=P,FM')
+    const chips = page.getByTestId('knowledge-graph-group-chips')
+    await expect(chips.getByRole('radio', { name: 'P \u00b7 General Probability' })).toBeVisible()
+    await chips.getByRole('radio', { name: /^FM \u00b7 / }).first().click()
+    await expect(page.getByTestId('knowledge-graph-foot')).toContainText('FM \u00b7')
+
+    // One exam with the whole vault drawn: its objectives still group the map.
+    await page.goto('/wiki/graph?exams=P&view=everything')
+    await expect(chips.getByRole('radio', { name: 'General Probability' })).toBeVisible()
+
+    // The whole knowledge base: one group an exam, Exam P first.
+    await page.goto('/wiki/graph?scope=vault&view=everything')
+    await expect(chips.getByRole('radio').nth(1)).toHaveText('Exam P')
+    await chips.getByRole('radio', { name: 'Exam FM', exact: true }).click()
+    await expect(page.getByTestId('knowledge-graph-foot')).toContainText('Exam FM')
+    await page.getByTestId('knowledge-graph-more').click()
+    await expect(page.getByTestId('knowledge-graph-groups')).toHaveText('Group by exam')
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
+  })
+
   test('keeps its place when the reader leaves and comes back', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P')
     await page.getByTestId('knowledge-graph-find-open').click()

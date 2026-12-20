@@ -8,7 +8,11 @@ import {
   adjacency,
   buildKnowledgeGraph,
   convexHull,
+  examGroups,
+  examObjectiveGroups,
   gatherGroups,
+  groupLayout,
+  pushOutside,
   graphGroups,
   groupAnchors,
   groupIndex,
@@ -209,6 +213,52 @@ describe('groups', () => {
     gatherGroups(s, [{ name: 'g', nodes: [0, 1] }], [[200, 200]], 0.5)
     expect([s.x[0], s.x[1], s.y[0]]).toEqual([197.5, 202.5, 200])
     expect(s.x[2]).toBe(100)
+  })
+
+  it('joins several exams\' objectives, named with their exam, a concept in the first that names it', () => {
+    const exams = [
+      { label: 'Exam P', groups: [{ name: 'Probability', nodes: [0, 1] }] },
+      { label: 'Exam FM', groups: [{ name: 'Interest', nodes: [1, 2] }, { name: 'Loans', nodes: [1] }] },
+    ]
+    const short = (l: string) => l.replace(/^Exam /, '')
+    expect(examObjectiveGroups(exams, short)).toEqual([
+      { name: 'P \u00b7 Probability', weight: undefined, nodes: [0, 1] },
+      { name: 'FM \u00b7 Interest', weight: undefined, nodes: [2] },
+    ])
+    // One exam keeps its objectives' own names.
+    expect(examObjectiveGroups(exams.slice(0, 1), short)[0].name).toBe('Probability')
+    // The whole knowledge base: one group an exam.
+    expect(examGroups(exams)).toEqual([{ name: 'Exam P', nodes: [0, 1] }, { name: 'Exam FM', nodes: [2] }])
+  })
+
+  it('packs more than eight groups so no two discs overlap, the first in the middle', () => {
+    const sizes = [40, 5, 12, 3, 30, 8, 8, 1, 20, 15, 2, 9]
+    const { anchors, room } = groupLayout(sizes, [0, 0], 100)
+    expect(anchors[0]).toEqual([0, 0])
+    for (let i = 0; i < sizes.length; i++) for (let j = i + 1; j < sizes.length; j++) {
+      expect(Math.hypot(anchors[i][0] - anchors[j][0], anchors[i][1] - anchors[j][1])).toBeGreaterThanOrEqual(room[i] + room[j])
+    }
+    expect(room[0]).toBeGreaterThan(room[1])
+  })
+
+  it('sets a few groups round a circle, each with room short of its neighbours', () => {
+    const { anchors, room } = groupLayout([10, 10, 10, 10], [0, 0], 100)
+    expect(anchors[0][1]).toBeCloseTo(-100)
+    expect(room[0] * 2).toBeLessThan(Math.hypot(anchors[0][0] - anchors[1][0], anchors[0][1] - anchors[1][1]))
+  })
+
+  it('scales a group to its room', () => {
+    const s = { x: Float64Array.from([0, 100]), y: Float64Array.from([0, 0]), vx: new Float64Array(2), vy: new Float64Array(2) }
+    gatherGroups(s, [{ name: 'g', nodes: [0, 1] }], [[0, 0]], { room: [10] })
+    expect(s.x[1] - s.x[0]).toBeCloseTo(20)
+  })
+
+  it('moves the nodes in no group onto a band outside the groups', () => {
+    const s = { x: Float64Array.from([1, 0, -5]), y: Float64Array.from([0, 2, 0]), vx: new Float64Array(3), vy: new Float64Array(3) }
+    pushOutside(s, [0, 1, 2], [0, 0], 100, 200)
+    expect(Math.hypot(s.x[0], s.y[0])).toBeCloseTo(120)
+    expect(Math.hypot(s.x[2], s.y[2])).toBeCloseTo(200)
+    expect(s.x[2]).toBeLessThan(0)
   })
 
   it('finds the convex hull', () => {

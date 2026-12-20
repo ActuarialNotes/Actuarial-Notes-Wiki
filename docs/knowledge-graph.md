@@ -69,30 +69,25 @@ concept page on the map is left out; Exam 6's pages join in order.
 
 ## 2b. Analyze: centrality
 
-Added 2026-12-19. **Analyze**, in the top row beside Find, ranks the concepts on the map by how much
-they hold it together (`lib/graphCentrality.ts`, pure and tested; `?analyze=<measure>`). A card at
-the foot (bottom right on a wide screen) offers six measures as chips, says in a sentence what the
-chosen one finds, and lists the ten highest concepts with their scores; a row picks its concept on
-the map. While it is open every square is sized by its score, the ten are named and the rest are
-dimmed. With a learning objective picked at the foot, the list is that objective's concepts.
+Added 2026-12-19, simplified 2026-12-20. **Analyze**, in the top row beside Find, opens one card at
+the foot of the map (bottom right on a wide screen) headed **Learn these first**: the ten concepts not
+learned yet (New or Forgotten, `analysisPool` with `gaps`) that most of the map leans on, ranked by
+torque (`lib/graphCentrality.ts`, pure and tested; `?analyze=<measure>`, `FIRST_METRIC`). Each row is
+the concept's level square and name; a row picks its concept on the map, and closing the concept's
+card brings the list back. A reader who has learned every concept on the map is told so. With a
+learning objective picked at the foot, the list is that objective's concepts. While the card is open
+every square is sized by its score, the ten are named and the rest are dimmed.
 
 Every measure is worked out over the pages the map shows (faded ones left out), so a concept scores
 differently on one exam's map and on the whole vault.
 
-**What is analysed** (2026-12-19) is the card's heading, "Centrality · Exam MAS-I", a menu: **Whole
-knowledge base** (`?scope=vault`: every concept, none faded, every one measured) or any set of exams
-(`?exams=MAS-I,MAS-II`, `toggleExam`; the last one stays). Several exams draw their union and name
-it in the top row and the heading (`scopeLabel`: "Exam MAS-I + MAS-II", "Exam P + 2 exams"); the
-learning objectives group the map only for one exam. With more than one exam each row says which of
-them the concept is on ("MAS-I · MAS-II"), and on the whole knowledge base how many syllabi name it
-("On 9 exams"). Changing the exam in focus drops the scope.
-
-**Only what I haven't learned** (`?gaps=1`), a switch under the sentence, narrows the ranking to the
-concepts at New or Forgotten (`analysisPool`, `isGap`): the study list of the concepts that hold the
-map together. It narrows the list, never the scores, and each row gives its place among every
-concept measured ("#3 on the map", `placeAmong`). Off, the switch's line says how many of the top ten
-are still to learn. Links run both ways except for in-degree,
-which reads which page links which (`KnowledgeGraphData.dir`, written by `buildKnowledgeGraph`).
+**Details** in the card's header (`?details=1`) opens the analysis behind the list, for a reader who
+wants it: the six measures as chips (`CENTRALITY_ABOUT`: what each finds and how to use it, with a
+*How it's worked out* fold), the scope as a menu under the title (one exam, several, or the whole
+knowledge base: `?exams=MAS-I,MAS-II`, `?scope=vault`), the *Only what I haven't learned* switch (off is
+`?gaps=0`; it is always on without Details), and on each row its rank, the reason it ranks (`rankReason`),
+a bar for its score and where it stands on the whole map or which exams name it. Turning Details off
+drops `details` and `gaps` and leaves the simple list.
 
 | Measure | Finds | Worked out |
 |---|---|---|
@@ -103,26 +98,10 @@ which reads which page links which (`KnowledgeGraphData.dir`, written by `buildK
 | **Size** | Most connected | Pages in view it links to or is linked from |
 | **Leverage** | Levers | Size × torque |
 
-**Written for a learner** (2026-12-19). The card is headed *Where to focus*, and its six chips name
-what each measure finds rather than the measure (`CENTRALITY_ABOUT`, in `CENTRALITY_METRICS`' order):
-**Start here** (torque, what Analyze opens on, `FIRST_METRIC`), **Foundations** (in-degree), **Quick
-wins** (reach efficiency), **Bridges** (betweenness), **Big levers** (leverage), **Hubs** (size). Under
-them, what that kind of concept is and what to do with the list, then a **How to use this** fold: the
-four steps, and the measure's own name and how it is worked out. Each row says *why* it ranks in facts
-a reader can check on the map (`rankReason`: "12 links · reaches 64% of the map", "Linked from 9 pages", "On 8% of shortest
-paths · 9 links") with a bar for its score against the top; the raw score is left to screen readers.
-On a phone the card is a sheet over the bottom of the map, its chips in a 3 × 2 grid so all six show;
-its handle (tapped or pulled up) or the arrows beside Close expand it to the whole screen, and pulled
-down it shrinks, then closes. One scroll holds everything under the heading.
-
-**The analysis is shown as it is worked out** (`lib/analysisReveal.ts`, pure and tested;
-`hooks/useAnalysisReveal.ts`). The measures are computed at once, but the card paces what it shows:
-a working line under the sentence names each step ("Reading 41 concepts and 104 links", "Measuring
-leverage", "Ranking concepts") over a progress line, the map's squares start small and grow to their
-scores, then the ten rows come in one at a time, each named on the map as its row is written, and the
-working line folds away. About two seconds on opening; switching measures, or changing the map, skips
-the reading and takes about one. It is heard on the desk's own cues: `loading` as it starts, a pencil
-`tick` per row, `loaded` when done. A reader who asked for less motion gets the result at once, silently.
+**The ranking is shown on the map as it is worked out** (`lib/analysisReveal.ts`,
+`hooks/useAnalysisReveal.ts`): the squares start small and grow to their scores, and the ten are named
+one at a time, on the desk's cues (`loading`, a pencil `tick` per name, `loaded`). The card's list is
+there at once. A reader who asked for less motion gets the result at once, silently.
 
 ## 3. The foot and the card
 

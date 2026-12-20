@@ -18,6 +18,7 @@ import {
   type FeedbackKind,
 } from '@/lib/feedback'
 import { cn } from '@/lib/utils'
+import { useFeedback } from '@/stores/feedback'
 import { ReadMark } from './ReadMark'
 
 // Outlined fields on the ground (style guide §13.1).
@@ -37,6 +38,7 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
   const [withPage, setWithPage] = useState(true)
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('editing')
+  const markSent = useFeedback(s => s.markSent)
 
   const draft = { kind, body, page: withPage ? page : null, email }
 
@@ -52,6 +54,7 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
       return
     }
     setStatus('sent')
+    markSent()
   }
 
   if (status === 'sent') {
@@ -63,7 +66,7 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
         </div>
         <PopupTitle id={titleId} className="text-center">Thank you</PopupTitle>
         <p className="text-center text-[16px] leading-normal" data-testid="feedback-sent">
-          We received your message{user || draft.email ? ' and will reply by email' : ''}.
+          We received your message{user || draft.email ? ' and will reply by email' : ''}.{user ? ' It’s listed under You › Your reports.' : ''}
         </p>
         <figure className="rounded-[14px] border border-border px-3.5 py-3" data-testid="feedback-sent-message">
           <figcaption className="mb-1.5 text-[13px] font-semibold">{kindLabel}</figcaption>

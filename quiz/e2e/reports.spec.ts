@@ -109,3 +109,37 @@ test('the inbox is closed to anyone who is not an admin', async ({ page }) => {
   await expect(page).toHaveURL(/\/you$/)
   await expect(page.getByTestId('you-report-inbox')).toHaveCount(0)
 })
+
+test('a reader sees their feedback beside their reports and starts a new one', async ({ page }) => {
+  await signIn(page, { rpc: { is_report_admin: () => false } })
+  await page.route(`${PLACEHOLDER}/rest/v1/content_reports*`, route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ user_id: USER_ID, ...REPORT }]) }))
+  await page.route(`${PLACEHOLDER}/rest/v1/app_feedback*`, route =>
+    route.request().method() === 'GET'
+      ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{
+          id: '20000000-0000-4000-8000-000000000001', kind: 'problem', body: 'My previous ticket isn’t displayed.',
+          page: '/you/reports', created_at: '2026-12-16T08:00:00Z', handled: false,
+        }]) })
+      : route.fulfill({ status: 201, contentType: 'application/json', body: '' }))
+
+  await page.goto('/you/reports')
+  const feedbackRow = page.getByTestId('your-feedback-row')
+  await expect(feedbackRow).toContainText('Feedback · A problem')
+  await expect(feedbackRow).toContainText('Sent')
+  // Newest first: the feedback (Dec 16) above the report (Dec 14).
+  await expect(page.locator('[data-testid^="your-"][data-testid$="-row"]').first()).toHaveAttribute('data-testid', 'your-feedback-row')
+
+  await feedbackRow.click()
+  await expect(page.getByTestId('feedback-popup')).toContainText('My previous ticket isn’t displayed.')
+  await page.keyboard.press('Escape')
+
+  await page.getByTestId('your-reports-new').click()
+  await expect(page.getByTestId('new-report')).toBeVisible()
+  await page.getByTestId('new-report-content').click()
+  await expect(page.getByTestId('new-report-page')).toContainText('Report an issue')
+  await page.keyboard.press('Escape')
+
+  await page.getByTestId('your-reports-new').click()
+  await page.getByTestId('new-report-app').click()
+  await expect(page.getByTestId('feedback-sheet')).toBeVisible()
+})

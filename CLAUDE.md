@@ -584,11 +584,17 @@ before touching that area**:
   open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
   full screen, with **one list** beside it (a column on a wide screen, a sheet with a handle over the
   globe's foot on a phone; redesigned 2026-12-20). A city is filled on the globe when one of its postings
-  names only exams the reader has passed (`strong`); a city tapped, **Remote** or **Spin** narrows the list
-  to it, and a row pointed at rings its city. The list's head is a search (`matchJobs`, `?q=`), **Near me**,
-  **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a province or state
-  — `regionOf` — and a company, riding the address); then the tabs **All / Saved / Applied** (`?list=`) and
-  the sort, For you / Newest / Nearest (`sortJobs`, `?sort=`). A row's bookmark saves it; a row opens the
+  names only exams the reader has passed (`strong`); a city tapped narrows the list to it, and a row
+  pointed at rings its city. **The reader's city** is the button at the top left, with its flag: any
+  city, with a posting or not (`lib/jobCityList.ts` over `data/jobCities.json`, written by
+  `scripts/job-cities.mjs`; never hand-edit it), or Use my location. It filters nothing: the list is
+  every posting, the nearest first, each row with its distance (`jobDistance`). **The search** is a
+  button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
+  (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
+  (`?remote=1`), **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a
+  province or state — `regionOf` — and a company, riding the address); then the tabs **All / Saved /
+  Applied** (`?list=`) and the sort, Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
+  saves it; a row opens the
   posting in the list's place (`?job=<id>`): the city's photo (`lib/jobMedia.ts`: `public/job-photos/` by
   `scripts/job-city-photos.mjs`, `public/job-logos/`), a **Your exams** card with the way to the exam left,
   its facts, and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
@@ -604,11 +610,11 @@ before touching that area**:
   Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
   board, and employers' Workday sites, whose search sits behind a bot check (never worked around: they
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
-  Nationwide) is never guessed onto it: one its source calls remote is under **Remote** (with any remote posting, `remoteJobs`), the rest under **Not on the map**. **Where to look** keeps the career centres,
+  Nationwide) is never guessed onto it: it is **Remote** (`remoteJobs`). **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
-  (`data/jobPlaces.ts`). **Spin**, **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`; hidden for now behind `RESUME_ENABLED`, its address sent to Jobs, open only in the e2e build, `VITE_RESUME_PREVIEW=on`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
+  (`data/jobPlaces.ts`). **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`; hidden for now behind `RESUME_ENABLED`, its address sent to Jobs, open only in the e2e build, `VITE_RESUME_PREVIEW=on`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
   Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
-  `lib/jobsTags.test.ts`, `lib/jobsDiscover.test.ts`, `lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,
+  `lib/jobsTags.test.ts`, `lib/jobsDiscover.test.ts`, `lib/jobCityList.test.ts`, `lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,
   `e2e/apply.spec.ts`.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice

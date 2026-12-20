@@ -294,19 +294,23 @@ export function jobsIn(jobs: readonly JobPosting[], label: string): JobPosting[]
   return jobs.filter(j => j.places.some(p => p.label === label))
 }
 
-/** The postings the map can't show: Remote, Nationwide, a region alone, a city not found. */
+/** The postings with no city: Remote, Nationwide, a region alone, a city not found. */
 export function unplacedJobs<T extends Pick<JobPosting, 'places'>>(jobs: readonly T[]): T[] {
   return jobs.filter(j => j.places.length === 0)
 }
 
-/** The postings their source calls remote, with or without an office on the map. */
-export function remoteJobs<T extends Pick<JobPosting, 'remote'>>(jobs: readonly T[]): T[] {
-  return jobs.filter(j => j.remote)
+/**
+ * A posting is remote or it has a city: one its source calls remote work (it
+ * may still name its office), and one that names no city the map has
+ * ("United States", Nationwide), which is open from anywhere the same way.
+ */
+export function isRemote(job: Pick<JobPosting, 'remote' | 'places'>): boolean {
+  return job.remote || job.places.length === 0
 }
 
-/** The postings with no city that their source doesn't call remote: "United States", a town the map doesn't have. */
-export function notOnMapJobs<T extends Pick<JobPosting, 'places' | 'remote'>>(jobs: readonly T[]): T[] {
-  return jobs.filter(j => j.places.length === 0 && !j.remote)
+/** The remote postings (`isRemote`), the order kept. */
+export function remoteJobs<T extends Pick<JobPosting, 'remote' | 'places'>>(jobs: readonly T[]): T[] {
+  return jobs.filter(isRemote)
 }
 
 /** "Posted today", "Posted yesterday", "Posted Dec 3" or, another year, "Posted Jul 31, 2025". */
@@ -337,15 +341,15 @@ export function postingFrom(job: Pick<JobPosting, 'employer' | 'source'>, source
 /**
  * The Jobs count once the postings are in: every posting, the same number the
  * filter's Show button gives, then the cities the map marks and how many are
- * remote: "118 jobs in 47 cities" when every one has a city and none is
- * remote, else "17 jobs · 10 cities · 9 remote".
+ * remote: "118 jobs in 47 cities" when none is remote, else
+ * "17 jobs · 10 cities · 9 remote".
  */
-export function postingsCount(jobs: number, cities: number, remote = 0, unplaced = 0): string {
+export function postingsCount(jobs: number, cities: number, remote = 0): string {
   if (jobs === 0) return ''
   const total = `${jobs} ${jobs === 1 ? 'job' : 'jobs'}`
   const where = `${cities} ${cities === 1 ? 'city' : 'cities'}`
-  if (remote === 0 && unplaced === 0) return `${total} in ${where}`
-  return [total, cities > 0 ? where : '', remote > 0 ? `${remote} remote` : ''].filter(Boolean).join(' · ')
+  if (remote === 0) return `${total} in ${where}`
+  return [total, cities > 0 ? where : '', `${remote} remote`].filter(Boolean).join(' · ')
 }
 
 // ── Filters ─────────────────────────────────────────────────────────────────

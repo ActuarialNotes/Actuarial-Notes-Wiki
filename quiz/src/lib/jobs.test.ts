@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   NO_FILTER, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
-  placeCountries, placesCountry, postingsCount, notOnMapJobs, remoteJobs, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postingsCount, remoteJobs, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
 
@@ -104,20 +104,17 @@ describe('the postings', () => {
     expect(jobsIn(jobs, 'New York, NY').map(j => j.id)).toEqual(['2'])
     expect(unplacedJobs(jobs).map(j => j.id)).toEqual(['3'])
   })
-  it('lists the remote postings, an office on the map or not, and the rest with no city apart', () => {
+  it('counts a posting as remote when its source says so or it names no city', () => {
     const mixed = [...jobs, posting({ id: '4', places: [], remote: true }), posting({ id: '5', places: [chicago], remote: true })]
-    expect(remoteJobs(mixed).map(j => j.id)).toEqual(['4', '5'])
-    expect(notOnMapJobs(mixed).map(j => j.id)).toEqual(['3'])
+    expect(remoteJobs(mixed).map(j => j.id)).toEqual(['3', '4', '5'])
   })
   it('counts', () => {
     expect(postingsCount(96, 47)).toBe('96 jobs in 47 cities')
     expect(postingsCount(1, 1)).toBe('1 job in 1 city')
     expect(postingsCount(0, 0)).toBe('')
-    // Every posting is counted, as the filter's Show button counts them; those with no city are named.
-    expect(postingsCount(17, 10, 9, 8)).toBe('17 jobs · 10 cities · 9 remote')
-    expect(postingsCount(2, 0, 2, 2)).toBe('2 jobs · 2 remote')
-    // A posting with no city that isn't remote: the count no longer says "in" the cities.
-    expect(postingsCount(3, 2, 0, 1)).toBe('3 jobs · 2 cities')
+    // Every posting is counted, as the filter's Show button counts them; the remote ones are named.
+    expect(postingsCount(17, 10, 9)).toBe('17 jobs · 10 cities · 9 remote')
+    expect(postingsCount(2, 0, 2)).toBe('2 jobs · 2 remote')
   })
   it('dates a posting', () => {
     const now = new Date(2026, 11, 19, 15)

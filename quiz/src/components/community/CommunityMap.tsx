@@ -121,8 +121,14 @@ export interface CommunityMapProps {
   onPickCity: (home: Home) => void
   /** Readers counted on the reader's exam and sitting, by city (presence blue, each with its count). */
   crowd?: readonly MapMark[]
-  /** The mark the list is narrowed to, ringed. */
+  /** The mark the list is narrowed to, ringed (on the globe too, by a city's label). */
   selected?: string | null
+  /**
+   * The cities (labels, as `cities` and `marks` give them) drawn as a filled
+   * dot; every other one is drawn hollow. Left out, every dot is filled.
+   * Jobs fills the cities with a posting the reader has every exam for.
+   */
+  strong?: ReadonlySet<string> | null
   /** A mark tapped: the list narrows to that city. */
   onPickMark?: (label: string) => void
   /** Classes for the zoom controls' corner, to lift them clear of a sheet laid over the map's foot. */
@@ -162,7 +168,7 @@ const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, onPickMark, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -216,10 +222,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     width: 0,
     height: 0,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, onPickMark, focus, geo, detail, graticule, mini },
+    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, focus, geo, detail, graticule, mini },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, onPickMark, focus, geo, detail, graticule, mini }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, focus, geo, detail, graticule, mini }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -767,6 +773,7 @@ type Live = {
     what: MapWhat
     crowd: readonly MapMark[]
     selected: string | null
+    strong: ReadonlySet<string> | null
     onPickMark?: (label: string) => void
     focus: MapFocus | null
     geo: Geometry | null
@@ -777,7 +784,8 @@ type Live = {
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
-  const { cities, home, radiusKm, marks, what, crowd, selected, focus, geo, detail, graticule, mini } = s.props
+  const { cities, home, radiusKm, marks, what, crowd, selected, strong, focus, geo, detail, graticule, mini } = s.props
+  const filledFor = (label: string) => !strong || strong.has(label)
   const canvas = ctx.canvas
   const style = getComputedStyle(canvas.parentElement ?? canvas)
   const ink = style.color
@@ -911,6 +919,13 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.strokeStyle = filled ? ground : ink
     ctx.stroke()
   }
+  const ring = (x: number, y: number) => {
+    ctx.beginPath()
+    ctx.arc(x, y, 9, 0, Math.PI * 2)
+    ctx.strokeStyle = ink
+    ctx.lineWidth = 2.5
+    ctx.stroke()
+  }
 
   if (focus) {
     // One place: its pin and name first, then the towns round it for bearings.
@@ -926,8 +941,9 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       if (!q) continue
       s.tips.push({ x: q[0], y: q[1], title: m.label, sub: countLine(m.count, what) })
       taken.push({ x0: q[0] - 5, x1: q[0] + 5, y0: q[1] - 5, y1: q[1] + 5 })
-      dot(q[0], q[1], mini ? 2.5 : 4)
-      place(m.label, q[0], q[1], 8, 600, 12)
+      if (m.label === selected) ring(q[0], q[1])
+      dot(q[0], q[1], mini ? 2.5 : 4, filledFor(m.label))
+      place(m.label.split(',')[0], q[0], q[1], 8, 600, 12)
     }
     if (detail && near > 0) {
       let named = 0
@@ -981,7 +997,8 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
         ctx.stroke()
         ctx.globalAlpha = 1
       }
-      dot(p.x, p.y, busy ? 3.5 : 2.5)
+      if (cities[i].home.label === selected) ring(p.x, p.y)
+      dot(p.x, p.y, busy ? 3.5 : 2.5, filledFor(cities[i].home.label))
     })
     // The busiest cities' dots are taken first, so no name covers one; then they are named, as many as fit.
     hits.forEach((p, i) => p && i < toName && taken.push({ x0: p.x - 4, x1: p.x + 4, y0: p.y - 4, y1: p.y + 4 }))
@@ -1034,15 +1051,9 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     place(homeCity, homePt[0], homePt[1], 14, 700, 14)
   }
   for (const { m, x, y } of shown) {
-    if (m.label === selected) {
-      ctx.beginPath()
-      ctx.arc(x, y, 9, 0, Math.PI * 2)
-      ctx.strokeStyle = ink
-      ctx.lineWidth = 2.5
-      ctx.stroke()
-    }
-    dot(x, y, mini ? 2.5 : 4)
-    place(m.label, x, y, 8, 600, 12)
+    if (m.label === selected) ring(x, y)
+    dot(x, y, mini ? 2.5 : 4, filledFor(m.label))
+    place(m.label.split(',')[0], x, y, 8, 600, 12)
   }
 
   // The towns round about, for bearings: a small ring and a lighter name, only where the name fits.

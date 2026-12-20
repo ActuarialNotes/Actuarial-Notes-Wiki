@@ -84,60 +84,98 @@ dropped before the answer is sent), or the same title, employer and place.
 
 ## On screen
 
-- **Near me** is the first floating button. One tap asks the browser for the reader's location and
-  settles on the city with postings nearest it (`nearestJobCity`); the map zooms in on it with a
-  250 km reach drawn round it, marks only the cities in reach and counts "12 jobs within 250 km of
-  Toronto" (`jobsNear`, `citiesNear`, `nearLine`). A posting with no city (Remote) is kept, since it is
-  open from anywhere. Once set, the button reads "Toronto · 250 km" and opens **Your city** (the
-  Community `CitySheet`): Use my location, the reach (50, 250, 1,000 km; **Anywhere** lets the place
-  go) and every city with a posting to search. Only the city and reach are kept, on this browser
-  (`actuarial_jobs_near_v1`), never the location itself. A browser that won't share one opens the
-  popup instead.
-- **Set for you**: until the reader picks a filter themselves, the map opens on the one their exams
-  suggest (`suggestedFilter`: the first of `readerLevels`, and the area when `readerAreas` names one),
-  letting go of the area, then the level, rather than leave the map empty. The Filter popup says so
-  ("Set from your exams: 2 passed, studying MAS-I"); once the reader changes it, their choice is kept
-  (`actuarial_jobs_filter_v1`, an empty one included) and opens next time, the suggestion offered as
-  *Use it*. A filter in the address always wins.
-- **Filter** (a floating button) picks one level and one practice area, each choice showing how many
-  postings it would leave (`filterCounts`). The filter rides the address (`?level=&area=`) and
-  narrows the map, the city lists and Off the map alike. A posting whose words name no area shows
-  only with no area chosen. Its **Province or state** row (Canada's provinces and the US states the
-  postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only that region's
-  cities; a posting with no city (Remote) shows only with no region chosen. Its **Company** row lists the
-  employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`); a
-  recruiter's posting that names no employer shows only with no company chosen.
-- **Where to look**'s country is one row that unfolds every country with how many places serve it
-  (`FoldPicker` in `pages/Jobs.tsx`, which the province row uses too).
-- A city's popup opens on a **photo of the city**, its credit small under it (see *Pictures*). Each
-  posting's row leads with **who it is from**, as a logo, then its title, its tags on one line
-  (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", and when it was posted.
-- A row opens the **posting's page** (`?job=<id>`, so Back closes it and it can be shared): the
-  city's photo, the logo and title, its facts as one outlined list (where, level, practice area,
-  exams, credentials, posted), an exam opening its study guide and a credential its page, and the
-  way out as the one filled button at the foot, **Open on <host>**. Nothing on the page is more
-  than the feed keeps.
+The globe is the screen, and **one list** sits beside it: a column on the right of a wide screen,
+and on a phone a sheet over the globe's foot, pulled up or down by its handle (the list's head
+alone, half the screen, or nearly all of it). Redesigned 2026-12-20, replacing a row of nine
+floating buttons that each opened a popup.
+
+- **The globe** marks every city with a posting. Where the reader has exams, a city is **filled**
+  when one of its postings names only exams they have passed and **hollow** otherwise, with a key
+  under the globe ("Jobs you're ready for"; `strong` on `CommunityMap`). A city tapped turns
+  the globe to it and narrows the list to it, its photo on top and **Every city** to widen it again;
+  a row pointed at on a wide screen rings its city. **Remote · N** under the globe narrows the list to
+  the postings that name no city, which are never guessed onto the map. **Spin** picks a city at
+  random (`spinCity`, never the one just shown) and narrows the list to it.
+- **The list's head** is a search field (title, company, city, level, area, exam or credential;
+  every word must be found, accents and case aside: `matchJobs`, `?q=`), then three chips:
+  **Near me**, **Ready for me** (only for a reader with exams: the postings every named exam of which
+  is passed, `readyJobs`, `?ready=1`) and **Filter**. The count under the title counts what the globe
+  marks after all of them.
+- **All, Saved, Applied** are the list's tabs (`?list=saved`), each with its count, and **the sort**
+  beside them cycles **For you** (only with exams: `recommendJobs`' score), **Newest** and **Nearest**
+  (only with a place: Remote first, then by distance) (`sortJobs`, `sortChoices`, `?sort=`). With no
+  exams the list opens Newest.
+- **Near me** asks the browser for the reader's location once and settles on the city with
+  postings nearest it (`nearestJobCity`); the globe zooms in on it with a 250 km reach drawn round
+  it, marks only the cities in reach and counts "12 jobs within 250 km of Toronto" (`jobsNear`,
+  `citiesNear`, `nearLine`). A remote posting is kept, since it is open from anywhere. Once set,
+  the chip reads "Toronto · 250 km" and opens **Your city** (the Community `CitySheet`): Use my
+  location, the reach (50, 250, 1,000 km; **Anywhere** lets the place go) and every city with a
+  posting to search. Only the city and reach are kept, on this browser (`actuarial_jobs_near_v1`),
+  never the location itself. A browser that won't share one opens the popup instead.
+- **Set for you**: until the reader picks a filter themselves, the list opens on the one their
+  exams suggest (`suggestedFilter`: the first of `readerLevels`, and the area when `readerAreas`
+  names one), letting go of the area, then the level, rather than leave the list empty. A line under
+  the chips and the Filter popup say so ("Set from your exams: 2 passed, studying MAS-I"); once the
+  reader changes it, their choice is kept (`actuarial_jobs_filter_v1`, an empty one included) and
+  opens next time, the suggestion offered as *Use it*. A filter in the address always wins.
+- **Filter** picks one level and one practice area, each choice showing how many postings it would
+  leave (`filterCounts`). The filter rides the address (`?level=&area=`). A posting whose words name
+  no area shows only with no area chosen. Its **Province or state** row (Canada's provinces and the
+  US states the postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only
+  that region's cities; a remote posting shows only with no region chosen. Its **Company** row lists
+  the employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`);
+  a recruiter's posting that names no employer shows only with no company chosen.
+- **A row** leads with **who it is from**, as a logo, then its title, employer and place, its tags
+  on one line (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", its fit (`fitLine`),
+  and New, Applied or when it was posted. Its **bookmark** saves it.
+- A row opens the **posting** in the list's place (`?job=<id>`, so Back closes it and it can be
+  shared): the city's photo, the logo and title, a **Your exams** card (each exam the posting names
+  as a pill, ticked when passed and dashed when not, the fit in words, and for the one left either *Study for Exam X*,
+  its study guide, or *Add Exam X to your exams*, the exam switcher's Add flow), its facts as one
+  outlined list (where, level, practice area, exams, credentials, posted), *Make a resume for this
+  job*, and the way out as the one filled button at the foot, **Apply on <host>**. After it is
+  pressed the foot asks **Did you apply?**: Yes puts the posting under Applied, Not yet saves it.
+  Nothing on the page is more than the feed keeps.
+- **Where to look** and **Your resume** are the two rows at the foot of the list. With a city
+  chosen, Where to look opens on that city's country. Its country is one row that unfolds every
+  country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the province row
+  uses too).
+
+### Saved and Applied
+
+A reader's **Saved** and **Applied** postings are theirs across devices
+(`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`). One record per posting: its status (`saved`,
+`applied`, or `removed` once taken off), when that last changed, and the posting's title,
+employer, place and link as they were then, so a posting that leaves the feed still shows under its
+tab ("No longer listed") and still opens. Applied is the stronger record: the bookmark never takes a
+posting off it; the posting's page does (*Take it off Applied*).
+
+The records are kept in the browser (`actuarial_jobs_saved_v1`) and, signed in, in
+`user_saved_jobs` (`supabase/migrations/20261223_saved_jobs.sql`, one row a posting, RLS to the
+account's own rows, tested by `supabase/tests/saved_jobs.sql`). Each change is written as it is
+made; the account's rows are read on sign-in and whenever the page comes back into view, and the
+two copies are joined posting by posting, the later change winning (`mergeSavedJobs`). A removal is
+a record, not a deleted row, so it reaches the other devices rather than the posting coming back
+from one that still had it. A write that failed is sent again at the next join (`newerThan`).
+Signing out keeps the browser's copy. Nothing about a reader's applications is read in aggregate.
 
 ### Discovering
 
-`lib/jobsDiscover.ts` (pure and tested, in the Jobs chunk only) adds three ways in, each a floating
-button beside Filter:
+`lib/jobsDiscover.ts` (pure and tested, in the Jobs chunk only):
 
-- **Spin** flies the globe to a city with postings, picked at random and never the one just shown
-  (`spinCity`), through the map's `focus`, then opens it. Closing the city flies back out.
-- **For you** (*Recommended for you*) ranks the postings by the reader's own exams
-  (`recommendJobs`): its **fit** scores 3 when every exam the posting names is passed (exam progress:
-  `completed` is passed, `in_progress` studying; `jobExamId` maps `CAS-5` to `5`), 2 with one to go
-  (a half more when the reader is studying that one); a posting that names only a count ("2+ exams")
-  is held to how many exams are passed. Its **level** scores 1 when it suits how far along the reader
-  is (`readerLevels`: up to one exam passed, co-op or entry; two to four, entry or co-op; five or a
-  designation held, experienced or entry), its **practice area** 1 when the reader's exams point to it
-  (`readerAreas`: a CAS exam or ASTAM to P&C, FAM or ALTAM to life; P and FM to none), and being new a
-  half. A posting is recommended at 2 or more, and each says why. Every row anywhere also says its fit
-  (`fitLine`). The button shows only for a reader with exams.
-- **New** lists the postings not seen on this browser before (`actuarial_jobs_seen_v1`, the ids of
-  the last visit, read once and rewritten when the feed arrives). Each is tagged New in every list and
-  counted under the title. A first visit marks nothing.
+- **For you** ranks the postings by the reader's own exams (`recommendJobs`): its **fit** scores 3
+  when every exam the posting names is passed (exam progress: `completed` is passed, `in_progress`
+  studying; `jobExamId` maps `CAS-5` to `5`), 2 with one to go (a half more when the reader is
+  studying that one); a posting that names only a count ("2+ exams") is held to how many exams are
+  passed. Its **level** scores 1 when it suits how far along the reader is (`readerLevels`: up to
+  one exam passed, co-op or entry; two to four, entry or co-op; five or a designation held,
+  experienced or entry), its **practice area** 1 when the reader's exams point to it (`readerAreas`:
+  a CAS exam or ASTAM to P&C, FAM or ALTAM to life; P and FM to none), and being new a half. As a
+  sort it keeps every posting, ties newest first.
+- **New** marks the postings not seen on this browser before (`actuarial_jobs_seen_v1`, the ids of
+  the last visit, read once and rewritten when the feed arrives), tagged New in the list and counted
+  under the title. A first visit marks nothing.
 
 ### Resume
 
@@ -179,7 +217,7 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
 1. Keep facts and a link. Never a description, never pay the employer doesn't state.
 2. Read a source only where its terms allow it, and never past a bot check.
 3. A tag is set only where the posting's words support it.
-4. A posting that names no city is under **Off the map**, never guessed onto the globe.
+4. A posting that names no city is under **Remote**, never guessed onto the globe.
 5. Don't add Google's `JobPosting` markup to these pages: it requires the full description.
 
 ## Next
@@ -193,4 +231,5 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
 - Let employers post directly, with consent and the full text.
 
 Tests: `src/lib/jobs.test.ts`, `src/lib/jobsFeed.test.ts`, `src/lib/jobsTags.test.ts`,
+`src/lib/jobsDiscover.test.ts`, `src/lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,
 `src/data/jobPlaces.test.ts`, `e2e/apply.spec.ts`.

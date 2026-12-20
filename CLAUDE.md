@@ -582,11 +582,18 @@ before touching that area**:
   disappears and never counts nothing.
   The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
   open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
-  full screen, only the cities with a posting marked; a city tapped (or picked from **Cities**) opens
-  its postings in a popup, opening on a photo of the city, each row led by its employer's logo
-  (`lib/jobMedia.ts`: `public/job-photos/` by `scripts/job-city-photos.mjs`, `public/job-logos/`);
-  a row opens the posting's own page (`?job=<id>`), whose one filled button at the foot goes out. **Filter** picks a level (co-op or internship, entry,
-  experienced), a practice area and a province or state (`regionOf`), riding the address (`?level=&area=&region=`), and each row prints the
+  full screen, with **one list** beside it (a column on a wide screen, a sheet with a handle over the
+  globe's foot on a phone; redesigned 2026-12-20). A city is filled on the globe when one of its postings
+  names only exams the reader has passed (`strong`); a city tapped, **Remote** or **Spin** narrows the list
+  to it, and a row pointed at rings its city. The list's head is a search (`matchJobs`, `?q=`), **Near me**,
+  **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a province or state
+  — `regionOf` — and a company, riding the address); then the tabs **All / Saved / Applied** (`?list=`) and
+  the sort, For you / Newest / Nearest (`sortJobs`, `?sort=`). A row's bookmark saves it; a row opens the
+  posting in the list's place (`?job=<id>`): the city's photo (`lib/jobMedia.ts`: `public/job-photos/` by
+  `scripts/job-city-photos.mjs`, `public/job-logos/`), a **Your exams** card with the way to the exam left,
+  its facts, and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
+  are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
+  posting, the later change winning, a removal kept as a record). Each row prints the
   posting's **tags**, an exam linking to its study guide and a designation to its credential page
   (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js`: employers'
   Greenhouse and Ashby boards and DW Simpson's sitemap and JobPosting pages (`api/_jobs/sources.js`,
@@ -597,11 +604,12 @@ before touching that area**:
   Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
   board, and employers' Workday sites, whose search sits behind a bot check (never worked around: they
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
-  Nationwide) is **Off the map**, never guessed onto it. **Where to look** keeps the career centres,
+  Nationwide) is under **Remote**, never guessed onto it. **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
-  (`data/jobPlaces.ts`). **Spin**, **For you** (Recommended for you: postings ranked by the reader's exams, level and area) and **New** (postings not seen on this browser before) are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
+  (`data/jobPlaces.ts`). **Spin**, **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
   Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
-  `lib/jobsTags.test.ts`, `e2e/apply.spec.ts`.
+  `lib/jobsTags.test.ts`, `lib/jobsDiscover.test.ts`, `lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,
+  `e2e/apply.spec.ts`.
   The **Tools screen** (`/tools`, `pages/Tools.tsx`) is a search row, a tab for the exam in
   focus and one for All (no tabs when the exam covers no tool), the tools grouped by practice
   area with the level square of each tool's concept, and a row for Data Sources. **A tool has

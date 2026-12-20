@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { JobCity, JobPosting, JobTags } from './jobs'
-import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, newJobs, readerExams, seenAfter, spinCity } from './jobsDiscover'
+import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, spinCity, writeJobList } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
   id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [],
@@ -121,5 +121,54 @@ describe('set for you', () => {
     expect(nearestJobCity(cities, { lat: 43.8, lng: -79.5 })?.home.label).toBe('Toronto, ON')
     expect(nearLine(2, near)).toBe('2 jobs within 250 km of Toronto')
     expect(nearLine(0, near)).toBe('No jobs within 250 km of Toronto.')
+  })
+})
+
+describe('the list: search, Ready for me, sort and address', () => {
+  const at = (id: string, posted: string | null, more: Partial<JobPosting> = {}, tags: Partial<JobTags> = {}): JobPosting => ({ ...job(id, tags), posted, ...more })
+  const exams = readerExams([{ exam_id: 'P', status: 'completed' }, { exam_id: 'FM', status: 'completed' }])
+
+  it('matchJobs finds every word, accents and case aside, across title, employer and place', () => {
+    const jobs = [at('a', null, { title: 'Pricing Actuary', employer: 'Intact', location: 'Montréal, QC' }), at('b', null, { title: 'Reserving Analyst', employer: 'Aviva' })]
+    expect(matchJobs(jobs, 'pricing montreal').map(j => j.id)).toEqual(['a'])
+    expect(matchJobs(jobs, 'AVIVA').map(j => j.id)).toEqual(['b'])
+    expect(matchJobs(jobs, '  ').map(j => j.id)).toEqual(['a', 'b'])
+    expect(matchJobs(jobs, 'pricing aviva')).toEqual([])
+  })
+
+  it('readyJobs keeps the postings every named exam of which is passed', () => {
+    const jobs = [at('a', null, {}, { exams: ['P'] }), at('b', null, {}, { exams: ['P', 'MAS-I'] }), at('c', null)]
+    expect(readyJobs(jobs, exams).map(j => j.id)).toEqual(['a'])
+  })
+
+  it('sortChoices offers For you only with exams and Nearest only with a place', () => {
+    expect(sortChoices(true, true)).toEqual(['fit', 'new', 'near'])
+    expect(sortChoices(false, false)).toEqual(['new'])
+    expect(sortChoices(false, true)).toEqual(['new', 'near'])
+  })
+
+  it('sortJobs orders newest first, nearest with Remote first, and For you by fit', () => {
+    const near = { lat: 43.65, lng: -79.38 }
+    const toronto = { label: 'Toronto, ON', lat: 43.65, lng: -79.38 }
+    const vancouver = { label: 'Vancouver, BC', lat: 49.28, lng: -123.12 }
+    const jobs = [
+      at('old', '2026-11-01', { places: [vancouver] }),
+      at('new', '2026-12-10', { places: [toronto] }),
+      at('none', null),
+      at('fit', '2026-11-20', { places: [vancouver] }, { exams: ['P', 'FM'] }),
+    ]
+    expect(sortJobs(jobs, 'new', { exams }).map(j => j.id)).toEqual(['new', 'fit', 'old', 'none'])
+    expect(sortJobs(jobs, 'near', { exams, near }).map(j => j.id).slice(0, 2)).toEqual(['none', 'new'])
+    expect(sortJobs(jobs, 'fit', { exams })[0].id).toBe('fit')
+    expect(sortJobs(jobs, 'fit', { exams: readerExams([]) }).map(j => j.id)).toEqual(['new', 'fit', 'old', 'none'])
+  })
+
+  it('reads and writes the list state in the address, leaving out the defaults', () => {
+    const p = writeJobList(new URLSearchParams('level=entry'), { q: 'pricing', ready: true, sort: 'new', tab: 'saved' })
+    expect(p.toString()).toBe('level=entry&q=pricing&ready=1&sort=new&list=saved')
+    expect(readJobList(p)).toEqual({ q: 'pricing', ready: true, sort: 'new', tab: 'saved' })
+    const back = writeJobList(p, { q: '', ready: false, sort: null, tab: 'all' })
+    expect(back.toString()).toBe('level=entry')
+    expect(readJobList(new URLSearchParams('sort=bogus&list=x'))).toEqual({ q: '', ready: false, sort: null, tab: 'all' })
   })
 })

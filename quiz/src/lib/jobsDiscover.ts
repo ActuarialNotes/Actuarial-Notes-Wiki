@@ -16,7 +16,8 @@
 // Kept out of `lib/jobs.ts`, which Apply's home reads, so it rides only in the
 // Jobs chunk. Pure but for the two storage wrappers at the foot.
 
-import { JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, readJobFilter, type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting } from './jobs'
+import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, readJobFilter, type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting } from './jobs'
+import { foldText } from './appSearch'
 
 /** The exam a posting names (`JOB_EXAMS`' id) for an exam progress key: `CAS-5` → `5`, `FM` → `FM`. */
 export function jobExamId(progressKey: string): string | null {
@@ -288,4 +289,88 @@ export function loadSeenJobs(): Set<string> | null {
 
 export function saveSeenJobs(ids: readonly string[]): void {
   try { localStorage.setItem(SEEN_KEY, JSON.stringify(ids)) } catch { /* storage full or off: the next visit is a first one */ }
+}
+
+// ── The list beside the globe: search, Ready for me and the order ───────────
+
+/**
+ * The words a posting is found by: its title, employer, where it is, its
+ * level and practice area, and the exams and credentials it names.
+ */
+function searchText(job: JobPosting): string {
+  const exams = (job.tags.exams ?? []).map(e => `${JOB_EXAMS[e]?.label ?? e} ${e}`)
+  return foldText([
+    job.title, job.employer ?? '', job.location ?? '', ...job.places.map(p => p.label),
+    job.places.length === 0 ? 'remote' : '', LEVEL_LABEL[job.tags.level], job.tags.area ? AREA_LABEL[job.tags.area] : '',
+    ...exams, ...(job.tags.designations ?? []),
+  ].join(' '))
+}
+
+/** The postings every word of the query is found in (accents, case and hyphens aside), the order kept. */
+export function matchJobs(jobs: readonly JobPosting[], query: string): JobPosting[] {
+  const words = foldText(query).split(' ').filter(Boolean)
+  if (words.length === 0) return [...jobs]
+  return jobs.filter(j => {
+    const text = searchText(j)
+    return words.every(w => text.includes(w))
+  })
+}
+
+/** The postings the reader has every exam for (`jobFit` ready), the order kept. */
+export function readyJobs(jobs: readonly JobPosting[], exams: ReaderExams): JobPosting[] {
+  return jobs.filter(j => jobFit(j, exams)?.kind === 'ready')
+}
+
+/** The list's orders: For you (fit, level and area), Newest, Nearest. */
+export type JobSort = 'fit' | 'new' | 'near'
+export const JOB_SORTS: readonly JobSort[] = ['fit', 'new', 'near']
+export const SORT_LABEL: Readonly<Record<JobSort, string>> = { fit: 'For you', new: 'Newest', near: 'Nearest' }
+
+/** The sorts a reader can pick: For you only with exams, Nearest only with a place. */
+export function sortChoices(hasExams: boolean, hasPlace: boolean): JobSort[] {
+  return JOB_SORTS.filter(s => (s !== 'fit' || hasExams) && (s !== 'near' || hasPlace))
+}
+
+/**
+ * The postings in an order. **For you** is `recommendJobs`' score, every
+ * posting kept (the unrecommended after, newest first); **Newest** by the
+ * posted day (none last); **Nearest** by distance from the place (Remote,
+ * open from anywhere, first; then by the nearest city). Ties keep the feed's order.
+ */
+export function sortJobs(jobs: readonly JobPosting[], sort: JobSort, opts: { exams: ReaderExams; fresh?: ReadonlySet<string>; near?: { lat: number; lng: number } | null }): JobPosting[] {
+  const at = new Map(jobs.map((j, i) => [j.id, i]))
+  const posted = (j: JobPosting) => (j.posted ? Date.parse(j.posted) : -Infinity)
+  const byNew = (a: JobPosting, b: JobPosting) => posted(b) - posted(a) || at.get(a.id)! - at.get(b.id)!
+  if (sort === 'near' && opts.near) {
+    const d = (j: JobPosting) => (j.places.length === 0 ? -1 : Math.min(...j.places.map(p => km(opts.near!, p))))
+    return [...jobs].sort((a, b) => d(a) - d(b) || at.get(a.id)! - at.get(b.id)!)
+  }
+  if (sort === 'fit' && hasReaderExams(opts.exams)) {
+    const score = new Map(recommendJobs(jobs, opts.exams, opts.fresh).map(r => [r.job.id, r.score]))
+    return [...jobs].sort((a, b) => (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0) || byNew(a, b))
+  }
+  return [...jobs].sort(byNew)
+}
+
+/** The list's own state in the address: the search, Ready for me, the sort and the tab. */
+export type JobTab = 'all' | 'saved' | 'applied'
+export interface JobListState { q: string; ready: boolean; sort: JobSort | null; tab: JobTab }
+
+export function readJobList(params: URLSearchParams): JobListState {
+  const sort = params.get('sort'), tab = params.get('list')
+  return {
+    q: (params.get('q') ?? '').slice(0, 120),
+    ready: params.get('ready') === '1',
+    sort: JOB_SORTS.includes(sort as JobSort) ? sort as JobSort : null,
+    tab: tab === 'saved' || tab === 'applied' ? tab : 'all',
+  }
+}
+
+export function writeJobList(params: URLSearchParams, list: Partial<JobListState>): URLSearchParams {
+  const next = new URLSearchParams(params)
+  if (list.q !== undefined) { if (list.q.trim()) next.set('q', list.q); else next.delete('q') }
+  if (list.ready !== undefined) { if (list.ready) next.set('ready', '1'); else next.delete('ready') }
+  if (list.sort !== undefined) { if (list.sort) next.set('sort', list.sort); else next.delete('sort') }
+  if (list.tab !== undefined) { if (list.tab !== 'all') next.set('list', list.tab); else next.delete('list') }
+  return next
 }

@@ -51,27 +51,27 @@ test.describe('apply', () => {
     await expect(rows.first().getByTestId('job-tags')).toHaveText('Experienced · Property and casualty · Exam 5 · ACAS')
     await expect(rows.nth(1)).toContainText('Through DW Simpson')
 
-    // The search narrows the list and the globe, and rides the address.
+    // The search is a button in the globe's top right corner; it narrows the list and the globe, and rides the address.
+    await page.getByTestId('jobs-search-open').click()
     await page.getByTestId('jobs-search').fill('reserving')
     await expect(rows).toHaveCount(1)
     await expect(rows.first()).toContainText('Reserving Actuary')
     await expect(page.getByTestId('jobs-count')).toHaveText('1 job in 1 city')
     await expect(page).toHaveURL(/q=reserving/)
-    await page.getByTestId('jobs-search').fill('')
+    await page.getByTestId('jobs-search-close').click()
+    await expect(page.getByTestId('jobs-search')).toHaveCount(0)
+    await expect(page).not.toHaveURL(/q=/)
     await expect(rows).toHaveCount(4)
 
-    // A remote posting is under Remote; nothing else lacks a city, so Not on the map isn't drawn.
-    await expect(page.getByTestId('jobs-elsewhere')).toHaveCount(0)
+    // Remote is a switch in the list's head; nothing floats over the globe's foot.
+    for (const gone of ['jobs-elsewhere', 'jobs-spin']) await expect(page.getByTestId(gone)).toHaveCount(0)
+    await expect(page.getByTestId('jobs-panel').getByTestId('jobs-remote')).toHaveText('Remote 1')
     await page.getByTestId('jobs-remote').click()
-    await expect(page.getByTestId('jobs-scope')).toContainText('Remote')
+    await expect(page).toHaveURL(/remote=1/)
+    await expect(page.getByTestId('jobs-count')).toHaveText('1 remote job')
     await expect(rows).toHaveText([/Actuary.*Remote/])
-    await page.getByTestId('jobs-scope-clear').click()
+    await page.getByTestId('jobs-remote').click()
     await expect(rows).toHaveCount(4)
-
-    // Spin turns the globe to a city and narrows the list to it, its photo on top.
-    await page.getByTestId('jobs-spin').click()
-    await expect(page.getByTestId('jobs-scope')).toBeVisible()
-    await page.getByTestId('jobs-scope-clear').click()
 
     // A posting opens in the list's place, on the address; the way out is the foot's button.
     await rows.first().getByTestId('job-open').click()
@@ -180,7 +180,7 @@ test.describe('apply', () => {
     await expect(page).toHaveURL(/\/apply$/)
   })
 
-  test('Jobs marks what is new, holds postings to the reader’s exams and spins the globe', async ({ page }) => {
+  test('Jobs marks what is new, and holds postings to the reader’s exams', async ({ page }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     // A return visit (posting a seen before) by a visitor who has passed Exam 5.
     await page.addInitScript(() => {
@@ -233,15 +233,13 @@ test.describe('apply', () => {
     await expect(page).not.toHaveURL(/area=/)
   })
 
-  test('Jobs keeps a posting with no city that isn’t remote under Not on the map', async ({ page }) => {
+  test('Jobs counts a posting with no city as remote', async ({ page }) => {
     const country = { id: 'f', title: 'Director, Actuary', employer: 'Pie Insurance', source: 'greenhouse', url: 'https://boards.greenhouse.io/pie/6', posted: '2026-12-18', location: 'United States', places: [], remote: false, tags: { level: 'experienced', area: 'pc' } }
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs: [...JOBS_FEED.jobs, country] } }))
     await page.goto('/apply/jobs')
-    await expect(page.getByTestId('jobs-count')).toHaveText('5 jobs · 2 cities · 1 remote')
-    await expect(page.getByTestId('jobs-remote')).toHaveText('Remote · 1')
-    await page.getByTestId('jobs-elsewhere').click()
-    await expect(page.getByTestId('jobs-scope')).toContainText('Not on the map')
-    await expect(page.getByTestId('jobs-rows').getByTestId('job-posting')).toHaveText([/Director, Actuary.*United States/])
+    await expect(page.getByTestId('jobs-count')).toHaveText('5 jobs · 2 cities · 2 remote')
+    await page.getByTestId('jobs-remote').click()
+    await expect(page.getByTestId('jobs-rows').getByTestId('job-posting')).toHaveText([/Director, Actuary.*United States/, /Actuary.*Remote/])
   })
 
   test.describe('a reader in Canada', () => {
@@ -266,29 +264,45 @@ test.describe('apply', () => {
     })
   })
 
-  test('Jobs finds the reader in one tap and keeps the map to what is in reach', async ({ page, context }) => {
+  test('Jobs ranks every posting by how near it is to the city the reader chooses', async ({ page, context }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.grantPermissions(['geolocation'])
-    await context.setGeolocation({ latitude: 41.9, longitude: -87.7 })
+    await context.setGeolocation({ latitude: 43.7, longitude: -79.4 })
     await page.goto('/apply/jobs')
-    await expect(page.getByTestId('jobs-near')).toHaveText('Near me')
-    await page.getByTestId('jobs-near').click()
-    await expect(page.getByTestId('jobs-near')).toHaveText('Chicago · 250 km')
-    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs within 250 km of Chicago')
-    // A remote posting is open from anywhere.
-    await expect(page.getByTestId('jobs-remote')).toHaveText('Remote · 1')
-    await expect(page.getByTestId('jobs-sort')).toHaveText('Newest')
-    // The place is kept; the popup changes the reach or lets it go.
-    await page.reload()
-    await expect(page.getByTestId('jobs-near')).toHaveText('Chicago · 250 km')
-    await page.getByTestId('jobs-near').click()
+    const rows = page.getByTestId('jobs-rows').getByTestId('job-posting')
+    await expect(page.getByTestId('jobs-city')).toHaveText('Choose your city')
+
+    // Any city can be chosen, with a posting or not: Winnipeg has none.
+    await page.getByTestId('jobs-city').click()
     const sheet = page.getByRole('dialog', { name: 'Your city' })
-    await sheet.getByRole('radio', { name: '50 km', exact: true }).click()
-    await expect(page.getByTestId('jobs-near')).toHaveText('Chicago · 50 km')
-    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs within 50 km of Chicago')
-    await sheet.getByRole('radio', { name: 'Anywhere' }).click()
-    await expect(page.getByTestId('jobs-near')).toHaveText('Near me')
+    await expect(sheet.getByTestId('jobs-city-option').first()).toContainText('Chicago, IL')
+    await expect(sheet.getByTestId('jobs-city-option').first()).toContainText('2 jobs')
+    await sheet.getByTestId('jobs-city-search').fill('winni')
+    await sheet.getByTestId('jobs-city-option').filter({ hasText: 'Winnipeg, MB' }).click()
+    await expect(sheet).toHaveCount(0)
+    await expect(page.getByTestId('jobs-city')).toContainText('Winnipeg, MB')
+    await expect(page.getByTestId('jobs-city-flag')).toHaveText('🇨🇦')
+    await expect(page.getByTestId('jobs-map').getByTestId('community-map')).toHaveAttribute('data-view', 'city')
+
+    // Every posting is still listed, the nearest first, each with how far; the remote one last, with no distance.
     await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
+    await expect(page.getByTestId('jobs-sort')).toHaveText('Nearest')
+    await expect(rows).toHaveText([/Chicago/, /Chicago/, /New York City/, /Remote/])
+    await expect(rows.first().getByTestId('job-distance')).toHaveText(/1,\d{3} km/)
+    await expect(rows.nth(3).getByTestId('job-distance')).toHaveCount(0)
+    await expect(page.getByTestId('jobs-country-gap')).toHaveText('None in Canada · Where to look')
+
+    // The city is kept; Use my location settles on the nearest city, and Clear lets it go.
+    await page.reload()
+    await expect(page.getByTestId('jobs-city')).toContainText('Winnipeg, MB')
+    await page.getByTestId('jobs-city').click()
+    await sheet.getByTestId('jobs-city-locate').click()
+    await expect(page.getByTestId('jobs-city')).toContainText('Toronto, ON')
+    await expect(rows).toHaveText([/New York City/, /Chicago/, /Chicago/, /Remote/])
+    await page.getByTestId('jobs-city').click()
+    await sheet.getByTestId('jobs-city-clear').click()
+    await expect(page.getByTestId('jobs-city')).toHaveText('Choose your city')
+    await expect(page.getByTestId('jobs-sort')).toHaveCount(0)
   })
 
   test('the resume builder lists the reader’s exams, reads LinkedIn’s export and fits a posting', async ({ page }) => {

@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { JobCity, JobPosting, JobTags } from './jobs'
-import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, spinCity, writeJobList } from './jobsDiscover'
+import type { JobPosting, JobTags } from './jobs'
+import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, jobDistance, parseNear } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
   id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [], remote: false,
   tags: { level: 'entry', ...tags },
 })
-const city = (label: string): JobCity => ({ home: { label, lat: 0, lng: 0 }, count: 1 })
 
 describe('jobExamId', () => {
   it('maps progress keys to the ids a posting names', () => {
@@ -65,15 +64,6 @@ describe('new since the last visit', () => {
   })
 })
 
-describe('spinCity', () => {
-  it('never lands on the city just shown while another is there', () => {
-    const cities = [city('Boston'), city('Austin')]
-    for (const r of [0, 0.5, 0.99]) expect(spinCity(cities, () => r, 'Boston')?.home.label).toBe('Austin')
-    expect(spinCity([city('Boston')], () => 0.3, 'Boston')?.home.label).toBe('Boston')
-    expect(spinCity([], () => 0)).toBeNull()
-  })
-})
-
 describe('recommendJobs', () => {
   it('ranks by fit, then level and area, and needs a score of 2', () => {
     const exams = readerExams([{ exam_id: 'P', status: 'completed' }, { exam_id: 'MAS-I', status: 'in_progress' }])
@@ -110,19 +100,22 @@ describe('set for you', () => {
     expect(suggestedFilter(jobs, readerExams([]))).toBeNull()
   })
 
-  it('keeps the postings in reach, and the remote ones', async () => {
-    const { jobsNear, nearestJobCity, nearLine } = await import('./jobsDiscover')
+  it('measures a posting from the reader’s city by its nearest city, and a remote one not at all', () => {
     const toronto = at('Toronto, ON', 43.65, -79.38)
-    const jobs = [placed('t', {}, [toronto]), placed('w', {}, [at('Waterloo, ON', 43.46, -80.52)]), placed('v', {}, [at('Vancouver, BC', 49.28, -123.12)]), placed('r', {})]
-    const near = { label: 'Toronto, ON', lat: 43.65, lng: -79.38, km: 250 }
-    expect(jobsNear(jobs, near).map(j => j.id)).toEqual(['t', 'w', 'r'])
-    expect(jobsNear(jobs, null)).toHaveLength(4)
-    // A remote posting with an office far away is still open to the reader.
-    expect(jobsNear([{ ...placed('far', {}, [at('Vancouver, BC', 49.28, -123.12)]), remote: true }], near).map(j => j.id)).toEqual(['far'])
-    const cities: JobCity[] = [{ home: toronto, count: 1 }, { home: at('Vancouver, BC', 49.28, -123.12), count: 1 }]
-    expect(nearestJobCity(cities, { lat: 43.8, lng: -79.5 })?.home.label).toBe('Toronto, ON')
-    expect(nearLine(2, near)).toBe('2 jobs within 250 km of Toronto')
-    expect(nearLine(0, near)).toBe('No jobs within 250 km of Toronto.')
+    const vancouver = at('Vancouver, BC', 49.28, -123.12)
+    const near = { lat: 43.65, lng: -79.38 }
+    expect(jobDistance(placed('t', {}, [vancouver, toronto]), near)).toBeCloseTo(0)
+    expect(Math.round(jobDistance(placed('v', {}, [vancouver]), near)! / 10)).toBe(336)
+    expect(jobDistance(placed('r', {}), near)).toBeNull()
+    expect(jobDistance({ ...placed('o', {}, [toronto]), remote: true }, near)).toBeNull()
+    expect([distanceLabel(2), distanceLabel(42.4), distanceLabel(1234)]).toEqual(['Here', '42 km', '1,230 km'])
+  })
+
+  it('reads the city kept on the browser, an older record with a reach included', () => {
+    expect(parseNear({ label: 'Toronto, ON', lat: 43.65, lng: -79.38, km: 250 })).toEqual({ label: 'Toronto, ON', lat: 43.65, lng: -79.38 })
+    expect(parseNear({ label: 'Toronto, ON', lat: 43.65, lng: -79.38, country: 'CA' })?.country).toBe('CA')
+    expect(parseNear({ label: '', lat: 1, lng: 2 })).toBeNull()
+    expect(parseNear({ label: 'X', lat: 'a', lng: 2 })).toBeNull()
   })
 })
 
@@ -143,13 +136,14 @@ describe('the list: search, Ready for me, sort and address', () => {
     expect(readyJobs(jobs, exams).map(j => j.id)).toEqual(['a'])
   })
 
-  it('sortChoices offers For you only with exams and Nearest only with a place', () => {
-    expect(sortChoices(true, true)).toEqual(['fit', 'new', 'near'])
+  it('sortChoices offers For you only with exams, and Nearest first once a city is chosen', () => {
+    expect(sortChoices(true, true)).toEqual(['near', 'fit', 'new'])
+    expect(sortChoices(true, false)).toEqual(['fit', 'new'])
     expect(sortChoices(false, false)).toEqual(['new'])
-    expect(sortChoices(false, true)).toEqual(['new', 'near'])
+    expect(sortChoices(false, true)).toEqual(['near', 'new'])
   })
 
-  it('sortJobs orders newest first, nearest with Remote first, and For you by fit', () => {
+  it('sortJobs orders newest first, nearest with the remote ones last, and For you by fit', () => {
     const near = { lat: 43.65, lng: -79.38 }
     const toronto = { label: 'Toronto, ON', lat: 43.65, lng: -79.38 }
     const vancouver = { label: 'Vancouver, BC', lat: 49.28, lng: -123.12 }
@@ -160,17 +154,17 @@ describe('the list: search, Ready for me, sort and address', () => {
       at('fit', '2026-11-20', { places: [vancouver] }, { exams: ['P', 'FM'] }),
     ]
     expect(sortJobs(jobs, 'new', { exams }).map(j => j.id)).toEqual(['new', 'fit', 'old', 'none'])
-    expect(sortJobs(jobs, 'near', { exams, near }).map(j => j.id).slice(0, 2)).toEqual(['none', 'new'])
+    expect(sortJobs(jobs, 'near', { exams, near }).map(j => j.id)).toEqual(['new', 'old', 'fit', 'none'])
     expect(sortJobs(jobs, 'fit', { exams })[0].id).toBe('fit')
     expect(sortJobs(jobs, 'fit', { exams: readerExams([]) }).map(j => j.id)).toEqual(['new', 'fit', 'old', 'none'])
   })
 
   it('reads and writes the list state in the address, leaving out the defaults', () => {
-    const p = writeJobList(new URLSearchParams('level=entry'), { q: 'pricing', ready: true, sort: 'new', tab: 'saved' })
-    expect(p.toString()).toBe('level=entry&q=pricing&ready=1&sort=new&list=saved')
-    expect(readJobList(p)).toEqual({ q: 'pricing', ready: true, sort: 'new', tab: 'saved' })
-    const back = writeJobList(p, { q: '', ready: false, sort: null, tab: 'all' })
+    const p = writeJobList(new URLSearchParams('level=entry'), { q: 'pricing', remote: true, ready: true, sort: 'new', tab: 'saved' })
+    expect(p.toString()).toBe('level=entry&q=pricing&remote=1&ready=1&sort=new&list=saved')
+    expect(readJobList(p)).toEqual({ q: 'pricing', remote: true, ready: true, sort: 'new', tab: 'saved' })
+    const back = writeJobList(p, { q: '', remote: false, ready: false, sort: null, tab: 'all' })
     expect(back.toString()).toBe('level=entry')
-    expect(readJobList(new URLSearchParams('sort=bogus&list=x'))).toEqual({ q: '', ready: false, sort: null, tab: 'all' })
+    expect(readJobList(new URLSearchParams('sort=bogus&list=x'))).toEqual({ q: '', remote: false, ready: false, sort: null, tab: 'all' })
   })
 })

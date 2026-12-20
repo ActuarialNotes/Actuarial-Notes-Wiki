@@ -10,13 +10,13 @@
 // - **New since your last visit**: the posting ids seen on this browser are
 //   kept, and a posting not among them is new. The first visit has nothing new
 //   (everything would be).
-// - **Spin the globe**: a city with postings, picked at random, never the one
-//   just shown.
+// - **Your city**: any city the reader chooses; the list is every posting, the
+//   nearest first, each with its distance. A remote posting has none.
 //
 // Kept out of `lib/jobs.ts`, which Apply's home reads, so it rides only in the
 // Jobs chunk. Pure but for the two storage wrappers at the foot.
 
-import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, readJobFilter, type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting } from './jobs'
+import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, isRemote, readJobFilter, type JobArea, type JobFilter, type JobLevel, type JobPosting } from './jobs'
 import { foldText } from './appSearch'
 
 /** The exam a posting names (`JOB_EXAMS`' id) for an exam progress key: `CAS-5` → `5`, `FM` → `FM`. */
@@ -160,13 +160,6 @@ export function seenAfter(jobs: readonly JobPosting[], seen: ReadonlySet<string>
   return ids.slice(0, cap)
 }
 
-/** A city to fly to, at random, never `avoid` while another is there. */
-export function spinCity(cities: readonly JobCity[], random: () => number, avoid: string | null = null): JobCity | null {
-  const pool = cities.length > 1 ? cities.filter(c => c.home.label !== avoid) : cities
-  if (pool.length === 0) return null
-  return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))]
-}
-
 // ── Set for you: the filter and the place ───────────────────────────────────
 
 /**
@@ -190,8 +183,8 @@ export function namesFilter(params: URLSearchParams): boolean {
   return ['level', 'area', 'region', 'company'].some(k => params.has(k))
 }
 
-/** The reader's place: a city the map has, and how far round it to look. */
-export interface JobsNear { label: string; lat: number; lng: number; km: number }
+/** The reader's city: any city, with a posting or not. The list is ranked by how far each posting is from it. */
+export interface JobsNear { label: string; lat: number; lng: number; country?: string }
 
 const toRad = (d: number) => (d * Math.PI) / 180
 function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
@@ -199,36 +192,16 @@ function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }): n
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)))
 }
 
-/**
- * The postings with a city within `near.km` of the reader's place, the feed's
- * order kept. A remote posting is kept wherever its office is, since it is
- * open from anywhere, and so is one with no city.
- */
-export function jobsNear(jobs: readonly JobPosting[], near: JobsNear | null): JobPosting[] {
-  if (!near) return [...jobs]
-  return jobs.filter(j => j.remote || j.places.length === 0 || j.places.some(p => km(near, p) <= near.km))
+/** How far a posting's nearest city is from a place, in km; null for a remote posting, which is nowhere in particular. */
+export function jobDistance(job: Pick<JobPosting, 'places' | 'remote'>, from: { lat: number; lng: number }): number | null {
+  if (isRemote(job)) return null
+  return Math.min(...job.places.map(p => km(from, p)))
 }
 
-/** The cities within reach, the busiest first (as given). */
-export function citiesNear(cities: readonly JobCity[], near: JobsNear | null): JobCity[] {
-  return near ? cities.filter(c => km(near, c.home) <= near.km) : [...cities]
-}
-
-/** The city with postings nearest a point: what "Near me" settles on. */
-export function nearestJobCity(cities: readonly JobCity[], at: { lat: number; lng: number }): JobCity | null {
-  let best: { city: JobCity; d: number } | null = null
-  for (const city of cities) {
-    const d = km(at, city.home)
-    if (!best || d < best.d) best = { city, d }
-  }
-  return best?.city ?? null
-}
-
-/** The count line with a place: "12 jobs within 250 km of Toronto", or none in reach. */
-export function nearLine(jobs: number, near: JobsNear): string {
-  const city = near.label.split(',')[0]
-  const reach = `${near.km.toLocaleString('en-US')} km of ${city}`
-  return jobs === 0 ? `No jobs within ${reach}.` : `${jobs} ${jobs === 1 ? 'job' : 'jobs'} within ${reach}`
+/** A distance in a row: "Here" within 5 km, "40 km", "1,200 km" (to the nearest 10 past 100). */
+export function distanceLabel(d: number): string {
+  if (d < 5) return 'Here'
+  return `${(d < 100 ? Math.round(d) : Math.round(d / 10) * 10).toLocaleString('en-US')} km`
 }
 
 /** The words for where the filter came from: "Set from your exams: 2 passed, studying MAS-I". */
@@ -247,11 +220,14 @@ const CHOICE_KEY = 'actuarial_jobs_filter_v1'
 export function parseNear(raw: unknown): JobsNear | null {
   if (!raw || typeof raw !== 'object') return null
   const o = raw as Record<string, unknown>
-  const ok = typeof o.label === 'string' && [o.lat, o.lng, o.km].every(v => typeof v === 'number' && Number.isFinite(v)) && (o.km as number) > 0
-  return ok ? { label: o.label as string, lat: o.lat as number, lng: o.lng as number, km: o.km as number } : null
+  const ok = typeof o.label === 'string' && o.label.trim() !== '' && [o.lat, o.lng].every(v => typeof v === 'number' && Number.isFinite(v))
+  if (!ok) return null
+  const near: JobsNear = { label: o.label as string, lat: o.lat as number, lng: o.lng as number }
+  if (typeof o.country === 'string' && /^[A-Z]{2}$/.test(o.country)) near.country = o.country
+  return near
 }
 
-/** The place kept on this browser, or null. */
+/** The city kept on this browser, or null. */
 export function loadJobsNear(): JobsNear | null {
   try { return parseNear(JSON.parse(localStorage.getItem(NEAR_KEY) ?? 'null')) } catch { return null }
 }
@@ -302,7 +278,7 @@ function searchText(job: JobPosting): string {
   const exams = (job.tags.exams ?? []).map(e => `${JOB_EXAMS[e]?.label ?? e} ${e}`)
   return foldText([
     job.title, job.employer ?? '', job.location ?? '', ...job.places.map(p => p.label),
-    job.remote ? 'remote' : '', LEVEL_LABEL[job.tags.level], job.tags.area ? AREA_LABEL[job.tags.area] : '',
+    isRemote(job) ? 'remote' : '', LEVEL_LABEL[job.tags.level], job.tags.area ? AREA_LABEL[job.tags.area] : '',
     ...exams, ...(job.tags.designations ?? []),
   ].join(' '))
 }
@@ -327,24 +303,26 @@ export type JobSort = 'fit' | 'new' | 'near'
 export const JOB_SORTS: readonly JobSort[] = ['fit', 'new', 'near']
 export const SORT_LABEL: Readonly<Record<JobSort, string>> = { fit: 'For you', new: 'Newest', near: 'Nearest' }
 
-/** The sorts a reader can pick: For you only with exams, Nearest only with a place. */
+/** The sorts a reader can pick, the one the list opens on first: Nearest with a city chosen (and only then), else For you with exams, else Newest. */
 export function sortChoices(hasExams: boolean, hasPlace: boolean): JobSort[] {
-  return JOB_SORTS.filter(s => (s !== 'fit' || hasExams) && (s !== 'near' || hasPlace))
+  const rest = JOB_SORTS.filter(s => s !== 'near' && (s !== 'fit' || hasExams))
+  return hasPlace ? ['near', ...rest] : rest
 }
 
 /**
  * The postings in an order. **For you** is `recommendJobs`' score, every
  * posting kept (the unrecommended after, newest first); **Newest** by the
- * posted day (none last); **Nearest** by distance from the place (remote
- * and cityless postings, open from anywhere, first; then by the nearest city). Ties keep the feed's order.
+ * posted day (none last); **Nearest** by distance from the reader's city, the
+ * nearest city of each posting counted, the remote postings (which have no
+ * distance) after every one with a city. Ties keep the feed's order.
  */
 export function sortJobs(jobs: readonly JobPosting[], sort: JobSort, opts: { exams: ReaderExams; fresh?: ReadonlySet<string>; near?: { lat: number; lng: number } | null }): JobPosting[] {
   const at = new Map(jobs.map((j, i) => [j.id, i]))
   const posted = (j: JobPosting) => (j.posted ? Date.parse(j.posted) : -Infinity)
   const byNew = (a: JobPosting, b: JobPosting) => posted(b) - posted(a) || at.get(a.id)! - at.get(b.id)!
   if (sort === 'near' && opts.near) {
-    const d = (j: JobPosting) => (j.remote || j.places.length === 0 ? -1 : Math.min(...j.places.map(p => km(opts.near!, p))))
-    return [...jobs].sort((a, b) => d(a) - d(b) || at.get(a.id)! - at.get(b.id)!)
+    const d = (j: JobPosting) => jobDistance(j, opts.near!) ?? Infinity
+    return [...jobs].sort((a, b) => (d(a) === d(b) ? 0 : d(a) - d(b)) || at.get(a.id)! - at.get(b.id)!)
   }
   if (sort === 'fit' && hasReaderExams(opts.exams)) {
     const score = new Map(recommendJobs(jobs, opts.exams, opts.fresh).map(r => [r.job.id, r.score]))
@@ -353,14 +331,15 @@ export function sortJobs(jobs: readonly JobPosting[], sort: JobSort, opts: { exa
   return [...jobs].sort(byNew)
 }
 
-/** The list's own state in the address: the search, Ready for me, the sort and the tab. */
+/** The list's own state in the address: the search, Remote, Ready for me, the sort and the tab. */
 export type JobTab = 'all' | 'saved' | 'applied'
-export interface JobListState { q: string; ready: boolean; sort: JobSort | null; tab: JobTab }
+export interface JobListState { q: string; remote: boolean; ready: boolean; sort: JobSort | null; tab: JobTab }
 
 export function readJobList(params: URLSearchParams): JobListState {
   const sort = params.get('sort'), tab = params.get('list')
   return {
     q: (params.get('q') ?? '').slice(0, 120),
+    remote: params.get('remote') === '1',
     ready: params.get('ready') === '1',
     sort: JOB_SORTS.includes(sort as JobSort) ? sort as JobSort : null,
     tab: tab === 'saved' || tab === 'applied' ? tab : 'all',
@@ -370,6 +349,7 @@ export function readJobList(params: URLSearchParams): JobListState {
 export function writeJobList(params: URLSearchParams, list: Partial<JobListState>): URLSearchParams {
   const next = new URLSearchParams(params)
   if (list.q !== undefined) { if (list.q.trim()) next.set('q', list.q); else next.delete('q') }
+  if (list.remote !== undefined) { if (list.remote) next.set('remote', '1'); else next.delete('remote') }
   if (list.ready !== undefined) { if (list.ready) next.set('ready', '1'); else next.delete('ready') }
   if (list.sort !== undefined) { if (list.sort) next.set('sort', list.sort); else next.delete('sort') }
   if (list.tab !== undefined) { if (list.tab !== 'all') next.set('list', list.tab); else next.delete('list') }

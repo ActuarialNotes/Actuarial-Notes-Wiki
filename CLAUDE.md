@@ -597,7 +597,7 @@ before touching that area**:
   Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
   board, and employers' Workday sites, whose search sits behind a bot check (never worked around: they
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
-  Nationwide) is **Off the map**, never guessed onto it. **Where to look** keeps the career centres,
+  Nationwide) is never guessed onto it: one its source calls remote is under **Remote** (with any remote posting, `remoteJobs`), the rest under **Not on the map**. **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
   (`data/jobPlaces.ts`). **Spin**, **For you** (Recommended for you: postings ranked by the reader's exams, level and area) and **New** (postings not seen on this browser before) are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
   Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),

@@ -4,14 +4,15 @@
 // posting's own page. The postings are `/api/jobs-feed` (the CAS's and the
 // Academy's career centres, employers' job boards and DW Simpson, read as
 // they publish), placed by city; one that names no city (Remote, Nationwide)
-// is under **Off the map**, never guessed onto the map. **Where to
+// is never guessed onto the map: one its source calls remote is under
+// **Remote**, the rest under **Not on the map**. **Where to
 // look** keeps the career centres, boards and recruiters (`data/jobPlaces.ts`).
 // The rules are `lib/jobs.ts`; the map is the Community globe
 // (components/community/CommunityMap.tsx), drawn with `what="jobs"`.
 
 import { Fragment, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BadgeCheck, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, List, LocateFixed, MapPin, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
+import { BadgeCheck, Building2, ChevronDown, ChevronRight, Dices, ExternalLink, FileText, Globe2, Home, List, LocateFixed, MapPin, Search, SlidersHorizontal, Sparkles, Star } from 'lucide-react'
 import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { CitySheet } from '@/components/community/CitySheet'
 import { ExamProgressContext } from '@/contexts/examProgress'
@@ -36,7 +37,7 @@ import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
   AREA_LABEL, LEVEL_LABEL, companyCounts, countryWithoutPostings, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, notOnMapJobs, readJobFilter, remoteJobs, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobArea, type JobCity, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
@@ -435,7 +436,7 @@ function CitiesPopup({ cities, onPick, onClose }: { cities: readonly JobCity[]; 
 /** How far round the reader's place a first Near me looks. */
 const DEFAULT_REACH = 250
 
-type Open = { kind: 'city'; label: string; fromList?: boolean } | { kind: 'near' } | { kind: 'cities' } | { kind: 'elsewhere' } | { kind: 'new' } | { kind: 'recommended' } | { kind: 'places' } | { kind: 'filter' } | null
+type Open = { kind: 'city'; label: string; fromList?: boolean } | { kind: 'near' } | { kind: 'cities' } | { kind: 'remote' } | { kind: 'elsewhere' } | { kind: 'new' } | { kind: 'recommended' } | { kind: 'places' } | { kind: 'filter' } | null
 
 export default function Jobs() {
   const back = useBack({ to: '/apply', label: 'Apply' })
@@ -516,11 +517,15 @@ export default function Jobs() {
       { maximumAge: 3_600_000, timeout: 10_000 },
     )
   }
-  const elsewhere = useMemo(() => unplacedJobs(jobs), [jobs])
+  const unplaced = useMemo(() => unplacedJobs(jobs), [jobs])
+  // Remote: what the source calls remote work, with or without an office on the map.
+  const remote = useMemo(() => remoteJobs(jobs), [jobs])
+  // Not on the map: no city, and not called remote ("United States", a town the map doesn't have).
+  const elsewhere = useMemo(() => notOnMapJobs(jobs), [jobs])
   // The reader's country with no posting on the map (Canada, today): said, with the way to its employers' own sites.
   const [readerCountry] = useCopyCountry()
   const gap = useMemo(() => countryWithoutPostings(feed.jobs, JOB_PLACES, readerCountry), [feed.jobs, readerCountry])
-  const placed = jobs.length - elsewhere.length
+  const placed = jobs.length - unplaced.length
   const spin = () => {
     const city = spinCity(cities, Math.random, lastSpin.current)
     if (!city) return
@@ -551,7 +556,8 @@ export default function Jobs() {
     setParams(next, { replace: true })
   }
   const jobBack = open?.kind === 'city' ? { label: open.label, onBack: leaveJob }
-    : open?.kind === 'elsewhere' ? { label: 'Off the map', onBack: leaveJob }
+    : open?.kind === 'remote' ? { label: 'Remote', onBack: leaveJob }
+    : open?.kind === 'elsewhere' ? { label: 'Not on the map', onBack: leaveJob }
     : open?.kind === 'new' ? { label: 'New', onBack: leaveJob }
     : open?.kind === 'recommended' ? { label: 'For you', onBack: leaveJob } : undefined
 
@@ -583,7 +589,7 @@ export default function Jobs() {
         </div>
         <p className="pl-1 text-[15px] font-medium" data-testid="jobs-count">
           {feed.status === 'ready'
-            ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(jobs.length, cities.length, elsewhere.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
+            ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(jobs.length, cities.length, remote.length, unplaced.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
             : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''}
         </p>
         {feed.status === 'ready' && gap && (
@@ -661,10 +667,16 @@ export default function Jobs() {
             Cities · {cities.length}
           </button>
         )}
+        {remote.length > 0 && (
+          <button type="button" className={FLOAT} onClick={() => setOpen({ kind: 'remote' })} data-testid="jobs-remote" aria-haspopup="dialog">
+            <Home className="h-5 w-5" aria-hidden />
+            Remote · {remote.length}
+          </button>
+        )}
         {elsewhere.length > 0 && (
           <button type="button" className={FLOAT} onClick={() => setOpen({ kind: 'elsewhere' })} data-testid="jobs-elsewhere" aria-haspopup="dialog">
             <Globe2 className="h-5 w-5" aria-hidden />
-            Off the map · {elsewhere.length}
+            Not on the map · {elsewhere.length}
           </button>
         )}
         <Link to="/apply/jobs/resume" className={FLOAT} data-testid="jobs-resume">
@@ -695,8 +707,11 @@ export default function Jobs() {
         />
       )}
       {open?.kind === 'cities' && <CitiesPopup cities={cities} onPick={label => setOpen({ kind: 'city', label, fromList: true })} onClose={() => setOpen(null)} />}
+      {!openJob && open?.kind === 'remote' && (
+        <PostingsPopup title="Remote" note="The posting says the work is remote." jobs={remote} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
+      )}
       {!openJob && open?.kind === 'elsewhere' && (
-        <PostingsPopup title="Off the map" note="Remote, nationwide, or a city the map doesn’t have." jobs={elsewhere} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
+        <PostingsPopup title="Not on the map" note="No city given, or a town the map doesn’t have." jobs={elsewhere} sources={feed.sources} showPlace fresh={freshIds} exams={exams} onOpen={showJob} onClose={() => setOpen(null)} />
       )}
       {!openJob && open?.kind === 'recommended' && (
         <PostingsPopup

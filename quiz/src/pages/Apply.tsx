@@ -42,7 +42,7 @@ import { openAttempts, projectExamRoute, projectExamsCount, projectsCount, recen
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
 import { JOBS_ENABLED, TEAM_PROJECTS_ENABLED } from '@/lib/featureFlags'
 import { useJobsFeed } from '@/hooks/useJobsFeed'
-import { jobCities, postingsCount, unplacedJobs } from '@/lib/jobs'
+import { jobCities, postingsCount, remoteJobs, unplacedJobs } from '@/lib/jobs'
 import { useTeamProjects } from '@/hooks/useTeamProjects'
 import { ProgressBar, useProjectPicture } from '@/components/team/TeamParts'
 import { ProjectPhoto, VaultPicture } from '@/components/team/TeamMedia'
@@ -293,7 +293,7 @@ function Projects({ projects, team }: { projects: boolean; team: HomeTeam | null
 /** Jobs: how many postings the map has, once they are in. */
 function JobsCard() {
   const { jobs } = useJobsFeed()
-  const count = useMemo(() => postingsCount(jobs.length, jobCities(jobs).length, unplacedJobs(jobs).length), [jobs])
+  const count = useMemo(() => postingsCount(jobs.length, jobCities(jobs).length, remoteJobs(jobs).length, unplacedJobs(jobs).length), [jobs])
   return <PlaceCard to="/apply/jobs" icon={Briefcase} title="Jobs" count={count} testId="apply-jobs" />
 }
 

@@ -101,7 +101,7 @@ dropped before the answer is sent), or the same title, employer and place.
   *Use it*. A filter in the address always wins.
 - **Filter** (a floating button) picks one level and one practice area, each choice showing how many
   postings it would leave (`filterCounts`). The filter rides the address (`?level=&area=`) and
-  narrows the map, the city lists and Off the map alike. A posting whose words name no area shows
+  narrows the map, the city lists, Remote and Not on the map alike. A posting whose words name no area shows
   only with no area chosen. Its **Province or state** row (Canada's provinces and the US states the
   postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only that region's
   cities; a posting with no city (Remote) shows only with no region chosen. Its **Company** row lists the
@@ -109,8 +109,17 @@ dropped before the answer is sent), or the same title, employer and place.
   recruiter's posting that names no employer shows only with no company chosen.
 - **Where to look**'s country is one row that unfolds every country with how many places serve it
   (`FoldPicker` in `pages/Jobs.tsx`, which the province row uses too).
-- **The count** is every posting, the number the filter's Show button gives, with those off the map
-  named: "17 jobs · 10 cities · 8 off the map" (`postingsCount`).
+- **The count** is every posting, the number the filter's Show button gives, then its cities and
+  how many are remote: "17 jobs · 10 cities · 9 remote" (`postingsCount`).
+- **Remote** (2026-12-20, was *Off the map*) lists the postings their source calls remote work:
+  Ashby's `workplaceType` (its `isRemote` is true for hybrid roles too, so it counts only where no
+  workplace type is given), schema.org's `TELECOMMUTE`, or a location written as remote ("Remote
+  US", `saysRemote` in `api/_jobs/sources.js`), carried as the feed's `remote`. A title that says
+  Hybrid and not Remote wins over the flag (`remoteUnlessHybrid`). Near me keeps every remote
+  posting, wherever its office is. A
+  remote posting may also be on the map at its office (Kin's, in St. Petersburg). A posting with no
+  city that isn't called remote ("United States", a town the gazetteer lacks) is under **Not on the
+  map**, a button drawn only when there is one (`notOnMapJobs`).
 - **A country with none** (2026-12-20): when the reader's country (Get a copy's, guessed from the
   time zone) has no posting on the map and Where to look serves it, a line under the count says so
   ("None in Canada · Where to look") and opens Where to look on that country, with one sentence on
@@ -189,7 +198,8 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
 1. Keep facts and a link. Never a description, never pay the employer doesn't state.
 2. Read a source only where its terms allow it, and never past a bot check.
 3. A tag is set only where the posting's words support it.
-4. A posting that names no city is under **Off the map**, never guessed onto the globe.
+4. A posting that names no city is never guessed onto the globe: it is under **Remote** when its
+   source says so, else **Not on the map**.
 5. Don't add Google's `JobPosting` markup to these pages: it requires the full description.
 
 ## Next

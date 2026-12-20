@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   NO_FILTER, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
-  placeCountries, placesCountry, postingsCount, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postingsCount, notOnMapJobs, remoteJobs, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
 
@@ -86,7 +86,7 @@ describe('hostOf', () => {
 })
 
 const posting = (over: Partial<JobPosting>): JobPosting => ({
-  id: 'a', title: 'Actuarial Analyst', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-17', location: null, places: [], tags: { level: 'experienced' }, ...over,
+  id: 'a', title: 'Actuarial Analyst', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-17', location: null, places: [], remote: false, tags: { level: 'experienced' }, ...over,
 })
 const chicago = { lat: 41.88, lng: -87.63, label: 'Chicago, IL', country: 'US' }
 const nyc = { lat: 40.71, lng: -74, label: 'New York, NY', country: 'US' }
@@ -104,13 +104,20 @@ describe('the postings', () => {
     expect(jobsIn(jobs, 'New York, NY').map(j => j.id)).toEqual(['2'])
     expect(unplacedJobs(jobs).map(j => j.id)).toEqual(['3'])
   })
+  it('lists the remote postings, an office on the map or not, and the rest with no city apart', () => {
+    const mixed = [...jobs, posting({ id: '4', places: [], remote: true }), posting({ id: '5', places: [chicago], remote: true })]
+    expect(remoteJobs(mixed).map(j => j.id)).toEqual(['4', '5'])
+    expect(notOnMapJobs(mixed).map(j => j.id)).toEqual(['3'])
+  })
   it('counts', () => {
     expect(postingsCount(96, 47)).toBe('96 jobs in 47 cities')
     expect(postingsCount(1, 1)).toBe('1 job in 1 city')
     expect(postingsCount(0, 0)).toBe('')
     // Every posting is counted, as the filter's Show button counts them; those with no city are named.
-    expect(postingsCount(17, 10, 8)).toBe('17 jobs · 10 cities · 8 off the map')
-    expect(postingsCount(2, 0, 2)).toBe('2 jobs · 2 off the map')
+    expect(postingsCount(17, 10, 9, 8)).toBe('17 jobs · 10 cities · 9 remote')
+    expect(postingsCount(2, 0, 2, 2)).toBe('2 jobs · 2 remote')
+    // A posting with no city that isn't remote: the count no longer says "in" the cities.
+    expect(postingsCount(3, 2, 0, 1)).toBe('3 jobs · 2 cities')
   })
   it('dates a posting', () => {
     const now = new Date(2026, 11, 19, 15)
@@ -131,7 +138,7 @@ describe('parseJobsFeed', () => {
   it('keeps what is well formed and drops the rest', () => {
     const feed = parseJobsFeed({
       jobs: [
-        { id: '1', title: 'Actuary', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-01', location: 'Chicago, IL', places: [chicago, { lat: 999, lng: 0, label: 'Bad' }] },
+        { id: '1', title: 'Actuary', employer: 'Acme', source: 'cas', url: 'https://x.org/1', posted: '2026-12-01', location: 'Chicago, IL', places: [chicago, { lat: 999, lng: 0, label: 'Bad' }], remote: 'yes' },
         { id: '2', title: 'Actuary', source: 'cas', url: 'javascript:alert(1)', places: [] },
         { id: '3', title: '', source: 'cas', url: 'https://x.org/3' },
         'nonsense',
@@ -141,6 +148,7 @@ describe('parseJobsFeed', () => {
     })
     expect(feed.jobs.map(j => j.id)).toEqual(['1'])
     expect(feed.jobs[0].places).toEqual([chicago])
+    expect(feed.jobs[0].remote).toBe(false)
     expect(feed.sources.map(s => s.id)).toEqual(['cas'])
     expect(parseJobsFeed(null)).toEqual({ jobs: [], sources: [], asOf: null })
   })

@@ -200,11 +200,12 @@ function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }): n
 
 /**
  * The postings with a city within `near.km` of the reader's place, the feed's
- * order kept. One with no city (Remote) is kept: it is open from anywhere.
+ * order kept. A remote posting is kept wherever its office is, since it is
+ * open from anywhere, and so is one with no city.
  */
 export function jobsNear(jobs: readonly JobPosting[], near: JobsNear | null): JobPosting[] {
   if (!near) return [...jobs]
-  return jobs.filter(j => j.places.length === 0 || j.places.some(p => km(near, p) <= near.km))
+  return jobs.filter(j => j.remote || j.places.length === 0 || j.places.some(p => km(near, p) <= near.km))
 }
 
 /** The cities within reach, the busiest first (as given). */

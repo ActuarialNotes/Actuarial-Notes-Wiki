@@ -3,7 +3,7 @@ import type { JobCity, JobPosting, JobTags } from './jobs'
 import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, newJobs, readerExams, seenAfter, spinCity } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
-  id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [],
+  id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [], remote: false,
   tags: { level: 'entry', ...tags },
 })
 const city = (label: string): JobCity => ({ home: { label, lat: 0, lng: 0 }, count: 1 })
@@ -117,6 +117,8 @@ describe('set for you', () => {
     const near = { label: 'Toronto, ON', lat: 43.65, lng: -79.38, km: 250 }
     expect(jobsNear(jobs, near).map(j => j.id)).toEqual(['t', 'w', 'r'])
     expect(jobsNear(jobs, null)).toHaveLength(4)
+    // A remote posting with an office far away is still open to the reader.
+    expect(jobsNear([{ ...placed('far', {}, [at('Vancouver, BC', 49.28, -123.12)]), remote: true }], near).map(j => j.id)).toEqual(['far'])
     const cities: JobCity[] = [{ home: toronto, count: 1 }, { home: at('Vancouver, BC', 49.28, -123.12), count: 1 }]
     expect(nearestJobCity(cities, { lat: 43.8, lng: -79.5 })?.home.label).toBe('Toronto, ON')
     expect(nearLine(2, near)).toBe('2 jobs within 250 km of Toronto')

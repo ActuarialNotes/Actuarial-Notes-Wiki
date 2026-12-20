@@ -93,6 +93,33 @@ describe('the sources', () => {
     }] }, 'akur8', 'Akur8')
     expect(ashby[0].parts.map(p => p.city)).toEqual(['New York City', 'Chicago'])
     expect(ashby[0].location).toBe('New York City · Chicago')
+    expect(ashby[0].remote).toBe(false)
+  })
+
+  it('marks a posting remote only where its source says so', () => {
+    const gh = parseGreenhouse({ jobs: [
+      { id: 1, title: 'Actuary', location: { name: 'Remote - USA' }, absolute_url: 'https://x.com/1' },
+      { id: 2, title: 'Actuary II', location: { name: 'United States' }, absolute_url: 'https://x.com/2' },
+    ] }, 'pie')
+    expect(gh.map(j => j.remote)).toEqual([true, false])
+    // Ashby's own flag, even where the location names a country ("UK") or an office.
+    const ashby = parseAshby({ jobs: [
+      { id: 'a', title: 'Actuary, UK', location: 'UK', isRemote: true, workplaceType: 'Remote', jobUrl: 'https://jobs.ashbyhq.com/l/a' },
+      { id: 'b', title: 'Pricing Actuary', location: 'Remote', workplaceType: 'Remote', jobUrl: 'https://jobs.ashbyhq.com/k/b',
+        address: { postalAddress: { addressLocality: 'St. Petersburg', addressRegion: 'Florida', addressCountry: 'United States' } } },
+      { id: 'c', title: 'Actuarial Data Scientist', location: 'Paris', isRemote: true, workplaceType: 'Hybrid', jobUrl: 'https://jobs.ashbyhq.com/a/c' },
+    ] }, 'l', 'Lemonade')
+    // A hybrid role isn't remote, though Ashby's isRemote says true for it.
+    expect(ashby.map(j => j.remote)).toEqual([true, true, false])
+    expect(ashby[1].parts.map(p => p.city)).toEqual(['St. Petersburg'])
+    const page = (extra: string) => `<script type="application/ld+json">{"@type":"JobPosting","title":"Actuary","datePosted":"2026-12-17"${extra},
+      "jobLocation":{"@type":"Place","address":{"addressLocality":"Schaumburg","addressRegion":"IL","addressCountry":"US"}}}</script>`
+    expect(parseJobPostingPage(page(',"jobLocationType":"TELECOMMUTE"'), 'https://x/1', { id: 'dwsimpson' })?.remote).toBe(true)
+    expect(parseJobPostingPage(page(''), 'https://x/1', { id: 'dwsimpson' })?.remote).toBe(false)
+    // The title's own "Hybrid" wins over the flag; "Remote or Hybrid" is still remote.
+    const titled = (title: string) => page(',"jobLocationType":"TELECOMMUTE"').replace('"title":"Actuary"', `"title":"${title}"`)
+    expect(parseJobPostingPage(titled('Senior Actuary - Hybrid'), 'https://x/1', { id: 'dwsimpson' })?.remote).toBe(false)
+    expect(parseJobPostingPage(titled('Actuary - Remote or Hybrid'), 'https://x/1', { id: 'dwsimpson' })?.remote).toBe(true)
   })
 
   it('reads a recruiter’s sitemap and each posting’s JobPosting', () => {
@@ -115,6 +142,7 @@ describe('the sources', () => {
     ], GAZ)
     expect(jobs.map(j => [j.id, j.places.map(p => p.label)])).toEqual([['ym:1', ['Schaumburg, IL']], ['ym:2', []]])
     expect('parts' in jobs[0]).toBe(false)
+    expect(jobs.map(j => j.remote)).toEqual([false, false])
   })
 
   it('reads no career centre whose terms bar it', () => {

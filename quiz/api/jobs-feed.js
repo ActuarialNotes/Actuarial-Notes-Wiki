@@ -57,7 +57,7 @@ export function assemble(results, gazetteer = GAZETTEER) {
       if (at && !places.some(p => p.label === at.label)) places.push(at)
     }
     const { parts: _parts, reqId: _reqId, ...rest } = job
-    jobs.push({ ...rest, tags: rest.tags ?? { level: 'experienced' }, places })
+    jobs.push({ ...rest, remote: rest.remote === true, tags: rest.tags ?? { level: 'experienced' }, places })
   }
   return jobs.sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''))
 }

@@ -87,7 +87,15 @@ test.describe('apply', () => {
     await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
 
     await page.getByTestId('jobs-where').click()
-    await expect(page.getByRole('dialog', { name: 'Where to look' }).getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters'])
+    const places = page.getByRole('dialog', { name: 'Where to look' })
+    await expect(places.getByRole('heading', { level: 3 })).toHaveText(['Career centres', 'Employers', 'Job boards', 'Recruiters'])
+    // A country narrows the places to those that serve it, its own society first.
+    const countries = places.getByRole('group', { name: 'Country' })
+    await countries.getByRole('button', { name: /Philippines/ }).click()
+    await expect(places.getByTestId('job-place').first()).toContainText('Actuarial Society of the Philippines')
+    await expect(places.getByTestId('job-place').filter({ hasText: 'CAS Career Center' })).toHaveCount(0)
+    await countries.getByRole('button', { name: 'Everywhere' }).click()
+    await expect(places.getByTestId('job-place').filter({ hasText: 'CAS Career Center' })).toHaveCount(1)
     await page.keyboard.press('Escape')
     await page.getByTestId('jobs-back').click()
     await expect(page).toHaveURL(/\/apply$/)

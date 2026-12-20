@@ -575,7 +575,7 @@ export default function Jobs() {
         </div>
         <p className="pl-1 text-[15px] font-medium" data-testid="jobs-count">
           {feed.status === 'ready'
-            ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(placed, cities.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
+            ? near ? [nearLine(placed, near), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') : ([postingsCount(jobs.length, cities.length, elsewhere.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered ? 'No jobs on the map match the filter.' : ''))
             : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''}
         </p>
       </div>

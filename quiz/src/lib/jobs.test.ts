@@ -93,6 +93,9 @@ describe('the postings', () => {
     expect(postingsCount(96, 47)).toBe('96 jobs in 47 cities')
     expect(postingsCount(1, 1)).toBe('1 job in 1 city')
     expect(postingsCount(0, 0)).toBe('')
+    // Every posting is counted, as the filter's Show button counts them; those with no city are named.
+    expect(postingsCount(17, 10, 8)).toBe('17 jobs · 10 cities · 8 off the map')
+    expect(postingsCount(2, 0, 2)).toBe('2 jobs · 2 off the map')
   })
   it('dates a posting', () => {
     const now = new Date(2026, 11, 19, 15)

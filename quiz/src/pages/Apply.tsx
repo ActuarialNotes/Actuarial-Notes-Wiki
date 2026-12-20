@@ -293,7 +293,7 @@ function Projects({ projects, team }: { projects: boolean; team: HomeTeam | null
 /** Jobs: how many postings the map has, once they are in. */
 function JobsCard() {
   const { jobs } = useJobsFeed()
-  const count = useMemo(() => postingsCount(jobs.length - unplacedJobs(jobs).length, jobCities(jobs).length), [jobs])
+  const count = useMemo(() => postingsCount(jobs.length, jobCities(jobs).length, unplacedJobs(jobs).length), [jobs])
   return <PlaceCard to="/apply/jobs" icon={Briefcase} title="Jobs" count={count} testId="apply-jobs" />
 }
 

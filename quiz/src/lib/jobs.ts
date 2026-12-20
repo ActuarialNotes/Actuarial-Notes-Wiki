@@ -307,10 +307,18 @@ export function postingFrom(job: Pick<JobPosting, 'employer' | 'source'>, source
   return name ? `Through ${name}` : ''
 }
 
-/** The Jobs card's count once the postings are in: "118 jobs in 47 cities". */
-export function postingsCount(jobs: number, cities: number): string {
+/**
+ * The Jobs count once the postings are in: every posting, the same number the
+ * filter's Show button gives, then the cities the map marks and, when some name
+ * no city, how many are off the map: "118 jobs in 47 cities", or
+ * "17 jobs · 10 cities · 8 off the map".
+ */
+export function postingsCount(jobs: number, cities: number, offMap = 0): string {
   if (jobs === 0) return ''
-  return `${jobs} ${jobs === 1 ? 'job' : 'jobs'} in ${cities} ${cities === 1 ? 'city' : 'cities'}`
+  const total = `${jobs} ${jobs === 1 ? 'job' : 'jobs'}`
+  const where = `${cities} ${cities === 1 ? 'city' : 'cities'}`
+  if (offMap === 0) return `${total} in ${where}`
+  return [total, cities > 0 ? where : '', `${offMap} off the map`].filter(Boolean).join(' · ')
 }
 
 // ── Filters ─────────────────────────────────────────────────────────────────

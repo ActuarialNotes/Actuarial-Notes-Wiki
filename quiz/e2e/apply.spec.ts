@@ -36,12 +36,12 @@ test.describe('apply', () => {
   test('Jobs puts the postings on a globe, a city’s in a popup, the rest apart', async ({ page }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await page.goto('/apply')
-    await expect(page.getByTestId('apply-jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('apply-jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
     await page.getByTestId('apply-jobs-open').click()
     await expect(page).toHaveURL(/\/apply\/jobs$/)
     await expect(page.getByRole('heading', { name: 'Jobs', level: 1 })).toBeVisible()
     await expect(page.getByTestId('jobs-map').getByTestId('community-map')).toBeVisible()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
 
     // Every city on the globe is also a list, and a city opens its postings.
     await page.getByTestId('jobs-cities').click()
@@ -78,13 +78,14 @@ test.describe('apply', () => {
     await expect(filter.getByTestId('jobs-level-entry')).toContainText('2')
     await filter.getByTestId('jobs-level-entry').click()
     await expect(page).toHaveURL(/level=entry/)
+    await expect(filter.getByTestId('jobs-filter-show')).toHaveText('Show 2 jobs')
     await filter.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('1 job in 1 city')
+    await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs · 1 city · 1 off the map')
     await expect(page.getByTestId('jobs-filter')).toHaveText('Entry level')
     await page.getByTestId('jobs-filter').click()
     await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-level-any').click()
     await page.getByRole('dialog', { name: 'Filter' }).getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
 
     // A province or state narrows the map to its cities.
     await page.getByTestId('jobs-filter').click()
@@ -99,7 +100,7 @@ test.describe('apply', () => {
     await byRegion.getByTestId('jobs-region-toggle').click()
     await byRegion.getByTestId('jobs-region').getByRole('button', { name: /Everywhere/ }).click()
     await byRegion.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
 
     // A company narrows the map to its postings.
     await page.getByTestId('jobs-filter').click()
@@ -113,7 +114,7 @@ test.describe('apply', () => {
     await byRegion.getByTestId('jobs-company-toggle').click()
     await byRegion.getByTestId('jobs-company').getByRole('button', { name: /Any company/ }).click()
     await byRegion.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
 
     await page.getByTestId('jobs-where').click()
     const places = page.getByRole('dialog', { name: 'Where to look' })
@@ -161,7 +162,7 @@ test.describe('apply', () => {
     await set.getByTestId('jobs-area-any').click()
     await expect(set.getByTestId('jobs-filter-suggested')).toContainText('Your exams suggest Property and casualty')
     await set.getByTestId('jobs-filter-show').click()
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities · 3 new')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map · 3 new')
 
     // New: the three not seen before (one off the map), each marked.
     await page.getByTestId('jobs-new').click()
@@ -186,7 +187,7 @@ test.describe('apply', () => {
 
     // The reader's own choice of filter stands on the next visit.
     await page.goto('/apply/jobs')
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
     await expect(page).not.toHaveURL(/area=/)
   })
 
@@ -211,7 +212,7 @@ test.describe('apply', () => {
     await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs within 50 km of Chicago')
     await sheet.getByRole('radio', { name: 'Anywhere' }).click()
     await expect(page.getByTestId('jobs-near')).toHaveText('Near me')
-    await expect(page.getByTestId('jobs-count')).toHaveText('3 jobs in 2 cities')
+    await expect(page.getByTestId('jobs-count')).toHaveText('4 jobs · 2 cities · 1 off the map')
   })
 
   test('the resume builder lists the reader’s exams, reads LinkedIn’s export and fits a posting', async ({ page }) => {

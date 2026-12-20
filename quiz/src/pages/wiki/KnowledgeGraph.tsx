@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronRight, ChevronsDown, ChevronsUp, Info, Maximize2, Minus, MoreHorizontal, Network, Plus, Search, X } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ChevronRight, Maximize2, Minus, MoreHorizontal, Network, Plus, Search, X } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -50,27 +50,16 @@ import {
   type GraphPlace,
 } from '@/lib/knowledgeGraph'
 import {
-  CENTRALITY_ABOUT,
-  CENTRALITY_LABEL,
-  CENTRALITY_METRICS,
   analysisPool,
   FIRST_METRIC,
-  formatScore,
-  rankReason,
   graphCentrality,
-  isGap,
-  placeAmong,
   rankBy,
   readMetric,
   readScope,
   relativeScores,
   scopeLabel,
-  shortExam,
-  toggleExam,
-  type Centrality,
   type CentralityMetric,
 } from '@/lib/graphCentrality'
-import { revealLine, type RevealFrame } from '@/lib/analysisReveal'
 import { cn } from '@/lib/utils'
 
 interface ExamChoice {
@@ -157,23 +146,6 @@ export default function KnowledgeGraph() {
   // Learning objectives group the map only when one exam is on it.
   const groups = useMemo(() => !vault && exams.length === 1 ? exams[0].groups : [], [vault, exams])
   const scopeName = vault ? 'Knowledge base' : scopeLabel(exams.map(e => e.label))
-  // Which exams each concept is on, when the analysis reads more than one: the exams analysed
-  // that it is on, or on the whole knowledge base how many syllabi name it.
-  const examsOf = useMemo(() => {
-    if (!vault && exams.length < 2) return null
-    const m = new Map<number, string>()
-    if (vault) {
-      const counts = new Map<number, number>()
-      for (const c of examChoices) for (const i of c.nodes) counts.set(i, (counts.get(i) ?? 0) + 1)
-      for (const [i, n] of counts) m.set(i, n === 1 ? 'On 1 exam' : `On ${n} exams`)
-    } else {
-      for (const c of exams) for (const i of c.nodes) {
-        const was = m.get(i)
-        m.set(i, was ? `${was} \u00b7 ${shortExam(c.label)}` : shortExam(c.label))
-      }
-    }
-    return m
-  }, [vault, exams, examChoices])
   const groupOf = useMemo(() => groupIndex(groups, graph.paths.length), [groups])
   const focusGroup = readGroup(params.get('group'), groups.length)
   // The regions are drawn on the exam's own map, which settles live; the whole vault keeps its build layout.
@@ -247,47 +219,16 @@ export default function KnowledgeGraph() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [metric !== null, nodes, faded],
   )
-  // Gaps (`?gaps=1`): the ranking keeps only the concepts not yet learned, each with its place on the whole map.
-  const gaps = params.get('gaps') === '1'
+  // The list is a study list: only the concepts not learned yet, ranked by their place on the whole map.
   const analysis = useMemo(() => {
     if (!metric || !centrality) return null
-    const poolInput = { nodes, faded, isConcept: (i: number) => nodeKind(graph.paths[i]) === 'concept', focusGroup, groupOf, levels, gaps: false }
-    const all = analysisPool(poolInput)
-    const pool = gaps ? analysisPool({ ...poolInput, gaps: true }) : all
+    const pool = analysisPool({ nodes, faded, isConcept: (i: number) => nodeKind(graph.paths[i]) === 'concept', focusGroup, groupOf, levels, gaps: true })
     const scores = centrality[metric]
-    const byName = (i: number) => nodeName(graph.paths[i])
-    const top = rankBy(scores, pool, byName).slice(0, ANALYSIS_TOP).filter(i => scores[i] > 0)
-    // With every concept ranked, how many of the top are still to learn; with Gaps, where each stands on the map.
-    const allTop = gaps ? rankBy(scores, all, byName).slice(0, ANALYSIS_TOP).filter(i => scores[i] > 0) : top
-    const place = new Map(top.map(i => [i, placeAmong(scores, all, i)]))
-    const inPool = new Set(all)
-    let linkCount = 0
-    for (let k = 0; k < links.length; k += 2) if (inPool.has(links[k]) && inPool.has(links[k + 1])) linkCount++
-    return {
-      scores,
-      top,
-      place,
-      gapsInTop: allTop.filter(i => isGap(levels[i])).length,
-      topCount: allTop.length,
-      score: relativeScores(scores, pool),
-      concepts: all.length,
-      links: linkCount,
-    }
-  }, [metric, centrality, nodes, faded, focusGroup, groupOf, links, gaps, levels])
-  // Shown as it is worked out: the squares grow to their scores, then the rows come in one by one.
-  const reveal = useAnalysisReveal(metric, analysis?.top.length ?? 0, `${vault ? 'vault' : examList}|${view}|${focusGroup}|${gaps}|${nodes.length}`)
-  const setGaps = (on: boolean) => update(p => { if (on) p.set('gaps', '1'); else p.delete('gaps') })
-  // The scope menu: the whole knowledge base, or any set of exams.
-  const pickVault = () => update(p => {
-    p.set('scope', 'vault'); p.set('view', 'everything')
-    p.delete('exams'); p.delete('group'); p.delete('node')
-  })
-  const pickExam = (key: string) => update(p => {
-    const next = vault ? [key] : toggleExam(examKeys, key)
-    p.set('exams', next.join(','))
-    if (vault) { p.delete('scope'); p.delete('view') }
-    p.delete('group'); p.delete('node')
-  })
+    const top = rankBy(scores, pool, i => nodeName(graph.paths[i])).slice(0, ANALYSIS_TOP).filter(i => scores[i] > 0)
+    return { top, score: relativeScores(scores, pool) }
+  }, [metric, centrality, nodes, faded, focusGroup, groupOf, levels])
+  // The squares on the map grow to their scores; the list shows at once.
+  const reveal = useAnalysisReveal(metric, analysis?.top.length ?? 0, `${vault ? 'vault' : examList}|${view}|${focusGroup}|${nodes.length}`)
   const emphasis = useMemo(() => {
     if (!analysis) return null
     if (reveal.step === 'done') return { score: analysis.score, top: analysis.top }
@@ -505,27 +446,9 @@ export default function KnowledgeGraph() {
         </div>
         {selected === null && metric && analysis && (
           <AnalysisPanel
-            metric={metric}
-            centrality={centrality!}
-            scores={analysis.scores}
             top={analysis.top}
-            reveal={reveal}
-            concepts={analysis.concepts}
-            links={analysis.links}
             levels={levels}
             today={today}
-            scope={focusGroup !== null ? `${scopeName} · ${groups[focusGroup].name}` : scopeName}
-            vault={vault}
-            examOptions={examChoices.map(c => ({ key: c.key, label: c.label, count: c.nodes.size, picked: !vault && examKeys.includes(c.key) }))}
-            onVault={pickVault}
-            onExam={pickExam}
-            examsOf={examsOf}
-            gaps={gaps}
-            onGaps={setGaps}
-            place={analysis.place}
-            gapsInTop={analysis.gapsInTop}
-            topCount={analysis.topCount}
-            onMetric={setMetric}
             onPick={pick}
             onClose={() => setMetric(null)}
           />
@@ -591,298 +514,42 @@ export default function KnowledgeGraph() {
   )
 }
 
-/** Centrality analysis at the foot of the map: the measures as chips, what the chosen one finds,
- *  and the concepts it ranks highest, each a row that picks it on the map. */
-function AnalysisPanel({
-  metric, centrality, scores, top, reveal, concepts, links, levels, today, scope, vault, examOptions, onVault, onExam,
-  examsOf, gaps, onGaps, place, gapsInTop, topCount, onMetric, onPick, onClose,
-}: {
-  metric: CentralityMetric
-  /** Every measure, for the facts each row gives about why it ranks. */
-  centrality: Centrality
-  scores: Float64Array
+/** Where to focus, at the foot of the map: the concepts not learned yet that the most of the map
+ *  leans on, each a row that picks it on the map. */
+function AnalysisPanel({ top, levels, today, onPick, onClose }: {
   top: readonly number[]
-  /** How far the analysis has been worked out on screen (lib/analysisReveal.ts). */
-  reveal: RevealFrame
-  /** What it reads: the concepts measured and the links between them. */
-  concepts: number
-  links: number
   levels: readonly MasteryState[]
   today: ReadonlySet<number>
-  /** What was analysed: the exams or the knowledge base, and the learning objective picked. */
-  scope: string
-  /** The whole knowledge base is analysed. */
-  vault: boolean
-  /** Every exam with concepts on the graph, and whether it is analysed. */
-  examOptions: readonly { key: string; label: string; count: number; picked: boolean }[]
-  onVault: () => void
-  onExam: (key: string) => void
-  /** The exams each concept is on, shown when the analysis reads more than one. */
-  examsOf: ReadonlyMap<number, string> | null
-  /** Only the concepts not yet learned are ranked. */
-  gaps: boolean
-  onGaps: (on: boolean) => void
-  /** Each ranked concept's place among every concept measured (read with Gaps). */
-  place: ReadonlyMap<number, number>
-  /** How many of the top concepts, every concept ranked, are still to learn. */
-  gapsInTop: number
-  topCount: number
-  onMetric: (m: CentralityMetric) => void
   onPick: (node: number) => void
   onClose: () => void
 }) {
-  const about = CENTRALITY_ABOUT[metric]
-  const max = top.length > 0 ? scores[top[0]] : 0
-  const working = reveal.step !== 'done'
-  const ranked = top.slice(0, reveal.rows)
-  const [scoping, setScoping] = useState(false)
-  const scopeRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!scoping) return
-    const away = (e: PointerEvent) => { if (!scopeRef.current?.contains(e.target as Node)) setScoping(false) }
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setScoping(false) }
-    document.addEventListener('pointerdown', away)
-    document.addEventListener('keydown', esc)
-    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc) }
-  }, [scoping])
-  // On a phone the card is a sheet: half the map by default, the whole screen when expanded
-  // (its handle tapped or pulled up, or the arrows beside Close). A wide screen has room for all of it.
-  const [expanded, setExpanded] = useState(false)
-  const [howOpen, setHowOpen] = useState(false)
-  const pull = useRef<{ y: number } | null>(null)
-  const onHandleDown = (e: React.PointerEvent) => { pull.current = { y: e.clientY } }
-  const onHandleUp = (e: React.PointerEvent) => {
-    const start = pull.current
-    pull.current = null
-    if (!start) return
-    const dy = e.clientY - start.y
-    if (dy < -24) setExpanded(true)
-    else if (dy > 24) { if (expanded) setExpanded(false); else onClose() }
-    else setExpanded(v => !v)
-  }
   return (
     <section
-      aria-label="Centrality analysis"
-      aria-busy={working}
-      data-expanded={expanded || undefined}
-      className={cn(
-        'absolute inset-x-2 bottom-2 flex flex-col rounded-3xl border-[1.5px] border-foreground bg-ground px-[18px] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[max-height,top] duration-300 lg:inset-x-auto lg:bottom-4 lg:right-4 lg:top-auto lg:max-h-[calc(100%-6rem)] lg:w-[420px] lg:pt-3',
-        expanded ? 'top-2 max-h-none' : 'max-h-[min(62%,36rem)]',
-      )}
+      aria-label="Where to focus"
+      className="absolute inset-x-2 bottom-2 flex max-h-[min(50%,30rem)] flex-col rounded-3xl border-[1.5px] border-foreground bg-ground pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:inset-x-auto lg:bottom-4 lg:right-4 lg:max-h-[calc(100%-6rem)] lg:w-[380px]"
       data-testid="knowledge-graph-analysis"
     >
-      <button
-        type="button"
-        aria-label={expanded ? 'Show less of the analysis' : 'Show the whole analysis'}
-        aria-expanded={expanded}
-        onPointerDown={onHandleDown}
-        onPointerUp={onHandleUp}
-        onPointerCancel={() => { pull.current = null }}
-        onClick={e => { if (e.detail === 0) setExpanded(v => !v) }}
-        className="-mx-[18px] flex shrink-0 touch-none justify-center pb-1.5 pt-2.5 lg:hidden"
-        data-testid="knowledge-graph-analysis-handle"
-      >
-        <span className="h-1 w-10 rounded-full bg-foreground" aria-hidden />
-      </button>
-      <div ref={scopeRef} className="relative flex shrink-0 items-center gap-1">
-        <h2 className="flex min-w-0 flex-1 flex-col items-start text-[17px] font-bold">
-          <span className="text-[13px] font-semibold text-muted-foreground">Where to focus</span>
-          <button
-            type="button"
-            aria-expanded={scoping}
-            aria-haspopup="true"
-            aria-label={`Analysing ${scope}. Change what is analysed`}
-            onClick={() => setScoping(v => !v)}
-            className="-mx-1 inline-flex min-h-8 max-w-full min-w-0 items-center gap-1 rounded-full px-1 font-bold hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            data-testid="knowledge-graph-scope"
-          >
-            <span className="truncate">{scope}</span>
-            <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', scoping && 'rotate-180')} aria-hidden />
-          </button>
-        </h2>
-        {scoping && (
-          <div
-            className="absolute inset-x-0 top-14 z-10 flex max-h-[min(60dvh,26rem)] flex-col overflow-hidden rounded-2xl border-[1.5px] border-foreground bg-ground"
-            data-overlay-sound="menu"
-            data-testid="knowledge-graph-scope-menu"
-          >
-            <button
-              type="button"
-              role="menuitemradio"
-              aria-checked={vault}
-              className={cn(ROW, 'shrink-0 font-semibold')}
-              onClick={() => { onVault(); setScoping(false) }}
-              data-testid="knowledge-graph-scope-vault"
-            >
-              <span className="min-w-0 flex-1">Whole knowledge base</span>
-              {vault && <Check className="h-5 w-5 shrink-0" aria-hidden />}
-            </button>
-            <p className="shrink-0 border-b border-border px-4 pb-1.5 pt-3 text-[13px] font-semibold text-muted-foreground">Exams</p>
-            <ul className="min-h-0 overflow-y-auto overscroll-contain">
-              {examOptions.map(o => (
-                <li key={o.key}>
-                  <button
-                    type="button"
-                    role="menuitemcheckbox"
-                    aria-checked={o.picked}
-                    className={ROW}
-                    onClick={() => onExam(o.key)}
-                    data-testid={`knowledge-graph-scope-exam-${o.key}`}
-                  >
-                    <span
-                      className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-foreground', o.picked && 'bg-pick text-pick-foreground')}
-                      aria-hidden
-                    >
-                      {o.picked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                    <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">{o.count}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <button
-          type="button"
-          aria-label="How to use this"
-          aria-expanded={howOpen}
-          onClick={() => { setHowOpen(v => !v); setExpanded(true) }}
-          className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]', howOpen && 'bg-foreground/[0.08]')}
-          data-testid="knowledge-graph-how-icon"
-        >
-          <Info className="h-5 w-5" />
-        </button>
-        <button
-          type="button"
-          aria-label={expanded ? 'Show less of the analysis' : 'Show the whole analysis'}
-          onClick={() => setExpanded(v => !v)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06] lg:hidden"
-          data-testid="knowledge-graph-analysis-expand"
-        >
-          {expanded ? <ChevronsDown className="h-5 w-5" /> : <ChevronsUp className="h-5 w-5" />}
-        </button>
-        <button type="button" aria-label="Close analysis" onClick={onClose} className="-mr-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]">
+      <div className="flex shrink-0 items-center gap-2 py-2 pl-[18px] pr-2">
+        <h2 className="min-w-0 flex-1 text-[17px] font-bold">Learn these first</h2>
+        <button type="button" aria-label="Close analysis" onClick={onClose} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]">
           <X className="h-5 w-5" />
         </button>
       </div>
-      <div className="-mx-[18px] flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-[18px]" data-testid="knowledge-graph-analysis-body">
-        <div role="radiogroup" aria-label="What to find" className="mt-2 grid shrink-0 grid-cols-3 gap-2">
-          {CENTRALITY_METRICS.map(m => (
-            <button
-              key={m}
-              type="button"
-              role="radio"
-              aria-checked={metric === m}
-              className={cn(inkChip(metric === m), 'min-w-0 justify-center whitespace-nowrap px-2 text-[14px]')}
-              onClick={() => onMetric(m)}
-              data-testid={`knowledge-graph-metric-${m}`}
-            >
-              {CENTRALITY_ABOUT[m].finds}
-            </button>
+      {top.length === 0 ? (
+        <p className="px-[18px] pb-3 text-[15px] text-muted-foreground">You have learned every concept on this map.</p>
+      ) : (
+        <ol className="min-h-0 overflow-y-auto overscroll-contain border-t border-border" data-testid="knowledge-graph-ranking">
+          {top.map(i => (
+            <li key={i}>
+              <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(i)} data-result>
+                <NodeMark node={i} levels={levels} today={today} />
+                <span className="min-w-0 flex-1 truncate font-semibold">{nodeName(graph.paths[i])}</span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+              </button>
+            </li>
           ))}
-        </div>
-        <div className="mt-3 flex shrink-0 flex-col gap-1.5" data-testid="knowledge-graph-about">
-          <p className={cn('text-[16px] leading-snug', !expanded && 'hidden lg:block')}>{about.what}</p>
-          <p className={cn('flex gap-2 font-semibold leading-snug', expanded ? 'text-[16px]' : 'text-[15px] lg:text-[16px]')}>
-            <ChevronRight className="mt-[3px] h-4 w-4 shrink-0" aria-hidden />
-            <span>{about.use}</span>
-          </p>
-          <button
-            type="button"
-            aria-expanded={howOpen}
-            onClick={() => { setHowOpen(v => !v); setExpanded(true) }}
-            className={cn('-ml-1 mt-0.5 min-h-9 items-center gap-1 self-start rounded-full px-1 text-[14px] font-semibold underline decoration-1 underline-offset-4 hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', expanded ? 'inline-flex' : 'hidden lg:inline-flex')}
-            data-testid="knowledge-graph-how"
-          >
-            How to use this
-            <ChevronDown className={cn('h-4 w-4 transition-transform', howOpen && 'rotate-180')} aria-hidden />
-          </button>
-          {howOpen && (
-            <div className="flex flex-col gap-2 rounded-2xl border border-border px-3.5 py-3 text-[14px] leading-snug" data-testid="knowledge-graph-how-body">
-              <ol className="flex list-decimal flex-col gap-1.5 pl-5">
-                <li>Pick what you are looking for above. Each list ranks the concepts on this map a different way.</li>
-                <li>Tap a concept to find it on the map, then Read it or Practice it.</li>
-                <li>Turn on <span className="font-semibold">Only what I haven&rsquo;t learned</span> to make the list a study list.</li>
-                <li>Bigger squares on the map rank higher. The line under each name says why it ranks there.</li>
-              </ol>
-              <p className="text-muted-foreground">
-                <span className="font-semibold text-foreground">{CENTRALITY_LABEL[metric]}.</span> {about.how} Scores are counted on this map only, so a concept ranks differently on another exam.
-              </p>
-            </div>
-          )}
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={gaps}
-          onClick={() => onGaps(!gaps)}
-          className="-mx-[18px] mt-2 flex shrink-0 items-center gap-3 border-t border-border px-[18px] py-2.5 text-left hover:bg-foreground/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          data-testid="knowledge-graph-gaps"
-        >
-          <span className="min-w-0 flex-1">
-            <span className="block text-[16px] font-semibold">Only what I haven&rsquo;t learned</span>
-            <span className={cn('block text-[14px] text-muted-foreground', !expanded && 'sr-only lg:not-sr-only lg:block')} data-testid="knowledge-graph-gaps-count">
-              {topCount === 0 ? 'Nothing ranked yet' : `${gapsInTop} of the top ${topCount} not learned yet`}
-            </span>
-          </span>
-          <SwitchMark on={gaps} />
-        </button>
-        <div className={cn('kg-working shrink-0', working && 'kg-working-on')} aria-hidden={!working}>
-          <div className="min-h-0 overflow-hidden">
-            <p role="status" className="flex items-center gap-2 pb-2 text-[14px] text-muted-foreground" data-testid="knowledge-graph-working">
-              <span className="kg-working-dots" aria-hidden><span /><span /><span /></span>
-              <span key={reveal.step} className="kg-working-line">{revealLine(reveal.step, CENTRALITY_LABEL[metric], concepts, links)}</span>
-            </p>
-            <span className="mb-2 block h-[3px] overflow-hidden rounded-full bg-foreground/10" aria-hidden>
-              <span className="block h-full origin-left bg-foreground" style={{ transform: `scaleX(${reveal.progress})` }} />
-            </span>
-          </div>
-        </div>
-        {top.length === 0 ? (
-          <p className="pb-2 text-[15px] text-muted-foreground">
-            {gaps ? 'You have learned every concept this list ranks.' : 'No concept on this map has a link to measure.'}
-          </p>
-        ) : (
-          <ol className="-mx-[18px] border-t border-border" data-testid="knowledge-graph-ranking">
-            {ranked.map((i, rank) => {
-              const notes = [
-                gaps ? `#${place.get(i) ?? '\u2013'} on the map` : null,
-                examsOf ? examsOf.get(i) ?? 'On no syllabus' : null,
-              ].filter(Boolean)
-              return (
-                <li key={`${metric}-${i}`} className="kg-row-in">
-                  <button
-                    type="button"
-                    className={cn(ROW, 'items-start px-[18px] py-3')}
-                    onClick={() => onPick(i)}
-                    data-result
-                  >
-                    <span className="mt-0.5 w-5 shrink-0 text-right text-[14px] tabular-nums text-muted-foreground">{rank + 1}</span>
-                    <span className="mt-1"><NodeMark node={i} levels={levels} today={today} /></span>
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="truncate text-[16px] font-semibold">{nodeName(graph.paths[i])}</span>
-                      <span className="text-[13px] leading-snug text-muted-foreground" data-testid="knowledge-graph-row-reason">
-                        {rankReason(metric, centrality, i)}
-                      </span>
-                      <span className="mt-1 block h-1 w-24 overflow-hidden rounded-full bg-foreground/10" title={`${CENTRALITY_LABEL[metric]} ${formatScore(metric, scores[i])}`} aria-hidden>
-                        <span className="kg-bar-fill block h-full origin-left bg-foreground" style={{ width: `${max > 0 ? (scores[i] / max) * 100 : 0}%` }} />
-                      </span>
-                      <span className="sr-only">{CENTRALITY_LABEL[metric]} {formatScore(metric, scores[i])}</span>
-                      {notes.length > 0 && (
-                        <span className="truncate text-[13px] text-muted-foreground" data-testid="knowledge-graph-row-note">
-                          {notes.join(' \u00b7 ')}
-                        </span>
-                      )}
-                    </span>
-                    <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
-        )}
-      </div>
+        </ol>
+      )}
     </section>
   )
 }

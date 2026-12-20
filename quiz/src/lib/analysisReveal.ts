@@ -61,7 +61,7 @@ export function revealLine(step: RevealStep, measure: string, concepts: number, 
     case 'measuring':
       return `Measuring ${measure.toLowerCase()}`
     case 'ranking':
-      return 'Ranking concepts'
+      return 'Putting them in order'
     case 'done':
       return ''
   }

@@ -410,7 +410,7 @@ before touching that area**:
   chunk fetched only once the switch is on, `components/Soundtrack.tsx`) as a documentary score —
   marimba, strings, cellos, pizzicato (`lib/musicVoices.ts`) — with a *question* motif when a page
   opens and an *answer* when something is learned; it rests after two idle minutes, under a battle
-  and under a voice (`audioClaimed` in `lib/audioFocus.ts`). Shipped on its own, **the voice** (off by
+  and under a voice (`audioClaimed` in `lib/audioFocus.ts`). Beside it, **the voice** (not shipped either: `GUIDE_VOICE_ENABLED` is off, 2026-12-20; off by
   default, Settings → Sound → Voice at key moments; `components/GuideVoice.tsx`, `lib/guideListener.ts`): one fixed line
   at a few moments (a quiz starting, a run of five, a level, a session ending; `GUIDE_BRIDGES` in
   `lib/guideLines.ts`, the rules in `lib/soundtrackGuide.ts`), recorded as podcast bridges in Ami's

@@ -309,10 +309,18 @@ export const GAMES_ENABLED: boolean = import.meta.env.VITE_GAMES_PREVIEW === 'on
 /**
  * The soundtrack (docs/sound-design.md, "The soundtrack") is built but not
  * shipped: its Settings row is hidden and `components/Soundtrack.tsx` never
- * fetches the player. The voice at key moments ships on its own switch.
+ * fetches the player. The voice at key moments has its own flag, below.
  * Re-enabling is a one-line change: set this to `true`.
  */
 export const SOUNDTRACK_ENABLED: boolean = false
+
+/**
+ * The voice at key moments (docs/sound-design.md, "The voice") is off for now
+ * (2026-12-20): its Settings → Sound row is hidden and `components/GuideVoice.tsx`
+ * never fetches its listener, even for a reader who switched it on before.
+ * The stored choice is kept. Re-enabling is a one-line change: set this to `true`.
+ */
+export const GUIDE_VOICE_ENABLED: boolean = false
 
 
 // ── Classes, taught by Ami (docs/classes.md) ────────────────────────────────

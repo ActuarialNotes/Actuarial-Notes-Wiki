@@ -200,6 +200,18 @@ class Compute(unittest.TestCase):
         w = self.F["weekly_funnel"][0]
         self.assertEqual((w["monday"], w["new"], w["quiz"], w["answered"], w["returned"]), ("2026-10-26", 10, 4, 2, 0))
 
+    def test_globe_points(self):
+        import place
+        self.assertEqual(place.fold_name("Saint-Jérôme"), "st jerome")
+        regions = place.region_codes("NJ: 'New Jersey', ON: 'Ontario',")
+        places = {"US|NJ|newark": [4073, -7417], "CM||douala": [406, 971], "CA|ON|toronto": [4370, -7942]}
+        rows = [["US", "New Jersey", "Newark", "2", "3", "3600"], ["CM", "Littoral Region", "Douala IIIe", "1", "4", "7200"],
+                ["CA", "Ontario", "Toronto", "5", "5", "0"], ["NG", "(not set)", "(not set)", "1", "1", "3600"]]
+        pts, lost = place.locate(rows, places, regions)
+        self.assertEqual([p["label"] for p in pts], ["Douala", "Newark"])
+        self.assertEqual((pts[0]["lat"], pts[0]["lng"], pts[0]["hours"]), (4.06, 9.71, 2.0))
+        self.assertEqual(lost, 25)
+
     def test_place(self):
         import place
         self.assertEqual(place.zone_for("United States", "California"), "America/Los_Angeles")

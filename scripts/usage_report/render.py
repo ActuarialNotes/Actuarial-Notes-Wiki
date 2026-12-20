@@ -1021,6 +1021,9 @@ def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Time and place</title><meta name="claude:search" content="A usage report on where a study site's readers are and when they study: engaged time by continent, country and city, each continent week by week, and a weekday by hour heatmap on readers' local clocks. Also called a geography and time-of-day analytics report."><style>{css}{EXTRA_CSS}
 .place main{{max-width:900px}} .place .figure{{margin:16px 0 6px}}
+.globe{{position:relative;margin:16px 0 8px;background:var(--surface);color:var(--fg);border-radius:var(--radius);overflow:hidden;touch-action:none}}
+.globe canvas{{display:block;width:100%;cursor:grab}} .globe canvas:active{{cursor:grabbing}}
+.globe-tip{{position:absolute;pointer-events:none;background:var(--fg);color:var(--surface);font-size:13px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap}}
 </style></head><body class="place"><main>
 <header>
   <div class="eyebrow">Time and place · {window} · generated {esc(generated)}</div>
@@ -1028,6 +1031,7 @@ def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
   <p class="muted">Engaged readers only, with bots and the team taken out. Time is engaged time; hours are on each reader's own clock.</p>
 </header>
 {kpi_html}
+{place_globe(F)}
 {('<section class="notes">' + notes + '</section>') if notes else ''}
 
 <section>
@@ -1055,3 +1059,106 @@ def render_place(F: dict, notes_html: str = "", generated: str = "") -> str:
 </section>
 <p class="small muted" style="margin-top:40px">The third edition of the usage report, generated with the others by <code>scripts/usage_report/run.py</code>. How each number is made: <code>docs/usage-report.md</code>.</p>
 </main></body></html>"""
+
+
+GLOBE_JS = r"""
+{
+const wrap = document.getElementById('globe'), cv = wrap.querySelector('canvas'), tip = wrap.querySelector('.globe-tip');
+const PTS = JSON.parse(document.getElementById('globe-points').textContent);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let geo = null, rot = [40, -18], held = 0, drag = null, last = performance.now(), W = 0, H = 0, proj = null, shown = [];
+const dec = f => { const o = []; let x = 0, y = 0; for (let i = 0; i + 1 < f.length; i += 2) { x += f[i]; y += f[i + 1]; o.push([x / 100, y / 100]); } return o; };
+const ring = f => { const o = dec(f); if (o.length && (o[0][0] !== o[o.length - 1][0] || o[0][1] !== o[o.length - 1][1])) o.push(o[0].slice()); return o; };
+const big = Math.max(...PTS.map(p => p.hours), 0.01);
+const size = p => 2.5 + 15 * Math.sqrt(p.hours / big);
+const grat = d3.geoGraticule10();
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = wrap.clientWidth; H = Math.min(W, 520);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+function draw() {
+  if (!W) return;
+  const ctx = cv.getContext('2d'), cs = getComputedStyle(wrap), ink = cs.color, ground = cs.backgroundColor;
+  proj = d3.geoOrthographic().rotate(rot).translate([W / 2, H / 2]).scale(H / 2 - 8).clipAngle(90);
+  const path = d3.geoPath(proj, ctx), centre = [-rot[0], -rot[1]];
+  ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
+  ctx.beginPath(); path({ type: 'Sphere' }); ctx.globalAlpha = .04; ctx.fillStyle = ink; ctx.fill();
+  ctx.globalAlpha = .5; ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); path(grat); ctx.globalAlpha = .07; ctx.lineWidth = .75; ctx.stroke();
+  if (geo) {
+    ctx.beginPath(); path(geo.land); ctx.globalAlpha = .2; ctx.fill(); ctx.globalAlpha = .6; ctx.lineWidth = .75; ctx.stroke();
+    ctx.beginPath(); path(geo.lakes); ctx.globalAlpha = 1; ctx.fillStyle = ground; ctx.fill(); ctx.globalAlpha = .04; ctx.fillStyle = ink; ctx.fill();
+    ctx.beginPath(); path(geo.borders); ctx.globalAlpha = .3; ctx.stroke();
+  }
+  shown = [];
+  for (let i = PTS.length - 1; i >= 0; i--) {           // smallest first, so the big ones sit on top
+    const p = PTS[i];
+    if (d3.geoDistance([p.lng, p.lat], centre) > Math.PI / 2 - .02) continue;
+    const [x, y] = proj([p.lng, p.lat]), r = size(p);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.globalAlpha = .78; ctx.fillStyle = ink; ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = ground; ctx.lineWidth = 1.25; ctx.stroke();
+    shown.push({ i, x, y, r });
+  }
+  const taken = [];
+  ctx.font = '600 12px ' + cs.fontFamily; ctx.textBaseline = 'middle';
+  shown.slice().sort((a, b) => a.i - b.i).slice(0, 14).forEach(s => {
+    const t = PTS[s.i].label, w = ctx.measureText(t).width, x = s.x + s.r + 5, y = s.y;
+    const box = [x - 2, y - 8, x + w + 2, y + 8];
+    if (x + w > W - 4 || taken.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) return;
+    taken.push(box);
+    ctx.globalAlpha = 1; ctx.lineWidth = 3; ctx.strokeStyle = ground; ctx.strokeText(t, x, y); ctx.fillStyle = ink; ctx.fillText(t, x, y);
+  });
+}
+function frame(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (!still && !drag && now > held) { rot = [rot[0] + 6 * dt, rot[1]]; draw(); }
+  requestAnimationFrame(frame);
+}
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, rot: rot.slice() }; cv.setPointerCapture(e.pointerId); tip.hidden = true; });
+cv.addEventListener('pointermove', e => {
+  if (drag) {
+    const k = 180 / (H || 1);
+    rot = [drag.rot[0] + (e.clientX - drag.x) * k, Math.max(-60, Math.min(60, drag.rot[1] - (e.clientY - drag.y) * k))];
+    draw(); return;
+  }
+  const b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
+  const hit = shown.filter(s => Math.hypot(s.x - mx, s.y - my) <= Math.max(s.r, 6)).sort((a, b) => a.r - b.r)[0];
+  if (!hit) { tip.hidden = true; return; }
+  const p = PTS[hit.i];
+  tip.textContent = `${p.label}: ${p.hours >= 1 ? p.hours.toFixed(1) + ' h' : Math.round(p.hours * 60) + ' min'} · ${p.people} ${p.people === 1 ? 'person' : 'people'}`;
+  tip.hidden = false; tip.style.left = Math.min(mx + 12, W - tip.offsetWidth - 4) + 'px'; tip.style.top = (my + 12) + 'px';
+});
+const release = () => { drag = null; held = performance.now() + 4000; };
+cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+cv.addEventListener('pointerleave', () => { if (!drag) tip.hidden = true; });
+const ro = new ResizeObserver(resize); ro.observe(wrap);
+fetch('place-map.json').then(r => r.json()).then(m => {
+  geo = { land: { type: 'MultiPolygon', coordinates: m.land.map(r => [ring(r)]) },
+          lakes: { type: 'MultiPolygon', coordinates: m.lakes.map(r => [ring(r)]) },
+          borders: { type: 'MultiLineString', coordinates: m.borders.map(dec) } };
+  draw();
+}).catch(() => {});
+requestAnimationFrame(frame);
+}
+"""
+
+
+def place_globe(F: dict) -> str:
+    """The app's Jobs and Community globe, turning, with each city a dot sized by its engaged time."""
+    pts = F.get("place_points")
+    if not pts:
+        return ""
+    data = json.dumps([{k: p[k] for k in ("label", "lat", "lng", "hours", "people")} for p in pts[:400]],
+                      separators=(",", ":")).replace("</", "<\\/")
+    return (f'<div class="globe" id="globe"><canvas aria-label="A globe of the cities readers are in, each dot sized by its engaged time"></canvas>'
+            f'<div class="globe-tip" hidden></div></div>'
+            f'<p class="small muted">Each dot is a city, sized by its engaged time; drag to turn the globe, hover a dot for its figures. '
+            f'The globe is the app\'s own, from Jobs and Community (Natural Earth, public domain); cities are placed by the app\'s gazetteer. '
+            f'{F.get("place_points_lost_pct", 0)}% of engaged time is from a city GA4 doesn\'t name or the gazetteer doesn\'t hold, and has no dot.</p>'
+            f'<script type="application/json" id="globe-points">{data}</script>'
+            f'<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>'
+            f'<script>{GLOBE_JS}</script>')

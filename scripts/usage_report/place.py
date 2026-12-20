@@ -118,3 +118,75 @@ def place(g: dict, property_tz: str = "America/Toronto") -> dict:
                                   for wk in sorted(weeks)],
         "place_country_peak": peak_country,
     }
+
+
+# ── the globe ──────────────────────────────────────────────────────────────────
+# The map and the gazetteer are the app's own (the Jobs and Community globe:
+# quiz/src/data/communityMap.json, Natural Earth; quiz/api/_jobs/gazetteer.json,
+# the U.S. Census and Natural Earth). A GA4 city is looked up as country|region|city,
+# then country||city, with names folded the way the app's `foldName` folds them.
+
+import re as _re
+import unicodedata as _ud
+
+
+def fold_name(name: str) -> str:
+    """The app's `foldName` (quiz/api/_jobs/locate.js), in Python."""
+    s = _ud.normalize("NFD", str(name))
+    s = "".join(ch for ch in s if not _ud.combining(ch)).lower()
+    s = _re.sub(r"[.'’]", "", s)
+    s = _re.sub(r"[-–]", " ", s)
+    s = _re.sub(r"\bsaint\b", "st", s)
+    s = _re.sub(r"\bsainte\b", "ste", s)
+    return _re.sub(r"\s+", " ", s).strip()
+
+
+def region_codes(locate_js: str) -> dict[str, str]:
+    """US state and Canadian province names (folded) → their codes, read off locate.js."""
+    out = {fold_name(n): c for c, n in _re.findall(r"\b([A-Z]{2}): '([^']+)'", locate_js)}
+    out["quebec"] = "QC"
+    return out
+
+
+def city_forms(folded: str) -> list[str]:
+    """A folded GA4 city, then the forms a gazetteer would file it under:
+    `douala iiie` (an arrondissement) → `douala`, `readington township` → `readington`, `quebec city` → `quebec`."""
+    out = [folded]
+    for pat in (r"\s+(?:[ivx]+|\d+)(?:e|er|eme)?$", r"\s+township$", r"\s+city$"):
+        base = _re.sub(pat, "", folded)
+        if base != folded and base not in out:
+            out.append(base)
+    return out
+
+
+def locate(rows: list, places: dict, regions: dict[str, str]) -> tuple[list[dict], float]:
+    """GA4 (countryId, region, city, people, sessions, seconds) rows → points, and the share of time not placed."""
+    pts: dict[tuple, dict] = {}
+    placed = lost = 0.0
+    for cc, region, city, users, sess, secs in rows:
+        s = float(secs)
+        if s <= 0:
+            continue
+        c, r = fold_name(city), fold_name(region)
+        if cc in ("US", "CA"):
+            r = regions.get(r, r)
+        hit = None
+        for name in city_forms(c):
+            hit = places.get(f"{cc}|{r}|{name}") or places.get(f"{cc}||{name}")
+            if hit:
+                break
+        if not hit or "(not set)" in city:
+            lost += s
+            continue
+        lat, lng = hit[0] / 100, hit[1] / 100
+        key = (round(lat, 2), round(lng, 2))
+        label = _re.sub(r"\s+(?:[IVX]+|\d+)(?:e|er|ème)?$", "", city)
+        p = pts.setdefault(key, {"label": label, "lat": lat, "lng": lng, "people": 0, "sessions": 0, "hours": 0.0})
+        p["people"] += int(users)
+        p["sessions"] += int(sess)
+        p["hours"] += s / 3600
+        placed += s
+    out = sorted(pts.values(), key=lambda p: -p["hours"])
+    for p in out:
+        p["hours"] = round(p["hours"], 2)
+    return out, round(100 * lost / ((placed + lost) or 1))

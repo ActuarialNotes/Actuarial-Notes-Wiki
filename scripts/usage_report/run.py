@@ -68,6 +68,31 @@ def diff(prev: dict, cur: dict) -> str:
     return "\n".join(lines) if changed else "No figure changed."
 
 
+
+def app_file(rel: str) -> str | None:
+    """A file of the app's: from the working tree, else from origin/main (the globe's map and gazetteer)."""
+    p = REPO / rel
+    if p.exists():
+        return p.read_text()
+    import subprocess
+    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{rel}"], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def globe_data(F: dict, data: dict, out: Path) -> None:
+    """Place the report's cities on the app's globe, and write the globe's land beside the page."""
+    import place
+    gaz, loc, land = (app_file(r) for r in ("quiz/api/_jobs/gazetteer.json", "quiz/api/_jobs/locate.js",
+                                             "quiz/src/data/communityMap.json"))
+    if not (gaz and loc and land):
+        print("Globe skipped: the app's map or gazetteer isn't in the working tree or on origin/main.", file=sys.stderr)
+        return
+    F["place_points"], F["place_points_lost_pct"] = place.locate(
+        data["ga"].get("geo_points") or [], json.loads(gaz)["places"], place.region_codes(loc))
+    m = json.loads(land)
+    (out / "place-map.json").write_text(json.dumps({k: m[k] for k in ("publisher", "licence", "land", "lakes", "borders")},
+                                                   separators=(",", ":")))
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", help="config JSON file (default: $USAGE_REPORT_CONFIG or config.local.json)")
@@ -104,6 +129,7 @@ def main() -> None:
     exec_notes = Path(a.exec_notes).read_text() if a.exec_notes else ""
     place_notes = Path(a.place_notes).read_text() if a.place_notes else ""
     (out / "brief.html").write_text(render.render_exec(F, exec_notes, now.strftime("%Y-%m-%d %H:%M %Z")))
+    globe_data(F, data, out)
     (out / "place.html").write_text(render.render_place(F, place_notes, now.strftime("%Y-%m-%d %H:%M %Z")))
     print(f"Wrote {out / 'report.html'}", file=sys.stderr)
     if a.previous:

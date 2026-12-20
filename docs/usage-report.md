@@ -168,7 +168,13 @@ reader's clock) and cities, and when readers study, by hour of the day and as a 
 grid. GA4 reports the hour in the property's zone (Toronto); `place.zone_for` moves each row to
 the reader's clock through their country's zone, or their state or province in the US, Canada
 and Australia, and the page says how much time had no zone on file. Its reading is hand-written
-and passed with `--place-notes`. Published to https://claude.ai/artifact/2wqQ4Bu5QW1WQ98R5Tn6rP.
+and passed with `--place-notes`. It opens on the app's own globe, the one Jobs and Community draw: the
+Natural Earth land in `quiz/src/data/communityMap.json`, written beside the page as
+`place-map.json` (publish it with the page through the Artifact tool's `files`), and each city a
+dot sized by its engaged time, placed by the Jobs gazetteer (`quiz/api/_jobs/gazetteer.json`,
+looked up as `country|region|city` with the app's `foldName`; `place.locate`). Both files are
+read from the working tree, or from `origin/main` while this branch doesn't carry them; the page
+says what share of time had no city to place. Published to https://claude.ai/artifact/2wqQ4Bu5QW1WQ98R5Tn6rP.
 
 ## The brief
 

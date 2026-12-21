@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { companions, isFling, parseStrength, pickFocus, TOP_GRACE, type BlockBox } from './spotlight'
+import { companions, parseStrength, pickFocus, TOP_GRACE, type BlockBox } from './spotlight'
 
 const box = (top: number, bottom: number, candidate = true): BlockBox => ({ top, bottom, candidate })
 const view = { edge: 50, viewBottom: 800, pinned: null }
@@ -52,6 +52,21 @@ describe('pickFocus', () => {
     expect(pickFocus(below, { ...view, pinned: 1 })).toEqual({ active: 0, pinned: null })
   })
 
+  it('focuses the block under the mouse', () => {
+    const blocks = [box(60, 200), box(210, 400), box(410, 600)]
+    expect(pickFocus(blocks, { ...view, hovered: 2 })).toEqual({ active: 2, pinned: null })
+  })
+
+  it('lets the mouse win over a pin and drops the pin', () => {
+    const blocks = [box(60, 200), box(210, 400), box(410, 600)]
+    expect(pickFocus(blocks, { ...view, pinned: 0, hovered: 1 })).toEqual({ active: 1, pinned: null })
+  })
+
+  it('ignores the mouse on a heading or picture', () => {
+    const blocks = [box(60, 200), box(210, 240, false), box(250, 600)]
+    expect(pickFocus(blocks, { ...view, hovered: 1 }).active).toBe(0)
+  })
+
   it('has nothing to focus on an empty page', () => {
     expect(pickFocus([], view).active).toBe(-1)
   })
@@ -66,13 +81,7 @@ describe('companions', () => {
   })
 })
 
-describe('isFling and parseStrength', () => {
-  it('reads a fast scroll as a fling', () => {
-    expect(isFling(200, 16)).toBe(true)
-    expect(isFling(10, 16)).toBe(false)
-    expect(isFling(-200, 16)).toBe(true)
-  })
-
+describe('parseStrength', () => {
   it('reads a stored strength, Gentle by default', () => {
     expect(parseStrength('strong')).toBe('strong')
     expect(parseStrength(null)).toBe('gentle')

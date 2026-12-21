@@ -11,11 +11,14 @@
  *   top has slid under that edge by more than `TOP_GRACE` gives way to the next.
  *   No block's top on screen (one tall block fills it): the one covering the
  *   edge keeps the focus.
+ * - With a mouse, the block **under the pointer** is in focus while the
+ *   pointer is on it. A scroll hands the focus back to the rule above until the
+ *   mouse moves again, so the wheel never leaves focus on a block that merely
+ *   slid under a resting pointer.
  * - A block the reader **clicks or taps is pinned**: it keeps the focus while
  *   any of it is on screen, then the rule above takes over again.
  * - Headings and pictures are never in focus themselves (`candidate: false`).
- * - A **fling** (a fast scroll) lifts the dimming until the page settles, so
- *   the focus doesn't flash through every paragraph it passes.
+ * - Scrolling, fast or slow, never lifts the dimming: one block stays in focus.
  */
 
 export type SpotlightStrength = 'gentle' | 'medium' | 'strong'
@@ -46,12 +49,6 @@ export const BOTTOM_MARGIN = 40
 /** A pinned block keeps the focus while more than this much of it shows. */
 const PINNED_MIN = 8
 
-/** Scroll speed (px per ms) above which a scroll is a fling. */
-export const FLING_SPEED = 1.2
-
-/** How long (ms) after the last scroll the page counts as settled. */
-export const SETTLE_MS = 140
-
 export interface BlockBox {
   /** Top and bottom in the same coordinates as `edge` and `viewBottom`. */
   top: number
@@ -67,6 +64,8 @@ export interface FocusInput {
   viewBottom: number
   /** The block the reader clicked or tapped, if any. */
   pinned: number | null
+  /** The block under the mouse pointer, if any. */
+  hovered?: number | null
 }
 
 export interface FocusPick {
@@ -76,7 +75,11 @@ export interface FocusPick {
   pinned: number | null
 }
 
-export function pickFocus(blocks: BlockBox[], { edge, viewBottom, pinned }: FocusInput): FocusPick {
+export function pickFocus(blocks: BlockBox[], { edge, viewBottom, pinned, hovered = null }: FocusInput): FocusPick {
+  if (hovered != null) {
+    const h = blocks[hovered]
+    if (h && h.candidate && h.bottom > edge && h.top < viewBottom) return { active: hovered, pinned: null }
+  }
   if (pinned != null) {
     const b = blocks[pinned]
     if (b && b.candidate && b.bottom > edge + PINNED_MIN && b.top < viewBottom) return { active: pinned, pinned }
@@ -92,11 +95,6 @@ export function pickFocus(blocks: BlockBox[], { edge, viewBottom, pinned }: Focu
     }
   }
   return { active: cover, pinned: null }
-}
-
-/** Is a scroll of `dy` px over `dt` ms a fling? */
-export function isFling(dy: number, dt: number): boolean {
-  return Math.abs(dy) / Math.max(1, dt) > FLING_SPEED
 }
 
 /**

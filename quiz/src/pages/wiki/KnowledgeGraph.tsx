@@ -9,17 +9,17 @@
 // lit and its neighbours named, and one card at the foot names it with Read and
 // Practice. The view, the resources layer and the selected node ride the URL.
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronRight, Layers, ListOrdered, Maximize2, Minus, MoreHorizontal, Plus, Route, Search, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, ChevronRight, Layers, ListOrdered, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { useAnalysisReveal } from '@/hooks/useAnalysisReveal'
-import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
+import { openConceptOverlay, openPagesOverlay, useConceptPopup } from '@/hooks/useConceptPopup'
 import { HeaderBack, PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { SwitchMark } from '@/components/you/rows'
 import { inkChip } from '@/components/ui/ink'
@@ -347,6 +347,39 @@ export default function KnowledgeGraph() {
   })
   const setAdding = (on: boolean) => update(p => { if (on) p.set('add', '1'); else p.delete('add') })
 
+  // ─── Reading down the order ───────────────────────────────────────────────
+  // Read opens the reader on the whole order, so its Previous and Next step
+  // through the concepts in the order to learn them; the map follows, the
+  // concept being read lit and centred in what the reader leaves showing.
+  const [walking, setWalking] = useState(false)
+  const readerOpen = useConceptPopup(s => s.open)
+  const readerEntry = useConceptPopup(s => (s.open ? s.list[s.index] : undefined))
+  useEffect(() => { if (!readerOpen) setWalking(false) }, [readerOpen])
+  const readOrder = useCallback((start: number) => {
+    if (!order || order.list.length === 0) return
+    const refs = order.list.map(i => ({ kind: 'concept' as const, name: nodeName(graph.paths[i]) }))
+    // Always a new walk, even over a reader already open (which would stack the page instead).
+    useConceptPopup.getState().openAt(refs, Math.max(0, Math.min(start, refs.length - 1)), null, null, null, { walk: 'question' })
+    setWalking(true)
+  }, [order])
+  const reading = useMemo(() => {
+    if (!walking || !readerEntry || readerEntry.kind !== 'concept') return null
+    const i = indexByName.get(readerEntry.name.toLowerCase())
+    return i !== undefined && shown.has(i) ? i : null
+  }, [walking, readerEntry, indexByName, shown])
+  const mapArea = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (reading === null) return
+    // Measured a frame later: the reader sets its height as it opens.
+    const frame = requestAnimationFrame(() => {
+      const box = mapArea.current?.getBoundingClientRect()
+      const split = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--concept-split-height')) || window.innerHeight * 0.5
+      const cover = box ? Math.max(0, box.bottom - (window.innerHeight - split)) : 0
+      canvas.current?.centre(reading, cover)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [reading])
+
   // ─── Find a concept ───────────────────────────────────────────────────────
   const [finding, setFinding] = useState(false)
   const [query, setQuery] = useState('')
@@ -545,7 +578,7 @@ export default function KnowledgeGraph() {
         )}
       </div>
 
-      <div className="relative min-h-0 flex-1">
+      <div ref={mapArea} className="relative min-h-0 flex-1">
         <KnowledgeGraphCanvas
           ref={canvas}
           data={graph}
@@ -556,7 +589,7 @@ export default function KnowledgeGraph() {
           faded={faded}
           levels={levels}
           today={today}
-          selected={selected}
+          selected={selected ?? reading}
           follow={follow}
           onSelect={pick}
           label={graphLabel}
@@ -601,6 +634,8 @@ export default function KnowledgeGraph() {
             onAdding={setAdding}
             onMetric={setMetric}
             onPick={pick}
+            reading={reading}
+            onRead={readOrder}
             onClose={() => setMetric(null)}
           />
         )}
@@ -616,6 +651,7 @@ export default function KnowledgeGraph() {
             onToggleLinks={() => setLinksOpen(v => !v)}
             onPick={pick}
             onBack={stepBack}
+            onRead={order?.rank.has(selected) ? () => readOrder(order.rank.get(selected)!) : undefined}
             onClose={() => pick(null)}
           />
         )}
@@ -670,7 +706,7 @@ export default function KnowledgeGraph() {
  *  choose the set; the header's button chooses which of the concepts free to go next is put first. */
 function OrderPanel({
   metric, order, added, missing, adding, learned, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
-  objectivesNoun, objectives, onSet, onObjective, onAdding, onMetric, onPick, onClose,
+  objectivesNoun, objectives, onSet, onObjective, onAdding, onMetric, onPick, reading, onRead, onClose,
 }: {
   metric: OrderMetric
   /** The set's concepts still to learn, in order. */
@@ -699,13 +735,44 @@ function OrderPanel({
   onAdding: (on: boolean) => void
   onMetric: (m: OrderMetric) => void
   onPick: (node: number) => void
+  /** The concept the reader is open on, walking the order; null when it isn't. */
+  reading: number | null
+  /** Open the reader on the order, at its `n`th concept. */
+  onRead: (n: number) => void
   onClose: () => void
 }) {
   const [measures, setMeasures] = useState(false)
   const [menu, setMenu] = useState(false)
   const [shown, setShown] = useState(ORDER_PAGE)
+  // The card at the foot of the map, or the whole screen (the handle or the expand button).
+  const [full, setFull] = useState(false)
   const objectivesButton = useRef<HTMLButtonElement>(null)
+  const measureButton = useRef<HTMLButtonElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   useEffect(() => { setShown(ORDER_PAGE) }, [set, metric, adding])
+  // The row being read is shown, and kept in view as the reader steps.
+  const readingAt = reading === null ? -1 : order.indexOf(reading)
+  useEffect(() => {
+    if (readingAt < 0) return
+    if (readingAt >= shown) { setShown(Math.ceil((readingAt + 1) / ORDER_PAGE) * ORDER_PAGE); return }
+    body.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
+  }, [readingAt, shown])
+  // Reading puts the card back at the foot, so the map can show where the concept is.
+  const read = (n: number) => { setFull(false); onRead(n) }
+  // The handle: dragged up it fills the screen, dragged down it goes back to a card and then
+  // closes; tapped, it switches between the two.
+  const drag = useRef<{ y: number; id: number } | null>(null)
+  const handleDown = (e: ReactPointerEvent) => { drag.current = { y: e.clientY, id: e.pointerId }; e.currentTarget.setPointerCapture(e.pointerId) }
+  const handleUp = (e: ReactPointerEvent) => {
+    const start = drag.current
+    drag.current = null
+    if (!start || start.id !== e.pointerId) return
+    const dy = e.clientY - start.y
+    if (Math.abs(dy) < 8) setFull(v => !v)
+    else if (dy < 0) setFull(true)
+    else if (full) setFull(false)
+    else onClose()
+  }
   const busy = reveal.step !== 'done'
   const Icon = ORDER_ICON[metric]
   const rows = busy ? order.slice(0, reveal.rows) : order.slice(0, shown)
@@ -715,28 +782,47 @@ function OrderPanel({
     <section
       aria-label="Learning order"
       aria-busy={busy}
-      className="absolute inset-x-2 bottom-2 flex max-h-[min(58%,34rem)] flex-col rounded-3xl border-[1.5px] border-foreground bg-ground lg:inset-x-auto lg:bottom-4 lg:right-4 lg:max-h-[calc(100%-6rem)] lg:w-[420px]"
+      className={cn(
+        'flex flex-col bg-ground',
+        full
+          ? 'fixed inset-0 z-30 pt-[env(safe-area-inset-top)] lg:left-[var(--sidebar-width,0px)]'
+          : 'absolute inset-x-2 bottom-2 max-h-[min(58%,34rem)] rounded-3xl border-[1.5px] border-foreground lg:inset-x-auto lg:bottom-4 lg:right-4 lg:max-h-[calc(100%-6rem)] lg:w-[420px]',
+      )}
+      data-full={full || undefined}
       data-testid="knowledge-graph-analysis"
     >
-      <div className="flex shrink-0 flex-col gap-2 border-b border-border pb-3 pl-[18px] pr-2 pt-2">
+      <div className={cn('flex shrink-0 flex-col gap-2 border-b border-border pb-3 pl-[18px] pr-2', full ? 'pt-2 lg:mx-auto lg:w-full lg:max-w-2xl' : 'pt-0')}>
+        <button
+          type="button"
+          aria-label={full ? 'Shrink learning order' : 'Expand learning order'}
+          onPointerDown={handleDown}
+          onPointerUp={handleUp}
+          onPointerCancel={() => { drag.current = null }}
+          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFull(v => !v) } }}
+          className="-ml-[18px] -mr-2 flex shrink-0 touch-none cursor-row-resize select-none justify-center pb-1 pt-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          data-testid="knowledge-graph-order-handle"
+        >
+          <span className="h-1 w-10 rounded-full bg-foreground" aria-hidden />
+        </button>
         <div className="flex items-center gap-1">
-          <h2 className="flex-1 whitespace-nowrap text-[17px] font-bold">Learning order</h2>
+          <h2 className="min-w-0 flex-1 truncate whitespace-nowrap text-[17px] font-bold">Learning order</h2>
           <button
             type="button"
-            aria-expanded={measures}
-            aria-label={`${ORDER_ABOUT[metric].label}. Change what goes first`}
-            onClick={() => setMeasures(v => !v)}
-            className="inline-flex h-11 min-w-0 shrink items-center gap-1.5 rounded-full px-2.5 text-[14px] font-semibold hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            data-testid="knowledge-graph-measure"
+            aria-label={full ? 'Exit full screen' : 'Full screen'}
+            aria-pressed={full}
+            onClick={() => setFull(v => !v)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            data-testid="knowledge-graph-order-full"
           >
-            <Icon className="h-4 w-4 shrink-0" aria-hidden />
-            <span className="truncate">{ORDER_ABOUT[metric].label}</span>
-            <ChevronDown className={cn('hidden h-4 w-4 shrink-0 transition-transform sm:block', measures && 'rotate-180')} aria-hidden />
+            {full ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
           </button>
           <button type="button" aria-label="Close learning order" onClick={onClose} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]">
             <X className="h-5 w-5" />
           </button>
         </div>
+        {measures && (
+          <MeasureMenu anchor={measureButton} metric={metric} onPick={m => { onMetric(m); setMeasures(false) }} onClose={() => setMeasures(false)} />
+        )}
         <div className="flex flex-wrap gap-2 pr-2.5" role="group" aria-label="What to put in order">
           <button type="button" aria-pressed={set === 'exam'} className={cn(inkChip(set === 'exam'), 'max-w-full')} onClick={() => onSet('exam')} data-testid="knowledge-graph-set-exam">
             <span className="truncate">{scope}</span>
@@ -765,47 +851,37 @@ function OrderPanel({
         {menu && (
           <ObjectivesMenu anchor={objectivesButton} label={objectivesNoun} options={objectives} onToggle={onObjective} onClose={() => setMenu(false)} />
         )}
-        <p role="status" className="flex min-h-5 items-center gap-2 pr-2.5 text-[14px] text-muted-foreground" data-testid="knowledge-graph-order-summary">
-          {busy ? (
-            <>
-              <span className="kg-working-dots" aria-hidden><span /><span /><span /></span>
-              <span key={reveal.step} className="kg-working-line" data-testid="knowledge-graph-working">{working}</span>
-            </>
-          ) : (
-            <span>{order.length} to learn{learned > 0 && ` \u00b7 ${learned} already learned`}</span>
-          )}
-        </p>
+        <div className="flex min-h-5 items-center gap-2">
+          <p role="status" className="flex min-w-0 flex-1 items-center gap-2 text-[14px] text-muted-foreground" data-testid="knowledge-graph-order-summary">
+            {busy ? (
+              <>
+                <span className="kg-working-dots" aria-hidden><span /><span /><span /></span>
+                <span key={reveal.step} className="kg-working-line truncate" data-testid="knowledge-graph-working">{working}</span>
+              </>
+            ) : (
+              <span className="truncate">{order.length} to learn{learned > 0 && ` \u00b7 ${learned} already learned`}</span>
+            )}
+          </p>
+          <button
+            ref={measureButton}
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={measures}
+            aria-label={`${ORDER_ABOUT[metric].label}. Change what goes first`}
+            onClick={() => setMeasures(v => !v)}
+            className="-my-2 inline-flex h-10 min-w-0 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[14px] font-semibold text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            data-testid="knowledge-graph-measure"
+          >
+            <Icon className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="truncate">{ORDER_ABOUT[metric].label}</span>
+            <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', measures && 'rotate-180')} aria-hidden />
+          </button>
+        </div>
         <span className={cn('-mt-1 mr-2.5 block h-[3px] overflow-hidden rounded-full bg-foreground/10', !busy && 'invisible')} aria-hidden>
           <span className="block h-full origin-left bg-foreground" style={{ transform: `scaleX(${reveal.progress})` }} />
         </span>
-        {measures && (
-          <div className="flex flex-col gap-2 pr-2.5" data-testid="knowledge-graph-measures">
-            <div role="radiogroup" aria-label="When several concepts are ready, which goes first" className="flex flex-wrap gap-2">
-              {ORDER_METRICS.map(m => {
-                const MIcon = ORDER_ICON[m]
-                return (
-                  <button
-                    key={m}
-                    type="button"
-                    role="radio"
-                    aria-checked={metric === m}
-                    className={cn(inkChip(metric === m), 'gap-1.5 whitespace-nowrap')}
-                    onClick={() => onMetric(m)}
-                    data-testid={`knowledge-graph-metric-${m}`}
-                  >
-                    <MIcon className="h-4 w-4 shrink-0" aria-hidden />
-                    {ORDER_ABOUT[m].label}
-                  </button>
-                )
-              })}
-            </div>
-            <p className="text-[14px] leading-snug text-muted-foreground" data-testid="knowledge-graph-about">
-              <span className="font-semibold text-foreground">{ORDER_ABOUT[metric].label}.</span> {ORDER_ABOUT[metric].what}
-            </p>
-          </div>
-        )}
       </div>
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain" data-testid="knowledge-graph-analysis-body">
+      <div ref={body} className={cn('flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain', full && 'lg:mx-auto lg:w-full lg:max-w-2xl')} data-testid="knowledge-graph-analysis-body">
         {missing.length > 0 && (
           <p className="mx-[18px] mt-3 flex items-center justify-between gap-3 rounded-2xl border border-dashed border-border px-3.5 py-2.5 text-[14px] leading-snug" data-testid="knowledge-graph-missing">
             <span className="min-w-0">
@@ -829,13 +905,20 @@ function OrderPanel({
           <ol data-testid="knowledge-graph-ranking">
             {rows.map((i, n) => (
               <li key={i} className="kg-row-in">
-                <button type="button" className={cn(ROW, 'items-start px-[18px] py-3')} onClick={() => onPick(i)} data-result>
+                <button
+                  type="button"
+                  aria-current={reading === i ? 'true' : undefined}
+                  className={cn(ROW, 'items-start px-[18px] py-3', reading === i && 'bg-foreground/[0.08]')}
+                  onClick={() => (reading !== null ? read(n) : onPick(i))}
+                  data-result
+                >
                   <span className="mt-0.5 w-6 shrink-0 text-right text-[14px] tabular-nums text-muted-foreground">{n + 1}</span>
                   <span className="mt-1"><NodeMark node={i} levels={levels} today={today} /></span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className="min-w-0 font-semibold leading-snug" data-testid="knowledge-graph-row-name">{nodeName(graph.paths[i])}</span>
                       {n === 0 && <span className={ORDER_TAG}>Next</span>}
+                      {reading === i && <span className={cn(ORDER_TAG, 'bg-pick text-pick-foreground border-pick')}>Reading</span>}
                       {added.has(i) && <span className={ORDER_TAG}>Added</span>}
                     </span>
                     <span className="text-[13px] leading-snug text-muted-foreground" data-testid="knowledge-graph-row-reason">{reasonOf(i)}</span>
@@ -855,10 +938,10 @@ function OrderPanel({
         )}
       </div>
       {first && (
-        <div className="shrink-0 border-t border-border px-[18px] pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
+        <div className={cn('shrink-0 border-t border-border px-[18px] pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3', full && 'lg:mx-auto lg:w-full lg:max-w-2xl')}>
           <button
             type="button"
-            onClick={() => openConceptOverlay([first])}
+            onClick={() => read(0)}
             className="h-[52px] w-full truncate rounded-full bg-pick px-5 text-base font-semibold text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             data-testid="knowledge-graph-order-read"
           >
@@ -872,15 +955,75 @@ function OrderPanel({
 
 const ORDER_TAG = 'rounded-full border border-foreground px-1.5 text-[11px] font-bold leading-[1.45]'
 
-/** The objectives menu: one or several ticked. It is drawn on the body, fixed to the screen and
- *  placed by `placeMenu`, so neither the card nor the screen's edge can cut it off: it opens above
- *  its button where there is no room below, and scrolls where it is taller than the room it has. */
+/** The objectives menu: one or several ticked. */
 function ObjectivesMenu({ anchor, label, options, onToggle, onClose }: {
   anchor: RefObject<HTMLButtonElement | null>
   label: string
   options: readonly { name: string; count: number; picked: boolean }[]
   onToggle: (k: number) => void
   onClose: () => void
+}) {
+  return (
+    <AnchoredMenu anchor={anchor} label={label} width={340} replaceOn={options} onClose={onClose} testId="knowledge-graph-objectives-menu">
+      {options.map((o, k) => (
+        <button key={o.name} type="button" role="menuitemcheckbox" aria-checked={o.picked} data-sound="tick" className={ROW} onClick={() => onToggle(k)}>
+          <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-foreground', o.picked && 'bg-pick text-pick-foreground')} aria-hidden>
+            {o.picked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+          </span>
+          <span className="min-w-0 flex-1">{o.name}</span>
+          <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">{o.count}</span>
+        </button>
+      ))}
+    </AnchoredMenu>
+  )
+}
+
+/** What goes first when several concepts are ready: a drop-down of the three measures, each with what it does. */
+function MeasureMenu({ anchor, metric, onPick, onClose }: {
+  anchor: RefObject<HTMLButtonElement | null>
+  metric: OrderMetric
+  onPick: (m: OrderMetric) => void
+  onClose: () => void
+}) {
+  return (
+    <AnchoredMenu anchor={anchor} label="When several concepts are ready, which goes first" width={320} onClose={onClose} testId="knowledge-graph-measures">
+      {ORDER_METRICS.map(m => {
+        const MIcon = ORDER_ICON[m]
+        return (
+          <button
+            key={m}
+            type="button"
+            role="menuitemradio"
+            aria-checked={metric === m}
+            className={cn(ROW, 'items-start py-3')}
+            onClick={() => onPick(m)}
+            data-testid={`knowledge-graph-metric-${m}`}
+          >
+            <MIcon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="font-semibold">{ORDER_ABOUT[m].label}</span>
+              <span className="text-[13px] leading-snug text-muted-foreground">{ORDER_ABOUT[m].what}</span>
+            </span>
+            <Check className={cn('mt-0.5 h-4 w-4 shrink-0', metric !== m && 'invisible')} strokeWidth={3} aria-hidden />
+          </button>
+        )
+      })}
+    </AnchoredMenu>
+  )
+}
+
+/** A menu hung off a button in the card. It is drawn on the body, fixed to the screen and placed
+ *  by `placeMenu`, so neither the card nor the screen's edge can cut it off: it opens above its
+ *  button where there is no room below, and scrolls where it is taller than the room it has. */
+function AnchoredMenu({ anchor, label, width: widest, replaceOn, onClose, testId, children }: {
+  anchor: RefObject<HTMLButtonElement | null>
+  label: string
+  width: number
+  /** Placed again when this changes (the button's label may change and its row wrap). */
+  replaceOn?: unknown
+  onClose: () => void
+  testId: string
+  children: ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [place, setPlace] = useState<(MenuPlacement & { width: number }) | null>(null)
@@ -889,14 +1032,13 @@ function ObjectivesMenu({ anchor, label, options, onToggle, onClose }: {
       const button = anchor.current
       if (!button) return
       const viewport = { width: document.documentElement.clientWidth, height: window.innerHeight }
-      const width = Math.min(340, viewport.width - 16)
+      const width = Math.min(widest, viewport.width - 16)
       setPlace({ ...placeMenu(button.getBoundingClientRect(), viewport, { width, maxHeight: 420 }), width })
     }
     measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-    // The button's label changes with what is ticked, and the row may wrap: placed again each time.
-  }, [anchor, options])
+  }, [anchor, widest, replaceOn])
   useEffect(() => {
     const away = (e: PointerEvent) => {
       const at = e.target as Node
@@ -916,17 +1058,9 @@ function ObjectivesMenu({ anchor, label, options, onToggle, onClose }: {
       style={{ position: 'fixed', left: place.left, top: place.top ?? undefined, bottom: place.bottom ?? undefined, width: place.width, maxHeight: place.maxHeight }}
       className="z-[70] overflow-y-auto overscroll-contain rounded-2xl border-[1.5px] border-foreground bg-ground"
       data-overlay-sound="menu"
-      data-testid="knowledge-graph-objectives-menu"
+      data-testid={testId}
     >
-      {options.map((o, k) => (
-        <button key={o.name} type="button" role="menuitemcheckbox" aria-checked={o.picked} data-sound="tick" className={ROW} onClick={() => onToggle(k)}>
-          <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-foreground', o.picked && 'bg-pick text-pick-foreground')} aria-hidden>
-            {o.picked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-          </span>
-          <span className="min-w-0 flex-1">{o.name}</span>
-          <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">{o.count}</span>
-        </button>
-      ))}
+      {children}
     </div>,
     document.body,
   )
@@ -957,7 +1091,7 @@ function LayerMark({ kind }: { kind: 'concept' | 'resource' | 'question' }) {
  *  Its links unfold into a list, and a row picked moves the map to that concept, so the reader can
  *  walk from concept to concept; the back arrow returns to the one before. */
 function NodeCard({
-  node, adj, shown, levels, today, previous, linksOpen, onToggleLinks, onPick, onBack, onClose,
+  node, adj, shown, levels, today, previous, linksOpen, onToggleLinks, onPick, onBack, onRead, onClose,
 }: {
   node: number
   adj: readonly (readonly number[])[]
@@ -971,6 +1105,8 @@ function NodeCard({
   onToggleLinks: () => void
   onPick: (node: number) => void
   onBack: () => void
+  /** The node is in the learning order: Read opens the reader on the order, at it. */
+  onRead?: () => void
   onClose: () => void
 }) {
   const path = graph.paths[node]
@@ -989,7 +1125,8 @@ function NodeCard({
   // A new concept's links start at the top of the list.
   useEffect(() => { list.current?.scrollTo({ top: 0 }) }, [node])
   const read = () => {
-    if (concept) openConceptOverlay([name])
+    if (concept && onRead) onRead()
+    else if (concept) openConceptOverlay([name])
     else if (kind === 'question') navigate(questionRoute(questionIdOf(path)))
     else { const ref = pathToEntryRef(path); if (ref) openPagesOverlay([ref]) }
   }

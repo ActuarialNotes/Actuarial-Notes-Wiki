@@ -155,6 +155,21 @@ test.describe('knowledge graph', () => {
     await page.getByTestId('knowledge-graph-node').getByRole('button', { name: 'Close' }).click()
     await expect(panel).toBeVisible()
 
+    // The card goes full screen and back.
+    await page.getByTestId('knowledge-graph-order-full').click()
+    await expect(panel).toHaveAttribute('data-full', 'true')
+    await page.getByTestId('knowledge-graph-order-full').click()
+    await expect(panel).not.toHaveAttribute('data-full', 'true')
+
+    // Read opens the reader on the order: Next steps to the second concept, and the order marks it.
+    const second = (await rows.nth(1).getByTestId('knowledge-graph-row-name').textContent()) ?? ''
+    await page.getByTestId('knowledge-graph-order-read').click()
+    await expect(rows.first()).toHaveAttribute('aria-current', 'true')
+    await page.getByRole('button', { name: /^Next/ }).last().click()
+    await expect(rows.nth(1)).toHaveAttribute('aria-current', 'true')
+    await expect(rows.nth(1)).toContainText(second)
+    await page.keyboard.press('Escape')
+
     await page.getByRole('button', { name: 'Close learning order' }).click()
     await expect(page).not.toHaveURL(/analyze=/)
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
@@ -200,13 +215,16 @@ test.describe('knowledge graph', () => {
     await expect(page).toHaveURL(/add=1/)
     await expect(page.getByTestId('knowledge-graph-ranking')).toContainText('Added')
 
-    // What goes first among the concepts that are ready: three choices.
+    // What goes first among the concepts that are ready: a drop-down of three, each saying what it does.
     await expect(page.getByTestId('knowledge-graph-measures')).toHaveCount(0)
     await page.getByTestId('knowledge-graph-measure').click()
-    await expect(page.getByTestId('knowledge-graph-measures').getByRole('radio')).toHaveCount(3)
+    const measures = page.getByTestId('knowledge-graph-measures')
+    await expect(measures.getByRole('menuitemradio')).toHaveCount(3)
+    await expect(page.getByTestId('knowledge-graph-metric-torque')).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('knowledge-graph-metric-inDegree')).toContainText('most other pages assume')
     await page.getByTestId('knowledge-graph-metric-inDegree').click()
     await expect(page).toHaveURL(/analyze=inDegree/)
-    await expect(page.getByTestId('knowledge-graph-about')).toContainText('Foundations.')
+    await expect(measures).toHaveCount(0)
     await expect(page.getByTestId('knowledge-graph-measure')).toContainText('Foundations')
 
     // Back to the whole exam.

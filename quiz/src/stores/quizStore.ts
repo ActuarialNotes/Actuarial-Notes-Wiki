@@ -539,6 +539,19 @@ export function perfectScoreTransitions(
   return simulateMastery(questions, priorRecords, () => true, undefined, practised).transitions
 }
 
+/**
+ * Where every concept a quiz tests would stand if every question in it were
+ * answered right, with the points each would gain: the pre-quiz list
+ * (`PreQuizConcepts`), read through `conceptRows(…, { all: true })`.
+ */
+export function perfectScoreOutcomes(
+  questions: Question[],
+  priorRecords: ConceptMasteryRecord[],
+  practised: ReadonlySet<string> = new Set(),
+): ConceptOutcome[] {
+  return simulateMastery(questions, priorRecords, () => true, undefined, practised).outcomes
+}
+
 function simulateMastery(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],

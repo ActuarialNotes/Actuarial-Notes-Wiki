@@ -6,7 +6,8 @@ import { Notice } from '@/components/ui/Notice'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
-import { useQuizStore, perfectScoreTransitions } from '@/stores/quizStore'
+import { useQuizStore, perfectScoreOutcomes } from '@/stores/quizStore'
+import { conceptRows } from '@/lib/sessionResults'
 import { practisedConcepts } from '@/lib/masteryCredit'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { QuestionCard } from '@/components/QuestionCard'
@@ -21,7 +22,7 @@ import { IncompletePartsDialog } from '@/components/IncompletePartsDialog'
 import { GradePartsDialog } from '@/components/GradePartsDialog'
 import { SelfGradeScreen } from '@/components/SelfGradeScreen'
 import { KeyboardShortcutsHelp } from '@/components/KeyboardShortcutsHelp'
-import { PreQuizConcepts, type PreQuizLevelUp } from '@/components/PreQuizConcepts'
+import { PreQuizConcepts } from '@/components/PreQuizConcepts'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useConceptHighlight } from '@/hooks/useConceptHighlight'
@@ -298,11 +299,11 @@ export default function Quiz() {
   const [isChangingAnswer, setIsChangingAnswer] = useState(false)
 
   // ── Pre-quiz concept list ────────────────────────────────────────────────
-  // Every concept this quiz could level up: what a perfect score would move,
-  // each from its level now to the next (a New one to Level 1, which collects
-  // its card — docs/flashcard-collection.md). Read off the store's own
-  // simulation (`perfectScoreTransitions`), so the list agrees with the
-  // results' Levelled up. Only applies to ordinary quizzes (never mock exams).
+  // Every concept this quiz tests and what a perfect score would give it: the
+  // points it would gain, and the level it would reach where it moves (a New
+  // one to Level 1, which collects its card — docs/flashcard-collection.md).
+  // Read off the store's own simulation (`perfectScoreOutcomes`) through the
+  // results' `conceptRows`, so the list agrees with the results' Your concepts. Only applies to ordinary quizzes (never mock exams).
   // Whether it has been read past is the store's `conceptListDismissed`, so a
   // resumed quiz doesn't show it twice.
 
@@ -311,17 +312,9 @@ export default function Quiz() {
   const practisedKey = searchParams.toString()
   const practised = useMemo(() => practisedConcepts(practisedKey), [practisedKey])
 
-  const levelUpConcepts = useMemo<PreQuizLevelUp[]>(() => {
+  const levelUpConcepts = useMemo(() => {
     if (mode !== 'quiz') return []
-    const seen = new Set<string>()
-    const result: PreQuizLevelUp[] = []
-    for (const t of perfectScoreTransitions(storeQuestions, masteryRecords, practised)) {
-      const key = t.conceptSlug.toLowerCase()
-      if (seen.has(key)) continue
-      seen.add(key)
-      result.push({ name: t.conceptSlug, from: t.from, to: t.to })
-    }
-    return result
+    return conceptRows(perfectScoreOutcomes(storeQuestions, masteryRecords, practised), { all: true })
   }, [storeQuestions, masteryRecords, mode, practised])
 
   // The quiz's concepts that had decayed to Forgotten when it began: the first

@@ -1,7 +1,8 @@
-// The concepts a quiz could level up, shown inside the Quiz page before the
-// first question: every concept a perfect score would move up, each with its
-// level now and the level it would reach (a New concept's card is collected at
-// Level 1 — docs/flashcard-collection.md). The screen is a look ahead. The rows are plain text, not links: opening a
+// The concepts a quiz tests, shown inside the Quiz page before the first
+// question: every one, with the points a perfect score would give it and, where
+// that moves it, the level it would reach (a New concept's card is collected at
+// Level 1 — docs/flashcard-collection.md). A concept that would only gain part
+// of a level says how far that leaves it from the next. The screen is a look ahead. The rows are plain text, not links: opening a
 // concept from here read as leaving the quiz before it had started.
 
 import { useEffect } from 'react'
@@ -9,8 +10,8 @@ import { ArrowRight, X } from 'lucide-react'
 import { drawSchedule } from '@/lib/drawRun'
 import { msSinceSound, playSound } from '@/lib/soundEngine'
 import { LevelSquare } from '@/components/LevelSquare'
-import type { MasteryState } from '@/lib/mastery'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
+import type { ConceptRow } from '@/lib/sessionResults'
 import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -18,17 +19,12 @@ import { cn } from '@/lib/utils'
 /** The Start Quiz count-in (`begin`) is let finish before the first card lands. */
 const AFTER_BEGIN_MS = 650
 
-/** One concept a perfect score would move: its level now and the one it would reach. */
-export interface PreQuizLevelUp {
-  /** The concept's name (slug form — matches the mastery key). */
-  name: string
-  from: MasteryState
-  to: MasteryState
-}
-
 interface Props {
-  /** The quiz's concepts a perfect score would level up, in question order. */
-  concepts: PreQuizLevelUp[]
+  /**
+   * Every concept the quiz tests, as a perfect score would leave it
+   * (`conceptRows(…, { all: true })`): the moves up first, then the most points.
+   */
+  concepts: ConceptRow[]
   /**
    * Lower-cased keys of the concepts today's study plan is asking for
    * (`planConceptKeys`). Their level square is ringed, as in today's session:
@@ -60,7 +56,7 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
     return () => timers.forEach(t => window.clearTimeout(t))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- dealt once, on arrival
   }, [])
-  const highlightedCount = concepts.filter(c => isInPlan(c.name)).length
+  const highlightedCount = concepts.filter(c => isInPlan(c.conceptSlug)).length
 
   return (
       <div className={cn(GROUND, 'min-h-dvh')}>
@@ -80,24 +76,35 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
           </div>
 
           <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">Level up</h1>
-          <p className="mt-1 text-[17px] leading-snug">Get every question right and these move up a level.</p>
+          <p className="mt-1 text-[17px] leading-snug">Get every question right and each concept gains this much.</p>
 
           <ul className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>
-            {concepts.map(({ name, from, to }) => {
+            {concepts.map(({ conceptSlug: name, from, to, gain, fromToward, note }) => {
               const inPlan = isInPlan(name)
+              const moves = to !== from
+              const points = gain ? `${gain} pt` : ''
+              const standing = !moves && to === 'level3' ? 'Already at Level 3' : note
               return (
                 <li
                   key={name}
-                  className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-[17px] font-semibold leading-snug')}
+                  className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3')}
                 >
-                  <LevelSquare state={from} today={inPlan} decorative />
-                  <span className="min-w-0 flex-1 break-words">{name}</span>
-                  <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium">
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                    <LevelSquare state={to} size="sm" decorative />
-                    {MASTERY_LABEL[to]}
+                  <LevelSquare state={from} toward={fromToward} today={inPlan} decorative />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="break-words text-[17px] font-semibold leading-snug">{name}</span>
+                    {!moves && standing && <span className="text-sm text-muted-foreground">{standing}</span>}
                   </span>
-                  <span className="sr-only">, {MASTERY_LABEL[from]} to {MASTERY_LABEL[to]}</span>
+                  {points && <span className="shrink-0 text-[15px] font-semibold tabular-nums">{points}</span>}
+                  {moves && (
+                    <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium">
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      <LevelSquare state={to} size="sm" decorative />
+                      {MASTERY_LABEL[to]}
+                    </span>
+                  )}
+                  <span className="sr-only">
+                    , {MASTERY_LABEL[from]}{moves ? ` to ${MASTERY_LABEL[to]}` : ''}{gain ? `, ${gain} points` : ''}
+                  </span>
                   {inPlan && <span className="sr-only">, in today's study plan</span>}
                 </li>
               )

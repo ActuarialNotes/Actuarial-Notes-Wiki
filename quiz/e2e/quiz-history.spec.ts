@@ -71,7 +71,7 @@ test('the history lists each quiz, and a row opens its results again', async ({ 
   await expect(page.getByTestId('past-results-heading')).toContainText('Quiz · Close Year')
   await expect(page.getByTestId('past-results-heading')).toContainText('1 question from this quiz is no longer in the question bank')
   await expect(page.getByRole('heading', { name: '1 of 2' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'To fix' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Questions' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Levelled up' })).toBeVisible()
   await page.screenshot({ path: 'test-results/quiz-history-result.png' })
 

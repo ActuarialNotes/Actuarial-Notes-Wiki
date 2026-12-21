@@ -18,6 +18,11 @@ import {
   standingNote,
   timeTaken,
   toFix,
+  questionsChips,
+  defaultQuestionsFilter,
+  questionsShown,
+  stepReview,
+  pointsLabel,
 } from './sessionResults'
 import { askedPhrase, gradePoints } from './gradeWords'
 import { mc } from './sessionFixtures.testutil'
@@ -72,6 +77,44 @@ describe('result rows', () => {
     expect(long.length).toBeLessThanOrEqual(61)
     expect(long.endsWith('…')).toBe(true)
     expect(askLine({ stem: '', parts: [{ label: 'a', stem: 'Describe the trend selection.' }] })).toContain('Describe the trend selection.')
+  })
+})
+
+describe('the Questions list', () => {
+  const questions = [mc('q1'), mc('q2'), mc('q3'), mc('q4')]
+  const mixed = ['correct', 'incorrect', 'correct', 'partial'] as const
+
+  it('offers All, To fix and Correct only when the quiz has both', () => {
+    expect(questionsChips(mixed).map(c => [c.filter, c.count])).toEqual([['all', 4], ['fix', 2], ['correct', 2]])
+    expect(questionsChips(['correct', 'correct'])).toEqual([])
+    expect(questionsChips(['incorrect', 'unanswered'])).toEqual([])
+  })
+
+  it('opens on To fix when there is something to fix, else on every question', () => {
+    expect(defaultQuestionsFilter(mixed)).toBe('fix')
+    expect(defaultQuestionsFilter(['correct', 'correct'])).toBe('all')
+    expect(defaultQuestionsFilter(['incorrect'])).toBe('all')
+  })
+
+  it('keeps every question, in the order asked, under each filter', () => {
+    const rows = resultRows(questions, [...mixed], () => true)
+    expect(questionsShown(rows, 'all').map(r => r.index)).toEqual([0, 1, 2, 3])
+    expect(questionsShown(rows, 'fix').map(r => r.index)).toEqual([1, 3])
+    expect(questionsShown(rows, 'correct').map(r => r.index)).toEqual([0, 2])
+  })
+
+  it('steps through the list the popup was opened from, and stops at its ends', () => {
+    const walk = { list: [1, 3], current: 1 }
+    expect(stepReview(walk, 1)).toEqual({ list: [1, 3], current: 3 })
+    expect(stepReview(walk, -1)).toBeNull()
+    expect(stepReview({ list: [1, 3], current: 3 }, 1)).toBeNull()
+    expect(stepReview({ list: [1, 3], current: 0 }, 1)).toBeNull()
+  })
+
+  it('prints a question\'s points as earned over possible', () => {
+    expect(pointsLabel(0, 8)).toBe('0/8')
+    expect(pointsLabel(2.5, 5)).toBe('2.5/5')
+    expect(pointsLabel(1 / 3, 1)).toBe('0.33/1')
   })
 })
 

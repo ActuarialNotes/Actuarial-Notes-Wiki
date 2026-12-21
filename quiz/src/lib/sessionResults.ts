@@ -297,6 +297,68 @@ export function toFix(state: AnswerState): boolean {
   return state !== 'correct'
 }
 
+// ── Questions: every question of the quiz, reviewed ─────────────────────────
+
+/** Which of the quiz's questions the Questions list shows. */
+export type QuestionsFilter = 'all' | 'fix' | 'correct'
+
+export interface QuestionsChip {
+  filter: QuestionsFilter
+  label: string
+  count: number
+}
+
+/**
+ * The chips over the list: only when the quiz has both questions to fix and
+ * questions answered right, since otherwise every chip shows the same list.
+ */
+export function questionsChips(states: readonly AnswerState[]): QuestionsChip[] {
+  const fix = states.filter(toFix).length
+  const right = states.length - fix
+  if (fix === 0 || right === 0) return []
+  return [
+    { filter: 'all', label: 'All', count: states.length },
+    { filter: 'fix', label: 'To fix', count: fix },
+    { filter: 'correct', label: 'Correct', count: right },
+  ]
+}
+
+/** The list opens on what to fix when there is something to fix, else on every question. */
+export function defaultQuestionsFilter(states: readonly AnswerState[]): QuestionsFilter {
+  return states.some(toFix) && states.some(s => !toFix(s)) ? 'fix' : 'all'
+}
+
+/** The rows a filter keeps, in the order asked. */
+export function questionsShown<Q>(rows: readonly FixRow<Q>[], filter: QuestionsFilter): FixRow<Q>[] {
+  if (filter === 'all') return [...rows]
+  return rows.filter(row => (filter === 'fix' ? toFix(row.state) : !toFix(row.state)))
+}
+
+/**
+ * The review popup's walk: the indexes of the questions it steps through, and
+ * where it is. Previous and Next move within the list it was opened from.
+ */
+export interface ReviewWalk {
+  /** Indexes into the quiz's questions, in order. */
+  list: number[]
+  /** The question on screen, an index into the quiz's questions. */
+  current: number
+}
+
+/** The walk moved by `delta` (−1 or +1); null when that steps off either end. */
+export function stepReview(walk: ReviewWalk, delta: number): ReviewWalk | null {
+  const at = walk.list.indexOf(walk.current)
+  const next = at + delta
+  if (at < 0 || next < 0 || next >= walk.list.length) return null
+  return { list: walk.list, current: walk.list[next] }
+}
+
+/** Earned out of possible on one question, for its row: "0/8", "2.5/5". */
+export function pointsLabel(earned: number, possible: number): string {
+  const tidy = (n: number) => String(Math.round(n * 100) / 100)
+  return `${tidy(earned)}/${tidy(possible)}`
+}
+
 // ── The syllabus gain ────────────────────────────────────────────────────────
 
 /**

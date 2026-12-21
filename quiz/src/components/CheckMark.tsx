@@ -3,9 +3,9 @@
 // A check means the same thing everywhere it is drawn — *this is done*, or
 // *this is picked* — so it is one shape: a filled disc with the tick cut out
 // of it. The tick is genuinely void, not a white glyph painted on top: the
-// disc is masked, so whatever the badge sits on shows through the stroke. That
-// is what lets the same mark ride a card, a tinted row, a photo or a coloured
-// pill without carrying a background of its own, and it is why this is an
+// disc is one even-odd path with the glyph's outline as a hole in it, so
+// whatever the badge sits on shows through the stroke. That is what lets the
+// same mark ride a card, a tinted row, a photo or a coloured pill without carrying a background of its own, and it is why this is an
 // inline SVG rather than lucide's `Check` / `CheckCircle2` (an outline mark
 // whose tick is drawn, not subtracted).
 //
@@ -18,7 +18,6 @@
 // Sizing is the caller's: pass `h-4 w-4` (row), `h-5 w-5` (group row) or
 // `h-7 w-7` (card corner). See `CompletionCornerBadge` for the corner overlay.
 
-import type { CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface CheckMarkProps {
@@ -35,65 +34,164 @@ export interface CheckMarkProps {
 
 export type CheckGlyph = 'check' | 'cross' | 'question' | 'dash'
 
-const GLYPHS: Record<CheckGlyph, string> = {
-  check: 'M6.6 12.4 L10.3 16.1 L17.4 8.5',
-  cross: 'M8 8 L16 16 M16 8 L8 16',
-  // The hook, then a zero-length segment the round cap draws as the dot.
-  question: 'M9.3 9.4 A2.75 2.75 0 1 1 13.2 11.9 C12.4 12.3 12 12.9 12 13.7 M12 17.2 L12 17.2',
-  dash: 'M7.5 12 L16.5 12',
+type Pt = readonly [number, number]
+
+/**
+ * Each glyph as the centre line a pen draws (one or more strokes, each a list
+ * of points; curves are sampled finely). `glyphOutline` turns them into the
+ * outline of a round-capped, round-joined stroke.
+ */
+function glyphStrokes(glyph: CheckGlyph): Pt[][] {
+  switch (glyph) {
+    case 'check':
+      return [[[6.6, 12.4], [10.3, 16.1], [17.4, 8.5]]]
+    case 'dash':
+      return [[[7.5, 12], [16.5, 12]]]
+    case 'question': {
+      // The hook: from the left, over the top and round to the lower right of
+      // a circle, then a smooth curve down into the stem; then the dot, a
+      // stroke of no length.
+      const hook: Pt[] = []
+      const cx = 12, cy = 10.2, r = 2.7
+      const from = Math.PI * 1.05, sweep = Math.PI * 1.2
+      for (let i = 0; i <= 24; i++) {
+        const a = from + (sweep * i) / 24
+        hook.push([cx + r * Math.cos(a), cy + r * Math.sin(a)])
+      }
+      const end = hook[hook.length - 1]
+      const a = from + sweep
+      const ctrl: Pt = [end[0] - 1.3 * Math.sin(a), end[1] + 1.3 * Math.cos(a)]
+      const stem: Pt = [12, 13.8]
+      for (let i = 1; i <= 10; i++) {
+        const t = i / 10, u = 1 - t
+        hook.push([u * u * end[0] + 2 * u * t * ctrl[0] + t * t * stem[0], u * u * end[1] + 2 * u * t * ctrl[1] + t * t * stem[1]])
+      }
+      return [hook, [[12, 17.3]]]
+    }
+    case 'cross':
+      return []
+  }
+}
+
+const round = (n: number) => Math.round(n * 1000) / 1000
+const arc = (c: Pt, r: number, from: number, to: number, out: Pt[]) => {
+  // From angle `from` to `to`, the short way round, sampled every ~10°.
+  let d = to - from
+  while (d > Math.PI) d -= 2 * Math.PI
+  while (d < -Math.PI) d += 2 * Math.PI
+  const n = Math.max(2, Math.ceil(Math.abs(d) / (Math.PI / 18)))
+  for (let i = 0; i <= n; i++) {
+    const a = from + (d * i) / n
+    out.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)])
+  }
+}
+const cap = (c: Pt, r: number, from: number, dir: 1 | -1, out: Pt[]) => {
+  // A half circle starting at angle `from`, turning in direction `dir`.
+  for (let i = 0; i <= 18; i++) {
+    const a = from + (dir * Math.PI * i) / 18
+    out.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)])
+  }
+}
+
+/** One stroke's outline: a closed polygon around a round-capped polyline. */
+function strokeOutline(pts: Pt[], w: number): Pt[] {
+  if (pts.length === 1) {
+    const out: Pt[] = []
+    cap(pts[0], w, 0, 1, out)
+    cap(pts[0], w, Math.PI, 1, out)
+    return out
+  }
+  const ang = (a: Pt, b: Pt) => Math.atan2(b[1] - a[1], b[0] - a[0])
+  const side = (list: Pt[]): Pt[] => {
+    // Walk the left side of the line (the right side is the left of the
+    // line walked backwards), with a round join on the outside of a bend and
+    // a mitre on the inside.
+    const out: Pt[] = []
+    for (let i = 0; i < list.length; i++) {
+      const a0 = i > 0 ? ang(list[i - 1], list[i]) : ang(list[0], list[1])
+      const a1 = i < list.length - 1 ? ang(list[i], list[i + 1]) : a0
+      const n0 = a0 + Math.PI / 2
+      const n1 = a1 + Math.PI / 2
+      let turn = a1 - a0
+      while (turn > Math.PI) turn -= 2 * Math.PI
+      while (turn < -Math.PI) turn += 2 * Math.PI
+      const outer = turn < 0
+      if (Math.abs(turn) < 1e-9 || i === 0 || i === list.length - 1) {
+        out.push([list[i][0] + w * Math.cos(n0), list[i][1] + w * Math.sin(n0)])
+        if (i === list.length - 1 || i === 0) continue
+      } else if (outer && Math.abs(turn) > 0.2) {
+        arc(list[i], w, n0, n1, out)
+      } else {
+        const mid = n0 + turn / 2
+        const m = w / Math.cos(turn / 2)
+        out.push([list[i][0] + m * Math.cos(mid), list[i][1] + m * Math.sin(mid)])
+      }
+    }
+    return out
+  }
+  const left = side(pts)
+  const right = side([...pts].reverse())
+  const end = pts[pts.length - 1]
+  const out: Pt[] = [...left]
+  const aEnd = ang(pts[pts.length - 2], end)
+  cap(end, w, aEnd + Math.PI / 2, -1, out)
+  out.push(...right)
+  cap(pts[0], w, ang(pts[0], pts[1]) - Math.PI / 2, -1, out)
+  return out
+}
+
+/** The cross: one outline of two crossed, round-ended bars. */
+function crossOutline(w: number): Pt[] {
+  const c: Pt = [12, 12]
+  const reach = 4 * Math.SQRT2
+  const out: Pt[] = []
+  for (let k = 0; k < 4; k++) {
+    const a = Math.PI / 4 + (k * Math.PI) / 2
+    const tip: Pt = [c[0] + reach * Math.cos(a), c[1] + reach * Math.sin(a)]
+    const between = a - Math.PI / 4
+    out.push([c[0] + w * Math.SQRT2 * Math.cos(between), c[1] + w * Math.SQRT2 * Math.sin(between)])
+    cap(tip, w, a - Math.PI / 2, 1, out)
+  }
+  return out
+}
+
+const polygon = (pts: Pt[]) =>
+  'M' + pts.map(([x, y]) => `${round(x)} ${round(y)}`).join('L') + 'Z'
+
+/**
+ * The mark as one path: the disc, then the glyph's outline, filled even-odd so
+ * the glyph is a hole. Geometry rather than a mask, so it is drawn as sharp as
+ * the text beside it at any size or zoom: Safari rasterised the old mask image
+ * at the mark's small size and scaled that up, so a tick read as blurred.
+ */
+const pathCache = new Map<string, string>()
+export function checkPath(glyph: CheckGlyph, strokeWidth: number): string {
+  const key = `${glyph}:${strokeWidth}`
+  let d = pathCache.get(key)
+  if (!d) {
+    const w = strokeWidth / 2
+    const disc = 'M12 0A12 12 0 1 1 12 24A12 12 0 1 1 12 0Z'
+    const holes = glyph === 'cross' ? [crossOutline(w)] : glyphStrokes(glyph).map(s => strokeOutline(s, w))
+    d = disc + holes.map(polygon).join('')
+    pathCache.set(key, d)
+  }
+  return d
 }
 
 /** The exam's accent where one is in scope, else the "done" green. */
 export const CHECK_COLOR = 'text-foreground'
 
-/**
- * The cut-out, as a CSS mask: a picture of the disc with the glyph cut out of
- * it. It used to be an SVG `<mask>` referenced by id, and Safari drops such a
- * mask (and with it the whole disc) once the mark sits in a layer it
- * composites, as it does under any transform or opacity animation: the
- * results' level-up tick popped in as an empty notch. A mask image is drawn
- * as a picture, so nothing around the mark can lose it.
- */
-const maskCache = new Map<string, string>()
-export function checkMaskImage(glyph: CheckGlyph, strokeWidth: number): string {
-  const key = `${glyph}:${strokeWidth}`
-  let url = maskCache.get(key)
-  if (!url) {
-    const svg =
-      "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>" +
-      "<mask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='24'>" +
-      "<circle cx='12' cy='12' r='12' fill='white'/>" +
-      `<path d='${GLYPHS[glyph]}' fill='none' stroke='black' stroke-width='${strokeWidth}' stroke-linecap='round' stroke-linejoin='round'/>` +
-      '</mask>' +
-      "<circle cx='12' cy='12' r='12' fill='black' mask='url(#m)'/>" +
-      '</svg>'
-    url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
-    maskCache.set(key, url)
-  }
-  return url
-}
-
 export function CheckMark({ className, strokeWidth = 2.75, label, glyph = 'check' }: CheckMarkProps) {
-  const mask = checkMaskImage(glyph, strokeWidth)
-  const style: CSSProperties = {
-    maskImage: mask,
-    WebkitMaskImage: mask,
-    maskSize: '100% 100%',
-    WebkitMaskSize: '100% 100%',
-    maskRepeat: 'no-repeat',
-    WebkitMaskRepeat: 'no-repeat',
-  }
   return (
     <svg
       viewBox="0 0 24 24"
       className={cn(CHECK_COLOR, 'shrink-0', className)}
-      style={style}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
       focusable="false"
     >
-      <circle cx="12" cy="12" r="12" fill="currentColor" />
+      <path d={checkPath(glyph, strokeWidth)} fill="currentColor" fillRule="evenodd" />
     </svg>
   )
 }

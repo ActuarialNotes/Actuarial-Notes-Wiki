@@ -14,7 +14,7 @@
 // (`lib/readingRoutes.ts`). Reading is no part of the session's count or its
 // Done state; a row opens the reading's page and carries a tick of its own.
 
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
@@ -31,6 +31,7 @@ import {
 } from '@/lib/todaySession'
 import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
 import { revealProps } from '@/lib/doneReveal'
+import { highlightOrder, highlightStepMs, highlightTotalMs } from '@/lib/startHighlight'
 import { cn } from '@/lib/utils'
 import { PaceMyPlanRow } from './TodayTiles'
 
@@ -116,6 +117,26 @@ export function SessionCard({
   }, [landing])
   const dim = currentConcept !== null
 
+  // Start lights each concept about to be tested in the exam's tint, one after
+  // another, then opens the intro (lib/startHighlight.ts). With reduced motion,
+  // or nothing to light, it starts at once.
+  const [lit, setLit] = useState<ReadonlySet<string> | null>(null)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), [])
+  const start = () => {
+    if (lit) return
+    const order = highlightOrder(view.steps)
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (order.length === 0 || reduce) { onStart(); return }
+    const gap = highlightStepMs(order.length)
+    setLit(new Set())
+    order.forEach((key, i) => {
+      timers.current.push(window.setTimeout(() => setLit(prev => new Set(prev).add(key)), i * gap))
+    })
+    timers.current.push(window.setTimeout(() => { onStart(); setLit(null) }, highlightTotalMs(order.length)))
+  }
+  const priming = lit !== null
+
   return (
     <section
       aria-label={otherDay ? `Plan for ${otherDay.title}` : "Today's session"}
@@ -176,12 +197,13 @@ export function SessionCard({
             step={step}
             finished={view.finished}
             last={i === view.steps.length - 1}
-            open={expanded || alone || open === step.kind}
+            open={expanded || alone || priming || open === step.kind}
             fixed={expanded || alone}
             onToggle={() => setOpen(o => (o === step.kind ? null : step.kind))}
             onConcept={onConcept}
             currentConcept={currentConcept}
             reveal={reveal}
+            lit={lit}
           />
         ))}
       </div>
@@ -205,8 +227,8 @@ export function SessionCard({
           size="main"
           data-sound="begin"
           data-testid="today-start"
-          onClick={onStart}
-          disabled={launching}
+          onClick={start}
+          disabled={launching || priming}
           className={cn('w-full transition-opacity lg:h-[60px]', dim && 'opacity-30')}
         >
           <Play className="h-[18px] w-[18px] fill-current" aria-hidden="true" />
@@ -335,7 +357,7 @@ export function DayNoteCard({
 }
 
 function Step({
-  step, finished, last, open, fixed, onToggle, onConcept, currentConcept, reveal,
+  step, finished, last, open, fixed, onToggle, onConcept, currentConcept, reveal, lit,
 }: {
   step: SessionStep
   finished: boolean
@@ -347,6 +369,8 @@ function Step({
   onConcept: (name: string) => void
   currentConcept: string | null
   reveal?: ReadonlyMap<string, number>
+  /** Start's highlight: the rows lit so far, `<step kind>:<item key>`. */
+  lit?: ReadonlySet<string> | null
 }) {
   const Icon = STEP_ICON[step.kind]
   const label = SESSION_STEP_LABEL[step.kind]
@@ -402,6 +426,7 @@ function Step({
           {rows.map(item => {
             const current = currentConcept !== null && item.concept!.toLowerCase() === currentConcept
             const landing = item.achieved ? revealProps(reveal?.get(`${step.kind}:${item.key}`)) : {}
+            const on = lit?.has(`${step.kind}:${item.key}`) ?? false
             return (
               <li key={item.key} className={landing.className} style={landing.style}>
                 <button
@@ -409,11 +434,14 @@ function Step({
                   onClick={() => onConcept(item.concept!)}
                   aria-current={current || undefined}
                   data-study-concept={item.concept!.toLowerCase()}
+                  data-lit={on || undefined}
                   className={cn(
-                    '-mx-2 flex min-h-[46px] w-[calc(100%+1rem)] items-center gap-3 rounded-xl py-2 pl-11 pr-3 text-left text-base transition-[opacity,background-color]',
+                    '-mx-2 flex min-h-[46px] w-[calc(100%+1rem)] items-center gap-3 rounded-xl py-2 pl-11 pr-3 text-left text-base transition-[opacity,background-color,box-shadow] duration-200',
                     current
                       ? 'bg-foreground font-semibold text-ground'
-                      : cn('hover:bg-foreground/10', dim && 'opacity-30'),
+                      : on
+                        ? 'session-intro-pulse bg-[color-mix(in_srgb,var(--tint)_16%,transparent)] font-semibold shadow-[inset_0_0_0_1.5px_var(--tint)]'
+                        : cn('hover:bg-foreground/10', dim && 'opacity-30'),
                   )}
                 >
                   <span className="min-w-0 flex-1">

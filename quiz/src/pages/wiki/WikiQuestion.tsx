@@ -30,6 +30,7 @@ import { QuestionCard } from '@/components/QuestionCard'
 import { ExaminerReportCard, SampleAnswerCards } from '@/components/AnswerReference'
 import { Button } from '@/components/ui/button'
 import { StickyFoot } from '@/components/ui/StickyFoot'
+import { PopupFoot } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { recordReviewAnswers, type QuizResponse } from '@/stores/quizStore'
 import { useAuth } from '@/hooks/useAuth'
@@ -204,7 +205,7 @@ function StepLink({ to, dir, nameOf }: { to?: Question; dir: 'prev' | 'next'; na
  * answer, count with it. "Show solution" without an answer banks nothing: a
  * skip is not a miss.
  */
-function QuestionPractice({ question, next, stepper, concepts, examPage }: {
+export function QuestionPractice({ question, next, stepper, concepts, examPage, inPopup = false }: {
   question: Question
   next?: Question
   /** Where the question stands in its paper or set: the foot's steps either way. */
@@ -213,6 +214,8 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
   concepts: string[]
   /** The study guide whose bank holds the question: whose date is asked after an answer. */
   examPage?: ExamPage
+  /** Drawn in a popup over another page (the knowledge graph): the foot is the popup's. */
+  inPopup?: boolean
 }) {
   const { user } = useAuth()
   const { records: masteryRecords } = useConceptMastery()
@@ -370,7 +373,7 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
       </div>
 
       {(!done || next || practiceTo || stepper) && (
-        <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot">
+        <Foot inPopup={inPopup}>
           {stepper && (
             <p className="-mb-1 text-center text-xs font-semibold tabular-nums">
               {stepper.position}<span className="font-normal text-muted-foreground"> of {stepper.total}</span>
@@ -399,9 +402,19 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
             </div>
             {stepper && <StepLink to={stepper.next} dir="next" nameOf={stepper.nameOf} />}
           </nav>
-        </StickyFoot>
+        </Foot>
       )}
     </>
+  )
+}
+
+/** The question's held foot: the page's, or the popup's when it is drawn over another page. */
+function Foot({ inPopup, children }: { inPopup: boolean; children: React.ReactNode }) {
+  if (inPopup) return <PopupFoot className="mt-6"><div data-testid="question-foot" className="flex flex-col gap-2.5">{children}</div></PopupFoot>
+  return (
+    <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot">
+      {children}
+    </StickyFoot>
   )
 }
 

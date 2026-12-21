@@ -54,6 +54,21 @@ test.describe('knowledge graph', () => {
     await expect(page.getByRole('complementary', { name: /^Concept: Bayes/ })).toBeVisible()
   })
 
+  test('opens a question in a popup over the map', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P&questions=1&node=questions/p-001.md')
+    const card = page.getByTestId('knowledge-graph-node')
+    await expect(card).toContainText('Practice question')
+    await page.getByTestId('knowledge-graph-read').click()
+    const overlay = page.getByTestId('question-overlay')
+    await expect(overlay).toBeVisible()
+    // The map stays the page under it: the address is still the graph's.
+    await expect(page).toHaveURL(/\/wiki\/graph/)
+    await expect(overlay.getByTestId('question-foot')).toContainText('Check')
+    await page.keyboard.press('Escape')
+    await expect(overlay).toHaveCount(0)
+    await expect(card).toBeVisible()
+  })
+
   test('lists a concept\'s links and walks from one to the next and back', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P')
     await page.getByTestId('knowledge-graph-find-open').click()

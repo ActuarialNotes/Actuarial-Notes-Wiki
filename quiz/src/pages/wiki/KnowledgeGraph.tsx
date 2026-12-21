@@ -9,9 +9,9 @@
 // lit and its neighbours named, and one card at the foot names it with Read and
 // Practice. The view, the resources layer and the selected node ride the URL.
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Check, ChevronDown, ChevronRight, Layers, ListOrdered, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
@@ -28,7 +28,6 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { KnowledgeGraphCanvas, type KnowledgeGraphHandle } from '@/components/learn/KnowledgeGraphCanvas'
 import { searchBy } from '@/lib/appSearch'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
-import { questionRoute } from '@/lib/seoQuestions'
 import { pathToEntryRef, requirementDisplayName } from '@/lib/wikiRoutes'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { labelsForExamId } from '@/lib/examIds'
@@ -80,6 +79,9 @@ import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { revealLine, type RevealFrame } from '@/lib/analysisReveal'
 import { cn } from '@/lib/utils'
 import { TRACKS } from '@/data/tracks'
+
+// A question opened from the map is answered in a popup over it; its chunk loads on the first.
+const QuestionOverlay = lazy(() => import('@/components/question/QuestionOverlay'))
 
 interface ExamChoice {
   key: string
@@ -391,6 +393,7 @@ export default function KnowledgeGraph() {
   // The concepts walked through, newest last: the card's back arrow returns along them.
   const [trail, setTrail] = useState<number[]>([])
   const [linksOpen, setLinksOpen] = useState(false)
+  const [questionOpen, setQuestionOpen] = useState<{ id: string; title: string } | null>(null)
   const pick = (i: number | null) => {
     if (i === null) { setTrail([]); setLinksOpen(false) }
     else if (selected !== null && i !== selected) setTrail(t => [...t, selected].slice(-50))
@@ -652,8 +655,14 @@ export default function KnowledgeGraph() {
             onPick={pick}
             onBack={stepBack}
             onRead={order?.rank.has(selected) ? () => readOrder(order.rank.get(selected)!) : undefined}
+            onOpenQuestion={(id, title) => setQuestionOpen({ id, title })}
             onClose={() => pick(null)}
           />
+        )}
+        {questionOpen && (
+          <Suspense fallback={null}>
+            <QuestionOverlay id={questionOpen.id} title={questionOpen.title} onClose={() => setQuestionOpen(null)} />
+          </Suspense>
         )}
       </div>
 
@@ -1091,7 +1100,7 @@ function LayerMark({ kind }: { kind: 'concept' | 'resource' | 'question' }) {
  *  Its links unfold into a list, and a row picked moves the map to that concept, so the reader can
  *  walk from concept to concept; the back arrow returns to the one before. */
 function NodeCard({
-  node, adj, shown, levels, today, previous, linksOpen, onToggleLinks, onPick, onBack, onRead, onClose,
+  node, adj, shown, levels, today, previous, linksOpen, onToggleLinks, onPick, onBack, onRead, onOpenQuestion, onClose,
 }: {
   node: number
   adj: readonly (readonly number[])[]
@@ -1107,13 +1116,14 @@ function NodeCard({
   onBack: () => void
   /** The node is in the learning order: Read opens the reader on the order, at it. */
   onRead?: () => void
+  /** A question opens in a popup over the map. */
+  onOpenQuestion: (id: string, title: string) => void
   onClose: () => void
 }) {
   const path = graph.paths[node]
   const name = nodeTitle(graph, node)
   const kind = nodeKind(path)
   const concept = kind === 'concept'
-  const navigate = useNavigate()
   const linked = useMemo(
     () => adj[node]
       .filter(j => shown.has(j) && nodeKind(graph.paths[j]) === 'concept')
@@ -1127,7 +1137,7 @@ function NodeCard({
   const read = () => {
     if (concept && onRead) onRead()
     else if (concept) openConceptOverlay([name])
-    else if (kind === 'question') navigate(questionRoute(questionIdOf(path)))
+    else if (kind === 'question') onOpenQuestion(questionIdOf(path), name)
     else { const ref = pathToEntryRef(path); if (ref) openPagesOverlay([ref]) }
   }
   const open = linksOpen && linked.length > 0

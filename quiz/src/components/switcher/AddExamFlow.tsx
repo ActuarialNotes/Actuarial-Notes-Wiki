@@ -5,7 +5,7 @@
 
 import { BetaMark } from '@/components/BetaMark'
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
@@ -522,11 +522,12 @@ export function StrategyStep({
 
 /** Builds the new exam's plan the way Today will, keeps it as today's, and plays it forming. */
 function PlanFormingStep({
-  exam, examDate, onDone, doneLabel,
+  exam, examDate, onDone, onStay, doneLabel,
 }: {
   exam: ExamChoice
   examDate: string | null
   onDone: () => void
+  onStay?: () => void
   doneLabel: string
 }) {
   const { syllabi } = useWikiSyllabus()
@@ -584,6 +585,7 @@ function PlanFormingStep({
         examKey={exam.key}
         examName={exam.name}
         onDone={onDone}
+        onStay={onStay}
         doneLabel={doneLabel}
         onVacation={() => setVacationOpen(true)}
       />
@@ -942,11 +944,12 @@ export function AddExamFlow({
   titleId?: string
 }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const addExam = useAddExam()
   // The study plan's questions are Pro's: a free reader's session has no plan to pace.
   const { isPro } = useSubscription()
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
-  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')
+  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming' | 'added'>('date')
   const [date, setDate] = useState<string | null>(null)
   const [readyDate, setReadyDate] = useState<string | null>(null)
   const [planChoice, setPlanChoice] = useState<PlanChoice | null>(null)
@@ -960,6 +963,10 @@ export function AddExamFlow({
     onDone?.()
     navigate(to, { replace: to === QUIZ_SCREEN })
   }
+  // Added from a page other than Today, the reader is asked whether to go there
+  // or stay where they are. Practice goes on to its own quiz setup without asking.
+  const asks = to !== QUIZ_SCREEN && location.pathname !== to
+  const stay = () => { (onClose ?? onDone)?.() }
 
   async function add(exam: ExamChoice, examDate: string | null, choice: PlanChoice | null) {
     if (!await addExam(exam, examDate, choice)) {
@@ -969,6 +976,8 @@ export function AddExamFlow({
     if (choice) {
       setPlanChoice(choice)
       setStep('forming')
+    } else if (asks) {
+      setStep('added')
     } else {
       finish()
     }
@@ -986,9 +995,14 @@ export function AddExamFlow({
         exam={picked}
         examDate={date}
         onDone={finish}
+        onStay={asks ? stay : undefined}
         doneLabel={to === QUIZ_SCREEN ? 'Go to Practice' : 'Go to Today'}
       />
     )
+  }
+
+  if (step === 'added') {
+    return <AddedStep exam={picked} onClose={onClose} onGo={finish} onStay={stay} />
   }
 
   if (step === 'ready' && date) {
@@ -1039,6 +1053,34 @@ export function AddExamFlow({
         setStep(hasReadyStep(d) ? 'ready' : 'strategy')
       }}
     />
+  )
+}
+
+/** The exam is added: go to Today, or stay on the page it was added from. */
+function AddedStep({
+  exam, onClose, onGo, onStay,
+}: {
+  exam: ExamChoice
+  onClose?: () => void
+  onGo: () => void
+  onStay: () => void
+}) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="exam-added">
+      <div className="flex items-center gap-3">
+        <ExamLogo examKey={exam.key} size="md" />
+        <span className="truncate text-[17px] font-semibold">{exam.name}</span>
+        {onClose && <CloseButton onClose={onClose} />}
+      </div>
+      <div className="flex items-center gap-3">
+        <CheckMark className="h-8 w-8 shrink-0 text-foreground" />
+        <h2 className="text-[28px] font-bold leading-tight tracking-tight">{exam.name} is added</h2>
+      </div>
+      <PopupFoot>
+        <Button size="main" className="w-full shrink-0" onClick={onGo} autoFocus>Go to Today</Button>
+        <Button variant="edge" size="main" className="w-full shrink-0" onClick={onStay}>Stay here</Button>
+      </PopupFoot>
+    </div>
   )
 }
 

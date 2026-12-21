@@ -302,9 +302,10 @@ function WikiExamPage() {
   // objective is opened, never for a reader who only looks.
   const questions = useQuestionBank(openObjective !== null && !!bankLabel)
 
-  // The page's one filled button, held at its foot (StickyFoot): the open
-  // objective's questions once the bank has counted them, else the whole
-  // exam's on the Quiz screen. An exam with no bank has no foot.
+  // The page's one filled button, held at its foot (StickyFoot): it opens the
+  // practice overlay on the open objective's questions once the bank has
+  // counted them, else on the whole exam's; its link (a new tab) is still a
+  // quiz on the objective, or the exam's Quiz screen. An exam with no bank has no foot.
   const examCount = bankLabel ? questionCounts[bankLabel.toLowerCase()] ?? 0 : 0
   const practice = useMemo(() => {
     if (!bankLabel) return null
@@ -315,6 +316,7 @@ function WikiExamPage() {
         return (
           <PracticeButton
             to={objectivePracticeUrl(bankLabel, concepts, available, practiceSettings())}
+            target={{ title: openObjective.name, exam: bankLabel, concepts, practise: false }}
             aside={questionCountLabel(available)}
           >
             Practice
@@ -324,11 +326,15 @@ function WikiExamPage() {
     }
     if (!examCount) return null
     return (
-      <PracticeButton to={quizScreenPath(bankLabel)} aside={questionCountLabel(examCount)}>
+      <PracticeButton
+        to={quizScreenPath(bankLabel)}
+        target={{ title, exam: bankLabel, concepts: [], practise: false }}
+        aside={questionCountLabel(examCount)}
+      >
         Practice
       </PracticeButton>
     )
-  }, [openObjective, bankLabel, questions, examCount])
+  }, [openObjective, bankLabel, questions, examCount, title])
 
   // ── The reader over this page: readings, and old `?concept=` links ────────
   const pageRefs = useMemo(

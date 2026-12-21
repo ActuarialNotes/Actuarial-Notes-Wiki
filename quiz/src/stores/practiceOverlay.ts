@@ -1,19 +1,45 @@
-// The concept's practice overlay (components/practice/PracticeOverlay.tsx):
-// a concept's Practice button opens its questions over the page the reader
-// is on, rather than going to the one search. Mounted once, at the app root
-// (PracticeOverlayHost).
+// The practice overlay (components/practice/PracticeOverlay.tsx): a Practice
+// button opens its questions over the page the reader is on, rather than going
+// to the one search or straight into a quiz. A concept's Practice opens its
+// questions; an exam page's opens the exam's, or the open objective's.
+// Mounted once, at the app root (PracticeOverlayHost).
 
 import { create } from 'zustand'
+import { conceptLabel } from '@/lib/questionFilters'
+
+/** What the overlay shows: its title and the filters it starts on. */
+export interface PracticeTarget {
+  title: string
+  /** The bank label the Exam filter starts on, or none. */
+  exam?: string
+  /** The concepts the Concepts filter starts ticked on. */
+  concepts: readonly string[]
+  /**
+   * Whether the concepts ticked are being practised, each taking a full point
+   * from every question tagged with it (lib/masteryCredit.ts). A concept's
+   * Practice; not an objective's, whose concepts are only its scope.
+   */
+  practise: boolean
+}
 
 interface PracticeOverlayState {
-  /** The concept whose questions are showing, or null while closed. */
-  concept: string | null
+  /** What is showing, or null while closed. */
+  target: PracticeTarget | null
+  /** One concept's questions. */
   open: (concept: string) => void
+  /** An exam's, or a set of concepts', questions. */
+  openTarget: (target: PracticeTarget) => void
   close: () => void
 }
 
+/** The target a concept's Practice opens. */
+export function conceptTarget(concept: string): PracticeTarget {
+  return { title: conceptLabel(concept), concepts: [concept], practise: true }
+}
+
 export const usePracticeOverlay = create<PracticeOverlayState>(set => ({
-  concept: null,
-  open: concept => set({ concept }),
-  close: () => set({ concept: null }),
+  target: null,
+  open: concept => set({ target: conceptTarget(concept) }),
+  openTarget: target => set({ target }),
+  close: () => set({ target: null }),
 }))

@@ -152,7 +152,8 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `/search?tab=questions&concept=…` is still what a new tab gets): the reader ticks the ones to
   practise, or steps a count (3 to start, `PRACTICE_DEFAULT`) drawn at random (`practiceCount` / `drawIds` / `pickedIds` in `lib/oneSearch.ts`). **An exam's title is text too and opens no menu**: the exam page
   (`pages/wiki/WikiExam.tsx`) prints the syllabus bar in its header, holds **Practice** at its
-  foot (`StickyFoot`: the opened objective's questions, else the exam's on the Quiz screen), and
+  foot (`StickyFoot`: it opens the practice overlay over the page, on the opened objective's
+  questions, else the exam's; `PracticeTarget` in `stores/practiceOverlay.ts`), and
   keeps Fact Check as a row at the end. A
   surface adds only rows about *itself* (a card's Study and Remove) through `leading` /
   `trailing`. The menu always portals to the body and is placed by `lib/menuPlacement.ts`, so

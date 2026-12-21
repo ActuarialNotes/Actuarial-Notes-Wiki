@@ -34,6 +34,7 @@ import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
 import { NotificationSync } from '@/components/NotificationSync'
+import { QuizSessionSync } from '@/components/QuizSessionSync'
 import { StickerToast } from '@/components/stickers/StickerToast'
 import AnalyticsTracker from '@/components/AnalyticsTracker'
 import Toast from '@/components/Toast'
@@ -620,6 +621,7 @@ export default function App({ initialSession }: { initialSession: Session | null
         <FlashcardSync />
         <StickerSync />
         <NotificationSync />
+        <QuizSessionSync />
         <ExamProgressProvider>
           <AnalyticsTracker />
           <GlobalKeyHandler />

@@ -238,12 +238,16 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   // the user has since signed in or created an account from this screen's
   // "Sign In" prompt, persist it to their account now — same DB writes as if
   // they'd been logged in when they finished the quiz.
+  // A quiz finished signed in is still being saved in the background; this
+  // joins that save rather than starting a second one.
   useEffect(() => {
     if (isPast || !user || !session?.needsCloudSync || masteryLoading || syncingRef.current) return
     syncingRef.current = true
     syncPendingSessionToCloud(user.id, masteryRecords)
       .then(synced => {
-        if (synced) setSession(readLastSession())
+        // A quiz finished signed in is saved behind the screen (completeQuiz):
+        // what is on screen doesn't change, so nothing is drawn again.
+        if (synced && !session.savedBy) setSession(readLastSession())
       })
       .catch(err => console.error('Failed to sync pending quiz session:', err))
       .finally(() => { syncingRef.current = false })
@@ -409,7 +413,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
     && shouldAskGuestToSave({
       authLoading,
       signedIn: !!user,
-      finishedAsGuest: !!session.needsCloudSync,
+      finishedAsGuest: !!session.needsCloudSync && !session.savedBy,
       alreadyAsked: guestSaveAsked,
     })
   const closeGuestSavePrompt = () => {

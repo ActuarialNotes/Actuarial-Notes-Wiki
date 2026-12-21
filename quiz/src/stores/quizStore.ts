@@ -434,6 +434,17 @@ export interface CompletedSession {
    * quiz finished signed out is credited on sign-in as it was in the browser.
    */
   practised?: string[]
+  /**
+   * The account the quiz was finished on, while its save to that account is
+   * still pending. Absent for a quiz finished signed out. The results are kept
+   * in the browser first and saved in the background, so finishing never waits
+   * on the network and a reload mid-save loses nothing (`syncPendingSessionToCloud`).
+   */
+  savedBy?: string
+  /** The concept levels have been written to the account; a retry must not count the answers again. */
+  masterySynced?: boolean
+  /** The account's own level moves, from the database, for daily_completions and the level history. */
+  syncTransitions?: MasteryTransition[]
 }
 
 export interface QuizStore {
@@ -758,7 +769,7 @@ async function insertLevelEvents(rows: LevelEventRow[], sessionId: string): Prom
 // (for users who were already signed in) and syncPendingSessionToCloud (for
 // sessions completed while signed out and persisted retroactively after the
 // user signs in).
-async function persistSessionToCloud(userId: string, params: PersistableSession): Promise<{ error: string | null }> {
+async function persistSessionToCloud(userId: string, params: PersistableSession): Promise<{ error: string | null; sessionId: string | null }> {
   const { questions: served, responses, mode, correctCount, totalSeconds, masteryTransitions, manualGrades = {}, writtenSource = 'quiz', partLabels, kind, sitting = null } = params
   // A quiz's unanswered questions were never tried, so they are recorded
   // nowhere — not in the session's total, not as a wrong response. A practice
@@ -804,7 +815,7 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
   })
 
   if (sessionError || !session) {
-    return { error: sessionError ?? 'Failed to save session' }
+    return { error: sessionError ?? 'Failed to save session', sessionId: null }
   }
 
   // Every level change, falls included, to the append-only history the
@@ -908,7 +919,7 @@ async function persistSessionToCloud(userId: string, params: PersistableSession)
     }
   }
 
-  return { error: respError ? respError.message : null }
+  return { error: respError ? respError.message : null, sessionId: session.id }
 }
 
 const initialState = {
@@ -1055,7 +1066,17 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
 
   async completeQuiz(userId, priorMasteryRecords = []) {
     const { questions, responses, mode, startedAt, manualGrades, steps, search } = get()
-    set({ status: 'complete' })
+    // The quiz in progress is cleared from the browser once the status is
+    // complete, so that waits until the results are kept in its place: a
+    // failure on the way leaves the quiz to finish again, never lost.
+    const keep = (session: CompletedSession) => {
+      try {
+        localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(session))
+      } catch {
+        // quota exceeded — continue
+      }
+      set({ status: 'complete' })
+    }
 
     const totalSeconds = startedAt
       ? Math.round((Date.now() - startedAt.getTime()) / 1000)
@@ -1109,11 +1130,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
         needsCloudSync: true,
         practised: [...practised],
       }
-      try {
-        localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(completedSession))
-      } catch {
-        // quota exceeded — continue
-      }
+      keep(completedSession)
       keepPaperResult(completedSession)
       appendTodayLevelUps(upward.map(t => ({
         conceptSlug: t.conceptSlug,
@@ -1134,27 +1151,18 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       return
     }
 
-    // Authenticated: persist mastery to DB first and get DB-accurate transitions.
-    // Using the transitions returned here (rather than computing them from the
-    // caller-provided priorMasteryRecords) ensures daily_completions records the
-    // correct from/to states even when the hook's cached records are stale — e.g.
-    // when a prior quiz already changed the concept's state in this session.
-    let mastery: MasteryResult
-    try {
-      mastery = await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, practised)
-    } catch (masteryErr) {
-      console.error('concept_mastery upsert failed:', masteryErr)
-      // Fall back to stale computation so the session record and daily_completions
-      // still carry approximate data rather than being empty.
-      mastery = computeMastery(questions, responses, priorMasteryRecords, manualGrades, undefined, practised)
-    }
+    // Signed in: the results are worked out and kept in the browser first,
+    // before anything touches the network, so the results screen opens at
+    // once and a reload while the account is being written loses nothing.
+    // The save to the account runs in the background and is retried, from the
+    // browser's copy, until it lands (`syncPendingSessionToCloud`).
+    const mastery = computeMastery(questions, responses, priorMasteryRecords, manualGrades, undefined, practised)
     const masteryTransitions = collectLevelledConcepts(mastery.transitions)
 
     const upward = masteryTransitions.filter(
       t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
     )
 
-    // Persist to localStorage so /review survives a hard refresh
     const completedSession: CompletedSession = {
       questions,
       responses,
@@ -1168,12 +1176,11 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
       steps: steps ?? undefined,
       sitting: paperSitting(mode, questions),
+      needsCloudSync: true,
+      savedBy: userId,
+      practised: [...practised],
     }
-    try {
-      localStorage.setItem(LAST_SESSION_KEY, JSON.stringify(completedSession))
-    } catch {
-      // quota exceeded — continue
-    }
+    keep(completedSession)
     keepPaperResult(completedSession)
 
     addDailyQuizStats(correctCount, scoredCount, questions[0]?.exam ?? null)
@@ -1189,8 +1196,6 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     // Award XP (signed-in: Supabase) and count the quiz for stickers. Fire-and-forget.
     awardXpAndStickers(userId, questions, responses, manualGrades, masteryTransitions)
 
-    // Fire level-up event AFTER mastery is written to localStorage + DB so
-    // Dashboard's refresh() call sees up-to-date records immediately.
     appendTodayLevelUps(upward.map(t => ({
       conceptSlug: t.conceptSlug,
       from: t.from,
@@ -1198,18 +1203,9 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       at: new Date().toISOString(),
     })))
 
-    const { error } = await persistSessionToCloud(userId, {
-      questions,
-      responses,
-      mode,
-      correctCount,
-      totalSeconds,
-      masteryTransitions,
-      manualGrades: Object.keys(manualGrades).length > 0 ? manualGrades : undefined,
-      kind: sessionKind(mode, steps),
-      sitting: completedSession.sitting ?? null,
-    })
-    if (error) set({ error })
+    // Never awaited: the results screen doesn't wait on the account.
+    void syncPendingSessionToCloud(userId, priorMasteryRecords)
+      .catch(err => console.error('quiz: saving the finished quiz failed; it will be retried:', err))
   },
 
   resetQuiz() {
@@ -1280,31 +1276,69 @@ export function readLastSession(): CompletedSession | null {
   }
 }
 
-// Persists a quiz that was completed while signed out to the user's account
-// once they sign in (or create an account) from the results screen. Reads the
-// pending session straight from localStorage — rather than the live store,
-// which may have already been reset — and runs the same DB writes completeQuiz
-// performs for an authenticated user (mastery, quiz_sessions, responses, gems,
-// exam progress). Returns true once the session is saved (or was already saved).
-export async function syncPendingSessionToCloud(
+// Saves the finished quiz kept in the browser to the account: one finished
+// signed in (completeQuiz starts it in the background; QuizSessionSync retries
+// it after a reload or a lost connection), or one finished signed out, once
+// the reader signs in from the results screen. Reads the session straight from
+// localStorage — rather than the live store, which may have already been
+// reset — and makes the account's writes (mastery, quiz_sessions, responses,
+// gems, exam progress). Returns true once the session is saved.
+export function syncPendingSessionToCloud(
   userId: string,
   priorMasteryRecords: ConceptMasteryRecord[] = [],
 ): Promise<boolean> {
   const session = readLastSession()
-  if (!session?.needsCloudSync) return false
+  if (!session?.needsCloudSync) return Promise.resolve(false)
+  // A quiz finished on another account is that account's to save.
+  if (session.savedBy && session.savedBy !== userId) return Promise.resolve(false)
+  // One save at a time per quiz: the background save, the results screen and
+  // the app's retry all ask for it, and two would write the quiz twice.
+  const key = `${userId}::${session.completedAt}`
+  const running = pendingSyncs.get(key)
+  if (running) return running
+  const run = runPendingSync(userId, session, priorMasteryRecords)
+    .finally(() => pendingSyncs.delete(key))
+  pendingSyncs.set(key, run)
+  return run
+}
 
-  const { questions, responses, mode, correctCount, timeTakenSeconds, manualGrades = {} } = session
+const pendingSyncs = new Map<string, Promise<boolean>>()
+
+/** Rewrites the kept results, if they are still this quiz's. */
+function updateLastSession(completedAt: string, patch: Partial<CompletedSession>): void {
+  const current = readLastSession()
+  if (!current || current.completedAt !== completedAt) return
+  try {
+    localStorage.setItem(LAST_SESSION_KEY, JSON.stringify({ ...current, ...patch }))
+  } catch {
+    // quota exceeded — continue
+  }
+}
+
+async function runPendingSync(
+  userId: string,
+  session: CompletedSession,
+  priorMasteryRecords: ConceptMasteryRecord[],
+): Promise<boolean> {
+  const { questions, responses, mode, correctCount, timeTakenSeconds, manualGrades = {}, completedAt } = session
   const practised = new Set(session.practised ?? [])
+  // Finished signed out and saved now, on sign-in.
+  const fromGuest = !session.savedBy
 
   let masteryTransitions: MasteryTransition[]
-  try {
-    masteryTransitions = (await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, practised)).transitions
-  } catch (masteryErr) {
-    console.error('concept_mastery upsert failed during pending session sync:', masteryErr)
-    masteryTransitions = computeMastery(questions, responses, priorMasteryRecords, manualGrades, undefined, practised).transitions
+  if (session.masterySynced) {
+    masteryTransitions = session.syncTransitions ?? session.masteryTransitions ?? []
+  } else {
+    try {
+      masteryTransitions = (await upsertMasteryFromResponses(userId, questions, responses, priorMasteryRecords, manualGrades, practised)).transitions
+      updateLastSession(completedAt, { masterySynced: true, syncTransitions: masteryTransitions })
+    } catch (masteryErr) {
+      console.error('concept_mastery upsert failed during quiz save:', masteryErr)
+      masteryTransitions = computeMastery(questions, responses, priorMasteryRecords, manualGrades, undefined, practised).transitions
+    }
   }
 
-  const { error } = await persistSessionToCloud(userId, {
+  const { error, sessionId } = await persistSessionToCloud(userId, {
     questions,
     responses,
     mode,
@@ -1315,27 +1349,28 @@ export async function syncPendingSessionToCloud(
     kind: sessionKind(mode, session.steps),
     sitting: session.sitting ?? null,
   })
-  if (error) {
-    console.error('Failed to save pending quiz session after sign-in:', error)
+  // No quiz row written: nothing landed, so it is tried again later. Once the
+  // row is in, a later failure (its answers) is not retried, or the quiz
+  // would be listed twice.
+  if (!sessionId) {
+    console.error('Failed to save the finished quiz; it will be retried:', error)
     return false
   }
+  if (error) console.error('Saved the quiz, but not all of its answers:', error)
 
-  // Seed the signed-in streak for today from this just-synced guest session —
-  // only when it had a correct answer (matches the live completeQuiz gate).
-  if (correctCount > 0) void recordStreakActivity(userId)
-  // Award XP for the just-synced guest session on the account. Its stickers
-  // were counted in the browser when it was played.
-  awardXpAndStickers(userId, questions, responses, manualGrades, masteryTransitions, false)
+  if (fromGuest) {
+    // Seed the signed-in streak for today from this just-synced guest session —
+    // only when it had a correct answer (matches the live completeQuiz gate).
+    if (correctCount > 0) void recordStreakActivity(userId)
+    // Award XP for the just-synced guest session on the account. Its stickers
+    // were counted in the browser when it was played.
+    awardXpAndStickers(userId, questions, responses, manualGrades, masteryTransitions, false)
+  }
 
   // Mark as synced so a later visit to /review (or a re-render of this one)
   // doesn't insert a duplicate quiz_sessions row. Keep the rest of the session
   // intact — it's still what /review renders.
-  try {
-    localStorage.setItem(LAST_SESSION_KEY, JSON.stringify({ ...session, needsCloudSync: false }))
-  } catch {
-    // quota exceeded — continue
-  }
-
+  updateLastSession(completedAt, { needsCloudSync: false, savedBy: undefined })
   return true
 }
 

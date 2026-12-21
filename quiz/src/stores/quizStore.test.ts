@@ -250,3 +250,32 @@ describe('perfectScoreTransitions (the pre-quiz Level up list)', () => {
     expect(perfectScoreTransitions(qs, prior, new Set(['immunization'])).map(m => [m.conceptSlug, m.to])).toEqual([['Immunization', 'level2']])
   })
 })
+
+// Finishing signed in keeps the results in the browser before anything goes
+// to the network, so the results screen never waits on it and a reload while
+// the account is being written loses nothing. The mocked database here throws
+// on every call: finishing must still succeed.
+describe('completeQuiz signed in', () => {
+  it('keeps the results before saving, and finishes when the database fails', async () => {
+    const q = question('q1', 'Duration')
+    useQuizStore.setState({
+      steps: null,
+      questions: [q],
+      responses: { q1: { chosen: 'A', timeSpent: 1 } },
+      mode: 'quiz',
+      startedAt: new Date(),
+      manualGrades: {},
+    })
+    await expect(useQuizStore.getState().completeQuiz('user-1', [])).resolves.toBeUndefined()
+    expect(useQuizStore.getState().status).toBe('complete')
+    const last = readLastSession()
+    expect(last?.correctCount).toBe(1)
+    expect(last?.masteryTransitions?.map(t => [t.conceptSlug, t.to])).toEqual([['Duration', 'level1']])
+    // Not saved to the account yet: left for the retry.
+    expect(last?.needsCloudSync).toBe(true)
+    expect(last?.savedBy).toBe('user-1')
+    // Let the failed background save settle; the kept results stay pending.
+    await new Promise(r => setTimeout(r, 0))
+    expect(readLastSession()?.needsCloudSync).toBe(true)
+  })
+})

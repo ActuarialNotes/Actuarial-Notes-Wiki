@@ -351,24 +351,21 @@ export default function KnowledgeGraph() {
 
   // ─── Reading down the order ───────────────────────────────────────────────
   // Read opens the reader on the whole order, so its Previous and Next step
-  // through the concepts in the order to learn them; the map follows, the
+  // through the concepts in the order to learn them. Whatever the reader is
+  // open on (a walk's step or a link followed inside it), the map follows: the
   // concept being read lit and centred in what the reader leaves showing.
-  const [walking, setWalking] = useState(false)
-  const readerOpen = useConceptPopup(s => s.open)
-  const readerEntry = useConceptPopup(s => (s.open ? s.list[s.index] : undefined))
-  useEffect(() => { if (!readerOpen) setWalking(false) }, [readerOpen])
+  const readerEntry = useConceptPopup(s => (s.open ? s.pages[s.pageIndex] ?? s.list[s.index] : undefined))
   const readOrder = useCallback((start: number) => {
     if (!order || order.list.length === 0) return
     const refs = order.list.map(i => ({ kind: 'concept' as const, name: nodeName(graph.paths[i]) }))
     // Always a new walk, even over a reader already open (which would stack the page instead).
     useConceptPopup.getState().openAt(refs, Math.max(0, Math.min(start, refs.length - 1)), null, null, null, { walk: 'question' })
-    setWalking(true)
   }, [order])
   const reading = useMemo(() => {
-    if (!walking || !readerEntry || readerEntry.kind !== 'concept') return null
+    if (!readerEntry || readerEntry.kind !== 'concept') return null
     const i = indexByName.get(readerEntry.name.toLowerCase())
     return i !== undefined && shown.has(i) ? i : null
-  }, [walking, readerEntry, indexByName, shown])
+  }, [readerEntry, indexByName, shown])
   const mapArea = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (reading === null) return
@@ -401,6 +398,10 @@ export default function KnowledgeGraph() {
     if (i !== null) canvas.current?.centre(i)
   }
   const goTo = (i: number) => { pick(i); closeFind() }
+  // A node's card follows the reader, so closing it leaves the card on the concept last read.
+  useEffect(() => {
+    if (reading !== null && selected !== null && reading !== selected) select(reading)
+  }, [reading]) // eslint-disable-line react-hooks/exhaustive-deps
   const stepBack = () => {
     const prev = trail[trail.length - 1]
     if (prev === undefined) return
@@ -592,7 +593,7 @@ export default function KnowledgeGraph() {
           faded={faded}
           levels={levels}
           today={today}
-          selected={selected ?? reading}
+          selected={reading ?? selected}
           follow={follow}
           onSelect={pick}
           label={graphLabel}

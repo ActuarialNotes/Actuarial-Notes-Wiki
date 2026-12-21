@@ -185,6 +185,17 @@ test.describe('knowledge graph', () => {
     await expect(rows.nth(1)).toContainText(second)
     await page.keyboard.press('Escape')
 
+    // Read from a concept's card: the map follows the reader, so after Next the
+    // concept being read is the one picked, and its card is there when the reader closes.
+    await rows.first().click()
+    const card = page.getByTestId('knowledge-graph-node')
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText(name)
+    await card.getByTestId('knowledge-graph-read').click()
+    await page.getByRole('button', { name: /^Next/ }).last().click()
+    await page.keyboard.press('Escape')
+    await expect(card.getByRole('heading', { level: 2 })).toHaveText(second)
+    await card.getByRole('button', { name: 'Close' }).click()
+
     await page.getByRole('button', { name: 'Close learning order' }).click()
     await expect(page).not.toHaveURL(/analyze=/)
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()

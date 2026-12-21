@@ -29,7 +29,7 @@ jobs:
             local fn="$1"; shift
             local attempt
             for attempt in 1 2 3; do
-              if supabase functions deploy "$fn" --project-ref ${{ secrets.SUPABASE_PROJECT_REF }} "$@"; then
+              if supabase functions deploy "$fn" --project-ref ${{ secrets.SUPABASE_PROJECT_REF }} --yes "$@"; then
                 return 0
               fi
               echo "::warning::deploy of $fn failed (attempt $attempt/3), retrying in $((attempt * 10))s"

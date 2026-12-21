@@ -8,19 +8,43 @@ rules behind both. The research behind it is the doc *Actuarial job data sources
 ## Where the postings come from
 
 `quiz/api/jobs-feed.js` reads every source in `api/_jobs/sources.js` (`READ_SOURCES`), keeps the
-titles that say actuarial work (`isActuarial`), places each posting in its city
-(`api/_jobs/locate.js`) and caches the result at the edge for six hours. A read that ran out of
-time (DW Simpson's postings are fetched a page at a time) or lost a source is cached for five
-minutes instead (`cacheControl`), so a short list isn't served all afternoon.
+titles that say actuarial work (`isActuarial`: actuar-, and Actuaire, Aktuar, Attuario, Atuário),
+places each posting in its city (`api/_jobs/locate.js`) and caches the result at the edge for six
+hours. A read that ran out of time or lost a source is cached for fifteen minutes instead
+(`cacheControl`), and still served stale while the next one runs, so no reader waits a read out.
+The function is given a minute (`maxDuration` in `quiz/vercel.json`) and stops reading at 45
+seconds; a whole read takes about 15.
+
+Widened 2026-12-21, from about 90 postings to about 570 (the day's count), by reading employers'
+own careers sites.
 
 | Source | How it is read | Notes |
 | --- | --- | --- |
-| Employers' Greenhouse boards (Oscar, Ethos, Pie, Clover, Coalition) | Public job board API, `?content=true` | The description is read for tags, then dropped |
-| Employers' Ashby boards (Lemonade, Akur8, Kin, Steadily, Openly, Ladder, Bestow) | Public posting API | Same |
-| DW Simpson | Sitemap, then each posting's schema.org `JobPosting` | A recruiter: rows say "Through DW Simpson" |
+| Employers' Greenhouse boards (Oscar, Ethos, Pie, Clover, Coalition, Maven, Waymo) | Public job board API: the list, then each actuarial posting's own page for its description | The description is read for tags, then dropped |
+| Employers' Ashby boards (Lemonade, Akur8, Kin, Steadily, Openly, Ladder, Bestow, Branch, Stand, hyperexponential, Alan, Pearl Health) | Public posting API | Same |
+| Employers' Lever boards (Perr&Knight, Protective, Arcadia, Lyra Health) | Public postings API (`parseLever`) | Lever names no employer: the board's name is given |
+| Employers' careers sites (Intact, Allianz, Munich Re, Marsh McLennan, WTW, QBE, Pacific Life, MassMutual, New York Life, TIAA, Thrivent, Assurant, UnitedHealth Group, HCSC, Elevance, Cigna, CVS Health, Humana, Excellus, BCBS Minnesota, CareSource, ChenMed, Isio, Addactis, Wakam) | The sitemap the site publishes for search engines (an index is followed down two levels), only the addresses that say actuarial work (`titled`), then each page's schema.org `JobPosting` | `kind: 'sitemap'` with an `employer` |
+| Careers sites on SAP SuccessFactors (Swiss Re, Hannover Re, PartnerRe, Odyssey, Wawanesa, ICBC, MAPFRE, Farmers, Erie, Lincoln Financial, Aflac, Gjensidige, Discovery, EY) | The same sitemap, then the page's meta tags (`parseRmkPage`): these pages carry no `JobPosting` | `kind: 'rmk'` |
+| Recruiters (DW Simpson, IPS Group, Eames Consulting, Star Actuarial) | Sitemap, then each posting's `JobPosting` | Rows say "Through DW Simpson": a recruiter's page never names the client |
+| Adzuna | Its search API, by country, titles only | **Only where the deployment holds a key** (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY` in Vercel's environment); without one it is skipped and is no part of the answer. Its link is Adzuna's own, as its terms ask |
 
-A board's `area` in `SOURCES` is the employer's own line of business. It is used for a posting only
-when the posting's words name no area.
+A board's or a site's `area` in `SOURCES` is the employer's own line of business. It is used for a
+posting only when the posting's words name no area. A site's `country` stands in where a page's
+address names none (a UK recruiter's form).
+
+**Finding a careers site to add.** Read the site's `robots.txt` for its sitemap, check that the
+posting addresses carry the title (so only actuarial pages are fetched), and that a posting page
+carries a `JobPosting` block or SuccessFactors' meta tags. Then it is one line: `site(id, employer,
+sitemap)` or `rmk(id, employer, host)`. A site that states neither (Centene, Fidelity, American
+Family, Prudential and AmeriHealth Caritas on 2026-12-21) is not read.
+
+**A page still up half a year after it was posted is left out** (`STALE_DAYS`): a recruiter's
+evergreen advertisement is not a vacancy.
+
+**The gazetteer** (`api/_jobs/gazetteer.json`, `scripts/jobs-gazetteer.mjs`) is the US Census's
+places, Natural Earth's populated places and, since 2026-12-21, GeoNames' cities of 5,000 or more
+(CC BY 4.0): the suburbs and townships the first two leave out (Radnor, PA; North Vancouver;
+Unterföhring) and a large city's names in other languages (München, Warszawa, Bangalore).
 
 ### What is not read, and why
 
@@ -28,9 +52,12 @@ when the posting's words name no area.
   site to find jobs for anyone but yourself. Their entries stay in `SOURCES` with `permission: false`
   (the parser and its test stay too). Change that only once the society has agreed in writing.
 - **The CIA's board.** Its terms prohibit extraction and derivative use.
-- **Employers' Workday sites** (Intact, Manulife, Sun Life, Travelers). Their search answers anything
+- **Employers' Workday searches** (Manulife, Sun Life, Travelers). Workday's search answers anything
   but a browser with a bot check. Don't work around it. They are rows under **Employers** in Where to
-  look, each opening the employer's own search on "actuarial".
+  look, each opening the employer's own search on "actuarial". An employer on Workday is read only
+  where its own careers site publishes its postings in a sitemap, as Intact's does.
+- **Job boards** (Indeed, LinkedIn, Actuary List, Actuarial Post, GreatInsuranceJobs): their terms
+  bar reuse. Adzuna is the exception because its API exists for this.
 
 Where to look (`data/jobPlaces.ts`) lists the career centres, the employers, the job boards, the
 recruiters and government employers, with a search field (`matchesPlace`) and a **Students** switch
@@ -113,13 +140,14 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   gazetteer has ("United States", Nationwide) is counted as remote too: there is no third group. A
   remote posting may also be on the map at its office (Kin's, in St. Petersburg). None is ever
   guessed onto the globe. The **Remote N** chip in the list's head shows only these (`?remote=1`).
-- **The count** under the title is every posting the list holds, then its cities and how many are
-  remote: "17 jobs · 10 cities · 9 remote" (`postingsCount`).
+- **The count** (every posting the list holds, its cities and how many are remote: "17 jobs · 10
+  cities · 9 remote", `postingsCount`) is no longer drawn under the city button (2026-12-21); the
+  tabs and the Remote chip carry the numbers. A screen reader still hears it.
 - **A country with none** (2026-12-20): when the reader's country (Get a copy's, guessed from the
   time zone, or their chosen city's) has no posting on the map and Where to look serves it, a row at
   the head of the list says so ("None in Canada · Where to look") and opens Where to look on that country, with one sentence on
-  why (`countryWithoutPostings`). Canada is the case today: its insurers post on Workday, behind a
-  bot check, and the CIA's board answers 403; Job Bank's open data names no employer and no link.
+  why (`countryWithoutPostings`). Canada was the case until 2026-12-21, when Intact's, Wawanesa's
+  and ICBC's own careers sites were read; a country with no source still gets the row.
 - **Places**: a country name Intl gives an old code too (FX and FR both "France", UK and GB) is read
   as today's code, and a number after a city ("New York 17+") is dropped before the lookup
   (`api/_jobs/locate.js`).

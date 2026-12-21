@@ -32,7 +32,7 @@ export function KnowledgeGraphListRow({ records, exam }: { records: readonly Con
         </span>
       ) : undefined}
       trailing={learned > 0 ? (
-        <span className="text-right text-[15px] leading-tight tabular-nums">{learned}<span className="block text-[13px] text-muted-foreground">learned</span></span>
+        <span className="text-[15px] tabular-nums">{learned} learned</span>
       ) : undefined}
     />
   )

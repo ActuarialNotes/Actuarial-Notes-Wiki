@@ -182,6 +182,15 @@ describe('Your concepts (conceptRows)', () => {
     expect(rows.find(r => r.conceptSlug === 'Half')?.toward).toBe(0.5)
   })
 
+  it('keeps every concept with all, as the pre-quiz list does', () => {
+    const rows = conceptRows([
+      st({ conceptSlug: 'Half', pointsAfter: 1.5 }),
+      st({ conceptSlug: 'Same', from: 'level3', to: 'level3', pointsBefore: 3, pointsAfter: 3 }),
+      st({ conceptSlug: 'Up', from: 'new', to: 'level1', pointsBefore: 0, pointsAfter: 1 }),
+    ], { all: true })
+    expect(rows.map(r => [r.conceptSlug, r.gain])).toEqual([['Up', '+1'], ['Half', '+½'], ['Same', '']])
+  })
+
   it('shows a concept on two exams once, at its better standing', () => {
     const rows = conceptRows([
       st({ examId: 'P', pointsAfter: 1.5 }),

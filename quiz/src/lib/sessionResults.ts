@@ -95,16 +95,20 @@ export function standingNote(s: ConceptStanding): string {
  * (a concept on two exams' ladders shows its better one), the moves up first
  * in the order the quiz made them, then the most points gained, then the rest.
  * A concept whose only answer was a missed side tag changed nothing and is
- * left out.
+ * left out, unless `all` asks for every one.
  */
-export function conceptRows(standings: readonly ConceptStanding[] | undefined): ConceptRow[] {
+export function conceptRows(
+  standings: readonly ConceptStanding[] | undefined,
+  /** Keep every concept, one that changed nothing included (the pre-quiz list). */
+  { all = false }: { all?: boolean } = {},
+): ConceptRow[] {
   const best = new Map<string, ConceptStanding>()
   for (const s of standings ?? []) {
     const key = s.conceptSlug.toLowerCase()
     const had = best.get(key)
     if (!had || RANK[s.to] > RANK[had.to] || (RANK[s.to] === RANK[had.to] && s.pointsAfter > had.pointsAfter)) best.set(key, s)
   }
-  const shown = [...best.values()].filter(s =>
+  const shown = [...best.values()].filter(s => all ||
     s.to !== s.from || s.pointsAfter !== s.pointsBefore || s.missed)
   const order = (s: ConceptStanding) => (isLevelUp(s) ? 0 : s.pointsAfter > s.pointsBefore ? 1 : 2)
   return shown

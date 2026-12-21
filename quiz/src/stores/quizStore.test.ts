@@ -35,7 +35,7 @@ vi.mock('@/hooks/useFlashcards', () => ({
   useFlashcards: { getState: () => ({ cards: [], addCard }) },
 }))
 
-import { useQuizStore, readLastSession, mistakeReviews, perfectScoreTransitions } from './quizStore'
+import { useQuizStore, readLastSession, mistakeReviews, perfectScoreTransitions, perfectScoreOutcomes } from './quizStore'
 import { GUEST_MASTERY_ID, readLocalMastery } from '@/lib/localMasteryStore'
 import type { Question } from '@/lib/parser'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
@@ -248,6 +248,16 @@ describe('perfectScoreTransitions (the pre-quiz Level up list)', () => {
     const prior = [record('Duration', 'level3', 3), record('Immunization', 'level1', 1)]
     expect(perfectScoreTransitions(qs, prior)).toEqual([])
     expect(perfectScoreTransitions(qs, prior, new Set(['immunization'])).map(m => [m.conceptSlug, m.to])).toEqual([['Immunization', 'level2']])
+  })
+
+  it('gives every tested concept its points, a side tag\'s half point included', () => {
+    const qs = [{ ...question('q1', 'Duration'), wiki_link: ['Duration', 'Immunization'], credited: ['Duration'] }]
+    const prior = [record('Duration', 'level3', 3), record('Immunization', 'level1', 1)]
+    const outcomes = perfectScoreOutcomes(qs, prior)
+    expect(outcomes.map(o => [o.conceptSlug, o.to, o.pointsAfter - o.pointsBefore])).toEqual([
+      ['Duration', 'level3', 0],
+      ['Immunization', 'level1', 0.5],
+    ])
   })
 })
 

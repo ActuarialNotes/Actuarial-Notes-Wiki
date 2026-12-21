@@ -62,8 +62,12 @@ export interface KnowledgeGraphHandle {
   zoomIn: () => void
   zoomOut: () => void
   fit: () => void
-  /** Bring a node to the middle of the pane, zoomed in enough to read round it. */
-  centre: (node: number) => void
+  /**
+   * Bring a node to the middle of the pane, zoomed in enough to read round it.
+   * `cover` is how much of the pane's foot is hidden (the concept reader over
+   * it): the node is placed in the middle of what is left.
+   */
+  centre: (node: number, cover?: number) => void
 }
 
 interface Props {
@@ -292,12 +296,14 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     zoomIn: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1.4); L.dirty = true },
     zoomOut: () => { const L = live.current; L.moved = true; L.cam = zoomAbout(L.cam, [L.width / 2, L.height / 2], 1 / 1.4); L.dirty = true },
     fit: () => { live.current.moved = false; live.current.camTo = null; live.current.follow = -1; fit() },
-    centre: (node: number) => {
+    centre: (node: number, cover = 0) => {
       const L = live.current, s = L.sim!
       const k = Math.max(L.cam.k, 2.4)
       L.moved = true
       // A little above the middle: the node's card covers the foot of the map.
-      const to = { k, tx: L.width / 2 - s.x[node] * k, ty: L.height * 0.4 - s.y[node] * k }
+      // With the reader over the foot, the middle of the part still showing.
+      const y = cover > 0 ? Math.max(48, (L.height - cover) / 2) : L.height * 0.4
+      const to = { k, tx: L.width / 2 - s.x[node] * k, ty: y - s.y[node] * k }
       if (reduceMotion()) L.cam = to
       else L.camTo = to
       L.dirty = true

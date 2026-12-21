@@ -101,6 +101,18 @@ that it comes after, else the linked earlier concepts the reader has learned, el
 needed first. A row picks its concept on the map, and closing the concept's card brings the list
 back. The list shows 24 rows at a time.
 
+**The card's size.** Its handle, at the top, is dragged up to fill the screen and down to go back to a
+card (and down again to close); a tap on it switches between the two, and so does the expand button
+beside the close button (`Maximize2` / `Minimize2`). Full screen it covers the map and the top row
+(`data-full`); reading puts it back at the foot, so the map can show where the concept is.
+
+**Reading down the order.** The filled button opens the reader on the **whole order**, at its first
+concept, so the reader's Previous and Next step through the concepts in the order to learn them (a
+concept's card, picked from a row, opens the reader at its place in the order too). The map follows
+the reader: the concept being read is lit as if picked and centred in what the reader leaves showing
+(`centre(node, cover)`, the cover read from `--concept-split-height`), and its row is marked
+**Reading** and kept in view. While the reader walks the order, a row tapped moves the reader to it.
+
 **The rule.** A ranking says what matters, not what comes before what, and a page's links point
 forward as often as back (on Exam P, reading "A links to B" as "B first" opens on Deductible). So the
 syllabus settles each pair: when two concepts share a link, either way, the one the syllabus lists
@@ -125,8 +137,9 @@ A set smaller than the map can leave out concepts its own build on: the earlier 
 link to, followed back (`buildsOn`, `missingFirst`). One notice names them and offers **Add them**
 (`?add=1`); added rows are tagged **Added**.
 
-**What goes first** is the button beside the title, which names the measure in use and opens three
-choices, each with its icon (`ORDER_METRICS`, `ORDER_ABOUT`; `?analyze=<measure>`, which is also what
+**What goes first** is a drop-down on the line under the chips ("72 to learn"), which names the
+measure in use and opens a menu of three, each with its icon and one line on what it puts first
+(`MeasureMenu`, placed like the objectives menu) (`ORDER_METRICS`, `ORDER_ABOUT`; `?analyze=<measure>`, which is also what
 opens the card):
 
 | Choice | Measure | Puts first |

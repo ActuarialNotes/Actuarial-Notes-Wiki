@@ -54,6 +54,18 @@ export interface PathItem {
   note?: string
   /** A vault page the name opens. */
   ref?: WikiEntryRef
+  /**
+   * The society's own page the name opens, for a requirement the vault has no
+   * page for (a CPD rule, a workshop, a credential another body issues). Only
+   * an address read off the society's site, never one built from a pattern.
+   */
+  href?: string
+  /**
+   * The pages an item stands for when it is more than one requirement (the
+   * DISCs, the VEEs, a practice area's courses), drawn as rows of links under
+   * its note. A row's label names a group (a practice area, a track).
+   */
+  links?: PathLinkRow[]
   /** The `data/tracks.ts` item ids this entry stands for. */
   trackIds?: string[]
   /**
@@ -65,6 +77,17 @@ export interface PathItem {
    * no state for it rather than a wrong one.
    */
   progress?: 'none' | { anyOf: string[][] }
+}
+
+export interface PathLink {
+  label: string
+  ref?: WikiEntryRef
+  href?: string
+}
+
+export interface PathLinkRow {
+  label?: string
+  links: PathLink[]
 }
 
 export type StageKind = 'start' | 'associate' | 'fellow' | 'ongoing'
@@ -100,6 +123,49 @@ const FSA = 'Fellow of the Society of Actuaries (FSA)'
 const ACIA = 'Associate of the Canadian Institute of Actuaries (ACIA)'
 const FCIA_PAGE = 'Fellow of the Canadian Institute of Actuaries (FCIA)'
 
+/** A link to a requirement's own page, labelled with its code. */
+const page = (label: string, name: string): PathLink => ({ label, ref: exam(name) })
+const row = (links: PathLink[], label?: string): PathLinkRow => (label ? { label, links } : { links })
+
+// The societies' own pages, read 2026-12-21. Every one answered 200 that day.
+const CAS_CE_POLICY = 'https://www.casact.org/professional-education/continuing-education-policy'
+const US_QUAL_STANDARDS = 'https://www.casact.org/professional-education/clone-continuing-education-policy/us-qualification-standards'
+const CAS_INSTITUTE_CSPA = 'https://thecasinstitute.org/professional-education/predictive-analytics/'
+const CAT_RISK_CREDENTIALS = 'https://www.catriskcredentials.org/'
+const SOA_CPD = 'https://www.soa.org/professional-development/cpd-requirement/'
+const SOA_CERA = 'https://www.soa.org/education/exam-req/edu-cera-req/'
+const CIA_ACCREDITED = 'https://www.cia-ica.ca/starting-your-journey/actuarial-education-in-canada/'
+const CIA_WORKSHOP = 'https://www.cia-ica.ca/becoming-a-member/becoming-an-associate/professionalism-workshop/'
+const CIA_APLC = 'https://www.cia-ica.ca/becoming-a-member/becoming-a-fellow/cia-advanced-professionalism-and-leadership-course/'
+const CIA_FELLOW = 'https://www.cia-ica.ca/becoming-a-member/becoming-a-fellow/'
+const CIA_CPD = 'https://www.cia-ica.ca/professional-practice/continuing-professional-development/'
+const CIA_PROFESSIONALISM_MODULE = 'https://www.cia-ica.ca/being-a-member/mandatory-professionalism-module/'
+
+// The FCIA's specialty tracks' pages, one row a track.
+const CIA_TRACK_LINKS: PathLinkRow[] = ['PC', 'ILA', 'GB', 'RET', 'FIE'].map(t =>
+  row(
+    [
+      page('Module 1', `${t}-M1 (CIA)`),
+      page('Module 2', `${t}-M2 (CIA)`),
+      page(`F1${t}`, `Exam F1${t} (CIA)`),
+      page(`F2${t}`, `Exam F2${t} (CIA)`),
+      page(`F3${t}`, `Exam F3${t} (CIA)`),
+      ...(t === 'FIE' ? [page('F3BNK', 'Exam F3BNK (CIA)')] : []),
+    ],
+    t,
+  ),
+)
+
+// The SOA's practice areas' course pages, one row an area.
+const FSA_AREA_LINKS: PathLinkRow[] = [
+  row([page('101', 'Exam CFE-101 (SOA)'), page('201', 'Exam CFE-201 (SOA)')], 'CFE'),
+  row([page('101', 'Exam GH-101 (SOA)'), page('201 Canada', 'Exam GH-201C (SOA)'), page('201 U.S.', 'Exam GH-201U (SOA)'), page('301', 'Exam GH-301 (SOA)')], 'GH'),
+  row([page('101', 'Exam GI-101 (SOA)'), page('201', 'Exam GI-201 (SOA)'), page('301', 'Exam GI-301 (SOA)'), page('302', 'Exam GI-302 (SOA)')], 'GI'),
+  row([page('101', 'Exam ILA-101 (SOA)'), page('201 International', 'Exam ILA-201I (SOA)'), page('201 U.S.', 'Exam ILA-201U (SOA)')], 'ILA'),
+  row([page('101', 'Exam INV-101 (SOA)'), page('201', 'Exam INV-201 (SOA)')], 'INV'),
+  row([page('101', 'Exam RET-101 (SOA)'), page('201', 'Exam RET-201 (SOA)'), page('301', 'Exam RET-301 (SOA)')], 'RET'),
+]
+
 // The FCIA's five specialty tracks: each two modules and three exams, and in
 // finance, investments and ERM F3BNK may stand in for F3FIE. A track is
 // complete when all five of one of its sets are.
@@ -131,6 +197,7 @@ const EXAM_FM: PathItem = {
 const FCIA: PathItem = {
   icon: Award,
   name: 'Fellowship of the CIA (FCIA)',
+  ref: concept(FCIA_PAGE),
   note: 'For practicing in Canada. Some signing roles, like appointed actuary, require it.',
 }
 
@@ -152,6 +219,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'VEE: Economics, Accounting and Finance',
             note: 'Usually covered by university courses. Approved online options exist too.',
             trackIds: ['VEE-ECON', 'VEE-AF'],
+            links: [row([page('Economics', 'VEE-ECON (SOA)'), page('Accounting and Finance', 'VEE-AF (SOA)')])],
           },
         ],
       },
@@ -181,6 +249,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'The three DISCs',
             note: 'Online Data and Insurance Series Courses, taken through The Institutes.',
             trackIds: ['CAS-DA', 'CAS-RM', 'CAS-IA'],
+            links: [row([page('DISC-DA', 'DISC-DA (CAS)'), page('DISC-RM', 'DISC-RM (CAS)'), page('DISC-IA', 'DISC-IA (CAS)')])],
           },
           {
             exam: 'CAS-5',
@@ -201,11 +270,13 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'Exam 6',
             note: 'Regulation and financial reporting, in the version for where you practice (Canada, the U.S. or International).',
             trackIds: ['CAS-6'],
+            links: [row([page('6C Canada', 'Exam 6C (CAS)'), page('6U U.S.', 'Exam 6U (CAS)'), page('6I International', 'Exam 6I (CAS)'), page('6T Taiwan', 'Exam 6T (CAS)')])],
           },
           {
             icon: Scale,
             name: 'Course on Professionalism',
             note: 'The code of conduct, and what membership commits you to.',
+            ref: exam('COP (CAS)'),
             trackIds: ['CAS-APC'],
           },
         ],
@@ -250,12 +321,14 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
           {
             icon: RefreshCw,
             name: 'The CAS Continuing Education Policy',
+            href: CAS_CE_POLICY,
             note: 'You attest at the end of each year, which lets you practice the year after.',
           },
           {
             icon: MapPin,
             name: 'The standard where you work',
             note: 'Usually met through the local rules: the U.S. Qualification Standards, or the CIA\'s CPD requirements in Canada.',
+            links: [row([{ label: 'U.S. Qualification Standards', href: US_QUAL_STANDARDS }, { label: 'CIA CPD', href: CIA_CPD }])],
           },
         ],
         optional: {
@@ -264,11 +337,13 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             {
               icon: Award,
               name: 'Certified Specialist in Predictive Analytics',
+            href: CAS_INSTITUTE_CSPA,
               note: 'Three exams, a case study project and an ethics course. ACAS and FCAS members can have some of it waived.',
             },
             {
               icon: Award,
               name: 'CSCR and CCRMP',
+            href: CAT_RISK_CREDENTIALS,
               note: 'Catastrophe risk credentials, issued with the International Society of Catastrophe Managers.',
             },
           ],
@@ -293,6 +368,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'VEE: Mathematical Statistics, Economics, Accounting and Finance',
             note: 'Usually covered by university courses. Approved online options exist too.',
             trackIds: ['VEE-MS', 'VEE-ECON', 'VEE-AF'],
+            links: [row([page('Mathematical Statistics', 'VEE-MS (SOA)'), page('Economics', 'VEE-ECON (SOA)'), page('Accounting and Finance', 'VEE-AF (SOA)')])],
           },
         ],
       },
@@ -307,18 +383,21 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             exam: 'FAM',
             name: 'FAM',
             note: 'Fundamentals of Actuarial Mathematics, short- and long-term',
+            ref: exam('Exam FAM (SOA)'),
             trackIds: ['FAM'],
           },
           {
             exam: 'SRM',
             name: 'SRM',
             note: 'Statistics for Risk Modeling',
+            ref: exam('Exam SRM (SOA)'),
             trackIds: ['SRM'],
           },
           {
             exam: 'PA',
             name: 'PA',
             note: 'Predictive Analytics',
+            ref: exam('Exam PA (SOA)'),
             trackIds: ['PA'],
           },
           {
@@ -326,6 +405,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'ALTAM or ASTAM',
             note: 'Advanced long-term or short-term actuarial mathematics, whichever fits where you\'re headed.',
             trackIds: ['ALTAM', 'ASTAM'],
+            links: [row([page('ALTAM', 'Exam ALTAM (SOA)'), page('ASTAM', 'Exam ASTAM (SOA)')])],
             progress: { anyOf: [['ALTAM'], ['ASTAM']] },
           },
           {
@@ -333,17 +413,20 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'PAF, ASF and ATPA',
             note: 'Online modules and assessments.',
             trackIds: ['PAF', 'ASF', 'ATPA'],
+            links: [row([page('PAF', 'PAF (SOA)'), page('ASF', 'ASF (SOA)'), page('ATPA', 'ATPA (SOA)')])],
           },
           {
             icon: Laptop,
             name: 'FAP',
             note: 'Fundamentals of Actuarial Practice, an e-learning course.',
+            ref: exam('FAP (SOA)'),
             trackIds: ['FAP'],
           },
           {
             icon: Scale,
             name: 'APC',
             note: 'Associateship Professionalism Course',
+            ref: exam('APC (SOA)'),
             trackIds: ['APC'],
           },
         ],
@@ -367,6 +450,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
               'FSA-INV101', 'FSA-INV201',
               'FSA-RET101', 'FSA-RET201', 'FSA-RET301',
             ],
+            links: FSA_AREA_LINKS,
             progress: {
               anyOf: ['CFE', 'GH', 'GI', 'ILA', 'INV', 'RET'].map(area => [`FSA-${area}101`, `FSA-${area}201`]),
             },
@@ -376,6 +460,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'Two more technical courses',
             note: 'From another practice area or the cross-practice (CP) catalogue.',
             trackIds: ['FSA-CP311', 'FSA-CP312', 'FSA-CP321', 'FSA-CP341', 'FSA-CP351'],
+            links: [row(['311', '312', '321', '341', '351'].map(n => page(n, `Exam CP-${n} (SOA)`)), 'CP')],
             // Any two technical courses, from another area as well as the CP
             // catalogue: no rule over these ids says when that's met.
             progress: 'none',
@@ -384,12 +469,14 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             icon: Laptop,
             name: 'DMAC',
             note: 'Decision Making and Communication',
+            ref: exam('DMAC (SOA)'),
             trackIds: ['FSA-DMAC'],
           },
           {
             icon: Scale,
             name: 'FAC',
             note: 'Fellowship Admissions Course',
+            ref: exam('FAC (SOA)'),
             trackIds: ['FSA-FAC'],
           },
         ],
@@ -404,12 +491,14 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
           {
             icon: RefreshCw,
             name: 'The SOA CPD Requirement',
+            href: SOA_CPD,
             note: 'You attest each year, and the attestation covers the previous two calendar years.',
           },
           {
             icon: MapPin,
             name: 'Or an equivalent standard',
             note: 'You can meet it through the SOA\'s own requirement, or through another one it accepts, such as the U.S. Qualification Standards or the CIA\'s.',
+            links: [row([{ label: 'U.S. Qualification Standards', href: US_QUAL_STANDARDS }, { label: 'CIA CPD', href: CIA_CPD }])],
           },
         ],
         optional: {
@@ -418,6 +507,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             {
               icon: Award,
               name: 'Chartered Enterprise Risk Analyst',
+            href: SOA_CERA,
               note: 'An enterprise risk management credential. For an FSA it means CFE 101 and the ERM module.',
             },
           ],
@@ -443,12 +533,14 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
           {
             icon: GraduationCap,
             name: 'A CIA-accredited degree',
+            href: CIA_ACCREDITED,
             note: 'With the courses the CIA mandates, and Student membership from the first year.',
           },
           {
             icon: Signpost,
             name: 'Or another body\'s associate-level credit',
             note: 'An ASA or ACAS, or credit for the exams leading to one. Module 2 is still required.',
+            links: [row([{ label: 'ASA', ref: concept(ASA) }, { label: 'ACAS', ref: concept(ACAS) }])],
           },
         ],
       },
@@ -483,6 +575,7 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
           {
             icon: Scale,
             name: 'CIA Professionalism Workshop',
+            href: CIA_WORKSHOP,
             note: 'Then an application for membership.',
           },
         ],
@@ -499,16 +592,19 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
             name: 'A specialty track',
             note: 'Two modules and three open-book exams in PC, ILA, GB, RET or FIE.',
             trackIds: CIA_TRACKS.flatMap(t => t.ids),
+            links: CIA_TRACK_LINKS,
             progress: { anyOf: CIA_TRACKS.flatMap(t => t.complete) },
           },
           {
             icon: Scale,
             name: 'Advanced Professionalism and Leadership Course',
+            href: CIA_APLC,
             note: 'The APLC.',
           },
           {
             icon: MapPin,
             name: 'Experience',
+            href: CIA_FELLOW,
             note: '36 months in the last six years as an ACIA, 12 of them in Canada in the last three.',
           },
         ],
@@ -522,11 +618,13 @@ export const CREDENTIAL_PATHS: Record<GuideBody, CredentialPath> = {
           {
             icon: RefreshCw,
             name: 'The CIA\'s CPD requirement',
+            href: CIA_CPD,
             note: '80 hours over a rolling two years, at least 30 of them guided.',
           },
           {
             icon: Scale,
             name: 'The Professionalism Module',
+            href: CIA_PROFESSIONALISM_MODULE,
             note: 'Mandatory, with its required readings.',
           },
         ],

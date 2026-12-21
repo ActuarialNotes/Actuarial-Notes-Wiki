@@ -1,4 +1,4 @@
-// Mounts the concept's practice overlay once, at the app root, and fetches it
+// Mounts the practice overlay once, at the app root, and fetches it
 // the first time a Practice button opens it. Going to another page (starting
 // the practice, opening a question) closes it.
 
@@ -9,14 +9,14 @@ import { usePracticeOverlay } from '@/stores/practiceOverlay'
 const PracticeOverlay = lazy(() => import('@/components/practice/PracticeOverlay'))
 
 export function PracticeOverlayHost() {
-  const concept = usePracticeOverlay(s => s.concept)
+  const target = usePracticeOverlay(s => s.target)
   const close = usePracticeOverlay(s => s.close)
   const { pathname } = useLocation()
   useEffect(() => { close() }, [pathname, close])
-  if (!concept) return null
+  if (!target) return null
   return (
     <Suspense fallback={null}>
-      <PracticeOverlay concept={concept} onClose={close} />
+      <PracticeOverlay target={target} onClose={close} />
     </Suspense>
   )
 }

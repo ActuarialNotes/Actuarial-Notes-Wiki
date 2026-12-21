@@ -43,7 +43,7 @@ function startingFacets(exam: string, stored: Record<string, string[]> | undefin
   return exam ? toggleFacet(emptyFacets(), 'exam', exam) : emptyFacets()
 }
 
-export default function PracticeSearchPanel({ query: typed, exam, questions, initialFacets, onFacets, facetsShown = FACETS_SHOWN, onStart }: {
+export default function PracticeSearchPanel({ query: typed, exam, questions, initialFacets, onFacets, facetsShown = FACETS_SHOWN, practise = true, onStart }: {
   query: string
   exam: string
   questions: Question[]
@@ -53,6 +53,11 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   onFacets?: (facets: Record<string, string[]>) => void
   /** The filters drawn, when not the usual ones (a concept's practice adds Concepts). */
   facetsShown?: readonly QuestionFacet[]
+  /**
+   * Whether the concepts filtered on are being practised, each taking a full
+   * point (a concept's Practice), or only narrow the list (an objective's).
+   */
+  practise?: boolean
   /** Told when a quiz is started, before the page changes (an overlay closes). */
   onStart?: () => void
 }) {
@@ -75,7 +80,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
 
   // Filtered on concepts (a concept's Practice), each row says what a right
   // answer gives them, as the quiz started here counts it.
-  const pointConcepts = useMemo(() => [...facets.concept], [facets.concept])
+  const pointConcepts = useMemo(() => (practise ? [...facets.concept] : []), [practise, facets.concept])
   const practised = useMemo(() => practisedSet(pointConcepts), [pointConcepts])
 
   const pool = useMemo(() => matchQuestions(questions, query), [questions, query])
@@ -132,7 +137,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
     )
     // The concepts filtered on are the ones being practised: each takes a full
     // point from every question tagged with it (lib/masteryCredit.ts).
-    navigate(`${url}${practiseQuery(facets.concept)}&run=${Date.now().toString(36)}`)
+    navigate(`${url}${practiseQuery(pointConcepts)}&run=${Date.now().toString(36)}`)
   }
 
   return (

@@ -308,6 +308,14 @@ test.describe('learn', () => {
     await expect(practice).toContainText(/Practice\s*\d+ questions/)
     await expect(practice).toBeInViewport()
     await expect(page.getByTestId('practice-button')).toHaveCount(1)
+    // A click opens the objective's questions over the page, not a quiz.
+    await practice.click()
+    const overlay = page.getByTestId('practice-overlay')
+    await expect(overlay).toBeVisible()
+    await expect(overlay).toContainText('Practice General Probability')
+    await expect(page).toHaveURL(/\/wiki\/exam\//)
+    await overlay.getByRole('button', { name: 'Close' }).click()
+    await expect(overlay).toHaveCount(0)
 
     // One objective is open at a time.
     const uni = page.locator('[data-objective="Univariate Random Variables"]')

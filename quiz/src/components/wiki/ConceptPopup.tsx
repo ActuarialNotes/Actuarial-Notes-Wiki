@@ -193,7 +193,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
       // reader, arrows turn its pages, and neither reaches the concept behind.
       if (readingPdf) return
       // A concept's practice open over the popup has the keys too.
-      if (usePracticeOverlay.getState().concept) return
+      if (usePracticeOverlay.getState().target) return
       // Esc unwinds one layer at a time: the page just opened, then focus mode,
       // then the popup — so a link followed by mistake costs one key, not the
       // whole reading position.

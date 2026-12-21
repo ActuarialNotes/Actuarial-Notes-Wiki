@@ -113,7 +113,7 @@ export default function WikiHome() {
 
   return (
     // One column at one width, so every group lines up on both edges.
-    <div className="max-w-xl space-y-8">
+    <div className="mx-auto w-full max-w-xl space-y-8">
       <header className="flex items-center gap-1">
         {scope === 'all' && (
           <Link

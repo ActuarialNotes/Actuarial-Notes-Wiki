@@ -10,6 +10,7 @@ import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Sparkles, X
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
+import { PopupFoot } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
@@ -249,7 +250,7 @@ export function ExamDateStep({
 
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
 
-      <div className="mt-auto flex shrink-0 flex-col gap-2.5">
+      <PopupFoot>
         <Button
           size="main"
           className="w-full shrink-0"
@@ -261,7 +262,7 @@ export function ExamDateStep({
           {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
         </Button>
         {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
-      </div>
+      </PopupFoot>
     </div>
   )
 }
@@ -431,12 +432,12 @@ export function ReadyDateStep({
           </label>
         )}
       </div>
-      <div className="mt-auto flex shrink-0 flex-col gap-2.5">
+      <PopupFoot>
         <Button size="main" className="w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
           {confirmLabel}
         </Button>
         {later && <LaterButton label={later.label} onLater={later.onLater} />}
-      </div>
+      </PopupFoot>
     </div>
   )
 }
@@ -507,12 +508,12 @@ export function StrategyStep({
         })}
       </div>
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
-      <div className="mt-auto flex shrink-0 flex-col gap-2.5">
+      <PopupFoot>
         <Button size="main" className="w-full shrink-0" disabled={saving} onClick={confirm}>
           {confirmLabel ?? `Add ${exam.name}`}
         </Button>
         {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
-      </div>
+      </PopupFoot>
     </div>
   )
 }

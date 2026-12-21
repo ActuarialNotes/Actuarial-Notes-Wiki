@@ -51,7 +51,9 @@ draws it in; the last one on can't be switched off. Questions are joined to the 
 build's layout (`attachQuestions`, each beside its concepts, named by `questionName`), so the pages'
 map is the same with or without them. On a grouped map a question gathers with its first concept's
 objective (and, with the concepts off, a resource does too). A question's card says *Practice
-question* and its button, **Open question**, goes to its own page (`/wiki/question/<id>`). A
+question* and its button, **Open question**, opens it in a popup over the map, answered in place as on
+its own page (`components/question/QuestionOverlay.tsx` over `QuestionPractice` in `WikiQuestion.tsx`), with
+*Open as a page* for `/wiki/question/<id>`. A
 concept's size and the learning order's measures count pages only, never questions.
 
 An old `?view=learned` link opens the exam's map.

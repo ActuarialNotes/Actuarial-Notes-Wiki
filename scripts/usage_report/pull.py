@@ -15,13 +15,13 @@ from segments import (BOT_RESOLUTIONS, E2E_HOST, INTERNAL, PROD, event, f_and, f
                       f_eq, f_in, human)
 
 FUNNEL_EVENTS = ["first_visit", "user_engagement", "first_quiz", "question_answered",
-                 "quiz_completed", "day2_return", "sign_up",
-                 # A question answered on its own page, and the exam date asked after it.
-                 "question_page_answered", "exam_date_asked", "exam_date_set"]
-
-# What people who land on a question page do in that session (docs/usage-report.md).
-QUESTION_LANDING_EVENTS = ["user_engagement", "question_page_answered", "first_quiz",
-                           "exam_date_asked", "exam_date_set", "exam_date_skipped"]
+                 "quiz_completed", "day2_return", "sign_up"]
+# What people do, week by week: pages (page_view, plus content_view for a concept
+# popup or the PDF reader, which have no URL of their own), answers and finished quizzes.
+ACTIVITY_EVENTS = ["page_view", "content_view", "question_answered", "quiz_completed"]
+# The week-on-week header: people who engaged, answered, opened a quiz, were new, came back.
+WEEKLY_FUNNEL_EVENTS = ["first_visit", "first_quiz", "question_answered", "day2_return"]
+ROLLING_EVENTS = ["user_engagement", "question_answered", "first_quiz", "first_visit", "day2_return"]
 
 
 class Puller:
@@ -78,6 +78,23 @@ def pull_ga(p: Puller) -> dict:
     g["weekly_engaged"] = p.ga(["isoYearIsoWeek"], ["totalUsers"], extra=eng,
                                order=[{"dimension": {"dimensionName": "isoYearIsoWeek"}}])
     g["events"] = p.ga(["eventName"], ["totalUsers", "eventCount"])
+    g["weekly_events"] = p.ga(["isoYearIsoWeek", "eventName"], ["eventCount"],
+                              extra=[f_in("eventName", ACTIVITY_EVENTS)],
+                              order=[{"dimension": {"dimensionName": "isoYearIsoWeek"}}])
+    # The last seven full days and the seven before: the header's week-on-week figures.
+    # Today is left out because GA4 hasn't processed it (Trap 1).
+    e = dt.date.fromisoformat(p.end)
+    roll_ev = [f_in("eventName", ROLLING_EVENTS)]
+    g["rolling"] = {
+        "this": p.ga(["eventName"], ["totalUsers"], extra=roll_ev,
+                     start=(e - dt.timedelta(days=7)).isoformat(), end=(e - dt.timedelta(days=1)).isoformat()),
+        "prev": p.ga(["eventName"], ["totalUsers"], extra=roll_ev,
+                     start=(e - dt.timedelta(days=14)).isoformat(), end=(e - dt.timedelta(days=8)).isoformat()),
+    }
+    # New visitors' funnel, week by week (people per ISO week who fired each event).
+    g["weekly_funnel"] = p.ga(["isoYearIsoWeek", "eventName"], ["totalUsers"],
+                              extra=[f_in("eventName", WEEKLY_FUNNEL_EVENTS)],
+                              order=[{"dimension": {"dimensionName": "isoYearIsoWeek"}}])
     fun = [f_in("eventName", FUNNEL_EVENTS)]
     g["ev_channel"] = p.ga(["sessionDefaultChannelGroup", "eventName"], ["totalUsers"], extra=fun)
     g["ev_device"] = p.ga(["deviceCategory", "eventName"], ["totalUsers"], extra=fun)
@@ -88,12 +105,22 @@ def pull_ga(p: Puller) -> dict:
     g["country"] = p.ga(["country"], ["totalUsers", "engagedSessions"], limit=10)
     g["topics"] = p.ga(["pagePathPlusQueryString"], ["totalUsers"], extra=[f_begins("pagePathPlusQueryString", "/?topic=")], limit=200)
     g["exam_pages"] = p.ga(["pagePath"], ["totalUsers", "userEngagementDuration"], extra=[f_begins("pagePath", "/wiki/exam/")], limit=60)
+    # what people read: page addresses (time), content groups (people, deduplicated
+    # across pages) and the concept popup, which has no address of its own
+    g["read_paths"] = p.ga(["pagePath"], ["totalUsers", "userEngagementDuration"], limit=5000)
+    g["read_groups"] = p.ga(["contentGroup"], ["totalUsers"], limit=40)
+    g["popup_views"] = p.ga(["contentType"], ["totalUsers", "eventCount"], extra=[event("content_view")], limit=20)
+    geo = ["totalUsers", "engagedSessions", "userEngagementDuration"]
+    g["geo_country"] = p.ga(["country"], geo, limit=100)
+    g["geo_city"] = p.ga(["country", "city"], geo, limit=500)
+    # time and place: when (property time) and where, to the state, and each continent by week
+    g["when_where"] = p.ga(["country", "region", "dateHour"], ["engagedSessions", "userEngagementDuration"], limit=100000)
+    g["geo_points"] = p.ga(["countryId", "region", "city"], ["totalUsers", "engagedSessions", "userEngagementDuration"], limit=3000)
+    g["geo_points_daily"] = p.ga(["countryId", "region", "city", "date"], ["totalUsers", "userEngagementDuration"], limit=100000)
+    g["continent_week"] = p.ga(["isoYearIsoWeek", "continent"], ["totalUsers", "engagedSessions", "userEngagementDuration"], limit=5000)
     g["first_quiz_pages"] = p.ga(["pagePath"], ["totalUsers"], extra=[event("first_quiz")], limit=200)
     g["question_landings"] = p.ga(["sessionSource"], ["sessions", "engagedSessions", "totalUsers"],
                                   extra=[f_begins("landingPage", "/wiki/question/")])
-    g["question_landing_events"] = p.ga(["sessionSource", "eventName"], ["totalUsers"],
-                                        extra=[f_begins("landingPage", "/wiki/question/"),
-                                               f_in("eventName", QUESTION_LANDING_EVENTS)])
     g["top_devices"] = p.ga(["city", "screenResolution"], ["userEngagementDuration"], limit=5)
     g["exceptions_page"] = p.ga(["unifiedPagePathScreen"], ["eventCount", "totalUsers"], extra=[event("exception")], limit=10)
     g["exceptions_browser"] = p.ga(["browser", "operatingSystem"], ["totalUsers"], extra=[event("exception")], limit=20)
@@ -122,6 +149,7 @@ with u as (select id from auth.users where email not in ({team})),
 ev as (
  select user_id, (answered_at at time zone '{tz}')::date d, 'ans' k, is_correct::int v, question_id x from question_responses
  union all select user_id,(completed_at at time zone '{tz}')::date,'quiz',total_questions, mode||'|'||coalesce(topic,'')||'|'||correct_count||'/'||total_questions from quiz_sessions
+ union all select user_id,(completed_at at time zone '{tz}')::date,'qc',correct_count,null from quiz_sessions
  union all select user_id,(collected_at at time zone '{tz}')::date,'card',1,null from user_collected_cards
  union all select user_id,(added_at at time zone '{tz}')::date,'deck',1,null from user_flashcards
  union all select user_id,(at at time zone '{tz}')::date,'lvl',1,to_state from concept_level_events
@@ -150,7 +178,7 @@ def pull_db(p: Puller) -> dict:
     db["activity"] = p.sql(ACTIVITY_SQL.format(team=team, tz=tz, end=p.end))
     db["subscriptions"] = p.sql(f"""
       select left(s.user_id::text,8) uid, tier, status, current_period_end::date::text period_end,
-             stripe_subscription_id is not null stripe
+             stripe_subscription_id is not null stripe, coalesce(cancel_at_period_end, false) cancelling
       from user_subscriptions s join auth.users u on u.id=s.user_id where u.email not in ({team})""")
     db["pro_keys"] = p.sql(f"""
       select count(*) total,

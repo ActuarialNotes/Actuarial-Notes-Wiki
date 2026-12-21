@@ -37,25 +37,26 @@ LABELS = {  # the scalars worth reading first in a diff, in order
     "next_day_pct": "Next-day return rate (%)", "engaged_this_week": "Engaged this week",
     "search_new": "Search visitors", "search_quiz": "Search visitors who started a quiz",
     "question_landing_sessions": "Sessions landing on a question page",
-    "search_page_answered": "Search visitors who answered on a question page",
-    "qpage_google_answered": "Google landings on a question page that answered it",
-    "qpage_google_answered_pct": "...of those engaged (%)",
-    "qpage_google_date_set": "...who then gave their exam date",
-    "qpage_google_date_set_pct": "Exam date given when asked (%)",
     "first_quiz_from_question_pages": "First quizzes from question pages",
     "chatgpt_engaged": "Engaged visitors from ChatGPT", "exception": "People who hit a JS error",
-    "accounts_created": "Accounts created by readers", "accounts_practiced": "Accounts that ever practiced",
-    "accounts_returned": "Accounts that came back", "accounts_practiced_on_return": "Accounts that practiced on a return",
+    "accounts_created": "Accounts created by readers", "accounts_practised": "Accounts that ever practised",
+    "accounts_returned": "Accounts that came back", "accounts_practised_on_return": "Accounts that practised on a return",
     "db_answers": "Answers saved by reader accounts", "paying_subscribers": "Paying subscribers",
     "pro_keys_readers": "Pro keys redeemed by readers", "content_reports": "Content reports from readers",
 }
 
 
-def previous_scalars(path: str) -> dict:
+def previous_blob(path: str) -> dict:
+    """The figures a previous page embedded: scalars, and (since Dec 2026) the state
+    the next run's facts are worked out from."""
     text = Path(path).read_text()
     m = re.search(r'<script type="application/json" id="usage-figures">(.*?)</script>', text, re.S)
     blob = json.loads(m.group(1) if m else text)
-    return blob.get("scalars", blob)
+    return blob if "scalars" in blob else {"scalars": blob}
+
+
+def previous_scalars(path: str) -> dict:
+    return previous_blob(path)["scalars"]
 
 
 def diff(prev: dict, cur: dict) -> str:
@@ -67,12 +68,41 @@ def diff(prev: dict, cur: dict) -> str:
     return "\n".join(lines) if changed else "No figure changed."
 
 
+
+def app_file(rel: str) -> str | None:
+    """A file of the app's: from the working tree, else from origin/main (the globe's map and gazetteer)."""
+    p = REPO / rel
+    if p.exists():
+        return p.read_text()
+    import subprocess
+    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{rel}"], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def globe_data(F: dict, data: dict, out: Path) -> None:
+    """Place the report's cities on the app's globe, and write the globe's land beside the page."""
+    import place
+    gaz, loc, land = (app_file(r) for r in ("quiz/api/_jobs/gazetteer.json", "quiz/api/_jobs/locate.js",
+                                             "quiz/src/data/communityMap.json"))
+    if not (gaz and loc and land):
+        print("Globe skipped: the app's map or gazetteer isn't in the working tree or on origin/main.", file=sys.stderr)
+        return
+    F["place_points"], F["place_points_lost_pct"] = place.locate(
+        data["ga"].get("geo_points") or [], json.loads(gaz)["places"], place.region_codes(loc))
+    F["place_timeline"] = place.locate_daily(data["ga"].get("geo_points_daily") or [], json.loads(gaz)["places"],
+                                             place.region_codes(loc))
+    m = json.loads(land)
+    (out / "place-map.json").write_text(json.dumps({k: m[k] for k in ("publisher", "licence", "land", "lakes", "borders")},
+                                                   separators=(",", ":")))
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", help="config JSON file (default: $USAGE_REPORT_CONFIG or config.local.json)")
     ap.add_argument("--start")
     ap.add_argument("--end", help="last day, YYYY-MM-DD (default: today in the configured time zone)")
     ap.add_argument("--out", help="output directory (default: usage-reports/<end>)")
+    ap.add_argument("--place-notes", help="HTML fragment: the time-and-place edition's reading")
+    ap.add_argument("--exec-notes", help="HTML fragment: the executive edition's 'What to do next'")
     ap.add_argument("--notes", help="HTML fragment for the 'what changed and what to do' section")
     ap.add_argument("--previous", help="a previous report.html (e.g. the published page) or figures.json")
     ap.add_argument("--from-data", help="re-render from a saved data.json instead of pulling")
@@ -93,10 +123,19 @@ def main() -> None:
     F = figures.compute(data)
     (out / "figures.json").write_text(json.dumps(F["scalars"], indent=1, sort_keys=True))
     notes = Path(a.notes).read_text() if a.notes else ""
+    blob = previous_blob(a.previous) if a.previous else None
+    prev = blob["scalars"] if blob else None
+    F["checks"] = figures.checks(F["scalars"], prev)
+    F["facts"] = figures.auto_facts(F, blob)
     (out / "report.html").write_text(render.render(F, notes, now.strftime("%Y-%m-%d %H:%M %Z")))
+    exec_notes = Path(a.exec_notes).read_text() if a.exec_notes else ""
+    place_notes = Path(a.place_notes).read_text() if a.place_notes else ""
+    (out / "brief.html").write_text(render.render_exec(F, exec_notes, now.strftime("%Y-%m-%d %H:%M %Z")))
+    globe_data(F, data, out)
+    (out / "place.html").write_text(render.render_place(F, place_notes, now.strftime("%Y-%m-%d %H:%M %Z")))
     print(f"Wrote {out / 'report.html'}", file=sys.stderr)
     if a.previous:
-        md = diff(previous_scalars(a.previous), F["scalars"])
+        md = diff(prev, F["scalars"])
         (out / "changes.md").write_text(md + "\n")
         print(md)
 

@@ -1,6 +1,6 @@
 # The usage report
 
-A daily read of **how real people use the app**: who comes, from where, whether they practice,
+A daily read of **how real people use the app**: who comes, from where, whether they practise,
 whether they come back, and which accounts do what. It joins GA4 (every visitor, signed in or not)
 with the production Supabase database (what signed-in readers saved), takes out the bots and the
 team, and publishes one private page.
@@ -135,6 +135,53 @@ LinkedIn, is dropped too. Google arrivals are kept by default. Opening `?interna
 browser on every team device (Safari and Chrome on the phone included) is the better fix; in-app
 browsers will still lose the tag.
 
+## The page
+
+Top to bottom: five headline figures for **the last seven full days against the seven before** (today is left out of both so a morning and an evening run compare the same days; an arrow shows the change); **What happened**, written by the report itself from the data and the previous page's saved state (new accounts, who practised since the last run and how much, new or ended subscribers and cancellations, anyone who sat an exam in the last three days, anyone with an exam within 14 days who hasn't practised for three, and engaged people this week against last); the day's notes (*what it means and what to do*, the only hand-written part, so they no longer repeat those facts); the Watchlist's **revenue line** (paying subscribers × $10, set to cancel, renewals in the next 30 days); the **Watchlist** — every account active in the last seven days, every paying or Pro account and every account with an exam in the next 60 days, with its archetype (CAS closer, SOA crammer, Early planner or Browser — `figures.archetype`, with a count of each and what each means under the caption, and a chart of every account by days from sign-up to exam and questions answered), its week, its all-time record, its next exam and countdown (or, after an exam in the last 30 days, whether it has come back since), worked out by the report so the notes don't have to (and, under it, a warning whenever finished quizzes hold more questions than saved answers in the last 14 days); **1. Usage** (daily people, then four weekly activity panels); **2. Engagement** (the funnel, new visitors week by week, the three rates that matter, the source table, and accounts by how far off their exam was at sign-up); **3. Account journeys**; one line of **checks** (any that fail are repeated at the top of the notes, so the notes no longer carry a "Checks" bullet); and **More detail**, folded: what people study, returns by first-visit day, devices and guests, errors and data quality, method.
+
+## What people read
+
+A fold under *More detail*. Each kind of page (study guides, concepts, questions, resources,
+the quiz) with its people and engaged time, the ten most-read concept, resource and question
+pages, and the concept popup's opens by kind (`content_view`'s `content_type`, GA4's built-in
+`contentType`). People per kind come from the app's `content_group`, so a reader of ten concept
+pages counts once; time comes from the page addresses, because GA4 files most engagement under
+a group of `(not set)`. The popup has no address, and `content_name` is not a registered custom
+dimension, so the report can count popup opens but not name the concept. Registering it in GA4
+(Admin → Custom definitions, event scope) names them from that day on. `figures.reading` is the
+computation; a `data.json` pulled before it existed renders the fold empty.
+
+## Where people are
+
+A fold under *More detail*: countries and cities ranked by engaged time, with people, engaged
+sessions and each country's share of time, and a lead line counting the countries with an
+engaged session and the share of time from outside the US and Canada (`figures.geography`).
+A city is where GA4 places the connection, so a phone network or a cloud host can stand in for
+the reader's town; `(not set)` rows are left out of the ranking.
+
+## Time and place
+
+The third edition, `place.html`, written with the other two (`render.render_place`, the
+computation in `scripts/usage_report/place.py`): engaged time by continent and its last twelve
+weeks, the countries (people, sessions, minutes per person and the busiest hour on the
+reader's clock) and cities, and when readers study, by hour of the day and as a weekday × hour
+grid. GA4 reports the hour in the property's zone (Toronto); `place.zone_for` moves each row to
+the reader's clock through their country's zone, or their state or province in the US, Canada
+and Australia, and the page says how much time had no zone on file. Its reading is hand-written
+and passed with `--place-notes`. It opens on the app's own globe, the one Jobs and Community draw: the
+Natural Earth land in `quiz/src/data/communityMap.json`, written beside the page as
+`place-map.json` (publish it with the page through the Artifact tool's `files`), and each city a
+dot sized by its engaged time, placed by the Jobs gazetteer (`quiz/api/_jobs/gazetteer.json`,
+looked up as `country|region|city` with the app's `foldName`; `place.locate`). Both files are
+read from the working tree, or from `origin/main` while this branch doesn't carry them; the page
+says what share of time had no city to place. Under it, a time bar: 7, 30 or 90 days or all
+time, placed anywhere by dragging along the day-by-day bars or the slider, the dots resized to
+the window (`place.locate_daily`: one `[city, day, seconds, people]` row per city and day). Published to https://claude.ai/artifact/2wqQ4Bu5QW1WQ98R5Tn6rP.
+
+## The brief
+
+Every run also writes `brief.html`, the executive edition: three graphics told as situation → complication → resolution — engaged people per week, the ladder from engaged reader to paying subscriber, and how many accounts practised again by how far off their exam was at sign-up — with headlines worked out from the same figures. Its **What to do next** is the one hand-written part, passed with `--exec-notes`. It is published to its own artifact beside the detailed report.
+
 ## What the numbers mean
 
 | Figure | Source and definition |
@@ -143,14 +190,18 @@ browsers will still lose the tag.
 | Visitors | `totalUsers` in the human segment: an upper bound (the distributed bot). |
 | Opened a quiz | `first_quiz` IDs. `quiz_started` fires when the quiz page loads its questions, before the pre-quiz concept list. |
 | Answered a question | `question_answered` IDs: an answer was confirmed. |
+| Header figures | Last seven full days vs the seven before. People: GA4 `user_engagement`, `question_answered`, `day2_return` IDs per window. Accounts: reader accounts that finished a quiz or saved an answer, and accounts created. |
+| Watchlist answers | Questions in **finished quizzes** (`quiz_sessions.total_questions`, right = `correct_count`), not `question_responses`: those stopped saving from Nov 30 to Dec 7 2026 while quizzes kept saving. A practice exam is a quiz in `mock-exam` mode. |
+| Accounts by how far off their exam was | Accounts created in the window, grouped by days from sign-up to the nearest exam date on any exam list they saved (within 2 weeks, 2 weeks to 2 months, more, none). Day one = finished a quiz or saved an answer on the sign-up day; later = any visit, or any practice, on a later day (today's sign-ups are left out of both). |
+| Checks | Against the previous run: visitors rose no faster than twice the engaged people plus 25 (a new bot shows as visitors without engagement); at most 5 more people hit a JS error; the Singapore crawler's growth and the team's tagged devices (information only). Always: answers not saved = 0. |
+| Answers not saved | Per day over the last 14: questions in finished quizzes minus answers saved, where positive. Anything but 0 means the answer write is failing. |
 | Quiz openers who never answer | 1 − answered ÷ opened. The biggest leak since the first audit. |
-| Answered on a question page | `question_page_answered` IDs: a question answered on its own page with no quiz started (since 2026-12-11). Not in *Answered a question*, so the quiz leak above keeps its meaning. |
-| Google landings on a question page | Sessions whose `landingPage` is `/wiki/question/…` and `sessionSource` is `google`, as people: engaged, answered there, started a quiz (`first_quiz`), asked their exam date (`exam_date_asked`), gave it (`exam_date_set`). *Answered there* ÷ engaged is the figure to hold against the 8% of Google visitors who started a quiz before 2026-12-11 (`qpage_google_answered_pct`). |
-| Exam date given when asked | `exam_date_set` ÷ `exam_date_asked` IDs, Google landings on a question page. Supabase's `exam_progress.target_date` is the check for signed-in readers; a visitor's date stays in the browser. |
 | Came back on a later day | `day2_return` IDs: fired once, the first time a browser opens the app on a later calendar day. |
 | Daily returns (D1, D2, …) | Active users by `firstSessionDate` × `date`: people first seen on day X and active again n days later. Someone back on several days counts in several columns. The day's "New" equals `first_visit`, which is the check that this is right. |
 | Search / social / ChatGPT rows | `sessionDefaultChannelGroup` of the session in which each event fired. |
-| Accounts | Supabase `auth.users` minus `team_emails`. An account is listed if it did anything in the window other than a subscription update (a Stripe renewal isn't a visit). A *return* is any later day with activity. *Practiced on a return* is a later day with an answer. |
+| Accounts | Supabase `auth.users` minus `team_emails`. An account is listed if it did anything in the window other than a subscription update (a Stripe renewal isn't a visit). A *return* is any later day with activity. *Practised on a return* is a later day with an answer. |
+| Weekly activity (section 1, *What they did, week by week*) | Monday-to-Sunday weeks. *Pages read* = `page_view` + `content_view` events (a concept popup or the PDF reader has no URL of its own); *Questions answered* = `question_answered` events; *Quizzes finished* = `quiz_completed` events, all in the human segment. *Answers saved to accounts* = `question_responses` rows from listed accounts, which includes readers GA4 never sees. Each panel has its own scale. |
+| Account journeys (section 3) | One strip per listed account that answered something or came back after its first day, most answers first: a ring on the sign-up day, a dot per day with answers (area by questions answered), a tick per day the app was only opened. Accounts that only signed up are listed in one line beneath. Each account's days are also written out, with runs of app-only days folded into one line. Guests can't be followed one by one. |
 | Answers saved by reader accounts | `question_responses` rows from listed accounts in the window. |
 | Guest share of answers | 1 − database answers ÷ GA4 `question_answered` events: a floor (see **Traps**). |
 
@@ -174,7 +225,7 @@ Each of these produced a wrong number at least once while the report was being b
    whose day-0 count matches `first_visit`. Reports published before Nov 8, 2026 used the cohort
    engine with both metrics, so their return figures were low.
 3. **GA4 misses some readers entirely.** One reader saved 31 answers on Nov 4–5, 2026 while GA4
-   recorded 5 answers from anyone: a blocker or the in-app analytics opt-out (Settings → Your data).
+   recorded 5 answers from anyone: a blocker or the in-app analytics opt-out (Settings → Privacy).
    Every GA4 figure is a floor, and so is the guest share of answers.
 4. **`sign_up` under-counts.** It fired for 7 IDs while readers created 16 accounts; email
    confirmation often lands in another browser. Count accounts in Supabase.

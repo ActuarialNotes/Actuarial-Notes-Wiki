@@ -45,7 +45,7 @@ function formatTargetDate(dateStr: string): string {
 }
 
 function SectionHeading({ children }: { children: string }) {
-  return <h2 className="mb-2 text-[15px] font-bold">{children}</h2>
+  return <h2 className="mb-2 px-1 text-[15px] font-bold">{children}</h2>
 }
 
 const ALL_EXAMS_UP: Back = {
@@ -112,7 +112,8 @@ export default function WikiHome() {
   const shownCredentials = allCredentials ? [...credentials.shown, ...credentials.hidden] : credentials.shown
 
   return (
-    <div className="space-y-8">
+    // One column at one width, so every group lines up on both edges.
+    <div className="max-w-xl space-y-8">
       <header className="flex items-center gap-1">
         {scope === 'all' && (
           <Link
@@ -135,13 +136,14 @@ export default function WikiHome() {
         </section>
       ) : (
       <section aria-label="Your exam" data-testid="study-guides-exam">
+        <SectionHeading>Your exam</SectionHeading>
         {loading || examsLoading ? (
           <p className="text-[15px]">Loading exams…</p>
         ) : exams.length === 0 ? (
           <AddExamPanel testId="study-guides-add-exam" browseTo="/wiki?exams=all" />
         ) : (
           // The exam in focus and the way to the others, as one card.
-          <ListPanel className="sm:max-w-md">
+          <ListPanel>
             {focus && active && activeKey && (
               <ExamRow
                 examKey={activeKey}
@@ -174,7 +176,8 @@ export default function WikiHome() {
 
       {/* The guides that belong to no single exam, and the tab's other page. */}
       <section>
-        <ListPanel className="sm:max-w-md">
+        <SectionHeading>Explore</SectionHeading>
+        <ListPanel>
           {GENERAL_GUIDES.map(guide => (
             <ListRow
               key={guide.ref.path ?? guide.title}
@@ -202,7 +205,7 @@ export default function WikiHome() {
       {/* The credentials: each opens its page, whose route lists what it requires. */}
       <section>
         <SectionHeading>Credentials</SectionHeading>
-        <ListPanel columns={2}>
+        <ListPanel>
           {shownCredentials.map(track => (
             <ListRow
               key={track.key}
@@ -213,17 +216,16 @@ export default function WikiHome() {
               subtitle={track.fullName ?? undefined}
             />
           ))}
-        </ListPanel>
-        {!allCredentials && credentials.hidden.length > 0 && (
-          <ListPanel className="mt-3 sm:max-w-md">
+          {/* The rest, as the list's last row rather than a card of its own. */}
+          {!allCredentials && credentials.hidden.length > 0 && (
             <ListRow
               onClick={() => setAllCredentials(true)}
               data-testid="credentials-show-all"
-              title="All credentials"
-              trailing={<span className="text-[15px] tabular-nums">{credentials.hidden.length} more</span>}
+              icon
+              title={`Show ${credentials.hidden.length} more`}
             />
-          </ListPanel>
-        )}
+          )}
+        </ListPanel>
       </section>
     </div>
   )

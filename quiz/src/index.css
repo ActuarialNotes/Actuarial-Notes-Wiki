@@ -2952,23 +2952,23 @@ tr.fc-current { outline-offset: -2px; }
    The block being read at full contrast, the rest at --spotlight-dim, the
    section heading and a picture above it halfway between. A heading is dimmed
    by its colour, not its opacity: a pinned heading has a background, and an
-   opacity would let the text under it show through. A fling lifts it all. */
+   opacity would let the text under it show through. Scrolling never lifts it. */
 .spotlight > *,
 .spotlight > section > * {
   transition: opacity 220ms var(--paper-ease), color 220ms var(--paper-ease);
 }
-.spotlight:not(.spotlight--fling) > :not(section):not(h1, h2, h3, h4):not([data-spotlight]),
-.spotlight:not(.spotlight--fling) > section > :not(h1, h2, h3, h4):not([data-spotlight]) {
+.spotlight > :not(section):not(h1, h2, h3, h4):not([data-spotlight]),
+.spotlight > section > :not(h1, h2, h3, h4):not([data-spotlight]) {
   opacity: var(--spotlight-dim, 0.55);
 }
-.spotlight:not(.spotlight--fling) > :not(section):not(h1, h2, h3, h4)[data-spotlight='near'],
-.spotlight:not(.spotlight--fling) > section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
+.spotlight > :not(section):not(h1, h2, h3, h4)[data-spotlight='near'],
+.spotlight > section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
   opacity: min(0.85, calc(var(--spotlight-dim, 0.55) + 0.3));
 }
-.spotlight:not(.spotlight--fling) :is(h1, h2, h3, h4):not([data-spotlight]) {
+.spotlight :is(h1, h2, h3, h4):not([data-spotlight]) {
   color: hsl(var(--foreground) / var(--spotlight-dim, 0.55));
 }
-.spotlight:not(.spotlight--fling) :is(h1, h2, h3, h4)[data-spotlight='near'] {
+.spotlight :is(h1, h2, h3, h4)[data-spotlight='near'] {
   color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.55) + 0.3)));
 }
 @media (prefers-reduced-motion: reduce) {

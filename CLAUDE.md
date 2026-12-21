@@ -1787,8 +1787,8 @@ Other important `lib/` modules:
   rows under Listen in the concept's More menu (`components/learn/SpotlightRows.tsx`); off by
   default, kept in the browser. The block in focus is the first whose top shows under the page's
   top edge (the header, or a pinned section heading), with 12px of grace; a clicked or tapped
-  block holds the focus while it is on screen; a fast scroll lifts the dimming until the page
-  settles. The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
+  block holds the focus while it is on screen; with a mouse the block under the pointer is in
+  focus, until a scroll hands it back to the top block (scrolling never lifts the dimming). The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
   blocks (`data-spotlight`), through `WikiArticle`'s `spotlight` / `spotlightScroll` props, and
   `.spotlight` in `index.css` dims them (headings by colour, since a pinned one has a background).
 - `routeScrollMemory.ts` — **the reader's place** across pages: `PaperRouter` records the

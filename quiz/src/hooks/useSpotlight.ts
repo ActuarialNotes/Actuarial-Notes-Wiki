@@ -2,10 +2,8 @@ import { useEffect, useSyncExternalStore, type RefObject } from 'react'
 import {
   companions,
   DEFAULT_STRENGTH,
-  isFling,
   parseStrength,
   pickFocus,
-  SETTLE_MS,
   SPOTLIGHT_DIM,
   type BlockBox,
   type SpotlightStrength,
@@ -124,15 +122,14 @@ export function useSpotlight(
     const article = articleRef.current
     if (!active || !article) return
     const scroller: HTMLElement | Window = scrollRef?.current ?? window
-    const scrollTop = () => (scroller instanceof Window ? window.scrollY : scroller.scrollTop)
 
     let blocks: HTMLElement[] = []
     let kinds: Kind[] = []
     let pinned: number | null = null
+    let hovered: number | null = null
+    let pointerX = NaN
+    let pointerY = NaN
     let frame = 0
-    let settle = 0
-    let lastTop = scrollTop()
-    let lastAt = performance.now()
 
     article.classList.add('spotlight')
 
@@ -141,6 +138,7 @@ export function useSpotlight(
       blocks = collectBlocks(article)
       kinds = blocks.map(kindOf)
       pinned = null
+      hovered = null
     }
 
     // Where the readable view starts: the top of the scroller (or, on the
@@ -174,7 +172,7 @@ export function useSpotlight(
         const r = el.getBoundingClientRect()
         return { top: r.top, bottom: r.bottom, candidate: kinds[i] === 'block' }
       })
-      const pick = pickFocus(boxes, { ...viewEdges(), pinned })
+      const pick = pickFocus(boxes, { ...viewEdges(), pinned, hovered })
       pinned = pick.pinned
       const near = new Set(companions(kinds, pick.active))
       blocks.forEach((el, i) => {
@@ -189,19 +187,31 @@ export function useSpotlight(
       if (!frame) frame = requestAnimationFrame(update)
     }
 
+    // A scroll hands the focus to the top block in view, whatever the pointer
+    // rests on, until the mouse moves again.
     const onScroll = () => {
-      const now = performance.now()
-      const top = scrollTop()
-      const fast = isFling(top - lastTop, now - lastAt)
-      lastTop = top
-      lastAt = now
-      window.clearTimeout(settle)
-      settle = window.setTimeout(() => {
-        article.classList.remove('spotlight--fling')
-        schedule()
-      }, SETTLE_MS)
-      if (fast) article.classList.add('spotlight--fling')
-      if (!article.classList.contains('spotlight--fling')) schedule()
+      hovered = null
+      schedule()
+    }
+
+    // With a mouse (desktop), the block under the pointer is in focus. A
+    // pointer event with no movement (a browser's synthetic one after a
+    // scroll) changes nothing, so the wheel keeps the top-block rule.
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      if (e.clientX === pointerX && e.clientY === pointerY) return
+      pointerX = e.clientX
+      pointerY = e.clientY
+      const i = blocks.findIndex(b => b.contains(e.target as Node))
+      const next = i >= 0 && kinds[i] === 'block' ? i : hovered
+      if (next === hovered) return
+      hovered = next
+      schedule()
+    }
+    const onPointerLeave = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || hovered == null) return
+      hovered = null
+      schedule()
     }
 
     // A click or tap holds the focus on its block while it is on screen.
@@ -226,16 +236,19 @@ export function useSpotlight(
     scroller.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', schedule)
     article.addEventListener('click', onClick)
+    article.addEventListener('pointermove', onPointerMove)
+    article.addEventListener('pointerleave', onPointerLeave)
     observer.observe(article, { childList: true, subtree: true })
 
     return () => {
       cancelAnimationFrame(frame)
-      window.clearTimeout(settle)
       observer.disconnect()
       scroller.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', schedule)
       article.removeEventListener('click', onClick)
-      article.classList.remove('spotlight', 'spotlight--fling')
+      article.removeEventListener('pointermove', onPointerMove)
+      article.removeEventListener('pointerleave', onPointerLeave)
+      article.classList.remove('spotlight')
       for (const b of blocks) delete b.dataset.spotlight
     }
   }, [active, articleRef, scrollRef])

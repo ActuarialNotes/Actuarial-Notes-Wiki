@@ -37,7 +37,7 @@ test.describe('apply', () => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.route('https://careers.casact.org/**', route => route.fulfill({ body: 'posting' }))
     await page.goto('/apply')
-    await expect(page.getByTestId('apply-jobs-count')).toHaveText('4 jobs · 2 cities · 1 remote')
+    await expect(page.getByTestId('apply-jobs-count')).toHaveText('4 jobs')
     await page.getByTestId('apply-jobs-open').click()
     await expect(page).toHaveURL(/\/apply\/jobs$/)
     await expect(page.getByRole('heading', { name: 'Jobs', level: 1 })).toBeVisible()

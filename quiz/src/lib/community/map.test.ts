@@ -6,6 +6,8 @@ import detailData from '@/data/communityMapDetail.json'
 import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
+  badgeWidth,
+  countBadges,
   countLine,
   MIN_SPAN,
   panView,
@@ -235,5 +237,24 @@ describe('flightBetween', () => {
     expect(flightMs(baltimore, { lng: 151, lat: -34, span: 4 })).toBe(2800)
     expect(isLongFlight(baltimore, london)).toBe(true)
     expect(isLongFlight(baltimore, dc)).toBe(false)
+  })
+})
+
+describe('countBadges', () => {
+  it('gives the busier of two close cities its badge, and the other a dot or nothing', () => {
+    const at = (x: number, count: number) => ({ x, y: 0, count })
+    expect(countBadges([at(0, 40), at(100, 3)], 22)).toEqual(['badge', 'badge'])
+    expect(countBadges([at(0, 40), at(18, 3)], 22)).toEqual(['badge', 'dot'])
+    expect(countBadges([at(0, 40), at(6, 3)], 22)).toEqual(['badge', 'hidden'])
+  })
+
+  it('keeps clear of what is drawn already', () => {
+    expect(countBadges([{ x: 0, y: 0, count: 5 }], 22, [{ x0: -12, x1: 12, y0: -12, y1: 12 }])).toEqual(['hidden'])
+  })
+
+  it('widens for a count of three digits', () => {
+    expect(badgeWidth(9, 22)).toBe(22)
+    expect(badgeWidth(99, 22)).toBe(22)
+    expect(badgeWidth(151, 22)).toBeGreaterThan(22)
   })
 })

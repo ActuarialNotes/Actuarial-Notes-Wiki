@@ -24,6 +24,10 @@
 // reach as dots with no names and no controls, which the page grows in place
 // (and `onCollapse` shrinks again).
 //
+// Job postings are counted on the map itself (`what="jobs"`): a city is a badge
+// holding its number of jobs, tapped to narrow the list to it. Where two would
+// overlap the busier keeps its badge and the other is a dot until the map is closer.
+//
 // Drawn on a canvas in the two colours of the page (read off the element, so
 // the theme is followed), and still under reduced motion: the globe holds and
 // a move between views is a cut.
@@ -33,7 +37,9 @@ import { ArrowLeft, LocateFixed, Maximize, Minimize, Minimize2, Minus, Plus } fr
 import { geoCircle, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
+  badgeWidth,
   cityView,
+  countBadges,
   countLine,
   crowdLine,
   globeView,
@@ -577,7 +583,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     }
     // A mouse over a city names it (and holds the globe while it does).
     if (e.pointerType === 'mouse') {
-      const i = hitTest(s.tips, p.x, p.y, 14)
+      const i = hitTest(s.tips, p.x, p.y, s.props.what === 'jobs' ? 18 : 14)
       const next = i >= 0 ? s.tips[i] : null
       setTip(t => (t?.title === next?.title && t?.x === next?.x ? t : next))
     }
@@ -688,7 +694,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       onKeyDown={onKeyDown}
       className={cn(
         'relative h-[240px] w-full scroll-mt-24 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[280px]',
-        tip?.pick || tip?.site ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
+        tip?.pick || tip?.site || (tip?.mark && onPickMark) ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
         className,
         full && 'fixed inset-0 z-[60] h-[100dvh] rounded-none border-0 sm:h-[100dvh]',
       )}
@@ -874,6 +880,11 @@ type Live = {
   }
 }
 
+/** Whether a mark is the place itself (its centre may be written a little differently). */
+function isAt(m: GeoPoint, p: GeoPoint): boolean {
+  return Math.abs(m.lat - p.lat) < 0.05 && Math.abs(m.lng - p.lng) < 0.05
+}
+
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
   const { cities, home, radiusKm, marks, what, crowd, selected, strong, sites, focus, geo, detail, graticule, mini } = s.props
   const filledFor = (label: string) => !strong || strong.has(label)
@@ -1014,9 +1025,41 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.strokeStyle = filled ? ground : ink
     ctx.stroke()
   }
-  const ring = (x: number, y: number) => {
+  // Jobs: a city is its count in a badge, smaller on the whole globe, where they crowd.
+  const counted = what === 'jobs' && !mini
+  const badgeH = view.span >= 60 ? 18 : 22
+  const badgeFont = view.span >= 60 ? 11 : 12.5
+  const badge = (x: number, y: number, count: number, filled: boolean) => {
+    const w = badgeWidth(count, badgeH)
     ctx.beginPath()
-    ctx.arc(x, y, 9, 0, Math.PI * 2)
+    ctx.roundRect(x - w / 2, y - badgeH / 2, w, badgeH, badgeH / 2)
+    // An edge in the ground, so a badge stands off the land and off its neighbour.
+    ctx.lineWidth = 4
+    ctx.strokeStyle = ground
+    ctx.stroke()
+    ctx.fillStyle = filled ? ink : ground
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = ink
+    ctx.stroke()
+    ctx.font = `700 ${badgeFont}px ${font}`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = filled ? ground : ink
+    ctx.fillText(String(count), x, y + 0.5)
+  }
+  const badgeBox = (x: number, y: number, count: number) => {
+    const w = badgeWidth(count, badgeH) / 2 + 2
+    return { x0: x - w, x1: x + w, y0: y - badgeH / 2 - 2, y1: y + badgeH / 2 + 2 }
+  }
+  const covered = (x: number, y: number, r: number) => taken.some(b => x + r > b.x0 && x - r < b.x1 && y + r > b.y0 && y - r < b.y1)
+  const ring = (x: number, y: number, count?: number) => {
+    ctx.beginPath()
+    if (count === undefined) ctx.arc(x, y, 9, 0, Math.PI * 2)
+    else {
+      const w = badgeWidth(count, badgeH) + 9
+      ctx.roundRect(x - w / 2, y - badgeH / 2 - 4.5, w, badgeH + 9, badgeH / 2 + 4.5)
+    }
     ctx.strokeStyle = ink
     ctx.lineWidth = 2.5
     ctx.stroke()
@@ -1032,7 +1075,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       if (!facing(site.lng, site.lat)) continue
       const p = projection([site.lng, site.lat])
       if (!p) continue
-      shown.push({ site, x: p[0] - 7, y: p[1] + 7 })
+      shown.push({ site, x: p[0] - (counted ? 13 : 7), y: p[1] + (counted ? 13 : 7) })
     }
     for (const { site, x, y } of shown) {
       ctx.beginPath()
@@ -1054,15 +1097,52 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     for (const { site, x, y } of shown) place(site.title, x, y, 8, 500, 11, 0.85)
   }
 
+  /** Cities as their counts: the busiest as badges, one that would overlap as a dot, one under a badge left out until the map is closer. */
+  const drawCounts = (list: readonly MapMark[], toName = list.length, pick?: (m: MapMark) => Partial<Tip>) => {
+    const at: { m: MapMark; x: number; y: number; count: number }[] = []
+    for (const m of list) {
+      if (!facing(m.lng, m.lat)) continue
+      const p = projection([m.lng, m.lat])
+      if (p) at.push({ m, x: p[0], y: p[1], count: m.count })
+    }
+    // The city ringed always has its badge.
+    at.sort((a, b) => Number(b.m.label === selected) - Number(a.m.label === selected))
+    const as = countBadges(at, badgeH, taken)
+    at.forEach(({ m, x, y }, i) => {
+      if (as[i] === 'hidden') return
+      s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what), ...(pick ? pick(m) : { mark: m.label }) })
+      taken.push(as[i] === 'badge' ? badgeBox(x, y, m.count) : { x0: x - 5, x1: x + 5, y0: y - 5, y1: y + 5 })
+    })
+    let named = 0
+    at.forEach(({ m, x, y }, i) => {
+      if (as[i] === 'hidden') return
+      if (as[i] === 'badge') {
+        if (m.label === selected) ring(x, y, m.count)
+        badge(x, y, m.count, filledFor(m.label))
+      } else dot(x, y, 3.5, filledFor(m.label))
+      if (named < toName && place(m.label.split(',')[0], x, y, as[i] === 'badge' ? badgeWidth(m.count, badgeH) / 2 + 5 : 8, 600, 12)) named++
+    })
+  }
+
   if (focus) {
     // One place: its pin and name first, then the towns round it for bearings.
     s.tips = []
     const p = projection([focus.lng, focus.lat])
+    const here = counted ? marks.find(m => isAt(m, focus)) : undefined
     if (p) taken.push({ x0: p[0] - 12, x1: p[0] + 12, y0: p[1] - 12, y1: p[1] + 12 })
-    if (p) place(focus.label, p[0], p[1], 16, 700, 15)
+    if (p && counted) {
+      // The place's own count first, then the other cities', each tapped to go to it.
+      const others = marks.filter(m => m !== here)
+      if (here) {
+        taken.push(badgeBox(p[0], p[1], here.count))
+        s.tips.push({ x: p[0], y: p[1], title: here.label, sub: countLine(here.count, what), mark: here.label })
+      }
+      place(focus.label, p[0], p[1], here ? badgeWidth(here.count, badgeH) / 2 + 10 : 16, 700, 15)
+      drawCounts(others)
+    } else if (p) place(focus.label, p[0], p[1], 16, 700, 15)
     // The rest of what is listed, as dots beside the pin, named where they fit.
-    for (const m of marks) {
-      if (Math.abs(m.lat - focus.lat) < 0.05 && Math.abs(m.lng - focus.lng) < 0.05) continue
+    for (const m of counted ? NO_MARKS : marks) {
+      if (isAt(m, focus)) continue
       if (!facing(m.lng, m.lat)) continue
       const q = projection([m.lng, m.lat])
       if (!q) continue
@@ -1080,6 +1160,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
         const q = projection([t.lng, t.lat])
         if (!q) continue
         const r = t.size === 0 ? 2.5 : 2
+        if (counted && covered(q[0], q[1], r + 1)) continue
         if (!place(t.name, q[0], q[1], 6, t.size === 0 ? 500 : 400, t.size === 0 ? 12 : 11, 0.7 * near)) continue
         taken.push({ x0: q[0] - r - 1, x1: q[0] + r + 1, y0: q[1] - r - 1, y1: q[1] + r + 1 })
         ctx.globalAlpha = near
@@ -1088,7 +1169,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
         named++
       }
     }
-    if (p) {
+    if (p && here) {
+      ring(p[0], p[1], here.count)
+      badge(p[0], p[1], here.count, filledFor(here.label))
+    } else if (p) {
       ctx.beginPath()
       ctx.arc(p[0], p[1], 11, 0, Math.PI * 2)
       ctx.strokeStyle = ink
@@ -1101,7 +1185,18 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   }
 
   if (!home) {
-    // The globe: every city a dot, the busiest named, a ring round each that pulses. Zoomed in, more are named.
+    // The globe: every city a dot (or its count), the busiest named, a ring round each that pulses. Zoomed in, more are named.
+    if (counted) {
+      s.tips = []
+      const homes = new Map(cities.map(c => [c.home.label, c.home]))
+      drawCounts(
+        cities.map(c => ({ label: c.home.label, lat: c.home.lat, lng: c.home.lng, count: c.count })),
+        view.span >= 60 ? NAMED_CITIES : view.span >= 25 ? 16 : 40,
+        m => ({ pick: homes.get(m.label) }),
+      )
+      drawSites()
+      return
+    }
     const pulse = s.still ? 0 : (performance.now() % 2400) / 2400
     const hits = cities.map(c => {
       if (!facing(c.home.lng, c.home.lat)) return null
@@ -1110,7 +1205,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     })
     s.tips = []
     hits.forEach((p, i) => {
-      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, what === 'jobs' ? 'jobs' : 'both'), pick: cities[i].home })
+      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, 'both'), pick: cities[i].home })
     })
     const toName = view.span >= 60 ? NAMED_CITIES : view.span >= 25 ? 16 : 40
     hits.forEach((p, i) => {
@@ -1164,7 +1259,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const homePt = projection([home.lng, home.lat])
   const homeCity = home.label.split(',')[0]
   const shown: { m: MapMark; x: number; y: number }[] = []
-  for (const m of marks) {
+  for (const m of counted ? NO_MARKS : marks) {
     if (!facing(m.lng, m.lat)) continue
     const p = projection([m.lng, m.lat])
     if (!p) continue
@@ -1173,12 +1268,15 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     taken.push({ x0: p[0] - 5, x1: p[0] + 5, y0: p[1] - 5, y1: p[1] + 5 })
   }
   for (const { m, x, y } of shown) s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what), mark: m.label })
+  const own = marks.find(m => isAt(m, home))
+  const ownBadge = counted ? own : undefined
   if (homePt) {
-    const own = marks.find(m => Math.abs(m.lat - home.lat) < 0.05 && Math.abs(m.lng - home.lng) < 0.05)
     s.tips.push({ x: homePt[0], y: homePt[1], title: homeCity, sub: own ? countLine(own.count, what) : `No ${whatWords(what)} here`, mark: own?.label })
     taken.push({ x0: homePt[0] - 10, x1: homePt[0] + 10, y0: homePt[1] - 10, y1: homePt[1] + 10 })
-    place(homeCity, homePt[0], homePt[1], 14, 700, 14)
+    if (ownBadge) taken.push(badgeBox(homePt[0], homePt[1], ownBadge.count))
+    place(homeCity, homePt[0], homePt[1], ownBadge ? badgeWidth(ownBadge.count, badgeH) / 2 + 10 : 14, 700, 14)
   }
+  if (counted) drawCounts(marks.filter(m => m !== own))
   for (const { m, x, y } of shown) {
     if (m.label === selected) ring(x, y)
     dot(x, y, mini ? 2.5 : 4, filledFor(m.label))
@@ -1194,6 +1292,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       const p = projection([t.lng, t.lat])
       if (!p) continue
       const r = t.size === 0 ? 2.5 : 2
+      if (counted && covered(p[0], p[1], r + 1)) continue
       if (!place(t.name, p[0], p[1], 6, t.size === 0 ? 500 : 400, t.size === 0 ? 12 : 11, 0.7 * near)) continue
       taken.push({ x0: p[0] - r - 1, x1: p[0] + r + 1, y0: p[1] - r - 1, y1: p[1] + r + 1 })
       ctx.globalAlpha = near
@@ -1203,7 +1302,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     }
   }
 
-  if (homePt) {
+  if (homePt && ownBadge) {
+    ring(homePt[0], homePt[1], ownBadge.count)
+    badge(homePt[0], homePt[1], ownBadge.count, filledFor(ownBadge.label))
+  } else if (homePt) {
     ctx.beginPath()
     ctx.arc(homePt[0], homePt[1], mini ? 6 : 9, 0, Math.PI * 2)
     ctx.strokeStyle = ink

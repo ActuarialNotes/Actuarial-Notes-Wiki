@@ -64,6 +64,34 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   // The CIA's FCIA exams, from the papers the CIA publishes with its
   // participants' sample solutions (`cia-f1pc-2025s-q1`, …).
   'Exam F1PC': 'CIA-F1PC',
+  // The SOA's fellowship courses, from its curated past exam items: old
+  // fellowship questions the SOA filed under each new course's objectives
+  // (`gi101-girr-2021f-q6`, …), each carrying `originally_exam`. GH 201 and
+  // ILA 201 are sat in regional variants that share a key, bound to their own
+  // banks by `bankLabelFor`; the U.S. one comes last, as Exam 6C does.
+  'Exam CFE-101': 'FSA-CFE101',
+  'Exam CFE-201': 'FSA-CFE201',
+  'Exam CP-311': 'FSA-CP311',
+  'Exam CP-312': 'FSA-CP312',
+  'Exam CP-321': 'FSA-CP321',
+  'Exam CP-341': 'FSA-CP341',
+  'Exam CP-351': 'FSA-CP351',
+  'Exam GH-101': 'FSA-GH101',
+  'Exam GH-201C': 'FSA-GH201',
+  'Exam GH-201U': 'FSA-GH201',
+  'Exam GH-301': 'FSA-GH301',
+  'Exam GI-101': 'FSA-GI101',
+  'Exam GI-201': 'FSA-GI201',
+  'Exam GI-301': 'FSA-GI301',
+  'Exam GI-302': 'FSA-GI302',
+  'Exam ILA-101': 'FSA-ILA101',
+  'Exam ILA-201I': 'FSA-ILA201',
+  'Exam ILA-201U': 'FSA-ILA201',
+  'Exam INV-101': 'FSA-INV101',
+  'Exam INV-201': 'FSA-INV201',
+  'Exam RET-101': 'FSA-RET101',
+  'Exam RET-201': 'FSA-RET201',
+  'Exam RET-301': 'FSA-RET301',
 }
 
 export const EXAM_ID_TO_LABEL: Record<string, string> = Object.fromEntries(
@@ -105,6 +133,8 @@ export function questionExamLabel(syllabus: { examId: string; examTopic: string 
 // 6T) has no bank, whatever its key maps to.
 const VARIANT_BANK_LABELS: Record<string, Record<string, string>> = {
   'CAS-6': { '6C': 'Exam 6C', '6U': 'Exam 6U' },
+  'FSA-GH201': { 'GH-201C': 'Exam GH-201C', 'GH-201U': 'Exam GH-201U' },
+  'FSA-ILA201': { 'ILA-201I': 'Exam ILA-201I', 'ILA-201U': 'Exam ILA-201U' },
 }
 
 /** The bank label a syllabus's questions carry, or undefined when it has no bank. */

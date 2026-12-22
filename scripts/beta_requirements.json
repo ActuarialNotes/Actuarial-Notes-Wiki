@@ -1,0 +1,25 @@
+{
+  "_comment": "Read by scripts/publication_readiness.py (the beta bar, docs/content-plan.md §1.1a) and scripts/syllabus_lint.py, keyed by the wiki ids of scripts/exam_catalog.json. `before_the_bar`: exams promoted before the bar existed (2026-12-22), which keep their status while their gaps are filled; never add one. `needs_no_concept`: numbered objective lines, word for word as on the page, that were read and name nothing a concept page should hold.",
+  "before_the_bar": [
+    "p-1",
+    "fm-2",
+    "fam-1",
+    "srm-1",
+    "pa-1",
+    "altam-1",
+    "astam-1",
+    "atpa-1",
+    "mas-i",
+    "mas-ii",
+    "disc-da",
+    "disc-rm",
+    "disc-ia",
+    "5-1",
+    "pcpa-1",
+    "6c-1",
+    "7-1",
+    "8-1",
+    "9-1"
+  ],
+  "needs_no_concept": {}
+}

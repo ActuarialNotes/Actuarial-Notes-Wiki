@@ -1,0 +1,1061 @@
+{
+ "gi301-giadv-2020f-q3": {
+  "topic": "Stochastic Reserving",
+  "concepts": [
+   "Stochastic Reserving",
+   "Growth Curve",
+   "Model Diagnostics",
+   "Maximum Likelihood Estimation"
+  ],
+  "code": "1g",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2020f-q4": {
+  "topic": "Mack Chain Ladder Model",
+  "concepts": [
+   "Mack Chain Ladder Model",
+   "Chain Ladder Assumptions",
+   "Chain Ladder Method",
+   "Unpaid Claims"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2021s-q3": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Stochastic Reserving",
+   "Unpaid Claims"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2021f-q3": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Ultimate Loss",
+   "Model Diagnostics",
+   "Stochastic Reserving",
+   "Unpaid Claims"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2021f-q4": {
+  "topic": "Chain Ladder Assumptions",
+  "concepts": [
+   "Chain Ladder Assumptions"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2022s-q3": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Loss Development",
+   "Unpaid Claims",
+   "Maximum Likelihood Estimation"
+  ],
+  "code": "1e",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2022f-q3": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Stochastic Reserving",
+   "Unpaid Claims",
+   "Ultimate Loss",
+   "Maximum Likelihood Estimation"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2022f-q4": {
+  "topic": "Mack Chain Ladder Model",
+  "concepts": [
+   "Mack Chain Ladder Model",
+   "Chain Ladder Assumptions",
+   "Model Diagnostics",
+   "Unpaid Claims"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023s-q3": {
+  "topic": "Stochastic Reserving",
+  "concepts": [
+   "Stochastic Reserving",
+   "Growth Curve",
+   "Unpaid Claims",
+   "Over-Dispersed Poisson Model"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023s-q4": {
+  "topic": "Chain Ladder Assumptions",
+  "concepts": [
+   "Chain Ladder Assumptions",
+   "Mack Chain Ladder Model",
+   "Unpaid Claims"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023f-q3": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Stochastic Reserving",
+   "Unpaid Claims",
+   "Ultimate Loss",
+   "Likelihood Ratio Test"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024s-q3": {
+  "topic": "Model Diagnostics",
+  "concepts": [
+   "Model Diagnostics",
+   "Growth Curve",
+   "Stochastic Reserving",
+   "Unpaid Claims",
+   "Maximum Likelihood Estimation"
+  ],
+  "code": "1g",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024s-q4": {
+  "topic": "Chain Ladder Assumptions",
+  "concepts": [
+   "Chain Ladder Assumptions",
+   "Chain Ladder Method",
+   "Model Diagnostics"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q3": {
+  "topic": "Model Diagnostics",
+  "concepts": [
+   "Model Diagnostics",
+   "Growth Curve"
+  ],
+  "code": "1g",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q4": {
+  "topic": "Mack Chain Ladder Model",
+  "concepts": [
+   "Mack Chain Ladder Model",
+   "Chain Ladder Method",
+   "Unpaid Claims"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023s-q10": {
+  "topic": "Excess Loss Development Factor",
+  "concepts": [
+   "Excess Loss Development Factor",
+   "Layer of Insurance",
+   "Increased Limits",
+   "IBNR"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023f-q10": {
+  "topic": "Excess Loss Development Factor",
+  "concepts": [
+   "Excess Loss Development Factor",
+   "Layer of Insurance",
+   "Increased Limits",
+   "Ultimate Loss"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024s-q10": {
+  "topic": "Layer of Insurance",
+  "concepts": [
+   "Layer of Insurance",
+   "Excess Loss Development Factor",
+   "Ultimate Loss",
+   "Increased Limits",
+   "IBNR"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q10": {
+  "topic": "Excess Loss Development Factor",
+  "concepts": [
+   "Excess Loss Development Factor",
+   "Loss Development",
+   "Increased Limits",
+   "Ultimate Loss",
+   "IBNR"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2020f-q8": {
+  "topic": "Premium Liability",
+  "concepts": [
+   "Premium Liability",
+   "Unpaid Claims"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2021s-q7": {
+  "topic": "Premium Liability",
+  "concepts": [
+   "Premium Liability",
+   "Unearned Premium"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2021f-q8": {
+  "topic": "Premium Liability",
+  "concepts": [
+   "Premium Liability",
+   "Unpaid Claims",
+   "Unearned Premium"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2022s-q14": {
+  "topic": "Premium Liability",
+  "concepts": [
+   "Premium Liability",
+   "Unearned Premium"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2022f-q9": {
+  "topic": "Premium Liability",
+  "concepts": [
+   "Premium Liability",
+   "Premium Deficiency"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2020f-q6": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk",
+   "External Systemic Risk"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2021s-q6": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2021f-q6": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Unpaid Claims",
+   "Stochastic Reserving",
+   "Internal Systemic Risk",
+   "External Systemic Risk"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2022s-q6": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Unpaid Claims",
+   "Internal Systemic Risk"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2022f-q6": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023s-q8": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023f-q8": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024s-q8": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk",
+   "External Systemic Risk"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q8": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Unpaid Claims",
+   "Internal Systemic Risk",
+   "External Systemic Risk"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2020f-q14": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Monitoring Results",
+   "Loss Development",
+   "Settlement Rate",
+   "Case Reserves"
+  ],
+  "code": "5b",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2021f-q9": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Monitoring Results"
+  ],
+  "code": "5b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "gi301-girr-2022s-q5": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Monitoring Results"
+  ],
+  "code": "5b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ]
+ },
+ "gi301-girr-2020f-q3": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage",
+   "Report Year"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2020f-q10": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Experience Rating"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2020f-q11": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Trend",
+   "Loss Elimination Ratio"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2021s-q6": {
+  "topic": "Classification Ratemaking",
+  "concepts": [
+   "Classification Ratemaking"
+  ],
+  "code": "6b",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2021s-q10": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Increased Limits",
+   "Coinsurance",
+   "Loss Elimination Ratio"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2021s-q13": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage",
+   "Trend"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2021s-q17": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Retrospective Rating",
+   "Experience Rating",
+   "Schedule Rating"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2021f-q3": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Increased Limits",
+   "Loss Elimination Ratio"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2021f-q10": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2022s-q3": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage",
+   "Exposure Base"
+  ],
+  "code": "6d",
+  "difficulty": "easy"
+ },
+ "gi301-girr-2022s-q6": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Retrospective Rating",
+   "Experience Rating"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2022s-q7": {
+  "topic": "Classification Ratemaking",
+  "concepts": [
+   "Classification Ratemaking"
+  ],
+  "code": "6a",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2022s-q19": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Classification Ratemaking",
+   "Loss Elimination Ratio"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2022f-q1": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Coinsurance"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2022f-q8": {
+  "topic": "Classification Ratemaking",
+  "concepts": [
+   "Classification Ratemaking",
+   "Credibility"
+  ],
+  "code": "6a",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2022f-q19": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Experience Rating",
+   "Credibility"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi301-gifreu-2020f-q15": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "hard",
+  "drop": [
+   "b"
+  ]
+ },
+ "gi301-gifreu-2021f-q5": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "hard",
+  "drop": [
+   "a"
+  ]
+ },
+ "gi301-giadv-2023s-q2": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Retrospective Rating",
+   "Experience Rating",
+   "Schedule Rating"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023s-q7": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023s-q11": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023s-q12": {
+  "topic": "Increased Limits",
+  "concepts": [
+   "Increased Limits"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023f-q2": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Experience Rating",
+   "Schedule Rating"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023f-q7": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023f-q11": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023f-q12": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Coinsurance",
+   "Moral Hazard"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024s-q2": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Schedule Rating"
+  ],
+  "code": "6e",
+  "difficulty": "easy"
+ },
+ "gi301-giadv-2024s-q7": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024s-q11": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage"
+  ],
+  "code": "6d",
+  "difficulty": "easy"
+ },
+ "gi301-giadv-2024s-q12": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Loss Elimination Ratio",
+   "Coinsurance"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024f-q2": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Schedule Rating",
+   "Experience Rating"
+  ],
+  "code": "6e",
+  "difficulty": "easy"
+ },
+ "gi301-giadv-2024f-q7": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q11": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage",
+   "Trend"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024f-q12": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Moral Hazard",
+   "Coinsurance"
+  ],
+  "code": "6c",
+  "difficulty": "easy"
+ },
+ "gi301-giadv-2020f-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Layer of Insurance",
+   "Loss Development",
+   "Trend",
+   "Reinsurance"
+  ],
+  "code": "7e",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2020f-q8": {
+  "topic": "Aggregate Loss Model",
+  "concepts": [
+   "Aggregate Loss Model",
+   "Risk Transfer Testing",
+   "Reinsurance Pricing",
+   "Finite Reinsurance"
+  ],
+  "code": "7f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2021s-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Increased Limits",
+   "Layer of Insurance",
+   "Reinsurance"
+  ],
+  "code": "7e",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2021s-q8": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Reinsurance",
+   "Sliding Scale Commissions"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2021f-q1": {
+  "topic": "Aggregate Loss Model",
+  "concepts": [
+   "Aggregate Loss Model",
+   "Panjer Recursion"
+  ],
+  "code": "7f",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2021f-q8": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Reinsurance",
+   "Layer of Insurance",
+   "Trend",
+   "Loss Development"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2022s-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Reinsurance",
+   "Layer of Insurance",
+   "Loss Development",
+   "Trend"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2022s-q8": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Types of Reinsurance",
+   "Finite Reinsurance"
+  ],
+  "code": "7g",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2022f-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Types of Reinsurance",
+   "Layer of Insurance",
+   "Clash Cover"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2022f-q8": {
+  "topic": "Aggregate Loss Model",
+  "concepts": [
+   "Aggregate Loss Model"
+  ],
+  "code": "7f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023s-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Reinsurance",
+   "Layer of Insurance",
+   "Sliding Scale Commissions"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023s-q9": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance"
+  ],
+  "code": "7i",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023s-q13": {
+  "topic": "Types of Reinsurance",
+  "concepts": [
+   "Types of Reinsurance",
+   "Reinstatements",
+   "Reinsurance"
+  ],
+  "code": "7h",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023f-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Reinsurance",
+   "Layer of Insurance",
+   "Trend",
+   "Loss Development"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2023f-q9": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance"
+  ],
+  "code": "7i",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023f-q13": {
+  "topic": "Aggregate Loss Model",
+  "concepts": [
+   "Aggregate Loss Model",
+   "Lognormal Distribution"
+  ],
+  "code": "7f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024s-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Aggregate Loss Model",
+   "Loss Corridors",
+   "Sliding Scale Commissions"
+  ],
+  "code": "7f",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024s-q9": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance"
+  ],
+  "code": "7i",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024s-q13": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Types of Reinsurance",
+   "Finite Reinsurance"
+  ],
+  "code": "7g",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q1": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Reinsurance",
+   "Layer of Insurance",
+   "Exposure Curves"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q9": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance"
+  ],
+  "code": "7i",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q13": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Layer of Insurance",
+   "Loss Development",
+   "Trend",
+   "Reinsurance"
+  ],
+  "code": "7e",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2020f-q12": {
+  "topic": "Catastrophe Model Output",
+  "concepts": [
+   "Catastrophe Model Output",
+   "Catastrophe Modelling",
+   "Catastrophe Exposure Management"
+  ],
+  "code": "8c",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2021s-q8": {
+  "topic": "Catastrophe Modelling",
+  "concepts": [
+   "Catastrophe Modelling",
+   "Catastrophe Model Output"
+  ],
+  "code": "8a",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2021f-q17": {
+  "topic": "Catastrophe Model Output",
+  "concepts": [
+   "Catastrophe Model Output",
+   "Reinsurance Pricing",
+   "Probable Maximum Loss"
+  ],
+  "code": "8c",
+  "difficulty": "hard"
+ },
+ "gi301-girr-2022s-q13": {
+  "topic": "Catastrophe Modelling",
+  "concepts": [
+   "Catastrophe Modelling",
+   "Catastrophe Model Output",
+   "Probable Maximum Loss"
+  ],
+  "code": "8b",
+  "difficulty": "medium"
+ },
+ "gi301-girr-2022f-q20": {
+  "topic": "Catastrophe Model Output",
+  "concepts": [
+   "Catastrophe Model Output",
+   "Catastrophe Modelling",
+   "Probable Maximum Loss"
+  ],
+  "code": "8c",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2020f-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load"
+  ],
+  "code": "8d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2021s-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load"
+  ],
+  "code": "8d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2021f-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2022s-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Shapley Value"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2022f-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Shapley Value"
+  ],
+  "code": "8d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023s-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Shapley Value"
+  ],
+  "code": "8d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2023f-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load"
+  ],
+  "code": "8d",
+  "difficulty": "medium"
+ },
+ "gi301-giadv-2024s-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Shapley Value"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
+ },
+ "gi301-giadv-2024f-q5": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Shapley Value"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
+ }
+}

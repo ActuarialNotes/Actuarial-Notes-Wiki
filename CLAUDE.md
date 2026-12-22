@@ -318,7 +318,12 @@ before touching that area**:
   rest), the content decisions, and the campaign records (the DISC redesign — one page per
   lettered section, written from the primary documents the course teaches — and Exam 7).
   `publication_readiness.py --hold` (CI, `content-validation.yml`) fails a PR that costs a
-  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. Run
+  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. **Leaving development takes
+  the beta bar** (its §1.1a, `--beta <exam>` / `--check-beta <exam>`): concepts covered, three
+  different questions a concept, page and bank fact checked, no open critical, the app set up
+  (`lib/examSetup.test.ts`); CI holds a promotion to it (`--hold --base`), and
+  `scripts/beta_requirements.json` is its record (exams promoted before it, objective lines that
+  need no concept). Run
   `publication_readiness.py --check <exam>` before promoting an exam in `examStatus.ts`. Read
   before starting any content campaign.
 - `docs/question-sources.md` — **where questions can come from** for the exams with no bank
@@ -1232,9 +1237,9 @@ Other important `lib/` modules:
   under it — a syllabus outline with no question bank yet). Exam 6T is the CAS's credit for
   the Actuarial Institute of Chinese Taipei's Exams 6GA3 and 6GB3, not a CAS sitting. The DISCs publish no papers — The Institutes sells their sample questions —
   so their banks (`exam-disc-da` / `-rm` / `-ia`) are the vault's own, written for
-  the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA is beta with no bank — CAS releases no PCPA paper or sample
-  questions to convert — because its page and the Projects tab's simulator are material
-  to study from. The CIA's own requirements are all `development` and keyed under the body —
+  the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA is beta but still owes a bank: its first part is a
+  40-question exam, and CAS releases no paper or sample questions to convert, so the vault writes or
+  borrows them (content plan, C6). No exam is exempt from having questions. The CIA's own requirements are all `development` and keyed under the body —
   `CIA-F1PC`, `CIA-PC-M1`, `CIA-ACIA-CAPSTONE` (`wikiExamIdToProgressKey`) — with their own
   ACIA and FCIA tracks in `data/tracks.ts` (the FCIA's five specialty tracks as pathways,
   `electiveSlots: 5`). Exam 6's variants share `CAS-6` but not a status, so a surface that knows
@@ -2550,8 +2555,11 @@ compile — don't "clean up" the flagged code as dead.
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
   thirteen Fall 2013–Fall 2019 Exam 6-Canada papers, 394 questions — `exam-6u` (the CAS's
-  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; Spring 2017 converted as the pilot, the other
-  thirteen to follow — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-f1pc`
+  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
+  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), the 23 FSA courses' banks
+  (`exam-gi-101` … `exam-inv-201`: the SOA's curated sets of the old written-answer exams' questions,
+  `<course>-<old exam>-<year><s|f>-q<n>`, `originally_exam` the old exam, written by `scripts/fsa_extract.py` and
+  `fsa_write.py`, unverified — Step 3 there; all still `development`), `exam-f1pc`
   (the CIA's June 2025 FCIA Exam 1-PC paper with its participants' sample solutions, `cia-f1pc-2025s-q<n>`,
   converted by `scripts/cia_extract.py` — Step 4 there; a French answer is shown in English first with the
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
@@ -2740,7 +2748,7 @@ modules that read directly from the repo root:
 
 The `ai-connector-assets` plugin also **emits** three files into the build (not virtual modules —
 the app never imports them): `ai/knowledge-base.json` (the whole vault for the MCP endpoint,
-~10 MB), `ai/actuarial-notes-skill.zip` (`quiz/skills/actuarial-notes/`, zipped with
+~45 MB), `ai/actuarial-notes-skill.zip` (`quiz/skills/actuarial-notes/`, zipped with
 `lib/xlsx.ts`'s `buildZip`) and `llms.txt`; the dev server serves all three, rebuilt per request.
 
 If you add new top-level exam files or content directories, make sure the relevant collector

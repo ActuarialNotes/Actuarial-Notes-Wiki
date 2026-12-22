@@ -289,11 +289,11 @@ def excel_display(value, fmt: str = "General") -> str:
 
 def _cells(ws) -> dict[tuple[int, int], str]:
     out = {}
-    for row in ws.iter_rows():
-        for c in row:
-            shown = excel_display(c.value, c.number_format)
-            if shown:
-                out[(c.row, c.column)] = shown
+    # the cells the file holds: a tab formatted to its last row has 17 billion places
+    for _, c in sorted(ws._cells.items()):
+        shown = excel_display(c.value, c.number_format)
+        if shown:
+            out[(c.row, c.column)] = shown
     return out
 
 

@@ -289,6 +289,51 @@ Two things the pilot has to settle before the other 22 start:
 - Whether the four case-study courses (CFE 101, CFE 201, CP 311, GI 302) can be served a
   question at a time, or only with the case study open beside it in the PDF reader.
 
+**Pass 1 is done for all 23 courses (2026-12-22): 1,315 questions**, all `unverified`. The Exam 6U
+fact check is paused behind it at the maintainer's request (87 questions and the second check left).
+Concept counts are the concepts each exam page's outcomes link, against questions in its own bank:
+
+| Course | Questions | Concepts | With 3 or more | With 1 or 2 | With none |
+|---|---:|---:|---:|---:|---:|
+| CFE-101 | 47 | 45 | 24 | 14 | 7 |
+| CFE-201 | 54 | 19 | 18 | 0 | 1 |
+| CP-311 | 25 | 27 | 13 | 9 | 5 |
+| CP-312 | 25 | 13 | 7 | 2 | 4 |
+| CP-321 | 57 | 48 | 23 | 10 | 15 |
+| CP-341 | 18 | 29 | 13 | 2 | 14 |
+| CP-351 | 41 | 19 | 10 | 6 | 3 |
+| GH-101 | 55 | 23 | 16 | 3 | 4 |
+| GH-201C | 61 | 25 | 21 | 0 | 4 |
+| GH-201U | 67 | 27 | 17 | 5 | 5 |
+| GH-301 | 57 | 24 | 14 | 2 | 8 |
+| GI-101 | 105 | 52 | 44 | 2 | 6 |
+| GI-201 | 42 | 53 | 10 | 23 | 20 |
+| GI-301 | 106 | 35 | 31 | 1 | 3 |
+| GI-302 | 88 | 43 | 18 | 0 | 25 |
+| ILA-101 | 61 | 39 | 22 | 8 | 9 |
+| ILA-201I | 57 | 22 | 15 | 2 | 5 |
+| ILA-201U | 46 | 30 | 13 | 6 | 11 |
+| INV-101 | 94 | 30 | 24 | 5 | 1 |
+| INV-201 | 50 | 74 | 23 | 22 | 29 |
+| RET-101 | 44 | 40 | 24 | 10 | 6 |
+| RET-201 | 70 | 27 | 17 | 7 | 3 |
+| RET-301 | 45 | 24 | 13 | 6 | 5 |
+
+How it was done, and what the pilot settled:
+
+- `scripts/fsa_layout.py` reads the pages, `scripts/fsa_extract.py` pairs each question with its
+  solution, `scripts/fsa_write.py` writes the files. No printed word is retyped. A model gave each
+  question only its topic, concepts, outcome and difficulty. Where the text layer can't be rebuilt
+  (typeset mathematics, some tables) the page itself is shown as a picture.
+- **Ids** are `<course>-<old exam>-<year><s|f>-q<n>` (`gi101-girr-2021f-q2`).
+- **Workbook answers.** Most solutions print their working. One that says only "see Excel" shows the
+  workbook's tab as tables where it is small enough, and otherwise links the SOA's workbook.
+- **Case studies** (CFE 101, CFE 201, CP 311, GI 302 and some GH and ILA questions) are served one
+  question at a time, with a link to the SOA's case study for that sitting.
+- **Parts the SOA marks as off the course** are left out, and the question says which.
+- **Left out:** 15 questions with no published solution or no printed question (GI 302 has ten),
+  10 whose question and solution don't match in the SOA's files, and those wholly off the course.
+
 A bank does not make a course beta. Most FSA readings are commercial and unread, and the pages
 sit at 3 to 4 of 8 gates. The banks can still be served to a reader who opens the course, as
 any in-development exam's would be.

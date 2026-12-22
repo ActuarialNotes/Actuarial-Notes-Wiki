@@ -1,0 +1,513 @@
+{
+ "cfe101-erm-2024f-q2": {
+  "topic": "Derivative Instrument",
+  "concepts": [
+   "Derivative Instrument",
+   "Risk Identification",
+   "Risk Response",
+   "Hedging"
+  ],
+  "code": "3.2c",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2024f-q3": {
+  "topic": "Capital Allocation",
+  "concepts": [
+   "Capital Allocation",
+   "Risk-Adjusted Performance",
+   "Business Unit",
+   "Tail Value at Risk",
+   "Value at Risk"
+  ],
+  "code": "3.3d",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2024f-q4": {
+  "topic": "Key Risk Indicator",
+  "concepts": [
+   "Key Risk Indicator",
+   "Environmental Risk",
+   "Non-Financial Risk"
+  ],
+  "code": "3.2f",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2024s-q1": {
+  "topic": "Emerging Risk",
+  "concepts": [
+   "Emerging Risk",
+   "Risk Identification",
+   "SWOT Analysis"
+  ],
+  "code": "2.1b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2024s-q2": {
+  "topic": "Non-Financial Risk",
+  "concepts": [
+   "Non-Financial Risk",
+   "Operational Risk",
+   "Risk Response",
+   "Reinsurance"
+  ],
+  "code": "3.2f",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2024s-q3": {
+  "topic": "Risk Diversification",
+  "concepts": [
+   "Risk Diversification",
+   "Copula"
+  ],
+  "code": "2.2c",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2024s-q4": {
+  "topic": "Key Risk Indicator",
+  "concepts": [
+   "Key Risk Indicator",
+   "Operational Risk",
+   "Non-Financial Risk",
+   "Rank Correlation"
+  ],
+  "code": "3.2f",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2024s-q5": {
+  "topic": "Risk-Return Trade-Off",
+  "concepts": [
+   "Risk-Return Trade-Off",
+   "Risk Response",
+   "Risk Identification",
+   "Value at Risk",
+   "Credit Rating Migration"
+  ],
+  "code": "3.1b",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2024s-q6": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Asset-Liability Management",
+   "Risk Response"
+  ],
+  "code": "2.1a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2023f-q1": {
+  "topic": "Economic Value Added",
+  "concepts": [
+   "Economic Value Added",
+   "Embedded Value",
+   "Risk-Adjusted Performance",
+   "Key Risk Indicator",
+   "Risk Limit"
+  ],
+  "code": "3.3b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2023f-q2": {
+  "topic": "Risk Appetite",
+  "concepts": [
+   "Risk Appetite",
+   "Scenario Analysis",
+   "Risk Response",
+   "Non-Financial Risk"
+  ],
+  "code": "3.1a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2023f-q3": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Economic Capital Model",
+   "Risk Diversification",
+   "Model Governance",
+   "Economic Capital"
+  ],
+  "code": "2.2f",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2023f-q4": {
+  "topic": "Value at Risk",
+  "concepts": [
+   "Value at Risk",
+   "Risk Measure",
+   "Risk Diversification",
+   "Reinsurance",
+   "Rank Correlation"
+  ],
+  "code": "3.3c",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2023f-q5": {
+  "topic": "Risk Transfer",
+  "concepts": [
+   "Risk Transfer",
+   "Risk Response",
+   "Value at Risk",
+   "Cyber Insurance"
+  ],
+  "code": "3.2a",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2023f-q6": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Risk Capital",
+   "Risk Diversification",
+   "ORSA"
+  ],
+  "code": "3.3b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2023s-q1": {
+  "topic": "Risk Management Function",
+  "concepts": [
+   "Risk Management Function",
+   "Model Risk",
+   "Corporate Governance",
+   "Stress Testing",
+   "Risk-Return Trade-Off"
+  ],
+  "code": "1.2d",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2023s-q4": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Stress Testing",
+   "Risk Diversification",
+   "ORSA"
+  ],
+  "code": "2.1a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2023s-q5": {
+  "topic": "Value at Risk",
+  "concepts": [
+   "Value at Risk",
+   "Tail Value at Risk",
+   "Risk Measure",
+   "Model Risk"
+  ],
+  "code": "2.2b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2023s-q6": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Derivative Instrument",
+   "Risk Limit"
+  ],
+  "code": "3.2e",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2023s-q7": {
+  "topic": "Emerging Risk",
+  "concepts": [
+   "Emerging Risk",
+   "Key Risk Indicator",
+   "Risk Identification"
+  ],
+  "code": "2.1b",
+  "difficulty": "medium",
+  "drop": [
+   "c",
+   "d"
+  ]
+ },
+ "cfe101-erm-2022f-q3": {
+  "topic": "Emerging Risk",
+  "concepts": [
+   "Emerging Risk",
+   "Risk Identification",
+   "Environmental Risk",
+   "Non-Financial Risk",
+   "ORSA"
+  ],
+  "code": "2.1b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2022f-q4": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Scenario Analysis",
+   "Economic Capital Model",
+   "Risk Diversification"
+  ],
+  "code": "2.2d",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2022f-q5": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Risk Response",
+   "Concentration Risk"
+  ],
+  "code": "2.1a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2022f-q6": {
+  "topic": "Risk-Adjusted Performance",
+  "concepts": [
+   "Risk-Adjusted Performance",
+   "Economic Value Added",
+   "Capital Allocation",
+   "Agency Theory",
+   "Risk Appetite"
+  ],
+  "code": "3.3e",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2022s-q1": {
+  "topic": "Capital Allocation",
+  "concepts": [
+   "Capital Allocation",
+   "Risk Capital",
+   "Business Unit",
+   "Risk Diversification",
+   "Economic Capital Model"
+  ],
+  "code": "3.3d",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2022s-q2": {
+  "topic": "Scenario Analysis",
+  "concepts": [
+   "Scenario Analysis",
+   "Value at Risk",
+   "Stress Testing",
+   "Model Risk"
+  ],
+  "code": "2.2d",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2022s-q3": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Scenario Analysis",
+   "Economic Capital",
+   "Operational Risk",
+   "ORSA"
+  ],
+  "code": "2.2d",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2022s-q4": {
+  "topic": "Risk Limit",
+  "concepts": [
+   "Risk Limit",
+   "Regulatory Capital",
+   "Value at Risk"
+  ],
+  "code": "3.1a",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2022s-q5": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Scenario Analysis",
+   "Risk Transfer",
+   "Derivative Instrument"
+  ],
+  "code": "3.2e",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2022s-q6": {
+  "topic": "Internal Control",
+  "concepts": [
+   "Internal Control",
+   "Risk Appetite"
+  ],
+  "code": "3.2b",
+  "difficulty": "easy"
+ },
+ "cfe101-erm-2021f-q1": {
+  "topic": "Operational Risk",
+  "concepts": [
+   "Operational Risk",
+   "Risk Profile"
+  ],
+  "code": "2.2h",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021f-q2": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Economic Scenario Generator"
+  ],
+  "code": "2.2f",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021f-q3": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Risk Diversification",
+   "Scenario Analysis"
+  ],
+  "code": "3.3b",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2021f-q4": {
+  "topic": "Risk Appetite",
+  "concepts": [
+   "Risk Appetite",
+   "Risk Response",
+   "Internal Control"
+  ],
+  "code": "3.1a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021f-q5": {
+  "topic": "Enterprise Risk Management",
+  "concepts": [
+   "Enterprise Risk Management",
+   "Risk Management Function",
+   "Risk Identification",
+   "Emerging Risk",
+   "Environmental Risk"
+  ],
+  "code": "1.2a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021f-q6": {
+  "topic": "Risk Response",
+  "concepts": [
+   "Risk Response",
+   "Risk Transfer",
+   "Reinsurance",
+   "Securitization",
+   "Captive Reinsurance"
+  ],
+  "code": "3.2a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021s-q1": {
+  "topic": "Internal Control",
+  "concepts": [
+   "Internal Control",
+   "Operational Risk",
+   "Non-Financial Risk"
+  ],
+  "code": "3.2b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021s-q2": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance",
+   "Risk Transfer",
+   "Value at Risk"
+  ],
+  "code": "3.2d",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2021s-q3": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling",
+   "Credit Risk"
+  ],
+  "code": "2.2g",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021s-q4": {
+  "topic": "Derivative Instrument",
+  "concepts": [
+   "Derivative Instrument",
+   "Scenario Analysis",
+   "Credit Risk Modeling"
+  ],
+  "code": "3.2c",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2021s-q5": {
+  "topic": "Emerging Risk",
+  "concepts": [
+   "Emerging Risk",
+   "Scenario Analysis",
+   "Risk Appetite",
+   "External Environment"
+  ],
+  "code": "2.1b",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2021s-q6": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Internal Control",
+   "Risk Response"
+  ],
+  "code": "2.1a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2020f-q1": {
+  "topic": "Operational Risk",
+  "concepts": [
+   "Operational Risk",
+   "Value at Risk",
+   "Tail Value at Risk"
+  ],
+  "code": "2.2h",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2020f-q2": {
+  "topic": "Derivative Instrument",
+  "concepts": [
+   "Derivative Instrument",
+   "Risk Identification",
+   "Risk Response",
+   "Duration",
+   "Hedging"
+  ],
+  "code": "3.2c",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2020f-q4": {
+  "topic": "Risk Appetite",
+  "concepts": [
+   "Risk Appetite",
+   "Credit Rating Migration",
+   "Credit Risk Modeling",
+   "Credit Risk"
+  ],
+  "code": "3.1a",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2020f-q5": {
+  "topic": "Risk Response",
+  "concepts": [
+   "Risk Response",
+   "Risk Profile",
+   "Internal Control",
+   "Risk Identification"
+  ],
+  "code": "3.2a",
+  "difficulty": "medium"
+ },
+ "cfe101-erm-2020f-q6": {
+  "topic": "Risk Response",
+  "concepts": [
+   "Risk Response",
+   "Risk Transfer",
+   "Risk Identification",
+   "SWOT Analysis",
+   "Reinsurance"
+  ],
+  "code": "3.2a",
+  "difficulty": "medium"
+ }
+}

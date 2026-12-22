@@ -132,6 +132,8 @@ export function questionSource(question: Question): QuestionSource {
     // `Spring`, and the table only holds the spelled-out form.
     document: question.year
       ? getSittingPdfLink(paperExamLabel, question.year, normalizeSession(question.session))
+        // An old FSA exam's question comes out of its new course's curated set.
+        ?? (publisher === 'SOA' && movedTo ? getExamPdfLink(question.exam) : null)
       : publisher === 'SOA'
         ? getExamPdfLink(paperExamLabel)
         : null,

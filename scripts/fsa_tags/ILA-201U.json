@@ -1,0 +1,430 @@
+{
+ "ila201u-ilalfmu-2024f-q1": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve",
+   "Deferred Acquisition Cost"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2024f-q2": {
+  "topic": "Deferred Acquisition Cost",
+  "concepts": [
+   "Deferred Acquisition Cost",
+   "GAAP",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2024f-q3": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Deferred Annuity"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2024f-q4": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2024f-q7": {
+  "topic": "Capital Management",
+  "concepts": [
+   "Capital Management",
+   "Capital Adequacy",
+   "Economic Capital"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2024s-q1": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2024s-q2": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve",
+   "Deferred Acquisition Cost"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2024s-q4": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2024s-q5": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "GAAP",
+   "Statutory Accounting Principles",
+   "Valuation"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2024s-q6": {
+  "topic": "Tax Reserve",
+  "concepts": [
+   "Tax Reserve"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2024s-q7": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA",
+   "Regulatory Capital"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2024s-q8": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value"
+  ],
+  "code": "4d",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023f-q1": {
+  "topic": "Capital Management",
+  "concepts": [
+   "Capital Management",
+   "Economic Capital",
+   "Risk Diversification"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023f-q2": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2023f-q3": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Deferred Acquisition Cost",
+   "Reserve",
+   "Principles-Based Reserving"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022s-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022s-q2": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022s-q3": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital"
+  ],
+  "code": "2a",
+  "difficulty": "easy"
+ },
+ "ila201u-ilalfmu-2022s-q4": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Equity-Linked Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022s-q7": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Deferred Annuity"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022s-q8": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022s-q9": {
+  "topic": "Valuation",
+  "concepts": [
+   "Valuation",
+   "GAAP",
+   "Statutory Accounting Principles",
+   "Tax Reserve",
+   "Equity-Linked Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022s-q10": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value"
+  ],
+  "code": "4d",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022s-q11": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Universal Life Insurance",
+   "Policyholder Taxation"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021f-q2": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Capital Adequacy",
+   "Regulatory Capital",
+   "Rating Agency"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021f-q3": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Capital Management"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021f-q4": {
+  "topic": "Deferred Acquisition Cost",
+  "concepts": [
+   "Deferred Acquisition Cost",
+   "GAAP",
+   "Life Insurance Company Taxation"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021f-q5": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Universal Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021f-q6": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021f-q7": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021f-q10": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021s-q2": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Capital Management",
+   "Capital Adequacy"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021s-q3": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021s-q5": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021s-q6": {
+  "topic": "Tax Reserve",
+  "concepts": [
+   "Tax Reserve",
+   "Life Insurance Company Taxation",
+   "Commissioners Reserve Valuation Method"
+  ],
+  "code": "4e",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021s-q7": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Principles-Based Reserving",
+   "Valuation"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021s-q8": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "State and Federal Insurance Regulation",
+   "Capital Adequacy"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2021s-q10": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Deferred Acquisition Cost",
+   "Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2020f-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Longevity Risk",
+   "Risk Diversification",
+   "State and Federal Insurance Regulation",
+   "Capital Management"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2020f-q4": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2020f-q6": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2020f-q8": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Valuation",
+   "Tax Reserve",
+   "Commissioners Reserve Valuation Method"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2020f-q9": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Principles-Based Reserving",
+   "No-Lapse Guarantee"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2020f-q10": {
+  "topic": "Deferred Acquisition Cost",
+  "concepts": [
+   "Deferred Acquisition Cost",
+   "GAAP"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021f-q8": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2021f-q9": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Principles-Based Reserving",
+   "Valuation"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ }
+}

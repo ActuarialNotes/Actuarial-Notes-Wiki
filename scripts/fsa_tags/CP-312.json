@@ -1,0 +1,261 @@
+{
+ "cp312-ilalam-2020f-q1": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Model Governance",
+   "Model Validation"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2020f-q3": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Nested Stochastic Model",
+   "Model Efficiency"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2020f-q4": {
+  "topic": "Equity-Linked Insurance",
+  "concepts": [
+   "Equity-Linked Insurance",
+   "Economic Scenario Generator",
+   "Dynamic Policyholder Behavior"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cp312-ilalam-2021f-q1": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Stress Testing"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2021f-q2": {
+  "topic": "Model Governance",
+  "concepts": [
+   "Model Governance"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2021f-q4": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Model Efficiency",
+   "Market Risk"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp312-ilalam-2022s-q1": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Risk-Neutral Valuation"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2022s-q2": {
+  "topic": "Dynamic Policyholder Behavior",
+  "concepts": [
+   "Dynamic Policyholder Behavior",
+   "Interest Rate Risk"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2022f-q1": {
+  "topic": "Nested Stochastic Model",
+  "concepts": [
+   "Nested Stochastic Model",
+   "Model Efficiency",
+   "Economic Scenario Generator"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp312-ilalam-2022f-q2": {
+  "topic": "Model Governance",
+  "concepts": [
+   "Model Governance",
+   "Economic Scenario Generator"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2022f-q4": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Market Risk",
+   "Equity-Linked Insurance"
+  ],
+  "code": "2a",
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
+ },
+ "cp312-ilalam-2023s-q1": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Model Governance"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2023s-q5": {
+  "topic": "Mortality",
+  "concepts": [
+   "Mortality",
+   "Risk Measure",
+   "Economic Capital"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2023s-q6": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Model Governance"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2024s-q1": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Nested Stochastic Model",
+   "Market Risk"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp312-ilalam-2024s-q5": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Risk-Neutral Valuation"
+  ],
+  "code": "2a",
+  "difficulty": "medium",
+  "drop": [
+   "e"
+  ]
+ },
+ "cp312-cfefd-2024f-q3": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Market Risk"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp312-cfefd-2024s-q3": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Market Risk"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp312-cfefd-2023f-q1": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Stress Testing",
+   "Market Risk"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp312-cfefd-2023s-q5": {
+  "topic": "Model Efficiency",
+  "concepts": [
+   "Model Efficiency",
+   "Model Validation"
+  ],
+  "code": "1d",
+  "difficulty": "hard",
+  "drop": [
+   "f"
+  ]
+ },
+ "cp312-cfefd-2023s-q8": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Market Risk"
+  ],
+  "code": "2b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c",
+   "e"
+  ]
+ },
+ "cp312-cfefd-2022s-q1": {
+  "topic": "Model Governance",
+  "concepts": [
+   "Model Governance"
+  ],
+  "code": "3a",
+  "difficulty": "easy",
+  "drop": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "cp312-cfefd-2021f-q6": {
+  "topic": "Model Efficiency",
+  "concepts": [
+   "Model Efficiency",
+   "Model Validation"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "cp312-cfefd-2020f-q4": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Model Risk",
+   "Market Risk",
+   "Stress Testing"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp312-cfefd-2020f-q10": {
+  "topic": "Model Governance",
+  "concepts": [
+   "Model Governance",
+   "Model Validation"
+  ],
+  "code": "3a",
+  "difficulty": "easy",
+  "drop": [
+   "b",
+   "c",
+   "d"
+  ]
+ }
+}

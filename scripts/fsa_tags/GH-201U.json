@@ -1,0 +1,633 @@
+{
+ "gh201u-ghfva-2020f-q1": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Seasonality"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfva-2020f-q3": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfva-2020f-q5": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "1f",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfva-2021s-q5": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve",
+   "Claims Processing Changes"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfva-2021f-q2": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfva-2021f-q3": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Seasonality",
+   "Data Quality"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfva-2021f-q5": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve",
+   "Trend"
+  ],
+  "code": "1c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gh201u-ghfv-2022s-q1": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Data Quality",
+   "Claim Reserve"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022f-q1": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfv-2022f-q4": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Data Quality",
+   "Claim Reserve"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2023s-q1": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Completion Factor Method",
+   "Credibility"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2023f-q1": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2023f-q2": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Health Care System"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024s-q1": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve",
+   "Data Quality"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024s-q4": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024f-q1": {
+  "topic": "Claims Processing Changes",
+  "concepts": [
+   "Claims Processing Changes",
+   "Claim Reserve",
+   "Completion Factor Method",
+   "Seasonality"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024f-q4": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfv-2022s-q4ac": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Claim Reserve"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2020f-q3ac": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Reserve"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfvc-2020f-q6": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Health Care System"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2021s-q4": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Reserve"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2021s-q7": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Statutory Accounting Principles",
+   "Reinsurance"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2021f-q2af": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2021f-q4": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Claim Reserve"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022s-q8": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Health Care System"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022s-q12ab": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Pharmacy Benefit"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022f-q2": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2023s-q4": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Key Financial Measures"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022f-q8": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Trend",
+   "Pharmacy Benefit"
+  ],
+  "code": "2a",
+  "difficulty": "hard",
+  "skip": "Parts b, e, f and g need the CAO spreadsheet of claims by ship and fill date; it is not printed and no workbook link is given"
+ },
+ "gh201u-ghvru-2023s-q9": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Reserve"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2023f-q6": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Statutory Accounting Principles",
+   "Stakeholder",
+   "Financial Statements",
+   "Key Financial Measures"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024s-q2": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "GAAP",
+   "Key Financial Measures"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2024s-q3": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Data Quality",
+   "Key Financial Measures"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2024s-q7": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Financial Statements"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2024s-q10": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Claim Reserve"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2024f-q2": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Key Financial Measures"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024f-q3": {
+  "topic": "Stakeholder",
+  "concepts": [
+   "Stakeholder",
+   "Financial Statements",
+   "Key Financial Measures",
+   "GAAP"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfva-2021s-q7ac": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Statement of Actuarial Opinion",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfvc-2020f-q1ab": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Affordable Care Act"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfvc-2021s-q1": {
+  "topic": "Health Care Insurance",
+  "concepts": [
+   "Health Care Insurance",
+   "Health Care System"
+  ],
+  "code": "5d",
+  "difficulty": "easy"
+ },
+ "gh201u-ghfvc-2021s-q3": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Risk-Based Capital"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfvc-2021f-q3": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022f-q7": {
+  "topic": "Health Care System",
+  "concepts": [
+   "Health Care System",
+   "Health Insurance Plans"
+  ],
+  "code": "5a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022f-q11": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Rate Filing"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2023s-q5ab": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Rate Filing",
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2023s-q8": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Regulatory Capital"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2023f-q7": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Pharmacy Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2023f-q8a": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Health Insurance Plans"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024s-q9": {
+  "topic": "ERISA",
+  "concepts": [
+   "ERISA",
+   "Affordable Care Act"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghspc-2021s-q6": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Regulatory Capital"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh201u-ghspc-2022s-q2": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Regulatory Capital"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gh201u-ghspc-2022f-q6": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Regulatory Capital",
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2024f-q5": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Pharmacy Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghvru-2024f-q6": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Regulatory Capital"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gh201u-ghdp-2023s-q1cd": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Medicaid"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gh201u-ghdp-2023s-q4be": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Pharmacy Benefit"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201u-ghdp-2023f-q2": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Data Quality",
+   "Rate Filing"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201u-ghdp-2023f-q10": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Rate Filing"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gh201u-ghdp-2024s-q1": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Pharmacy Benefit"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfv-2022f-q9": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Pharmacy Benefit",
+   "Trend"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2020f-q5": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Rate Filing"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2020f-q7": {
+  "topic": "Rate Filing",
+  "concepts": [
+   "Rate Filing",
+   "Data Quality",
+   "Medicare"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfvc-2021s-q5": {
+  "topic": "Medicaid",
+  "concepts": [
+   "Medicaid"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2021s-q6acd": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfvc-2021f-q1": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh201u-ghvru-2024s-q11": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Trend"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gh201u-ghfvc-2021f-q7ab": {
+  "topic": "Medicaid",
+  "concepts": [
+   "Medicaid",
+   "Affordable Care Act"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh201u-ghfv-2022s-q10": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Trend"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ }
+}

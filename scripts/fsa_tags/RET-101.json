@@ -1,0 +1,464 @@
+{
+ "ret101-retdac-2020f-q3": {
+  "topic": "Defined Contribution Plan",
+  "concepts": [
+   "Defined Contribution Plan",
+   "Participant Investment Option",
+   "Plan Sponsor"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q11": {
+  "topic": "Target Benefit Plan",
+  "concepts": [
+   "Target Benefit Plan",
+   "Employee Contribution",
+   "Pension Indexation"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retdac-2022s-q8": {
+  "topic": "Early Retirement",
+  "concepts": [
+   "Early Retirement",
+   "Retirement Benefit Formula",
+   "Plan Design",
+   "Subsidized Benefit"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2022s-q13": {
+  "topic": "Integration with Social Insurance",
+  "concepts": [
+   "Integration with Social Insurance",
+   "Social Insurance",
+   "Retirement Benefit Formula"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret101-retrpirm-2022s-q2": {
+  "topic": "Investment Vehicle",
+  "concepts": [
+   "Investment Vehicle",
+   "Defined Contribution Plan",
+   "Retirement Risk",
+   "Market Risk",
+   "Decumulation"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2022f-q4": {
+  "topic": "Hybrid Plan",
+  "concepts": [
+   "Hybrid Plan",
+   "Defined Benefit Plan",
+   "Employee Contribution",
+   "Plan Sponsor Risk"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2022f-q8": {
+  "topic": "Hybrid Plan",
+  "concepts": [
+   "Hybrid Plan",
+   "Public Sector Pension Plan",
+   "Defined Benefit Plan",
+   "Defined Contribution Plan"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2022f-q10": {
+  "topic": "Target Benefit Plan",
+  "concepts": [
+   "Target Benefit Plan",
+   "Defined Benefit Plan",
+   "Defined Contribution Plan"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retdac-2022f-q11": {
+  "topic": "Participant Investment Option",
+  "concepts": [
+   "Participant Investment Option",
+   "Defined Contribution Plan",
+   "Decumulation"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret101-retrpirm-2023s-q1": {
+  "topic": "Investment Vehicle",
+  "concepts": [
+   "Investment Vehicle",
+   "Pension Fund Investment",
+   "Market Risk"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024s-q3": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Early Retirement",
+   "Plan Sponsor"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024s-q6": {
+  "topic": "Target Benefit Plan",
+  "concepts": [
+   "Target Benefit Plan",
+   "Pension Fund Investment"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retdau-2024s-q4": {
+  "topic": "Hybrid Plan",
+  "concepts": [
+   "Hybrid Plan",
+   "Plan Sponsor Risk",
+   "Replacement Ratio"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024f-q4": {
+  "topic": "Target Benefit Plan",
+  "concepts": [
+   "Target Benefit Plan",
+   "Retirement Benefit Formula",
+   "Pension Indexation"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q1": {
+  "topic": "Defined Contribution Plan",
+  "concepts": [
+   "Defined Contribution Plan",
+   "Defined Benefit Plan",
+   "Participant Investment Option",
+   "Plan Eligibility"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q2": {
+  "topic": "Multi-Employer Plan",
+  "concepts": [
+   "Multi-Employer Plan",
+   "Accrued Benefit"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q8": {
+  "topic": "Shared-Risk Pension Plan",
+  "concepts": [
+   "Shared-Risk Pension Plan",
+   "Longevity Risk"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2021s-q2": {
+  "topic": "Defined Benefit Plan",
+  "concepts": [
+   "Defined Benefit Plan",
+   "Defined Contribution Plan"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2021s-q4": {
+  "topic": "Multi-Employer Plan",
+  "concepts": [
+   "Multi-Employer Plan",
+   "Single-Employer Plan",
+   "Defined Contribution Plan",
+   "Defined Benefit Plan",
+   "Pension Fund Investment"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2021f-q10": {
+  "topic": "Replacement Ratio",
+  "concepts": [
+   "Replacement Ratio",
+   "Retirement Benefit Formula",
+   "Pension Indexation",
+   "Early Retirement",
+   "Optional Form of Payment"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "ret101-retda-2022s-q2": {
+  "topic": "Defined Contribution Plan",
+  "concepts": [
+   "Defined Contribution Plan",
+   "Employee Contribution",
+   "Plan Design",
+   "Benefit Adequacy"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023s-q1": {
+  "topic": "Retirement Risk",
+  "concepts": [
+   "Retirement Risk",
+   "Defined Contribution Plan",
+   "Defined Benefit Plan",
+   "Decumulation",
+   "Benefit Adequacy"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023s-q5": {
+  "topic": "Pension Indexation",
+  "concepts": [
+   "Pension Indexation",
+   "Public Sector Pension Plan",
+   "Retirement Risk",
+   "Stakeholder"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023s-q7": {
+  "topic": "Multi-Employer Plan",
+  "concepts": [
+   "Multi-Employer Plan",
+   "Single-Employer Plan",
+   "Defined Contribution Plan"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023f-q1": {
+  "topic": "Retirement Risk",
+  "concepts": [
+   "Retirement Risk",
+   "Defined Contribution Plan",
+   "Target Benefit Plan",
+   "Shared-Risk Pension Plan",
+   "Retirement Benefit Formula"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024s-q10": {
+  "topic": "Decumulation",
+  "concepts": [
+   "Decumulation",
+   "Retirement Risk",
+   "Defined Contribution Plan",
+   "Replacement Ratio"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q6": {
+  "topic": "Early Retirement",
+  "concepts": [
+   "Early Retirement",
+   "Subsidized Benefit",
+   "Plan Eligibility"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret101-retdac-2021f-q1": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Retirement Benefit Formula",
+   "Employee Contribution",
+   "Vesting",
+   "Subsidized Benefit"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret101-retda-2021f-q5": {
+  "topic": "Early Retirement",
+  "concepts": [
+   "Early Retirement",
+   "Public Sector Pension Plan",
+   "Stakeholder",
+   "Subsidized Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2022f-q7": {
+  "topic": "Multi-Employer Plan",
+  "concepts": [
+   "Multi-Employer Plan",
+   "Retirement Benefit Formula",
+   "Optional Form of Payment"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023f-q4": {
+  "topic": "Early Retirement",
+  "concepts": [
+   "Early Retirement",
+   "Subsidized Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023f-q6": {
+  "topic": "Plan Sponsor Risk",
+  "concepts": [
+   "Plan Sponsor Risk",
+   "Retirement Benefit Formula",
+   "Early Retirement",
+   "Pension Indexation",
+   "Optional Form of Payment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret101-retda-2023f-q9": {
+  "topic": "Embedded Option",
+  "concepts": [
+   "Embedded Option",
+   "Pension Indexation",
+   "Plan Sponsor Risk",
+   "Subsidized Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024f-q6": {
+  "topic": "Public Sector Pension Plan",
+  "concepts": [
+   "Public Sector Pension Plan",
+   "Plan Sponsor Risk",
+   "Stakeholder"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024f-q8": {
+  "topic": "Defined Benefit Plan",
+  "concepts": [
+   "Defined Benefit Plan",
+   "Plan Sponsor",
+   "Accrued Benefit",
+   "Retirement Benefit Formula"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q7": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Retirement Benefit Formula",
+   "Early Retirement",
+   "Subsidized Benefit"
+  ],
+  "code": "4g",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2020f-q12": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Retirement Benefit Formula",
+   "Early Retirement"
+  ],
+  "code": "4n",
+  "difficulty": "medium"
+ },
+ "ret101-retdac-2021f-q4": {
+  "topic": "Defined Contribution Plan",
+  "concepts": [
+   "Defined Contribution Plan",
+   "Plan Design",
+   "Commuted Value"
+  ],
+  "code": "4j",
+  "difficulty": "hard"
+ },
+ "ret101-retda-2022f-q1": {
+  "topic": "Optional Form of Payment",
+  "concepts": [
+   "Optional Form of Payment",
+   "Decumulation",
+   "Defined Contribution Plan"
+  ],
+  "code": "4g",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2023s-q8": {
+  "topic": "Shared-Risk Pension Plan",
+  "concepts": [
+   "Shared-Risk Pension Plan",
+   "Accrued Benefit",
+   "Plan Design"
+  ],
+  "code": "4j",
+  "difficulty": "medium"
+ },
+ "ret101-retdac-2023f-q3": {
+  "topic": "Defined Contribution Plan",
+  "concepts": [
+   "Defined Contribution Plan",
+   "Employee Contribution",
+   "Plan Eligibility"
+  ],
+  "code": "4m",
+  "difficulty": "medium"
+ },
+ "ret101-retdau-2023f-q3": {
+  "topic": "Executive Retirement Plan",
+  "concepts": [
+   "Executive Retirement Plan",
+   "Replacement Ratio",
+   "Plan Design",
+   "Integration with Social Insurance"
+  ],
+  "code": "4j",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024s-q9": {
+  "topic": "Executive Retirement Plan",
+  "concepts": [
+   "Executive Retirement Plan",
+   "Vesting"
+  ],
+  "code": "4g",
+  "difficulty": "medium"
+ },
+ "ret101-retda-2024f-q3": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Hybrid Plan",
+   "Optional Form of Payment",
+   "Employee Contribution",
+   "Early Retirement"
+  ],
+  "code": "4j",
+  "difficulty": "hard"
+ }
+}

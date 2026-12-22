@@ -13,8 +13,8 @@ something done anywhere in the app, and kept in a book.
   once come one after another. Tapping it opens the sticker's popup over the page the reader is on.
 - **On You:** one row, *Stickers*, led by the sticker unlocked last and saying how many
   of the book are unlocked (`pages/You.tsx`).
-- **The book**, `/you/stickers` (`pages/Stickers.tsx`): every sticker, grouped by where
-  it is earned, the unlocked ones in colour and set at a small tilt of their own, the
+- **The book**, `/you/stickers` (`pages/Stickers.tsx`): every sticker the reader can earn,
+  grouped by where it is earned, the unlocked ones in colour and set at a small tilt of their own, the
   rest as dashed outlines. A sticker opens in a popup: what earns it, and either how far
   the reader is (a bar, for a target above one) or the day it was unlocked.
   `?sticker=<id>` opens one.
@@ -23,6 +23,10 @@ A sticker is drawn by `components/stickers/Sticker.tsx`: an icon on a coloured s
 (circle, square, shield, burst, flower) with a white die-cut edge. Colour is the point
 of a sticker, the way it is of a Gem Shop character, so the book is the one place
 outside the shop where hues other than the answer colours and the exam accent appear.
+
+A sticker earned in a feature that isn't open to the reader (`needs` in `data/stickers.ts`:
+the games, classes, tools, projects) is left out of the book and its count until the
+feature opens, unless they already hold it (`openStickers`, `hooks/useOpenStickers.ts`).
 
 ## The parts
 

@@ -7,10 +7,11 @@ import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamProgress } from '@/contexts/examProgress'
 import { examAccentStyle } from '@/lib/examColors'
-import { benefitApplies, defaultFocus, upgradeExam, upgradeHeadline, type UpgradeExam } from '@/lib/upgradeExam'
+import { benefitApplies, benefitOpen, defaultFocus, upgradeExam, upgradeHeadline, type UpgradeExam } from '@/lib/upgradeExam'
 import { GIFT_BANNER_ID } from '@/lib/banners'
 import { requestBannerUnlock } from '@/lib/bannerUnlock'
 import { requestProCelebration } from '@/lib/proCelebration'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { supabase } from '@/lib/supabase'
 import { openBillingPage } from '@/lib/billing'
 import { Button } from '@/components/ui/button'
@@ -170,8 +171,10 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const { targetDates } = useExamProgress()
   const targetDate = activeKey ? targetDates[activeKey] : null
   const exam = useMemo(() => upgradeExam(active, targetDate, new Date()), [active, targetDate])
-  const focus = params.get('for') ?? defaultFocus(exam)
-  const ordered = orderBenefits(BENEFITS.map(b => forExam(b, exam)), focus)
+  const projectsOpen = useProjectsAccess()
+  const asked = params.get('for') ?? defaultFocus(exam)
+  const focus = benefitOpen(asked, projectsOpen) ? asked : null
+  const ordered = orderBenefits(BENEFITS.filter(b => benefitOpen(b.id, projectsOpen)).map(b => forExam(b, exam)), focus)
   const headline = upgradeHeadline(focus, exam)
   const benefits = ordered.filter(b => benefitApplies(b.id, exam))
   const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))

@@ -15,6 +15,7 @@ import { useSettings } from '@/hooks/useSettings'
 import { useXp } from '@/hooks/useXp'
 import { useStreak } from '@/hooks/useStreak'
 import { useGems } from '@/hooks/useGems'
+import { useOpenStickers } from '@/hooks/useOpenStickers'
 import { useStickers } from '@/hooks/useStickers'
 import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { useLeague } from '@/hooks/useLeague'
@@ -60,6 +61,7 @@ export default function You() {
   const showCommunity = useCommunityAccess()
   const notifications = useNotifications()
   const stickers = useStickers()
+  const openStickers = useOpenStickers(stickers)
   // Your path: the credential, and how much of it is done (passed or by credit).
   const credits = useExamCredits()
   const progressCtx = useContext(ExamProgressContext)
@@ -193,7 +195,7 @@ export default function You() {
             <Row
               label="Stickers"
               leading={latestSticker ? <Sticker sticker={latestSticker} unlocked size={32} /> : undefined}
-              value={`${unlockedCount(stickers)} of ${STICKERS.length}`}
+              value={`${unlockedCount(stickers)} of ${openStickers.length}`}
               to={STICKERS_PATH}
               testId="you-stickers"
               sound="albumPage"

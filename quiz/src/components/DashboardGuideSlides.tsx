@@ -83,10 +83,10 @@ export function HowItWorksSlide() {
 
 const LADDER: { state: MasteryState; desc: string }[] = [
   { state: 'new', desc: 'Not answered yet.' },
-  { state: 'level1', desc: 'Your first correct answer. Its flashcard joins your collection.' },
-  { state: 'level2', desc: 'Correct again on a later day.' },
-  { state: 'level3', desc: 'Correct on a third day.' },
-  { state: 'forgotten', desc: 'Three wrong answers in a row, or left too long. One correct answer brings it back to Level 1.' },
+  { state: 'level1', desc: '1 point, usually your first right answer. Its flashcard joins your collection.' },
+  { state: 'level2', desc: '2 points, on a later day.' },
+  { state: 'level3', desc: '3 points, on a third day or later.' },
+  { state: 'forgotten', desc: 'Three wrong answers in a row, or left too long. Earn 1 point to bring it back to Level 1.' },
 ]
 
 const DECAY: { from: MasteryState; days: number }[] = [
@@ -99,8 +99,7 @@ export function ConceptLevelsSlide() {
   return (
     <div className="space-y-4">
       <p>
-        Each concept moves up one level per day at most, so a concept you know well still takes three days to reach
-        Level 3.
+        You can go up one level a day on each concept, so reaching Level 3 takes at least three days.
       </p>
       <ul className={OUTLINE_CARD}>
         {LADDER.map(({ state, desc }) => (
@@ -209,8 +208,8 @@ export function StudyPlanSlide() {
         Level 2, then two days after that for Level 3.
       </p>
       <p>
-        Concepts that are slipping come first, and a Level 3 concept gets a refresher before it would step down.
-        Its session length, Today's plan, is as long as the day's concepts take.
+        Concepts about to drop a level come first. You'll also review Level 3 concepts before they drop. Choose Today's
+        plan as your session length to cover everything planned for the day.
       </p>
     </div>
   )

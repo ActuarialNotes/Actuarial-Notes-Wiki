@@ -608,7 +608,7 @@ export default function Dashboard() {
   ) : session.empty ? (
     <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
       <h1 className="text-xl font-bold lg:text-[26px]">Today</h1>
-      <p className="text-[17px] leading-normal">Nothing is waiting: no mistakes to fix, and every concept is learned and fresh.</p>
+      <p className="text-[17px] leading-normal">You’re done for now. You have no mistakes to fix and nothing to learn or review.</p>
     </section>
   ) : (
     <section aria-label="Today's session" aria-busy="true" className={cn(OUTLINE_CARD, 'flex min-h-[260px] items-center justify-center p-5 lg:rounded-3xl')}>

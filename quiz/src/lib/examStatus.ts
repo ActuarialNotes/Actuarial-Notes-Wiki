@@ -139,7 +139,7 @@ export const EXAM_STATUS_POINTS: Record<Exclude<ExamStatus, 'ready'>, readonly {
   beta: [
     { label: 'Not everything is fact checked yet', detail: 'Each page and question has a Fact Check that says whether it has been checked against its source.' },
     { label: 'More is on the way', detail: 'Concept pages, readings and questions are still being written for parts of the syllabus.' },
-    { label: 'When it leaves Beta', detail: 'Once its pages are checked, every syllabus link leads to a written page and every concept has a question.' },
+    { label: 'When it leaves Beta', detail: 'When every page is written and checked, and every concept has a question.' },
     { label: 'Found a mistake?', detail: 'Open Fact Check on the page or question and press Report.' },
   ],
   development: [

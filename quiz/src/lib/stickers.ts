@@ -10,7 +10,7 @@
 // cards collected, Level 3, a tool opened, a Gem Shop buy) are noted directly
 // where they happen.
 
-import { PEAK_COUNTERS, PERFECT_QUIZ_MIN, STICKERS, type StickerCounter, type StickerDef } from '@/data/stickers'
+import { PEAK_COUNTERS, PERFECT_QUIZ_MIN, STICKERS, type StickerCounter, type StickerDef, type StickerFeature } from '@/data/stickers'
 
 export interface StickerState {
   /** Running counts. */
@@ -147,6 +147,19 @@ export function parseStickers(raw: unknown): StickerState {
     }
   }
   return out
+}
+
+/**
+ * The stickers in this reader's book: every one they could earn, and any they
+ * already hold. One earned in a feature that isn't open to them is left out
+ * until it is.
+ */
+export function openStickers(
+  state: StickerState,
+  open: Readonly<Record<StickerFeature, boolean>>,
+  defs: readonly StickerDef[] = STICKERS,
+): StickerDef[] {
+  return defs.filter(d => !d.needs || open[d.needs] || !!state.unlocked[d.id])
 }
 
 export interface StickerView {

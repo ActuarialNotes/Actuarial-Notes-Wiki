@@ -17,6 +17,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { motionAllowed } from '@/lib/viewTransition'
 import { ResultsBar, SessionProgress } from '@/components/session/SessionProgress'
+import { LevelWhyButton } from '@/components/session/LevelWhyButton'
 import { SyllabusGain } from '@/components/session/SyllabusGain'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { formatScore, questionPoints, quizPoints, scoredQuestions } from '@/lib/quizScore'
@@ -821,7 +822,8 @@ function ReviewPopup({ walk, row, states, total, points, onWalk, onClose, childr
 /** A concept's move up: its level before, an arrow, its level after. */
 /**
  * Your concepts: every concept the quiz's answers touched, its level (a move
- * drawn as the new level's square with a tick; a move down as two), the points gained and where it stands
+ * drawn as the new level's square with a tick; a move down as two), the points gained and, for one that
+ * didn't move up, an info button saying why
  * (lib/sessionResults.ts, `conceptRows`). Every concept that gained anything is
  * always shown; only ones that gained nothing fold (`conceptRowsShown`).
  *
@@ -896,6 +898,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing])
 
+  const hasWhy = shown.some(row => row.why)
   const stepOf = new Map(animate ? plan.steps.map(step => [step.row, step]) : [])
   return (
     <>
@@ -912,10 +915,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
           const up = isLevelUp(row)
           return (
             <li key={row.conceptSlug} style={timing} className="flex min-h-[52px] items-center gap-2.5 py-1">
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-base">{conceptName(row.conceptSlug)}</span>
-                {row.note && <span className="text-sm text-muted-foreground">{row.note}</span>}
-              </span>
+              <span className="min-w-0 flex-1 text-base">{conceptName(row.conceptSlug)}</span>
               {row.gain && <span className={cn('shrink-0 text-sm font-semibold tabular-nums', step && 'concept-fill-gain')}>{row.gain}</span>}
               {up
                 ? <LevelUp from={row.from} to={row.to} toward={row.toward} fromToward={step?.from} />
@@ -928,6 +928,10 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
                       : <LevelSquare state={row.to} size="md" toward={row.toward} decorative className={RESULT_SQUARE} />}
                   </span>
                 )}
+              {/* A row that levelled up keeps the button's room, so the squares line up. */}
+              {row.why
+                ? <LevelWhyButton concept={conceptName(row.conceptSlug)} why={row.why} className="-ml-2.5 -mr-3" />
+                : hasWhy && <span aria-hidden="true" className="-ml-2.5 -mr-3 w-11 shrink-0" />}
             </li>
           )
         })}

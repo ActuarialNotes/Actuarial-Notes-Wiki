@@ -88,7 +88,7 @@ function subject(g: Grant): string {
 }
 
 function heading(g: Grant): string {
-  return `Congratulations! Your Pro subscription has been extended to ${longDate(g.through)}.`
+  return `Your Pro now runs to ${longDate(g.through)}.`
 }
 
 // Mirrors extensionCovers in quiz/src/lib/proExtension.ts.

@@ -298,13 +298,13 @@ test.describe('You, on a phone', () => {
     })
 
     await page.goto('/dashboard')
-    const notice = page.getByTestId('notification-notice').filter({ hasText: 'Pro subscription' }).first()
-    await expect(notice).toContainText('Congratulations! Your Pro subscription has been extended to February 15, 2027.', { timeout: 30_000 })
+    const notice = page.getByTestId('notification-notice').filter({ hasText: 'Your Pro now runs' }).first()
+    await expect(notice).toContainText('Your Pro now runs to February 15, 2027.', { timeout: 30_000 })
     await expect(notice).toContainText('cover your Exam FM sitting, February 4 to 15, 2027')
     await expect(notice).toContainText('Thank you for your support.')
     await expect(notice).toContainText('Good luck in February.')
     await notice.getByRole('button', { name: 'Dismiss' }).click()
-    await expect(page.getByTestId('notification-notice').filter({ hasText: 'Pro subscription' })).toHaveCount(0)
+    await expect(page.getByTestId('notification-notice').filter({ hasText: 'Your Pro now runs' })).toHaveCount(0)
     await expect.poll(() => seen).toBe('ext-e2e')
 
     // Read, it stays in the notifications to read again.
@@ -321,18 +321,18 @@ test.describe('You, on a phone', () => {
 
   test('a change to the app: a notice on Today, a dot on the profile button, and the notifications to read again', async ({ page }) => {
     await account(page)
-    // The account dates from January; the change is announced on December 18.
+    // The account dates from January; the change is announced on December 19.
     await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
     await page.goto('/dashboard')
     const notice = page.getByTestId('notification-notice')
-    await expect(notice).toContainText('Levels now move only for what a question tests', { timeout: 30_000 })
+    await expect(notice).toContainText('Every right answer now counts toward a level', { timeout: 30_000 })
     await expect(page.getByTestId('profile-button').getByTestId('unread-dot')).toBeVisible()
 
     await notice.getByTestId('notification-notice-more').click()
-    await expect(page).toHaveURL(/\/you\/notifications\?item=2026-12-levels/)
-    const item = page.getByTestId('notification').filter({ hasText: 'Levels now move' })
+    await expect(page).toHaveURL(/\/you\/notifications\?item=2026-12-level-points/)
+    const item = page.getByTestId('notification').filter({ hasText: 'Every right answer now counts' })
     await expect(item).toHaveAttribute('data-new', 'true')
-    await expect(item).toContainText('3 days at Level 1, 7 at Level 2 and 14 at Level 3')
+    await expect(item).toContainText('1 for Level 1, 2 for Level 2 and 3 for Level 3')
 
     await page.goto('/dashboard')
     await expect(page.getByTestId('today')).toBeVisible({ timeout: 30_000 })
@@ -341,14 +341,14 @@ test.describe('You, on a phone', () => {
 
     // Still there, no longer new.
     await page.goto('/you/notifications')
-    await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).not.toHaveAttribute('data-new', 'true')
+    await expect(page.getByTestId('notification').filter({ hasText: 'Every right answer now counts' })).not.toHaveAttribute('data-new', 'true')
   })
 
   test('opened straight from its address, the notifications mark what was unread as New', async ({ page }) => {
     await account(page)
     await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
     await page.goto('/you/notifications')
-    await expect(page.getByTestId('notification').filter({ hasText: 'Levels now move' })).toHaveAttribute('data-new', 'true', { timeout: 30_000 })
+    await expect(page.getByTestId('notification').filter({ hasText: 'Every right answer now counts' })).toHaveAttribute('data-new', 'true', { timeout: 30_000 })
   })
 
   test('a visitor who hasn’t answered anything isn’t told about a change', async ({ page }) => {

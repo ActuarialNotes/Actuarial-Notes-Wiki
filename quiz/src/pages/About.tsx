@@ -8,10 +8,10 @@
 // here: they go stale (docs/writing-style.md, rule 2). The fact-check table's
 // numbers are counted off the vault at build time (`virtual:fact-check-coverage`).
 
-import type { ReactElement, ReactNode } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { useLayoutEffect, type ReactElement, type ReactNode } from 'react'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { usePageLabel } from '@/hooks/useBack'
-import { ABOUT_SECTIONS, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
+import { ABOUT_SECTIONS, LEVELS_ANCHOR, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
 import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
 import { VAULT_REPO_URL } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
@@ -31,7 +31,7 @@ const PLACES: readonly { part: HowItWorksPart; name: string; does: string }[] = 
   { part: 'today', name: 'Today', does: 'Your daily session, sized to the time you have. It starts with the questions you got wrong, then new concepts, then concepts due for review.' },
   { part: 'learn', name: 'Learn', does: 'The study guide for your exam. Each learning objective lists its concepts, and each concept has a page with its definition, formula and a worked example.' },
   { part: 'practice', name: 'Practice', does: 'Quizzes, Practice Exams, past papers and flashcards, drawn from the question bank.' },
-  { part: 'apply', name: 'Apply', does: 'Projects, calculators and published tables, for using the material the way the work does.' },
+  { part: 'apply', name: 'Apply', does: 'Actuarial jobs on a map. Projects are in development.' },
 ]
 
 function What() {
@@ -72,19 +72,31 @@ function HowItWorks() {
           </Part>
         ))}
       </dl>
+      <div id={LEVELS_ANCHOR} className="scroll-mt-20">
       <Part part="levels">
+        <div className="flex flex-col gap-3">
         <P>
-          Every concept has a level. Your first correct answer on it takes it to Level 1, a second
-          to Level 2 and a third to Level 3, one level a day at most. An answer moves the concept
-          the question mainly tests, and a question you answered recently counts again only after
-          a wait: the next day for a New concept, 3 days at Level 1, 7 at Level 2 and 14 at Level 3.
-          Two misses in a row move a concept at Level 2 or 3 down one level. A concept you leave alone
-          slips back: Level 3 drops after {DECAY_DAYS_LEVEL3} days without a correct answer,
-          Level 2 after {DECAY_DAYS_LEVEL2} more and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
-          more. The Syllabus figure on Today adds up your levels across the syllabus, weighted the
+          Each concept has a level, and you move up by earning points: 1 for Level 1, 2 for Level 2
+          and 3 for Level 3. Get a question about the concept right and you earn 1 point. A question
+          that only uses it is usually worth ½.
+        </P>
+        <P>
+          You can go up one level a day on each concept. If you earn enough points for the next level
+          on the same day, get another question right on a later day to reach it.
+        </P>
+        <P>
+          Levels can also go down. At Level 2 or 3, two misses in a row drop a concept one level.
+          Without a right answer, Level 3 drops to Level 2 after {DECAY_DAYS_LEVEL3} days, Level 2
+          to Level 1 after {DECAY_DAYS_LEVEL2} more, and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
+          more.
+        </P>
+        <P>
+          The Syllabus figure on Today adds up your levels across the syllabus, weighted the
           way the exam weights it. 100% means every concept is at Level 3.
         </P>
+        </div>
       </Part>
+      </div>
       <Part part="account">
         <P>
           You can read and practice without an account. Signing in keeps your progress on every
@@ -201,8 +213,8 @@ function HowItsChecked() {
         with a serious open issue is kept out of quizzes until the issue is fixed.
       </P>
       <P>
-        If you find a mistake, open Fact Check on the page or question and choose Report an
-        issue. Reports go into the same record as the checks.
+        If you find a mistake, open Fact Check on the page or question and press Report.
+        Reports go into the same record as the checks.
       </P>
       <P>
         An exam marked Beta is usable, with questions and pages still being added and checked.
@@ -278,6 +290,11 @@ function AboutPage({ id, title }: { id: AboutSectionId; title: string }) {
   usePageLabel(title)
   const Body = BODIES[id]
   const next = nextAboutSection(id)
+  // A link to one part of the page (`#levels`) opens on it.
+  const { hash } = useLocation()
+  useLayoutEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
   return (
     <YouScreen title={title} way="back" to={aboutPath()} label="About" testId={`about-page-${id}`}>
       <div className="flex flex-col gap-6 px-5 pb-12 pt-4">

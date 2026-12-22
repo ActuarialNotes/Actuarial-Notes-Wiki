@@ -1,8 +1,8 @@
 // The concepts a quiz tests, shown inside the Quiz page before the first
 // question: every one, with the points a perfect score would give it and, where
 // that moves it, the level it would reach (a New concept's card is collected at
-// Level 1 — docs/flashcard-collection.md). A concept that would only gain part
-// of a level says how far that leaves it from the next. The screen is a look ahead. The rows are plain text, not links: opening a
+// Level 1 — docs/flashcard-collection.md). A concept that wouldn't move ends in an
+// info button that says why (`LevelWhyButton`). The screen is a look ahead. The rows are plain text, not links: opening a
 // concept from here read as leaving the quiz before it had started.
 
 import { useEffect } from 'react'
@@ -10,6 +10,7 @@ import { ArrowRight, X } from 'lucide-react'
 import { drawSchedule } from '@/lib/drawRun'
 import { msSinceSound, playSound } from '@/lib/soundEngine'
 import { LevelSquare } from '@/components/LevelSquare'
+import { LevelWhyButton } from '@/components/session/LevelWhyButton'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import type { ConceptRow } from '@/lib/sessionResults'
 import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
@@ -76,24 +77,20 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
           </div>
 
           <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">Level up</h1>
-          <p className="mt-1 text-[17px] leading-snug">Get every question right and each concept gains this much.</p>
+          <p className="mt-1 text-[17px] leading-snug">What you’ll earn if you get every question right.</p>
 
           <ul className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>
-            {concepts.map(({ conceptSlug: name, from, to, gain, fromToward, note }) => {
+            {concepts.map(({ conceptSlug: name, from, to, gain, fromToward, why }) => {
               const inPlan = isInPlan(name)
               const moves = to !== from
-              const points = gain ? `${gain} pt` : ''
-              const standing = !moves && to === 'level3' ? 'Already at Level 3' : note
+              const points = gain ? `${gain} ${/^\+(1|½)$/.test(gain) ? 'pt' : 'pts'}` : ''
               return (
                 <li
                   key={name}
                   className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3')}
                 >
                   <LevelSquare state={from} toward={fromToward} today={inPlan} decorative />
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="break-words text-[17px] font-semibold leading-snug">{name}</span>
-                    {!moves && standing && <span className="text-sm text-muted-foreground">{standing}</span>}
-                  </span>
+                  <span className="min-w-0 flex-1 break-words text-[17px] font-semibold leading-snug">{name}</span>
                   {points && <span className="shrink-0 text-[15px] font-semibold tabular-nums">{points}</span>}
                   {moves && (
                     <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium">
@@ -106,6 +103,7 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
                     , {MASTERY_LABEL[from]}{moves ? ` to ${MASTERY_LABEL[to]}` : ''}{gain ? `, ${gain} points` : ''}
                   </span>
                   {inPlan && <span className="sr-only">, in today's study plan</span>}
+                  {why && <LevelWhyButton concept={name} why={why} className="-my-2 -ml-2 -mr-3" />}
                 </li>
               )
             })}

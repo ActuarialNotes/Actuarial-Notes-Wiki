@@ -136,7 +136,7 @@ test('a reader sees their feedback beside their reports and starts a new one', a
   await page.getByTestId('your-reports-new').click()
   await expect(page.getByTestId('new-report')).toBeVisible()
   await page.getByTestId('new-report-content').click()
-  await expect(page.getByTestId('new-report-page')).toContainText('Report an issue')
+  await expect(page.getByTestId('new-report-page')).toContainText('then press Report')
   await page.keyboard.press('Escape')
 
   await page.getByTestId('your-reports-new').click()

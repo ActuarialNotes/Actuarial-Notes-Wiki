@@ -70,6 +70,11 @@ export function ProjectPreview({
           <p className="text-[15px] font-semibold" data-testid="project-preview-pro">
             Projects are part of Pro, so this one is yours when it opens.
           </p>
+        ) : !canOpenProjects ? (
+          // Nothing to buy yet: no way to Upgrade until Projects opens.
+          <p className="text-[15px] font-semibold" data-testid="project-preview-later">
+            Projects will be part of Pro when they open.
+          </p>
         ) : (
           <>
             <p className="text-[15px]">Working a project is part of Pro. Reading a brief stays free.</p>

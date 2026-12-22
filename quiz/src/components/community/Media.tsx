@@ -356,7 +356,7 @@ export function MediaPopup({
           <a href={feed.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
             {hostOf(feed.source)}
           </a>
-          {asOf ? `, read ${agoLabel(asOf, now) === 'now' ? 'just now' : `${agoLabel(asOf, now)} ago`}.` : '.'} Shown as the feed gives it.
+          {asOf ? `, read ${agoLabel(asOf, now) === 'now' ? 'just now' : `${agoLabel(asOf, now)} ago`}.` : '.'} Copied from the feed without changes.
         </p>
       )}
     </Popup>
@@ -510,7 +510,7 @@ export function MediaTab({
             </a>
           ))}
         </ListPanel>
-        <p className="text-sm">Each feed is one its publisher links from its own site. Titles, dates and words are shown as the feed gives them.</p>
+        <p className="text-sm">Each feed is one its publisher links from its own site. Titles, dates and words are copied from the feed without changes.</p>
       </section>
     </>
   )

@@ -609,7 +609,7 @@ function JoinCard({
   const on = plan.concepts[plan.concepts.length - 1]
   const where = !ready ? 'Finding the room'
     : others <= 0 && resumed === 'paused' && on ? `The class paused on ${on} when everyone left. Join to pick it up there.`
-    : others <= 0 && resumed === 'lingering' && on ? `No one's here, but the class kept going. It's on ${on}.`
+    : others <= 0 && resumed === 'lingering' && on ? `No one's here right now. The class is on ${on}.`
     : others <= 0 ? "No one's in the class. Start it, and choose where it begins."
     : under ? `${others} ${others === 1 ? 'other is' : 'others are'} starting now`
     : on ? `${others} ${others === 1 ? 'other is' : 'others are'} in it, on ${on}`

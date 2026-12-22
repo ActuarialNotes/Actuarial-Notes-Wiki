@@ -48,8 +48,10 @@ import {
   ceremonyMoves,
   conceptName,
   conceptRows,
+  conceptRowsShown,
   isLevelUp,
   levelledUp,
+  recordsAfter,
   recordsBefore,
   resultRows,
   syllabusCountMs,
@@ -319,10 +321,17 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
     const exam = session?.questions[0]?.exam
     return exam ? syllabusForBank(syllabi, exam) : null
   }, [syllabi, session])
+  // Kept while the levels are read again (the quiz's save landing does that),
+  // so the card doesn't leave the page and count a second time.
+  const lastFigures = useRef<ReturnType<typeof syllabusGain> | null>(null)
   const syllabusFigures = useMemo(() => {
-    if (isPast || !syllabus || !progressKey || masteryLoading || !session) return null
+    if (isPast || !syllabus || !progressKey || !session) return null
+    if (masteryLoading) return lastFigures.current
     const now = new Date()
-    const records = masteryRecords.filter(r => r.exam_id === progressKey)
+    const records = recordsAfter(
+      masteryRecords.filter(r => r.exam_id === progressKey),
+      session.masteryTransitions, progressKey, session.completedAt,
+    )
     const after = computeExamReadiness(syllabus, records, now)
     if (after.counts.total === 0) return null
     const before = computeExamReadiness(
@@ -330,7 +339,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
       recordsBefore(records, session.masteryTransitions, now.toISOString()),
       now,
     )
-    return syllabusGain(before.overallPct, after.overallPct)
+    lastFigures.current = syllabusGain(before.overallPct, after.overallPct)
+    return lastFigures.current
   }, [isPast, syllabus, progressKey, masteryLoading, masteryRecords, session])
 
   if (!session) {
@@ -810,14 +820,12 @@ function ReviewPopup({ walk, row, states, total, points, onWalk, onClose, childr
 }
 
 /** A concept's move up: its level before, an arrow, its level after. */
-/** Rows shown before "Show N more". */
-const CONCEPT_ROWS_SHOWN = 5
-
 /**
  * Your concepts: every concept the quiz's answers touched, its level (a move
  * drawn as the new level's square with a tick; a move down as two), the points gained and, for one that
  * didn't move up, an info button saying why
- * (lib/sessionResults.ts, `conceptRows`).
+ * (lib/sessionResults.ts, `conceptRows`). Every concept that gained anything is
+ * always shown; only ones that gained nothing fold (`conceptRowsShown`).
  *
  * Once nothing is drawn over the results (`ready`) and the list is on screen,
  * the rows shown play in turn (`conceptFillPlan`): each square fills from
@@ -837,8 +845,9 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
   onPlayed: () => void
 }) {
   const [all, setAll] = useState(false)
-  const shown = all ? rows : rows.slice(0, CONCEPT_ROWS_SHOWN)
-  const [plan] = useState(() => conceptFillPlan(rows, CONCEPT_ROWS_SHOWN))
+  const always = conceptRowsShown(rows)
+  const shown = all ? rows : rows.slice(0, always)
+  const [plan] = useState(() => conceptFillPlan(rows, always))
   const [animate] = useState(() => !still && plan.steps.length > 0 && motionAllowed())
   const [inView, setInView] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -849,7 +858,9 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
   useEffect(() => {
     if (!animate) { if (!played.current) { played.current = true; onPlayed() } return }
     if (inView) return
-    const el = listRef.current
+    // The second row, not a share of the list: a long list may never have much of itself on a phone.
+    const items = listRef.current?.children
+    const el = items?.[Math.min(1, items.length - 1)]
     if (!el || typeof IntersectionObserver !== 'function') { setInView(true); return }
     const observer = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting)) setInView(true)
@@ -925,14 +936,14 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
           )
         })}
       </ul>
-      {rows.length > CONCEPT_ROWS_SHOWN && (
+      {rows.length > always && (
         <button
           type="button"
           aria-expanded={all}
           onClick={() => setAll(v => !v)}
           className="mt-1 flex h-11 items-center gap-2 self-start rounded-md text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {all ? 'Show fewer' : `Show ${rows.length - CONCEPT_ROWS_SHOWN} more`}
+          {all ? 'Show fewer' : `Show ${rows.length - always} more`}
           <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 transition-transform', all && 'rotate-180')} />
         </button>
       )}

@@ -159,6 +159,20 @@ export function conceptRows(
     }))
 }
 
+/** Rows the results show before "Show N more", unless more than this gained. */
+const CONCEPT_ROWS_SHOWN = 5
+
+/**
+ * How many of Your concepts are always on screen: every one that gained points
+ * or a level, half a point included, and at least five rows. Only concepts that
+ * gained nothing (missed, or down a level) are ever behind "Show N more".
+ */
+export function conceptRowsShown(rows: readonly ConceptRow[]): number {
+  // `conceptRows` lists every gain before the rest.
+  const gained = rows.filter(row => row.gain || isLevelUp(row)).length
+  return Math.min(rows.length, Math.max(CONCEPT_ROWS_SHOWN, gained))
+}
+
 /** A pause after the list comes into view, so the eye lands before the first square fills. */
 export const CONCEPT_FILL_LEAD_IN_MS = 300
 /** How long one square takes to fill. */
@@ -167,6 +181,8 @@ export const CONCEPT_FILL_MS = 520
 const CONCEPT_FILL_GAP_MS = 120
 /** After a level up: the new square and its tick pop in, then the next row. */
 const CONCEPT_LEVEL_UP_MS = 420
+/** The longest the rows take to start, all together: five level ups. A longer list closes up, each row starting before the last has settled. */
+const CONCEPT_FILL_SPAN_MS = 5 * (CONCEPT_FILL_MS + CONCEPT_LEVEL_UP_MS)
 /** The check pops in this long after a level up's new square. */
 export const CONCEPT_TICK_AFTER_MS = 140
 /**
@@ -223,24 +239,29 @@ export interface ConceptFillStep {
  * whose points went up fills its square from where it stood to where it
  * stands, one after another, a level up's square filling to the top before
  * the new level pops in over it and then its check. A row that missed or went
- * down doesn't play. Every sound is placed on the animation it goes with:
+ * down doesn't play. A long list closes up to take no longer than five level
+ * ups (`CONCEPT_FILL_SPAN_MS`). Every sound is placed on the animation it goes with:
  * a crank's tooth each time the fill climbs a twelfth of the square (on the
  * fill's own curve), a hard click as a new level lands, the pencil as the check
  * appears. `totalMs` is when the last one has settled, for what plays next.
  */
 export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length): { steps: ConceptFillStep[]; totalMs: number } {
   const steps: ConceptFillStep[] = []
+  const playing = rows.slice(0, shown)
+  const settle = (row: ConceptRow) => (isLevelUp(row) ? CONCEPT_LEVEL_UP_MS : CONCEPT_FILL_GAP_MS)
+  const span = playing.reduce((ms, row) => ms + (isLevelUp(row) || row.gain ? CONCEPT_FILL_MS + settle(row) : 0), 0)
+  const pace = Math.min(1, CONCEPT_FILL_SPAN_MS / span)
   let at = CONCEPT_FILL_LEAD_IN_MS
-  rows.slice(0, shown).forEach((row, i) => {
+  let settled = 0
+  playing.forEach((row, i) => {
     const up = isLevelUp(row)
     if (!up && !row.gain) return
     const from = up ? row.fromToward : levelSquareFill(row.fromToward)
     const to = up ? 1 : levelSquareFill(row.toward)
-    const startMs = at
-    const landMs = at + CONCEPT_FILL_MS
+    const startMs = Math.round(at)
+    const landMs = startMs + CONCEPT_FILL_MS
     const sounds: ConceptFillSound[] = []
-    const span = to - from
-    const teeth = Math.max(1, Math.round(span * CRANK_TEETH))
+    const teeth = Math.max(1, Math.round((to - from) * CRANK_TEETH))
     for (let k = 1; k <= teeth; k++) {
       sounds.push({ atMs: Math.round(startMs + CONCEPT_FILL_MS * easeTimeAt(CONCEPT_FILL_CURVE, k / teeth)), cue: 'crank' })
     }
@@ -250,9 +271,10 @@ export function conceptFillPlan(rows: readonly ConceptRow[], shown = rows.length
       sounds.push({ atMs: landMs + CONCEPT_TICK_AFTER_MS, cue: 'tick' })
     }
     steps.push({ row: i, startMs, landMs, from, to, levelUp: up, sounds })
-    at = landMs + (up ? CONCEPT_LEVEL_UP_MS : CONCEPT_FILL_GAP_MS)
+    at += (CONCEPT_FILL_MS + settle(row)) * pace
+    settled = Math.max(settled, landMs + settle(row))
   })
-  return { steps, totalMs: steps.length ? at : 0 }
+  return { steps, totalMs: settled }
 }
 
 /** A concept's name as a page shows it, from a `wiki_link` entry or a slug. */
@@ -416,6 +438,42 @@ export function recordsBefore(
     }
     if (move.from === 'new') continue
     out.push({ ...record, state: move.from, last_correct_at: nowIso })
+  }
+  return out
+}
+
+/**
+ * The mastery records as they stand after the quiz, read off its own moves: the
+ * results open before the levels are saved (`completeQuiz`), so `records` may
+ * still be the ones from before it. A record answered since the quiz ended is
+ * kept as it is.
+ */
+export function recordsAfter(
+  records: readonly ConceptMasteryRecord[],
+  transitions: readonly LevelMove[] | undefined,
+  examId: string,
+  completedAt: string,
+): ConceptMasteryRecord[] {
+  const moved = new Map<string, LevelMove>()
+  for (const t of transitions ?? []) {
+    if (!t.examId || t.examId === examId) moved.set(conceptKey(t.conceptSlug), t)
+  }
+  const ended = Date.parse(completedAt)
+  const out = records.map(record => {
+    if (record.exam_id !== examId) return record
+    const key = conceptKey(record.concept_slug)
+    const move = moved.get(key)
+    if (!move) return record
+    moved.delete(key)
+    if (Date.parse(record.last_attempted_at ?? '') >= ended) return record
+    return { ...record, state: move.to, last_correct_at: completedAt, last_attempted_at: completedAt }
+  })
+  for (const move of moved.values()) {
+    out.push({
+      user_id: '', exam_id: examId, concept_slug: move.conceptSlug, state: move.to,
+      correct_count: 0, incorrect_streak: 0, hard_correct_count: 0,
+      last_correct_at: completedAt, last_attempted_at: completedAt,
+    })
   }
   return out
 }

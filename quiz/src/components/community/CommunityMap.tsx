@@ -24,16 +24,22 @@
 // reach as dots with no names and no controls, which the page grows in place
 // (and `onCollapse` shrinks again).
 //
+// Job postings are counted on the map itself (`what="jobs"`): a city is a badge
+// holding its number of jobs, tapped to narrow the list to it. Where two would
+// overlap the busier keeps its badge and the other is a dot until the map is closer.
+//
 // Drawn on a canvas in the two colours of the page (read off the element, so
 // the theme is followed), and still under reduced motion: the globe holds and
 // a move between views is a cut.
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { ArrowLeft, LocateFixed, Maximize, Minimize, Minimize2, Minus, Plus } from 'lucide-react'
 import { geoCircle, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
+  badgeWidth,
   cityView,
+  countBadges,
   countLine,
   crowdLine,
   globeView,
@@ -64,27 +70,30 @@ import {
 } from '@/lib/community/map'
 import type { GeoPoint } from '@/lib/community/places'
 import { cn } from '@/lib/utils'
+import { buildLayer, seenOf, type MapFrame, type MapLayer } from '@/lib/community/mapDetail'
+import type { SheetFoot } from '@/hooks/useStopSheet'
+import { releaseVelocity } from '@/lib/sheetDrag'
 import { playSound } from '@/lib/soundEngine'
 import { zoomCue } from '@/lib/soundInteractions'
 
 interface Geometry {
-  land: GeoPermissibleObjects
-  lakes: GeoPermissibleObjects
-  borders: GeoPermissibleObjects
+  land: MapLayer
+  lakes: MapLayer
+  borders: MapLayer
 }
 
 interface Detail {
-  regions: GeoPermissibleObjects
-  rivers: GeoPermissibleObjects
+  regions: MapLayer
+  rivers: MapLayer
   towns: readonly StoredTown[]
 }
 
 let geometry: Promise<Geometry> | null = null
 function loadGeometry(): Promise<Geometry> {
   geometry ??= import('@/data/communityMap.json').then(m => ({
-    land: ringsToGeometry(m.default.land),
-    lakes: ringsToGeometry(m.default.lakes),
-    borders: linesToGeometry(m.default.borders),
+    land: buildLayer(ringsToGeometry(m.default.land)),
+    lakes: buildLayer(ringsToGeometry(m.default.lakes)),
+    borders: buildLayer(linesToGeometry(m.default.borders)),
   }))
   return geometry
 }
@@ -92,8 +101,8 @@ function loadGeometry(): Promise<Geometry> {
 let detailGeometry: Promise<Detail> | null = null
 function loadDetail(): Promise<Detail> {
   detailGeometry ??= import('@/data/communityMapDetail.json').then(m => ({
-    regions: linesToGeometry(m.default.regions),
-    rivers: linesToGeometry(m.default.rivers),
+    regions: buildLayer(linesToGeometry(m.default.regions)),
+    rivers: buildLayer(linesToGeometry(m.default.rivers)),
     towns: m.default.towns as unknown as StoredTown[],
   }))
   return detailGeometry
@@ -143,6 +152,14 @@ export interface CommunityMapProps {
   onPickSite?: (id: string) => void
   /** Classes for the zoom controls' corner, to lift them clear of a sheet laid over the map's foot. */
   controlsClassName?: string
+  /** Classes for the Back button's place, out of full screen. */
+  backClassName?: string
+  /**
+   * A sheet lying over the map's foot (hooks/useStopSheet.ts): the map is drawn
+   * centred in what the sheet leaves, followed frame by frame as it is pulled,
+   * and rests while the sheet covers it. The canvas itself never changes size.
+   */
+  foot?: MutableRefObject<SheetFoot>
   /** One place to show, from a popup's View in map; the map flies there and pins it. */
   focus?: MapFocus | null
   /** Back from the place to the city or the globe. */
@@ -188,8 +205,11 @@ const ZOOM_STEP = 2
 const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
+/** A map let go moving faster than this (px/ms) glides on, slowing by half every GLIDE_HALF_MS. */
+const GLIDE_FROM = 0.12
+const GLIDE_HALF_MS = 160
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName, backClassName, foot }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -242,11 +262,17 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     tipShown: false,
     width: 0,
     height: 0,
+    /** How much of the canvas's foot a sheet covers, and whether it covers the map whole. */
+    inset: 0,
+    covered: false,
+    /** The finger's last places, and the glide it leaves the map in. */
+    trace: [] as { t: number; x: number; y: number }[],
+    glide: null as { vx: number; vy: number } | null,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini },
+    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini, foot: full ? undefined : foot },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini, foot: full ? undefined : foot }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -293,6 +319,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     const s = live.current
     const target = focus ? placeView(focus) : home ? cityView(home, radiusKm) : globeView(s.view.lng)
     s.target = target
+    s.glide = null
     setTip(null)
     if (first.current) {
       first.current = false
@@ -337,6 +364,8 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       canvas.style.width = `${s.width}px`
       canvas.style.height = `${s.height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // Sizing a canvas wipes it: drawn again now, or the map blinks for a frame.
+      draw(ctx, s.width, s.height, s)
       s.dirty = true
     }
     resize()
@@ -354,7 +383,14 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       const dt = Math.min(0.1, (now - last) / 1000)
       last = now
       if (!s.visible || document.hidden) return
-      const { home: h, focus: f } = s.props
+      const { home: h, focus: f, foot: sheet } = s.props
+      const inset = sheet?.current.px ?? 0
+      const covered = sheet?.current.covered ?? false
+      if (inset !== s.inset || covered !== s.covered) {
+        s.inset = inset
+        s.covered = covered
+        s.dirty = true
+      }
 
       // The view: a move in progress, else the spinning globe, else still.
       if (s.from && s.to) {
@@ -366,7 +402,16 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           syncRef.current()
         }
         s.dirty = true
-      } else if (!h && !f && !s.drag && !s.pinch && !s.tipShown && s.view.span >= 89.9) {
+      } else if (s.glide) {
+        const { vx, vy } = s.glide
+        const ms = dt * 1000
+        s.view = panView(s.view, vx * ms, vy * ms, radiusPx())
+        const slow = Math.pow(0.5, ms / GLIDE_HALF_MS)
+        s.glide = Math.hypot(vx, vy) * slow < 0.02 ? null : { vx: vx * slow, vy: vy * slow }
+        s.pausedUntil = now + 1500
+        s.dirty = true
+        if (!s.glide) syncRef.current()
+      } else if (!covered && !h && !f && !s.drag && !s.pinch && !s.tipShown && s.view.span >= 89.9) {
         if (!still && now > s.pausedUntil) {
           s.view = { ...s.view, lng: wrapLng(s.view.lng + GLOBE_SPEED * dt) }
           s.dirty = true
@@ -416,11 +461,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const radiusPx = () => Math.min(live.current.width, live.current.height) / 2 - PAD
+  const radiusPx = () => Math.min(live.current.width, live.current.height - live.current.inset) / 2 - PAD
   /** The place under a point of the canvas, or null off the globe. */
   const pointAt = (x: number, y: number): GeoPoint | null => {
     const s = live.current
-    const p = projectionFor(s.view, s.width, s.height).invert?.([x, y])
+    const p = projectionFor(s.view, s.width, s.height, s.inset).invert?.([x, y])
     if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return null
     if (geoDistance(p, [s.view.lng, s.view.lat]) > Math.PI / 2) return null
     return { lng: p[0], lat: p[1] }
@@ -429,6 +474,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   const takeOver = () => {
     const s = live.current
     s.from = s.to = null
+    s.glide = null
     s.dirty = true
     setTip(null)
   }
@@ -491,6 +537,9 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     const s = live.current
     const p = local(e)
     s.pointerType = e.pointerType
+    // A finger down catches a gliding map.
+    s.glide = null
+    s.trace = [{ t: e.timeStamp, ...p }]
     s.pointers.set(e.pointerId, p)
     ;(e.target as Element).setPointerCapture?.(e.pointerId)
     if (s.pointers.size >= 2) {
@@ -526,13 +575,15 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       s.view = panView(s.view, p.x - s.drag.lastX, p.y - s.drag.lastY, radiusPx())
       s.drag.lastX = p.x
       s.drag.lastY = p.y
+      s.trace.push({ t: e.timeStamp, ...p })
+      if (s.trace.length > 12) s.trace = s.trace.slice(-6)
       s.dirty = true
       syncRef.current()
       return
     }
     // A mouse over a city names it (and holds the globe while it does).
     if (e.pointerType === 'mouse') {
-      const i = hitTest(s.tips, p.x, p.y, 14)
+      const i = hitTest(s.tips, p.x, p.y, s.props.what === 'jobs' ? 18 : 14)
       const next = i >= 0 ? s.tips[i] : null
       setTip(t => (t?.title === next?.title && t?.x === next?.x ? t : next))
     }
@@ -544,6 +595,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     if (s.pinch) {
       // One finger left after a pinch carries on as a drag, from where it is.
       s.pinch = null
+      s.trace = []
       const rest = [...s.pointers.values()][0]
       s.drag = rest ? { x: rest.x, y: rest.y, lastX: rest.x, lastY: rest.y, moved: true } : null
       return
@@ -551,6 +603,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     const drag = s.drag
     s.drag = null
     if (!drag || drag.moved) {
+      if (drag && !s.still) {
+        const vx = releaseVelocity(s.trace.map(q => ({ t: q.t, y: q.x })), e.timeStamp)
+        const vy = releaseVelocity(s.trace, e.timeStamp)
+        if (Math.hypot(vx, vy) > GLIDE_FROM) s.glide = { vx, vy }
+      }
       s.lastTap = null
       return
     }
@@ -637,7 +694,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       onKeyDown={onKeyDown}
       className={cn(
         'relative h-[240px] w-full scroll-mt-24 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[280px]',
-        tip?.pick || tip?.site ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
+        tip?.pick || tip?.site || (tip?.mark && onPickMark) ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
         className,
         full && 'fixed inset-0 z-[60] h-[100dvh] rounded-none border-0 sm:h-[100dvh]',
       )}
@@ -674,7 +731,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           onClick={onClearFocus}
           data-testid="community-map-back"
           style={full ? { top: 'max(10px, env(safe-area-inset-top))' } : undefined}
-          className="absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn('absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', !full && backClassName)}
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
           {backTo}
@@ -769,13 +826,25 @@ function easeOut(t: number): number {
   return 1 - Math.pow(1 - t, 3)
 }
 
-function projectionFor(view: MapView, width: number, height: number, pad = PAD) {
-  const radius = Math.min(width, height) / 2 - pad
+function scaleFor(view: MapView, width: number, height: number, inset: number, pad: number) {
+  return viewScale(view, Math.min(width, height - inset) / 2 - pad)
+}
+
+/** How far from the view's middle (degrees) the canvas can show: the whole near side of a globe, a small cap of it up close. */
+function clipFor(scale: number, width: number, height: number, inset: number) {
+  // What a sheet covers isn't drawn, but for a little behind its rounded corners.
+  const corner = Math.hypot(width / 2, (height - inset) / 2) + 24
+  return corner >= scale ? 90 : Math.min(90, (Math.asin(corner / scale) * 180) / Math.PI + 1)
+}
+
+/** The projection for a canvas whose foot is covered by `inset` px: centred in what is left. */
+function projectionFor(view: MapView, width: number, height: number, inset = 0, pad = PAD) {
+  const scale = scaleFor(view, width, height, inset, pad)
   return geoOrthographic()
     .rotate([-view.lng, -view.lat])
-    .scale(viewScale(view, radius))
-    .translate([width / 2, height / 2])
-    .clipAngle(90)
+    .scale(scale)
+    .translate([width / 2, (height - inset) / 2])
+    .clipAngle(clipFor(scale, width, height, inset))
 }
 
 type Trail = { from: GeoPoint; to: GeoPoint; start: number; ms: number }
@@ -789,6 +858,8 @@ type Live = {
   dirty: boolean
   still: boolean
   tips: Tip[]
+  inset: number
+  covered: boolean
   props: {
     cities: readonly MapCity[]
     home: Home | null
@@ -809,6 +880,11 @@ type Live = {
   }
 }
 
+/** Whether a mark is the place itself (its centre may be written a little differently). */
+function isAt(m: GeoPoint, p: GeoPoint): boolean {
+  return Math.abs(m.lat - p.lat) < 0.05 && Math.abs(m.lng - p.lng) < 0.05
+}
+
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
   const { cities, home, radiusKm, marks, what, crowd, selected, strong, sites, focus, geo, detail, graticule, mini } = s.props
   const filledFor = (label: string) => !strong || strong.has(label)
@@ -819,8 +895,12 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const font = style.fontFamily
 
   const view = s.view
-  const projection = projectionFor(view, width, height, mini ? 2 : PAD)
+  const projection = projectionFor(view, width, height, s.inset, mini ? 2 : PAD)
   const path = geoPath(projection, ctx)
+  const scale = projection.scale()
+  const frame: MapFrame = { view, scale, clip: clipFor(scale, width, height, s.inset), x: width / 2, y: (height - s.inset) / 2 }
+  /** A layer into the current path: only what the canvas can show. */
+  const trace = (layer: MapLayer) => path(seenOf(layer, frame, ctx))
   const centre: [number, number] = [view.lng, view.lat]
   const facing = (lng: number, lat: number) => geoDistance([lng, lat], centre) < Math.PI / 2 - 0.02
 
@@ -850,7 +930,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
 
   if (geo) {
     ctx.beginPath()
-    path(geo.land)
+    trace(geo.land)
     ctx.globalAlpha = 0.2
     ctx.fillStyle = ink
     ctx.fill()
@@ -859,7 +939,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
 
     ctx.beginPath()
-    path(geo.lakes)
+    trace(geo.lakes)
     ctx.globalAlpha = 1
     ctx.fillStyle = ground
     ctx.fill()
@@ -874,7 +954,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const near = detail ? Math.max(0, Math.min(1, (DETAIL_FROM - view.span) / (DETAIL_FROM - DETAIL_FULL))) : 0
   if (detail && near > 0) {
     ctx.beginPath()
-    path(detail.rivers)
+    trace(detail.rivers)
     ctx.globalAlpha = near
     ctx.strokeStyle = ground
     ctx.lineWidth = 2
@@ -885,7 +965,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
 
     ctx.beginPath()
-    path(detail.regions)
+    trace(detail.regions)
     ctx.globalAlpha = 0.35 * near
     ctx.setLineDash([3, 3])
     ctx.lineWidth = 0.75
@@ -896,7 +976,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   // Country borders: faint on the globe, plain once zoomed in.
   if (geo) {
     ctx.beginPath()
-    path(geo.borders)
+    trace(geo.borders)
     ctx.globalAlpha = 0.3 + 0.3 * near
     ctx.strokeStyle = ink
     ctx.lineWidth = 0.75 + 0.5 * near
@@ -920,7 +1000,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   // A label beside its dot, to the right or else the left, never over another or off the frame.
   const taken: { x0: number; x1: number; y0: number; y1: number }[] = []
   const free = (b: { x0: number; x1: number; y0: number; y1: number }) =>
-    b.x0 >= 2 && b.x1 <= width - 2 && b.y0 >= 2 && b.y1 <= height - 2 &&
+    b.x0 >= 2 && b.x1 <= width - 2 && b.y0 >= 2 && b.y1 <= height - s.inset - 2 &&
     !taken.some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)
   const place = (text: string, x: number, y: number, gap: number, weight: number, size: number, alpha = 1): boolean => {
     // A tile is too small to name anything.
@@ -945,9 +1025,41 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.strokeStyle = filled ? ground : ink
     ctx.stroke()
   }
-  const ring = (x: number, y: number) => {
+  // Jobs: a city is its count in a badge, smaller on the whole globe, where they crowd.
+  const counted = what === 'jobs' && !mini
+  const badgeH = view.span >= 60 ? 18 : 22
+  const badgeFont = view.span >= 60 ? 11 : 12.5
+  const badge = (x: number, y: number, count: number, filled: boolean) => {
+    const w = badgeWidth(count, badgeH)
     ctx.beginPath()
-    ctx.arc(x, y, 9, 0, Math.PI * 2)
+    ctx.roundRect(x - w / 2, y - badgeH / 2, w, badgeH, badgeH / 2)
+    // An edge in the ground, so a badge stands off the land and off its neighbour.
+    ctx.lineWidth = 4
+    ctx.strokeStyle = ground
+    ctx.stroke()
+    ctx.fillStyle = filled ? ink : ground
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = ink
+    ctx.stroke()
+    ctx.font = `700 ${badgeFont}px ${font}`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = filled ? ground : ink
+    ctx.fillText(String(count), x, y + 0.5)
+  }
+  const badgeBox = (x: number, y: number, count: number) => {
+    const w = badgeWidth(count, badgeH) / 2 + 2
+    return { x0: x - w, x1: x + w, y0: y - badgeH / 2 - 2, y1: y + badgeH / 2 + 2 }
+  }
+  const covered = (x: number, y: number, r: number) => taken.some(b => x + r > b.x0 && x - r < b.x1 && y + r > b.y0 && y - r < b.y1)
+  const ring = (x: number, y: number, count?: number) => {
+    ctx.beginPath()
+    if (count === undefined) ctx.arc(x, y, 9, 0, Math.PI * 2)
+    else {
+      const w = badgeWidth(count, badgeH) + 9
+      ctx.roundRect(x - w / 2, y - badgeH / 2 - 4.5, w, badgeH + 9, badgeH / 2 + 4.5)
+    }
     ctx.strokeStyle = ink
     ctx.lineWidth = 2.5
     ctx.stroke()
@@ -963,7 +1075,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       if (!facing(site.lng, site.lat)) continue
       const p = projection([site.lng, site.lat])
       if (!p) continue
-      shown.push({ site, x: p[0] - 7, y: p[1] + 7 })
+      shown.push({ site, x: p[0] - (counted ? 13 : 7), y: p[1] + (counted ? 13 : 7) })
     }
     for (const { site, x, y } of shown) {
       ctx.beginPath()
@@ -985,15 +1097,52 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     for (const { site, x, y } of shown) place(site.title, x, y, 8, 500, 11, 0.85)
   }
 
+  /** Cities as their counts: the busiest as badges, one that would overlap as a dot, one under a badge left out until the map is closer. */
+  const drawCounts = (list: readonly MapMark[], toName = list.length, pick?: (m: MapMark) => Partial<Tip>) => {
+    const at: { m: MapMark; x: number; y: number; count: number }[] = []
+    for (const m of list) {
+      if (!facing(m.lng, m.lat)) continue
+      const p = projection([m.lng, m.lat])
+      if (p) at.push({ m, x: p[0], y: p[1], count: m.count })
+    }
+    // The city ringed always has its badge.
+    at.sort((a, b) => Number(b.m.label === selected) - Number(a.m.label === selected))
+    const as = countBadges(at, badgeH, taken)
+    at.forEach(({ m, x, y }, i) => {
+      if (as[i] === 'hidden') return
+      s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what), ...(pick ? pick(m) : { mark: m.label }) })
+      taken.push(as[i] === 'badge' ? badgeBox(x, y, m.count) : { x0: x - 5, x1: x + 5, y0: y - 5, y1: y + 5 })
+    })
+    let named = 0
+    at.forEach(({ m, x, y }, i) => {
+      if (as[i] === 'hidden') return
+      if (as[i] === 'badge') {
+        if (m.label === selected) ring(x, y, m.count)
+        badge(x, y, m.count, filledFor(m.label))
+      } else dot(x, y, 3.5, filledFor(m.label))
+      if (named < toName && place(m.label.split(',')[0], x, y, as[i] === 'badge' ? badgeWidth(m.count, badgeH) / 2 + 5 : 8, 600, 12)) named++
+    })
+  }
+
   if (focus) {
     // One place: its pin and name first, then the towns round it for bearings.
     s.tips = []
     const p = projection([focus.lng, focus.lat])
+    const here = counted ? marks.find(m => isAt(m, focus)) : undefined
     if (p) taken.push({ x0: p[0] - 12, x1: p[0] + 12, y0: p[1] - 12, y1: p[1] + 12 })
-    if (p) place(focus.label, p[0], p[1], 16, 700, 15)
+    if (p && counted) {
+      // The place's own count first, then the other cities', each tapped to go to it.
+      const others = marks.filter(m => m !== here)
+      if (here) {
+        taken.push(badgeBox(p[0], p[1], here.count))
+        s.tips.push({ x: p[0], y: p[1], title: here.label, sub: countLine(here.count, what), mark: here.label })
+      }
+      place(focus.label, p[0], p[1], here ? badgeWidth(here.count, badgeH) / 2 + 10 : 16, 700, 15)
+      drawCounts(others)
+    } else if (p) place(focus.label, p[0], p[1], 16, 700, 15)
     // The rest of what is listed, as dots beside the pin, named where they fit.
-    for (const m of marks) {
-      if (Math.abs(m.lat - focus.lat) < 0.05 && Math.abs(m.lng - focus.lng) < 0.05) continue
+    for (const m of counted ? NO_MARKS : marks) {
+      if (isAt(m, focus)) continue
       if (!facing(m.lng, m.lat)) continue
       const q = projection([m.lng, m.lat])
       if (!q) continue
@@ -1011,6 +1160,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
         const q = projection([t.lng, t.lat])
         if (!q) continue
         const r = t.size === 0 ? 2.5 : 2
+        if (counted && covered(q[0], q[1], r + 1)) continue
         if (!place(t.name, q[0], q[1], 6, t.size === 0 ? 500 : 400, t.size === 0 ? 12 : 11, 0.7 * near)) continue
         taken.push({ x0: q[0] - r - 1, x1: q[0] + r + 1, y0: q[1] - r - 1, y1: q[1] + r + 1 })
         ctx.globalAlpha = near
@@ -1019,7 +1169,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
         named++
       }
     }
-    if (p) {
+    if (p && here) {
+      ring(p[0], p[1], here.count)
+      badge(p[0], p[1], here.count, filledFor(here.label))
+    } else if (p) {
       ctx.beginPath()
       ctx.arc(p[0], p[1], 11, 0, Math.PI * 2)
       ctx.strokeStyle = ink
@@ -1032,7 +1185,18 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   }
 
   if (!home) {
-    // The globe: every city a dot, the busiest named, a ring round each that pulses. Zoomed in, more are named.
+    // The globe: every city a dot (or its count), the busiest named, a ring round each that pulses. Zoomed in, more are named.
+    if (counted) {
+      s.tips = []
+      const homes = new Map(cities.map(c => [c.home.label, c.home]))
+      drawCounts(
+        cities.map(c => ({ label: c.home.label, lat: c.home.lat, lng: c.home.lng, count: c.count })),
+        view.span >= 60 ? NAMED_CITIES : view.span >= 25 ? 16 : 40,
+        m => ({ pick: homes.get(m.label) }),
+      )
+      drawSites()
+      return
+    }
     const pulse = s.still ? 0 : (performance.now() % 2400) / 2400
     const hits = cities.map(c => {
       if (!facing(c.home.lng, c.home.lat)) return null
@@ -1041,7 +1205,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     })
     s.tips = []
     hits.forEach((p, i) => {
-      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, what === 'jobs' ? 'jobs' : 'both'), pick: cities[i].home })
+      if (p) s.tips.push({ x: p.x, y: p.y, title: cities[i].home.label, sub: countLine(cities[i].count, 'both'), pick: cities[i].home })
     })
     const toName = view.span >= 60 ? NAMED_CITIES : view.span >= 25 ? 16 : 40
     hits.forEach((p, i) => {
@@ -1069,7 +1233,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     drawSites()
     drawCrowd(ctx, projection, facing, crowd, s, ground, font, mini)
     // Keep the pulse going while the globe is held (by a drag, or a pause after one).
-    if (!s.still) s.dirty = true
+    if (!s.still && !s.covered) s.dirty = true
     return
   }
 
@@ -1095,7 +1259,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const homePt = projection([home.lng, home.lat])
   const homeCity = home.label.split(',')[0]
   const shown: { m: MapMark; x: number; y: number }[] = []
-  for (const m of marks) {
+  for (const m of counted ? NO_MARKS : marks) {
     if (!facing(m.lng, m.lat)) continue
     const p = projection([m.lng, m.lat])
     if (!p) continue
@@ -1104,12 +1268,15 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     taken.push({ x0: p[0] - 5, x1: p[0] + 5, y0: p[1] - 5, y1: p[1] + 5 })
   }
   for (const { m, x, y } of shown) s.tips.push({ x, y, title: m.label, sub: countLine(m.count, what), mark: m.label })
+  const own = marks.find(m => isAt(m, home))
+  const ownBadge = counted ? own : undefined
   if (homePt) {
-    const own = marks.find(m => Math.abs(m.lat - home.lat) < 0.05 && Math.abs(m.lng - home.lng) < 0.05)
     s.tips.push({ x: homePt[0], y: homePt[1], title: homeCity, sub: own ? countLine(own.count, what) : `No ${whatWords(what)} here`, mark: own?.label })
     taken.push({ x0: homePt[0] - 10, x1: homePt[0] + 10, y0: homePt[1] - 10, y1: homePt[1] + 10 })
-    place(homeCity, homePt[0], homePt[1], 14, 700, 14)
+    if (ownBadge) taken.push(badgeBox(homePt[0], homePt[1], ownBadge.count))
+    place(homeCity, homePt[0], homePt[1], ownBadge ? badgeWidth(ownBadge.count, badgeH) / 2 + 10 : 14, 700, 14)
   }
+  if (counted) drawCounts(marks.filter(m => m !== own))
   for (const { m, x, y } of shown) {
     if (m.label === selected) ring(x, y)
     dot(x, y, mini ? 2.5 : 4, filledFor(m.label))
@@ -1125,6 +1292,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       const p = projection([t.lng, t.lat])
       if (!p) continue
       const r = t.size === 0 ? 2.5 : 2
+      if (counted && covered(p[0], p[1], r + 1)) continue
       if (!place(t.name, p[0], p[1], 6, t.size === 0 ? 500 : 400, t.size === 0 ? 12 : 11, 0.7 * near)) continue
       taken.push({ x0: p[0] - r - 1, x1: p[0] + r + 1, y0: p[1] - r - 1, y1: p[1] + r + 1 })
       ctx.globalAlpha = near
@@ -1134,7 +1302,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     }
   }
 
-  if (homePt) {
+  if (homePt && ownBadge) {
+    ring(homePt[0], homePt[1], ownBadge.count)
+    badge(homePt[0], homePt[1], ownBadge.count, filledFor(ownBadge.label))
+  } else if (homePt) {
     ctx.beginPath()
     ctx.arc(homePt[0], homePt[1], mini ? 6 : 9, 0, Math.PI * 2)
     ctx.strokeStyle = ink

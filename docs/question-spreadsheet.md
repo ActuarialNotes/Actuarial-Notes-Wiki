@@ -93,7 +93,10 @@ syllabi). Those two banks open the same pane under a profile of their own (below
   column A under its caption (the bold line the bank writes above it), a blank row between tables,
   numbers as numbers in the format they were printed in: `\$1,709,000` is 1709000 shown as
   `$1,709,000` (`questionWorkbook` in `lib/questionSheet.ts`). A lead-in that names nothing ("Given the
-  following information:") isn't a caption. A heading longer than 16 characters wraps onto more lines
+  following information:") isn't a caption. A cell can't typeset math, so TeX is read out as the
+  symbols it draws, `${}_{10}p_x^{00}$` as ₁₀pₓ⁰⁰ (`plainText` over `latexToText` in
+  `lib/latexText.ts`, which the page descriptions use too), and a figure keeps its printed decimals
+  (6.5690). A heading longer than 16 characters wraps onto more lines
   rather than widening its column past 130px (`columnWidths`, `rowHeights`). The cells are set in the
   app's own face: Fortune-sheet drew a cell with no font in Times New Roman, the first of its list,
   which `lib/sheetFont.ts` replaces with the system face (for the Projects workspace's sheet too). The cells are read off the question

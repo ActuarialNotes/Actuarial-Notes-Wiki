@@ -587,8 +587,8 @@ before touching that area**:
   disappears and never counts nothing.
   The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
   open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
-  full screen, with **one list** beside it (a column on a wide screen, a sheet with a handle over the
-  globe's foot on a phone; redesigned 2026-12-20). A city is filled on the globe when one of its postings
+  full screen, with **one list** beside it (a column on a wide screen, on a phone a sheet over the
+  globe's foot that rests at three stops, `hooks/useStopSheet.ts`; redesigned 2026-12-20). A city is filled on the globe when one of its postings
   names only exams the reader has passed (`strong`); a city tapped narrows the list to it, and a row
   pointed at rings its city. **The reader's city** is the button at the top left, with its flag: any
   city, with a posting or not (`lib/jobCityList.ts` over `data/jobCities.json`, written by
@@ -597,12 +597,12 @@ before touching that area**:
   (`isNearby`) has a bar down its row's left edge and its distance filled. **The search** is a
   button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
   (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
-  (`?remote=1`), **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a
-  province or state — `regionOf` — and a company, riding the address); then the tabs **All / Saved /
+  (`?remote=1`), **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a location —
+  country, province or state, `regionCounts` — and a company, counted over the list it opens on, a tapped city's included, riding the address); then the tabs **All / Saved /
   Applied** (`?list=`) and the sort, Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
-  posting in the list's place (`?job=<id>`): the city's photo (`lib/jobMedia.ts`: `public/job-photos/` by
-  `scripts/job-city-photos.mjs`, `public/job-logos/`), a **Your exams** card with the way to the exam left,
+  posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,
+  `public/job-photos/` by `scripts/job-city-photos.mjs`, are on a city's list only), a **Your exams** card with the way to the exam left,
   its facts, and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
   are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
   posting, the later change winning, a removal kept as a record). Each row prints the
@@ -1704,7 +1704,7 @@ Other important `lib/` modules:
   for the whole app, so a concept opened outside the wiki (the search, Today, Flashcards, a
   tool) is closed when the reader goes to another page (`closeIfLeft`, called from `App.tsx` on
   every change of path); without it the popup came up again over the next page that mounts it.
-- `sheetDrag.ts` — **a sheet's handle**: the line at the top of every sheet (`components/ui/SheetHandle.tsx`)
+- `sheetDrag.ts` — (also the stops of a sheet that is never closed, `hooks/useStopSheet.ts`, Jobs) **a sheet's handle**: the line at the top of every sheet (`components/ui/SheetHandle.tsx`)
   is dragged up to make the sheet taller and down to make it shorter, and pulled past its smallest
   size (or flicked) to close it. `hooks/useDragToClose.ts` is the one hook: `Popup`, `InfoSheet` and
   the tools' value sheet use it below `sm`; the concept reader, the PDF reader and Fix mistakes

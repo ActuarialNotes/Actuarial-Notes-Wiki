@@ -20,7 +20,7 @@
 // `lib/jobs.ts` and `lib/jobsDiscover.ts`; the map is the Community globe
 // (components/community/CommunityMap.tsx), drawn with `what="jobs"`.
 
-import { Fragment, useContext, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useContext, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDownUp, BadgeCheck, Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { CommunityMap, type MapFocus, type MapSite } from '@/components/community/CommunityMap'
@@ -36,6 +36,10 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { SellerLogo } from '@/components/store/SellerLogo'
 import { JOB_PLACES } from '@/data/jobPlaces'
 import { useBack } from '@/hooks/useBack'
+import { usePagedList } from '@/hooks/usePagedList'
+import { useStopSheet } from '@/hooks/useStopSheet'
+import { ShowMore } from '@/components/ShowMore'
+import type { SheetStop } from '@/lib/sheetDrag'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { useJobsFeed } from '@/hooks/useJobsFeed'
@@ -48,8 +52,8 @@ import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
-  AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
+  AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
+  placeCountries, placesCountry, postedLabel, placeInRegion, regionCounts, postingFrom, postingsCount, readJobFilter, tagPieces, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
   type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
@@ -73,7 +77,7 @@ function bodyOf(examKey: string | null): string | null {
 const MAP_BUTTON_ON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-pick text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-/** A city's photo across the top of a popup, its credit small beneath it, linked to the file on Commons. */
+/** A city's photo across the top of its own list (never on a posting), its credit small beneath it, linked to the file on Commons. */
 function CityPhoto({ photo, city }: { photo: JobCityPhoto; city: string }) {
   return (
     <figure className="-mt-1 flex flex-col gap-1" data-testid="jobs-city-photo">
@@ -129,15 +133,30 @@ function TagLinks({ pieces }: { pieces: ReturnType<typeof tagPieces> }) {
   )
 }
 
-/** The filter: one level, practice area, province or state and company, each choice with how many postings it would leave. */
-function FilterPopup({ jobs, sources, filter, onChange, onClose, suggestion, auto, because }: {
-  jobs: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void
+/** The Location row's value while the list is on one city, which is not a region of the filter's. */
+const IN_CITY = 'city'
+
+/**
+ * The filter: one level, practice area, location and company, each choice with
+ * how many postings it would leave **of the list it was opened over**. `pool`
+ * is what Remote, Ready for me and the search leave; with a city tapped on the
+ * globe the level, area and company are that city's own, and Location says the
+ * city and is the way out of it.
+ */
+function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCity, onClose, suggestion, auto, because }: {
+  pool: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void
+  /** The city the list is narrowed to, and the country being looked at, which leads the locations. */
+  city: { label: string; country: string } | null; country: string | null; onLeaveCity: () => void
   /** What the reader's exams suggest, and whether the filter on screen is still that suggestion. */
   suggestion: JobFilter | null; auto: boolean; because: string
 }) {
   const same = (a: JobFilter, b: JobFilter) => a.level === b.level && a.area === b.area && a.region === b.region && (a.company ?? null) === (b.company ?? null)
+  const jobs = city ? jobsIn(pool, city.label) : pool
   const counts = filterCounts(jobs, filter)
-  const regions = regionCounts(jobs, filter)
+  const choices = choicesIn(jobs)
+  const levels = (Object.keys(LEVEL_LABEL) as JobLevel[]).filter(l => choices.levels.includes(l) || filter.level === l)
+  const areas = (Object.keys(AREA_LABEL) as JobArea[]).filter(a => choices.areas.includes(a) || filter.area === a)
+  const regions = regionCounts(pool, filter, country)
   const companies = companyCounts(jobs, filter)
   // Each company led by its logo, read off one of its postings.
   const companyLogo = (company: string) => {
@@ -165,30 +184,35 @@ function FilterPopup({ jobs, sources, filter, onChange, onClose, suggestion, aut
           )}
         </div>
       )}
-      <section className="flex flex-col gap-2">
+      {levels.length > 0 && <section className="flex flex-col gap-2">
         <h3 className="px-1 text-[17px] font-bold">Level</h3>
         <div className="flex flex-wrap gap-2">
           {chip(filter.level === null, 'Any', null, () => onChange({ ...filter, level: null }), 'jobs-level-any')}
-          {(Object.keys(LEVEL_LABEL) as JobLevel[]).map(l => chip(filter.level === l, LEVEL_LABEL[l], counts.level[l], () => onChange({ ...filter, level: l }), `jobs-level-${l}`))}
+          {levels.map(l => chip(filter.level === l, LEVEL_LABEL[l], counts.level[l], () => onChange({ ...filter, level: l }), `jobs-level-${l}`))}
         </div>
-      </section>
-      <section className="flex flex-col gap-2">
+      </section>}
+      {areas.length > 0 && <section className="flex flex-col gap-2">
         <h3 className="px-1 text-[17px] font-bold">Practice area</h3>
         <div className="flex flex-wrap gap-2">
           {chip(filter.area === null, 'Any', null, () => onChange({ ...filter, area: null }), 'jobs-area-any')}
-          {(Object.keys(AREA_LABEL) as JobArea[]).map(a => chip(filter.area === a, AREA_LABEL[a], counts.area[a], () => onChange({ ...filter, area: a }), `jobs-area-${a}`))}
+          {areas.map(a => chip(filter.area === a, AREA_LABEL[a], counts.area[a], () => onChange({ ...filter, area: a }), `jobs-area-${a}`))}
         </div>
-      </section>
-      {regions.length > 0 && (
+      </section>}
+      {(regions.length > 0 || city) && (
         <section className="flex flex-col gap-2">
           <FoldPicker
-            name="Province or state"
-            value={filter.region}
+            name="Location"
+            value={city ? IN_CITY : filter.region}
             options={[
-              { value: null, label: everywhere, count: filterJobs(jobs, { ...filter, region: null }).length },
+              { value: null, label: everywhere, count: filterJobs(pool, { ...filter, region: null }).length },
+              ...(city ? [{ value: IN_CITY, label: foldLabel(flag(city.country), city.label), count: shown }] : []),
               ...regions.map(r => ({ value: r.region, label: foldLabel(flag(r.region.slice(0, 2)), r.name), count: r.count })),
             ]}
-            onPick={region => onChange({ ...filter, region })}
+            onPick={region => {
+              if (region === IN_CITY) return
+              if (city) onLeaveCity()
+              onChange({ ...filter, region })
+            }}
             testId="jobs-region"
           />
         </section>
@@ -224,8 +248,8 @@ function countryChoices(reader: string): string[] {
 
 /**
  * One choice as one row: the choice made, and a tap unfolds every option under
- * it, each with its count. Where to look's country and the filter's province
- * or state use it: a row of chips scrolled sideways hid most of them off the
+ * it, each with its count. Where to look's country and the filter's location
+ * and company use it: a row of chips scrolled sideways hid most of them off the
  * edge of a phone.
  */
 interface FoldOption { value: string | null; label: ReactNode; count: number }
@@ -323,11 +347,13 @@ function HeadOfficesPopup({ site, jobs, cityJobs, onSearch, onCity, onClose }: {
 }
 
 /** The Head offices tab: every head office as a row, searched, narrowed to a country, the nearest first. */
-function HeadOfficesList({ hqs, near, jobCounts, onPick }: {
+function HeadOfficesList({ hqs, near, jobCounts, onPick, onSearch }: {
   hqs: readonly EmployerHq[] | null
   near: JobsNear | null
   jobCounts: ReadonlyMap<string, number>
   onPick: (hq: EmployerHq) => void
+  /** The search field taken up: a phone's keyboard is about to cover the lower half. */
+  onSearch: () => void
 }) {
   const [q, setQ] = useState('')
   const [country, setCountry] = useState<string | null>(null)
@@ -344,6 +370,7 @@ function HeadOfficesList({ hqs, near, jobCounts, onPick }: {
             type="search"
             value={q}
             onChange={e => setQ(e.target.value)}
+            onFocus={onSearch}
             placeholder="Company, city or country"
             className="h-full min-w-0 flex-1 bg-transparent text-base outline-none"
             data-testid="jobs-hq-search"
@@ -554,11 +581,6 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
   )
 }
 
-/** The phone's sheet: the list's head alone, half the screen, or nearly all of it. */
-type SheetSize = 'peek' | 'half' | 'full'
-const SHEET_PEEK_PX = 132
-const SHEET_FULL_GAP_PX = 56
-
 /** Wide enough for the list beside the globe (Tailwind's `lg`). */
 function useWide(): boolean {
   const query = '(min-width: 1024px)'
@@ -672,7 +694,7 @@ function YourExams({ job, fit, exams }: { job: JobPosting; fit: JobFit; exams: R
 }
 
 /**
- * One posting, in the list's place: the city, who it is from, the reader's
+ * One posting, in the list's place: who it is from, the reader's
  * exams against it, what its words ask for, and the way out as the one filled
  * button at the foot. Back from the source, the reader is asked whether they
  * applied. Nothing here is more than the feed keeps (docs/jobs.md).
@@ -685,8 +707,6 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
   const now = useMemo(() => new Date(), [])
   const [ask, setAsk] = useState(false)
   const from = postingFrom(job, sources)
-  const city = job.places[0]?.label ?? null
-  const photo = city ? cityPhoto(city) : null
   const pieces = gone ? [] : tagPieces(job.tags)
   const area = !gone && job.tags.area ? AREA_LABEL[job.tags.area] : null
   // "2+ exams", then the exams it names ("Exam 6" names no one guide, so it stays text).
@@ -714,8 +734,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
         </button>
       </div>
       {/* Children keep their height: a flex child with overflow-hidden (the facts card) would otherwise be squeezed to fit. */}
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 [&>*]:shrink-0">
-        {photo && city && <CityPhoto photo={photo} city={city} />}
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4 [&>*]:shrink-0" data-sheet-scroll>
         <div className="flex items-start gap-3" data-testid="job-page">
           <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-0.5">
@@ -870,8 +889,8 @@ export default function Jobs() {
     if (feed.status === 'ready' && feed.jobs.length > 0) saveSeenJobs(seenAfter(feed.jobs, seenBefore))
   }, [feed.status, feed.jobs, seenBefore])
 
-  // The globe: with a province or state chosen, only its cities are marked (a posting in two places keeps its other city off the map).
-  const cities = useMemo(() => jobCities(shown).filter(c => !filter.region || regionOf({ label: c.home.label, country: c.home.country ?? '' }) === filter.region), [shown, filter.region])
+  // The globe: with a location chosen, only its cities are marked (a posting in two places keeps its other city off the map).
+  const cities = useMemo(() => jobCities(shown).filter(c => !filter.region || placeInRegion({ label: c.home.label, country: c.home.country ?? '' }, filter.region)), [shown, filter.region])
   // The cities with a posting the reader has every exam for: filled on the globe.
   const strong = useMemo(() => withExams ? new Set(readyJobs(shown, exams).flatMap(j => j.places.map(p => p.label))) : null, [shown, exams, withExams])
   // Every city with a posting: first in the city popup, each with its count.
@@ -884,38 +903,14 @@ export default function Jobs() {
   const [readerCountry] = useCopyCountry()
   const gap = useMemo(() => countryWithoutPostings(feed.jobs, JOB_PLACES, nearCountry ?? readerCountry), [feed.jobs, nearCountry, readerCountry])
 
-  // The phone's sheet over the globe's foot.
-  const [sheet, setSheet] = useState<SheetSize>('half')
+  // The phone's sheet over the globe's foot (hooks/useStopSheet.ts): the list's head alone, half the screen, or all of it under the title.
+  const [sheet, setSheet] = useState<SheetStop>('half')
   const frameRef = useRef<HTMLDivElement>(null)
-  const [dragPx, setDragPx] = useState<number | null>(null)
-  const drag = useRef<{ y: number; h: number; moved: boolean } | null>(null)
-  const sheetPx = (size: SheetSize) => {
-    const h = frameRef.current?.clientHeight ?? 700
-    return size === 'peek' ? SHEET_PEEK_PX : size === 'half' ? Math.round(h * 0.5) : h - SHEET_FULL_GAP_PX
-  }
-  const onHandleDown = (e: React.PointerEvent) => {
-    ;(e.target as Element).setPointerCapture?.(e.pointerId)
-    drag.current = { y: e.clientY, h: sheetPx(sheet), moved: false }
-  }
-  const onHandleMove = (e: React.PointerEvent) => {
-    const d = drag.current
-    if (!d) return
-    if (Math.abs(e.clientY - d.y) > 4) d.moved = true
-    if (d.moved) setDragPx(Math.max(SHEET_PEEK_PX, Math.min(sheetPx('full'), d.h - (e.clientY - d.y))))
-  }
-  const onHandleUp = () => {
-    const d = drag.current
-    drag.current = null
-    if (!d) return
-    if (!d.moved) { setSheet(s => (s === 'peek' ? 'half' : s === 'half' ? 'full' : 'half')); return }
-    const at = dragPx ?? d.h
-    const nearest = (['peek', 'half', 'full'] as const).reduce((best, size) => (Math.abs(sheetPx(size) - at) < Math.abs(sheetPx(best) - at) ? size : best), 'half' as SheetSize)
-    setDragPx(null)
-    setSheet(nearest)
-  }
-  const sheetHeight = dragPx !== null ? `${dragPx}px` : sheet === 'peek' ? `${SHEET_PEEK_PX}px` : sheet === 'half' ? '50%' : `calc(100% - ${SHEET_FULL_GAP_PX}px)`
-  // The globe keeps the screen above the sheet, and stays where it was under a sheet pulled all the way up.
-  const mapBottom = wide ? '0px' : sheet === 'peek' && dragPx === null ? `${SHEET_PEEK_PX}px` : '50%'
+  const panelRef = useRef<HTMLElement>(null)
+  const mapRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLDivElement>(null)
+  /** Up from its head, so that what was just asked for can be seen; a taller sheet stays. */
+  const showList = () => setSheet(s => (s === 'peek' ? 'half' : s))
 
   // The list's place: one city tapped on the globe, or everywhere.
   const [scope, setScope] = useState<string | null>(null)
@@ -928,13 +923,15 @@ export default function Jobs() {
     setScope(label)
     if (city) setFocus({ lat: city.home.lat, lng: city.home.lng, label })
     if (list.tab !== 'all' || hqTab) setParams(p => jobsTab(p, 'all'), { replace: true })
-    if (!wide && sheet === 'peek') setSheet('half')
+    showList()
     toTop()
   }
   // A head office picked in the list: the globe turns to its city and the city's head offices open.
   const pickHq = (hq: EmployerHq) => {
     setFocus({ lat: hq.lat, lng: hq.lng, label: hq.city })
     setHqSite(hq.city)
+    // Back from the popup, the city is on the part of the globe the sheet leaves.
+    if (!wide) setSheet('half')
   }
   const clearScope = () => { setScope(null); setFocus(null); toTop() }
 
@@ -958,9 +955,10 @@ export default function Jobs() {
   const scoped = scope ? jobsIn(shown, scope) : shown
   const byId = useMemo(() => new Map(feed.jobs.map(j => [j.id, j])), [feed.jobs])
   const keptRows = (status: 'saved' | 'applied') => savedList(saved, status).map(r => ({ job: byId.get(r.id) ?? savedAsPosting(r), gone: feed.status === 'ready' && !byId.has(r.id) }))
-  const rows = list.tab === 'all'
-    ? sortJobs(scoped, sort, { exams, fresh: freshIds, near }).map(job => ({ job, gone: false }))
-    : keptRows(list.tab)
+  const sorted = useMemo(() => sortJobs(scope ? jobsIn(shown, scope) : shown, sort, { exams, fresh: freshIds, near }).map(job => ({ job, gone: false })), [shown, scope, sort, exams, freshIds, near])
+  const rows = list.tab === 'all' ? sorted : keptRows(list.tab)
+  // Hundreds of postings, a page at a time: the next is added as the foot nears.
+  const paged = usePagedList(rows, `jobs:${JSON.stringify([list.tab, scope, sort, deferredQuery, list.ready, list.remote, filter])}`)
   const tabCount: Record<JobTab, number> = { all: scoped.length, saved: savedList(saved, 'saved').length, applied: savedList(saved, 'applied').length }
   const now = useMemo(() => new Date(), [])
   const kmOf = (job: JobPosting) => (near ? jobDistance(job, near) : null)
@@ -975,12 +973,42 @@ export default function Jobs() {
   const jobId = params.get('job')
   const keptOpen = jobId && !byId.has(jobId) && saved[jobId] && saved[jobId].status !== 'removed' ? saved[jobId] : null
   const openJob = jobId ? byId.get(jobId) ?? (keptOpen ? savedAsPosting(keptOpen) : null) : null
+  // A posting is read on a full sheet; closed, however that is done, the sheet
+  // and the list go back to where they were left.
+  const reading = openJob !== null
+  const listAt = useRef(0)
+  const stopBefore = useRef<SheetStop | null>(null)
+  useLayoutEffect(() => {
+    if (reading) {
+      stopBefore.current = sheet
+      setSheet('full')
+      return
+    }
+    if (stopBefore.current === null) return
+    setSheet(stopBefore.current)
+    stopBefore.current = null
+    listRef.current?.scrollTo({ top: listAt.current })
+  }, [reading]) // eslint-disable-line react-hooks/exhaustive-deps
+  const foot = useStopSheet({
+    enabled: !wide, frame: frameRef, panel: panelRef, behind: mapRef, top: titleRef, stop: sheet, onStop: setSheet,
+    content: reading ? 'job' : hqTab ? 'hq' : 'jobs',
+  })
+
+  // On a phone the search has the keyboard under it, so its results take the whole sheet, right below the field.
+  const openSearch = () => {
+    setSearching(true)
+    setSheet('full')
+    // It searches the jobs, so the head offices give up the list (and stay on the globe).
+    if (hqTab) setParams(p => jobsTab(p, list.tab), { replace: true })
+  }
+  const closeSearch = () => { setQuery(''); setList({ q: '' }); setSearching(false); setSheet(s => (s === 'full' ? 'half' : s)) }
+
   const showJob = (job: JobPosting) => {
     const next = new URLSearchParams(params)
     next.set('job', job.id)
     pushed.current = true
+    listAt.current = listRef.current?.scrollTop ?? 0
     setParams(next)
-    if (!wide) setSheet('full')
     const city = job.places[0]
     if (city) setFocus({ lat: city.lat, lng: city.lng, label: city.label })
   }
@@ -994,6 +1022,13 @@ export default function Jobs() {
 
   const scopeCity = scope ? cities.find(c => c.home.label === scope) ?? allCities.find(c => c.home.label === scope) ?? null : null
   const scopeCountry = scopeCity?.home.country ?? null
+  // The filter is held against the list it opens over: what Remote, Ready for me and the search leave, before the filter itself.
+  const filterPool = useMemo(() => {
+    if (open !== 'filter') return []
+    const matched = matchJobs(feed.jobs, deferredQuery)
+    const ready = list.ready ? readyJobs(matched, exams) : matched
+    return list.remote ? remoteJobs(ready) : ready
+  }, [open, feed.jobs, deferredQuery, list.ready, list.remote, exams])
   const countLine = feed.status === 'ready'
     ? [list.remote ? (shown.length ? `${shown.length} remote ${shown.length === 1 ? 'job' : 'jobs'}` : '') : postingsCount(shown.length, cities.length, remote.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || list.ready || list.remote || deferredQuery ? 'No jobs match.' : '')
     : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''
@@ -1003,11 +1038,11 @@ export default function Jobs() {
 
   const panel = (
     <aside
+      ref={panelRef}
       aria-label="Jobs list"
       className={wide
         ? 'flex h-full w-[420px] shrink-0 flex-col border-l-[1.5px] border-foreground bg-background'
-        : 'absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-[22px] border-t-[1.5px] border-foreground bg-background shadow-[0_-8px_24px_rgba(0,0,0,0.08)]'}
-      style={wide ? undefined : { height: sheetHeight, transition: dragPx !== null ? 'none' : 'height 220ms var(--paper-ease, ease)' }}
+        : 'absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-hidden rounded-t-[22px] border-t-[1.5px] border-foreground bg-background shadow-[0_-8px_24px_rgba(0,0,0,0.08)]'}
       data-testid="jobs-panel"
       data-sheet={wide ? undefined : sheet}
       data-no-swipe
@@ -1015,10 +1050,8 @@ export default function Jobs() {
       {!wide && (
         <button
           type="button"
-          onPointerDown={onHandleDown}
-          onPointerMove={onHandleMove}
-          onPointerUp={onHandleUp}
-          onPointerCancel={onHandleUp}
+          onClick={() => setSheet(s => (s === 'half' ? 'full' : 'half'))}
+          data-sheet-handle
           aria-label={sheet === 'full' ? 'Make the list shorter' : 'Make the list taller'}
           className="flex h-6 w-full shrink-0 touch-none items-center justify-center"
           data-testid="jobs-sheet-handle"
@@ -1041,7 +1074,7 @@ export default function Jobs() {
         />
       ) : (
         <>
-          <div className={`flex shrink-0 flex-col gap-3 px-4 pb-3 ${wide ? 'pt-5' : 'pt-1'}`}>
+          <div className={`flex shrink-0 flex-col gap-3 px-4 pb-3 ${wide ? 'pt-5' : 'pt-1'}`} data-sheet-head>
             {feed.jobs.length > 0 && !hqTab && (
               <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
                 {(remote.length > 0 || list.remote) && (
@@ -1097,8 +1130,8 @@ export default function Jobs() {
               )}
             </div>
           </div>
-          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto border-t border-border" data-testid="jobs-list">
-            {hqTab ? <HeadOfficesList hqs={hqs} near={near} jobCounts={hqJobCounts} onPick={pickHq} /> : <>
+          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-border" data-sheet-scroll data-testid="jobs-list">
+            {hqTab ? <HeadOfficesList hqs={hqs} near={near} jobCounts={hqJobCounts} onPick={pickHq} onSearch={() => setSheet('full')} /> : <>
             {list.tab === 'all' && scope && (
               <div className="flex flex-col gap-2 px-4 pt-3" data-testid="jobs-scope">
                 {scopeCity && cityPhoto(scopeCity.home.label) && <CityPhoto photo={cityPhoto(scopeCity.home.label)!} city={scopeCity.home.label} />}
@@ -1127,7 +1160,7 @@ export default function Jobs() {
             )}
             {rows.length > 0 && (
               <div className="py-1" data-testid="jobs-rows">
-                {rows.map(({ job, gone }) => (
+                {paged.shown.map(({ job, gone }) => (
                   <PostingRow
                     key={job.id}
                     job={job}
@@ -1144,6 +1177,7 @@ export default function Jobs() {
                     onPoint={on => { if (wide) setPointed(on ? job.places[0]?.label ?? null : null) }}
                   />
                 ))}
+                <ShowMore nextSize={paged.nextSize} remaining={paged.remaining} noun="jobs" onShowMore={paged.showMore} auto />
               </div>
             )}
             {feed.status !== 'loading' && rows.length === 0 && (
@@ -1178,7 +1212,8 @@ export default function Jobs() {
       style={{ bottom: 'var(--place-bar-height, 0px)' }}
       data-testid="jobs-map"
     >
-      <div className="absolute inset-x-0 top-0 lg:relative lg:inset-auto lg:min-w-0 lg:flex-1" style={wide ? undefined : { bottom: mapBottom }}>
+      {/* On a phone the globe is the whole screen, under the sheet; what floats over its foot stands on the sheet's edge (`--sheet-foot`). */}
+      <div ref={mapRef} className="absolute inset-0 lg:relative lg:inset-auto lg:min-w-0 lg:flex-1">
         <CommunityMap
           cities={cities}
           home={near ? { label: near.label, lat: near.lat, lng: near.lng } : null}
@@ -1193,19 +1228,22 @@ export default function Jobs() {
           strong={strong}
           sites={sites}
           onPickSite={setHqSite}
+          foot={foot}
+          controlsClassName="bottom-[calc(var(--sheet-foot,0px)+10px)]"
+          backClassName={wide ? undefined : 'left-5 top-[calc(max(12px,env(safe-area-inset-top))+48px)] h-10 text-[15px]'}
           className="h-full rounded-none border-0 sm:h-full"
         />
 
-        {/* Top left, over the globe (under the globe's own Back while it is on one city): the way back and the title, the reader's city, the count. */}
-        <div className={`pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 px-5 ${focus ? 'pt-[max(56px,calc(env(safe-area-inset-top)+44px))]' : 'pt-[max(12px,env(safe-area-inset-top))]'}`}>
-          <div className={`pointer-events-auto flex items-center gap-1 ${searchOpen && !focus ? 'invisible' : ''}`}>
+        {/* Top left, over the globe: the way back and the title, the reader's city, the count. While the globe is on one city its own Back takes the city's place on a phone (so nothing moves), and stands above the title on a wide screen. */}
+        <div className={`pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 px-5 ${focus && wide ? 'pt-[max(56px,calc(env(safe-area-inset-top)+44px))]' : 'pt-[max(12px,env(safe-area-inset-top))]'}`}>
+          <div ref={titleRef} className={`pointer-events-auto flex items-center gap-1 ${searchOpen && !(focus && wide) ? 'invisible' : ''}`}>
             <HeaderBack back={back} testId="jobs-back" />
             <h1 className="text-[28px] font-bold tracking-tight">Jobs</h1>
           </div>
           <button
             type="button"
             onClick={() => setOpen('city')}
-            className="pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full border-[1.5px] border-foreground bg-background pl-3 pr-2.5 text-[15px] font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={`pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full border-[1.5px] border-foreground bg-background pl-3 pr-2.5 text-[15px] font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${focus && !wide ? 'invisible' : ''}`}
             data-testid="jobs-city"
             aria-haspopup="dialog"
             aria-label={near ? `Your city: ${near.label}. Change it` : 'Choose your city'}
@@ -1229,13 +1267,18 @@ export default function Jobs() {
               type="search"
               autoFocus={searching}
               value={query}
-              onChange={e => { setQuery(e.target.value); if (!wide && sheet === 'peek') setSheet('half') }}
-              onKeyDown={e => { if (e.key === 'Escape') { setQuery(''); setList({ q: '' }); setSearching(false) } }}
+              onChange={e => { setQuery(e.target.value); showList() }}
+              onKeyDown={e => {
+                if (e.key === 'Escape') closeSearch()
+                // Searched: the keyboard goes, and the globe shows where the results are.
+                if (e.key === 'Enter' && !wide) { e.currentTarget.blur(); setSheet('half') }
+              }}
+              enterKeyHint="search"
               placeholder="Title, company, city or exam"
               className="h-full min-w-0 flex-1 bg-transparent text-base outline-none [&::-webkit-search-cancel-button]:hidden"
               data-testid="jobs-search"
             />
-            <button type="button" onClick={() => { setQuery(''); setList({ q: '' }); setSearching(false) }} aria-label="Close the search" className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-foreground/5" data-testid="jobs-search-close">
+            <button type="button" onClick={closeSearch} aria-label="Close the search" className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-foreground/5" data-testid="jobs-search-close">
               <X className="h-4 w-4" aria-hidden />
             </button>
           </label>
@@ -1243,7 +1286,7 @@ export default function Jobs() {
           <>
           <button
             type="button"
-            onClick={() => { setParams(p => writeHqLayer(p, hqOn ? null : 'list'), { replace: true }); if (!hqOn) { if (!wide && sheet === 'peek') setSheet('half'); toTop() } }}
+            onClick={() => { setParams(p => writeHqLayer(p, hqOn ? null : 'list'), { replace: true }); if (!hqOn) { setSheet('half'); toTop() } }}
             aria-pressed={hqOn}
             aria-label="Head offices"
             title={hqOn ? 'Hide head offices' : 'Show head offices'}
@@ -1252,20 +1295,20 @@ export default function Jobs() {
           >
             <Building2 className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
           </button>
-          <button type="button" onClick={() => setSearching(true)} aria-label="Search jobs" title="Search jobs" className={`${MAP_BUTTON} absolute right-[54px] top-2.5`} data-testid="jobs-search-open">
+          <button type="button" onClick={openSearch} aria-label="Search jobs" title="Search jobs" className={`${MAP_BUTTON} absolute right-[54px] top-2.5`} data-testid="jobs-search-open">
             <Search className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
           </button>
           </>
         )}
 
         {feed.status === 'loading' && (
-          <div className="pointer-events-none absolute inset-0 grid place-items-center">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[var(--sheet-foot,0px)] top-0 grid place-items-center">
             <LoadingMark />
           </div>
         )}
 
         {/* On the globe: what a filled dot means, and what a diamond is. */}
-        <div className="pointer-events-none absolute bottom-3 left-4 flex flex-col gap-1 text-sm font-medium">
+        <div className="pointer-events-none absolute bottom-[calc(var(--sheet-foot,0px)+12px)] left-4 flex flex-col gap-1 text-sm font-medium">
           {sites.length > 0 && (
             <span className="flex items-center gap-1.5 whitespace-nowrap" data-testid="jobs-hq-legend">
               <span aria-hidden className="mx-[1.5px] h-[9px] w-[9px] rotate-45 bg-foreground" />
@@ -1285,7 +1328,12 @@ export default function Jobs() {
 
       {open === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} near={scopeCountry ?? nearCountry} gap={gap} onClose={() => setOpen(null)} />}
       {open === 'filter' && (
-        <FilterPopup jobs={feed.jobs} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
+        <FilterPopup
+          pool={filterPool}
+          city={scope && list.tab === 'all' ? { label: scope, country: scopeCountry ?? '' } : null}
+          country={scopeCountry ?? filter.region?.slice(0, 2) ?? nearCountry}
+          onLeaveCity={clearScope}
+          sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
       )}
       {openSite && (
         <HeadOfficesPopup

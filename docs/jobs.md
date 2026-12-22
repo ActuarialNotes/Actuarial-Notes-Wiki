@@ -146,12 +146,33 @@ dropped before the answer is sent), or the same title, employer and place.
 ## On screen
 
 The globe is the screen, and **one list** sits beside it: a column on the right of a wide screen,
-and on a phone a sheet over the globe's foot, pulled up or down by its handle (the list's head
-alone, half the screen, or nearly all of it). Redesigned 2026-12-20, replacing a row of nine
+and on a phone a sheet over the globe's foot ("The sheet on a phone" below). Redesigned 2026-12-20, replacing a row of nine
 floating buttons that each opened a popup; simplified the same day: nothing floats over the globe's
 foot, the search is a button at the top right, and the reader's city is chosen at the top left.
 
-- **The globe** marks every city with a posting. Where the reader has exams, a city is **filled**
+**The sheet on a phone** (rebuilt 2026-12-22, `hooks/useStopSheet.ts` over `sheetStops` /
+`stopOnRelease` / `springAt` in `lib/sheetDrag.ts`):
+
+- **Three stops.** *Peek* is the list's own head, measured, so no row is ever cut through; *half* is
+  half the screen, never less than about two rows; *full* stops under the title row. A posting has
+  no peek: it opens full, and closing it puts the sheet and the list back where they were.
+- **Anything on it pulls it.** The whole head, not only the handle; a pull up on the list raises the
+  sheet until it is full and the same finger then goes on into the list; at the list's top a pull
+  down lowers it. A flick goes on to the next stop, a hard one past it, and a moving sheet can be caught.
+- **The page moves it only to show what was asked for.** Search: full, right under the field, since
+  the keyboard covers the lower half; Enter: half, with the results on the globe. Head offices
+  switched on, or one picked: half, so the map is seen. A city tapped: up from peek.
+- **Nothing re-renders while a finger is down.** The hook writes the height to the element once a
+  frame, and the map reads the same number (`foot` on `CommunityMap`) and stays centred in what the
+  sheet leaves. The canvas is the whole screen and is never resized; under a full sheet the globe
+  stops turning. The list is a page at a time (`usePagedList`).
+- While the globe is on one city, **Back to <your city>** takes the city button's place, so nothing shifts.
+
+- **The globe** marks every city with a posting **by its count**: a badge with the number of jobs
+  there, after the filters, tapped to list them. Where two badges would overlap the busier city
+  keeps its badge and the other is a dot, or waits under it until the map is closer (`countBadges`
+  in `lib/community/map.ts`); a badge never adds cities together, so the list has as many jobs as
+  it said. Where the reader has exams, a city is **filled**
   when one of its postings names only exams they have passed and **hollow** otherwise, with a key
   under the globe ("Jobs you're ready for"; `strong` on `CommunityMap`). A city tapped turns
   the globe to it and narrows the list to it, its photo on top and **Every city** to widen it again;
@@ -205,16 +226,20 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   opens next time, the suggestion offered as *Use it*. A filter in the address always wins.
 - **Filter** picks one level and one practice area, each choice showing how many postings it would
   leave (`filterCounts`). The filter rides the address (`?level=&area=`). A posting whose words name
-  no area shows only with no area chosen. Its **Province or state** row (Canada's provinces and the
-  US states the postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only
-  that region's cities; a posting with no city shows only with no region chosen. Its **Company** row lists
+  no area shows only with no area chosen. **It is about the list it opens over**: every count, and
+  the Show button, is of what Remote, Ready for me and the search leave, and with a city tapped on the
+  globe the level, area and company are that city's own. A level or area none of those postings has
+  isn't offered (`choicesIn`). Its **Location** row says that city, and choosing anything else there leaves
+  it; its choices are the countries the postings are in and Canada's provinces and the US states
+  (`regionCounts`, `?region=DE`, `?region=CA-ON`), the country being looked at first, its provinces or
+  states under it. A location marks only its own cities; a posting with no city shows only with no region chosen. Its **Company** row lists
   the employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`);
   a recruiter's posting that names no employer shows only with no company chosen.
 - **A row** leads with **who it is from**, as a logo, then its title, employer and place, its tags
   on one line (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", its fit (`fitLine`),
   and New, Applied or when it was posted. Its **bookmark** saves it.
 - A row opens the **posting** in the list's place (`?job=<id>`, so Back closes it and it can be
-  shared): the city's photo, the logo and title, a **Your exams** card (each exam the posting names
+  shared): the logo and title (no city photo: that is the city's own list's), a **Your exams** card (each exam the posting names
   as a pill, ticked when passed and dashed when not, the fit in words, and for the one left either *Study for Exam X*,
   its study guide, or *Add Exam X to your exams*, the exam switcher's Add flow), its facts as one
   outlined list (where, level, practice area, exams, credentials, posted), *Make a resume for this
@@ -223,8 +248,8 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   Nothing on the page is more than the feed keeps.
 - **Where to look** and **Your resume** (while `RESUME_ENABLED` is on) are the rows at the foot of the list. With a city
   chosen, Where to look opens on that city's country. Its country is one row that unfolds every
-  country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the province row
-  uses too).
+  country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the location and
+  company rows use too).
 
 ### Saved and Applied
 

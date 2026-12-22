@@ -623,7 +623,8 @@ before touching that area**:
   (`data/jobPlaces.ts`). **Head offices** (2026-12-22) is a layer the building button in the globe's top right corner switches on (`?hq=1`): insurers' and other
   actuarial employers' head offices as diamonds (`CommunityMap`'s `sites`), a diamond opening the city's employers with where each city was read
   (`lib/employerHqs.ts`; `data/employerHqs.json`, written by `scripts/employer-hqs.mjs` from each company's SEC record or its own page, kept only
-  when the source states the city; never hand-edit it).
+  when the source states the city; never hand-edit it). Switching it on turns the list to a **Head offices** tab: every head office a row, the
+  nearest first, with a search and country chips (`browseHqs`, `hqCountries`); a jobs tab keeps the diamonds and brings the postings back (`?hq=map`).
   **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`; hidden for now behind `RESUME_ENABLED`, its address sent to Jobs, open only in the e2e build, `VITE_RESUME_PREVIEW=on`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
   Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
   `lib/jobsTags.test.ts`, `lib/jobsDiscover.test.ts`, `lib/jobCityList.test.ts`, `lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import data from '@/data/employerHqs.json'
-import { hqSites, readHqLayer, siteLine, siteTitle, sourceHost, writeHqLayer, type EmployerHq } from './employerHqs'
+import { browseHqs, hqCountries, hqSites, readHqLayer, readHqState, siteLine, siteTitle, sourceHost, writeHqLayer, type EmployerHq } from './employerHqs'
 
 const employers = data.employers as EmployerHq[]
 
@@ -56,5 +56,41 @@ describe('data/employerHqs.json', () => {
 
   it('names a source by its host', () => {
     expect(sourceHost('https://www.sec.gov/cgi-bin/browse-edgar?x=1')).toBe('sec.gov')
+  })
+})
+
+describe('browsing the head offices', () => {
+  const list = [
+    { ...hq('Allstate', 'Northbrook, IL', 42.13, -87.84) },
+    { ...hq('Manulife', 'Toronto, ON', 43.7, -79.42), country: 'CA' },
+    { ...hq('Sun Life', 'Toronto, ON', 43.7, -79.42), country: 'CA' },
+    { ...hq('Swiss Re', 'Zurich, Switzerland', 47.37, 8.55), country: 'CH' },
+  ]
+
+  it('counts the countries, the fullest first', () => {
+    expect(hqCountries(list).map(c => [c.name, c.count])).toEqual([['Canada', 2], ['Switzerland', 1], ['United States', 1]])
+  })
+
+  it('lists by name with no city, and the nearest first with one', () => {
+    expect(browseHqs(list, {}).map(r => r.hq.name)).toEqual(['Allstate', 'Manulife', 'Sun Life', 'Swiss Re'])
+    const near = browseHqs(list, { near: { lat: 47.37, lng: 8.55 } })
+    expect(near.map(r => r.hq.name)).toEqual(['Swiss Re', 'Manulife', 'Sun Life', 'Allstate'])
+    expect(near[0].km).toBeLessThan(1)
+  })
+
+  it('narrows by country and by every word typed, in a name, a city or a country', () => {
+    expect(browseHqs(list, { country: 'CA' }).map(r => r.hq.name)).toEqual(['Manulife', 'Sun Life'])
+    expect(browseHqs(list, { q: 'toronto sun' }).map(r => r.hq.name)).toEqual(['Sun Life'])
+    expect(browseHqs(list, { q: 'Zürich' }).map(r => r.hq.name)).toEqual(['Swiss Re'])
+    expect(browseHqs(list, { q: 'switzerland' }).map(r => r.hq.name)).toEqual(['Swiss Re'])
+    expect(browseHqs(list, { q: 'lloyd' })).toEqual([])
+  })
+
+  it('keeps the list or the map alone in the address', () => {
+    const p = new URLSearchParams('q=intact')
+    expect(readHqState(writeHqLayer(p, 'list'))).toBe('list')
+    expect(writeHqLayer(p, 'map').get('hq')).toBe('map')
+    expect(readHqLayer(writeHqLayer(p, 'map'))).toBe(true)
+    expect(readHqState(p)).toBeNull()
   })
 })

@@ -517,6 +517,10 @@ before touching that area**:
   readers who block it). The team's emails and devices are a private config
   (`USAGE_REPORT_CONFIG` or the git-ignored `config.local.json`), never committed; outputs go
   to the git-ignored `usage-reports/`. Read before answering any question about usage.
+- `docs/communications-report.md` — the **communications report**: the email the app sends, by
+  type and by who got it, and the feedback and content reports readers send back
+  (`scripts/usage_report/comms.py`, the usage report's config and privacy rules). Sign-up mail
+  and the daily plan have no send log, so they are counted from Gmail message IDs (`--mail`).
 - `docs/writing-style.md` — **writing for readers**: the one set of rules for every reader-facing
   word (true to the code or the source, one name per thing, no code words, say it once, and the
   table of tells to cut), written from the UI copy review (`docs/ui-copy-review.md`). Every

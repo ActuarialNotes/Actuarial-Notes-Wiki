@@ -175,6 +175,22 @@ test.describe('wiki', () => {
     await expect(rows.filter({ hasText: 'Exam P-1' })).toHaveCount(0)
   })
 
+  // The row the reader is showing is marked, and the mark follows Next.
+  test('Resources marks the row the reader is on', async ({ page }) => {
+    await page.goto('/wiki/resources?exam=all')
+    const shelf = page.getByTestId('resource-shelf')
+    const rows = shelf.getByRole('button')
+    await rows.first().click()
+    const marked = shelf.locator('[aria-current="true"]')
+    await expect(marked).toHaveCount(1)
+    const first = await marked.getAttribute('data-resource')
+    expect(first).toBe(await rows.first().getAttribute('data-resource'))
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(marked).toHaveCount(1)
+    await expect(marked).not.toHaveAttribute('data-resource', first!)
+    expect(await marked.getAttribute('data-resource')).toBe(await rows.nth(1).getAttribute('data-resource'))
+  })
+
   // The back arrow leads to Learn's home, Study Guides.
   test('Resources goes back to Study Guides', async ({ page }) => {
     await page.goto('/wiki/resources')

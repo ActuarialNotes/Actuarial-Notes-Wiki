@@ -7,6 +7,9 @@ import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
   badgeWidth,
+  cardFit,
+  CARD_GAP,
+  cardSpot,
   countBadges,
   countLine,
   MIN_SPAN,
@@ -256,5 +259,24 @@ describe('countBadges', () => {
     expect(badgeWidth(9, 22)).toBe(22)
     expect(badgeWidth(99, 22)).toBe(22)
     expect(badgeWidth(151, 22)).toBeGreaterThan(22)
+  })
+})
+
+describe('a card over the focused place', () => {
+  it('moves the map down on a phone so that the card clears the buttons and the badge clears the sheet', () => {
+    const fit = cardFit(390, 310, 106, 440)!
+    const y = 310 / 2 + fit.drop
+    expect(fit.width).toBe(366)
+    expect(y - CARD_GAP - fit.height).toBeGreaterThanOrEqual(106)
+    expect(y).toBeLessThanOrEqual(310 - 20)
+  })
+  it('is 16 by 9 where there is room, and leaves the map where it is', () => {
+    expect(cardFit(1000, 900, 16, 340)).toEqual({ width: 340, height: 191, drop: 0 })
+  })
+  it('is left out where nothing worth seeing would fit', () => {
+    expect(cardFit(390, 210, 106, 440)).toBeNull()
+  })
+  it('stays inside the map with its tail on the badge', () => {
+    expect(cardSpot({ width: 340, height: 191 }, 60, 400, 1000)).toEqual({ left: 12, top: 400 - CARD_GAP - 191, tail: 48 })
   })
 })

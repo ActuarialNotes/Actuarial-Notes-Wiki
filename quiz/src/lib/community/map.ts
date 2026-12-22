@@ -357,6 +357,32 @@ export function townsInView(towns: readonly StoredTown[], view: MapView, taken: 
   return out
 }
 
+/** From a badge's middle to the foot of the card over it (its tail stands in the gap), and from the badge to the foot of what is seen. */
+export const CARD_GAP = 26
+const CARD_BELOW = 24
+/** Shorter than this a photo shows nothing worth the room. */
+const CARD_MIN = 64
+
+/**
+ * The size of a card standing over the map's middle, and how far (px) the map
+ * moves down so that it fits: as wide as `maxWidth` or the map less its
+ * margins, 16 by 9 where there is height for it and cropped where there isn't.
+ * `height` is what is seen (a sheet's part taken off), `top` what the page
+ * keeps for its own buttons. Null when there is no room for one.
+ */
+export function cardFit(width: number, height: number, top: number, maxWidth: number): { width: number; height: number; drop: number } | null {
+  const w = Math.min(maxWidth, width - 24)
+  const h = Math.round(Math.min((w * 9) / 16, height - CARD_BELOW - CARD_GAP - top))
+  if (h < CARD_MIN) return null
+  return { width: w, height: h, drop: Math.max(0, top + h + CARD_GAP - height / 2) }
+}
+
+/** Where that card stands for a badge at `x`, `y`: held inside the map's sides, its tail (`tail`, from its left edge) still on the badge. */
+export function cardSpot(card: { width: number; height: number }, x: number, y: number, width: number): { left: number; top: number; tail: number } {
+  const left = Math.max(12, Math.min(width - 12 - card.width, x - card.width / 2))
+  return { left, top: y - CARD_GAP - card.height, tail: Math.max(24, Math.min(card.width - 24, x - left)) }
+}
+
 /** What the map says to a screen reader. */
 export function mapLabel(home: Home | null, marks: number, what: MapWhat, radiusKm: number | null, cities: number): string {
   if (!home) return `A globe turning slowly, with the ${cities} cities that have ${what === 'jobs' ? 'actuarial jobs' : 'actuarial groups or events'} marked.`

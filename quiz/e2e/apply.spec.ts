@@ -393,6 +393,42 @@ test.describe('apply', () => {
     await canvas.click({ position: { x: box.width / 2, y: box.height / 2 } })
     await expect(map).toHaveAttribute('data-view', 'place')
     await expect(page.getByTestId('jobs-rows').getByTestId('job-posting')).toHaveText([/Chicago/, /Chicago/])
+    // The city's photo is a card on the map, over the badge, and not in the list.
+    const card = map.getByTestId('jobs-city-photo')
+    await expect(card).toBeVisible()
+    await expect(card).toContainText('Chicago, IL')
+    await expect(page.getByTestId('jobs-panel').locator('img[src*="job-photos"]')).toHaveCount(0)
+    await card.getByTestId('jobs-city-photo-close').click()
+    await expect(card).toHaveCount(0)
+    await expect(page.getByTestId('jobs-scope')).toContainText('Chicago, IL')
+  })
+
+  test('On a phone a city’s photo fits between the globe’s buttons and the list', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 720 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    await page.goto('/apply/jobs')
+    await page.getByTestId('jobs-city').click()
+    await page.getByRole('dialog', { name: 'Your city' }).getByTestId('jobs-city-option').filter({ hasText: 'Chicago, IL' }).click()
+    const canvas = page.getByTestId('community-map').locator('canvas')
+    const map = (await canvas.boundingBox())!
+    const card = page.getByTestId('jobs-city-photo')
+    await expect(async () => {
+      const sheet = (await page.getByTestId('jobs-panel').boundingBox())!
+      await page.touchscreen.tap(map.width / 2, (map.y + sheet.y) / 2)
+      await expect(card).toBeVisible({ timeout: 800 })
+    }).toPass()
+    const box = (await card.boundingBox())!
+    const back = (await page.getByTestId('community-map-back').boundingBox())!
+    const sheet = (await page.getByTestId('jobs-panel').boundingBox())!
+    expect(box.width).toBe(366)
+    expect(box.y).toBeGreaterThanOrEqual(back.y + back.height)
+    expect(box.y + box.height).toBeLessThan(sheet.y - 30)
+    // The zoom buttons step aside for it and come back when it closes.
+    await expect(page.getByTestId('community-map-zoom-in')).toBeHidden()
+    await card.getByTestId('jobs-city-photo-close').click()
+    await expect(page.getByTestId('community-map-zoom-in')).toBeVisible()
+    await context.close()
   })
 
   test('Jobs ranks every posting by how near it is to the city the reader chooses', async ({ page, context }) => {

@@ -28,16 +28,21 @@
 // holding its number of jobs, tapped to narrow the list to it. Where two would
 // overlap the busier keeps its badge and the other is a dot until the map is closer.
 //
+// A place shown can carry a card (`card`): Jobs stands the city's photo over its
+// badge, and the map moves down to make room and carries it along as it moves.
+//
 // Drawn on a canvas in the two colours of the page (read off the element, so
 // the theme is followed), and still under reduced motion: the globe holds and
 // a move between views is a cut.
 
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react'
 import { ArrowLeft, LocateFixed, Maximize, Minimize, Minimize2, Minus, Plus } from 'lucide-react'
 import { geoCircle, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
 import {
   badgeWidth,
+  cardFit,
+  cardSpot,
   cityView,
   countBadges,
   countLine,
@@ -120,6 +125,7 @@ const NAMED_TOWNS = 10
 const NAMED_CITIES = 6
 const MOVE_MS = 1100
 const NO_MARKS: readonly MapMark[] = []
+const NOWHERE: GeoPoint = { lat: Infinity, lng: Infinity }
 const NO_SITES: readonly MapSite[] = []
 const PAD = 14
 
@@ -162,6 +168,11 @@ export interface CommunityMapProps {
   foot?: MutableRefObject<SheetFoot>
   /** One place to show, from a popup's View in map; the map flies there and pins it. */
   focus?: MapFocus | null
+  /**
+   * A card standing over the focused place, following it as the map moves. It
+   * fills the box it is given; only what it marks `pointer-events-auto` takes a touch.
+   */
+  card?: MapCard | null
   /** Back from the place to the city or the globe. */
   onClearFocus?: () => void
   /** Shrink the map back to its tile (a button in its top right corner). */
@@ -180,6 +191,14 @@ export interface MapSite extends GeoPoint {
   sub: string
 }
 
+/** What stands over the focused place (`cardFit` in lib/community/map.ts sizes it). */
+export interface MapCard {
+  content: ReactNode
+  /** The height (px) at the map's top that the page's own buttons take. */
+  top: number
+  maxWidth: number
+}
+
 /** A place a popup asks the map to show. */
 export interface MapFocus extends GeoPoint {
   /** What the pin is labelled: the venue's city. */
@@ -192,6 +211,8 @@ interface Tip {
   y: number
   title: string
   sub: string
+  /** Where it is, for the focused place: with a card over it, it needs no name. */
+  at?: GeoPoint
   /** A city on the globe: tapping it chooses it. */
   pick?: Home
   /** A mark of the list: tapping it narrows the list to its city. */
@@ -209,9 +230,11 @@ const KEY_PAN = 48
 const GLIDE_FROM = 0.12
 const GLIDE_HALF_MS = 160
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName, backClassName, foot }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, card = null, onClearFocus, onCollapse, mini = false, className, controlsClassName, backClassName, foot }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const controlsRef = useRef<HTMLDivElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
   const [detail, setDetail] = useState<Detail | null>(null)
   const [zoomedIn, setZoomedIn] = useState(false)
@@ -265,14 +288,18 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     /** How much of the canvas's foot a sheet covers, and whether it covers the map whole. */
     inset: 0,
     covered: false,
+    /** How far the card has come up (0 to 1), and how far down the map has moved to make room for it. */
+    cardUp: 0,
+    drop: 0,
+    carded: false,
     /** The finger's last places, and the glide it leaves the map in. */
     trace: [] as { t: number; x: number; y: number }[],
     glide: null as { vx: number; vy: number } | null,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini, foot: full ? undefined : foot },
+    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, card: focus ? card : null, full, geo, detail, graticule, mini, foot: full ? undefined : foot },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini, foot: full ? undefined : foot }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, card: focus ? card : null, full, geo, detail, graticule, mini, foot: full ? undefined : foot }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -355,6 +382,43 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     let raf = 0
     let last = performance.now()
 
+    const fitOf = () => (s.props.card
+      ? cardFit(s.width, s.height - s.inset, s.props.full ? 56 : s.props.card.top, s.props.card.maxWidth)
+      : null)
+    /** The map down by what the card needs, as far as the card has come up. */
+    const makeRoom = () => {
+      const fit = fitOf()
+      // Going, the card's room closes from where it was.
+      s.carded = fit !== null
+      s.drop = fit ? fit.drop * easeOut(s.cardUp) : s.props.card ? 0 : s.drop * s.cardUp
+    }
+    /** The card on its place, once the map has landed there; the zoom buttons step aside while it lies over them. */
+    const moveCard = () => {
+      const el = cardRef.current
+      const controls = controlsRef.current
+      const at = s.props.focus
+      const fit = el && at ? fitOf() : null
+      const p = fit && at ? projectionFor(s.view, s.width, s.height, s.inset, PAD, s.drop)([at.lng, at.lat]) : null
+      const seen = !!p && !s.covered && !(s.from && s.zoomOut)
+        && geoDistance([at!.lng, at!.lat], [s.view.lng, s.view.lat]) < Math.PI / 2
+        && p[0] > 0 && p[0] < s.width && p[1] > 0 && p[1] < s.height - s.inset
+      let over = false
+      if (el && fit && p) {
+        const spot = cardSpot(fit, p[0], p[1], s.width)
+        el.style.width = `${fit.width}px`
+        el.style.height = `${fit.height}px`
+        el.style.transform = `translate(${spot.left}px, ${spot.top}px)`
+        el.style.setProperty('--card-tail', `${spot.tail}px`)
+        const top = s.height - s.inset - 14 - (controls?.offsetHeight ?? 0)
+        over = seen && spot.left + fit.width > s.width - 52 && spot.top + fit.height > top && spot.top < s.height - s.inset
+      }
+      if (el) {
+        el.style.visibility = seen ? 'visible' : 'hidden'
+        el.style.opacity = seen ? '1' : '0'
+      }
+      if (controls) controls.style.visibility = over ? 'hidden' : ''
+    }
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       s.width = box.clientWidth
@@ -365,7 +429,9 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       canvas.style.height = `${s.height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       // Sizing a canvas wipes it: drawn again now, or the map blinks for a frame.
+      makeRoom()
       draw(ctx, s.width, s.height, s)
+      moveCard()
       s.dirty = true
     }
     resize()
@@ -417,9 +483,16 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           s.dirty = true
         }
       }
+      const up = s.props.card ? 1 : 0
+      if (s.cardUp !== up) {
+        s.cardUp = still ? up : up ? Math.min(1, s.cardUp + dt / 0.35) : Math.max(0, s.cardUp - dt / 0.25)
+        s.dirty = true
+      }
       if (!s.dirty) return
       s.dirty = false
+      makeRoom()
       draw(ctx, s.width, s.height, s)
+      moveCard()
     }
     raf = requestAnimationFrame(frame)
 
@@ -465,7 +538,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   /** The place under a point of the canvas, or null off the globe. */
   const pointAt = (x: number, y: number): GeoPoint | null => {
     const s = live.current
-    const p = projectionFor(s.view, s.width, s.height, s.inset).invert?.([x, y])
+    const p = projectionFor(s.view, s.width, s.height, s.inset, PAD, s.drop).invert?.([x, y])
     if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return null
     if (geoDistance(p, [s.view.lng, s.view.lat]) > Math.PI / 2) return null
     return { lng: p[0], lat: p[1] }
@@ -715,7 +788,18 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           zoomBy(1 / ZOOM_STEP, e.clientX - (rect?.left ?? 0), e.clientY - (rect?.top ?? 0))
         }}
       />
-      {tip && (
+      {/* Before the buttons, so that a map dragged up carries the card under them. */}
+      {card && focus && (
+        <div
+          ref={cardRef}
+          data-testid="community-map-card"
+          className="pointer-events-none absolute left-0 top-0 transition-opacity duration-200 motion-reduce:transition-none"
+          style={{ visibility: 'hidden', opacity: 0 }}
+        >
+          {card.content}
+        </div>
+      )}
+      {tip && !(card && focus && isAt(tip.at ?? NOWHERE, focus)) && (
         <div
           data-testid="community-map-tip"
           className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-[1.5px] border-foreground bg-background px-3 py-1.5 text-center leading-tight"
@@ -762,7 +846,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           </button>
         )}
       </div>
-      <div className={cn("absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2", !full && controlsClassName)} style={full ? { bottom: 'max(10px, env(safe-area-inset-bottom))' } : undefined}>
+      <div ref={controlsRef} className={cn("absolute bottom-2.5 right-2.5 flex flex-col items-end gap-2", !full && controlsClassName)} style={full ? { bottom: 'max(10px, env(safe-area-inset-bottom))' } : undefined}>
         {ui.moved && (
           <button
             type="button"
@@ -831,20 +915,20 @@ function scaleFor(view: MapView, width: number, height: number, inset: number, p
 }
 
 /** How far from the view's middle (degrees) the canvas can show: the whole near side of a globe, a small cap of it up close. */
-function clipFor(scale: number, width: number, height: number, inset: number) {
+function clipFor(scale: number, width: number, height: number, inset: number, drop: number) {
   // What a sheet covers isn't drawn, but for a little behind its rounded corners.
-  const corner = Math.hypot(width / 2, (height - inset) / 2) + 24
+  const corner = Math.hypot(width / 2, (height - inset) / 2 + drop) + 24
   return corner >= scale ? 90 : Math.min(90, (Math.asin(corner / scale) * 180) / Math.PI + 1)
 }
 
-/** The projection for a canvas whose foot is covered by `inset` px: centred in what is left. */
-function projectionFor(view: MapView, width: number, height: number, inset = 0, pad = PAD) {
+/** The projection for a canvas whose foot is covered by `inset` px: centred in what is left, or `drop` px under that. */
+function projectionFor(view: MapView, width: number, height: number, inset = 0, pad = PAD, drop = 0) {
   const scale = scaleFor(view, width, height, inset, pad)
   return geoOrthographic()
     .rotate([-view.lng, -view.lat])
     .scale(scale)
-    .translate([width / 2, (height - inset) / 2])
-    .clipAngle(clipFor(scale, width, height, inset))
+    .translate([width / 2, (height - inset) / 2 + drop])
+    .clipAngle(clipFor(scale, width, height, inset, drop))
 }
 
 type Trail = { from: GeoPoint; to: GeoPoint; start: number; ms: number }
@@ -860,6 +944,9 @@ type Live = {
   tips: Tip[]
   inset: number
   covered: boolean
+  drop: number
+  /** The card has room and stands over the place, naming it. */
+  carded: boolean
   props: {
     cities: readonly MapCity[]
     home: Home | null
@@ -873,6 +960,7 @@ type Live = {
     sites: readonly MapSite[]
     onPickSite?: (id: string) => void
     focus: MapFocus | null
+    card: MapCard | null
     geo: Geometry | null
     detail: Detail | null
     graticule: GeoPermissibleObjects
@@ -895,10 +983,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const font = style.fontFamily
 
   const view = s.view
-  const projection = projectionFor(view, width, height, s.inset, mini ? 2 : PAD)
+  const projection = projectionFor(view, width, height, s.inset, mini ? 2 : PAD, s.drop)
   const path = geoPath(projection, ctx)
   const scale = projection.scale()
-  const frame: MapFrame = { view, scale, clip: clipFor(scale, width, height, s.inset), x: width / 2, y: (height - s.inset) / 2 }
+  const frame: MapFrame = { view, scale, clip: clipFor(scale, width, height, s.inset, s.drop), x: width / 2, y: (height - s.inset) / 2 + s.drop }
   /** A layer into the current path: only what the canvas can show. */
   const trace = (layer: MapLayer) => path(seenOf(layer, frame, ctx))
   const centre: [number, number] = [view.lng, view.lat]
@@ -1135,9 +1223,10 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       const others = marks.filter(m => m !== here)
       if (here) {
         taken.push(badgeBox(p[0], p[1], here.count))
-        s.tips.push({ x: p[0], y: p[1], title: here.label, sub: countLine(here.count, what), mark: here.label })
+        s.tips.push({ x: p[0], y: p[1], title: here.label, sub: countLine(here.count, what), mark: here.label, at: focus })
       }
-      place(focus.label, p[0], p[1], here ? badgeWidth(here.count, badgeH) / 2 + 10 : 16, 700, 15)
+      // A card over the place names it.
+      if (!s.carded) place(focus.label, p[0], p[1], here ? badgeWidth(here.count, badgeH) / 2 + 10 : 16, 700, 15)
       drawCounts(others)
     } else if (p) place(focus.label, p[0], p[1], 16, 700, 15)
     // The rest of what is listed, as dots beside the pin, named where they fit.

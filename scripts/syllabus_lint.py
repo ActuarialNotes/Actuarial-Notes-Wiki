@@ -49,6 +49,7 @@ Exits 1 on any error. Stdlib only.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -160,6 +161,10 @@ def _lint_links(rel: str, page: sl.ExamPage, vault: vl.Vault, report: Report, st
             if link.target.rstrip().endswith("\\"):
                 report.error(rel, ln, "pipe-link", f"`[[{link.target}` ends in a backslash (the table-pipe bug)")
 
+    # Lines read and recorded as naming nothing a concept page should hold.
+    with open(os.path.join(ROOT, "scripts", "beta_requirements.json"), encoding="utf-8") as fh:
+        no_concept = set(json.load(fh)["needs_no_concept"].get(exam["wiki_id"], []))
+
     names: list[str] = []
     for ln, link in page.links_in_sections():
         name = link.name
@@ -176,9 +181,10 @@ def _lint_links(rel: str, page: sl.ExamPage, vault: vl.Vault, report: Report, st
 
     for s in page.sections:
         for o in s.objectives:
-            if not any(list(vl.iter_links(l)) for l in o.all_lines()):
+            if o.text.strip() not in no_concept and not any(list(vl.iter_links(l)) for l in o.all_lines()):
                 strict(rel, o.line_no, "unlinked-objective",
-                       f"{s.title} {o.num}. links no concept — link its own words or give it a `*Key concepts:*` line")
+                       f"{s.title} {o.num}. links no concept — link its own words, give it a `*Key concepts:*` line, "
+                       "or record it in scripts/beta_requirements.json if it needs none")
 
     # Every noun phrase an objective (or a section's preamble, or an objective's
     # sub-items) names should be a note. A chunker can't be sure what a noun

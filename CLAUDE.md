@@ -318,7 +318,12 @@ before touching that area**:
   rest), the content decisions, and the campaign records (the DISC redesign — one page per
   lettered section, written from the primary documents the course teaches — and Exam 7).
   `publication_readiness.py --hold` (CI, `content-validation.yml`) fails a PR that costs a
-  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. Run
+  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. **Leaving development takes
+  the beta bar** (its §1.1a, `--beta <exam>` / `--check-beta <exam>`): concepts covered, three
+  different questions a concept, page and bank fact checked, no open critical, the app set up
+  (`lib/examSetup.test.ts`); CI holds a promotion to it (`--hold --base`), and
+  `scripts/beta_requirements.json` is its record (exams promoted before it, objective lines that
+  need no concept). Run
   `publication_readiness.py --check <exam>` before promoting an exam in `examStatus.ts`. Read
   before starting any content campaign.
 - `docs/question-sources.md` — **where questions can come from** for the exams with no bank

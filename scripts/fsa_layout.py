@@ -555,7 +555,11 @@ def page_blocks(page, number: int, furniture=None) -> list[Block]:
     except Exception:  # a page PyMuPDF's finder can't read has no ruled tables
         tables = []
     for box in picture_regions(page, tables):
-        hit = [w for w in words if _inside(w, (box[0] - 12, box[1] - 12, box[2] + 12, box[3] + 12), 0)]
+        wide = (box[0] - 12, box[1] - 12, box[2] + 12, box[3] + 12)
+        hit = [w for w in words if _inside(w, wide, 0)]
+        # A line of text just clear of the picture isn't its label when the line runs on past it.
+        hit = [w for w in hit if _inside(w, box, 0) or w.y0 < box[3] and w.y1 > box[1]
+               or all(_inside(o, wide, 0) for o in words if abs(o.base - w.base) < 2)]
         x0 = min([box[0]] + [w.x0 for w in hit]); x1 = max([box[2]] + [w.x1 for w in hit])
         y0 = min([box[1]] + [w.y0 for w in hit]); y1 = max([box[3]] + [w.y1 for w in hit])
         words = [w for w in words if not any(w is h for h in hit)]

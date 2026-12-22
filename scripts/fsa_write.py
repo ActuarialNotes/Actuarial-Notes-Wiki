@@ -181,8 +181,9 @@ def tab_answer(sol: dict, asked: dict | None, part: str | None) -> str | None:
 
 
 class Pictures:
-    def __init__(self, paths: dict[str, str], write: bool):
+    def __init__(self, paths: dict[str, str], write: bool, publisher: str = "SOA"):
         import pymupdf
+        self.publisher = publisher
         self.docs = {k: pymupdf.open(p) for k, p in paths.items()}
         self.write, self.made = write, []
 
@@ -193,7 +194,8 @@ class Pictures:
             self.made.append(name)
             if self.write:
                 self.cut(self.docs[side], slot["boxes"][0], MEDIA / name, slot["alt"] == "printed")
-            return f"![{ALT.get(slot['alt'], ALT['chart'])}]({RAW}{name})"
+            alt = ALT.get(slot["alt"], ALT["chart"]).replace("SOA", self.publisher)
+            return f"![{alt}]({RAW}{name})"
         return SLOT.sub(one, text)
 
     def made_for(self, qid: str) -> list[str]:

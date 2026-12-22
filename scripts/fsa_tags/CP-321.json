@@ -580,5 +580,172 @@
   ],
   "code": "6g",
   "difficulty": "hard"
+ },
+ "cp321-2025nov-q1": {
+  "topic": "Long-Term Insurance Coverage",
+  "concepts": [
+   "Long-Term Insurance Coverage",
+   "Critical Illness Insurance",
+   "Actuarial Assumptions",
+   "Lapse"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "cp321-2025nov-q2": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Manual Rate",
+   "Funding",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-2025nov-q3": {
+  "topic": "Retiree Group Benefits",
+  "concepts": [
+   "Retiree Group Benefits",
+   "Retiree Health Care",
+   "Post-Employment Benefit",
+   "Actuarial Assumptions"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "cp321-2025nov-q4": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Claim Reserve",
+   "Long-Term Care Insurance",
+   "Actuarial Assumptions"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "cp321-2025nov-q5": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "IFRS 17"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cp321-2025nov-q6": {
+  "topic": "Asset-Liability Mismatch Risk",
+  "concepts": [
+   "Asset-Liability Mismatch Risk",
+   "Asset-Liability Management",
+   "Duration"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "cp321-2025nov-q7": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Policy Value",
+   "Unearned Premium",
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "cp321-2026mar-q1": {
+  "topic": "Long-Term Insurance Coverage",
+  "concepts": [
+   "Long-Term Insurance Coverage",
+   "Critical Illness Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "cp321-2026mar-q2": {
+  "topic": "Cash Flow Testing",
+  "concepts": [
+   "Cash Flow Testing",
+   "Asset Adequacy Analysis",
+   "Asset-Liability Management",
+   "Cash Flow"
+  ],
+  "code": "5d",
+  "difficulty": "medium"
+ },
+ "cp321-2026mar-q3": {
+  "topic": "Retiree Group Benefits",
+  "concepts": [
+   "Retiree Group Benefits",
+   "Post-Employment Benefit",
+   "Retiree Health Care"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "cp321-2026mar-q4": {
+  "topic": "Asset-Liability Mismatch Risk",
+  "concepts": [
+   "Asset-Liability Mismatch Risk",
+   "Asset-Liability Management",
+   "Duration"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "cp321-2026mar-q5": {
+  "topic": "Premium Deficiency",
+  "concepts": [
+   "Premium Deficiency",
+   "Long-Term Care Rate Increase",
+   "Lapse",
+   "Long-Term Care Insurance"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp321-2026mar-q6": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Credibility",
+   "Experience Rating",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cp321-2026mar-q7": {
+  "topic": "Asset Adequacy Analysis",
+  "concepts": [
+   "Asset Adequacy Analysis"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "cp321-2026mar-q8": {
+  "topic": "IBNR",
+  "concepts": [
+   "IBNR",
+   "Premium Deficiency",
+   "Medicare Supplement Insurance",
+   "Completion Factor Method"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp321-2026mar-q9": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Long-Term Care Insurance",
+   "Long-Term Care Rate Increase",
+   "Long-Term Insurance Coverage"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
  }
 }

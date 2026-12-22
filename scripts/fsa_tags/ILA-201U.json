@@ -426,5 +426,193 @@
   ],
   "code": "1a",
   "difficulty": "hard"
+ },
+ "ila201u-2025nov-q1": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency",
+   "Regulatory Capital",
+   "Risk Diversification",
+   "Best's Capital Adequacy Ratio",
+   "Risk-Based Capital"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ila201u-2025nov-q2": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles",
+   "Equity-Linked Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-2025nov-q3": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles",
+   "Nonforfeiture Benefit"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-2025nov-q4": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA",
+   "Regulatory Capital",
+   "Risk-Based Capital",
+   "Capital Management"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ila201u-2025nov-q5": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve",
+   "Guaranteed Minimum Death Benefit",
+   "Equity-Linked Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-2025nov-q6": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Cost of Capital"
+  ],
+  "code": "4d",
+  "difficulty": "hard"
+ },
+ "ila201u-2026mar-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Risk Diversification",
+   "Capital Adequacy"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila201u-2026mar-q2": {
+  "topic": "Deferred Acquisition Cost",
+  "concepts": [
+   "Deferred Acquisition Cost",
+   "GAAP",
+   "Reserve",
+   "Deferred Annuity"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-2026mar-q3": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Universal Life Insurance",
+   "No-Lapse Guarantee",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-2026mar-q4": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Guaranteed Minimum Income Benefit",
+   "Equity-Linked Insurance",
+   "Hedging"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-2026mar-q5": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Capital Adequacy",
+   "Economic Capital",
+   "Rating Agency"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201u-2026mar-q6": {
+  "topic": "Policyholder Dividend",
+  "concepts": [
+   "Policyholder Dividend"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "ila201u-2026jul-q1": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Commissioners Reserve Valuation Method",
+   "Tax Reserve",
+   "Universal Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-2026jul-q2": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Deferred Annuity",
+   "Reserve"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-2026jul-q3": {
+  "topic": "Deferred Acquisition Cost",
+  "concepts": [
+   "Deferred Acquisition Cost",
+   "GAAP",
+   "No-Lapse Guarantee",
+   "Universal Life Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-2026jul-q4": {
+  "topic": "Risk Diversification",
+  "concepts": [
+   "Risk Diversification",
+   "Mortality Risk",
+   "Longevity Risk"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ila201u-2026jul-q5": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Risk Diversification",
+   "Capital Adequacy",
+   "Rating Agency"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ila201u-2026jul-q6": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "In-Force Management"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
  }
 }

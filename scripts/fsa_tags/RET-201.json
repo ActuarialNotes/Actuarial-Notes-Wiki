@@ -676,5 +676,225 @@
   ],
   "code": "5b",
   "difficulty": "medium"
+ },
+ "ret201-2025nov-q1": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q2": {
+  "topic": "Public Sector Pension Plan",
+  "concepts": [
+   "Public Sector Pension Plan",
+   "Funding Policy",
+   "Actuarial Assumptions"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q3": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q4": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Plan Amendment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-2025nov-q6": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Investment Strategy",
+   "Asset Allocation",
+   "Market Risk"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "ret201-2025nov-q7": {
+  "topic": "Actuarial Accrued Liability",
+  "concepts": [
+   "Actuarial Accrued Liability",
+   "Actuarial Cost Method",
+   "Projected Unit Credit Method",
+   "Traditional Unit Credit Method",
+   "Early Retirement"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q8": {
+  "topic": "Financial Economics",
+  "concepts": [
+   "Financial Economics",
+   "Pension Accounting"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret201-2026mar-q1": {
+  "topic": "Funding Policy",
+  "concepts": [
+   "Funding Policy",
+   "Funding",
+   "Multi-Employer Plan",
+   "Asset Valuation Method"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2026mar-q2": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Spot Rate",
+   "Yield Curve"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q3": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q4": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Executive Retirement Plan",
+   "Mortality",
+   "Salary Scale"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q5": {
+  "topic": "Public Sector Pension Plan",
+  "concepts": [
+   "Public Sector Pension Plan",
+   "Asset-Liability Management",
+   "Pension Fund Investment",
+   "Funding"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2026mar-q6": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q7": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method",
+   "Funding"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q1": {
+  "topic": "Funding Policy",
+  "concepts": [
+   "Funding Policy",
+   "Funding"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q2": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Pension Risk Transfer",
+   "Plan Termination",
+   "Plan Design",
+   "Pension Accounting"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q3": {
+  "topic": "Investment Strategy",
+  "concepts": [
+   "Investment Strategy",
+   "Asset Allocation",
+   "Asset-Liability Management",
+   "Funding Policy"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ret201-2026jul-q4": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting",
+   "Financial Economics"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-2026jul-q5": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method",
+   "Actuarial Cost Method",
+   "Normal Cost"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q6": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Early Retirement",
+   "Mortality",
+   "Experience Study"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q7": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
  }
 }

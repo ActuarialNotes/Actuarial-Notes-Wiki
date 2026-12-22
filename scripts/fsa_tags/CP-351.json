@@ -394,5 +394,254 @@
   ],
   "code": "2a",
   "difficulty": "medium"
+ },
+ "cp351-2025nov-q1": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Interest Rate Risk",
+   "Duration",
+   "Immunization"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q2": {
+  "topic": "ALM Failure",
+  "concepts": [
+   "ALM Failure",
+   "Asset-Liability Management"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q3": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "IFRS 17",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q4": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Convexity",
+   "Long-Tail Liability",
+   "Asset Allocation"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q5": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Convexity",
+   "Duration",
+   "Stress Testing"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q6": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Asset-Liability Management",
+   "Dynamic Policyholder Behavior"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q7": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Embedded Option",
+   "Delta Hedging",
+   "Interest Rate Derivative"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q8": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Scenario Analysis"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q9": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q1": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Pension Plan",
+   "Inflation",
+   "Interest Rate Derivative",
+   "Interest Rate Risk"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-2026mar-q2": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Interest Rate Derivative",
+   "Long-Tail Liability",
+   "Duration"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q3": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Interest Rate Risk",
+   "Regulatory Capital",
+   "Long-Tail Liability"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q4": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Convexity",
+   "Modified Duration"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q5": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Pension Plan",
+   "Long-Tail Liability",
+   "Asset Allocation"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q6": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q7": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Hedging",
+   "Black-Scholes Model",
+   "Parameter Risk"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q1": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Risk Identification",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q2": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Convexity",
+   "Interest Rate Derivative"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q3": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Scenario Analysis",
+   "Asset-Liability Management"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q4": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Interest Rate Risk",
+   "Long-Tail Liability"
+  ],
+  "code": "3f",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q5": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Pension Plan",
+   "Inflation"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q6": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula",
+   "Interest Rate Risk",
+   "Scenario Analysis",
+   "Lognormal Distribution"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q7": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Asset-Liability Management"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q8": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Hedging",
+   "Put-Call Parity",
+   "Spot Rates and Forward Rates"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
  }
 }

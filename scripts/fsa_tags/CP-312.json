@@ -257,5 +257,117 @@
    "c",
    "d"
   ]
+ },
+ "cp312-2025nov-q1": {
+  "topic": "Indexed Annuity",
+  "concepts": [
+   "Indexed Annuity",
+   "Nested Stochastic Model",
+   "Model Efficiency",
+   "Model Validation",
+   "Model Risk"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cp312-2025nov-q2": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Indexed Annuity"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp312-2025nov-q3": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Model Efficiency",
+   "Model Validation",
+   "Model Governance"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp312-2025nov-q4": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Indexed Annuity",
+   "Model Efficiency"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp312-2025nov-q5": {
+  "topic": "Dynamic Policyholder Behavior",
+  "concepts": [
+   "Dynamic Policyholder Behavior",
+   "Model Efficiency"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "cp312-2025nov-q6": {
+  "topic": "Model Validation",
+  "concepts": [
+   "Model Validation",
+   "Market Risk"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp312-2026mar-q1": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Stress Testing",
+   "Model Governance",
+   "Model Validation"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp312-2026mar-q2": {
+  "topic": "Dynamic Policyholder Behavior",
+  "concepts": [
+   "Dynamic Policyholder Behavior",
+   "Equity-Linked Insurance",
+   "Model Efficiency",
+   "Model Governance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cp312-2026mar-q3": {
+  "topic": "Model Efficiency",
+  "concepts": [
+   "Model Efficiency",
+   "Nested Stochastic Model",
+   "Model Validation",
+   "No-Lapse Guarantee"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp312-2026mar-q4": {
+  "topic": "Economic Scenario Generator",
+  "concepts": [
+   "Economic Scenario Generator",
+   "Nested Stochastic Model",
+   "Model Efficiency"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp312-2026mar-q5": {
+  "topic": "Multi-State Model",
+  "concepts": [
+   "Multi-State Model",
+   "Economic Scenario Generator"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
  }
 }

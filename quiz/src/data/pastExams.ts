@@ -22,7 +22,9 @@
 // a question moved onto an exam by a syllabus change keeps the date of the
 // paper it came from, which is why `lib/pastExams.ts` builds no row from one.
 
-export type ExamSession = 'Spring' | 'Fall'
+import type { ExamSession } from '../lib/examSession'
+
+export type { ExamSession }
 
 /**
  * Per-sitting result statistics, as published by the examining body.
@@ -200,6 +202,73 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   { exam: 'Exam ALTAM', year: 2024, session: 'Spring', officialQuestionCount: 6 },
   { exam: 'Exam ALTAM', year: 2023, session: 'Fall', officialQuestionCount: 6 },
   { exam: 'Exam ALTAM', year: 2023, session: 'Spring', officialQuestionCount: 6 },
+
+  // ── SOA fellowship courses ─── the sittings since the November 2025 redesign,
+  //    each with its paper and model solutions on the SOA's Past Exams page
+  //    (docs/question-sources.md, Appendix B §3.1). A sitting carries the month
+  //    the SOA names ───────────────────────────────────────────────────────────
+  { exam: 'Exam CFE-101', year: 2026, session: 'July', officialQuestionCount: 4 },
+  { exam: 'Exam CFE-101', year: 2026, session: 'March', officialQuestionCount: 5 },
+  { exam: 'Exam CFE-101', year: 2025, session: 'November', officialQuestionCount: 4 },
+  { exam: 'Exam CFE-201', year: 2026, session: 'July', officialQuestionCount: 5 },
+  { exam: 'Exam CFE-201', year: 2026, session: 'March', officialQuestionCount: 5 },
+  { exam: 'Exam CFE-201', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam CP-311', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam CP-311', year: 2025, session: 'November', officialQuestionCount: 5 },
+  { exam: 'Exam CP-312', year: 2026, session: 'March', officialQuestionCount: 5 },
+  { exam: 'Exam CP-312', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam CP-321', year: 2026, session: 'March', officialQuestionCount: 9 },
+  { exam: 'Exam CP-321', year: 2025, session: 'November', officialQuestionCount: 7 },
+  { exam: 'Exam CP-341', year: 2026, session: 'July', officialQuestionCount: 8 },
+  { exam: 'Exam CP-341', year: 2026, session: 'March', officialQuestionCount: 8 },
+  { exam: 'Exam CP-341', year: 2025, session: 'November', officialQuestionCount: 9 },
+  { exam: 'Exam CP-351', year: 2026, session: 'July', officialQuestionCount: 8 },
+  { exam: 'Exam CP-351', year: 2026, session: 'March', officialQuestionCount: 7 },
+  { exam: 'Exam CP-351', year: 2025, session: 'November', officialQuestionCount: 9 },
+  { exam: 'Exam GH-101', year: 2026, session: 'July', officialQuestionCount: 8 },
+  { exam: 'Exam GH-101', year: 2026, session: 'March', officialQuestionCount: 7 },
+  { exam: 'Exam GH-101', year: 2025, session: 'November', officialQuestionCount: 7 },
+  { exam: 'Exam GH-201C', year: 2026, session: 'July', officialQuestionCount: 5 },
+  { exam: 'Exam GH-201C', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam GH-201C', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam GH-201U', year: 2026, session: 'July', officialQuestionCount: 7 },
+  { exam: 'Exam GH-201U', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam GH-201U', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam GH-301', year: 2026, session: 'July', officialQuestionCount: 7 },
+  { exam: 'Exam GH-301', year: 2026, session: 'March', officialQuestionCount: 7 },
+  { exam: 'Exam GH-301', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam GI-101', year: 2026, session: 'July', officialQuestionCount: 11 },
+  { exam: 'Exam GI-101', year: 2026, session: 'March', officialQuestionCount: 11 },
+  { exam: 'Exam GI-201', year: 2026, session: 'March', officialQuestionCount: 12 },
+  { exam: 'Exam GI-201', year: 2025, session: 'November', officialQuestionCount: 12 },
+  { exam: 'Exam GI-301', year: 2026, session: 'July', officialQuestionCount: 11 },
+  { exam: 'Exam GI-301', year: 2026, session: 'March', officialQuestionCount: 11 },
+  { exam: 'Exam GI-301', year: 2025, session: 'November', officialQuestionCount: 11 },
+  { exam: 'Exam GI-302', year: 2026, session: 'July', officialQuestionCount: 8 },
+  { exam: 'Exam GI-302', year: 2026, session: 'March', officialQuestionCount: 11 },
+  { exam: 'Exam ILA-101', year: 2026, session: 'July', officialQuestionCount: 7 },
+  { exam: 'Exam ILA-101', year: 2026, session: 'March', officialQuestionCount: 7 },
+  { exam: 'Exam ILA-101', year: 2025, session: 'November', officialQuestionCount: 7 },
+  { exam: 'Exam ILA-201I', year: 2026, session: 'July', officialQuestionCount: 6 },
+  { exam: 'Exam ILA-201I', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam ILA-201I', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam ILA-201U', year: 2026, session: 'July', officialQuestionCount: 6 },
+  { exam: 'Exam ILA-201U', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam ILA-201U', year: 2025, session: 'November', officialQuestionCount: 6 },
+  { exam: 'Exam INV-101', year: 2026, session: 'July', officialQuestionCount: 9 },
+  { exam: 'Exam INV-101', year: 2026, session: 'March', officialQuestionCount: 9 },
+  { exam: 'Exam INV-101', year: 2025, session: 'November', officialQuestionCount: 8 },
+  { exam: 'Exam INV-201', year: 2026, session: 'July', officialQuestionCount: 7 },
+  { exam: 'Exam INV-201', year: 2026, session: 'March', officialQuestionCount: 7 },
+  { exam: 'Exam INV-201', year: 2025, session: 'November', officialQuestionCount: 7 },
+  { exam: 'Exam RET-101', year: 2026, session: 'July', officialQuestionCount: 7 },
+  { exam: 'Exam RET-101', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam RET-101', year: 2025, session: 'November', officialQuestionCount: 7 },
+  { exam: 'Exam RET-201', year: 2026, session: 'July', officialQuestionCount: 7 },
+  { exam: 'Exam RET-201', year: 2026, session: 'March', officialQuestionCount: 7 },
+  { exam: 'Exam RET-201', year: 2025, session: 'November', officialQuestionCount: 8 },
+  { exam: 'Exam RET-301', year: 2026, session: 'March', officialQuestionCount: 6 },
+  { exam: 'Exam RET-301', year: 2025, session: 'November', officialQuestionCount: 7 },
 
   // ── SOA Exam ASTAM ─── written answer, six questions; the SOA's Past Exams
   // and Solutions page lists every sitting from Spring 2023 (read 2026-10-19).

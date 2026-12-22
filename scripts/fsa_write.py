@@ -235,7 +235,7 @@ def answer_of(part: dict, rec: dict, books: "Workbooks | None", used: set) -> tu
     text = tidy(part["answer"])
     bare = re.sub(r"\W+", " ", text).strip()
     points_away = bool(X.IN_WORKBOOK.search(text)) and len(bare) < 260
-    if bare and not points_away:
+    if bare and (not points_away or rec.get("tabs_placed")):
         return text, "pdf"
     asked, sols = books.find(rec) if books else ([], [])
     label = part["label"] or None
@@ -250,7 +250,7 @@ def answer_of(part: dict, rec: dict, books: "Workbooks | None", used: set) -> tu
     if sols:
         f = next((f for f in sols if label and label in (f.get("parts") or "")), sols[0])
         return f"The SOA's model solution is in [its workbook]({f['url']}), tab *{f['title']}*.", "link"
-    if asked and points_away:
+    if asked and points_away and not rec.get("tabs_placed"):
         return f"The SOA's model solution is in [its workbook]({asked[0]['url']}), tab *{asked[0]['title']}*.", "link"
     return "The SOA's published set has no model solution for this part.", "none"
 
@@ -301,7 +301,7 @@ def body_of(rec: dict, books, pics: Pictures, stats: Counter) -> tuple[str, floa
         r"case study", stem + " ".join(p["stem"] for p in live), re.I) else None)
     asked, _ = books.find(rec) if books else ([], [])
     everything = " ".join([stem] + [p["stem"] for p in live])
-    if asked and re.search(r"\bExcel|spreadsheet|workbook|\btab\b", everything, re.I):
+    if asked and (rec.get("excel") or re.search(r"\bExcel|spreadsheet|workbook|\btab\b", everything, re.I)):
         names = ", ".join(f"*{a['title']}*" for a in asked[:4])
         stem += f"\n\nThe SOA's workbook for this question is [here]({asked[0]['url']}), tab {names}."
         stats["workbook linked"] += 1

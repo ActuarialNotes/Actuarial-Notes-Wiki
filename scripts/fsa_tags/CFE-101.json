@@ -509,5 +509,157 @@
   ],
   "code": "3.2a",
   "difficulty": "medium"
+ },
+ "cfe101-2025nov-q1": {
+  "topic": "Environmental Risk",
+  "concepts": [
+   "Environmental Risk",
+   "Compounding Risk",
+   "Risk Management Function",
+   "Risk Appetite",
+   "Internal Control"
+  ],
+  "code": "2.2h",
+  "difficulty": "hard"
+ },
+ "cfe101-2025nov-q2": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Tail Value at Risk"
+  ],
+  "code": "3.3b",
+  "difficulty": "hard"
+ },
+ "cfe101-2025nov-q3": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Internal Control",
+   "Regulatory Capital",
+   "Risk Diversification",
+   "Risk Identification"
+  ],
+  "code": "2.2f",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe101-2025nov-q4": {
+  "topic": "Risk Appetite",
+  "concepts": [
+   "Risk Appetite",
+   "Risk Limit",
+   "Enterprise Risk Management",
+   "Asset-Liability Management",
+   "ORSA"
+  ],
+  "code": "3.1a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe101-2026mar-q1": {
+  "topic": "Compounding Risk",
+  "concepts": [
+   "Compounding Risk",
+   "Emerging Risk",
+   "Scenario Analysis",
+   "Regulatory Capital",
+   "Risk Response"
+  ],
+  "code": "2.2e",
+  "difficulty": "hard"
+ },
+ "cfe101-2026mar-q2": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Risk Profile",
+   "Regulatory Capital"
+  ],
+  "code": "3.3b",
+  "difficulty": "hard"
+ },
+ "cfe101-2026mar-q3": {
+  "topic": "Agency Theory",
+  "concepts": [
+   "Agency Theory",
+   "Market Conduct Regulation",
+   "Rating Agency",
+   "Premium Persistency"
+  ],
+  "code": "1.2c",
+  "difficulty": "medium"
+ },
+ "cfe101-2026mar-q4": {
+  "topic": "Tail Value at Risk",
+  "concepts": [
+   "Tail Value at Risk",
+   "Value at Risk",
+   "Economic Capital",
+   "Risk Diversification",
+   "Risk Measure"
+  ],
+  "code": "3.3c",
+  "difficulty": "medium"
+ },
+ "cfe101-2026mar-q5": {
+  "topic": "Balance Sheet",
+  "concepts": [
+   "Balance Sheet",
+   "Risk Response",
+   "Non-Financial Risk",
+   "Risk Identification"
+  ],
+  "code": "2.2a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe101-2026jul-q1": {
+  "topic": "Economic Capital Model",
+  "concepts": [
+   "Economic Capital Model",
+   "Economic Capital",
+   "Risk Management Function",
+   "Operational Risk",
+   "Model Risk"
+  ],
+  "code": "3.3a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe101-2026jul-q2": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Regulatory Capital",
+   "Reinsurance",
+   "Cost of Capital"
+  ],
+  "code": "3.3b",
+  "difficulty": "hard"
+ },
+ "cfe101-2026jul-q3": {
+  "topic": "Operational Risk",
+  "concepts": [
+   "Operational Risk",
+   "Model Risk",
+   "Risk Identification",
+   "Value at Risk",
+   "Risk Diversification"
+  ],
+  "code": "2.2h",
+  "difficulty": "hard"
+ },
+ "cfe101-2026jul-q4": {
+  "topic": "Risk Profile",
+  "concepts": [
+   "Risk Profile",
+   "Risk Appetite",
+   "Capital Allocation",
+   "Pension Risk Transfer"
+  ],
+  "code": "3.1b",
+  "difficulty": "hard",
+  "case": true
  }
 }

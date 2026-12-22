@@ -684,7 +684,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   manifest (`scripts/question_sources.json`, 354 documents hashed), the `exam-6u` bank wired
   through, and Spring 2017's 27 questions (1 `off_syllabus`), awaiting review before the other
   thirteen papers. **Since:** all fourteen 6U papers, and (22 Dec) the curated sets of all 23 FSA
-  courses, 1,315 questions, unverified. Next: the CIA's and the CAS's other papers.
+  courses, 1,315 questions, their 62 sittings since November 2025 (451) and the CIA's fourteen other
+  solved papers (136), unverified. Next: the CAS's sample and practice workbooks.
 
 - **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
   job is to build an audience of actuaries. The product to build a business on is **Workflows**:

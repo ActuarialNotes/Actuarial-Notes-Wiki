@@ -863,5 +863,194 @@
   ],
   "code": "4c",
   "difficulty": "medium"
+ },
+ "gi302-2026mar-q1": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q2": {
+  "topic": "Solvency",
+  "concepts": [
+   "Solvency",
+   "Insurance Regulator",
+   "National Association of Insurance Commissioners"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q3": {
+  "topic": "Commercial General Liability",
+  "concepts": [
+   "Commercial General Liability"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gi302-2026mar-q4": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q5": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "NAIC Annual Statement"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q6": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Materiality",
+   "Statutory Accounting Principles",
+   "Appointed Actuary Responsibilities"
+  ],
+  "code": "3a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026mar-q7": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Opinion Summary",
+   "Actuarial Standards of Practice",
+   "Actuarial Report"
+  ],
+  "code": "4c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026mar-q8": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule F",
+   "Reinsurance Accounting"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-2026mar-q9": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Actuarial Standards of Practice",
+   "Materiality",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-2026mar-q10": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Opinion Summary",
+   "Actuarial Report"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q11": {
+  "topic": "NAIC Annual Statement",
+  "concepts": [
+   "NAIC Annual Statement",
+   "Risk Transfer Testing",
+   "Reinsurance Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "easy"
+ },
+ "gi302-2026jul-q1": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "National Association of Insurance Commissioners"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi302-2026jul-q2": {
+  "topic": "Financial Health",
+  "concepts": [
+   "Financial Health",
+   "IRIS Ratios"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-2026jul-q3": {
+  "topic": "Actuarial Standards of Practice",
+  "concepts": [
+   "Actuarial Standards of Practice",
+   "Catastrophe Modelling",
+   "Statement of Actuarial Opinion",
+   "Materiality"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi302-2026jul-q4": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Reinsurance Accounting",
+   "Unearned Premium",
+   "IRIS Ratios"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-2026jul-q5": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Subsequent Events"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-2026jul-q6": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Annual Statement Schedules"
+  ],
+  "code": "3d",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026jul-q7": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Appointed Actuary Responsibilities",
+   "Actuarial Opinion Summary",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "4c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026jul-q8": {
+  "topic": "Personal Auto Policy",
+  "concepts": [
+   "Personal Auto Policy"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
  }
 }

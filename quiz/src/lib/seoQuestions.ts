@@ -21,6 +21,7 @@
 // record from the question itself. Imports are relative, for the vite config's
 // graph. See docs/seo.md.
 
+import { normalizeSession } from './examSession'
 import { hasCriticalFinding } from './verification'
 import { isVaultQuestionId, questionPublisher } from './questionPublisher'
 import { EXAM_LABEL_TO_ID } from './examIds'
@@ -54,17 +55,10 @@ export function questionExamName(label: string): string {
   return id ? `Exam ${id}` : trimmed
 }
 
-function sessionName(session?: string): string | undefined {
-  const s = session?.trim().toLowerCase()
-  if (s === 'spring' || s === 'sp') return 'Spring'
-  if (s === 'fall' || s === 'fa' || s === 'autumn') return 'Fall'
-  return undefined
-}
-
 /** `Fall 2013`, or the year alone when the file names no session. */
 function sittingName(q: Pick<Question, 'year' | 'session'>): string | null {
   if (!q.year) return null
-  const session = sessionName(q.session)
+  const session = normalizeSession(q.session)
   return session ? `${session} ${q.year}` : String(q.year)
 }
 
@@ -142,7 +136,7 @@ export function questionSeo(q: Question, parent?: SeoCrumb): SeoPage {
 /** Which run a question is read in: its paper, or its exam's samples, or its exam's own set. */
 function runKey(q: Question): string {
   const kind = questionPageKind(q)
-  if (kind === 'paper') return `paper|${q.originally_exam?.trim() || q.exam}|${q.year}|${sessionName(q.session) ?? ''}`
+  if (kind === 'paper') return `paper|${q.originally_exam?.trim() || q.exam}|${q.year}|${normalizeSession(q.session) ?? ''}`
   return `${kind}|${q.exam}|${kind === 'sample' ? q.id.replace(/\d+$/, '') : ''}`
 }
 

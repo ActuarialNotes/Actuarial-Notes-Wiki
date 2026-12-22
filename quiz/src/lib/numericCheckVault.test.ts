@@ -17,7 +17,9 @@ import { answerTargets, checkNumericAnswer, isCalculationPart } from './numericC
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const QUESTIONS_DIR = path.join(REPO_ROOT, 'questions')
 
+/** An FSA course's question: from the SOA's curated set, or from a sitting since November 2025. */
 const CURATED_ID = /^[a-z]+\d{3}[a-z]?-[a-z]+-\d{4}[sf]-q\d/
+const SITTING_ID = /^[a-z]+\d{3}[a-z]?-\d{4}(?:mar|jul|nov)-q\d/
 
 function freeEntryParts(): { id: string; part: Part }[] {
   const out: { id: string; part: Part }[] = []
@@ -57,10 +59,11 @@ describe('the numeric answer check, over the question bank', () => {
     const keyed = parts.filter(p => p.part.answer !== '')
     const keyedChecked = keyed.filter(p => answerTargets(p.part)?.source === 'answer')
     const all = parts.filter(p => p.part.answer === '' && isCalculationPart(p.part))
-    // The FSA courses' curated questions: the SOA often answers one with a whole
+    // The FSA courses' questions: the SOA often answers one with a whole
     // table, a picture of its algebra or a workbook, which has no last figure to read.
     const curated = all.filter(p => CURATED_ID.test(p.id))
-    const calculations = all.filter(p => !CURATED_ID.test(p.id))
+    const sittings = all.filter(p => SITTING_ID.test(p.id))
+    const calculations = all.filter(p => !CURATED_ID.test(p.id) && !SITTING_ID.test(p.id))
     const calculationsChecked = calculations.filter(p => answerTargets(p.part)?.source === 'sample')
     // 196 of 277 and 1,251 of 1,318 when this was written (2026-11-08). The
     // keyed parts left are prose answers ("Use the BF method") and tables.
@@ -68,5 +71,7 @@ describe('the numeric answer check, over the question bank', () => {
     expect(calculationsChecked.length / calculations.length).toBeGreaterThan(0.85)
     // 801 of 1,223 when they were converted (2026-12-22).
     expect(curated.filter(p => answerTargets(p.part)?.source === 'sample').length / curated.length).toBeGreaterThan(0.6)
+    // 193 of 431: more of a sitting's answers are the cells of its workbook.
+    expect(sittings.filter(p => answerTargets(p.part)?.source === 'sample').length / sittings.length).toBeGreaterThan(0.4)
   })
 })

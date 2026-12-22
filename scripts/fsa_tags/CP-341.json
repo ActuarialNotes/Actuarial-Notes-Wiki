@@ -208,5 +208,256 @@
   ],
   "code": "1f",
   "difficulty": "hard"
+ },
+ "cp341-2025nov-q1": {
+  "topic": "Credit for Reinsurance",
+  "concepts": [
+   "Credit for Reinsurance",
+   "OSFI",
+   "Funds Withheld Reinsurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp341-2025nov-q2": {
+  "topic": "Private Equity-Backed Insurer",
+  "concepts": [
+   "Private Equity-Backed Insurer",
+   "Offshore Reinsurance"
+  ],
+  "code": "1h",
+  "difficulty": "medium"
+ },
+ "cp341-2025nov-q3": {
+  "topic": "Reinsurance Administration",
+  "concepts": [
+   "Reinsurance Administration",
+   "Automatic Reinsurance",
+   "Reinsurance"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cp341-2025nov-q4": {
+  "topic": "Non-proportional Reinsurance",
+  "concepts": [
+   "Non-proportional Reinsurance",
+   "Reinsurance"
+  ],
+  "code": "1f",
+  "difficulty": "medium"
+ },
+ "cp341-2025nov-q5": {
+  "topic": "Private Equity-Backed Insurer",
+  "concepts": [
+   "Private Equity-Backed Insurer",
+   "Offshore Reinsurance",
+   "Solvency"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "cp341-2025nov-q6": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Statutory Accounting Principles",
+   "Credit for Reinsurance",
+   "Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp341-2025nov-q7": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Annuity Contract",
+   "Coinsurance Reinsurance",
+   "Offshore Reinsurance",
+   "Reinsurance Credit Risk"
+  ],
+  "code": "1g",
+  "difficulty": "hard"
+ },
+ "cp341-2025nov-q8": {
+  "topic": "Inforce Reinsurance",
+  "concepts": [
+   "Inforce Reinsurance",
+   "Yearly Renewable Term Reinsurance",
+   "Coinsurance Reinsurance",
+   "Annuity Contract"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp341-2025nov-q9": {
+  "topic": "Treaty Reinsurance",
+  "concepts": [
+   "Treaty Reinsurance",
+   "Automatic Reinsurance",
+   "Solvency"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp341-2026mar-q1": {
+  "topic": "Coinsurance Reinsurance",
+  "concepts": [
+   "Coinsurance Reinsurance",
+   "Yearly Renewable Term Reinsurance",
+   "Captive Reinsurance"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp341-2026mar-q2": {
+  "topic": "Risk Transfer",
+  "concepts": [
+   "Risk Transfer",
+   "GAAP",
+   "Lapse"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp341-2026mar-q3": {
+  "topic": "OSFI",
+  "concepts": [
+   "OSFI",
+   "Credit for Reinsurance",
+   "Reinsurance Credit Risk"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp341-2026mar-q4": {
+  "topic": "Reinsurance Credit Risk",
+  "concepts": [
+   "Reinsurance Credit Risk",
+   "Coinsurance Reinsurance",
+   "Reinsurance Administration"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "cp341-2026mar-q5": {
+  "topic": "Pension Risk Transfer",
+  "concepts": [
+   "Pension Risk Transfer",
+   "Non-proportional Reinsurance",
+   "Longevity Risk"
+  ],
+  "code": "1e",
+  "difficulty": "hard"
+ },
+ "cp341-2026mar-q6": {
+  "topic": "Credit for Reinsurance",
+  "concepts": [
+   "Credit for Reinsurance",
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp341-2026mar-q7": {
+  "topic": "Offshore Reinsurance",
+  "concepts": [
+   "Offshore Reinsurance",
+   "Private Equity-Backed Insurer"
+  ],
+  "code": "1h",
+  "difficulty": "medium"
+ },
+ "cp341-2026mar-q8": {
+  "topic": "Captive Reinsurance",
+  "concepts": [
+   "Captive Reinsurance",
+   "Solvency"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "cp341-2026jul-q1": {
+  "topic": "Inforce Reinsurance",
+  "concepts": [
+   "Inforce Reinsurance",
+   "Coinsurance Reinsurance",
+   "Funds Withheld Reinsurance",
+   "Yearly Renewable Term Reinsurance",
+   "OSFI"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp341-2026jul-q2": {
+  "topic": "Coinsurance Reinsurance",
+  "concepts": [
+   "Coinsurance Reinsurance",
+   "Financial Statements",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-2026jul-q3": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance",
+   "Reinsurance Credit Risk",
+   "Reinsurance Administration"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cp341-2026jul-q4": {
+  "topic": "Treaty Reinsurance",
+  "concepts": [
+   "Treaty Reinsurance",
+   "Yearly Renewable Term Reinsurance",
+   "Solvency"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp341-2026jul-q5": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Captive Reinsurance",
+   "Reserve"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp341-2026jul-q6": {
+  "topic": "Risk Transfer",
+  "concepts": [
+   "Risk Transfer",
+   "Lapse",
+   "Life Reinsurance Treaty"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp341-2026jul-q7": {
+  "topic": "Credit for Reinsurance",
+  "concepts": [
+   "Credit for Reinsurance",
+   "Funds Withheld Reinsurance",
+   "Statutory Accounting Principles"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp341-2026jul-q8": {
+  "topic": "Automatic Reinsurance",
+  "concepts": [
+   "Automatic Reinsurance",
+   "Facultative Reinsurance",
+   "Reinsurance"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
  }
 }

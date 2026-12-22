@@ -521,5 +521,207 @@
   ],
   "code": "2a",
   "difficulty": "hard"
+ },
+ "ila201i-2025nov-q1": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency",
+   "Best's Capital Adequacy Ratio",
+   "Risk Diversification",
+   "Life Insurance Company"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ila201i-2025nov-q2": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Risk Adjustment for Non-Financial Risk",
+   "Contractual Service Margin",
+   "Regulatory Capital"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "under": {
+   "b": "c"
+  }
+ },
+ "ila201i-2025nov-q3": {
+  "topic": "Capital Adequacy",
+  "concepts": [
+   "Capital Adequacy",
+   "Regulatory Capital"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila201i-2025nov-q4": {
+  "topic": "Policyholder Dividend",
+  "concepts": [
+   "Policyholder Dividend",
+   "Policyholder Taxation"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ila201i-2025nov-q5": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Annuity Contract",
+   "Contractual Service Margin"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-2025nov-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk",
+   "IFRS 17 Discount Rates",
+   "Contractual Service Margin",
+   "Universal Life Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-2026mar-q1": {
+  "topic": "Economic Value",
+  "concepts": [
+   "Economic Value",
+   "Cost of Capital",
+   "Replicating Portfolio",
+   "ORSA",
+   "Regulatory Capital"
+  ],
+  "code": "4b",
+  "difficulty": "hard",
+  "drop": [
+   "c"
+  ]
+ },
+ "ila201i-2026mar-q2": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk",
+   "IFRS 17 Discount Rates",
+   "Actuarial Assumptions",
+   "Critical Illness Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-2026mar-q3": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Valuation Principle",
+   "Contractual Service Margin",
+   "Reinsurance Contracts Held"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-2026mar-q4": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Contractual Service Margin",
+   "IFRS 17 Discount Rates",
+   "Reinsurance Contracts Held"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-2026mar-q5": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Longevity Risk",
+   "Annuity Contract",
+   "Interest Rate Risk"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-2026mar-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Contractual Service Margin",
+   "Policyholder Taxation",
+   "Investment Income Tax"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-2026jul-q1": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA",
+   "Stress Testing"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ila201i-2026jul-q2": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Reinsurance Contracts Held",
+   "Contractual Service Margin",
+   "Insurance Service Result"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-2026jul-q3": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Economic Capital",
+   "IFRS 17",
+   "Contractual Service Margin"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-2026jul-q4": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "General Measurement Model",
+   "Contractual Service Margin",
+   "Insurance Service Result",
+   "Annuity Contract"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-2026jul-q5": {
+  "topic": "Policyholder Dividend",
+  "concepts": [
+   "Policyholder Dividend",
+   "Policyholder Taxation",
+   "Investment Income Tax",
+   "In-Force Management"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "ila201i-2026jul-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Reinsurance Contracts Held",
+   "Risk Adjustment for Non-Financial Risk",
+   "Regulatory Capital"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
  }
 }

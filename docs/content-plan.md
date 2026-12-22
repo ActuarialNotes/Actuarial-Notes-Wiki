@@ -669,7 +669,8 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   285 of 372 are read, and the rest is **paused** (22 Dec) so that conversion comes first.
   **Step 3's curated sets are converted for all 23 FSA courses (22 Dec): 1,315 questions**, all
   unverified; the table of concepts covered is in that doc. Left: the check of each bank against
-  its set (B5), the concepts with fewer than three questions, and the new-code sittings.
+  its set (B5) and the concepts with fewer than three questions. **The new-code sittings are
+  converted too (22 Dec): 451 questions** from the 62 papers of November 2025 to July 2026, unverified.
 - **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
   PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
   by a different agent from its writer.

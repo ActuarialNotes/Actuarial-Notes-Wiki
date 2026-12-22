@@ -437,5 +437,148 @@
   ],
   "code": "4b",
   "difficulty": "hard"
+ },
+ "ret301-2025nov-q1": {
+  "topic": "Solvency Valuation",
+  "concepts": [
+   "Solvency Valuation",
+   "Mortality",
+   "Actuarial Assumptions",
+   "Going-Concern Valuation",
+   "Experience Study"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret301-2025nov-q2": {
+  "topic": "Funding Rule",
+  "concepts": [
+   "Funding Rule",
+   "Going-Concern Valuation",
+   "Solvency Valuation",
+   "Hypothetical Wind-Up Valuation",
+   "Plan Amendment"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ret301-2025nov-q3": {
+  "topic": "Pension Plan Reporting",
+  "concepts": [
+   "Pension Plan Reporting",
+   "Going-Concern Valuation",
+   "Longevity Risk",
+   "Interest Rate Risk"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret301-2025nov-q4": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Executive Retirement Plan",
+   "Income Tax Act",
+   "Plan Design"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "ret301-2025nov-q5": {
+  "topic": "Plan Merger and Spin-Off",
+  "concepts": [
+   "Plan Merger and Spin-Off",
+   "Solvency Valuation",
+   "Plan Member Rights",
+   "Canadian Pension Legislation"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ret301-2025nov-q6": {
+  "topic": "Funding Rule",
+  "concepts": [
+   "Funding Rule",
+   "Going-Concern Valuation",
+   "Solvency Valuation",
+   "Pension Plan Reporting"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ret301-2025nov-q7": {
+  "topic": "Solvency Valuation",
+  "concepts": [
+   "Solvency Valuation",
+   "Actuarial Assumptions",
+   "Hypothetical Wind-Up Valuation",
+   "Pension Regulatory Policy"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret301-2026mar-q1": {
+  "topic": "Going-Concern Valuation",
+  "concepts": [
+   "Going-Concern Valuation",
+   "Actuarial Assumptions",
+   "Asset Allocation"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret301-2026mar-q2": {
+  "topic": "Funding Rule",
+  "concepts": [
+   "Funding Rule",
+   "Going-Concern Valuation",
+   "Solvency Valuation",
+   "Income Tax Act"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ret301-2026mar-q3": {
+  "topic": "Income Tax Act",
+  "concepts": [
+   "Income Tax Act",
+   "Early Retirement",
+   "Commuted Value"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ret301-2026mar-q4": {
+  "topic": "Actuarial Equivalence",
+  "concepts": [
+   "Actuarial Equivalence",
+   "Commuted Value",
+   "Income Tax Act",
+   "Early Retirement"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "ret301-2026mar-q5": {
+  "topic": "Solvency Valuation",
+  "concepts": [
+   "Solvency Valuation",
+   "Going-Concern Valuation",
+   "Salary Scale",
+   "Early Retirement"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ret301-2026mar-q6": {
+  "topic": "Plan Amendment",
+  "concepts": [
+   "Plan Amendment",
+   "Funding Rule",
+   "Pension Plan Reporting",
+   "Canadian Pension Legislation"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
  }
 }

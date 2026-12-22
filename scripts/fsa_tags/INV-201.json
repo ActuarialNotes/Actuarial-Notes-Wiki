@@ -503,5 +503,243 @@
   ],
   "code": "3f",
   "difficulty": "medium"
+ },
+ "inv201-2025nov-q1": {
+  "topic": "Swap",
+  "concepts": [
+   "Swap",
+   "Counterparty Risk",
+   "Credit Derivative"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv201-2025nov-q2": {
+  "topic": "Arrow-Debreu Security",
+  "concepts": [
+   "Arrow-Debreu Security",
+   "Complete Market",
+   "No-Arbitrage Condition",
+   "Replicating Portfolio"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "inv201-2025nov-q3": {
+  "topic": "Risk-Neutral Valuation",
+  "concepts": [
+   "Risk-Neutral Valuation",
+   "Market Price of Risk",
+   "Stochastic Differential Equation",
+   "Girsanov's Theorem"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "inv201-2025nov-q4": {
+  "topic": "Model Calibration",
+  "concepts": [
+   "Model Calibration",
+   "Yield Curve",
+   "Swaption"
+  ],
+  "code": "2h",
+  "difficulty": "hard"
+ },
+ "inv201-2025nov-q5": {
+  "topic": "Dynamic Hedging",
+  "concepts": [
+   "Dynamic Hedging",
+   "Put Option",
+   "Put-Call Parity",
+   "Option Greeks",
+   "Futures Contract"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "inv201-2025nov-q6": {
+  "topic": "Static Hedging",
+  "concepts": [
+   "Static Hedging",
+   "Exotic Option",
+   "Dynamic Hedging",
+   "Call Spread",
+   "Operational Risk"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "inv201-2025nov-q7": {
+  "topic": "Indexed Annuity",
+  "concepts": [
+   "Indexed Annuity",
+   "Structured Product",
+   "Embedded Option",
+   "Hedging",
+   "Payoff"
+  ],
+  "code": "3f",
+  "difficulty": "hard",
+  "answer_from": {
+   "e": "Structurally similar"
+  }
+ },
+ "inv201-2026mar-q1": {
+  "topic": "Put Option",
+  "concepts": [
+   "Put Option",
+   "Put Spread",
+   "American Option",
+   "Option Trading Strategy",
+   "Option Greeks"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "inv201-2026mar-q2": {
+  "topic": "Martingale",
+  "concepts": [
+   "Martingale",
+   "No-Arbitrage Condition",
+   "Risk-Neutral Valuation",
+   "Girsanov's Theorem",
+   "Binomial Option Pricing Model"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv201-2026mar-q3": {
+  "topic": "Itō's Lemma",
+  "concepts": [
+   "Itō's Lemma",
+   "Itō Isometry",
+   "Itō Integral",
+   "Itō Calculus",
+   "Stochastic Differential Equation"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv201-2026mar-q4": {
+  "topic": "Transition Density",
+  "concepts": [
+   "Transition Density",
+   "Stochastic Differential Equation"
+  ],
+  "code": "2h",
+  "difficulty": "medium"
+ },
+ "inv201-2026mar-q5": {
+  "topic": "Option Greeks",
+  "concepts": [
+   "Option Greeks",
+   "Exotic Option",
+   "Binomial Option Pricing Model",
+   "Dynamic Hedging"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "inv201-2026mar-q6": {
+  "topic": "Delta Hedging",
+  "concepts": [
+   "Delta Hedging",
+   "Volatility",
+   "Option Greeks"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv201-2026mar-q7": {
+  "topic": "Equity-Linked Insurance",
+  "concepts": [
+   "Equity-Linked Insurance",
+   "Structured Product",
+   "Embedded Option",
+   "Basis Risk",
+   "Hedging"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q1": {
+  "topic": "Exotic Option",
+  "concepts": [
+   "Exotic Option",
+   "Forward Contract",
+   "American Option",
+   "European Option"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q2": {
+  "topic": "Option Price Bounds",
+  "concepts": [
+   "Option Price Bounds",
+   "No-Arbitrage Condition",
+   "American Option",
+   "Black-Scholes Model"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q3": {
+  "topic": "Risk-Neutral Valuation",
+  "concepts": [
+   "Risk-Neutral Valuation",
+   "Market Price of Risk",
+   "Volatility",
+   "Model Calibration"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q4": {
+  "topic": "Model Calibration",
+  "concepts": [
+   "Model Calibration",
+   "Stochastic Volatility",
+   "Volatility Smile",
+   "Market Price of Risk",
+   "Straddle"
+  ],
+  "code": "2i",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q5": {
+  "topic": "Exotic Option",
+  "concepts": [
+   "Exotic Option",
+   "Call Option",
+   "Dynamic Hedging",
+   "Risk-Neutral Valuation",
+   "Itō Integral"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q6": {
+  "topic": "Delta Hedging",
+  "concepts": [
+   "Delta Hedging",
+   "Dynamic Hedging",
+   "Volatility"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv201-2026jul-q7": {
+  "topic": "Hedging",
+  "concepts": [
+   "Hedging",
+   "Equity-Linked Insurance",
+   "Interest Rate Risk",
+   "Stochastic Volatility",
+   "Option Greeks"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
  }
 }

@@ -460,5 +460,238 @@
   ],
   "code": "4j",
   "difficulty": "hard"
+ },
+ "ret101-2025nov-q1": {
+  "topic": "Replacement Ratio",
+  "concepts": [
+   "Replacement Ratio",
+   "Benefit Adequacy",
+   "Retirement Risk",
+   "Defined Contribution Plan"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ret101-2025nov-q2": {
+  "topic": "Multi-Employer Plan",
+  "concepts": [
+   "Multi-Employer Plan",
+   "Plan Merger and Spin-Off",
+   "Retirement Benefit Formula",
+   "Accrued Benefit"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ret101-2025nov-q3": {
+  "topic": "Integration with Social Insurance",
+  "concepts": [
+   "Integration with Social Insurance",
+   "Social Insurance",
+   "Defined Benefit Plan",
+   "Executive Retirement Plan",
+   "Employee Contribution"
+  ],
+  "code": "4i",
+  "difficulty": "hard"
+ },
+ "ret101-2025nov-q4": {
+  "topic": "Defined Contribution Plan",
+  "concepts": [
+   "Defined Contribution Plan",
+   "Multi-Employer Plan",
+   "Longevity Risk",
+   "Plan Design",
+   "Retirement Risk"
+  ],
+  "code": "4d",
+  "difficulty": "hard"
+ },
+ "ret101-2025nov-q5": {
+  "topic": "Pension Fund Investment",
+  "concepts": [
+   "Pension Fund Investment",
+   "Asset Allocation",
+   "Investment Vehicle",
+   "Market Risk",
+   "Optional Form of Payment"
+  ],
+  "code": "4l",
+  "difficulty": "hard"
+ },
+ "ret101-2025nov-q6": {
+  "topic": "Target Benefit Plan",
+  "concepts": [
+   "Target Benefit Plan",
+   "Ancillary Benefit",
+   "Plan Design",
+   "Accrued Benefit"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ret101-2025nov-q7": {
+  "topic": "Plan Sponsor Risk",
+  "concepts": [
+   "Plan Sponsor Risk",
+   "Pension Risk Transfer",
+   "Defined Benefit Plan",
+   "Longevity Risk",
+   "Commuted Value"
+  ],
+  "code": "4n",
+  "difficulty": "hard"
+ },
+ "ret101-2026mar-q1": {
+  "topic": "Participant Investment Option",
+  "concepts": [
+   "Participant Investment Option",
+   "Investment Vehicle",
+   "Defined Contribution Plan",
+   "Decumulation"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "ret101-2026mar-q2": {
+  "topic": "Pension Fund Investment",
+  "concepts": [
+   "Pension Fund Investment",
+   "Modified Duration",
+   "Asset Allocation",
+   "Market Risk",
+   "Defined Contribution Plan"
+  ],
+  "code": "4l",
+  "difficulty": "hard",
+  "drop": [
+   "a",
+   "b"
+  ]
+ },
+ "ret101-2026mar-q3": {
+  "topic": "Public Sector Pension Plan",
+  "concepts": [
+   "Public Sector Pension Plan",
+   "Pension Indexation",
+   "Employee Contribution",
+   "Subsidized Benefit"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret101-2026mar-q4": {
+  "topic": "Executive Retirement Plan",
+  "concepts": [
+   "Executive Retirement Plan",
+   "Vesting",
+   "Plan Eligibility",
+   "Early Retirement",
+   "Retirement Benefit Formula"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ret101-2026mar-q5": {
+  "topic": "Plan Sponsor Risk",
+  "concepts": [
+   "Plan Sponsor Risk",
+   "Single-Employer Plan",
+   "Plan Merger and Spin-Off",
+   "Pension Indexation",
+   "Employee Contribution"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ret101-2026mar-q6": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Defined Contribution Plan",
+   "Shared-Risk Pension Plan",
+   "Participant Investment Option",
+   "Retirement Risk"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "ret101-2026jul-q1": {
+  "topic": "Replacement Ratio",
+  "concepts": [
+   "Replacement Ratio",
+   "Benefit Adequacy",
+   "Defined Contribution Plan",
+   "Retirement Benefit Formula",
+   "Postponed Retirement"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "ret101-2026jul-q2": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Pension Fund Investment",
+   "Asset Allocation",
+   "Market Risk"
+  ],
+  "code": "4k",
+  "difficulty": "medium"
+ },
+ "ret101-2026jul-q3": {
+  "topic": "Early Retirement",
+  "concepts": [
+   "Early Retirement",
+   "Subsidized Benefit",
+   "Optional Form of Payment",
+   "Plan Eligibility",
+   "Postponed Retirement"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret101-2026jul-q4": {
+  "topic": "Social Insurance",
+  "concepts": [
+   "Social Insurance",
+   "Defined Contribution Plan",
+   "Plan Eligibility",
+   "Plan Sponsor"
+  ],
+  "code": "4i",
+  "difficulty": "hard"
+ },
+ "ret101-2026jul-q5": {
+  "topic": "Tax Treatment of Retirement Plans",
+  "concepts": [
+   "Tax Treatment of Retirement Plans",
+   "Defined Benefit Plan",
+   "Employee Contribution"
+  ],
+  "code": "4e",
+  "difficulty": "medium"
+ },
+ "ret101-2026jul-q6": {
+  "topic": "Hybrid Plan",
+  "concepts": [
+   "Hybrid Plan",
+   "Defined Contribution Plan",
+   "Defined Benefit Plan",
+   "Plan Design"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ret101-2026jul-q7": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Hybrid Plan",
+   "Longevity Risk",
+   "Plan Sponsor Risk"
+  ],
+  "code": "4j",
+  "difficulty": "hard"
  }
 }

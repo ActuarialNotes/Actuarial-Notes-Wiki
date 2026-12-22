@@ -1,6 +1,9 @@
 import { isFromAnotherExamsPaper, type Question } from './parser'
+import { normalizeSession, sessionRank } from './examSession'
 import { getPastExamSittings, type ExamSession, type PastExamSitting } from '@/data/pastExams'
 import { paceForExam } from './quizTiming'
+
+export { normalizeSession }
 
 // The read side of the past-exam shelf: merges the authored sitting catalogue
 // (`data/pastExams.ts`) with the sittings the question bank actually holds, and
@@ -28,14 +31,6 @@ export interface PastExamRow {
   available: boolean
 }
 
-/** Session strings in question frontmatter aren't consistent — `Sp`, `spring`, `Spring`. */
-export function normalizeSession(session?: string | null): ExamSession | undefined {
-  const s = session?.trim().toLowerCase()
-  if (s === 'spring' || s === 'sp') return 'Spring'
-  if (s === 'fall' || s === 'fa' || s === 'autumn') return 'Fall'
-  return undefined
-}
-
 /** `"Spring 2019"`, or the bare year for a sitting with no session. */
 export function sittingLabel(year: number, session?: string | null): string {
   const normalized = normalizeSession(session)
@@ -44,13 +39,6 @@ export function sittingLabel(year: number, session?: string | null): string {
 
 function rowKey(year: number, session?: ExamSession): string {
   return `${year}|${session ?? ''}`
-}
-
-/** Fall comes after Spring in the same year, so it sorts first newest-first. */
-function sessionRank(session?: ExamSession): number {
-  if (session === 'Fall') return 0
-  if (session === 'Spring') return 1
-  return 2
 }
 
 /**

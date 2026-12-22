@@ -548,5 +548,205 @@
   ],
   "code": "4b",
   "difficulty": "medium"
+ },
+ "gh101-2025nov-q1": {
+  "topic": "Product Development Process",
+  "concepts": [
+   "Product Development Process"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q2": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Expense Provisions"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q3": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Adverse Selection",
+   "Employee Benefit Plan"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q4": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q5": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q6": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Claim Pooling",
+   "Funding"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "gh101-2025nov-q7": {
+  "topic": "Total Risk Analysis",
+  "concepts": [
+   "Total Risk Analysis"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q1": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q2": {
+  "topic": "Short-Term Insurance Coverage",
+  "concepts": [
+   "Short-Term Insurance Coverage",
+   "Health Insurance Plans",
+   "Moral Hazard"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh101-2026mar-q3": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Medical Cost Trend"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q4": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Adverse Selection",
+   "Funding"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q5": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q6": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Actuarial Assumptions"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q7": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Health Insurance Plans"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q1": {
+  "topic": "Moral Hazard",
+  "concepts": [
+   "Moral Hazard",
+   "Pharmacy Benefit"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q2": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q3": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q4": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Data Quality",
+   "Medical Cost Trend",
+   "Provider Reimbursement"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh101-2026jul-q5": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Adverse Selection"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh101-2026jul-q6": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Manual Rate"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh101-2026jul-q7": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q8": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Funding",
+   "Claim Pooling",
+   "Adverse Selection"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
  }
 }

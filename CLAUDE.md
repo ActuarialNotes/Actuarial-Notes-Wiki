@@ -2559,7 +2559,7 @@ compile — don't "clean up" the flagged code as dead.
   fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), the 23 FSA courses' banks
   (`exam-gi-101` … `exam-inv-201`: the SOA's curated sets of the old written-answer exams' questions,
   `<course>-<old exam>-<year><s|f>-q<n>`, `originally_exam` the old exam, written by `scripts/fsa_extract.py` and
-  `fsa_write.py`, unverified — Step 3 there; all still `development`), `exam-f1pc`
+  `fsa_write.py`, and the courses' own sittings since November 2025, `<course>-<year><mar|jul|nov>-q<n>`, written by `scripts/fsa_sitting.py`; all unverified — Step 3 there; all still `development`), `exam-f1pc`
   (the CIA's June 2025 FCIA Exam 1-PC paper with its participants' sample solutions, `cia-f1pc-2025s-q<n>`,
   converted by `scripts/cia_extract.py` — Step 4 there; a French answer is shown in English first with the
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from

@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""The CAS's question workbooks → question files (docs/question-sources.md, Step 2).
+
+Exam 6I's samples keep a question a sheet, its answer under "SHOW ALL WORK."; the
+practice items of Exams 5 and 6C to 9 keep an `Item n` sheet and an `Answer n` sheet.
+Cells are moved, never computed on: what a cell shows is what the file prints. Nothing
+here judges a question; its topic, concepts and difficulty come from
+`scripts/cas_xlsx_tags.json`.
+
+  python3 scripts/cas_xlsx.py show  [--id cas6i-sample-1]     # the body, unwritten
+  python3 scripts/cas_xlsx.py write
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import warnings
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cia_extract as C  # noqa: E402
+import fsa_extract as X  # noqa: E402
+import fsa_write as W  # noqa: E402
+import mdmath  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+TAGS = ROOT / "scripts" / "cas_xlsx_tags.json"
+
+# bank prefix, exam label, workbooks in order; a sheet named here is in an earlier file too
+BOOKS: dict[str, dict] = {
+    "cas6i-sample": {"exam": "Exam 6I", "bank": "exam-6i", "files": [
+        ("cas-6i-6i-sample-exam", "CAS 6I Sample Exam"),
+        ("cas-6i-ifrs-17-sample-questions-202412", "CAS IFRS 17 sample questions"),
+        ("cas-6i-sample-questions-for-exam-6-international", "CAS sample questions for Exam 6-International"),
+    ]},
+    "cas5-practice": {"exam": "Exam 5", "bank": "exam-5", "files": [
+        ("cas-5-exam-5-sample-items-and-solutions-september-2025", "CAS Exam 5 sample items")]},
+    "cas6c-practice": {"exam": "Exam 6C", "bank": "exam-6c", "files": [
+        ("cas-6c-exam-6c-practice-items-and-solutions-march-2026", "CAS Exam 6C practice items")]},
+    "cas7-practice": {"exam": "Exam 7", "bank": "exam-7", "files": [
+        ("cas-7-exam-7-practice-items-and-solutions-revised-july-2026", "CAS Exam 7 practice items")]},
+    "cas8-practice": {"exam": "Exam 8", "bank": "exam-8", "files": [
+        ("cas-8-exam-8-practice-items-and-solutions-august-2026", "CAS Exam 8 practice items")]},
+    "cas9-practice": {"exam": "Exam 9", "bank": "exam-9", "files": [
+        ("cas-9-exam-9-practice-items-and-solutions-august-2026", "CAS Exam 9 practice items")]},
+}
+
+Cells = dict[tuple[int, int], str]
+SHOW_WORK = re.compile(r"^SHOW ALL WORK\b.*", re.I)
+POINTS = re.compile(r"^(\d*\.?\d+) (?:total )?points?\b", re.I)
+LABEL = re.compile(r"^\(?([a-h])[.)]\s*(?:\(?(\d*\.?\d+)\s*points?\)?)?\s*(.*)$", re.S)
+META = re.compile(r"^(Points|Item Type|Domain|Subdomain|Task.*|Reference|Source Label|Administration|Selection Criteria|Note) ?: ?$", re.I)
+ANSWER = re.compile(r"^(?:(?:Correct|Full-credit)\b[^:]*(?::|/ ?)|Solution:) *", re.I)
+HEADING = re.compile(r"^(?:Shown Work|Full Credit Narrative) ?(?::|/) ?$", re.I)
+SAYS_NOTHING = re.compile(r"^(?:See above|Question requires no calculations)\W*$", re.I)
+NARRATIVE = re.compile(r"^(Full Credit Narrative|Pitfalls ?/ ?Mistakes|Candidates should note)\s*:?\s*$", re.I)
+WHERE_TO_TYPE = re.compile(r"^Enter your responses? .*in cell", re.I)
+
+
+def clean(v: str) -> str:
+    return re.sub(r"\s+", " ", v.replace("\xa0", " ")).strip()
+
+
+def cells_of(ws) -> Cells:
+    return {k: c for k, v in C._cells(ws).items() if (c := clean(v)) or v.strip()}
+
+
+def rows_of(cells: Cells) -> dict[int, dict[int, str]]:
+    out: dict[int, dict[int, str]] = {}
+    for (r, c), v in sorted(cells.items()):
+        out.setdefault(r, {})[c] = v
+    return out
+
+
+def cut(cells: Cells, lo: int, hi: int) -> Cells:
+    return {k: v for k, v in cells.items() if lo <= k[0] < hi}
+
+
+def prose(v: str) -> bool:
+    return len(v) > 34 and len(re.findall(r"[A-Za-z]", v)) > 0.55 * len(v)
+
+
+BULLET = re.compile(r"^(?:[•▪·o]|[-–]) *(?=\S)")
+
+
+OPEN_END = re.compile(r"(?:,|\b(?:a|an|the|of|to|and|or|for|with|in|on|at|by|be|is|are|that|which|from|as|has|have|will|would|its|their))$")
+
+
+def text_of(v: str) -> str:
+    v = BULLET.sub("- ", v)
+    v = v.replace("$", r"\$").replace("*", r"\*").replace("<", r"\<")
+    v = re.sub(r"^#", r"\\#", v)
+    return re.sub(r"^([-+=~]{2,}|\+)(?=\s|$)", r"\\\1", v)
+
+
+def words_only(row: dict[int, str]) -> bool:
+    return len(row) == 1 and not C.FIGURE_CELL_RE.fullmatch(next(iter(row.values())))
+
+
+def side_by_side(run: dict[int, dict[int, str]]) -> list[dict[int, dict[int, str]]]:
+    """A wide run cut at the columns no row uses, when each piece stands as a table."""
+    held = sorted({c for row in run.values() for c in row})
+    if len(held) <= 9:
+        return [run]
+    pieces = [[held[0]]]
+    for c in held[1:]:
+        if c == pieces[-1][-1] + 1:
+            pieces[-1].append(c)
+        else:
+            pieces.append([c])
+    out = [{r: kept for r, row in run.items() if (kept := {c: v for c, v in row.items() if c in cols})} for cols in pieces]
+    good = len(out) > 1 and all(len(x) > 1 and max(len(row) for row in x.values()) > 1
+                                and any(re.search(r"[A-Za-z]", v) for v in list(x.values())[0].values()) for x in out)
+    return out if good else [run]
+
+
+def table_md(run: dict[int, dict[int, str]]) -> str:
+    if len(run) == 1:
+        vals = [text_of(v) for v in next(iter(run.values())).values()]
+        if len(vals) <= 3:
+            return vals[0] + "".join((" " if re.search(r"[:=]$", x) else ": " if i == 0 and not C.FIGURE_CELL_RE.fullmatch(x) else " ") + y
+                                     for i, (x, y) in enumerate(zip(vals, vals[1:])))
+    cols = sorted({c for row in run.values() for c in row})
+    lines = ["| " + " | ".join(text_of(row.get(c, "")).replace("|", "\\|") for c in cols) + " |" for row in run.values()]
+    return "\n".join([lines[0], "|" + "---|" * len(cols)] + lines[1:])
+
+
+def render(cells: Cells) -> str:
+    """Lines of words as paragraphs, a sentence that runs over several rows joined;
+    rows of several cells as the tables they stand in."""
+    out: list[str] = []
+    last = (0, 0, "")
+
+    def say(r: int, c: int, v: str) -> None:
+        nonlocal last
+        text = text_of(v)
+        runs_on = last[0] == r - 1 and last[1] == c and len(last[2]) > 40 and not re.search(r"[.:;?!]\W*$", last[2]) \
+            and not text.startswith("- ") and not re.match(r"^\(?[ivx]+[.)]", text) and (OPEN_END.search(last[2]) or re.match(r"[a-z(\d]", text))
+        if runs_on:
+            out[-1] += " " + text
+        elif out and text.startswith("- ") and last[0] == r - 1 and out[-1].split("\n")[-1].startswith("- "):
+            out[-1] += "\n" + text
+        else:
+            out.append(text)
+        last = (r, c, v)
+
+    rows = rows_of(cells)
+    runs: list[dict[int, dict[int, str]]] = []
+    for r, row in rows.items():
+        if runs and r - 1 in runs[-1]:
+            runs[-1][r] = row
+        else:
+            runs.append({r: row})
+    for run in runs:
+        for piece in side_by_side(run):
+            grid: dict[int, dict[int, str]] = {}
+            names = list(piece)
+            for i, r in enumerate(names):
+                row = piece[r]
+                (c, v), *_ = row.items()
+                first_col = min(min(x) for x in piece.values())
+                inside = grid and i + 1 < len(names) and any(len(piece[k]) > 1 for k in names[i + 1:]) and c == first_col
+                if words_only(row) and (prose(v) or BULLET.match(v) or not inside and c <= first_col + 1):
+                    if grid:
+                        out.append(table_md(grid))
+                        grid = {}
+                    say(r, c, v)
+                else:
+                    grid[r] = row
+                    last = (0, 0, "")
+            if grid:
+                out.append(table_md(grid))
+    return "\n\n".join(x for x in out if x)
+
+
+def parts_of(cells: Cells, known: list[str] | None = None, wide: int = 3) -> tuple[Cells, list[dict]]:
+    """The cells before the first lettered part, and each part's: its label at the left edge."""
+    rows = rows_of(cells)
+    marks: list[dict] = []
+    for r, row in rows.items():
+        for c, v in list(row.items())[:2 if known else 1]:
+            m = LABEL.match(v)
+            if not m or c > wide or (known is not None and m.group(1) not in known) or not v.strip()[0] in "(abcdefgh":
+                continue
+            if m.group(1) <= (marks[-1]["label"] if marks else ""):
+                continue
+            if known is None and m.group(1) != chr(97 + len(marks)):
+                continue
+            pts, rest, gone = m.group(2), m.group(3), {c}
+            for c2, v2 in row.items():
+                if c2 > c and not pts and not rest and (p := POINTS.match(v2)) and p.end() == len(v2):
+                    pts = p.group(1)
+                    gone.add(c2)
+            marks.append({"label": m.group(1), "points": float(pts) if pts else None, "row": r, "gone": gone, "rest": rest, "col": c})
+            break
+    end = max(rows, default=0) + 1
+    for i, p in enumerate(marks):
+        body = cut(cells, p["row"], marks[i + 1]["row"] if i + 1 < len(marks) else end)
+        for c in p["gone"]:
+            body.pop((p["row"], c), None)
+        if p["rest"]:
+            body[(p["row"], p["col"])] = p["rest"]
+        p["cells"] = body
+    return cut(cells, 0, marks[0]["row"] if marks else end), marks
+
+
+def total_points(cells: Cells) -> float | None:
+    for k, v in sorted(cells.items())[:3]:
+        if m := POINTS.match(v):
+            return float(m.group(1))
+        if re.match(r"^points:?$", v, re.I) and (n := cells.get((k[0], k[1] + 1), cells.get((k[0] + 1, k[1])))):
+            return float(re.match(r"[\d.]+", n).group(0))
+    return None
+
+
+def drop_points_line(cells: Cells) -> Cells:
+    rows = rows_of(cells)
+    for r in sorted(rows)[:2]:
+        vals = list(rows[r].values())
+        if all(POINTS.match(v) or re.match(r"^points:?$|^[\d.]+$", v, re.I) for v in vals):
+            cells = {k: v for k, v in cells.items() if k[0] != r}
+    return cells
+
+
+def region_filled(ws) -> int:
+    """The 2021 samples shade the question: the first row after the shading."""
+    shaded = [c.row for row in ws.iter_rows() for c in row if c.fill.fill_type and c.value is not None]
+    return max(shaded) + 1 if shaded else 0
+
+
+def read_sample(ws) -> dict:
+    cells = cells_of(ws)
+    end = next((r for (r, _), v in sorted(cells.items()) if SHOW_WORK.match(v)), None)
+    if end is None:
+        end = region_filled(ws)
+    asked, answered = cut(cells, 0, end), cut(cells, end, 10**6)
+    answered = {k: v for k, v in answered.items() if not SHOW_WORK.match(v)}
+    pts = total_points(asked)
+    stem, parts = parts_of(drop_points_line(asked))
+    # the marker's quarter-points stand in a column of their own at the left
+    grades = {k for k in answered if k[1] == 1 and re.fullmatch(r"\d?\.?\d+", answered[k])}
+    if len(grades) > 1 or grades and not parts:
+        answered = {k: v for k, v in answered.items() if k not in grades}
+    if not parts:
+        answered = {k: v for k, v in answered.items() if not (k[1] < 4 and re.fullmatch(r"a\.?", v))}
+    lead, answers = parts_of(answered, [p["label"] for p in parts]) if parts else (answered, [])
+    return {"points": pts, "stem": stem, "parts": parts, "lead": lead, "answers": answers, "note": {}}
+
+
+def read_item(item, answer) -> dict:
+    asked = {k: v for k, v in cells_of(item).items() if not SHOW_WORK.match(v) and not WHERE_TO_TYPE.match(v)}
+    pts = total_points(asked)
+    stem, parts = parts_of(drop_points_line(asked), wide=11)
+    cells = cells_of(answer)
+    meta = {v.rstrip(": "): cells.get((r, c + 1), "") for (r, c), v in cells.items() if META.match(v) and c == 1}
+    body = {k: v for k, v in cells.items() if k[0] > len(meta)}
+    start = next((r for (r, _), v in sorted(body.items()) if ANSWER.match(v)), max(r for r, _ in cells) + 1)
+    beside = any(k[0] == start and k[1] > 1 for k in body)      # the headings stand beside the answer, not over it
+    rest = {k: ANSWER.sub("", v) if k[0] == start else v for k, v in cut(body, start, 10**6).items()}
+    rest = {k: v for k, v in rest.items() if v and not SAYS_NOTHING.match(v) and not (k[1] == 1 and HEADING.match(v) and (beside or v.lower().startswith("shown")))
+            and not SHOW_WORK.match(v)}
+    cut_at = next((r for (r, c), v in sorted(rest.items()) if NARRATIVE.match(v) and c == 1), 10**6)
+    note = cut(rest, cut_at, 10**6)
+    lead, answers = parts_of(cut(rest, 0, cut_at), [p["label"] for p in parts], wide=4) if parts else (cut(rest, 0, cut_at), [])
+    return {"points": pts or total_points({(1, 1): meta.get("Points", "")}), "stem": stem, "parts": parts,
+            "lead": lead, "answers": answers, "note": note, "meta": meta}
+
+
+def read_book(prefix: str) -> list[dict]:
+    import openpyxl
+    out: list[dict] = []
+    seen: set[str] = set()
+    for source, title in BOOKS[prefix]["files"]:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            book = openpyxl.load_workbook(X.fetch(source), data_only=True)
+        url = X.D.by_id(source)["url"] if hasattr(X, "D") else ""
+        for ws in book.worksheets:
+            m = re.fullmatch(r"Item (\d+)", ws.title)
+            if m:
+                answer = next(w for w in book.worksheets if re.fullmatch(rf"Answer (?:Item )?{m.group(1)}", w.title))
+                rec = read_item(ws, answer)
+            elif ws.title.startswith("Answer"):
+                continue
+            else:
+                rec = read_sample(ws)
+            rec |= {"id": f"{prefix}-{len(out) + 1}", "source": source, "sheet": ws.title, "title": title, "url": url}
+            out.append(rec)
+    return out
+
+
+def body_of(rec: dict) -> tuple[str, float | None]:
+    given = {p["label"]: p for p in rec["answers"]}
+    lead, note = render(rec["lead"]), render(rec["note"])
+    out = [render(rec["stem"])]
+    parts = rec["parts"] or [{"label": "", "points": rec["points"], "cells": {}}]
+    for i, p in enumerate(parts):
+        if p["label"]:
+            pt = W.points(p["points"])
+            out += [f"## Part {p['label']}" + (f" ({pt} point{'' if pt == '1' else 's'})" if pt else ""), render(p["cells"])]
+        answer = render(given[p["label"]]["cells"]) if p["label"] in given else ""
+        if i == 0 and lead:
+            answer = f"{lead}\n\n{answer}".strip()
+        out += ["### Explanation", answer or "The CAS's workbook gives no answer to this part on its own."]
+        about = [f"{k}: {text_of(v)}" for k, v in rec.get("meta", {}).items() if v and v != "n/a" and k.startswith(("Reference", "Selection"))]
+        if (note or about) and i == len(parts) - 1:
+            out += ["### Examiner Report"] + about + [note]
+    return "\n\n".join(x for x in out if x) + "\n", rec["points"] or sum(p["points"] or 0 for p in parts) or None
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["show", "write"])
+    ap.add_argument("--book", choices=list(BOOKS))
+    ap.add_argument("--id")
+    args = ap.parse_args(argv)
+    tags = json.loads(TAGS.read_text()) if TAGS.exists() else {}
+    for prefix in [args.book] if args.book else list(BOOKS):
+        info = BOOKS[prefix]
+        for rec in read_book(prefix):
+            if args.id and rec["id"] != args.id:
+                continue
+            body, pts = body_of(rec)
+            body = mdmath.join_split_tables(mdmath.normalize_markdown(body))
+            if args.command == "show":
+                print(f"@@ {rec['id']} | {rec['source']} {rec['sheet']} | {pts} points\n\n{body}")
+                continue
+            tag = tags.get(rec["id"])
+            if not tag or tag.get("skip"):
+                print(f"{rec['id']}: {'not tagged' if not tag else tag['skip']}")
+                continue
+            head = ["---", f"id: {W.q(rec['id'])}", f"exam: {W.q(info['exam'])}", f"topic: {W.q(tag['topic'])}",
+                    f"learning_objective: {W.q(tag['objective'])}", f"difficulty: {tag['difficulty']}", "type: multi-part",
+                    "wiki_link:"] + [f"  - Concepts/{c.replace(' ', '+')}" for c in tag["concepts"]] + [f"points: {W.points(pts)}", "---"]
+            folder = ROOT / "questions" / info["bank"]
+            folder.mkdir(exist_ok=True)
+            (folder / f"{rec['id']}.md").write_text("\n".join(head) + "\n\n" + body)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -546,5 +546,166 @@
   "drop": [
    "a"
   ]
+ },
+ "cfe201-2025nov-q1": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Business Strategy",
+   "Capital Structure"
+  ],
+  "code": "1c",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2025nov-q2": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Financial Statements"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cfe201-2025nov-q3": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Key Financial Measures"
+  ],
+  "code": "2a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2025nov-q4": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Organizational Resilience",
+   "Business Risk"
+  ],
+  "code": "3c",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2025nov-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix",
+   "Cross-Validation"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-2025nov-q6": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Data Quality",
+   "Business Risk"
+  ],
+  "code": "4a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2026mar-q1": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting",
+   "Business Risk"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2026mar-q2": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Financial Statements"
+  ],
+  "code": "2a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026mar-q3": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Business Strategy",
+   "Performance Evaluation"
+  ],
+  "code": "3c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026mar-q4": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Cross-Validation"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-2026mar-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Decentralized Finance"
+  ],
+  "code": "4a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2026jul-q1": {
+  "topic": "Business Valuation",
+  "concepts": [
+   "Business Valuation",
+   "Cost of Capital",
+   "Key Financial Measures"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026jul-q2": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026jul-q3": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cfe201-2026jul-q4": {
+  "topic": "Decentralized Finance",
+  "concepts": [
+   "Decentralized Finance",
+   "Business Risk"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-2026jul-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix",
+   "AUROC"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
  }
 }

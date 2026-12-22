@@ -601,5 +601,179 @@
   ],
   "code": "4a",
   "difficulty": "medium"
+ },
+ "gh201c-2025nov-q1": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201c-2025nov-q2": {
+  "topic": "IFRS",
+  "concepts": [
+   "IFRS",
+   "Contractual Service Margin",
+   "Regulatory Capital",
+   "Coverage Units",
+   "Disability Income Insurance"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "gh201c-2025nov-q3": {
+  "topic": "Group Health Insurance",
+  "concepts": [
+   "Group Health Insurance",
+   "Life Insurance Company Taxation",
+   "Disability Income Insurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh201c-2025nov-q4": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Group Health Insurance",
+   "Reserve",
+   "IFRS",
+   "Funding"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh201c-2025nov-q5": {
+  "topic": "Provincial Health Plan",
+  "concepts": [
+   "Provincial Health Plan",
+   "Pharmacy Benefit",
+   "Group Health Insurance"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201c-2025nov-q6": {
+  "topic": "Health Care System",
+  "concepts": [
+   "Health Care System"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gh201c-2026mar-q1": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Completion Factor Method",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "gh201c-2026mar-q2": {
+  "topic": "IFRS",
+  "concepts": [
+   "IFRS",
+   "Contractual Service Margin",
+   "Regulatory Capital"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "gh201c-2026mar-q3": {
+  "topic": "Coordination of Benefits",
+  "concepts": [
+   "Coordination of Benefits",
+   "Health Care System",
+   "Group Health Insurance"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gh201c-2026mar-q4": {
+  "topic": "Group Health Insurance",
+  "concepts": [
+   "Group Health Insurance",
+   "Pharmacy Benefit",
+   "Provincial Health Plan"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh201c-2026mar-q5": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Regulatory Capital"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh201c-2026mar-q6": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Canada Pension Plan",
+   "Disability Income Insurance"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201c-2026jul-q1": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve",
+   "Health Care System"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201c-2026jul-q2": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Regulatory Capital",
+   "Disability Income Insurance",
+   "Long-Term Care Insurance"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh201c-2026jul-q3": {
+  "topic": "Coordination of Benefits",
+  "concepts": [
+   "Coordination of Benefits",
+   "Group Health Insurance",
+   "Life Insurance Company Taxation",
+   "Disability Income Insurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh201c-2026jul-q4": {
+  "topic": "IFRS",
+  "concepts": [
+   "IFRS",
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "Financial Statements"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "gh201c-2026jul-q5": {
+  "topic": "Provincial Health Plan",
+  "concepts": [
+   "Provincial Health Plan",
+   "Pharmacy Benefit",
+   "Group Health Insurance",
+   "Health Care System"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
  }
 }

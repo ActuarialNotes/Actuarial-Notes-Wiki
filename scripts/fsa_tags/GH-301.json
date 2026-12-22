@@ -536,5 +536,204 @@
   ],
   "code": "3c",
   "difficulty": "easy"
+ },
+ "gh301-2025nov-q1": {
+  "topic": "Social Determinants of Health",
+  "concepts": [
+   "Social Determinants of Health",
+   "Medicaid",
+   "Health Risk Adjustment",
+   "Predictive Analytics"
+  ],
+  "code": "5d",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q2": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement",
+   "Care Management Program"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q3": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicare",
+   "Data Quality",
+   "Actuarial Communication"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-2025nov-q4": {
+  "topic": "Medical Coding",
+  "concepts": [
+   "Medical Coding",
+   "ICD-10",
+   "Current Procedural Terminology",
+   "Diagnosis-Related Group",
+   "Study Design"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q5": {
+  "topic": "Return on Investment",
+  "concepts": [
+   "Return on Investment",
+   "Care Management Program"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q6": {
+  "topic": "Healthcare Data",
+  "concepts": [
+   "Healthcare Data",
+   "Predictive Analytics",
+   "Health Risk Adjustment",
+   "Accountable Care Organization"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q1": {
+  "topic": "Predictive Analytics",
+  "concepts": [
+   "Predictive Analytics",
+   "Health Risk Adjustment",
+   "Healthcare Data",
+   "ICD-10"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gh301-2026mar-q2": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Medicare"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q3": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Medicare",
+   "Pharmacy Benefit"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-2026mar-q4": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicaid",
+   "Medical Cost Trend",
+   "Social Determinants of Health"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q5": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Actuarially Adjusted Historical Control Methodology",
+   "Medical Coding",
+   "ICD-10",
+   "Diagnosis-Related Group"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q6": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Current Procedural Terminology",
+   "Utilization",
+   "Medical Coding"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q7": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q1": {
+  "topic": "Actuarially Adjusted Historical Control Methodology",
+  "concepts": [
+   "Actuarially Adjusted Historical Control Methodology",
+   "Care Management Program",
+   "Medical Cost Trend",
+   "Utilization"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q2": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Provider Contracting",
+   "Medicare"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q3": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicaid"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q4": {
+  "topic": "Study Design",
+  "concepts": [
+   "Study Design",
+   "Care Management Program"
+  ],
+  "code": "4g",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q5": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q6": {
+  "topic": "Social Determinants of Health",
+  "concepts": [
+   "Social Determinants of Health"
+  ],
+  "code": "5a",
+  "difficulty": "medium"
+ },
+ "gh301-2026jul-q7": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
  }
 }

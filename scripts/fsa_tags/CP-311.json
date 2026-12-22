@@ -246,5 +246,115 @@
   ],
   "code": "3c",
   "difficulty": "hard"
+ },
+ "cp311-2025nov-q1": {
+  "topic": "Cognitive Bias",
+  "concepts": [
+   "Cognitive Bias",
+   "Decision-Making"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cp311-2025nov-q2": {
+  "topic": "Business Strategy",
+  "concepts": [
+   "Business Strategy",
+   "Mergers and Acquisitions",
+   "Business-Level Strategy"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2025nov-q3": {
+  "topic": "Value Creation",
+  "concepts": [
+   "Value Creation",
+   "Value Measure",
+   "Mergers and Acquisitions"
+  ],
+  "code": "2f",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cp311-2025nov-q4": {
+  "topic": "Simulation Modeling",
+  "concepts": [
+   "Simulation Modeling",
+   "Decision Analysis",
+   "Reinsurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp311-2025nov-q5": {
+  "topic": "Corporate-Level Strategy",
+  "concepts": [
+   "Corporate-Level Strategy",
+   "Mergers and Acquisitions",
+   "Porter's Five Forces"
+  ],
+  "code": "1a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q1": {
+  "topic": "Linear Optimization",
+  "concepts": [
+   "Linear Optimization",
+   "Management Science"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cp311-2026mar-q2": {
+  "topic": "Value Measure",
+  "concepts": [
+   "Value Measure",
+   "Value Creation"
+  ],
+  "code": "2d",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cp311-2026mar-q3": {
+  "topic": "Strategic Budgeting",
+  "concepts": [
+   "Strategic Budgeting",
+   "Business Strategy"
+  ],
+  "code": "2c",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q4": {
+  "topic": "Value Chain Analysis",
+  "concepts": [
+   "Value Chain Analysis",
+   "Business-Level Strategy"
+  ],
+  "code": "1a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q5": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Change Management",
+   "Business Strategy"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q6": {
+  "topic": "Decision-Making",
+  "concepts": [
+   "Decision-Making"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
  }
 }

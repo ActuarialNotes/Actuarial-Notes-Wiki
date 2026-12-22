@@ -629,5 +629,194 @@
   ],
   "code": "4c",
   "difficulty": "hard"
+ },
+ "gh201u-2025nov-q1": {
+  "topic": "Completion Factor Method",
+  "concepts": [
+   "Completion Factor Method",
+   "Claim Reserve"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201u-2025nov-q2": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Premium Deficiency",
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-2025nov-q3": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Key Financial Measures"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gh201u-2025nov-q4": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Pharmacy Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh201u-2025nov-q5": {
+  "topic": "Medicaid",
+  "concepts": [
+   "Medicaid",
+   "Affordable Care Act",
+   "Health Risk Adjustment",
+   "Reinsurance"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh201u-2025nov-q6": {
+  "topic": "Health Care System",
+  "concepts": [
+   "Health Care System"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gh201u-2026mar-q1": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Completion Factor Method",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "gh201u-2026mar-q2": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Provider Reimbursement",
+   "Health Care System",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "1f",
+  "difficulty": "medium"
+ },
+ "gh201u-2026mar-q3": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Financial Statements",
+   "Key Financial Measures",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gh201u-2026mar-q4": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Experience Rating"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh201u-2026mar-q5": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Pharmacy Benefit"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gh201u-2026mar-q6": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Pharmacy Benefit",
+   "Reinsurance"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q1": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Completion Factor Method",
+   "Seasonality"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q2": {
+  "topic": "Reserve",
+  "concepts": [
+   "Reserve",
+   "Premium Deficiency",
+   "Financial Statements",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q3": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Regulatory Capital",
+   "Reinsurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q4": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Medicare Supplement Insurance",
+   "Key Financial Measures"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q5": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Pharmacy Benefit",
+   "Medicaid"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q6": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Affordable Care Act",
+   "Health Risk Adjustment"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh201u-2026jul-q7": {
+  "topic": "Health Care Insurance",
+  "concepts": [
+   "Health Care Insurance",
+   "Health Care System"
+  ],
+  "code": "5d",
+  "difficulty": "easy"
  }
 }

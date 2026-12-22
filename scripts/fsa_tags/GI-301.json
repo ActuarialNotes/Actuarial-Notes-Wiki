@@ -1057,5 +1057,324 @@
   ],
   "code": "8d",
   "difficulty": "hard"
+ },
+ "gi301-2025nov-q1": {
+  "topic": "Chain Ladder Assumptions",
+  "concepts": [
+   "Chain Ladder Assumptions",
+   "Correlation Coefficient"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gi301-2025nov-q2": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Unpaid Claims",
+   "Stochastic Reserving",
+   "Over-Dispersed Poisson Model"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "gi301-2025nov-q3": {
+  "topic": "Excess Loss Development Factor",
+  "concepts": [
+   "Excess Loss Development Factor",
+   "Layer of Insurance",
+   "Increased Limits",
+   "IBNR"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-2025nov-q4": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gi301-2025nov-q5": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Monitoring Results"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "gi301-2025nov-q6": {
+  "topic": "Deductible Rating",
+  "concepts": [
+   "Deductible Rating",
+   "Coinsurance"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi301-2025nov-q7": {
+  "topic": "Classification Ratemaking",
+  "concepts": [
+   "Classification Ratemaking"
+  ],
+  "code": "6a",
+  "difficulty": "hard"
+ },
+ "gi301-2025nov-q8": {
+  "topic": "Individual Risk Rating",
+  "concepts": [
+   "Individual Risk Rating",
+   "Retrospective Rating",
+   "Experience Rating",
+   "Retrospective Premium Reserve"
+  ],
+  "code": "6e",
+  "difficulty": "hard"
+ },
+ "gi301-2025nov-q9": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance",
+   "Loss Development",
+   "Bornhuetter-Ferguson Method",
+   "Ultimate Loss"
+  ],
+  "code": "7d",
+  "difficulty": "hard"
+ },
+ "gi301-2025nov-q10": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance"
+  ],
+  "code": "7i",
+  "difficulty": "hard"
+ },
+ "gi301-2025nov-q11": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Catastrophe Model Output",
+   "Catastrophe Modelling",
+   "Shapley Value"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
+ },
+ "gi301-2026mar-q1": {
+  "topic": "Chain Ladder Assumptions",
+  "concepts": [
+   "Chain Ladder Assumptions",
+   "Chain Ladder Method"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gi301-2026mar-q2": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Loss Development",
+   "Unpaid Claims"
+  ],
+  "code": "1e",
+  "difficulty": "medium"
+ },
+ "gi301-2026mar-q3": {
+  "topic": "Excess Loss Development Factor",
+  "concepts": [
+   "Excess Loss Development Factor",
+   "Layer of Insurance",
+   "Loss Development"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-2026mar-q4": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Internal Systemic Risk",
+   "External Systemic Risk"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi301-2026mar-q5": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Monitoring Results"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "gi301-2026mar-q6": {
+  "topic": "Classification Ratemaking",
+  "concepts": [
+   "Classification Ratemaking",
+   "Generalized Linear Model",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "6b",
+  "difficulty": "medium"
+ },
+ "gi301-2026mar-q7": {
+  "topic": "Increased Limits",
+  "concepts": [
+   "Increased Limits",
+   "Layer of Insurance"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "gi301-2026mar-q8": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage",
+   "Report Year"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gi301-2026mar-q9": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Layer of Insurance",
+   "Increased Limits",
+   "Trend"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-2026mar-q10": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load",
+   "Catastrophe Model Output",
+   "Catastrophe Modelling"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
+ },
+ "gi301-2026mar-q11": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance"
+  ],
+  "code": "7i",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q1": {
+  "topic": "Mack Chain Ladder Model",
+  "concepts": [
+   "Mack Chain Ladder Model",
+   "Over-Dispersed Poisson Model",
+   "Unpaid Claims",
+   "Chain Ladder Assumptions"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q2": {
+  "topic": "Growth Curve",
+  "concepts": [
+   "Growth Curve",
+   "Stochastic Reserving",
+   "Unpaid Claims",
+   "Ultimate Loss"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q3": {
+  "topic": "Layer of Insurance",
+  "concepts": [
+   "Layer of Insurance",
+   "Excess Loss Development Factor",
+   "Increased Limits",
+   "Trend",
+   "IBNR"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q4": {
+  "topic": "Premium Liability",
+  "concepts": [
+   "Premium Liability",
+   "Unearned Premium"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi301-2026jul-q5": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Monitoring Results"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "gi301-2026jul-q6": {
+  "topic": "Classification Ratemaking",
+  "concepts": [
+   "Classification Ratemaking",
+   "Credibility"
+  ],
+  "code": "6b",
+  "difficulty": "medium"
+ },
+ "gi301-2026jul-q7": {
+  "topic": "Claims Made Coverage",
+  "concepts": [
+   "Claims Made Coverage",
+   "Report Year"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q8": {
+  "topic": "Retrospective Premium Reserve",
+  "concepts": [
+   "Retrospective Premium Reserve",
+   "Retrospective Rating"
+  ],
+  "code": "6f",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q9": {
+  "topic": "Reinsurance Pricing",
+  "concepts": [
+   "Reinsurance Pricing",
+   "Sliding Scale Commissions"
+  ],
+  "code": "7e",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q10": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Reinsurance Accounting"
+  ],
+  "code": "7i",
+  "difficulty": "hard"
+ },
+ "gi301-2026jul-q11": {
+  "topic": "Catastrophe Risk Load",
+  "concepts": [
+   "Catastrophe Risk Load"
+  ],
+  "code": "8d",
+  "difficulty": "hard"
  }
 }

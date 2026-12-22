@@ -8,10 +8,10 @@
 // here: they go stale (docs/writing-style.md, rule 2). The fact-check table's
 // numbers are counted off the vault at build time (`virtual:fact-check-coverage`).
 
-import type { ReactElement, ReactNode } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { useLayoutEffect, type ReactElement, type ReactNode } from 'react'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { usePageLabel } from '@/hooks/useBack'
-import { ABOUT_SECTIONS, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
+import { ABOUT_SECTIONS, LEVELS_ANCHOR, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
 import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
 import { VAULT_REPO_URL } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
@@ -72,19 +72,26 @@ function HowItWorks() {
           </Part>
         ))}
       </dl>
+      <div id={LEVELS_ANCHOR} className="scroll-mt-20">
       <Part part="levels">
+        <div className="flex flex-col gap-3">
         <P>
-          Every concept has a level. Your first correct answer on it takes it to Level 1, a second
-          to Level 2 and a third to Level 3, one level a day at most. An answer moves the concept
-          the question mainly tests, and a question you answered recently counts again only after
-          a wait: the next day for a New concept, 3 days at Level 1, 7 at Level 2 and 14 at Level 3.
+          Every concept has a level, counted in points: 1 point reaches Level 1, 2 reach Level 2
+          and 3 reach Level 3. A right answer gives a full point to the concept the question mainly
+          tests, or the one you chose to practice, and half a point to most others on it. A concept
+          moves up one level a day at most. Points past that are kept, and a right answer on a later
+          day moves it up.
+        </P>
+        <P>
           Two misses in a row move a concept at Level 2 or 3 down one level. A concept you leave alone
           slips back: Level 3 drops after {DECAY_DAYS_LEVEL3} days without a correct answer,
           Level 2 after {DECAY_DAYS_LEVEL2} more and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
           more. The Syllabus figure on Today adds up your levels across the syllabus, weighted the
           way the exam weights it. 100% means every concept is at Level 3.
         </P>
+        </div>
       </Part>
+      </div>
       <Part part="account">
         <P>
           You can read and practice without an account. Signing in keeps your progress on every
@@ -278,6 +285,11 @@ function AboutPage({ id, title }: { id: AboutSectionId; title: string }) {
   usePageLabel(title)
   const Body = BODIES[id]
   const next = nextAboutSection(id)
+  // A link to one part of the page (`#levels`) opens on it.
+  const { hash } = useLocation()
+  useLayoutEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
   return (
     <YouScreen title={title} way="back" to={aboutPath()} label="About" testId={`about-page-${id}`}>
       <div className="flex flex-col gap-6 px-5 pb-12 pt-4">

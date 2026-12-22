@@ -28,6 +28,10 @@ export function aboutPath(id?: AboutSectionId): string {
   return id ? `${ABOUT_PATH}/${id}` : ABOUT_PATH
 }
 
+/** How it works' section on levels, and the address that opens the page on it. */
+export const LEVELS_ANCHOR = 'levels'
+export const LEVELS_HELP_PATH = `${aboutPath('how-it-works')}#${LEVELS_ANCHOR}`
+
 /** The page an address segment names, or null for one no page has. */
 export function aboutSection(id: string | undefined | null): AboutSection | null {
   return ABOUT_SECTIONS.find(s => s.id === id) ?? null

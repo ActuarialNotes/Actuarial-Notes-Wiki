@@ -1211,10 +1211,12 @@ verdict, so it takes no answer colour.
 colour with a chevron at the right. On the results, a question under To fix is a row parted
 from the next by a hairline, led by its answer dot, that opens its solution in place.
 
-**Before the first question** (`components/PreQuizConcepts.tsx`): the quiz's New concepts on the
-ground under the question screen's ✕, as one `OutlineCard` of rows parted by hairlines, each an
-empty `LevelSquare` (ringed, `today`, when today's study plan asks for it), the name and a
-chevron, opening the concept reader. The open row is ringed inside in the text colour. Start
+**Before the first question** (`components/PreQuizConcepts.tsx`): every concept the quiz tests, on
+the ground under the question screen's ✕, as one `OutlineCard` of rows parted by hairlines, each a
+`LevelSquare` (ringed, `today`, when today's study plan asks for it), the name, the points a perfect
+score gives and the level it reaches. A concept that won't level up has no line of explanation: its
+row ends in an info button (`components/session/LevelWhyButton.tsx`, the results' Your concepts
+too) whose popup says why and links to how levels work. Start
 Quiz is the one `main` button, held to the foot where Check sits on the next screen.
 
 **After the quiz**, over the results and one at a time (`pages/Review.tsx`): the level-up

@@ -212,6 +212,10 @@ By screen: **Notifications** 2026-12-18 · **About** 2026-12-13 · **Today, exam
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-22 · Before a quiz and results · "Too much subtext": the line under each concept ("Level 2
+  tomorrow: one level a day") is gone, and an info button at the end of the row says why it didn't
+  level up, with a link to **How levels work**. → Don't repeat a rule under every row; put the
+  reason behind an info button.
 - 2026-12-19 · Concept page and reader, More menu · *Not yet reviewed.* The setting that dims
   every block but the one being read is **Spotlight**, its value **On** / **Off** at the row's
   end, and its strengths **Gentle**, **Medium**, **Strong** (the maintainer's words), Gentle by

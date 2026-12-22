@@ -67,8 +67,8 @@ export interface ConceptRow {
   toward: number
   /** The same before the quiz, on the `from` level: where the fill starts. */
   fromToward: number
-  /** Where it stands: "Level 3 tomorrow", "½ point to Level 2", "Down from Level 3". */
-  note: string
+  /** Why it didn't level up, behind the row's info button; null when it did. */
+  why: LevelWhy | null
 }
 
 /** "+½", "+1", "+1½". */
@@ -77,17 +77,53 @@ export function pointsGain(points: number): string {
   return `+${pointsWord(points).split(' ')[0]}`
 }
 
-/** What a row says under the concept's name. */
-export function standingNote(s: ConceptStanding): string {
+/** What a row's info button says: why the concept didn't move up. */
+export interface LevelWhy {
+  title: string
+  body: string
+}
+
+/**
+ * Why a concept didn't level up, for the info button at the end of its row
+ * (`components/session/LevelWhyButton.tsx`); null for one that did. `ahead` is
+ * the list before the quiz, where the standing is what a perfect score gives.
+ */
+export function levelWhy(s: ConceptStanding, { ahead = false }: { ahead?: boolean } = {}): LevelWhy | null {
+  if (isLevelUp(s)) return null
+  const name = conceptName(s.conceptSlug)
+  if (RANK[s.to] < RANK[s.from]) {
+    return {
+      title: `Why ${name} went down to ${MASTERY_LABEL[s.to]}`,
+      body: s.to === 'forgotten'
+        ? `Three misses in a row move a concept to Forgotten. It was at ${MASTERY_LABEL[s.from]}.`
+        : `Two misses in a row move a concept down one level. It was at ${MASTERY_LABEL[s.from]}.`,
+    }
+  }
+  if (s.to === 'level3') {
+    return {
+      title: `${name} is already at Level 3`,
+      body: s.missed
+        ? 'Level 3 is the highest level. You missed a question on it, and a second miss in a row can move it down to Level 2.'
+        : 'Level 3 is the highest level. Right answers keep it there.',
+    }
+  }
+  const title = `Why ${name} ${ahead ? 'won’t' : 'didn’t'} level up`
   const level = levelNumber(s.to)
-  if (RANK[s.to] < RANK[s.from]) return `Down from ${MASTERY_LABEL[s.from]}`
-  if (s.to === 'level3') return RANK[s.from] < 3 ? '' : 'Kept at Level 3'
   const next = MASTERY_LABEL[(['level1', 'level2', 'level3'] as const)[level]]
+  const gained = s.pointsAfter > s.pointsBefore
   // Points enough for the next level, held back by one level a day.
-  if (Math.floor(s.pointsAfter) > level) return `${next} tomorrow: one level a day`
-  const left = Math.max(0, Math.min(MAX_POINTS, level + 1) - s.pointsAfter)
-  const toGo = `${pointsWord(left)} to ${next}`
-  return s.missed && s.pointsAfter <= s.pointsBefore ? `Missed · ${toGo}` : toGo
+  if (Math.floor(s.pointsAfter) > level) {
+    return {
+      title,
+      body: `${ahead && gained ? 'A perfect score gives it' : 'It has'} enough points for ${next}, but a concept moves up one level a day at most. A right answer on it tomorrow or later takes it to ${next}.`,
+    }
+  }
+  const short = `${pointsWord(Math.max(0, Math.min(MAX_POINTS, level + 1) - s.pointsAfter))} short of ${next}`
+  if (s.missed && !gained) return { title, body: `You missed a question on it, so it gained no points. It is ${short}.` }
+  return {
+    title,
+    body: `${ahead ? 'A perfect score leaves it' : 'It is'} ${short}. A right answer gives a full point to the concept the question mainly tests and half a point to most others on it.`,
+  }
 }
 
 /**
@@ -123,7 +159,7 @@ export function conceptRows(
       gain: pointsGain(s.pointsAfter - s.pointsBefore),
       toward: s.to === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsAfter - levelNumber(s.to))),
       fromToward: s.from === 'level3' ? 0 : Math.max(0, Math.min(1, s.pointsBefore - levelNumber(s.from))),
-      note: standingNote(s),
+      why: levelWhy(s, { ahead: all }),
     }))
 }
 

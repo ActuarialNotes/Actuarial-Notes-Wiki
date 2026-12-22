@@ -31,14 +31,14 @@ A miss counts only at full credit: a missed side tag changes nothing.
 
 - **New or Forgotten → Level 1**: the first whole point, the same day or not.
 - **Level 1 → Level 2, Level 2 → Level 3**: when the concept's points reach the next level.
-- **One level a day**: a concept moves up at most one level a calendar day — your *local* day, the same one the study plan schedules in. Points earned past the day's level **carry over** (`level_up_at` is when it last moved), so the next right answer on a later day moves it, half a point included. The results' **Your concepts** says so ("Level 2 tomorrow: one level a day").
+- **One level a day**: a concept moves up at most one level a calendar day — your *local* day, the same one the study plan schedules in. Points earned past the day's level **carry over** (`level_up_at` is when it last moved), so the next right answer on a later day moves it, half a point included. The info button on the concept's row, before a quiz and on the results, says so (`levelWhy`).
 - Difficulty does not matter. An earlier version of the ladder required one hard right answer for Level 3, which many concepts couldn't get. It is still recorded (`hard_correct_count`) and still weights XP.
 
 ## What the screens show
 
 A concept's level is the **best of its ladders across exams** (`bestMasteryRecord`, `bestMasteryStates`), on the concept's level button (`hooks/useConceptStanding.ts`), its cards, the knowledge graph and the Learning Progress graph alike. Before 2026-12-19 three screens read three rules (the first record found, the latest attempted, the best), so one concept could show two levels.
 
-A level square can show how far a concept is toward the next level, as a fill in the next level's shade from the bottom (`toward`, capped at three quarters so it never passes for the next level). The results screen lists **Your concepts**: each concept the quiz touched, its points gained ("+½") and where it stands ("½ point to Level 2"), moves up first (`conceptRows` in `lib/sessionResults.ts`).
+A level square can show how far a concept is toward the next level, as a fill in the next level's shade from the bottom (`toward`, capped at three quarters so it never passes for the next level). The results screen lists **Your concepts**: each concept the quiz touched, its points gained ("+½") and its level square, moves up first (`conceptRows` in `lib/sessionResults.ts`). A row carries no explanation: one that didn't move up, there and in the list before the quiz, ends in an info button that says why (`levelWhy`, `components/session/LevelWhyButton.tsx`) and links to How it works' section on levels (`LEVELS_HELP_PATH`).
 
 ## Falling Back: A Miss
 

@@ -433,6 +433,47 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616994&fid=616995',
     label: 'Exam',
   },
+  // The other CIA exams' 2024 papers, the same way.
+  'Exam ACIA-CAPSTONE|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616952&fid=616953',
+    label: 'Exam',
+  },
+  'Exam F2PC|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045',
+    label: 'Exam',
+  },
+  'Exam F1FIE|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617000&fid=617001',
+    label: 'Exam',
+  },
+  'Exam F2FIE|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051',
+    label: 'Exam',
+  },
+  'Exam F1GB|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616966&fid=616967',
+    label: 'Exam',
+  },
+  'Exam F2GB|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019',
+    label: 'Exam',
+  },
+  'Exam F1ILA|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616988&fid=616989',
+    label: 'Exam',
+  },
+  'Exam F2ILA|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617032&fid=617033',
+    label: 'Exam',
+  },
+  'Exam F1RET|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983',
+    label: 'Exam',
+  },
+  'Exam F2RET|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025',
+    label: 'Exam',
+  },
 }
 
 // Exam-level source PDFs, for exams with no dated papers to browse: the SOA

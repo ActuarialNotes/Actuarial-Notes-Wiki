@@ -25,7 +25,7 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 
 // ─── The exams ────────────────────────────────────────────────────────────────
 
-export type QuizTrack = 'ASA' | 'ACAS' | 'FCAS' | 'FSA' | 'FCIA'
+export type QuizTrack = 'ASA' | 'ACAS' | 'FCAS' | 'FSA' | 'ACIA' | 'FCIA'
 
 export interface QuizExam {
   /** The bank label a question's `exam` carries — what `?topic=` holds. */
@@ -91,7 +91,21 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   { value: 'Exam RET-101', label: 'Exam RET-101', tracks: ['FSA'], progressKey: 'FSA-RET101' },
   { value: 'Exam RET-201', label: 'Exam RET-201', tracks: ['FSA'], progressKey: 'FSA-RET201' },
   { value: 'Exam RET-301', label: 'Exam RET-301', tracks: ['FSA'], progressKey: 'FSA-RET301' },
+  { value: 'Exam ACIA-CAPSTONE', label: 'ACIA Capstone Exam', tracks: ['ACIA'], progressKey: 'CIA-ACIA-CAPSTONE' },
   { value: 'Exam F1PC', label: 'Exam F1PC', tracks: ['FCIA'], progressKey: 'CIA-F1PC' },
+  { value: 'Exam F2PC', label: 'Exam F2PC', tracks: ['FCIA'], progressKey: 'CIA-F2PC' },
+  { value: 'Exam F3PC', label: 'Exam F3PC', tracks: ['FCIA'], progressKey: 'CIA-F3PC' },
+  { value: 'Exam F1FIE', label: 'Exam F1FIE', tracks: ['FCIA'], progressKey: 'CIA-F1FIE' },
+  { value: 'Exam F2FIE', label: 'Exam F2FIE', tracks: ['FCIA'], progressKey: 'CIA-F2FIE' },
+  { value: 'Exam F1GB', label: 'Exam F1GB', tracks: ['FCIA'], progressKey: 'CIA-F1GB' },
+  { value: 'Exam F2GB', label: 'Exam F2GB', tracks: ['FCIA'], progressKey: 'CIA-F2GB' },
+  { value: 'Exam F3GB', label: 'Exam F3GB', tracks: ['FCIA'], progressKey: 'CIA-F3GB' },
+  { value: 'Exam F1ILA', label: 'Exam F1ILA', tracks: ['FCIA'], progressKey: 'CIA-F1ILA' },
+  { value: 'Exam F2ILA', label: 'Exam F2ILA', tracks: ['FCIA'], progressKey: 'CIA-F2ILA' },
+  { value: 'Exam F3ILA', label: 'Exam F3ILA', tracks: ['FCIA'], progressKey: 'CIA-F3ILA' },
+  { value: 'Exam F1RET', label: 'Exam F1RET', tracks: ['FCIA'], progressKey: 'CIA-F1RET' },
+  { value: 'Exam F2RET', label: 'Exam F2RET', tracks: ['FCIA'], progressKey: 'CIA-F2RET' },
+  { value: 'Exam F3RET', label: 'Exam F3RET', tracks: ['FCIA'], progressKey: 'CIA-F3RET' },
 ]
 
 export interface QuizTrackGroup {
@@ -106,6 +120,7 @@ export const QUIZ_TRACK_GROUPS: readonly QuizTrackGroup[] = [
   { key: 'FCAS', name: 'FCAS | Fellow of the Casualty Actuarial Society', org: 'CAS' },
   { key: 'ASA',  name: 'ASA | Associate of the Society of Actuaries', org: 'SOA' },
   { key: 'FSA',  name: 'FSA | Fellow of the Society of Actuaries', org: 'SOA' },
+  { key: 'ACIA', name: 'ACIA | Associate of the Canadian Institute of Actuaries', org: 'CIA' },
   { key: 'FCIA', name: 'FCIA | Fellow of the Canadian Institute of Actuaries', org: 'CIA' },
 ]
 

@@ -1,0 +1,9 @@
+{
+ "q5b": {
+  "source_sha256": "6523446136806279ecbb6d1ead83ca869f342724b221badad7fcf5db837ec375",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the sign is wrong. A rise of 0.5% in interest rates lowers the PBO, so the change is about -15.18 × 0.5% = -7.6%."
+  ]
+ }
+}

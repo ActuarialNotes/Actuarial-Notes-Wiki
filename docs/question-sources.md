@@ -426,8 +426,42 @@ person has read those.
 eight parts have no published solution, each answered by Actuarial Notes). The bank is wired into the app as `Exam F1PC`
 (`CIA-F1PC`, the FCIA track in the quiz builder, the CIA as a Source, D36), and the exam stays in
 development. Its sixteen French answers are translated and no translation or error note has been
-checked by a person yet. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC
-April 2025).
+checked by a person yet.
+
+**Converted, 22 Dec 2026: the other fourteen solved papers**, 136 questions, all `unverified`, every
+exam still in development. Ids `cia-<exam>-2025<s|f>-q<n>`; the F2 papers are Fall, the rest Spring.
+
+| Bank | Questions | Left out, no solution to any part (D34) |
+|---|---|---|
+| `exam-f1fie` | 7 | Q4, Q5, Q6, Q8, Q9 |
+| `exam-f1gb` | 12 | |
+| `exam-f1ila` | 11 | |
+| `exam-f1ret` | 10 | |
+| `exam-f2fie` | 8 | Q5, Q9, Q10 |
+| `exam-f2gb` | 10 | |
+| `exam-f2ila` | 10 | |
+| `exam-f2pc` | 10 | |
+| `exam-f2ret` | 10 | |
+| `exam-f3gb` | 9 | Q6 |
+| `exam-f3ila` | 10 | |
+| `exam-f3pc` | 11 | |
+| `exam-f3ret` | 10 | |
+| `exam-acia-capstone` | 8 | |
+
+They are read by position on the page (`--reader layout`, the default; F1PC keeps
+`--reader pages`): the CIA sets a part's own words in from the margin and what several parts
+share at it, which is how a set-up is given to the part it belongs to. F2ILA has no blank
+workbook, and three of its tabs were worked above the answer marker, so those whole tabs are
+the answer (`WORKED_ABOVE`). F1FIE's blank workbook was published with the answers on it.
+The French answers are translated, and where only some paragraphs are French, only those are.
+Six answers carry an error note, each reworked from the paper's figures; the converters listed
+about forty more that look wrong, for the fact check. No person has read a translation or a note
+yet, and no part without a solution has one from Actuarial Notes yet. The Capstone's Q2 prints
+part points that its sub-parts don't add to (8 against 6, 17 against 9), as does F3RET Q8(a)
+(2.25 against 3.25): the CIA's own figures, kept.
+
+One paper gives most of its concepts one question, so none of these exams is near the beta bar
+(three a concept) on published questions alone.
 
 ### Step 5. What stays vault-written
 

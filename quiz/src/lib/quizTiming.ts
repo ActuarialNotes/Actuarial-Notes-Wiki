@@ -59,10 +59,26 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   'Exam DISC-DA': { minutes: 100, per: 'question', units: 75 },
   'Exam DISC-RM': { minutes: 100, per: 'question', units: 75 },
   'Exam DISC-IA': { minutes: 100, per: 'question', units: 75 },
-  // The CIA's syllabus (`Exam F1PC (CIA).md`): "an open-book, four-hour exam".
-  // It gives no point total; the one released paper with sample solutions,
-  // June 2025, is 10 questions and 80 points (its question headings).
+  // The CIA's syllabi (`Exam F1PC (CIA).md`, …): "an open-book, four-hour exam".
+  // They give no point total; each exam's one released paper with sample solutions,
+  // from 2025, is 80 points (its question headings, as are the question counts).
   'Exam F1PC': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F2PC': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3PC': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F1FIE': { minutes: 240, per: 'point', units: 80, questions: 12 },
+  'Exam F2FIE': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F1GB': { minutes: 240, per: 'point', units: 80, questions: 12 },
+  'Exam F2GB': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3GB': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F1ILA': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F2ILA': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3ILA': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F1RET': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F2RET': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3RET': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  // "An open-book, six-hour exam": four hours on the common section and two on the
+  // specialized one. May 2025 set 25 points a question, four common and two specialized.
+  'Exam ACIA-CAPSTONE': { minutes: 360, per: 'point', units: 150, questions: 6 },
 }
 
 /** Seconds a pace allows per question (or per point). */

@@ -287,7 +287,6 @@ ROMAN_RE = re.compile(r"^\(?(i{1,3}|iv|v|vi{0,3})[.)]$", re.I)
 PART_LETTER_RE = re.compile(r"^\(?([a-h])[.)]$")
 POINTS_RE = re.compile(r"^\((\d+(?:[.,]\d+)?) points?\)\s*", re.I)
 # What still belongs to a part's prompt after its first paragraph: where and how to answer it.
-STILL_ASKED_RE = re.compile(r"^(?:Please use|Please provide|Show all|Justify|Clearly|Describe any|State any|Provide|Explain|Comment|Include|Note|Hint|In your|Assume|Use the)\b", re.I)
 
 
 def layout_blocks(path: Path, english_only: bool) -> list:
@@ -380,6 +379,11 @@ def _rejoined(blocks: list) -> list:
         if (prev and b.kind == prev.kind == "text" and not b.marker and re.match(r"[a-z]", b.md)
                 and re.search(r"[A-Za-z,]$", prev.md)):
             prev.md = f"{prev.md} {b.md}"
+        elif (prev and b.kind == prev.kind == "text" and not b.marker and abs(b.y0 - prev.y1) < 14
+                and re.search(r"\b(?:the|a|an|in|of|and|to)$", prev.md)):
+            prev.md = f"{prev.md} {b.md}"
+        elif prev and b.kind == prev.kind == "text" and not b.md and re.search(r" [A-Z][a-z]+$", prev.md) and re.fullmatch(r"\d+\.", b.marker or ""):
+            prev.md = f"{prev.md} {b.marker}"     # "…for Plan 1 and Plan / 2."
         else:
             out.append(b)
     return out
@@ -411,25 +415,23 @@ def _points(text: str) -> float | None:
     return float(m.group(1).replace(",", ".")) if m else None
 
 
-def _own_and_rest(blocks: list) -> tuple[list, list]:
-    """A part's prompt, and what follows it that sets up the next part."""
-    last_roman = max((i for i, b in enumerate(blocks) if ROMAN_RE.match(b.marker or "")), default=0)
-    cut = last_roman + 1
+PROVIDE_RE = re.compile(r"\bto (?:provide|answer|enter) (?:your|the) answers?\b", re.I)
+
+
+def _own_and_rest(blocks: list, margin: float) -> tuple[list, list]:
+    """A part's prompt, and what follows it that sets up the next part. The CIA sets a
+    part's own words in from the page's margin and what several parts share at it, so
+    the next part's set-up starts at the first line back at the margin once this part
+    has asked its question. A part "to provide your answer" further down hasn't asked yet."""
+    pointed = max((i for i, b in enumerate(blocks) if b.marker and _points(b.md) is not None), default=0)
+    asked = next((i for i, b in enumerate(blocks) if PROVIDE_RE.search(_bare(b)) and not NEXT_PARTS_RE.search(_bare(b))), None)
+    if asked is None:
+        asked = next((i for i, b in enumerate(blocks) if ASKS_RE.search(_bare(b))), 0)
+    cut = max(pointed, asked) + 1
     while cut < len(blocks):
         b, before = blocks[cut], blocks[cut - 1]
-        text = _bare(b)
-        listed = b.marker in ("•", "o") or bool(re.match(r"^\d+[.)]$", b.marker or ""))
-        led = before.md.rstrip().endswith(":") and not SAYS_NEXT_RE.search(text)
-        in_list = listed and (before.marker in ("•", "o") or bool(re.match(r"^\d+[.)]$", before.marker or "")))
-        asked = b.kind == "text" and STILL_ASKED_RE.match(text) and not NEXT_PARTS_RE.search(text)
-        runs_on = b.kind == "text" and not b.marker and re.match(r"[a-z(“]", text) and not re.search(r"[.?!:]\W*$", before.md)
-        # A part that has only set the scene so far asks its question further down.
-        unasked = not any(ASKS_RE.search(_bare(x)) for x in blocks[:cut])
-        # A chart or table with no words of its own before it is the one the part speaks of.
-        titled = (before.kind != "text" and b.kind == "text" and not b.marker and len(text) <= 60
-                  and not re.search(r"[.?!:]$", text) and cut + 1 < len(blocks) and blocks[cut + 1].kind == "table")
-        shown = b.kind != "text" or titled
-        if not (led or in_list or asked or runs_on or unasked or shown):
+        runs_on = not re.search(r"[.?!:]\W*$", before.md) and re.match(r"[a-z(“]", _bare(b))
+        if b.kind == "text" and not b.marker and b.x0 <= margin + 8 and not runs_on:
             break
         cut += 1
     return blocks[:cut], blocks[cut:]
@@ -445,7 +447,6 @@ ASKS_RE = re.compile(
 
 # "…to provide your answers to the following questions:" leads into the parts after it.
 NEXT_PARTS_RE = re.compile(r"following(?: questions)?:$|^Use the following", re.I)
-SAYS_NEXT_RE = NEXT_PARTS_RE
 
 
 def split_layout_paper(blocks: list, warnings: list[str]) -> list[Question]:
@@ -477,6 +478,7 @@ def split_layout_paper(blocks: list, warnings: list[str]) -> list[Question]:
                 if _points(b.md) is not None or any(_points(x.md) is not None for x in body[i:nxt]):
                     starts.append(i)
                     want = chr(ord(want) + 1)
+        margin = min((b.x0 for b in body if b.kind == "text" and not b.marker), default=0)
         stem = body[: starts[0] if starts else len(body)]
         borrowed = next((int(m.group(1)) for b in stem if (m := STEM_OF_RE.match(_bare(b)))), None)
         stems[num] = [b for b in stem if not STEM_OF_RE.match(_bare(b)) and not re.match(r"^The stem of this question is also used", _bare(b))]
@@ -493,7 +495,7 @@ def split_layout_paper(blocks: list, warnings: list[str]) -> list[Question]:
                 warnings.append(f"Q{num}({chr(97 + j)}): sub-parts add to {sum(subs):g}, the part says {pts:g}")
             head = part[0]
             head.md, head.marker = POINTS_RE.sub("", head.md), ""
-            own, rest = (part, []) if j + 1 == len(starts) else _own_and_rest(part)
+            own, rest = (part, []) if j + 1 == len(starts) else _own_and_rest(part, margin)
             q.parts.append(Part(chr(97 + j), pts, _md(carry + own)))
             carry = rest
         questions.append(q)
@@ -515,9 +517,12 @@ def split_layout_solutions(blocks: list, questions: list[Question], warnings: li
         body = blocks[i + 1: heads[k + 1][0] if k + 1 < len(heads) else len(blocks)]
         labels = [p.label for q in questions if q.num == num for p in q.parts]
         parts: dict[str, list] = {}
-        for b in body:
+        first = next((b.x0 for b in body if b.marker == "(a)"), 0)
+        for j, b in enumerate(body):
             m = PART_LETTER_RE.match(b.marker or "")
-            if m and len(parts) < len(labels) and m.group(1) == labels[len(parts)] and b.marker.startswith("("):
+            # "(b)" set far in is an item of the answer to (a), when the real one is still to come
+            inner = m and abs(b.x0 - first) > 30 and any(x.marker == b.marker and abs(x.x0 - first) < 30 for x in body[j + 1:])
+            if m and not inner and len(parts) < len(labels) and m.group(1) == labels[len(parts)] and b.marker.startswith("("):
                 b.marker = ""
                 parts[m.group(1)] = [b]
             elif parts:
@@ -718,7 +723,7 @@ def render_cells(cells: dict[tuple[int, int], str]) -> str:
     return "\n\n".join(cut_long(_table(b)) for b in _components(cells))
 
 
-ANSWER_MARK_RE = re.compile(r"Provide your answers? in this yellow section|Fournissez vos réponses dans cette section jaune", re.I)
+ANSWER_MARK_RE = re.compile(r"Provide your answers? in this yellow section|(?:Fournissez|fournir) vos réponses dans cette section jaune", re.I)
 
 
 BANNER_RE = re.compile(
@@ -754,6 +759,13 @@ def cut_long(md: str) -> str:
     return "\n".join(kept) + f"\n\n*The first {len(kept) - 2} of the {len(lines) - 2:,} rows on the CIA's worksheet.*"
 
 
+# F2ILA's workbook has no blank sheet beside it, and on these tabs the participant
+# worked above the answer marker: the whole tab is the answer, and none of it is given.
+WORKED_ABOVE = {("cia-f2ila-fall-2025-paper", k) for k in ("Q2bii", "Q3ai", "Q3aii")}
+# A participant's scratch figures beside a table the question gives.
+SCRATCH = {("cia-f2ila-fall-2025-paper", "Q4a"): {(8, 6), (8, 7), (8, 8)}}
+
+
 def exhibit_blocks(ws, paper_text: str) -> list[str]:
     """Tables on the answer sheet, above its marker, whose figures the paper does not print."""
     cells, mark = sheet_split(ws)
@@ -782,8 +794,9 @@ def added_cells(answer_ws, solution_ws) -> dict:
     """What the participant put on the tab: cells the blank answer sheet does not hold."""
     blank = _cells(answer_ws) if answer_ws is not None else {}
     filled, mark = sheet_split(solution_ws)
-    return {k: v for k, v in filled.items()
-            if blank.get(k) != v and (mark is None or k[0] > mark)}
+    below = {k: v for k, v in filled.items() if mark is None or k[0] > mark}
+    # F1FIE's "blank" sheet was published with the answers already on it.
+    return {k: v for k, v in below.items() if blank.get(k) != v} or (below if mark is not None else {})
 
 
 def load_book(path: Path):
@@ -844,6 +857,11 @@ def is_french(text: str) -> bool:
     return fr >= 3 and fr > en
 
 
+def has_french(text: str) -> bool:
+    """French overall, or a paragraph of it inside an answer otherwise in English."""
+    return is_french(text) or any(is_french(p) for p in re.split(r"\n\s*\n|\n(?=[-|])", text))
+
+
 def text_hash(text: str) -> str:
     import hashlib
     return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
@@ -855,9 +873,9 @@ def same_figures(original: str, translation: str) -> bool:
     return Counter(NUMBER_RE.findall(original)) == Counter(NUMBER_RE.findall(translation))
 
 
-def translated_note(reviewed: bool) -> str:
+def translated_note(reviewed: bool, partly: bool = False) -> str:
     who = "checked by a person" if reviewed else "not yet checked by a person"
-    return (f"*English translation by Actuarial Notes ({who}). The participant wrote in "
+    return (f"*English translation by Actuarial Notes ({who}). The participant wrote {'partly ' if partly else ''}in "
             "French; their answer as the CIA published it is below.*")
 
 
@@ -896,7 +914,7 @@ def with_translation(answer: str, entry: dict | None, key: str, warnings: list[s
     student reads: after the English, before the folded French.
     """
     plain = answer if note is None else f"{answer.rstrip()}\n\n{note}"
-    if not is_french(answer):
+    if entry is None and not is_french(answer):
         return plain
     if entry is None:
         warnings.append(f"{key}: French answer with no translation")
@@ -910,7 +928,7 @@ def with_translation(answer: str, entry: dict | None, key: str, warnings: list[s
         return plain
     original = "\n".join(f"> {line}".rstrip() for line in answer.strip().split("\n"))
     middle = "" if note is None else f"{note}\n\n"
-    return (f"{translated_note(bool(entry.get('reviewed')))}\n\n{english}\n\n{middle}"
+    return (f"{translated_note(bool(entry.get('reviewed')), not is_french(answer))}\n\n{english}\n\n{middle}"
             f"> [!quote]- Original answer (French)\n>\n{original}")
 
 
@@ -995,7 +1013,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
             answer = NO_SOLUTION
         answer = fill_tabs(answer, solution_tabs, answer_tabs, warnings, args.reader == "layout")
         key = f"q{q.num + offset}{p.label}"
-        if is_french(answer) and untranslated is not None and key not in translations:
+        if has_french(answer) and untranslated is not None and key not in translations:
             untranslated[key] = {"source_sha256": text_hash(answer), "fr": answer.strip()}
         if hashes is not None and answer != NO_SOLUTION:
             hashes[key] = text_hash(answer)
@@ -1022,6 +1040,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
     if abs(total - q.points) > 1e-9:
         warnings.append(f"Q{q.num}: parts add to {total}, the heading says {q.points}")
     head, body = "\n".join(lines).split("\n---\n", 1)
+    body = re.sub(r"^((?:> )?\*\*\([ivx]+\)\*\*) (?=\|)", lambda m: m.group(1) + ("\n>\n> " if m.group(1)[0] == ">" else "\n\n"), body, flags=re.M)
     import mdmath  # the converters' one normaliser: quotes, dashes and spaces as the bank writes them
     return f"{head}\n---\n{mdmath.normalize_markdown(body).rstrip()}\n"
 
@@ -1140,6 +1159,15 @@ def main(argv: list[str] | None = None) -> int:
         else:
             questions, solutions, paper_md = read_with_pages(paper, solutions_pdf)
         solution_tabs = tabs(load_book(solutions_book)) if solutions_book else {}
+        for (src, key), cells in SCRATCH.items():
+            for r, c in cells if src == args.source else ():
+                solution_tabs[key].cell(r, c).value = None
+        for src, key in WORKED_ABOVE:
+            if src == args.source:   # the marker goes, and with it the line between given and answered
+                for row in solution_tabs[key].iter_rows():
+                    for cell in row:
+                        if isinstance(cell.value, str) and ANSWER_MARK_RE.search(cell.value):
+                            cell.value = None
         answer_tabs = tabs(load_book(answer_book)) if answer_book else {}
         # A sitting published without the blank sheet (F2PC, F2ILA): what the paper gives is
         # still on the solutions workbook, on its data tabs and above each tab's answer marker.
@@ -1159,7 +1187,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.dry_run and meta is None:
                 meta = {"topic": "?", "learning_objective": "?", "difficulty": "medium", "wiki_link": []}
             answers = solutions.get(q.num, {})
-            if (all(a == NO_SOLUTION for a in answers.values())
+            filled = [NONE_RE.sub(NO_SOLUTION, fill_tabs(a, solution_tabs, answer_tabs, [], args.reader == "layout")).strip() for a in answers.values()]
+            if (all(re.fullmatch(rf"(?:(?:\*\*)?\([ivx]+\)(?:\*\*)?|\s|{re.escape(NO_SOLUTION)})+", a) for a in filled)
                     and not any(f"q{num}{p.label}" in own_solutions for p in q.parts)):
                 warnings.append(f"Q{num}: the CIA had no solution to any part; not written (D34)")
                 continue

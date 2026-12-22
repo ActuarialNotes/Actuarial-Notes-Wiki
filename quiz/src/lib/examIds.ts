@@ -64,6 +64,20 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   // The CIA's FCIA exams, from the papers the CIA publishes with its
   // participants' sample solutions (`cia-f1pc-2025s-q1`, …).
   'Exam F1PC': 'CIA-F1PC',
+  'Exam F2PC': 'CIA-F2PC',
+  'Exam F3PC': 'CIA-F3PC',
+  'Exam F1FIE': 'CIA-F1FIE',
+  'Exam F2FIE': 'CIA-F2FIE',
+  'Exam F1GB': 'CIA-F1GB',
+  'Exam F2GB': 'CIA-F2GB',
+  'Exam F3GB': 'CIA-F3GB',
+  'Exam F1ILA': 'CIA-F1ILA',
+  'Exam F2ILA': 'CIA-F2ILA',
+  'Exam F3ILA': 'CIA-F3ILA',
+  'Exam F1RET': 'CIA-F1RET',
+  'Exam F2RET': 'CIA-F2RET',
+  'Exam F3RET': 'CIA-F3RET',
+  'Exam ACIA-CAPSTONE': 'CIA-ACIA-CAPSTONE',
   // The SOA's fellowship courses, from its curated past exam items: old
   // fellowship questions the SOA filed under each new course's objectives
   // (`gi101-girr-2021f-q6`, …), each carrying `originally_exam`. GH 201 and

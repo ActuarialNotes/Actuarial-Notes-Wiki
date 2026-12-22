@@ -123,6 +123,11 @@ MONTHS = ("january february march april may june july august september october "
           "november december").split()
 
 
+def cia_exam_label(exam: str) -> str:
+    """The manifest's exam name as the bank files it: `ACIA Capstone` is `Exam ACIA-CAPSTONE`."""
+    return "Exam ACIA-CAPSTONE" if exam == "ACIA Capstone" else f"Exam {exam}"
+
+
 def manifest_papers(path: Path | None = None) -> dict[tuple[str, str, str], str]:
     """The CIA's papers in scripts/question_sources.json, keyed as the bank files
     them: `June 2025` → ('Exam F1PC', '2025', 'spring'), a sitting from August on
@@ -134,13 +139,19 @@ def manifest_papers(path: Path | None = None) -> dict[tuple[str, str, str], str]
     docs = data["documents"] if isinstance(data, dict) else data
     out: dict[tuple[str, str, str], str] = {}
     for d in docs:
-        if d.get("body") != "CIA" or not d.get("id", "").endswith("-paper"):
+        if d.get("body") != "CIA" or not re.search(r"-paper$|^cia-acia-capstone-.*-questions-common-part$", d.get("id", "")):
             continue
         m = re.fullmatch(r"(\w+) (\d{4})", d.get("sitting", "").strip())
-        if not m or m.group(1).lower() not in MONTHS:
+        when = m.group(1).lower() if m else ""
+        if when in ("spring", "fall"):
+            # F1FIE has two 2025 papers: June's, with no solutions, and the one the CIA
+            # calls Spring 2025, which has them and is the bank's.
+            out[(cia_exam_label(d["exam"]), m.group(2), when)] = d["url"]
             continue
-        session = "spring" if MONTHS.index(m.group(1).lower()) < 7 else "fall"
-        out.setdefault((f"Exam {d['exam']}", m.group(2), session), d["url"])
+        if when not in MONTHS:
+            continue
+        session = "spring" if MONTHS.index(when) < 7 else "fall"
+        out.setdefault((cia_exam_label(d["exam"]), m.group(2), session), d["url"])
     return out
 
 

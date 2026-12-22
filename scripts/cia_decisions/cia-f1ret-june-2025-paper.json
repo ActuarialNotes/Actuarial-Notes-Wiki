@@ -1,0 +1,117 @@
+{
+ "1": {
+  "topic": "Retirement Benefit Formula",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Retirement Benefit Formula",
+   "Concepts/Defined Benefit Plan",
+   "Concepts/Solvency Reserve Account",
+   "Concepts/Funding"
+  ]
+ },
+ "2": {
+  "topic": "Actuarial Assumptions",
+  "learning_objective": "Professionalism and standards of practice relative to plan funding",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Actuarial Assumptions",
+   "Concepts/Going-Concern Valuation",
+   "Concepts/Economic Scenario Generator",
+   "Concepts/Real Estate"
+  ]
+ },
+ "3": {
+  "topic": "Actuarial Gain and Loss",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Actuarial Gain and Loss",
+   "Concepts/Going-Concern Valuation",
+   "Concepts/Solvency Valuation",
+   "Concepts/Hypothetical Wind-Up Valuation",
+   "Concepts/Surplus Ownership"
+  ]
+ },
+ "4": {
+  "topic": "Entry Age Normal Cost Method",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Entry Age Normal Cost Method",
+   "Concepts/Projected Unit Credit Method",
+   "Concepts/Normal Cost",
+   "Concepts/Actuarial Accrued Liability",
+   "Concepts/Registered Plan Limits"
+  ]
+ },
+ "5": {
+  "topic": "Plan Amendment",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Plan Amendment",
+   "Concepts/Indexation",
+   "Concepts/Ancillary Benefit",
+   "Concepts/Actuarial Gain and Loss"
+  ]
+ },
+ "6": {
+  "topic": "Decumulation",
+  "learning_objective": "Pension legislation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Decumulation",
+   "Concepts/Registered Retirement Income Fund",
+   "Concepts/Defined Contribution Plan",
+   "Concepts/Life Annuity"
+  ]
+ },
+ "7": {
+  "topic": "Hybrid Plan",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Hybrid Plan",
+   "Concepts/Defined Contribution Plan",
+   "Concepts/Defined Benefit Plan",
+   "Concepts/Retirement Benefit Formula"
+  ]
+ },
+ "8": {
+  "topic": "Traditional Unit Credit Method",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Traditional Unit Credit Method",
+   "Concepts/Early Retirement",
+   "Concepts/Pension Disclosure Requirements",
+   "Concepts/Pension Minimum Standards",
+   "Concepts/Pension Adjustment"
+  ]
+ },
+ "9": {
+  "topic": "Standards of Practice",
+  "learning_objective": "Professionalism and standards of practice relative to plan funding",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Standards of Practice",
+   "Concepts/Margin for Adverse Deviations",
+   "Concepts/Economic Scenario Generator",
+   "Concepts/Data Quality",
+   "Concepts/Actuarial Communication"
+  ]
+ },
+ "10": {
+  "topic": "Maximum Funding Valuation",
+  "learning_objective": "Income tax legislation and regulation",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Maximum Funding Valuation",
+   "Concepts/Designated Plan",
+   "Concepts/Pension Adjustment",
+   "Concepts/Multi-Employer Plan",
+   "Concepts/Surplus Ownership"
+  ]
+ }
+}

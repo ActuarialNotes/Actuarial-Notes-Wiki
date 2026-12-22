@@ -1,0 +1,16 @@
+{
+ "q3d": {
+  "source_sha256": "6db86ea08d1d16c331fa0ca4e1a9517b4212c281cc0d0710241bcf8093381a24",
+  "reviewed": false,
+  "errors": [
+   "The coefficient for an urban region is 0.983515, not 0.098351. The linear predictor is then -2.850, and the predicted number of claims is 0.058, not 0.064."
+  ]
+ },
+ "q3e": {
+  "source_sha256": "5fdc31b6ade2b53b2db24ff852e812ead7834c977b5606dba61de6b6b898d5d1",
+  "reviewed": false,
+  "errors": [
+   "A 10-point higher credit score lowers expected claims by about 4.1% (1 - exp(-0.04181)). The 0.42% in the answer is the effect of one point."
+  ]
+ }
+}

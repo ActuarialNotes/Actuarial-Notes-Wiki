@@ -1,0 +1,336 @@
+---
+id: "cia-f1ret-2025s-q4"
+exam: "Exam F1RET"
+topic: "Entry Age Normal Cost Method"
+learning_objective: "Retirement benefits and pension mathematics"
+difficulty: hard
+type: multi-part
+year: 2025
+session: Spring
+wiki_link:
+  - Concepts/Entry+Age+Normal+Cost+Method
+  - Concepts/Projected+Unit+Credit+Method
+  - Concepts/Normal+Cost
+  - Concepts/Actuarial+Accrued+Liability
+  - Concepts/Registered+Plan+Limits
+points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f6d166ae84eb13a0236c3e22db7f63fec334f2c431d9680abcaca54e12b88389
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q4.md
+---
+
+You are advising plan sponsors on the projected unit credit (PUC) and the entry age normal (EAN) cost methods for a defined benefit (DB) pension plan:
+
+## Part a (1.5 points)
+
+Recommend the appropriate method for each of the following objectives of the plan sponsor and justify your answer. Please use the textbox in Brightspace to provide your answer.
+
+**(i)** (0.5 points) The actuarial cost method will result in lower contributions in early years.
+
+**(ii)** (0.5 points) The actuarial cost method has better tax advantages and benefit security.
+
+**(iii)** (0.5 points) The normal costs of the actuarial method in early years are larger.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
+**(i)**
+
+PUC gives lower contributions in the early years because of the effect of interest. At first the member is far from retirement, so discounting gives a small liability. However, as the years go by, the contributions increase. EAN gives level contributions over the length of the career (in the absence of g/l), and so they are lower at the end of the career.
+
+**(ii)**
+
+- The EAN is recommended: It results in more tax advantages and benefit security compared to PUC due to more advance funding.
+- In comparison, the PUC has less tax advantages from tax deductible contributions compared to the EAN.
+- The PUC also has less benefit security compared to the EAN.
+
+**(iii)**
+
+- The EAN is recommended: During the early years, the normal costs of the entry-age normal method are larger than those under the PUC/UC and are therefore more stable.
+- In comparison, under the PUC, normal cost could increase more quickly than payroll, leading to budget challenges. This is also a problem with the UC method.
+
+> [!quote]- Original answer (French)
+>
+> **(i)**
+>
+> PUC donne des cotisations plus basse en début d'année à cause de l'effet d'intérêt. Au début le ptp est loin de la retraite donc en actualisant on a un petit passif. Toutefois plus les années avance plus les cotisations augmente. EAN lui donne des cotisations égale sur la durée de la carrière (en l'absence de g/l) et donc moins élevé en fin de carriere.
+>
+> **(ii)**
+>
+> - The EAN is recommended: It results in more tax advantages and benefit security compared to PUC due to more advance funding.
+> - In comparison, the PUC has less tax advantages from tax deductible contributions compared to the EAN.
+> - The PUC also has less benefit security compared to the EAN.
+>
+> **(iii)**
+>
+> - The EAN is recommended: During the early years, the normal costs of the entry-age normal method are larger than those under the PUC/UC and are therefore more stable.
+> - In comparison, under the PUC, normal cost could increase more quickly than payroll, leading to budget challenges. This is also a problem with the UC method.
+
+## Part b (1 point)
+
+You would like to illustrate the PUC cost method to the plan sponsors. Consider the following information about a particular pension plan:
+
+| Table 1: Plan provisions | |
+|---|---|
+| Retirement benefit | 2.50% of the final year's compensation for each year of service |
+| Pre-retirement death benefit | None |
+| Actuarial cost method | PUC |
+
+Let:
+
+q(46) = the probability that a life aged 46 will not survive to age 47.
+
+Consider the actuarial assumptions below:
+
+| Table 2: Actuarial assumptions | |
+|---|---|
+| Annual salary increase | 3% |
+| Retirement age | 65 |
+| Only decrement | Death |
+| | January 1, |
+| Valuation date | |
+| | 2025 |
+| Initial accrued liability based on q(46) | \$500,000 |
+
+Consider the following information about a plan Participant 1:
+
+| Table 3: Participant's information Date of birth Date of hire | January 1, 1979 January 1, 2005 |
+|---|---|
+| Salary on valuation date | \$120,000 |
+
+Outline the plan provisions from Table 1 above that would not be compliant for registration under the Income Tax Act and explain any non-compliance. Please use the textbox in Brightspace to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+The ITA puts a cap of 2% FAE3 \* SVC on the benefit that the plan can provide. The % and the definition of salary used are currently too generous.
+
+> [!quote]- Original answer (French)
+>
+> L'ITA met un cap de 2% SFM3 \* SVC sur les benefit que le régime peut donner. Le % et la definition de salaire utilisé sont présentement trop généreux.
+
+## Part c (2 points)
+
+After the valuation was completed and a \$500,000 accrued liability for Participant 1 was calculated, you discover an error in the mortality probabilities as below:
+
+| Table 4: Mortality rate | Initial mortality assumption | Revised mortality assumption |
+|---|---|---|
+| q(46) | 2.5% | 0.25% |
+
+Calculate the accrued liability for Participant 1 based on the revised mortality assumption. Please use the "F1RET Q4c" tab in the Excel sheet to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+| Age(x) | 46 |
+|---|---|
+| Retirement age (r) | 65 |
+
+ALx = B(x) * r-xPx v^(r-x) är
+
+r-xPx = Px * Px+1 * Px+2 *...
+
+| New r-xPx = Old r-xPx * (1- new qx) / (1- old qx) |  |
+|---|---|
+| New r-xPx / Old r-x Px = | 102.31% |
+
+New ALx=: \$511,538.46
+
+We estimate that the participant is more likely to survive, so it makes sense that our AL increases.
+
+> [!quote]- Original answer (French)
+>
+> | Age(x) | 46 |
+> |---|---|
+> | Age de retraite (r) | 65 |
+>
+> ALx = B(x) * r-xPx v^(r-x) är
+>
+> r-xPx = Px * Px+1 * Px+2 *...
+>
+> | New r-xPx = Old r-xPx * (1- new qx) / (1- old qx) |  |
+> |---|---|
+> | New r-xPx / Old r-x Px = | 102.31% |
+>
+> New ALx=: \$511,538.46
+>
+> On estime que le participant a plus de chances de survivre donc il fait du sens que notre AL augmente.
+
+## Part d (1.5 points)
+
+To illustrate the EAN cost method to the plan sponsors, you have gathered information about a plan and one participant as follows:
+
+| Date of hire Actuarial cost method | January 1, 2014 EAN |
+|---|---|
+| Retirement age | 65 |
+| Pre-retirement decrement | Death only |
+| Date of birth | January 1, 1979 |
+| Retirement benefit | \$150 per month of service |
+
+Furthermore, you are given:
+
+- A valuation interest rate of 5%
+
+![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1ret-2025s-q4-1.png)
+
+- The following life table:
+
+| Age x | $l_{x}$ |
+|---|---|
+| 35 | 5080.25 |
+| 45 | 4133.10 |
+| 65 | 2360.15 |
+
+Calculate the participant's dollar normal cost as of January 1, 2024. Please use the "F1RET Q4d" tab in the Excel sheet to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+| Age | 45.00 |
+|---|---|
+| Age at hire | 35 |
+
+Service Val: 10
+
+EAN NC: = PVFBw / PVFYw
+
+| PVFB (35) | 50,342.95 | 30 years of service x 150 per month |
+|---|---|---|
+|  |  | discount back to entry age |
+
+PVFY: 12.907
+
+EAN NC: 3,900.44
+
+at Val date · 3,900.44 · level since benefit is not affected by salary
+
+## Part e (2 points)
+
+You have built the table below for another pension plan:
+
+| | \$ million |
+|---|---|
+| Present value (PV) of benefits for pensioners | 1,800 |
+| PV of past-service benefits for all in-service | 3,900 |
+| members, allowing for future salary increases | |
+| PV of benefits accruing for all members in the | 550 |
+| year after the valuation date, allowing for | |
+| future salary increases | |
+| PV of future service benefits for members | 290 |
+| aged 30, allowing for future salary increases | |
+| PV of future contributions by all members | 2,735 |
+| PV of contributions by all members in the | 200 |
+| year after the valuation date | |
+| PV of all future contributions by members | 100 |
+| aged 30 | |
+| PV of all future-service benefits accruing for all members, allowing for future salary increases | 8,000 |
+| Member's contribution rate | 5% of pay |
+
+Calculate the employer's normal cost as a percentage of pay and the accrued actuarial liability under the PUC and EAN methods. Please use the "F1RET Q4e" tab in the Excel sheet to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+| PUC: |  |  |
+|---|---|---|
+| PUC ALx = B(x) * r-xPx v^(r-x) är |  | e= entry age |
+| AL | 5,700 | x= actual age |
+| Total NC | 550 |  |
+| EE NC | 200 |  |
+| ER NC | 350 |  |
+| ER NC% | 8.75% |  |
+
+EAN:
+
+NCe = PVBe/PVFYe
+
+ALx = PVBx - PVFNCx = 500 000
+
+PVBx = B(r) * r-xPx * v^(r-x) * factor
+
+| PVBe | 290 | Without retirees for NC |
+|---|---|---|
+| PVFYe | 15 |  |
+| NCe | 19.33333333 | Constant so = NCx * salary increase from e to x |
+| Salary increase | 1.159274074 |  |
+| NC% | -0.04439684197 |  |
+| PVBx | 9,800 | including retirees |
+
+This information does not seem to be given, I assume that it is 15
+
+I assume 3% and as if x were 5 years later than e
+
+Not finished, apparently something does not work...
+
+> [!quote]- Original answer (French)
+>
+> | PUC: |  |  |
+> |---|---|---|
+> | PUC ALx = B(x) * r-xPx v^(r-x) är |  | e= entry age |
+> | AL | 5,700 | x= actual age |
+> | Total NC | 550 |  |
+> | EE NC | 200 |  |
+> | ER NC | 350 |  |
+> | ER NC% | 8.75% |  |
+>
+> EAN:
+>
+> NCe = PVBe/PVFYe
+>
+> ALx = PVBx - PVFNCx = 500 000
+>
+> PVBx = B(r) * r-xPx * v^(r-x) * facteur
+>
+> | PVBe | 290 | Sans retraité pour NC |
+> |---|---|---|
+> | PVFYe | 15 |  |
+> | NCe | 19.33333333 | Constant donc = NCx * aug de sal de e à x |
+> | Aug de salaire | 1.159274074 |  |
+> | NC% | -0.04439684197 |  |
+> | PVBx | 9,800 | en incluant retraité |
+>
+> On en semble pas donner cette info je fait l'hypothèse que c'est 15
+>
+> Je fait une hypothèse de 3% et comme si x était 5 ans plus tard que e
+>
+> Pas terminé, vraisemblament qqc ne fonctionne pas...
+
+## Part f (1 point)
+
+The sponsor of an underfunded DB pension plan is considering funding more than the minimum required.
+
+Provide two arguments in favour of and two arguments against the above decision. Please use the textbox in Brightspace to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+Advantages:
+
+It reduces the need for special payments in future years
+
+Better tax advantages
+
+Disadvantages
+
+If there is a surplus, it could go to the members depending on plan text it cost more, meaning less money for the ER to spend on other advantages and investments

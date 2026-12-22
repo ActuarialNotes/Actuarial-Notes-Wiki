@@ -1,0 +1,123 @@
+{
+ "1": {
+  "topic": "IFRS 17 Discount Rates",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/IFRS 17 Discount Rates",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "2": {
+  "topic": "Guaranteed Minimum Death Benefit",
+  "learning_objective": "Principles of valuation – advanced topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Death Benefit",
+   "Concepts/Stochastic Reserving",
+   "Concepts/Reserve",
+   "Concepts/Hedging"
+  ]
+ },
+ "3": {
+  "topic": "Embedded Value",
+  "learning_objective": "Financial management",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Embedded Value",
+   "Concepts/Key Financial Measures",
+   "Concepts/Mergers and Acquisitions"
+  ]
+ },
+ "4": {
+  "topic": "Reinsurance",
+  "learning_objective": "Principles of valuation – advanced topics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Reinsurance",
+   "Concepts/Risk Transfer",
+   "Concepts/Net of Reinsurance",
+   "Concepts/Regulatory Capital",
+   "Concepts/Layer of Insurance"
+  ]
+ },
+ "5": {
+  "topic": "Contractual Service Margin",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Contractual Service Margin",
+   "Concepts/General Measurement Model",
+   "Concepts/Fulfilment Cash Flows",
+   "Concepts/Liability for Remaining Coverage",
+   "Concepts/Appointed Actuary"
+  ]
+ },
+ "6": {
+  "topic": "Reinsurance Contracts Held",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Reinsurance Contracts Held",
+   "Concepts/Reinsurance",
+   "Concepts/Contractual Service Margin",
+   "Concepts/Risk Adjustment for Non-Financial Risk"
+  ]
+ },
+ "7": {
+  "topic": "Risk Adjustment for Non-Financial Risk",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Risk Adjustment for Non-Financial Risk",
+   "Concepts/Cost of Capital",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "8": {
+  "topic": "Fulfilment Cash Flows",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Fulfilment Cash Flows",
+   "Concepts/IFRS 17 Discount Rates",
+   "Concepts/Whole Life Insurance",
+   "Concepts/Appointed Actuary"
+  ]
+ },
+ "9": {
+  "topic": "Stochastic Reserving",
+  "learning_objective": "Principles of valuation – advanced topics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Stochastic Reserving",
+   "Concepts/Guaranteed Minimum Death Benefit",
+   "Concepts/Hedging",
+   "Concepts/Reserve"
+  ]
+ },
+ "10": {
+  "topic": "LICAT",
+  "learning_objective": "Financial management",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/LICAT",
+   "Concepts/Regulatory Capital",
+   "Concepts/Appointed Actuary",
+   "Concepts/OSFI",
+   "Concepts/Credit for Reinsurance"
+  ]
+ },
+ "11": {
+  "topic": "Contractual Service Margin",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Contractual Service Margin",
+   "Concepts/Onerous Contract",
+   "Concepts/Fulfilment Cash Flows",
+   "Concepts/Universal Life Insurance",
+   "Concepts/Cost of Capital"
+  ]
+ }
+}

@@ -99,6 +99,21 @@ EXAM_PAGE_BY_BANK = {
     "exam-ret-101": "Exam RET-101 (SOA).md",
     "exam-ret-201": "Exam RET-201 (SOA).md",
     "exam-ret-301": "Exam RET-301 (SOA).md",
+    "exam-f1pc": "Exam F1PC (CIA).md",
+    "exam-f2pc": "Exam F2PC (CIA).md",
+    "exam-f3pc": "Exam F3PC (CIA).md",
+    "exam-f1fie": "Exam F1FIE (CIA).md",
+    "exam-f2fie": "Exam F2FIE (CIA).md",
+    "exam-f1gb": "Exam F1GB (CIA).md",
+    "exam-f2gb": "Exam F2GB (CIA).md",
+    "exam-f3gb": "Exam F3GB (CIA).md",
+    "exam-f1ila": "Exam F1ILA (CIA).md",
+    "exam-f2ila": "Exam F2ILA (CIA).md",
+    "exam-f3ila": "Exam F3ILA (CIA).md",
+    "exam-f1ret": "Exam F1RET (CIA).md",
+    "exam-f2ret": "Exam F2RET (CIA).md",
+    "exam-f3ret": "Exam F3RET (CIA).md",
+    "exam-acia-capstone": "Exam ACIA-CAPSTONE (CIA).md",
 }
 
 # Banks a paper's questions may be *filed* in besides its own. The CAS moved

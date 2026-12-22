@@ -223,8 +223,23 @@ export const PRACTICE_EXAM_QUESTIONS: Readonly<Record<string, number>> = {
   'Exam 7': 25,
   'Exam 8': 22,
   'Exam 9': 25,
-  // The June 2025 F1PC paper: 10 questions (its question headings).
+  // The CIA's papers with sample solutions, one each: their question headings.
   'Exam F1PC': 10,
+  'Exam F2PC': 10,
+  'Exam F3PC': 11,
+  'Exam F1FIE': 12,
+  'Exam F2FIE': 11,
+  'Exam F1GB': 12,
+  'Exam F2GB': 10,
+  'Exam F3GB': 10,
+  'Exam F1ILA': 11,
+  'Exam F2ILA': 10,
+  'Exam F3ILA': 10,
+  'Exam F1RET': 10,
+  'Exam F2RET': 10,
+  'Exam F3RET': 10,
+  // The Capstone: four common questions and the two of the section the candidate registered for.
+  'Exam ACIA-CAPSTONE': 6,
 }
 
 /**

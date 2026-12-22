@@ -123,6 +123,33 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   //    Appendix C). October is filed Fall, June Spring ───────────────────────
   { exam: 'Exam F1PC', year: 2025, session: 'Spring' },
   { exam: 'Exam F1PC', year: 2024, session: 'Fall' },
+  // The other CIA exams the same way: the 2024 papers (September to December,
+  // filed Fall) without solutions, the 2025 ones with them. June 2025's F1FIE
+  // and May 2025's F3FIE have no solutions and aren't listed.
+  { exam: 'Exam ACIA-CAPSTONE', year: 2025, session: 'Spring' },
+  { exam: 'Exam ACIA-CAPSTONE', year: 2024, session: 'Fall' },
+  { exam: 'Exam F2PC', year: 2025, session: 'Fall' },
+  { exam: 'Exam F2PC', year: 2024, session: 'Fall' },
+  { exam: 'Exam F3PC', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1FIE', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1FIE', year: 2024, session: 'Fall' },
+  { exam: 'Exam F2FIE', year: 2025, session: 'Fall' },
+  { exam: 'Exam F2FIE', year: 2024, session: 'Fall' },
+  { exam: 'Exam F1GB', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1GB', year: 2024, session: 'Fall' },
+  { exam: 'Exam F2GB', year: 2025, session: 'Fall' },
+  { exam: 'Exam F2GB', year: 2024, session: 'Fall' },
+  { exam: 'Exam F3GB', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1ILA', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1ILA', year: 2024, session: 'Fall' },
+  { exam: 'Exam F2ILA', year: 2025, session: 'Fall' },
+  { exam: 'Exam F2ILA', year: 2024, session: 'Fall' },
+  { exam: 'Exam F3ILA', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1RET', year: 2025, session: 'Spring' },
+  { exam: 'Exam F1RET', year: 2024, session: 'Fall' },
+  { exam: 'Exam F2RET', year: 2025, session: 'Fall' },
+  { exam: 'Exam F2RET', year: 2024, session: 'Fall' },
+  { exam: 'Exam F3RET', year: 2025, session: 'Spring' },
 
   // ── CAS Exam 7 ─── sat once a year, in the spring. Released papers run from
   //    May 2012, the first with an Examiner's Report, to Spring 2019. Their

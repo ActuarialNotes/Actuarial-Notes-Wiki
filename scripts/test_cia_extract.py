@@ -272,9 +272,9 @@ class CellsTest(unittest.TestCase):
         self.assertEqual(ce.render_cells(cells), "| Year | Losses |\n|---|---|\n| 2024 | 100 |")
 
 
-def block(kind, md, marker="", **kw):
+def block(kind, md, marker="", x0=0, **kw):
     import fsa_layout as L
-    return L.Block(kind, md, 0, 0, 0, marker=marker, **kw)
+    return L.Block(kind, md, 0, x0, 0, marker=marker, **kw)
 
 
 class TestLayoutReader(unittest.TestCase):
@@ -343,6 +343,37 @@ class TestLayoutReader(unittest.TestCase):
         md = "\n".join(["| a |", "|---|"] + [f"| {n} |" for n in range(1000)])
         self.assertIn("The first 10 of the 1,000 rows", ce.cut_long(md))
         self.assertLess(len(ce.cut_long(md).split("\n")), 20)
+
+
+class PartBoundaryTest(unittest.TestCase):
+    """The CIA sets a part's words in from the margin (72) and shared set-up at it."""
+
+    def test_setup_at_the_margin_goes_to_the_next_part(self):
+        part = [block("text", "(2 points) Provide one advantage of each plan.", "(c)", x0=88),
+                block("text", "The sponsors would like your advice on the SRA:", x0=72),
+                block("text", "The SRA is optional.", "i.", x0=108)]
+        own, rest = ce._own_and_rest(part, 72)
+        self.assertEqual([len(own), len(rest)], [1, 2])
+
+    def test_a_part_that_has_not_asked_yet_keeps_its_text(self):
+        part = [block("text", "(2 points) You are given a profile.", "(c)", x0=88),
+                block("text", "Using the profile below, predict the claims. Use the textbox to provide your answer.", x0=72),
+                block("text", "For the rest of the question, assume a new model.", x0=72)]
+        own, rest = ce._own_and_rest(part, 72)
+        self.assertEqual([len(own), len(rest)], [2, 1])
+
+    def test_a_letter_set_far_in_is_an_item_of_the_answer(self):
+        paper = [ce.Question(7, 10, "", [ce.Part("a", 5, ""), ce.Part("b", 5, "")])]
+        got = ce.split_layout_solutions(
+            [block("text", "Question 7"), block("text", "", "(a)", x0=101), block("text", "Taxes", "(a)", x0=180),
+             block("text", "Payroll", "(b)", x0=180), block("text", "Gaps", "(b)", x0=101)], paper, [])
+        self.assertIn("Payroll", got[7]["a"])
+        self.assertEqual(got[7]["b"], "Gaps")
+
+    def test_french_paragraph_in_an_english_answer_is_found(self):
+        mixed = "The bond is liquid and it is safe.\n\nLa caisse ne peut investir dans des entreprises"
+        self.assertTrue(ce.has_french(mixed))
+        self.assertFalse(ce.has_french("The bond is liquid and it is safe."))
 
 
 if __name__ == "__main__":

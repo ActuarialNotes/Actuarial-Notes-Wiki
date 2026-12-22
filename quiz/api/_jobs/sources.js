@@ -21,14 +21,20 @@
 // their terms bar using the site to find jobs for anyone but yourself, so a
 // public feed of their postings waits for their permission (`permission:
 // false`, skipped by api/jobs-feed.js; the parser stays for that day). Nor
-// employers' Workday searches, which answer anything but a browser with a bot
-// check: those are links under Where to look (data/jobPlaces.ts). An employer
-// on Workday is read only where its own careers site publishes its postings.
+// Workday's search, which answers anything but a browser with a bot check: an
+// employer on Workday is read through the sitemaps its robots.txt publishes
+// for search engines, the pages that file allows, and never past a refusal.
+// SmartRecruiters' robots.txt bars its API, so it isn't read either.
+//
+// Workday's sitemaps list only an employer's newest hundred or so postings, and
+// there are over a hundred employers: they are read by the daily job alone
+// (`daily`, scripts/jobs-snapshot.mjs), which hands back the addresses it knew
+// yesterday (`known`) so an older posting stays while its page is still up.
 //
 // The parsers are pure and tested (src/lib/jobsFeed.test.ts); the fetchers
 // take `fetch` so the tests can hand them a page.
 
-import { countryCode, parseAddress, parseLocation, regionOf } from './locate.js'
+import { CITY_STATES, countryCode, parseAddress, parseLocation, regionOf } from './locate.js'
 import { jobTags } from './tags.js'
 
 // An employer's own careers site, read through the sitemap it publishes for
@@ -38,6 +44,11 @@ import { jobTags } from './tags.js'
 const site = (id, employer, url, more = {}) => ({ id, name: employer, employer, kind: 'sitemap', url, titled: true, ...more })
 // The same for a careers site on SAP SuccessFactors, which states a posting's facts as meta tags.
 const rmk = (id, employer, host, more = {}) => ({ id, name: employer, employer, kind: 'rmk', url: `https://${host}/sitemap.xml`, job: '/job/', titled: true, ...more })
+
+// An employer on Workday: `tenant` is its host ("travelers.wd5"), whose robots.txt names its sites' sitemaps.
+const wd = (tenant, employer, area = null) => ({ id: `wd-${tenant.split('.')[0]}`, name: employer, employer, kind: 'workday', tenant, area, daily: true })
+// An employer on Oracle Recruiting: its careers site's own public search, `host` less ".oraclecloud.com".
+const oracle = (id, employer, host, siteNumber, area = null) => ({ id, name: employer, employer, kind: 'oracle', host: `${host}.oraclecloud.com`, siteNumber, area })
 
 // A board's `area` is the employer's own line of business, used for a posting
 // only when its words name none (tags.js, `jobArea`).
@@ -54,7 +65,7 @@ export const SOURCES = [
     boards: {
       lemonade: { name: 'Lemonade', area: 'pc' }, akur8: { name: 'Akur8', area: 'pc' }, kin: { name: 'Kin Insurance', area: 'pc' },
       steadily: { name: 'Steadily', area: 'pc' }, openly: { name: 'Openly', area: 'pc' }, ladder: { name: 'Ladder', area: 'life' },
-      bestow: { name: 'Bestow', area: 'life' }, branchinsurance: { name: 'Branch', area: 'pc' }, standinsurance: { name: 'Stand Insurance', area: 'pc' },
+      shepherd: { name: 'Shepherd', area: 'pc' }, bestow: { name: 'Bestow', area: 'life' }, branchinsurance: { name: 'Branch', area: 'pc' }, standinsurance: { name: 'Stand Insurance', area: 'pc' },
       hyperexponential: { name: 'hyperexponential', area: 'pc' }, alan: { name: 'Alan', area: 'health' }, pearlhealth: { name: 'Pearl Health', area: 'health' },
     },
   },
@@ -107,27 +118,200 @@ export const SOURCES = [
   rmk('discovery', 'Discovery', 'careers.discovery.co.za'),
   rmk('ey', 'EY', 'careers.ey.com'),
 
+  // Found 2026-12-22, the same way.
+  site('centene', 'Centene', 'https://jobs.centene.com/sitemap.xml', { job: '/jobs/\\d', area: 'health' }),
+  site('icw', 'ICW Group', 'https://careers.icwgroup.com/sitemaps/index.xml', { job: '/job/$', area: 'pc' }),
+  site('highmark', 'Highmark Health', 'https://careers.highmarkhealth.org/sitemap.xml', { job: '/job/', area: 'health' }),
+  site('cdphp', 'CDPHP', 'https://careers.cdphp.com/us/en/sitemap.xml', { job: '/job/', area: 'health' }),
+  site('bupauk', 'Bupa', 'https://careers.bupa.co.uk/sitemap.xml', { job: '/search-jobs/', country: 'GB', area: 'health' }),
+  site('rbc', 'RBC', 'https://jobs.rbc.com/ca/en/sitemap.xml', { job: '/ca/en/job/', country: 'CA' }),
+  site('bmo', 'BMO', 'https://jobs.bmo.com/ca/en/sitemap_index.xml', { job: '/ca/en/job/', country: 'CA' }),
+  site('fidelity', 'Fidelity Investments', 'https://jobs.fidelity.com/sitemap.xml', { job: '/jobs/\\d' }),
+  site('molina', 'Molina Healthcare', 'https://careers.molinahealthcare.com/sitemap.xml', { job: '/job/', area: 'health' }),
+  site('amfam', 'American Family Insurance', 'https://careers.amfam.com/sitemap.xml', { job: '/jobs/r', area: 'pc' }),
+  site('corewell', 'Corewell Health', 'https://careers.corewellhealth.org/us/en/sitemap_index.xml', { job: '/job/', area: 'health' }),
+  site('societegenerale', 'Société Générale', 'https://careers.societegenerale.com/sitemap.xml', { job: '/offres-d-emploi/|/job-offers/', country: 'FR' }),
+  site('pwcuk', 'PwC', 'https://jobs.pwc.co.uk/experienced/uk/en/sitemap_index.xml', { job: '/experienced/uk/en/job/', country: 'GB' }),
+  site('fremtind', 'Fremtind', 'https://fremtind.teamtailor.com/sitemap.xml', { job: '/jobs/\\d', country: 'NO', area: 'pc' }),
+  site('skandia', 'Skandia', 'https://skandia.teamtailor.com/sitemap.xml', { job: '/jobs/\\d', country: 'SE' }),
+  site('ethias', 'Ethias', 'https://ethias.recruitee.com/sitemap.xml', { job: '/o/', country: 'BE' }),
+  rmk('uniqa', 'UNIQA', 'careers.uniqagroup.com'),
+  rmk('signaliduna', 'SIGNAL IDUNA', 'jobs.signal-iduna.de'),
+  rmk('royallondon', 'Royal London', 'jobs.royallondon.com', { area: 'life' }),
+  rmk('kofc', 'Knights of Columbus', 'careers.kofc.org', { area: 'life' }),
+
+  // Employers on Oracle Recruiting.
+  oracle('chubb', 'Chubb', 'fa-ewgu-saasfaprod1.fa.ocs', 'CX_2001', 'pc'),
+  oracle('scor', 'SCOR', 'fa-errt-saasfaprod1.fa.ocs', 'CX_2001'),
+  oracle('verisk', 'Verisk', 'fa-ewmy-saasfaprod1.fa.ocs', 'CX_1', 'pc'),
+  oracle('gmfinancial', 'GM Financial', 'fa-exvu-saasfaprod1.fa.ocs', 'CX_1', 'pc'),
+  oracle('afgroup', 'AF Group', 'ejko.fa.us2', 'CX_5', 'pc'),
+  oracle('bcbsm', 'Blue Cross Blue Shield of Michigan', 'ejko.fa.us2', 'CX_3', 'health'),
+  oracle('guidewell', 'GuideWell', 'fa-etum-saasfaprod1.fa.ocs', 'CX_1', 'health'),
+  oracle('standardlife', 'Standard Life', 'fa-enor-saasfaprod1.fa.ocs', 'CX', 'life'),
+  oracle('westfield', 'Westfield', 'fa-exdv-saasfaprod1.fa.ocs', 'careers', 'pc'),
+  oracle('blueshieldca', 'Blue Shield of California', 'ecge.fa.us2', 'CX_1003', 'health'),
+  oracle('income', 'Income Insurance', 'etvy.fa.ap2', 'CX_2001'),
+  oracle('greateastern', 'Great Eastern', 'emnp.fa.ap2', 'gecareers', 'life'),
+  oracle('exl', 'EXL', 'fa-ewjt-saasfaprod1.fa.ocs', 'CX_2'),
+  oracle('definity', 'Definity', 'hdks.fa.ca2', 'CX_1', 'pc'),
+  oracle('kpmggs', 'KPMG Global Services', 'ejgk.fa.em2', 'CX_3'),
+  oracle('ascot', 'Ascot Group', 'fa-emkq-saasfaprod1.fa.ocs', 'CX', 'pc'),
+  oracle('guardiangroup', 'Guardian Group', 'fa-eqnr-saasfaprod1.fa.ocs', 'CX_1020'),
+
+  // Employers on Workday, read by the daily job. Not Assurant nor HCSC, whose own sites above list the same postings.
+  wd('travelers.wd5', 'Travelers', 'pc'),
+  wd('allstate.wd5', 'Allstate', 'pc'),
+  wd('manulife.wd3', 'Manulife'),
+  wd('aig.wd1', 'AIG', 'pc'),
+  wd('sunlife.wd3', 'Sun Life'),
+  wd('thehartford.wd5', 'The Hartford'),
+  wd('cna.wd1', 'CNA', 'pc'),
+  wd('kemper.wd5', 'Kemper', 'pc'),
+  wd('gaig.wd1', 'Great American Insurance Group', 'pc'),
+  wd('amfam.wd1', 'American Family Insurance', 'pc'),
+  wd('pru.wd5', 'Prudential Financial', 'life'),
+  wd('prudential.wd3', 'Prudential plc', 'life'),
+  wd('unum.wd1', 'Unum'),
+  wd('globelife.wd5', 'Globe Life', 'life'),
+  wd('corebridgefinancial.wd1', 'Corebridge Financial', 'life'),
+  wd('everestre.wd5', 'Everest', 'pc'),
+  wd('archgroup.wd1', 'Arch', 'pc'),
+  wd('axiscapital.wd1', 'AXIS Capital', 'pc'),
+  wd('empower.wd12', 'Empower', 'pension'),
+  wd('lloyds.wd3', 'Lloyd’s', 'pc'),
+  wd('nationwide.wd1', 'Nationwide'),
+  wd('usaa.wd1', 'USAA'),
+  wd('geico.wd1', 'GEICO', 'pc'),
+  wd('northwesternmutual.wd5', 'Northwestern Mutual', 'life'),
+  wd('mutualofomaha.wd108', 'Mutual of Omaha'),
+  wd('bcbsa.wd1', 'Blue Cross Blue Shield Association', 'health'),
+  wd('guardianlife.wd5', 'Guardian Life', 'life'),
+  wd('desjardins.wd10', 'Desjardins'),
+  wd('aviva.wd1', 'Aviva'),
+  wd('beneva.wd10', 'Beneva'),
+  wd('ia.wd3', 'iA Financial Group'),
+  wd('tmhcc.wd108', 'Tokio Marine HCC', 'pc'),
+  wd('aia.wd3', 'AIA', 'life'),
+  wd('pwc.wd3', 'PwC'),
+  wd('hubinternational.wd1', 'HUB International'),
+  wd('transre.wd1', 'TransRe', 'pc'),
+  wd('countryfinancial.wd5', 'COUNTRY Financial'),
+  wd('trustage.wd1', 'TruStage'),
+  wd('sentryinsurance.wd1', 'Sentry', 'pc'),
+  wd('encova.wd1', 'Encova', 'pc'),
+  wd('njm.wd1', 'NJM', 'pc'),
+  wd('pennmutual.wd1', 'Penn Mutual', 'life'),
+  wd('athene.wd5', 'Athene', 'life'),
+  wd('jackson.wd1', 'Jackson', 'life'),
+  wd('transamerica.wd5', 'Transamerica', 'life'),
+  wd('standard.wd1', 'The Standard'),
+  wd('primerica.wd1', 'Primerica', 'life'),
+  wd('cnoinc.wd5', 'CNO Financial Group'),
+  wd('ameriprise.wd5', 'Ameriprise Financial', 'life'),
+  wd('resolutionlife.wd5', 'Resolution Life', 'life'),
+  wd('venerable.wd5', 'Venerable', 'life'),
+  wd('bcbst.wd1', 'BlueCross BlueShield of Tennessee', 'health'),
+  wd('bcbsaz.wd1', 'Blue Cross Blue Shield of Arizona', 'health'),
+  wd('bcbsnc.wd5', 'Blue Cross NC', 'health'),
+  wd('bcbsks.wd1', 'Blue Cross and Blue Shield of Kansas', 'health'),
+  wd('bcbskc.wd1', 'Blue Cross and Blue Shield of Kansas City', 'health'),
+  wd('bcbsri.wd1', 'Blue Cross & Blue Shield of Rhode Island', 'health'),
+  wd('bcbsla.wd1', 'Blue Cross and Blue Shield of Louisiana', 'health'),
+  wd('premera.wd5', 'Premera Blue Cross', 'health'),
+  wd('point32health.wd5', 'Point32Health', 'health'),
+  wd('devoted.wd1', 'Devoted Health', 'health'),
+  wd('evolent.wd1', 'Evolent', 'health'),
+  wd('primetherapeutics.wd1', 'Prime Therapeutics', 'health'),
+  wd('fticonsulting.wd108', 'FTI Consulting'),
+  wd('huron.wd1', 'Huron'),
+  wd('crowe.wd12', 'Crowe'),
+  wd('rsm.wd1', 'RSM'),
+  wd('bdo.wd3', 'BDO'),
+  wd('td.wd3', 'TD'),
+  wd('foresters.wd3', 'Foresters Financial', 'life'),
+  wd('hagerty.wd5', 'Hagerty', 'pc'),
+  wd('uhaul.wd1', 'U-Haul'),
+  wd('msamlin.wd3', 'MS Amlin', 'pc'),
+  wd('challenger.wd3', 'Challenger', 'life'),
+  wd('tal.wd3', 'TAL', 'life'),
+  wd('fwd.wd3', 'FWD', 'life'),
+  wd('oldmutual.wd3', 'Old Mutual'),
+  wd('nngroup.wd3', 'NN Group'),
+  wd('athora.wd3', 'Athora', 'life'),
+  wd('swisslife.wd3', 'Swiss Life', 'life'),
+  wd('genpact.wd108', 'Genpact'),
+  wd('guidewire.wd5', 'Guidewire', 'pc'),
+  wd('duckcreek.wd1', 'Duck Creek', 'pc'),
+  wd('sedgwick.wd1', 'Sedgwick', 'pc'),
+  wd('ryansg.wd5', 'Ryan Specialty', 'pc'),
+  wd('acrisure.wd1', 'Acrisure'),
+  wd('phsorg.wd1', 'Presbyterian Healthcare Services', 'health'),
+  wd('frostbank.wd5', 'Frost'),
+  wd('jeffersonhealth.wd5', 'Jefferson Health', 'health'),
+  wd('porch.wd1', 'Porch', 'pc'),
+  wd('godirect.wd5', 'Voya'),
+  wd('aaaie.wd1', 'CSAA Insurance Group', 'pc'),
+  wd('acg.wd1', 'The Auto Club Group', 'pc'),
+  wd('markelcorp.wd5', 'Markel', 'pc'),
+  wd('pacificsource.wd5', 'PacificSource', 'health'),
+  wd('amica.wd503', 'Amica'),
+  wd('gnw.wd1', 'Genworth', 'life'),
+  wd('sentara.wd1', 'Sentara', 'health'),
+  wd('fmr.wd1', 'Fidelity Investments'),
+  wd('themutualgroup.wd108', 'The Mutual Group', 'pc'),
+  wd('rlicorp.wd1', 'RLI', 'pc'),
+  wd('ascensushr.wd1', 'Ascensus', 'pension'),
+  wd('aoins.wd5', 'Auto-Owners Insurance', 'pc'),
+  wd('chaucergroup.wd3', 'Chaucer', 'pc'),
+  wd('just.wd3', 'Just Group', 'life'),
+  wd('abeilleassurances.wd103', 'Abeille Assurances'),
+  wd('ag2rlamondiale.wd3', 'AG2R La Mondiale'),
+  wd('hyperiongrp.wd3', 'Howden'),
+  wd('capita.wd3', 'Capita', 'pension'),
+  wd('lifeworks.wd3', 'TELUS Health', 'pension'),
+  wd('iatinsurancegroup.wd1', 'IAT Insurance Group', 'pc'),
+  wd('hiscox.wd3', 'Hiscox', 'pc'),
+  wd('hastingsdirect.wd3', 'Hastings Direct', 'pc'),
+  wd('msreinsurance.wd502', 'MS Reinsurance', 'pc'),
+  wd('willisre.wd107', 'Willis Re', 'pc'),
+  wd('awac.wd108', 'Allied World', 'pc'),
+  wd('sanford.wd5', 'Sanford Health', 'health'),
+  wd('careoregon.wd12', 'CareOregon', 'health'),
+  wd('lbg.wd3', 'Lloyds Banking Group'),
+  wd('healthfirst.wd1', 'Healthfirst', 'health'),
+  wd('geisinger.wd5', 'Geisinger', 'health'),
+  wd('imh.wd108', 'Intermountain Health', 'health'),
+  wd('nib.wd105', 'nib', 'health'),
+  wd('absa.wd3', 'Absa'),
+  wd('bupa.wd3', 'Bupa', 'health'),
+  wd('deloitteie.wd3', 'Deloitte'),
+
   // Recruiters: a posting names the recruiter, never the client ("Through DW Simpson").
   { id: 'dwsimpson', name: 'DW Simpson', kind: 'sitemap', url: 'https://jobs.dwsimpson.com/sitemap/102685/sitemap.xml', recruiter: true, pace: 8 },
   { id: 'ipsgroup', name: 'IPS Group', kind: 'sitemap', url: 'https://www.ipsgroup.co.uk/job_listing-sitemap.xml', job: '/job/', titled: true, recruiter: true, country: 'GB' },
   { id: 'eames', name: 'Eames Consulting', kind: 'sitemap', url: 'https://www.eamesconsulting.com/sitemap.xml', job: '/jobs/\\d', titled: true, recruiter: true, country: 'GB' },
+  { id: 'hfg', name: 'HFG', kind: 'sitemap', url: 'https://www.hfg.co.uk/sitemap.xml', job: '/job/', titled: true, recruiter: true, country: 'GB' },
+  { id: 'oliverjames', name: 'Oliver James', kind: 'sitemap', url: 'https://www.oliverjames.com/en-gb/sitemap_index.xml', job: '/jobs/[^/]+-\\d+/?$', titled: true, recruiter: true },
   { id: 'staractuarial', name: 'Star Actuarial', kind: 'sitemap', url: 'https://www.staractuarial.com/api/sitemap.xml', job: '/job/', recruiter: true, country: 'GB' },
 
   // Adzuna, a job search engine whose API is made for showing its results elsewhere. Read only where
   // the deployment holds a key (ADZUNA_APP_ID, ADZUNA_APP_KEY); without one it is skipped.
   {
-    id: 'adzuna', name: 'Adzuna', kind: 'adzuna', pages: 2,
+    // Its free key allows 25 calls a minute and 2,500 a month: 63 a day at most, one every two and a half seconds.
+    // A search wants every word it is given, so the two English ones are two searches.
+    id: 'adzuna', name: 'Adzuna', kind: 'adzuna', daily: true, pages: { us: 8, gb: 4, ca: 3, in: 2, au: 2, de: 2, fr: 2 },
     countries: ['us', 'ca', 'gb', 'au', 'nz', 'sg', 'in', 'za', 'de', 'fr', 'nl', 'it', 'es', 'ch', 'be', 'at', 'pl', 'br', 'mx'],
     words: { de: 'aktuar', at: 'aktuar', fr: 'actuaire', it: 'attuario', es: 'actuario', mx: 'actuario', br: 'atuario', nl: 'actuaris', pl: 'aktuariusz' },
   },
 ]
 
-/** The sources the map reads: every one but those waiting for permission. */
+/** The sources that are read: every one but those waiting for permission. The `daily` ones only by the daily job. */
 export const READ_SOURCES = SOURCES.filter(s => s.permission !== false)
 
 /** A location written as remote work: "Remote", "Remote US", "Remote - USA", "Work from home". */
 export function saysRemote(text) {
-  return typeof text === 'string' && /\b(remote|work from home|wfh|telecommute|virtual)\b/i.test(text)
+  return typeof text === 'string' && /\b(remote|work (?:from|at) home|home[- ]based|wfh|telecommute|virtual)\b/i.test(text)
 }
 
 /**
@@ -336,7 +520,6 @@ function pageId(url) {
 const formCity = text => clean(String(text).replace(/\s*\(.*$/, '').replace(/,\s*[A-Z]{2}\s*$/, '')).split(/\s+[-–]\s+/).pop()
 
 // A country that is one city: an address naming only the country names the city.
-const CITY_STATES = { SG: 'Singapore', HK: 'Hong Kong', LU: 'Luxembourg', MC: 'Monaco' }
 
 const meta = (html, prop) => {
   const m = String(html).match(new RegExp(`<meta[^>]*(?:itemprop|property|name)="${prop}"[^>]*content="([^"]*)"`, 'i'))
@@ -441,6 +624,67 @@ export function parseJobPostingPage(html, url, source, now = new Date()) {
 }
 
 /**
+ * A Workday posting page: a schema.org JobPosting whose place is the office as
+ * the employer names it ("Hartford - Tower", "Puteaux Bellini") with only a
+ * country, and whose address carries the city as a slug ("CT---Hartford"). Both
+ * go on as `find`, read against the gazetteer when the posting is placed
+ * (locate.js, `findCity`). Workday writes TELECOMMUTE on hybrid roles too, so
+ * remote is only what the office's name, the slug or the title says.
+ */
+export function parseWorkdayPage(html, url, source, now = new Date()) {
+  const job = parseJobPostingPage(html, url, source, now)
+  if (!job) return null
+  const block = String(html).match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/)
+  const posting = JSON.parse(block[1])
+  const slug = decodeSlug(url.match(/\/job\/([^/]+)\/[^/]+$/)?.[1] ?? '')
+  const find = [posting.jobLocation].flat().map(l => l?.address).filter(Boolean)
+    .map(a => ({ office: clean(decodeEntities(a.addressLocality ?? '')), slug, country: countryCode(a.addressCountry) }))
+    .filter(f => f.country)
+  const written = find.map(f => f.office).filter(Boolean)
+  return {
+    ...job,
+    // The requisition ends the address ("…_R-54106"), its copies numbered after it ("-1").
+    id: `${source.id}:${url.match(/_([^_/]+?)(?:-\d)?$/)?.[1] ?? pageId(url)}`,
+    title: job.title.replace(/^XMLNAME[- ]/, ''),
+    location: [...new Set(written)].join(' · ') || null,
+    remote: remoteUnlessHybrid([written[0], slug.replace(/-/g, ' '), job.title].some(saysRemote), job.title),
+    parts: [],
+    find,
+  }
+}
+
+const decodeSlug = slug => { try { return decodeURIComponent(slug) } catch { return slug } }
+
+/** The sitemaps a robots.txt names, less any its employer marks as not for the public. */
+export function robotsSitemaps(text) {
+  return [...String(text).matchAll(/^\s*sitemap:\s*(https:\/\/\S+)/gim)].map(m => m[1]).filter(u => !/confidential|private|internal/i.test(u))
+}
+
+/** One posting of an Oracle Recruiting site's search, with its own page's description where that was read. */
+export function parseOracle(req, detail, source, now = new Date()) {
+  const title = clean(req?.Title ?? '')
+  if (!title || !req.Id || !isActuarial(title) || tooOld(req.PostedDate, now)) return null
+  const all = [{ Name: req.PrimaryLocation }, ...(Array.isArray(req.secondaryLocations) ? req.secondaryLocations : [])].map(l => clean(l?.Name ?? '')).filter(Boolean)
+  // A city that is its own country is written alone or twice ("Singapore, Singapore").
+  const parts = all.map(l => {
+    const own = countryCode(l.split(',').pop().trim())
+    return CITY_STATES[own] ? { city: CITY_STATES[own], region: null, country: own } : parseLocation(l)
+  }).filter(Boolean)
+  return {
+    id: `${source.id}:${req.Id}`,
+    title,
+    employer: source.employer,
+    source: source.id,
+    url: `https://${source.host}/hcmUI/CandidateExperience/en/sites/${source.siteNumber}/job/${encodeURIComponent(req.Id)}`,
+    posted: isoDate(req.PostedDate),
+    location: [...new Set(all)].join(' · ') || null,
+    remote: remoteUnlessHybrid(req.WorkplaceTypeCode ? req.WorkplaceTypeCode === 'ORA_REMOTE' : saysRemote(title), title),
+    parts,
+    tags: jobTags({ title, description: [detail?.ExternalDescriptionStr, detail?.ExternalQualificationsStr, detail?.ExternalResponsibilitiesStr].filter(Boolean).join(' ') || req.ShortDescriptionStr || '', employerArea: source.area ?? null }),
+  }
+}
+
+/**
  * One page of Adzuna's search (`/v1/api/jobs/<country>/search/<page>`), a job
  * search engine with an API made for showing its results elsewhere: the title,
  * employer and date as it states them, its own link (its terms ask for it), and
@@ -491,21 +735,44 @@ async function get(fetchFn, url, ms) {
   const timer = setTimeout(() => ctl.abort(), ms)
   try {
     const res = await fetchFn(url, { headers: HEADERS, signal: ctl.signal })
-    if (!res.ok) throw new Error(`${res.status}`)
+    if (!res.ok) throw Object.assign(new Error(`${res.status}`), { status: res.status, retryAfter: res.headers?.get?.('retry-after') })
     return await res.text()
   } finally { clearTimeout(timer) }
 }
 
-// A few at a time, until the list or the time runs out; `partial` says the time did.
-async function each(items, limit, deadline, fn) {
+// Workday serves every employer from the same hosts and counts them together: one request starts every
+// quarter second across all of them, and a 429 stops them all for as long as it asks (a minute at most)
+// before that address is tried again.
+let nextAt = 0
+const WORKDAY_GAP = 250
+const sleep = ms => new Promise(go => setTimeout(go, ms))
+async function getWorkday(fetchFn, url, left, gap = WORKDAY_GAP) {
+  for (let attempt = 0; ; attempt++) {
+    for (;;) {
+      const now = Date.now()
+      if (now >= nextAt) { nextAt = now + gap; break }
+      if (nextAt - now > left()) throw new Error('out of time')
+      await sleep(nextAt - now)
+    }
+    try { return await get(fetchFn, url, Math.min(left(), 20000)) } catch (e) {
+      if (attempt === 2 || (e.status !== 429 && !(e.status >= 500))) throw e
+      if (e.status === 429) nextAt = Math.max(nextAt, Date.now() + gap * 40 * (attempt + 1), Date.now() + Math.min(60, Number(e.retryAfter) || 0) * 1000)
+    }
+  }
+}
+
+// A few at a time, until the list or the time runs out; `partial` says the time did, `failed` collects what wasn't read.
+async function each(items, limit, deadline, fn, failed = null) {
   let next = 0
   const worker = async () => {
     while (next < items.length && Date.now() < deadline - 300) {
       const item = items[next++]
-      try { await fn(item) } catch { /* one missing leaves the rest */ }
+      // One missing leaves the rest; a page that is gone is no failure.
+      try { await fn(item) } catch (e) { if (e?.status !== 404 && e?.status !== 410) failed?.push(item) }
     }
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
+  failed?.push(...items.slice(next))
   return next < items.length
 }
 
@@ -534,9 +801,11 @@ async function sitemapUrls(source, fetchFn, left) {
 
 /**
  * One source's postings; a source that can't be read gives none, and says so.
- * A source that needs a key the deployment doesn't hold is `skipped`.
+ * A source that needs a key the deployment doesn't hold is `skipped`. `known` is
+ * the addresses read last time, asked again where a sitemap lists only the newest
+ * (Workday); `failed`, the pages that couldn't be read, whose postings may still be up.
  */
-export async function readSource(source, { fetchFn = fetch, deadline = Date.now() + 8000, env = {} } = {}) {
+export async function readSource(source, { fetchFn = fetch, deadline = Date.now() + 8000, env = {}, known = [] } = {}) {
   const left = () => Math.max(500, deadline - Date.now())
   try {
     if (source.kind === 'rss') return { jobs: parseYmRss(await get(fetchFn, source.url, left()), source), ok: true }
@@ -556,9 +825,40 @@ export async function readSource(source, { fetchFn = fetch, deadline = Date.now(
     if (source.kind === 'sitemap' || source.kind === 'rmk') {
       const urls = await sitemapUrls(source, fetchFn, left)
       const parse = source.kind === 'rmk' ? parseRmkPage : parseJobPostingPage
-      const jobs = []
+      const jobs = [], failed = []
       const partial = await each(urls, source.pace ?? 6, deadline, async url => {
         const job = parse(await get(fetchFn, url, left()), url, source)
+        if (job) jobs.push(job)
+      }, failed)
+      return { jobs, ok: true, partial, failed }
+    }
+    if (source.kind === 'workday') {
+      const maps = robotsSitemaps(await getWorkday(fetchFn, `https://${source.tenant}.myworkdayjobs.com/robots.txt`, left, source.gap))
+      const urls = new Set(), jobs = [], failed = [], lost = []
+      let partial = await each(maps, 4, deadline, async map => {
+        for (const u of sitemapJobUrls(await getWorkday(fetchFn, map, left, source.gap), { job: '/job/', titled: true })) urls.add(u)
+      }, lost)
+      for (const u of known) urls.add(u)
+      partial = await each([...urls], 4, deadline, async url => {
+        const job = parseWorkdayPage(await getWorkday(fetchFn, url, left, source.gap), url, source)
+        if (job) jobs.push(job)
+      }, failed) || partial
+      return { jobs, ok: maps.length === 0 || lost.length < maps.length, partial, failed }
+    }
+    if (source.kind === 'oracle') {
+      const api = `https://${source.host}/hcmRestApi/resources/latest`
+      const found = new Map()
+      for (const word of ['actuarial', 'actuary', 'aktuar']) for (let offset = 0; offset < 400; offset += 100) {
+        const list = JSON.parse(await get(fetchFn, `${api}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=${source.siteNumber},limit=100,offset=${offset},keyword=${word},sortBy=RELEVANCY`, left())).items?.[0]?.requisitionList ?? []
+        for (const r of list) if (isActuarial(r?.Title ?? '')) found.set(r.Id, r)
+        if (list.length < 100) break
+      }
+      const jobs = []
+      const partial = await each([...found.values()], 4, deadline, async r => {
+        let detail = null
+        // The description is only read for tags: a posting whose page fails is still a posting.
+        try { detail = JSON.parse(await get(fetchFn, `${api}/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22${encodeURIComponent(r.Id)}%22,siteNumber=${source.siteNumber}`, left())).items?.[0] ?? null } catch { /* tagged off its title */ }
+        const job = parseOracle(r, detail, source)
         if (job) jobs.push(job)
       })
       return { jobs, ok: true, partial }
@@ -568,16 +868,22 @@ export async function readSource(source, { fetchFn = fetch, deadline = Date.now(
       if (!id || !key) return { jobs: [], ok: true, skipped: true }
       const jobs = []
       let read = 0
-      const pages = source.countries.flatMap(c => Array.from({ length: source.pages ?? 2 }, (_, i) => [c, i + 1]))
-      const partial = await each(pages, 4, deadline, async ([country, page]) => {
-        const url = `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&title_only=${encodeURIComponent(source.words[country] ?? 'actuary actuarial')}&sort_by=date&content-type=application/json`
-        jobs.push(...parseAdzuna(JSON.parse(await get(fetchFn, url, left())), country, source))
+      const pages = source.countries.flatMap(c => [source.words[c] ?? ['actuary', 'actuarial']].flat()
+        .flatMap(word => Array.from({ length: source.pages?.[c] ?? 1 }, (_, i) => [c, word, i + 1])))
+      const done = new Set() // searches whose last page was read
+      const partial = await each(pages, 1, deadline, async ([country, word, page]) => {
+        if (done.has(country + word)) return
+        const url = `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&title_only=${encodeURIComponent(word)}&sort_by=date&content-type=application/json`
+        const json = JSON.parse(await get(fetchFn, url, left()))
+        jobs.push(...parseAdzuna(json, country, source))
         read++
+        if ((json.results?.length ?? 0) < 50) done.add(country + word)
+        await sleep(source.wait ?? 2500)
       })
       return { jobs, ok: read > 0, partial }
     }
-  } catch {
-    return { jobs: [], ok: false }
+  } catch (e) {
+    return { jobs: [], ok: false, error: e?.message ?? 'failed' }
   }
   return { jobs: [], ok: false }
 }

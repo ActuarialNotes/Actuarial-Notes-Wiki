@@ -7,16 +7,38 @@ rules behind both. The research behind it is the doc *Actuarial job data sources
 
 ## Where the postings come from
 
-`quiz/api/jobs-feed.js` reads every source in `api/_jobs/sources.js` (`READ_SOURCES`), keeps the
-titles that say actuarial work (`isActuarial`: actuar-, and Actuaire, Aktuar, Attuario, Atuário),
-places each posting in its city (`api/_jobs/locate.js`) and caches the result at the edge for six
-hours. A read that ran out of time or lost a source is cached for fifteen minutes instead
-(`cacheControl`), and still served stale while the next one runs, so no reader waits a read out.
+Once a day a GitHub workflow reads every source and the app serves that list ("The daily list",
+below). The reading is `quiz/api/_jobs/sources.js` (`READ_SOURCES`): it keeps the titles that say
+actuarial work (`isActuarial`: actuar-, and Actuaire, Aktuar, Attuario, Atuário), and `assemble` in `quiz/api/jobs-feed.js` places each posting in its city (`api/_jobs/locate.js`).
+
+With no list from the last three days, `/api/jobs-feed` reads the sources itself, less the `daily`
+ones, and caches the result at the edge for six hours. A read that ran out of time or lost a source
+is cached for fifteen minutes instead (`cacheControl`), and still served stale while the next one runs, so no reader waits a read out.
 The function is given a minute (`maxDuration` in `quiz/vercel.json`) and stops reading at 45
-seconds; a whole read takes about 15.
+seconds.
 
 Widened 2026-12-21, from about 90 postings to about 570 (the day's count), by reading employers'
-own careers sites.
+own careers sites; widened again 2026-12-22 to 888 from 211 sources, by reading employers on Workday
+and Oracle Recruiting and more careers sites.
+
+### The daily list
+
+`.github/workflows/jobs-snapshot.yml` runs every day at 08:23 UTC, on a push to main that changes a
+source, and by hand (Actions → Jobs List → Run workflow). It runs `quiz/scripts/jobs-snapshot.mjs`,
+which has the minutes a serverless function doesn't, and replaces `jobs-feed.json` on the
+repository's `jobs-feed` release. The list is kept there so a day's update is neither a commit nor
+a deployment. `/api/jobs-feed` hands it on (`freshSnapshot` in `api/_jobs/snapshot.js`), cached for an hour.
+
+- **What couldn't be read is kept, for a week** (`keptPostings`): the postings of a source that was
+  down, ran out of time or refused a page stay from the day before, until seven days after the
+  source was last read. A posting whose source was read and no longer lists it is closed, and goes.
+- **A bad day publishes nothing.** With under half of the day before's postings the run fails and
+  the last list stays up. After three days without a new one the app reads live.
+- **The run's summary** counts each source's postings and names, with the reason, each one that couldn't be read.
+- **Adzuna** is read when the repository has the secrets `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
+
+To run it here: `node scripts/jobs-snapshot.mjs --out jobs-feed.json` in `quiz/`, about five minutes.
+`--seed <file>` adds Workday posting addresses, one a line.
 
 | Source | How it is read | Notes |
 | --- | --- | --- |
@@ -25,8 +47,10 @@ own careers sites.
 | Employers' Lever boards (Perr&Knight, Protective, Arcadia, Lyra Health) | Public postings API (`parseLever`) | Lever names no employer: the board's name is given |
 | Employers' careers sites (Intact, Allianz, Munich Re, Marsh McLennan, WTW, QBE, Pacific Life, MassMutual, New York Life, TIAA, Thrivent, Assurant, UnitedHealth Group, HCSC, Elevance, Cigna, CVS Health, Humana, Excellus, BCBS Minnesota, CareSource, ChenMed, Isio, Addactis, Wakam) | The sitemap the site publishes for search engines (an index is followed down two levels), only the addresses that say actuarial work (`titled`), then each page's schema.org `JobPosting` | `kind: 'sitemap'` with an `employer` |
 | Careers sites on SAP SuccessFactors (Swiss Re, Hannover Re, PartnerRe, Odyssey, Wawanesa, ICBC, MAPFRE, Farmers, Erie, Lincoln Financial, Aflac, Gjensidige, Discovery, EY) | The same sitemap, then the page's meta tags (`parseRmkPage`): these pages carry no `JobPosting` | `kind: 'rmk'` |
-| Recruiters (DW Simpson, IPS Group, Eames Consulting, Star Actuarial) | Sitemap, then each posting's `JobPosting` | Rows say "Through DW Simpson": a recruiter's page never names the client |
-| Adzuna | Its search API, by country, titles only | **Only where the deployment holds a key** (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY` in Vercel's environment); without one it is skipped and is no part of the answer. Its link is Adzuna's own, as its terms ask |
+| Employers on Workday (some 125: Travelers, The Hartford, CNA, Everest, Prudential Financial, Aviva, PwC, Swiss Life, Manulife, Sun Life…) | The sitemaps the employer's `robots.txt` names, then each actuarial page's `JobPosting` (`parseWorkdayPage`) | `kind: 'workday'`, `daily`. A sitemap lists only the newest hundred or so postings, so the addresses known the day before are asked again. One request starts every quarter second across all of them, and a 429 stops them all |
+| Employers on Oracle Recruiting (Chubb, SCOR, EXL, GuideWell, BCBS Michigan, Blue Shield of California, Standard Life, Great Eastern…) | The careers site's own public search, then each posting's description for tags (`parseOracle`) | `kind: 'oracle'` |
+| Recruiters (DW Simpson, IPS Group, Eames Consulting, HFG, Oliver James, Star Actuarial) | Sitemap, then each posting's `JobPosting` | Rows say "Through DW Simpson": a recruiter's page never names the client |
+| Adzuna | Its search API, by country, titles only, at most 63 calls a day of the free key's 2,500 a month | `daily`. **Only where the workflow holds a key** (the repository secrets `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`); without one it is skipped and is no part of the answer. Its link is Adzuna's own, as its terms ask |
 
 A board's or a site's `area` in `SOURCES` is the employer's own line of business. It is used for a
 posting only when the posting's words name no area. A site's `country` stands in where a page's
@@ -35,14 +59,16 @@ address names none (a UK recruiter's form).
 **Finding a careers site to add.** Read the site's `robots.txt` for its sitemap, check that the
 posting addresses carry the title (so only actuarial pages are fetched), and that a posting page
 carries a `JobPosting` block or SuccessFactors' meta tags. Then it is one line: `site(id, employer,
-sitemap)` or `rmk(id, employer, host)`. A site that states neither (Centene, Fidelity, American
-Family, Prudential and AmeriHealth Caritas on 2026-12-21) is not read.
+sitemap)` or `rmk(id, employer, host)`. A site that states neither is not read. An employer on
+Workday is `wd(tenant, employer)` once `https://<tenant>.myworkdayjobs.com/robots.txt` answers with
+sitemaps (422: no such employer; 401: refused, so not read); one on Oracle is `oracle(id, employer,
+host, siteNumber)`, both off its careers site's address.
 
 **A page still up half a year after it was posted is left out** (`STALE_DAYS`): a recruiter's
 evergreen advertisement is not a vacancy.
 
 **The gazetteer** (`api/_jobs/gazetteer.json`, `scripts/jobs-gazetteer.mjs`) is the US Census's
-places, Natural Earth's populated places and, since 2026-12-21, GeoNames' cities of 5,000 or more
+places and the Northeast's towns and townships (Warren, NJ), Natural Earth's populated places and, since 2026-12-21, GeoNames' cities of 5,000 or more
 (CC BY 4.0): the suburbs and townships the first two leave out (Radnor, PA; North Vancouver;
 Unterföhring) and a large city's names in other languages (München, Warszawa, Bangalore).
 
@@ -86,10 +112,12 @@ and EY. The logic is `lib/employerHqs.ts` (tested); the map's side is `Community
   site to find jobs for anyone but yourself. Their entries stay in `SOURCES` with `permission: false`
   (the parser and its test stay too). Change that only once the society has agreed in writing.
 - **The CIA's board.** Its terms prohibit extraction and derivative use.
-- **Employers' Workday searches** (Manulife, Sun Life, Travelers). Workday's search answers anything
-  but a browser with a bot check. Don't work around it. They are rows under **Employers** in Where to
-  look, each opening the employer's own search on "actuarial". An employer on Workday is read only
-  where its own careers site publishes its postings in a sitemap, as Intact's does.
+- **Workday's search.** It answers anything but a browser with a bot check. Don't work around it. What
+  is read instead (since 2026-12-22) is what each employer's `robots.txt` publishes for search engines:
+  its sitemaps, and the posting pages that file allows, which answer our own named user agent with no
+  check. If one starts to refuse, it is dropped, not disguised. A sitemap named confidential, private or
+  internal is left alone. The searches stay as rows under **Employers** in Where to look.
+- **SmartRecruiters** (its `robots.txt` bars its API) and **iCIMS** (couldn't be checked on 2026-12-22).
 - **Job boards** (Indeed, LinkedIn, Actuary List, Actuarial Post, GreatInsuranceJobs): their terms
   bar reuse. Adzuna is the exception because its API exists for this.
 

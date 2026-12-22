@@ -614,9 +614,9 @@ before touching that area**:
   deployment holds `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` (`READ_SOURCES`), actuarial titles only, tagged by `api/_jobs/tags.js` off the title and
   description (the description is never kept or sent), deduplicated on employer and requisition, each
   placed by `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth + GeoNames,
-  written by `scripts/jobs-gazetteer.mjs`; never hand-edit it). **Not read**: the CAS's and the
+  written by `scripts/jobs-gazetteer.mjs`; never hand-edit it). **The list is made once a day** (2026-12-22, 888 postings) by `.github/workflows/jobs-snapshot.yml` (`scripts/jobs-snapshot.mjs`), which puts `jobs-feed.json` on the `jobs-feed` release; the function hands it on (`api/_jobs/snapshot.js`) and reads the sources live only when the list is over three days old. Employers on Workday (`wd(…)`, read off the sitemaps their `robots.txt` names) and Adzuna are read by that job alone (`daily`); employers on Oracle Recruiting are `oracle(…)`. **Not read**: the CAS's and the
   Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
-  board, job boards, and employers' Workday searches, which sit behind a bot check (never worked around: they
+  board, job boards, and Workday's own search, which sits behind a bot check (never worked around: the searches
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
   Nationwide) is never guessed onto it: it is **Remote** (`remoteJobs`). **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
@@ -2774,6 +2774,7 @@ via `supabase secrets set`, never as `VITE_*`.
   service-role `scripts/sync_reports.py` can mark a report synced.
 - `.github/workflows/deploy-functions.yml` — auto-deploys edge functions to Supabase on
   push to `main` when `supabase/functions/**` changes.
+- `.github/workflows/jobs-snapshot.yml` — the Jobs page's daily list (`docs/jobs.md`, "The daily list").
 - `.github/workflows/verify-check.yml` — the VERIFY gate on every PR (fails on a false
   verification claim or an edited log entry; repairs and commits back what is merely stale).
 - `.github/workflows/validate-sweep.yml` — the VALIDATE sweep, run by hand (no schedule —

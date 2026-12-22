@@ -40,7 +40,7 @@ PROVINCE_BY_NAME['quebec'] = 'QC'
 
 /** Every country's English name (and a few common forms) to its ISO code. */
 const COUNTRY_BY_NAME = (() => {
-  const out = { 'usa': 'US', 'us': 'US', 'united states of america': 'US', 'uk': 'GB', 'england': 'GB', 'scotland': 'GB' }
+  const out = { 'hong kong': 'HK', 'macau': 'MO', 'macao': 'MO', 'viet nam': 'VN', 'turkey': 'TR', 'czech republic': 'CZ', 'korea republic of': 'KR', 'usa': 'US', 'us': 'US', 'united states of america': 'US', 'uk': 'GB', 'england': 'GB', 'scotland': 'GB' }
   let names
   try { names = new Intl.DisplayNames(['en'], { type: 'region' }) } catch { return out }
   for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
@@ -53,10 +53,11 @@ const COUNTRY_BY_NAME = (() => {
     } catch { /* not a region */ }
   }
   out['netherlands'] = 'NL'
+  out['hong kong'] = 'HK'
   return out
 })()
 
-const NOWHERE = /\b(remote|nationwide|national|multiple|various|anywhere|virtual|hybrid within|work from home|wfh|tbd)\b/i
+const NOWHERE = /\b(remote|nationwide|national|multiple|various|anywhere|virtual|hybrid within|work (?:from|at) home|home[- ]based|wfh|tbd)\b/i
 
 /** A region as written ("Illinois", "IL", "Quebec") to its country and code, or null. */
 export function regionOf(text, country = null) {
@@ -163,4 +164,89 @@ export function locate(parts, gazetteer) {
     }
   }
   return null
+}
+
+// The state or province a text names: a code in capitals ("CT---Hartford", "Newark, NJ"), the last of them
+// ("Boulevard NE, Atlanta, GA"), else a name in full ("Ohio - Columbus").
+function regionIn(text, country) {
+  const names = country === 'US' ? US_STATES : country === 'CA' ? CA_PROVINCES : null
+  if (!names) return null
+  const code = (String(text).match(/(?<![A-Za-z])[A-Z]{2}(?![A-Za-z])/g) ?? []).filter(c => names[c]).pop()
+  if (code) return code
+  const f = ` ${foldName(text).replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ')} `
+  // The longest first: "West Virginia" holds "Virginia".
+  return Object.entries(names).sort((a, b) => b[1].length - a[1].length).find(([, n]) => f.includes(` ${foldName(n)} `))?.[0] ?? null
+}
+
+// Which regions of the US and Canada have a place of each name, so a city written without its state
+// ("Toronto - 18 York Street") can be told when only one does. Made once per gazetteer.
+const REGIONS_OF = new WeakMap()
+function regionsOf(name, country, gazetteer) {
+  let index = REGIONS_OF.get(gazetteer)
+  if (!index) {
+    index = new Map()
+    for (const key of Object.keys(gazetteer)) {
+      const [c, region, n] = key.split('|')
+      if ((c !== 'US' && c !== 'CA') || !region) continue
+      const at = `${c}|${n}`
+      index.set(at, [...(index.get(at) ?? []), region])
+    }
+    REGIONS_OF.set(gazetteer, index)
+  }
+  return index.get(`${country}|${foldName(name)}`) ?? []
+}
+
+// Countries and territories that are one city, whose name is the city's.
+export const CITY_STATES = { SG: 'Singapore', HK: 'Hong Kong', LU: 'Luxembourg', MC: 'Monaco', GI: 'Gibraltar' }
+const NO_OFFICE = /\b(remote|virtual|anywhere|work (?:from|at) home|home[- ]based|wfh)\b/i
+
+/**
+ * The city of an office named the employer's way ("Hartford - Tower", "Puteaux
+ * Bellini", "1271 Avenue of the Americas, New York, NY, USA"), helped by the
+ * posting's address slug ("CT---Hartford"), or null. Only a name the gazetteer
+ * has in that country, and in the US and Canada in the state or province the
+ * office or the slug names, or the only one with a place of that name. A piece
+ * that is a city's whole name comes before a city's name inside other words,
+ * and an office written as remote has no city.
+ */
+export function findCity({ office, slug, country }, gazetteer) {
+  if (!country || !office || NO_OFFICE.test(office)) return null
+  const states = country === 'US' || country === 'CA'
+  const path = String(slug ?? '').replace(/-{2,}/g, ' , ').replace(/-/g, ' ')
+  if (NO_OFFICE.test(path)) return null
+  if (country === 'MY') office = office.replace(/\bKL\b/, 'Kuala Lumpur')
+  // Each is read in the state it names itself: the "LA" of "CA LA-515 Flower Street" is not Louisiana to the slug "Los-Angeles-CA".
+  const inOffice = regionIn(office, country), inPath = regionIn(path, country)
+  const officeRegion = inOffice ?? inPath, pathRegion = inPath ?? inOffice
+  const stateNames = states ? Object.values(country === 'US' ? US_STATES : CA_PROVINCES).map(foldName) : []
+  const at = (name, reg) => {
+    if (name.length < 3 || /\d/.test(name) || countryOf(name)) return null
+    if (states && !gazetteer[`${country}|${reg}|${foldName(name)}`]) return null
+    const found = locate({ city: name === name.toUpperCase() ? name.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, c => c.toUpperCase()) : name, region: reg, country }, gazetteer)
+    return found && { ...found, label: found.label.replace(/^Washington D\.?C\.?,/i, 'Washington,') }
+  }
+  const pieces = text => text.split(/\s*[,|/()·:]\s*|\s+[-–]\s*|[-–]\s+/).map(p => p.trim()).filter(Boolean)
+  const runs = text => pieces(text).flatMap(p => {
+    const words = p.split(/[\s-]+/), whole = ` ${foldName(p)} `
+    const out = []
+    for (let n = Math.min(4, words.length); n >= 1; n--) for (let i = 0; i + n <= words.length; i++) out.push(words.slice(i, i + n).join(' '))
+    // A word of a state's name is not a city: the "York" of "New York Office".
+    return out.filter(r => r.length > 3 && !stateNames.some(s => s !== foldName(r) && whole.includes(` ${s} `) && ` ${s} `.includes(` ${foldName(r)} `)))
+  }).sort((a, b) => b.split(' ').length - a.split(' ').length)
+  const tries = [[pieces(office), officeRegion], [pieces(path), pathRegion], [runs(path), pathRegion], [runs(office), officeRegion]]
+  if (states && !officeRegion) {
+    // In the US only a whole piece: a street's or a building's word is a town somewhere.
+    for (const name of (country === 'CA' ? tries : tries.slice(0, 2)).flatMap(t => t[0])) {
+      const only = regionsOf(name, country, gazetteer)
+      if (only.length === 1) return at(name, only[0])
+    }
+    return null
+  }
+  // A name that is a state's too ("New York", "Quebec") only when nothing else is a city.
+  for (const asState of [false, true]) for (const [names, region] of tries) for (const name of names) {
+    if (states && stateNames.includes(foldName(name)) !== asState) continue
+    const found = at(name, region)
+    if (found) return found
+  }
+  return CITY_STATES[country] ? locate({ city: CITY_STATES[country], region: null, country }, gazetteer) : null
 }

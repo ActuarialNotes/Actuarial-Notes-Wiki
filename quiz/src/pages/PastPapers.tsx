@@ -16,12 +16,13 @@ import { loadPaperResults, paperKey } from '@/lib/paperResults'
 import { loadPaperScope, paperScopeCounts, paperScopePool, savePaperScope, type PaperScope } from '@/lib/paperSyllabus'
 import { filterQuestions } from '@/lib/parser'
 import { applyPassRates } from '@/lib/passRates'
-import { buildPastExamRows, examSourceLabel, formatPassRate, type PastExamRow } from '@/lib/pastExams'
+import { buildPastExamRows, examSourceLabel, formatPassRate, inPaperOrder, type PastExamRow } from '@/lib/pastExams'
 import { foldPapers, QUIZ_SCREEN, quizScreenPath, rowDuration } from '@/lib/practiceHome'
 import { papersFilter, quizExamFor, quizLaunchUrl, shelfPdfLinks } from '@/lib/quizBuilder'
 import { estimateSeconds } from '@/lib/quizSetup'
 import { formatPace, paceForExam } from '@/lib/quizTiming'
 import { cn } from '@/lib/utils'
+import { usePracticeOverlay } from '@/stores/practiceOverlay'
 
 // Past papers (docs/redesign-spec.md §7a.3, canvas `Papers`): one row per
 // sitting of the exam in focus, newest first, the older ones under one row. A
@@ -88,6 +89,16 @@ export default function PastPapers() {
       { kind: 'exam', exam: topic, sitting: { year: row.year, session: row.session }, syllabusOnly: sitScope === 'current', levels: null, count: openPool.length },
       { mode: 'mock-exam', reveal: settings.reveal, links: settings.conceptLinks ? '1' : '0', timed: settings.timed },
     ))
+  }
+
+  /** The questions Start would sit, listed over the popup in the paper's order. */
+  function browse(row: PastExamRow) {
+    usePracticeOverlay.getState().openTarget({
+      title: row.label,
+      concepts: [],
+      practise: false,
+      questionIds: inPaperOrder(openPool).map(q => q.id),
+    })
   }
 
   const paperRow = (row: PastExamRow) => {
@@ -174,6 +185,7 @@ export default function PastPapers() {
           timedPace={pace ? formatPace(pace) : undefined}
           canStart={openPool.length > 0}
           onStart={() => start(open)}
+          onBrowse={() => browse(open)}
           onClose={() => setOpenKey(null)}
         />
       )}

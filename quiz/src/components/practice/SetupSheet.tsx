@@ -13,6 +13,7 @@ import { DIFFICULTY_LEVELS, toggleDifficultyLevel } from '@/lib/quizDifficulty'
 import type { RevealMode } from '@/lib/revealMode'
 import { topicTick } from '@/lib/practiceHome'
 import { cn } from '@/lib/utils'
+import { usePracticeOverlay } from '@/stores/practiceOverlay'
 
 /**
  * A Practice popup that ends in its own Start (docs/redesign-spec.md §7a.2,
@@ -26,6 +27,7 @@ export function StartPopup({
   startDisabled,
   onStart,
   startSound = 'begin',
+  secondary,
   emptyNote,
   focus,
   children,
@@ -38,6 +40,8 @@ export function StartPopup({
   onStart?: () => void
   /** Start's cue: the quiz launch, or a past paper's seal broken (`paperSeal`). */
   startSound?: 'begin' | 'paperSeal'
+  /** An outlined button under Start. */
+  secondary?: { label: string; onClick: () => void }
   /** Said above Start when there is nothing to start. */
   emptyNote?: string
   /** The section (`data-sheet-section`) to open scrolled to. */
@@ -54,8 +58,10 @@ export function StartPopup({
   }, [focus])
   // While a document opened from the popup is being read, Esc is the reader's.
   const readingPdf = useIsReadingPdf()
+  // So are the keys of the questions browsed over it (the practice overlay).
+  const browsing = usePracticeOverlay(s => s.target !== null)
   return (
-    <Popup onClose={onClose} suspended={readingPdf} labelledBy={titleId} layer="z-[60]" className="gap-0 !pb-0 sm:max-w-lg">
+    <Popup onClose={onClose} suspended={readingPdf || browsing} labelledBy={titleId} layer="z-[60]" className="gap-0 !pb-0 sm:max-w-lg">
       <div ref={bodyRef} data-quiz-setup-sheet className="flex flex-col gap-[18px] pt-2">
         <div className="flex items-center gap-3">
           <PopupTitle id={titleId} className="min-w-0 flex-1 truncate">{title}</PopupTitle>
@@ -80,6 +86,11 @@ export function StartPopup({
               <path d="M7 4l13 8-13 8z" />
             </svg>
             {startLabel}
+          </Button>
+        )}
+        {secondary && (
+          <Button size="main" variant="edge" onClick={secondary.onClick} className="w-full rounded-full">
+            {secondary.label}
           </Button>
         )}
       </div>

@@ -4,7 +4,7 @@
 // that starts a quiz on the picked ones or on so many drawn at random. The
 // list is Practice's search panel (PracticeSearchPanel).
 
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import PracticeSearchPanel from '@/components/practice/PracticeSearchPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -15,9 +15,17 @@ import { conceptLabel, type QuestionFacet } from '@/lib/questionFilters'
 import type { PracticeTarget } from '@/stores/practiceOverlay'
 
 const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'source', 'exam', 'sitting', 'attempt']
+/** A past paper's questions are one exam's and one sitting's, so those filters have nothing to choose. */
+const PAPER_FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'attempt']
 
 export default function PracticeOverlay({ target, onClose }: { target: PracticeTarget; onClose: () => void }) {
   const { questions, error } = useAllQuestions()
+  const { questionIds } = target
+  const listed = useMemo(() => {
+    if (!questionIds) return questions
+    const byId = new Map(questions.map(q => [q.id, q]))
+    return questionIds.flatMap(id => byId.get(id) ?? [])
+  }, [questions, questionIds])
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const [facets] = useState(() => ({
@@ -34,7 +42,9 @@ export default function PracticeOverlay({ target, onClose }: { target: PracticeT
     >
       <div data-testid="practice-overlay" className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)] sm:pb-0" onKeyDown={e => handleResultKeys(e, inputRef.current)}>
         <div className="flex shrink-0 items-center gap-2 px-5 pt-1 sm:pt-5">
-          <PopupTitle id="practice-overlay-title" className="min-w-0 flex-1 truncate">Practice {target.title}</PopupTitle>
+          <PopupTitle id="practice-overlay-title" className="min-w-0 flex-1 truncate">
+            {questionIds ? `${target.title} questions` : `Practice ${target.title}`}
+          </PopupTitle>
           <button
             type="button"
             aria-label="Close"
@@ -66,9 +76,9 @@ export default function PracticeOverlay({ target, onClose }: { target: PracticeT
             query={query}
             exam=""
             practise={target.practise}
-            questions={questions}
+            questions={listed}
             initialFacets={facets}
-            facetsShown={FACETS}
+            facetsShown={questionIds ? PAPER_FACETS : FACETS}
             onStart={() => {
               // Started from over a quiz, the address stays /quiz, so neither
               // this nor the reader under it is closed by the page change.

@@ -85,7 +85,7 @@ function ScopeChoices({ scope }: { scope: PaperScopeChoice }) {
  * What a past paper opens to (decided with the maintainer, 2026-11-23; the
  * canvas draws no screen for it): its size and time, the pass rate where one
  * is published, the reader's last result, the paper's documents read in the
- * app, how it is sat, and Start Practice Exam. A paper not added yet opens
+ * app, how it is sat, Start Practice Exam and Browse questions. A paper not added yet opens
  * the same popup with its facts and documents and no Start. A Practice Exam
  * drawn from the whole bank is the same popup with no paper's facts.
  */
@@ -103,6 +103,7 @@ export function PaperPopup({
   timedPace,
   canStart,
   onStart,
+  onBrowse,
   onClose,
 }: {
   title: string
@@ -123,6 +124,8 @@ export function PaperPopup({
   timedPace?: string
   canStart: boolean
   onStart: () => void
+  /** Opens the paper's questions as a list; a drawn exam has no list to open. */
+  onBrowse?: () => void
   onClose: () => void
 }) {
   return (
@@ -132,6 +135,7 @@ export function PaperPopup({
       startLabel={canStart ? `Start ${PRACTICE_EXAM_LABEL}` : undefined}
       onStart={onStart}
       startSound="paperSeal"
+      secondary={canStart && onBrowse ? { label: 'Browse questions', onClick: onBrowse } : undefined}
     >
       {questionCount > 0 ? (
         <div className="flex items-baseline gap-2">

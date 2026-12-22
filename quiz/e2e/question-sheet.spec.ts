@@ -51,6 +51,14 @@ test.describe('question spreadsheet', () => {
     await expect(answer).toHaveValue('AY 2009 at 48 months: 500')
   })
 
+  test('reads a heading’s math out as symbols', async ({ page }) => {
+    const grid = await openQuestion(page, 'altam-016')
+    const pane = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
+    await expect(pane.locator('.fortune-name-box')).toHaveText('A1')
+    await goTo(page, grid, 5, 1)
+    await expect(pane.locator('footer')).toContainText('F2 · ₁₀pₓ⁰⁰')
+  })
+
   test('keeps the quiz’s keys out of the grid', async ({ page }) => {
     const grid = await openQuestion(page, 'cas5-2013f-q21')
     await goTo(page, grid, 6, 0)

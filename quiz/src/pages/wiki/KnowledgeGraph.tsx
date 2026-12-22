@@ -12,7 +12,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronRight, Layers, ListOrdered, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Layers, ListOrdered, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -410,6 +410,21 @@ export default function KnowledgeGraph() {
     canvas.current?.centre(prev)
   }
 
+  // The card's arrows: the learning order while the concept is in it, else the map's
+  // concepts in syllabus order (objective by objective, then any on no objective).
+  const walk = useMemo(() => {
+    if (selected === null || nodeKind(graph.paths[selected]) !== 'concept') return null
+    if (order?.rank.has(selected)) return { list: order.list, at: order.rank.get(selected)!, label: 'Learning order' }
+    const left = new Set(pool)
+    const list: number[] = []
+    for (const g of groups) for (const i of g.nodes) if (left.delete(i)) list.push(i)
+    for (const i of pool) if (left.has(i)) list.push(i)
+    const at = list.indexOf(selected)
+    return at < 0 || list.length < 2 ? null : { list, at, label: 'Syllabus order' }
+  }, [selected, order, pool, groups])
+  // A step along it is not a link followed, so the back arrow's trail is left alone.
+  const step = (i: number) => { select(i); canvas.current?.centre(i) }
+
   // More: the two options that change what is drawn.
   const [more, setMore] = useState(false)
   const moreRef = useRef<HTMLDivElement>(null)
@@ -655,6 +670,8 @@ export default function KnowledgeGraph() {
             onToggleLinks={() => setLinksOpen(v => !v)}
             onPick={pick}
             onBack={stepBack}
+            walk={walk}
+            onStep={step}
             onRead={order?.rank.has(selected) ? () => readOrder(order.rank.get(selected)!) : undefined}
             onOpenQuestion={(id, title) => setQuestionOpen({ id, title })}
             onClose={() => pick(null)}
@@ -1101,7 +1118,7 @@ function LayerMark({ kind }: { kind: 'concept' | 'resource' | 'question' }) {
  *  Its links unfold into a list, and a row picked moves the map to that concept, so the reader can
  *  walk from concept to concept; the back arrow returns to the one before. */
 function NodeCard({
-  node, adj, shown, levels, today, previous, linksOpen, onToggleLinks, onPick, onBack, onRead, onOpenQuestion, onClose,
+  node, adj, shown, levels, today, previous, walk, onStep, linksOpen, onToggleLinks, onPick, onBack, onRead, onOpenQuestion, onClose,
 }: {
   node: number
   adj: readonly (readonly number[])[]
@@ -1111,6 +1128,9 @@ function NodeCard({
   today: ReadonlySet<number>
   /** The concept the reader came from, for the back arrow. */
   previous: number | null
+  /** The concepts the arrows step through, and where this one is among them. */
+  walk: { list: readonly number[]; at: number; label: string } | null
+  onStep: (node: number) => void
   linksOpen: boolean
   onToggleLinks: () => void
   onPick: (node: number) => void
@@ -1142,6 +1162,9 @@ function NodeCard({
     else { const ref = pathToEntryRef(path); if (ref) openPagesOverlay([ref]) }
   }
   const open = linksOpen && linked.length > 0
+  const before = walk && walk.at > 0 ? walk.list[walk.at - 1] : null
+  const after = walk && walk.at < walk.list.length - 1 ? walk.list[walk.at + 1] : null
+  const ARROW = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:border-border disabled:text-muted-foreground disabled:hover:bg-transparent'
   return (
     <div
       className="absolute inset-x-3 bottom-3 flex max-h-[calc(100%-1.5rem)] flex-col gap-3.5 rounded-3xl border-[1.5px] border-foreground bg-ground p-[18px] pb-[max(1.125rem,env(safe-area-inset-bottom))] lg:left-auto lg:right-4 lg:bottom-4 lg:w-[380px]"
@@ -1218,6 +1241,33 @@ function NodeCard({
           <PracticeButton to={conceptPracticeUrl(name)} concept={name} size="foot" className="min-w-0 flex-1">Practice</PracticeButton>
         )}
       </div>
+      {walk && (
+        <div className="flex shrink-0 items-center gap-2.5" data-testid="knowledge-graph-walk">
+          <button
+            type="button"
+            aria-label={before === null ? 'Previous' : `Previous: ${nodeTitle(graph, before)}`}
+            disabled={before === null}
+            onClick={() => before !== null && onStep(before)}
+            className={ARROW}
+            data-testid="knowledge-graph-prev"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden />
+          </button>
+          <span className="min-w-0 flex-1 truncate text-center text-sm text-muted-foreground">
+            {walk.label} <span className="tabular-nums">{'\u00b7'} {walk.at + 1} of {walk.list.length}</span>
+          </span>
+          <button
+            type="button"
+            aria-label={after === null ? 'Next' : `Next: ${nodeTitle(graph, after)}`}
+            disabled={after === null}
+            onClick={() => after !== null && onStep(after)}
+            className={ARROW}
+            data-testid="knowledge-graph-next"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
+      )}
     </div>
   )
 }

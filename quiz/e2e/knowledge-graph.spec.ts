@@ -92,6 +92,24 @@ test.describe('knowledge graph', () => {
     await expect(page.getByTestId('knowledge-graph-node-back')).toHaveCount(0)
   })
 
+  test('steps through the concepts with the card\'s arrows', async ({ page }) => {
+    await page.goto('/wiki/graph?exams=P')
+    await page.getByTestId('knowledge-graph-find-open').click()
+    await page.getByTestId('knowledge-graph-find').fill('Bayes')
+    await page.keyboard.press('Enter')
+    const card = page.getByTestId('knowledge-graph-node')
+    const title = card.getByRole('heading', { level: 2 })
+    const first = (await title.textContent())!
+    await expect(page.getByTestId('knowledge-graph-walk')).toContainText(/Syllabus order · \d+ of \d+/)
+
+    await page.getByTestId('knowledge-graph-next').click()
+    await expect(title).not.toHaveText(first)
+    // A step is not a link followed: no back arrow appears.
+    await expect(page.getByTestId('knowledge-graph-node-back')).toHaveCount(0)
+    await page.getByTestId('knowledge-graph-prev').click()
+    await expect(title).toHaveText(first)
+  })
+
   test('shows the exam\'s learning objectives as groups, and picks one', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P')
     const chips = page.getByTestId('knowledge-graph-group-chips')

@@ -174,7 +174,11 @@ A tap on a node picks it: the map centres on it a little above the middle (`cent
 the reader asked for less motion), its links light up, its neighbours are named, and **one card**
 takes the foot's place (bottom right on a wide screen): its name, its level (and "in today's
 plan"), "34 linked, 12 learned" (the links the map draws), **Read** (outlined) and, for a concept, **Practice** (the one
-filled button, `PracticeButton`). Read opens the page in the concept popup over the graph
+filled button, `PracticeButton`). Under them, for a concept, **Previous and Next arrows** with the
+place between them ("Syllabus order · 51 of 138"): they step through the map's concepts in syllabus
+order (objective by objective, a faded concept left out), or down the learning order while its card
+is open and the concept is in it ("Learning order · 3 of 41"). A step is not a link followed, so it
+adds nothing to the back arrow's trail (`walk` in `pages/wiki/KnowledgeGraph.tsx`). Read opens the page in the concept popup over the graph
 (`openConceptOverlay` / `openPagesOverlay`), so the map stays. Tapping a neighbour walks the graph;
 a tap on the ground, or the card's close, clears the pick.
 

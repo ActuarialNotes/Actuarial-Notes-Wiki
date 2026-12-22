@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { JobPosting, JobTags } from './jobs'
-import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, jobDistance, parseNear } from './jobsDiscover'
+import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, isNearby, jobDistance, parseNear } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
   id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [], remote: false,
@@ -109,6 +109,7 @@ describe('set for you', () => {
     expect(jobDistance(placed('r', {}), near)).toBeNull()
     expect(jobDistance({ ...placed('o', {}, [toronto]), remote: true }, near)).toBeNull()
     expect([distanceLabel(2), distanceLabel(42.4), distanceLabel(1234)]).toEqual(['Here', '42 km', '1,230 km'])
+    expect([isNearby(0), isNearby(6), isNearby(25), isNearby(26), isNearby(null)]).toEqual([true, true, true, false, false])
   })
 
   it('reads the city kept on the browser, an older record with a reach included', () => {

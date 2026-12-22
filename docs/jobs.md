@@ -129,7 +129,9 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   the popup opens; never hand-edit it), **Use my location** (the nearest city to where the browser
   says the reader is; only the city is kept) and **Clear my city**. Choosing a city filters nothing:
   the globe turns to it, the list is still every posting, sorted **Nearest** (`sortChoices` puts it
-  first), and each row says how far its nearest city is ("620 km", `jobDistance`, `distanceLabel`).
+  first), and each row says how far its nearest city is ("620 km", `jobDistance`, `distanceLabel`). A posting within 25 km of the
+  reader's city (`NEARBY_KM`, `isNearby`) is marked: a bar down the row's left edge, a light wash and its
+  distance filled.
   Remote postings have no distance and come after every posting with a city. The city is kept on
   this browser (`actuarial_jobs_near_v1`).
 - **A posting is remote or it has a city** (`isRemote`). Remote is what its source calls remote

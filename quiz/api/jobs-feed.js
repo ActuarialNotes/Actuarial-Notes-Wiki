@@ -22,11 +22,12 @@ const require = createRequire(import.meta.url)
 const { places: GAZETTEER } = require('./_jobs/gazetteer.json')
 
 // Six hours at the edge, a day stale while the next is read. A read that ran out
-// of time (DW Simpson's pages are fetched one by one) or lost a source is kept
-// only a few minutes, so a short list isn't served for six hours; a failure
-// only briefly.
+// of time (most sources are fetched a page at a time) or lost a source is kept
+// a quarter of an hour, so a short list isn't served for six hours, and is
+// still served stale while the next is read: with this many sources one is
+// often down, and no reader should wait a read out. A failure only briefly.
 const CACHE_FOUND = 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400'
-const CACHE_INCOMPLETE = 'public, max-age=0, s-maxage=300'
+const CACHE_INCOMPLETE = 'public, max-age=0, s-maxage=900, stale-while-revalidate=86400'
 const CACHE_FAILED = 'public, max-age=0, s-maxage=120'
 
 /** How long the edge keeps this answer: long only when every source was read whole. */
@@ -35,7 +36,10 @@ export function cacheControl(results) {
   if (results.some(r => !r.ok || r.partial)) return CACHE_INCOMPLETE
   return CACHE_FOUND
 }
-const BUDGET_MS = 8500
+// The sources are many, and most are read a page at a time: the function is given a minute
+// (vercel.json, `maxDuration`) and stops reading well inside it. Readers never wait on it:
+// the edge answers from its copy and reads again behind it.
+const BUDGET_MS = 45000
 
 /**
  * The postings of every source, placed, one per job. One job listed twice is
@@ -48,6 +52,9 @@ export function assemble(results, gazetteer = GAZETTEER) {
   for (const r of results) for (const job of r.jobs) {
     const employer = (job.employer ?? '').toLowerCase()
     const keys = [job.id, `${job.title.toLowerCase()}|${employer}|${(job.location ?? '').toLowerCase()}`]
+    // A search engine's copy of an employer's own posting: the same title and employer in the same city.
+    const city = job.parts[0] ? `${job.parts[0].country}|${job.parts[0].region ?? ''}|${job.parts[0].city.toLowerCase()}` : null
+    if (employer && city) keys.push(`at|${job.title.toLowerCase()}|${employer.replace(/[^a-z0-9]/g, '')}|${city}`)
     if (job.reqId && employer) keys.push(`req|${employer}|${job.reqId.toLowerCase()}`)
     if (keys.some(k => seen.has(k))) continue
     for (const k of keys) seen.add(k)
@@ -56,7 +63,9 @@ export function assemble(results, gazetteer = GAZETTEER) {
       const at = locate(parts, gazetteer)
       if (at && !places.some(p => p.label === at.label)) places.push(at)
     }
-    const { parts: _parts, reqId: _reqId, ...rest } = job
+    // A source that states the posting's own coordinates (Adzuna) places it where the gazetteer has no such city.
+    if (places.length === 0 && job.at) places.push(job.at)
+    const { parts: _parts, reqId: _reqId, at: _at, ...rest } = job
     jobs.push({ ...rest, remote: rest.remote === true, tags: rest.tags ?? { level: 'experienced' }, places })
   }
   return jobs.sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''))
@@ -68,7 +77,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
   const deadline = Date.now() + BUDGET_MS
-  const results = await Promise.all(READ_SOURCES.map(s => readSource(s, { deadline }).then(r => ({ ...r, source: s }))))
+  const read = await Promise.all(READ_SOURCES.map(s => readSource(s, { deadline, env: process.env }).then(r => ({ ...r, source: s }))))
+  // A source whose key this deployment doesn't hold was not read: it is no part of the answer.
+  const results = read.filter(r => !r.skipped)
   const jobs = assemble(results)
   const sources = results.map(r => ({ id: r.source.id, name: r.source.name, ok: r.ok, ...(r.partial ? { partial: true } : {}), count: jobs.filter(j => j.source === r.source.id).length }))
   res.setHeader('Cache-Control', cacheControl(results))

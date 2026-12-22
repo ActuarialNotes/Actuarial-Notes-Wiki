@@ -100,10 +100,30 @@ export function parseLocation(text) {
   return { city, region: foldName(parts[1]), country }
 }
 
+// Three-letter country codes a career site writes ("GBR", "USA"): Intl names only the two-letter ones.
+const ISO3 = {
+  USA: 'US', CAN: 'CA', GBR: 'GB', IRL: 'IE', DEU: 'DE', FRA: 'FR', ESP: 'ES', ITA: 'IT', PRT: 'PT', NLD: 'NL', BEL: 'BE',
+  LUX: 'LU', CHE: 'CH', AUT: 'AT', POL: 'PL', SWE: 'SE', NOR: 'NO', DNK: 'DK', FIN: 'FI', AUS: 'AU', NZL: 'NZ', SGP: 'SG',
+  HKG: 'HK', CHN: 'CN', JPN: 'JP', KOR: 'KR', IND: 'IN', MYS: 'MY', PHL: 'PH', THA: 'TH', IDN: 'ID', TWN: 'TW', ARE: 'AE',
+  ISR: 'IL', ZAF: 'ZA', BMU: 'BM', MEX: 'MX', BRA: 'BR', COL: 'CO', CHL: 'CL', ARG: 'AR',
+}
+
+/** A country as an address writes it ("US", "UK", "GBR", "United Kingdom") to its two-letter code, or null. */
+export function countryCode(country) {
+  if (!country) return null
+  const text = String(country).trim()
+  const up = text.toUpperCase()
+  if (up === 'UK') return 'GB'
+  if (/^[A-Z]{2}$/.test(up)) return up
+  return ISO3[up] ?? countryOf(text)
+}
+
 /** A structured address (Ashby's, schema.org's) read into the same parts. */
 export function parseAddress(locality, region, country) {
   if (!locality || NOWHERE.test(locality)) return null
-  const code = country ? (String(country).length === 2 ? String(country).toUpperCase() : countryOf(country)) : null
+  const code = countryCode(country)
+  // A region written with its country ("GB-LND", "US-NY") is read without it.
+  if (region && code && String(region).toUpperCase().startsWith(`${code}-`)) region = String(region).slice(3)
   const reg = region ? regionOf(region, code) : null
   const c = code ?? reg?.country ?? null
   if (!c) return null
@@ -125,6 +145,9 @@ export function locate(parts, gazetteer) {
   // A number after the name, as a recruiter's form writes it ("New York 17+"), is not part of it.
   const written = parts.city.replace(/\s*\d+\+?$/, '') || parts.city
   const names = [foldName(written)]
+  // A form's aside is not part of the name: "Unterföhring (bei München)", "Antwerpen / Berchem".
+  const bare = foldName(written.replace(/\s*\(.*$/, '').split(/\s+\/\s+/)[0])
+  if (bare && bare !== names[0]) names.push(bare)
   if (names[0].endsWith(' city')) names.push(names[0].slice(0, -5))
   if (names[0] === 'nyc') names.push('new york')
   for (const name of names) {

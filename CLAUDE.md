@@ -603,14 +603,16 @@ before touching that area**:
   are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
   posting, the later change winning, a removal kept as a record). Each row prints the
   posting's **tags**, an exam linking to its study guide and a designation to its credential page
-  (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js`: employers'
-  Greenhouse and Ashby boards and DW Simpson's sitemap and JobPosting pages (`api/_jobs/sources.js`,
-  `READ_SOURCES`), titles with "actuar" only, tagged by `api/_jobs/tags.js` off the title and
+  (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js` (about 570 since 2026-12-21): employers'
+  Greenhouse, Ashby and Lever boards, some forty employers' own careers sites read through the sitemap
+  each publishes (a page's schema.org JobPosting, or a SuccessFactors page's meta tags: `site(…)` and
+  `rmk(…)` in `api/_jobs/sources.js`), four recruiters the same way, and Adzuna's API where the
+  deployment holds `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` (`READ_SOURCES`), actuarial titles only, tagged by `api/_jobs/tags.js` off the title and
   description (the description is never kept or sent), deduplicated on employer and requisition, each
-  placed by `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth,
+  placed by `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth + GeoNames,
   written by `scripts/jobs-gazetteer.mjs`; never hand-edit it). **Not read**: the CAS's and the
   Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
-  board, and employers' Workday sites, whose search sits behind a bot check (never worked around: they
+  board, job boards, and employers' Workday searches, which sit behind a bot check (never worked around: they
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
   Nationwide) is never guessed onto it: it is **Remote** (`remoteJobs`). **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read

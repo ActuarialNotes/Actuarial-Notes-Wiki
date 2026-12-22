@@ -1029,7 +1029,8 @@ export default function Jobs() {
             <span className="min-w-0 truncate">{near ? near.label : 'Choose your city'}</span>
             <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
           </button>
-          <p className="pl-1 text-[15px] font-medium" data-testid="jobs-count">{countLine}</p>
+          {/* The count is not drawn (the tabs carry the numbers); a screen reader still hears it. */}
+          <p className="sr-only" aria-live="polite" data-testid="jobs-count">{countLine}</p>
         </div>
 
         {/* Top right, beside the globe's full-screen button: the search, a button that opens into a field across the top. */}

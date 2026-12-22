@@ -183,6 +183,7 @@ What a paper and its examiner's report print is transcribed as printed and is ou
 ## 5. Check
 
 ```bash
+python3 scripts/question_linebreaks.py --split questions/exam-5/cas5-2019s-*   # lines shown as one paragraph
 python3 scripts/question_linebreaks.py questions/exam-5/cas5-2019s-* \
     --records /tmp/exam-5/records.jsonl                # read each candidate on the page
 python3 scripts/question_lint.py questions/exam-5      # --fix for mechanical ones

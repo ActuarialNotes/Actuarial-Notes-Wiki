@@ -382,6 +382,10 @@ describe('cacheControl', () => {
   it('keeps a read that lost a source a quarter of an hour', () => {
     expect(cacheControl([{ ok: true }, { ok: false }])).toMatch(/s-maxage=900/)
   })
+  it('keeps a read that lost some of a source’s pages a quarter of an hour', () => {
+    expect(cacheControl([{ ok: true }, { ok: true, partial: false, failed: ['https://x/1'] }])).toMatch(/s-maxage=900/)
+    expect(long([{ ok: true, failed: [] }])).toBe(true)
+  })
   it('keeps a failure briefly', () => {
     expect(cacheControl([{ ok: false }, { ok: false }])).toMatch(/s-maxage=120$/)
   })

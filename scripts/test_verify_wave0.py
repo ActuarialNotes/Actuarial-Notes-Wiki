@@ -178,6 +178,11 @@ class PaperTests(unittest.TestCase):
         self.assertIn(("Exam F1PC", "2024", "fall"), papers)
         self.assertTrue(all(k[0].startswith("Exam ") for k in papers))
 
+    def test_a_curated_question_is_checked_against_its_courses_set(self) -> None:
+        meta = {"id": "cfe101-erm-2024s-q3", "exam": "Exam CFE-101", "paper_exam": "Exam ERM", "year": "2024", "session": "Spring"}
+        self.assertEqual(P.paper_key(meta), ("Exam CFE-101 (ERM)", "2024", "spring"))
+        self.assertIn("cfe-101-solutions", P.curated_papers()[P.paper_key(meta)])
+
     def test_every_dated_question_in_the_vault_has_a_paper(self) -> None:
         """A packet is keyed by paper; a dated question with no paper in the app's
         table, or no number in its id, could never be put in one."""

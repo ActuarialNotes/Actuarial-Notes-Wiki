@@ -1,0 +1,507 @@
+{
+ "inv201-qfiqf-2021f-q5": {
+  "topic": "Derivative Instrument",
+  "concepts": [
+   "Derivative Instrument",
+   "Forward Contract",
+   "Swap"
+  ],
+  "code": "1a",
+  "difficulty": "easy"
+ },
+ "inv201-qfiqf-2020f-q1": {
+  "topic": "Stochastic Differential Equation",
+  "concepts": [
+   "Stochastic Differential Equation",
+   "Itō's Lemma",
+   "Itō Integral",
+   "Itō Isometry"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2020f-q2": {
+  "topic": "Girsanov's Theorem",
+  "concepts": [
+   "Girsanov's Theorem",
+   "Martingale",
+   "Market Price of Risk",
+   "Risk-Neutral Valuation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2020f-q3": {
+  "topic": "Itō's Lemma",
+  "concepts": [
+   "Itō's Lemma",
+   "Itō Calculus"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2020f-q7": {
+  "topic": "Volatility Smile",
+  "concepts": [
+   "Volatility Smile",
+   "Indexed Annuity",
+   "Replicating Portfolio",
+   "Call Spread",
+   "Stochastic Volatility"
+  ],
+  "code": "2j",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2020f-q8": {
+  "topic": "Stochastic Differential Equation",
+  "concepts": [
+   "Stochastic Differential Equation",
+   "Itō's Lemma",
+   "Itō Isometry"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2020f-q12": {
+  "topic": "Forward Measure",
+  "concepts": [
+   "Forward Measure",
+   "Numeraire",
+   "Girsanov's Theorem",
+   "Itō's Lemma"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2021s-q1": {
+  "topic": "Market Price of Risk",
+  "concepts": [
+   "Market Price of Risk",
+   "Girsanov's Theorem",
+   "Martingale"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021s-q2": {
+  "topic": "Martingale",
+  "concepts": [
+   "Martingale",
+   "Itō's Lemma"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021s-q3": {
+  "topic": "Martingale",
+  "concepts": [
+   "Martingale",
+   "Itō Isometry",
+   "Itō Integral"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021s-q4": {
+  "topic": "Risk-Neutral Valuation",
+  "concepts": [
+   "Risk-Neutral Valuation",
+   "Itō's Lemma",
+   "No-Arbitrage Condition"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021s-q7": {
+  "topic": "Stochastic Differential Equation",
+  "concepts": [
+   "Stochastic Differential Equation",
+   "Model Calibration"
+  ],
+  "code": "2i",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2021s-q10": {
+  "topic": "Market Price of Risk",
+  "concepts": [
+   "Market Price of Risk",
+   "Itō's Lemma",
+   "No-Arbitrage Condition"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2021f-q1": {
+  "topic": "Itō Isometry",
+  "concepts": [
+   "Itō Isometry",
+   "Itō Integral"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021f-q2": {
+  "topic": "Risk-Neutral Valuation",
+  "concepts": [
+   "Risk-Neutral Valuation",
+   "Martingale",
+   "Girsanov's Theorem"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021f-q3": {
+  "topic": "Put-Call Parity",
+  "concepts": [
+   "Put-Call Parity",
+   "Replicating Portfolio",
+   "Martingale"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2021f-q8": {
+  "topic": "Market Price of Risk",
+  "concepts": [
+   "Market Price of Risk",
+   "No-Arbitrage Condition",
+   "Itō's Lemma"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2022f-q1": {
+  "topic": "Martingale",
+  "concepts": [
+   "Martingale",
+   "Itō's Lemma"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2022f-q2": {
+  "topic": "No-Arbitrage Condition",
+  "concepts": [
+   "No-Arbitrage Condition",
+   "Risk-Neutral Valuation",
+   "Exotic Option"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2022f-q4": {
+  "topic": "Itō Calculus",
+  "concepts": [
+   "Itō Calculus",
+   "Stochastic Differential Equation"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023s-q2": {
+  "topic": "Numeraire",
+  "concepts": [
+   "Numeraire",
+   "Girsanov's Theorem",
+   "Martingale",
+   "Itō's Lemma",
+   "Exotic Option"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023s-q3": {
+  "topic": "Girsanov's Theorem",
+  "concepts": [
+   "Girsanov's Theorem",
+   "Martingale",
+   "Numeraire"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023s-q5": {
+  "topic": "Model Calibration",
+  "concepts": [
+   "Model Calibration",
+   "Yield Curve"
+  ],
+  "code": "2i",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2023s-q7": {
+  "topic": "Itō's Lemma",
+  "concepts": [
+   "Itō's Lemma",
+   "Stochastic Differential Equation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2023f-q2": {
+  "topic": "Martingale",
+  "concepts": [
+   "Martingale",
+   "Itō's Lemma"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2023f-q5": {
+  "topic": "Euler-Maruyama Discretization",
+  "concepts": [
+   "Euler-Maruyama Discretization",
+   "Transition Density"
+  ],
+  "code": "2h",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2024s-q1": {
+  "topic": "Arrow-Debreu Security",
+  "concepts": [
+   "Arrow-Debreu Security",
+   "No-Arbitrage Condition",
+   "Replicating Portfolio",
+   "Call Option"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2024s-q5": {
+  "topic": "Market Price of Risk",
+  "concepts": [
+   "Market Price of Risk",
+   "Stochastic Differential Equation",
+   "Itō's Lemma"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2024s-q6": {
+  "topic": "Model Calibration",
+  "concepts": [
+   "Model Calibration",
+   "Yield Curve"
+  ],
+  "code": "2i",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2024f-q1": {
+  "topic": "Martingale",
+  "concepts": [
+   "Martingale",
+   "Itō Isometry"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2024f-q2": {
+  "topic": "Complete Market",
+  "concepts": [
+   "Complete Market",
+   "No-Arbitrage Condition",
+   "Risk-Neutral Valuation",
+   "Exotic Option"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2024f-q7": {
+  "topic": "Transition Density",
+  "concepts": [
+   "Transition Density",
+   "Euler-Maruyama Discretization",
+   "Model Calibration"
+  ],
+  "code": "2h",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2020f-q6": {
+  "topic": "Static Hedging",
+  "concepts": [
+   "Static Hedging",
+   "Dynamic Hedging",
+   "Delta Hedging",
+   "Black-Scholes-Merton PDE",
+   "Exotic Option"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2020f-q10": {
+  "topic": "Hedging",
+  "concepts": [
+   "Hedging",
+   "Equity-Linked Insurance",
+   "Interest Rate Risk",
+   "Volatility"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2021s-q12": {
+  "topic": "Option Greeks",
+  "concepts": [
+   "Option Greeks",
+   "Put Option",
+   "Call Option",
+   "Black-Scholes Model"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021s-q13": {
+  "topic": "Delta Hedging",
+  "concepts": [
+   "Delta Hedging",
+   "Indexed Annuity",
+   "Replicating Portfolio",
+   "Volatility",
+   "Call Spread"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2021f-q11": {
+  "topic": "Delta Hedging",
+  "concepts": [
+   "Delta Hedging",
+   "Option Greeks"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2021f-q12": {
+  "topic": "Static Hedging",
+  "concepts": [
+   "Static Hedging",
+   "Option Greeks",
+   "Volatility Smile",
+   "Strangle",
+   "Exotic Option"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2022s-q2": {
+  "topic": "Option Greeks",
+  "concepts": [
+   "Option Greeks",
+   "Risk-Neutral Valuation",
+   "Exotic Option"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2022s-q11": {
+  "topic": "Delta Hedging",
+  "concepts": [
+   "Delta Hedging",
+   "Volatility",
+   "European Option"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2022s-q12": {
+  "topic": "Option Greeks",
+  "concepts": [
+   "Option Greeks",
+   "Black-Scholes Model",
+   "Call Option",
+   "Put Option"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2022s-q14": {
+  "topic": "Target Volatility Fund",
+  "concepts": [
+   "Target Volatility Fund"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2022f-q13": {
+  "topic": "Option Greeks",
+  "concepts": [
+   "Option Greeks",
+   "Replicating Portfolio",
+   "Delta Hedging",
+   "Call Spread",
+   "European Option"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023s-q10": {
+  "topic": "Target Volatility Fund",
+  "concepts": [
+   "Target Volatility Fund",
+   "Equity-Linked Insurance",
+   "Embedded Option"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023s-q11": {
+  "topic": "Equity-Linked Insurance",
+  "concepts": [
+   "Equity-Linked Insurance",
+   "Stochastic Volatility",
+   "Volatility",
+   "Hedging"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023f-q7": {
+  "topic": "Volatility",
+  "concepts": [
+   "Volatility",
+   "Delta Hedging",
+   "Black-Scholes Model",
+   "Call Option"
+  ],
+  "code": "3e",
+  "difficulty": "medium"
+ },
+ "inv201-qfiqf-2023f-q9": {
+  "topic": "Structured Product",
+  "concepts": [
+   "Structured Product",
+   "Exotic Option",
+   "Delta Hedging",
+   "European Option"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2023f-q10": {
+  "topic": "Equity-Linked Insurance",
+  "concepts": [
+   "Equity-Linked Insurance",
+   "Embedded Option"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2024f-q8": {
+  "topic": "Delta Hedging",
+  "concepts": [
+   "Delta Hedging",
+   "Volatility"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv201-qfiqf-2024f-q12": {
+  "topic": "Indexed Annuity",
+  "concepts": [
+   "Indexed Annuity",
+   "Embedded Option"
+  ],
+  "code": "3f",
+  "difficulty": "medium"
+ }
+}

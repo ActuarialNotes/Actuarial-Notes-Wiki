@@ -1,0 +1,584 @@
+{
+ "cp321-ghdp-2023f-q4ac": {
+  "topic": "Social Security Disability Insurance",
+  "concepts": [
+   "Social Security Disability Insurance",
+   "Disability Income Insurance",
+   "Adverse Selection",
+   "Long-Term Insurance Coverage"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp321-ghdp-2024s-q2ab": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Lapse",
+   "Credibility",
+   "Critical Illness Insurance"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp321-ghspc-2022f-q4ab": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Long-Term Care Insurance",
+   "Long-Term Care Rate Increase"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp321-ghdpa-2020f-q3": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Actual vs Expected Analysis",
+   "Experience Rating",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdpa-2020f-q5ac": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Expenses"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp321-ghdpa-2020f-q7": {
+  "topic": "Adverse Selection",
+  "concepts": [
+   "Adverse Selection",
+   "Lapse"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "cp321-ghdpa-2020f-q9": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cp321-ghdpa-2021f-q1": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Expenses",
+   "Manual Rate"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp321-ghdpa-2021f-q3": {
+  "topic": "Adverse Selection",
+  "concepts": [
+   "Adverse Selection"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "cp321-ghdpa-2021f-q5": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Manual Rate",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdpa-2021s-q1": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Claim Reserve",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cp321-ghdpa-2021s-q7": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Trend",
+   "Experience Rating",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdpc-2021s-q3": {
+  "topic": "Cash Flow",
+  "concepts": [
+   "Cash Flow",
+   "Long-Term Care Rate Increase",
+   "Long-Term Care Insurance",
+   "Loss Ratio"
+  ],
+  "code": "2g",
+  "difficulty": "hard",
+  "drop": [
+   "a"
+  ]
+ },
+ "cp321-ghdpc-2020f-q1": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Medicare Supplement Insurance",
+   "Loss Ratio"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdpc-2021f-q3": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Medicare Supplement Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdpc-2021f-q4ace": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Moral Hazard",
+   "Actuarial Assumptions",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cp321-ghdp-2022f-q2": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Adverse Selection"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "cp321-ghdp-2022f-q6": {
+  "topic": "Long-Term Care Rate Increase",
+  "concepts": [
+   "Long-Term Care Rate Increase",
+   "Actuarial Assumptions",
+   "Long-Term Care Insurance",
+   "Lapse"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2022f-q13": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Data Quality",
+   "Claim Reserve",
+   "Disability Income Insurance"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2023f-q1": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Lapse",
+   "Long-Term Care Insurance",
+   "Experience Study"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2023f-q9": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Reserve",
+   "Loss Ratio",
+   "Medicare Supplement Insurance"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2022s-q1bc": {
+  "topic": "Long-Term Care Rate Increase",
+  "concepts": [
+   "Long-Term Care Rate Increase",
+   "Long-Term Care Insurance"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "cp321-ghdp-2022s-q3ace": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Trend",
+   "Medicare Supplement Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "medium",
+  "drop": [
+   "c",
+   "e"
+  ]
+ },
+ "cp321-ghdp-2022s-q8": {
+  "topic": "Adverse Selection",
+  "concepts": [
+   "Adverse Selection",
+   "Lapse"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2022s-q10": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Manual Rate",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2023s-q2": {
+  "topic": "Long-Term Care Rate Increase",
+  "concepts": [
+   "Long-Term Care Rate Increase",
+   "Actuarial Assumptions",
+   "Long-Term Care Insurance",
+   "Lapse"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "cp321-ghdp-2023s-q6": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Disability Income Insurance",
+   "Experience Rating"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024f-q5": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Disability Income Insurance",
+   "Experience Rating"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024s-q4bf": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Long-Term Care Insurance",
+   "Long-Term Care Rate Increase"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024s-q5": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Actual vs Expected Analysis",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024s-q8": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Moral Hazard",
+   "Disability Income Insurance"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024f-q8": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Long-Term Care Rate Increase",
+   "Long-Term Care Insurance",
+   "Utilization"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024f-q10": {
+  "topic": "Adverse Selection",
+  "concepts": [
+   "Adverse Selection",
+   "Loss Ratio"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "cp321-ghvru-2023f-q3": {
+  "topic": "Unearned Premium",
+  "concepts": [
+   "Unearned Premium",
+   "Statutory Accounting Principles",
+   "Reserve",
+   "Financial Statements"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp321-ghvru-2023f-q4": {
+  "topic": "Policy Value",
+  "concepts": [
+   "Policy Value"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp321-ghvru-2023f-q9": {
+  "topic": "Policy Value",
+  "concepts": [
+   "Policy Value",
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp321-ghfva-2021s-q3b": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Present Value of Amounts Not Yet Due",
+   "Disability Income Insurance"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp321-ghvru-2023s-q2a": {
+  "topic": "Policy Value",
+  "concepts": [
+   "Policy Value",
+   "Long-Term Care Insurance"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp321-ghvru-2023s-q7be": {
+  "topic": "Policy Value",
+  "concepts": [
+   "Policy Value",
+   "Unearned Premium",
+   "Claim Reserve",
+   "Premium Deficiency",
+   "Statutory Accounting Principles"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp321-ghvru-2024s-q5": {
+  "topic": "Policy Value",
+  "concepts": [
+   "Policy Value",
+   "Long-Term Insurance Coverage"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp321-ghfv-2022f-q3": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Present Value of Amounts Not Yet Due",
+   "In Course of Settlement Reserve",
+   "Data Quality"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "cp321-ghfv-2022s-q2a": {
+  "topic": "In Course of Settlement Reserve",
+  "concepts": [
+   "In Course of Settlement Reserve",
+   "Claim Reserve"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp321-ghfv-2022s-q3ace": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Actuarial Assumptions",
+   "Reserve"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp321-ghfva-2021s-q4": {
+  "topic": "Present Value of Amounts Not Yet Due",
+  "concepts": [
+   "Present Value of Amounts Not Yet Due",
+   "Claim Reserve",
+   "Disability Income Insurance"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp321-ghfv-2022s-q11ae": {
+  "topic": "Premium Deficiency",
+  "concepts": [
+   "Premium Deficiency",
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Policy Value"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp321-ghfva-2020f-q2acd": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Data Quality",
+   "Long-Term Care Insurance"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp321-ghfva-2020f-q6": {
+  "topic": "Asset Adequacy Analysis",
+  "concepts": [
+   "Asset Adequacy Analysis",
+   "Cash Flow Testing",
+   "Premium Deficiency",
+   "GAAP"
+  ],
+  "code": "5c",
+  "difficulty": "hard"
+ },
+ "cp321-ghfva-2021f-q1": {
+  "topic": "Policy Value",
+  "concepts": [
+   "Policy Value",
+   "Reserve"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp321-ghfva-2021s-q1": {
+  "topic": "Unearned Premium",
+  "concepts": [
+   "Unearned Premium",
+   "Financial Statements",
+   "Reserve"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp321-ghfva-2021s-q2ac": {
+  "topic": "Claim Reserve",
+  "concepts": [
+   "Claim Reserve",
+   "Reserve"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp321-ghfvc-2020f-q2": {
+  "topic": "Retiree Group Benefits",
+  "concepts": [
+   "Retiree Group Benefits",
+   "Actuarial Assumptions",
+   "Trend",
+   "Funding",
+   "Financial Reporting"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "cp321-ghfvc-2021f-q5": {
+  "topic": "Financial Reporting",
+  "concepts": [
+   "Financial Reporting",
+   "Retiree Group Benefits",
+   "Retiree Health Care",
+   "Plan Sponsor"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "cp321-ghfv-2022s-q9": {
+  "topic": "Retiree Health Care",
+  "concepts": [
+   "Retiree Health Care",
+   "Actuarial Assumptions",
+   "Retiree Group Benefits"
+  ],
+  "code": "6b",
+  "difficulty": "hard"
+ },
+ "cp321-ghvru-2023s-q6abd": {
+  "topic": "Retiree Group Benefits",
+  "concepts": [
+   "Retiree Group Benefits",
+   "Financial Reporting",
+   "GAAP",
+   "Financial Statements"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "cp321-ghvru-2023f-q5": {
+  "topic": "Retiree Group Benefits",
+  "concepts": [
+   "Retiree Group Benefits",
+   "Retiree Health Care"
+  ],
+  "code": "6c",
+  "difficulty": "hard"
+ },
+ "cp321-ghvru-2024s-q8": {
+  "topic": "Retiree Health Care",
+  "concepts": [
+   "Retiree Health Care",
+   "Retiree Group Benefits",
+   "Plan Sponsor"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "cp321-ghdp-2024f-q9": {
+  "topic": "Retiree Health Care",
+  "concepts": [
+   "Retiree Health Care",
+   "Actuarial Assumptions",
+   "Plan Sponsor",
+   "Retiree Group Benefits"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ }
+}

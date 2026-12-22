@@ -665,7 +665,11 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   `cas6u-2018f-q1`–`q26`) and Spring 2018 (27 questions, `cas6u-2018s-q1`–`q27`, unverified).
   Fall 2019 and Fall 2018 are fact checked (47 verified; the rest resolved and stale until
   re-read). Fall 2017 is converted (28 questions, `cas6u-2017f-q1`–`q28`, Q2 `off_syllabus`,
-  unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; then Fall 2015 (26), Spring 2015 (26), Fall 2014 (25) and Spring 2014 (27), unverified, then Fall 2013 (29) and Fall 2012 (31): all fourteen papers, 376 questions. Their fact checks are next.
+  unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; then Fall 2015 (26), Spring 2015 (26), Fall 2014 (25) and Spring 2014 (27), unverified, then Fall 2013 (29) and Fall 2012 (31): all fourteen papers, 376 questions. Their fact checks are next:
+  285 of 372 are read, and the rest is **paused** (22 Dec) so that conversion comes first.
+  **Step 3's curated sets are converted for all 23 FSA courses (22 Dec): 1,315 questions**, all
+  unverified; the table of concepts covered is in that doc. Left: the check of each bank against
+  its set (B5), the concepts with fewer than three questions, and the new-code sittings.
 - **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
   PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
   by a different agent from its writer.

@@ -65,7 +65,8 @@ ANSWER_HEADING_RE = re.compile(
     r"(?i)^(explanation|examiner'?s?\s+report|sample\s+answers?|solution|answer)\b"
 )
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
-QNUM_RE = re.compile(r"-q?(\d+)$")
+# `-q3`, a lettered half `-q3ace`, a second question the publisher gave one number `-q3-2`
+QNUM_RE = re.compile(r"-q(\d+)(?:[a-h]+)?(?:-\d)?$|-(\d+)$")
 PAGE_PENALTY = 3.5
 
 
@@ -86,7 +87,7 @@ def question_meta(path: Path) -> dict:
     return {
         "path": V.rel_path(path),
         "id": qid,
-        "num": int(m.group(1)) if m else None,
+        "num": int(m.group(1) or m.group(2)) if m else None,
         "exam": fm_value(fm, "exam"),
         "paper_exam": fm_value(fm, "originally_exam") or fm_value(fm, "exam"),
         "year": fm_value(fm, "year"),
@@ -106,11 +107,13 @@ def paper_links(text: str | None = None) -> dict[tuple[str, str, str], str]:
 
     Read from the vault (no `text`), a CIA paper the app's table can't hold, a
     zip of the paper, its workbooks and the sample solutions, comes from the
-    source manifest instead (`manifest_papers`)."""
+    source manifest instead (`manifest_papers`), and an old FSA exam's questions
+    from the curated set of the course they are now on (`curated_papers`)."""
     out: dict[tuple[str, str, str], str] = {}
     if text is None:
         text = PDF_LINKS.read_text(encoding="utf-8") if PDF_LINKS.is_file() else ""
         out.update(manifest_papers())
+        out.update(curated_papers())
     for m in re.finditer(r"'(Exam [^|']+)\|(\d{4})\|(\w+)':\s*\{\s*url:\s*'([^']+)'", text):
         out[(m.group(1), m.group(2), m.group(3).lower())] = m.group(4)
     return out
@@ -141,9 +144,36 @@ def manifest_papers(path: Path | None = None) -> dict[tuple[str, str, str], str]
     return out
 
 
+# An old FSA exam's question in its new course's bank: `cfe101-erm-2024s-q3`.
+CURATED_ID_RE = re.compile(r"^[a-z]+\d{3}[a-z]?-[a-z]+-\d{4}[sf]-q\d")
+
+
+def curated_papers() -> dict[tuple[str, str, str], str]:
+    """Each old paper a curated set draws on → that set's solutions, which print
+    the question, its answer and the commentary. The key names both exams, since
+    one old paper's questions went to several courses, each with its own set."""
+    path = REPO_ROOT / "scripts" / "question_sources.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    sets = {re.sub(r"\W", "", m.group(1)): d["url"] for d in (data["documents"] if isinstance(data, dict) else data)
+            if (m := re.fullmatch(r"soa-(.+)-curated-solutions", d.get("id", "")))}
+    out = {}
+    for course, url in sets.items():
+        folder = re.sub(r"^([a-z]+)(\d.*)$", r"exam-\1-\2", course)
+        for f in (REPO_ROOT / "questions" / folder).glob("*.md"):
+            meta = question_meta(f)
+            if CURATED_ID_RE.match(meta["id"]):
+                out[paper_key(meta)] = url
+    return out
+
+
 def paper_key(meta: dict) -> tuple[str, str, str] | None:
     if not meta["year"]:
         return None
+    if CURATED_ID_RE.match(meta.get("id", "")):
+        old = meta["paper_exam"].replace("Exam ", "")
+        return (f"{meta['exam']} ({old})", meta["year"], meta["session"].lower())
     return (meta["paper_exam"], meta["year"], meta["session"].lower())
 
 

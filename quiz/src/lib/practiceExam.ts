@@ -88,6 +88,30 @@ export const PRACTICE_EXAM_TYPES: Readonly<Record<string, readonly QuestionType[
   'Exam ALTAM': WRITTEN_ANSWER,
   // The CIA's syllabus: "submission of written responses to specific questions".
   'Exam F1PC': WRITTEN_ANSWER,
+  // The FSA courses: every released paper and curated item is written answer.
+  'Exam CFE-101': WRITTEN_ANSWER,
+  'Exam CFE-201': WRITTEN_ANSWER,
+  'Exam CP-311': WRITTEN_ANSWER,
+  'Exam CP-312': WRITTEN_ANSWER,
+  'Exam CP-321': WRITTEN_ANSWER,
+  'Exam CP-341': WRITTEN_ANSWER,
+  'Exam CP-351': WRITTEN_ANSWER,
+  'Exam GH-101': WRITTEN_ANSWER,
+  'Exam GH-201C': WRITTEN_ANSWER,
+  'Exam GH-201U': WRITTEN_ANSWER,
+  'Exam GH-301': WRITTEN_ANSWER,
+  'Exam GI-101': WRITTEN_ANSWER,
+  'Exam GI-201': WRITTEN_ANSWER,
+  'Exam GI-301': WRITTEN_ANSWER,
+  'Exam GI-302': WRITTEN_ANSWER,
+  'Exam ILA-101': WRITTEN_ANSWER,
+  'Exam ILA-201I': WRITTEN_ANSWER,
+  'Exam ILA-201U': WRITTEN_ANSWER,
+  'Exam INV-101': WRITTEN_ANSWER,
+  'Exam INV-201': WRITTEN_ANSWER,
+  'Exam RET-101': WRITTEN_ANSWER,
+  'Exam RET-201': WRITTEN_ANSWER,
+  'Exam RET-301': WRITTEN_ANSWER,
 }
 
 /** What a practice exam on `exam` (a bank label) is. */

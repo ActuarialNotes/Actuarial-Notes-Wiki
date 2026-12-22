@@ -1,0 +1,212 @@
+{
+ "cp341-ilalam-2024f-q1": {
+  "topic": "Inforce Reinsurance",
+  "concepts": [
+   "Inforce Reinsurance",
+   "Non-proportional Reinsurance"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp341-ilalpm-2024f-q5": {
+  "topic": "Coinsurance Reinsurance",
+  "concepts": [
+   "Coinsurance Reinsurance",
+   "Yearly Renewable Term Reinsurance",
+   "Financial Statements",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2024s-q1": {
+  "topic": "Pension Risk Transfer",
+  "concepts": [
+   "Pension Risk Transfer",
+   "Annuity Contract",
+   "Structured Settlement"
+  ],
+  "code": "1e",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2024s-q2": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Inforce Reinsurance",
+   "Non-proportional Reinsurance",
+   "Credit for Reinsurance",
+   "Risk Transfer"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2024s-q5": {
+  "topic": "Pension Risk Transfer",
+  "concepts": [
+   "Pension Risk Transfer",
+   "Annuity Contract"
+  ],
+  "code": "1e",
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
+ },
+ "cp341-ilalpm-2024s-q7": {
+  "topic": "Life Reinsurance Treaty",
+  "concepts": [
+   "Life Reinsurance Treaty",
+   "Yearly Renewable Term Reinsurance"
+  ],
+  "code": "2b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b"
+  ]
+ },
+ "cp341-ilalpm-2023f-q4": {
+  "topic": "Coinsurance Reinsurance",
+  "concepts": [
+   "Coinsurance Reinsurance",
+   "Funds Withheld Reinsurance"
+  ],
+  "code": "1c",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "cp341-ilalpm-2023f-q5": {
+  "topic": "Coinsurance Reinsurance",
+  "concepts": [
+   "Coinsurance Reinsurance",
+   "Financial Statements",
+   "Reinsurance Transaction"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2023f-q6": {
+  "topic": "Risk Transfer",
+  "concepts": [
+   "Risk Transfer",
+   "Inforce Reinsurance"
+  ],
+  "code": "2b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "c"
+  ]
+ },
+ "cp341-ilalpm-2023s-q3": {
+  "topic": "Pension Risk Transfer",
+  "concepts": [
+   "Pension Risk Transfer",
+   "Annuity Contract"
+  ],
+  "code": "1e",
+  "difficulty": "medium"
+ },
+ "cp341-ilalpm-2023s-q6": {
+  "topic": "Funds Withheld Reinsurance",
+  "concepts": [
+   "Funds Withheld Reinsurance",
+   "Coinsurance Reinsurance",
+   "Yearly Renewable Term Reinsurance",
+   "Reinsurance Credit Risk",
+   "Reinsurance Transaction"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2020f-q6": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Yearly Renewable Term Reinsurance",
+   "Coinsurance Reinsurance",
+   "Funds Withheld Reinsurance"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2021s-q6": {
+  "topic": "Coinsurance Reinsurance",
+  "concepts": [
+   "Coinsurance Reinsurance",
+   "Financial Statements",
+   "Funds Withheld Reinsurance",
+   "Credit for Reinsurance",
+   "Risk Transfer"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2021f-q7": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance",
+   "Inforce Reinsurance",
+   "Reinsurance Credit Risk"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2021f-q9": {
+  "topic": "Inforce Reinsurance",
+  "concepts": [
+   "Inforce Reinsurance",
+   "Coinsurance Reinsurance"
+  ],
+  "code": "1d",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "cp341-ilalpm-2022s-q6": {
+  "topic": "Inforce Reinsurance",
+  "concepts": [
+   "Inforce Reinsurance",
+   "Annuity Contract",
+   "Reinsurance"
+  ],
+  "code": "1d",
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c"
+  ]
+ },
+ "cp341-ilalpm-2022s-q7": {
+  "topic": "Yearly Renewable Term Reinsurance",
+  "concepts": [
+   "Yearly Renewable Term Reinsurance",
+   "Coinsurance Reinsurance",
+   "Financial Statements",
+   "Credit for Reinsurance",
+   "Risk Transfer"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "cp341-ilalpm-2022f-q8": {
+  "topic": "Non-proportional Reinsurance",
+  "concepts": [
+   "Non-proportional Reinsurance",
+   "Inforce Reinsurance",
+   "Coinsurance Reinsurance",
+   "Reinsurance Credit Risk",
+   "Reinsurance"
+  ],
+  "code": "1f",
+  "difficulty": "hard"
+ }
+}

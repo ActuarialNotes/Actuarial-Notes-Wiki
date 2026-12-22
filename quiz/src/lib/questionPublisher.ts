@@ -60,6 +60,27 @@ export const EXAM_BODIES: Readonly<Record<string, PaperBody>> = {
   'CAS-8': 'CAS',
   'CAS-9': 'CAS',
   'CIA-F1PC': 'CIA',
+  'FSA-CFE101': 'SOA',
+  'FSA-CFE201': 'SOA',
+  'FSA-CP311': 'SOA',
+  'FSA-CP312': 'SOA',
+  'FSA-CP321': 'SOA',
+  'FSA-CP341': 'SOA',
+  'FSA-CP351': 'SOA',
+  'FSA-GH101': 'SOA',
+  'FSA-GH201': 'SOA',
+  'FSA-GH301': 'SOA',
+  'FSA-GI101': 'SOA',
+  'FSA-GI201': 'SOA',
+  'FSA-GI301': 'SOA',
+  'FSA-GI302': 'SOA',
+  'FSA-ILA101': 'SOA',
+  'FSA-ILA201': 'SOA',
+  'FSA-INV101': 'SOA',
+  'FSA-INV201': 'SOA',
+  'FSA-RET101': 'SOA',
+  'FSA-RET201': 'SOA',
+  'FSA-RET301': 'SOA',
 }
 
 /**
@@ -88,6 +109,8 @@ export function questionPublisher(
 ): QuestionPublisher | null {
   if (isVaultQuestionId(q.id)) return 'Actuarial Notes'
   const paperExam = q.originally_exam?.trim() || q.exam
-  const examId = EXAM_LABEL_TO_ID[paperExam]
+  // An exam the SOA has retired (GIRR, ILA LAM) has no key of its own: its
+  // questions are in the bank of the course that replaced it, the same body's.
+  const examId = EXAM_LABEL_TO_ID[paperExam] ?? EXAM_LABEL_TO_ID[q.exam]
   return (examId && EXAM_BODIES[examId]) || null
 }

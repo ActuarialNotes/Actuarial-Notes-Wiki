@@ -95,7 +95,7 @@ The rules below hold the feature up. Each one is enforced in code and pinned by 
 ## Architecture
 
 ```
-vite build ──► lib/knowledgeBase.ts ──► dist/ai/knowledge-base.json   (~10 MB, static)
+vite build ──► lib/knowledgeBase.ts ──► dist/ai/knowledge-base.json   (~45 MB, static)
                  (the app's parsers)       dist/ai/actuarial-notes-skill.zip
                                            dist/llms.txt
 

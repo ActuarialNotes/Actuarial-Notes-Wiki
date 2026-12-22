@@ -1,0 +1,525 @@
+{
+ "ila201i-ilalfmc-2020f-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Longevity Risk",
+   "Risk Diversification",
+   "Regulatory Capital"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2020f-q2": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2020f-q4": {
+  "topic": "Policyholder Taxation",
+  "concepts": [
+   "Policyholder Taxation"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2020f-q5": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Annuity Contract"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2020f-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2020f-q7": {
+  "topic": "Valuation Principle",
+  "concepts": [
+   "Valuation Principle"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2020f-q8": {
+  "topic": "Valuation Principle",
+  "concepts": [
+   "Valuation Principle",
+   "Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2020f-q9": {
+  "topic": "Valuation Principle",
+  "concepts": [
+   "Valuation Principle"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2020f-q10": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Mortality Risk"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2021s-q2": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Risk Diversification",
+   "Capital Adequacy"
+  ],
+  "code": "2c",
+  "difficulty": "medium",
+  "skip": "stem lost in conversion: every question part, which survives only inside the explanation"
+ },
+ "ila201i-ilalfmc-2021s-q3": {
+  "topic": "Mortality Risk",
+  "concepts": [
+   "Mortality Risk",
+   "Risk Diversification"
+  ],
+  "code": "3a",
+  "difficulty": "hard",
+  "skip": "stem lost in conversion: every question part, which survives only inside the explanation"
+ },
+ "ila201i-ilalfmc-2021s-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021s-q7": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2021s-q8": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021s-q10": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021s-q11": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021f-q1": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency",
+   "Embedded Value"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021f-q2": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Capital Adequacy",
+   "Regulatory Capital",
+   "Rating Agency"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2021f-q5": {
+  "topic": "Investment Income Tax",
+  "concepts": [
+   "Investment Income Tax",
+   "Life Insurance Company Taxation"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021f-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2021f-q8": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2021f-q9": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2021f-q10": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Mortality Risk"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2022s-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022s-q4": {
+  "topic": "Valuation Principle",
+  "concepts": [
+   "Valuation Principle",
+   "Annuity Contract",
+   "Mortality Risk"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022s-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022s-q7": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Life Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2022s-q8": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022s-q9": {
+  "topic": "Life Insurance Company Taxation",
+  "concepts": [
+   "Life Insurance Company Taxation",
+   "Policyholder Taxation",
+   "Policyholder Dividend"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022s-q10": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value"
+  ],
+  "code": "4e",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2022s-q11": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Annuity Contract",
+   "Longevity Risk"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022f-q7": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Life Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2022f-q8": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2022f-q10": {
+  "topic": "Life Insurance Company Taxation",
+  "concepts": [
+   "Life Insurance Company Taxation"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2022f-q11": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Mortality Risk",
+   "Risk Diversification"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2023s-q1": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA",
+   "Economic Capital",
+   "Capital Adequacy"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2023s-q2": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2023s-q5": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Capital Adequacy",
+   "ORSA"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2023s-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Regulatory Capital"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2023s-q7": {
+  "topic": "Policyholder Taxation",
+  "concepts": [
+   "Policyholder Taxation"
+  ],
+  "code": "4d",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2023s-q9": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2023f-q3": {
+  "topic": "Investment Income Tax",
+  "concepts": [
+   "Investment Income Tax",
+   "Life Insurance Company Taxation"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2023f-q4": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2023f-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Investment Income Tax"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2023f-q8": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Capital Adequacy",
+   "ORSA"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024s-q2": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2024s-q3": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Diversification"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024s-q4": {
+  "topic": "Life Insurance Company Taxation",
+  "concepts": [
+   "Life Insurance Company Taxation"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2024s-q5": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "IFRS 17"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024s-q6": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "IFRS 17"
+  ],
+  "code": "4e",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024s-q7": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024s-q8": {
+  "topic": "Life Insurance",
+  "concepts": [
+   "Life Insurance",
+   "Policyholder Dividend"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2024s-q9": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Regulatory Capital"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2024f-q2": {
+  "topic": "Mortality Risk",
+  "concepts": [
+   "Mortality Risk",
+   "Life Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
+ },
+ "ila201i-ilalfmc-2024f-q3": {
+  "topic": "Capital Adequacy",
+  "concepts": [
+   "Capital Adequacy",
+   "Economic Capital",
+   "ORSA",
+   "Regulatory Capital"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024f-q4": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Capital Adequacy"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201i-ilalfmc-2024f-q5": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024f-q6": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201i-ilalfmc-2024f-q7": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "IFRS 17"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ }
+}

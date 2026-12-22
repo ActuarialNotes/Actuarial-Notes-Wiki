@@ -1,0 +1,86 @@
+---
+id: "inv201-qfiqf-2024s-q5"
+exam: "Exam INV-201"
+originally_exam: "Exam QFIQF"
+topic: "Market Price of Risk"
+learning_objective: "Valuation of Derivatives"
+difficulty: hard
+type: multi-part
+year: 2024
+session: Spring
+wiki_link:
+  - Concepts/Market+Price+of+Risk
+  - Concepts/Stochastic+Differential+Equation
+  - Concepts/Itō's+Lemma
+points: 0
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4482a869e317747745b9105ebe41b116c7a3ee9d1bdcbda6b5eb1dbd52e420bd
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-inv-201/inv201-qfiqf-2024s-q5.md
+---
+
+The Vasicek model of interest rates is
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-1.png)
+
+## Part a
+
+Show that
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-2.png)
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-3.png)
+
+### Explanation
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-4.png)
+
+### Examiner Report
+
+Most Candidates successfully derived the formulas of the expectation and variance.
+
+## Part b
+
+Determine the market price of interest risk.
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-5.png)
+
+### Explanation
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-6.png)
+
+### Examiner Report
+
+Most candidates successfully identified the formula of market price.
+
+## Part c
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-7.png)
+
+### Explanation
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-8.png)
+
+### Examiner Report
+
+Less than half of the candidates successfully identified the diffusion term in the risk-neutral process and calculated correctly. Candidates earned partial credits if they can identify the correct formula or claim the correct drift term.
+
+## Part d
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-9.png)
+
+### Explanation
+
+From part (d)
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-10.png)
+
+### Examiner Report
+
+Few candidates preformed perfectly in this part by using the correct equation to move from risk-neutral process to real-world process. Candidates earned partial credits if they can state the drift term didn't change from part (c).

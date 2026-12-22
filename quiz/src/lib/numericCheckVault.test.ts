@@ -17,6 +17,8 @@ import { answerTargets, checkNumericAnswer, isCalculationPart } from './numericC
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const QUESTIONS_DIR = path.join(REPO_ROOT, 'questions')
 
+const CURATED_ID = /^[a-z]+\d{3}[a-z]?-[a-z]+-\d{4}[sf]-q\d/
+
 function freeEntryParts(): { id: string; part: Part }[] {
   const out: { id: string; part: Part }[] = []
   for (const dir of readdirSync(QUESTIONS_DIR, { withFileTypes: true })) {
@@ -54,11 +56,17 @@ describe('the numeric answer check, over the question bank', () => {
   it('reads a figure for most keyed parts and most unkeyed calculations', () => {
     const keyed = parts.filter(p => p.part.answer !== '')
     const keyedChecked = keyed.filter(p => answerTargets(p.part)?.source === 'answer')
-    const calculations = parts.filter(p => p.part.answer === '' && isCalculationPart(p.part))
+    const all = parts.filter(p => p.part.answer === '' && isCalculationPart(p.part))
+    // The FSA courses' curated questions: the SOA often answers one with a whole
+    // table, a picture of its algebra or a workbook, which has no last figure to read.
+    const curated = all.filter(p => CURATED_ID.test(p.id))
+    const calculations = all.filter(p => !CURATED_ID.test(p.id))
     const calculationsChecked = calculations.filter(p => answerTargets(p.part)?.source === 'sample')
     // 196 of 277 and 1,251 of 1,318 when this was written (2026-11-08). The
     // keyed parts left are prose answers ("Use the BF method") and tables.
     expect(keyedChecked.length / keyed.length).toBeGreaterThan(0.6)
     expect(calculationsChecked.length / calculations.length).toBeGreaterThan(0.85)
+    // 801 of 1,223 when they were converted (2026-12-22).
+    expect(curated.filter(p => answerTargets(p.part)?.source === 'sample').length / curated.length).toBeGreaterThan(0.6)
   })
 })

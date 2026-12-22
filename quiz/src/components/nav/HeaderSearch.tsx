@@ -13,6 +13,7 @@ import { bankLabelFor } from '@/lib/examIds'
 import { examDisplayName } from '@/lib/wikiRoutes'
 import { SEARCH_NO_FOCUS, SEARCH_PATH, headerSearchHref, opensWithoutFocus, searchOverState } from '@/lib/searchContext'
 import { cn } from '@/lib/utils'
+import { inkToolTile } from '@/components/ui/ink'
 import { openPageSearch } from '@/stores/pageSearch'
 
 /** The id of the search's own field, which a press on the search itself goes to. */
@@ -76,6 +77,30 @@ export function SearchButton({ className }: { className?: string }) {
         <SearchIcon className="h-[22px] w-[22px]" strokeWidth={2.2} aria-hidden="true" />
       </Link>
     </span>
+  )
+}
+
+/**
+ * The search as a labelled tool in a page's own top row on a wide screen,
+ * beside the page's other tools (the Quiz screen's Info). Below lg the
+ * magnifier (`SearchButton`) is already in that row.
+ */
+export function SearchTile() {
+  const { to, state, onClick } = useHeaderSearch()
+  return (
+    <Link
+      to={to}
+      state={state}
+      onClick={onClick}
+      aria-label="Search"
+      title="Search"
+      data-sound="none"
+      data-testid="header-search-tile"
+      className={inkToolTile(false, 'max-lg:hidden')}
+    >
+      <SearchIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+      <span aria-hidden="true">Search</span>
+    </Link>
   )
 }
 

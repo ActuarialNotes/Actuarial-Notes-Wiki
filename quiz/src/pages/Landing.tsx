@@ -66,6 +66,7 @@ import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { SearchTile } from '@/components/nav/HeaderSearch'
 import { PracticeBack, PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
@@ -633,6 +634,7 @@ export default function Landing() {
             className={TOP_ROW_EDGES}
             desk
           >
+            <SearchTile />
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}

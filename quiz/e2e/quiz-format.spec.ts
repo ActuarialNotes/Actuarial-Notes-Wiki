@@ -181,6 +181,10 @@ test.describe('practice home', () => {
     await expect(overlay).toHaveCount(0)
     await expect(page).toHaveURL(/\/practice\/quiz\?topic=Exam(%20|\+)5$/)
     await expect(page.getByTestId('practice')).toBeVisible()
+    // The Search tool beside Info opens the same search.
+    await page.getByTestId('header-search-tile').click()
+    await expect(page.getByTestId('search-overlay')).toBeVisible()
+    await expect(page).toHaveURL(/\/search\?tab=questions&exam=Exam(\+|%20)5/)
   })
 
   test('the page opens on the exam in focus, and an address that names another exam is a visit', async ({ page }) => {

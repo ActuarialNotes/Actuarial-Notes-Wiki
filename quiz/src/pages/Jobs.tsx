@@ -77,7 +77,7 @@ function bodyOf(examKey: string | null): string | null {
 const MAP_BUTTON_ON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-pick text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-/** A city's photo across the top of a popup, its credit small beneath it, linked to the file on Commons. */
+/** A city's photo across the top of its own list (never on a posting), its credit small beneath it, linked to the file on Commons. */
 function CityPhoto({ photo, city }: { photo: JobCityPhoto; city: string }) {
   return (
     <figure className="-mt-1 flex flex-col gap-1" data-testid="jobs-city-photo">
@@ -674,7 +674,7 @@ function YourExams({ job, fit, exams }: { job: JobPosting; fit: JobFit; exams: R
 }
 
 /**
- * One posting, in the list's place: the city, who it is from, the reader's
+ * One posting, in the list's place: who it is from, the reader's
  * exams against it, what its words ask for, and the way out as the one filled
  * button at the foot. Back from the source, the reader is asked whether they
  * applied. Nothing here is more than the feed keeps (docs/jobs.md).
@@ -687,8 +687,6 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
   const now = useMemo(() => new Date(), [])
   const [ask, setAsk] = useState(false)
   const from = postingFrom(job, sources)
-  const city = job.places[0]?.label ?? null
-  const photo = city ? cityPhoto(city) : null
   const pieces = gone ? [] : tagPieces(job.tags)
   const area = !gone && job.tags.area ? AREA_LABEL[job.tags.area] : null
   // "2+ exams", then the exams it names ("Exam 6" names no one guide, so it stays text).
@@ -717,7 +715,6 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
       </div>
       {/* Children keep their height: a flex child with overflow-hidden (the facts card) would otherwise be squeezed to fit. */}
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4 [&>*]:shrink-0" data-sheet-scroll>
-        {photo && city && <CityPhoto photo={photo} city={city} />}
         <div className="flex items-start gap-3" data-testid="job-page">
           <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-0.5">

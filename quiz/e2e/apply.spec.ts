@@ -149,7 +149,7 @@ test.describe('apply', () => {
     await expect(page).toHaveURL(/job=a/)
     const job = page.getByTestId('job-detail')
     await expect(job.getByTestId('job-page')).toContainText('Acme Insurance')
-    await expect(job.getByTestId('jobs-city-photo')).toBeVisible()
+    await expect(job.getByTestId('jobs-city-photo')).toHaveCount(0)
     await expect(job.getByRole('link', { name: 'ACAS' })).toHaveAttribute('href', /\/wiki\/concept\/Associate\+of\+the\+Casualty/)
     await expect(job.getByTestId('job-posting-link')).toHaveAttribute('href', 'https://careers.casact.org/jobs/1')
     await expect(job.getByTestId('job-posting-link')).toHaveAttribute('target', '_blank')

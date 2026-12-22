@@ -231,7 +231,7 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   on one line (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", its fit (`fitLine`),
   and New, Applied or when it was posted. Its **bookmark** saves it.
 - A row opens the **posting** in the list's place (`?job=<id>`, so Back closes it and it can be
-  shared): the city's photo, the logo and title, a **Your exams** card (each exam the posting names
+  shared): the logo and title (no city photo: that is the city's own list's), a **Your exams** card (each exam the posting names
   as a pill, ticked when passed and dashed when not, the fit in words, and for the one left either *Study for Exam X*,
   its study guide, or *Add Exam X to your exams*, the exam switcher's Add flow), its facts as one
   outlined list (where, level, practice area, exams, credentials, posted), *Make a resume for this

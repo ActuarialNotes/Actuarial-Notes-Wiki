@@ -2,9 +2,10 @@
 // the way they publish, every location placed or left off the map. The
 // endpoint is plain JS, exercised from here the way passRate*.test.ts do theirs.
 import { describe, expect, it } from 'vitest'
-import { foldName, locate, parseAddress, parseLocation } from '../../api/_jobs/locate.js'
-import { READ_SOURCES, isActuarial, parseAdzuna, parseAshby, parseGreenhouse, parseJobPostingPage, parseLever, parseRmkPage, parseYmRss, readSource, sitemapIndexUrls, sitemapJobUrls } from '../../api/_jobs/sources.js'
+import { findCity, foldName, locate, parseAddress, parseLocation } from '../../api/_jobs/locate.js'
+import { READ_SOURCES, isActuarial, parseAdzuna, parseAshby, parseGreenhouse, parseJobPostingPage, parseLever, parseOracle, parseRmkPage, parseWorkdayPage, parseYmRss, readSource, robotsSitemaps, sitemapIndexUrls, sitemapJobUrls } from '../../api/_jobs/sources.js'
 import { assemble, cacheControl } from '../../api/jobs-feed.js'
+import { freshSnapshot, isSnapshot, keptPostings } from '../../api/_jobs/snapshot.js'
 
 // The day the tests read a page on: a posting older than half a year is left out.
 const NOW = new Date('2026-12-21T12:00:00Z')
@@ -63,6 +64,39 @@ describe('locate', () => {
   it('folds names', () => {
     expect(foldName('St. Petersburg')).toBe(foldName('Saint Petersburg'))
     expect(foldName('Montréal')).toBe('montreal')
+  })
+})
+
+describe('findCity', () => {
+  const G: Record<string, [number, number]> = {
+    ...GAZ, 'US|NY|york': [4270, -7790], 'US|CT|hartford': [4176, -7268], 'US|OH|columbus': [3998, -8299], 'US|GA|columbus': [3249, -8494],
+    'FR||puteaux': [4888, 224], 'HK||hong kong': [2230, 11419], 'MY||kuala lumpur': [313, 10170], 'CA|QC|levis': [4680, -7118],
+    'US|WI|toronto': [4300, -9000], 'US|CA|los angeles': [3402, -11841], 'US|DC|washington dc': [3890, -7702],
+  }
+  const at = (office: string, slug: string, country: string) => findCity({ office, slug, country }, G)?.label ?? null
+  it('reads the city out of an office’s name, in the state the office or the address names', () => {
+    expect(at('Hartford - Tower', 'CT---Hartford', 'US')).toBe('Hartford, CT')
+    expect(at('Ohio - Columbus, One Nationwide Plaza', 'Ohio---Columbus', 'US')).toBe('Columbus, OH')
+    expect(at('CA LA-515 Flower Street', 'Los-Angeles-CA-USA', 'US')).toBe('Los Angeles, CA')
+    expect(at('Chicago or Washington, D.C.', 'Chicago-or-Washington-DC', 'US')).toBe('Washington, DC')
+    expect(at('Puteaux Bellini', 'Puteaux', 'FR')).toBe('Puteaux, France')
+    expect(at('Malaysia - KL Eco City', 'Malaysia---KL-Eco-City', 'MY')).toBe('Kuala Lumpur, Malaysia')
+    expect(at('HK-AIA Building (Group Office)', 'Hong-Kong-HK', 'HK')).toMatch(/^Hong Kong/)
+  })
+  it('never reads a city out of a state’s name', () => {
+    expect(at('New York', 'New-York', 'US')).toBe('New York, NY')
+    expect(at('1271 Avenue of the Americas, New York, NY, USA', 'New-York-NY-USA', 'US')).toBe('New York, NY')
+    expect(at('Midtown New York Office', 'NY-Midtown-New-York-Office', 'US')).toBe('New York, NY')
+  })
+  it('takes a city without its state only when one state has it', () => {
+    expect(at('Toronto - 18 York Street', 'Toronto', 'CA')).toBe('Toronto, ON')
+    expect(at('150, rue des Commandeurs Lévis', 'Lvis', 'CA')).toBe('Lévis, QC')
+    expect(at('Columbus', 'Columbus', 'US')).toBeNull()
+    expect(at('Hartford Building One', 'x', 'US')).toBeNull()
+  })
+  it('gives a remote office no city', () => {
+    expect(at('Remote - Hartford, CT', 'Remote', 'US')).toBeNull()
+    expect(at('Hartford', 'Remote-USA', 'US')).toBeNull()
   })
 })
 
@@ -219,8 +253,8 @@ describe('the sources', () => {
     const fetchFn = async (url: string) => { asked.push(url); return { ok: true, text: async () => JSON.stringify({ results: [{ id: '9', title: 'Actuary', redirect_url: 'https://www.adzuna.com/land/ad/9' }] }) } }
     expect(await readSource(source, { fetchFn, env: {} })).toEqual({ jobs: [], ok: true, skipped: true })
     expect(asked).toEqual([])
-    const read = await readSource({ ...source, countries: ['us'], pages: 1 }, { fetchFn, env: { ADZUNA_APP_ID: 'i', ADZUNA_APP_KEY: 'k' } })
-    expect(read.jobs.map((j: { id: string }) => j.id)).toEqual(['adzuna:9'])
+    const read = await readSource({ ...source, countries: ['us'], pages: {}, wait: 1 }, { fetchFn, env: { ADZUNA_APP_ID: 'i', ADZUNA_APP_KEY: 'k' } })
+    expect(new Set(read.jobs.map((j: { id: string }) => j.id))).toEqual(new Set(['adzuna:9']))
     expect(asked[0]).toContain('https://api.adzuna.com/v1/api/jobs/us/search/1?app_id=i&app_key=k')
   })
 
@@ -236,6 +270,56 @@ describe('the sources', () => {
     expect(read).toMatchObject({ ok: true, partial: false })
     expect(read.jobs.map((j: { title: string; employer: string }) => [j.title, j.employer])).toEqual([['Pricing Actuary', 'Acme']])
     expect(asked).not.toContain('https://c.acme.com/job/2/Underwriter')
+  })
+
+  const workdayPage = (title: string, office: string, req = 'R1') => `<script type="application/ld+json">${JSON.stringify({
+    '@type': 'JobPosting', title, datePosted: new Date().toISOString().slice(0, 10), identifier: { value: req }, jobLocationType: 'TELECOMMUTE',
+    jobLocation: { address: { addressLocality: office, addressCountry: 'United States of America' } }, description: 'ACAS preferred',
+  })}</script>`
+
+  it('reads a Workday posting: remote only where the office or the title says so, whatever the page flags', () => {
+    const source = { id: 'wd-acme', employer: 'Acme', kind: 'workday' }
+    const url = 'https://acme.wd1.myworkdayjobs.com/Careers/job/IL---Bloomington/Pricing-Actuary_R-54106-1'
+    const job = parseWorkdayPage(workdayPage('Pricing Actuary', 'Bloomington HQ'), url, source)!
+    expect(job).toMatchObject({ id: 'wd-acme:R-54106', employer: 'Acme', remote: false, tags: { designations: ['ACAS'] } })
+    expect(assemble([{ jobs: [job] }], GAZ)[0]).toMatchObject({ location: 'Bloomington, IL', places: [{ label: 'Bloomington, IL' }] })
+    expect(parseWorkdayPage(workdayPage('Pricing Actuary', 'Remote USA'), url, source)!.remote).toBe(true)
+    // A closed posting's page is still there, with nothing in it.
+    expect(parseWorkdayPage('<script>postingAvailable: false</script>', url, source)).toBeNull()
+  })
+
+  it('reads the sitemaps a robots.txt names, not one an employer marks confidential', () => {
+    expect(robotsSitemaps('Sitemap: https://a.com/Careers/siteMap.xml\nSitemap: https://a.com/Acme_Confidential/siteMap.xml\nUser-agent: *')).toEqual(['https://a.com/Careers/siteMap.xml'])
+  })
+
+  it('reads a Workday employer off its sitemaps and the addresses known before, waiting when told to', async () => {
+    const host = 'https://acme.wd1.myworkdayjobs.com'
+    const pages: Record<string, string> = {
+      [`${host}/robots.txt`]: `Sitemap: ${host}/Careers/siteMap.xml`,
+      [`${host}/Careers/siteMap.xml`]: `<urlset><url><loc>${host}/Careers/job/NY/Actuary_R1</loc></url><url><loc>${host}/Careers/job/NY/Clerk_R2</loc></url><url><loc>${host}/Careers/job/NY/Actuary-II_R5</loc></url></urlset>`,
+      [`${host}/Careers/job/NY/Actuary_R1`]: workdayPage('Actuary', 'New York, NY'),
+      [`${host}/Careers/job/NY/Old-Actuary_R3`]: workdayPage('Old Actuary', 'New York, NY', 'R3'),
+    }
+    let refused = false
+    const fetchFn = async (url: string) => {
+      if (url.endsWith('siteMap.xml') && !refused) { refused = true; return { ok: false, status: 429, text: async () => '' } }
+      return { ok: url in pages, status: url.endsWith('_R5') ? 403 : 404, text: async () => pages[url] }
+    }
+    const read = await readSource({ id: 'wd-acme', employer: 'Acme', kind: 'workday', tenant: 'acme.wd1', gap: 1 }, { fetchFn, known: [`${host}/Careers/job/NY/Old-Actuary_R3`, `${host}/Careers/job/NY/Gone-Actuary_R4`] })
+    expect(read.ok).toBe(true)
+    expect(read.jobs.map((j: { id: string }) => j.id).sort()).toEqual(['wd-acme:R1', 'wd-acme:R3'])
+    // Refused, not gone: it may still be up. The one that answered 404 is gone.
+    expect(read.failed).toEqual([`${host}/Careers/job/NY/Actuary-II_R5`])
+  })
+
+  it('reads an Oracle Recruiting search: its link, every office, a city that is its own country', () => {
+    const source = { id: 'acme', employer: 'Acme', host: 'x.fa.ocs.oraclecloud.com', siteNumber: 'CX_1' }
+    const req = { Id: '7', Title: 'Reserving Actuary', PostedDate: '2026-12-10', PrimaryLocation: 'Singapore, Singapore', WorkplaceTypeCode: 'ORA_HYBRID', secondaryLocations: [{ Name: 'London, England, United Kingdom' }] }
+    expect(parseOracle(req, { ExternalDescriptionStr: 'FCAS' }, source, NOW)).toMatchObject({
+      id: 'acme:7', url: 'https://x.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/7', posted: '2026-12-10', remote: false,
+      parts: [{ city: 'Singapore', country: 'SG' }, { city: 'London', country: 'GB' }], tags: { designations: ['FCAS'] },
+    })
+    expect(parseOracle({ ...req, Title: 'Underwriter' }, null, source, NOW)).toBeNull()
   })
 
   it('names every source once, and an employer for every site that is not a recruiter’s', () => {
@@ -300,5 +384,32 @@ describe('cacheControl', () => {
   })
   it('keeps a failure briefly', () => {
     expect(cacheControl([{ ok: false }, { ok: false }])).toMatch(/s-maxage=120$/)
+  })
+})
+
+describe('the daily list', () => {
+  const now = Date.parse('2026-12-21T12:00:00Z')
+  const job = (id: string, source: string, title = id) => ({ id, source, title, employer: 'Acme', location: null, url: `https://x/${id}`, places: [] })
+  const snapshot = { jobs: [job('a:1', 'a'), job('b:1', 'b'), job('b:2', 'b'), job('c:1', 'c')], asOf: '2026-12-20T12:00:00Z',
+    sources: [{ id: 'a' }, { id: 'b' }, { id: 'c', readAt: '2026-12-10T12:00:00Z' }] }
+
+  it('keeps what could not be read today, for a week, and nothing that was read and is gone', () => {
+    const kept = (results: object[], jobs: object[] = []) => keptPostings(snapshot, results as never, jobs as never, now).map((j: { id: string }) => j.id)
+    expect(kept([{ source: { id: 'a' }, ok: true }, { source: { id: 'b' }, ok: true, failed: ['https://x/b:2'] }])).toEqual(['b:2'])
+    expect(kept([{ source: { id: 'a' }, ok: false }])).toEqual(['a:1'])
+    expect(kept([{ source: { id: 'a' }, ok: false }], [job('a:1', 'a')])).toEqual([])
+    // Down since the tenth: its postings go.
+    expect(kept([{ source: { id: 'c' }, ok: false }])).toEqual([])
+    expect(keptPostings(null, [], [], now)).toEqual([])
+  })
+
+  it('is served while it is recent, and passed over when it is old, missing or not a list', async () => {
+    const answer = (json: unknown, ok = true) => ({ now, fetchFn: async () => ({ ok, json: async () => json }) as never })
+    expect(await freshSnapshot(answer(snapshot))).toEqual(snapshot)
+    expect(await freshSnapshot(answer({ ...snapshot, asOf: '2026-12-17T12:00:00Z' }))).toBeNull()
+    expect(await freshSnapshot(answer(snapshot, false))).toBeNull()
+    expect(await freshSnapshot(answer({ jobs: [] }))).toBeNull()
+    expect(await freshSnapshot({ now, fetchFn: async () => { throw new Error('down') } })).toBeNull()
+    expect(isSnapshot(snapshot)).toBe(true)
   })
 })

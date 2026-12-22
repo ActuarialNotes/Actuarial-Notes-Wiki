@@ -29,9 +29,9 @@ describe('city photos', () => {
 })
 
 describe('logos', () => {
-  it('has a logo file for every board the feed reads, and for the recruiter', () => {
+  it('has a file for every logo, each a board the feed reads; a board with none gets a monogram', () => {
     const boards = SOURCES.flatMap((s: { boards?: Record<string, unknown> }) => Object.keys(s.boards ?? {}))
-    expect(Object.keys(BOARD_LOGOS).sort()).toEqual([...boards].sort())
+    expect(Object.keys(BOARD_LOGOS).filter(b => !boards.includes(b))).toEqual([])
     for (const src of [...Object.values(BOARD_LOGOS), ...Object.values(SOURCE_LOGOS)]) expect(existsSync(join(PUBLIC, src))).toBe(true)
     // A PNG, not a page an icon URL answered with.
     for (const src of Object.values(BOARD_LOGOS)) expect(readFileSync(join(PUBLIC, src)).subarray(1, 4).toString()).toBe('PNG')

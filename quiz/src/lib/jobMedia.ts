@@ -56,6 +56,7 @@ export const BOARD_LOGOS: Readonly<Record<string, string>> = {
   openly: `${LOGO}/openly.png`,
   ladder: `${LOGO}/ladder.png`,
   bestow: `${LOGO}/bestow.png`,
+  shepherd: `${LOGO}/shepherd.png`,
 }
 
 /** A recruiter's logo, by its source id: its postings name no employer. */

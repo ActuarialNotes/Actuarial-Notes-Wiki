@@ -7,9 +7,9 @@
 // its own words. `jobPlaces.test.ts` holds every entry to the shape.
 //
 // The employers are their own Workday job searches, opened on actuarial roles
-// (the research doc's "Where the jobs are", 2026-12-19); the map can't read
-// them, since Workday answers anything but a browser with a bot check, so they
-// are links (docs/jobs.md).
+// (the research doc's "Where the jobs are", 2026-12-19). The map reads these
+// employers off the sitemaps Workday publishes; the search itself answers
+// anything but a browser with a bot check, so it is a link (docs/jobs.md).
 //
 // The societies outside North America (the Philippines, Singapore, Hong Kong,
 // India, South Africa), Actuary List and SA3 were added on 2026-12-20 from the

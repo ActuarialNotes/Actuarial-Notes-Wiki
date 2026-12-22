@@ -13,9 +13,10 @@ actuarial work (`isActuarial`: actuar-, and Actuaire, Aktuar, Attuario, Atuário
 
 With no list from the last three days, `/api/jobs-feed` reads the sources itself, less the `daily`
 ones, and caches the result at the edge for six hours. A read that ran out of time or lost a source
-is cached for fifteen minutes instead (`cacheControl`), and still served stale while the next one runs, so no reader waits a read out.
-The function is given a minute (`maxDuration` in `quiz/vercel.json`) and stops reading at 45
-seconds.
+or some of its pages is cached for fifteen minutes instead (`cacheControl`), and still served stale while the next one runs.
+A deployment empties that cache, so the first reader after one waits the read out: it stops at 12 seconds
+(`BUDGET_MS`) with what it has, about 630 postings. At 45 seconds, until 2026-12-22, the page sat on its
+loading mark for up to 38.
 
 Widened 2026-12-21, from about 90 postings to about 570 (the day's count), by reading employers'
 own careers sites; widened again 2026-12-22 to 888 from 211 sources, by reading employers on Workday

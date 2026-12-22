@@ -18,7 +18,7 @@ export function isSnapshot(json) {
 /** The daily job's list, or null when there is none, it can't be read or it is over three days old. */
 export async function freshSnapshot({ fetchFn = fetch, now = Date.now(), url = SNAPSHOT_URL } = {}) {
   try {
-    const res = await fetchFn(url, { signal: AbortSignal.timeout(8000) })
+    const res = await fetchFn(url, { signal: AbortSignal.timeout(5000) })
     if (!res.ok) return null
     const json = await res.json()
     return isSnapshot(json) && now - Date.parse(json.asOf) < FRESH_MS ? json : null

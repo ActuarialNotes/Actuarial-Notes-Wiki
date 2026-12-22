@@ -5,7 +5,7 @@
 // The list is made once a day by .github/workflows/jobs-snapshot.yml
 // (scripts/jobs-snapshot.mjs), which has the time to read every source, and
 // this function hands it on (api/_jobs/snapshot.js). With no list from the last
-// three days it reads the sources itself, as many as fit in a minute.
+// three days it reads the sources itself, as many as fit in twelve seconds.
 //
 //   GET /api/jobs-feed
 //   → { jobs: [{ id, title, employer, source, url, posted, location,
@@ -41,13 +41,13 @@ const CACHE_FAILED = 'public, max-age=0, s-maxage=120'
 /** How long the edge keeps this answer: long only when every source was read whole. */
 export function cacheControl(results) {
   if (!results.some(r => r.ok)) return CACHE_FAILED
-  if (results.some(r => !r.ok || r.partial)) return CACHE_INCOMPLETE
+  if (results.some(r => !r.ok || r.partial || r.failed?.length)) return CACHE_INCOMPLETE
   return CACHE_FOUND
 }
-// The sources are many, and most are read a page at a time: the function is given a minute
-// (vercel.json, `maxDuration`) and stops reading well inside it. Readers never wait on it:
-// the edge answers from its copy and reads again behind it.
-const BUDGET_MS = 45000
+// After a deployment the edge has no copy, so a reader waits this read out: it stops
+// here with what it has, which is most of the list, and the next read follows in a
+// quarter of an hour.
+const BUDGET_MS = 12000
 
 /**
  * The postings of every source, placed, one per job. One job listed twice is

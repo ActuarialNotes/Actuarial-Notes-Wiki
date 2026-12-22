@@ -3,16 +3,17 @@
 // exam (the exam in focus, changed through the exam switcher in the top row) as
 // the reader's level squares, with the links between them.
 //
-// The top row holds the way back, the exam, Find and More; More keeps the two
-// options that change what is drawn (the whole vault, resource pages). The foot
-// says how much of the exam is learned. A concept tapped is centred, its links
+// The top row holds the way back, the exam, Find and More; More keeps the
+// options that change what is drawn (the whole vault, resource pages). Learning
+// order floats over the map's bottom left corner, and the foot is the learning
+// objectives' chips. A concept tapped is centred, its links
 // lit and its neighbours named, and one card at the foot names it with Read and
 // Practice. The view, the resources layer and the selected node ride the URL.
 
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Layers, ListOrdered, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Layers, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -42,7 +43,6 @@ import {
   graphGroups,
   groupIndex,
   isLearned,
-  levelCounts,
   nodeKind,
   nodeName,
   nodeTitle,
@@ -260,19 +260,6 @@ export default function KnowledgeGraph() {
     if (!first) update(p => { for (const k of ['exams', 'scope', 'node', 'group', 'order', 'objectives', 'add']) p.delete(k) })
   }, [activeKey, update])
 
-  // ─── What the foot says ───────────────────────────────────────────────────
-  const bar = useMemo(() => {
-    if (!exam) return null
-    const counted = focusGroup !== null
-      ? groups[focusGroup].nodes
-      : vault
-      ? nodes.filter(i => nodeKind(graph.paths[i]) === 'concept')
-      : [...new Set(exams.flatMap(e => [...e.nodes]))]
-    const c = levelCounts(counted, levels, graph.paths)
-    const total = counted.length
-    const pct = (n: number) => `${(n / total) * 100}%`
-    return { learned: total - c.new, total, w3: pct(c.level3), w2: pct(c.level2), w1: pct(c.level1 + c.forgotten) }
-  }, [exam, exams, vault, nodes, levels, groups, focusGroup])
   const pickGroup = (k: number | null) => update(p => { p.delete('node'); if (k === null) p.delete('group'); else p.set('group', String(k)) })
 
   // ─── The learning order (lib/learningOrder.ts): `?analyze=<measure>` ───────
@@ -459,6 +446,9 @@ export default function KnowledgeGraph() {
 
   const graphLabel = `Knowledge graph. ${levelSquaresSummary(nodes.filter(i => nodeKind(graph.paths[i]) === 'concept').map(i => levels[i]), 0)}`
 
+  // The learning objectives' chips, with nothing open over the map.
+  const showFoot = selected === null && !metric && !!exam && groups.length > 1
+
   if (restoreTo) return <Navigate to={`/wiki/graph?${restoreTo}`} replace />
 
   return (
@@ -514,21 +504,6 @@ export default function KnowledgeGraph() {
             // only when the graph shows another (a visit, or Exam P for a reader with none).
             desk={!!exam && exam.key !== activeKey}
           >
-            <button
-              type="button"
-              aria-pressed={metric !== null}
-              disabled={!showConcepts}
-              onClick={() => setMetric(metric ? null : FIRST_ORDER_METRIC)}
-              className={cn(
-                'flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                metric ? 'bg-pick text-pick-foreground' : 'hover:bg-foreground/[0.06]',
-                'disabled:pointer-events-none disabled:opacity-40',
-              )}
-              data-testid="knowledge-graph-analyze"
-            >
-              <ListOrdered className="h-5 w-5" aria-hidden />
-              <span className="sr-only sm:not-sr-only">Learning order</span>
-            </button>
             <button type="button" aria-label="Find a concept" className={TOP_BUTTON} onClick={() => setFinding(true)} data-testid="knowledge-graph-find-open">
               <Search className="h-5 w-5" aria-hidden />
             </button>
@@ -626,6 +601,23 @@ export default function KnowledgeGraph() {
           <button type="button" aria-label="Zoom out" className={cn(ROUND_BUTTON, 'border-t border-border')} onClick={() => canvas.current?.zoomOut()}><Minus className="h-5 w-5" /></button>
           <button type="button" aria-label="Fit to screen" className={cn(ROUND_BUTTON, 'border-t border-border')} onClick={() => canvas.current?.fit()}><Maximize2 className="h-4 w-4" /></button>
         </div>
+        {/* The screen's one filled button. The learning order's card and, on a phone, a concept's
+            card take its place. */}
+        {showConcepts && !metric && nodes.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setMetric(FIRST_ORDER_METRIC)}
+            className={cn(
+              'absolute left-4 h-[52px] items-center gap-2.5 rounded-full bg-pick pl-5 pr-6 text-base font-semibold text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+              showFoot ? 'bottom-4' : 'bottom-[max(1rem,env(safe-area-inset-bottom))]',
+              selected === null ? 'flex' : 'hidden lg:flex',
+            )}
+            data-testid="knowledge-graph-analyze"
+          >
+            <Waypoints className="h-5 w-5 shrink-0" aria-hidden />
+            Learning order
+          </button>
+        )}
         {selected === null && metric && order && (
           <OrderPanel
             metric={metric}
@@ -684,43 +676,30 @@ export default function KnowledgeGraph() {
         )}
       </div>
 
-      {selected === null && !metric && bar && exam && (
-        <div className="flex flex-col gap-2.5 border-t-[1.5px] border-foreground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6" data-testid="knowledge-graph-foot">
-          {groups.length > 1 && (
-            <div
-              role="radiogroup"
-              aria-label={vault ? 'Exams' : 'Learning objectives'}
-              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-6 sm:px-6"
-              data-testid="knowledge-graph-group-chips"
-            >
-              <button type="button" role="radio" aria-checked={focusGroup === null} className={cn(inkChip(focusGroup === null), 'shrink-0')} onClick={() => pickGroup(null)}>
-                All
+      {showFoot && (
+        <div className="border-t-[1.5px] border-foreground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-6" data-testid="knowledge-graph-foot">
+          <div
+            role="radiogroup"
+            aria-label={vault ? 'Exams' : 'Learning objectives'}
+            className="-mx-5 flex gap-2 overflow-x-auto px-5 sm:-mx-6 sm:px-6"
+            data-testid="knowledge-graph-group-chips"
+          >
+            <button type="button" role="radio" aria-checked={focusGroup === null} className={cn(inkChip(focusGroup === null), 'shrink-0')} onClick={() => pickGroup(null)}>
+              All
+            </button>
+            {groups.map((g, k) => (
+              <button
+                key={g.name}
+                type="button"
+                role="radio"
+                aria-checked={focusGroup === k}
+                className={cn(inkChip(focusGroup === k), 'shrink-0 whitespace-nowrap')}
+                onClick={() => pickGroup(focusGroup === k ? null : k)}
+                ref={focusGroup === k ? el => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
+              >
+                {g.name}
               </button>
-              {groups.map((g, k) => (
-                <button
-                  key={g.name}
-                  type="button"
-                  role="radio"
-                  aria-checked={focusGroup === k}
-                  className={cn(inkChip(focusGroup === k), 'shrink-0 whitespace-nowrap')}
-                  onClick={() => pickGroup(focusGroup === k ? null : k)}
-                  ref={focusGroup === k ? el => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
-                >
-                  {g.name}
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="flex items-baseline justify-between text-[15px]">
-            <span className="min-w-0 truncate font-bold">
-              Learned{focusGroup !== null && <span className="font-normal text-muted-foreground"> · {groups[focusGroup].name}{groups[focusGroup].weight ? ` (${groups[focusGroup].weight})` : ''}</span>}
-            </span>
-            <span className="tabular-nums" data-testid="knowledge-graph-headline">{bar.learned} of {bar.total}</span>
-          </div>
-          <div className="flex h-2.5 overflow-hidden rounded-full border-[1.5px] border-foreground" aria-hidden>
-            <span className="bg-foreground" style={{ width: bar.w3 }} />
-            <span className="bg-level-2" style={{ width: bar.w2 }} />
-            <span className="bg-level-1" style={{ width: bar.w1 }} />
+            ))}
           </div>
         </div>
       )}

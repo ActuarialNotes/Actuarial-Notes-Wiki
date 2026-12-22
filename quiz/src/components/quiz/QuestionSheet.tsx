@@ -350,12 +350,15 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       const v = api.current.getCellValue(row, column, { type: 'v' })
       if (onSelect.current(row, column) === 'pointed') return
       publishSelection(row, column, { m, v })
-      if (selection.row?.length === 2 && selection.column?.length === 2) {
+      if (selection.row?.[1] !== undefined && selection.column?.[1] !== undefined) {
         const rows = [...selection.row].sort((x, y) => x - y) as [number, number]
         const columns = [...selection.column].sort((x, y) => x - y) as [number, number]
         range.current = { row: rows, column: columns }
       } else {
         range.current = { row: [row, row], column: [column, column] }
+        // Fortune-sheet opens a sheet with half a range selected, which its
+        // name box reads as "A1:NaN". Select the cell whole, once it is done.
+        setTimeout(() => api.current?.setSelection(cellSelection(row, column)))
       }
       measureRef.current()
     },
@@ -852,7 +855,8 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
       <div
         ref={gridRef}
         className={cn('question-sheet-grid relative min-h-0 flex-1 overflow-hidden', keypadOn && 'question-sheet-keypad', narrow && 'question-sheet-phone')}
-        style={{ colorScheme: 'light' }}
+        // The grid is light in either theme, so its labels can't take the page's white.
+        style={{ colorScheme: 'light', color: '#000' }}
       >
         <Workbook
           key={`${question.id}:${resetCount}`}

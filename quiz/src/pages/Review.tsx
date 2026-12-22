@@ -16,10 +16,12 @@ import { LEVEL_SQUARE_LOOK, LEVEL_SQUARE_NEXT_FILL, levelSquareLabel } from '@/l
 import { CheckMark } from '@/components/CheckMark'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { motionAllowed } from '@/lib/viewTransition'
-import { ResultsBar } from '@/components/session/SessionProgress'
+import { ResultsBar, SessionProgress } from '@/components/session/SessionProgress'
 import { SyllabusGain } from '@/components/session/SyllabusGain'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { formatScore, quizPoints, scoredQuestions } from '@/lib/quizScore'
+import { formatScore, questionPoints, quizPoints, scoredQuestions } from '@/lib/quizScore'
+import { questionCredit } from '@/lib/parser'
+import { inkChip } from '@/components/ui/ink'
 import { Button } from '@/components/ui/button'
 import type { MasteryState } from '@/lib/mastery'
 import { buildMasteryLookup, resolveConceptState, slugForLink } from '@/lib/conceptMatch'
@@ -36,7 +38,7 @@ import { useSubscription } from '@/hooks/useSubscription'
 import { PracticeExamDebrief } from '@/components/session/PracticeExamDebrief'
 import { GuestSavePrompt } from '@/components/GuestSavePrompt'
 import { markGuestSavePromptAsked, readGuestSavePromptAsked, shouldAskGuestToSave } from '@/lib/guestSavePrompt'
-import { ANSWER_LABEL } from '@/lib/answerState'
+import { ANSWER_LABEL, type AnswerState } from '@/lib/answerState'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { syllabusForBank } from '@/lib/practiceExam'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -59,6 +61,13 @@ import {
   CONCEPT_FILL_MS,
   CONCEPT_TICK_AFTER_MS,
   type FixRow,
+  defaultQuestionsFilter,
+  pointsLabel,
+  questionsChips,
+  questionsShown,
+  stepReview,
+  type QuestionsFilter,
+  type ReviewWalk,
 } from '@/lib/sessionResults'
 import { playSound } from '@/lib/soundEngine'
 import { readStickers } from '@/lib/stickerStore'
@@ -66,7 +75,7 @@ import type { Question } from '@/lib/parser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { StickyFoot } from '@/components/ui/StickyFoot'
-import { PopupFoot } from '@/components/ui/Popup'
+import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 import { FIX_PARAM } from '@/lib/sessionSteps'
@@ -211,10 +220,10 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   // Holds the streak and Rewards until the level-up ceremony (if any) has been
   // closed, so they play one after another rather than stacking.
   const [levelUpsDone, setLevelUpsDone] = useState(false)
-  // The row whose solution is open, by question id.
-  const [openRow, setOpenRow] = useState<string | null>(null)
-  // The questions answered right, unfolded.
-  const [showRight, setShowRight] = useState(false)
+  // The Questions list's chip, once the reader picks one (else its default).
+  const [pickedFilter, setPickedFilter] = useState<QuestionsFilter | null>(null)
+  // The question open in the review popup, and the list it steps through.
+  const [walk, setWalk] = useState<ReviewWalk | null>(null)
   const syncingRef = useRef(false)
   // The guest save prompt — asked once, after the celebrations have played.
   const [celebrationsDone, setCelebrationsDone] = useState(false)
@@ -359,7 +368,13 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const counts = answerCounts(states)
   const groups = segmentGroups(session.questions.length, session.steps)
   const fixRows = resultRows(session.questions, states, toFix)
-  const rightRows = resultRows(session.questions, states, state => state === 'correct')
+  // Every question, in the order asked, and the ones the chip shows.
+  const allRows = resultRows(session.questions, states, () => true)
+  const chips = questionsChips(states)
+  const filter = pickedFilter ?? defaultQuestionsFilter(states)
+  const shownRows = questionsShown(allRows, filter)
+  const rowPoints = (q: Question) =>
+    pointsLabel(questionPoints(q) * questionCredit(q, session.responses[q.id]?.chosen, manualGrades), questionPoints(q))
 
   // Level-ups the quiz produced. Every one is a row under "Levelled up" and a
   // card in the full-screen ceremony (lib/sessionResults.ts).
@@ -451,7 +466,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const scoreUnit = points.unitPoints ? '' : ' points'
 
   const solution = (row: FixRow<Question>) => (
-    <div className="pb-6 pt-2">
+    <div>
       <QuestionCard
         question={row.question}
         selectedAnswer={session.responses[row.question.id]?.chosen ?? null}
@@ -466,6 +481,45 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
       />
     </div>
   )
+
+  const questionsList = (
+    <section
+      aria-labelledby="results-questions"
+      data-testid="results-questions"
+      className={cn('flex flex-col', fixRows.length === 0 && 'border-t border-border pt-5')}
+    >
+      <h2 id="results-questions" className="mb-2 text-lg font-bold">Questions</h2>
+      {fixRows.length > 0 && <FixUnderlines rows={fixRows.length} ready={!isPast && celebrationsReady && celebrationsDone} />}
+      {chips.length > 0 && (
+        <div role="radiogroup" aria-label="Show" className="mb-2 flex flex-wrap gap-2">
+          {chips.map(chip => (
+            <button
+              key={chip.filter}
+              type="button"
+              role="radio"
+              aria-checked={filter === chip.filter}
+              onClick={() => setPickedFilter(chip.filter)}
+              className={inkChip(filter === chip.filter)}
+            >
+              {chip.label} <span className="tabular-nums">{chip.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <ul>
+        {shownRows.map(row => (
+          <QuestionRow
+            key={row.question.id}
+            row={row}
+            points={rowPoints(row.question)}
+            onOpen={() => setWalk({ list: shownRows.map(r => r.index), current: row.index })}
+          />
+        ))}
+      </ul>
+    </section>
+  )
+
+  const walkRow = walk ? allRows.find(row => row.index === walk.current) ?? null : null
 
   return (
     <>
@@ -532,7 +586,12 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">{formatScore(points.earned)}</span>
           <span className="text-[22px] font-medium">of {formatScore(points.possible)}{scoreUnit}</span>
         </h1>
-        <ResultsBar states={states} groups={groups} label={countsLabel(counts)} />
+        <ResultsBar
+          states={states}
+          groups={groups}
+          label={countsLabel(counts)}
+          onOpen={index => setWalk({ list: allRows.map(row => row.index), current: index })}
+        />
         <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
           {(['correct', 'incorrect', 'partial', 'unanswered'] as const)
             .filter(state => counts[state] > 0 || state === 'correct')
@@ -558,25 +617,10 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         />
       )}
 
-      {/* 3: what to fix. Its button, the screen's one filled one, is in the foot. */}
-      {fixRows.length > 0 && (
-        <section aria-labelledby="results-to-fix" className="flex flex-col">
-          <h2 id="results-to-fix" className="mb-1 text-lg font-bold">To fix</h2>
-          <FixUnderlines rows={fixRows.length} ready={!isPast && celebrationsReady && celebrationsDone} />
-          <ul>
-            {fixRows.map(row => (
-              <ResultRow
-                key={row.question.id}
-                row={row}
-                open={openRow === row.question.id}
-                onToggle={() => setOpenRow(id => (id === row.question.id ? null : row.question.id))}
-              >
-                {solution(row)}
-              </ResultRow>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* 3: every question, numbered, each opening in the review popup. With
+          something to fix it leads, on To fix; a quiz with nothing to fix
+          lists them after the concepts. */}
+      {fixRows.length > 0 && questionsList}
 
       {/* 4: where each concept stands (or, for an older session, what levelled
           up), and the syllabus with the gain. */}
@@ -613,35 +657,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         </section>
       )}
 
-      {/* 5: the questions answered right, folded under one row. */}
-      {fixRows.length > 0 && rightRows.length > 0 && (
-        <section aria-label="Answered correctly" className="border-t border-border">
-          <button
-            type="button"
-            aria-expanded={showRight}
-            onClick={() => setShowRight(v => !v)}
-            className="flex h-[52px] w-full items-center gap-3 text-left text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
-          >
-            <AnswerDot state="correct" decorative />
-            <span className="flex-1">{rightRows.length} correct</span>
-            <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 transition-transform', showRight && 'rotate-180')} />
-          </button>
-          {showRight && (
-            <ul>
-              {rightRows.map(row => (
-                <ResultRow
-                  key={row.question.id}
-                  row={row}
-                  open={openRow === row.question.id}
-                  onToggle={() => setOpenRow(id => (id === row.question.id ? null : row.question.id))}
-                >
-                  {solution(row)}
-                </ResultRow>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
+      {fixRows.length === 0 && questionsList}
 
       {/* 6: the foot, held at the bottom while the solutions above it open:
           Fix these N when there is something to fix, with the way back after
@@ -662,34 +678,133 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
         ))}
     </div>
     </div>
+    {walk && walkRow && (
+      <ReviewPopup
+        walk={walk}
+        row={walkRow}
+        states={states}
+        total={session.questions.length}
+        points={rowPoints(walkRow.question)}
+        onWalk={setWalk}
+        onClose={() => setWalk(null)}
+      >
+        {solution(walkRow)}
+      </ReviewPopup>
+    )}
     </>
   )
 }
 
-/** One question on the results: its dot, its concept and one line of it; a tap opens the solution under it. */
-function ResultRow({ row, open, onToggle, children }: {
+/** One question on the results: its number, dot, concept, one line of it and its points; a tap opens it in the review popup. */
+function QuestionRow({ row, points, onOpen }: {
   row: FixRow<Question>
-  open: boolean
-  onToggle: () => void
-  children: React.ReactNode
+  points: string
+  onOpen: () => void
 }) {
   return (
     <li className="border-b border-border last:border-b-0">
       <button
         type="button"
-        aria-expanded={open}
-        onClick={onToggle}
+        onClick={onOpen}
+        aria-label={`Question ${row.index + 1}, ${ANSWER_LABEL[row.state].toLowerCase()}: ${row.concept}`}
         className="flex min-h-[64px] w-full items-center gap-3 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
       >
-        <AnswerDot state={row.state} />
+        <span className="w-6 shrink-0 text-right text-[15px] font-semibold tabular-nums">{row.index + 1}</span>
+        <AnswerDot state={row.state} decorative />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-base font-semibold">{row.concept}</span>
           <span className="truncate text-[15px]">{row.line}</span>
         </span>
-        <ChevronRight aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-90')} />
+        <span className="shrink-0 text-[14px] tabular-nums">{points}</span>
+        <ChevronRight aria-hidden="true" strokeWidth={2.5} className="h-4 w-4 shrink-0" />
       </button>
-      {open && children}
     </li>
+  )
+}
+
+/**
+ * One question of the quiz, over the results: the reader's answer, the right
+ * one and the explanation, with Previous and Next through the list it was
+ * opened from, and a bar of that list to jump along.
+ */
+function ReviewPopup({ walk, row, states, total, points, onWalk, onClose, children }: {
+  walk: ReviewWalk
+  row: FixRow<Question>
+  states: readonly AnswerState[]
+  total: number
+  points: string
+  onWalk: (walk: ReviewWalk) => void
+  onClose: () => void
+  children: ReactNode
+}) {
+  const previous = stepReview(walk, -1)
+  const next = stepReview(walk, 1)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  // A new question starts at its top.
+  const current = walk.current
+  useEffect(() => {
+    scrollRef.current?.closest('[role="dialog"]')?.scrollTo({ top: 0 })
+  }, [current])
+  // ← and → step, as through a quiz.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
+      const target = e.target as HTMLElement | null
+      if (target?.closest('input, textarea, select, [contenteditable="true"], [role="slider"]')) return
+      if (document.documentElement.dataset.conceptSplitOpen) return
+      const to = e.key === 'ArrowLeft' ? previous : e.key === 'ArrowRight' ? next : null
+      if (to) { e.preventDefault(); onWalk(to) }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [previous, next, onWalk])
+
+  const at = walk.list.indexOf(walk.current)
+  return (
+    <Popup onClose={onClose} label="Question review" aboveReader className="sm:max-w-2xl">
+      <div ref={scrollRef} className="flex flex-col gap-2" data-testid="results-review">
+        <div className="flex items-center gap-2">
+          <h2 className="flex-1 text-[17px] font-bold">Question {row.index + 1} of {total}</h2>
+          <span className="text-[14px] tabular-nums">{points} {points.endsWith('/1') ? 'point' : 'points'}</span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+          </button>
+        </div>
+        {walk.list.length > 1 && (
+          <SessionProgress
+            segments={walk.list.map(i => ({ state: states[i], current: i === walk.current }))}
+            groups={[{ step: null, start: 0, length: walk.list.length }]}
+            label={`Question ${at + 1} of ${walk.list.length}`}
+            markCurrent
+            onJump={i => onWalk({ list: walk.list, current: walk.list[i] })}
+          />
+        )}
+        <p className="flex items-center gap-2 text-[15px] font-semibold">
+          <AnswerDot state={row.state} decorative />
+          {ANSWER_LABEL[row.state]} · {row.concept}
+        </p>
+      </div>
+      {children}
+      <PopupFoot>
+        <div className="flex gap-2.5">
+          <Button variant="edge" className="h-[52px] flex-1 text-base" disabled={!previous} onClick={() => previous && onWalk(previous)}>
+            <ChevronLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" /> Previous
+          </Button>
+          {next ? (
+            <Button size="main" className="flex-1" onClick={() => onWalk(next)}>
+              Next <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+            </Button>
+          ) : (
+            <Button size="main" className="flex-1" onClick={onClose}>Done</Button>
+          )}
+        </div>
+      </PopupFoot>
+    </Popup>
   )
 }
 

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { playSound } from '@/lib/soundEngine'
-import { ANSWER_FILL, type AnswerState } from '@/lib/answerState'
+import { ANSWER_FILL, ANSWER_LABEL, type AnswerState } from '@/lib/answerState'
 import { segmentGap, type Segment, type SegmentGroup, type SegmentState } from '@/lib/sessionProgress'
 import { cn } from '@/lib/utils'
 
@@ -145,19 +145,48 @@ export function SessionProgress({
 }
 
 /** The finished bar: every question in its final colour. */
-export function ResultsBar({ states, groups, label, className }: {
+export function ResultsBar({ states, groups, label, onOpen, className }: {
   states: readonly AnswerState[]
   groups: readonly SegmentGroup[]
   label: string
+  /** Makes each segment a button that opens its question. */
+  onOpen?: (index: number) => void
   className?: string
 }) {
+  if (!onOpen) {
+    return (
+      <SessionProgress
+        segments={states.map(state => ({ state, current: false }))}
+        groups={groups}
+        label={label}
+        thick
+        className={className}
+      />
+    )
+  }
+  const gap = segmentGap(states.length)
   return (
-    <SessionProgress
-      segments={states.map(state => ({ state, current: false }))}
-      groups={groups}
-      label={label}
-      thick
-      className={className}
-    />
+    <div role="group" aria-label={label} className={cn('flex min-w-0 flex-1 items-center gap-2.5', className)}>
+      {groups.map(group => (
+        <span key={group.start} className="flex min-w-0 items-center" style={{ flex: `${group.length} 1 0`, gap }}>
+          {states.slice(group.start, group.start + group.length).map((state, offset) => {
+            const i = group.start + offset
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => onOpen(i)}
+                aria-label={`Question ${i + 1}, ${ANSWER_LABEL[state].toLowerCase()}`}
+                data-segment
+                data-state={state}
+                className="flex h-6 min-w-0 flex-1 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span aria-hidden="true" className={cn('block h-2.5 w-full rounded-full', FILL[state])} />
+              </button>
+            )
+          })}
+        </span>
+      ))}
+    </div>
   )
 }

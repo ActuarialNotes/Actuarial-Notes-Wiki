@@ -553,8 +553,11 @@ before touching that area**:
   groups it Fix mistakes / Learn / Review when the quiz is today's session;
   `lib/similarQuestion.ts` picks **Try a similar one** after a miss (`hooks/useSimilarQuestion.ts`,
   the store's `queueQuestion`; no button when no other question exists); `lib/sessionResults.ts`
-  is the results (`pages/Review.tsx`): the score, the bar, **To fix** with **Fix these N**,
-  **Levelled up**, the right answers folded, **Back to Today**; `lib/gradeWords.ts` is the words
+  is the results (`pages/Review.tsx`): the score, the bar (each segment opens its question),
+  **Questions** — every question numbered in the order sat, on any score, with All / To fix /
+  Correct chips that open on To fix (`questionsChips`, `questionsShown`), a row opening the question
+  in a review popup with Previous / Next through that list (`stepReview`) — **Fix these N**,
+  **Levelled up**, **Back to Today**; `lib/gradeWords.ts` is the words
   on a written part's grade buttons. Two decisions made with the maintainer: while answers are
   held to the end, no segment of the bar shows whether an answer was right; and the full-screen
   `ConceptLevelUpCeremony` plays for every concept that levelled up (`ceremonyMoves`; until

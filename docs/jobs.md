@@ -61,15 +61,16 @@ source states the city:
 
 - `sec(...)`: the company's record at the SEC (`data.sec.gov`). The ticker must be the record's and
   the city its business address. Travelers reads the mailing address (`mailing: true`): its business
-  address there is its St. Paul office.
+  address there is its St. Paul office. Milliman's record was last filed to in 2018.
 - `page(...)`: a page of the employer's own site, which must print the city within 160 characters
   of a word for a head office. The words round it are kept as `quote`.
 
 The coordinates are the gazetteer's, so a head office sits on the point of that city's postings. A
-run in which any entry fails writes nothing. Left out on 2026-12-22 because no page of theirs that
-could be read states it: Intact, Farmers, MassMutual, TIAA, Milliman, Oliver Wyman, Mercer, Marsh
-McLennan, RBC Insurance, HCSC, Deloitte, PwC, EY, Sompo, Canada Life, New York Life, Legal & General
-and Lloyd's. The logic is `lib/employerHqs.ts` (tested); the map's side is `CommunityMap`'s `sites`.
+run in which any entry fails writes nothing. A company with no ticker at the SEC (a mutual such as
+MassMutual, or one listed elsewhere such as Intact) is read from its record there by name. Mercer
+and Oliver Wyman are businesses of Marsh McLennan and are named on its entry. Left out on 2026-12-22
+because no source that could be read states the city: Farmers, RBC Insurance, HCSC, Deloitte, PwC
+and EY. The logic is `lib/employerHqs.ts` (tested); the map's side is `CommunityMap`'s `sites`.
 
 ### What is not read, and why
 

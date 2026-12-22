@@ -13,7 +13,9 @@
 //   sec(...)   the company's record at the SEC (data.sec.gov): the ticker must
 //              be the record's, and the city its business address (or its
 //              mailing address, named so, where the business address is an
-//              older office).
+//              older office). A company with no ticker there (a mutual, a
+//              firm listed elsewhere) gives the record's name instead, as a
+//              pattern (`entity`), and the record must carry it.
 //   page(...)  a page of the employer's own site: the city must be printed
 //              within 160 characters of a word for a head office. The words
 //              round it are kept as `quote`.
@@ -39,6 +41,7 @@ const page = (id, name, url, city, region, country, more = {}) => ({ id, name, c
  * `place`: the gazetteer's name for the city, where it differs from the one printed.
  * `mailing`: read the SEC record's mailing address (the business address is an older office).
  * `printed`: the city as the page writes it, where that isn't the English name.
+ * `word`: the page's own word for being based there, where it uses none of HQ_WORD's.
  */
 const EMPLOYERS = [
   // Property and casualty
@@ -92,7 +95,18 @@ const EMPLOYERS = [
   sec('aon', 'Aon', 'AON', 315293, 'Dublin', '', 'IE'),
   sec('wtw', 'WTW', 'WTW', 1140536, 'London', '', 'GB'),
   sec('verisk', 'Verisk', 'VRSK', 1442145, 'Jersey City', 'NJ', 'US'),
+  // No ticker at the SEC: the record is known by its name
+  sec('marsh-mclennan', 'Marsh McLennan (Mercer, Oliver Wyman)', 'MRSH', 62709, 'New York', 'NY', 'US'),
+  sec('massmutual', 'MassMutual', null, 225602, 'Springfield', 'MA', 'US', { entity: /^MASSACHUSETTS MUTUAL LIFE INSURANCE CO$/ }),
+  sec('new-york-life', 'New York Life', null, 71633, 'New York', 'NY', 'US', { entity: /^NEW YORK LIFE INSURANCE CO$/ }),
+  sec('tiaa', 'TIAA', null, 315038, 'New York', 'NY', 'US', { entity: /^TEACHERS INSURANCE & ANNUITY ASSOCIATION OF AMERICA$/ }),
+  sec('milliman', 'Milliman', null, 1064418, 'Seattle', 'WA', 'US', { entity: /^Milliman Inc\./ }),
+  sec('intact', 'Intact', null, 1385426, 'Toronto', 'ON', 'CA', { entity: /^Intact Financial Corp$/ }),
+  sec('canada-life', 'Canada Life (Great-West Lifeco)', null, 850918, 'Winnipeg', 'MB', 'CA', { entity: /^GREAT-WEST LIFECO INC\.$/ }),
+  sec('legal-and-general', 'Legal & General', null, 764068, 'London', '', 'GB', { entity: /^Legal & General Group Plc$/ }),
+  sec('sompo', 'Sompo', null, 1458205, 'Tokyo', '', 'JP', { entity: /^SOMPO HOLDINGS, INC\.$/ }),
   // Read off the employers' own pages
+  page('lloyds', 'Lloyd’s', 'https://www.lloyds.com/about-lloyds/history/lloyds-buildings', 'London', '', 'GB', { word: 'is based in' }),
   page('state-farm', 'State Farm', 'https://goodneighborcenter.statefarm.com/', 'Bloomington', 'IL', 'US'),
   page('liberty-mutual', 'Liberty Mutual', 'https://www.libertymutual.com/customer-support', 'Boston', 'MA', 'US'),
   page('nationwide', 'Nationwide', 'https://news.nationwide.com/', 'Columbus', 'OH', 'US'),
@@ -142,7 +156,9 @@ async function readSec(e) {
   const res = await fetch(`https://data.sec.gov/submissions/CIK${String(e.cik).padStart(10, '0')}.json`, { headers: { 'User-Agent': 'employer-hq-script/1.0 (data transcription)' } })
   if (!res.ok) throw new Error(`SEC answered ${res.status}`)
   const record = await res.json()
-  if (!record.tickers.includes(e.ticker)) throw new Error(`CIK ${e.cik} is ${record.name} (${record.tickers.join(', ')}), not ${e.ticker}`)
+  if (e.ticker === null) {
+    if (!e.entity.test(record.name)) throw new Error(`CIK ${e.cik} is ${record.name}, which isn't ${e.entity}`)
+  } else if (!record.tickers.includes(e.ticker)) throw new Error(`CIK ${e.cik} is ${record.name} (${record.tickers.join(', ')}), not ${e.ticker}`)
   const address = record.addresses[e.mailing ? 'mailing' : 'business']
   if (!near(foldName(address.city), foldName(e.city))) throw new Error(`the SEC's ${e.mailing ? 'mailing' : 'business'} address says ${address.city}, not ${e.city}`)
   return {
@@ -168,7 +184,7 @@ async function readPage(e) {
   const re = new RegExp(`\\b${city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi')
   for (let m; (m = re.exec(text));) {
     const around = text.slice(Math.max(0, m.index - 160), m.index + city.length + 160)
-    if (!HQ_WORD.test(around)) continue
+    if (!(e.word ? around.includes(e.word) : HQ_WORD.test(around))) continue
     // The quote: from the word boundary before to the one after, at most 200 characters round the city.
     const quote = text.slice(Math.max(0, m.index - 100), m.index + city.length + 100).replace(/^\S*\s/, '').replace(/\s\S*$/, '').trim()
     return { source: e.url, stated: 'The employer’s own page', quote }

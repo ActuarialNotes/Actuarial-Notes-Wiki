@@ -508,6 +508,117 @@
    "checked": "2026-12-22"
   },
   {
+   "id": "marsh-mclennan",
+   "name": "Marsh McLennan (Mercer, Oliver Wyman)",
+   "city": "New York, NY",
+   "country": "US",
+   "lat": 40.66,
+   "lng": -73.94,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000062709",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "massmutual",
+   "name": "MassMutual",
+   "city": "Springfield, MA",
+   "country": "US",
+   "lat": 42.12,
+   "lng": -72.54,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000225602",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "new-york-life",
+   "name": "New York Life",
+   "city": "New York, NY",
+   "country": "US",
+   "lat": 40.66,
+   "lng": -73.94,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000071633",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "tiaa",
+   "name": "TIAA",
+   "city": "New York, NY",
+   "country": "US",
+   "lat": 40.66,
+   "lng": -73.94,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000315038",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "milliman",
+   "name": "Milliman",
+   "city": "Seattle, WA",
+   "country": "US",
+   "lat": 47.62,
+   "lng": -122.35,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001064418",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "intact",
+   "name": "Intact",
+   "city": "Toronto, ON",
+   "country": "CA",
+   "lat": 43.7,
+   "lng": -79.42,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001385426",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "canada-life",
+   "name": "Canada Life (Great-West Lifeco)",
+   "city": "Winnipeg, MB",
+   "country": "CA",
+   "lat": 49.88,
+   "lng": -97.17,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000850918",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "legal-and-general",
+   "name": "Legal & General",
+   "city": "London, United Kingdom",
+   "country": "GB",
+   "lat": 51.5,
+   "lng": -0.12,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000764068",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "sompo",
+   "name": "Sompo",
+   "city": "Tokyo, Japan",
+   "country": "JP",
+   "lat": 35.69,
+   "lng": 139.75,
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001458205",
+   "stated": "Business address in the company’s record at the SEC",
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "lloyds",
+   "name": "Lloyd’s",
+   "city": "London, United Kingdom",
+   "country": "GB",
+   "lat": 51.5,
+   "lng": -0.12,
+   "source": "https://www.lloyds.com/about-lloyds/history/lloyds-buildings",
+   "stated": "The employer’s own page",
+   "quote": "Slave Trade Through the ages Today, Lloyd's is based in an award-winning building in Lime Street, London. But the insurance market has been housed in a number of different buildings during its 330-year",
+   "checked": "2026-12-22"
+  },
+  {
    "id": "state-farm",
    "name": "State Farm",
    "city": "Bloomington, IL",

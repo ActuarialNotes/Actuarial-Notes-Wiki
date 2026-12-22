@@ -60,7 +60,7 @@ import {
 import { RESUME_ENABLED } from '@/lib/featureFlags'
 import { cityChoices, nearestPickCity, readCities, searchCities, type PickCity, type StoredCity } from '@/lib/jobCityList'
 import { savedAsPosting, savedList, savedStatus } from '@/lib/jobsSaved'
-import { hqSites, readHqLayer, siteLine, siteTitle, sourceHost, writeHqLayer, type EmployerHq, type HqSite } from '@/lib/employerHqs'
+import { browseHqs, hqCountries, hqSites, readHqState, siteLine, siteTitle, sourceHost, writeHqLayer, type EmployerHq, type HqSite } from '@/lib/employerHqs'
 
 /** The body that sets an exam, by progress key. */
 function bodyOf(examKey: string | null): string | null {
@@ -319,6 +319,82 @@ function HeadOfficesPopup({ site, jobs, cityJobs, onSearch, onCity, onClose }: {
       )}
       <p className="px-1 text-sm leading-snug">A head office is where the company says it is based. Its actuaries may work in other offices.</p>
     </Popup>
+  )
+}
+
+/** The Head offices tab: every head office as a row, searched, narrowed to a country, the nearest first. */
+function HeadOfficesList({ hqs, near, jobCounts, onPick }: {
+  hqs: readonly EmployerHq[] | null
+  near: JobsNear | null
+  jobCounts: ReadonlyMap<string, number>
+  onPick: (hq: EmployerHq) => void
+}) {
+  const [q, setQ] = useState('')
+  const [country, setCountry] = useState<string | null>(null)
+  const countries = useMemo(() => hqCountries(hqs ?? []), [hqs])
+  const rows = useMemo(() => browseHqs(hqs ?? [], { q, country, near }), [hqs, q, country, near])
+  if (!hqs) return <div className="grid place-items-center py-10"><LoadingMark /></div>
+  return (
+    <div className="flex flex-col" data-testid="jobs-hq-browse">
+      <div className="flex flex-col gap-2.5 px-4 pb-2 pt-3">
+        <label className="flex h-11 items-center gap-2.5 rounded-full border-[1.5px] border-foreground px-4 focus-within:ring-2 focus-within:ring-ring">
+          <Search className="h-[18px] w-[18px] shrink-0" aria-hidden />
+          <span className="sr-only">Search head offices</span>
+          <input
+            type="search"
+            value={q}
+            onChange={e => setQ(e.target.value)}
+            placeholder="Company, city or country"
+            className="h-full min-w-0 flex-1 bg-transparent text-base outline-none"
+            data-testid="jobs-hq-search"
+          />
+        </label>
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]" role="group" aria-label="Country">
+          <button type="button" aria-pressed={country === null} className={inkChip(country === null, 'h-9 whitespace-nowrap')} onClick={() => setCountry(null)} data-testid="jobs-hq-country-all">
+            All <span className="tabular-nums">{hqs.length}</span>
+          </button>
+          {countries.map(c => (
+            <button key={c.country} type="button" aria-pressed={country === c.country} className={inkChip(country === c.country, 'h-9 gap-1.5 whitespace-nowrap')} onClick={() => setCountry(country === c.country ? null : c.country)} data-testid="jobs-hq-country">
+              <span aria-hidden>{countryFlag(c.country)}</span>
+              {c.name} <span className="tabular-nums">{c.count}</span>
+            </button>
+          ))}
+        </div>
+        <p className="px-1 text-sm" data-testid="jobs-hq-order">
+          {rows.length} {rows.length === 1 ? 'head office' : 'head offices'}{rows.length > 1 ? (near ? `, the nearest to ${near.label.split(',')[0]} first` : ', A to Z') : ''}
+        </p>
+      </div>
+      {rows.length === 0
+        ? <p className="px-4 py-6 text-[15px]" data-testid="jobs-hq-none">No head office matches. The map has only the employers whose own page or SEC record names the city.</p>
+        : (
+          <ul className="divide-y divide-border border-y border-border">
+            {rows.map(({ hq, km }) => {
+              const n = jobCounts.get(hq.id) ?? 0
+              return (
+                <li key={hq.id}>
+                  <button
+                    type="button"
+                    onClick={() => onPick(hq)}
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    data-testid="jobs-hq-item"
+                  >
+                    <span aria-hidden className="mx-1 h-[9px] w-[9px] shrink-0 rotate-45 bg-foreground" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-bold leading-snug">{hq.name}</span>
+                      <span className="block truncate text-sm leading-snug">
+                        {hq.city}
+                        {km !== null && <> · <span className="whitespace-nowrap font-semibold">{distanceLabel(km)}</span></>}
+                      </span>
+                    </span>
+                    {n > 0 && <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums" data-testid="jobs-hq-item-jobs">{n === 1 ? '1 job' : `${n} jobs`}</span>}
+                    <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+    </div>
   )
 }
 
@@ -705,9 +781,16 @@ export default function Jobs() {
   const list = readJobList(params)
   const filtered = !!(filter.level || filter.area || filter.region || filter.company)
   const setList = (l: Partial<JobListState>) => setParams(p => writeJobList(p, l), { replace: true })
+  /** One of the jobs' own tabs: with the head offices on, they stay on the globe and leave the list. */
+  const jobsTab = (p: URLSearchParams, tab: JobTab, more: Partial<JobListState> = {}) => {
+    const next = writeJobList(p, { tab, ...more })
+    return readHqState(next) === 'list' ? writeHqLayer(next, 'map') : next
+  }
 
   // Head offices: a second layer on the globe, switched on from its top right corner and kept in the address.
-  const hqOn = readHqLayer(params)
+  const hqState = readHqState(params)
+  const hqOn = hqState !== null
+  const hqTab = hqState === 'list'
   const [hqs, setHqs] = useState<readonly EmployerHq[] | null>(null)
   const [hqSite, setHqSite] = useState<string | null>(null)
   useEffect(() => {
@@ -719,6 +802,8 @@ export default function Jobs() {
   const hqList = useMemo(() => (hqOn && hqs ? hqSites(hqs) : []), [hqOn, hqs])
   const sites = useMemo<MapSite[]>(() => hqList.map(s => ({ id: s.city, lat: s.lat, lng: s.lng, title: siteTitle(s), sub: siteLine(s) })), [hqList])
   const openSite = hqSite ? hqList.find(s => s.city === hqSite) ?? null : null
+  // How many postings name each employer, for its row in the list.
+  const hqJobCounts = useMemo(() => new Map((hqTab && hqs ? hqs : []).map(e => [e.id, matchJobs(feed.jobs, e.name.replace(/\s*\(.*\)$/, '')).length])), [hqTab, hqs, feed.jobs])
   // Set for you: until the reader picks a filter themselves, the map opens on the one their exams suggest.
   const [auto, setAuto] = useState(false)
   const setFilter = (f: JobFilter) => {
@@ -842,9 +927,14 @@ export default function Jobs() {
     const city = cities.find(c => c.home.label === label) ?? allCities.find(c => c.home.label === label)
     setScope(label)
     if (city) setFocus({ lat: city.home.lat, lng: city.home.lng, label })
-    if (list.tab !== 'all') setList({ tab: 'all' })
+    if (list.tab !== 'all' || hqTab) setParams(p => jobsTab(p, 'all'), { replace: true })
     if (!wide && sheet === 'peek') setSheet('half')
     toTop()
+  }
+  // A head office picked in the list: the globe turns to its city and the city's head offices open.
+  const pickHq = (hq: EmployerHq) => {
+    setFocus({ lat: hq.lat, lng: hq.lng, label: hq.city })
+    setHqSite(hq.city)
   }
   const clearScope = () => { setScope(null); setFocus(null); toTop() }
 
@@ -952,7 +1042,7 @@ export default function Jobs() {
       ) : (
         <>
           <div className={`flex shrink-0 flex-col gap-3 px-4 pb-3 ${wide ? 'pt-5' : 'pt-1'}`}>
-            {feed.jobs.length > 0 && (
+            {feed.jobs.length > 0 && !hqTab && (
               <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
                 {(remote.length > 0 || list.remote) && (
                   <button type="button" className={chip(list.remote)} aria-pressed={list.remote} onClick={() => { setList({ remote: !list.remote }); toTop() }} data-testid="jobs-remote">
@@ -972,23 +1062,34 @@ export default function Jobs() {
                 </button>
               </div>
             )}
-            {auto && filtered && <p className="px-1 text-sm font-medium" data-testid="jobs-auto">{suggestionLine(exams)}</p>}
+            {auto && filtered && !hqTab && <p className="px-1 text-sm font-medium" data-testid="jobs-auto">{suggestionLine(exams)}</p>}
             <div className="flex items-center justify-between gap-2">
-              <div className="flex gap-4" role="group" aria-label="Which jobs">
+              <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Which list">
                 {(['all', 'saved', 'applied'] as const).map(tab => (
                   <button
                     key={tab}
                     type="button"
-                    aria-pressed={list.tab === tab}
-                    onClick={() => { setList({ tab }); toTop() }}
-                    className={`h-10 border-b-[2.5px] text-[15px] font-bold ${list.tab === tab ? 'border-foreground' : 'border-transparent'}`}
+                    aria-pressed={!hqTab && list.tab === tab}
+                    onClick={() => { setParams(p => jobsTab(p, tab), { replace: true }); toTop() }}
+                    className={`h-10 whitespace-nowrap border-b-[2.5px] text-[15px] font-bold ${!hqTab && list.tab === tab ? 'border-foreground' : 'border-transparent'}`}
                     data-testid={`jobs-tab-${tab}`}
                   >
                     {TAB_LABEL[tab]} <span className="tabular-nums">{tabCount[tab]}</span>
                   </button>
                 ))}
+                {hqOn && (
+                  <button
+                    type="button"
+                    aria-pressed={hqTab}
+                    onClick={() => { setParams(p => writeHqLayer(p, 'list'), { replace: true }); toTop() }}
+                    className={`h-10 whitespace-nowrap border-b-[2.5px] text-[15px] font-bold ${hqTab ? 'border-foreground' : 'border-transparent'}`}
+                    data-testid="jobs-tab-hq"
+                  >
+                    Head offices{hqs ? <> <span className="tabular-nums">{hqs.length}</span></> : null}
+                  </button>
+                )}
               </div>
-              {list.tab === 'all' && sorts.length > 1 && (
+              {!hqTab && list.tab === 'all' && sorts.length > 1 && (
                 <button type="button" onClick={nextSort} className="inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm font-semibold hover:bg-foreground/5" data-testid="jobs-sort" aria-label={`Sorted by ${SORT_LABEL[sort]}. Sort by ${SORT_LABEL[sorts[(sorts.indexOf(sort) + 1) % sorts.length]]}`}>
                   <ArrowDownUp className="h-4 w-4" aria-hidden />
                   {SORT_LABEL[sort]}
@@ -997,6 +1098,7 @@ export default function Jobs() {
             </div>
           </div>
           <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto border-t border-border" data-testid="jobs-list">
+            {hqTab ? <HeadOfficesList hqs={hqs} near={near} jobCounts={hqJobCounts} onPick={pickHq} /> : <>
             {list.tab === 'all' && scope && (
               <div className="flex flex-col gap-2 px-4 pt-3" data-testid="jobs-scope">
                 {scopeCity && cityPhoto(scopeCity.home.label) && <CityPhoto photo={cityPhoto(scopeCity.home.label)!} city={scopeCity.home.label} />}
@@ -1062,6 +1164,7 @@ export default function Jobs() {
                 {RESUME_ENABLED && <ListRow title="Your resume" to="/apply/jobs/resume" data-testid="jobs-resume" />}
               </ListPanel>
             </div>
+            </>}
           </div>
         </>
       )}
@@ -1140,7 +1243,7 @@ export default function Jobs() {
           <>
           <button
             type="button"
-            onClick={() => setParams(p => writeHqLayer(p, !hqOn), { replace: true })}
+            onClick={() => { setParams(p => writeHqLayer(p, hqOn ? null : 'list'), { replace: true }); if (!hqOn) { if (!wide && sheet === 'peek') setSheet('half'); toTop() } }}
             aria-pressed={hqOn}
             aria-label="Head offices"
             title={hqOn ? 'Hide head offices' : 'Show head offices'}
@@ -1189,7 +1292,7 @@ export default function Jobs() {
           site={openSite}
           jobs={feed.jobs}
           cityJobs={allCities.find(c => c.home.label === openSite.city)?.count ?? 0}
-          onSearch={name => { setHqSite(null); setQuery(name); setList({ q: name, tab: 'all' }); clearScope() }}
+          onSearch={name => { setHqSite(null); setQuery(name); setParams(p => jobsTab(p, 'all', { q: name }), { replace: true }); clearScope() }}
           onCity={() => { setHqSite(null); pickCity(openSite.city) }}
           onClose={() => setHqSite(null)}
         />

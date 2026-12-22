@@ -43,8 +43,21 @@ test.describe('apply', () => {
     await expect(page).toHaveURL(/hq=1/)
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId('jobs-hq-legend')).toBeVisible()
+    // The list goes to Head offices: every one a row, narrowed by a search, and a row opens its city's head offices.
+    await expect(page.getByTestId('jobs-tab-hq')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('jobs-hq-item').first()).toBeVisible()
+    await page.getByTestId('jobs-hq-search').fill('allstate')
+    await expect(page.getByTestId('jobs-hq-item')).toHaveCount(1)
+    await page.getByTestId('jobs-hq-item').click()
+    await expect(page.getByTestId('jobs-hq-row')).toContainText('Allstate')
+    await page.keyboard.press('Escape')
+    // A jobs tab leaves the head offices on the globe and puts the postings back in the list.
+    await page.getByTestId('jobs-tab-all').click()
+    await expect(page).toHaveURL(/hq=map/)
+    await expect(page.getByTestId('jobs-hq-legend')).toBeVisible()
+    await expect(page.getByTestId('job-posting').first()).toBeVisible()
     await toggle.click()
-    await expect(page).not.toHaveURL(/hq=1/)
+    await expect(page).not.toHaveURL(/hq=/)
     await expect(page.getByTestId('jobs-hq-legend')).toHaveCount(0)
   })
 

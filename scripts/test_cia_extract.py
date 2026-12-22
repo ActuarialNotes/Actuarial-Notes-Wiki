@@ -341,7 +341,7 @@ class TestLayoutReader(unittest.TestCase):
 
     def test_a_long_table_says_what_it_leaves_out(self):
         md = "\n".join(["| a |", "|---|"] + [f"| {n} |" for n in range(1000)])
-        self.assertIn("of the 999 rows", ce.cut_long(md).replace("1,000", "999"))
+        self.assertIn("The first 10 of the 1,000 rows", ce.cut_long(md))
         self.assertLess(len(ce.cut_long(md).split("\n")), 20)
 
 

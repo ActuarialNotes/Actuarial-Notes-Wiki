@@ -547,7 +547,7 @@ def tab_key(name: str) -> str | None:
     run = re.search(r"Q\s*(\d+)\s*-\s*Q\s*(\d+)\s*(\w.*)?$", name, re.I)
     if run:
         return f"Q{run.group(1)}-Q{run.group(2)}{' ' + run.group(3).lower() if run.group(3) else ''}"
-    name = re.sub(r"(\d) ([a-h](?:i{1,3}|iv|v))$", r"\1\2", name)
+    name = re.sub(r"(\d) ([a-h])(i{1,3}|iv|v)$", r"\1\2.\3", name)
     m = TAB_NAME_RE.match(name)
     if not m or not re.search(r"Q|^F\d", name, re.I):
         return None
@@ -751,7 +751,7 @@ def cut_long(md: str) -> str:
     if len(lines) <= LONG_TABLE or not lines[0].startswith("|"):
         return md
     kept = lines[:12]
-    return "\n".join(kept) + f"\n\n*The first {len(kept) - 1} of the {len(lines) - 1:,} rows on the CIA's worksheet.*"
+    return "\n".join(kept) + f"\n\n*The first {len(kept) - 2} of the {len(lines) - 2:,} rows on the CIA's worksheet.*"
 
 
 def exhibit_blocks(ws, paper_text: str) -> list[str]:

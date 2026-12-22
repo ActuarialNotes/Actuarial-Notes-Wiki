@@ -251,6 +251,43 @@ test.describe('apply', () => {
     await expect(page).toHaveURL(/\/apply$/)
   })
 
+  test('Jobs’ filter is about the list it opens over', async ({ page }) => {
+    const munich = { lat: 48.14, lng: 11.58, label: 'Munich, Germany', country: 'DE' }
+    const jobs = [...JOBS_FEED.jobs, { ...JOBS_FEED.jobs[1], id: 'm', title: 'Senior Actuary', employer: 'Delta Re', places: [munich], tags: { level: 'experienced', area: 'pc' } }]
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs } }))
+    // Under a search, the filter offers only what the search found.
+    await page.goto('/apply/jobs?q=munich')
+    await page.getByTestId('jobs-filter').click()
+    const filter = page.getByRole('dialog', { name: 'Filter' })
+    await expect(filter.getByTestId('jobs-filter-show')).toHaveText('Show 1 job')
+    await expect(filter.getByTestId('jobs-level-experienced')).toContainText('1')
+    await expect(filter.getByTestId('jobs-level-entry')).toHaveCount(0)
+    await filter.getByTestId('jobs-region-toggle').click()
+    await expect(filter.getByTestId('jobs-region').getByRole('button')).toHaveText([/Everywhere/, /Germany/])
+    await filter.getByTestId('jobs-region').getByRole('button', { name: /Germany/ }).click()
+    await expect(page).toHaveURL(/region=DE/)
+    await filter.getByTestId('jobs-filter-show').click()
+    await expect(page.getByTestId('jobs-filter')).toHaveText('Germany')
+
+    // A city tapped on the globe: the choices are that city's, and Location is the way out of it.
+    await page.evaluate(m => { localStorage.setItem('actuarial_jobs_near_v1', JSON.stringify(m)); localStorage.removeItem('actuarial_jobs_filter_v1') }, munich)
+    await page.goto('/apply/jobs')
+    await expect(page.getByTestId('jobs-count')).toHaveText('5 jobs · 3 cities · 1 remote')
+    const globe = (await page.getByTestId('community-map').boundingBox())!
+    await expect(async () => {
+      await page.mouse.click(globe.x + globe.width / 2, globe.y + globe.height / 2)
+      await expect(page.getByTestId('jobs-scope')).toContainText('Munich, Germany', { timeout: 1000 })
+    }).toPass()
+    await page.getByTestId('jobs-filter').click()
+    await expect(filter.getByTestId('jobs-region-toggle')).toContainText('Munich, Germany')
+    await expect(filter.getByTestId('jobs-filter-show')).toHaveText('Show 1 job')
+    await expect(filter.getByTestId('jobs-level-student')).toHaveCount(0)
+    await filter.getByTestId('jobs-region-toggle').click()
+    await filter.getByTestId('jobs-region').getByRole('button', { name: /Everywhere/ }).click()
+    await expect(filter.getByTestId('jobs-filter-show')).toHaveText('Show 5 jobs')
+    await expect(page.getByTestId('jobs-scope')).toHaveCount(0)
+  })
+
   test('Jobs marks what is new, and holds postings to the reader’s exams', async ({ page }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     // A return visit (posting a seen before) by a visitor who has passed Exam 5.

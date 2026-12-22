@@ -597,8 +597,8 @@ before touching that area**:
   (`isNearby`) has a bar down its row's left edge and its distance filled. **The search** is a
   button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
   (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
-  (`?remote=1`), **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a
-  province or state — `regionOf` — and a company, riding the address); then the tabs **All / Saved /
+  (`?remote=1`), **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a location —
+  country, province or state, `regionCounts` — and a company, counted over the list it opens on, a tapped city's included, riding the address); then the tabs **All / Saved /
   Applied** (`?list=`) and the sort, Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
   posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,

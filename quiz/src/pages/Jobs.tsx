@@ -52,8 +52,8 @@ import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
-  AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  placeCountries, placesCountry, postedLabel, regionCounts, regionOf, postingFrom, postingsCount, readJobFilter, tagPieces, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
+  AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
+  placeCountries, placesCountry, postedLabel, placeInRegion, regionCounts, postingFrom, postingsCount, readJobFilter, tagPieces, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
   type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
@@ -133,15 +133,30 @@ function TagLinks({ pieces }: { pieces: ReturnType<typeof tagPieces> }) {
   )
 }
 
-/** The filter: one level, practice area, province or state and company, each choice with how many postings it would leave. */
-function FilterPopup({ jobs, sources, filter, onChange, onClose, suggestion, auto, because }: {
-  jobs: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void
+/** The Location row's value while the list is on one city, which is not a region of the filter's. */
+const IN_CITY = 'city'
+
+/**
+ * The filter: one level, practice area, location and company, each choice with
+ * how many postings it would leave **of the list it was opened over**. `pool`
+ * is what Remote, Ready for me and the search leave; with a city tapped on the
+ * globe the level, area and company are that city's own, and Location says the
+ * city and is the way out of it.
+ */
+function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCity, onClose, suggestion, auto, because }: {
+  pool: readonly JobPosting[]; sources: readonly JobSource[]; filter: JobFilter; onChange: (f: JobFilter) => void; onClose: () => void
+  /** The city the list is narrowed to, and the country being looked at, which leads the locations. */
+  city: { label: string; country: string } | null; country: string | null; onLeaveCity: () => void
   /** What the reader's exams suggest, and whether the filter on screen is still that suggestion. */
   suggestion: JobFilter | null; auto: boolean; because: string
 }) {
   const same = (a: JobFilter, b: JobFilter) => a.level === b.level && a.area === b.area && a.region === b.region && (a.company ?? null) === (b.company ?? null)
+  const jobs = city ? jobsIn(pool, city.label) : pool
   const counts = filterCounts(jobs, filter)
-  const regions = regionCounts(jobs, filter)
+  const choices = choicesIn(jobs)
+  const levels = (Object.keys(LEVEL_LABEL) as JobLevel[]).filter(l => choices.levels.includes(l) || filter.level === l)
+  const areas = (Object.keys(AREA_LABEL) as JobArea[]).filter(a => choices.areas.includes(a) || filter.area === a)
+  const regions = regionCounts(pool, filter, country)
   const companies = companyCounts(jobs, filter)
   // Each company led by its logo, read off one of its postings.
   const companyLogo = (company: string) => {
@@ -169,30 +184,35 @@ function FilterPopup({ jobs, sources, filter, onChange, onClose, suggestion, aut
           )}
         </div>
       )}
-      <section className="flex flex-col gap-2">
+      {levels.length > 0 && <section className="flex flex-col gap-2">
         <h3 className="px-1 text-[17px] font-bold">Level</h3>
         <div className="flex flex-wrap gap-2">
           {chip(filter.level === null, 'Any', null, () => onChange({ ...filter, level: null }), 'jobs-level-any')}
-          {(Object.keys(LEVEL_LABEL) as JobLevel[]).map(l => chip(filter.level === l, LEVEL_LABEL[l], counts.level[l], () => onChange({ ...filter, level: l }), `jobs-level-${l}`))}
+          {levels.map(l => chip(filter.level === l, LEVEL_LABEL[l], counts.level[l], () => onChange({ ...filter, level: l }), `jobs-level-${l}`))}
         </div>
-      </section>
-      <section className="flex flex-col gap-2">
+      </section>}
+      {areas.length > 0 && <section className="flex flex-col gap-2">
         <h3 className="px-1 text-[17px] font-bold">Practice area</h3>
         <div className="flex flex-wrap gap-2">
           {chip(filter.area === null, 'Any', null, () => onChange({ ...filter, area: null }), 'jobs-area-any')}
-          {(Object.keys(AREA_LABEL) as JobArea[]).map(a => chip(filter.area === a, AREA_LABEL[a], counts.area[a], () => onChange({ ...filter, area: a }), `jobs-area-${a}`))}
+          {areas.map(a => chip(filter.area === a, AREA_LABEL[a], counts.area[a], () => onChange({ ...filter, area: a }), `jobs-area-${a}`))}
         </div>
-      </section>
-      {regions.length > 0 && (
+      </section>}
+      {(regions.length > 0 || city) && (
         <section className="flex flex-col gap-2">
           <FoldPicker
-            name="Province or state"
-            value={filter.region}
+            name="Location"
+            value={city ? IN_CITY : filter.region}
             options={[
-              { value: null, label: everywhere, count: filterJobs(jobs, { ...filter, region: null }).length },
+              { value: null, label: everywhere, count: filterJobs(pool, { ...filter, region: null }).length },
+              ...(city ? [{ value: IN_CITY, label: foldLabel(flag(city.country), city.label), count: shown }] : []),
               ...regions.map(r => ({ value: r.region, label: foldLabel(flag(r.region.slice(0, 2)), r.name), count: r.count })),
             ]}
-            onPick={region => onChange({ ...filter, region })}
+            onPick={region => {
+              if (region === IN_CITY) return
+              if (city) onLeaveCity()
+              onChange({ ...filter, region })
+            }}
             testId="jobs-region"
           />
         </section>
@@ -228,8 +248,8 @@ function countryChoices(reader: string): string[] {
 
 /**
  * One choice as one row: the choice made, and a tap unfolds every option under
- * it, each with its count. Where to look's country and the filter's province
- * or state use it: a row of chips scrolled sideways hid most of them off the
+ * it, each with its count. Where to look's country and the filter's location
+ * and company use it: a row of chips scrolled sideways hid most of them off the
  * edge of a phone.
  */
 interface FoldOption { value: string | null; label: ReactNode; count: number }
@@ -869,8 +889,8 @@ export default function Jobs() {
     if (feed.status === 'ready' && feed.jobs.length > 0) saveSeenJobs(seenAfter(feed.jobs, seenBefore))
   }, [feed.status, feed.jobs, seenBefore])
 
-  // The globe: with a province or state chosen, only its cities are marked (a posting in two places keeps its other city off the map).
-  const cities = useMemo(() => jobCities(shown).filter(c => !filter.region || regionOf({ label: c.home.label, country: c.home.country ?? '' }) === filter.region), [shown, filter.region])
+  // The globe: with a location chosen, only its cities are marked (a posting in two places keeps its other city off the map).
+  const cities = useMemo(() => jobCities(shown).filter(c => !filter.region || placeInRegion({ label: c.home.label, country: c.home.country ?? '' }, filter.region)), [shown, filter.region])
   // The cities with a posting the reader has every exam for: filled on the globe.
   const strong = useMemo(() => withExams ? new Set(readyJobs(shown, exams).flatMap(j => j.places.map(p => p.label))) : null, [shown, exams, withExams])
   // Every city with a posting: first in the city popup, each with its count.
@@ -1002,6 +1022,13 @@ export default function Jobs() {
 
   const scopeCity = scope ? cities.find(c => c.home.label === scope) ?? allCities.find(c => c.home.label === scope) ?? null : null
   const scopeCountry = scopeCity?.home.country ?? null
+  // The filter is held against the list it opens over: what Remote, Ready for me and the search leave, before the filter itself.
+  const filterPool = useMemo(() => {
+    if (open !== 'filter') return []
+    const matched = matchJobs(feed.jobs, deferredQuery)
+    const ready = list.ready ? readyJobs(matched, exams) : matched
+    return list.remote ? remoteJobs(ready) : ready
+  }, [open, feed.jobs, deferredQuery, list.ready, list.remote, exams])
   const countLine = feed.status === 'ready'
     ? [list.remote ? (shown.length ? `${shown.length} remote ${shown.length === 1 ? 'job' : 'jobs'}` : '') : postingsCount(shown.length, cities.length, remote.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || list.ready || list.remote || deferredQuery ? 'No jobs match.' : '')
     : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''
@@ -1301,7 +1328,12 @@ export default function Jobs() {
 
       {open === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} near={scopeCountry ?? nearCountry} gap={gap} onClose={() => setOpen(null)} />}
       {open === 'filter' && (
-        <FilterPopup jobs={feed.jobs} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
+        <FilterPopup
+          pool={filterPool}
+          city={scope && list.tab === 'all' ? { label: scope, country: scopeCountry ?? '' } : null}
+          country={scopeCountry ?? filter.region?.slice(0, 2) ?? nearCountry}
+          onLeaveCity={clearScope}
+          sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
       )}
       {openSite && (
         <HeadOfficesPopup

@@ -226,9 +226,13 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   opens next time, the suggestion offered as *Use it*. A filter in the address always wins.
 - **Filter** picks one level and one practice area, each choice showing how many postings it would
   leave (`filterCounts`). The filter rides the address (`?level=&area=`). A posting whose words name
-  no area shows only with no area chosen. Its **Province or state** row (Canada's provinces and the
-  US states the postings are in, read off a city's label by `regionOf`, `?region=CA-ON`) marks only
-  that region's cities; a posting with no city shows only with no region chosen. Its **Company** row lists
+  no area shows only with no area chosen. **It is about the list it opens over**: every count, and
+  the Show button, is of what Remote, Ready for me and the search leave, and with a city tapped on the
+  globe the level, area and company are that city's own. A level or area none of those postings has
+  isn't offered (`choicesIn`). Its **Location** row says that city, and choosing anything else there leaves
+  it; its choices are the countries the postings are in and Canada's provinces and the US states
+  (`regionCounts`, `?region=DE`, `?region=CA-ON`), the country being looked at first, its provinces or
+  states under it. A location marks only its own cities; a posting with no city shows only with no region chosen. Its **Company** row lists
   the employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`);
   a recruiter's posting that names no employer shows only with no company chosen.
 - **A row** leads with **who it is from**, as a logo, then its title, employer and place, its tags
@@ -244,8 +248,8 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   Nothing on the page is more than the feed keeps.
 - **Where to look** and **Your resume** (while `RESUME_ENABLED` is on) are the rows at the foot of the list. With a city
   chosen, Where to look opens on that city's country. Its country is one row that unfolds every
-  country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the province row
-  uses too).
+  country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the location and
+  company rows use too).
 
 ### Saved and Applied
 

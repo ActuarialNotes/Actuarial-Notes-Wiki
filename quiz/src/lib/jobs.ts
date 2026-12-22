@@ -15,6 +15,8 @@
  * Pure and tested; `pages/Jobs.tsx` draws it.
  */
 
+import { countryName } from './community/places'
+
 export type JobPlaceKind = 'society' | 'employer' | 'board' | 'recruiter' | 'government'
 
 export interface JobPlace {
@@ -355,10 +357,9 @@ export function postingsCount(jobs: number, cities: number, remote = 0): string 
 // ── Filters ─────────────────────────────────────────────────────────────────
 
 /**
- * What the map shows: one level, one area, one province or state and one
- * company, or every one (null). Rides the address as
- * `?level=&area=&region=&company=`; a region is its country and code, `CA-ON`,
- * `US-IL`, and a company the employer's name as the source writes it.
+ * What the map shows: one level, one area, one region and one company, or
+ * every one (null). Rides the address as `?level=&area=&region=&company=`; a
+ * region is a country (`DE`) or a province or state (`CA-ON`, `US-IL`), and a company the employer's name as the source writes it.
  */
 export interface JobFilter { level: JobLevel | null; area: JobArea | null; region: string | null; company?: string | null }
 
@@ -390,26 +391,49 @@ export function regionOf(place: Pick<JobLocation, 'label' | 'country'>): string 
   return REGION_NAMES[place.country][code] ? `${place.country}-${code}` : null
 }
 
-/** A region's name ("Ontario"), or null for one that isn't a province or state. */
+/** A region's name ("Ontario", "Germany"), or null for one that isn't a country, province or state. */
 export function regionName(region: string): string | null {
+  if (/^[A-Z]{2}$/.test(region)) {
+    const name = countryName(region)
+    return name === region ? null : name
+  }
   const [country, code] = region.split('-')
   return (country === 'CA' || country === 'US') ? REGION_NAMES[country][code] ?? null : null
 }
 
-/** A posting is in a region when one of its cities is. */
-export function inRegion(job: Pick<JobPosting, 'places'>, region: string): boolean {
-  return job.places.some(p => regionOf(p) === region)
+/** Whether a city is in a region: its country, or its province or state. */
+export function placeInRegion(place: Pick<JobLocation, 'label' | 'country'>, region: string): boolean {
+  return place.country === region || regionOf(place) === region
 }
 
-/** The provinces and states postings are in, Canada's first, then by name, each with how many the other filters leave. */
-export function regionCounts(jobs: readonly JobPosting[], filter: JobFilter): { region: string; name: string; count: number }[] {
+/** A posting is in a region when one of its cities is. */
+export function inRegion(job: Pick<JobPosting, 'places'>, region: string): boolean {
+  return job.places.some(p => placeInRegion(p, region))
+}
+
+/**
+ * The countries, provinces and states postings are in, each with how many the
+ * other filters leave. The country being looked at leads, its provinces or
+ * states under it; then the other countries, the most postings first; then the
+ * other provinces and states, Canada's first, by name.
+ */
+export function regionCounts(jobs: readonly JobPosting[], filter: JobFilter, country: string | null = null): { region: string; name: string; count: number }[] {
   const kept = filterJobs(jobs, { ...filter, region: null })
   const counts = new Map<string, number>()
-  for (const job of kept) for (const r of new Set(job.places.map(regionOf))) if (r) counts.set(r, (counts.get(r) ?? 0) + 1)
+  for (const job of kept) for (const r of new Set(job.places.flatMap(p => [p.country, regionOf(p)]))) if (r && regionName(r)) counts.set(r, (counts.get(r) ?? 0) + 1)
   if (filter.region && regionName(filter.region) && !counts.has(filter.region)) counts.set(filter.region, 0)
   return [...counts]
     .map(([region, count]) => ({ region, name: regionName(region)!, count }))
-    .sort((a, b) => Number(b.region.startsWith('CA')) - Number(a.region.startsWith('CA')) || a.name.localeCompare(b.name))
+    .sort((a, b) => regionRank(a.region, country) - regionRank(b.region, country)
+      || (a.region.length === 2 ? b.count - a.count : Number(b.region.startsWith('CA')) - Number(a.region.startsWith('CA')))
+      || a.name.localeCompare(b.name))
+}
+
+/** Where a region's group stands: the country looked at, its provinces or states, the other countries, the rest. */
+function regionRank(region: string, country: string | null): number {
+  const isCountry = region.length === 2
+  if (country && region.slice(0, 2) === country) return isCountry ? 0 : 1
+  return isCountry ? 2 : 3
 }
 
 /**
@@ -465,6 +489,17 @@ export function filterCounts(jobs: readonly JobPosting[], filter: JobFilter): { 
   const level = Object.fromEntries(LEVELS.map(l => [l, filterJobs(jobs, { ...filter, level: l }).length])) as Record<JobLevel, number>
   const area = Object.fromEntries(AREAS.map(a => [a, filterJobs(jobs, { ...filter, area: a }).length])) as Record<JobArea, number>
   return { level, area }
+}
+
+/**
+ * The levels and areas any of these postings has: the choices the filter
+ * offers. In a city with two experienced postings, Entry level isn't one.
+ */
+export function choicesIn(jobs: readonly JobPosting[]): { levels: JobLevel[]; areas: JobArea[] } {
+  return {
+    levels: LEVELS.filter(l => jobs.some(j => j.tags.level === l)),
+    areas: AREAS.filter(a => jobs.some(j => j.tags.area === a)),
+  }
 }
 
 /** The filter button's words: "Filter", or what is chosen ("Entry level · Life · Ontario · Intact"). */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  NO_FILTER, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
+  NO_FILTER, choicesIn, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
   placeCountries, placesCountry, postingsCount, remoteJobs, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
@@ -177,7 +177,7 @@ describe('tags and filters', () => {
     expect(filterLabel({ level: 'entry', area: 'life', region: null })).toBe('Entry level · Life')
   })
 
-  it('filters by province or state, read off the city', () => {
+  it('filters by country, province or state, read off the city', () => {
     const at = (label: string, country: string) => ({ lat: 0, lng: 0, label, country })
     const jobs = [
       posting({ id: '1', places: [at('Toronto, ON', 'CA')] }),
@@ -191,14 +191,28 @@ describe('tags and filters', () => {
     expect(regionName('US-IL')).toBe('Illinois')
     expect(regionName('CA-XX')).toBeNull()
     expect(filterJobs(jobs, { ...NO_FILTER, region: 'CA-ON' }).map(j => j.id)).toEqual(['1', '2'])
+    expect(regionName('DE')).toBe('Germany')
+    expect(filterJobs(jobs, { ...NO_FILTER, region: 'GB' }).map(j => j.id)).toEqual(['4'])
+    expect(filterJobs(jobs, { ...NO_FILTER, region: 'CA' }).map(j => j.id)).toEqual(['1', '2'])
     expect(regionCounts(jobs, NO_FILTER)).toEqual([
+      { region: 'CA', name: 'Canada', count: 2 },
+      { region: 'US', name: 'United States', count: 2 },
+      { region: 'GB', name: 'United Kingdom', count: 1 },
       { region: 'CA-ON', name: 'Ontario', count: 2 },
       { region: 'US-IL', name: 'Illinois', count: 2 },
     ])
+    // The country being looked at leads, its own provinces or states under it.
+    expect(regionCounts(jobs, NO_FILTER, 'US').map(r => r.region)).toEqual(['US', 'US-IL', 'CA', 'GB', 'CA-ON'])
+    expect(regionCounts(jobs, NO_FILTER, 'GB').map(r => r.region)[0]).toBe('GB')
     expect(readJobFilter(new URLSearchParams('region=CA-ON')).region).toBe('CA-ON')
     expect(readJobFilter(new URLSearchParams('region=ON')).region).toBeNull()
     expect(writeJobFilter(new URLSearchParams(), { ...NO_FILTER, region: 'US-IL' }).toString()).toBe('region=US-IL')
     expect(filterLabel({ level: 'entry', area: null, region: 'CA-ON' })).toBe('Entry level · Ontario')
+  })
+
+  it('offers only the levels and areas the postings have', () => {
+    expect(choicesIn([posting({ tags: { level: 'experienced', area: 'pc' } }), posting({ tags: { level: 'experienced' } })])).toEqual({ levels: ['experienced'], areas: ['pc'] })
+    expect(choicesIn([])).toEqual({ levels: [], areas: [] })
   })
 
   it('filters by company, the employer as the source names it', () => {

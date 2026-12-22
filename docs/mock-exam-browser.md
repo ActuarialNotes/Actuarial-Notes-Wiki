@@ -36,8 +36,10 @@ paper not added yet is dimmed and says so.
 no screen for it): the questions the bank holds for the sitting and the time they take at the
 exam's pace; the pass ratio under its own label ("Effective pass rate" is a CAS measure, so an
 SOA sitting only ever shows "Pass rate"); **Last sat**; the examiner's report (or the sample
-set's two PDFs), read in the app; the switches; **Start Practice Exam**. A paper not added yet
-has no Start.
+set's two PDFs), read in the app; the switches; **Start Practice Exam**; and, outlined under it,
+**Browse questions**, which lists the questions Start would sit (on the syllabus, or all of them)
+in the paper's order over the popup, to read or to pick a few to practice (the practice overlay,
+`questionIds` in `stores/practiceOverlay.ts`). A paper not added yet has neither button.
 
 **The last result** (`lib/paperResults.ts`) is written when a quiz launched as a sitting
 (`year=` in its address) is finished in the practice-exam format: how many of its questions were

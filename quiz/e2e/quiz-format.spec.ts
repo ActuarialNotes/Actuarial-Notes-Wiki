@@ -88,6 +88,27 @@ test.describe('practice home', () => {
     await expect(page).toHaveURL(/year=2019/)
   })
 
+  test("a past paper's questions are browsed over its popup", async ({ page }) => {
+    await page.goto('/papers?topic=Exam%209&paper=2015%7CSpring')
+    const paper = page.getByRole('dialog', { name: 'Spring 2015', exact: true })
+    await paper.getByRole('radio', { name: /On the syllabus/ }).click()
+    await paper.getByRole('button', { name: 'Browse questions' }).click()
+    const list = page.getByRole('dialog', { name: 'Spring 2015 questions' })
+    await expect(list.getByRole('checkbox')).toHaveCount(3)
+
+    // Escape closes the list and leaves the paper's popup.
+    await page.keyboard.press('Escape')
+    await expect(list).toHaveCount(0)
+    await expect(paper).toBeVisible()
+
+    await paper.getByRole('radio', { name: /All questions/ }).click()
+    await paper.getByRole('button', { name: 'Browse questions' }).click()
+    await expect.poll(() => list.getByRole('checkbox').count()).toBeGreaterThan(20)
+    await list.getByRole('checkbox').first().click()
+    await list.getByRole('button', { name: 'Practice 1 picked' }).click()
+    await expect(page).toHaveURL(/\/quiz\?/)
+  })
+
   test('a paper already sat shows its last result as a bar', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('actuarial_paper_results_v1', JSON.stringify({

@@ -1,7 +1,8 @@
 // The practice overlay (components/practice/PracticeOverlay.tsx): a Practice
 // button opens its questions over the page the reader is on, rather than going
 // to the one search or straight into a quiz. A concept's Practice opens its
-// questions; an exam page's opens the exam's, or the open objective's.
+// questions; an exam page's opens the exam's, or the open objective's; a past
+// paper's Browse questions opens the paper's.
 // Mounted once, at the app root (PracticeOverlayHost).
 
 import { create } from 'zustand'
@@ -20,6 +21,11 @@ export interface PracticeTarget {
    * Practice; not an objective's, whose concepts are only its scope.
    */
   practise: boolean
+  /**
+   * The only questions listed, in the order they are listed: a past paper's,
+   * in the paper's own order. None for the whole bank, narrowed by the filters.
+   */
+  questionIds?: readonly string[]
 }
 
 interface PracticeOverlayState {

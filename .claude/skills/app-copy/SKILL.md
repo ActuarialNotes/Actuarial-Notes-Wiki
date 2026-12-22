@@ -107,6 +107,7 @@ One thing, one name. Use these exactly.
 | The day of the exam | **exam date** everywhere, the Upgrade page included ("Pace your study plan to your exam date") | exam day, sitting |
 | Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |
 | The whole-paper mode | **Practice Exam** (`PRACTICE_EXAM_LABEL`); its button is **Start Practice Exam** | Practice exam, Exam, mock exam |
+| A past paper's list of questions | **Browse questions** (the button); the list is titled **Spring 2015 questions** | View questions, See all, Preview |
 | An exam's released sittings | **Past papers** (`examSourceLabel`); **Sample questions** for an exam with none released | Past Papers, By Source, Mix |
 | The quiz tab's page | **Practice** (the third of the four places) | Quiz, Quiz builder, Quiz setup |
 | The place for the study guides | **Learn** (the second of the four places; it opens on the study guide of the exam in focus). **Study Guides** is the page above it that lists the reader's exams, Resources and the credentials | Wiki, Library, Study |

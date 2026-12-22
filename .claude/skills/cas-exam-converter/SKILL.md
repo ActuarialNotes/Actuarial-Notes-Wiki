@@ -200,6 +200,10 @@ The linter covers the old per-file checklist: point sums, part sequence, LaTeX
 readability, OCR characters. `verification:` is never hand-written
 (`docs/verification.md`).
 
+**Then have it fact checked before converting the next paper or set**: a different agent
+(`validate`), on this one's packet (`docs/verification-plan.md` §5). Finish every edit first, since
+one made after the check is checked again.
+
 ## 6. Commit
 
 ```

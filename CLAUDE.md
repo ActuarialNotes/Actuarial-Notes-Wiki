@@ -1237,9 +1237,9 @@ Other important `lib/` modules:
   under it — a syllabus outline with no question bank yet). Exam 6T is the CAS's credit for
   the Actuarial Institute of Chinese Taipei's Exams 6GA3 and 6GB3, not a CAS sitting. The DISCs publish no papers — The Institutes sells their sample questions —
   so their banks (`exam-disc-da` / `-rm` / `-ia`) are the vault's own, written for
-  the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA is beta with no bank — CAS releases no PCPA paper or sample
-  questions to convert — because its page and the Projects tab's simulator are material
-  to study from. The CIA's own requirements are all `development` and keyed under the body —
+  the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA is beta but still owes a bank: its first part is a
+  40-question exam, and CAS releases no paper or sample questions to convert, so the vault writes or
+  borrows them (content plan, C6). No exam is exempt from having questions. The CIA's own requirements are all `development` and keyed under the body —
   `CIA-F1PC`, `CIA-PC-M1`, `CIA-ACIA-CAPSTONE` (`wikiExamIdToProgressKey`) — with their own
   ACIA and FCIA tracks in `data/tracks.ts` (the FCIA's five specialty tracks as pathways,
   `electiveSlots: 5`). Exam 6's variants share `CAS-6` but not a status, so a surface that knows

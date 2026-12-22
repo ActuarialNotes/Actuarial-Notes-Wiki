@@ -171,7 +171,8 @@ alone is a table of every in-development exam.
 - **The exams promoted before it keep their status** (`before_the_bar`: the 18 beta exams and P).
   None has three questions on every concept: `--beta <id>` lists each one's gaps, and they are filled
   as Phase B and Phase R reach them. One sent back to development meets the bar to return.
-- **PCPA needs no bank** (`no_bank`): it is sat as a project and the CAS releases nothing to convert.
+- **No exam is exempt from B3 and B5.** PCPA was for a day, by mistake: its first part is a 2-hour,
+  40-question exam. The CAS releases nothing to convert, so its bank is written or borrowed (Phase B).
 - **Borrowing (D54), not built.** A question belongs to one exam, so a concept two exams share is
   short on one of them. An exam may count another exam's questions on the same concept once a
   reviewed list says which, since the same concept can be tested at another level. It needs an app
@@ -795,7 +796,8 @@ there from what is published.
 | Step | Exams | What is left | |
 |---|---|---|---|
 | 0 | The bar itself | The check, its CI gate, and GI-101's three catch-alls as its first test | ✅ 22 Dec |
-| 1 | **6U** | No missing page. 244 of 372 served questions to fact check (nine papers), 43 of 79 concepts short of three questions (115 to write, 58 at best with borrowing), the page re-checked | Next |
+| 1 | **6U** | No missing page. 244 of 372 served questions to fact check (nine papers), 43 of 79 concepts short of three questions (115 to write, 58 at best with borrowing), the page re-checked | Now: the nine papers |
+| 1b | **PCPA** (in beta, owes a bank: C6) | No questions for its 30 concepts: 90 to write, 6 at best with borrowing, since most are on the MAS and other banks. Written for its own 40-question exam where a borrowed one doesn't fit | After borrowing (C24) |
 | 2 | **GI-101, GI-301, GI-302, GI-201** | 11 missing pages; about 396 published question placements to convert (the SOA's curated sets); 172 concepts short, 37 at best with borrowing | |
 | 3 | ILA-101, ILA-201I, ILA-201U, CP-351, CP-341, CP-312, GH-101, GH-201C, GH-201U, GH-301, CP-321, INV-101, RET-201, CFE-201 | 8 or fewer missing pages each, 61 in all; 827 placements | After D55 |
 | 4 | RET-301, RET-101, CFE-101, CP-311, INV-201 | 11 to 39 missing pages each; 211 placements | |
@@ -808,6 +810,9 @@ in Chinese.
 
 The rules in §1.2 and Phase Q hold: nothing a publisher printed is retyped, no question is served
 before a different agent has checked it, and a published question is converted before one is written.
+**From step 2 on, a paper or question set is converted and fact checked in one run**, before the next
+is converted (`docs/verification-plan.md` §5): 6U's fourteen papers were converted ahead of their
+checks, which left 244 questions unchecked for three weeks.
 Checking one 6U paper took about 300k tokens in the earlier passes.
 
 ### Phase R — Recovery: the twelve back to ready (after Phase B's step 2)
@@ -1271,7 +1276,7 @@ build with the default until the decision is made.
 | D30 | — (new, 30 Oct) | G8's reach left out the exam's **own** syllabus pages while counting every page of a prerequisite exam: a requirement taught on *Poisson Distribution* was out of reach for an Exam P question not tagged with it, though every P candidate studies that page and every MAS-I candidate reaches it as a prerequisite. On 30 Oct, 420 of Exam P's 673 out-of-reach items and 294 of FM's 358 sat on their exam's own syllabus pages | ✅ settled 30 Oct 2026 by the maintainer: **a page the exam page's learning objectives link is in reach** (tier `syllabus`, between `linked` and `prerequisite`), read off the page in code like the prerequisites. Every quote is still re-read against its page. Retagging stays the fix for what is left `elsewhere`; a retag still stales the question (P4 unchanged) |
 | D31 | — (new, 30 Oct) | Rule 10 re-ran `check-answerable --ids` on every question whose gap a page edit closed | ✅ settled 30 Oct 2026 by the maintainer: **no re-run after a resolve.** `resolve` proves the item closed in code; a re-run only lists the requirements afresh and opens new items. A question is re-run only when its own text changes, which G8 already enforces |
 | D32–D37 | — (new, 28 Nov) | The conversion plan's six decisions: convert 6U's papers, the FSA curated sets over the original papers, the CIA's candidate answers as sample answers, no other body's papers, the CIA as a third publisher, and the order | ✅ settled 29 Nov 2026: **the defaults** in `docs/question-sources.md` §4 |
-| D53 | — (new, 22 Dec) | The beta bar, and whether the exams already in beta are held to it | ✅ settled 22 Dec 2026 by the maintainer: **§1.1a, for new promotions only**; the 18 beta exams keep their status and their gaps are filled, and PCPA needs no bank |
+| D53 | — (new, 22 Dec) | The beta bar, and whether the exams already in beta are held to it | ✅ settled 22 Dec 2026 by the maintainer: **§1.1a, for new promotions only**; the 18 beta exams keep their status and their gaps are filled. Every exam needs questions, PCPA included (corrected the same day) |
 | D54 | — (new, 22 Dec) | May an exam count another exam's questions on the same concept? | ✅ settled 22 Dec 2026 by the maintainer: **yes, from a reviewed list per exam**. Needs an app change, not built |
 | D55 | — (new, 22 Dec) | Does moving exams to beta go ahead of Phase R? | ✅ settled 22 Dec 2026 by the maintainer: **Phase B's steps 0 to 2 first**, then decide again |
 | — | verification plan §7.5 | Write missing reading pages before their concepts' packets | ✅ settled: write them first (6U's and Exam 8's were) |

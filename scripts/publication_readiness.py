@@ -393,22 +393,21 @@ def assess_beta(exam: dict, vault: VL.Vault, tables: dict, record: dict) -> dict
     # A concept with no page yet has no questions either; it is B1's until it is written.
     short = {c: counts[c.lower()] for c in concepts if counts[c.lower()] < BETA_QUESTIONS}
     bank_status = Counter(status_of(p) for p in bank_paths)
-    no_bank = record["no_bank"].get(wiki_id)
     critical = {c: n for c in concepts if (n := open_critical(rel[c]))}
     page_status = status_of(exam["page"])
     failing = {
         "covered": bool(stubs or unlinked),
         "specific": bool(catch_alls),
-        "depth": bool(short) and not no_bank,
+        "depth": bool(short),
         "page": page_status != "verified",
-        "bank": bank_status["verified"] < len(bank_paths) or (not bank_paths and not no_bank),
+        "bank": bank_status["verified"] < len(bank_paths) or not bank_paths,
         "critical": bool(critical),
     }
     return {
         "exam": exam["page"][:-3], "wiki_id": wiki_id, "status": exam["status"],
         "concepts": len(concepts), "stubs": stubs, "unlinked": unlinked, "catch_alls": catch_alls,
         "short": short, "questions_needed": sum(BETA_QUESTIONS - n for n in short.values()),
-        "bank_served": len(bank_paths), "bank_status": dict(bank_status), "no_bank": no_bank,
+        "bank_served": len(bank_paths), "bank_status": dict(bank_status),
         "page_status": page_status, "critical": critical,
         "failing": failing, "passes": not any(failing.values()),
     }
@@ -432,8 +431,6 @@ def beta_detail(r: dict) -> str:
     out = [f"# {r['exam']} — {r['status']}, against the beta bar", ""]
     out += [f"- [{' ' if r['failing'][g] else 'x'}] {BETA_LABELS[g]}" for g in BETA_BAR]
     out.append("")
-    if r["no_bank"]:
-        out += [f"Needs no bank: {r['no_bank']}", ""]
     if r["stubs"]:
         out += [f"## B1 missing pages and stubs ({len(r['stubs'])})",
                 *[f"- {c} ({why})" for c, why in r["stubs"].items()], ""]

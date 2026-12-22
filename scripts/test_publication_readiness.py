@@ -192,9 +192,11 @@ class AssessBetaTest(unittest.TestCase):
         self.assertTrue(r["failing"]["depth"] and r["failing"]["bank"])
         self.assertEqual(r["questions_needed"], pr.BETA_QUESTIONS * r["concepts"])
 
-    def test_pcpa_needs_no_bank(self):
-        r = self.assess("pcpa-1")
-        self.assertFalse(r["failing"]["depth"] or r["failing"]["bank"])
+    def test_no_exam_is_exempt_from_questions(self):
+        for exam in self.catalog["exams"] if isinstance(self.catalog, dict) else self.catalog:
+            if not exam.get("bank"):
+                r = pr.assess_beta(exam, self.vault, self.tables, self.record)
+                self.assertTrue(r["failing"]["bank"], r["wiki_id"])
 
     def test_gi_101_has_no_catch_all(self):
         self.assertEqual(self.assess("gi-101")["catch_alls"], {})
@@ -206,7 +208,7 @@ class AssessBetaTest(unittest.TestCase):
         self.assertEqual(pr.unlinked_objectives(page, open_lines), [])
 
     def test_the_record_names_real_exams_and_lines(self):
-        for key in ("before_the_bar", "no_bank", "needs_no_concept"):
+        for key in ("before_the_bar", "needs_no_concept"):
             for wiki_id in self.record[key]:
                 self.assertIsNotNone(vl.exam_for_id(wiki_id, self.catalog), wiki_id)
         for wiki_id, lines in self.record["needs_no_concept"].items():

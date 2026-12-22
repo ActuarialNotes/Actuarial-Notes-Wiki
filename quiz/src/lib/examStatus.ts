@@ -17,7 +17,8 @@ import type { ItemStatus } from '@/data/tracks'
 //                   6C and 8 — their banks converted from the released
 //                   papers — FAM and SRM, from the SOA's sample sets, ALTAM and
 //                   ASTAM from their sample sets and released papers, and
-//                   PCPA, which has no paper to convert)
+//                   PCPA, whose question bank is still to be
+//                   written)
 //   'development' — syllabus scaffolding only: no question bank, concept
 //                   pages mostly unwritten. Not something a candidate can
 //                   study from yet (Exams 6U, 6I and 6T, the SOA exams past
@@ -46,9 +47,9 @@ const READY_EXAMS = new Set<string>(['P'])
  * are listed — they are visible so candidates can see what is coming, not
  * because they are usable.
  */
-// (PCPA has no bank — CAS releases no PCPA paper or sample questions to
-// convert — but it is beta: its page and the Projects tab's simulator are
-// material to study from. The three DISCs left this set once their pages were
+// (PCPA is beta but still owes a bank: its first part is a 40-question exam,
+// and CAS releases no paper or sample questions to convert, so the bank is the
+// vault's own to write (docs/content-plan.md, C6). The three DISCs left this set once their pages were
 // written section by section and their banks — the vault's own questions,
 // since The Institutes publishes none — covered every concept.)
 // SRM left this set once the SOA's sample set was converted into its bank and

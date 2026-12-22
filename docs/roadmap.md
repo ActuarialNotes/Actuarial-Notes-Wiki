@@ -275,8 +275,8 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
 
 **Lane 3, content and Fact Check** (ordered by `content-plan.md`'s phases since 2026-10-18):
 0000. **Exams out of development (decided 2026-12-22, D53 to D55).** Content plan Phase B: the beta
-   bar is built and held in CI (step 0), then Exam 6U, then GI-101, 301, 302 and 201, ahead of the
-   recovery below. The order is decided again after that.
+   bar is built and held in CI (step 0), then Exam 6U, then PCPA's bank (it has a
+   40-question exam and no questions), then GI-101, 301, 302 and 201, ahead of the recovery below. The order is decided again after that.
 000. **Every ready exam back to beta (2026-12-07).** `publication_readiness.py` found all twelve
    ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9) failing G4 and
    G8: the concept pages rewritten in the short shape since 2026-11-06 were edited, so their fact
@@ -1337,7 +1337,7 @@ gates through `--hold` in CI.
 | C3 | Exam 5 → ready | ✅ 2026-10-31, 8 / 8 | — | Phase 2, step 4 (content plan §4). 61 concepts and Friedland, ASOP 13 and 43 and CAS's ratemaking principles verified; G8 357 / 357 answerable (314 items closed: passages written onto 42 pages from Werner & Modlin and Friedland, each fact checked by a different agent). |
 | C4 | MAS-II → ready | ✅ 2026-10-31, 8 / 8 | Done | Phase 2, step 1. D24 applied to Fall 2018 (17 questions `off_syllabus`); *Backward Shift Operator* and *Correlogram* restated off Cowpertwait; G8: 124 of 124 served questions answerable, its items sorted, written onto 19 pages and fact checked by different agents (content plan §4). |
 | C5 | Exam 6C → ready | 🟡 4 of 8 (2026-10-25) | **Now** | Phase 2, step 9. G6 and G7 ✅ (all 394 questions verified, wave Q2). Left: the page's F-008–F-012 (G1), 137 concepts and 67 readings. Six of the readings are in the study kit only (D28). |
-| C6 | A PCPA bank, then PCPA → ready | ⬜ (5 of 8) | **Now** | Phase 2, step 8. A vault-written bank for its 29 concepts (D5), each question checked by a different agent from its writer, plus 5 concepts and 12 readings (mostly commercial, D7/D27). |
+| C6 | A PCPA bank, then PCPA → ready | ⬜ (5 of 8) | **Now** | Phase 2, step 8. Content plan Phase B, step 1b: three questions on each of its 30 concepts, borrowed where a reviewed list allows (C24), else vault-written (D5), each question checked by a different agent from its writer, plus 5 concepts and 12 readings (mostly commercial, D7/D27). |
 | C7 | Exam 6U → beta | 🟡 development, 3 of 6 on the beta bar | **Now** | Content plan Phase B, step 1: 244 questions to fact check, 43 concepts short of three questions. All 45 reading pages exist, none verified. Its objective codes don't match its numbering. |
 | C8 | Close P and FM's own gaps | ✅ 2026-10-18 | — | Content plan Phase 1. FM: the *Term of Annuity* catch-all unlinked, page re-verified (run `7679`). P: 9 vault-written questions `p-an-001`–`009` for the six untested concepts, checked by other agents (`7432`, `488d`); *Insurer* verified (`66d2`). Both 7 / 7 on the gates of the day (G8 came later, C20). |
 | C9 | **An SOA ASA-prelim publication plan** | ✅ 2026-10-18 | — | Content plan §3.1a: for FAM, SRM, ALTAM, ASTAM, PA and ATPA, what the SOA publishes (found on its own pages: sample sets for all, written-answer papers for ALTAM/ASTAM, project sittings for PA, one ATPA sample; no FAM or SRM papers will be released), the readings (mostly commercial, D7), the gates and the order. Phase 3's linker step lifted all six to G2 (G3 all but ALTAM). SRM's bank converted and SRM promoted to beta, 18 Oct; FAM's two sets converted and FAM promoted to beta, 19 Oct; ASTAM's and ALTAM's sample sets and seven papers each converted and both promoted to beta, 19 Oct. Next: PA and ATPA. |

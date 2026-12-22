@@ -7,6 +7,7 @@ import {
   conceptFillPlan,
   easeTimeAt,
   conceptRows,
+  conceptRowsShown,
   type ConceptStanding,
   levelledUp,
   recordsAfter,
@@ -266,6 +267,23 @@ describe('Your concepts (conceptRows)', () => {
   })
 })
 
+describe('Your concepts always shown (conceptRowsShown)', () => {
+  const rows = (gained: number, missed: number) => conceptRows([
+    ...Array.from({ length: missed }, (_, i): ConceptStanding => (
+      { conceptSlug: `M${i}`, from: 'level1', to: 'level1', pointsBefore: 1, pointsAfter: 1, missed: true })),
+    ...Array.from({ length: gained }, (_, i): ConceptStanding => (
+      { conceptSlug: `G${i}`, from: 'new', to: 'new', pointsBefore: 0, pointsAfter: 0.5, missed: false })),
+  ])
+
+  it('shows every concept that gained, half a point included, and folds only the rest', () => {
+    expect(conceptRowsShown(rows(11, 0))).toBe(11)
+    expect(conceptRowsShown(rows(8, 3))).toBe(8)
+    expect(rows(8, 3).slice(0, 8).every(r => r.gain === '+½')).toBe(true)
+    expect(conceptRowsShown(rows(2, 6))).toBe(5)
+    expect(conceptRowsShown(rows(2, 1))).toBe(3)
+  })
+})
+
 describe('Your concepts, played in turn (conceptFillPlan)', () => {
   const st = (over: Partial<ConceptStanding>): ConceptStanding => ({
     conceptSlug: 'Alpha', from: 'level1', to: 'level1', pointsBefore: 1, pointsAfter: 1, missed: false, ...over,
@@ -307,6 +325,15 @@ describe('Your concepts, played in turn (conceptFillPlan)', () => {
     expect(gaps.at(-1)!).toBeGreaterThan(gaps[0])
     expect(up.sounds.slice(-3)).toEqual([{ atMs: up.landMs, cue: 'levelClick' }, { atMs: up.landMs, cue: 'levelUpStep' }, { atMs: up.landMs + 140, cue: 'tick' }])
     expect(half.sounds.some(x => x.cue !== 'crank')).toBe(false)
+  })
+
+  it('closes a long list up to the time five level ups take, every sound still on its row', () => {
+    const { steps, totalMs } = conceptFillPlan(conceptRows(Array.from({ length: 20 }, (_, i) =>
+      st({ conceptSlug: `C${i}`, from: 'new', to: 'level1', pointsBefore: 0, pointsAfter: 1 }))))
+    expect(steps).toHaveLength(20)
+    expect(totalMs).toBeLessThanOrEqual(300 + 5 * 940 + 940)
+    expect(totalMs).toBe(steps[19].landMs + 420)
+    for (const s of steps) expect(s.sounds.filter(x => x.cue === 'crank').at(-1)!.atMs).toBe(s.landMs)
   })
 
   it('solves the curve for when it reaches a height', () => {

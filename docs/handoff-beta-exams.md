@@ -97,7 +97,7 @@ Confirmed by reading the file beside the PDF (nothing is fixed yet):
   are flagged; `inv101-qfipm-2023s-q12` was read.
 - **Another part's answer included**: `ret201-retrpirm-2024f-q3` (c holds e's),
   `ila201i-ilalfmc-2020f-q9` (b holds a's). Eight more are flagged `part`, unread.
-- **An answer that opens by printing the question again**: about 20 of the 58 flagged `repeat`, such as
+- **An answer that opens by printing the question again**: about 15 of the 58 flagged `repeat`, such as
   `inv201-qfiqf-2022s-q12` b and `gh101-ghdp-2022s-q4` b to d. The rest are tables an answer rightly gives back.
 - **Page furniture inside a question**: a table of contents in `gh101-ghdp-2024f-q4` and
   `gh301-ghrm-2024f-q9`, page numbers in 13 INV-101 files, the course's name or the

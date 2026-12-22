@@ -168,7 +168,11 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   stops turning. The list is a page at a time (`usePagedList`).
 - While the globe is on one city, **Back to <your city>** takes the city button's place, so nothing shifts.
 
-- **The globe** marks every city with a posting. Where the reader has exams, a city is **filled**
+- **The globe** marks every city with a posting **by its count**: a badge with the number of jobs
+  there, after the filters, tapped to list them. Where two badges would overlap the busier city
+  keeps its badge and the other is a dot, or waits under it until the map is closer (`countBadges`
+  in `lib/community/map.ts`); a badge never adds cities together, so the list has as many jobs as
+  it said. Where the reader has exams, a city is **filled**
   when one of its postings names only exams they have passed and **hollow** otherwise, with a key
   under the globe ("Jobs you're ready for"; `strong` on `CommunityMap`). A city tapped turns
   the globe to it and narrows the list to it, its photo on top and **Every city** to widen it again;

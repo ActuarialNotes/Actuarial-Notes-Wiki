@@ -335,6 +335,29 @@ test.describe('apply', () => {
     })
   })
 
+  test('Jobs opens a city’s jobs from its count on the map', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    await page.goto('/apply/jobs')
+    await page.getByTestId('jobs-city').click()
+    const sheet = page.getByRole('dialog', { name: 'Your city' })
+    await sheet.getByTestId('jobs-city-option').filter({ hasText: 'Chicago, IL' }).click()
+    await expect(sheet).toHaveCount(0)
+    const map = page.getByTestId('jobs-map').getByTestId('community-map')
+    await expect(map).toHaveAttribute('data-view', 'city')
+    // The map is centred on the city, so its badge is in the middle: 2 jobs, and the list is those 2.
+    const canvas = map.locator('canvas')
+    const box = (await canvas.boundingBox())!
+    await expect(async () => {
+      // Pointed at again until the map has turned to the city.
+      await canvas.hover({ position: { x: box.width / 2 + 60, y: box.height / 2 + 60 } })
+      await canvas.hover({ position: { x: box.width / 2, y: box.height / 2 } })
+      await expect(page.getByTestId('community-map-tip')).toContainText('2 jobs', { timeout: 500 })
+    }).toPass()
+    await canvas.click({ position: { x: box.width / 2, y: box.height / 2 } })
+    await expect(map).toHaveAttribute('data-view', 'place')
+    await expect(page.getByTestId('jobs-rows').getByTestId('job-posting')).toHaveText([/Chicago/, /Chicago/])
+  })
+
   test('Jobs ranks every posting by how near it is to the city the reader chooses', async ({ page, context }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.grantPermissions(['geolocation'])

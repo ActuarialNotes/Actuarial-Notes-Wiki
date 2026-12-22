@@ -262,6 +262,39 @@ export function hitTest(points: readonly ({ x: number; y: number } | null)[], x:
   return best
 }
 
+/** How wide a count's badge is: round for one or two digits, a pill past that. */
+export function badgeWidth(count: number, height: number): number {
+  return height + Math.max(0, String(count).length - 2) * height * 0.36
+}
+
+export interface Box { x0: number; x1: number; y0: number; y1: number }
+
+/** The radius (px) of the dot a city without room for its badge is drawn as, with its edge. */
+const COUNT_DOT = 4.5
+
+/**
+ * How each city's count is drawn, the first in the list first (the busiest):
+ * its badge where there is room, else a dot, else nothing, when a dot would
+ * lie on a badge and cover its number. Closer in, the cities part and each
+ * gets its badge. A badge only ever counts its own city, so tapping it lists
+ * as many jobs as it says.
+ */
+export function countBadges(points: readonly { x: number; y: number; count: number }[], height: number, taken: readonly Box[] = []): ('badge' | 'dot' | 'hidden')[] {
+  const badges: Box[] = [...taken]
+  const meets = (b: Box) => badges.some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)
+  const boxed = points.map(p => {
+    const w = badgeWidth(p.count, height) / 2 + 1
+    const box = { x0: p.x - w, x1: p.x + w, y0: p.y - height / 2 - 1, y1: p.y + height / 2 + 1 }
+    if (meets(box)) return false
+    badges.push(box)
+    return true
+  })
+  return points.map((p, i) => {
+    if (boxed[i]) return 'badge'
+    return meets({ x0: p.x - COUNT_DOT, x1: p.x + COUNT_DOT, y0: p.y - COUNT_DOT, y1: p.y + COUNT_DOT }) ? 'hidden' : 'dot'
+  })
+}
+
 /** A line stored as integer hundredths of a degree, flat and delta-encoded (each pair after the first a step), back to [lng, lat] pairs. */
 export function decodeLine(flat: readonly number[]): [number, number][] {
   const out: [number, number][] = []

@@ -71,7 +71,7 @@ export function QuizSettingsDialog({
           marker={timed ? <Timer className={marker} aria-hidden /> : <TimerOff className={marker} aria-hidden />}
           label="Timer"
           detail={timed
-            ? 'The clock counts down from the time the real exam allows for these questions, and keeps counting once it runs out.'
+            ? 'You get the time the real exam allows for these questions. You can keep going after it runs out.'
             : 'No clock.'}
           value={timed ? 'On' : 'Off'}
         />

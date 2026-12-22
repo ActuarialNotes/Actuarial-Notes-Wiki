@@ -448,7 +448,7 @@ function AnalyticsBody({
                             </span>
                           </>
                         ) : (
-                          <span className="text-[13px]">Not practised in the past {span} days</span>
+                          <span className="text-[13px]">Not practiced in the past {span} days</span>
                         )}
                       </button>
                     </li>

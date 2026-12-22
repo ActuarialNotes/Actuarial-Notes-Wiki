@@ -86,7 +86,7 @@ describe('what the reader sees', () => {
 
   it('writes the notice', () => {
     expect(extensionNotice(ext())).toEqual({
-      title: 'Congratulations! Your Pro subscription has been extended to February 15, 2027.',
+      title: 'Your Pro now runs to February 15, 2027.',
       lines: [
         'We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027. You can see the expiry date any time in Settings.',
         'Thank you for your support.',

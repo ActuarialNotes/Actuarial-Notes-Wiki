@@ -31,7 +31,7 @@ const PLACES: readonly { part: HowItWorksPart; name: string; does: string }[] = 
   { part: 'today', name: 'Today', does: 'Your daily session, sized to the time you have. It starts with the questions you got wrong, then new concepts, then concepts due for review.' },
   { part: 'learn', name: 'Learn', does: 'The study guide for your exam. Each learning objective lists its concepts, and each concept has a page with its definition, formula and a worked example.' },
   { part: 'practice', name: 'Practice', does: 'Quizzes, Practice Exams, past papers and flashcards, drawn from the question bank.' },
-  { part: 'apply', name: 'Apply', does: 'Projects, calculators and published tables, for using the material the way the work does.' },
+  { part: 'apply', name: 'Apply', does: 'Actuarial jobs on a map. Projects are in development.' },
 ]
 
 function What() {
@@ -213,8 +213,8 @@ function HowItsChecked() {
         with a serious open issue is kept out of quizzes until the issue is fixed.
       </P>
       <P>
-        If you find a mistake, open Fact Check on the page or question and choose Report an
-        issue. Reports go into the same record as the checks.
+        If you find a mistake, open Fact Check on the page or question and press Report.
+        Reports go into the same record as the checks.
       </P>
       <P>
         An exam marked Beta is usable, with questions and pages still being added and checked.

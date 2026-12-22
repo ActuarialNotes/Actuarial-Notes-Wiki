@@ -42,11 +42,14 @@ export const PEAK_COUNTERS: ReadonlySet<StickerCounter> = new Set(['streak'])
 /** The shape a sticker is cut to. */
 export type StickerShape = 'circle' | 'burst' | 'square' | 'shield' | 'flower'
 
-export type StickerSection = 'Getting started' | 'Practice' | 'Learn' | 'Streaks' | 'Mastery' | 'Games and more'
+export type StickerSection = 'Getting started' | 'Practice' | 'Learn' | 'Streaks' | 'Mastery' | 'More'
 
 export const STICKER_SECTIONS: readonly StickerSection[] = [
-  'Getting started', 'Practice', 'Learn', 'Streaks', 'Mastery', 'Games and more',
+  'Getting started', 'Practice', 'Learn', 'Streaks', 'Mastery', 'More',
 ]
+
+/** Features still closed to some readers: a sticker earned in one is left out of their book. */
+export type StickerFeature = 'games' | 'classes' | 'tools' | 'projects'
 
 export interface StickerDef {
   id: string
@@ -61,6 +64,8 @@ export interface StickerDef {
   shape: StickerShape
   /** The sticker's hue, 0–359. */
   hue: number
+  /** The feature it is earned in, when that isn't open to everyone (`openStickers`). */
+  needs?: StickerFeature
 }
 
 /** The fewest questions a quiz needs for a perfect score to count. */
@@ -105,13 +110,13 @@ export const STICKERS: readonly StickerDef[] = [
   { id: 'cards-50', name: 'Collector', how: 'Collect 50 flashcards', section: 'Mastery', counter: 'collected', target: 50, icon: 'Album', shape: 'square', hue: 270 },
   { id: 'revive-1', name: 'Back From the Brink', how: 'Answer a question on a Forgotten concept right', section: 'Mastery', counter: 'revived', target: 1, icon: 'HeartPulse', shape: 'flower', hue: 355 },
 
-  // Games and more
-  { id: 'battle-1', name: 'Challenger', how: 'Play a Quiz Battle', section: 'Games and more', counter: 'battles', target: 1, icon: 'Swords', shape: 'shield', hue: 0 },
-  { id: 'craft-10', name: 'Connector', how: 'Find 10 connections in Concept Craft', section: 'Games and more', counter: 'connections', target: 10, icon: 'Network', shape: 'circle', hue: 180 },
-  { id: 'medal-1', name: 'Medalist', how: 'Win a Concept Craft medal', section: 'Games and more', counter: 'medals', target: 1, icon: 'Award', shape: 'burst', hue: 40 },
-  { id: 'podcast-1', name: 'Tuned In', how: 'Listen to a daily podcast episode to the end', section: 'Games and more', counter: 'podcasts', target: 1, icon: 'Headphones', shape: 'circle', hue: 250 },
-  { id: 'class-1', name: 'Classmate', how: 'Stay in a class to its end', section: 'Games and more', counter: 'classes', target: 1, icon: 'School', shape: 'square', hue: 130 },
-  { id: 'tool-1', name: 'Calculated', how: 'Open a tool', section: 'Games and more', counter: 'tools', target: 1, icon: 'Calculator', shape: 'square', hue: 205 },
-  { id: 'project-1', name: 'Project Lead', how: 'Start a project', section: 'Games and more', counter: 'projects', target: 1, icon: 'FolderKanban', shape: 'shield', hue: 15 },
-  { id: 'shop-1', name: 'Dressed Up', how: 'Buy something in the Gem Shop', section: 'Games and more', counter: 'shop', target: 1, icon: 'Shirt', shape: 'flower', hue: 290 },
+  // More
+  { id: 'battle-1', name: 'Challenger', how: 'Play a Quiz Battle', section: 'More', counter: 'battles', target: 1, icon: 'Swords', shape: 'shield', hue: 0, needs: 'games' },
+  { id: 'craft-10', name: 'Connector', how: 'Find 10 connections in Concept Craft', section: 'More', counter: 'connections', target: 10, icon: 'Network', shape: 'circle', hue: 180, needs: 'games' },
+  { id: 'medal-1', name: 'Medalist', how: 'Win a Concept Craft medal', section: 'More', counter: 'medals', target: 1, icon: 'Award', shape: 'burst', hue: 40, needs: 'games' },
+  { id: 'podcast-1', name: 'Tuned In', how: 'Listen to a daily podcast episode to the end', section: 'More', counter: 'podcasts', target: 1, icon: 'Headphones', shape: 'circle', hue: 250 },
+  { id: 'class-1', name: 'Classmate', how: 'Stay in a class to its end', section: 'More', counter: 'classes', target: 1, icon: 'School', shape: 'square', hue: 130, needs: 'classes' },
+  { id: 'tool-1', name: 'Calculated', how: 'Open a tool', section: 'More', counter: 'tools', target: 1, icon: 'Calculator', shape: 'square', hue: 205, needs: 'tools' },
+  { id: 'project-1', name: 'Project Lead', how: 'Start a project', section: 'More', counter: 'projects', target: 1, icon: 'FolderKanban', shape: 'shield', hue: 15, needs: 'projects' },
+  { id: 'shop-1', name: 'Dressed Up', how: 'Buy something in the Gem Shop', section: 'More', counter: 'shop', target: 1, icon: 'Shirt', shape: 'flower', hue: 290 },
 ]

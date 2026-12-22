@@ -164,8 +164,9 @@ export default function League() {
             <span className="min-w-0 truncate text-[17px] font-semibold" data-testid="league-appear-as">{name}</span>
           </div>
           <p className="text-[17px] leading-normal">
-            Your league sees this name and character, and your XP for the week. It never sees your email or what you
-            study. Leaving deletes all three.
+            Your league sees this name and character, and your XP for the week. Everyone in it can see that you’re
+            studying this exam. They can’t see your email or your answers. Leaving deletes your name, character and XP
+            from the league.
           </p>
         </div>
         <StickyFoot>

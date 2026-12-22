@@ -49,8 +49,8 @@ day in most time zones, the last day is also stored as a calendar date
   or opening it on `/you/notifications`, marks it seen on the account, so it shows
   on Today once and stays on the notifications page to read again.
 - The words are one set, in `lib/proExtension.ts` (`extensionNotice`,
-  `extensionCovers`, `extensionSheetLine`), mirrored in the email: "Congratulations!
-  Your Pro subscription has been extended to February 15, 2027.", "We’ve extended
+  `extensionCovers`, `extensionSheetLine`), mirrored in the email: "Your Pro
+  now runs to February 15, 2027.", "We’ve extended
   your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027.
   You can see the expiry date any time in Settings." and "Thank you for your
   support." The exam is named as the email names it (`extensionExamName`).

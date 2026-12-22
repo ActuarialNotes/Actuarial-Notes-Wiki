@@ -128,7 +128,7 @@ function NewReportPopup({ onClose, onApp }: { onClose: () => void; onApp: () => 
           <PopupTitle id={titleId}>Report a page or question</PopupTitle>
           <p className="text-[15px] leading-normal">
             A report is sent from the page it’s about, so it reaches the right fact check. Open the page or question,
-            choose Fact Check, then Report an issue.
+            choose Fact Check, then press Report.
           </p>
         </div>
         <PopupFoot>

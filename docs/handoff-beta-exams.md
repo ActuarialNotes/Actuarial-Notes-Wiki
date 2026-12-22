@@ -64,7 +64,9 @@ e2e wasn't run at all.
 2. Concepts still under three questions: borrow between exams (D54, C24: decided, not built), then
    write what no publisher has. PCPA needs a whole bank (C6).
 3. Fact checks, by a different agent from the converter, one source set at a time. These banks'
-   packets are keyed by course and old exam, `Exam CFE-101 (ERM)` (`curated_papers` in `scripts/verify_paper.py`).
+   papers are listed by `verify_paper.py list` under course and old exam, `Exam CFE-101 (ERM)`,
+   but **`verify_paper.py build` fails on them** (tried 22 Dec, CFE-101 Spring 2024: "no questions
+   segmented"): it reads a curated PDF with `pdf_extract.py`, not `fsa_extract.py`. Fix that first.
 4. The demo artifact, "Beta exam plan", https://claude.ai/artifact/H4FzfPMvjX2HfHfXXUzb4x (private),
    is out of date: it has 6U at 128 verified and none of the FSA banks. Update it with the counts
    and a sample converted question.

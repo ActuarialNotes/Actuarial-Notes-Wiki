@@ -24,6 +24,10 @@ maintainer. Everything else describes what is there now. The proposals are liste
 One person who knows the material, talking to a candidate across a desk. Plain, specific and a
 little dry. It never sells harder than the thing deserves.
 
+- **Direct.** It speaks to the reader: "you" and "your", with the reader doing the thing. "You're on
+  day 12 of 54", not "Day 12 of 54"; "Choose how long you have today", not "Today has a session
+  ready". What Actuarial Notes did is "we": "We've extended your Pro". A product, a page or a rule is
+  not the subject of a sentence when the reader could be.
 - **Plain.** Short, ordinary words. Contractions are fine.
 - **Specific.** A number, a name or a thing on screen in place of an adjective.
 - **Dry.** Humour is one actuarial fact said deadpan, and it stays in the Gem Shop and the
@@ -56,7 +60,7 @@ Every line here is in the app or was approved for it, except the reply to a repo
 | The reader is | Tone | It sounds like |
 |---|---|---|
 | Stuck on an error | Flat and exact: what went wrong, what to do | "Couldn't load the questions. Check your connection and try again." |
-| Reading about money or their account | Flat and exact | "Your Pro now runs to February 15, 2027." |
+| Reading about money or their account | Flat and exact | "You have Pro until February 15, 2027" |
 | Using a control | As few words as do the job | "Check" · "Start 12 questions" |
 | Looking at an empty list | A fact | "No resources match these filters." |
 | Learning a rule | Patient. "You" is the subject, and the answer comes first | "You can only go up one level a day. Get a question on Ratemaking right tomorrow and you'll reach Level 2." |
@@ -105,20 +109,39 @@ One thing, one name, everywhere it is written or spoken. The full glossary is in
 **Proposed:** failures always say "Couldn't", never "Could not". The app has both today: "Could
 not save that. Try again." is in the reports screens.
 
-### 4.3 Never
+### 4.3 Say it to the reader
+
+Changed across the emails, notifications, notices and recorded lines on 2026-12-22.
+
+| Before | Now |
+|---|---|
+| Today has a session ready for this exam, sized to the time you have. | Choose how long you have today, and you'll get a session that fits. |
+| Day 12 of 54 · On track · Ready date in 42 days | You're on day 12 of 54 and on track. You have 42 days until your ready date. |
+| Exam P is 30 days away | You have 30 days until Exam P |
+| Your Pro now runs to February 15, 2027. | You have Pro until February 15, 2027 |
+| Your report on Ratemaking got a reply | We replied to your report on Ratemaking |
+| Exam FM registration closes in 4 days | You have 4 days to register for Exam FM |
+| Today's session is done | You finished today's session |
+| Nothing is planned for this day. | You have nothing planned for this day. |
+| Every right answer now counts toward a level | You now earn points for every right answer |
+
+An error, a label and a button stay as they are: "Couldn't load the questions", "Next", "2 saved".
+Don't add "you" to a line that is already as short as it can be.
+
+### 4.4 Never
 
 "No more…", "unlock", "effortless", "journey", "master" · "Great work!" · "Ready to pass?" ·
 "Whether you're just starting or…" · "Oops" · a closing line that sums up the feeling · an em dash
 as the hinge of a sentence · an emoji standing in for a word. `quiz/src/lib/copyGuard.test.ts` catches
 several of these.
 
-### 4.4 Figures and dates
+### 4.5 Figures and dates
 
 - Digits for anything counted: "3 questions", "7 days". Every figure has its unit in view.
 - "Jan 14" on a control or a row; "January 14" in a sentence; the year where it isn't this one or
   where money is involved.
-- An en dash for a range (23–30%), a middle dot between facts on one line ("Day 12 of 54 · On
-  track"), ½ rather than 0.5 for points.
+- An en dash for a range (23–30%), a middle dot between facts on one line ("Spring 2019 ·
+  25 questions"), ½ rather than 0.5 for points.
 - British spelling (levelled, personalised), with two exceptions: practice, noun and verb, and
   analyze.
 
@@ -129,7 +152,8 @@ several of these.
 | Email | Sent when | Who sends it | State |
 |---|---|---|---|
 | Confirm your email address | An account is created | Supabase Auth | On |
-| Reset your password | It is asked for | Supabase Auth | On, with Supabase's default text |
+| Reset your password | Sent by hand from the Supabase dashboard | Supabase Auth | The app has no Forgot password screen, so no reader can ask for it |
+| Confirm a new email address | A reader changes it in Settings | Supabase Auth | On, with Supabase's default text |
 | Daily study plan | Each day at the hour the reader chose, for Pro | `daily-plan-email` | On, opt-in |
 | Pro extended | The maintainer extends Pro by hand | `extend-pro` | On |
 | Reply to a report | An admin answers | `report-reply` | On |
@@ -137,11 +161,11 @@ several of these.
 
 `docs/communications-report.md` counts how many of each go out.
 
-### 5.2 Rules (proposed)
+### 5.2 Rules
 
 1. **The sender is Actuarial Notes.** The name is in the From line, so the subject doesn't repeat it.
 2. **The subject is the fact the email exists for**, in sentence case, under about 50 characters:
-   "Exam P is 30 days away". No emoji, no exclamation mark, no question.
+   "You have 30 days until Exam P". No emoji, no exclamation mark, no question.
 3. **The heading says the same thing as the subject.** The reader knows they opened the right one.
 4. **One job, one filled button.** A second action is outlined. The button names what it opens.
 5. **Everything needed is in the email.** A reader who never presses the button has still learned
@@ -149,20 +173,24 @@ several of these.
 6. **The footer says why they got it and how to stop it**, naming where in the app
    ("Settings › Daily email"). An email the account can't work without says what to do if it
    wasn't them.
-7. **Every email has a plain text version** with the same words in the same order.
+7. **Every email has a plain text version** with the same words in the same order. (Supabase Auth's are HTML
+   only: its settings take no text version.)
 8. **Nothing private in a subject line.** It shows on a locked phone: no reply text, no scores.
 9. **Links carry `utm_source`** for an email that is a reminder, so its visits are measured.
 
-### 5.3 The template (proposed)
+### 5.3 The template
 
-Today no two of the six emails have the same button. Body text is 14, 15 or 16px, and the footers are in three
-greys. The lightest, `#9ca3af`, is 2.5:1 on white, below the 4.5:1 that WCAG asks of small text.
+`supabase/functions/_shared/emailTemplate.ts` (since 2026-12-22). An email is a title and a list of
+blocks (text, a list, a quote, buttons, a card for one of several exams), and `renderEmail` writes
+the HTML and the plain text from that one list. Each function's words are in its own `email.ts`.
+A new email is a new `email.ts`, never HTML of its own.
 
 | Part | Setting |
 |---|---|
 | Column | 560px at most, 32px above, 20px at the sides, on white |
 | Type | The system font stack |
 | Heading | 22px bold, `#111111` |
+| Calendar tile | Beside the heading of an email about a date: 54px wide, the month in white on `#111111`, the day at 24px. Today for the daily plan, the exam date for the countdown, the last day for a Pro extension |
 | Text | 16px, line height 1.5, `#111111` |
 | Footer | 13px, `#555555` (7.5:1) |
 | Filled button | `#111111`, white 16px semibold, fully rounded, 14px by 24px padding |
@@ -170,39 +198,59 @@ greys. The lightest, `#9ca3af`, is 2.5:1 on white, below the 4.5:1 that WCAG ask
 | Quoted words, a note, one exam of several | A 1px `#dddddd` outline, 12px corners |
 | Sign-off | The logo at 32px beside "Actuarial Notes", above the footer |
 
-No images but the logo, and no colour. The template would be one shared file for the four edge
-functions, and pasted into Supabase's auth settings for the other two.
+No images but the logo, and no colour. The calendar tile is drawn in HTML from the real date: the
+calendar emoji always shows the same day (July 17 on an iPhone). The email's first button is filled and the rest are outlined.
+`quiz/src/lib/emailTemplate.test.ts` holds every email to these rules.
 
-### 5.4 The words (proposed)
+### 5.4 The words
 
 **Confirm your email address**
-> Confirm this address to finish setting up your Actuarial Notes account.
+> You're one step from your Actuarial Notes account. Confirm this address to finish setting it up.
 > [Confirm email]
 > *If you didn't create an account, you can ignore this email.*
-
-Drops "Welcome to Actuarial Notes!", "Thanks for signing up" and "Good luck with your exams!".
 
 **Reset your password**
 > Choose a new password for your Actuarial Notes account. The link works once, for 1 hour.
 > [Choose a new password]
-> *If you didn't ask for this, ignore this email. Your password stays the same.*
+> *If you didn't ask for this, you can ignore this email. Your password stays the same.*
 
-Replaces "Follow this link to reset the password for your user:".
+The link signs the reader in and nothing then asks for a new password, so these words come true only
+once the app has that screen.
 
-**Exam 5 today: Pure Premium and 2 more** (the daily study plan)
-> Exam 5
-> Day 12 of 54 · On track · Ready date in 42 days
-> **Today's concepts** Pure Premium, Exposure Base, Loss Ratio
-> **Worth a refresher** Trend, Credibility
+**Today's Exam 5 Study Plan is ready** (the daily study plan, with today's date on the tile)
+> You're on day 12 of 54 and on track. You have 42 days until your ready date.
+> **You'll learn** Pure Premium, Exposure Base, Loss Ratio
+> **You'll review** Trend, Credibility
 > [Start today's quiz] [Listen to today's plan · 4 min]
-> *You get this because the Daily email is on. Change the time or turn it off in Settings.*
+> *You turned on the Daily email. You can change the time or turn it off in Settings.*
 
-The subject was "Your study plan for Monday, December 21", which is the same every day but for the
-date. The footer today sends readers to "the bell on your Dashboard", and neither exists now. The
-headphones emoji and the indigo buttons go.
+Two exams are both named ("Today's Exam 5 and Exam 7 Study Plans are ready"), and more are counted.
 
-**Exam P is 30 days away** keeps its words. **Your Pro now runs to February 15, 2027** takes its
-heading as its subject. **Your report on Ratemaking got a reply** keeps its words.
+**You have 30 days until Exam P** (the countdown, with the exam date on the tile)
+> You set January 20 as your exam date.
+> Choose how long you have today, and you'll get a session that fits.
+> [Start today's session]
+> *You get this once for each exam date you set, when it's 60 days away or less. Stop these emails.*
+
+**You have Pro until February 15, 2027** (with that date on the tile)
+> We've extended your Actuarial Notes Pro. You can check the date any time in Settings.
+> Thank you for your support.
+> [Open Today]
+> *You're getting this because we extended your Pro.*
+
+**We replied to your report on Ratemaking**
+> You wrote on December 18: "…"
+> **Fixed** It now divides by earned exposures.
+> [Open your reports]
+> *You sent this report. You can see all of yours under You › Your reports.*
+
+### 5.5 Supabase's own emails
+
+Supabase Auth can't import the template, so its output is kept in `supabase/templates/`
+(`confirmation.html`, `recovery.html`) and pasted into the project's auth settings by hand, with the title as the subject. **Not pasted in
+yet** (2026-12-22): until then readers get the older wording. To change one: edit
+`_shared/authEmails.ts`, run `npx vitest run src/lib/emailTemplate.test.ts -u` in `quiz/`, then set
+the subject and the file's contents under Authentication › Emails. Merging does not set them.
 
 ## 6. Audio
 
@@ -239,9 +287,6 @@ sentences, and a new one follows these rules:
    as words. Print the script and read it aloud:
    `node scripts/podcast-segments.mjs script "Pure Premium"`.
 9. **The screen shows the words** wherever the voice speaks for more than a line (Read along).
-
-**Proposed:** "There's your plan, from today to exam day." becomes "There's your plan, from today
-to your exam date.", since the app says *exam date* everywhere.
 
 ## 7. How text looks
 
@@ -301,15 +346,16 @@ thing that moves.
 
 ## 9. Waiting on a decision
 
+C1 to C3 (the email rules, the template and the emails' words) and C5 ("exam date" in the recorded
+line) were built 2026-12-22.
+
 | | Proposal | Where |
 |---|---|---|
-| C1 | The email rules, and one template for all six emails | §5.2, §5.3 |
-| C2 | New words for the password reset and confirmation emails | §5.4 |
-| C3 | The daily email: a subject that names the exam and the first concept, no emoji, a footer that points to Settings | §5.4 |
 | C4 | "Couldn't" for every failure | §4.2 |
-| C5 | Re-record one voice line to say "exam date" | §6.2 |
 | C6 | Raise text under 13px as screens are touched | §7.1 |
 | C7 | The rule on when an email may be sent | §2 |
+| C8 | Words for the email that confirms a new address, still Supabase's default | §5.1 |
+| C9 | A Forgot password screen, which the reset email needs | §5.4 |
 
 When one is decided, record it in `app-copy`'s decisions log if it is about words, and take
 **Proposed** off it here.

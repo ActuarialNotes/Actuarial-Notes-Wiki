@@ -1387,7 +1387,7 @@ with grey text and underlined links, and the Beta strip an amber band at 11px).
 - **An outlined tile** (`OUTLINE_TILE`) on the ground. No tinted fill: amber, green and red are
   for answers (§13.3).
 - **One text colour.** An optional 20px icon, then the headline at 17px semibold, then any detail
-  at 15px. Lead with the fact ("Exam P registration closes in 8 days") and put the particulars
+  at 15px. Lead with the fact ("You have 8 days to register for Exam P") and put the particulars
   under it.
 - **Actions are outlined pills** (`NOTICE_ACTION`, 44px) in a row across the tile's whole width
   under the words, so two fit on a phone. None is filled: the screen's one filled button is its

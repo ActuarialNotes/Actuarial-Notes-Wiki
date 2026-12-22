@@ -35,8 +35,8 @@ REPO = Path(__file__).resolve().parents[2]
 
 # Every email the app can send. `record` is where a send is counted from.
 KINDS = [
-    ("signup", "Confirm your account", "Someone creates an account", "mail"),
-    ("password", "Reset your password", "A reader asks for it", "mail"),
+    ("signup", "Confirm your email address", "Someone creates an account", "mail"),
+    ("password", "Reset your password", "Sent by hand from Supabase; the app has no Forgot password yet", "mail"),
     ("daily", "Daily study plan", "Each day, for Pro accounts that turned it on", "mail"),
     ("countdown", "Exam countdown", "An exam is 7 to 60 days away and the reader hasn't practiced since signing up", "db"),
     ("pro", "Pro extended", "You extend an account's Pro", "db"),

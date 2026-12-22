@@ -39,8 +39,8 @@ export function DailyEmailSheet({
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Daily email</PopupTitle>
       <p className="text-[17px] leading-normal">
-        The concepts in Today’s Study Plan, sent to <strong className="break-all">{email}</strong>. A day with
-        nothing planned sends nothing.
+        You’ll get Today’s Study Plan at <strong className="break-all">{email}</strong>. On a day with nothing
+        planned, you won’t get an email.
       </p>
 
       {loading || subscriptionLoading ? (
@@ -49,7 +49,7 @@ export function DailyEmailSheet({
         </div>
       ) : !isPro ? (
         <>
-          <p className="text-[17px] leading-normal">The study plan comes with Pro, so the email does too.</p>
+          <p className="text-[17px] leading-normal">You get the study plan with Pro, and this email comes with it.</p>
           <Link to={upgradePath('listen')} onClick={onClose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>See Pro</Link>
         </>
       ) : (

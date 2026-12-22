@@ -23,6 +23,7 @@
 // Deployed with --no-verify-jwt: the caller carries the secret, not a session.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { proExtendedEmail } from './email.ts'
 
 const APP_URL = 'https://quiz.actuarialnotes.com'
 const DEFAULT_FROM = 'Actuarial Notes <notifications@actuarialnotes.com>'
@@ -69,10 +70,6 @@ function examLabel(key: string): string {
   return `Exam ${code}`
 }
 
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
-}
-
 // ── The email ────────────────────────────────────────────────────────────────
 
 interface Grant {
@@ -83,41 +80,13 @@ interface Grant {
   note: string | null
 }
 
-function subject(g: Grant): string {
-  return `Your Pro subscription has been extended to ${longDate(g.through)}`
-}
-
-function heading(g: Grant): string {
-  return `Your Pro now runs to ${longDate(g.through)}.`
-}
-
 // Mirrors extensionCovers in quiz/src/lib/proExtension.ts.
-function bodyLines(g: Grant): string[] {
+function covers(g: Grant): string {
   const exam = g.examId ? examLabel(g.examId) : null
   const span = g.sittingStart && g.sittingEnd ? `, ${sittingSpan(g.sittingStart, g.sittingEnd)}` : ''
-  const covers = exam
+  return exam
     ? `We’ve extended your Actuarial Notes Pro to cover your ${exam} sitting${span}.`
     : 'We’ve extended your Actuarial Notes Pro.'
-  return [`${covers} You can see the expiry date any time in Settings.`]
-}
-
-function renderHtml(g: Grant): string {
-  const p = (s: string) => `<p style="margin:12px 0 0;font-size:15px;line-height:1.5;color:#111827;">${escapeHtml(s)}</p>`
-  const note = g.note
-    ? `<p style="margin:20px 0 0;padding:12px 16px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;line-height:1.5;color:#111827;">${escapeHtml(g.note)}</p>`
-    : ''
-  return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;">
-    <h1 style="font-size:20px;color:#111827;margin:0;">${escapeHtml(heading(g))}</h1>
-    ${bodyLines(g).map(p).join('')}
-    ${note}
-    ${p('Thank you for your support.')}
-    <a href="${APP_URL}/dashboard" style="display:inline-block;margin-top:20px;padding:10px 18px;background:#111827;color:#ffffff;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600;">Open Today</a>
-  </div>`
-}
-
-function renderText(g: Grant): string {
-  return [heading(g), '', ...bodyLines(g), ...(g.note ? ['', g.note] : []), '', 'Thank you for your support.', '', `Open Today: ${APP_URL}/dashboard`].join('\n')
 }
 
 // ── Actions ──────────────────────────────────────────────────────────────────
@@ -262,9 +231,7 @@ async function grant(admin: Admin, body: Record<string, unknown>) {
         body: JSON.stringify({
           from: Deno.env.get('DAILY_PLAN_EMAIL_FROM') ?? DEFAULT_FROM,
           to: [user.email],
-          subject: subject(g),
-          html: renderHtml(g),
-          text: renderText(g),
+          ...proExtendedEmail({ through: longDate(g.through), isoThrough: g.through, covers: covers(g), note: g.note, todayUrl: `${APP_URL}/dashboard` }),
         }),
       })
       if (res.ok) {

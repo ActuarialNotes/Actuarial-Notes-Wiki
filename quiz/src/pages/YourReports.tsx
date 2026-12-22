@@ -222,7 +222,7 @@ function FeedbackPopup({ feedback, onClose }: { feedback: SentFeedback; onClose:
         <p className="text-[15px]">
           {feedback.handled
             ? 'Read. Any reply goes to your email.'
-            : 'Sent. A reply, if there is one, goes to your email.'}
+            : 'Sent. If we reply, you’ll get it by email.'}
         </p>
       </div>
     </Popup>
@@ -284,7 +284,7 @@ function ReportPopup({ report, onClose, onSeen, onChoose, error }: {
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
       <div className="flex flex-col gap-3.5">
-        <PopupTitle id={titleId}>{report.repliedAt ? 'Your report got a reply' : 'Your report'}</PopupTitle>
+        <PopupTitle id={titleId}>{report.repliedAt ? 'We replied to your report' : 'Your report'}</PopupTitle>
 
         <div className={cn(OUTLINE_TILE, 'px-4 py-3')}>
           <p className="text-[13px]">

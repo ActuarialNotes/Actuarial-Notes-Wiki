@@ -212,6 +212,15 @@ By screen: **Everywhere** 2026-12-22 (scan) · **Levels, before a quiz and resul
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-22 · Emails and every message to a reader · The maintainer: the title should be more like
+  "Today's Exam 5 Study Plan is ready", with a small calendar showing the date, and "rather than the
+  passive 'today has', speak more directly to the user", everywhere. "Exam 5 today: Pure Premium and
+  2 more" lasted an hour. *The lines below are not yet reviewed one by one.* "You have 30 days until
+  Exam P", "You have Pro until February 15, 2027" (was "Your Pro now runs to…"), "We replied to your
+  report on Ratemaking", "You have 4 days to register for Exam FM", "You finished today's session",
+  "You now earn points for every right answer". The full list is `docs/communications.md` §4.3. → The
+  reader is the subject; what we did is "we"; a status line is a sentence said to them. Labels,
+  buttons and errors stay as short as they are.
 - 2026-12-22 · The whole app, a copy scan · The maintainer approved all 26 findings. Projects left the
   Upgrade page and the screen after paying, because only an approved account can open it; six
   stickers earned in closed features left the book; the December 18 announcement went, since its

@@ -525,7 +525,10 @@ before touching that area**:
   reader — voice, which channel a message goes in, tone by situation, phrases, the email standard
   (rules, one template, each email's words), recorded speech, and the type scale on screen and in
   email. It links to the detail docs and each wins on its own subject; what isn't built yet is
-  marked **Proposed** and listed in its §9. Read before writing an email, a recorded line or a new
+  marked **Proposed** and listed in its §9. **Every email is drawn by one template**
+  (`supabase/functions/_shared/emailTemplate.ts`, each function's words in its `email.ts`, held by
+  `quiz/src/lib/emailTemplate.test.ts`); Supabase Auth's two are its output in `supabase/templates/`,
+  set in the auth settings by hand. Read before writing an email, a recorded line or a new
   kind of message.
 - `docs/writing-style.md` — **writing for readers**: the one set of rules for every reader-facing
   word (true to the code or the source, one name per thing, no code words, say it once, and the

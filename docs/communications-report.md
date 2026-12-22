@@ -17,14 +17,15 @@ each time from the figures. Tests: `scripts/test_comms_report.py`.
 
 | Email | Sent by | Counted from |
 |---|---|---|
-| Confirm your account, Reset your password | Supabase Auth, over Gmail SMTP | `--mail`: the sending mailbox's Sent folder |
+| Confirm your email address, Reset your password | Supabase Auth, over Gmail SMTP | `--mail`: the sending mailbox's Sent folder |
 | Daily study plan | `daily-plan-email` | `--mail`: the copies in a team mailbox |
 | Exam countdown | `exam-countdown-email` | `exam_countdown_emails` |
 | Pro extended | `extend-pro` | `pro_extensions.emailed_at` |
 | Reply to a report | `report-reply` | `content_reports.reply_emailed_at` |
 
 `mail.json` holds Gmail message IDs: `{"signup": [...], "password": [...], "daily": [...]}`.
-Search by subject ("Confirm your account", "Reset your password", "Your study plan for") and
+Search by subject ("Confirm your email address", "Reset your password", and "Study Plan is ready"; before the template of 2026-12-22, "Confirm your account" and "Your study
+plan for") and
 page through every result. Gmail's own estimate of how many there are is wrong by
 several times, so count the IDs. An ID holds the time the message was made
 (`gmail_day` in `comms.py`), so no dates need copying.

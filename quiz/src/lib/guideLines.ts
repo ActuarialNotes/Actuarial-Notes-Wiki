@@ -12,7 +12,7 @@ export type GuideMoment =
 
 export const GUIDE_BRIDGES = {
   'guide-today-1': "Here's today. Start when you're ready.",
-  'guide-today-2': "Today's session is on the card.",
+  'guide-today-2': 'Your session is on the card.',
   'guide-today-3': 'Good to see you. Your session is ready.',
   'guide-learn-1': "Let's look closer.",
   'guide-learn-2': 'Start with what it is. Then why it works.',
@@ -27,7 +27,7 @@ export const GUIDE_BRIDGES = {
   'guide-level-2': 'That one moved up.',
   'guide-finish-1': "That's the session. Here's what moved.",
   'guide-finish-2': 'Done. Have a look at what changed.',
-  'guide-plan-1': "There's your plan, from today to exam day.",
+  'guide-plan-1': "Here's your plan, from today to your exam date.",
   'guide-streak-1': 'Another day on your streak.',
   'guide-back-1': "Welcome back. Let's pick up where you left off.",
 } as const

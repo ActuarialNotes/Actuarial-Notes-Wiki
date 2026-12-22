@@ -134,7 +134,7 @@ export function ExamOutcomeNotice({
     >
       Your exam date was {monthDay(question.examDate)}.{' '}
       {userId
-        ? 'Your answer is private. It is only counted together with other readers’ answers, to check whether the app helps people pass.'
+        ? 'Your answer is private. We only count it together with other readers’ answers, to check whether the app helps people pass.'
         : 'Your answer stays in this browser.'}
     </Notice>
   )

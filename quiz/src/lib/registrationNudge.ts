@@ -40,10 +40,10 @@ export function registrationNudge(examKey: string, status: RegistrationStatus, w
 }
 
 /** "today", "tomorrow", "in 4 days". */
-export function closesIn(daysLeft: number): string {
-  if (daysLeft <= 0) return 'today'
-  if (daysLeft === 1) return 'tomorrow'
-  return `in ${daysLeft} days`
+export function timeToRegister(daysLeft: number): string {
+  if (daysLeft <= 0) return 'Today is your last day to register'
+  if (daysLeft === 1) return 'You have until tomorrow to register'
+  return `You have ${daysLeft} days to register`
 }
 
 /** "December 3" — a date with no year, read as a calendar day. */

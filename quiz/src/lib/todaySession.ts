@@ -804,13 +804,13 @@ export function dayNote(
   /** The day is one the plan keeps free (lib/studyVacation.ts). */
   vacation = false,
 ): string {
-  if (day >= today && paced && vacation) return 'A study vacation day. Nothing is planned for it.'
+  if (day >= today && paced && vacation) return 'You have this day off. It’s in your study vacation.'
   if (day < today) {
     if (practice.answered === 0) return `No practice on ${examName} this day.`
     const q = practice.answered === 1 ? '1 question' : `${practice.answered} questions`
     return `${q} answered, ${practice.correct} right.`
   }
-  return paced ? 'Nothing is planned for this day.' : "This day's session is built when the day comes."
+  return paced ? 'You have nothing planned for this day.' : "You'll get this day's session when the day comes."
 }
 
 /** "This week: three days studied, today not yet". */

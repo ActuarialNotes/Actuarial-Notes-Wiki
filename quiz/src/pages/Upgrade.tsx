@@ -80,7 +80,7 @@ const BENEFITS: Benefit[] = [
   {
     id: 'history',
     title: 'Look Back at Every Quiz',
-    body: 'Every quiz you finish is kept with its score and time. Filter them by exam, kind and span, and open any one on its results again, with what to fix and what levelled up.',
+    body: 'You keep every quiz you finish, with its score and time. Filter them by exam, kind and span, and open any one on its results again, with what to fix and what levelled up.',
     Art: ({ exam }) => <HistoryArt concepts={exam?.concepts} />,
   },
   {
@@ -136,7 +136,7 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 // words (R5 in the app-copy skill), which can be a config error or "Unauthorized".
 const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Help if it keeps happening.'
 // stripe-create-checkout refuses a second subscription (`already_subscribed`).
-const ALREADY_SUBSCRIBED = 'This account already has a Pro subscription. Manage it from Settings.'
+const ALREADY_SUBSCRIBED = 'You already have Pro on this account. You can manage it in Settings.'
 const BILLING_FAILED = 'The billing page didn’t open. Try again in a minute, or contact us from Help.'
 // A subscription whose retries are over but which wasn't cancelled: there is a
 // bill to pay, not a new checkout to start.

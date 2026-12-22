@@ -620,7 +620,11 @@ before touching that area**:
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,
   Nationwide) is never guessed onto it: it is **Remote** (`remoteJobs`). **Where to look** keeps the career centres,
   employers' own job searches, boards and recruiters, transcribed with the day read
-  (`data/jobPlaces.ts`). **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`; hidden for now behind `RESUME_ENABLED`, its address sent to Jobs, open only in the e2e build, `VITE_RESUME_PREVIEW=on`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
+  (`data/jobPlaces.ts`). **Head offices** (2026-12-22) is a layer the building button in the globe's top right corner switches on (`?hq=1`): insurers' and other
+  actuarial employers' head offices as diamonds (`CommunityMap`'s `sites`), a diamond opening the city's employers with where each city was read
+  (`lib/employerHqs.ts`; `data/employerHqs.json`, written by `scripts/employer-hqs.mjs` from each company's SEC record or its own page, kept only
+  when the source states the city; never hand-edit it).
+  **For you** (postings ranked by the reader's exams, level and area), **New** (postings not seen on this browser before), the search and the sorts are `lib/jobsDiscover.ts`; the **Resume** builder (`/apply/jobs/resume`, `pages/Resume.tsx` over `lib/resume.ts`; hidden for now behind `RESUME_ENABLED`, its address sent to Jobs, open only in the e2e build, `VITE_RESUME_PREVIEW=on`) reads the exams from the reader's record and a profile from LinkedIn's data export (a ZIP read in the browser, `lib/zipRead.ts`), and links each exam passed to LinkedIn's Add to profile form.
   Tests: `lib/jobs.test.ts`, `lib/jobsFeed.test.ts` (the function's parsers),
   `lib/jobsTags.test.ts`, `lib/jobsDiscover.test.ts`, `lib/jobCityList.test.ts`, `lib/jobsSaved.test.ts`, `supabase/tests/saved_jobs.sql`,
   `e2e/apply.spec.ts`.

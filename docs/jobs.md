@@ -46,6 +46,31 @@ places, Natural Earth's populated places and, since 2026-12-21, GeoNames' cities
 (CC BY 4.0): the suburbs and townships the first two leave out (Radnor, PA; North Vancouver;
 Unterföhring) and a large city's names in other languages (München, Warszawa, Bangalore).
 
+## Head offices
+
+The building button in the globe's top right corner switches on a second layer (`?hq=1`): the head
+offices of insurers, reinsurers and other employers of actuaries, each a diamond beside its city's
+dot, named once the map is close. A diamond opens the city's head offices: each employer, a link to
+where its city was read with the day, its postings on the map where it has any (a search on its
+name), and the city's own postings.
+
+The data is `quiz/src/data/employerHqs.json`, written by `quiz/scripts/employer-hqs.mjs` and
+fetched the first time the layer is switched on. **Never hand-edit it.** Each line of the script's
+`EMPLOYERS` names an employer, its city and a source, and the script keeps the entry only when the
+source states the city:
+
+- `sec(...)`: the company's record at the SEC (`data.sec.gov`). The ticker must be the record's and
+  the city its business address. Travelers reads the mailing address (`mailing: true`): its business
+  address there is its St. Paul office.
+- `page(...)`: a page of the employer's own site, which must print the city within 160 characters
+  of a word for a head office. The words round it are kept as `quote`.
+
+The coordinates are the gazetteer's, so a head office sits on the point of that city's postings. A
+run in which any entry fails writes nothing. Left out on 2026-12-22 because no page of theirs that
+could be read states it: Intact, Farmers, MassMutual, TIAA, Milliman, Oliver Wyman, Mercer, Marsh
+McLennan, RBC Insurance, HCSC, Deloitte, PwC, EY, Sompo, Canada Life, New York Life, Legal & General
+and Lloyd's. The logic is `lib/employerHqs.ts` (tested); the map's side is `CommunityMap`'s `sites`.
+
 ### What is not read, and why
 
 - **The CAS's and the Academy's career centres.** Both publish RSS, but their terms bar using the

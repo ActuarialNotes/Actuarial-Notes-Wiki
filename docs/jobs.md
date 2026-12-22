@@ -146,10 +146,27 @@ dropped before the answer is sent), or the same title, employer and place.
 ## On screen
 
 The globe is the screen, and **one list** sits beside it: a column on the right of a wide screen,
-and on a phone a sheet over the globe's foot, pulled up or down by its handle (the list's head
-alone, half the screen, or nearly all of it). Redesigned 2026-12-20, replacing a row of nine
+and on a phone a sheet over the globe's foot ("The sheet on a phone" below). Redesigned 2026-12-20, replacing a row of nine
 floating buttons that each opened a popup; simplified the same day: nothing floats over the globe's
 foot, the search is a button at the top right, and the reader's city is chosen at the top left.
+
+**The sheet on a phone** (rebuilt 2026-12-22, `hooks/useStopSheet.ts` over `sheetStops` /
+`stopOnRelease` / `springAt` in `lib/sheetDrag.ts`):
+
+- **Three stops.** *Peek* is the list's own head, measured, so no row is ever cut through; *half* is
+  half the screen, never less than about two rows; *full* stops under the title row. A posting has
+  no peek: it opens full, and closing it puts the sheet and the list back where they were.
+- **Anything on it pulls it.** The whole head, not only the handle; a pull up on the list raises the
+  sheet until it is full and the same finger then goes on into the list; at the list's top a pull
+  down lowers it. A flick goes on to the next stop, a hard one past it, and a moving sheet can be caught.
+- **The page moves it only to show what was asked for.** Search: full, right under the field, since
+  the keyboard covers the lower half; Enter: half, with the results on the globe. Head offices
+  switched on, or one picked: half, so the map is seen. A city tapped: up from peek.
+- **Nothing re-renders while a finger is down.** The hook writes the height to the element once a
+  frame, and the map reads the same number (`foot` on `CommunityMap`) and stays centred in what the
+  sheet leaves. The canvas is the whole screen and is never resized; under a full sheet the globe
+  stops turning. The list is a page at a time (`usePagedList`).
+- While the globe is on one city, **Back to <your city>** takes the city button's place, so nothing shifts.
 
 - **The globe** marks every city with a posting. Where the reader has exams, a city is **filled**
   when one of its postings names only exams they have passed and **hollow** otherwise, with a key

@@ -587,8 +587,8 @@ before touching that area**:
   disappears and never counts nothing.
   The fourth card is **Jobs** (`/apply/jobs`, `pages/Jobs.tsx` over `lib/jobs.ts`, `JOBS_ENABLED`,
   open to every reader; `docs/jobs.md`): real actuarial postings on the Community globe (`CommunityMap`, `what="jobs"`),
-  full screen, with **one list** beside it (a column on a wide screen, a sheet with a handle over the
-  globe's foot on a phone; redesigned 2026-12-20). A city is filled on the globe when one of its postings
+  full screen, with **one list** beside it (a column on a wide screen, on a phone a sheet over the
+  globe's foot that rests at three stops, `hooks/useStopSheet.ts`; redesigned 2026-12-20). A city is filled on the globe when one of its postings
   names only exams the reader has passed (`strong`); a city tapped narrows the list to it, and a row
   pointed at rings its city. **The reader's city** is the button at the top left, with its flag: any
   city, with a posting or not (`lib/jobCityList.ts` over `data/jobCities.json`, written by
@@ -1704,7 +1704,7 @@ Other important `lib/` modules:
   for the whole app, so a concept opened outside the wiki (the search, Today, Flashcards, a
   tool) is closed when the reader goes to another page (`closeIfLeft`, called from `App.tsx` on
   every change of path); without it the popup came up again over the next page that mounts it.
-- `sheetDrag.ts` — **a sheet's handle**: the line at the top of every sheet (`components/ui/SheetHandle.tsx`)
+- `sheetDrag.ts` — (also the stops of a sheet that is never closed, `hooks/useStopSheet.ts`, Jobs) **a sheet's handle**: the line at the top of every sheet (`components/ui/SheetHandle.tsx`)
   is dragged up to make the sheet taller and down to make it shorter, and pulled past its smallest
   size (or flicked) to close it. `hooks/useDragToClose.ts` is the one hook: `Popup`, `InfoSheet` and
   the tools' value sheet use it below `sm`; the concept reader, the PDF reader and Fix mistakes

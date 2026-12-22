@@ -28,7 +28,7 @@
 // the theme is followed), and still under reduced motion: the globe holds and
 // a move between views is a cut.
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { ArrowLeft, LocateFixed, Maximize, Minimize, Minimize2, Minus, Plus } from 'lucide-react'
 import { geoCircle, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import type { Home } from '@/lib/community/places'
@@ -64,27 +64,30 @@ import {
 } from '@/lib/community/map'
 import type { GeoPoint } from '@/lib/community/places'
 import { cn } from '@/lib/utils'
+import { buildLayer, seenOf, type MapFrame, type MapLayer } from '@/lib/community/mapDetail'
+import type { SheetFoot } from '@/hooks/useStopSheet'
+import { releaseVelocity } from '@/lib/sheetDrag'
 import { playSound } from '@/lib/soundEngine'
 import { zoomCue } from '@/lib/soundInteractions'
 
 interface Geometry {
-  land: GeoPermissibleObjects
-  lakes: GeoPermissibleObjects
-  borders: GeoPermissibleObjects
+  land: MapLayer
+  lakes: MapLayer
+  borders: MapLayer
 }
 
 interface Detail {
-  regions: GeoPermissibleObjects
-  rivers: GeoPermissibleObjects
+  regions: MapLayer
+  rivers: MapLayer
   towns: readonly StoredTown[]
 }
 
 let geometry: Promise<Geometry> | null = null
 function loadGeometry(): Promise<Geometry> {
   geometry ??= import('@/data/communityMap.json').then(m => ({
-    land: ringsToGeometry(m.default.land),
-    lakes: ringsToGeometry(m.default.lakes),
-    borders: linesToGeometry(m.default.borders),
+    land: buildLayer(ringsToGeometry(m.default.land)),
+    lakes: buildLayer(ringsToGeometry(m.default.lakes)),
+    borders: buildLayer(linesToGeometry(m.default.borders)),
   }))
   return geometry
 }
@@ -92,8 +95,8 @@ function loadGeometry(): Promise<Geometry> {
 let detailGeometry: Promise<Detail> | null = null
 function loadDetail(): Promise<Detail> {
   detailGeometry ??= import('@/data/communityMapDetail.json').then(m => ({
-    regions: linesToGeometry(m.default.regions),
-    rivers: linesToGeometry(m.default.rivers),
+    regions: buildLayer(linesToGeometry(m.default.regions)),
+    rivers: buildLayer(linesToGeometry(m.default.rivers)),
     towns: m.default.towns as unknown as StoredTown[],
   }))
   return detailGeometry
@@ -143,6 +146,14 @@ export interface CommunityMapProps {
   onPickSite?: (id: string) => void
   /** Classes for the zoom controls' corner, to lift them clear of a sheet laid over the map's foot. */
   controlsClassName?: string
+  /** Classes for the Back button's place, out of full screen. */
+  backClassName?: string
+  /**
+   * A sheet lying over the map's foot (hooks/useStopSheet.ts): the map is drawn
+   * centred in what the sheet leaves, followed frame by frame as it is pulled,
+   * and rests while the sheet covers it. The canvas itself never changes size.
+   */
+  foot?: MutableRefObject<SheetFoot>
   /** One place to show, from a popup's View in map; the map flies there and pins it. */
   focus?: MapFocus | null
   /** Back from the place to the city or the globe. */
@@ -188,8 +199,11 @@ const ZOOM_STEP = 2
 const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
+/** A map let go moving faster than this (px/ms) glides on, slowing by half every GLIDE_HALF_MS. */
+const GLIDE_FROM = 0.12
+const GLIDE_HALF_MS = 160
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName, backClassName, foot }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -242,11 +256,17 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     tipShown: false,
     width: 0,
     height: 0,
+    /** How much of the canvas's foot a sheet covers, and whether it covers the map whole. */
+    inset: 0,
+    covered: false,
+    /** The finger's last places, and the glide it leaves the map in. */
+    trace: [] as { t: number; x: number; y: number }[],
+    glide: null as { vx: number; vy: number } | null,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini },
+    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini, foot: full ? undefined : foot },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini, foot: full ? undefined : foot }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -293,6 +313,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     const s = live.current
     const target = focus ? placeView(focus) : home ? cityView(home, radiusKm) : globeView(s.view.lng)
     s.target = target
+    s.glide = null
     setTip(null)
     if (first.current) {
       first.current = false
@@ -337,6 +358,8 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       canvas.style.width = `${s.width}px`
       canvas.style.height = `${s.height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // Sizing a canvas wipes it: drawn again now, or the map blinks for a frame.
+      draw(ctx, s.width, s.height, s)
       s.dirty = true
     }
     resize()
@@ -354,7 +377,14 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       const dt = Math.min(0.1, (now - last) / 1000)
       last = now
       if (!s.visible || document.hidden) return
-      const { home: h, focus: f } = s.props
+      const { home: h, focus: f, foot: sheet } = s.props
+      const inset = sheet?.current.px ?? 0
+      const covered = sheet?.current.covered ?? false
+      if (inset !== s.inset || covered !== s.covered) {
+        s.inset = inset
+        s.covered = covered
+        s.dirty = true
+      }
 
       // The view: a move in progress, else the spinning globe, else still.
       if (s.from && s.to) {
@@ -366,7 +396,16 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           syncRef.current()
         }
         s.dirty = true
-      } else if (!h && !f && !s.drag && !s.pinch && !s.tipShown && s.view.span >= 89.9) {
+      } else if (s.glide) {
+        const { vx, vy } = s.glide
+        const ms = dt * 1000
+        s.view = panView(s.view, vx * ms, vy * ms, radiusPx())
+        const slow = Math.pow(0.5, ms / GLIDE_HALF_MS)
+        s.glide = Math.hypot(vx, vy) * slow < 0.02 ? null : { vx: vx * slow, vy: vy * slow }
+        s.pausedUntil = now + 1500
+        s.dirty = true
+        if (!s.glide) syncRef.current()
+      } else if (!covered && !h && !f && !s.drag && !s.pinch && !s.tipShown && s.view.span >= 89.9) {
         if (!still && now > s.pausedUntil) {
           s.view = { ...s.view, lng: wrapLng(s.view.lng + GLOBE_SPEED * dt) }
           s.dirty = true
@@ -416,11 +455,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const radiusPx = () => Math.min(live.current.width, live.current.height) / 2 - PAD
+  const radiusPx = () => Math.min(live.current.width, live.current.height - live.current.inset) / 2 - PAD
   /** The place under a point of the canvas, or null off the globe. */
   const pointAt = (x: number, y: number): GeoPoint | null => {
     const s = live.current
-    const p = projectionFor(s.view, s.width, s.height).invert?.([x, y])
+    const p = projectionFor(s.view, s.width, s.height, s.inset).invert?.([x, y])
     if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return null
     if (geoDistance(p, [s.view.lng, s.view.lat]) > Math.PI / 2) return null
     return { lng: p[0], lat: p[1] }
@@ -429,6 +468,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   const takeOver = () => {
     const s = live.current
     s.from = s.to = null
+    s.glide = null
     s.dirty = true
     setTip(null)
   }
@@ -491,6 +531,9 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     const s = live.current
     const p = local(e)
     s.pointerType = e.pointerType
+    // A finger down catches a gliding map.
+    s.glide = null
+    s.trace = [{ t: e.timeStamp, ...p }]
     s.pointers.set(e.pointerId, p)
     ;(e.target as Element).setPointerCapture?.(e.pointerId)
     if (s.pointers.size >= 2) {
@@ -526,6 +569,8 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       s.view = panView(s.view, p.x - s.drag.lastX, p.y - s.drag.lastY, radiusPx())
       s.drag.lastX = p.x
       s.drag.lastY = p.y
+      s.trace.push({ t: e.timeStamp, ...p })
+      if (s.trace.length > 12) s.trace = s.trace.slice(-6)
       s.dirty = true
       syncRef.current()
       return
@@ -544,6 +589,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     if (s.pinch) {
       // One finger left after a pinch carries on as a drag, from where it is.
       s.pinch = null
+      s.trace = []
       const rest = [...s.pointers.values()][0]
       s.drag = rest ? { x: rest.x, y: rest.y, lastX: rest.x, lastY: rest.y, moved: true } : null
       return
@@ -551,6 +597,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     const drag = s.drag
     s.drag = null
     if (!drag || drag.moved) {
+      if (drag && !s.still) {
+        const vx = releaseVelocity(s.trace.map(q => ({ t: q.t, y: q.x })), e.timeStamp)
+        const vy = releaseVelocity(s.trace, e.timeStamp)
+        if (Math.hypot(vx, vy) > GLIDE_FROM) s.glide = { vx, vy }
+      }
       s.lastTap = null
       return
     }
@@ -674,7 +725,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           onClick={onClearFocus}
           data-testid="community-map-back"
           style={full ? { top: 'max(10px, env(safe-area-inset-top))' } : undefined}
-          className="absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn('absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', !full && backClassName)}
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
           {backTo}
@@ -769,13 +820,25 @@ function easeOut(t: number): number {
   return 1 - Math.pow(1 - t, 3)
 }
 
-function projectionFor(view: MapView, width: number, height: number, pad = PAD) {
-  const radius = Math.min(width, height) / 2 - pad
+function scaleFor(view: MapView, width: number, height: number, inset: number, pad: number) {
+  return viewScale(view, Math.min(width, height - inset) / 2 - pad)
+}
+
+/** How far from the view's middle (degrees) the canvas can show: the whole near side of a globe, a small cap of it up close. */
+function clipFor(scale: number, width: number, height: number, inset: number) {
+  // What a sheet covers isn't drawn, but for a little behind its rounded corners.
+  const corner = Math.hypot(width / 2, (height - inset) / 2) + 24
+  return corner >= scale ? 90 : Math.min(90, (Math.asin(corner / scale) * 180) / Math.PI + 1)
+}
+
+/** The projection for a canvas whose foot is covered by `inset` px: centred in what is left. */
+function projectionFor(view: MapView, width: number, height: number, inset = 0, pad = PAD) {
+  const scale = scaleFor(view, width, height, inset, pad)
   return geoOrthographic()
     .rotate([-view.lng, -view.lat])
-    .scale(viewScale(view, radius))
-    .translate([width / 2, height / 2])
-    .clipAngle(90)
+    .scale(scale)
+    .translate([width / 2, (height - inset) / 2])
+    .clipAngle(clipFor(scale, width, height, inset))
 }
 
 type Trail = { from: GeoPoint; to: GeoPoint; start: number; ms: number }
@@ -789,6 +852,8 @@ type Live = {
   dirty: boolean
   still: boolean
   tips: Tip[]
+  inset: number
+  covered: boolean
   props: {
     cities: readonly MapCity[]
     home: Home | null
@@ -819,8 +884,12 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const font = style.fontFamily
 
   const view = s.view
-  const projection = projectionFor(view, width, height, mini ? 2 : PAD)
+  const projection = projectionFor(view, width, height, s.inset, mini ? 2 : PAD)
   const path = geoPath(projection, ctx)
+  const scale = projection.scale()
+  const frame: MapFrame = { view, scale, clip: clipFor(scale, width, height, s.inset), x: width / 2, y: (height - s.inset) / 2 }
+  /** A layer into the current path: only what the canvas can show. */
+  const trace = (layer: MapLayer) => path(seenOf(layer, frame, ctx))
   const centre: [number, number] = [view.lng, view.lat]
   const facing = (lng: number, lat: number) => geoDistance([lng, lat], centre) < Math.PI / 2 - 0.02
 
@@ -850,7 +919,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
 
   if (geo) {
     ctx.beginPath()
-    path(geo.land)
+    trace(geo.land)
     ctx.globalAlpha = 0.2
     ctx.fillStyle = ink
     ctx.fill()
@@ -859,7 +928,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
 
     ctx.beginPath()
-    path(geo.lakes)
+    trace(geo.lakes)
     ctx.globalAlpha = 1
     ctx.fillStyle = ground
     ctx.fill()
@@ -874,7 +943,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   const near = detail ? Math.max(0, Math.min(1, (DETAIL_FROM - view.span) / (DETAIL_FROM - DETAIL_FULL))) : 0
   if (detail && near > 0) {
     ctx.beginPath()
-    path(detail.rivers)
+    trace(detail.rivers)
     ctx.globalAlpha = near
     ctx.strokeStyle = ground
     ctx.lineWidth = 2
@@ -885,7 +954,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
 
     ctx.beginPath()
-    path(detail.regions)
+    trace(detail.regions)
     ctx.globalAlpha = 0.35 * near
     ctx.setLineDash([3, 3])
     ctx.lineWidth = 0.75
@@ -896,7 +965,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   // Country borders: faint on the globe, plain once zoomed in.
   if (geo) {
     ctx.beginPath()
-    path(geo.borders)
+    trace(geo.borders)
     ctx.globalAlpha = 0.3 + 0.3 * near
     ctx.strokeStyle = ink
     ctx.lineWidth = 0.75 + 0.5 * near
@@ -920,7 +989,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
   // A label beside its dot, to the right or else the left, never over another or off the frame.
   const taken: { x0: number; x1: number; y0: number; y1: number }[] = []
   const free = (b: { x0: number; x1: number; y0: number; y1: number }) =>
-    b.x0 >= 2 && b.x1 <= width - 2 && b.y0 >= 2 && b.y1 <= height - 2 &&
+    b.x0 >= 2 && b.x1 <= width - 2 && b.y0 >= 2 && b.y1 <= height - s.inset - 2 &&
     !taken.some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)
   const place = (text: string, x: number, y: number, gap: number, weight: number, size: number, alpha = 1): boolean => {
     // A tile is too small to name anything.
@@ -1069,7 +1138,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     drawSites()
     drawCrowd(ctx, projection, facing, crowd, s, ground, font, mini)
     // Keep the pulse going while the globe is held (by a drag, or a pause after one).
-    if (!s.still) s.dirty = true
+    if (!s.still && !s.covered) s.dirty = true
     return
   }
 

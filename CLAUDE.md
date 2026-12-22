@@ -601,8 +601,8 @@ before touching that area**:
   province or state — `regionOf` — and a company, riding the address); then the tabs **All / Saved /
   Applied** (`?list=`) and the sort, Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
-  posting in the list's place (`?job=<id>`): the city's photo (`lib/jobMedia.ts`: `public/job-photos/` by
-  `scripts/job-city-photos.mjs`, `public/job-logos/`), a **Your exams** card with the way to the exam left,
+  posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,
+  `public/job-photos/` by `scripts/job-city-photos.mjs`, are on a city's list only), a **Your exams** card with the way to the exam left,
   its facts, and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
   are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
   posting, the later change winning, a removal kept as a record). Each row prints the

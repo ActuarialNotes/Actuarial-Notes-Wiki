@@ -469,12 +469,6 @@ export function spread(points: readonly [number, number][]): { centre: [number, 
   return { centre: [cx, cy], radius: d[Math.min(d.length - 1, Math.floor(d.length * 0.95))] }
 }
 
-export function levelCounts(nodes: readonly number[], levels: readonly MasteryState[], paths: readonly string[]): Record<MasteryState, number> {
-  const counts: Record<MasteryState, number> = { new: 0, level1: 0, level2: 0, level3: 0, forgotten: 0 }
-  for (const i of nodes) if (nodeKind(paths[i]) === 'concept') counts[levels[i]]++
-  return counts
-}
-
 // ─── The camera ──────────────────────────────────────────────────────────────
 
 export interface GraphCamera {

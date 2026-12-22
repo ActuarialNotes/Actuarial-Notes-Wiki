@@ -13,9 +13,9 @@ test.describe('knowledge graph', () => {
     await expect(page.getByRole('heading', { name: 'Knowledge graph' })).toBeAttached()
     await expect(page.getByTestId('knowledge-graph-canvas')).toBeVisible()
 
-    // A visitor with no exams opens on Exam P, and the foot counts its concepts.
+    // A visitor with no exams opens on Exam P, and nothing counts its progress on the map.
     await expect(page.getByTestId('knowledge-graph-exam')).toContainText('Exam P')
-    await expect(page.getByTestId('knowledge-graph-headline')).toHaveText(/^0 of \d+$/)
+    await expect(page.getByTestId('knowledge-graph-foot')).not.toContainText('Learned')
 
     // The whole vault and the resources layer are switches under More, kept in the address.
     await page.getByTestId('knowledge-graph-more').click()
@@ -30,7 +30,7 @@ test.describe('knowledge graph', () => {
     await expect(page).toHaveURL(/questions=1/)
     await page.getByTestId('knowledge-graph-concepts').click()
     await expect(page).toHaveURL(/concepts=0/)
-    await expect(page.getByTestId('knowledge-graph-analyze')).toBeDisabled()
+    await expect(page.getByTestId('knowledge-graph-analyze')).toHaveCount(0)
     await page.getByTestId('knowledge-graph-resources').click()
     await expect(page.getByTestId('knowledge-graph-questions')).toBeDisabled()
     await page.keyboard.press('Escape')
@@ -114,12 +114,10 @@ test.describe('knowledge graph', () => {
     await page.goto('/wiki/graph?exams=P')
     const chips = page.getByTestId('knowledge-graph-group-chips')
     await expect(chips.getByRole('radio', { name: 'All' })).toHaveAttribute('aria-checked', 'true')
-    const total = await page.getByTestId('knowledge-graph-headline').textContent()
 
     await chips.getByRole('radio', { name: 'General Probability' }).click()
     await expect(page).toHaveURL(/group=0/)
-    await expect(page.getByTestId('knowledge-graph-foot')).toContainText('General Probability')
-    await expect(page.getByTestId('knowledge-graph-headline')).not.toHaveText(total ?? '')
+    await expect(chips.getByRole('radio', { name: 'General Probability' })).toHaveAttribute('aria-checked', 'true')
 
     // The regions are a switch under More, on until turned off.
     await page.getByTestId('knowledge-graph-more').click()
@@ -169,6 +167,8 @@ test.describe('knowledge graph', () => {
     await page.goto('/wiki/graph?exams=P')
     await page.getByTestId('knowledge-graph-analyze').click()
     await expect(page).toHaveURL(/analyze=torque/)
+    // Its card takes the button's place.
+    await expect(page.getByTestId('knowledge-graph-analyze')).toHaveCount(0)
     const panel = page.getByTestId('knowledge-graph-analysis')
     await expect(panel).toContainText('Learning order')
     await expect(page.getByTestId('knowledge-graph-order-summary')).toContainText(/\d+ to learn/)

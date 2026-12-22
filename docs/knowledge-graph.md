@@ -9,7 +9,7 @@ level on each one. It answers two questions at a glance: *what have I learned* a
 It lives in Learn, as a row under **Resources** on Study Guides' home, at `/wiki/graph`.
 
 **Simplified 2026-12-19** (the "Knowledge graph, simplified" canvas): the map is the screen. One
-exam at a time, a top row of four controls, one line at the foot and one card for a picked concept.
+exam at a time, a short top row, one line at the foot and one card for a picked concept.
 The Learned view, the exam chips, the level key, the panel under the map (the exams a node is on,
 the neighbour rows, Next to learn) and a phone's zoom buttons are gone.
 
@@ -87,15 +87,15 @@ concept page on the map is left out; Exam 6's pages join in order.
     objectives would be hundreds of regions (`examGroups`). The exams go in ladder order, the order
     the tracks list them (`LADDER` in the page), so a concept is in the earliest exam naming it; a
     concept on no syllabus is on the band round them. Here the More switch reads *Group by exam*.
-- **At the foot.** A row of chips, **All** and each objective, above *Learned*. A chip picks its
+- **At the foot.** A row of chips, **All** and each objective. A chip picks its
   group (`?group=<n>`, its place in the list): the map fits to it, its region is outlined, every
-  other node is faded, its concepts are named and the foot counts its concepts ("Learned ·
-  General Probability (23–30%)"). The chip again, or All, lets it go. Changing the exam drops it.
+  other node is faded and its concepts are named. The chip again, or All, lets it go. Changing the exam drops it.
 
 ## 2b. The learning order
 
 Redesigned 2026-12-20 (it was *Analyze*, a list of the ten highest-ranked concepts). **Learning
-order**, in the top row beside Find, opens one card at the foot of the map (bottom right on a wide
+order**, the screen's one filled button, floating over the map's bottom left corner with the
+knowledge graph's own icon (moved from the top row 2026-12-22), opens one card at the foot of the map (bottom right on a wide
 screen): the concepts of a set that are not learned yet (New or Forgotten), numbered in the order to
 learn them (`lib/learningOrder.ts`, pure and tested). The first row is tagged **Next** and the card's
 one filled button reads it. Each row says why it sits there (`orderReason`): the concepts ahead of it
@@ -167,8 +167,10 @@ changes. A reader who asked for less motion gets the result at once, silently.
 
 ## 3. The foot and the card
 
-With nothing picked, the foot is one line: **Learned**, "68 of 180" and a bar in the Level 3 / 2 / 1
-shades, for the exam shown. Coverage, not readiness: readiness stays `computeExamReadiness`'s.
+With nothing picked, the foot is the learning objectives' chips (§2a), and a map with fewer than two
+groups has no foot. The **Learned** count and its bar were removed on 2026-12-22: the squares
+already show the levels, and the exam page and Today print the syllabus covered. Learning order
+(§2b) floats above the foot; its own card, and on a phone a picked concept's, take its place.
 
 A tap on a node picks it: the map centres on it a little above the middle (`centre`, eased unless
 the reader asked for less motion), its links light up, its neighbours are named, and **one card**

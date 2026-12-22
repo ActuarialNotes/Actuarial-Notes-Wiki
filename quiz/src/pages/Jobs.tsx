@@ -77,22 +77,31 @@ function bodyOf(examKey: string | null): string | null {
 const MAP_BUTTON_ON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-pick text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-/** A city's photo across the top of its own list (never on a posting), its credit small beneath it, linked to the file on Commons. */
-function CityPhoto({ photo, city }: { photo: JobCityPhoto; city: string }) {
+/**
+ * A city's photo as a card over its badge on the globe, edge to edge, the city
+ * named on it and its credit linked to the file on Commons. The map is dragged
+ * through it: only the credit and the close button take a touch.
+ */
+function CityCard({ photo, city, onClose }: { photo: JobCityPhoto; city: string; onClose: () => void }) {
   return (
-    <figure className="-mt-1 flex flex-col gap-1" data-testid="jobs-city-photo">
-      <img
-        src={photo.src}
-        width={photo.width}
-        height={photo.height}
-        alt={city}
-        loading="eager"
-        decoding="async"
-        className="aspect-[2/1] w-full rounded-[14px] border-[1.5px] border-foreground bg-foreground/5 object-cover"
-      />
-      <figcaption className="truncate text-right text-[11px] leading-snug opacity-70">
-        <a href={photo.file} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{photoCredit(photo)}</a>
-      </figcaption>
+    <figure className="relative h-full w-full drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]" data-testid="jobs-city-photo">
+      <span aria-hidden className="absolute -bottom-[6px] left-[var(--card-tail,50%)] h-4 w-4 -translate-x-1/2 rotate-45 rounded-[3px] bg-black" />
+      <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-black">
+        <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
+        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black via-black/60 to-transparent px-4 pb-3 pt-12 text-white">
+          <span className="min-w-0 truncate text-[20px] font-bold leading-tight tracking-tight">{city}</span>
+          <a href={photo.file} target="_blank" rel="noopener noreferrer" className="pointer-events-auto line-clamp-2 max-w-[55%] shrink-0 text-right text-[11px] leading-tight text-white/80 underline-offset-2 hover:underline">{photoCredit(photo)}</a>
+        </figcaption>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close the photo"
+          className="pointer-events-auto absolute right-0 top-0 grid h-11 w-11 place-items-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+          data-testid="jobs-city-photo-close"
+        >
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-black/60"><X className="h-4 w-4" strokeWidth={2.5} aria-hidden /></span>
+        </button>
+      </div>
     </figure>
   )
 }
@@ -915,10 +924,13 @@ export default function Jobs() {
   // The list's place: one city tapped on the globe, or everywhere.
   const [scope, setScope] = useState<string | null>(null)
   const [focus, setFocus] = useState<MapFocus | null>(null)
+  // The photo over its badge, until it is closed; the city tapped again brings it back.
+  const [photoClosed, setPhotoClosed] = useState(false)
   const [pointed, setPointed] = useState<string | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const toTop = () => listRef.current?.scrollTo({ top: 0 })
   const pickCity = (label: string) => {
+    setPhotoClosed(false)
     const city = cities.find(c => c.home.label === label) ?? allCities.find(c => c.home.label === label)
     setScope(label)
     if (city) setFocus({ lat: city.home.lat, lng: city.home.lng, label })
@@ -1021,6 +1033,7 @@ export default function Jobs() {
   }
 
   const scopeCity = scope ? cities.find(c => c.home.label === scope) ?? allCities.find(c => c.home.label === scope) ?? null : null
+  const photo = scope && focus?.label === scope && list.tab === 'all' && !hqTab && !reading && !photoClosed ? cityPhoto(scope) : null
   const scopeCountry = scopeCity?.home.country ?? null
   // The filter is held against the list it opens over: what Remote, Ready for me and the search leave, before the filter itself.
   const filterPool = useMemo(() => {
@@ -1134,7 +1147,6 @@ export default function Jobs() {
             {hqTab ? <HeadOfficesList hqs={hqs} near={near} jobCounts={hqJobCounts} onPick={pickHq} onSearch={() => setSheet('full')} /> : <>
             {list.tab === 'all' && scope && (
               <div className="flex flex-col gap-2 px-4 pt-3" data-testid="jobs-scope">
-                {scopeCity && cityPhoto(scopeCity.home.label) && <CityPhoto photo={cityPhoto(scopeCity.home.label)!} city={scopeCity.home.label} />}
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="truncate text-[20px] font-bold tracking-tight">{scope}</h2>
@@ -1222,6 +1234,7 @@ export default function Jobs() {
           onPickMark={pickCity}
           what="jobs"
           focus={focus}
+          card={photo && scope ? { content: <CityCard key={scope} photo={photo} city={scope} onClose={() => setPhotoClosed(true)} />, top: wide ? 16 : 106, maxWidth: wide ? 340 : 440 } : null}
           onClearFocus={clearScope}
           onPickCity={home => pickCity(home.label)}
           selected={pointed ?? scope}

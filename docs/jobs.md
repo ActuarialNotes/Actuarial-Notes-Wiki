@@ -204,7 +204,10 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   it said. Where the reader has exams, a city is **filled**
   when one of its postings names only exams they have passed and **hollow** otherwise, with a key
   under the globe ("Jobs you're ready for"; `strong` on `CommunityMap`). A city tapped turns
-  the globe to it and narrows the list to it, its photo on top and **Every city** to widen it again;
+  the globe to it and narrows the list to it, with **Every city** to widen it again. Its photo stands over its badge on the
+  globe as a card, edge to edge, with the city's name and the credit on it (`CityCard`; `card` on
+  `CommunityMap`, sized by `cardFit`: the map moves down to make room, and the zoom buttons step aside
+  while the card lies over them). Its ✕ closes it and the badge tapped again brings it back;
   a row pointed at on a wide screen rings its city.
 - **Your city** is the button under the title, at the top left: "Choose your city", then the city
   with its country's flag. It opens a popup with a search over **any city**, with a posting or not
@@ -268,7 +271,7 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   on one line (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", its fit (`fitLine`),
   and New, Applied or when it was posted. Its **bookmark** saves it.
 - A row opens the **posting** in the list's place (`?job=<id>`, so Back closes it and it can be
-  shared): the logo and title (no city photo: that is the city's own list's), a **Your exams** card (each exam the posting names
+  shared): the logo and title (no city photo: that is the city's, on the globe), a **Your exams** card (each exam the posting names
   as a pill, ticked when passed and dashed when not, the fit in words, and for the one left either *Study for Exam X*,
   its study guide, or *Add Exam X to your exams*, the exam switcher's Add flow), its facts as one
   outlined list (where, level, practice area, exams, credentials, posted), *Make a resume for this

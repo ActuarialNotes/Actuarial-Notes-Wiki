@@ -584,7 +584,8 @@ These have a pipeline of their own, since one PDF holds many old exams' question
 solutions: `fsa_layout.py` (pages into labelled blocks, tables and pictures), `fsa_extract.py`
 (headings, parts, and which block of a solution is the question printed again, the answer or the
 commentary) and `fsa_write.py` (files, pictures, workbook tabs and case study links, from a JSON
-of tags per course). `python3 scripts/fsa_extract.py --help` and `scripts/test_fsa_extract.py` are the
+of tags per course). `scripts/fsa_compare.py` checks
+the files against the PDFs through a separate reader (`docs/handoff-beta-exams.md`, "The conversion check"). `python3 scripts/fsa_extract.py --help` and `scripts/test_fsa_extract.py` are the
 way in. Read a random sample of the output against the PDF after any change: the courses' sets are
 laid out differently, and a rule that mends one can break another.
 

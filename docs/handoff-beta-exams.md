@@ -46,6 +46,69 @@ last session's scratch files are gone; everything needed is in the repo or rebui
    compressed, because the app loads all banks together. First paint is unaffected (402 kB of a
    900 kB budget). Loading one exam's bank at a time would fix it; the maintainer hasn't been asked.
 
+## The conversion check (run 2026-12-22 on all 23 banks)
+
+`python3 scripts/fsa_compare.py [--course GI-101] [--id <question>]` compares each FSA question and
+solution with the SOA's PDFs, both ways, through a reader of its own (`pdftotext -layout`, Tesseract
+for the pictures the vault shows, the workbook's cells), so the converter isn't checked against
+itself. It writes leads, not findings, and touches no question file and no `verification:` block. It
+needs the PDFs in the source cache and takes about 50 seconds. Tests: `scripts/test_fsa_compare.py`.
+
+**It is not proof.** With faults put into 14 questions a bank, it reported 249 of 322 deleted
+paragraphs (77%), 154 of 175 changed numbers (88%) and 184 of 225 swapped answers (82%). What it
+can't settle is formulas and pictures.
+
+900 of 1315 questions have nothing to look at. "Pictures only" means the PDF has words that are
+probably inside a picture the vault shows, which OCR couldn't confirm.
+
+| Course | Questions | Nothing to look at | Pictures only | To look at |
+|---|---|---|---|---|
+| CFE-101 | 47 | 37 | 4 | 6 |
+| CFE-201 | 54 | 34 | 1 | 19 |
+| CP-311 | 25 | 19 | 2 | 4 |
+| CP-312 | 25 | 11 | 1 | 13 |
+| CP-321 | 57 | 34 | 2 | 21 |
+| CP-341 | 18 | 12 | 0 | 6 |
+| CP-351 | 41 | 33 | 4 | 4 |
+| GH-101 | 55 | 40 | 4 | 11 |
+| GH-201C | 61 | 42 | 6 | 13 |
+| GH-201U | 67 | 60 | 2 | 5 |
+| GH-301 | 57 | 43 | 3 | 11 |
+| GI-101 | 105 | 79 | 4 | 22 |
+| GI-201 | 42 | 36 | 0 | 6 |
+| GI-301 | 106 | 78 | 6 | 22 |
+| GI-302 | 88 | 70 | 1 | 17 |
+| ILA-101 | 61 | 35 | 2 | 24 |
+| ILA-201I | 57 | 34 | 1 | 22 |
+| ILA-201U | 46 | 21 | 3 | 22 |
+| INV-101 | 94 | 40 | 19 | 35 |
+| INV-201 | 50 | 17 | 29 | 4 |
+| RET-101 | 44 | 40 | 0 | 4 |
+| RET-201 | 70 | 53 | 1 | 16 |
+| RET-301 | 45 | 32 | 7 | 6 |
+
+Confirmed by reading the file beside the PDF (nothing is fixed yet):
+
+- **Questions never converted, printed with solutions**: CFE-101 ERM Fall 2022 Q1 and Q2 (the heading
+  reads "Fall 2022 Exam ERM", which the converter doesn't match), GI-101 GIRR Fall 2020 Q2, ILA-101 LPM Fall
+  2021 Q6 and Q9, RET-201 RETDAC/U Fall 2024 Q10. The other unwritten ones were left out on purpose.
+- **INV-101's opening comment lost**: where the SOA prints its comment on a question with no
+  "Commentary on Question:" heading, the converter dropped it as part of the sources. 28 questions
+  are flagged; `inv101-qfipm-2023s-q12` was read.
+- **Another part's answer included**: `ret201-retrpirm-2024f-q3` (c holds e's),
+  `ila201i-ilalfmc-2020f-q9` (b holds a's). Eight more are flagged `part`, unread.
+- **An answer that opens by printing the question again**: about 20 of the 58 flagged `repeat`, such as
+  `inv201-qfiqf-2022s-q12` b and `gh101-ghdp-2022s-q4` b to d. The rest are tables an answer rightly gives back.
+- **Page furniture inside a question**: a table of contents in `gh101-ghdp-2024f-q4` and
+  `gh301-ghrm-2024f-q9`, page numbers in 13 INV-101 files, the course's name or the
+  booklet's footer in about 15.
+- **"No longer on this exam and left out" where the SOA's PDF doesn't say so**: 18 questions (flagged
+  `left-out`). Those parts were dropped on the tagger's judgment, so the sentence claims too much.
+
+No changed number was found: every suspicious one looked up was right in the file. In the ten questions flagged
+`region`, the nine read hold a question and its own answer; the SOA's booklet numbers them differently.
+`gh201c-ghfvc-2020f-q4` is unread.
+
 ## Checks at the last commit
 
 `verify_check.py`, `question_lint.py`, `validate_content.py`, `syllabus_lint.py`, `--hold`, the

@@ -44,7 +44,7 @@ test('the quiz builder carries the same deadline', async ({ page }) => {
   await page.goto('/?topic=Financial%20Mathematics')
   const nudge = page.getByTestId('registration-nudge')
   await expect(nudge.getByText('You have 4 days to register for Exam FM')).toBeVisible({ timeout: 20_000 })
-  await expect(nudge.getByText(/For the December 3 sitting/)).toBeVisible()
+  await expect(nudge.getByText(/for the December 3 sitting/)).toBeVisible()
 })
 
 test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {

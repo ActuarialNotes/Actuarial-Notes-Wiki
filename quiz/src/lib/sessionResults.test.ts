@@ -208,21 +208,18 @@ describe('Your concepts (conceptRows)', () => {
   it('says why a concept did not level up, and nothing for one that did', () => {
     expect(levelWhy(st({ from: 'new', to: 'level1', pointsBefore: 0, pointsAfter: 1 }))).toBeNull()
     expect(levelWhy(st({ pointsAfter: 2 }))).toEqual({
-      title: 'Why Alpha didn’t level up',
-      body: 'It has enough points for Level 2, but a concept moves up one level a day at most. A right answer on it tomorrow or later takes it to Level 2.',
+      title: 'Alpha can reach Level 2 tomorrow',
+      body: 'You can only go up one level a day. Get a question on Alpha right tomorrow and you’ll reach Level 2.',
     })
-    expect(levelWhy(st({ pointsAfter: 1.5 }))?.body).toMatch(/^It is ½ point short of Level 2\./)
-    expect(levelWhy(st({ missed: true }))?.body).toBe('You missed a question on it, so it gained no points. It is 1 point short of Level 2.')
-    expect(levelWhy(st({ from: 'level3', to: 'level3', pointsBefore: 3, pointsAfter: 3 }))?.title).toBe('Alpha is already at Level 3')
-    expect(levelWhy(st({ from: 'level3', to: 'level2', pointsBefore: 3, pointsAfter: 2, missed: true }))?.title).toBe('Why Alpha went down to Level 2')
-    expect(levelWhy(st({ from: 'level2', to: 'forgotten', pointsBefore: 2, pointsAfter: 0, missed: true }))?.body).toMatch(/^Three misses in a row/)
-  })
-
-  it('before the quiz, speaks of what a perfect score gives', () => {
-    expect(levelWhy(st({ pointsAfter: 2 }), { ahead: true })).toMatchObject({ title: 'Why Alpha won’t level up', body: expect.stringMatching(/^A perfect score gives it enough points for Level 2/) })
-    // Already holding the points from earlier today: the quiz isn't what gives them.
-    expect(levelWhy(st({ pointsBefore: 2, pointsAfter: 2 }), { ahead: true })?.body).toMatch(/^It has enough points for Level 2/)
-    expect(levelWhy(st({ pointsAfter: 1.5 }), { ahead: true })?.body).toMatch(/^A perfect score leaves it ½ point short of Level 2\./)
+    expect(levelWhy(st({ pointsAfter: 1.5 }))?.title).toBe('Alpha is ½ point short of Level 2')
+    expect(levelWhy(st({ pointsAfter: 1.5 }), { ahead: true })?.title).toBe('Alpha will be ½ point short of Level 2')
+    expect(levelWhy(st({ missed: true }))).toEqual({
+      title: 'Alpha is 1 point short of Level 2',
+      body: 'You missed a question on it and didn’t earn any points this time.',
+    })
+    expect(levelWhy(st({ from: 'level3', to: 'level3', pointsBefore: 3, pointsAfter: 3 }))?.title).toBe('Alpha is at Level 3')
+    expect(levelWhy(st({ from: 'level3', to: 'level2', pointsBefore: 3, pointsAfter: 2, missed: true }))?.title).toBe('Alpha dropped to Level 2')
+    expect(levelWhy(st({ from: 'level2', to: 'forgotten', pointsBefore: 2, pointsAfter: 0, missed: true }))?.title).toBe('Alpha is now Forgotten')
   })
 
   it('lists moves up first, then the most points gained, and leaves out what nothing changed', () => {

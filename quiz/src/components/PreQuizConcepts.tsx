@@ -77,13 +77,13 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
           </div>
 
           <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">Level up</h1>
-          <p className="mt-1 text-[17px] leading-snug">Get every question right and each concept gains this much.</p>
+          <p className="mt-1 text-[17px] leading-snug">What you’ll earn if you get every question right.</p>
 
           <ul className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>
             {concepts.map(({ conceptSlug: name, from, to, gain, fromToward, why }) => {
               const inPlan = isInPlan(name)
               const moves = to !== from
-              const points = gain ? `${gain} pt` : ''
+              const points = gain ? `${gain} ${/^\+(1|½)$/.test(gain) ? 'pt' : 'pts'}` : ''
               return (
                 <li
                   key={name}
@@ -103,7 +103,7 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
                     , {MASTERY_LABEL[from]}{moves ? ` to ${MASTERY_LABEL[to]}` : ''}{gain ? `, ${gain} points` : ''}
                   </span>
                   {inPlan && <span className="sr-only">, in today's study plan</span>}
-                  {why && <LevelWhyButton why={why} className="-my-2 -ml-2 -mr-3" />}
+                  {why && <LevelWhyButton concept={name} why={why} className="-my-2 -ml-2 -mr-3" />}
                 </li>
               )
             })}

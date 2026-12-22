@@ -22,12 +22,12 @@ test('the info button says why a concept stays at its level, before and after a 
   }, USER_ID)
   await page.goto('/quiz?ids=p-901&mode=quiz&reveal=during')
 
-  const why = page.getByRole('button', { name: 'Why Exponential Distribution won’t level up' })
+  const why = page.getByRole('button', { name: 'About Exponential Distribution’s level' })
   await expect(why).toBeVisible({ timeout: 30_000 })
   await expect(page.getByText('one level a day')).toHaveCount(0)
   await why.click()
-  const popup = page.getByRole('dialog', { name: 'Why Exponential Distribution won’t level up' })
-  await expect(popup).toContainText('one level a day at most')
+  const popup = page.getByRole('dialog', { name: 'Exponential Distribution can reach Level 2 tomorrow' })
+  await expect(popup).toContainText('You can only go up one level a day')
   await popup.getByRole('link', { name: 'How levels work' }).click()
   await expect(page).toHaveURL(/how-it-works#levels$/)
   await expect(page.locator('#levels')).toBeInViewport()
@@ -46,6 +46,6 @@ test('the info button says why a concept stays at its level, before and after a 
   for (let i = 0; i < 3; i++) {
     await over.first().click({ timeout: 3000 }).catch(() => {})
   }
-  await row.getByRole('button', { name: /Why Exponential Distribution didn’t level up/ }).click()
+  await row.getByRole('button', { name: 'About Exponential Distribution’s level' }).click()
   await expect(page.getByRole('dialog').getByRole('link', { name: 'How levels work' })).toBeVisible()
 })

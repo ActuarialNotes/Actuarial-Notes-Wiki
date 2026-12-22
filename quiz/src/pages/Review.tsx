@@ -919,7 +919,7 @@ function YourConcepts({ rows, ready, still = false, onPlayed }: {
                 )}
               {/* A row that levelled up keeps the button's room, so the squares line up. */}
               {row.why
-                ? <LevelWhyButton why={row.why} className="-ml-2.5 -mr-3" />
+                ? <LevelWhyButton concept={conceptName(row.conceptSlug)} why={row.why} className="-ml-2.5 -mr-3" />
                 : hasWhy && <span aria-hidden="true" className="-ml-2.5 -mr-3 w-11 shrink-0" />}
             </li>
           )

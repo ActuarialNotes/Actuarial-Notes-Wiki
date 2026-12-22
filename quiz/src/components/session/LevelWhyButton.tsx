@@ -12,7 +12,7 @@ import { LEVELS_HELP_PATH } from '@/lib/about'
 import type { LevelWhy } from '@/lib/sessionResults'
 import { cn } from '@/lib/utils'
 
-export function LevelWhyButton({ why, className }: { why: LevelWhy; className?: string }) {
+export function LevelWhyButton({ concept, why, className }: { concept: string; why: LevelWhy; className?: string }) {
   const [open, setOpen] = useState(false)
   const titleId = useId()
   return (
@@ -20,7 +20,7 @@ export function LevelWhyButton({ why, className }: { why: LevelWhy; className?: 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={why.title}
+        aria-label={`About ${concept}’s level`}
         aria-haspopup="dialog"
         className={cn(
           'flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',

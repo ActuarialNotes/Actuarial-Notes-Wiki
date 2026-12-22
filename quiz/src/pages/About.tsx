@@ -76,17 +76,22 @@ function HowItWorks() {
       <Part part="levels">
         <div className="flex flex-col gap-3">
         <P>
-          Every concept has a level, counted in points: 1 point reaches Level 1, 2 reach Level 2
-          and 3 reach Level 3. A right answer gives a full point to the concept the question mainly
-          tests, or the one you chose to practice, and half a point to most others on it. A concept
-          moves up one level a day at most. Points past that are kept, and a right answer on a later
-          day moves it up.
+          Each concept has a level, and you move up by earning points: 1 for Level 1, 2 for Level 2
+          and 3 for Level 3. Get a question about the concept right and you earn 1 point. A question
+          that only uses it is usually worth ½.
         </P>
         <P>
-          Two misses in a row move a concept at Level 2 or 3 down one level. A concept you leave alone
-          slips back: Level 3 drops after {DECAY_DAYS_LEVEL3} days without a correct answer,
-          Level 2 after {DECAY_DAYS_LEVEL2} more and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
-          more. The Syllabus figure on Today adds up your levels across the syllabus, weighted the
+          You can go up one level a day on each concept. If you earn enough points for the next level
+          on the same day, get another question right on a later day to reach it.
+        </P>
+        <P>
+          Levels can also go down. At Level 2 or 3, two misses in a row drop a concept one level.
+          Without a right answer, Level 3 drops to Level 2 after {DECAY_DAYS_LEVEL3} days, Level 2
+          to Level 1 after {DECAY_DAYS_LEVEL2} more, and Level 1 to Forgotten after {DECAY_DAYS_LEVEL1}{' '}
+          more.
+        </P>
+        <P>
+          The Syllabus figure on Today adds up your levels across the syllabus, weighted the
           way the exam weights it. 100% means every concept is at Level 3.
         </P>
         </div>

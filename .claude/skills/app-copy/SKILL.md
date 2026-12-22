@@ -207,11 +207,20 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Notifications** 2026-12-18 · **About** 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-22 · Level popups, About's levels, before a quiz · The maintainer: the copy "feels
+  awkward". *The rewrite is not yet reviewed.* "Why Ratemaking won't level up / A perfect score
+  gives it enough points for Level 2, but a concept moves up one level a day at most. A right
+  answer on it tomorrow or later takes it to Level 2." became "Ratemaking can reach Level 2
+  tomorrow / You can only go up one level a day. Get a question on Ratemaking right tomorrow and
+  you'll reach Level 2." The list's subtitle "Get every question right and each concept gains this
+  much." became "What you'll earn if you get every question right." → Rules 14 to 17 and the info
+  popup's shape in `docs/writing-style.md`: "you" as the subject, the answer in the title, one
+  condition a sentence, read it aloud.
 - 2026-12-22 · Before a quiz and results · "Too much subtext": the line under each concept ("Level 2
   tomorrow: one level a day") is gone, and an info button at the end of the row says why it didn't
   level up, with a link to **How levels work**. → Don't repeat a rule under every row; put the

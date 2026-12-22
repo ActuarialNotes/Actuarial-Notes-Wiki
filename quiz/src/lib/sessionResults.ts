@@ -7,7 +7,7 @@
  */
 
 import type { AnswerState } from './answerState'
-import { levelNumber, MAX_POINTS, type ConceptMasteryRecord, type MasteryState } from './mastery'
+import { DECAY_DAYS_LEVEL3, levelNumber, MAX_POINTS, type ConceptMasteryRecord, type MasteryState } from './mastery'
 import { MASTERY_LABEL } from './masteryBadge'
 import { levelSquareFill, pointsWord } from './levelSquare'
 import { questionPreview } from './questionPreview'
@@ -92,37 +92,33 @@ export function levelWhy(s: ConceptStanding, { ahead = false }: { ahead?: boolea
   if (isLevelUp(s)) return null
   const name = conceptName(s.conceptSlug)
   if (RANK[s.to] < RANK[s.from]) {
-    return {
-      title: `Why ${name} went down to ${MASTERY_LABEL[s.to]}`,
-      body: s.to === 'forgotten'
-        ? `Three misses in a row move a concept to Forgotten. It was at ${MASTERY_LABEL[s.from]}.`
-        : `Two misses in a row move a concept down one level. It was at ${MASTERY_LABEL[s.from]}.`,
-    }
+    return s.to === 'forgotten'
+      ? { title: `${name} is now Forgotten`, body: 'That happens after three misses in a row.' }
+      : { title: `${name} dropped to ${MASTERY_LABEL[s.to]}`, body: 'That happens after two misses in a row.' }
   }
   if (s.to === 'level3') {
     return {
-      title: `${name} is already at Level 3`,
+      title: `${name} is at Level 3`,
       body: s.missed
-        ? 'Level 3 is the highest level. You missed a question on it, and a second miss in a row can move it down to Level 2.'
-        : 'Level 3 is the highest level. Right answers keep it there.',
+        ? 'That’s the highest level, but you missed a question on it this time. Two misses in a row can drop it to Level 2.'
+        : `That’s the highest level. To stay there, get a question on it right at least every ${DECAY_DAYS_LEVEL3} days.`,
     }
   }
-  const title = `Why ${name} ${ahead ? 'won’t' : 'didn’t'} level up`
   const level = levelNumber(s.to)
   const next = MASTERY_LABEL[(['level1', 'level2', 'level3'] as const)[level]]
-  const gained = s.pointsAfter > s.pointsBefore
   // Points enough for the next level, held back by one level a day.
   if (Math.floor(s.pointsAfter) > level) {
     return {
-      title,
-      body: `${ahead && gained ? 'A perfect score gives it' : 'It has'} enough points for ${next}, but a concept moves up one level a day at most. A right answer on it tomorrow or later takes it to ${next}.`,
+      title: `${name} can reach ${next} tomorrow`,
+      body: `You can only go up one level a day. Get a question on ${name} right tomorrow and you’ll reach ${next}.`,
     }
   }
   const short = `${pointsWord(Math.max(0, Math.min(MAX_POINTS, level + 1) - s.pointsAfter))} short of ${next}`
-  if (s.missed && !gained) return { title, body: `You missed a question on it, so it gained no points. It is ${short}.` }
   return {
-    title,
-    body: `${ahead ? 'A perfect score leaves it' : 'It is'} ${short}. A right answer gives a full point to the concept the question mainly tests and half a point to most others on it.`,
+    title: `${name} ${ahead ? 'will be' : 'is'} ${short}`,
+    body: s.missed && s.pointsAfter <= s.pointsBefore
+      ? 'You missed a question on it and didn’t earn any points this time.'
+      : `A question about ${name} is worth 1 point. A question that only uses it is usually worth ½.`,
   }
 }
 

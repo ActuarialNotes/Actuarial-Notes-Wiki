@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:56d5f9b6f109ad9f963dcf5fd1f739cb96d9caed88bb2f21b9ffeca4a72b5d22
+  content_hash: sha256:7975993759f3b993718a7e966aeab916c7715a4eaa6cc421b3f47b2ad178af40
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 1 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49ac19/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
 
 You have been hired as a consultant for Darwin Life Insurance Company (Case Study section 6). Darwin's CEO, Gabriela Martinez, would like to diversify Darwin's sales channels and has identified two alternatives to sell online, direct to consumer.
 

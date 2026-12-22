@@ -20,14 +20,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:67acf8ea22b5653ecf24875c93694cc9dc1bcb0c5f44cea90d1b9c1316949006
+  content_hash: sha256:cf70a2c93ba0ca1ae77a2c94b34670aee2ece29f0a1f00f9376e82cb6ed489d6
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022f-q2.md
 ---
 
-Case Study, Fall 2022 [The SOA's case study for this sitting](https://www.soa.org/4ac732/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfesdm-case-study.pdf)
+Case Study, Fall 2022 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfesdm-case-study.pdf)
 
 Information on Darwin Life (Darwin) can be found in section 6 of the case study. Information on Snappy Life (Snappy) can be found in section 7 of the case study.
 

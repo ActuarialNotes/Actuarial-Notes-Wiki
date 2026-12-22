@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:55074a2b8db072c7319c7f88137a9bbb3c9ccd9adbbb793174cb5a7822b8dfd4
+  content_hash: sha256:2e14572f5f4fde3ebbe122b218847cb3936ff05c11f8bcb36693dc619f8e789e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49c095/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
 *Parts (a), (b), (c), (d), (e), (f) are no longer on this exam and left out.*
 

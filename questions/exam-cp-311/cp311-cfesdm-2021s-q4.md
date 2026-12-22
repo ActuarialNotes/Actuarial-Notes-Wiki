@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bac5b0905fe91ef546d145dad895a37128ca26f56e70247fd9be5d16408f9533
+  content_hash: sha256:c6fa55e8f36ab029c3546d9cf6e750ae37f342d796d9a4753dede9faa7bd776b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -61,7 +61,7 @@ The supplier wants to simulate earnings projections over the next 10 months. You
 | 9 | 0.05 | -0.75 |
 | 10 | 0.35 | -0.50 |
 
-[The SOA's case study for this sitting](https://www.soa.org/49c13e/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
 
 ## Part a (6 points)
 

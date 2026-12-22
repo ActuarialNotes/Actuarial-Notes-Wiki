@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c79b6d2b3f4a4e3f0882aa3ae85a4dd592ebd64b9b4a611c7a628462b2da41ff
+  content_hash: sha256:8cc6c5015c68a47dbf9186a2b4e4970af7c0a0073e15f850cf80fae5616c52d8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 2023 Fall Case Study:
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac521/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfesdm-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfesdm-exam-case-study.pdf)
 
 Information on Snappy Life Insurance (Snappy) can be found in Section 7 of the Case Study.
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:26e1c773e1d18b253f7cee70641223a15560391bf8ebaa42ed7a9a945be195ee
+  content_hash: sha256:d3615e9d1b714ccd67a4c4e990fb391164ec85b5a17bad7b52ebde34de510b7a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49c095/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
 Snappy and Darwin enter into a partnership and are in the process of forming a new Insurtech company, DEF. Snappy and Darwin plan to start with simple, low premium products, such as Term, before adding Whole Life and, ultimately, Universal Life in the future.
 

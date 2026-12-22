@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7807d18c08de36439935cb03a6aaa870e00cc79b5034ac583f56a70ef246c9ff
+  content_hash: sha256:0ca211a1fd9ea5445753a81b9faa04b223acbd1828fe652320b4601494a079fc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 Case Study Fall 2021:
 
-[The SOA's case study for this sitting](https://www.soa.org/4ae43d/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfesdm-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfesdm-case-study.pdf)
 
 Information on Frenz can be found in section 4 of the case study.
 

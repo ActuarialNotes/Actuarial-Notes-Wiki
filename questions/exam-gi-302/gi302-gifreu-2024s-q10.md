@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f820fccf6996601961fa5a2843e8fa2cb5e46caf756e57ee703b0588161364be
+  content_hash: sha256:daabe68d638351c86bd14f2ca9802d0e4161ad6ae73fb477800158c43f6f279b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 Sue Calvin did not include a review date in R-Dan's Statement of Actuarial Opinion (SAO). The NAIC Actuarial Opinion Working Group Regulatory Guidance states that the absence of a review date disclosure in the SAO can indicate one of two possibilities.
 
-[The SOA's case study for this sitting](https://www.soa.org/48f9b0/globalassets/assets/files/edu/2024/spring/case-study/gifreu-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/gifreu-case-study.pdf)
 
 ## Part a (0.5 points)
 

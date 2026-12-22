@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cf280d8501e3c961168fe4a6435de4f85d31a0ffda78233fa4d9bf8e2ae5d9e7
+  content_hash: sha256:a6023811b079f23a2b947b15ea4fa841fc26568994a857e9a96197be166f908c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 2 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
 ## Part a (1 point)
 

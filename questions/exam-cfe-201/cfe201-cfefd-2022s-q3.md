@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c9703333661832bbc3f2e36a8e05fbef1556d18598b792026b276f2eff510a1d
+  content_hash: sha256:67cfef788ebc5f7d92854552fa2d3eb48e912c509fdc4a379ac693ea65c515f1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 3 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
 Financial information for the two options is given below. Assume that all costs and expenses are paid at the beginning of the year and all tax-related items are paid at the end of the year. All numbers are in Euros.
 

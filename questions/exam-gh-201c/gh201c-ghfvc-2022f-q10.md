@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:31e89d3e823f60f6b25ad54828052b22cb41374edba556babbccdf1d65eea2f3
+  content_hash: sha256:235798d6858dc1920445adaa8ad1cada20d202d38706eec657483f5b3532fb28
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 10 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac731/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf)
 
 **Each question should be answered independently.**
 

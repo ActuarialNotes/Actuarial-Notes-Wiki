@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9c479bcc4e91dcaaec52e7346bf9dc31791ed90b7155620c5f5dae26f586ff53
+  content_hash: sha256:830ba4c1c09049dcfd7c5becc2298ba702fa4d08e457952c0d5c05f65c79ad65
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,7 +37,7 @@ You are given the following:
   - Utilize the corresponding month of the prior year for the PMPM or projection method.
   - Use a 7% annual trend assumption for the PMPM method.
 
-[The SOA's case study for this sitting]([The SOA's case study for this sitting](https://www.soa.org/4ae4c3/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfva-case-study.pdf))
+[The SOA's case study for this sitting]([The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfva-case-study.pdf))
 
 ## Part a (4 points)
 

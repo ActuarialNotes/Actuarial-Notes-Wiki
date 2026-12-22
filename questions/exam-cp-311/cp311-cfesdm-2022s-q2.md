@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ed3ab7d5a83336bce2b37e566fe02abea02b6f916d400feef7cf5779a49243d7
+  content_hash: sha256:c1474aafb5a7d732a82aace6038fbb3db1607abcec79da9b8e9e9ba911ca989e
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022s-q2.md
 ---
 
-Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfesdm-case-study.pdf)
+Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfesdm-case-study.pdf)
 
 ## Part a (0.5 points)
 

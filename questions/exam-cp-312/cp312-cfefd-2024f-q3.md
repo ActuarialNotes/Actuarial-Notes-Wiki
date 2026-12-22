@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5952625a4063ccbe52b1573c66a289654e8d9430fa8f66f089bfbd76fce62df8
+  content_hash: sha256:fee14882d857940681f22daf8075feb956a13be6a12f131b8988c0998970edd2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4a27ab/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
 
 Darwin Life (Case study section 6) has suffered net losses in its Variable Annuity (VA) product in the second half of 2023 due to the major movements in equities and interest rates shown below.
 

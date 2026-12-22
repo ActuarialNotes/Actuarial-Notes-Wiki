@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fa1cd78adcde15013cb46db1e5f129a504f529074386fee20c22db7929cabb10
+  content_hash: sha256:c5b6a112226a2b8ff4ea7f104a0a25c0b24fcada01f50de0f458872a6d4bec19
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q8.md
 ---
 
-[The SOA's case study for this sitting](https://www.soa.org/48ef45/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
 
 (4 points) The auditor for R-Dan produced an independent actuarial analysis of R-Dan's loss and loss adjustment expense (Loss & LAE) reserves as of December 31, 2022.
 

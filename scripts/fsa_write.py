@@ -257,7 +257,12 @@ CASE_URL = re.compile(r"\**(https://www\.soa\.org/(?:[^\s*]|\**\s+\**(?=[^\s]*\.
 
 
 def link_case_study(stem: str, uri: str | None) -> str:
-    """The address the SOA prints, broken over two lines, as one link."""
+    """The address the SOA prints, broken over two lines, as one link, without the
+    cache segment (`soa.org/49ac19/…`) that has since stopped working."""
+    return re.sub(r"(soa\.org/)[0-9a-f]{6}/(?=globalassets/)", r"\1", _link_case_study(stem, uri))
+
+
+def _link_case_study(stem: str, uri: str | None) -> str:
     found = []
 
     def one(m):

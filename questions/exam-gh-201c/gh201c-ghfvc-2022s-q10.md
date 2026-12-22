@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:022030497cab07cbd600210dc9ca49edf3c9520f44b731ea4db76d4cd7e0d4c9
+  content_hash: sha256:78e73df30073649c5d3aca6e79c4f8f6494dcf681f364131e51101f8e7718931
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,7 +25,7 @@ verification:
 
 **Question 10 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/49add1/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-ghfvc-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-ghfvc-case-study.pdf)
 
 The HR director at Another Day just received a market benchmarking report for their group insurance plan. The results demonstrate that the plan for their top executives is worth significantly less than the competitor plans. The director is considering a proposal to add additional compensation or benefits to create a more competitive total compensation package for key employees.
 

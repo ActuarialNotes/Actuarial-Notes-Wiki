@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:765c2d1e05dd60fbd5031339361e3fe612209189f64d5ab085a23e076e48ea1e
+  content_hash: sha256:23c2f383bcce2434748385e8de7f368265318cbd431aef1fad54d0fc3db6eb04
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4a27ab/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
 
 Star InsurTech (SIT) (Case Study section 9) is looking into using more modern technology such as blockchain to administer its term insurance business.
 

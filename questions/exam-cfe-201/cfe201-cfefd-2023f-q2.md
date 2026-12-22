@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7ba1795bddefdb537a8b1b9b8befdf786fbcac345e4b92f1a0518fb0b2b22a2e
+  content_hash: sha256:4afd3382c8490a9fb5dbf3107b3a577282ccf0d5cfe4e30043e1645440ee3572
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac521/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
 
 You are a consultant engaged by Blue Jay Air (BJA) to advise on its international expansion strategy. Since the separation of BJA from RPPC, BJA has pursued ambitious growth opportunities. (Case Study section 2.7)
 

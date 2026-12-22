@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3f951af238450d6be44db6d680bdbd412e0794ea10ca14791c7fe06f043ed354
+  content_hash: sha256:3da5ac3cf592663e89726a771e3d334d6dfe67b21c87d6697614fcd8d4cb6932
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4a27ab/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
 
 ## Part a (2 points)
 

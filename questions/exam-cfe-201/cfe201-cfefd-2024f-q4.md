@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:192ec9af01257873570031dbd74a3abbc0ecfa0cf59f6b9d126ec29604634cf6
+  content_hash: sha256:b128231b23b65e8f9963e6aa04c59109e9fd3b6eec6615552636c10c3217fb91
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4a27ab/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
 
 You are an analyst working for Frenz (Case Study section 4). Kitty Dunn, the Chief Accounting Officer at Frenz, has asked you to consult on the foreign currency implications of the company's expansion strategies.
 

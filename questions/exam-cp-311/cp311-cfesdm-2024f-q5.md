@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:35a06d914a66d5da08c20d4d07f851df85e15c6e91027788c79fe2ad07780064
+  content_hash: sha256:6733e9764dbbd2ba3b5ead5147a7a3824a62cdd042981d855a070e90faf9b9c3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 Information about Blue Jay Air (BJA) can be found in Section 2 of the Case Study. Information about Blue Jay Tire Co (BJT) can be found in Section 3 of the Case Study.
 
-Case Study 2024: [The SOA's case study for this sitting](https://www.soa.org/4a2fe3/globalassets/assets/files/edu/2024/fall/case-study/cfesdm.pdf)
+Case Study 2024: [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfesdm.pdf)
 
 As part of its expansion plan, the BJT Production Expansion Committee is assessing how it should manage tire production in its newly planned plant.
 

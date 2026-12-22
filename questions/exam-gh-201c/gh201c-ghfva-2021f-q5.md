@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fbf370a462acba151551528c7eaf0d03b45f2072f188f15691d37233a1d0acaf
+  content_hash: sha256:877929fcbe88a6a653858120428e64e315b70966811e5f7970215988d4154c3c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 5 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ae4c3/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfva-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfva-case-study.pdf)
 
 You are a senior actuary for Skyfall and have been asked to do reserve work for the Quantum Legacy III – Individual product.
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4b27500a50def36d932053b3713dbfe6fc614076fce597e76b8487600236e984
+  content_hash: sha256:0b8df00a5b44f7ec5497625182e5750fc471b76d1c0122b4ff054d0cf0d60648
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 1 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac732/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
 
 You are an analyst working for the independent auditing firm hired to review Blue Jay Tire's (BJT) financial statements (Case Study section 3.5). You are aware of the reputational damage done by the BJT tire recall and understand this could be a motivation to issue poor quality financial reports.
 

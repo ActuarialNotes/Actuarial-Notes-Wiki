@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:538fe3be89555ee891e763e7426203af440f073ed6e65c47cf0093400d830987
+  content_hash: sha256:771c666c278ad2bd5cb4cc4893ae7ce2de90e43599b5b0a9fb9566342c7c5af3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 5 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
 You are an analyst working for Kitty Dunn, Chief Accounting Officer at Frenz. Frenz created Ishmael Roasters at the beginning of 2019, a coffee house chain in the country of Mobia with a local currency of Mobucks, with the plan to allow local operations to develop without interference.
 

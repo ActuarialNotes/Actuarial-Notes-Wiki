@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e17e52bc2c6069283665ce1e79afb1da36b40ba209021ee017db0ad2d2b1c339
+  content_hash: sha256:521d98103f0177301269811b335c70e31b969b879c1c1dd00c5f419f0983ebc8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 Case Study Spring 2024:
 
-[The SOA's case study for this sitting](https://www.soa.org/49a9d3/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfesdm-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfesdm-case-study.pdf)
 
 Information about Seaplane Expeditions and Aviation Company (SEA) can be found in Section 7 of the Case Study.
 

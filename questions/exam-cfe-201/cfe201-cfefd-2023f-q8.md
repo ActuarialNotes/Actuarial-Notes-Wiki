@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:00ebae082118ef1f4667e47d5cfed6acc64688d12190891dfd3d7629b9c25e78
+  content_hash: sha256:42898f7b01953a194e626df9b06ac016df6a0e78bfe6b71d5d181017f3fc23fe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac521/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
 
 Julia Reich, RPPC's new Chief Risk Officer, is learning more about Darwin (Case Study section 6). She has no background in insurance accounting or reserving methodologies.
 

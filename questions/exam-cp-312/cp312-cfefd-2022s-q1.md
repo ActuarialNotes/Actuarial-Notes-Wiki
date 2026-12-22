@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0faf272c81dcd206f5bd8e29e2f6fb310f3ba4440b18bfd8926909803d714f03
+  content_hash: sha256:6589ccfb0cae911442ef7e3a010e604c596495a27a8ea927e3b4dbe656bd8c6c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,7 +25,7 @@ verification:
 
 **Question 1 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
 Anne Kofsky, Vice President of the Life Insurance Division, would like to understand how the sub-portfolios of the newly proposed IUL product may impact the company's profitability during a 1-in-20 year risk scenario. For this analysis she has specifically requested that you analyze the economic capital model's output at the VaR(95) loss level and use the Shapley method as your capital allocation method.
 

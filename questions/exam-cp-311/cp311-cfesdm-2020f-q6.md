@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e630b787d88dfc05138dc17df1c1e6f06a05f1c2463a53cbfb008eaa056e353b
+  content_hash: sha256:2df33e5c459ef16dc33c8679dc9727044528d63f3f2b16d79e3bb7ef4c7aeabe
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2020f-q6.md
 ---
 
-Case Study Fall 2020 [The SOA's case study for this sitting](https://www.soa.org/4ad2a4/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfesdm-exam-case-study.pdf)
+Case Study Fall 2020 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfesdm-exam-case-study.pdf)
 
 ## Part a (1 point)
 

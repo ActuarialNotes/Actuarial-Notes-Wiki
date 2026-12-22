@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5b51fc88ad768cca5d1a5bc077838c052c5a0a5e1b098650aeecd344a6dc463d
+  content_hash: sha256:a735c6215109e8e4b573dd0fe55c87ddf30f6ff8461f3f844a82670c4c1be039
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022f-q1.md
 ---
 
-Case Study, Fall 2022 [The SOA's case study for this sitting](https://www.soa.org/4ac732/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfesdm-case-study.pdf)
+Case Study, Fall 2022 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfesdm-case-study.pdf)
 
 Recall from "The Hard Side of Change Management":
 

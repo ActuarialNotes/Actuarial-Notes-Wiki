@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2b5531f97fff68a3c669232ff2fac4934f4e5dd4aaf5f5e3099b3ddcdc55d65f
+  content_hash: sha256:ef43f26abf78af1c5de3aa027b524814aff00463d3bd690222408de44c308e59
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49c095/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
 Darwin has recently set up an offshore subsidiary in Happy Tax Island. The tax rate for Happy Tax Island is 30%.
 

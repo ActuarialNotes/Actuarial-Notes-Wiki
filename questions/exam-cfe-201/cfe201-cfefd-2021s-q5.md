@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cd5adcaca2fe89ab20abd0471538ae4749d35c8b202cb173d8c0b1a65a6a7655
+  content_hash: sha256:860ac575ccdec32137943a24fadbb91fc5240cd0366dee5fce52e76967b4457b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49c095/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
 RPPC, a company that reports in euro (EUR), has hired you to make sure that Big Ben Bank (Big Ben) is reflected appropriately in its consolidated financial statements (Case Study Section 6.4 Exhibit A).
 

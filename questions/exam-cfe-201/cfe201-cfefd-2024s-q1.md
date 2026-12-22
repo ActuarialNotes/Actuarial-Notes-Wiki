@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d14bef23ed9e87fb123d81833e26a62baefe73c7b7cd6784a459cc2556af837e
+  content_hash: sha256:f70e5e447ed161059bc81591cc9398da71474a99889e72a0ebeb70021c7185ce
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49a9cc/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf)
 
 You are an analyst preparing financial reports for Frenz (Case Study section 4.5).
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cc19cd878135f8b82c2fb13931b9b2ab008c589b6262fdb63a06dae44425ecd2
+  content_hash: sha256:ea7bb4764986302721315eb8f28bd923eb979adfbb2a48b0c38b25c9df25501e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 2 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac732/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
 
 You are an analyst working at Frenz (Case Study section 4). You are asked to assess Frenz's performance, relative to its own past performance and relative to the industry.
 

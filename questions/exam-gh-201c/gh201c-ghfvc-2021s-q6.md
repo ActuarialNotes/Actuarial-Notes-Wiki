@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cde95066bac7201f5d38c5ed4c850c297f9dd418fb2d291b3b07314a275260c0
+  content_hash: sha256:58e88fe927999ac1318e6ddd47a46e4cafa179e8ac89be31efe25d6d4f394e42
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 6 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/49c5a4/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-ghfv-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-ghfv-case-study.pdf)
 
 You are a consulting actuary for XYZ Health and Welfare Trust (the Trust). The Trust offers a long term disability (LTD) benefit to its members and is insured through the Thunderball Corporation (Thunderball).
 

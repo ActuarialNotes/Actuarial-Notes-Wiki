@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bc4301c9a26c633c89e0bcf725ab182bbf98a5580cdc70626b667f7cdaf3a45d
+  content_hash: sha256:2eb2eb07ea7551f908db06fb365e92f0033d35466736f53aae7b8234022adb9c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 11 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/49add1/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-ghfvc-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-ghfvc-case-study.pdf)
 
 You are a consulting actuary at Skyfall and have been engaged by Zoomers, a new startup technology company. Zoomers initially had five employees, but has grown to 300 employees across Canada. The CEO is looking to introduce a group benefits plan to attract and retain talent.
 

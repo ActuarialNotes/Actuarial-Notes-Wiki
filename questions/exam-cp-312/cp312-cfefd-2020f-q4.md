@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9d965ae4067341f491995689fe8903ee28a832eb5a98f6031828bcdd017768d1
+  content_hash: sha256:b366c44e3179fdd2dd30118697d9ccee3b427bd7d7aa90fe97c5ebb3f90cbc6a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ad260/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
 
 Mr. Patel has hired you to review Big Ben's model risk (Case Study Section 6). He provides RPPC's Model Risk Framework (Case Study Section 1.3.10).
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a9dd53b6ad6ac3765008c6a62ce4a2aa2589f3247030706dc038dc0148c1e36e
+  content_hash: sha256:f08b42c70c2686049d64e8aca66b4fe2254cbe093ac0751e4abf985585b6ea2d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 3 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49ac19/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
 
 Blue Jay Tire Co. (BJT) is looking to expand its operations into non-road tires (Case Study section 3.4). The firm needs to evaluate its business processes and operations strategy.
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d1bd1bb8fed8dff81f098ba67129b647e8358feb10a39cd16a51f81a4701051e
+  content_hash: sha256:44b35fa93ee23979dc30b569db68aabfdabf284b6d1fd4274d52026018958a5e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ Information about Blue Jay Air (BJA) can be found in Section 2 of the Case Study
 
 Case Study Fall 2024:
 
-[The SOA's case study for this sitting](https://www.soa.org/4a2fe3/globalassets/assets/files/edu/2024/fall/case-study/cfesdm.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfesdm.pdf)
 
 ## Part a (1 point)
 

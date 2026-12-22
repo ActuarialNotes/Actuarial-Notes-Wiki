@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:048ff0bdd9555a4ea0ff99c173ed69486be1b71093ff6ef7243c1447177edf65
+  content_hash: sha256:07bb16c9ce36bf8254fbd30ccbd190fc09d1d0e5d674c8635ff68b58d4bf5bdf
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49c095/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
 (9 7 points) A global pandemic has caused many countries to declare a temporary state of emergency, forcing employees to work from home, some businesses to shut down while people practice physical distancing, and major delays of global imports at borders. No country is considered safe from the impacts of the pandemic.
 

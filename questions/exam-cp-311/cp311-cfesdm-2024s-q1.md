@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f71c729d8e6d3f002194dbf0ecf2f57a13124b11ff3586792cb00f8f425cbcb3
+  content_hash: sha256:c021b8bec95b8606b25cdc373d952ccc06d11411b1e7c803542068b7bc442cb7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 Case Study Spring 2024:
 
-[The SOA's case study for this sitting](https://www.soa.org/49a9d3/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfesdm-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfesdm-case-study.pdf)
 
 Information about Big Ben Bank (Big Ben) can be found in Section 5 of the Case Study. Information about Darwin Life Insurance Company (Darwin) can be found in Section 6 of the Case Study.
 

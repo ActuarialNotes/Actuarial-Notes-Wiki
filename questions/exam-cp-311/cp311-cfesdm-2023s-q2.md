@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9b59b486a53a08764171f97fa08cb8092047e0c2c29a01518f5b3c1af747f24f
+  content_hash: sha256:d563f31c651f31a92bff8a3349c750f7b9fce9ecd4e4a53d315f532dfc5f0953
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,7 @@ verification:
 
 2023 Spring Case Study:
 
-[The SOA's case study for this sitting](https://www.soa.org/49ac19/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfesdm-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfesdm-case-study.pdf)
 
 Information on Darwin Life Insurance Company (Darwin) can be found in Section 6 of the Case Study.
 

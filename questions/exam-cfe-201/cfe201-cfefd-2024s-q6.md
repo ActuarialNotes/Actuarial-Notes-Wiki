@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e5e6c676b666f4a9b09660f43685fb291d93804ba1b124908201521fe8fb8c85
+  content_hash: sha256:503edc4de8ef7471f5e152ef116fafd2d6cb4ec4e20c525a7f91b593ab3a8afa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49a9cc/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf)
 
 Blue Jay Air (BJA) completed an initial estimate of its 2023 forecast in June 2023, including the deferred tax assets and liabilities per Note 7 of the BJA financial statements (Case Study section 2.7). The initial estimates are shown in Excel tabs Q6\_Statement of Operations, Q6\_Stmt. of Financial Position, and Q6\_a.
 

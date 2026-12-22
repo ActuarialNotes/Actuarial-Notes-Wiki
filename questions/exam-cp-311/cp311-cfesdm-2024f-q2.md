@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:407ed3aea9715129f4484f962f19d0eb3d8e1aef5e7cad77baa690d8bcdb998b
+  content_hash: sha256:98b5bf018730d027487eb4997c5e59cb76c8d2f17cbc6c7e3d744ae57e19bdb6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ Information about Frenz Corporation (Frenz) can be found in Section 4 of the Cas
 
 Cass Study Fall 2024:
 
-[The SOA's case study for this sitting](https://www.soa.org/4a2fe3/globalassets/assets/files/edu/2024/fall/case-study/cfesdm.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfesdm.pdf)
 
 Frenz is moving away from traditional budgeting and adopting an approach that focuses on shareholder value. A budgeting process based on the theory of economic value added (EVA) is being implemented.
 

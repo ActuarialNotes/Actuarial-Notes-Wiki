@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d19f1176026abd972d7d9e115c765a49c482cb08a69b144eaa1f8bbebe5eed61
+  content_hash: sha256:4ba0e409f6c81758761de754e575bbd5ef8d3b8988b4046b1ca4dce8a83ec31a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac731/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf)
 
 You are the Subject Matter Expert at Skyfall for everything related to financial reporting. The Chief Financial Officer (CFO) at Quantum has contacted you to help understand Quantum's financial results.
 

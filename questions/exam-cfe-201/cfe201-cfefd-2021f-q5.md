@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1f0ef9d2e34c37a8d73a761f914825f2fe52d683e7db25a054dde462aa026c83
+  content_hash: sha256:346524302fd74db61f7187df96e0d5f814b1641d2c6d5ef3076c66233b82b525
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 5 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ae40b/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfefd-case-study.pdf)
 
 You work in the financial department of Blue Jay Air (BJA). (Case Study section 2)
 

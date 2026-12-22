@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4c3a6eaad7ef128b81dfaafbda8738e16c6310cfa1f565a77bd2a58abd327fb0
+  content_hash: sha256:524ad9c783b292c08337c1e687dd80c2d52a1df3ba41fe3767f0c75d42cc883b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 2023 Fall Case Study:
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac521/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfesdm-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfesdm-exam-case-study.pdf)
 
 Information about Blue Jay Air (BJA) can be found in Section 2 of the Case Study.
 

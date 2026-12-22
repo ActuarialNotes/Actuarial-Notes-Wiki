@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:73b068743217fb14a663f80e7e11eaedda9221125246272bec97cf666321c8e1
+  content_hash: sha256:c53de8fb53b8fe25c6915039a136fc6e205d0a1670f9130fb6d0a764b476fdcf
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4a27ab/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
 
 You are a consultant and have been asked to perform a five-components of the Dupont analysis (Excel tab 6\_a) on Darwin Life's Return on Equity from 2022 - 2026 using the financial statements provided in the case study (Case Study section 6).
 

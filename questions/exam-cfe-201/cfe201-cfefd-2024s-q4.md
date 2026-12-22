@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:039101898a86c6c6f5a555fe06c00da05200f72d7532704685950f410f461aeb
+  content_hash: sha256:793b9457ce8338e872cd0c3206b516ca6b673cf4849e410df6d21c16dcb0de57
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49a9cc/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf)
 
 Frenz is considering the strategic position of its coffee shops (Case Study section 4).
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5a6a81d60686e677f1628fa40f4e11b1448d1005f2492ddcfb103a4724bf2995
+  content_hash: sha256:22a6bf56782e8f8459ac5b608a1904275b332d06d8e9d67759143c3573ba6e8a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 4 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49ac19/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
 
 Snappy Life (Case Study section 7) is currently evaluating the profitability of its products. As part of this exercise, Snappy is reconsidering its approach to allocating certain expenses to individual lines of business.
 

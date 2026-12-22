@@ -17,14 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cf6b174096558c2ef90cf70791f0e0dd3cf70140dda0eb8787c0e45708059974
+  content_hash: sha256:090296164f2bb52985f5d2d70ffdd6c94d99319585971b2fd64b7e477c61fe29
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021s-q2.md
 ---
 
-Case Study Spring 2021 [The SOA's case study for this sitting](https://www.soa.org/49c13e/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
+Case Study Spring 2021 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
 
 ## Part a (1.5 points)
 

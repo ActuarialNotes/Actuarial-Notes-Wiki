@@ -17,14 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:42239b1e272f736b70d16e2a8287aebc1b3a079990c0bb4a3a9159a2dc10c18e
+  content_hash: sha256:3e7b4ad6e7fdfb25c0e51eb6ea0e3f4257c4fb42c716d87cf97e2dc16a2dfe21
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q9.md
 ---
 
-[The SOA's case study for this sitting](https://www.soa.org/490494/globalassets/assets/files/edu/2022/spring/2022-gifreu-spring-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/2022-gifreu-spring-case-study.pdf)
 
 (5 points) The NAIC Annual Statement contents includes Notes to Financial Statements.
 

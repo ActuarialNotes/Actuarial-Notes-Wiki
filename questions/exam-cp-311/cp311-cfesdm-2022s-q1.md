@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19f6b6a791ac06cc3dea7c7cbfe2095c9f25f3806def188ba1482f972d79183c
+  content_hash: sha256:57938075b0618e3e985059f20a86bc1f0d76d369fbf339eba788e2ae976ad7a7
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022s-q1.md
 ---
 
-Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfesdm-case-study.pdf)
+Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfesdm-case-study.pdf)
 
 Information on Big Ben can be found in section 5 of the case study.
 

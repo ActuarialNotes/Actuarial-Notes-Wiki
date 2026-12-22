@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6ecc885a95bdf68a56cf6b1fdb6679382e7d0fadc2ec2b13c0d7e386c66b0969
+  content_hash: sha256:781f529245009f53695b9b7fd314755bc9e3db9bd2821f7bbf9a0e0eabb65062
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ad260/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
 
 Dean LeBaron and Lawrence S. Speidell, Why Are the Parts Worth More than the Sum? "Chop Shop", A Corporate Valuation Model
 

@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:13dcc66fa0625c18ce41a3bbd43508d83d3a199ed1530656ac3c3c8101731711
+  content_hash: sha256:db96d9941aae095698493542ccd1bdd766eb6f52489ae71c6466b6dd3fb9f157
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022s-q3.md
 ---
 
-Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.org/49af5b/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfesdm-case-study.pdf)
+Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfesdm-case-study.pdf)
 
 Information on Big Ben Bank can be found in Section 5 of the Case Study.
 

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8a8bbb71e931317885716a3616928751ab6994ab856a71605e0ca006881c02d6
+  content_hash: sha256:eeb3eedf519c5d3b78e3393ee0a150275ee09439f3575bc9e3606d5406475a61
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac521/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
 
 You are asked to analyze Big Ben Bank's financial statements. (Case Study section 5)
 

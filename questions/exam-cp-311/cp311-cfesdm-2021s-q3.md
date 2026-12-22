@@ -17,14 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cacda341345936ef340ebefa76c68e61c02a29f65baa4b17d3907a463a4b1a16
+  content_hash: sha256:7635b65b4fbe5c29417a10b3e9ef1c859b1f5aa6be3a90a028af8c09e1b9bdbe
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021s-q3.md
 ---
 
-Case Study Spring 2021 [The SOA's case study for this sitting](https://www.soa.org/49c13e/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
+Case Study Spring 2021 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
 
 Frenz is considering introducing the loyalty rewards program described in Section 4.4 of the Case Study as part of its Digital Strategy.
 

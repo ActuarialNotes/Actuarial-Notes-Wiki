@@ -19,14 +19,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:609f875133eed15001e482e8b83efd65de4f2a5f9553ed6da6d65f17c55d9914
+  content_hash: sha256:d6e5aebaafbae1052682afa9fa5ad4f0a1d4f17fa1b07d0c22ba1abee4f53e7d
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q7.md
 ---
 
-[The SOA's case study for this sitting](https://www.soa.org/48ef45/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
 
 (9 points) Calculate the following amounts using information in R-Dan's Excerpts from the Annual Statement.
 

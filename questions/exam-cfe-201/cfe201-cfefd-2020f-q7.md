@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f87362c78274439ffaac9b0bfc67317ea9cbf2b5a6656c688b6d8c5a1e0d50ab
+  content_hash: sha256:1587e8164bbd21f807a4608d215d4831c367b40259e2f24b7e9d39f111bd62a7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ad260/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
 
 *Part (e) is no longer on this exam and left out.*
 

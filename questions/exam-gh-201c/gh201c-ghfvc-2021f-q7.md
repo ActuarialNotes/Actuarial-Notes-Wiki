@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2f65e9c281d1bc6a094fa39cf73ea64ea3ae143376bd570f00e7c47651046516
+  content_hash: sha256:8dc510ca94bf46e285f6a7ffd7aaa6501da83f9165a4e1017764ee08f8c0281e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 7 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ae4cd/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfvcc-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfvcc-case-study.pdf)
 
 You are the consulting actuary at Skyfall for Another Day.
 

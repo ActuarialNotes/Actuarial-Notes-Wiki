@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:42737e35fb8cdda3c9c74d9258ea73581071cc79ff1fdaf8e0c48f971dbb7051
+  content_hash: sha256:378d60242cb4d2eb8fa47ddc18a9a2062e49975686943c94d1a1277565ac3018
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 2 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/49ac19/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
 
 ## Part a (2 points)
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ff1ab6ad5f68b13e22fe20482c19ce750c6d23b720f0c35f8484ba2548661b16
+  content_hash: sha256:3864a4c60230a78b84f3bdfb99c4a1b87aa7d36e3ac048ed242d1ceac409b238
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 Case Study Fall 2021:
 
-[The SOA's case study for this sitting](https://www.soa.org/4ae43d/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfesdm-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfesdm-case-study.pdf)
 
 BJA management determines that in the event of a pandemic intercontinental flights would be stopped and they would focus only on domestic and continental routes. There would be only 50 flights possible per day. Instead of minimizing the standard deviation of viral outbreaks on these flights, BJA management would like to maximize the expected profit margin per flight. BJA management determines they can tolerate a possibility of viral outbreaks on these flights to have a standard deviation of at most 0.9.
 

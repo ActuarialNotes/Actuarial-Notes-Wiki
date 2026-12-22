@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e22cb8d6b8b59207fce5da5947775b361e7f0023f3f60f4df98412dd848d980b
+  content_hash: sha256:c73a982d537fd2231e9d835f0cb674564628928df15c4c6975f9b95d47b913fe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac521/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
 
 Karen Stat, the actuary for SIT, has put together an ERM dashboard to monitor the risk exposures.
 

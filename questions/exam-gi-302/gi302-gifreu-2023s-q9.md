@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:143034835937597ac9e21a5deb217f02d7dc52a8042456e417d434009acb16fd
+  content_hash: sha256:ec48b30ad3a94070f6b974e5a6081bf09828581268297121d5ffb268eaef20ea
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q9.md
 ---
 
-[The SOA's case study for this sitting](https://www.soa.org/48ef45/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
 
 (10 points) R-Dan's year-end 2022 reported liabilities, underwriting income and investment income were reported correctly. However, year-end 2022 reported values for admitted amounts invested in bonds were overstated by 2.25%.
 

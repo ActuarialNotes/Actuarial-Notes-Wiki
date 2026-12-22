@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d32e9aee458e726e0e8a974cde5cc14f7235e83ad4bd51a50f5e40e6486e86f3
+  content_hash: sha256:3ddc9b73c33c1dc7cab9460a2ee27bb7977f2b2acfe03921a7e43502d5198f03
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 4 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/4ac732/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F22 Q4c(i)*, *F22 Q4c(ii)*.
 

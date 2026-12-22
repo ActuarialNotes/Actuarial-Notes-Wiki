@@ -49,6 +49,7 @@ import {
   conceptRows,
   isLevelUp,
   levelledUp,
+  recordsAfter,
   recordsBefore,
   resultRows,
   syllabusCountMs,
@@ -318,10 +319,17 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
     const exam = session?.questions[0]?.exam
     return exam ? syllabusForBank(syllabi, exam) : null
   }, [syllabi, session])
+  // Kept while the levels are read again (the quiz's save landing does that),
+  // so the card doesn't leave the page and count a second time.
+  const lastFigures = useRef<ReturnType<typeof syllabusGain> | null>(null)
   const syllabusFigures = useMemo(() => {
-    if (isPast || !syllabus || !progressKey || masteryLoading || !session) return null
+    if (isPast || !syllabus || !progressKey || !session) return null
+    if (masteryLoading) return lastFigures.current
     const now = new Date()
-    const records = masteryRecords.filter(r => r.exam_id === progressKey)
+    const records = recordsAfter(
+      masteryRecords.filter(r => r.exam_id === progressKey),
+      session.masteryTransitions, progressKey, session.completedAt,
+    )
     const after = computeExamReadiness(syllabus, records, now)
     if (after.counts.total === 0) return null
     const before = computeExamReadiness(
@@ -329,7 +337,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
       recordsBefore(records, session.masteryTransitions, now.toISOString()),
       now,
     )
-    return syllabusGain(before.overallPct, after.overallPct)
+    lastFigures.current = syllabusGain(before.overallPct, after.overallPct)
+    return lastFigures.current
   }, [isPast, syllabus, progressKey, masteryLoading, masteryRecords, session])
 
   if (!session) {

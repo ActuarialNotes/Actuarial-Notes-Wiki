@@ -388,6 +388,42 @@ export function recordsBefore(
   return out
 }
 
+/**
+ * The mastery records as they stand after the quiz, read off its own moves: the
+ * results open before the levels are saved (`completeQuiz`), so `records` may
+ * still be the ones from before it. A record answered since the quiz ended is
+ * kept as it is.
+ */
+export function recordsAfter(
+  records: readonly ConceptMasteryRecord[],
+  transitions: readonly LevelMove[] | undefined,
+  examId: string,
+  completedAt: string,
+): ConceptMasteryRecord[] {
+  const moved = new Map<string, LevelMove>()
+  for (const t of transitions ?? []) {
+    if (!t.examId || t.examId === examId) moved.set(conceptKey(t.conceptSlug), t)
+  }
+  const ended = Date.parse(completedAt)
+  const out = records.map(record => {
+    if (record.exam_id !== examId) return record
+    const key = conceptKey(record.concept_slug)
+    const move = moved.get(key)
+    if (!move) return record
+    moved.delete(key)
+    if (Date.parse(record.last_attempted_at ?? '') >= ended) return record
+    return { ...record, state: move.to, last_correct_at: completedAt, last_attempted_at: completedAt }
+  })
+  for (const move of moved.values()) {
+    out.push({
+      user_id: '', exam_id: examId, concept_slug: move.conceptSlug, state: move.to,
+      correct_count: 0, incorrect_streak: 0, hard_correct_count: 0,
+      last_correct_at: completedAt, last_attempted_at: completedAt,
+    })
+  }
+  return out
+}
+
 /** The bar's figures: where the syllabus stands, and how far this quiz moved it up. */
 export function syllabusGain(beforePct: number, afterPct: number): { pct: number; gain: number } {
   const pct = Math.round(afterPct)

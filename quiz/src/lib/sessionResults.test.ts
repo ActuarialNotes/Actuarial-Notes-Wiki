@@ -9,6 +9,7 @@ import {
   conceptRows,
   type ConceptStanding,
   levelledUp,
+  recordsAfter,
   recordsBefore,
   resultRows,
   rowConcept,
@@ -144,6 +145,27 @@ describe('the syllabus gain', () => {
     const before = recordsBefore([rec('Variance', 'level2')], [{ conceptSlug: 'Variance', examId: 'FM', from: 'new', to: 'level1' }], 'now')
     expect(before).toHaveLength(1)
     expect(before[0].state).toBe('level2')
+  })
+
+  it('counts the quiz\'s own moves when its levels are not saved yet', () => {
+    const at = '2026-12-22T18:00:00.000Z'
+    const moves = [
+      { conceptSlug: 'Trend', examId: 'P', from: 'new' as const, to: 'level1' as const },
+      { conceptSlug: 'Variance', examId: 'P', from: 'level1' as const, to: 'level2' as const },
+      { conceptSlug: 'Mean', examId: 'FM', from: 'new' as const, to: 'level1' as const },
+    ]
+    const unsaved = [rec('Variance', 'level1')]
+    const after = recordsAfter(unsaved, moves, 'P', at)
+    expect(after.map(r => [r.concept_slug, r.state])).toEqual([['Variance', 'level2'], ['Trend', 'level1']])
+    // Once saved, the same answer; and the state before is the same either way.
+    expect(recordsAfter(after, moves, 'P', at)).toEqual(after)
+    expect(recordsBefore(after, moves, at).map(r => [r.concept_slug, r.state])).toEqual([['Variance', 'level1']])
+  })
+
+  it('keeps a level answered since the quiz ended', () => {
+    const later = { ...rec('Variance', 'level3'), last_attempted_at: '2026-12-23T00:00:00+00:00' }
+    const moves = [{ conceptSlug: 'Variance', examId: 'P', from: 'level1' as const, to: 'level2' as const }]
+    expect(recordsAfter([later], moves, 'P', '2026-12-22T18:00:00.000Z')).toEqual([later])
   })
 
   it('reports the rounded figures the bar draws, never a fall', () => {

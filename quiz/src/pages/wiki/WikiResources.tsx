@@ -68,8 +68,11 @@ function ResourceShelfRow({
   edition,
   showExams,
   flipKey,
+  reading = false,
   onOpen,
 }: {
+  /** The reader is showing it over the shelf: the row is marked. */
+  reading?: boolean
   book: WikiIndexItem
   change: VintageChange | null
   edition: string | null
@@ -124,8 +127,16 @@ function ResourceShelfRow({
     <button
       type="button"
       data-flip={flipKey}
+      data-resource={book.name}
+      aria-current={reading ? 'true' : undefined}
       onClick={onOpen}
-      className={cn(classes, 'transition-colors hover:bg-foreground/5 active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
+      className={cn(
+        classes,
+        // The row the reader is on: a wash and a bar down its left edge.
+        reading
+          ? "bg-foreground/[0.08] after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-1 after:bg-foreground after:content-['']"
+          : 'hover:bg-foreground/5',
+        'transition-colors active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
     >
       {body}
     </button>
@@ -307,6 +318,40 @@ export default function WikiResources() {
     [opened],
   )
 
+  // The resource the reader is showing over the shelf. Its row is marked, and
+  // as Previous and Next walk the shelf the mark follows: the list opens far
+  // enough to hold the row and scrolls it into the room above the reader.
+  const reading = useConceptPopup(s => {
+    if (!s.open || s.sourcePath !== RESOURCES_ROUTE) return null
+    const at = s.list[s.index]
+    return at?.kind === 'resource' ? at.name : null
+  })
+  const readingAt = reading ? opened.findIndex(e => e.item.name === reading) : -1
+  const readingShown = readingAt >= 0 && paged.shown.some(e => !e.stub && e.item.name === reading)
+  const { showThrough } = paged
+  useEffect(() => {
+    if (readingAt < 0 || readingShown) return
+    showThrough(filtered.indexOf(opened[readingAt]))
+  }, [readingAt, readingShown, showThrough, filtered, opened])
+  useEffect(() => {
+    if (!reading || !readingShown) return
+    const bring = () => {
+      const row = shelfRef.current?.querySelector<HTMLElement>(`[data-resource="${CSS.escape(reading)}"]`)
+      if (!row) return
+      const rect = row.getBoundingClientRect()
+      const pane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--concept-split-height')) || 0
+      const top = 96
+      const bottom = window.innerHeight - pane - 16
+      if (bottom - top < rect.height) return
+      const by = rect.top < top ? rect.top - top : rect.bottom > bottom ? rect.bottom - bottom : 0
+      if (by !== 0) window.scrollBy({ top: by, behavior: 'smooth' })
+    }
+    // The reader's height is published a frame after it opens.
+    const frame = requestAnimationFrame(bring)
+    const timer = window.setTimeout(bring, 400)
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(timer) }
+  }, [reading, readingShown, shelfRef])
+
   // A filter is the same page showing something else, so it replaces the
   // history entry rather than stacking one per tick.
   function toggle(facet: ResourceFacet, value: string) {
@@ -478,6 +523,7 @@ export default function WikiResources() {
                 change={entry.change}
                 edition={vintage?.edition.label ?? null}
                 showExams={shelf.all || shelf.exams.size !== 1}
+                reading={!entry.stub && entry.item.name === reading}
                 onOpen={entry.stub ? undefined : () => openAt(refs, at, RESOURCES_ROUTE)}
               />
             )

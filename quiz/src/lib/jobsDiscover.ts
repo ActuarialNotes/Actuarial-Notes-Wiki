@@ -198,6 +198,14 @@ export function jobDistance(job: Pick<JobPosting, 'places' | 'remote'>, from: { 
   return Math.min(...job.places.map(p => km(from, p)))
 }
 
+/** How far from the reader's city a posting still counts as in it: the city and the towns around it. */
+export const NEARBY_KM = 25
+
+/** Whether a posting that far away is in the reader's city, which its row is marked for. */
+export function isNearby(d: number | null): boolean {
+  return d !== null && d <= NEARBY_KM
+}
+
 /** A distance in a row: "Here" within 5 km, "40 km", "1,200 km" (to the nearest 10 past 100). */
 export function distanceLabel(d: number): string {
   if (d < 5) return 'Here'

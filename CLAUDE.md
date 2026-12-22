@@ -593,7 +593,8 @@ before touching that area**:
   pointed at rings its city. **The reader's city** is the button at the top left, with its flag: any
   city, with a posting or not (`lib/jobCityList.ts` over `data/jobCities.json`, written by
   `scripts/job-cities.mjs`; never hand-edit it), or Use my location. It filters nothing: the list is
-  every posting, the nearest first, each row with its distance (`jobDistance`). **The search** is a
+  every posting, the nearest first, each row with its distance (`jobDistance`). A posting within 25 km of that city
+  (`isNearby`) has a bar down its row's left edge and its distance filled. **The search** is a
   button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
   (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
   (`?remote=1`), **Ready for me** (`readyJobs`, `?ready=1`) and **Filter** (a level, a practice area, a

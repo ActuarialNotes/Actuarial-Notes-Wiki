@@ -53,7 +53,7 @@ import {
   type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
-  SORT_LABEL, distanceLabel, fitLine, hasReaderExams, jobDistance, jobFit, loadFilterChoice, loadJobsNear, loadSeenJobs, matchJobs, namesFilter,
+  SORT_LABEL, distanceLabel, fitLine, hasReaderExams, isNearby, jobDistance, jobFit, loadFilterChoice, loadJobsNear, loadSeenJobs, matchJobs, namesFilter,
   newJobs, readJobList, readerExams, readyJobs, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, sortChoices, sortJobs, suggestedFilter, suggestionLine,
   writeJobList, type JobFit, type JobListState, type JobSort, type JobTab, type JobsNear, type ReaderExams,
 } from '@/lib/jobsDiscover'
@@ -439,10 +439,12 @@ function useWide(): boolean {
 type Kept = 'saved' | 'applied' | null
 
 /** One posting in the list: who it is from, its title, its tags and its fit; it opens the posting, and its bookmark saves it. */
-function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, onOpen, onSave, onPoint }: {
+function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nearby, onOpen, onSave, onPoint }: {
   job: JobPosting; sources: readonly JobSource[]; now: Date; isNew: boolean; fit: JobFit | null; status: Kept; gone: boolean
   /** How far it is from the reader's city ("40 km"), when one is chosen and the posting has a city. */
   distance: string | null
+  /** In the reader's city or a town beside it: the row is marked with a bar and its distance filled. */
+  nearby: boolean
   onOpen: () => void; onSave: () => void; onPoint: (on: boolean) => void
 }) {
   const from = postingFrom(job, sources)
@@ -452,8 +454,9 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, onO
   const mark = status === 'applied' ? 'Applied' : gone ? 'No longer listed' : isNew ? 'New' : null
   return (
     <div
-      className="relative flex items-start [&+&]:before:absolute [&+&]:before:left-4 [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']"
+      className={`relative flex items-start [&+&]:before:absolute [&+&]:before:left-4 [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']${nearby ? " bg-foreground/[0.07] after:absolute after:bottom-2 after:left-0 after:top-2 after:w-1 after:rounded-r-full after:bg-foreground after:content-['']" : ''}`}
       data-testid="job-posting"
+      data-nearby={nearby || undefined}
       onMouseEnter={() => onPoint(true)}
       onMouseLeave={() => onPoint(false)}
     >
@@ -466,7 +469,9 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, onO
         <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-[17px] font-semibold leading-snug">{job.title}</span>
-          <span className="block text-[15px] leading-snug">{[from, where].filter(Boolean).join(' · ')}{distance && <> · <span className="whitespace-nowrap font-semibold" data-testid="job-distance">{distance}</span></>}</span>
+          <span className="block text-[15px] leading-snug">{[from, where].filter(Boolean).join(' · ')}{distance && (nearby
+            ? <> <span className="ml-0.5 inline-block whitespace-nowrap rounded-full bg-foreground px-2 align-[1px] text-[13px] font-bold leading-5 text-background" data-testid="job-distance">{distance}</span></>
+            : <> · <span className="whitespace-nowrap font-semibold" data-testid="job-distance">{distance}</span></>)}</span>
           {tags && <span className="mt-1 block text-sm leading-snug" data-testid="job-tags">{tags}</span>}
           {fit && <FitLine fit={fit} />}
           <span className="mt-1 block text-sm font-medium">
@@ -793,8 +798,9 @@ export default function Jobs() {
     : keptRows(list.tab)
   const tabCount: Record<JobTab, number> = { all: scoped.length, saved: savedList(saved, 'saved').length, applied: savedList(saved, 'applied').length }
   const now = useMemo(() => new Date(), [])
+  const kmOf = (job: JobPosting) => (near ? jobDistance(job, near) : null)
   const distanceOf = (job: JobPosting) => {
-    const d = near ? jobDistance(job, near) : null
+    const d = kmOf(job)
     return d === null ? null : distanceLabel(d)
   }
 
@@ -955,6 +961,7 @@ export default function Jobs() {
                     status={savedStatus(saved, job.id)}
                     gone={gone}
                     distance={distanceOf(job)}
+                    nearby={isNearby(kmOf(job))}
                     onOpen={() => showJob(job)}
                     onSave={() => toggleSaved(job)}
                     onPoint={on => { if (wide) setPointed(on ? job.places[0]?.label ?? null : null) }}

@@ -101,6 +101,11 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | Page | `pages/Community.tsx` (lazy); rows, popups and the city sheet in `components/community/` |
 | Flow | `e2e/community.spec.ts` |
 
+**What a frame draws** (2026-12-22): the geography is some 55,000 points, and projecting all of them
+every frame made the map stutter. `lib/community/mapDetail.ts` thins each layer to what the view can
+show (points a pixel apart near it, a rough outline elsewhere) and the projection clips to that cap.
+Which points a coarser level keeps is settled once, so a coast doesn't shimmer. A map let go of glides.
+
 ## The screen
 
 Rebuilt map first on 2026-12-19, from a review against the Laws of UX (the proposal and its demo:

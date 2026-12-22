@@ -61,6 +61,49 @@ test.describe('apply', () => {
     await expect(page.getByTestId('jobs-hq-legend')).toHaveCount(0)
   })
 
+  test('On a phone the Jobs list is a sheet that rests at three stops', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 720 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    const jobs = Array.from({ length: 60 }, (_, i) => ({ ...JOBS_FEED.jobs[0], id: `m${i}`, title: `Actuarial Analyst ${i}` }))
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs } }))
+    await page.goto('/apply/jobs')
+    const sheet = page.getByTestId('jobs-panel')
+    const list = page.getByTestId('jobs-list')
+    await expect(page.getByTestId('job-posting').first()).toBeVisible()
+    const cdp = await context.newCDPSession(page)
+    /** One finger from a point `from` px below the sheet's top edge, `by` px (down is positive), held still before it lifts. */
+    const pull = async (from: number, by: number) => {
+      const x = 195
+      const y = (await sheet.boundingBox())!.y + from
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+      for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + (by * i) / 10 }] })
+      await page.waitForTimeout(150)
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    await expect(sheet).toHaveAttribute('data-sheet', 'half')
+
+    // Down by its head: the head alone, cut off exactly where the list begins.
+    await pull(60, 220)
+    await expect(sheet).toHaveAttribute('data-sheet', 'peek')
+    await expect.poll(async () => Math.round((await list.boundingBox())!.y - (await sheet.boundingBox())!.y - (await sheet.boundingBox())!.height)).toBe(0)
+
+    // Up again, then a pull on the list raises the sheet to the title before the list itself moves.
+    await pull(60, -190)
+    await expect(sheet).toHaveAttribute('data-sheet', 'half')
+    await pull(220, -200)
+    await expect(sheet).toHaveAttribute('data-sheet', 'full')
+    await expect(page.getByTestId('jobs-back')).toBeInViewport()
+
+    // A posting opened from down the list, and closed: the list is where it was left.
+    await list.evaluate(el => el.scrollTo({ top: 900 }))
+    await page.getByTestId('job-open').filter({ hasText: 'Actuarial Analyst 9' }).first().tap()
+    await expect(page.getByTestId('job-detail')).toBeVisible()
+    await page.goBack()
+    await expect(sheet).toHaveAttribute('data-sheet', 'full')
+    await expect.poll(() => list.evaluate(el => el.scrollTop)).toBeGreaterThan(400)
+    await context.close()
+  })
+
   test('Jobs puts the postings on a globe beside one list, searched, saved and applied to', async ({ page, context }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.route('https://careers.casact.org/**', route => route.fulfill({ body: 'posting' }))

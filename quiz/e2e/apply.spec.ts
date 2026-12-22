@@ -33,6 +33,21 @@ async function startAttempt(page: Page) {
 }
 
 test.describe('apply', () => {
+  test('Jobs shows employers’ head offices on the globe when the layer is switched on', async ({ page }) => {
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
+    await page.goto('/apply/jobs')
+    const toggle = page.getByTestId('jobs-hq-toggle')
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.getByTestId('jobs-hq-legend')).toHaveCount(0)
+    await toggle.click()
+    await expect(page).toHaveURL(/hq=1/)
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('jobs-hq-legend')).toBeVisible()
+    await toggle.click()
+    await expect(page).not.toHaveURL(/hq=1/)
+    await expect(page.getByTestId('jobs-hq-legend')).toHaveCount(0)
+  })
+
   test('Jobs puts the postings on a globe beside one list, searched, saved and applied to', async ({ page, context }) => {
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: JOBS_FEED }))
     await context.route('https://careers.casact.org/**', route => route.fulfill({ body: 'posting' }))

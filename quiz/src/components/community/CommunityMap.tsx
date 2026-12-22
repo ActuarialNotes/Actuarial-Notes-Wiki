@@ -102,6 +102,8 @@ function loadDetail(): Promise<Detail> {
 /** The detail fades in from this span (degrees) and is whole by DETAIL_FULL. */
 const DETAIL_FROM = 40
 const DETAIL_FULL = 15
+/** The second layer's places are named from this span (degrees) in. */
+const SITE_NAMES_FROM = 40
 /** How many towns round a city are named, at most. */
 const NAMED_TOWNS = 10
 
@@ -109,6 +111,7 @@ const NAMED_TOWNS = 10
 const NAMED_CITIES = 6
 const MOVE_MS = 1100
 const NO_MARKS: readonly MapMark[] = []
+const NO_SITES: readonly MapSite[] = []
 const PAD = 14
 
 export interface CommunityMapProps {
@@ -131,6 +134,13 @@ export interface CommunityMapProps {
   strong?: ReadonlySet<string> | null
   /** A mark tapped: the list narrows to that city. */
   onPickMark?: (label: string) => void
+  /**
+   * A second layer the page switches on: places drawn as a diamond beside the
+   * city's dot, named once the map is close. Jobs draws employers' head offices.
+   */
+  sites?: readonly MapSite[]
+  /** A site tapped. */
+  onPickSite?: (id: string) => void
   /** Classes for the zoom controls' corner, to lift them clear of a sheet laid over the map's foot. */
   controlsClassName?: string
   /** One place to show, from a popup's View in map; the map flies there and pins it. */
@@ -142,6 +152,15 @@ export interface CommunityMapProps {
   /** A small tile: no names, no controls, nothing to point at; the page wraps it in a button. */
   mini?: boolean
   className?: string
+}
+
+/** A place of the second layer. */
+export interface MapSite extends GeoPoint {
+  id: string
+  /** Named beside its diamond where it fits, and when pointed at. */
+  title: string
+  /** Under the title when pointed at. */
+  sub: string
 }
 
 /** A place a popup asks the map to show. */
@@ -160,6 +179,8 @@ interface Tip {
   pick?: Home
   /** A mark of the list: tapping it narrows the list to its city. */
   mark?: string
+  /** A site of the second layer: tapping it opens it. */
+  site?: string
 }
 
 /** A zoom the reader asks for by button or key: twice as close, or twice as far. */
@@ -168,7 +189,7 @@ const ZOOM_MS = 380
 /** How far (px) an arrow key moves the map. */
 const KEY_PAN = 48
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, onClearFocus, onCollapse, mini = false, className, controlsClassName }: CommunityMapProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -222,10 +243,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
     width: 0,
     height: 0,
     still: false,
-    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, focus, geo, detail, graticule, mini },
+    props: { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini },
     dirty: true,
   })
-  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, focus, geo, detail, graticule, mini }
+  live.current.props = { cities, home, radiusKm, marks, what, onPickCity, crowd, selected, strong, onPickMark, sites, onPickSite, focus, geo, detail, graticule, mini }
   live.current.dirty = true
   live.current.tipShown = tip !== null
 
@@ -550,7 +571,10 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       return
     }
     const hit = s.tips[i]
-    if (hit.pick && !s.props.home && !s.props.focus) s.props.onPickCity(hit.pick)
+    if (hit.site) {
+      setTip(hit)
+      s.props.onPickSite?.(hit.site)
+    } else if (hit.pick && !s.props.home && !s.props.focus) s.props.onPickCity(hit.pick)
     else {
       setTip(hit)
       if (hit.mark) s.props.onPickMark?.(hit.mark)
@@ -613,7 +637,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       onKeyDown={onKeyDown}
       className={cn(
         'relative h-[240px] w-full scroll-mt-24 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-[280px]',
-        tip?.pick ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
+        tip?.pick || tip?.site ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing',
         className,
         full && 'fixed inset-0 z-[60] h-[100dvh] rounded-none border-0 sm:h-[100dvh]',
       )}
@@ -775,6 +799,8 @@ type Live = {
     selected: string | null
     strong: ReadonlySet<string> | null
     onPickMark?: (label: string) => void
+    sites: readonly MapSite[]
+    onPickSite?: (id: string) => void
     focus: MapFocus | null
     geo: Geometry | null
     detail: Detail | null
@@ -784,7 +810,7 @@ type Live = {
 }
 
 function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: Live) {
-  const { cities, home, radiusKm, marks, what, crowd, selected, strong, focus, geo, detail, graticule, mini } = s.props
+  const { cities, home, radiusKm, marks, what, crowd, selected, strong, sites, focus, geo, detail, graticule, mini } = s.props
   const filledFor = (label: string) => !strong || strong.has(label)
   const canvas = ctx.canvas
   const style = getComputedStyle(canvas.parentElement ?? canvas)
@@ -927,6 +953,38 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
   }
 
+  // The second layer, drawn after the cities: a diamond below and to the left of the city's
+  // point (the crowd's badge is above and to the right), named once the map is close.
+  const drawSites = () => {
+    if (mini || sites.length === 0) return
+    const r = 4.5
+    const shown: { site: MapSite; x: number; y: number }[] = []
+    for (const site of sites) {
+      if (!facing(site.lng, site.lat)) continue
+      const p = projection([site.lng, site.lat])
+      if (!p) continue
+      shown.push({ site, x: p[0] - 7, y: p[1] + 7 })
+    }
+    for (const { site, x, y } of shown) {
+      ctx.beginPath()
+      ctx.moveTo(x, y - r)
+      ctx.lineTo(x + r, y)
+      ctx.lineTo(x, y + r)
+      ctx.lineTo(x - r, y)
+      ctx.closePath()
+      ctx.fillStyle = ink
+      ctx.fill()
+      ctx.lineWidth = 1.5
+      ctx.strokeStyle = ground
+      ctx.stroke()
+      taken.push({ x0: x - r, x1: x + r, y0: y - r, y1: y + r })
+      // Ahead of the cities' own tips, so a tap on the diamond is the site's.
+      s.tips.unshift({ x, y, title: site.title, sub: site.sub, site: site.id })
+    }
+    if (view.span > SITE_NAMES_FROM) return
+    for (const { site, x, y } of shown) place(site.title, x, y, 8, 500, 11, 0.85)
+  }
+
   if (focus) {
     // One place: its pin and name first, then the towns round it for bearings.
     s.tips = []
@@ -969,6 +1027,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       ctx.stroke()
       dot(p[0], p[1], 6)
     }
+    drawSites()
     return
   }
 
@@ -1007,6 +1066,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       if (!p || named >= toName) return
       if (place(cities[i].home.label.split(',')[0], p.x, p.y, 8, 600, 12)) named++
     })
+    drawSites()
     drawCrowd(ctx, projection, facing, crowd, s, ground, font, mini)
     // Keep the pulse going while the globe is held (by a drag, or a pause after one).
     if (!s.still) s.dirty = true
@@ -1082,6 +1142,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
     ctx.stroke()
     dot(homePt[0], homePt[1], mini ? 3.5 : 5)
   }
+  drawSites()
   drawCrowd(ctx, projection, facing, crowd, s, ground, font, mini)
 }
 

@@ -23,7 +23,7 @@
 import { Fragment, useContext, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDownUp, BadgeCheck, Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
-import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
+import { CommunityMap, type MapFocus, type MapSite } from '@/components/community/CommunityMap'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
@@ -60,6 +60,7 @@ import {
 import { RESUME_ENABLED } from '@/lib/featureFlags'
 import { cityChoices, nearestPickCity, readCities, searchCities, type PickCity, type StoredCity } from '@/lib/jobCityList'
 import { savedAsPosting, savedList, savedStatus } from '@/lib/jobsSaved'
+import { hqSites, readHqLayer, siteLine, siteTitle, sourceHost, writeHqLayer, type EmployerHq, type HqSite } from '@/lib/employerHqs'
 
 /** The body that sets an exam, by progress key. */
 function bodyOf(examKey: string | null): string | null {
@@ -68,6 +69,8 @@ function bodyOf(examKey: string | null): string | null {
 }
 
 /** A round button over the globe, the size and edge of the globe's own. */
+/** The same button while what it switches is on: solid in the pick. */
+const MAP_BUTTON_ON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-pick text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 /** A city's photo across the top of a popup, its credit small beneath it, linked to the file on Commons. */
@@ -261,6 +264,64 @@ const flag = (country: string) => <span aria-hidden className="w-5 shrink-0 text
  * It opens on the country of the city the list is narrowed to, else the reader's country (the one Get a copy keeps, guessed from the
  * time zone) when a place names it, and a row of countries changes it.
  */
+/** The head offices, fetched the first time the layer is switched on. */
+let hqData: Promise<EmployerHq[]> | null = null
+function loadHqs(): Promise<EmployerHq[]> {
+  hqData ??= import('@/data/employerHqs.json').then(m => m.default.employers as EmployerHq[])
+  hqData.catch(() => { hqData = null })
+  return hqData
+}
+
+const HQ_DAY = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+/** One city's head offices: each employer, where its city was read, and its postings on the map. */
+function HeadOfficesPopup({ site, jobs, cityJobs, onSearch, onCity, onClose }: {
+  site: HqSite
+  jobs: readonly JobPosting[]
+  /** The postings in this city, whoever posted them. */
+  cityJobs: number
+  onSearch: (name: string) => void
+  onCity: () => void
+  onClose: () => void
+}) {
+  return (
+    <Popup onClose={onClose} labelledBy="jobs-hq-title">
+      <div className="flex flex-col gap-1">
+        <PopupTitle id="jobs-hq-title">{site.city}</PopupTitle>
+        <span className="text-[15px]">{site.employers.length === 1 ? '1 head office' : `${site.employers.length} head offices`}</span>
+      </div>
+      <ul className="divide-y-[1.5px] divide-foreground/15 rounded-2xl border-[1.5px] border-foreground" data-testid="jobs-hq-list">
+        {site.employers.map(e => {
+          const term = e.name.replace(/\s*\(.*\)$/, '')
+          const count = matchJobs(jobs, term).length
+          return (
+            <li key={e.id} className="flex items-center gap-3 px-4 py-3" data-testid="jobs-hq-row">
+              <div className="min-w-0 flex-1">
+                <div className="text-base font-bold">{e.name}</div>
+                <a href={e.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm underline-offset-2 hover:underline">
+                  Read at {sourceHost(e.source)}, {HQ_DAY.format(new Date(`${e.checked}T00:00:00Z`))}
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                </a>
+              </div>
+              {count > 0 && (
+                <button type="button" className={inkChip(false, 'h-9 shrink-0')} onClick={() => onSearch(term)} data-testid="jobs-hq-jobs">
+                  {count === 1 ? '1 job' : `${count} jobs`}
+                </button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {cityJobs > 0 && (
+        <ListPanel>
+          <ListRow title={`${cityJobs === 1 ? '1 job' : `${cityJobs} jobs`} in ${site.city.split(',')[0]}`} onClick={onCity} data-testid="jobs-hq-city" />
+        </ListPanel>
+      )}
+      <p className="px-1 text-sm leading-snug">A head office is where the company says it is based. Its actuaries may work in other offices.</p>
+    </Popup>
+  )
+}
+
 function WhereToLookPopup({ body, near, gap, onClose }: { body: string | null; near: string | null; gap: string | null; onClose: () => void }) {
   const [reader] = useCopyCountry()
   const [country, setCountry] = useState<string | null>(() => placesCountry(JOB_PLACES, near ?? gap ?? reader))
@@ -639,6 +700,20 @@ export default function Jobs() {
   const list = readJobList(params)
   const filtered = !!(filter.level || filter.area || filter.region || filter.company)
   const setList = (l: Partial<JobListState>) => setParams(p => writeJobList(p, l), { replace: true })
+
+  // Head offices: a second layer on the globe, switched on from its top right corner and kept in the address.
+  const hqOn = readHqLayer(params)
+  const [hqs, setHqs] = useState<readonly EmployerHq[] | null>(null)
+  const [hqSite, setHqSite] = useState<string | null>(null)
+  useEffect(() => {
+    if (!hqOn || hqs) return
+    let live = true
+    loadHqs().then(list => { if (live) setHqs(list) }, () => {})
+    return () => { live = false }
+  }, [hqOn, hqs])
+  const hqList = useMemo(() => (hqOn && hqs ? hqSites(hqs) : []), [hqOn, hqs])
+  const sites = useMemo<MapSite[]>(() => hqList.map(s => ({ id: s.city, lat: s.lat, lng: s.lng, title: siteTitle(s), sub: siteLine(s) })), [hqList])
+  const openSite = hqSite ? hqList.find(s => s.city === hqSite) ?? null : null
   // Set for you: until the reader picks a filter themselves, the map opens on the one their exams suggest.
   const [auto, setAuto] = useState(false)
   const setFilter = (f: JobFilter) => {
@@ -1006,6 +1081,8 @@ export default function Jobs() {
           onPickCity={home => pickCity(home.label)}
           selected={pointed ?? scope}
           strong={strong}
+          sites={sites}
+          onPickSite={setHqSite}
           className="h-full rounded-none border-0 sm:h-full"
         />
 
@@ -1053,9 +1130,22 @@ export default function Jobs() {
             </button>
           </label>
         ) : (
+          <>
+          <button
+            type="button"
+            onClick={() => setParams(p => writeHqLayer(p, !hqOn), { replace: true })}
+            aria-pressed={hqOn}
+            aria-label="Head offices"
+            title={hqOn ? 'Hide head offices' : 'Show head offices'}
+            className={`${hqOn ? MAP_BUTTON_ON : MAP_BUTTON} absolute right-[98px] top-2.5`}
+            data-testid="jobs-hq-toggle"
+          >
+            <Building2 className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
+          </button>
           <button type="button" onClick={() => setSearching(true)} aria-label="Search jobs" title="Search jobs" className={`${MAP_BUTTON} absolute right-[54px] top-2.5`} data-testid="jobs-search-open">
             <Search className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
           </button>
+          </>
         )}
 
         {feed.status === 'loading' && (
@@ -1064,13 +1154,21 @@ export default function Jobs() {
           </div>
         )}
 
-        {/* On the globe: what a filled dot means. */}
-        {strong && strong.size > 0 && (
-          <span className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-1.5 whitespace-nowrap text-sm font-medium" data-testid="jobs-legend">
-            <span aria-hidden className="h-3 w-3 rounded-full bg-foreground" />
-            Jobs you’re ready for
-          </span>
-        )}
+        {/* On the globe: what a filled dot means, and what a diamond is. */}
+        <div className="pointer-events-none absolute bottom-3 left-4 flex flex-col gap-1 text-sm font-medium">
+          {sites.length > 0 && (
+            <span className="flex items-center gap-1.5 whitespace-nowrap" data-testid="jobs-hq-legend">
+              <span aria-hidden className="mx-[1.5px] h-[9px] w-[9px] rotate-45 bg-foreground" />
+              Head offices
+            </span>
+          )}
+          {strong && strong.size > 0 && (
+            <span className="flex items-center gap-1.5 whitespace-nowrap" data-testid="jobs-legend">
+              <span aria-hidden className="h-3 w-3 rounded-full bg-foreground" />
+              Jobs you’re ready for
+            </span>
+          )}
+        </div>
       </div>
 
       {panel}
@@ -1078,6 +1176,16 @@ export default function Jobs() {
       {open === 'places' && <WhereToLookPopup body={bodyOf(activeKey ?? null)} near={scopeCountry ?? nearCountry} gap={gap} onClose={() => setOpen(null)} />}
       {open === 'filter' && (
         <FilterPopup jobs={feed.jobs} sources={feed.sources} filter={filter} onChange={setFilter} onClose={() => setOpen(null)} suggestion={suggestion} auto={auto} because={suggestionLine(exams)} />
+      )}
+      {openSite && (
+        <HeadOfficesPopup
+          site={openSite}
+          jobs={feed.jobs}
+          cityJobs={allCities.find(c => c.home.label === openSite.city)?.count ?? 0}
+          onSearch={name => { setHqSite(null); setQuery(name); setList({ q: name, tab: 'all' }); clearScope() }}
+          onCity={() => { setHqSite(null); pickCity(openSite.city) }}
+          onClose={() => setHqSite(null)}
+        />
       )}
       {open === 'city' && (
         <CityPopup withJobs={pickCities} counts={cityCounts} city={near} readerCountry={readerCountry} onPick={chooseCity} onClear={clearCity} onClose={() => setOpen(null)} />

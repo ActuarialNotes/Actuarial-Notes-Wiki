@@ -226,19 +226,35 @@
   scroll-margin-top: 4rem;
   scroll-margin-bottom: 6rem;
 }
-.tts-tok--active {
-  background: hsl(var(--primary) / 0.18);
-  color: hsl(var(--primary));
-  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.18);
-}
-/* A class's board, and the podcast's read-along drawn like it, mark the spoken
-   word in the ink itself, inverted, so it reads from across a room and in
-   daylight (docs/classes.md §11.3). */
-.class-board .tts-tok--active,
-.class-board .tts-tok--active .katex {
+/* The spoken word is marked in the ink itself, inverted (white on black on the
+   light theme, black on white on the dark), in Listen, the podcast's
+   read-along and a class's board alike (docs/classes.md §11.3). */
+.tts-tok--active,
+.tts-tok--active .katex {
   background: hsl(var(--foreground));
   color: hsl(var(--background));
   box-shadow: 0 0 0 3px hsl(var(--foreground));
+}
+/* An equation is filled as one unit, by its .katex alone: the span around it
+   would add a sliver of its own. A display equation is a block as wide as the
+   page, so its fill is cut to its own width; its scroll container would clip
+   the fill's edge, so it takes 4px from its margin (KaTeX's 1em) as padding
+   and nothing on the page moves. */
+.tts-tok--active:has(.katex) {
+  background: none;
+  box-shadow: none;
+}
+.tts-tok--active .katex {
+  border-radius: 3px;
+}
+.tts-tok--active .katex-display {
+  margin-block: calc(1em - 4px);
+  padding-block: 4px calc(0.25rem + 4px);
+}
+.tts-tok--active .katex-display > .katex {
+  width: max-content;
+  min-width: 0;
+  margin-inline: auto;
 }
 /* A sticker unlocked (components/stickers/StickerToast.tsx): the pill drops in
    and the sticker is slapped down onto it. */
@@ -313,15 +329,6 @@
 @media (prefers-reduced-motion: reduce) {
   .team-photo-drift, .team-photo-credit { animation: none; }
 }
-/* Highlight KaTeX equations as a single unit when their token is active.
-   Target .katex directly (inline-block) so background fills the equation area. */
-.tts-tok--active .katex {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.18);
-  border-radius: 2px;
-  padding: 0 2px;
-}
-
 /* "How do you want to study?": the strategy picture's bars hop when they
    change place and fill in the order they will be studied (StrategyPicture).
    Two copies of each keyframe so swapping the name replays it. */

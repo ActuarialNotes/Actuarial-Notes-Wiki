@@ -238,6 +238,21 @@ def unresolved_links(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) ->
     return missing
 
 
+def unpointed_links(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> dict[str, str]:
+    """Objective links that only the alias table resolves, with the page each should name.
+    The app fetches `Concepts/<link target>.md` and reads no table, so such a link opens nothing."""
+    out: dict[str, str] = {}
+    for s in SL.parse_exam_page(str(page)).sections:
+        for line in s.lines:
+            for link in VL.iter_links(line):
+                if vault.resolve(link.target)[0] != "missing":
+                    continue
+                name = VL.canonical_page(VL.link_basename(link.target), vault, wiki_id, tables)
+                if name:
+                    out[link.target] = name
+    return out
+
+
 def objective_lines(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> list[tuple[str, str, list[str], set[str]]]:
     """(section title, the objective line's text, the concept pages it links, those linked under
     another name) per numbered line."""
@@ -417,6 +432,7 @@ def assess_beta(exam: dict, vault: VL.Vault, tables: dict, record: dict) -> dict
     rel = {c: vault.by_name[c] for c in concepts}
     stubs = {name: "no page" for name in unresolved_links(page, vault, wiki_id, tables)}
     stubs.update({c: why for c in concepts if (why := stub_reason(rel[c]))})
+    stubs.update({t: f"link not pointed at its page, {n}" for t, n in unpointed_links(page, vault, wiki_id, tables).items()})
     unlinked = unlinked_objectives(page, record["needs_no_concept"].get(wiki_id, []))
 
     renamed_on: dict[str, list[str]] = defaultdict(list)

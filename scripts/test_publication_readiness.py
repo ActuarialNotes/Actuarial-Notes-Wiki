@@ -19,6 +19,18 @@ def link(text: str) -> vl.Link:
     return next(vl.iter_links(text))
 
 
+class UnpointedLinkTest(unittest.TestCase):
+    def test_finds_a_link_only_the_alias_table_resolves(self):
+        import tempfile
+        from pathlib import Path
+        tables = vl.load_aliases()
+        tables["aliases"]["value at risk"] = "Risk Measure"
+        with tempfile.TemporaryDirectory() as d:
+            page = Path(d) / "Exam X (SOA).md"
+            page.write_text("# Exam X\n\n> [!example]- Topic {100%}\n> 1. Use [[Value at Risk|VaR]] and [[Risk Measure|TVaR]]\n", encoding="utf-8")
+            self.assertEqual(pr.unpointed_links(page, vl.Vault(), "x", tables), {"Value at Risk": "Risk Measure"})
+
+
 class RenamedTest(unittest.TestCase):
     def test_bare_link_is_not_renamed(self):
         self.assertFalse(pr.renamed(link("[[Premium Audit]]"), "Premium Audit"))

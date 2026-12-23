@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Data+Quality
 points: 3
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e1ed35a97e2839595bf01616cb301e3be8759354399f760d3a70c21272bf39b3
+  content_hash: sha256:99e9e73872d9b17ee0781f806bf3b5e6be590b3a4c5caf5d9c280ab56fc38052
   sources:
     - "SOA GH 301 Curated Past Exam Questions, pp. 86-87, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
     - "SOA GH 301 Curated Past Exam Solutions, pp. 138-139, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
@@ -39,14 +39,14 @@ According to ASOP 45,
 
 ### Explanation
 
-(i)
+(i) The input data need to be reasonably consistent
 
 - With the type of data used to develop the model
 - Across Organizations
 - Populations
 - Time periods
 
-(ii)
+(ii) If reasonably consistent data cannot be achieved or input data is not sufficient, the actuary should:
 
 - Document why the combination of that data and the selected model was used.
 - Apply and document any adjustments made to the data, the model, or the methodology to address limitations in the data.

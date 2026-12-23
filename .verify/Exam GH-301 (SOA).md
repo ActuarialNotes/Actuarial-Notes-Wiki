@@ -160,3 +160,14 @@ created: 2026-10-09
 - checks_run: The one change since the last check is the topic 3 title, which reads "Healthcare Risk Adjustment" on p. 4 of the syllabus.
 - sources_checked: SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf
 - note: Matches the current syllabus.
+
+## [C-009] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:50Z/48f0
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: The one change since the last check takes the footnote on the meaning of "risk adjustment" out of the readings of topic 3. The readings of topic 3 compared again with p. 4 of the syllabus.
+- sources_checked: SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf
+- note: Matches the current syllabus.

@@ -13,8 +13,8 @@ wiki_link:
   - Concepts/Affordable+Care+Act
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:b7fc45af676edc9dce33e9f6413427c51a2eb7826c9f88663d22b6aca1893ec0

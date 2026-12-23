@@ -12,8 +12,8 @@ wiki_link:
   - Concepts/Actuarial+Communication
 points: 4
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:7c6d255b046f1e3af8f1f043075c738f69de6e6c5daed7fc47fa1d86a4ec1298

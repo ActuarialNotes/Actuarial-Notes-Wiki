@@ -13,8 +13,8 @@ wiki_link:
   - Concepts/Health+Risk+Adjustment
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:429e7fe7a1d723e9446427cbba2be87cf17990134cdbe6d27c04e9bdef60794e

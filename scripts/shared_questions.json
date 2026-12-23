@@ -1635,7 +1635,7 @@
     ]
    },
    "cp321-ghdp-2022f-q2": {
-    "objective": "Healthcare Risk Adjustment1",
+    "objective": "Healthcare Risk Adjustment",
     "concepts": [
      "Underwriting"
     ]
@@ -1647,13 +1647,13 @@
     ]
    },
    "gh101-ghdp-2022f-q5": {
-    "objective": "Healthcare Risk Adjustment1",
+    "objective": "Healthcare Risk Adjustment",
     "concepts": [
      "Underwriting"
     ]
    },
    "gh101-ghdpa-2021s-q3": {
-    "objective": "Healthcare Risk Adjustment1",
+    "objective": "Healthcare Risk Adjustment",
     "concepts": [
      "Underwriting",
      "Health Risk Adjustment"

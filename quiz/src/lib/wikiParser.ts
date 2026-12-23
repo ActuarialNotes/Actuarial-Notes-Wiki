@@ -168,8 +168,11 @@ export function parseExamSyllabus(
       const lineLinks = extractWikiLinks(line)
       const excerpt = cleanWikiLinks(line).trim()
       for (const link of lineLinks) {
-        if (!seen.has(link.name.toLowerCase())) {
-          seen.add(link.name.toLowerCase())
+        // A link to a heading of a page ([[Page#Heading]]) is the page's concept,
+        // so naming the page both ways still counts it once.
+        const page = link.name.split('#')[0]!.trim().toLowerCase()
+        if (!seen.has(page)) {
+          seen.add(page)
           concepts.push({ ...link, excerpt })
         }
       }

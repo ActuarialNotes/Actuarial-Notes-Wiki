@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Stakeholder
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3ef8560904c843733a0ec5fb2405663394aed108a0e9d6943ffacd7db7558d19
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:59ce207942702640bf9a59e821ebb0cdf8464e41ebbd698a680ccfacda02a695
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 29-30, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 72-75, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2023s-q5.md
@@ -47,6 +50,8 @@ Describe the impact of the current inflationary environment on the following sta
 
 ### Explanation
 
+**Society/Taxpayers**
+
 - Higher inflation increases the cost of the plan without changing the plan provisions
 - It could result in reduced quality of public services if less money is available to invest in other public items
 - It could result in increased taxes if funding requirements increase as a result of the high COLAs
@@ -55,9 +60,7 @@ Describe the impact of the current inflationary environment on the following sta
 
 - Increases costs to the municipality by increasing pension benefits
 - Could result in difficulty getting people to retire if they are concerned about the purchasing power of their benefits and they are not going to receive a COLA for at least 10 years after retirement
-- Could lead to municipality employees expecting wage increases, resulting in 1) increased turnover if wages don't meet employee expectations and/or
-
-2) increased costs to Municipality ABC as a result of increased wages
+- Could lead to municipality employees expecting wage increases, resulting in 1) increased turnover if wages don't meet employee expectations and/or 2) increased costs to Municipality ABC as a result of increased wages
 
 **Current and future plan participants**
 
@@ -104,6 +107,8 @@ Describe how changing from a defined benefit structure to a defined contribution
 (ii) Society/taxpayers
 
 ### Explanation
+
+**Current and future plan participants**
 
 - Current and future employees absorb the inflation risk associated with their DC benefit once retired.
 - Inflation risk unchanged for legacy DB benefit for retirees and current employees

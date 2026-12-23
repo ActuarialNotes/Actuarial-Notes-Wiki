@@ -61,8 +61,8 @@ class Bank(unittest.TestCase):
         self.assertEqual({k: v for k, v in total.items() if v != 50}, SHORT)
 
 
-# a part the SOA threw out, and one with nothing to work from
-SHORT = {"ila201i-2026mar": 46, "ret101-2026mar": 45}
+# a part the SOA threw out
+SHORT = {"ila201i-2026mar": 46}
 
 
 if __name__ == "__main__":

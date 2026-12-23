@@ -16,12 +16,16 @@ wiki_link:
   - Concepts/Optional+Form+of+Payment
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2d7dd6298cea0819a67b6c5821e6b6b26bb75c0d6af2e17f59c3bd93a571c7de
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c085c2981fd5d3f362376b1d3987cc61a2857235f56a2e64b3eea8b530417d90
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 25-27, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 63-67, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "Exam RET 101 curated past exam workbook, sha256:cab59a51516b632e564be849efcc5faeafaa471583d8ac6a2bcde37ade801716 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-excel.xlsx"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2021f-q10.md
@@ -163,74 +167,12 @@ Show all work.
 
 From the SOA's solutions workbook, tab *DAC-Fall21-Q10Ans*:
 
-Part (c)
+| | Pension Accrual | Reduction | Service | Pension | Replacement Ratio |
+|---|---|---|---|---|---|
+| (i) Option 1 | \$2,700.00 | 0% | 15 | \$40,500.00 | 27.00% |
+| (ii) Option 2 | \$2,700.00 | 18% | 15 | \$33,210.00 | 22.14% |
 
-| (c) |  |
-|---|---|
-|  | Employee A assuming all service was earned under: |
-
-(2 points)  Calculate the replacement ratio provided by the pension plan as a percentage of final average earnings at retirement for
-
-You are given the following:
-
-(i) Option 1
-
-|  | Member A |  |
-|---|---|---|
-|  | \$150,000 |  |
-| Expected age at retirement | 62 |  |
-| Marital status | Not married |  |
-| Service at retirement | 15 | years |
-
-Expected final average pensionable earnings at retirement
-
-(ii) Option 2
-
-Show all work.
-
-(i) Option 1
-
-Plan options
-
-| Pension Accrual | Reduction | Service | Pension |
-|---|---|---|---|
-| \$2,700.00 | 0% | 15 | \$40,500.00 |
-
-| Plan provision | Option 1 |  |  |
-|---|---|---|---|
-| Annual lifetime pension | 1.40% | of final average pensionable earnings up to |  |
-|  | 2.00% | of final average pensionable earnings above |  |
-|  | multipled by years of pensionable service |  |  |
-| Indexation | 50% | of inflation |  |
-| Service at retirement | 0.25% | per month prior to age | 60 |
-| Normal form of pension | 60% |  |  |
-|  | Single life annuity if not married |  |  |
-
-\$50,000
-
-\$50,000
-
-Replacement Ratio: 27.00%
-
-(i) Option 2
-
-joint survivor pension without reduction if married
-
-| Pension Accrual | Reduction | Service | Pension |
-|---|---|---|---|
-| \$2,700.00 | 18% | 15 | \$33,210.00 |
-
-| Plan provision | Option 2 |  |  |
-|---|---|---|---|
-| Annual lifetime pension | 1.80% |  |  |
-|  | multipled by years of pensionable service |  |  |
-| Indexation | 2.00% | per year |  |
-| Service at retirement | 0.50% | per month prior to age | 65 |
-| Normal form of pension | Single life annuity for all members |  |  |
-
-Replacement Ratio: 22.14% of final average pensionable earnings for all earnings multiplied by years of pensionable service
-
-Joint survivor pension available on an actuarially equivalent basis
+The accrual is for one year of service on final average earnings of \$150,000: 1.40% of the first \$50,000 and 2.00% of the rest under Option 1, and 1.80% of all of it under Option 2. Employee A retires at 62, after the unreduced age of 60 under Option 1 and 36 months before 65 under Option 2, at 0.50% per month.
 
 ### Examiner Report
 

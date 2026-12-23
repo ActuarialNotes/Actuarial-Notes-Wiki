@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Market+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f323cd4528f13e6de98c3837dba374e803e55865546ba6b0a50b60d61207dc27
-  sources: []
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 12-13, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 30-33, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retrpirm-2023s-q1.md

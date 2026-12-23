@@ -147,6 +147,7 @@
   "topic": "Defined Contribution Plan",
   "concepts": [
    "Defined Contribution Plan",
+   "Savings Plan",
    "Defined Benefit Plan",
    "Participant Investment Option",
    "Plan Eligibility"
@@ -209,6 +210,7 @@
   "topic": "Defined Contribution Plan",
   "concepts": [
    "Defined Contribution Plan",
+   "Savings Plan",
    "Employee Contribution",
    "Plan Design",
    "Benefit Adequacy"
@@ -322,7 +324,10 @@
    "Subsidized Benefit"
   ],
   "code": "3b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
  },
  "ret101-retda-2023f-q6": {
   "topic": "Plan Sponsor Risk",
@@ -563,11 +568,7 @@
    "Defined Contribution Plan"
   ],
   "code": "4l",
-  "difficulty": "hard",
-  "drop": [
-   "a",
-   "b"
-  ]
+  "difficulty": "hard"
  },
  "ret101-2026mar-q3": {
   "topic": "Public Sector Pension Plan",
@@ -622,6 +623,7 @@
    "Replacement Ratio",
    "Benefit Adequacy",
    "Defined Contribution Plan",
+   "Savings Plan",
    "Retirement Benefit Formula",
    "Postponed Retirement"
   ],

@@ -11,14 +11,17 @@ session: Fall
 wiki_link:
   - Concepts/Early+Retirement
   - Concepts/Subsidized+Benefit
-points: 9
+points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:203d9f7d5b0a29684f6f1fc53591102dec6c1c1ee8bfe13bc28d8acd75c78a0b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:59b5fa834f8ce7a767bd915b9980f1461daf225d869de6c2ad94319d160e4142
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 41-42, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 101-105, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2023f-q4.md
@@ -29,6 +32,10 @@ NOC is considering offering an early retirement incentive program (ERIP) with th
 - All vested active employees over age 55 are eligible
 - Retirement benefit is unreduced
 - Best average earnings are based on earnings in the 12 consecutive months prior to retirement
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-retdac-exam-case-study.pdf)
+
+*Part (c) is no longer on this exam and left out.*
 
 ## Part a (4 points)
 
@@ -63,8 +70,6 @@ Describe steps NOC should take to implement the ERIP.
 
 ### Explanation
 
-Describe the steps NOC should take to implement the ERIP.
-
 Step 1: Finalize the eligibility group
 
 NOC has indicated it will target participants currently eligible for early retirement. NOC should carefully consider the goals of the program when defining the eligibility parameters and the operational, legal and financial impacts of the selected group.
@@ -92,31 +97,3 @@ The announcement should explain the eligibility requirements, the program benefi
 ### Examiner Report
 
 Candidates generally did well on this question, with many receiving full credit for this part.
-
-## Part c (2 points)
-
-One year after the ERIP, NOC's actuary is conducting an experience study.
-
-Describe the considerations for setting the retirement assumption. (NO LONGER RELEVANT)
-
-### Explanation
-
-Per ASOP 35, the actuary should consider the reasonableness of each demographic assumption at each measurement date.
-
-The current retirement assumption is age 62 with 10 years of service. It is unclear when this assumption was set and if it was based on credible NOC experience.
-
-When reviewing the retirement experience, the actuary should consider:
-
-1. The materiality of the assumption and the gains or losses year over year
-
-2. The plan design and any early retirement incentives (such as the ERIP)
-
-3. The availability of any employer or government sponsored postretirement health coverage
-
-4. Whether the experience is sufficiently credible
-
-Employees become eligible for NOC's retiree health benefit program at age 55 with 10 years of service. Government sponsored health plans do not exist in Gevrey. Both factors need to be considered when setting the assumption. Regarding the ERIP, the actuary should reflect specific experience of the covered group; however, the actuary should not give undue weight to the experience that is not sufficiently credible.
-
-### Examiner Report
-
-To receive full credit, candidates needed to speak to the retirement assumption in general rather than focusing in on the ERIP. Some candidates struggled to identify the potential impact of the eligibility for the retiree health care plan and the lack of government health care in Gevrey on the assumption. This part of the question was generally not well answered by candidates.

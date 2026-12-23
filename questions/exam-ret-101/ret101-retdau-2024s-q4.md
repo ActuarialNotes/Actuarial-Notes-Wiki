@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Replacement+Ratio
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f7e74eefa0ee349574297b2a4cca0e0b32c5f4f5acf73c238d96d18f4243a0e0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c2b78e3d54c0398da8516d000189eb2bc391eb748908890049dabdb75169faf9
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 15-17, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 40-43, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "Exam RET 101 curated past exam workbook, sha256:cab59a51516b632e564be849efcc5faeafaa471583d8ac6a2bcde37ade801716 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-excel.xlsx"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retdau-2024s-q4.md
@@ -37,10 +41,12 @@ Explain the risks associated with cash balance plans from the perspective of the
 
 ### Explanation
 
+(i) Plan sponsors
+
 - Longevity risk: The risk remains with the employer until the participant has been fully paid out. Most likely not everyone will take a lump sum so the plan sponsor will still have to manage the risk of participants living longer than expected and paying out the annuity payments until their death.
 - Investment risk: Plan sponsors are responsible for managing the assets from the time of the participant joining the plan until the benefits are fully distributed. That means they will need to contribute more if the assets don't keep up with the crediting rate. They can mitigate this risk by choosing a crediting rate that is market-based, where the rate varies from year to year. This reduces the sponsor's risk in having to maintain investment returns that exceed the crediting rate.
 
-(ii)
+(ii) Plan participants
 
 Longevity risk:
 

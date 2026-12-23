@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Accrued+Benefit
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7b28280dafd9257aedfea8d4f4814e3b148a619d80bbe9df74ebe65fa1ce4cf5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e53672bc0f5cebf297850ec806ad94d1f8de7b832a2acb46d913eccb54bd440d
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 20-21, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 50-54, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2020f-q2.md
@@ -37,6 +40,8 @@ Describe the following risks from the perspectives of the remaining participatin
 (iii) Risk of intergenerational transfers
 
 ### Explanation
+
+Funding Risk
 
 For MEPPs, the actual cash contribution is usually determined by the collective bargaining agreement (CBA). As such, the minimum required contribution defined in the CBA does not assure that the plan will be well funded. With the exit of a large participating employer from the MEPP, there is a risk that the existing contribution determined by the CBA in force at the time, would not meet the minimum statutory required contributions.
 

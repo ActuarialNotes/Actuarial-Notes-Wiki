@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Plan+Eligibility
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5636532b456399106554d4cbd909d6e6befbd4ff87fac1f2f9ece769a8180a92
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:88a70242f71e3a6b8f80b94d4b5572b4b98c35e29bb4fb5b58056cec04fe0df4
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 35-37, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 86-90, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "Exam RET 101 curated past exam workbook, sha256:cab59a51516b632e564be849efcc5faeafaa471583d8ac6a2bcde37ade801716 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-excel.xlsx"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2020f-q6.md
@@ -69,8 +73,10 @@ The question is based on an example included in the study note about when a volu
 
 Company ABC has decided to proceed with an ERIP. You have been given the following information about the current benefit programs:
 
-| Pension Plan Provisions Eligibility Vesting | Immediate 100% after 5 years of service |
+| Pension Plan Provisions | |
 |---|---|
+| Eligibility | Immediate |
+| Vesting | 100% after 5 years of service |
 | Normal Retirement Age | 65 |
 | Early Retirement Age | 55 with 10 years of service |
 | Normal Retirement Benefit | \$80 per month times years of service |

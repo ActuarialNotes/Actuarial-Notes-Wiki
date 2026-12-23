@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Commuted+Value
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:187f772273f1447062ad1a4b40abfb71d3eceb398b77f478341de0359c695c2f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3c1ef2d2bb691984f54de798a3e79bd2522d94c3dfc404f31a1ec698046935ef
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 50-52, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 124-127, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "Exam RET 101 curated past exam workbook, sha256:cab59a51516b632e564be849efcc5faeafaa471583d8ac6a2bcde37ade801716 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-excel.xlsx"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retdac-2021f-q4.md
@@ -33,8 +37,10 @@ Company ABC wants to close and freeze their defined benefit (DB) plan. They want
 
 You are given the following information:
 
-| Defined Benefit Plan formula Early Retirement | 2% of final year base pay for each year of service Reduced 3% per year for retirement before age 65 |
+| | |
 |---|---|
+| Defined Benefit Plan formula | 2% of final year base pay for each year of service |
+| Early Retirement | Reduced 3% per year for retirement before age 65 |
 | Number of active plan participants | 100 |
 | Average participant age | 50 |
 | Average participant service | 15 |
@@ -63,89 +69,27 @@ Show all your work.
 
 From the SOA's solutions workbook, tab *DAC-Fall21-Q4Ans*:
 
-Exam RETDAU:  Fall 2021
-
-Exam RETDAU:  Fall 2021
-
-Exam RETDAU:  Fall 2021
-
-Accrued Benefit (AB) Beginning of Year (BOY) Payable at Age 65 = 2% * base  pay * service BOY
-
 Assumed Retirement Age is 60
 
-AB BOY (Age 50) =: 30,000
+Accrued Benefit At Age 60 (Payable at 65) = 2% \* base pay \* (1 + salary scale) ^ (Retirement Age - Current Age) \* (Service at Retirement) = 50,000
 
-Accrued Benefit At Age 60 (Payable at 65) = 2% * base pay * (1 + salary scale) ^ (Retirement Age - Current Age) * (Service at Retirement)
+Lump Sum Benefit Payable at Retirement for Average Participant = Accrued Benefit Payable at Normal Retirement Age \* (1 - Early Retirement factor \* (Normal Retirement Age - Actual Retirement Age)) \* Lump Sum Conversion Factor At Actual Retirement Age
 
-Accrued Benefit At Age 60 (Payable at 65) =
-
-50,000
-
-| Accrued Benefit (AB) End of Year (EOY) Payable at Age 65 = 2% * base  pay * (1 + salary scale) * (service BOY + 1) |  |
-|---|---|
-| AB EOY (Age 51) = | 32,000 |
-
-Lump Sum Benefit Payable at Retirement for Average Participant = Accrued Benefit Payable at Normal Retirement Age * (1 - Early Retirement factor * (Normal Retirement Age - Actual Retirement Age)) * Lump Sum Conversion Factor At Actual Retirement Age
-
-Lump Sum Benefit Payable at Retirement (Age 60) for Average Participant =
-
-637,500
-
-| Benefit Accrual During Year = AB EOY - AB BOY |  |
-|---|---|
-| Benefit Accrual During Year = | 2,000 |
+Lump Sum Benefit Payable at Retirement (Age 60) for Average Participant = 637,500
 
 Assume DB Plan is Frozen at Age 50 - Have 10 years of DC Accruals to make up lost value of Lump Sum
 
-AB BOY Payable at Early Retirement (Age 60) = AB BOY * (1 - ((Normal Retirement Age - Assumed Retirement Age)* Early Retirement Factor))
+**Lump Sum Value Payable at Retirement under Plan Freeze:**
 
-Lump Sum Value Payable at Retirement under Plan Freeze:
+Accrued Benefit At Age 50 (Payable at 65) = 2% \* base pay \* (Current Service) = 30,000
 
-AB BOY Payable at 60 =: 25,500
+Lump Sum Benefit Payable at Retirement (Age 60) for Average Participant Assuming Plan Freeze at Age 50 = 382,500
 
-Accrued Benefit At Age 50 (Payable at 65) = 2% * base pay * (Current Service)
-
-Accrued Benefit At Age 50 (Payable at 65) =: 30,000
-
-AB EOY Payable at Early Retirement (Age 60) = AB EOY * (1 - ((Normal Retirement Age - Assumed Retirement Age)* Early Retirement Factor))
-
-AB EOY Payable at 60 =: 27,200
-
-Lump Sum Benefit Payable at Retirement for Average Participant Assuming Plan Freeze at Age 50 = Accrued Benefit Payable at Normal Retirement Age * (1 - Early Retirement factor * (Normal Retirement Age - Actual Retirement Age)) * Lump Sum Conversion Factor At Actual Retirement Age
-
-Lump Sum Benefit Payable at Retirement (Age 60) for Average Participant Assuming Plan Freeze at Age 50 =
-
-382,500
-
-Benefit Accrual (Payable at 60) = AB EOY Payable at 60 - AB BOY Payable at 60
-
-Benefit Accrual (Payable at 60) =
-
-\$1,700
-
-Lost Lump Sum Value due to Plan Freeze (Payable at Age 60) = Lump Sum Value ongoing DB Plan - Lump Sum Value of Frozen Plan
-
-Lost Lump Sum Value due to Plan Freeze (Payable at Age 60) =
-
-255,000
-
-Benefit Accrual Payable as Lump Sum at Age 60 = Benefit Accrual Payable at 60 * Lump sum Conversion Factor
-
-Benefit Accrual Payable as Lump Sum at Age 60 =
-
-\$25,500
+Lost Lump Sum Value due to Plan Freeze (Payable at Age 60) = Lump Sum Value ongoing DB Plan - Lump Sum Value of Frozen Plan = 255,000
 
 New DC Plan needs to Accumulate \$255,000 by Age 60 to make participants whole
 
-Required DC Contribution: 18.25%
-
 DC Plan contributions made at Beginning of Year and Earn 6% interest
-
-Service Cost for Average Participant = Present Value of Benefit Accrual = Benefit Accrual Payable at 60 as a Lump Sum / (1 + DR) ^ (Early Retirement Age - Current Age)
-
-Service Cost for Average Participant =
-
-\$18,974
 
 | Age | Base Pay | DC Contributions | Accumulation with Interest to Retirement (Age 60) | Accumulated Value of Contribution |
 |---|---|---|---|---|
@@ -160,19 +104,9 @@ Service Cost for Average Participant =
 | 58 | 100,000 | 18,251 | 1.12 | 20,507 |
 | 59 | 100,000 | 18,251 | 1.06 | 19,346 |
 
-Service Cost for Plan = Service Cost for Average Participant * Number of Active Participants
+Lump Sum Value of DC Plan at Age 60: 255,000 (can use goal seek on the required DC contribution)
 
-Service Cost for Plan =: 1,897,439
-
-Service Cost as Percentage of Base Pay for Average Participant = Service Cost for Plan / Number of Participants in the Plan /Average Participant Base Pay
-
-Service Cost as Percentage of Base Pay for Average Participant =
-
-18.97%
-
-Lump Sum Value of DC Plan at Age 60: 255,000 can use goal seek to set value in Cell AG46 to value in cell AE29 by changing AG31
-
-The Required level DC Contribution Per Year to Make Participants Whole in the DB Plan is 18.25% Per Year.
+The Required level DC Contribution Per Year to Make Participants Whole in the DB Plan is **18.25%** Per Year.
 
 ### Examiner Report
 

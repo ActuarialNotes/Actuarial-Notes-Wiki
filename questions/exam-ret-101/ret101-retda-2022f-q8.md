@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Defined+Contribution+Plan
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:62096fa5b9e55f98c2daa059c9cfb305b1b733b491756eb493344e43a658c460
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d7f52c9faf727188f06f104f818489ab75fbde9fa566469bab01ab8011b07bb3
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 9-10, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 23-25, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "Exam RET 101 curated past exam workbook, sha256:cab59a51516b632e564be849efcc5faeafaa471583d8ac6a2bcde37ade801716 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-excel.xlsx"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2022f-q8.md
@@ -37,6 +41,8 @@ Describe the following types of pension plans for government employees that comb
 (iii) Choice Scheme
 
 ### Explanation
+
+Vertical hybrid
 
 The first portion of an employee's salary is subject to a contribution rate of the Defined Benefit component of the Plan
 
@@ -66,9 +72,7 @@ If members made optimal choices, this would likely cause adverse selection probl
 
 Commentary listed underneath question component.
 
-To receive full credit, candidates needed to describe all three types of Hybrid Pension Plans – Vertical, Horizontal, and Choice. The responses should go beyond defining a hybrid plan. Candidates generally did not perform well in part
-
-a) since the majority of candidates did not demonstrate that they could identify and articulate the differences between the Vertical Hybrid and Horizontal Hybrid designs. Candidates were most successful describing the Choice Hybrid Plan.
+To receive full credit, candidates needed to describe all three types of Hybrid Pension Plans – Vertical, Horizontal, and Choice. The responses should go beyond defining a hybrid plan. Candidates generally did not perform well in part a) since the majority of candidates did not demonstrate that they could identify and articulate the differences between the Vertical Hybrid and Horizontal Hybrid designs. Candidates were most successful describing the Choice Hybrid Plan.
 
 ## Part b (5 points)
 
@@ -130,6 +134,9 @@ Hybrid is best if employee terminates before age 50
 DC is best if employee terminates between ages 50 and 55
 
 DB is best if employees terminates at or after age 55
+
+> [!note] Editor's note
+> The change from hybrid to DC in this conclusion is a year earlier than in the table above it. Each row gives the value at the end of the year in which the member is that age. The hybrid plan is best in the rows for ages 45 to 50, the DC plan in those for 51 to 54, and the DB plan from the row for 55.
 
 ### Examiner Report
 

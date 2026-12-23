@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Defined+Contribution+Plan
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:60bbd630c9d32956e5bb561f3594ec694fdb6fd49840eaae42bee89f9f92171b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5dd82f39c309d2aae32dae248e80aaf590992fb9cc838d900f4747ceecc9d08d
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 22-24, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 56-60, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2021s-q2.md
@@ -50,10 +53,8 @@ Analyze the impact of the three options on the following:
 
 Accounting Cost:
 
-| - | no change to the accounting cost to the company |
-|---|---|
-| - | DC expense for Plan A is straight forward and simply equal to contributions |
-
+- no change to the accounting cost to the company
+- DC expense for Plan A is straight forward and simply equal to contributions
 - DB expense for Plan X will continue to be based on annual valuations (or extrapolations) at year end measurement dates under accounting statement
 
 Administrative Cost:
@@ -66,23 +67,16 @@ Administrative Cost:
 
 Disruption:
 
-| - | low since everything is as it was before merger related to pension plans. |
-|---|---|
-| - | However, need to consider the potential effects on employee morale - perception |
-
-of fairness (one may be perceived as superior than the other based on an employee's perception of performance of plans, different risk of DB vs DC plans, different forms of payment and death benefits payable).
+- low since everything is as it was before merger related to pension plans.
+- However, need to consider the potential effects on employee morale - perception of fairness (one may be perceived as superior than the other based on an employee's perception of performance of plans, different risk of DB vs DC plans, different forms of payment and death benefits payable).
 
 **Option 2 – freeze X (DB), future accruals all in A (DC)**
 
 Accounting Cost:
 
 - Curtailment accounting for Plan X due to the freezing of benefits. If X is a final average earnings (FAE) plan, likely to be a gain due to the decrease in PBO to ABO
-
-| - | No future service costs going forward in Plan X since no future accruals |
-|---|---|
-| - | DC expense for Plan A is simply the increased contributions going forward |
-
-covering both member populations
+- No future service costs going forward in Plan X since no future accruals
+- DC expense for Plan A is simply the increased contributions going forward covering both member populations
 
 Administrative Cost:
 
@@ -104,9 +98,7 @@ Disruption:
 
 Accounting Cost:
 
-- Some members in Plan X will elect to enroll in Plan A and convert past benefits to
-
-Plan A:
+- Some members in Plan X will elect to enroll in Plan A and convert past benefits to Plan A:
 
   - There will likely be a curtailment/settlement gain (assuming an FAE plan) for Plan X as they will no longer have future accruals under Plan X, and will be transferring liability (settling the liability on a specific measurement date) to Plan A
   - Future service costs would be zero for these members (total service cost for Plan X will decrease going forward)
@@ -117,23 +109,15 @@ Plan A:
 
 Administrative Cost:
 
-- expensive. Communication requirements to give members the option to convert
+- expensive. Communication requirements to give members the option to convert (likely running projections with scenarios to assist with choice, hosting employee education sessions, etc.), actual process of collecting employee choice and doing the conversion.
 
-(likely running projections with scenarios to assist with choice, hosting employee education sessions, etc.), actual process of collecting employee choice and doing the conversion.
-
-- More ongoing maintenance too, since 2 open plans to manage (one of which is
-
-DB).
+- More ongoing maintenance too, since 2 open plans to manage (one of which is DB).
 
 Disruption:
 
 - XYZ members will be happy to have the option to pick the plan best for their circumstance.
-
-| - | No changes for ABC members. |
-|---|---|
-| - | from an employee perspective, this may be a best case scenario with least |
-
-disruption.
+- No changes for ABC members.
+- from an employee perspective, this may be a best case scenario with least disruption.
 
 ### Examiner Report
 
@@ -165,7 +149,8 @@ No calculations required. Justify your response.
 
 (ii) Older employee – recommend staying in Plan X
 
-- not too far from retirement age, likely not changing jobs until retirement - even if company culture changes for the worse due to acquisition, can consider retiring early with a more secure benefit in Plan X (DB benefit has better security for employee)
+- not too far from retirement age, likely not changing jobs until retirement
+- even if company culture changes for the worse due to acquisition, can consider retiring early with a more secure benefit in Plan X (DB benefit has better security for employee)
 
 - Want to maximize any early retirement subsidies which may be available from DB plan, which are dependent on age and service
 

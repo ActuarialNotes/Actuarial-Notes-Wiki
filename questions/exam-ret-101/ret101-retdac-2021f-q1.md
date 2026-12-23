@@ -16,12 +16,15 @@ wiki_link:
   - Concepts/Subsidized+Benefit
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9a38712f88cf9aa2746ff987a34d5029a9570293e0eefe81de321a35174205cc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:49d566a41341cd4ff74d99dab7114cce57fef7d1f80a4460d3dd86d33031f86f
+  sources:
+    - "Exam RET 101 curated past exam questions, pp. 37-39, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, pp. 90-94, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retdac-2021f-q1.md
@@ -60,7 +63,10 @@ Justify your response.
 **Provision: Vesting**
 
 - A vesting period of 2 years will help reduce volatility from turnover of new hires as they must stay with the company in order to be entitled to a benefit
-- A vesting period of 2 years may deter younger employees from joining Company ABC since they tend to be a more mobile workforce Provision: Pensionable Earnings
+- A vesting period of 2 years may deter younger employees from joining Company ABC since they tend to be a more mobile workforce
+
+**Provision: Pensionable Earnings**
+
 - Overtime pay included as pensionable earnings will create volatility and uncertainty in projections when determining the expected share of retirement costs
 - Overtime pay included as pensionable earnings will create uncertainty in retirement benefits and volatility in company costs
 
@@ -106,14 +112,17 @@ Successful candidates critiqued each plan provision in detail with respect to Co
 
 Company ABC management distributes overtime hours with priority to long service employees and the associated pay can make up a significant portion of their earnings.
 
-Evaluate how the overtime policy aligns with Company ABC's objectives for the defined benefit pension plan..
+Evaluate how the overtime policy aligns with Company ABC's objectives for the defined benefit pension plan.
 
 ### Explanation
 
 **Share Retirement Costs**
 
 - Employees will contribute on lower earnings throughout their career and close to retirement receive large increases in their retirement benefit due to a spike in pensionable earnings within their final 3 years as a result of the overtime policy
-- Employees with steep earning profiles in a final average pension plan may cause Company ABC to fund a higher than expected share of the cost Predictable Company Costs
+- Employees with steep earning profiles in a final average pension plan may cause Company ABC to fund a higher than expected share of the cost
+
+**Predictable Company Costs**
+
 - Company ABC may have difficulty projecting future benefits as the overtime policy creates uncertainty in future earnings
 
 **Attract Younger Employees**

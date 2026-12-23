@@ -90,3 +90,14 @@ created: 2026-10-09
 - checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
 - sources_checked: CAS, Exam 7 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-6, sha256:e95df415e1a47597af75da3b67ebac19b46b7d188c2dc9bfc7f8704b48118c21 — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf
 - note: The page holds to the Spring 2027 outline. No corrections.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:28Z/a431
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: links only since the last pass; every objective line, weight and heading compared with the outline with the links removed; new link targets opened
+- sources_checked: CAS, Exam 7 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-6, sha256:e95df415e1a47597af75da3b67ebac19b46b7d188c2dc9bfc7f8704b48118c21 — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf
+- note: Links to Box Plot, Histogram and Confidence Interval were added around existing words. The visible words still match the outline.

@@ -287,3 +287,14 @@ created: 2026-10-09
 - checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
 - sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
 - note: The page holds to the Spring 2027 outline. Eight earlier findings are resolved; F-009 (edition years in reading names) stays open.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:28Z/a431
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: links only since the last pass; every objective line, weight and heading compared with the outline with the links removed; new link targets opened
+- sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- note: A link to Reserve Adequacy was added around existing words. The visible words still match the outline. The open issue on edition years is unchanged.

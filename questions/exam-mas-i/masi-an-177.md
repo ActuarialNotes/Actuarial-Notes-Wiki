@@ -13,12 +13,14 @@ wiki_link:
 answer: "A, C, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6f0b4e700be3aa19ac307c1695f83b7ef7a99be7137455ae34bfef83071c2bee
-  sources: []
+  sources:
+    - "Larsen, Generalized Linear Models, CAS Study Note, canonical link table, PDF pp.2-3 (normal identity, binomial logit, Poisson log, gamma inverse), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
+    - "R documentation, stats::family, default links: Gamma inverse, inverse.gaussian 1/mu^2, gaussian identity, binomial logit, poisson log, sha256:3b17399cb447b8a821f9c9bec00204b62ad54f64eb1af6d1e9101094320acfc4 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/family.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-mas-i/masi-an-177.md

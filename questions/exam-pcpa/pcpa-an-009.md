@@ -13,12 +13,15 @@ wiki_link:
 answer: "8|7|1.50"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c8ca9899c3c4bfee389da16dedc3f30e36cf07f1ea86a229b0c7fdb7a8d55861
-  sources: []
+  sources:
+    - "pandas documentation, DataFrame.merge, how='left' keeps every key of the left frame, sha256:33aaebc0a75532d2caca32ddc8fb41c679f4f662b7d7e0a1fe787a727ed732b3 — https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html"
+    - "McKinney, Python for Data Analysis, 3rd ed. (author's open edition), §8.2 Database-Style DataFrame Joins, Table 8.1 and many-to-many merges, sha256:82e08312c6b091636e4fb62af050fdb40dfd4e0a4a9f77a6c742937295dcabdc — https://wesmckinney.com/book/data-wrangling"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §4.1 PDF p.46 (aggregate claims to the policy before merging; double counting), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-009.md

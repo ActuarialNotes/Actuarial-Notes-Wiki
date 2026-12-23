@@ -13,12 +13,15 @@ wiki_link:
 answer: "B, E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f37e3c885cf9c398dff05f1b266845bcdb16a1c27fa01f31052c6b1eb0a77a6f
-  sources: []
+  sources:
+    - "McKinney, Python for Data Analysis, 3rd ed. (author's open edition), §5.3 Summarizing and Computing Descriptive Statistics (skipna True by default; describe), sha256:7dec934e5a9d7dec3119f081a19fd082f1affd5ceb765587e46b1d2b1aa61796 — https://wesmckinney.com/book/pandas-basics"
+    - "pandas documentation, DataFrame.describe, describe excludes NaN; 25th, 50th, 75th percentiles, sha256:ed7b859394d549d28f5e5c6753a4f7943075dc3291ee75eb64dbfa6c45366980 — https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html"
+    - "pandas documentation, DataFrame.count, count of non-NA cells, sha256:356b28abaec553c3680189887bde6f580002f91ad3ac32d008c24ccd4347f823 — https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.count.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-007.md

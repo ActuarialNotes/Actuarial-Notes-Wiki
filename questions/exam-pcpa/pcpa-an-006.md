@@ -13,12 +13,14 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:cf0279f882b134edb7dacb313129e3aa9ca1b2db4c9ab59e1c94a01d67a73b3f
-  sources: []
+  sources:
+    - "ASB, ASOP No. 23 Data Quality (Doc. 185, Dec 2016), §2.1 appropriate data, §3.2(b) selection and alternative data, PDF pp.7-8; §3.5 reliance on data supplied by others, subject to §§3.3-3.4 and disclosed, PDF p.10, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §4.1 PDF p.47 (asking for predictive data that isn't collected today), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-006.md

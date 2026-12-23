@@ -12,12 +12,14 @@ wiki_link:
 answer: "1C 2E 3A 4D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:292acade99b03045caf8be616d575eda2a4cd3b5fc4bae440896c9aef8880522
-  sources: []
+  sources:
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §3.2 Communicating with Key Stakeholders, PDF p.42, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), ch.4 PDF p.51 and ch.13 PDF p.291 (claims department management is the source on case reserve practice), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-005.md

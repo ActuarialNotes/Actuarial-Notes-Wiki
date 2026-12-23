@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b50b3579498e62e8dc3eb35dfdf927342cca6574b5a25718cba80d043e098366
-  sources: []
+  sources:
+    - "Wickham & Grolemund, R for Data Science, 1st ed. (authors' online edition), §12.2 three rules, §12.3 pivoting (one observation across several rows), §12.4 separate(), sha256:11cbff74baa595633b2d8bf8b99f41605a1c7c67e30887714e6e3873901e93af — https://r4ds.had.co.nz/tidy-data.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-010.md

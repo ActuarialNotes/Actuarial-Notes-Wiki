@@ -13,12 +13,15 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b8ff8b9d8d8e55c05f0877a7b73e9a7ae67d62b178c8bb7333ec4ec5cfa6a63f
-  sources: []
+  sources:
+    - "statsmodels documentation, Fitting models using R-style formulas, Categorical variables (C() for an integer variable; one category dropped), sha256:379edd9acc4c452e3e0e4e6aa6b7c867cbf2c071bb1d9314dd410ecaeb72284e — https://www.statsmodels.org/stable/example_formulas.html"
+    - "patsy documentation, Coding categorical data, C() marks integers as categorical; treatment coding, sha256:5b78399a42f47249ab590561636e5567724e75cbdb05636d6753ffc25a87c995 — https://patsy.readthedocs.io/en/latest/categorical-coding.html"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §4.3 PDF p.48 (a parameter for each non-base level), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-014.md

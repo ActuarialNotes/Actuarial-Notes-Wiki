@@ -15,12 +15,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6e03ec86add899ad8a3d3dfcaba2085f7c8ab3530b89e6f93458ef7ba5fa0ff2
-  sources: []
+  sources:
+    - "statsmodels documentation, GLMResults.resid_pearson, (endog - mu)/sqrt(VAR(mu)), sha256:a88ec9a98794d3c906c89c6c4b33107e34c78c23e4dc287d3caba054520a9882 — https://www.statsmodels.org/stable/generated/statsmodels.genmod.generalized_linear_model.GLMResults.resid_pearson.html"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2.7.1 PDF pp.29-30 (gamma V = mu^2) and §6.3 PDF pp.77-78 (residuals should have constant variance; a departure points to the distribution), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-013.md

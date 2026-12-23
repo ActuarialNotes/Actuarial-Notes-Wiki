@@ -803,7 +803,7 @@ there from what is published.
 |---|---|---|---|
 | 0 | The bar itself | The check, its CI gate, and GI-101's three catch-alls as its first test | ✅ 22 Dec |
 | 1 | **6U** | No missing page. 244 of 372 served questions to fact check (nine papers), 29 of 79 concepts short of three questions after borrowing 41 (69 to write), the page transcribed again from the Spring 2027 outline first, since that decides which concepts it needs | Now: the nine papers |
-| 1b | **PCPA** (in beta: C6) | Bank written 23 Dec: 59 questions borrowed from 9 banks and 14 of its own, so every concept has three. Left: fact check the 14 and the 16 borrowed ones never checked | Now |
+| 1b | **PCPA** (in beta: C6) | Bank written 23 Dec: 59 questions borrowed from 9 banks and 14 of its own, so every concept has three. All 73 fact checked; `--check-beta PCPA` passes | ✅ 23 Dec |
 | 2 | **GI-101, GI-301, GI-302, GI-201** | 11 missing pages; about 396 published question placements to convert (the SOA's curated sets); 172 concepts short, 37 at best with borrowing | |
 | 3 | ILA-101, ILA-201I, ILA-201U, CP-351, CP-341, CP-312, GH-101, GH-201C, GH-201U, GH-301, CP-321, INV-101, RET-201, CFE-201 | 8 or fewer missing pages each, 61 in all; 827 placements | After D55 |
 | 4 | RET-301, RET-101, CFE-101, CP-311, INV-201 | 11 to 39 missing pages each; 211 placements | |

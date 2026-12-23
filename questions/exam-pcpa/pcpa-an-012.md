@@ -13,12 +13,15 @@ wiki_link:
 answer: "1D 2A 3E 4B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6fcd910171b43f5a85e47b547376040f0bb43c24a954681c990be574e404871a
-  sources: []
+  sources:
+    - "Few, Show Me the Numbers, 2nd ed., table of contents (publisher's PDF), ch.3 Differing Roles of Tables and Graphs, ch.6 Fundamental Variations of Graphs, sha256:e4e5b5ed484f452144ae85f18519c229f7a78a57daca05c9c5e03d108cc804cc — https://www.analyticspress.com/images/SMTN-TOC.pdf"
+    - "Few, Effectively Communicating Numbers (Perceptual Edge), tables for precise values; lines for the shape of a series; bars must include zero, sha256:4de4c11e00faec2ea5fb3f4f31e240908e8356808a0253938d268359144f3a4e — https://www.perceptualedge.com/articles/Whitepapers/Communicating_Numbers.pdf"
+    - "Few, Graph Selection Matrix, associated with Show Me the Numbers, time series: lines; correlation: scatter plot; nominal comparison: bars, never lines; distribution: histogram, sha256:0a5982767727892168d2a40008ac32c9f5509e9ffaffc83d947334e7337fc93f — https://www.perceptualedge.com/articles/misc/Graph_Selection_Matrix.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pcpa/pcpa-an-012.md

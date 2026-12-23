@@ -1,7 +1,7 @@
 # Concepts Without Review Questions
 
-> Generated 2026-12-19 by `scripts/generate_coverage_report.py` — edit the script, not this page.
-> **1437 of 3579 syllabus concept entries (40%)** have at least one question in their exam's own bank.
+> Generated 2026-12-23 by `scripts/generate_coverage_report.py` — edit the script, not this page.
+> **1453 of 3719 syllabus concept entries (39%)** have at least one question in their exam's own bank.
 
 A concept is a `[[link]]` inside an exam page's learning-objective callouts; it is covered when a question in that exam's bank lists it in `wiki_link:`. Off-syllabus questions and questions withheld for an open critical finding don't count. A concept also tagged in another exam's bank is marked — those are re-tagging gaps rather than missing questions. Generic terms (Insurer, Risk, Claim) will rarely be tagged and can be read past.
 
@@ -9,105 +9,106 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 | Exam | Bank (questions served) | Concepts covered | % | Objectives with no questions |
 |---|---|---|---|---|
-| [[VEE-MS (SOA)]] | none | 0 / 18 | 0% | 1 / 1 |
+| [[VEE-MS (SOA)]] | none | 0 / 21 | 0% | 1 / 1 |
 | [[VEE-ECON (SOA)]] | none | 0 / 1 | 0% | 1 / 1 |
 | [[VEE-AF (SOA)]] | none | 0 / 8 | 0% | 2 / 2 |
 | [[Exam P-1 (SOA)]] | `exam-p` (724) | 72 / 72 | 100% | 0 / 3 |
 | [[Exam FM-2 (SOA)]] | `exam-fm` (460) | 91 / 91 | 100% | 0 / 5 |
-| [[PAF (SOA)]] | none | 0 / 5 | 0% | 2 / 2 |
+| [[PAF (SOA)]] | none | 0 / 8 | 0% | 2 / 2 |
 | [[Exam FAM (SOA)]] | `exam-fam` (274) | 84 / 86 | 98% | 0 / 10 |
 | [[Exam SRM (SOA)]] | `exam-srm` (77) | 41 / 41 | 100% | 0 / 5 |
-| [[ASF (SOA)]] | none | 0 / 4 | 0% | 3 / 3 |
+| [[ASF (SOA)]] | none | 0 / 6 | 0% | 3 / 3 |
 | [[Exam PA (SOA)]] | `exam-pa` (37) | 23 / 27 | 85% | 0 / 5 |
 | [[Exam ALTAM (SOA)]] | `exam-altam` (94) | 62 / 64 | 97% | 0 / 7 |
 | [[Exam ASTAM (SOA)]] | `exam-astam` (62) | 56 / 58 | 97% | 0 / 6 |
 | [[ATPA (SOA)]] | `exam-atpa` (51) | 30 / 31 | 97% | 0 / 4 |
-| [[FAP (SOA)]] | none | 0 / 27 | 0% | 5 / 5 |
-| [[APC (SOA)]] | none | 0 / 1 | 0% | 2 / 2 |
-| [[Exam CFE-101 (SOA)]] | none | 0 / 31 | 0% | 3 / 3 |
+| [[FAP (SOA)]] | none | 0 / 30 | 0% | 5 / 5 |
+| [[APC (SOA)]] | none | 0 / 4 | 0% | 2 / 2 |
+| [[Exam CFE-101 (SOA)]] | none | 0 / 32 | 0% | 3 / 3 |
 | [[Exam CFE-201 (SOA)]] | none | 0 / 12 | 0% | 4 / 4 |
 | [[Exam CP-311 (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
-| [[Exam CP-312 (SOA)]] | none | 0 / 11 | 0% | 3 / 3 |
-| [[Exam CP-321 (SOA)]] | none | 0 / 40 | 0% | 6 / 6 |
+| [[Exam CP-312 (SOA)]] | none | 0 / 13 | 0% | 3 / 3 |
+| [[Exam CP-321 (SOA)]] | none | 0 / 41 | 0% | 6 / 6 |
 | [[Exam CP-341 (SOA)]] | none | 0 / 23 | 0% | 4 / 4 |
-| [[Exam CP-351 (SOA)]] | none | 0 / 18 | 0% | 3 / 3 |
+| [[Exam CP-351 (SOA)]] | none | 0 / 19 | 0% | 3 / 3 |
 | [[Exam GH-101 (SOA)]] | none | 0 / 18 | 0% | 4 / 4 |
-| [[Exam GH-201C (SOA)]] | none | 0 / 20 | 0% | 5 / 5 |
-| [[Exam GH-201U (SOA)]] | none | 0 / 23 | 0% | 5 / 5 |
+| [[Exam GH-201C (SOA)]] | none | 0 / 21 | 0% | 5 / 5 |
+| [[Exam GH-201U (SOA)]] | none | 0 / 27 | 0% | 5 / 5 |
 | [[Exam GH-301 (SOA)]] | none | 0 / 17 | 0% | 6 / 6 |
-| [[Exam GI-101 (SOA)]] | none | 0 / 49 | 0% | 7 / 7 |
-| [[Exam GI-201 (SOA)]] | none | 0 / 49 | 0% | 7 / 7 |
-| [[Exam GI-301 (SOA)]] | none | 0 / 34 | 0% | 8 / 8 |
-| [[Exam GI-302 (SOA)]] | none | 0 / 38 | 0% | 4 / 4 |
-| [[Exam ILA-101 (SOA)]] | none | 0 / 34 | 0% | 5 / 5 |
-| [[Exam ILA-201I (SOA)]] | none | 0 / 19 | 0% | 4 / 4 |
-| [[Exam ILA-201U (SOA)]] | none | 0 / 25 | 0% | 4 / 4 |
+| [[Exam GI-101 (SOA)]] | none | 0 / 50 | 0% | 7 / 7 |
+| [[Exam GI-201 (SOA)]] | none | 0 / 53 | 0% | 7 / 7 |
+| [[Exam GI-301 (SOA)]] | none | 0 / 35 | 0% | 8 / 8 |
+| [[Exam GI-302 (SOA)]] | none | 0 / 39 | 0% | 4 / 4 |
+| [[Exam ILA-101 (SOA)]] | none | 0 / 38 | 0% | 5 / 5 |
+| [[Exam ILA-201I (SOA)]] | none | 0 / 22 | 0% | 4 / 4 |
+| [[Exam ILA-201U (SOA)]] | none | 0 / 30 | 0% | 4 / 4 |
 | [[Exam INV-101 (SOA)]] | none | 0 / 24 | 0% | 3 / 3 |
-| [[Exam INV-201 (SOA)]] | none | 0 / 35 | 0% | 3 / 3 |
+| [[Exam INV-201 (SOA)]] | none | 0 / 36 | 0% | 3 / 3 |
 | [[Exam RET-101 (SOA)]] | none | 0 / 28 | 0% | 4 / 4 |
 | [[Exam RET-201 (SOA)]] | none | 0 / 21 | 0% | 5 / 5 |
 | [[Exam RET-301 (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
-| [[DMAC (SOA)]] | none | 0 / 2 | 0% | 4 / 4 |
-| [[FAC (SOA)]] | none | 0 / 1 | 0% | 1 / 1 |
+| [[DMAC (SOA)]] | none | 0 / 5 | 0% | 5 / 5 |
+| [[FAC (SOA)]] | none | 0 / 8 | 0% | 2 / 2 |
 | [[Exam MAS-I (CAS)]] | `exam-mas-i` (289) | 178 / 178 | 100% | 0 / 3 |
 | [[Exam MAS-II (CAS)]] | `exam-mas-ii` (134) | 100 / 102 | 98% | 0 / 4 |
 | [[DISC-DA (CAS)]] | `exam-disc-da` (70) | 42 / 42 | 100% | 0 / 10 |
 | [[DISC-RM (CAS)]] | `exam-disc-rm` (144) | 65 / 65 | 100% | 0 / 15 |
 | [[DISC-IA (CAS)]] | `exam-disc-ia` (221) | 97 / 97 | 100% | 0 / 16 |
-| [[Exam 5 (CAS)]] | `exam-5` (359) | 136 / 138 | 99% | 0 / 2 |
+| [[Exam 5 (CAS)]] | `exam-5` (359) | 138 / 143 | 97% | 0 / 2 |
 | [[Exam PCPA (CAS)]] | none | 0 / 30 | 0% | 3 / 3 |
 | [[Exam 6C (CAS)]] | `exam-6c` (340) | 159 / 159 | 100% | 0 / 3 |
-| [[Exam 6U (CAS)]] | `exam-6u` (372) | 47 / 79 | 59% | 0 / 4 |
-| [[Exam 6I (CAS)]] | none | 0 / 36 | 0% | 5 / 5 |
-| [[Exam 6T (CAS)]] | none | 0 / 2 | 0% | 2 / 2 |
-| [[COP (CAS)]] | none | 0 / 2 | 0% | 2 / 2 |
-| [[Exam 7 (CAS)]] | `exam-7` (124) | 26 / 29 | 90% | 0 / 1 |
+| [[Exam 6U (CAS)]] | `exam-6u` (372) | 52 / 87 | 60% | 0 / 4 |
+| [[Exam 6I (CAS)]] | none | 0 / 38 | 0% | 5 / 5 |
+| [[Exam 6T (CAS)]] | none | 0 / 4 | 0% | 2 / 2 |
+| [[COP (CAS)]] | none | 0 / 9 | 0% | 5 / 5 |
+| [[Exam 7 (CAS)]] | `exam-7` (124) | 34 / 43 | 79% | 0 / 1 |
 | [[Exam 8 (CAS)]] | `exam-8` (136) | 39 / 39 | 100% | 0 / 2 |
-| [[Exam 9 (CAS)]] | `exam-9` (101) | 65 / 66 | 98% | 0 / 4 |
-| [[ACIA-M1 (CIA)]] | none | 0 / 29 | 0% | 3 / 3 |
-| [[ACIA-M2 (CIA)]] | none | 0 / 22 | 0% | 2 / 2 |
-| [[Exam ACIA-CAPSTONE (CIA)]] | none | 0 / 346 | 0% | 5 / 5 |
-| [[PC-M1 (CIA)]] | none | 0 / 44 | 0% | 15 / 15 |
-| [[PC-M2 (CIA)]] | none | 0 / 21 | 0% | 14 / 14 |
-| [[Exam F1PC (CIA)]] | `exam-f1pc` (10) | 24 / 54 | 44% | 1 / 9 |
+| [[Exam 9 (CAS)]] | `exam-9` (101) | 66 / 71 | 93% | 0 / 4 |
+| [[ACIA-M1 (CIA)]] | none | 0 / 33 | 0% | 3 / 3 |
+| [[ACIA-M2 (CIA)]] | none | 0 / 23 | 0% | 2 / 2 |
+| [[Exam ACIA-CAPSTONE (CIA)]] | none | 0 / 347 | 0% | 5 / 5 |
+| [[PC-M1 (CIA)]] | none | 0 / 48 | 0% | 16 / 16 |
+| [[PC-M2 (CIA)]] | none | 0 / 24 | 0% | 15 / 15 |
+| [[Exam F1PC (CIA)]] | `exam-f1pc` (10) | 24 / 55 | 44% | 1 / 9 |
 | [[Exam F2PC (CIA)]] | none | 0 / 76 | 0% | 6 / 6 |
 | [[Exam F3PC (CIA)]] | none | 0 / 37 | 0% | 7 / 7 |
-| [[ILA-M1 (CIA)]] | none | 0 / 55 | 0% | 10 / 10 |
-| [[ILA-M2 (CIA)]] | none | 0 / 34 | 0% | 6 / 6 |
-| [[Exam F1ILA (CIA)]] | none | 0 / 48 | 0% | 7 / 7 |
-| [[Exam F2ILA (CIA)]] | none | 0 / 40 | 0% | 6 / 6 |
+| [[ILA-M1 (CIA)]] | none | 0 / 60 | 0% | 10 / 10 |
+| [[ILA-M2 (CIA)]] | none | 0 / 35 | 0% | 6 / 6 |
+| [[Exam F1ILA (CIA)]] | none | 0 / 49 | 0% | 7 / 7 |
+| [[Exam F2ILA (CIA)]] | none | 0 / 42 | 0% | 6 / 6 |
 | [[Exam F3ILA (CIA)]] | none | 0 / 48 | 0% | 8 / 8 |
-| [[GB-M1 (CIA)]] | none | 0 / 39 | 0% | 9 / 9 |
-| [[GB-M2 (CIA)]] | none | 0 / 33 | 0% | 7 / 7 |
-| [[Exam F1GB (CIA)]] | none | 0 / 22 | 0% | 8 / 8 |
-| [[Exam F2GB (CIA)]] | none | 0 / 20 | 0% | 6 / 6 |
+| [[GB-M1 (CIA)]] | none | 0 / 42 | 0% | 9 / 9 |
+| [[GB-M2 (CIA)]] | none | 0 / 34 | 0% | 7 / 7 |
+| [[Exam F1GB (CIA)]] | none | 0 / 23 | 0% | 8 / 8 |
+| [[Exam F2GB (CIA)]] | none | 0 / 22 | 0% | 6 / 6 |
 | [[Exam F3GB (CIA)]] | none | 0 / 30 | 0% | 7 / 7 |
-| [[RET-M1 (CIA)]] | none | 0 / 37 | 0% | 9 / 9 |
+| [[RET-M1 (CIA)]] | none | 0 / 41 | 0% | 9 / 9 |
 | [[RET-M2 (CIA)]] | none | 0 / 21 | 0% | 5 / 5 |
 | [[Exam F1RET (CIA)]] | none | 0 / 33 | 0% | 5 / 5 |
 | [[Exam F2RET (CIA)]] | none | 0 / 20 | 0% | 5 / 5 |
-| [[Exam F3RET (CIA)]] | none | 0 / 39 | 0% | 7 / 7 |
-| [[FIE-M1 (CIA)]] | none | 0 / 60 | 0% | 11 / 11 |
+| [[Exam F3RET (CIA)]] | none | 0 / 40 | 0% | 7 / 7 |
+| [[FIE-M1 (CIA)]] | none | 0 / 64 | 0% | 11 / 11 |
 | [[FIE-M2 (CIA)]] | none | 0 / 34 | 0% | 6 / 6 |
-| [[Exam F1FIE (CIA)]] | none | 0 / 38 | 0% | 6 / 6 |
-| [[Exam F2FIE (CIA)]] | none | 0 / 40 | 0% | 8 / 8 |
-| [[Exam F3FIE (CIA)]] | none | 0 / 38 | 0% | 7 / 7 |
-| [[Exam F3BNK (CIA)]] | none | 0 / 25 | 0% | 5 / 5 |
-| **Total** | | **1437 / 3579** | **40%** | |
+| [[Exam F1FIE (CIA)]] | none | 0 / 39 | 0% | 6 / 6 |
+| [[Exam F2FIE (CIA)]] | none | 0 / 41 | 0% | 8 / 8 |
+| [[Exam F3FIE (CIA)]] | none | 0 / 39 | 0% | 7 / 7 |
+| [[Exam F3BNK (CIA)]] | none | 0 / 26 | 0% | 5 / 5 |
+| **Total** | | **1453 / 3719** | **39%** | |
 
-139 concept pages are linked from no exam's learning objectives and are not counted.
+135 concept pages are linked from no exam's learning objectives and are not counted.
 
 ---
 
 ## VEE-MS (SOA)
 
-*No question bank yet — all 18 syllabus concepts are uncovered.*
+*No question bank yet — all 21 syllabus concepts are uncovered.*
 
 ### Mathematical Statistics
 
-*18 of 18 uncovered — **no questions at all***
+*21 of 21 uncovered — **no questions at all***
 
 - [[Random Sample]]
+- [[Statistical Inference]]
 - [[Sampling Distribution]]
 - [[Parameter Estimation]]
 - [[Estimator]]
@@ -124,6 +125,8 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Type I Error]]
 - [[Power of a Test]]
 - [[Likelihood Ratio Test]]
+- [[Information Criteria]]
+- [[Contingency Table]]
 - [[Chi-Square Goodness-of-Fit Test]]
 
 ## VEE-ECON (SOA)
@@ -168,22 +171,25 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## PAF (SOA)
 
-*No question bank yet — all 5 syllabus concepts are uncovered.*
+*No question bank yet — all 8 syllabus concepts are uncovered.*
 
 ### Role of the Professional Actuary
 
-*1 of 1 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Actuary]]
+- [[Code of Professional Conduct]]
+- [[Professionalism]]
 
 ### What Actuaries Do
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Actuary]]
 - [[Risk]]
 - [[Stakeholder]]
 - [[Risk Management]]
+- [[Actuarial Control Cycle]]
 - [[Actuarial Communication]]
 
 ## Exam FAM (SOA)
@@ -208,26 +214,29 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## ASF (SOA)
 
-*No question bank yet — all 4 syllabus concepts are uncovered.*
+*No question bank yet — all 6 syllabus concepts are uncovered.*
 
 ### How We Do Our Work
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Actuarial Control Cycle]]
 - [[Actuarial Communication]]
 
 ### External Forces
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Risk]]
+- [[Actuarial Control Cycle]]
 
 ### Actuarial Solutions
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Actuarial Assumptions]]
+- [[Actuary]]
 - [[Model Validation]]
+- [[Actuarial Assumptions]]
 
 ## Exam PA (SOA)
 
@@ -297,20 +306,22 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## FAP (SOA)
 
-*No question bank yet — all 27 syllabus concepts are uncovered.*
+*No question bank yet — all 30 syllabus concepts are uncovered.*
 
-### FAP Risk in Actuarial Problems
+### Risk in Actuarial Problems
 
-*9 of 9 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Risk Identification]]
+- [[Actuarial Control Cycle]]
 - [[Risk Management]]
 - [[Risk Transfer]]
 - [[Asset-Liability Management]]
 - [[Risk Measure]]
 - [[Regulatory Capital]]
 - [[Actuarial Communication]]
+- [[Presentation Skills]]
 - [[Actuarial Standards of Practice]]
 
 ### Designing and Pricing an Actuarial Solution
@@ -324,11 +335,12 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Model Selection and Solution Design
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Insurance Pricing]]
 - [[Reserve]]
 - [[Funding]]
+- [[Actuarial Control Cycle]]
 - [[Model Selection]]
 - [[Reserve Adequacy]]
 - [[Data Quality]]
@@ -350,8 +362,10 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Monitoring Results
 
-*4 of 4 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
+- [[Actuarial Control Cycle]]
+- [[Monitoring Results]]
 - [[Data Validation]]
 - [[Experience Study]]
 - [[Actual vs Expected Analysis]]
@@ -359,23 +373,29 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## APC (SOA)
 
-*No question bank yet — all 1 syllabus concepts are uncovered.*
+*No question bank yet — all 4 syllabus concepts are uncovered.*
 
 ### E-Learning Module
 
-*1 of 1 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Code of Professional Conduct]]
 - [[Actuarial Standards of Practice]]
+- [[Professional Ethics]]
+- [[Legal Liability]]
 
 ### Case Discussion
 
-*1 of 1 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Professional Ethics]]
+- [[Code of Professional Conduct]]
 - [[Actuarial Standards of Practice]]
+- [[Legal Liability]]
 
 ## Exam CFE-101 (SOA)
 
-*No question bank yet — all 31 syllabus concepts are uncovered.*
+*No question bank yet — all 32 syllabus concepts are uncovered.*
 
 ### Enterprise Risk Management Foundations {24–40%}
 
@@ -388,7 +408,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Risk Analysis and Evaluation {23–39%}
 
-*14 of 14 uncovered — **no questions at all***
+*15 of 15 uncovered — **no questions at all***
 
 - [[Risk Taxonomies]]
 - [[Risk Identification]]
@@ -398,6 +418,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Income Statement]]
 - [[Risk Measure]]
 - [[Risk Diversification]]
+- [[Scenario Analysis]]
 - [[Stress Testing]]
 - [[Concentration Risk]]
 - [[Compounding Risk]]
@@ -499,11 +520,11 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam CP-312 (SOA)
 
-*No question bank yet — all 11 syllabus concepts are uncovered.*
+*No question bank yet — all 13 syllabus concepts are uncovered.*
 
 ### Cash Flow Models for Long-Term Insurance Business {35–50%}
 
-*7 of 7 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Cash Flow]]
 - [[Long-Term Insurance Coverage]]
@@ -511,15 +532,18 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Multi-State Model]]
 - [[Equity-Linked Insurance]]
 - [[Indexed Annuity]]
+- [[Nested Stochastic Model]]
 - [[Model Validation]]
+- [[Model Efficiency]]
 
 ### Other types of Models for Financial Business {30–45%}
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Economic Scenario Generator]]
 - [[Market Risk]]
 - [[Model Validation]]
+- [[Model Efficiency]]
 
 ### Model Governance {15–25%}
 
@@ -531,7 +555,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam CP-321 (SOA)
 
-*No question bank yet — all 40 syllabus concepts are uncovered.*
+*No question bank yet — all 41 syllabus concepts are uncovered.*
 
 ### Plan and Product Provisions {5–15%}
 
@@ -564,7 +588,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Reserving {15–25%}
 
-*12 of 12 uncovered — **no questions at all***
+*13 of 13 uncovered — **no questions at all***
 
 - [[Valuation Principle]]
 - [[Long-Term Insurance Coverage]]
@@ -573,6 +597,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Premium Deficiency]]
 - [[Claim Reserve]]
 - [[IBNR]]
+- [[Completion Factor Method]]
 - [[Trend]]
 - [[Seasonality]]
 - [[Claims Processing Changes]]
@@ -663,7 +688,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam CP-351 (SOA)
 
-*No question bank yet — all 18 syllabus concepts are uncovered.*
+*No question bank yet — all 19 syllabus concepts are uncovered.*
 
 ### Objectives of Asset Liability Management {5–20%}
 
@@ -686,7 +711,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Tools and Strategies to Manage ALM Risks {40–60%}
 
-*11 of 11 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
 - [[ALM Risk]]
 - [[Asset Allocation]]
@@ -694,6 +719,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Long-Tail Liability]]
 - [[Interest Rate Risk]]
 - [[Stress Testing]]
+- [[Scenario Analysis]]
 - [[Model Risk]]
 - [[Parameter Risk]]
 - [[Market Risk]]
@@ -744,15 +770,16 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam GH-201C (SOA)
 
-*No question bank yet — all 20 syllabus concepts are uncovered.*
+*No question bank yet — all 21 syllabus concepts are uncovered.*
 
 ### Reserving {15–30%}
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Valuation Principle]]
 - [[Group Health Insurance]]
 - [[Claim Reserve]]
+- [[Completion Factor Method]]
 - [[Trend]]
 - [[Seasonality]]
 - [[Claims Processing Changes]]
@@ -795,16 +822,17 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam GH-201U (SOA)
 
-*No question bank yet — all 23 syllabus concepts are uncovered.*
+*No question bank yet — all 27 syllabus concepts are uncovered.*
 
 ### Reserving {30–40%}
 
-*9 of 9 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Valuation Principle]]
 - [[Short-Term Insurance Coverage]]
 - [[Group Health Insurance]]
 - [[Claim Reserve]]
+- [[Completion Factor Method]]
 - [[Trend]]
 - [[Seasonality]]
 - [[Claims Processing Changes]]
@@ -825,16 +853,19 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Regulation {15–25%}
 
-*2 of 2 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Plan Sponsor]]
 - [[State and Federal Insurance Regulation]]
+- [[ERISA]]
+- [[HIPAA]]
 
 ### Government Programs {10–20%}
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Medicare]]
+- [[Rate Filing]]
 - [[Medicaid]]
 - [[Affordable Care Act]]
 
@@ -903,13 +934,14 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam GI-101 (SOA)
 
-*No question bank yet — all 49 syllabus concepts are uncovered.*
+*No question bank yet — all 50 syllabus concepts are uncovered.*
 
 ### Introduction and Key Considerations {0–6%}
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Professional Responsibilities of the Actuary]]
+- [[Actuarial Control Cycle]]
 - [[Ultimate Loss]]
 - [[Data Quality]]
 - [[Homogeneity]]
@@ -1003,11 +1035,11 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam GI-201 (SOA)
 
-*No question bank yet — all 49 syllabus concepts are uncovered.*
+*No question bank yet — all 53 syllabus concepts are uncovered.*
 
 ### General Insurance Company Operations {5–10%}
 
-*11 of 11 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
 - [[Insurer]]
 - [[Insurance Distribution Systems]]
@@ -1017,22 +1049,25 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk Control]]
 - [[Premium Audit]]
 - [[Insurance Risk]]
+- [[Peril]]
 - [[Types of Reinsurance]]
 - [[Insurance-Linked Securities]]
 - [[International Insurance]]
 
 ### Regulatory Environment {20–32%}
 
-*9 of 9 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Insurance Regulation]]
 - [[Solvency]]
 - [[Solvency Regulation]]
 - [[Unfair Discrimination]]
 - [[Usage-Based Insurance]]
+- [[Telematics]]
 - [[Government and Industry Insurance Programs]]
 - [[Credit-Based Insurance Scoring]]
 - [[Price Optimization]]
+- [[Captive Insurance Company]]
 - [[Reinsurance]]
 
 ### Legal Environment {15–25%}
@@ -1081,9 +1116,10 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Responsibilities of the Actuary {5–10%}
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Actuarial Standards of Practice]]
+- [[Principles of Professionalism]]
 - [[International Actuarial Association]]
 - [[Statement of Actuarial Opinion]]
 - [[Appointed Actuary]]
@@ -1091,7 +1127,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam GI-301 (SOA)
 
-*No question bank yet — all 34 syllabus concepts are uncovered.*
+*No question bank yet — all 35 syllabus concepts are uncovered.*
 
 ### Stochastic Reserving {15–25%}
 
@@ -1133,9 +1169,10 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Monitoring Results {0–10%}
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Actual vs Expected Analysis]]
+- [[Monitoring Results]]
 
 ### Specialized Ratemaking Topics {25–35%}
 
@@ -1173,7 +1210,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam GI-302 (SOA)
 
-*No question bank yet — all 38 syllabus concepts are uncovered.*
+*No question bank yet — all 39 syllabus concepts are uncovered.*
 
 ### U.S. General Insurance Products and Coverages {5–10%}
 
@@ -1200,10 +1237,11 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### U.S. General Insurance Regulation {5–20%}
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[State and Federal Insurance Regulation]]
 - [[Insurance Regulator]]
+- [[National Association of Insurance Commissioners]]
 - [[Insurance Licensing]]
 - [[Insurance Producer]]
 - [[Solvency]]
@@ -1235,17 +1273,18 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam ILA-101 (SOA)
 
-*No question bank yet — all 34 syllabus concepts are uncovered.*
+*No question bank yet — all 38 syllabus concepts are uncovered.*
 
 ### Individual Life and Annuity Product Design and Pricing {15–25%}
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Life Insurance]]
 - [[Annuity Contract]]
 - [[Profit Testing]]
 - [[Internal Rate of Return]]
 - [[Embedded Value]]
+- [[Return on Equity]]
 - [[Nonforfeiture Benefit]]
 
 ### Assumption Development and Experience Studies {15–25%}
@@ -1265,18 +1304,19 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Product Management {15–25%}
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Life Insurance Distribution]]
 - [[Underwriting]]
 - [[Policyholder Taxation]]
 - [[Life Insurance]]
 - [[Annuity Contract]]
+- [[Non-Guaranteed Element]]
 - [[Interest Rate Risk]]
 
 ### Introduction to Life and Annuity Valuation Concepts {15–25%}
 
-*9 of 9 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Valuation]]
 - [[Statutory Accounting Principles]]
@@ -1287,10 +1327,11 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Deferred Acquisition Cost]]
 - [[IFRS 17]]
 - [[Reserve]]
+- [[Capital Management]]
 
 ### Introduction to Assets and Risk Management {15–25%}
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Life Insurance]]
 - [[Annuity Contract]]
@@ -1298,12 +1339,13 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Cash Flow Matching]]
 - [[Immunization]]
 - [[Redington Immunization]]
+- [[Asset Segmentation]]
 - [[Embedded Option]]
 - [[Reinsurance Transaction]]
 
 ## Exam ILA-201I (SOA)
 
-*No question bank yet — all 19 syllabus concepts are uncovered.*
+*No question bank yet — all 22 syllabus concepts are uncovered.*
 
 ### International Financial Reporting Requirements {40–50%}
 
@@ -1317,18 +1359,21 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Capital Management {20–30%}
 
-*3 of 3 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Regulatory Capital]]
+- [[Capital Management]]
 - [[Life Insurance Company]]
+- [[Capital Adequacy]]
 - [[Economic Capital]]
 
 ### Management and Evaluation of Life Insurance Risks {10–15%}
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Insurance Risk]]
 - [[Risk Diversification]]
+- [[Mortality Risk]]
 - [[Longevity Risk]]
 - [[Rating Agency]]
 - [[Life Insurance Company]]
@@ -1349,7 +1394,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam ILA-201U (SOA)
 
-*No question bank yet — all 25 syllabus concepts are uncovered.*
+*No question bank yet — all 30 syllabus concepts are uncovered.*
 
 ### U.S. Financial Reporting Requirements {50–60%}
 
@@ -1369,34 +1414,39 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Capital Management {5–20%}
 
-*4 of 4 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
+- [[Capital Management]]
 - [[Life Insurance Company]]
 - [[State and Federal Insurance Regulation]]
 - [[Regulatory Capital]]
 - [[Economic Capital]]
+- [[Capital Adequacy]]
 
 ### Management and Evaluation of Life Insurance Risks {5–20%}
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Insurance Risk]]
 - [[Risk Diversification]]
 - [[Rating Agency]]
 - [[Risk Management]]
+- [[Mortality Risk]]
 - [[Longevity Risk]]
 - [[Life Insurance Company]]
 - [[ORSA]]
 
 ### Advanced Product Management {15–25%}
 
-*6 of 6 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[In-Force Management]]
 - [[Annuity Contract]]
+- [[Non-Guaranteed Element]]
 - [[Policyholder Dividend]]
 - [[Economic Value]]
 - [[Embedded Value]]
+- [[Tax Reserve]]
 - [[Life Insurance Company Taxation]]
 
 ## Exam INV-101 (SOA)
@@ -1444,7 +1494,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam INV-201 (SOA)
 
-*No question bank yet — all 35 syllabus concepts are uncovered.*
+*No question bank yet — all 36 syllabus concepts are uncovered.*
 
 ### Key Types of Derivatives {5–15%}
 
@@ -1481,7 +1531,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Applications and Risks of Derivatives {30–50%}
 
-*12 of 12 uncovered — **no questions at all***
+*13 of 13 uncovered — **no questions at all***
 
 - [[Option Greeks]]
 - [[Delta Hedging]]
@@ -1493,6 +1543,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Equity-Linked Insurance]]
 - [[Interest Rate Risk]]
 - [[Dynamic Policyholder Behavior]]
+- [[Mortality Risk]]
 - [[Operational Risk]]
 - [[Target Volatility Fund]]
 
@@ -1657,40 +1708,66 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## DMAC (SOA)
 
-*No question bank yet — all 2 syllabus concepts are uncovered.*
+*No question bank yet — all 5 syllabus concepts are uncovered.*
 
 ### Integrated Decision-Making Process
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Decision-Making]]
+- [[Communication Skills]]
 
 ### Build Team
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Communication Skills]]
 - [[Decision-Making]]
 
 ### Investigate Options
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Communication Skills]]
 - [[Decision-Making]]
 
 ### Make Decision
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Stakeholder]]
+- [[Communication Skills]]
+
+### Implement Decision
+
+*3 of 3 uncovered — **no questions at all***
+
+- [[Actuarial Control Cycle]]
+- [[Monitoring Results]]
+- [[Communication Skills]]
 
 ## FAC (SOA)
 
-*No question bank yet — all 1 syllabus concepts are uncovered.*
+*No question bank yet — all 8 syllabus concepts are uncovered.*
+
+### E-Learning Module
+
+*6 of 6 uncovered — **no questions at all***
+
+- [[Professionalism]]
+- [[Legal Duty]]
+- [[Code of Professional Conduct]]
+- [[Professional Ethics]]
+- [[Communication Skills]]
+- [[Presentation Skills]]
 
 ### Synchronous Meeting
 
-*1 of 1 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Professional Ethics]]
+- [[Presentation Skills]]
+- [[Business Case]]
 - [[Stakeholder]]
 
 ## Exam MAS-I (CAS)
@@ -1722,7 +1799,15 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam 5 (CAS)
 
-*2 of 138 syllabus concepts have no question in `questions/exam-5/`.*
+*5 of 143 syllabus concepts have no question in `questions/exam-5/`.*
+
+### A. Ratemaking {45–55%}
+
+*3 of 85 uncovered*
+
+- [[Bayesian Credibility]] — tagged in another bank (10)
+- [[Loss Cost]] — tagged in another bank (10)
+- [[Deviance]] — tagged in another bank (15)
 
 ### B. Estimating Claim Liabilities (Reserving) {45–55%}
 
@@ -1789,67 +1874,69 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam 6U (CAS)
 
-*32 of 79 syllabus concepts have no question in `questions/exam-6u/`.*
+*35 of 87 syllabus concepts have no question in `questions/exam-6u/`.*
 
 ### A. United States Laws and Regulations {10–20%}
 
-*15 of 30 uncovered*
+*18 of 37 uncovered*
 
 - [[Insurance Regulator]] — tagged in another bank (6)
 - [[Tort Law]] — tagged in another bank (12)
-- [[History of Solvency Regulation]]
 - [[Sarbanes-Oxley]]
+- [[National Association of Insurance Commissioners]]
+- [[Receivership]]
+- [[History of Solvency Regulation]]
 - [[Specialized Insurance Topics]]
+- [[Captive Insurance Company]]
 - [[Emerging Regulatory Issues]]
 - [[Predictive Analytics]] — tagged in another bank (10)
 - [[Tort Litigation]] — tagged in another bank (23)
 - [[Tort Reform]] — tagged in another bank (24)
-- [[Nuclear Verdicts]] — tagged in another bank (1)
 - [[Class Action]] — tagged in another bank (4)
 - [[Litigation Costs]]
+- [[Nuclear Verdicts]] — tagged in another bank (1)
 - [[Latent Liability]]
 - [[Mass Tort]] — tagged in another bank (4)
 - [[Insurance Industry]] — tagged in another bank (1)
 
 ### B. Government Programs {5–15%}
 
-*2 of 11 uncovered*
+*2 of 12 uncovered*
 
 - [[Florida Hurricane Catastrophe Fund]]
 - [[Voluntary Private Insurance Market]] — tagged in another bank (4)
 
 ### C. Financial Reporting and Professional Responsibilities of the Actuary {60–75%}
 
-*13 of 32 uncovered*
+*13 of 35 uncovered*
 
-- [[Appointed Actuary Responsibilities]] — tagged in another bank (2)
 - [[American Academy of Actuaries]]
 - [[Financial Statements]] — tagged in another bank (4)
 - [[Cash Flow Statement]]
-- [[Annual Statement Schedules]]
 - [[Financial Health]] — tagged in another bank (16)
 - [[Insurer]] — tagged in another bank (10)
+- [[Annual Statement Schedules]]
 - [[Accounting Standards]] — tagged in another bank (2)
 - [[Professional Responsibilities of the Actuary]] — tagged in another bank (3)
 - [[Insurance Regulator]] — tagged in another bank (6)
 - [[Insurance Legislation]] — tagged in another bank (9)
 - [[Financial Reporting]] — tagged in another bank (2)
+- [[Appointed Actuary Responsibilities]] — tagged in another bank (2)
 - [[SAO Language]]
 
 ### D. Reinsurance Accounting Principles {5–10%}
 
-*6 of 12 uncovered*
+*5 of 11 uncovered*
 
-- [[Financial Statements]] — tagged in another bank (4)
-- [[Reinsurance Strategy]]
 - [[Insurance Accounting]] — tagged in another bank (1)
+- [[Reinsurance Strategy]]
+- [[Financial Statements]] — tagged in another bank (4)
 - [[Key Financial Measures]] — tagged in another bank (9)
 - [[Financial Health]] — tagged in another bank (16)
-- [[Insurer]] — tagged in another bank (10)
 
 ## Exam 6I (CAS)
 
-*No question bank yet — all 36 syllabus concepts are uncovered.*
+*No question bank yet — all 38 syllabus concepts are uncovered.*
 
 ### A. Regulation of Insurance {15–20%}
 
@@ -1870,9 +1957,10 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### B. Solvency {15–25%}
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Solvency]]
+- [[Capital Adequacy]]
 - [[Solvency Regulation]]
 - [[ORSA]]
 - [[Enterprise Risk Management]]
@@ -1910,7 +1998,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### E. Professional Responsibilities of the Actuary in Financial Reporting {10–20%}
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Professional Responsibilities of the Actuary]]
 - [[Insurance Law]]
@@ -1919,26 +2007,41 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Insurer]]
 - [[Statement of Actuarial Opinion]]
 - [[Financial Statements]]
+- [[Principles of Professionalism]]
 
 ## Exam 6T (CAS)
 
-*No question bank yet — all 2 syllabus concepts are uncovered.*
+*No question bank yet — all 4 syllabus concepts are uncovered.*
 
 ### AICT Exam 6GA3 — Actuarial Standard of Practice and Accounting
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Taiwan Actuarial Standards of Practice]]
 - [[Insurance Accounting]]
 
 ### AICT Exam 6GB3 — Insurance Regulations and Discipline
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Insurance Regulation]]
+- [[Insurance Discipline]]
 
 ## COP (CAS)
 
-*No question bank yet — all 2 syllabus concepts are uncovered.*
+*No question bank yet — all 9 syllabus concepts are uncovered.*
+
+### Learning Objectives
+
+*7 of 7 uncovered — **no questions at all***
+
+- [[Code of Professional Conduct]]
+- [[Actuarial Profession]]
+- [[Actuarial Standards of Practice]]
+- [[Communication Skills]]
+- [[Bias in Actuarial Practice]]
+- [[Actuarial Discipline]]
+- [[Continuing Education]]
 
 ### E-Modules
 
@@ -1946,23 +2049,42 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Actuarial Standards of Practice]]
 
-### The Course
+### Communication Skills
 
 *1 of 1 uncovered — **no questions at all***
 
+- [[Communication Skills]]
+
+### Pre-Readings
+
+*1 of 1 uncovered — **no questions at all***
+
+- [[Professionalism]]
+
+### The Course
+
+*2 of 2 uncovered — **no questions at all***
+
 - [[American Academy of Actuaries]]
+- [[Code of Professional Conduct]]
 
 ## Exam 7 (CAS)
 
-*3 of 29 syllabus concepts have no question in `questions/exam-7/`.*
+*9 of 43 syllabus concepts have no question in `questions/exam-7/`.*
 
 ### A. Estimation of Claims Liabilities {100%}
 
-*3 of 29 uncovered*
+*9 of 43 uncovered*
 
 - [[Actuarial Principles]]
 - [[Actuarial Standards of Practice]] — tagged in another bank (4)
 - [[Risk Transfer]] — tagged in another bank (20)
+- [[Actual vs Expected Analysis]] — tagged in another bank (10)
+- [[Kolmogorov-Smirnov Test]] — tagged in another bank (4)
+- [[Box Plot]] — tagged in another bank (8)
+- [[Histogram]] — tagged in another bank (7)
+- [[Ceded Losses]] — tagged in another bank (2)
+- [[Gross Losses]] — tagged in another bank (4)
 
 ## Exam 8 (CAS)
 
@@ -1970,24 +2092,39 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam 9 (CAS)
 
-*1 of 66 syllabus concepts have no question in `questions/exam-9/`.*
+*5 of 71 syllabus concepts have no question in `questions/exam-9/`.*
 
 ### A. Catastrophe and Reinsurance {25–35%}
 
-*1 of 24 uncovered*
+*2 of 26 uncovered*
 
 - [[Insurance Portfolio]] — tagged in another bank (1)
+- [[Return Period]]
+
+### C. Financial Risk Management (FRM) {20–30%}
+
+*2 of 24 uncovered*
+
+- [[Risk Margin]] — tagged in another bank (18)
+- [[Franchise Value]]
+
+### D. Enterprise Risk Management (ERM) {15–25%}
+
+*1 of 15 uncovered*
+
+- [[Key Risk Indicator]] — tagged in another bank (1)
 
 ## ACIA-M1 (CIA)
 
-*No question bank yet — all 29 syllabus concepts are uncovered.*
+*No question bank yet — all 33 syllabus concepts are uncovered.*
 
 ### A. Introduction and actuarial communications
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Actuarial Communication]]
 - [[Actuary]]
+- [[Actuarial Profession]]
 - [[Data Visualization]]
 
 ### B. The actuarial environment
@@ -2014,9 +2151,12 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### C. Actuarial work
 
-*10 of 10 uncovered — **no questions at all***
+*13 of 13 uncovered — **no questions at all***
 
+- [[Actuarial Control Cycle]]
 - [[Decision-Making]]
+- [[Professional Ethics]]
+- [[Professionalism]]
 - [[Actuary]]
 - [[Insurance Pricing]]
 - [[Model Selection]]
@@ -2029,7 +2169,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## ACIA-M2 (CIA)
 
-*No question bank yet — all 22 syllabus concepts are uncovered.*
+*No question bank yet — all 23 syllabus concepts are uncovered.*
 
 ### D. Traditional actuarial solutions
 
@@ -2049,7 +2189,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### E. Advanced actuarial models and predictive analytics applications
 
-*11 of 11 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
 - [[Predictive Analytics]]
 - [[Model Validation]]
@@ -2057,6 +2197,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Data Quality]]
 - [[Missing Data]]
 - [[Structured Data]]
+- [[Statistical Inference]]
 - [[Data Ethics]]
 - [[Model Selection]]
 - [[Model Implementation]]
@@ -2065,7 +2206,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam ACIA-CAPSTONE (CIA)
 
-*No question bank yet — all 346 syllabus concepts are uncovered.*
+*No question bank yet — all 347 syllabus concepts are uncovered.*
 
 ### A1. Probability
 
@@ -2205,7 +2346,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### A3. Business, economics, and finance
 
-*42 of 42 uncovered — **no questions at all***
+*43 of 43 uncovered — **no questions at all***
 
 - [[Accounting Standards]]
 - [[Income Statement]]
@@ -2224,6 +2365,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Behavioral Finance]]
 - [[Risk Measure]]
 - [[Variance]]
+- [[Scenario Analysis]]
 - [[Decision Analysis]]
 - [[Capital Structure]]
 - [[Portfolio Management Process]]
@@ -2465,14 +2607,15 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## PC-M1 (CIA)
 
-*No question bank yet — all 44 syllabus concepts are uncovered.*
+*No question bank yet — all 48 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Insurable Risk]]
+- [[Peril]]
 - [[Risk Management Objectives]]
 - [[Risk Management Process]]
 - [[Loss Exposure]]
@@ -2503,9 +2646,10 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Insurance companies
 
-*9 of 9 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Types of Insurers]]
+- [[Captive Insurance Company]]
 - [[Solvency]]
 - [[Insurer]]
 - [[Insurance Operations]]
@@ -2537,10 +2681,11 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Third-party liability coverage; direct compensation-property damage coverage
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Tort Law]]
 - [[No-Fault Insurance]]
+- [[Exclusion]]
 - [[Policy Limit]]
 - [[Direct Compensation Property Damage]]
 - [[Deductible]]
@@ -2548,22 +2693,32 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Accident benefits
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Statutory Accident Benefits]]
+- [[Exclusion]]
 - [[Collateral Benefits]]
 - [[Workers Compensation Insurance]]
 
 ### Uninsured automobile coverage
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Uninsured Automobile Coverage]]
+- [[Exclusion]]
+
+### Loss or damage coverages
+
+*2 of 2 uncovered — **no questions at all***
+
+- [[Peril]]
+- [[Exclusion]]
 
 ### General provisions, definitions, and exclusions
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Exclusion]]
 - [[Transportation Network Company Insurance]]
 
 ### Automobile insurance consumer protection
@@ -2585,14 +2740,15 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Principles of actuarial evidence
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Standards of Practice]]
+- [[Professionalism]]
 - [[Structured Settlement]]
 
 ## PC-M2 (CIA)
 
-*No question bank yet — all 21 syllabus concepts are uncovered.*
+*No question bank yet — all 24 syllabus concepts are uncovered.*
 
 ### Introduction to property insurance
 
@@ -2608,8 +2764,9 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Perils and hazards
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Peril]]
 - [[Property Insurance]]
 
 ### Anatomy of a property policy: The homeowners form
@@ -2626,9 +2783,16 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Commercial property insurance
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Commercial Property Insurance]]
+- [[Exclusion]]
+
+### Introduction to liability insurance
+
+*1 of 1 uncovered — **no questions at all***
+
+- [[Legal Liability]]
 
 ### Negligence: The ABC rule (common Law)
 
@@ -2669,8 +2833,9 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Standard commercial general liability policy
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Exclusion]]
 - [[Commercial General Liability]]
 - [[CGL Who Is an Insured]]
 - [[CGL Limits of Insurance]]
@@ -2692,7 +2857,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F1PC (CIA)
 
-*30 of 54 syllabus concepts have no question in `questions/exam-f1pc/`.*
+*31 of 55 syllabus concepts have no question in `questions/exam-f1pc/`.*
 
 ### Principal terms {0%}
 
@@ -2717,13 +2882,14 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Catastrophe modelling {5%}
 
-*1 of 3 uncovered*
+*2 of 4 uncovered*
 
+- [[Peril]]
 - [[Catastrophe Model Output]] — tagged in another bank (2)
 
 ### Pricing – overall rate level indication {25%}
 
-*15 of 24 uncovered*
+*16 of 25 uncovered*
 
 - [[Frequency-Severity Models]] — tagged in another bank (2)
 - [[Loss and Loss Adjustment Expense]] — tagged in another bank (5)
@@ -2733,6 +2899,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Exposure Base]] — tagged in another bank (27)
 - [[Seasonality]] — tagged in another bank (5)
 - [[Large Loss]] — tagged in another bank (17)
+- [[Peril]]
 - [[Frequency Distribution]] — tagged in another bank (10)
 - [[Severity Distribution]] — tagged in another bank (18)
 - [[Short Tail Insurance]] — tagged in another bank (3)
@@ -2997,25 +3164,27 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## ILA-M1 (CIA)
 
-*No question bank yet — all 55 syllabus concepts are uncovered.*
+*No question bank yet — all 60 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
+- [[Peril]]
 - [[Risk Management Objectives]]
 - [[Risk Management Process]]
 - [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Retirement Plan]]
 - [[Types of Insurers]]
+- [[Captive Insurance Company]]
 - [[Insurer]]
 
 ### Regulatory framework
@@ -3080,7 +3249,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Life insurance product development process
 
-*11 of 11 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
 - [[Life Insurance]]
 - [[Annuity Contract]]
@@ -3092,12 +3261,14 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Liability Insurance]]
 - [[Health Insurance]]
 - [[Critical Illness Insurance]]
+- [[Actuarial Control Cycle]]
 - [[Stakeholder]]
 
 ### Actuarial models
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
+- [[Model Efficiency]]
 - [[Replicating Portfolio]]
 - [[Clustering]]
 - [[Model Governance]]
@@ -3108,18 +3279,19 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Principles of actuarial evidence
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Standards of Practice]]
+- [[Professionalism]]
 - [[Structured Settlement]]
 
 ## ILA-M2 (CIA)
 
-*No question bank yet — all 34 syllabus concepts are uncovered.*
+*No question bank yet — all 35 syllabus concepts are uncovered.*
 
 ### Professional considerations
 
-*10 of 10 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Appointed Actuary]]
 - [[Actuary]]
@@ -3131,6 +3303,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Standards of Practice]]
 - [[Financial Reporting]]
 - [[FCT]]
+- [[Non-Guaranteed Element]]
 
 ### Overview of the regulatory framework in Canada
 
@@ -3185,7 +3358,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F1ILA (CIA)
 
-*No question bank yet — all 48 syllabus concepts are uncovered.*
+*No question bank yet — all 49 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
@@ -3280,17 +3453,18 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Financial management {10%}
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Key Financial Measures]]
 - [[Mergers and Acquisitions]]
 - [[Embedded Value]]
+- [[Capital Management]]
 - [[Financial Economics]]
 - [[Regulatory Capital]]
 
 ## Exam F2ILA (CIA)
 
-*No question bank yet — all 40 syllabus concepts are uncovered.*
+*No question bank yet — all 42 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
@@ -3326,7 +3500,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Relationship between the product features, risks, assumptions, and modelling {25%}
 
-*25 of 25 uncovered — **no questions at all***
+*26 of 26 uncovered — **no questions at all***
 
 - [[Policyholder Dividend]]
 - [[Equity-Linked Insurance]]
@@ -3341,6 +3515,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Life Insurance Company Taxation]]
 - [[IFRS 17]]
 - [[Rate of Return]]
+- [[Return on Equity]]
 - [[Internal Rate of Return]]
 - [[Risk-Adjusted Performance]]
 - [[Embedded Value]]
@@ -3356,7 +3531,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Actuarial requirements of product implementation and monitoring {15%}
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Policy Form Regulation]]
 - [[Mix of Business]]
@@ -3366,6 +3541,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Premium Persistency]]
 - [[Experience Study]]
 - [[Actuarial Communication]]
+- [[Non-Guaranteed Element]]
 
 ## Exam F3ILA (CIA)
 
@@ -3479,25 +3655,27 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## GB-M1 (CIA)
 
-*No question bank yet — all 39 syllabus concepts are uncovered.*
+*No question bank yet — all 42 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
+- [[Peril]]
 - [[Risk Management Objectives]]
 - [[Risk Management Process]]
 - [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Retirement Plan]]
 - [[Types of Insurers]]
+- [[Captive Insurance Company]]
 
 ### Regulatory framework
 
@@ -3563,18 +3741,19 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Principles of actuarial evidence
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Standards of Practice]]
+- [[Professionalism]]
 - [[Structured Settlement]]
 
 ## GB-M2 (CIA)
 
-*No question bank yet — all 33 syllabus concepts are uncovered.*
+*No question bank yet — all 34 syllabus concepts are uncovered.*
 
 ### Professional considerations
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Appointed Actuary]]
 - [[Valuation]]
@@ -3583,6 +3762,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Standards of Practice]]
 - [[Financial Reporting]]
 - [[FCT]]
+- [[Non-Guaranteed Element]]
 
 ### Benefit law and regulation
 
@@ -3646,7 +3826,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F1GB (CIA)
 
-*No question bank yet — all 22 syllabus concepts are uncovered.*
+*No question bank yet — all 23 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
@@ -3669,8 +3849,9 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Benefit law and regulation {20%}
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
+- [[Exclusion]]
 - [[Plan Design]]
 - [[Claims Handling]]
 
@@ -3717,7 +3898,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F2GB (CIA)
 
-*No question bank yet — all 20 syllabus concepts are uncovered.*
+*No question bank yet — all 22 syllabus concepts are uncovered.*
 
 ### Experience studies and predictive modelling {20%}
 
@@ -3761,16 +3942,18 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Profitability measures {10%}
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Return on Capital]]
+- [[Return on Equity]]
 - [[Embedded Value]]
 
 ### Insurance company taxation {10%}
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Life Insurance Company Taxation]]
+- [[Tax Reserve]]
 - [[Investment Income Tax]]
 
 ## Exam F3GB (CIA)
@@ -3832,8 +4015,9 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Financial and capital management {10%}
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Capital Management]]
 - [[Financial Economics]]
 - [[Economic Capital]]
 - [[Reinsurance]]
@@ -3845,30 +4029,32 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Asset Allocation]]
 - [[Asset-Liability Management]]
 - [[Valuation]]
-- [[Risk Margin]]
-- [[Rate of Return]]
+- [[Discount Rate]]
+- [[IFRS 17]]
 
 ## RET-M1 (CIA)
 
-*No question bank yet — all 37 syllabus concepts are uncovered.*
+*No question bank yet — all 41 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
+- [[Peril]]
 - [[Risk Management Objectives]]
 - [[Risk Management Process]]
 - [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Retirement Plan]]
 - [[Types of Insurers]]
+- [[Captive Insurance Company]]
 
 ### Insurance company operations
 
@@ -3930,18 +4116,20 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### The U.S. retirement environment and professionalism
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Retirement Plan]]
 - [[Social Insurance]]
+- [[Code of Professional Conduct]]
 - [[Actuarial Standards of Practice]]
 
 ### Principles of actuarial evidence
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Actuary]]
 - [[Standards of Practice]]
+- [[Professionalism]]
 - [[Structured Settlement]]
 
 ## RET-M2 (CIA)
@@ -4121,7 +4309,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F3RET (CIA)
 
-*No question bank yet — all 39 syllabus concepts are uncovered.*
+*No question bank yet — all 40 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
@@ -4147,13 +4335,14 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Risk categories and risk identification {15%}
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Risk Taxonomies]]
 - [[Interest Rate Risk]]
 - [[Credit Risk]]
 - [[Market Risk]]
+- [[Mortality Risk]]
 - [[Operational Risk]]
 - [[Climate Risk]]
 - [[Concentration Risk]]
@@ -4209,25 +4398,27 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## FIE-M1 (CIA)
 
-*No question bank yet — all 60 syllabus concepts are uncovered.*
+*No question bank yet — all 64 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
+- [[Peril]]
 - [[Risk Management Objectives]]
 - [[Risk Management Process]]
 - [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Retirement Plan]]
 - [[Types of Insurers]]
+- [[Captive Insurance Company]]
 
 ### Regulatory framework
 
@@ -4287,12 +4478,13 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Topics in corporate finance
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Capital Budgeting]]
 - [[Business Strategy]]
 - [[Mergers and Acquisitions]]
 - [[Decision Tree]]
+- [[Scenario Analysis]]
 
 ### Quantitative techniques
 
@@ -4325,9 +4517,10 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Principles of actuarial evidence
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Standards of Practice]]
+- [[Professionalism]]
 - [[Structured Settlement]]
 
 ## FIE-M2 (CIA)
@@ -4400,7 +4593,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F1FIE (CIA)
 
-*No question bank yet — all 38 syllabus concepts are uncovered.*
+*No question bank yet — all 39 syllabus concepts are uncovered.*
 
 ### Mathematics, statistics and stochastic calculus {15%}
 
@@ -4425,12 +4618,13 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Introduction to credit and liquidity risk {20%}
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Mortgage-Backed Security]]
 - [[Credit Risk Modeling]]
 - [[Credit Risk]]
 - [[Structured Finance]]
+- [[Scenario Analysis]]
 - [[Rating Agency]]
 
 ### Derivatives and hedging {10%}
@@ -4476,7 +4670,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F2FIE (CIA)
 
-*No question bank yet — all 40 syllabus concepts are uncovered.*
+*No question bank yet — all 41 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
@@ -4536,7 +4730,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Machine learning, neural networks, application of blockchain on insurance {10%}
 
-*10 of 10 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Supervised Learning]]
 - [[Unsupervised Learning]]
@@ -4546,6 +4740,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Regularization]]
 - [[Feature Engineering]]
 - [[Neural Network]]
+- [[Actuarial Control Cycle]]
 - [[Data Preparation]]
 - [[Overfitting]]
 
@@ -4565,14 +4760,15 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F3FIE (CIA)
 
-*No question bank yet — all 38 syllabus concepts are uncovered.*
+*No question bank yet — all 39 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Enterprise Risk Management]]
 - [[Stress Testing]]
+- [[Scenario Analysis]]
 
 ### ERM concept, framework, and process {10%}
 
@@ -4607,7 +4803,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Economic capital modelling and aggregation of risks {25%}
 
-*9 of 9 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Correlation]]
 - [[Copula]]
@@ -4617,6 +4813,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Enterprise Risk Management]]
 - [[Risk Appetite]]
 - [[Corporate Governance]]
+- [[Scenario Analysis]]
 - [[Stress Testing]]
 
 ### Risk measurement and assessment {25%}
@@ -4634,8 +4831,9 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Stress and scenario testing {15%}
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
+- [[Scenario Analysis]]
 - [[Stress Testing]]
 - [[Appointed Actuary Responsibilities]]
 - [[FCT]]
@@ -4655,7 +4853,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam F3BNK (CIA)
 
-*No question bank yet — all 25 syllabus concepts are uncovered.*
+*No question bank yet — all 26 syllabus concepts are uncovered.*
 
 ### Operations of a banking institution {15%}
 
@@ -4676,7 +4874,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Risk management in a banking operation {25%}
 
-*15 of 15 uncovered — **no questions at all***
+*16 of 16 uncovered — **no questions at all***
 
 - [[Risk Management]]
 - [[Risk Diversification]]
@@ -4690,6 +4888,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Operational Risk]]
 - [[Survival Model]]
 - [[Asset-Liability Management]]
+- [[Actuarial Control Cycle]]
 - [[Market Risk]]
 - [[Climate Risk]]
 - [[Securitization]]

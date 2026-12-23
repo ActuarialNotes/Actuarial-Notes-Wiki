@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:53dd65fd7424a957aa788a77f6cffc60a67f44434495a525beac5f8dda248684
+  content_hash: sha256:2b43e2ea7c13e1206a2c4b6d21bc6b325779a209ab41ad788cd74156042a5d85
   sources: []
   open_findings: 0
   open_critical: 0
@@ -62,7 +62,7 @@ verification:
 > [!example]- Catastrophe modelling {5%}
 >
 > 1. Describe the practical considerations involved in [[Catastrophe Modelling|catastrophe modelling]]. (C2)
-> 2. Describe a [[Catastrophe Modelling|catastrophe model]], including the basic structure, key perils modelled, components (including event hazard, exposure, vulnerability, and financial analysis) and outputs (including [[Catastrophe Model Output|event distributions]] and simulations), and their uses. (B2)
+> 2. Describe a [[Catastrophe Modelling|catastrophe model]], including the basic structure, key [[Peril|perils]] modelled, components (including event hazard, exposure, vulnerability, and financial analysis) and outputs (including [[Catastrophe Model Output|event distributions]] and simulations), and their uses. (B2)
 > 3. Apply [[Catastrophe Model Output|outputs]] from the [[Catastrophe Modelling|catastrophe-modelling process]] to the [[Overall Rate Level Indication|overall rate level indication]]. (C3)
 
 > [!example]- Pricing – overall rate level indication {25%}
@@ -92,7 +92,7 @@ verification:
 >    - d. [[Seasonality]] of claims;
 >    - e. Net margin changes;
 >    - f. [[Large Loss|Large losses]] and [[Catastrophe Loss|catastrophe events]]; and
->    - g. Analysis by peril or type of claim.
+>    - g. Analysis by [[Peril|peril]] or type of claim.
 > 5. Adapt pricing techniques to allow for [[Frequency Distribution|frequency]] and [[Severity Distribution|severity distributions]]. (C3)
 >    - a. Reflect the differences between [[Short Tail Insurance|short-tail]] vs. [[Long Tail Lines|long-tail business]] and [[Occurrence Coverage|occurrence]] vs. [[Claims Made Coverage|claims-made coverages]] in pricing analyses (C3).
 > 6. Respond to practical considerations, including [[Ratemaking Constraints|operational and regulatory constraints]], that influence insurance pricing. (C5)

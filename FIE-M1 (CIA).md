@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c3e9e6d228b703c8462ecf2133e1d9a1e0546d23049d0f2cbbb1845cfc2edaf3
+  content_hash: sha256:90b2f5ed8a151e8748e6616a765048f7607c96c781c7e46ebb65745918168f26
   sources: []
   open_findings: 0
   open_critical: 0
@@ -181,7 +181,7 @@ verification:
 > 3. Describe the role conferred to actuaries by the [[Criminal Code]] of Canada in calculating the [[Criminal Rate of Interest|criminal rate of interest]].
 > 4. Describe and distinguish the roles of a [[Fact Witness|fact witness]], an [[Expert Witness|expert witness]], and a provider of [[Litigation Advice|litigation advice]].
 > 5. Describe the context provided by the common law, legislation, and the [[Rules of Civil Procedure|rules of civil procedure]] on [[Actuarial Evidence|actuarial evidence]] practice.
-> 6. Describe the role of [[CIA Rules of Professional Conduct]] and the [[Standards of Practice|Standards of Practice]] (Part 1000, general, and Part 4000, actuarial evidence) in guiding the professionalism of [[Actuarial Evidence|actuarial evidence]] practice. Show awareness of the importance of professionalism for actuaries whose actuarial evidence practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
+> 6. Describe the role of [[CIA Rules of Professional Conduct]] and the [[Standards of Practice|Standards of Practice]] (Part 1000, general, and Part 4000, actuarial evidence) in guiding the [[Professionalism|professionalism]] of [[Actuarial Evidence|actuarial evidence]] practice. Show awareness of the importance of professionalism for actuaries whose actuarial evidence practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
 > 7. Describe the functions fulfilled by other professionals in the litigation area -- such as life-care planners, vocational experts, accountants, economists, engineers, personal financial planners, business valuators, appraisers, and [[Structured Settlement|structured settlement]] brokers -- and how these professionals complement and compete with the function of actuaries in actuarial evidence.
 
 ## Source Material

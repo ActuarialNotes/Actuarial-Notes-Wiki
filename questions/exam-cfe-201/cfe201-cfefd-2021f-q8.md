@@ -10,16 +10,18 @@ year: 2021
 session: Fall
 wiki_link:
   - Concepts/Earnings+Quality
-  - Concepts/Managerial+Accounting
-  - Concepts/Performance+Evaluation
-points: 7
+points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c72a2c292b7228bbae36c09100080fd9bf27d21bd7fb69651e758b1abc3a3a62
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:de18e144daa8d282a7e16dbd04cc27e4c3f7ae3cff71fcf6417e64ae5e11567a
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 121-124, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 173-177, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:bf47e5ae2f85e69ffd647fd5bb6c66af52e46608ae512b1a0ac0afe9b572ea40 — https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/cfefd-case-study-2021-2022.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021f-q8.md
@@ -27,19 +29,17 @@ verification:
 
 **Question 8 pertains to the Case Study.**
 
-The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/cfefd-case-study-2021-2022.pdf).
 
-## Part a (2 points)
+You are reviewing Blue Jay Tire's (BJT) financials for 2020 (Case Study Section 3.5, Exhibit A).
 
-(i) Explain why one would question BJT's 2020 financials.
+*Parts (b), (c) and (d) are no longer on this exam and left out.*
 
-8. Fall 2021 Continued
+## Part a (1 point)
 
-(ii) Describe how a dysfunctional incentive created by absorption cost systems may lead to the problem discussed in i).
+Explain why one would question BJT's 2020 financials.
 
 ### Explanation
-
-(i)
 
 BJT's Total Gross Sales and Total Costs of Sales move in the same direction in all years except 2020.
 
@@ -53,136 +53,6 @@ Cost of Raw Materials has declined, due to volume discounts from the rubber supp
 
 Production Costs, which include overhead costs, have leveled off; Inventory has increased.
 
-(ii)
-
-Absorption cost systems create incentives for managers to produce more than they sell (incentive to overproduce).
-
-Absortion cost systems spread all manufacturing costs (including fixed costs) against all units produced.
-
-When more units are produced than sold, some fixed costs are inventoried on the Balance Sheet.
-
-Increasing the number of units in inventory increases the fraction of fixed costs in inventory. With more fixed costs in inventory, less fixed costs are transferred to the income statement.
-
-Increasing production while holding sales constant causes average unit costs to fall and profit per unit sold to increase.
-
 ### Examiner Report
-
-Commentary listed underneath question component.
 
 Candidates should always seek to tie their answers back to the Case Study when answering. The best candidates were also able to specifically call out impacts to the income statement and balance sheet.
-
-## Part b (1 point)
-
-To investigate further, you request an analysis of BJT's budgeted costs for materials and labor. BJT provides the following comparison of actual and standard amounts.
-
-| | Materials | |
-|---|---|---|
-| | Price | Quantity |
-| Standard | \$25 | 2,300 |
-| Actual | \$23 | 2,826 |
-
-| | Labor | |
-|---|---|---|
-| | Wage | Hours |
-| Standard | \$20 | 3,000 |
-| Actual | \$15 | 3,500 |
-
-Describe how a company may use Standard Costs for:
-
-(i) Decision making.
-
-(ii) Control.
-
-8. Fall 2021 Continued
-
-### Explanation
-
-Firms use standard costs to convey information about alternative uses of scarce resources.
-
-Standard costs are useful in making decisions on product pricing, outsourcing, and resource allocation.
-
-Standard costs are used in contract bidding and assessing alternative production technologies.
-
-**Control**
-
-Managers can gauge performance by comparing actual costs against standard costs.
-
-Variances provide useful information in determining whether the production system is operating as expected.
-
-Variances alert senior managers that something is amiss.
-
-Variances provide information for performance evaluation.
-
-## Part c (2 points)
-
-(i) Calculate the total materials variance in terms of price variance and quantity variance. Show your work.
-
-(ii) Calculate the total labor variance in terms of wage variance and efficiency variance. Show your work.
-
-(iii) Interpret the results in (i) and (ii).
-
-### Explanation
-
-(i)
-
-Price Variance = (Actual Price - Standard Price) x Actual Quantity = (23 - 25) x
-
-2826 = -5652
-
-Quantity Variance = (Actual Quantity - Standard Quantity) x Standard Price =
-
-(2826 - 2300) x 25 = 13150
-
-Total Materials Variance = -5652 + 13150 = 7498
-
-(ii)
-
-Wage Variance = (Actual Wage - Standard Wage) x Actual Hours = (15 - 20) x
-
-3500 = -17500
-
-Efficiency Variance = (Actual Hours - Standard Hours) x Standard Wage = (3500
-
-- 3000) x 20 = 10000
-
-Total Labor Variance = -17500 + 10000 = -7500
-
-(iii) The unfavorable Total Materials Variance was due to the unfavorable Quantity Variance, partially offset by the favorable Price Variance.
-
-Quantity Variance was unfavorable because Actual Quantity exceeded Standard Quantity; Price Variance was favorable because Actual Price was less than Standard Price.
-
-The favorable Total Labor Variance was due to the favorable Wage Variance, partially offset by the unfavorable Efficiency Variance.
-
-Wage Variance was favorable because Actual Wage was less than Standard Wage; Efficiency Variance was unfavorable because Actual Hours exceeded Standard Hours.
-
-### Examiner Report
-
-While the calculation was important, the interpretation is also important. Sample interpretations are included below.
-
-## Part d (2 points)
-
-Explain why BJT should be concerned about favorable variances, providing two reasons based on its risk profile.
-
-### Explanation
-
-**Favorable materials price variance.**
-
-Favorable materials price variance could mean that lower quality materials were used in production, resulting in lower quality tires
-
-BJT must constantly assure that its products are of the highest quality because one of its primary strengths is its brand name. The risk of a tire recall or litigation and the resulting damage to BJT's brand, reputation, and financials are not worth the price savings of using lower quality materials.
-
-Lower quality materials will result in lower quality tires and increased claims under the warranty program that BJT introduced which provides free tire replacement for five years from the purchase date of every tire. Using low quality materials will significantly increase the cost of the warranty program and will not be worth the input price savings.
-
-**Favorable wage (or labor efficiency) variance.**
-
-Favorable wage variances can indicate that less-skilled, lower-paid employees were used.
-
-BJT should be concerned about the cost of a unionized labor force which could lead to contentious labor issues. A favorable wage variance is likely not worth the increased labor cost or potential disruption in the workforce at BJT plants that could accompany unionization.
-
-Favorable wage variance or favorable wage efficiency variance can also compromise product quality.
-
-All variances must be analyzed as an integrated whole. A favorable materials price variance and a resulting unfavorable materials quantity variance can cause unfavorable wage or labor efficiency variances if extra material and labor are used due to the substandard materials.
-
-### Examiner Report
-
-Similar answers for favorable materials quantity variance were acceptable (e.g. skimping on the quantity of inputs may lead to the production of lower quality tires)

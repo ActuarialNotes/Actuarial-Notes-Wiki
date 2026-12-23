@@ -11,14 +11,18 @@ session: Spring
 wiki_link:
   - Concepts/Managerial+Accounting
   - Concepts/Mergers+and+Acquisitions
-points: 8
+points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:af43b183f78f651c50e017540165cd4a1a19a6c8d02b88764bb6865e9bf580ef
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9fc39f0044a3654b91f0b2fe6301ec33c8ec632bfe81c40e88b58c701e801565
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 106-107, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 148-151, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:7585327f409779b88518efae7425bcae3308f7e7513ba6a0dc03017c88307a13 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022s-q10.md
@@ -28,47 +32,9 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
-## Part a (4 points)
+You are an analyst at Blue Jay Tire (BJT) assessing the possible product expansion. (Case Study Section 3.4). BJT management has asked about the Growth and Cost Synergies that might be realized if BJT acquires True North Tire Company (TNT).
 
-(i) Compare and contrast Growth Synergies and Cost Synergies.
-
-(ii) Describe the three types of Growth Synergies.
-
-10. Spring 2022 Continued
-
-(iii) Provide an example for each type of Growth Synergy in (ii) that BJT might realize.
-
-### Explanation
-
-(i) Growth Synergies are realized through higher market share after a M&A activity whereas Cost Synergies are realized through operational efficiency, cost savings and overhead reduction. Comparison between Growth Synergies and Cost Synergies are below:
-
-a. Both Growth and Cost Synergies are operating synergies.
-
-b. Both Growth and Cost Synergies manifest themselves as higher expected cash flows in the future
-
-c. Cost Synergies are bounded - there are only so many costs to be cut. On the other hand, Growth Synergies are unbounded - They are only constrained by skepticism about being delivered.
-
-d. Cost Synergies are easier to model than growth synergies
-
-(ii) Three types of Growth Synergies are listed below:
-
-a. The combined firm can achieve higher returns on current Investments - driving a higher growth rate.
-
-b. The combined firm can find more investments - driving higher reinvestment rates.
-
-c. The combined firm may expand its competitive position - driving excess returns.
-
-(iii) Examples of Growth Synergies BJT might realize through acquisition of TNT are below:
-
-a. Higher growth rate: If BJT acquires TNT, it will be expanding into production of non-road tires. BJT already has already invested in network capabilities to distribute its tires in the USA and Canada. BJT could utilize its current distribution network to distribute tires from both BJT and TNT and drive higher return on investments made in its current distribution capabilities. This synergy has the potential to drive higher growth rates under the combined company.
-
-b. Higher reinvestment rates: If BJT acquires TNT, the combined firm will possess core capabilities to produce both on-road and off-road tires. The combined firm could explore more reinvestment opportunities including developing tires for hybrid use such as recreational and other all-terrain vehicles. This synergy could enable higher reinvestment rates within the combined company.
-
-c. Excess returns: The combination of BJT and TNT would allow BJT to expand its purchasing power of commodities including rubber and production machinery. The combined company could leverage its increased size & market share in negotiations to purchase supplies in larger quantities with lower risk than smaller companies. The combined company could use this increase purchasing power to expand production and market share, driving excess returns.
-
-### Examiner Report
-
-The question is evaluating M&A transfer pricing concepts by linking them to case study. The candidate should demonstrate the ability to assess the financial and synergistic impacts of a potential acquisition along with the ability to effectively compare valuation methods to help drive capital budgeting decisions. The candidate should also demonstrate the ability to apply the syllabus content to a real-world situation presented in the case study.
+*Part (a) is no longer on this exam and left out.*
 
 ## Part b (2 points)
 
@@ -77,6 +43,8 @@ The question is evaluating M&A transfer pricing concepts by linking them to case
 (ii) Explain how each of the reasons in (i) may apply if BJT acquires TNT.
 
 ### Explanation
+
+(i) The two main reasons for transfer pricing within firms are:
 
 a. International taxation: When products are transferred overseas, the firm's corporate tax liability in both the exporting and importing country is affected if the firm files tax returns in both jurisdictions. To the extent allowed by the tax regulations, the firm will set a transfer price that minimizes the joint tax liability in the two countries.
 
@@ -87,6 +55,10 @@ b. Performance measurement: Whenever sections of a company transfer goods or ser
 a. International taxation: BJT will want more profits to be recognized in the country with the lowest corporate tax rate. BJT & TNT will set a transfer price that minimizes the joint tax liability in the US & Canada. If Canadian taxes are lower than US taxes, the transfer price on goods sold by TNT to BJA should be as low as possible to minimize the US tax liability.
 
 b. Performance measurement: A transfer price will need to be set for any transactions in which TNT sells an intermediate product to BJA which BJA processes to make the final product. In this respect, transfer prices impact investment, purchasing, and production decisions. This will likely not be applicable since BJA does not intend to interfere with TNT operations given its successful past
+
+### Examiner Report
+
+The question is evaluating transfer pricing concepts by linking them to case study. The candidate should demonstrate the ability to assess the financial impacts of a potential acquisition along with the ability to effectively compare valuation methods to help drive capital budgeting decisions. The candidate should also demonstrate the ability to apply the syllabus content to a real-world situation presented in the case study.
 
 ## Part c (2 points)
 

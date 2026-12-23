@@ -14,12 +14,17 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f4425f04a84b018244fdfafd34e89f62c8e251d51b48bca6a05590463d4544e1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b4f41affbdb5be1d095023b93bbc2049eeddbce09675b546cf49589b3c30aa7a
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 31-33, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 43-46, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S24 Q6a, S24 Sol Q6a, S24 Q6c_Activity, S24 Q6c_Liquidity, S24 Sol Q6c_Activity, S24 Sol Q6c_Liquidity, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:db4f580cd0141bf3f657b88c1f2dac50f68ec216872dcac0b621a5a69be93055 — https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024s-q6.md
@@ -41,7 +46,23 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 (ii) Calculate the TBD elements in the table in Excel. Show your work.
 
-6. Spring 2024 Continued
+From tab *S24 Q6a* (USD in millions):
+
+|  | 12/31/23 (F) | 12/31/22 (A) | 12/31/21 (A) |
+|---|---|---|---|
+| Deferred Tax Assets, Note 7 | 160 | 175 | 195 |
+| Deferred Tax Liabilities, Note 7 | 360 | 290 | 243 |
+| Deferred Tax Assets, balance sheet | 25 | 17 | 19 |
+| Deferred Tax Liabilities, balance sheet | 229 | 132 | 68 |
+| Current Income Tax | 60 | 57 | 37 |
+| Deferred Income Tax | TBD | -66 | -50 |
+| Income Tax (Expense) Recovery | TBD | -9 | -13 |
+| Income before Taxes | 150 | 126 | 88 |
+| Statutory Tax Rate | 21% | 21% | 21% |
+| Income Taxes before the adjustment to tax Basis | -31.5 | -26 | -18 |
+| Adjustment | TBD | 17 | 5 |
+| Income Tax (Expense) Recovery | TBD | -9 | -13 |
+| Effective Tax Rate | TBD | -7.04% | -14.41% |
 
 ### Explanation
 
@@ -77,7 +98,7 @@ Effective tax rate = income tax (expense) recovery / income before taxes
 
 Effective tax rate = (25) / 150 = -16.67%
 
-[See Excel worksheet for more detailed]
+\[See Excel worksheet for more detailed\]
 
 ### Examiner Report
 
@@ -97,10 +118,9 @@ I. The Tax team advises it is possible that \$22 million of deferred tax assets 
 
 II. New equipment is purchased in 2023 with a depreciation amount of \$2 million. The Tax team advises that, per IRS rules, the depreciation amount for tax purposes is \$10 million.
 
-| | |
-|---|---|
-| III. | There is a decrease in the fair value of assets of \$14 million. |
-| IV. | Due to a change in accounting policy, income has increased by \$15 million. |
+III. There is a decrease in the fair value of assets of \$14 million.
+
+IV. Due to a change in accounting policy, income has increased by \$15 million.
 
 V. BJA may need to write down goodwill by \$8 million.
 
@@ -114,9 +134,7 @@ Analyze the impact to the deferred taxes/liabilities for each of these items.
 
 (iii) There are two possible answers:
 
-- If the assets are classified as going through P&L: There is a temporary
-
-difference. The carrying amount is smaller than tax-basis, deferred tax assets will be increased by 14 \* 21% = 2.94 million.
+- If the assets are classified as going through P&L: There is a temporary difference. The carrying amount is smaller than tax-basis, deferred tax assets will be increased by 14 \* 21% = 2.94 million.
 
 - If the change is not going through P&L: There is a permanent difference, thus no impact to deferred tax impacts.
 
@@ -142,36 +160,59 @@ II. Liquidity (Q6\_c\_Liquidity tab)
 
 (iii) Interpret the results in (ii).
 
-6. Spring 2024 Continued
+The SOA's workbook leaves out the two forecast statements. Its solution uses these 2023 forecast figures (USD in millions): total revenues 2,504, cost of aircraft fuel 820, aircraft fuel inventory 180, accounts receivable 330, cash 90, short-term investments 200, current assets 1,345 and current liabilities 723. The earlier years are in the case study.
 
 ### Explanation
 
-From the SOA's solutions workbook, tab *S24 Sol Q6c_Activity*:
+From the SOA's solutions workbook, tabs *S24 Sol Q6c_Activity* and *S24 Sol Q6c_Liquidity* (sampled solutions; two for each ratio type):
 
-Spring 2024 Question 6c_Activity Sampled solutions
+**I. Activity.** In general, using inventory turnover or receivable turnover or numbers related to receivable/inventory is preferred choice. Other than that, review the justification for reasonableness.
 
-Note: in general, using inventory turnover or receivable turnover or numbers related to receivable/inventory is preferred choice. Other than that, review the justification for reasonableness.
+*Aircraft fuel turnover.* The activity ratio is intended to measure how well a company manage various activities especially how efficiently it manages its various asset. Because the cost control is essential to the success of the BJA, thus, it is important to manage the cost of aircraft fuel inventory turnover ratio to ensure efficient utilization of the aircraft fuel. It indicates aircraft fuel management effectiveness.
 
-Answer:
-
-Recommendation
-
-The activity ratio is intended to measure how well a company manage various activities especially how efficiently it manages its various asset. Because the cost control is essential to the success of the BJA, thus, it is important to manage the cost of aircraft fuel inventory turnover ratio to ensure efficient utilization of the aircraft fuel. It indicates aircraft fuel management effectiveness.
-
-The activity ratio is intended to measure how well a company manage various activities especially how efficiently it manages its various asset. Because the liquidity is important to BJA, thus, it is important to turn receivable into cash is essential.
-
-| Ratio | Aircraft Fuel Turnover | 2023 | 2022 | 2021 | 2020 | Account Receivable Turnover | 2023 | 2022 | 2021 | 2020 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Computation | Cost of aircraft fuel sold | 820 | 576 | 461 | 401 | Total revenues | 2,504 | 1,841 | 1,473 | 1,281 |
-|  | Inventory | 180 | 141 | 113 | 98 | Account receivable | 330 | 265 | 225 | 192 |
-|  | Average inventory | 160 | 127 | 106 |  | Average account receivable | 298 | 245 | 208 |  |
-|  | Turnover | 5.11 | 4.54 | 4.37 |  | Turnover | 8.42 | 7.51 | 7.06 |  |
-
-Interpret the Results
+| Aircraft Fuel Turnover | 2023 | 2022 | 2021 | 2020 |
+|---|---|---|---|---|
+| Cost of aircraft fuel sold | 820 | 576 | 461 | 401 |
+| Inventory | 180 | 141 | 113 | 98 |
+| Average inventory | 160.5 | 127 | 105.5 |  |
+| Turnover | 5.11 | 4.54 | 4.37 |  |
 
 The turnover ratio is trending upward from 2021 to 2023. It indicated that BJA has relatively lower inventory level. BJA may purposely keep inventory low to reduce the storage cost or BJA may view fuel price would be lower in the future and keep the fuel relatively low.
 
+*Account receivable turnover.* The activity ratio is intended to measure how well a company manage various activities especially how efficiently it manages its various asset. Because the liquidity is important to BJA, thus, it is important to turn receivable into cash is essential.
+
+| Account Receivable Turnover | 2023 | 2022 | 2021 | 2020 |
+|---|---|---|---|---|
+| Total revenues | 2,504 | 1,841 | 1,473 | 1,281 |
+| Account receivable | 330 | 265 | 225 | 192 |
+| Average account receivable | 297.5 | 245 | 208.5 |  |
+| Turnover | 8.42 | 7.51 | 7.06 |  |
+
 The turnover ratio is higher. This indicated that BJA's cash collection speed is slowing down. BJA should determine the cause and resolve it to increase cash liquidity.
+
+**II. Liquidity.** In general, using quick ratio, current ratio, or cash ratio is preferred choice. Other than that, review the justification for reasonableness.
+
+The liquidity ratio reflects a company's position at a point in time of its ability to cover its current liability items. Because liquidity is important to BJA's business (one of the element of the risk tolerant limit; to pay fuel, parts, etc.), I would suggest cash ratio (or current ratio) to be used.
+
+| Cash Ratio | 2023 | 2022 | 2021 | 2020 |
+|---|---|---|---|---|
+| Cash | 90 | 180 | 101 | 30 |
+| Short-term investments | 200 | 290 | 262 | 163 |
+| Current liabilities | 723 | 558 | 432 | 309 |
+| Cash ratio | 0.12 | 0.32 | 0.23 | 0.10 |
+
+The cash ratio has reduced significantly in 2023. This indicated BJA's ability to meet current liability obligation is reduced significantly. It is the result of the reduction of cash and short-term investment and an increase of current liabilities.
+
+| Current Ratio | 2023 | 2022 | 2021 | 2020 |
+|---|---|---|---|---|
+| Current assets | 1,345 | 1,276 | 1,011 | 716 |
+| Current liabilities | 723 | 558 | 432 | 309 |
+| Current ratio | 1.86 | 2.29 | 2.34 | 2.32 |
+
+The current ratio has declined significantly in 2023. This indicated BJA's ability to meet current liability obligation is reduced significantly. It is the result of an increase of current liabilities faster than the increase of current assets.
+
+> [!note] Editor's note
+> For accounts receivable, a higher turnover means BJA collects cash faster, not slower. A turnover of 8.42 is about 43 days outstanding, down from about 52 at 7.06.
 
 ### Examiner Report
 

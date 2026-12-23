@@ -11,15 +11,19 @@ session: Spring
 wiki_link:
   - Concepts/Machine+Learning
   - Concepts/Confusion+Matrix
-  - Concepts/Business+Risk
-points: 8
+points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a6023811b079f23a2b947b15ea4fa841fc26568994a857e9a96197be166f908c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4be242acdfacbd04745e2642542a5835565e17f75f8ba58e6c9d645945711873
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 89-92, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 122-125, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S22 Q2b(ii), S22 Sol Q2b(ii), S22 Q2c(i), S22 Sol Q2c(i), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:7585327f409779b88518efae7425bcae3308f7e7513ba6a0dc03017c88307a13 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022s-q2.md
@@ -28,6 +32,8 @@ verification:
 **Question 2 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+
+*Part (e) is no longer on this exam and left out.*
 
 ## Part a (1 point)
 
@@ -45,7 +51,7 @@ Describe the steps of hold-out sampling.
 
 ### Examiner Report
 
-This question tests the candidate's ability to calculate and understand the meaning of a confusion matrix in relation to Snappy's underwriting model. It further tests the candidate's ability to relate precision and recall rates to Snappy's underwriting model/strategy as well as an alternative model. Finally, the question tested a high-level understanding of symptomatic and systemic cyber risk for Snappy.
+This question tests the candidate's ability to calculate and understand the meaning of a confusion matrix in relation to Snappy's underwriting model. It further tests the candidate's ability to relate precision and recall rates to Snappy's underwriting model/strategy as well as an alternative model.
 
 To get full marks, Snappy needed to be incorporated into the solutions.
 
@@ -59,8 +65,6 @@ You are asked to evaluate the performance of Snappy's artificial intelligence (A
 - The misclassification rate is 45%.
 - 20% of applicants are rejected.
 - 60% of rejected applicants should have been rejected.
-
-2. Spring 2022 Continued
 
 (i) Describe the four outcomes of the confusion matrix for the AI software.
 
@@ -104,8 +108,6 @@ Most candidates received at least 2 of the 6 grading marks. Points were awarded 
 
 (ii) Evaluate the performance of the AI software as a simplified underwriting software, using the precision and recall rates calculated in (c)(i). Justify your answers.
 
-2. Spring 2022 Continued
-
 ### Explanation
 
 (i) Precision Rate = TP/(TP+FP) = 4,300/(4,300 + 3,700) = 53.75%
@@ -135,21 +137,3 @@ The software should emphasize capturing the acceptable cases and minimizing reje
 ### Examiner Report
 
 Similar to part c.ii, credit was given for logical arguments consistent with Snappy's objectives.
-
-## Part e (1 point)
-
-Evaluate Snappy's symptomatic and systemic cyber risk vulnerabilities for each of the underwriting software that Snappy is considering:
-
-(i) Snappy's current artificial intelligence software
-
-(ii) The commercial underwriting software
-
-### Explanation
-
-(i) Symptomatic risk: Snappy would have symptomatic vulnerabilities if there are software weaknesses exploitable by outside parties.
-
-Systemic risk: Snappy is unlikely to have systemic risk as its software is proprietary and is not connected to a third party.
-
-(ii) Symptomatic risk: Snappy still has symptomatic risk if hackers can exploit a weakness in Snappy's systems that does not impact other users of the commercial underwriting software.
-
-Systemic risk: Snappy has exposure to this risk if there is a software problem affecting all clients of the commercial software company.

@@ -13,18 +13,21 @@ wiki_link:
   - Concepts/Confusion+Matrix
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:42a257f62cd6e3dc1ed3ac6a8fe00fa64dfa9b46e32aee31dee3df55e60caa87
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c95aecf0c3821af99fecceacc161bd4f55a954de1bbc5978e24cbf99e9f6639c
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 156-161, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 233-236, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2020f-q10.md
 ---
 
-(9 8 points) ABC Credit Card Company (ABC) wants to speed up its credit limit review by introducing a predictive model. Current practice is to manually review each customer's credit, which takes one business day. ABC's goals are to reduce average review time by 50% and to achieve 90% average class accuracy.
+ABC Credit Card Company (ABC) wants to speed up its credit limit review by introducing a predictive model. Current practice is to manually review each customer's credit, which takes one business day. ABC's goals are to reduce average review time by 50% and to achieve 90% average class accuracy.
 
 *Part (a) is no longer on this exam and left out.*
 
@@ -34,20 +37,20 @@ ABC selected a portion of historical data to train a binary predictive model to 
 
 Below is the resulting confusion matrix when the remaining historical data are run through the predictive model as well as an estimated relative profit table based on historical data.
 
-10. Fall 2020 Continued
+**2-Class Confusion Matrix**
 
-**2-Class Confusion Matrix Profit Matrix per Customer**
-
-| Target ('000) | Prediction ('000) | Premier | Standard | Recall |
-|---|---|---|---|---|
-| | Premier | 120 | 5 | 0.96 |
-| | Standard | 16 | 20 | 0.56 |
-| | Precision | 0.88 | 0.8 | |
-
-| Target ('000) | Prediction ('000) | Premier | Standard |
+| Target ('000) | Prediction ('000) Premier | Prediction ('000) Standard | Recall |
 |---|---|---|---|
-| | Premier | 100 | -100 |
-| | Standard | -750 | 50 |
+| Premier | 120 | 5 | 0.96 |
+| Standard | 16 | 20 | 0.56 |
+| Precision | 0.88 | 0.8 |  |
+
+**Profit Matrix per Customer**
+
+| Target ('000) | Prediction ('000) Premier | Prediction ('000) Standard |
+|---|---|---|
+| Premier | 100 | -100 |
+| Standard | -750 | 50 |
 
 If the 2-class model is accepted, customers will receive results instantaneously.
 
@@ -59,8 +62,6 @@ ABC's CEO reviews the results and states: "The model results look great. Our mai
 
 (iii) Critique the CEO's statement.
 
-10. Fall 2020 Continued
-
 ### Explanation
 
 (i) Recall is equivalent to true positive rate (TPR). Recall tells us how confident we can be that all instances of the target level have been found by the model. The model correctly classifies the 'Preferred' contracts 96% of the time and misclassifies them 4% of the time. The model correctly classifies the 'Standard' contracts 56% of the time and misclassifies them 44% of the time.
@@ -71,8 +72,6 @@ ABC's CEO reviews the results and states: "The model results look great. Our mai
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 Most candidates were able to interpret the recall and precision results correctly. However, only a few candidates critiqued the CEO's comments with respect to ABC's goal of the predictive model which were time and accuracy.
 
 ## Part c (3 points)
@@ -81,7 +80,7 @@ ABC decides to refine the model to reflect its customer base. ABC builds a 5-cla
 
 **5-Class Confusion Matrix**
 
-| Prediction ('000) Target ('000) | Premier + | Premier | Standard ++ | Standard + | Standard | Recall |
+| Target ('000) and Prediction ('000) | Premier + | Premier | Standard ++ | Standard + | Standard | Recall |
 |---|---|---|---|---|---|---|
 | Premier + | 48 | 2 | 0 | 0 | 0 | 0.96 |
 | Premier | 2 | 72 | 1 | 0 | 0 | 0.96 |
@@ -94,8 +93,6 @@ Processing time of the 5-class model is the same as the 2-class model.
 
 Recommend a credit review approach that meets ABC's goals. Justify your recommendation.
 
-10. Fall 2020 Continued
-
 ### Explanation
 
 A 2-stage model is recommended – 2-stage model means the premier+ and premier will be using the predictive model since both the recall and the precision results are good. The standard++, standard+ and standard class will be manually underwritten to improve its results.
@@ -104,13 +101,16 @@ This 2-stage model will satisfy ABC's goal for both time and accuracy:
 
 Average class goal of 90%:
 
-The recall for standard++, standard+ and standard class will be 100% if they were underwritten manually, therefore the average class accuracy of the 2-stage model is expected to be 98%=(96%+96%+100%+100%+100%)/5。
+The recall for standard++, standard+ and standard class will be 100% if they were underwritten manually, therefore the average class accuracy of the 2-stage model is expected to be 98%=(96%+96%+100%+100%+100%)/5.
 
 At least 50% reduction in processing time of current portfolio:
 
 Current processing time is 161 days – 1 day each for 161 policies.
 
 The expected processing time of the 2-stage model is 33 days (1 day each for 33 policies and instant results for the rest of the policies). Therefore, the processing time is cut by 80%.
+
+> [!note] Editor's note
+> The 98% assumes that every Standard customer gets a manual review. The matrix sends 3 of the 18 Standard++ and 1 of the 13 Standard+ customers through as Premier, so their recall is 83% and 92% and the average class accuracy is about 94%. That is still above the 90% goal.
 
 ### Examiner Report
 
@@ -132,8 +132,6 @@ ABC implemented the 5-class model and collected the following data samples to mo
 (i) Explain the downside to relying on stability index results.
 
 (ii) Recommend next steps for ABC based on the stability index results. Justify your recommendation.
-
-Spring 2025 Exam
 
 ### Explanation
 

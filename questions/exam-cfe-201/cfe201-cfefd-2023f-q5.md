@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Business+Risk
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:52613ec638d0167981b483616bee27dfbd5be1aac451f1cbcb8711ee8fd0c3d4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:458a3dce936c74948f526470ad3da2623f6fd698401eb7a4cac92013b110e5b0
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 45-46, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 62-64, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023f-q5.md
@@ -32,15 +35,13 @@ Critique the following statements that the member of the task force makes.
 
 (i) A Dai stablecoin is a safe investment because it is "stable."
 
-5. Fall 2023 Continued
-
 (ii) A centralized exchange is more user-friendly than a decentralized exchange.
 
 (iii) A centralized exchange does not use custodial trading, and, therefore, there is less trust required.
 
 ### Explanation
 
-(i) False. A Dai stablecoin is not a safe investment, because it is not stable. The issuer of Dai tokens, MakerDAO, must lock Ether as an underlying collateral, and the USD/Ether exchange rate is not fixed. MakerDAO Dai maintains its pegs through a combination of over-collateralization and economic incentives. Liquidation could happen if the value of the collateral falls below a pre-set threshold. During liquidation, the collateral is sold at a discount and used to maintain the peg. This causes volatility and liquidity risks. 150% of Ether the underlying collateral to be collateralized in order to mitigate the risk of falling prices, but the stability fee or maximum interest rate has continued to fluctuate wildly over the past few years.
+(i) False. A Dai stablecoin is not a safe investment, because it is not stable. The issuer of Dai tokens must lock an underlying collateral. Dai maintains its pegs through a combination of over-collateralization and economic incentives. Liquidation could happen if the value of the collateral falls below a pre-set threshold. During liquidation, the collateral is sold at a discount and used to maintain the peg. This causes volatility and liquidity risks.
 
 (ii) True. A centralized exchange is more user-friendly than a decentralized exchange. For investors, especially beginner investors that are familiar with banks but not crypto, they have a better user experience.
 

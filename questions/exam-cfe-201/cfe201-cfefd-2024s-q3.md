@@ -11,32 +11,33 @@ session: Spring
 wiki_link:
   - Concepts/Machine+Learning
   - Concepts/Data+Quality
-points: 1
+points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:50ca026fcc69f7e49ececd249dcc3d0d0d4949c1c3db3e9ea6e3cb0e7d3b9a5a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:51b9d489d7bf6b40b1c140c4bc2c2f09abf055478c5948a90a56eedd726eb3e5
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 24-26, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 35-36, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024s-q3.md
 ---
 
-(8 2 points) Hibiscus Insurance Company is evaluating a newly issued stock to add to the equity portfolio. John, an ALM manager, is developing a risk prediction model for the stock. He has obtained two sets of data with a 1-year horizon of that stock, one from the accounting department and another from the investment department.
+Hibiscus Insurance Company is evaluating a newly issued stock to add to the equity portfolio. John, an ALM manager, is developing a risk prediction model for the stock. He has obtained two sets of data with a 1-year horizon of that stock, one from the accounting department and another from the investment department.
 
 Emily, an analyst, suggests that John should use the investment department data.
 
 Emily also observes that intraday movement will affect data accuracy.
 
-*Part (c) is no longer on this exam and left out.*
+*Parts (b)(i) and (c) are no longer on this exam and left out.*
 
 ## Part a (1 point)
 
 (i) Assess Emily's suggestion to use the investment department data.
-
-3. Spring 2024 Continued
 
 (ii) Recommend two methods to address the issue with data accuracy.
 
@@ -50,24 +51,18 @@ As this task is for risk management purpose, P/L data reflecting underlying vola
 
 ### Examiner Report
 
-The candidates mostly did well on part a and b; but many failed to complete part c, such as the normal PDF calculation and recognizing the hypothesis. The graders understood that part c had good amount of calculations; and awarded partial credit for many candidates.
+The candidates mostly did well on part a and b.
 
 For part a, some candidates did not understand the P/L calculation.
 
-## Part b
+## Part b (1 point)
 
 The purpose of back testing is to validate the risk prediction model before the model is being used to predict return in the future. This involves applying a quantitative method to judge whether the actual investment P/L data are consistent with the proposed model assumption.
 
-(2 1 points)
-
-(i) Describe the purpose of back-testing in this context.
+Explain which CRISP-DM stage the back testing procedure belongs to.
 
 ### Explanation
 
-(ii) Explain which CRISP-DM stage the back testing procedure belongs to.
-
-(i)
-
-(ii) Modelling phase.
+Modelling phase.
 
 It involves validating the model assumption and parameter of the predictive model.

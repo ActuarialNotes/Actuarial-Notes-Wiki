@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a1834ba262e422051337aa1a1921c4ddaf253130a3840ccf9a30b6de12f39483
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:389eef5224996b1b173744cdfb827ce159d1bd9c76ada7af95cb937989dc5121
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 47-49, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 65-66, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F23 Q6a(ii), F23 Q6c, F23 Sol Q6a(ii) & Q6c, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023f-q6.md
@@ -29,8 +33,6 @@ Conglomerate Holdings, a US multinational organization has a wholly owned subsid
 Sunshine Sprockets had considered taking out long-term debt of Š20M to purchase the plant and equipment needed for manufacturing, but to minimize initial capital outlays and avoid debt, Conglomerate Holdings and Sunshine Sprockets decided to lease the plant and equipment.
 
 While the Sunshine Islands had been financially stable until recently, inflationary pressures have become substantial in 2022, and the country is experiencing hyperinflation.
-
-6. Fall 2023 Continued
 
 All components of Sunshine Sprockets' assets and liabilities at year-end 2022 are in Š (shown in 000's below).
 
@@ -57,8 +59,6 @@ All components of Sunshine Sprockets' assets and liabilities at year-end 2022 ar
 | December 15, 2022 when dividends were declared | 0.45 |
 | December 31,2022 | 0.45 |
 
-6. Fall 2023 Continued
-
 ## Part a (2 points)
 
 (i) Describe the method Conglomerate Holdings should adopt to translate the company's financial statements into \$US.
@@ -67,7 +67,28 @@ All components of Sunshine Sprockets' assets and liabilities at year-end 2022 ar
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F23 Sol Q6a(ii) & Q6c*.
+Part i:
+
+1. US GAAP prescribes temporal method for translation when foreign subsidiary operates in a hyperinflationary economy
+
+2. Translation gain/loss will be reported through income statement
+
+Part ii, from the SOA's solutions workbook, tab *F23 Sol Q6a(ii) & Q6c*:
+
+| (in '000s) | Š 2022 | \$US per Š | USD 2022 |
+|---|---|---|---|
+| Plant, Property & Equipment (net of Depreciation) | 0 | 0.90 | 0 |
+| Cash / Short Term Investments | 3,000 | 0.45 | 1,350 |
+| Inventory | 3,000 | 0.50 | 1,500 |
+| Accounts Receivable | 4,000 | 0.45 | 1,800 |
+| Total Assets | 10,000 |  | 4,650 |
+| Accounts Payable | 2,000 | 0.45 | 900 |
+| Long-Term Debt | 0 | 0.45 | 0 |
+| Total Liabilities | 2,000 |  | 900 |
+| Capital Stock | 7,000 | 0.90 | 6,300 |
+| Retained Earnings | 1,000 | To Balance | (2,550) |
+| Total Equity | 8,000 |  | 3,750 |
+| Total Liabilities & Equity | 10,000 |  | 4,650 |
 
 ## Part b (1.5 points)
 
@@ -99,9 +120,27 @@ Analyze how using Shinee-denominated long-term debt to fund the purchase of Suns
 
 ### Explanation
 
-See excel for calculation
+See excel for calculation (tab *F23 Sol Q6a(ii) & Q6c*):
+
+| (in '000s) | Š 2022 | \$US per Š | USD 2022 |
+|---|---|---|---|
+| Plant, Property & Equipment (net of Depreciation) | 20,000 | 0.90 | 18,000 |
+| Cash / Short Term Investments | 3,000 | 0.45 | 1,350 |
+| Inventory | 3,000 | 0.50 | 1,500 |
+| Accounts Receivable | 4,000 | 0.45 | 1,800 |
+| Total Assets | 10,000 |  | 22,650 |
+| Accounts Payable | 2,000 | 0.45 | 900 |
+| Long-Term Debt | 20,000 | 0.45 | 9,000 |
+| Total Liabilities | 2,000 |  | 9,900 |
+| Capital Stock | 7,000 | 0.90 | 6,300 |
+| Retained Earnings | 1,000 | To Balance | 6,450 |
+| Total Equity | 8,000 |  | 12,750 |
+| Total Liabilities & Equity | 10,000 |  | 22,650 |
 
 As debt is a monetary liability (translated at the current exchange rate under the temporal method) and property is a non-monetary asset translated at the historical exchange rate, by taking out debt to purchase property and equipment Sunshine Sprockets would then have a large net liability exposure. A large net liability exposure will create a positive translation adjustment to equity and increase the value of Sunshine Sprockets to Conglomerate Holdings
+
+> [!note] Editor's note
+> The local-currency totals leave out the new equipment and debt of 20,000. Total assets, and total liabilities and equity, should be 30,000, and total liabilities 22,000. The US dollar column includes them.
 
 ## Part d (2 points)
 
@@ -109,9 +148,9 @@ Recommend two actions, in addition to having borrowed to purchase plant and equi
 
 ### Explanation
 
--Reducing the amount of assets translated at current rates or increasing the amount of liabilities at current cates are both ways to make Sunshine Sprockets have less of a net asset exposure.
+- Reducing the amount of assets translated at current rates or increasing the amount of liabilities at current cates are both ways to make Sunshine Sprockets have less of a net asset exposure.
 
--Ideas for doing this are:
+- Ideas for doing this are:
 
 1. Issuing Debt: Increases the total liability amount translated at current rates.
 

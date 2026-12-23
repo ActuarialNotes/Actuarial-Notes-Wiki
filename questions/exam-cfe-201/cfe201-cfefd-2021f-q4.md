@@ -13,20 +13,25 @@ wiki_link:
   - Concepts/Key+Financial+Measures
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b599eede7559d5e6f4b77cb30cafb235c643fa12a4f9688b62adae5e079efe67
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9529893d2435ff6da3bdcbde87e2a85ec5b025d4be689196e43edc707bc3cbe3
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 112-115, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 156-161, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F21 Q4g, F21 Sol Q4g, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:bf47e5ae2f85e69ffd647fd5bb6c66af52e46608ae512b1a0ac0afe9b572ea40 — https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/cfefd-case-study-2021-2022.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021f-q4.md
 ---
 
 **Question 4 pertains to the Case Study.**
 
-The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/cfefd-case-study-2021-2022.pdf).
 
 You are an analyst working for Kitty Dunn, Chief Accounting Officer at Frenz (Case Study section 4). Frenz created a subsidiary called Ishmael Roasters at the end of 2019, a coffee house chain in the country of Mobia, with the plan to allow local operations to develop without interference. You have been tasked with incorporating and translating Ishmael's financials into the Frenz financial statements.
 
@@ -85,8 +90,6 @@ You are then provided the following data about Ishmael and Mobia. Assume changes
 | 12/31/2019 | 100 | 1.0 |
 | Average | 150 | 0.7 |
 | 12/31/2020 | 225 | 0.5 |
-
-4. Fall 2021 Continued
 
 Explain the advantage that being a subsidiary of Frenz brings Ishmael from a funding perspective.
 
@@ -148,8 +151,6 @@ Explain how the above action would impact the methodology of calculating the NPV
 
 Frenz will need to separate the cash flows by currency and convert using the forward exchange rate (either convert Euro based free cash flows to Mobucks or Mobucks free cash flows to Euro). Then use the appropriate WACC to discount the free cash flows.
 
-Whenever a project has cash flows that depend on the values of multiple currencies, the most convenient approach is to separate the cash flows by currency.' ... the reading continues with an example of how to split free cash flows and adjust using the forward exchange rate, before discounting at the WACC.
-
 Conversion of future cash flows should be done only at forward exchange rates that are consistent with the interest and inflation rates used in your valuation. Otherwise, valuation results are likely to differ depending on the currency used in the cash flow projections. Do not rely on "forecast" exchange rates for your projections, as these rates could induce a bias in your valuation if they are not consistent with your assumptions on inflation and discount rates.
 
 ### Examiner Report
@@ -162,7 +163,18 @@ Calculate the impact to Frenz's 2020 current ratio and debt-to-assets ratio from
 
 ### Explanation
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2021f-q4-1.png)
+| Mobucks in thousands | Dec 31, 2020 | Restatement Factor | Inflation Adjusted | Exchange Rate | Euros |
+|---|---|---|---|---|---|
+| Cash | 1,000 | 1 | 1000 | 0.5 | 500 |
+| Inventory | 500 | 1.5 = 150/100 | 750 | 0.5 | 375 |
+| Property | 5,000 | 2.25 = 225/100 | 11250 | 0.5 | 5625 |
+| Accounts Payable | 800 | 1 | 800 | 0.5 | 400 |
+
+|  | Price Index | Euros per Mobuck |
+|---|---|---|
+| 12/31/2019 | 100 | 1 |
+| Average | 150 | 0.7 |
+| 12/31/2020 | 225 | 0.5 |
 
 Frenz Current Ratio:
 
@@ -184,19 +196,24 @@ Current Ratio Impact: -0.031
 
 Frenz Debt-to-Assets Ratio:
 
-| Total Assets = | 311,803 |
-|---|---|
-| Total Liabilities = | 152,900 |
-| Debt-to-Assets Ratio = | 0.490 |
+Total Assets = 311,803
+
+Total Liabilities = 152,900
+
+Debt-to-Assets Ratio = 0.490
 
 Incorporating Ishmael Roasters:
 
-| Total Assets = | 318,303 |
-|---|---|
-| Total Liabilities = | 153,300 |
-| Debt-to-Assets Ratio = | 0.482 |
+Total Assets = 318,303
+
+Total Liabilities = 153,300
+
+Debt-to-Assets Ratio = 0.482
 
 Debt-to-Assets Impact: -0.009
+
+> [!note] Editor's note
+> Accounts payable of 800 is in thousands of Mobucks, which the table converts to 400 thousand euros. Current liabilities are then $18{,}500 + 400 = 18{,}900$, and the current ratio rises by 0.008 to $34{,}763 / 18{,}900 = 1.839$. It doesn't fall to 1.801. The debt ratio already uses 400.
 
 ### Examiner Report
 

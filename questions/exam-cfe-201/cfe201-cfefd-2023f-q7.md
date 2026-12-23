@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Confusion+Matrix
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bf8f815e2bab92edf2ebb7ee2666c6e5a5a8b2e1f506439f40ef9d99fe16aa3c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2f7c9f1a697d62778edf1582365fdb25550417dfb0d92ed4249598061ac4cfa6
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 50-52, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 67-68, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F23 Q7b, F23 Sol Q7b, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023f-q7.md
@@ -33,8 +37,6 @@ Define the following terms:
 I. Descriptive features
 
 II. Prediction subject
-
-7. Fall 2023 Continued
 
 ### Explanation
 
@@ -66,17 +68,11 @@ You are asked to review the new model's performance. A table containing the pred
 
 From the SOA's solutions workbook, tab *F23 Sol Q7b*:
 
-Fall 2023 Question 7 (b) Solution
+(i) Precision = TP/(TP+FP) = 0.85721
 
-Precision: =TP/(TP+FP)
+Recall = TP/(TP+FN) = 0.92634
 
-Precision: 0.8572103275
-
-Recall: =TP/(TP+FN)
-
-Recall: 0.9263354883
-
-Precision captures how often, when a model makes a positive prediction, this prediction turns out to be correct. Recall tells us how confident we can be that all the instances with the positive target level have been found by the model. Both precision and recall values are high (85.7% and 92.6% respectively), indicating that the predictive model is doing a great job on determining if a policyholder will lapse or not
+(ii) Precision captures how often, when a model makes a positive prediction, this prediction turns out to be correct. Recall tells us how confident we can be that all the instances with the positive target level have been found by the model. Both precision and recall values are high (85.7% and 92.6% respectively), indicating that the predictive model is doing a great job on determining if a policyholder will lapse or not
 
 ### Examiner Report
 

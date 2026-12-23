@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f70e5e447ed161059bc81591cc9398da71474a99889e72a0ebeb70021c7185ce
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5e62af0a67a05ecfb76902fb4d2c1d8ce669ea6c83c50040b5aefe2f5733a741
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 19-21, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 28-31, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:db4f580cd0141bf3f657b88c1f2dac50f68ec216872dcac0b621a5a69be93055 — https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024s-q1.md
@@ -50,15 +54,11 @@ Finally, inventory accounting choices can be aggressive or conservative, aggress
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 Candidates scored reasonably well in this question. Quite a few candidates only provided inventory accounting choices and explained each of them. Partial credits were granted in this case. Candidates are expected to touch on the impact to income statement to receive full credits.
 
 ## Part b (1 point)
 
 When you reviewed the 2021 year-end income statement, you noticed that the unit costs for coffee beans, supplies, and non-coffee products increased roughly 80% that year. However, the retail price for most of the products remained relatively stable, increasing by about 15%.
-
-1. Spring 2024 Continued
 
 There are two inventory accounting choices being considered by Frenz:
 

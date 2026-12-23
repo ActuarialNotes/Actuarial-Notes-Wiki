@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/Capital+Budgeting
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d4af4f960af84797e39f363773cd9e8ef4bb31fb3d2938f173d06f5c8429119e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c96a1c3441030b919fd110b8562b614d7b85efabe7fcb97adb66c418b228f57d
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 21-23, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 32-34, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S24 Q2a, S24 Sol Q2a, S24 Q2c, S24 Sol Q2c, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024s-q2.md
@@ -36,11 +40,9 @@ The company has made the following assumptions:
 - A car is expected to last 100,000 miles or 5 years, whichever comes first. Assume that this car has no salvage value.
 - Cars are purchased at the beginning of the year. Reimbursements and gasoline costs are paid at the end of the year.
 
-2. Spring 2024 Continued
-
 ## Part a (2 points)
 
-Calculate the cost of business travel for one sales professional using the equivalent annual benefit discounted cash flow method under each of options I and II, assuming a sales professional averages 20,000 miles annually. Show your work.
+Calculate the cost of business travel for one sales professional using discounted cash flow method under each of options I and II, assuming a sales professional averages 20,000 miles annually. Show your work.
 
 ### Explanation
 
@@ -49,9 +51,7 @@ Calculate the cost of business travel for one sales professional using the equiv
 | Car purchase (one time) | 35,000.00 | - |
 | Reimbursement per year | - | 17,000.00 |
 | Gasoline | 2,000.00 | - |
-
 | Standalone NPV | 43,658.95 | 73,601.10 |
-|---|---|---|
 | Equivalent Annual Benefit | 10,084.12 | 17,000.00 |
 
 The Standalone NPV is the present value of each scenario, with the car purchase at time zero and the reimbursements and gasoline at the end of each year.
@@ -75,15 +75,13 @@ Describe the types of real options that XYZ owns if they initially purchase the 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *S24 Sol Q2a*.
+XYZ has the option to abandon by selling the cars if the sales professionals aren't driving enough miles to make it worthwhile to keep owning the cars.
+
+XYZ has the option to expand (aka growth option) and buy more cars if they hire more sales professionals.
 
 ### Examiner Report
 
 Many candidates answered "option to wait," which is not a real option in this scenario.
-
-XYZ has the option to abandon by selling the cars if the sales professionals aren't driving enough miles to make it worthwhile to keep owning the cars.
-
-XYZ has the option to expand (aka growth option) and buy more cars if they hire more sales professionals.
 
 ## Part c (5 points)
 
@@ -117,11 +115,14 @@ Buy Now (25,000 miles): \$45,823.69
 | Buy Now | 41,494.22 |
 | Reimburse Now | 55,200.83 |
 
-Value of real option (141.58)
+Value of real option: (141.58)
 
 The 5-year NPV of each option is calculated as the weighted probability of each decision (50% probability of 5,000 miles, 50% probability of 25,000 miles).
 
 The value of real option is the difference between the minimum of the Buy Now and the Reimburse Now values, and the value of the option to Wait.
+
+> [!note] Editor's note
+> The Buy Now figure at 25,000 miles drives the car for all 5 years. The question says a car lasts 100,000 miles or 5 years, whichever comes first, so at that rate it lasts 4 years. The question doesn't say how year 5 is then covered. Reimbursing it at \$0.85 a mile is cheaper than buying another car. Buy Now at 25,000 miles then costs \$60,514.81, and Buy Now averages \$48,839.77. The option to wait is then worth $48{,}839.77 - 41{,}635.79$, about \$7,204.
 
 ### Examiner Report
 

@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Business+Strategy
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:23c2f383bcce2434748385e8de7f368265318cbd431aef1fad54d0fc3db6eb04
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a2f3289b32866ce418e4ece1b6ed0a03fa3ba7881a1e9bb1222ee4fe84ae9860
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 15-17, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 22-24, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:901e6fb023ecb70b5740e27e104163eee236273b632a76029619d27aaa395b21 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024f-q7.md
@@ -35,8 +39,6 @@ Star InsurTech (SIT) (Case Study section 9) is looking into using more modern te
 ## Part a (3 points)
 
 (i) Compare and contrast the public blockchain and private blockchain.
-
-7. Fall 2024 Continued
 
 (ii) Recommend which blockchain, public or private, SIT should use, based on SIT's strategic initiative to increase sales. Justify your recommendation.
 

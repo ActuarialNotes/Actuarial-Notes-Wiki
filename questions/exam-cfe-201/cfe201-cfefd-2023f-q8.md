@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Capital+Structure
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:42898f7b01953a194e626df9b06ac016df6a0e78bfe6b71d5d181017f3fc23fe
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ae604405031abbadb49da2f86e104320bb62dda0aeb5a64f1c6f97fbfa8e6e03
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 52-55, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 69-72, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:4c2b95451bba4e086bb54e615c724de4c9b28cc92d526639e16741da60a49c70 — https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023f-q8.md
@@ -38,8 +42,6 @@ Julia Reich, RPPC's new Chief Risk Officer, is learning more about Darwin (Case 
 (i) Define redundant reserves.
 
 (ii) Explain why some of Darwin's products may have redundant reserves.
-
-8. Fall 2023 Continued
 
 ### Explanation
 
@@ -93,8 +95,6 @@ As a result, I recommend the following:
 (i) Describe how you would calculate the value of each capital tranche of Darwin's term business.
 
 (ii) Describe two different ways that a reinsurer might be willing to provide capital support.
-
-8. Fall 2023 Continued
 
 ### Explanation
 

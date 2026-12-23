@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Business+Valuation
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ac3f4e00b81bca4730243119700c733445608fd4e93006a092ba35ce8934a066
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4ed2b05e53a761db7cdae3a73d848c5c7d268283b57234e12922a63b44dc50ec
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 5-7, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 5-8, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F24 Q1b, F24 Sol Q1b, F24 Q1e(ii), F24 Sol Q1e(ii), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024f-q1.md
@@ -55,13 +59,41 @@ Part e, most candidates did well on this part.
 
 ## Part b (2 points)
 
+| Assumptions | ABC |
+|---|---|
+| Investment Return | 7% |
+| Inflation | 2% |
+| Acquisition Expense | 6% |
+| Maintenance Expense | 0.1% |
+| Crediting Rate | 6% |
+| Mortality Rate | 1% |
+| Lapse Rate | 2% |
+| Annual Increase in Lapse Rate | 15% |
+| Tax Rate | 21% |
+
+The projected income statement and reserve on the tab, in \$ millions (Year 0 is January 1, 2026):
+
+| Year | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Premium | 100 |  |  |  |  |  |  |  |  |  |  |
+| Investment Income |  | 7.00 | 7.21 | 7.40 | 7.58 | 7.73 | 7.84 | 7.92 | 7.95 | 7.92 | 7.84 |
+| Total Revenue | 100 | 7.00 | 7.21 | 7.40 | 7.58 | 7.73 | 7.84 | 7.92 | 7.95 | 7.92 | 7.84 |
+| Interest Expense |  | 6 | 6.18 | 6.35 | 6.50 | 6.62 | 6.72 | 6.79 | 6.81 | 6.79 | 6.72 |
+| Acq + Maintenance Expenses | 6 | 0.10 | 0.11 | 0.11 | 0.11 | 0.12 | 0.12 | 0.13 | 0.13 | 0.13 | 0.13 |
+| Deaths |  | 1 | 1.03 | 1.06 | 1.08 | 1.10 | 1.12 | 1.13 | 1.14 | 1.13 | 1.12 |
+| Surrenders |  | 2 | 2.37 | 2.80 | 3.29 | 3.86 | 4.51 | 5.23 | 6.04 | 6.93 | 117.54 |
+| Change in Reserves | 100 | 3 | 2.78 | 2.49 | 2.12 | 1.66 | 1.10 | 0.42 | -0.36 | -1.27 | -111.94 |
+| Total Expenses | 106 | 6.10 | 6.29 | 6.46 | 6.61 | 6.74 | 6.85 | 6.92 | 6.94 | 6.92 | 6.85 |
+| Pre-Tax Income | -6 | 0.90 | 0.92 | 0.95 | 0.97 | 0.98 | 1.00 | 1.00 | 1.01 | 1.00 | 0.99 |
+| Tax | -1.26 | 0.19 | 0.19 | 0.20 | 0.20 | 0.21 | 0.21 | 0.21 | 0.21 | 0.21 | 0.21 |
+| Post-Tax Income | -4.74 | 0.71 | 0.73 | 0.75 | 0.76 | 0.78 | 0.79 | 0.79 | 0.79 | 0.79 | 0.78 |
+| Reserve | 100 | 103 | 105.78 | 108.27 | 110.39 | 112.05 | 113.15 | 113.57 | 113.21 | 111.94 | 0 |
+
 The ABC team has put together a simplified projection to analyze the product's profitability, as shown in the Excel tab 1\_b. You decide to use a hurdle rate of 8%.
 
 Calculate the following metrics, using the assumptions given in the Excel file. Include time zero cash flows. Show your work.
 
 (i) NPV
-
-1. Fall 2024 Continued
 
 (ii) IRR
 
@@ -111,7 +143,11 @@ ABC's management wants to understand better how PEI's view of the business may d
 
 ### Explanation
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2024f-q1-1.png)
+(i)
+
+![The exhibit the SOA printed: the potential increase in return on equity by lever, in percentage points. Operations and IT 1.0 to 1.5, investments 0.5 to 1.0, capital 0.5 to 1.0, technical 0.5, commercial uplift 0.5 to 1.0, franchise growth 1.0 to 2.0, total 4.0 to 7.0](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2024f-q1-1.png)
+
+(ii)
 
 For example, if they say that the investment returns would be triple for the PE firm, that is much higher than the article indicated and would lead to an IRR of 250%. That would show a lack of understanding of the article.
 
@@ -126,3 +162,6 @@ More efficient cost structure -> Could lower the expenses for maintenance from 1
 Increased retention -> Could decrease the lapse assumption or lapse growth, small increases to IRR.
 
 Increased Cross sell -> Could decrease acquisition expense, drop from 6% to 5% would increase IRR from \~10% to \~14%.
+
+> [!note] Editor's note
+> For the more efficient cost structure, the workbook's maintenance expense is 0.1%, so halving it would mean going from 0.1% to 0.05%, not from 1% to 0.5%.

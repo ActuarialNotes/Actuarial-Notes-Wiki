@@ -14,12 +14,17 @@ wiki_link:
   - Concepts/Business+Strategy
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7975993759f3b993718a7e966aeab916c7715a4eaa6cc421b3f47b2ad178af40
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:371cac6c6d40f0b6d1291ac37db402be245369294c1043c8a2c47c36f6eea133
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 55-58, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 73-76, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S23 Q1b(i), S23 Sol Q1b(i), S23 Q1c(i), S23 Sol Q1c(i), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:77b883ad206ec22bfa50b52dccd178322b2262c8da7e265aa1a77a88122a52bf — https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023s-q1.md
@@ -30,8 +35,6 @@ verification:
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf)
 
 You have been hired as a consultant for Darwin Life Insurance Company (Case Study section 6). Darwin's CEO, Gabriela Martinez, would like to diversify Darwin's sales channels and has identified two alternatives to sell online, direct to consumer.
-
-1. Spring 2023 Continued
 
 Alternative I. Buying an existing online sales company by acquiring "TP Life Company"
 
@@ -76,13 +79,11 @@ This question was looking for the candidates' ability to display an understandin
 When considering the WACC to use for these alternatives, the following should be considered:
 
 - Will the leverage of this project or similar projects in the same industry differ from that of RPPC?
-- The two alternatives' risks will be different from RPPC's risk. Both alternatives are entering a new segment of the market which Darwin/RPPC has no experience. Additionally, Additionally, one of the options has a very low chance of success.
+- The two alternatives' risks will be different from RPPC's risk. Both alternatives are entering a new segment of the market which Darwin/RPPC has no experience. Additionally, one of the options has a very low chance of success.
 
 ## Part b (1 point)
 
 (i) Calculate the NPV for each of the two alternatives using RPPC's WACC. Show your work.
-
-1. Spring 2023 Continued
 
 (ii) Recommend which alternative Darwin should choose based on NPV. Justify your recommendation.
 
@@ -108,9 +109,7 @@ After seeing your NPV calculation, Anne argues that the timing to deploy capital
 - The success rate is still only 30%, and success or failure will be known after one year.
 - If successful:
   - Alternative II will have earned \$2 million at the end of year 1.
-  - The additional \$10 million investment will be made at the start of year
-
-2.
+  - The additional \$10 million investment will be made at the start of year 2.
 
   - The projected profit stream in years 2+ remains the same as originally projected.
 - If unsuccessful, Alternative II will have earned \$0 at the end of year 1 and will be abandoned.
@@ -125,9 +124,7 @@ After seeing your NPV calculation, Anne argues that the timing to deploy capital
 
 NPV Failure = -10m + 0m (no investment in the second year if failure)
 
-NPV Success = -10m + (2m-10m)/ 1.1096 + 4m/1.1096^2 + 6m / (1.1096)^3 + \*8m / (1.1096)^4 + \*10m/(1.1096)^5 +
-
-\*10m/.1096/(1.1096)^5 = 55.898m
+NPV Success = -10m + (2m-10m)/ 1.1096 + 4m/1.1096^2 + 6m / (1.1096)^3 + \*8m / (1.1096)^4 + \*10m/(1.1096)^5 + \*10m/.1096/(1.1096)^5 = 55.898m
 
 Project NPV = .3\*55.898 + .7\*-10m = 9.769m
 

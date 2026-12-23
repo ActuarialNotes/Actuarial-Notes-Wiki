@@ -10,15 +10,19 @@ year: 2022
 session: Spring
 wiki_link:
   - Concepts/Capital+Budgeting
-  - Concepts/Capital+Structure
-points: 12
+points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:975f4cb2c7d804c69b87e2e83abc9c7603c8d15900c75b160984bffe410dd705
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0f83f27791773709c81ec8d41ef8c7970a2b6327b384fc32e17d6ad0f5c36099
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 92-96, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 126-132, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S22 Q3a(ii), S22 Sol Q3a(ii), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:7585327f409779b88518efae7425bcae3308f7e7513ba6a0dc03017c88307a13 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022s-q3.md
@@ -27,6 +31,8 @@ verification:
 **Question 3 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+
+Frenz is planning to expand into the fast-growing Asian market (Case Study Section 4.4). It is considering the options of leasing vs. buying storefronts to reach new customers.
 
 Financial information for the two options is given below. Assume that all costs and expenses are paid at the beginning of the year and all tax-related items are paid at the end of the year. All numbers are in Euros.
 
@@ -54,13 +60,13 @@ You are given the following assumptions:
 - Frenz's borrowing interest rate is 6%.
 - Frenz's weighted average cost of capital (WACC) is 8%.
 
+*Parts (c) and (d) are no longer on this exam and left out.*
+
 ## Part a (4 points)
 
 (i) Explain the steps to compare the leasing option to the buying option.
 
 (ii) Recommend which option Frenz should select for the new storefronts based solely on the above proposals. Justify your answer.
-
-3. Spring 2022 Continued
 
 (iii) Assess the appropriateness of the recommendation in ii) given Frenz's overall financial situation.
 
@@ -90,26 +96,46 @@ Steps:
 
 (ii) Since the present value of the difference between leasing less buying is positive, leasing is preferrable. Frenz should lease the store fronts.
 
-12M Euros
-
-Lease Payments, Annual
-
-| | |
+| Input | Value |
 |---|---|
-| Buy, Initial Price Annual Depreciation | 150M Euros 5M Euros |
+| Lease Payments, Annual | 12M Euros |
+| Buy, Initial Price | 150M Euros |
+| Annual Depreciation | 5M Euros |
 | Borrowing rate | 6% |
 | Tax Rate | 20% |
 | After-Tax Borrowing Rate | 4.80% |
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2022s-q3-1.png)
+| Buy (Euros in millions), year | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Purchase Price | -150.0 |  |  |  |  |  |  |  |  |  |  |
+| Residual Value |  |  |  |  |  |  |  |  |  |  | 100.0 |
+| Depreciation Tax Shields |  | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| Free Cash Flow | -150.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 101.0 |
+
+| Lease (Euros in millions), year | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lease Payments | -12.0 | -12.0 | -12.0 | -12.0 | -12.0 | -12.0 | -12.0 | -12.0 | -12.0 | -12.0 |  |
+| Income Tax Savings | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 |  |
+| Free Cash Flow | -9.6 | -9.6 | -9.6 | -9.6 | -9.6 | -9.6 | -9.6 | -9.6 | -9.6 | -9.6 | 0.0 |
+
+| Lease less buy, year | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FCF Difference (Lease-Buy) | 140.40 | -10.60 | -10.60 | -10.60 | -10.60 | -10.60 | -10.60 | -10.60 | -10.60 | -10.60 | -101.00 |
+| Discounting Factor | 1.00 | 0.95 | 0.91 | 0.87 | 0.83 | 0.79 | 0.75 | 0.72 | 0.69 | 0.66 | 0.63 |
+| Discounted FCF Difference | 140.40 | -10.11 | -9.65 | -9.21 | -8.79 | -8.38 | -8.00 | -7.63 | -7.28 | -6.95 | -63.20 |
+
+Sum of Discounted FCF Difference: 1.18
 
 (iii) The decision to lease is appropriate given Frenz's overall financial situation. The buying proposal's initial capital layout is \$150M, which is almost the size of Frenz's total equity of 159M Euros as of 12/31/2020.
 
 Additionally, Frenz has significant debt issuance, so it will be challenging for Frenz to find adequate capital or financing for the initial 150M Euros capital expenditure.
 
+> [!note] Editor's note
+> This takes the tax saving on the lease at the start of each year, but the question says tax items fall at the end. Taken at the end, the sum is 0.28, not 1.18. Leasing is still better.
+
 ### Examiner Report
 
-This question was testing the understanding of leasing vs. buying options, as well as short-term financial planning. Common mistakes made on this question were answering "Describe" questions with lists and not making recommendations specific to Frenz's situation where requested.
+This question was testing the understanding of leasing vs. buying options. Common mistakes made on this question were answering "Describe" questions with lists and not making recommendations specific to Frenz's situation where requested.
 
 Candidates generally understood how to set up the Free Cash Flows for both leasing and buying, discounting back to time zero, and comparing the present values to determine which option to recommend. Candidates generally did not calculate the after-tax borrowing rate correctly. Many candidates did not include the residual value in the calculation of the FCF for the buy option.
 
@@ -137,69 +163,3 @@ Buying: The exchange rate will largely not affect the initial capital layout in 
 ### Examiner Report
 
 Candidates generally did well with identifying how the options were each impacted by Real Estate Value Fluctuation, but they generally did more poorly with recognizing how Foreign Currency concerns impact the decision. Candidates who received full credit were able to identify how both leasing and buying were impacted by each concern.
-
-## Part c (2 points)
-
-Frenz has decided to proceed with the lease proposal.
-
-(i) Describe the two financing policy choices.
-
-(ii) Recommend which financing policy choice in (i) is more appropriate for Frenz when financing the lease payment and operating expenses. Justify your recommendation.
-
-3. Spring 2022 Continued
-
-### Explanation
-
-(i) The two funding policy choices are Aggressive and Conservative. Aggressive: Financing part or all of the permanent working capital with short-term debt. In an environment where the yield curve is sloping upward, the interest rate on short-term debt is lower than the rate on long-term debt. As a result, the firm is also exposed to interest rate risk. This policy may be beneficial in the existence of market imperfection but expose the company to funding risk.
-
-Conservative: Financing short-term needs with long-term debt. Frenz will use a long-term source of funds to finance its fixed assets, permanent working capital and some of its seasonal needs. A conservative policy requires periods where excess cash is available, when Frenz requires little or no investment in temporary working capital. Funding risk is reduced, but excess cash may earn below-market interest rates, reducing the firm's value. Additionally, even if the cash is invested at a competitive rate, interest income on the cash will be subject to double taxation. Holding excess cash within the company increases the possibility that managers will use it non-productively.
-
-(ii) Frenz should choose a conservative funding policy. The term of the lease is ten years, so it would follow the matching principle. Frenz is also concerned about interest rate volatility, and short-term debt would expose Frenz to more interest rate volatility.
-
-### Examiner Report
-
-Candidates generally did very poorly on this question. Many candidates listed or described methods of financing (e.g. equity, debt, commercial paper, bank loans) opposed to funding policies. Many candidates listed funding policy choices or methods of financing but did not describe them.
-
-## Part d (4 points)
-
-Frenz is also planning for other possible short-term financing needs across its organization.
-
-(i) Identify two potential short-term financing needs based on Frenz's risk profile and strategy. Justify your response.
-
-(ii) Describe three financing methods that Frenz can use for its short-term financing needs.
-
-(iii) Recommend an appropriate financing method for Frenz from (ii) for each need identified in (i). Justify your answer.
-
-### Explanation
-
-1. Negative Cash Flow Shock: A regional embargo has caused coffee bean prices to increase unexpectedly, with an unknown date of resolution. Additional funding is needed to purchase coffee beans.
-
-2. Seasonality: Sales of coffee may show seasonal trends. Frenz could find themselves with a surplus of cash during some months that is sufficient to compensate for a shortfall during other months. This creates a short-term financing need. The surplus during higher times of sales can be invested in a short-term investment option.
-
-Other reasonable answers could receive full credit if the examples pertained to 1. Seasonality, 2. Negative Cash Flow Shocks, or 3. Positive Cash Flow Shocks.
-
-(ii) Three short-term financing methods:
-
-1. Bank loans: One of the primary sources of short-term financing. Bank loans are typically initiated with a promissory note, which is a written statement that indicated the amount of the loan, the date payment due, and the interest rate. Since Frenz has significant debt issuances, it might have to put up collateral and/or pay borrowing interest rate higher than that other competitors are paying on their loans.
-
-a. Single, end-of-period payment loan: The most straightforward type of bank loan. The firm pays interest on the loan and pays back the principal in one lump sum at the end of the loan. The interest rate may be fixed or variable. Since Frenz has significant debt issuances, it might have to put up collateral and/or pay borrowing interest rate higher than that other competitors are paying on their loans.
-
-b. Line of credit: A bank agrees to lend a firm any amount up to a stated maximum. This flexible agreement allows Frenz to draw upon the line of credit whenever it chooses. The amount and interest rate of the line of credit will depend on Frenz's financial strength countering interest rate risk due to interest rate volatility and capital risk.
-
-c. Bridge loan: Often used to bridge the gap until a firm can arrange for long-term financing. After a natural disaster, lenders may provide businesses with short-term loans to serve as bridges until they receive insurance payments or long-term disaster relief.
-
-Bridge loans are often quoted as discount loans with fixed interest rates. Frenz might pay borrowing interest rate higher than market rate due to large debt.
-
-2. Commercial paper: Short-term, unsecured debt used by large corporations that is usually a cheaper source of funds than a short-term back loan. The interest on commercial paper is typically paid by selling it at an initial discount. The average maturity of commercial paper is 30 days and the maximum maturity is 270 days. Extending the maturity beyond 270 days requires a registration with SEC, which increases issue costs and creates a time delay in the sale of the issue. Since Frenz has significant debt issuances, it might have to sell commercial paper at a large discount.
-
-3. Secured financing: This uses secured loans, which are loans collateralized with short-term assets. Most typically the firm's accounts receivables, or inventory. Commercial banks, finance companies, and factors, which are firms that purchase the receivables, of other companies, are the most common sources for secured short-term loans. Frenz might have large short-term assets such as accounts receivables and inventory because it is dominant in the high-end specialty coffee market and has a big presence in various major markets.
-
-Grader Commentary: Not all details are required under each method for full credit.
-
-(iii) Situation 1: Temporary price increase on coffee beans. Since the length of the embargo is unknown, a line of credit is appropriate. Secured financing using inventory as collateral is not the most appropriate option here since the coffee bean inventory needs to be used in production. Commercial Paper may not be appropriate because the time frame is uncertain.
-
-Situation 2: Coffee sales seasonality. Because the seasonality can likely be predicted and is recurring, a line of credit with no fixed maturity is appropriate, since the line of credit can be drawn upon as needed. Secured financing using inventory as collateral is not the most appropriate option here since the coffee bean inventory needs to be used in production. Commercial Paper may not be appropriate depending on the time horizon of the seasonality. Since extending the maturity beyond 270 days requires registration with the SEC, if the period of seasonality for highest sales is the holiday season, or only 2 months of the year, the time horizon for short-term financing may need to be longer than 270 days.
-
-### Examiner Report
-
-Candidates generally did well at identifying short-term financing needs relevant to Frenz's risk profile and strategy. However, while many candidates were able to list financing methods, very few described them. When recommending an appropriate financing method, many candidates based their recommendations on general attributes of financing methods rather than tying their recommendation to Frenz specifically. Some candidates did not tie their recommendations in part (iii) to the needs identified in part (i).

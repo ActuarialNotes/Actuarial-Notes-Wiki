@@ -11,14 +11,18 @@ session: Spring
 wiki_link:
   - Concepts/Cost+Allocation
   - Concepts/Managerial+Accounting
-points: 8
+points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:aecdc2a0b3c618ff627222e32538e0bc0604b039e9fb87c43ce6c703e19bba55
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:08c2e1d46b535f9264adbc0832a581b0315f7746ba50b7f391ab2d21df991160
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 103-106, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 144-147, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:7585327f409779b88518efae7425bcae3308f7e7513ba6a0dc03017c88307a13 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022s-q9.md
@@ -28,20 +32,7 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
-## Part a (1 point)
-
-Describe the two major criticisms of traditional absorption costing systems.
-
-9. Spring 2022 Continued
-
-### Explanation
-
-- Traditional absorption cost systems create incentives to overproduce. Managers have an incentive to increase reported profits by increasing production while holding sales constant. The production of extra units spreads the fixed costs over more units.
-- Traditional absorption cost systems also produce misleading product costs. This cost allocation system does not use an allocation base that represents the cause-and-effect relationship with overhead and the product. Traditional absorption cost systems typically allocate overhead using unit-level allocation bases. However, overhead can vary with the number of batches, number of customers, or number of product lines.
-
-### Examiner Report
-
-Commentary listed underneath question component.
+*Part (a) is no longer on this exam and left out.*
 
 ## Part b (2 points)
 
@@ -85,17 +76,13 @@ Candidates did not receive credit for ONLY regurgitating the case material infor
 
 Larry, an intern in the accounting department, proposes an approach that assigns overhead to the different stores based on the amount of goods a store sells relative to the total amount of goods produced for all stores.
 
-$\mathrm{Store}^{'}$s Cost of Goods Sold
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2022s-q9-1.png)
+Overhead Allocated to Each Store = (Store's Cost of Goods Sold / Total Goods Produced for All Stores) x Total Overhead
 
 (i) Critique Larry's proposed method.
 
 (ii) Explain whether Larry's proposed method addresses a shortcoming of Kitty's method.
 
 (iii) Explain whether Larry's proposed method addresses a shortcoming of Jeff's method.
-
-9. Spring 2022 Continued
 
 ### Explanation
 

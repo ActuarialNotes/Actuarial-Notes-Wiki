@@ -11,14 +11,18 @@ session: Spring
 wiki_link:
   - Concepts/Earnings+Quality
   - Concepts/Financial+Statements
-points: 13
+points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:23f801440f35523ab528912d68e8a293ffdd0061b8b155beecb34cb40dc2b3bc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:74f4d80faf137ecef4543205b3dc484bf27839ee495c9a5288da2f39a1aa2d4e
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 96-100, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 133-138, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:7585327f409779b88518efae7425bcae3308f7e7513ba6a0dc03017c88307a13 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022s-q4.md
@@ -27,6 +31,10 @@ verification:
 **Question 4 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+
+You are an analyst at Blue Jay Air (Case Study Section 2). Management has asked you for support in evaluating BJA's financial statements.
+
+*Part (c) is no longer on this exam and left out.*
 
 ## Part a (2 points)
 
@@ -38,7 +46,9 @@ verification:
 
 ### Explanation
 
-(i) Classification choices typically affect one financial statement Classification choices relate to how an item is classified within a particular financial statement.
+(i) Classification choices typically affect one financial statement
+
+Classification choices relate to how an item is classified within a particular financial statement.
 
 The balance sheet, the statement of comprehensive income, or the cash flow statement may be the primary focus of the choice.
 
@@ -56,8 +66,6 @@ With either type of lease, BJA should recognize a financial liability and measur
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 Candidates scored well on this part of the question. Most candidates demonstrated good understanding on what's classification and were able to provide examples and analyst impacts on different classification choices.
 
 ## Part b (2 points)
@@ -67,8 +75,6 @@ Elmer Saunders, BJA Treasurer, says, "The way BJA classifies its revenue is sust
 (i) Critique Elmer's statement on revenue.
 
 (ii) Critique Elmer's statement on expense classification.
-
-4. Spring 2022 Continued
 
 ### Explanation
 
@@ -90,53 +96,11 @@ BJA does not misclassify its expenses. The operating expenses are incurred from 
 
 Candidates are expected to provide sufficient justifications to receive full marks. Candidates scored well in part i) and scored fairly in part ii).
 
-## Part c (3 points)
-
-BJA is considering the lease proposal for the international fleet upgrade (Case Study Section 2.7 Exhibit E). The lease can be constructed as a capital lease or an operating lease.
-
-(i) Assess qualitatively the impact on the following financial ratios for each type of lease classification before the 2019 lease accounting rule change:
-
-I. Debt to equity ratio
-
-II. Current ratio
-
-(ii) Recommend what type of lease is more suitable based on BJA's risk profile and your assessment in (i). Justify your recommendation.
-
-(iii) Analyze how the recommendation in (ii) may be affected after 2019 by the new lease accounting rules.
-
-### Explanation
-
-(i) Debt to equity ratio:
-
-- Operating lease does not report asset or lease payment liability on its balance sheet. There is no impact to D to E ratio.
-- Capital lease needs to list asset acquired and present value of future lease payments as liability on the balance sheet. This will increase the D to E ratio
-
-Current Ratio
-
-Current ratio is current assets/current liabilities
-
-- Operating lease will not change current ratio since it doesn't affect balance sheet
-- Capital lease will report on balance sheet, but they will not be included in current asset and current liability. So, there is no impact to current ratio.
-
-(ii) BJA is a highly leveraged capital-intensive company and is concerned about its crediting rating (CS 2.4). They may not want to further increase its D to E ratio given those concerns. Operating lese will be more suitable as it doesn't change BJA's D to E ratio.
-
-(iii) The new accounting standard announced in 2016 (effective in 2019 )requires firms to recognize all leases with terms longer than one year on their balance sheet. The lease terms BJA is considering is 5 years. In this case, BJA will have to report on its balance sheet no matter it is an operating lease or capital lease. This will take away operating lease's advantage for not affecting D to E ratio. BJA will need to decide on the two types based on other considerations.
-
-### Examiner Report
-
-Candidates scored well in i). Some candidates did calculations in part i) which is beyond what's asked here. In this case, full credits were granted if the assessments are correct based on the calculation.
-
-Majority of candidates were able to suggest the more suitable type of lease along with justifications.
-
-Only some candidates pointed out differences between 2019 and 2016 account rules and were able to do proper analysis to get part iii) correct.
-
 ## Part d (1 point)
 
 BJA management is also debating if its current financial reporting is too conservative and asks for your assessment.
 
 Describe the problem caused by bias in financial reporting.
-
-4. Spring 2022 Continued
 
 ### Explanation
 
@@ -200,4 +164,4 @@ Certain portions of "Aircraft Maintenance" related to enhancing safe travel coul
 
 ### Examiner Report
 
-Candidates scored well in part i) , ii) and iii).Candidates are expected to provide answers specific to BJA. For answers that are reasonable but are not related to BJA, only some credits were granted. Candidates struggled with iv), only some candidates were able to propose reasonable financial changes to the approach selected in iii). Many candidates described the challenges BJA may face in a pandemic scenario but didn't recommend reasonable financial changes.
+Candidates scored well in part i), ii) and iii). Candidates are expected to provide answers specific to BJA. For answers that are reasonable but are not related to BJA, only some credits were granted. Candidates struggled with iv), only some candidates were able to propose reasonable financial changes to the approach selected in iii). Many candidates described the challenges BJA may face in a pandemic scenario but didn't recommend reasonable financial changes.

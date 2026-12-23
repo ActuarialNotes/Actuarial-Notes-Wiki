@@ -11,15 +11,18 @@ session: Spring
 wiki_link:
   - Concepts/Capital+Budgeting
   - Concepts/Mergers+and+Acquisitions
-points: 4
+points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:25e95c7f15f92cd0d16fa8db3d54c84571a7d227568141301b093654764014e3
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c3297691db43ddaf62c9edce88c6d36d51d8c2075f5ad4eb3655a8836e46cca6
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 131-135, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 193-200, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021s-q4.md
 ---
@@ -30,7 +33,9 @@ verification:
 
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
-*Parts (c), (d), (f) are no longer on this exam and left out.*
+Blue Jay Tire (BJT) is considering the two options for its product expansion project (Case Study Section 3.4). You are an analyst at BJT.
+
+*Parts (c), (d) and (f) are no longer on this exam and left out.*
 
 ## Part a (2 points)
 
@@ -90,12 +95,6 @@ So, with respect to these calculations BJT should build their own tire plant sin
 
 This question test candidates on Section 1 – LOs 1a & 1d the cost of capital to use for some project and how to finance it. The candidates generally struggled in part c) and f). In parts a) and b), most candidates did generally well and were able to calculate the NPV for two alternatives of the expansion project; and made correction financial decision based on the NPV calculation.
 
-In part c), many candidates struggled. This part tests the candidate's knowledge utilization from the learning objectives 4b and 4c. Most candidates only stated the simple statistics without stating concerns/comments about the accuracy of the model/graph/numbers. Quite a few candidates did not state enough observations with respect to the stochastic output. We expected multiple observations with respect to the stochastic output; and comments displaying some concern for the accuracy of the numbers/model/graph.
-
-In part d) and e), the candidates generally did well except e) ii. Several candidates forgot the definition of the profitability index.
-
-In part f), this is a summary of the summary results from prior parts. Most candidates forgot to evaluate the results of prior methodology; or they failed to discuss the limitation or concerns. Several candidates did not provide adequate support for their position in order to justify their recommendations.
-
 Recommendations should be justified for full credit.
 
 ## Part b (2 points)
@@ -105,8 +104,6 @@ Recommendations should be justified for full credit.
 To address the COO's concern, labor union leaders of TNT have agreed to negotiate future employment levels. If profits prove disappointing after year 2, the labor union will allow BJT to lower its expenses by reducing staff in exchange for a one-time \$6 million buy-out. Whitewall Consulting (WC) estimates that the reduced labor costs would allow BJT's profit to be \$3 million per year.
 
 Calculate the value of the option for BJT to reduce staff. Show your work.
-
-4. Spring 2021 Continued
 
 ### Explanation
 
@@ -138,51 +135,17 @@ Option value = -2.97 - -8.76 = \$5.79M
 
 So the option to scale back the plant has value but not enough to make the NPV of buying the TNT plant positive
 
-## Part e
+## Part e (1 point)
 
-"This is all too complicated," states BJT's Head of Sales. "There are so many factors and assumptions that we are just fooling ourselves. We should use a simple rule-of-thumb to compare our alternatives," he suggests.
-
-(2 1points) Using your information from part (a)
-
-(i) Calculate the highest hurdle rate that would allow BJT to accept the expansion project under the alternative to buy TNT. Show your work.
-
-(ii) Calculate the profitability index value for BJT's expansion project under the alternative to build its own plant. Show your work.
-
-(iii) Recommend which alternative Blue Jay Tire should select based on the above rules of thumb. Justify your recommendation.
+Using your information from part (a), calculate the highest hurdle rate that would allow BJT to accept the expansion project under the alternative to buy TNT. Show your work.
 
 ### Explanation
 
-Using your information from part (a)
+Hurdle rate is just the discount rate where the NPV is zero
 
-(i)
-
-(ii)
-
-(iii)
-
-(i)
-
-Hurdle rate is just the discount rate where the NPV is zero Solving for hurdle rate: value = 100 = 10 / x
+Solving for hurdle rate: value = 100 = 10 / x
 
 Therefore x = 10%
-
-(ii)
-
-Profitability Index = NPV / Initial Investment
-
-From part a) the NPV = \$3.93M
-
-Profitability Index = 3.93 / 85 = 0.046
-
-(iii)
-
-Hurdle rate just changes the discount rate until the NPV becomes zero; then use the hurdle rate to evaluate the project and its financing
-
-Invest if the profitability index is > 0 or higher if you also have the option to delay the investment
-
-Applying these rules-of-thumb validated what we knew by calculating the NPVs.
-
-So, building their own tire plant still gives BJT the best outcome
 
 ### Examiner Report
 

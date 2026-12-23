@@ -12,15 +12,18 @@ wiki_link:
   - Concepts/Decentralized+Finance
   - Concepts/Business+Risk
   - Concepts/Performance+Evaluation
-  - Concepts/Key+Risk+Indicator
-points: 9
+points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3da5ac3cf592663e89726a771e3d334d6dfe67b21c87d6697614fcd8d4cb6932
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:16c558b6791871c247409a1315ab4c86a4cb0a669284b2f38eacfefdbbbf53d4
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 7-10, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 9-12, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:901e6fb023ecb70b5740e27e104163eee236273b632a76029619d27aaa395b21 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024f-q2.md
@@ -31,6 +34,10 @@ verification:
 **Each question should be answered independently.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+
+You are assisting Karen Stat, an actuary at Star InsurTech (SIT), with risk and performance analyses (Case Study section 9).
+
+*Parts (b) and (c) are no longer on this exam and left out.*
 
 ## Part a (2 points)
 
@@ -50,41 +57,9 @@ Most candidates did well on this question. Overall, to earn full credit on each 
 
 Only a few candidates noted that EVA can be used as a performance incentive metric for managers.
 
-## Part b (2 points)
-
-Recommend two key risk indicators to monitor SIT's operational risk. Justify your recommendations.
-
-### Explanation
-
-(1) % of fraud detected. This KRI ties to a key business objective, reducing fraud losses, is quantifiable, and is simple without being too simplistic. As mentioned in the case study, "SIT is looking to improve the performance of its underwriting and fraud detection capabilities" & "However, an audit has indicated that there are at least another 5% of fraud cases that are being missed"
-
-(2) Number of cyber attacks. This KRI ties to a key business objective, is measurable, relevant, and critical to the success of SIT. As mentioned in the case study, "Cyber risk is high in a heavily digitalized InsurTech with high dependence on consumer data."
-
-### Examiner Report
-
-To receive full credit on this question, candidates needed to provide KRIs that specifically addressed operational risks and provide an answer relating to the context of the case study. KRIs not addressing operational risks did not receive credit.
-
-## Part c (2 points)
+## Part d (2 points)
 
 Karen is evaluating the risks of a new product proposal in which premiums and benefits are denominated in a cryptocurrency, Insuracoin. Steven Chau, the Technology Chief, is confident that SIT's digital platform can be modified easily to accommodate trading in the cryptocurrency to support the product. Insuracoin, an established cryptocurrency with a large trading volume, is volatile and largely unregulated.
-
-Karen is concerned about the additional operational risks after reading recent case studies involving huge trading losses experienced by large financial institutions.
-
-Describe two lessons learned from the Credit Suisse Archegos Scandal that SIT should consider.
-
-2. Fall 2024 Continued
-
-### Explanation
-
-(1) There were inadequate internal controls that were not followed, exacerbating credit Suisse's losses via taking more exposure to Archegos than their risk limits should've allowed. SIT can learn from this, and impose internal risk limits and controls on the amount of Insuracoin that they expose themselves to, thereby sitting a limit on the amount they can lose due to the volatile and unregulated nature of the cryptocurrency.
-
-(2) Insufficient training/resources dedicated to risk management. It is noted that staffers in charge of risk management at credit Suisse were too inexperienced and too few in number, leading to insufficient management. SIT can learn from this by dedicating sufficient resources and experienced personnel to the risk management and oversight of Insuracoin on SIT's digital platform.
-
-### Examiner Report
-
-Many valid answers were accepted. To receive full credit, candidates needed to accurately describe a lesson learned from the Argos scandal and relate it to the context of the case study.
-
-## Part d (2 points)
 
 SIT decides to launch the Insuracoin product. SIT is approached by Faslite (Case Study section 9.4), a peer-to-peer (p2p) insurance platform, to act as a reinsurer for Faslite's excess losses.
 
@@ -95,6 +70,8 @@ Describe potential risks to SIT from the proposed Faslite arrangement in regards
 (ii) Financial considerations.
 
 ### Explanation
+
+P2P platform:
 
 SIT as the reinsurer for higher losses, once the mutual pool is exhausted, needs to cover claims. The claim process is potentially highly automated by smart contracts, and automatic payments can be done and non-reversible. Therefore, this process is highly prone to smart contract risks (cyber security, coding, etc.). Errors in smart contracts can lead to financial losses for SIT. Vulnerabilities in those smart contracts can also attract hacker's attacks.
 
@@ -107,8 +84,6 @@ Faslite has a very high loss ratio, most recently 125%, which poses significant 
 Many valid answers were accepted with justification; however to receive full credit on this question, candidates needed relate their response to the context of the case study.
 
 Most candidates noted Faslite's high loss ratio as a key financial consideration for SIT on (d)(ii).
-
-P2p platform:
 
 ## Part e (1 point)
 

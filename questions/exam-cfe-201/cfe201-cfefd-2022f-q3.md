@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Confusion+Matrix
 points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8ac8fd4d0cee04caddea7468d1495ecfa999ca35a2a55eba9f62d92d1074ffd6
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:18cdb8a8ed4ede7a577e28ca897b70796118ba98fe07ca9c4d0d709d74749370
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 79-82, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 104-108, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F22 Q3b, F22 Sol Q3b, F22 Q3c(ii), F22 Q3e, F22 Sol Q3e, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022f-q3.md
@@ -50,41 +54,30 @@ List two key data considerations when designing features of an Analytics Base Ta
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 ## Part b (3 points)
-
-**3. Fall 2022 Continued**
 
 Create a confusion matrix for Model 1 and for Model 2. Show your work.
 
 ### Explanation
 
-| Model 1 | |
-|---|---|
-| Precision | 0.933 |
-| Recall | 0.933 |
-| Model 2 | |
-| Precision | 0.97 |
-| Recall | 0.867 |
-| Total No Default | 75 |
-| Total Default | 25 |
+|  | Model 1 | Model 2 |
+|---|---|---|
+| Precision | 0.933 | 0.97 |
+| Recall | 0.933 | 0.867 |
 
-**Model 1**
+Total No Default: 75
 
-| | | Prediction | | | |
-|---|---|---|---|---|---|
-| | | No Default | | Default | |
-| Target | No Default | | 70 | | 5 |
-| | Default | | 5 | | 20 |
+Total Default: 25
 
-**Model 2**
+| Model 1 | Prediction: No Default | Prediction: Default |
+|---|---|---|
+| Target: No Default | 70 | 5 |
+| Target: Default | 5 | 20 |
 
-| | | Prediction | | | |
-|---|---|---|---|---|---|
-| | | No Default | | Default | |
-| Target | No Default | | 65 | | 10 |
-| | Default | | 2 | | 23 |
+| Model 2 | Prediction: No Default | Prediction: Default |
+|---|---|---|
+| Target: No Default | 65 | 10 |
+| Target: Default | 2 | 23 |
 
 ### Examiner Report
 
@@ -118,41 +111,30 @@ Your coworker recommends that you use profit and loss as a performance measure f
 
 Prediction No Default, Target No Default = Profit of 100,000 \* 10% = 10,000
 
-Prediction of Default, Target No Default = Loss of interest on loan, since no loan
+Prediction of Default, Target No Default = Loss of interest on loan, since no loan is issued = -100,000 \* 10% = -10,000
 
-is issued = -100,000 \* 10% = -10,000
+Prediction of No Default, Target Default = Loss of interest on loan + Loss of face value defaulted = - (100,000 \* 10% + 100,000 \* (1 - 40%)) = -(10,000 + 60,000) = -70,000
 
-Prediction of No Default, Target Default = Loss of interest on loan + Loss of face
+Prediction of Default, Target Default = No loan issued, and no interest lost, so no profit or loss = 0
 
-value defaulted = - (100,000 \* 10% + 100,000 \* (1 - 40%)) = -(10,000 + 60,000)
+| Profit Matrix | Prediction: No Default | Prediction: Default |
+|---|---|---|
+| Target: No Default | 10,000 | (10,000) |
+| Target: Default | (70,000) | 0 |
 
-= -70,000
+| Profit - Model 1 | Prediction: No Default | Prediction: Default |
+|---|---|---|
+| Target: No Default | 700,000 | (50,000) |
+| Target: Default | (350,000) | 0 |
 
-Prediction of Default, Target Default = No loan issued, and no interest lost, so no
+Profit - Model 1: 300,000
 
-profit or loss = 0
+| Profit - Model 2 | Prediction: No Default | Prediction: Default |
+|---|---|---|
+| Target: No Default | 650,000 | (100,000) |
+| Target: Default | (140,000) | 0 |
 
-| Profit Matrix | | Prediction | | |
-|---|---|---|---|---|
-| | | No Default | Default | |
-| Target | No Default | 10,000 | | (10,000) |
-| | Default | (70,000) | | 0 |
-
-| Profit - Model 1 | | Prediction | | |
-|---|---|---|---|---|
-| | | No Default | Default | |
-| Target | No Default | 700,000 | | (50,000) |
-| | Default | (350,000) | | 0 |
-
-Profit - Model 1 300,000
-
-| Profit - Model 2 | | Prediction | | |
-|---|---|---|---|---|
-| | | No Default | Default | |
-| Target | No Default | 650,000 | | (100,000) |
-| | Default | (140,000) | | 0 |
-
-Profit - Model 2 410,000
+Profit - Model 2: 410,000
 
 ### Examiner Report
 
@@ -165,6 +147,8 @@ Candidates generally did not understand all profit and loss implications in the 
 Recommend whether Model 1 or Model 2 should be adopted by ABC Company. Justify your response, using results from parts (b) and (c).
 
 ### Explanation
+
+Recommendation: Model 2 should be adopted by ABC Company.
 
 Justification: Model 2 has a higher expected profit at 410,000, compared to Model 1 at 300,000, which aligns with management's preferences. Additionally, Model 1 misclassifies Default as No Default more often than Model 2, and this mistake is the most costly, resulting in lower profits.
 
@@ -180,11 +164,15 @@ Model 1 Profit: ( 70 \* 100,000 \* i ) - (5 \* 100,000 \* i ) - 5 \* [ ( 100,000
 
 Model 2 Profit: ( 65 \* 100,000 \* i ) - (10 \* 100,000 \* i ) - 2 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ]
 
-- ( 70 \* 100,000 \* i ) - (5 \* 100,000 \* i ) - 5 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ] = ( 65 \* 100,000 \* i) - (10 \* 100,000 \* i ) - 2 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ]
-- ( 5 \* 100,000 \* i ) + (5 \* 100,000 \* i ) - 3 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ] = 0
-- ( 500,000 \* i ) + ( 500,000 \* i ) - ( 300,000 \* i ) - ( 300,000 \* 60% ) = 0
-- ( 700,000 \* i ) - 180,000 = 0
-- 700,000 \* i = 180,000
+( 70 \* 100,000 \* i ) - (5 \* 100,000 \* i ) - 5 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ] = ( 65 \* 100,000 \* i) - (10 \* 100,000 \* i ) - 2 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ]
+
+( 5 \* 100,000 \* i ) + (5 \* 100,000 \* i ) - 3 \* [ ( 100,000 \* i ) + 100,000 \* (1 - 40%) ] = 0
+
+( 500,000 \* i ) + ( 500,000 \* i ) - ( 300,000 \* i ) - ( 300,000 \* 60% ) = 0
+
+( 700,000 \* i ) - 180,000 = 0
+
+700,000 \* i = 180,000
 
 i = 25.7143%
 
@@ -195,8 +183,6 @@ At an interest rate of 25.7143%, ABC Company would be indifferent between Model 
 Candidates generally performed well on this question. Full credit was given for answers utilizing goal seek, so long as the candidate demonstrated an understanding of how to set up the problem.
 
 ## Part f (1 point)
-
-**3. Fall 2022 Continued**
 
 Recommend one additional performance measure for evaluating the performance of models with categorical target features that management may not have considered. Justify your recommendation.
 

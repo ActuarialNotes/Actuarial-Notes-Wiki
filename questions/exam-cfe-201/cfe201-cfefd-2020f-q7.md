@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Mergers+and+Acquisitions
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2b351a216159130a7aaa644321c2870aabd1e04bdd273c43ca570ab3d9b3c70d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:aea85a857b8ef7fddc2fb452e8766b3d9310ad29c1ed6904a098717e3173d512
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 153-155, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 227-232, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F20 Q7b(i), F20 Sol Q7b(i), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2020f-q7.md
@@ -29,6 +33,8 @@ verification:
 **Each question should be answered independently.**
 
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
+
+RPPC (Case Study Section 1) is considering a potential acquisition of Seaplane Expeditions and Aviation Company (SEA) (Case Study Section 9).
 
 *Part (e) is no longer on this exam and left out.*
 
@@ -74,28 +80,25 @@ RPPC wants to compare SEA with its existing subsidiary, Blue Jay Air (BJA) (Case
 
 (ii) Contrast three structural differences between BJA and SEA, based on the DuPont analysis.
 
-7. Fall 2020 Continued
-
 ### Explanation
 
 (i) Five way DuPont Analysis:
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2020f-q7-1.png)
-
-**Leverage**
-
-| ROE | Income 217 Equity 2627 | Net Income 217 Earnings before tax 334 | Earnings before tax 334 Earnings before interest and tax 457 | Earnings before interest and tax 457 Revenue 10920 | Revenues 10920 Average 18/19 Assets 6500 | Average 18/19 Assets 6500 Average 18/19 Equity 2627 |
-|---|---|---|---|---|---|---|
-| | 8.3% | 65.0% | 73.1% | 4.2% | 168.0% | 247.4% |
-
 **SEA**
 
-| | | | Earnings before | Earnings before | | Average 18/19 | |
-|---|---|---|---|---|---|---|---|
-| BJA ROE Income | | Net Income | 117 tax | 126 interest and tax | 167 Revenues | 1841 Assets | 1485.5 |
-| | | Earnings before | Earnings before | | Average 18/19 | Average 18/19 | |
-| Equity | | tax | 126 interest and tax | 167 Revenue | 1841 Assets | 1485.5 Equity | -172 |
-| | -68.0% | | 92.9% | 75.4% | 9.1% | 123.9% | -863.7% |
+|  | ROE | Tax Burden | Interest Burden | EBIT Margin | Total assets turnover | Leverage |
+|---|---|---|---|---|---|---|
+| Numerator | Income 217 | Net Income 217 | Earnings before tax 334 | Earnings before interest and tax 457 | Revenues 10920 | Average 18/19 Assets 6500 |
+| Denominator | Equity 2627 | Earnings before tax 334 | Earnings before interest and tax 457 | Revenue 10920 | Average 18/19 Assets 6500 | Average 18/19 Equity 2627 |
+| Ratio | 8.3% | 65.0% | 73.1% | 4.2% | 168.0% | 247.4% |
+
+**BJA**
+
+|  | ROE | Tax Burden | Interest Burden | EBIT Margin | Total assets turnover | Leverage |
+|---|---|---|---|---|---|---|
+| Numerator | Income 117 | Net Income 117 | Earnings before tax 126 | Earnings before interest and tax 167 | Revenues 1841 | Average 18/19 Assets 1485.5 |
+| Denominator | Equity -172 | Earnings before tax 126 | Earnings before interest and tax 167 | Revenue 1841 | Average 18/19 Assets 1485.5 | Average 18/19 Equity -172 |
+| Ratio | -68.0% | 92.9% | 75.4% | 9.1% | 123.9% | -863.7% |
 
 (ii) Some observation on structural differences between BJA and SEA are given below:
 
@@ -120,24 +123,35 @@ One missing piece of information in DuPont decomposition is liquidity analysis.
 
 (i)
 
-| | 2019 | 2018 | 2017 | | 2019 | 2018 | 2017 |
-|---|---|---|---|---|---|---|---|
-| SEA Current Ratio 145% | | 147% | 149% | Current Assets | 3,669 | 3,611 | 3,555 |
-| Quick Ratio | 82% | 83% | 84% | Cash & Short-Term Investments | 1,179 | 1,161 | 1,143 |
-| Cash Ratio | 47% | 47% | 48% | Receivables | 890 | 876 | 862 |
-| Defensive Int 75.0 | | 77.2 | 77.7 | Current Liabilitie | 2,532 | 2,458 | 2,387 |
-| | | | | Total Operating Expenses | 10,463 | 10,019 | 9,801 |
-| | | | | Depreciation & Amortization | 393 | 387 | 381 |
+**SEA**
 
-| | 2019 | 2018 | 2017 | | 2019 | 2018 | 2017 |
-|---|---|---|---|---|---|---|---|
-| BJA Current Ratio 173% | | 162% | 132% | Current Assets | 966 | 701 | 406 |
-| Quick Ratio 106% | | 102% | 78% | Cash & Short-Term Investments | 390 | 283 | 113 |
-| Cash Ratio | 70% | 65% | 37% | Receivables | 200 | 160 | 127 |
-| | | | | | 558 | 432 | 309 |
-| Defensive Int 135.1 | | 126.7 | 79.1 | Current Liabilitie | | | |
-| | | | | Total Operating Expenses | 1,691 | 1,352 | 1,176 |
-| | | | | Depreciation & Amortization | 96 | 77 | 67 |
+|  | 2019 | 2018 | 2017 |
+|---|---|---|---|
+| Current Assets | 3,669 | 3,611 | 3,555 |
+| Cash & Short-Term Investments | 1,179 | 1,161 | 1,143 |
+| Receivables | 890 | 876 | 862 |
+| Current Liabilities | 2,532 | 2,458 | 2,387 |
+| Total Operating Expenses | 10,463 | 10,019 | 9,801 |
+| Depreciation & Amortization | 393 | 387 | 381 |
+| Current Ratio | 145% | 147% | 149% |
+| Quick Ratio | 82% | 83% | 84% |
+| Cash Ratio | 47% | 47% | 48% |
+| Defensive Int | 75.0 | 77.2 | 77.7 |
+
+**BJA**
+
+|  | 2019 | 2018 | 2017 |
+|---|---|---|---|
+| Current Assets | 966 | 701 | 406 |
+| Cash & Short-Term Investments | 390 | 283 | 113 |
+| Receivables | 200 | 160 | 127 |
+| Current Liabilities | 558 | 432 | 309 |
+| Total Operating Expenses | 1,691 | 1,352 | 1,176 |
+| Depreciation & Amortization | 96 | 77 | 67 |
+| Current Ratio | 173% | 162% | 132% |
+| Quick Ratio | 106% | 102% | 78% |
+| Cash Ratio | 70% | 65% | 37% |
+| Defensive Int | 135.1 | 126.7 | 79.1 |
 
 (ii) BJA is in a better liquidity position than SEA, i.e. better able to meet its short-term obligations.
 

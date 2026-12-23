@@ -11,15 +11,18 @@ session: Fall
 wiki_link:
   - Concepts/Mergers+and+Acquisitions
   - Concepts/Capital+Structure
-points: 12
+points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6ae82f53b74c589fccf9d3ba0738add7eabe79b08d8bf8e527198b2967396ebf
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9cc2a22574f4020539a856fb01913f38d9c4115307e84646ba607c75330afccd
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 147-150, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 218-222, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2020f-q1.md
 ---
@@ -30,37 +33,11 @@ verification:
 
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
-Dean LeBaron and Lawrence S. Speidell, Why Are the Parts Worth More than the Sum? "Chop Shop", A Corporate Valuation Model
-
-Vyas, Krishna Kant, Corporate Restructuring and Value Creation
-
-Caldwell, A Framework for Board Oversight of Enterprise Risk, CPA Canada
-
-Case Study – Blue Jay Air (BJA)
-
-(12 8 points) You work in the CFO's department of Blue Jay Air (BJA). You talk to Jane Doe, an outside director of BJA, about the possible acquisition of Seaplane Expeditions and Aviation Company (SEA).
+You work in the CFO's department of Blue Jay Air (BJA). You talk to Jane Doe, an outside director of BJA, about the possible acquisition of Seaplane Expeditions and Aviation Company (SEA).
 
 Refer to Case Study Sections 2 and 9.
 
-"Diversification is not a sufficient reason to justify the acquisition of SEA," says Doe.
-
-## Part a (1 point)
-
-Critique Doe's statement.
-
-### Explanation
-
-Answer 1 (investor perspective): Diversification alone is not a good reason to move forward with an acquisition. Shareholders can diversify better on their own by diversifying their portfolio of shares. Diversification is a financial synergy that proponents of acquisitions use to justify acquiring a company. However, diversification is one of the least likely financial synergies to actually be realized in the process.
-
-BJA could look at earnings enhancement synergies instead since SEA operates in a very different competitive product space than BJA, focusing on local, unique locations in the Pacific Northwest compared to BJA's typical hub and spoke routes.
-
-Answer 2 (company perspective): Doe has a point to what she is saying. Diversification is not sufficient if it's the only reason; however, it could be part of the justification for an acquisition. Many things go into the decision of an acquisition and when it comes to BJA and SEA, there might be other cost synergies, expertise knowledge base, and economies of scale that highlight the benefits of the acquisition along with diversification. In this particular situation, I don't think that diversification would even be that large of a contributor to the decision since BJA and SEA are both in the aviation business. They both require similar raw materials for their planes: fuel, parts, etc. and they would be hit by similar reduction in business if there were catastrophic events (like 09/11/2011) that impact the comfort level customers have with the aviation business.
-
-### Examiner Report
-
-Commentary listed underneath question component.
-
-Answers to this question looked at diversification from one of two perspectives – either from an investor's perspective or from the company's perspective. Either perspective was acceptable. Answer 1 comes from the investor's perspective. Answer 2 shows an acceptable answer from the company's perspective.
+*Parts (a) and (g) are no longer on this exam and left out.*
 
 ## Part b (2 points)
 
@@ -84,27 +61,17 @@ BJA needs to revamp its booking process, and SEA has a well-developed online boo
 
 Each of the statements should be supported by the case study or information in the question itself.
 
-## Part c (2 points)
+## Part c (1 point)
 
 "I see that Bill Otterwien controls 60% of SEA but that his sister and the Otterwien Foundation each control 20%," Doe notes. "What happens if only Bill Otterwien cooperates with us on the acquisition?"
 
 Explain Doe's concerns with respect to the following.
 
-(i) Probability of completing the acquisition of SEA
-
-(ii) Control of SEA
-
 (iii) Cost to purchase SEA
 
 (iv) Ability of BJA to unlock value in SEA
 
-1. Fall 2020 Continued
-
 ### Explanation
-
-Because Bill has a majority position, as long as Bill cooperates on the acquisition, the acquisition can be completed. However, Doe is concerned because disagreements amongst the board can turn an otherwise friendly takeover into something that becomes lengthy and more costly, as these board members might demand a higher premium price in order to go along with the acquisition.
-
-By purchasing Bill's 60% stake, BJA will effectively have control of SEA. Because BJA will have majority ownership, they can replace the board of directors, if necessary, to retain control of the company.
 
 The cost to purchase SEA may go up because of Bill's sister and the foundation. If they are resistant to the acquisition, they can demand a higher premium for the acquisition and convince Bill to seek one too. Although Bill's majority stake allows his appointees on the board to outvote his sister and the foundation's, there is still some risk to increased cost here. While not a fully hostile takeover, it will not be completely friendly either.
 
@@ -151,15 +118,3 @@ Explain four benefits to BJA of leasing the additional planes.
 3. Improved incentives: Assets obtained under lease arrangements can be treated better since the company does not own the asset themselves and any extraneous damage to the asset caused by negligence will likely incur costs from the lessor
 
 4. Reduced distress costs and increasing debt capacity: BJA can avoid taking out debt in order to finance a direct purchase. One of BJA's objectives is to retain a BBB- credit rating or higher and using a lease could work towards this objective and help avoid interest rate exposure.
-
-## Part g (2 points)
-
-Recommend a financing option to support leasing more planes to fulfill BJA's expansion plans. Justify your recommendation.
-
-### Explanation
-
-I'd recommend getting a short-term loan from RPPC to fund the leasing. It is because BJA already have a negative equity. It would be very difficult and expensive for BJA to get a funding externally. \$100m of annual lease expenditure could be supported by the expected revenue of \$270m.
-
-### Examiner Report
-
-There are many acceptable solutions to this part. Successful candidates made a recommendation and justified it with information from the question and the case study.

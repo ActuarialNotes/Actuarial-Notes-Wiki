@@ -11,15 +11,17 @@ session: Spring
 wiki_link:
   - Concepts/Capital+Structure
   - Concepts/Cost+of+Capital
-  - Concepts/Reinsurance
-points: 11
+points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e297941b249c209332534171bcea762332595b5e5a93b8823e29ab1ad4796589
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3ee29bcf5d544a0c36843de8054e93374c76850b86b2a9b939405ce5ef36426a
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 126-129, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 182-185, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021s-q1.md
@@ -30,6 +32,10 @@ verification:
 **Each question should be answered independently.**
 
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
+
+You have been assigned to assist Blue Ocean with its expansion project to grow its pet and travel insurance divisions (Case Study Section 5.3).
+
+*Parts (e) and (f) are no longer on this exam and left out.*
 
 ## Part a (1 point)
 
@@ -91,8 +97,6 @@ There are several acceptable responses, below are two of them.
 
 Recommend how Blue Ocean should finance its pet and travel expansion project. Justify your recommendation.
 
-1. Spring 2021 Continued
-
 ### Explanation
 
 I recommend financing the expansion with long-term debt or bonds. The project is an expansion rather than a new market; therefore Blue Ocean needs some up-front funds for things like marketing but the majority of the capital need is to finance reserves. The cashflows from the expansion should be steady and predictable. That lines up well with using debt financing.
@@ -100,42 +104,3 @@ I recommend financing the expansion with long-term debt or bonds. The project is
 ### Examiner Report
 
 This is one response that could get full credit. Other response can receive full credit as long as a recommendation and justification are given.
-
-## Part e (3 points)
-
-Blue Ocean is considering reinsurance for the pet insurance and travel insurance expansion.
-
-(i) Explain how Blue Ocean can use reinsurance to mitigate agency conflict between policyholders and shareholders.
-
-(ii) Explain how Blue Ocean would view reinsurance if it were a mutual company.
-
-(iii) Evaluate the effectiveness of securitization compared to reinsurance for pet insurance and travel insurance.
-
-### Explanation
-
-(i) The agency problem arises because policyholders are interested in the ultimate viability of the enterprise, but shareholders want a return on their investment. Money spent reducing policyholder risk could instead go to shareholders. Stockholders are the ultimate risk bearers or residual claimants if the business (expansion project) fails. Raising new capital for an insurance enterprise is costly because of the information asymmetries between firms and the capital markets. Reinsurance has fewer information problems. Reinsurance reduces insolvency risk by stabilizing loss experience, limiting liabilities and protecting against catastrophes.
-
-This would allow Blue Ocean to hold lower levels of capital and still have the same insolvency risk. Lower capital levels would improve returns to shareholders while not increasing the policyholder's risk.
-
-(ii) There is no agency conflict here as the policyholders are the shareholders. However, mutual ownership restricts access to capital markets so perhaps reinsurance would be a good alternative source of capital for the expansion.
-
-(iii) Both securitization and reinsurance can assist as a source of capital for a new line of business. Reinsurance is efficient for diversifying relatively small, symmetrical, and statistically independent risks. Securitization is better for risks that are correlated and would need lots of capital to cover the variance. Pet and travel insurance are subject to a high number of relatively small and uncorrelated claims. Therefore, reinsurance is more effective for assisting in the growth of this business. Conversely, one could argue that pet and travel insurance are relatively new and niche products so deep reinsurance markets may not exist so securitization may be the only way to go if one had to use one of the two.
-
-## Part f (2 points)
-
-Critique the capital Blue Ocean is holding with respect to its minimum regulatory capital requirement.
-
-### Explanation
-
-RPPC has a stated desire to "maintain a strong capital position" among its companies, that exceeds minimum regulatory capital requirements. Blue Ocean's required capital is stated as 99% VaR - 95% Var (Case Study Section 5.4.3).
-
-Both RPPC's and Blue Ocean's internal requirements are quite strong/high Holding more capital than required increases the firm's safety margin
-
-- May reduce borrowing costs
-- Could be looked upon favorably by rating agencies/analysts and, in turn, customers
-- Might be a requirement as part of some debt covenant
-- Holding additional capital could also be viewed as inefficient
-- Might induce management to underinvest in the type of projects they need to move the company forward
-- Could reduce the attention given to risk measurement
-
-Blue Ocean is holding more than the minimum regulatory requirement so it is not in violation of any laws

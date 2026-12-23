@@ -13,13 +13,17 @@ wiki_link:
   - Concepts/Confusion+Matrix
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:92ce63585bc72874168b8c26f6123085d1f025155bc2565821fb08d5789bca29
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5c0099685d39f3222d228a887b00f34804aab6d74052cdd4885fe7f9e3f750f4
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 118-121, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 167-172, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F21 Q7b(i), F21 Sol Q7b(i) , F21 Q7b(ii), F21 Sol Q7b(ii), F21 Q7b(iii), F21 Sol Q7b(iii), F21 Q7c(ii), F21 Sol Q7c(ii), F21 Q7d(iii), F21 Sol Q7d(iii), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021f-q7.md
 ---
@@ -34,13 +38,11 @@ II. k-Fold cross validation
 
 III. Bootstrapping
 
-The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F21 Q7b(i)*, *F21 Q7b(ii)*, *F21 Q7b(iii)*, *F21 Q7c(ii)*.
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F21 Q7b(i)*, *F21 Q7b(ii)*, *F21 Q7b(iii)*, *F21 Q7c(ii)*, *F21 Q7d(iii)*.
 
 ## Part a (3 points)
 
 (i) Describe each approach I - III.
-
-7. Fall 2021 Continued
 
 (ii) Evaluate whether each of I - III is appropriate for the data science team to use. Justify your response.
 
@@ -93,12 +95,10 @@ Based on the model results of 100 data samples provided in the Excel spreadsheet
 
 Part i
 
-Prediction
-
-| | Fraudulent | Legitimate |
+|  | Prediction Fraudulent | Prediction Legitimate |
 |---|---|---|
 | Target Fraudulent | 25 | 13 |
-| Legitimate | 46 | 16 |
+| Target Legitimate | 46 | 16 |
 
 Part ii
 
@@ -118,8 +118,6 @@ After testing FDM v1.0 for a few months, the data science team realizes that not
 
 (ii) Assess the thresholds given in the new sample dataset provided in the Excel spreadsheet. Justify your assessment.
 
-7. Fall 2021 Continued
-
 ### Explanation
 
 Part i
@@ -134,15 +132,11 @@ This enhancement will require the data science team to build a multinomial predi
 
 The updated confusion matrix will be as follows:
 
-Prediction
-
-High Medium Low
-
-Target High
-
-Medium
-
-Low
+|  | Prediction High | Prediction Medium | Prediction Low |
+|---|---|---|---|
+| Target High |  |  |  |
+| Target Medium |  |  |  |
+| Target Low |  |  |  |
 
 Part ii
 
@@ -150,8 +144,9 @@ The team can only handle 25% of claims investigation. That is, for 100 claims, t
 
 Based on the sample dataset, we see that 35% of the claims require claim handling, therefore we need to adjust either threshold so that the total 'Maybe Fraudulent' claims predicted reduces
 
-| Total Transaction | 100 |
+| | |
 |---|---|
+| Total Transaction | 100 |
 | Medium | 36 |
 | % claims required to be handled | 36% |
 
@@ -191,9 +186,7 @@ We can calculate performance measures for a deployed model and compare these to 
 
 If the performance changes significantly, this is a strong indication that concept drift has occurred and that the model has gone stale.
 
-For example, if we used precision/recall and misclassification rate on a hold-out sampling set to evaluate the performance of model
-
-FDM v1.0 before deployment, we could collect all the query instances presented to the model for a period after deployment and calculate the performance measures.
+For example, if we used precision/recall and misclassification rate on a hold-out sampling set to evaluate the performance of model FDM v1.0 before deployment, we could collect all the query instances presented to the model for a period after deployment and calculate the performance measures.
 
 A large change in the performance measures would flag that the model has gone stale.
 
@@ -201,38 +194,47 @@ Part iii
 
 By comparing the number of target and predicted claims that are low, we notice in the new dataset, the number of target low-probability transaction have stayed about the same whereas the number of predicted low-probability transactions have increased. This is a sign that our model is suffering from concept drift.
 
-| Target\_Low | | Prediction\_Low |
+| | Target\_Low | Prediction\_Low |
 |---|---|---|
 | Old dataset | 41 | 59 |
 | New dataset | 39 | 73 |
 
-| Original Confusion Matrix | | | | | |
-|---|---|---|---|---|---|
-| | | Prediction | | | |
-| | | High | Medium | Low | Total |
-| Target | High | 4 | 12 | 0 | 16 |
-| | Medium | 1 | 23 | 19 | 43 |
-| | Low | 0 | 1 | 40 | 41 |
-| | Total | 5 | 36 | 59 | 100 |
-| Other Metrics | | | | | |
-| | | High | Medium | Low | |
-| Recall | | 25% | 53% | 98% | |
-| Precision | | 80% | 64% | 68% | |
-| Overall Accuracy | | | 67% | | |
-| Average Class Accuracy | | | 44% | | |
+Original Confusion Matrix
 
-| New Confusion Matrix | | | | | |
-|---|---|---|---|---|---|
-| | | Prediction | | | |
-| | | High | Medium | Low | Total |
-| Target | High | 3 | 13 | 1 | 17 |
-| | Medium | 0 | 10 | 34 | 44 |
-| | Low | 0 | 1 | 38 | 39 |
-| | Total | 3 | 24 | 73 | 100 |
-| Other Metrics | | | | | |
-| | | High | Medium | Low | |
-| Recall | | 18% | 23% | 97% | |
-| Precision | | 100% | 42% | 52% | |
-| Overall Accuracy | | | 51% | | |
-| Average Class | | 27% | | | |
-| Accuracy | | | | | |
+| Target | Prediction High | Prediction Medium | Prediction Low | Total |
+|---|---|---|---|---|
+| High | 4 | 12 | 0 | 16 |
+| Medium | 1 | 23 | 19 | 43 |
+| Low | 0 | 1 | 40 | 41 |
+| Total | 5 | 36 | 59 | 100 |
+
+Other Metrics
+
+|  | High | Medium | Low |
+|---|---|---|---|
+| Recall | 25% | 53% | 98% |
+| Precision | 80% | 64% | 68% |
+
+Overall Accuracy 67%
+
+Average Class Accuracy 44%
+
+New Confusion Matrix
+
+| Target | Prediction High | Prediction Medium | Prediction Low | Total |
+|---|---|---|---|---|
+| High | 3 | 13 | 1 | 17 |
+| Medium | 0 | 10 | 34 | 44 |
+| Low | 0 | 1 | 38 | 39 |
+| Total | 3 | 24 | 73 | 100 |
+
+Other Metrics
+
+|  | High | Medium | Low |
+|---|---|---|---|
+| Recall | 18% | 23% | 97% |
+| Precision | 100% | 42% | 52% |
+
+Overall Accuracy 51%
+
+Average Class Accuracy 27%

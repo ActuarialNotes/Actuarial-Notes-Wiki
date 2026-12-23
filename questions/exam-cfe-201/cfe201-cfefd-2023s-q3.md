@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Business+Strategy
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f08b42c70c2686049d64e8aca66b4fe2254cbe093ac0751e4abf985585b6ea2d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9766d5d5f97b310aaaa2a1a1da5b62ffc2bab732573ac44dd31c43f69edb2ce8
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 61-66, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 82-84, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:77b883ad206ec22bfa50b52dccd178322b2262c8da7e265aa1a77a88122a52bf — https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023s-q3.md
@@ -33,8 +37,6 @@ Blue Jay Tire Co. (BJT) is looking to expand its operations into non-road tires 
 ## Part a (1 point)
 
 Identify the type of strategic fit approach BJT is pursuing with its expansion into non-road tires. Justify your response.
-
-3. Spring 2023 Continued
 
 ### Explanation
 
@@ -54,13 +56,9 @@ The COO's team developed the following product-process matrix to evaluate BJT's 
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2023s-q3-1.png)
 
-3. Spring 2023 Continued
-
 (i) Explain what the current position 0 and all three potential positions 1-3 represent on the product-process matrix.
 
 (ii) Recommend which position(s) on the product-process matrix would be best for BJT. Justify your recommendation.
-
-3. Spring 2023 Continued
 
 ### Explanation
 
@@ -89,8 +87,6 @@ Describe the information that this graph provides for the following in relations
 (i) Positions 1 and 2.
 
 (ii) The dotted line.
-
-3. Spring 2023 Continued
 
 (iii) The arrows between positions 0 and 1, and 0 and 2
 

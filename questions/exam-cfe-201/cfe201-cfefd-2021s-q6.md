@@ -11,14 +11,17 @@ session: Spring
 wiki_link:
   - Concepts/Operational+Excellence
   - Concepts/Business+Risk
-points: 5
+points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:051a3f8a247ef1994183a192525979f83e294721b72f53dd93e05239c9444cca
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:56582d779c5bfc06f3dbedf07183a8602649ca19eee991066c8942a2dc291886
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 138-140, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 205-207, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021s-q6.md
@@ -30,7 +33,7 @@ verification:
 
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
-(9 7 points) A global pandemic has caused many countries to declare a temporary state of emergency, forcing employees to work from home, some businesses to shut down while people practice physical distancing, and major delays of global imports at borders. No country is considered safe from the impacts of the pandemic.
+A global pandemic has caused many countries to declare a temporary state of emergency, forcing employees to work from home, some businesses to shut down while people practice physical distancing, and major delays of global imports at borders. No country is considered safe from the impacts of the pandemic.
 
 ## Part a (1 point)
 
@@ -44,15 +47,11 @@ A supply chain risk is the unavailability of products that are essential for a b
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 Many candidates did well on this part by defining the basic concept, though many didn't mention of negative consequences/impacts or of causing confusion/disorder or any similar impact to get full credit.
 
 ## Part b (2 points)
 
-Blue Jay Tire (BJT) wants to analyze its supply chain disruption (Case Study Section 3.2) by using the Flow and Process Method. It will examine the series of nodes of the supply chain (representing transformation processes) with connecting arcs (representing flows of information and products).
-
-6. Spring 2021 Continued
+Blue Jay Tire (BJT) wants to analyze its supply chain disruption (Case Study Section 3.2).
 
 Describe two disruptions that the global pandemic may cause to BJT's supply chain.
 
@@ -70,34 +69,17 @@ Describe two disruptions that the global pandemic may cause to BJT's supply chai
 
 To get full credit the answers needed to be specific to BJT and classifying supply chain based on the type of disruptions by adopting the flow and process method, examining each of nodes/arcs. A supply chain likely encounters disruptions caused by change in quantity, lead time, quality and technology as illustrated below. Any two of these would be fine as the question required. Many candidates did well in this question with answer involving general reasoning, however, couldn't use the theoretical concept well as below.
 
-## Part c
+## Part c (2 points)
 
-(4 2 points)
-
-(i) Recommend two risk management strategies that could help BJT mitigate future global pandemic supply chain disruptions. Justify your answer.
-
-(ii) Evaluate the tradeoffs to the recommendations in (i) with respect to BJT's supply chain.
+Recommend two risk management strategies that could help BJT mitigate future global pandemic supply chain disruptions. Justify your answer.
 
 ### Explanation
 
-(i) One lesson learned from global pandemic is the importance of burdening supplier choices, local or near-shore sourcing. Given the fact that "85% of the raw material is sourced from Malaysia", Blue Jay Tire's supply chain would turn vulnerable rather quickly during a global pandemic. Therefore, to mitigate supply chain risk, BJT should consider diversifying its supplier choices, may consider multiple geographic locations.
+One lesson learned from global pandemic is the importance of burdening supplier choices, local or near-shore sourcing. Given the fact that "85% of the raw material is sourced from Malaysia", Blue Jay Tire's supply chain would turn vulnerable rather quickly during a global pandemic. Therefore, to mitigate supply chain risk, BJT should consider diversifying its supplier choices, may consider multiple geographic locations.
 
 Furthermore, BJT can also incorporate disruption related metrics in the evaluation of its suppliers to mitigate supplier related risks.
 
-BJT can automate tire manufacturing processes as much as possible to reduce labor costs, avoid manufacturing hazard to the workers and eliminate disruptions imposed by social distancing during a pandemic.
-
-BJT can set up distribution channel so that the finished products are shipped only from the closest manufacturing plants and US-Canada border crossing is minimized. Therefore, delay on shipment would be minimized due to border closure during a pandemic.
-
-A comprehensive classic supply and demand analysis global scenario planning should be conducted such that an organization such as BJT becomes connected to their complete supply network to promote end-to-end visibility, collaboration and
-
-| optimization. | The goal of the analysis is to position a company's procurement |
-|---|---|
-| categories on a continuum, with "continuity risk" (the highest level of concern) on | |
-| one end and "no immediate danger" on the other. | |
-
-(ii) Automation - there are high upfront costs that would use capital that could otherwise be deployed for strategic initiatives such as expansion into non-road tires.
-
-Distribution channel - there's a trade-off between reliability and robustness. While adding an additional plant will let BJT's distribution be more flexible, the added complexity increases the likelihood failure. BJT would need additional oversight and management of its supply chain if it adds new nodes.
+A comprehensive classic supply and demand analysis should be conducted such that an organization such as BJT becomes connected to their complete supply network to promote end-to-end visibility, collaboration and optimization. The goal of the analysis is to position a company's procurement categories on a continuum, with "continuity risk" (the highest level of concern) on one end and "no immediate danger" on the other.
 
 ### Examiner Report
 
@@ -105,19 +87,19 @@ The answers below are a few possible risk management strategies, other well-reas
 
 ## Part d (2 points)
 
-The Board of BJT management would like to reduce the damage caused by a similar supply chain disruption event in the future.
+BJT management would like to reduce the damage caused by a similar supply chain disruption event in the future.
 
-Describe two tools the BJT Board management could use to oversee the operational risk from future global pandemic supply chain disruptions.
+Describe two tools BJT management could use to oversee the operational risk from future global pandemic supply chain disruptions.
 
 ### Explanation
 
 **Capacity constraint analysis/ Operational**
 
-The Board BJT should analyze capacity limitations for any strategy it implements. If BJT chooses to produce tires in both Canada and the US, it needs to determine if the plants can produce the number of tires, it will be expected to produce. It should also identify risks to these production levels and implement plans to mitigate those risks.
+BJT should analyze capacity limitations for any strategy it implements. If BJT chooses to produce tires in both Canada and the US, it needs to determine if the plants can produce the number of tires, it will be expected to produce. It should also identify risks to these production levels and implement plans to mitigate those risks.
 
 **Vendor and distribution dependencies/ Structural**
 
-The Board BJT should review critical dependencies and the risks with those. BJT sources its rubber mainly from a single source, so the Board it could help review alternative sources of rubber in an effort to diversify its supply and manage the negotiations with the new suppliers.
+BJT should review critical dependencies and the risks with those. BJT sources its rubber mainly from a single source, so it could help review alternative sources of rubber in an effort to diversify its supply and manage the negotiations with the new suppliers.
 
 ### Examiner Report
 

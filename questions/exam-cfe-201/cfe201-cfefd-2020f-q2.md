@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4bb96d57c4e2f0181192a938759c6d9855345d287bae737ab3d869d3e0dfc652
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c63df2432a8564630f20c2691f07f7c56190ef3f136885fa376a5d6c1473075a
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 150-153, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 223-226, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2020f-q2.md
@@ -31,7 +34,34 @@ verification:
 
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
-*Part (a) is no longer on this exam and left out.*
+You are performing due diligence for a potential investment opportunity of Blue Jay Tire (BJT) (Case Study Section 3.4). You have questions about the quality of the financial reports. You are aware of the following actions that BJT has taken:
+
+- BJT encouraged customers to order more goods through discount offers with extensive rights to return their purchases.
+- BJT classified some payments due to suppliers for the next 6 months as non-current liabilities.
+- BJT reclassified interest paid as operating cashflows in 2018 as opposed to financing cashflows.
+
+*Parts (d) and (e) are no longer on this exam and left out.*
+
+## Part a (3 points)
+
+Evaluate how each action individually impacts BJT's financial statements.
+
+### Explanation
+
+(i) BJT's activity inflates the current results by pulling future sales into present. This will accelerate revenue and enhance earnings to make BJT's income statement look more appearing than reality.
+
+(ii) Income Taxes Payable should be classified as current liabilities as oppose to non-current liabilities. This misclassification will mislead investors by show a more attractive financial ratio (e.g. current ratio) comparing to BJT's peers for financial strength analysis.
+
+(iii) Classification shifting from investing cashflow to operating cashflow does not change the total cashflows but creates inconsistency between financial years. This can affect investor's evaluation of BJT's cashflows (trend analysis) and expectations for future cashflows.
+
+> [!note] Editor's note
+> The question's action (ii) is about payments to suppliers, not income taxes payable, and its action (iii) is about financing cash flow, not investing. The main points still hold: moving a current liability to non-current makes the current ratio look better, and moving interest paid between sections leaves total cash flow unchanged. Moving it into operating cash flow lowers BJT's 2018 operating cash flow and raises its financing cash flow.
+
+### Examiner Report
+
+This question is trying to test candidate's ability to identify and analyze the impact of unusual accounting practices on the quality of earnings, including recognizing the signs of questionable accounting. Candidate should know the major types of ratios, what they are used for, and be able to perform analysis to compare with industry norms. Candidates are also expected to have a good understand of Altman Z-score.
+
+In order to earn full marks, candidate must be able to identify/explain the issue as well as state the impact on financial statements.
 
 ## Part b (2 points)
 
@@ -66,9 +96,10 @@ BJT's ART and DSO ratios are both relatively stable for financial reporting year
 
 Account receivable turnover is the number of times the receivables are converted to cash each year. BJT's ART ratio is very low in both 2018 and 2019 comparing to industry average, indicating that cash is being collected in an extremely slow manner.
 
-### Examiner Report
+> [!note] Editor's note
+> The question's industry figures don't agree with each other. A days sales outstanding of 85.5 goes with a receivables turnover of $365 / 85.5 = 4.27$, not 82.1.
 
-This question is trying to test candidate's ability to identify and analyze the impact of unusual accounting practices on the quality of earnings, including recognizing the signs of questionable accounting. Candidate should know the major types of ratios, what they are used for, and be able to perform analysis to compare with industry norms. Candidates are also expected to have a good understand of Altman Z-score and the Beneish Model.
+### Examiner Report
 
 Many candidates failed to recall and calculate the ratios correctly. Candidates are expected to know what the ratios are used for, and be able to perform analysis with them to compare to industry benchmarks.
 
@@ -82,15 +113,11 @@ Altman's Z-score = 1.2 (Net working capital/Total assets) + 1.4 (Retained earnin
 
 (ii) Recommend four ways for BJT to improve its current Altman's Z-score. Justify your recommendation.
 
-2. Fall 2020 Continued
-
 ### Explanation
 
-(i) Altman Z-score = 1.2\*(592-244)/1420+1.4\*(271/1420)+3.3\*(78/1420)+
+(i) Altman Z-score = 1.2\*(592-244)/1420+1.4\*(271/1420)+3.3\*(78/1420)+ 0.6\*(496/923)+ (385/1420) = 1.34
 
-0.6\*(496/923)+ (385/1420) = 1.34
-
-Since Altiman Z-score is 1.34 (&lt;1.81), the probability of BJT going bankrupt appears to be elevated.
+Since Altiman Z-score is 1.34 (<1.81), the probability of BJT going bankrupt appears to be elevated.
 
 (ii) BJT could improve its's current Altman Z-score by doing any of the following:
 
@@ -105,51 +132,3 @@ Since Altiman Z-score is 1.34 (&lt;1.81), the probability of BJT going bankrupt 
 ### Examiner Report
 
 Most candidates were able to calculate the Z-score but some failed to comment on the likelihood of bankruptcy. In order to receive full marks in part ii), candidates also needed to justify their recommendations.
-
-## Part d (2 points)
-
-i. Explain specific implications for BJT based on the components of the Beneish Model below. Show your work.
-
-I. Gross Margin Index (GMI)
-
-II. Sales Growth Index (SGI)
-
-ii. Assess the likelihood of misreporting for BJT if M-score is -1.47. Show your work.
-
-### Explanation
-
-(i) GMI = Gross margin t-1 / Gross margin t
-
-SGI = Sales t / Sales t-1
-
-GMI (2019) = 140/171 = 0.8187
-
-GMI of 0.8187 means that the gross margin is increasing, a healthy growing margin implies lower chance of manipulate earnings.
-
-SGI = 385/366 = 1.0519
-
-SGI of 1.0519 means that the sales growth is positive related to the previous year. BJT could be predisposed to manipulate earnings to manage perceptions of continuing growth and to obtain capital needed to support growth.
-
-(ii) By looking up the Normal CDF table, the probably of manipulation = 1 - 0.9292 = 0.0708
-
-The probability of manipulation for BJT is 7.09%. Although the classification of companies as manipulators depends on their relative cost of type I and type II errors, the value greatly exceeds the cut off of 2.9% the Beneish identified as the relevant cut off. Therefore, the likelihood for misreporting for BJT is high.
-
-### Examiner Report
-
-Many candidates failed to calculate the index correctly.
-
-## Part e (1 point)
-
-Explain two specific areas of concern for any investment decision in BJT.
-
-### Explanation
-
-Based on the Beneish Model results and the other financial information identified above regarding BJT's practices, there is a chance that BJT could be currently misreporting. This implies that any investor in BJT lacks a reliable source of information about the firm due to not being able to rely on the financial statements.
-
-The results of the Z-Score also indicates that BJT has a high-than-threshold bankruptcy risk. Although BJT is unlikely to go bankrupt as it is a subsidiary of RPPC, investors should still be concerned for their investment.
-
-Based on the two areas of concerns identified above, potential investors should avoid investment in BJT.
-
-### Examiner Report
-
-Many candidates failed to recognize BJT's issue with questionable sales figures or revenue recognition practice. However, partial credit was given if other areas of concerns were identified.

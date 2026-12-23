@@ -14,11 +14,14 @@
   "concepts": [
    "Decentralized Finance",
    "Business Risk",
-   "Performance Evaluation",
-   "Key Risk Indicator"
+   "Performance Evaluation"
   ],
   "code": "4b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c"
+  ]
  },
  "cfe201-cfefd-2024f-q4": {
   "topic": "Foreign Currency Translation",
@@ -52,11 +55,14 @@
   "topic": "Mergers and Acquisitions",
   "concepts": [
    "Mergers and Acquisitions",
-   "Business Valuation",
-   "Embedded Value"
+   "Business Valuation"
   ],
   "code": "1c",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c"
+  ]
  },
  "cfe201-cfefd-2024s-q1": {
   "topic": "Earnings Quality",
@@ -311,20 +317,25 @@
   "topic": "Machine Learning",
   "concepts": [
    "Machine Learning",
-   "Confusion Matrix",
-   "Business Risk"
+   "Confusion Matrix"
   ],
   "code": "4b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "e"
+  ]
  },
  "cfe201-cfefd-2022s-q3": {
   "topic": "Capital Budgeting",
   "concepts": [
-   "Capital Budgeting",
-   "Capital Structure"
+   "Capital Budgeting"
   ],
   "code": "1b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "c",
+   "d"
+  ]
  },
  "cfe201-cfefd-2022s-q4": {
   "topic": "Earnings Quality",
@@ -333,7 +344,10 @@
    "Financial Statements"
   ],
   "code": "2b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
  },
  "cfe201-cfefd-2022s-q5": {
   "topic": "Foreign Currency Translation",
@@ -352,7 +366,10 @@
    "Managerial Accounting"
   ],
   "code": "3b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
  },
  "cfe201-cfefd-2022s-q10": {
   "topic": "Managerial Accounting",
@@ -361,7 +378,10 @@
    "Mergers and Acquisitions"
   ],
   "code": "3a",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
  },
  "cfe201-cfefd-2021f-q1": {
   "topic": "Capital Budgeting",
@@ -408,12 +428,15 @@
  "cfe201-cfefd-2021f-q8": {
   "topic": "Earnings Quality",
   "concepts": [
-   "Earnings Quality",
-   "Managerial Accounting",
-   "Performance Evaluation"
+   "Earnings Quality"
   ],
   "code": "2b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c",
+   "d"
+  ]
  },
  "cfe201-cfefd-2021f-q9": {
   "topic": "Cost Allocation",
@@ -429,11 +452,14 @@
   "topic": "Capital Structure",
   "concepts": [
    "Capital Structure",
-   "Cost of Capital",
-   "Reinsurance"
+   "Cost of Capital"
   ],
   "code": "1a",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "e",
+   "f"
+  ]
  },
  "cfe201-cfefd-2021s-q3": {
   "topic": "Operational Excellence",
@@ -442,7 +468,10 @@
    "Performance Evaluation"
   ],
   "code": "3c",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "e"
+  ]
  },
  "cfe201-cfefd-2021s-q4": {
   "topic": "Capital Budgeting",
@@ -508,7 +537,11 @@
    "Capital Structure"
   ],
   "code": "1c",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "g"
+  ]
  },
  "cfe201-cfefd-2020f-q2": {
   "topic": "Earnings Quality",
@@ -520,7 +553,8 @@
   "code": "2b",
   "difficulty": "hard",
   "drop": [
-   "a"
+   "d",
+   "e"
   ]
  },
  "cfe201-cfefd-2020f-q7": {

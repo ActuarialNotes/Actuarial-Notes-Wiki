@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Capital+Budgeting
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:84a4575780e216ee110f6838f5de84ef99987a7c435aa76e45a81bc4b92fd560
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:119d36eb9ecfd2c69d28a88f6cfa6067eb6378f4aee554574e32bb3c98e00712
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 34-37, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 47-49, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S24 Q7b, S24 Sol Q7b, sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2024s-q7.md
@@ -32,8 +36,6 @@ The Big Guys Private Equity Firm (BGPEF), a private equity firm with no insuranc
 Describe how BGPEF would view an acquisition of Epoch with regards to each of the following:
 
 (i) Capital
-
-7. Spring 2024 Continued
 
 (ii) Economies of scale
 
@@ -65,8 +67,6 @@ Relevant financial information for the acquisition is shown below:
 - BGPEF uses a weighted-average cost of capital (WACC) of 5%.
 
 Assess the proposed acquisition price. Show your work.
-
-7. Spring 2024 Continued
 
 ### Explanation
 

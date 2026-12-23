@@ -14,12 +14,17 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:771c666c278ad2bd5cb4cc4893ae7ce2de90e43599b5b0a9fb9566342c7c5af3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3f06d2132b6df72a3f9b8c35a07f11a7fab6d7a882a8de0f88d4c962741d0039
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 100-103, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 139-143, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs S22 Q5b(i), S22 Sol Q5b(i), S22 Q5b(ii), S22 Sol Q5b(ii), S22 Q5c(i), S22 Sol Q5c(i), S22 Q5d(i), S22 Sol Q5d(i), S22 Q5d(ii), S22 Sol Q5d(ii), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:7585327f409779b88518efae7425bcae3308f7e7513ba6a0dc03017c88307a13 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022s-q5.md
@@ -34,8 +39,6 @@ You are an analyst working for Kitty Dunn, Chief Accounting Officer at Frenz. Fr
 ## Part a (1 point)
 
 Explain why there are special translation procedures for countries with high inflation.
-
-5. Spring 2022 Continued
 
 ### Explanation
 
@@ -91,8 +94,6 @@ After reviewing the financial information, Kitty says to you, "based on these re
 
 (ii) Critique Kitty's response regarding Ishmael's recent performance.
 
-5. Spring 2022 Continued
-
 ### Explanation
 
 b(i)
@@ -113,11 +114,11 @@ b(i)
 | (10) Pretax Margin = [(3)-(4)]/(6) | | | | 15.6% | | | | 10.9% |
 | (11) Net Margin = (5)/(6) | | | | 12.5% | | | | 8.8% |
 | (12) Revenue Growth (Euros) = (D6)/(H6) | -5.4% | | | | | | | |
-| (13) Operating Income Growth (Euros) = (D | 25.0% | | | | | | | |
-| (14) Net Income Growth (Euros) = (D5)/(H5 | 35.0% | | | | | | | |
-| (15) Revenue Growth (Mobucks) = (A6)/(E6 | 110.2% | | | | | | | |
-| (16) Operating Income Growth (Mobucks) = | = 177.8% | | | | | | | |
-| (17) Net Income Growth (Mobucks) = (A5)/ | 200.0% | | | | | | | |
+| (13) Operating Income Growth (Euros) = (D3)/(H3) | 25.0% | | | | | | | |
+| (14) Net Income Growth (Euros) = (D5)/(H5) | 35.0% | | | | | | | |
+| (15) Revenue Growth (Mobucks) = (A6)/(E6) | 110.2% | | | | | | | |
+| (16) Operating Income Growth (Mobucks) = (A3)/(E3) | 177.8% | | | | | | | |
+| (17) Net Income Growth (Mobucks) = (A5)/(E5) | 200.0% | | | | | | | |
 
 b(ii)
 
@@ -143,17 +144,16 @@ Kitty informs you that Ishmael's income statement includes a deferred tax liabil
 
 c(i)
 
-| Accounting Depreciation: | \$250,000/10 years = | \$25,000 |
-|---|---|---|
-| Tax Depreciation: | \$250,000/7 years = \$35,714 | |
-| Carrying Amount at EOY 2020 = | \$200,000 | |
-| Tax Base at EOY 2020 = | \$178,571 | |
+| Item | Amount |
+|---|---|
+| Accounting Depreciation: \$250,000/10 years | \$25,000 |
+| Tax Depreciation: \$250,000/7 years | \$35,714 |
+| Carrying Amount at EOY 2020 | \$200,000 |
+| Tax Base at EOY 2020 | \$178,571 |
 
 Since the Asset Tax Base is less than its Carrying Amount under Financial Accounting principles, the result is a deferred tax liability.
 
-Deferred Tax Liability in 2020 = (Difference between tax base and carrying amount)X Tax Rate (200,000 - 178,571)\*20%
-
-\$4,285.71
+Deferred Tax Liability in 2020 = (Difference between tax base and carrying amount) x Tax Rate = (200,000 - 178,571)\*20% = \$4,285.71
 
 c(ii)
 
@@ -175,27 +175,26 @@ Assume Mobia's Fiscal Year 2020 corporate tax rate increased to 35% on December 
 
 d(i)
 
-| Accounting Depreciation: | \$250,000/10 years = | \$25,000 |
-|---|---|---|
-| Tax Depreciation: | \$250,000/7 years = \$35,714 | |
-| Carrying Amount at EOY 2020 = | \$200,000 | |
-| Tax Base at EOY 2020 = | \$178,571 | |
+| Item | Amount |
+|---|---|
+| Accounting Depreciation: \$250,000/10 years | \$25,000 |
+| Tax Depreciation: \$250,000/7 years | \$35,714 |
+| Carrying Amount at EOY 2020 | \$200,000 |
+| Tax Base at EOY 2020 | \$178,571 |
 
 Since the Asset Tax Base is less than its Carrying Amount under Financial Accounting principles, the result is a deferred tax liability.
 
-Deferred Tax Liability in 2020 (New Tax Rate) = (Difference between tax base and carrying amount)X New Tax Rate (200,000 - 178,571) \* 35%
-
-\$7,500.00
+Deferred Tax Liability in 2020 (New Tax Rate) = (Difference between tax base and carrying amount) x New Tax Rate = (200,000 - 178,571) \* 35% = \$7,500.00
 
 Increase in Deferred Tax Liability = \$3,214.29
 
 d(ii)
 
-Financial Condition Existing deferred tax assets and liabilities are measured based on current tax law. Deferred Tax Liabilities (and Assets) would increase, impacting equity position of the company
+**Financial Condition.** Existing deferred tax assets and liabilities are measured based on current tax law. Deferred Tax Liabilities (and Assets) would increase, impacting equity position of the company
 
-Profitability Since the change in tax rate is applicable in Fiscal Year 2020, accounting profit is impacted (reduced) by an increase in income tax expense, but also by the changes in deferred tax asset and liability carrying values.
+**Profitability.** Since the change in tax rate is applicable in Fiscal Year 2020, accounting profit is impacted (reduced) by an increase in income tax expense, but also by the changes in deferred tax asset and liability carrying values.
 
-Cash Flow Income Tax Paid in a period is the actual amount paid for income taxes (not the provision, but the actual cash flow). The change in income tax rate may not have impacted Mobia's cash flow in Fiscal Year 2020.
+**Cash Flow.** Income Tax Paid in a period is the actual amount paid for income taxes (not the provision, but the actual cash flow). The change in income tax rate may not have impacted Mobia's cash flow in Fiscal Year 2020.
 
 ### Examiner Report
 
@@ -208,6 +207,9 @@ Evaluate whether any of the information provided in part b, item 1 through 6, se
 ### Explanation
 
 No purchasing power gain or loss seems unlikely since Ishmael's non-monetary assets would have to be exactly equal to non-monetary liabilities.
+
+> [!note] Editor's note
+> The two uses of "non-monetary" should read "monetary". Inflation changes the purchasing power of monetary items such as cash and payables, so there is no gain or loss only when monetary assets equal monetary liabilities.
 
 ### Examiner Report
 

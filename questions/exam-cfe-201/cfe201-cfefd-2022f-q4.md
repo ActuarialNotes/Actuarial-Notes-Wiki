@@ -11,15 +11,20 @@ session: Fall
 wiki_link:
   - Concepts/Cost+Allocation
   - Concepts/Managerial+Accounting
-points: 12
+points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:94a0ab906e0882b3dc3b2b8d79ef54a1fdc1473e8ad17d9f76cd221a2abe229d
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f74b67d5804eed9f62a4e1ea131ba77b7dd594682ec1dde7228b00368b1b96b0
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 82-84, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 109-114, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE 201 curated questions workbook, tabs F22 Q4c(i), F22 Sol Q4c(i), F22 Q4c(ii), F22 Sol Q4c(ii), sha256:bca027265673aee419a59a4da3ad9a83b46e12f6b03c6d63043d4e2f1493ae8f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:259e7ad7e0a0160c4aeb0b6c4198fe4a2e6b0c71948009b67f2755efdf2eb39d — https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022f-q4.md
 ---
@@ -28,34 +33,30 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
 
+Kitty Dunn is reviewing her recent email correspondence with Jeff Bemoski (Case Study section 4.5, Exhibit B).
+
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F22 Q4c(i)*, *F22 Q4c(ii)*.
 
-## Part a
+*Part (a)(ii) is no longer on this exam and left out.*
 
-(2 1 points)
+## Part a (1 point)
 
-(i) Describe the agency problem at Frenz, as observed in the email exchange.
-
-**4. Fall 2022 Continued**
-
-(ii) Describe how Frenz's organizational architecture may reduce agency problems.
+Describe the agency problem at Frenz, as observed in the email exchange.
 
 ### Explanation
 
-(i) Jeff is focused on how he can maximize his bonus. Jeff is acting in his self-interest to maximize his utility. Agents' pursuit of their self-interest instead of the principal's is called the agency problem. The agent would prefer to see firm resources directed into activities that improve the agent's welfare even if these activities do not benefit the company to the same degree.
-
-(ii) Separation of duties: Jeff cannot change the cost allocation. He can influence it, but he does not have authority to change it. Bonuses are linked to profits. Incentive compensation plans better align the interests of senior managers and the company: Several specific accounting procedures, such as standard costs, budgeting, and cost allocations, help reduce agency problems. Financial measures are not under the control of the operating managers.
+Jeff is focused on how he can maximize his bonus. Jeff is acting in his self-interest to maximize his utility. Agents' pursuit of their self-interest instead of the principal's is called the agency problem. The agent would prefer to see firm resources directed into activities that improve the agent's welfare even if these activities do not benefit the company to the same degree.
 
 ### Examiner Report
 
 Candidates should
 
-- Assess how managerial accounting can impact decision-making and organizational architecture.
+- Assess how managerial accounting can impact decision-making.
 - Assess and recommend methods a company may use to allocate its costs and how these methods impact the perceived performance of a company or its component lines of business.
 - Assess how managerial accounting can impact behavior and performance evaluation in organizations
 - Apply Frenz case in answering the questions
 
-Candidate should show an understanding of the 'agency problem' and the explanation of how Jeff is acting in his self-interest, and the discussion on the separation of duties and incentive compensation structure
+Candidate should show an understanding of the 'agency problem' and the explanation of how Jeff is acting in his self-interest.
 
 ## Part b (1.5 points)
 
@@ -90,25 +91,40 @@ Candidates should discuss the cause-and-effect relationship for overhead items m
 
 Kitty has prepared a spreadsheet containing accounting information for the year 2020, as shown in tabs Q4\_c-i and Q4\_c-ii in the accompanying Excel workbook.
 
+2020 financial data by cost code, from the workbook:
+
+| | CS | COTS | NCS | NCOTS | Total |
+|---|---|---|---|---|---|
+| Sales | 260,145 | 110,403 | 40,211 | 20,724 | 431,483 |
+| Cost of Sales | 26,702 | 20,141 | 6,012 | 3,540 | 56,395 |
+| Overhead | | | | | 293,265 |
+| Operating Income | | | | | 81,823 |
+
 (i) Calculate Operating Income using an overhead allocation to the four cost codes based on 'Sales'. Show your work.
 
 (ii) Calculate Operating Income using an overhead allocation to the four cost codes based on 'Cost of Sales'. Show your work.
 
 ### Explanation
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2022f-q4-1.png)
+(i)
+
+|  | CS | COTS | NCS | NCOTS | Total |
+|---|---|---|---|---|---|
+| Sales | 260,145 | 110,403 | 40,211 | 20,724 | 431,483 |
+| Cost of Sales | 26,702 | 20,141 | 6,012 | 3,540 | 56,395 |
+| Overhead | 176,812 | 75,037 | 27,330 | 14,085 | 293,265 |
+| Operating Income | 56,631 | 15,225 | 6,869 | 3,099 | 81,823 |
 
 (ii)
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2022f-q4-2.png)
-
-### Examiner Report
-
-(i)
+|  | CS | COTS | NCS | NCOTS | Total |
+|---|---|---|---|---|---|
+| Sales | 260,145 | 110,403 | 40,211 | 20,724 | 431,483 |
+| Cost of Sales | 26,702 | 20,141 | 6,012 | 3,540 | 56,395 |
+| Overhead | 138,856 | 104,737 | 31,264 | 18,409 | 293,265 |
+| Operating Income | 94,587 | (14,475) | 2,935 | (1,225) | 81,823 |
 
 ## Part d (4 points)
-
-**4. Fall 2022 Continued**
 
 In 2021, Kitty prepares the table below to compare Operating Income for the four cost codes under the two overhead allocation bases: 'Sales' and 'Cost of Sales'.
 
@@ -129,21 +145,15 @@ Operating Income by Cost Code
 
 (i) Jeff is responsible for the non-coffee (NC) items which are cost codes NCS and NCOTS.
 
-- When the allocation base is 'Sales', operating earnings for the NC items
+- When the allocation base is 'Sales', operating earnings for the NC items is 10,608 (= 10,965 - 356).
 
-is 10,608 (= 10,965 - 356).
-
-- When the allocation base is 'Cost of Sales', operating earnings for the
-
-NC items is -7418 (= 20,109 - 27,527).
+- When the allocation base is 'Cost of Sales', operating earnings for the NC items is -7418 (= 20,109 - 27,527).
 
 - Since operating earnings for the NC items is negative and significantly lower when the allocation base is 'Cost of Sales', Jeff's bonus will be much lower if the allocation base is 'Cost of Sales' than if the allocation base is 'Sales'.
 
 (ii) Jeff says that the allocation method for corporate overhead penalizes the non-coffee products and disguises the true profitability of this part of the operation. Kitty states that accumulated corporate overhead is spread over all sales.
 
-- The non-coffee items make up only 11% ((10,965-356)/99,668) of
-
-Operating Earnings when the overhead cost allocation is based on Sales
+- The non-coffee items make up only 11% ((10,965-356)/99,668) of Operating Earnings when the overhead cost allocation is based on Sales
 
 - When the cost allocation is based on Cost of Sales, Operating Earnings by 7,418 (20,109-27,527)
 
@@ -169,13 +179,9 @@ Robert Kaplan, Frenz CRO, recommends that Kitty refine her analysis by consideri
 
 ### Explanation
 
-| - | Frenz's strategy is product differentiation and |
-|---|---|
-| - | Frenz is in the service industry with products that have intangible aspects for |
+(i) ABC and VCA are complementary because their cost drivers are different.
 
-which it is often difficult to trace costs,
-
-(i) ABC and VCA are complementary because their cost drivers are different. - ABC focuses on resource consumption to reflect the economics underlying the production function and trace the cost of resources consumed to products. ABC focuses on what is driving overhead cost. ABC systems collect costs to functional activity pools and then allocate to products using individual ABC drivers.
+- ABC focuses on resource consumption to reflect the economics underlying the production function and trace the cost of resources consumed to products. ABC focuses on what is driving overhead cost. ABC systems collect costs to functional activity pools and then allocate to products using individual ABC drivers.
 
 - VCA looks at the costs of the core activities that make up the value chain. The value chain is how the firm adds value in each of the core activities through the processes of designing, producing, and delivering a service that customers will pay for. Differences in the way competitors perform these activities are sources of competitive success or failure, so the study of costs in each of the activities is of vital importance.
 
@@ -200,3 +206,6 @@ Frenz would benefit from VCA by focusing on the costs that differentiate its pro
 ### Examiner Report
 
 Candidates should demonstrate the understanding that ABC & VCA are complementary approaches with different cost drivers and
+
+- Frenz's strategy is product differentiation and
+- Frenz is in the service industry with products that have intangible aspects for which it is often difficult to trace costs,

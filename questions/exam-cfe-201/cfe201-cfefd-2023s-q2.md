@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:378d60242cb4d2eb8fa47ddc18a9a2062e49975686943c94d1a1277565ac3018
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7f4a4fd22f0e9951924e2c40ef8ab1f2b51395ce8c956908583dc5b01f129245
+  sources:
+    - "SOA CFE 201 Curated Past Exam Questions, pp. 58-61, sha256:82fee32e3ff088cfc5053d33020f3147f44939c795d9732d70de9f16d21d3b5d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf"
+    - "SOA CFE 201 Curated Past Exam Solutions, pp. 77-81, sha256:5bb1d846568b7f28727d9e0d669ee61fc320417e03f5438e4ff0b7b77e989ebc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf"
+    - "SOA CFE FD case study for this sitting, the sections the question names, sha256:77b883ad206ec22bfa50b52dccd178322b2262c8da7e265aa1a77a88122a52bf — https://www.soa.org/globalassets/assets/files/edu/2023/spring/exams/spring-2023-exam-cfefd-case-study.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, learning outcomes and readings, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023s-q2.md
@@ -33,8 +37,6 @@ verification:
 (i) Contrast high-quality financial reporting and high-quality earnings.
 
 (ii) Explain how financial reporting quality and earnings quality are related.
-
-2. Spring 2023 Continued
 
 ### Explanation
 
@@ -84,8 +86,6 @@ In its 2021 financial statements, SEA presents a new additional exhibit labeled 
 | Normal net income (loss) | 666 | 501 | 422 |
 
 Disclosure note: Normal net income reflects the profitability of our business after normalizing certain expenses. These values better reflect SEA's past performance and allow for more accurate future projections.
-
-2. Spring 2023 Continued
 
 (i) Determine where on the quality spectrum SEA's financial reports fall, based only on the financial statements in the case study. Justify your response.
 

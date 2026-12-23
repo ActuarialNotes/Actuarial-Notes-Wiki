@@ -2564,7 +2564,8 @@ compile — don't "clean up" the flagged code as dead.
   fourteen Fall 2012–Fall 2019 Exam 6-Canada papers, 431 questions (Fall 2012's 37 unverified) — `exam-6u` (the CAS's
   Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
   fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
-  workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, two of them Canadian and so in `exam-6c`;
+  workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, which also wrote the CAS's retired items, `cas5-practice-<n>` and
+  6C, 7, 8 and 9's; two of them Canadian and so in `exam-6c`;
   unverified, 6I still `development`), the 23 FSA courses' banks
   (`exam-gi-101` … `exam-inv-201`: the SOA's curated sets of the old written-answer exams' questions,
   `<course>-<old exam>-<year><s|f>-q<n>`, `originally_exam` the old exam, written by `scripts/fsa_extract.py` and

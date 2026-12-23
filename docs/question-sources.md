@@ -32,6 +32,11 @@ launch samples. `scripts/cas_xlsx.py` reads the workbooks, and the tags and note
 `scripts/cas_xlsx_tags.json`. Questions 37 and 46 can only be answered from Canadian rules, so they
 are in `exam-6c`. Eight answers carry a note about an error in the CAS's workbook.
 
+**The CAS's 33 practice items are converted too (2026-12-23), as 31 questions**: `cas5-practice-<n>`
+(8), `cas6c-` (9), `cas7-` (3), `cas8-` (5) and `cas9-` (6), each in its exam's bank and `unverified`.
+Exam 5's items 3 and 8 are part b of 2 and 7. Exam 6C's item 5 part e needs its 85.5% checked against
+MSA's own definition of the ratio.
+
 Three finds for exams that already have a bank:
 
 - **The CAS now posts retired questions from its computer-based sittings**: workbooks of

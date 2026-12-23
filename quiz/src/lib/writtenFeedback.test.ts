@@ -145,6 +145,9 @@ describe('the written papers’ banks', () => {
         .filter((q): q is Question => q !== null && q.type === 'multi-part')
       let parts = 0
       let worded = 0
+      // The CAS's workbooks of samples and practice items carry no examiners'
+      // report, so only the papers are held to saying where credit was lost.
+      let onPapers = 0
       let noted = 0
       for (const q of bank) {
         const ps = q.parts ?? []
@@ -165,13 +168,15 @@ describe('the written papers’ banks', () => {
           for (const note of lost[0].notes) {
             for (const line of note.split('\n')) expect(report).toContain(line.trim().replace(/\s+/g, ' '))
           }
+          if (/-(sample|practice)-/.test(q.id)) continue
+          onPapers++
           if (lost[0].notes.length > 0) noted++
         }
       }
       expect(parts).toBeGreaterThan(200)
       // Nearly every written part names its command word, and most reports say where credit was lost.
       expect(worded / parts).toBeGreaterThan(0.95)
-      expect(noted / parts).toBeGreaterThan(0.75)
+      expect(noted / onPapers).toBeGreaterThan(0.75)
     })
   }
 })

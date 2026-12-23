@@ -56,7 +56,7 @@ ANSWER = re.compile(r"^(?:(?:Correct|Full-credit)\b[^:]*(?::|/ ?)|Solution:) *",
 HEADING = re.compile(r"^(?:Shown Work|Full Credit Narrative) ?(?::|/) ?$", re.I)
 SAYS_NOTHING = re.compile(r"^(?:See above|Question requires no calculations)\W*$", re.I)
 NARRATIVE = re.compile(r"^(Full Credit Narrative|Pitfalls ?/ ?Mistakes|Candidates should note)\s*:?\s*$", re.I)
-WHERE_TO_TYPE = re.compile(r"^Enter your responses? .*in cell", re.I)
+WHERE_TO_TYPE = re.compile(r"^Enter your (?:final )?responses?\b.*\bcell\b", re.I)
 
 
 def clean(v: str) -> str:
@@ -282,7 +282,7 @@ def read_sample(ws) -> dict:
 def read_item(item, answer) -> dict:
     asked = {k: v for k, v in cells_of(item).items() if not SHOW_WORK.match(v) and not WHERE_TO_TYPE.match(v)}
     pts = total_points(asked)
-    stem, parts = parts_of(drop_points_line(asked), wide=11)
+    stem, parts = parts_of(drop_points_line(asked), wide=14)
     cells = cells_of(answer)
     meta = {v.rstrip(": "): cells.get((r, c + 1), "") for (r, c), v in cells.items() if META.match(v) and c == 1}
     body = {k: v for k, v in cells.items() if k[0] > len(meta)}
@@ -290,12 +290,18 @@ def read_item(item, answer) -> dict:
     beside = any(k[0] == start and k[1] > 1 for k in body)      # the headings stand beside the answer, not over it
     rest = {k: ANSWER.sub("", v) if k[0] == start else v for k, v in cut(body, start, 10**6).items()}
     rest = {k: v for k, v in rest.items() if v and not SAYS_NOTHING.match(v) and not (k[1] == 1 and HEADING.match(v) and (beside or v.lower().startswith("shown")))
-            and not SHOW_WORK.match(v)}
+            and not SHOW_WORK.match(v) and not WHERE_TO_TYPE.match(v)}
     cut_at = next((r for (r, c), v in sorted(rest.items()) if NARRATIVE.match(v) and c == 1), 10**6)
     note = cut(rest, cut_at, 10**6)
     lead, answers = parts_of(cut(rest, 0, cut_at), [p["label"] for p in parts], wide=4) if parts else (cut(rest, 0, cut_at), [])
     return {"points": pts or total_points({(1, 1): meta.get("Points", "")}), "stem": stem, "parts": parts,
             "lead": lead, "answers": answers, "note": note, "meta": meta}
+
+
+def sheet_key(title: str) -> str:
+    """"Item 3" is Q3, "Answer 3" and "Answer Item 3" are A3."""
+    m = re.fullmatch(r"(Answer )?(?:Item )?(\d+)", title)
+    return f"{'A' if m[1] else 'Q'}{m[2]}" if m else title
 
 
 def read_book(prefix: str) -> list[dict]:
@@ -307,6 +313,7 @@ def read_book(prefix: str) -> list[dict]:
             warnings.simplefilter("ignore")
             book = openpyxl.load_workbook(X.fetch(source), data_only=True)
         url = X.D.by_id(source)["url"] if hasattr(X, "D") else ""
+        sheets = {sheet_key(ws.title): ws for ws in book.worksheets}
         for ws in book.worksheets:
             m = re.fullmatch(r"Item (\d+)", ws.title)
             if m:
@@ -316,9 +323,102 @@ def read_book(prefix: str) -> list[dict]:
                 continue
             else:
                 rec = read_sample(ws)
-            rec |= {"id": f"{prefix}-{len(out) + 1}", "source": source, "sheet": ws.title, "title": title, "url": url}
+            rec |= {"sheets": sheets, "file": X.fetch(source), "id": f"{prefix}-{len(out) + 1}", "source": source, "sheet": ws.title, "title": title, "url": url}
             out.append(rec)
     return out
+
+
+MEDIA = ROOT / "Media" / "Attachments"
+RAW = "https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/"
+RANGE = re.compile(r"(?:([QA])(\d*) )?([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?((?:\+[A-Z]+\d+:[A-Z]+\d+)?)((?: [a-z]+(?:=\d+)?)*)")
+
+
+def shapes_of(path, drawing: str) -> dict[str, str]:
+    """The words of a drawing's text boxes, by the cell (column, row, both from 0) each starts in."""
+    import zipfile
+    from xml.etree import ElementTree
+    xdr = "{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}"
+    out = {}
+    for anchor in ElementTree.fromstring(zipfile.ZipFile(path).read(f"xl/drawings/{drawing}.xml")):
+        at = anchor.find(f"{xdr}from")
+        if at is not None and (words := clean("".join(t.text or "" for t in anchor.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}t")))):
+            out[f"{at.find(f'{xdr}col').text},{at.find(f'{xdr}row').text}"] = words
+    return out
+
+
+def picture(rec: dict, p: dict) -> str:
+    """A workbook's picture, or the `box` of it asked for, saved beside the vault's others."""
+    name = f"{rec['id']}-{p['picture']}.png"
+    if p.get("media"):
+        import io
+        import zipfile
+        from PIL import Image
+        im = Image.open(io.BytesIO(zipfile.ZipFile(rec["file"]).read(f"xl/media/{p['media']}")))
+        im = im.crop(p["box"]) if p.get("box") else im
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        rec.setdefault("pictures", {})[name] = buf.getvalue()
+    elif not (MEDIA / name).exists():
+        raise SystemExit(f"{rec['id']}: no picture {name} (made from the workbook's EMF)")
+    return f"![{p['alt']}]({RAW}{name})"
+
+
+def listed(kind: str, words: list[str]) -> str:
+    marks = {"items": lambda i: f"{i + 1}. ", "options": lambda i: f"- {chr(65 + i)}) ", "bullets": lambda i: "- "}[kind]
+    return "\n".join(marks(i) + re.sub(r"^- |\.$" if kind == "options" and not prose(w) else r"^- ", "", w) for i, w in enumerate(words))
+
+
+def piece(rec: dict, p, drop=()) -> str:
+    """One piece of a page a tag lays out itself: a range of the question's sheet (`Q A8:E19`), of its
+    answer's (`A B22:G30`, `A C69:C75+H69:J75` for two blocks side by side) or of another item's (`A3 A13:A16`), a picture, a drawing's text boxes, or a
+    heading. After the range: `table` (one table, blank rows and columns out; `head=2` its first two
+    rows are one head), `say` (one paragraph), `bold` (a heading), `items` / `options` / `bullets`
+    (a line each), `rows` (each row a line), `lines` (as the tag of that name); `top=26` heads a
+    table with row 26."""
+    if isinstance(p, dict):
+        if "list" in p:
+            words = [shapes_of(rec["file"], p["shapes"])[at] for at in p["at"]] if "shapes" in p else [piece(rec, x, drop) for x in p["of"]]
+            return listed(p["list"], [text_of(w) if "shapes" in p else w for w in words])
+        if "pairs" in p:
+            boxes = shapes_of(rec["file"], p["pairs"])
+            return "\n".join([f"| {p['head'][0]} | {p['head'][1]} |", "|---|---|"] + [f"| {text_of(boxes[a])} | {text_of(boxes[b])} |" for a, b in p["at"]])
+        return picture(rec, p) if "picture" in p else p["text"]
+    m = RANGE.fullmatch(p)
+    if not m:
+        raise SystemExit(f"{rec['id']}: not a range: {p}")
+    from openpyxl.utils import column_index_from_string as col
+    side, n, c1, r1, c2, r2, also, how = m.groups()
+    cells = rec["sheets"][f"{side}{n or rec['sheet'].split()[-1]}"]
+    cells = cells_of(cells) if not isinstance(cells, dict) else cells
+    how = how.split()
+    all_cells = cells
+    boxes = [(int(r1), int(r2 or r1), col(c1), col(c2 or c1))]
+    if also:
+        a, b, c, d = re.match(r"\+([A-Z]+)(\d+):([A-Z]+)(\d+)", also).groups()
+        boxes.append((int(b), int(d), col(a), col(c)))
+    cells = {k: v for k, v in cells.items() if v and any(t <= k[0] <= b and l <= k[1] <= r for t, b, l, r in boxes)
+             and not any(d.search(v) for d in drop)}
+    if not cells:
+        raise SystemExit(f"{rec['id']}: nothing at {p}")
+    if "rows" in how:
+        return "\n\n".join(text_of(" ".join(row.values())) for row in rows_of(cells).values())
+    if kind := next((h for h in how if h in ("items", "options", "bullets")), None):
+        return listed(kind, [text_of(" ".join(row.values())) for row in rows_of(cells).values()])
+    if "say" in how or "bold" in how:
+        text = text_of(" ".join(v for _, v in sorted(cells.items())))
+        return f"**{text}**" if "bold" in how else text
+    if "table" in how:
+        rows = list(rows_of(cells).values())
+        if above := next((int(h[4:]) for h in how if h.startswith("top=")), 0):
+            rows.insert(0, {k[1]: v for k, v in all_cells.items() if k[0] == above and col(c1) <= k[1] <= col(c2 or c1) and v})
+        top = next((int(h[5:]) for h in how if h.startswith("head=")), 1)
+        head: dict[int, str] = {}
+        for row in rows[:top]:
+            for c, v in row.items():
+                head[c] = f"{head[c]} {v}" if c in head else v
+        grid = {i: row for i, row in enumerate([head, *rows[top:]])}
+        return table_md(grid) if len(grid) > 1 else render(cells)
+    return render(cells, "lines" in how)
 
 
 FOUND_BY = "Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CAS published it."
@@ -328,7 +428,10 @@ def body_of(rec: dict, tag: dict | None = None) -> tuple[str, float | None]:
     """A question's file less its frontmatter. The tag may say how its workbook has to be read:
     `lines` (each cell its own line), `drop` (cells left over from another question),
     `until` (the last cell of the answer), `notes` (what is wrong in the CAS's answer, by part)
-    and `replace` (words of the page as built, and what they should be)."""
+    and `replace` (words of the page as built, and what they should be). `pieces` lays out what
+    the reader can't: `stem`, `report` and each part's `ask` and `answer` as a list of `piece`s,
+    beside its `points` and `key`; what it doesn't name is read as usual. `type` and `answer`
+    make a question with one key: its options, or its items and matches, are in the stem's pieces."""
     tag = tag or {}
     drop = [re.compile(x) for x in tag.get("drop", [])]
 
@@ -341,28 +444,47 @@ def body_of(rec: dict, tag: dict | None = None) -> tuple[str, float | None]:
     if lost := set(tag.get("notes", {})) - {p["label"] for p in rec["parts"] or [{"label": ""}]}:
         raise SystemExit(f"{rec['id']}: a note on a part it doesn't have: {sorted(lost)}")
     given = {p["label"]: p for p in rec["answers"]}
+    laid = tag.get("pieces", {})
+    own = {k: v for k, v in laid.items() if len(k) < 2}
+
+    def built(names: list) -> str:
+        return "\n\n".join(piece(rec, x, drop) for x in names)
+
     lead, note = answered(rec["lead"]), render(rec["note"])
-    out = [render(rec["stem"])]
+    if own:
+        lead = ""
+    if "report" in laid:
+        note = built(laid["report"])
+    out = [built(laid["stem"]) if "stem" in laid else render(rec["stem"])]
     parts = rec["parts"] or [{"label": "", "points": rec["points"], "cells": {}}]
+    if own:
+        known = {p["label"]: p for p in rec["parts"]}
+        parts = [known.get(k, {"label": k, "points": None, "cells": {}}) | {x: v for x, v in own[k].items() if x == "points"} if k in own else known[k]
+                 for k in sorted({""} if "" in own else set(own) | set(known))]
+    single = "type" in tag
     for i, p in enumerate(parts):
         if p["label"]:
             pt = W.points(p["points"])
-            out += [f"## Part {p['label']}" + (f" ({pt} point{'' if pt == '1' else 's'})" if pt else ""), render(p["cells"])]
+            out += [f"## Part {p['label']}" + (f" ({pt} point{'' if pt == '1' else 's'})" if pt else ""), built(own[p["label"]]["ask"]) if "ask" in own.get(p["label"], {}) else render(p["cells"])]
         answer = answered(given[p["label"]]["cells"]) if p["label"] in given else ""
+        if "answer" in own.get(p["label"], {}):
+            answer = built(own[p["label"]]["answer"])
+        if key := own.get(p["label"], {}).get("key"):
+            out += ["### Answer", key]
         if i == 0 and lead:
             answer = f"{lead}\n\n{answer}".strip()
         wrong = tag.get("notes", {}).get(p["label"])
-        out += ["### Explanation", answer or "The CAS's workbook gives no answer to this part on its own.",
+        out += ["## Explanation" if single else "### Explanation", answer or "The CAS's workbook gives no answer to this part on its own.",
                 f"> [!warning] Errors in this answer\n>\n> *{FOUND_BY}*\n>\n> {wrong}" if wrong else ""]
         about = [f"{k}: {text_of(v)}" for k, v in rec.get("meta", {}).items() if v and v != "n/a" and k.startswith(("Reference", "Selection"))]
         if (note or about) and i == len(parts) - 1:
-            out += ["### Examiner Report"] + about + [note]
+            out += ["## Examiner Report" if single else "### Examiner Report"] + about + [note]
     text = "\n\n".join(x for x in out if x) + "\n"
     for old, new in tag.get("replace", []):
         if old not in text:
             raise SystemExit(f"{rec['id']}: not on the page: {old[:60]!r}")
         text = text.replace(old, new, 1)
-    return text, rec["points"] or sum(p["points"] or 0 for p in parts) or None
+    return text, tag.get("points") or rec["points"] or sum(p["points"] or 0 for p in parts) or None
 
 
 def main(argv=None) -> int:
@@ -387,11 +509,13 @@ def main(argv=None) -> int:
                 print(f"{rec['id']}: {'not tagged' if not tag else tag['skip']}")
                 continue
             head = ["---", f"id: {W.q(rec['id'])}", f"exam: {W.q('Exam ' + tag['exam'] if tag.get('exam') else info['exam'])}", f"topic: {W.q(tag['topic'])}",
-                    f"learning_objective: {W.q(tag['objective'])}", f"difficulty: {tag['difficulty']}", "type: multi-part",
-                    "wiki_link:"] + [f"  - Concepts/{c.replace(' ', '+')}" for c in tag["concepts"]] + [f"points: {W.points(pts) or 0}", "---"]
+                    f"learning_objective: {W.q(tag['objective'])}", f"difficulty: {tag['difficulty']}", f"type: {tag.get('type', 'multi-part')}",
+                    "wiki_link:"] + [f"  - Concepts/{c.replace(' ', '+')}" for c in tag["concepts"]] + ([f"answer: {W.q(tag['answer'])}"] if tag.get("answer") else []) + [f"points: {W.points(pts) or 0}", "---"]
             folder = ROOT / "questions" / (f"exam-{tag['exam'].lower()}" if tag.get("exam") else info["bank"])
             folder.mkdir(exist_ok=True)
             (folder / f"{rec['id']}.md").write_text("\n".join(head) + "\n\n" + body)
+            for name, data in rec.get("pictures", {}).items():
+                (MEDIA / name).write_bytes(data)
     return 0
 
 

@@ -684,5 +684,1427 @@
   ],
   "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
   "difficulty": "easy"
+ },
+ "cas5-practice-1": {
+  "topic": "Exposure Base",
+  "concepts": [
+   "Exposure Base"
+  ],
+  "objective": "Ratemaking",
+  "difficulty": "easy",
+  "type": "multiple-choice",
+  "answer": "D",
+  "pieces": {
+   "stem": [
+    "Q B3 say",
+    "Q B5:G15 table",
+    {
+     "list": "options",
+     "of": [
+      "Q C17 say",
+      "Q C19 say",
+      "Q C21 say",
+      "Q C23 say"
+     ]
+    }
+   ],
+   "": {
+    "answer": [
+     "A A30 say",
+     "A J30 bold",
+     "A J31:M41 table",
+     "A B44:D50"
+    ]
+   }
+  }
+ },
+ "cas5-practice-2": {
+  "topic": "Permissible Loss Ratio",
+  "concepts": [
+   "Permissible Loss Ratio",
+   "Variable Expenses",
+   "Fixed Expenses",
+   "Expense Ratio"
+  ],
+  "objective": "Ratemaking",
+  "difficulty": "medium",
+  "points": 2.25,
+  "pieces": {
+   "stem": [
+    "Q A8 say",
+    "Q A10:E17 table head=2",
+    "Q A19:B19 say"
+   ],
+   "a": {
+    "points": 1.75,
+    "ask": [
+     "Q A22 say"
+    ],
+    "answer": [
+     "A B21 say",
+     "A C23 bold",
+     "A C24:G30 table",
+     "A C32 bold",
+     "A C33:G36 table",
+     "A C38 bold",
+     "A C39:G42 table",
+     "A C44 bold",
+     "A C45:G48 table",
+     "A C50:G50",
+     "A B53",
+     "A B54"
+    ]
+   },
+   "b": {
+    "points": 0.5,
+    "ask": [
+     "Q A25 say",
+     "Q A26 say",
+     "Q A27 say"
+    ],
+    "answer": [
+     "A3 A13 say",
+     "A3 A15 say",
+     "A3 A16 say"
+    ]
+   }
+  }
+ },
+ "cas5-practice-3": {
+  "skip": "part b of cas5-practice-2"
+ },
+ "cas5-practice-4": {
+  "topic": "Overall Rate Level Indication",
+  "concepts": [
+   "Overall Rate Level Indication",
+   "Berquist-Sherman Method",
+   "Bornhuetter-Ferguson Method",
+   "Loss Trend",
+   "Expense Provisions"
+  ],
+  "objective": "Ratemaking",
+  "difficulty": "hard",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q C4:D9 table",
+    "Q C11:E15 table",
+    "Q D17 bold",
+    "Q C18:G22 table",
+    "Q C25:C31",
+    "Q J4 bold",
+    "Q I5:M11 table",
+    "Q J13 bold",
+    "Q I14:M20 table",
+    "Q I22:J26 table head=2",
+    "Q L22:M26 table head=2"
+   ],
+   "": {
+    "ask": [
+     "Q B33 say"
+    ],
+    "answer": [
+     "A C41 say",
+     "A C44:D44 say",
+     "A C47 bold",
+     "A C49:G55 table",
+     "A C57 bold",
+     "A C59:G65 table",
+     "A B67:G71 table",
+     "A D72:G73 table",
+     "A C75:D75 say",
+     "A C77:I80 table",
+     "A C82 bold",
+     "A C83 say",
+     "A C84:F86 table",
+     "A C88 bold",
+     "A D89:F91 table",
+     "A C92 bold",
+     "A D92:F94 table",
+     "A C95:F97 table",
+     "A C99 bold",
+     "A C100:D101 table",
+     "A C102 say",
+     "A C104 say",
+     "A C106:M109 table",
+     "A I111:M116 table",
+     "A P109 say",
+     "A I110:I116+P110:P116 table"
+    ]
+   }
+  },
+  "notes": {
+   "": "The line \"Average Earned Date 1/1/2025\" should read 1/1/2026: policies written on average on July 1, 2025 are earned on average half a year later, and the trend periods of 4.5, 3.5 and 2.5 years in the table run to January 1, 2026."
+  }
+ },
+ "cas5-practice-5": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Credibility"
+  ],
+  "objective": "Ratemaking",
+  "difficulty": "medium",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q B4 say",
+    "Q B5 say",
+    "Q B6 say",
+    "Q D9 bold",
+    "Q B10:F16 table head=3",
+    "Q B18:C21 table"
+   ],
+   "": {
+    "ask": [
+     "Q B8 say"
+    ],
+    "answer": [
+     "A B35:G35",
+     "A B37 bold",
+     "A B38:G43 table head=2",
+     "A B45:H48 table"
+    ]
+   }
+  }
+ },
+ "cas5-practice-6": {
+  "topic": "Predictive Analytics",
+  "concepts": [
+   "Predictive Analytics",
+   "Generalized Linear Model",
+   "Classification Ratemaking"
+  ],
+  "objective": "Ratemaking",
+  "difficulty": "easy",
+  "type": "multiple-select",
+  "answer": "C, D, E",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q D4:D12 options"
+   ],
+   "": {
+    "answer": [
+     {
+      "text": "The CAS's workbook marks options C, D and E as correct and prints no explanation."
+     }
+    ]
+   }
+  }
+ },
+ "cas5-practice-7": {
+  "topic": "Case Outstanding Development Method",
+  "concepts": [
+   "Case Outstanding Development Method",
+   "Chain Ladder Method"
+  ],
+  "objective": "Estimating Claim Liabilities (Reserving)",
+  "difficulty": "medium",
+  "points": 2.25,
+  "pieces": {
+   "stem": [
+    "Q A8 say",
+    "Q B10 bold",
+    "Q A11:E15 table",
+    "Q B17 bold",
+    "Q A18:E22 table"
+   ],
+   "a": {
+    "points": 1.75,
+    "ask": [
+     "Q A25 say"
+    ],
+    "answer": [
+     "A A26 bold",
+     "A B27 bold",
+     "A A28:C32 table",
+     "A A37:B42 table",
+     "A B45 bold",
+     "A A46:C50 table",
+     "A A53 bold",
+     "A A54:B59 table",
+     "A C63 bold",
+     "A A63:B63 table top=62",
+     "A C68 bold",
+     "A A68:B68 table top=67",
+     "A C72 bold",
+     "A A72:B72 table top=71",
+     "A G26 bold",
+     "A I27 bold",
+     "A H28:K34 table",
+     "A I36 bold",
+     "A H37:K43 table",
+     "A I45 bold",
+     "A H46:L50 table",
+     "A H52:H53 say",
+     "A H55:H56 say",
+     "A H58:H59 say",
+     "A H61:H62 say",
+     "A H64:H65 say"
+    ]
+   },
+   "b": {
+    "points": 0.5,
+    "ask": [
+     "Q A28 say"
+    ],
+    "answer": [
+     "A8 A7 say",
+     "A8 A8 say",
+     "A8 A9 say"
+    ]
+   }
+  },
+  "replace": [
+   [
+    "| Year | 12 |",
+    "| Accident Year | 12 |"
+   ],
+   [
+    "| Year | 12 |",
+    "| Accident Year | 12 |"
+   ]
+  ]
+ },
+ "cas5-practice-8": {
+  "skip": "part b of cas5-practice-7"
+ },
+ "cas5-practice-9": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Expected Loss Method",
+   "Chain Ladder Method"
+  ],
+  "objective": "Estimating Claim Liabilities (Reserving)",
+  "difficulty": "medium",
+  "type": "matching",
+  "answer": "1A 2C 3B 4E 5D",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q B4:G5 table",
+    "Q B7 say",
+    "Q B9 say",
+    {
+     "text": "## Items"
+    },
+    {
+     "list": "items",
+     "of": [
+      "A Q28 say",
+      "A Q30 say",
+      "A Q29 say",
+      "A Q32 say",
+      "A Q31 say"
+     ]
+    },
+    {
+     "text": "## Matches"
+    },
+    {
+     "list": "options",
+     "of": [
+      {
+       "text": "1 (low)"
+      },
+      {
+       "text": "2"
+      },
+      {
+       "text": "3"
+      },
+      {
+       "text": "4"
+      },
+      {
+       "text": "5 (high)"
+      }
+     ]
+    }
+   ],
+   "": {
+    "answer": [
+     "A Q12 say",
+     "A R13:S14 table",
+     "A R15 say",
+     "A Q17 say",
+     "A Q18 say",
+     "A Q20 say",
+     "A Q21 say",
+     "A Q22 say",
+     "A Q23:R24 table",
+     "A Q26 say",
+     "A T27 say",
+     "A Q28:T32 table"
+    ]
+   }
+  }
+ },
+ "cas5-practice-10": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Long Tail Lines",
+   "Chain Ladder Method"
+  ],
+  "objective": "Estimating Claim Liabilities (Reserving)",
+  "difficulty": "medium",
+  "type": "multiple-select",
+  "answer": "B, C, E",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q D4:D12 options"
+   ],
+   "": {
+    "answer": [
+     "A B20 say",
+     "A B21 say",
+     "A B22 say"
+    ]
+   }
+  }
+ },
+ "cas6c-practice-1": {
+  "topic": "Cap on Non-Pecuniary Damages",
+  "concepts": [
+   "Cap on Non-Pecuniary Damages",
+   "No-Fault Insurance",
+   "Tort Litigation",
+   "Minor Injury Guideline"
+  ],
+  "objective": "Regulation of Insurance and Canadian Insurance Law",
+  "difficulty": "medium",
+  "lines": true,
+  "replace": [
+   [
+    "\"lazy\"\n\nand that",
+    "\"lazy\" and that"
+   ]
+  ]
+ },
+ "cas6c-practice-2": {
+  "topic": "Bias in Actuarial Practice",
+  "concepts": [
+   "Bias in Actuarial Practice",
+   "Unfair Discrimination",
+   "Model Risk",
+   "Corporate Governance"
+  ],
+  "objective": "Regulation of Insurance and Canadian Insurance Law",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6c-practice-3": {
+  "topic": "Flood Insurance",
+  "concepts": [
+   "Flood Insurance",
+   "Residual Market"
+  ],
+  "objective": "Canadian Government and Industry Insurance Programs",
+  "difficulty": "medium",
+  "lines": true,
+  "replace": [
+   [
+    "\n\n(due to various reasons",
+    " (due to various reasons"
+   ],
+   [
+    "\n\n(due to various reasons",
+    " (due to various reasons"
+   ]
+  ]
+ },
+ "cas6c-practice-4": {
+  "topic": "Agricultural Insurance",
+  "concepts": [
+   "Agricultural Insurance",
+   "Credibility"
+  ],
+  "objective": "Canadian Government and Industry Insurance Programs",
+  "difficulty": "medium",
+  "pieces": {
+   "c": {
+    "ask": [
+     "Q C11 say",
+     "Q C12:D14 table",
+     "Q C17:G30 table head=4",
+     "Q C32 say",
+     "Q C33 say"
+    ],
+    "answer": [
+     "A D80:F81 table",
+     "A D84:E98 table",
+     "A D100:F101 table"
+    ]
+   }
+  }
+ },
+ "cas6c-practice-5": {
+  "topic": "Insurance Service Expenses",
+  "concepts": [
+   "Insurance Service Expenses",
+   "Insurance Revenue",
+   "Insurance Service Result",
+   "Insurance Finance Income or Expenses",
+   "MSA Ratios"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "hard",
+  "pieces": {
+   "e": {
+    "answer": [
+     "A C97 say",
+     "A C98 say",
+     "A C100:D102 table",
+     "A C104 say",
+     "A C105 say"
+    ]
+   }
+  }
+ },
+ "cas6c-practice-6": {
+  "topic": "Risk Adjustment for Non-Financial Risk",
+  "concepts": [
+   "Risk Adjustment for Non-Financial Risk",
+   "Reinsurance Contracts Held"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "hard",
+  "pieces": {
+   "a": {
+    "answer": [
+     "A C42:D43 table",
+     "A C45:D46 table",
+     "A C48:D49 table",
+     "A F44:F45 say"
+    ]
+   }
+  }
+ },
+ "cas6c-practice-7": {
+  "topic": "MCT",
+  "concepts": [
+   "MCT",
+   "Capital Available",
+   "Insurance Risk Margin",
+   "Market Risk Margin",
+   "Supervisory Target Capital Ratio"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "hard",
+  "pieces": {
+   "b": {
+    "answer": [
+     "A B91 say",
+     "A C92:D95 table",
+     "A B96 say",
+     "A C97:D99 table",
+     "A B100 say",
+     "A B101:E103 table",
+     "A B104 say",
+     "A C105:D105 say",
+     "A B107 bold",
+     "A B108 say",
+     "A G109 say",
+     "A C109:F112 table",
+     "A B114 say",
+     "A G115 say",
+     "A C115:F118 table",
+     "A B120:F121 table",
+     "A B123:F123 say",
+     "A B125 bold",
+     "A B126 say",
+     "A F126 say",
+     "A C127:E131 table",
+     "A F130 say",
+     "A B133:D135 table",
+     "A B137:D137",
+     "A B139 bold",
+     "A B141:D142 table",
+     "A B144:D146 table",
+     "A B148:D148"
+    ]
+   }
+  }
+ },
+ "cas6c-practice-8": {
+  "topic": "IFRS 17 Discount Rates",
+  "concepts": [
+   "IFRS 17 Discount Rates",
+   "Risk Adjustment for Non-Financial Risk",
+   "Liability for Incurred Claims",
+   "Premium Allocation Approach",
+   "Macaulay Duration"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "hard",
+  "pieces": {
+   "e": {
+    "answer": [
+     "A D94 say",
+     "A D95:D96 say",
+     "A D98 say",
+     "A D99:D102 bullets"
+    ]
+   },
+   "g": {
+    "answer": [
+     "A D108 say",
+     "A D110:J115 table",
+     "A D117:E119 table"
+    ]
+   },
+   "h": {
+    "answer": [
+     "A D121 say",
+     "A D123:J124 table",
+     "A D125:E125"
+    ]
+   }
+  }
+ },
+ "cas6c-practice-9": {
+  "topic": "Liability for Remaining Coverage",
+  "concepts": [
+   "Liability for Remaining Coverage",
+   "Premium Allocation Approach",
+   "Loss Component",
+   "General Measurement Model",
+   "Insurance Risk Margin"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "hard",
+  "pieces": {
+   "d": {
+    "ask": [
+     "Q C29 say",
+     "Q C31 say",
+     "Q C33 say"
+    ],
+    "answer": [
+     "A D74 say",
+     "A D75 say",
+     "A D76 say",
+     "A D78 say",
+     "A D79 say",
+     "A D80 say"
+    ]
+   },
+   "e": {
+    "points": 1.0,
+    "ask": [
+     "Q C35 say",
+     "Q C37:E38 table"
+    ],
+    "answer": [
+     "A D82:F85 table",
+     "A D87:E87",
+     "A D89:D90 say"
+    ]
+   }
+  }
+ },
+ "cas7-practice-1": {
+  "topic": "Model Output",
+  "concepts": [
+   "Model Output",
+   "Unpaid Claim Distribution",
+   "Percentile",
+   "Reasonableness Testing"
+  ],
+  "objective": "Estimation of Claims Liabilities",
+  "difficulty": "medium",
+  "pieces": {
+   "stem": [
+    "Q B3:B4 say",
+    "Q B6:B7 say",
+    "Q B9 say",
+    {
+     "picture": 1,
+     "alt": "Histogram A: frequency by percentile from 10 to 100, highest by far at the 10th percentile (about 25), then between about 5 and 10 everywhere else"
+    },
+    "Q B24 say",
+    {
+     "picture": 2,
+     "alt": "Histogram B: frequency by percentile from 10 to 100, low at both ends (about 1 to 2) and peaking near the 50th and 60th percentiles (about 28 to 32)"
+    },
+    "Q B39 say",
+    {
+     "picture": 3,
+     "alt": "P-P Plot A: predicted against expected percentiles, above the diagonal at the low end, crossing it near the middle and below it at the high end, reaching the bounds on both sides"
+    }
+   ],
+   "": {
+    "answer": [
+     "A A67 say",
+     "A A68 say",
+     "A A69 say"
+    ]
+   }
+  }
+ },
+ "cas7-practice-2": {
+  "topic": "Stochastic Reserving",
+  "concepts": [
+   "Stochastic Reserving",
+   "Parameter Estimation",
+   "Chain Ladder Method",
+   "Predictive Distribution"
+  ],
+  "objective": "Estimation of Claims Liabilities",
+  "difficulty": "medium",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q C4 bold",
+    "Q B5:F9 table",
+    "Q B10 say",
+    "Q B11 say"
+   ],
+   "a": {
+    "answer": [
+     "A D35 say",
+     "A C37:G39 table",
+     "A C42:E47 table head=2",
+     "A D50 say",
+     "A F50 say",
+     "A C52:D55 table head=2"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A D58 say",
+     "A C60:C61 say",
+     "A C63:C64 say"
+    ]
+   }
+  },
+  "replace": [
+   [
+    "|  | 12 | 24 | 36 | 48 |",
+    "| Accident Year | 12 | 24 | 36 | 48 |"
+   ]
+  ]
+ },
+ "cas7-practice-3": {
+  "topic": "Risk Margin",
+  "concepts": [
+   "Risk Margin",
+   "Parameter Risk",
+   "Unpaid Claims"
+  ],
+  "objective": "Estimation of Claims Liabilities",
+  "difficulty": "medium",
+  "pieces": {
+   "stem": [
+    "Q B2 say",
+    "Q B4 say",
+    "Q B6 say",
+    {
+     "text": "*The CAS sets this as one list of eight. Here the statements are numbered and the risk sources lettered, in two lists of four.*"
+    }
+   ],
+   "a": {
+    "points": 0.5,
+    "ask": [
+     {
+      "text": "Match each statement with its risk source."
+     },
+     {
+      "list": "items",
+      "shapes": "drawing4",
+      "at": [
+       "8,10",
+       "8,15",
+       "8,20",
+       "8,25"
+      ]
+     },
+     {
+      "list": "options",
+      "shapes": "drawing4",
+      "at": [
+       "1,15",
+       "1,20",
+       "3,10",
+       "3,25"
+      ]
+     }
+    ],
+    "key": "1C 2B 3A 4D",
+    "answer": [
+     {
+      "pairs": "drawing5",
+      "head": [
+       "Statement",
+       "Risk Source"
+      ],
+      "at": [
+       [
+        "3,14",
+        "2,14"
+       ],
+       [
+        "3,19",
+        "2,19"
+       ],
+       [
+        "3,24",
+        "2,24"
+       ],
+       [
+        "3,29",
+        "2,28"
+       ]
+      ]
+     }
+    ]
+   },
+   "b": {
+    "points": 0.5,
+    "ask": [
+     {
+      "text": "Match each statement with its risk source."
+     },
+     {
+      "list": "items",
+      "shapes": "drawing4",
+      "at": [
+       "13,10",
+       "13,15",
+       "13,20",
+       "13,25"
+      ]
+     },
+     {
+      "list": "options",
+      "shapes": "drawing4",
+      "at": [
+       "1,10",
+       "0,25",
+       "3,15",
+       "3,20"
+      ]
+     }
+    ],
+    "key": "1A 2D 3C 4B",
+    "answer": [
+     {
+      "pairs": "drawing5",
+      "head": [
+       "Statement",
+       "Risk Source"
+      ],
+      "at": [
+       [
+        "5,13",
+        "4,13"
+       ],
+       [
+        "5,18",
+        "4,18"
+       ],
+       [
+        "5,23",
+        "4,23"
+       ],
+       [
+        "5,28",
+        "4,29"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "cas8-practice-1": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Experience Rating",
+   "Rating Class",
+   "Frequency"
+  ],
+  "objective": "Classification Ratemaking",
+  "difficulty": "medium",
+  "pieces": {
+   "stem": [
+    "Q L2:P5 table",
+    {
+     "picture": 1,
+     "alt": "Additionally, the following information about the entirety of class A is given:",
+     "media": "image1.png",
+     "box": [
+      8,
+      355,
+      598,
+      384
+     ]
+    },
+    "Q L7:O11 table",
+    {
+     "picture": 2,
+     "alt": "Assume frequency follows a Poisson distribution",
+     "media": "image1.png",
+     "box": [
+      8,
+      590,
+      398,
+      619
+     ]
+    }
+   ],
+   "a": {
+    "answer": [
+     "A E28:G29 table",
+     "A C30:D32 table",
+     "A C34:D34"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C36:H39 table",
+     "A C41 say"
+    ]
+   }
+  }
+ },
+ "cas8-practice-2": {
+  "topic": "Confusion Matrix",
+  "concepts": [
+   "Confusion Matrix",
+   "Generalized Linear Model",
+   "Model Fit"
+  ],
+  "objective": "Classification Ratemaking",
+  "difficulty": "medium",
+  "pieces": {
+   "a": {
+    "answer": [
+     "A D25 bold",
+     "A C26:F30 table head=2",
+     "A D31:E31"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C32:F36 table head=2",
+     "A D37:E37"
+    ]
+   }
+  },
+  "notes": {
+   "c": "The sentence on investigating false positives is worded backwards. The case for a lower threshold is that the cost of missed fraud outweighs the cost of investigating false positives."
+  }
+ },
+ "cas8-practice-3": {
+  "topic": "Bias-Variance Tradeoff",
+  "concepts": [
+   "Bias-Variance Tradeoff",
+   "Regularization",
+   "AIC",
+   "Generalized Linear Model",
+   "Model Selection"
+  ],
+  "objective": "Classification Ratemaking",
+  "difficulty": "medium",
+  "pieces": {
+   "a": {
+    "answer": [
+     "A C21 say",
+     "A C22 say"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C23 say",
+     "A C24 say"
+    ]
+   },
+   "c": {
+    "answer": [
+     "A C25:C26 say",
+     "A C28 bold",
+     "A C29 say",
+     "A C30 say",
+     "A C32:C33 say"
+    ]
+   }
+  }
+ },
+ "cas8-practice-4": {
+  "topic": "Large Deductible Policy",
+  "concepts": [
+   "Large Deductible Policy",
+   "Self-Insured Retention",
+   "Retrospective Rating"
+  ],
+  "objective": "Excess, Deductible, and Individual Risk Rating",
+  "difficulty": "easy",
+  "pieces": {
+   "report": [
+    {
+     "text": "**Pitfalls/Mistakes**"
+    },
+    "A B28 say",
+    "A C29:C30 say",
+    "A B31 say",
+    "A C32:C33 say",
+    "A B34 say",
+    "A C35:C36 say"
+   ]
+  }
+ },
+ "cas8-practice-5": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Credibility",
+   "Limited Expected Value",
+   "Individual Risk Rating"
+  ],
+  "objective": "Excess, Deductible, and Individual Risk Rating",
+  "difficulty": "hard",
+  "pieces": {
+   "a": {
+    "answer": [
+     "A C52 say",
+     "A C53:I53",
+     "A C54:F56 table",
+     "A C60:J65 table head=2",
+     "A C67:F67 say",
+     "A E68 bold",
+     "A C69:F75 table",
+     "A H68:I68 bold",
+     "A C69:C75+H69:J75 table",
+     "A C77:D77 say",
+     "A D78:G79 table",
+     "A D81:G87 table",
+     "A D88:I88"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C89 say",
+     "A C90 say",
+     "A C91 say",
+     "A C92 say"
+    ]
+   }
+  }
+ },
+ "cas9-practice-1": {
+  "topic": "Excess of Loss",
+  "concepts": [
+   "Excess of Loss",
+   "Allocated Loss Adjustment Expense",
+   "Treaty Reinsurance",
+   "Reinsurance Pricing"
+  ],
+  "objective": "Catastrophe and Reinsurance",
+  "difficulty": "medium",
+  "pieces": {
+   "a": {
+    "answer": [
+     "A C27:D27",
+     "A G27:I27 table top=26"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C28:D28",
+     "A G28:I28 table top=26"
+    ]
+   },
+   "c": {
+    "answer": [
+     "A G29:I29 table top=26",
+     "A B31:E34 table"
+    ]
+   },
+   "report": [
+    {
+     "text": "**Full Credit Narrative**"
+    },
+    "A B35:C35 say",
+    "A B36:C36 say",
+    "A B37:C37 say",
+    "A C38 say",
+    "A C39 say",
+    {
+     "text": "**Pitfalls/Mistakes**"
+    },
+    "A B40 say"
+   ]
+  }
+ },
+ "cas9-practice-2": {
+  "topic": "Catastrophe Modelling",
+  "concepts": [
+   "Catastrophe Modelling",
+   "Catastrophe Expected Loss Cost",
+   "Correlation",
+   "Catastrophe Exposure Management"
+  ],
+  "objective": "Catastrophe and Reinsurance",
+  "difficulty": "hard",
+  "pieces": {
+   "stem": [
+    "Q A1 say",
+    "Q B3 say",
+    "Q C5:E20 table head=3"
+   ],
+   "a": {
+    "answer": [
+     "A C54:D54"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C55:I68 table",
+     "A H69:I70 table"
+    ]
+   },
+   "c": {
+    "answer": [
+     "A C71:F78 table",
+     "A E79:F79"
+    ]
+   },
+   "d": {
+    "ask": [
+     "Q B26:B28 say",
+     "Q B30:B31 say",
+     "Q E32 bold",
+     "Q C33:G42 table head=3"
+    ],
+    "answer": [
+     "A C80 say",
+     "A C81 say",
+     "A C82 say"
+    ]
+   }
+  },
+  "notes": {
+   "c": "The only possible aggregate losses above 10,000,000 are 13,000,000 or more, so the probability of exceeding 12,000,000 is the table's figure for exceeding 10,000,000, 7.03%. The CAS's 4.40% comes from interpolating between 10,000,000 and 13,000,000 as if losses in between could occur.",
+   "d": "Portfolio B's loss is not the lowest for every event: for event 7, Portfolio C's is lower. Portfolio B is still the right choice, with the lowest mean total loss and the lowest standard deviation of the three."
+  },
+  "replace": [
+   [
+    "| 5 | 0.0447 |",
+    "| 5 | 0.04467 |"
+   ]
+  ]
+ },
+ "cas9-practice-3": {
+  "topic": "Risk Loads",
+  "concepts": [
+   "Risk Loads",
+   "Risk Measure",
+   "Cost of Capital",
+   "Risk-Adjusted Pricing"
+  ],
+  "objective": "Risk and Return",
+  "difficulty": "hard",
+  "pieces": {
+   "a": {
+    "answer": [
+     "A C28 say",
+     "A D30:E30",
+     "A C32 say",
+     "A C33 say",
+     "A D35:E35",
+     "A D36:E36",
+     "A D38:E38",
+     "A D39:E39"
+    ]
+   },
+   "b": {
+    "ask": [
+     "Q B8:C10 say",
+     "Q B12 say",
+     "Q C13:C15 bullets",
+     "Q B16 say",
+     "Q B17 say"
+    ],
+    "answer": [
+     "A C40:C41 say",
+     "A C42 bold",
+     "A D43 say",
+     "A D44:E44",
+     "A D45:I48 rows",
+     "A C50 bold",
+     "A D51:G57 rows",
+     "A C59 say",
+     "A D62 say",
+     "A D63:I66 rows",
+     "A C60 say"
+    ]
+   }
+  }
+ },
+ "cas9-practice-4": {
+  "topic": "Shapley Value",
+  "concepts": [
+   "Shapley Value",
+   "Risk Capital",
+   "Correlation",
+   "Insurance Pricing"
+  ],
+  "objective": "Financial Risk Management (FRM)",
+  "difficulty": "hard",
+  "points": 3,
+  "pieces": {
+   "stem": [
+    "Q G1 say",
+    "Q H3:J7 table head=2",
+    "Q L4:O7 table",
+    "Q H9:J12 table",
+    "Q H14:P14 say",
+    "Q H15 say"
+   ],
+   "a": {
+    "answer": [
+     "A C34:E36 table",
+     "A B37 say",
+     "A B39:E46 table",
+     "A B48 say",
+     "A B49 bold",
+     "A C50:G54 table",
+     "A F56:G56",
+     "A B57 bold",
+     "A C58:G62 table",
+     "A F64:G64",
+     "A B65 bold",
+     "A C66:G70 table",
+     "A F72:G72",
+     "A F74:G74"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C76 say",
+     "A C77 say",
+     "A C78 say",
+     "A C79 say",
+     "A C80 say"
+    ]
+   },
+   "c": {
+    "answer": [
+     "A C81 say",
+     "A C82 say"
+    ]
+   },
+   "report": [
+    {
+     "text": "**Pitfalls/Mistakes**"
+    },
+    "A B83 say",
+    "A B84 say",
+    "A B85 say"
+   ]
+  }
+ },
+ "cas9-practice-5": {
+  "topic": "Insurance-Linked Securities",
+  "concepts": [
+   "Insurance-Linked Securities",
+   "Catastrophe Risk",
+   "Securitization"
+  ],
+  "objective": "Financial Risk Management (FRM)",
+  "difficulty": "medium",
+  "type": "matching",
+  "answer": "1C 2E 3B 4A 5D",
+  "pieces": {
+   "stem": [
+    "Q A2 say",
+    {
+     "text": "## Items"
+    },
+    {
+     "list": "items",
+     "of": [
+      {
+       "picture": 1,
+       "alt": "This can be used to diversify different types of catastrophes.",
+       "media": "image2.png",
+       "box": [
+        15,
+        28,
+        341,
+        157
+       ]
+      },
+      {
+       "picture": 2,
+       "alt": "Investors prefer this since they isolate the risk of their investment from the general business and insolvency risks of the insurer.",
+       "media": "image2.png",
+       "box": [
+        15,
+        173,
+        341,
+        302
+       ]
+      },
+      {
+       "picture": 3,
+       "alt": "This runs the risk of diluting the value of the firm's existing shares.",
+       "media": "image2.png",
+       "box": [
+        15,
+        319,
+        341,
+        447
+       ]
+      },
+      {
+       "picture": 4,
+       "alt": "This requires a dual trigger for payment.",
+       "media": "image2.png",
+       "box": [
+        15,
+        463,
+        341,
+        592
+       ]
+      },
+      {
+       "picture": 5,
+       "alt": "This is typically off balance sheet.",
+       "media": "image2.png",
+       "box": [
+        15,
+        608,
+        341,
+        737
+       ]
+      }
+     ]
+    },
+    {
+     "text": "## Matches"
+    },
+    {
+     "list": "options",
+     "of": [
+      {
+       "picture": 6,
+       "alt": "Industry Loss Warranty",
+       "media": "image2.png",
+       "box": [
+        758,
+        78,
+        966,
+        109
+       ]
+      },
+      {
+       "picture": 7,
+       "alt": "Catastrophic Equity Put",
+       "media": "image2.png",
+       "box": [
+        757,
+        223,
+        967,
+        254
+       ]
+      },
+      {
+       "picture": 8,
+       "alt": "Catastrophe Risk Swap",
+       "media": "image2.png",
+       "box": [
+        759,
+        369,
+        964,
+        400
+       ]
+      },
+      {
+       "picture": 9,
+       "alt": "Sidecar",
+       "media": "image2.png",
+       "box": [
+        826,
+        514,
+        899,
+        541
+       ]
+      },
+      {
+       "picture": 10,
+       "alt": "Single Purpose Reinsurer",
+       "media": "image2.png",
+       "box": [
+        750,
+        659,
+        973,
+        690
+       ]
+      }
+     ]
+    }
+   ],
+   "": {
+    "answer": [
+     {
+      "text": "The CAS's answer pairs the descriptions and terms as keyed, and gives no explanation."
+     }
+    ]
+   },
+   "report": [
+    "A A63:B63 say",
+    "A A64:B64 say"
+   ]
+  }
+ },
+ "cas9-practice-6": {
+  "topic": "Enterprise Risk Management",
+  "concepts": [
+   "Enterprise Risk Management",
+   "Operational Risk",
+   "Risk Taxonomies",
+   "Underwriting Cycle",
+   "Business Strategy"
+  ],
+  "objective": "Enterprise Risk Management (ERM)",
+  "difficulty": "medium",
+  "pieces": {
+   "stem": [
+    "Q A1 say",
+    "Q A3 say",
+    "Q B5 bold",
+    "Q B6:B11 bullets"
+   ],
+   "a": {
+    "answer": [
+     "A C26:L32 table"
+    ]
+   },
+   "b": {
+    "answer": [
+     "A C33:C36 rows"
+    ]
+   },
+   "c": {
+    "answer": [
+     "A C37 say",
+     "A C38 say",
+     "A D39:D41 bullets",
+     "A C42 say",
+     "A D43:D45 bullets",
+     "A C46 say",
+     "A D47:D48 bullets",
+     "A C49 say",
+     "A D50:D52 bullets"
+    ]
+   }
+  }
  }
 }

@@ -136,6 +136,7 @@ export const TRACKS: Track[] = [
           { id: 'FSA-GI301', name: 'GI 301', color: 'emerald' },
           { id: 'FSA-GI302', name: 'GI 302', color: 'emerald' },
           { id: 'FSA-ILA101', name: 'ILA 101',     color: 'teal' },
+          { id: 'FSA-ILA201', name: 'ILA 201-U/I', color: 'teal' },
         ],
       },
     ],

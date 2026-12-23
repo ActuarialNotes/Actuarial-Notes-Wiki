@@ -13,15 +13,17 @@ wiki_link:
   - Concepts/Affordable+Care+Act
 points: 4
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d6dfc09f288b46a268da8b83e9cc7ef0edb7e67b5d00be01c12471082050567f
+  content_hash: sha256:faace753a3dc2ca5fb947c9760e03e3a360567c5d39843f5248ebcc458eda658
   sources:
     - "Exam GH 201-U curated past exam questions, p. 88, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
     - "Exam GH 201-U curated past exam solutions, pp. 125-126, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
-  open_findings: 2
+    - "26 U.S.C. 4980H (2023 edition), sha256:e3bf62cdaa76ca77a8bbe421b60232a3675ab72857092ed653ca053bd9af2088 — https://www.govinfo.gov/content/pkg/USCODE-2023-title26/pdf/USCODE-2023-title26-subtitleD-chap43-sec4980H.pdf"
+    - "IRS, Employer shared responsibility provisions (page reviewed August 2026), sha256:2de23db94d9db2fa713b62cda8d356a57d02303bdbe96b42d7796c1b55bddfae — https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2020f-q1ab.md
 ---
@@ -95,7 +97,7 @@ ii. Preventative Care Coverage-Mandated coverage of services deemed preventative
 iii. Medicaid Expansion-Expand Medicaid availability to individuals below 133% of FPL
 
 > [!note] Editor's note
-> Three of the taxes in (ii) no longer apply. The penalty on individuals without coverage has been zero since 2019, and the health insurer fee and the "Cadillac tax" were repealed in December 2019 (Public Law 116-94).
+> Three of the taxes in (ii) no longer apply. The penalty on individuals without coverage has been zero since 2019, and the health insurer fee and the "Cadillac tax" were repealed in December 2019 (Public Law 116-94). The penalty on employers still applies (26 U.S.C. 4980H).
 
 ### Examiner Report
 

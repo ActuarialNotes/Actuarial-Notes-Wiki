@@ -16,15 +16,15 @@ wiki_link:
   - Concepts/Key+Financial+Measures
 points: 12
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a99ed61f5cc98f2ffc25cb7d9ff2c1461d6be0cca16be2757dce141018edf661
+  content_hash: sha256:89f7df22adfbea04301626e04b19efa77b21076dea8a34d974041be4ce08a252
   sources:
     - "Exam GH 201-U curated past exam questions, pp. 73-75, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
     - "Exam GH 201-U curated past exam solutions, pp. 101-105, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2023f-q6.md
 ---
@@ -180,6 +180,9 @@ Calculate the following projected financial metrics for Company C. Show your wor
 ### Explanation
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201u-ghvru-2023f-q6-3.png)
+
+> [!note] Editor's note
+> With part (d)'s revenue corrected to \$16,090,766, the return on equity is 2.59%, the return on assets 2.31% and the net profit margin 6.08%. The other two don't change.
 
 ### Examiner Report
 

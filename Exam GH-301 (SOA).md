@@ -9,10 +9,10 @@ verification:
   confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5c055cd8a3e78b22d980722bc47ef2368432ce21b1c32ba2f43abbdeec6d4221
+  content_hash: sha256:aeeee1222eabf4eadb8e28c13dfeb02dee12137a8dec081415d5978a1b166c9e
   sources:
     - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam GH-301 (SOA).md
 ---
@@ -91,7 +91,6 @@ verification:
 > - ASOP 23: Data Quality (excluding Appendices) (3c)
 > - ASOP 41: Actuarial Communications (excluding Appendices) (3c)
 > - ASOP 45: The Use of Health Status Based Risk Adjustment Methodologies (excluding Appendices) (3c)
-> - 1 Risk Adjustment in this course refers to adjusting revenue or capitation rates as applicable to the US health insurance market. This is distinct from the IFRS concept of risk adjustment.
 
 > [!example]- Medical Data {10–20%}
 > The candidate will understand how to describe [[Medical Coding|medical coding]], sources of data, and [[Data Quality|data quality]].

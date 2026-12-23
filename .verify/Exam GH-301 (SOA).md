@@ -140,3 +140,23 @@ created: 2026-10-09
 - checks_run: Sittings, all six topic weights, objectives, outcomes, readings and their outcome codes compared with the syllabus fetched again on 2026-12-23.
 - sources_checked: SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf
 - note: Matches the current syllabus.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:50Z/b241
+- date: 2026-12-23
+- resolves: F-003
+- status: resolved
+- note: The footnote mark was dropped from the title here, in the extracted syllabus and in the questions.
+
+## [C-008] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:50Z/b241
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: The one change since the last check is the topic 3 title, which reads "Healthcare Risk Adjustment" on p. 4 of the syllabus.
+- sources_checked: SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf
+- note: Matches the current syllabus.

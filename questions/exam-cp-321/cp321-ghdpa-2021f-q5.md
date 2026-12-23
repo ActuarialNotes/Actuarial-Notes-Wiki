@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bac6d57614e868f5168446f3a1640f026725f90ae25905c2495feb43aa3917ed
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:00fa88f7388aaa4d73765f1b9e56b83e4b1f77e706e17c6d1c6e63998fbde77a
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 19-20, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 28-30, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdpa-2021f-q5.md
@@ -112,37 +114,30 @@ Describe reasons actual claims may deviate from:
 
 ### Explanation
 
-(i) Deviation from manual rates:
+**(i) Deviation from manual rates:**
 
-Manual rates are based on pooled experience which isn't necessarily reflective of a single group Underwriting selection wear-off
+- Manual rates are based on pooled experience which isn't necessarily reflective of a single group
+- Underwriting selection wear-off
+- Inaccurate manual rating factors
+- Distribution system - association groups vs single employer
+- Changes in the demographic mix of employees over time can alter disability experience trends
+- External factors like economic recessions can impact the experience
+- Changes in underwriting or claim management practices can shift the experience
+- Higher volatility in smaller groups
+- Changes in legislation
+- Outlier claims
 
-Inaccurate manual rating factors
+**(ii) Deviation from prior experience:**
 
-Distribution system - association groups vs single employer
-
-Changes in the demographic mix of employees over time can alter disability experience trends External factors like economic recessions can impact the experience
-
-Changes in underwriting or claim management practices can shift the experience Higher volatility in smaller groups
-
-Changes in legislation
-
-Outlier claims
-
-(ii) Deviation from prior experience:
-
-Durational change - change in definition
-
-Administration system changes - claim processing speed, fraud, waste, etc.
-
-Changes in plan design may result in different claims experience
-
-Changes in the demographic mix of employees over time can alter disability experience trends External factors like economic recessions can impact the experience
-
-Changes in underwriting or claim management practices can shift the experience Higher volatility in smaller groups
-
-Changes in legislation
-
-Outlier claims
+- Durational change - change in definition
+- Administration system changes - claim processing speed, fraud, waste, etc.
+- Changes in plan design may result in different claims experience
+- Changes in the demographic mix of employees over time can alter disability experience trends
+- External factors like economic recessions can impact the experience
+- Changes in underwriting or claim management practices can shift the experience
+- Higher volatility in smaller groups
+- Changes in legislation
+- Outlier claims
 
 ### Examiner Report
 

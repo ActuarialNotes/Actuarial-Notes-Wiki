@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:da054eacfb7c59d522dce2497c36a64c29a31b60f808a1a7efc6fc9cb5b542a7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3e83ef421f7d8a9e6236221a8a0198c5baa999c1c6c05854c373bdc535ca3918
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 14-14, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 19-20, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdpa-2020f-q9.md
@@ -62,7 +64,9 @@ The actual experience is 250 terminations within durations 4 to 24 months.
 
 Number of expected terminations = 4.0 \* (1.44/0.05) ^ 2 =3,318
 
-(ii) Z = sqrt(number of terminations/number of terminations to be fully credible) Z=sqrt(250/3318) = 27.45%
+(ii) Z = sqrt(number of terminations/number of terminations to be fully credible)
+
+Z = sqrt(250/3318) = 27.45%
 
 ### Examiner Report
 

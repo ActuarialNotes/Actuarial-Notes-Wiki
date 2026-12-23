@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Reserve
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:30519136ed5907662bc9631ac193c4083e8af802e17edd8fdf4765d4ea98357b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:60cf3cc14570f6ee2458efa7d7bba57f54bb3791a3ff907bbd575f36eb36921b
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 94-96, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 148-151, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfva-2021s-q2ac.md
@@ -77,13 +79,9 @@ Evaluate the adequacy of the claim reserves:
 
 (i) For each individual claim duration.
 
-(ii) For the lifetime of the policy..
+(ii) For the lifetime of the policy.
 
 Show your work and justify your answer.
-
-**CP 321 - Disability, Long Term Care, and**
-
-**Long Duration Health Contracts**
 
 ### Explanation
 
@@ -99,13 +97,13 @@ The gain/loss for each claim duration and the total overall needs to be calculat
 | 2 | 230 | 50 | 7.2 | 190 | -2.8 |
 | 1 | \$300 | 65 | 9.4 | 240 | 4.4 |
 
-2020 total gain for the Lifetime of the Policy = 0 – 10,400 + 6,400 – 2,800 + 4,400 = -\$2,
+2020 total gain for the Lifetime of the Policy = 0 – 10,400 + 6,400 – 2,800 + 4,400 = -\$2,400
 
 (i) As long as the gain is equal to or greater than zero, the reserve is adequate.
 
 Therefore, the reserve was adequate for durations 1, 3 and 5 but not adequate for durations 2 and 4 as determined by the losses during those durations.
 
-(ii) The reserve was not adequate for the lifetime of the policy as determined by the \$2,400 loss overall.The overall gain (loss) is the sum of the individual gains and losses.
+(ii) The reserve was not adequate for the lifetime of the policy as determined by the \$2,400 loss overall. The overall gain (loss) is the sum of the individual gains and losses.
 
 ### Examiner Report
 

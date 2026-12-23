@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Plan+Sponsor
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:135745e4b3fcf4864cadea5848395bbd28a4f64f0ec5c5ef16396f173a03ca94
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fe085cf844399370244aa961f6c2e3c31f2aceb67e3acf072b776277ea0ff686
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 106-107, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 168-169, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO6 Q6 and LO6 A6, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghvru-2024s-q8.md
@@ -68,7 +71,19 @@ The private exchange has three plan options available to these retirees:
 
 The current Medicare Part B deductible is \$226.
 
-In the Excel spreadsheet, you are given Medigap plan design information.
+In the Excel spreadsheet, you are given Medigap plan design information:
+
+| Standard Medigap Plan Designs | Plan F | Plan G |
+|---|---|---|
+| Part A member coinsurance | Covered | Covered |
+| Part B member coinsurance | Covered | Covered |
+| First 3 pints of blood | Covered | Covered |
+| Part A hospice coinsurance | Covered | Covered |
+| Skilled nursing facility | Covered | Covered |
+| Part A deductible | Covered | Covered |
+| Part B deductible | Covered | Not covered |
+| Part B excess charges | Covered | Covered |
+| Foreign travel emergency care | Covered | Covered |
 
 Consider two newly eligible Medicare beneficiaries with the following assumed claims for the upcoming year:
 
@@ -85,39 +100,16 @@ Calculate the annual expected out-of-pocket costs for each of the two retirees u
 
 ### Explanation
 
-From the SOA's solutions workbook, tab *LO6 A6*:
-
-|  | Plan F | Plan G | MA Plan |
+| Retiree | Plan F | Plan G | MA Plan |
 |---|---|---|---|
-| Retiree A | 0 | 226 | 2720 |
-| Retiree B | 0 | 200 | 60 |
+| Retiree A | \$0 | \$226 | \$2,720 |
+| Retiree B | \$0 | \$200 | \$60 |
 
 Plan F will cover all expenses with no Part B deductible, as this Part B deductible is paid by the MedSup plan
 
 Plan G will only cover expenses after the Part B deductible is met, as this benefit is no longer allowed to be covered by MedSup plans so it is not a part of Plan G
 
-| Current Plan: | No OOP cost sharing. | Monthly Premium | Annual Premium |
-|---|---|---|---|
-| Retirees pay a portion of the premium |  | \$50 | \$600 |
-
-| Retiree | % of Total | Recommendation from Part C | Annual OOP Claims | Annual Premium Before Subsidy |
-|---|---|---|---|---|
-| Retiree A | 20% | Medigap Plan G | \$226 | \$4,020 |
-| Retiree B | 80% | Medicare Advantage | \$60 | \$1,200 |
-
-Subsidy must at least cover the premium of the cheapest plan option, which is the Medicare Advantage plan (\$100 per month), so Retiree B's total annual costs will only be the \$60 in OOP expenses.
-
-Retiree A's total annual costs will equal the \$226 in OOP expenses, plus the \$4,020 in premiums, minus the full amount of the subsidy.
-
-Formula is \$600 = 0.8 * \$60 + 0.2 * (\$226 + x) where x = annual retiree premium for Medigap Plan G.
-
-Solve for x = \$2,534 or \$211 per month
-
-Medigap Plan G premium is \$335 (given)
-
-Subsidy amount = \$335 - \$211 = \$124 per month
-
-Solution · Subsidy amount · \$124
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO6 A6*.
 
 ### Examiner Report
 
@@ -153,7 +145,28 @@ Calculate the monthly subsidy amount such that the total out-of-pocket cost (inc
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO6 A6*.
+| Current Plan: | No OOP cost sharing | Monthly Premium | Annual Premium |
+|---|---|---|---|
+| Retirees pay a portion of the premium |  | \$50 | \$600 |
+
+| Retiree | % of Total | Recommendation from Part C | Annual OOP Claims | Annual Premium Before Subsidy |
+|---|---|---|---|---|
+| Retiree A | 20% | Medigap Plan G | \$226 | \$4,020 |
+| Retiree B | 80% | Medicare Advantage | \$60 | \$1,200 |
+
+Subsidy must at least cover the premium of the cheapest plan option, which is the Medicare Advantage plan (\$100 per month), so Retiree B's total annual costs will only be the \$60 in OOP expenses.
+
+Retiree A's total annual costs will equal the \$226 in OOP expenses, plus the \$4,020 in premiums, minus the full amount of the subsidy.
+
+Formula is \$600 = 0.8 * \$60 + 0.2 * (\$226 + x) where x = annual retiree premium for Medigap Plan G.
+
+Solve for x = \$2,534 or \$211 per month
+
+Medigap Plan G premium is \$335 (given)
+
+Subsidy amount = \$335 - \$211 = **\$124 per month**
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO6 A6*.
 
 ### Examiner Report
 

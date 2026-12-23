@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f44264961635dd9cb1370cf2414b008ec18b284b9818574fc8f28d2d0b021dda
-  sources: []
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 97-98, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 152-155, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfvc-2020f-q2.md

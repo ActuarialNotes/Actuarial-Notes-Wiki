@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:eb2dc03f1d3254f65dd6f3c94f6a2652056d1c9019550b68c0a5a762fdba3ee2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:976b5b5cd8cf6d2c4b19aa01a78cb40d31df6977c59900728983b5f450ca51e1
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 23-25, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 34-36, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO2 Q9 and LO2 A9, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdpa-2021s-q7.md
@@ -99,7 +102,12 @@ MNO is in the manufacturing industry and Northeast region. You are given:
 | Construction and manufacturing | 1.5 |
 | All other | 1.0 |
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghdpa-2021s-q7-1.png)
+| Employer Subsidy | Employee Participation | Employer Contribution Factor |
+|---|---|---|
+| 0-49.9% | 0-49.9% | 2.00 |
+| 50-100% | 0-49.9% | 1.50 |
+| 0-49.9% | 50-100% | 1.00 |
+| 50-100% | 50-100% | 0.75 |
 
 - Insurer X's 2019 STD experience:
 
@@ -113,7 +121,7 @@ Premiums and Expenses ('000s)
 | Commissions | \$1,000 |
 | Premium taxes | \$200 |
 
-Age/ Gender By Group Size
+**By Age/Gender**
 
 | Age/ Gender | Premium ('000s) | Claims ('000s) |
 |---|---|---|
@@ -124,7 +132,9 @@ Age/ Gender By Group Size
 | Females 25-40 | \$2,000 | \$1,500 |
 | Females 40+ | \$1,500 | \$1,125 |
 
-| Age/ Gender | Premium ('000s) | Claims ('000s) |
+**By Group Size**
+
+| Group Size | Premium ('000s) | Claims ('000s) |
 |---|---|---|
 | 5-9 | \$1,000 | \$900 |
 | 10-19 | \$2,000 | \$1,575 |
@@ -132,7 +142,7 @@ Age/ Gender By Group Size
 | 50-74 | \$2,000 | \$1,425 |
 | 75-100 | \$3,000 | \$2,100 |
 
-By Area By Industry
+**By Area**
 
 | Area | Premium ('000s) | Claims ('000s) |
 |---|---|---|
@@ -142,6 +152,8 @@ By Area By Industry
 | West | \$2,000 | \$1,400 |
 | Southwest | \$2,000 | \$1,500 |
 
+**By Industry**
+
 | Industry | Premium ('000s) | Claims ('000s) |
 |---|---|---|
 | Hospitals, home health, doctors | \$500 | \$550 |
@@ -150,9 +162,14 @@ By Area By Industry
 | Construction and manufacturing | \$500 | \$550 |
 | All other | \$6,000 | \$4,500 |
 
-By Contribution/ Participation
+**By Contribution/Participation**
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghdpa-2021s-q7-2.png)
+| Employer Subsidy | Employee Participation | Premium ('000s) | Claims ('000s) |
+|---|---|---|---|
+| 0-49.9% | 0-49.9% | \$1,000 | \$700 |
+| 50-100% | 0-49.9% | \$1,000 | \$750 |
+| 0-49.9% | 50-100% | \$2,000 | \$1,500 |
+| 50-100% | 50-100% | \$6,000 | \$4,550 |
 
 Calculate the renewal rate change for MNO. Show your work.
 
@@ -184,7 +201,9 @@ No change to age/gender factors. Average age/gender for 7-employee census provid
 
 MNO has a 60% employer subsidy and employee participation of 77.7% = 7/9
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghdpa-2021s-q7-3.png)
+| Employer Subsidy | Employee Participation | Current Factor | Incurred Loss Ratio | Revised Factor |
+|---|---|---|---|---|
+| 50-100% | 50-100% | 0.75 | 75.83% | 0.7583 = 0.75 × (75.83% / 75%) |
 
 MNO's renewal increase
 

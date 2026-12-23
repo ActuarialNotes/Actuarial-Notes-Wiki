@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Long-Term+Insurance+Coverage
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7180595411c2885170d080a5fc31606625b4fbfafb6b86043bda64c67f771272
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ad23800df4ab25a6072285aebb5351746c886d3b98dc432ab85192174a8b106d
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 80-80, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 119-120, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO3 Q7 and LO3 A7, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghvru-2024s-q5.md
@@ -83,8 +86,6 @@ Calculate the net level premium for the block. Show your work.
 
 ### Explanation
 
-From the SOA's solutions workbook, tab *LO3 A7*:
-
 | t | Cumulative Persistency | Discount | Claims | PV(Expected Claims) | Premium Annuity |
 |---|---|---|---|---|---|
 | 0 | 100.00% | 1.0000 | \$0.00 | \$0.00 | 1.000 |
@@ -98,9 +99,11 @@ From the SOA's solutions workbook, tab *LO3 A7*:
 | 8 | 32.06% | 0.7307 | \$1,407.10 | \$329.60 |  |
 | Total |  |  |  | \$4,785.28 | 4.981 |
 
-| Net Level Premium = PV (Expected Claims) / Premium Annuity | \$960.71 |
-|---|---|
-| Net Level Premium Block in year 1 = 10,000 policies * \$960.71 | \$9,607,099.44 |
+Net Level Premium = PV (Expected Claims) / Premium Annuity = **\$960.71**
+
+Net Level Premium Block in year 1 = 10,000 policies * \$960.71 = **\$9,607,099.44**
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO3 A7*.
 
 ### Examiner Report
 

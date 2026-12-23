@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e5b710f045b15eb81d486cf0e9a85393654196d08cfbf21e3cfc799a96447828
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5a04a44b5b7c205b8919228c759ce34cda3ad4b952dadff920dac3d71d650b3e
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 10-11, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 10-13, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO2 Q1 and LO2 A1, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdpa-2020f-q3.md
@@ -113,7 +116,7 @@ Compare the actual 2019 profit results to the assumed 2019 profit. Show your wor
 
 ### Explanation
 
-| 2019 Experience | | Underwriting Assumptions | | Difference |
+| | 2019 Experience | Underwriting Assumption, % of premium | Underwriting Assumption | Difference |
 |---|---|---|---|---|
 | Premiums | \$10,000,000 | | | |
 | Incurred Benefit Claims | \$7,500,000 | 80% | \$8,000,000 | (\$500,000) |
@@ -121,13 +124,9 @@ Compare the actual 2019 profit results to the assumed 2019 profit. Show your wor
 | Premium Taxes | \$200,000 | 2% | \$200,000 | \$0 |
 | Risk and Profit | \$1,200,000 | 5% | \$500,000 | \$700,000 |
 
-Claims came in at a 75% loss ratio vs. an assumed 80% loss ratio; claims are lower than expected by
+Claims came in at a 75% loss ratio vs. an assumed 80% loss ratio; claims are lower than expected by \$500,000.
 
-\$500,000.
-
-Administration costs came in at 11% of premium, below the underwriting assumption of 13%;
-
-administration costs are lower than expected by \$200,000.
+Administration costs came in at 11% of premium, below the underwriting assumption of 13%; administration costs are lower than expected by \$200,000.
 
 As a result, profit came in higher than expected by \$700,000.
 
@@ -161,9 +160,8 @@ If we assign 100% credibility to the actual 2019 experience to inform the assump
 
 Base rate increase
 
-| 2019 Experience | | Retention | 2021 Projected |
+| | 2019 Experience | Retention | 2021 Projected Retention |
 |---|---|---|---|
-| | | | Retention |
 | Premiums | \$10,000,000 | -6.25% | \$9,375,000 |
 | Incurred Benefit Claims | 7,500,000 | 80% | \$7,500,000 |
 | Administration | 1,100,000 | 11% | \$1,031,250 |
@@ -178,7 +176,9 @@ Age/gender factors
 
 As can be seen from the age/gender experience table, each cohort uniformly delivered a 75% loss ratio. This implies that the experience met the factors' expectation. Thus, no change to the age/gender factors are needed for 2021.
 
-| 2019 Experience: Premiums and Claims by Age/Gender Age/Gender | Premium | Claims | Ratio |
+**2019 Experience: Premiums and Claims by Age/Gender**
+
+| Age/Gender | Premium | Claims | Ratio |
 |---|---|---|---|
 | Males under 25 | \$1,500,000 | \$1,125,000 | 0.75 |
 | Males 25-40 | 1,500,000 | 1,125,000 | 0.75 |
@@ -195,9 +195,11 @@ Therefore, we are assessing each cohort's experienced loss ratio against the 75%
 
 Calculate the actual loss ratio by region in 2019
 
-Calculate the adjusted area factor that is reflective of the actual loss ratio by region in 2019 Apply 50% credibility to arrive at the blended area factor for 2021.
+Calculate the adjusted area factor that is reflective of the actual loss ratio by region in 2019
 
-| Region | Current Factor 50% | 2019 Experience Premium | Claims | 2019 Exp Loss Ratio Premium/ Claims | Calculation 50% | 2021 Factor |
+Apply 50% credibility to arrive at the blended area factor for 2021.
+
+| Region | Current Factor (50%) | 2019 Experience: Premium | 2019 Experience: Claims | 2019 Exp Loss Ratio | Calculation (50%) | 2021 Factor |
 |---|---|---|---|---|---|---|
 | NE | 1.1 | \$2M | \$1.5M | 0.75 | 1.1\*0.75/0.75=1.10 | 1.10 |
 | SE | 0.9 | \$2M | \$1.6M | 0.80 | 0.9\*0.8/0.75=0.96 | 0.93 |

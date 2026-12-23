@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:15e1721c10703c97aea8d6170ee5d3dd8fac2ae05b47472d73665a0992a22332
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b1d6509963f50a907d4cd6d81d5cf2d60b02c2bd10a20a450e0bf675b162ab9b
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 103-104, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 164-166, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO6 Q4 and LO6 A4, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghvru-2023s-q6abd.md
@@ -28,7 +31,45 @@ verification:
 
 As of January 1, 20X1, Oculus Inc. has decided to terminate its self-funded retiree medical plan. While active employees will receive a lump-sum payout, current retirees will continue to receive coverage until December 31, 20X3. You are evaluating the impact of these changes and assisting the accounting department with the financial reporting.
 
-In the Excel spreadsheet, there are assumptions and exhibits with cost and demographic information for this group.
+In the Excel spreadsheet, there are assumptions and exhibits with cost and demographic information for this group:
+
+**Exhibit 1 - Assumptions**
+
+| | |
+|---|---|
+| Annual Discount Rate | 5.0% |
+| Annual Trend Rate | 6.5% |
+| Mortality | None for the next 3 years |
+
+**Exhibit 2 - Monthly Paid Premium Rate**
+
+Active & Retiree: \$525
+
+**Exhibit 3 - Active Employee Data**
+
+| Headcount | Age (years) | Service (years) |
+|---|---|---|
+| 417 | 30 | 8 |
+| 258 | 40 | 14 |
+| 91 | 50 | 22 |
+
+**Exhibit 4 - Retiree Data**
+
+| Headcount | Age (years) | Family Status | Spouse Age (years) |
+|---|---|---|---|
+| 45 | 70 | Married | 65 |
+| 33 | 70 | Single | n/a |
+| 76 | 80 | Single | n/a |
+
+**Exhibit 5 - Retiree Medical Data**
+
+| Age (years) | 20X0 Annual Cost Per Person (\$) |
+|---|---|
+| 60-64 | 11,750 |
+| 65-69 | 2,800 |
+| 70-74 | 3,250 |
+| 75-79 | 3,675 |
+| 80 + | 4,250 |
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO6 Q4*.
 
@@ -60,11 +101,26 @@ Calculate the APBO as of January 1, 20X1 under the new plan. Show your work.
 
 Actives are excluded due to the settlement therefore the APBO is only calculated for the retirees over the next 3 years.
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghvru-2023s-q6abd-1.png)
+**Annual cost per person, trended at 6.5% a year**
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghvru-2023s-q6abd-2.png)
+|  | Age | 20X0 | 20X1 | 20X2 | 20X3 |
+|---|---|---|---|---|---|
+| Retiree, married | 70 | 3,250 | 3,461 | 3,686 | 3,926 |
+| Spouse | 65 | 2,800 | 2,982 | 3,176 | 3,382 |
+| Retiree, single | 70 | 3,250 | 3,461 | 3,686 | 3,926 |
+| Retiree, single | 80 | 4,250 | 4,526 | 4,820 | 5,134 |
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghvru-2023s-q6abd-3.png)
+**Discounted at 5% from the middle of each year**, with factors 0.9759, 0.9294 and 0.8852
+
+|  | Age | 20X1 | 20X2 | 20X3 | Total per person | Headcount | APBO |
+|---|---|---|---|---|---|---|---|
+| Retiree, married | 70 | 3,378 | 3,426 | 3,475 | 10,279 | 45 | 462,553 |
+| Spouse | 65 | 2,910 | 2,952 | 2,994 | 8,856 | 45 | 398,507 |
+| Retiree, single | 70 | 3,378 | 3,426 | 3,475 | 10,279 | 33 | 339,206 |
+| Retiree, single | 80 | 4,417 | 4,480 | 4,544 | 13,442 | 76 | 1,021,570 |
+| **Total** | | | | | | | **2,221,836** |
+
+APBO as of January 1, 20X1 = **\$2,221,836**
 
 ### Examiner Report
 

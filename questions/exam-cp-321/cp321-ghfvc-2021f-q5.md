@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Plan+Sponsor
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ac6728968d2ceb33454fc7da8da9581a3550a9bed3a58bccdeb7a7d6154b779f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6204cb001a944d5a079f40048dc26e00549789a79f36335785d349109d9c8c24
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 99-100, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 156-159, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfvc-2021f-q5.md
@@ -48,6 +50,29 @@ Most candidates did not perform well on this part. In general, the only standard
 ## Part b (4 points)
 
 Your office of human capital provides you with a summary of active employees as of January 1, 2020 showing the remaining years of service prior to full retirement eligibility. (See Table in Excel workbook)
+
+| Group | # of active employees | Years until Retirement |
+|---|---|---|
+| A | 8 | 1 |
+| B | 5 | 2 |
+| C | 4 | 3 |
+| D | 4 | 4 |
+| E | 5 | 5 |
+| F | 5 | 6 |
+| G | 6 | 7 |
+| H | 8 | 8 |
+| I | 3 | 9 |
+| J | 6 | 10 |
+| K | 5 | 11 |
+| L | 7 | 12 |
+| M | 6 | 13 |
+| N | 3 | 14 |
+| O | 5 | 15 |
+| P | 5 | 16 |
+| Q | 6 | 17 |
+| R | 4 | 18 |
+| S | 2 | 19 |
+| T | 4 | 20 |
 
 The expected postretirement benefit obligation (EPBO) for active employees in groups A-T is \$1.8M and the attribution factor is 0.37.
 
@@ -80,48 +105,52 @@ To calculate the amortization schedule, the candidate had to perform the followi
 - Calculate the Amortization amount by applying the Amortization Rate for each year to the unrecognized loss from Part (i).
 - The Beginning of Year (BOY) Balance in year 1 is the unrecognized loss from Part (i). The Amortization amount is subtracted to determine the End of Year (EOY) Balance. Either EOY or BOY Balance can be provided for full credit.
 
-| Group | # of active employees | Years until Retirement | Year | Remaining Service Years | Service Years Rendered | Amortization Fraction | BOY Balance | Amortization Rate | Amortization | EOY Balance |
-|---|---|---|---|---|---|---|---|---|---|---|
-| A | 8 | 1 | 2020 | 8 | 101 | 10.1% | \$166,500.00 | 10.1% | \$16,816.50 | \$149,683.50 |
-| | | | | | | | \$149,683.50 | 9.3% | \$15,484.50 | \$134,199.00 |
-| | | | | | | | \$134,199.00 | 8.8% | \$14,652.00 | \$119,547.00 |
-| | | | | | | | \$119,547.00 | 8.4% | \$13,986.00 | \$105,561.00 |
-| | | | | | | | \$105,561.00 | 8.0% | \$13,320.00 | \$ 92,241.00 |
-| | | | | | | | \$ 92,241.00 | 7.5% | \$12,487.50 | \$ 79,753.50 |
-| | | | | | | | \$ 79,753.50 | 7.0% | \$11,655.00 | \$ 68,098.50 |
-| | | | | | | | \$ 68,098.50 | 6.4% | \$10,656.00 | \$ 57,442.50 |
-| | | | | | | | \$ 57,442.50 | 5.6% | \$ 9,324.00 | \$ 48,118.50 |
-| | | | | | | | \$ 48,118.50 | 5.3% | \$ 8,824.50 | \$ 39,294.00 |
-| | | | | | | | \$ 39,294.00 | 4.7% | \$ 7,825.50 | \$ 31,468.50 |
-| | | | | | | | \$ 31,468.50 | 4.2% | \$ 6,993.00 | \$ 24,475.50 |
-| | | | | | | | \$ 24,475.50 | 3.5% | \$ 5,827.50 | \$ 18,648.00 |
-| | | | | | | | \$ 18,648.00 | 2.9% | \$ 4,828.50 | \$ 13,819.50 |
-| | | | | | | | \$ 13,819.50 | 2.6% | \$ 4,329.00 | \$ 9,490.50 |
-| | | | | | | | \$ 9,490.50 | 2.1% | \$ 3,496.50 | \$ 5,994.00 |
-| | | | | | | | \$ 5,994.00 | 1.6% | \$ 2,664.00 | \$ 3,330.00 |
-| | | | | | | | \$ 3,330.00 | 1.0% | \$ 1,665.00 | \$ 1,665.00 |
-| | | | | | | | \$ 1,665.00 | 0.6% | \$ 999.00 | \$ 666.00 |
-| | | | | | | | \$ 666.00 | 0.4% | \$ 666.00 | \$ - |
-| B | 5 | 2 | 2021 | 10 | 93 | 9.3% | | | | |
-| C | 4 | 3 | 2022 | 12 | 88 | 8.8% | | | | |
-| D | 4 | 4 | 2023 | 16 | 84 | 8.4% | | | | |
-| E | 5 | 5 | 2024 | 25 | 80 | 8.0% | | | | |
-| F | 5 | 6 | 2025 | 30 | 75 | 7.5% | | | | |
-| G | 6 | 7 | 2026 | 42 | 70 | 7.0% | | | | |
-| H | 8 | 8 | 2027 | 64 | 64 | 6.4% | | | | |
-| I | 3 | 9 | 2028 | 27 | 56 | 5.6% | | | | |
-| J | 6 | 10 | 2029 | 60 | 53 | 5.3% | | | | |
-| K | 5 | 11 | 2030 | 55 | 47 | 4.7% | | | | |
-| L | 7 | 12 | 2031 | 84 | 42 | 4.2% | | | | |
-| M | 6 | 13 | 2032 | 78 | 35 | 3.5% | | | | |
-| N | 3 | 14 | 2033 | 42 | 29 | 2.9% | | | | |
-| O | 5 | 15 | 2034 | 75 | 26 | 2.6% | | | | |
-| P | 5 | 16 | 2035 | 80 | 21 | 2.1% | | | | |
-| Q | 6 | 17 | 2036 | 102 | 16 | 1.6% | | | | |
-| R | 4 | 18 | 2037 | 72 | 10 | 1.0% | | | | |
-| S | 2 | 19 | 2038 | 38 | 6 | 0.6% | | | | |
-| T | 4 | 20 | 2039 | 80 | 4 | 0.4% | | | | |
-| | | | | 1000 | | | | | | |
+| Group | # of active employees | Years until Retirement | Year | Remaining Service Years | Service Years Rendered | Amortization Fraction |
+|---|---|---|---|---|---|---|
+| A | 8 | 1 | 2020 | 8 | 101 | 10.1% |
+| B | 5 | 2 | 2021 | 10 | 93 | 9.3% |
+| C | 4 | 3 | 2022 | 12 | 88 | 8.8% |
+| D | 4 | 4 | 2023 | 16 | 84 | 8.4% |
+| E | 5 | 5 | 2024 | 25 | 80 | 8.0% |
+| F | 5 | 6 | 2025 | 30 | 75 | 7.5% |
+| G | 6 | 7 | 2026 | 42 | 70 | 7.0% |
+| H | 8 | 8 | 2027 | 64 | 64 | 6.4% |
+| I | 3 | 9 | 2028 | 27 | 56 | 5.6% |
+| J | 6 | 10 | 2029 | 60 | 53 | 5.3% |
+| K | 5 | 11 | 2030 | 55 | 47 | 4.7% |
+| L | 7 | 12 | 2031 | 84 | 42 | 4.2% |
+| M | 6 | 13 | 2032 | 78 | 35 | 3.5% |
+| N | 3 | 14 | 2033 | 42 | 29 | 2.9% |
+| O | 5 | 15 | 2034 | 75 | 26 | 2.6% |
+| P | 5 | 16 | 2035 | 80 | 21 | 2.1% |
+| Q | 6 | 17 | 2036 | 102 | 16 | 1.6% |
+| R | 4 | 18 | 2037 | 72 | 10 | 1.0% |
+| S | 2 | 19 | 2038 | 38 | 6 | 0.6% |
+| T | 4 | 20 | 2039 | 80 | 4 | 0.4% |
+| **Total** | 101 | | | 1,000 | 1,000 | |
+
+| Year | BOY Balance | Amortization Rate | Amortization | EOY Balance |
+|---|---|---|---|---|
+| 2020 | \$166,500.00 | 10.1% | \$16,816.50 | \$149,683.50 |
+| 2021 | \$149,683.50 | 9.3% | \$15,484.50 | \$134,199.00 |
+| 2022 | \$134,199.00 | 8.8% | \$14,652.00 | \$119,547.00 |
+| 2023 | \$119,547.00 | 8.4% | \$13,986.00 | \$105,561.00 |
+| 2024 | \$105,561.00 | 8.0% | \$13,320.00 | \$92,241.00 |
+| 2025 | \$92,241.00 | 7.5% | \$12,487.50 | \$79,753.50 |
+| 2026 | \$79,753.50 | 7.0% | \$11,655.00 | \$68,098.50 |
+| 2027 | \$68,098.50 | 6.4% | \$10,656.00 | \$57,442.50 |
+| 2028 | \$57,442.50 | 5.6% | \$9,324.00 | \$48,118.50 |
+| 2029 | \$48,118.50 | 5.3% | \$8,824.50 | \$39,294.00 |
+| 2030 | \$39,294.00 | 4.7% | \$7,825.50 | \$31,468.50 |
+| 2031 | \$31,468.50 | 4.2% | \$6,993.00 | \$24,475.50 |
+| 2032 | \$24,475.50 | 3.5% | \$5,827.50 | \$18,648.00 |
+| 2033 | \$18,648.00 | 2.9% | \$4,828.50 | \$13,819.50 |
+| 2034 | \$13,819.50 | 2.6% | \$4,329.00 | \$9,490.50 |
+| 2035 | \$9,490.50 | 2.1% | \$3,496.50 | \$5,994.00 |
+| 2036 | \$5,994.00 | 1.6% | \$2,664.00 | \$3,330.00 |
+| 2037 | \$3,330.00 | 1.0% | \$1,665.00 | \$1,665.00 |
+| 2038 | \$1,665.00 | 0.6% | \$999.00 | \$666.00 |
+| 2039 | \$666.00 | 0.4% | \$666.00 | \$- |
 
 ### Examiner Report
 
@@ -137,18 +166,35 @@ Compare the amortization schedule for this scenario, showing the annual balance 
 
 To calculate the alternative amortization schedule, the candidate had to perform the following steps:
 
-- Calculate the Straight Line Amortization Factor =
-
-Total Remaining Service Years / Current Active Lives =
-
-1000 / 101 = 9.901
+- Calculate the Straight Line Amortization Factor = Total Remaining Service Years / Current Active Lives = 1000 / 101 = 9.901
 
 - Calculate the Amortization Rate per year = 1/9.901 = 10.1%
 - Calculate the Amortization amount by applying the Amortization Rate to the unrecognized loss from Part (b)(i). The Amortization amount is limited to the BOY Balance in the final year.
 - The BOY Balance in year 1 is the unrecognized loss from Part (b)(i). The Amortization amount is subtracted to determine the EOY Balance. Either EOY or BOY Balance can be provided for full credit.
 - The EOY Balance from Part (c) is subtracted from the EOY Balance from Part (b)(ii) to show the difference. The loss is recognized more rapidly under the straight line approach.
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghfvc-2021f-q5-1.png)
+| Year | BOY Balance | Amortization Rate | Amortization | EOY Balance | Difference in amortization from (b)(ii) |
+|---|---|---|---|---|---|
+| 2020 | \$166,500.00 | 10.1% | \$16,816.50 | \$149,683.50 | \$0.00 |
+| 2021 | \$149,683.50 | 10.1% | \$16,816.50 | \$132,867.00 | \$1,332.00 |
+| 2022 | \$132,867.00 | 10.1% | \$16,816.50 | \$116,050.50 | \$2,164.50 |
+| 2023 | \$116,050.50 | 10.1% | \$16,816.50 | \$99,234.00 | \$2,830.50 |
+| 2024 | \$99,234.00 | 10.1% | \$16,816.50 | \$82,417.50 | \$3,496.50 |
+| 2025 | \$82,417.50 | 10.1% | \$16,816.50 | \$65,601.00 | \$4,329.00 |
+| 2026 | \$65,601.00 | 10.1% | \$16,816.50 | \$48,784.50 | \$5,161.50 |
+| 2027 | \$48,784.50 | 10.1% | \$16,816.50 | \$31,968.00 | \$6,160.50 |
+| 2028 | \$31,968.00 | 10.1% | \$16,816.50 | \$15,151.50 | \$7,492.50 |
+| 2029 | \$15,151.50 | 10.1% | \$15,151.50 | \$0.00 | \$6,327.00 |
+| 2030 | | | | | (\$7,825.50) |
+| 2031 | | | | | (\$6,993.00) |
+| 2032 | | | | | (\$5,827.50) |
+| 2033 | | | | | (\$4,828.50) |
+| 2034 | | | | | (\$4,329.00) |
+| 2035 | | | | | (\$3,496.50) |
+| 2036 | | | | | (\$2,664.00) |
+| 2037 | | | | | (\$1,665.00) |
+| 2038 | | | | | (\$999.00) |
+| 2039 | | | | | (\$666.00) |
 
 ### Examiner Report
 

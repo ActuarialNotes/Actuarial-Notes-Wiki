@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Lapse
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:760d25cfd96b267d1d813191e68bb2edffd00cf7e9b82ce65784e441fea46783
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:910fa29e4d186d5c4542683bf13e124560f5fd2601542e2b8528ffa90a203065
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 13-13, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 16-18, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdpa-2020f-q7.md
@@ -94,8 +96,7 @@ Total lives remaining after rate increase = 218+688 = 906
 | Insured Population | Number of lives | Rate Increase | Trend | Elasticity Factor | Shock Lapse | Number of lives after Rate Increase |
 |---|---|---|---|---|---|---|
 | Healthy lives | 223 | 7.0% | 5.0% | 1.3 | 2.4% | 218 |
-| Impaired | | | | | | |
-| lives | 777 | 22.0% | 5.0% | 0.8 | 11.5% | 688 |
+| Impaired lives | 777 | 22.0% | 5.0% | 0.8 | 11.5% | 688 |
 | Total lives | 1,000 | 18.7% | 5.0% | N/A | N/A | 906 |
 
 ### Examiner Report
@@ -119,8 +120,7 @@ Impaired lives rate increase: 22.6% (to maintain overall rate increase)
 | Insured Population | Number of lives | Rate Increase | Trend | Elasticity Factor | Shock Lapse | Number of lives after Rate Increase |
 |---|---|---|---|---|---|---|
 | Healthy lives | 223 | 5.0% | 5.0% | 1.3 | 0.0% | 223 |
-| Impaired | | | | | | |
-| lives | 777 | 22.6% | 5.0% | 0.8 | 11.8% | 685 |
+| Impaired lives | 777 | 22.6% | 5.0% | 0.8 | 11.8% | 685 |
 | Total lives | 1,000 | 18.7% | 5.0% | N/A | N/A | 908 |
 
 Justification

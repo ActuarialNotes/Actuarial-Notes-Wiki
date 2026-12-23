@@ -5,13 +5,13 @@ syllabus:
   source_sha256: 36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b4d28774ce90ab00e93bf4994a730c90e682c0bfd7598cef52e0d5990bd1f60c
+  content_hash: sha256:4240e63e0cb01c0159d45b7eceb61d1952f8494769d8d0e86c4e4f3c825494fa
   sources:
-    - "SOA, Nov 2026/Jul 2027 syllabus PDF for CP-321, all pages, sha256:36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-321/2026-2027-cp-321-syllabus.pdf"
+    - "SOA, Course CP 321 Syllabus 2026-2027, all pages, sha256:36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-321/2026-2027-cp-321-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam CP-321 (SOA).md
@@ -30,6 +30,7 @@ verification:
 > The candidate will understand how to describe benefits typically offered under [[Long-Term Insurance Coverage|long duration contracts]] ([[Disability Income Insurance|disability income]], [[Long-Term Care Insurance|long term care]], [[Critical Illness Insurance|critical illness]], [[Medicare Supplement Insurance|Medicare Supplement]]).
 >
 > 1. Describe typical organizations offering these contracts and their motivation for offering each type
+>    - *Key concepts:* [[Group Health Insurance#Organizations that offer long-duration contracts|Group Health Insurance]] · [[Critical Illness Insurance]]
 > 2. Describe each type of contract listed above
 >    - *Key concepts:* [[Long-Term Insurance Coverage]]
 > 3. Evaluate the potential [[Moral Hazard|moral hazards]] and financial and [[Legal Risk|legal risks]] associated with each contract
@@ -105,7 +106,9 @@ verification:
 > 2. Prepare [[Financial Statements|financial statements]] in accordance with Generally Accepted Accounting Principles ([[GAAP]]) and [[IFRS 17]]
 > 3. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of [[Stakeholder|stakeholders]], including regulators, senior management, and investors
 > 4. Project financial outcomes and recommend a strategy
+>    - *Key concepts:* [[Scenario Analysis]]
 > 5. Apply applicable best practices
+>    - *Key concepts:* [[Actuarial Standards of Practice]]
 >
 > **Readings:**
 > - CP321-107-25: Health Insurance Accounting Basics for Actuaries, Sections 4-7 (4a-4d)

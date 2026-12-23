@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Long-Term+Care+Rate+Increase
 points: 4
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0cd98e7943d2b192a4351234cbba5b1ea5339341ac4924834dcaa5a7c3180bbd
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d1360c84e1da305269775edf401e0524b8b845776eb247c4976b9ec066273c3c
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 7-9, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 6-9, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghspc-2022f-q4ab.md
 ---
@@ -50,8 +52,6 @@ Evaluate the accuracy of the following statements. Justify your response.
 
 (iii) A long-term care insurer entering into rehabilitation can put a policyholder in a bind.
 
-**CP 321 - Disability, Long Term Care, and Long Duration Health Contracts**
-
 ### Explanation
 
 (i) This statement is inaccurate/FALSE
@@ -72,6 +72,9 @@ Evaluate the accuracy of the following statements. Justify your response.
 - The policyholder has two choices – terminate their policy or continue paying premiums
 - If the policyholder terminates the policy, they lose the value of prefunding from the premiums already paid and become uninsured.
 - If the policyholder continues paying premiums and rehabiliation fails, the insurer might be liquidated and the policyholder only receives a fraction of the amount owed from assets remaining plus payment from the state guaranty funds
+
+> [!note] Editor's note
+> "If too few policyholders do not lapse" should read "if too few policyholders lapse". When fewer lapse than expected, more of them stay and claim.
 
 ### Examiner Report
 

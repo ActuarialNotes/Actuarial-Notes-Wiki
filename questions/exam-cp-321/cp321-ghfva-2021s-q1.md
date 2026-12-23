@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Reserve
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1ca4e695cac411a5717e6852701c7edbe4429df53bd92e8e8ad5dc5796c653a9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:292092cbe98e2e186e29d139b513e748a41561ccb9bd1f3d4df751fc03af2989
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 93-93, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 145-147, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfva-2021s-q1.md
@@ -96,33 +98,27 @@ Calculate each type of premium reserve that should be held as of 12/31/2020 for 
 
 ### Explanation
 
-POLICY #001
+**POLICY #001**
 
-Modal premium is due on 1/1/2021.
-
-Thus, the monthly premium is not yet due.
+Modal premium is due on 1/1/2021. Thus, the monthly premium is not yet due.
 
 The monthly premium is \$200 (= 2,400/12)
 
 Paid in advance reserve of \$200
 
-POLICY #002,
+**POLICY #002**
 
-Modal premium is \$2,000 Because the policy isn't inforce at 12/31/2020, the full amount as a premium paid in advance reserve.
+Modal premium is \$2,000. Because the policy isn't inforce at 12/31/2020, the full amount as a premium paid in advance reserve.
 
-POLICY #003
+**POLICY #003**
 
 Modal premium is \$2,000 (=\$4,000 / 2).
 
-The Oct 2020 – Mar 2021 modal premium has been paid and was already owed
-
-1/2 of it (\$1000) is for a period after the valuation date so is held as a Gross
-
-UPR.
+The Oct 2020 – Mar 2021 modal premium has been paid and was already owed. 1/2 of it (\$1000) is for a period after the valuation date so is held as a Gross UPR.
 
 The Apr 2021 – Sep 2021 modal premium of \$2,000 has been paid in advance and is held as a Premium Paid in Advance reserve
 
-POLICY #004,
+**POLICY #004**
 
 Modal premium is \$2400.
 

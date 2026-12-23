@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Medicare+Supplement+Insurance
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:485ae6259b376fc729af5ae7121bf419072a6506b2e61fcc401ea4825d3260af
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:db54fff65fba7059c4e5772861494ff0ac1189aa1756d292b27cc2da82773fe8
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 30-31, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 43-46, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO2 Q12 and LO2 A12, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdpc-2021f-q3.md
@@ -117,9 +120,7 @@ Calculate the annual premium for an 80-year-old policy holder. Show your work.
 
 Survivors, Policy Year 1 = 1000
 
-Survivors, Policy Years 2+ = (Survivors previous year) x (1 – Mortality Previous Year/1000) x
-
-(1 – Lapse Rate Previous Year)
+Survivors, Policy Years 2+ = (Survivors previous year) x (1 – Mortality Previous Year/1000) x (1 – Lapse Rate Previous Year)
 
 Incurred Claims = (Adj. Claim Cost) x (Survivors)
 
@@ -146,7 +147,7 @@ PV Premium = 1 / (1 + Discount) ^ (Policy Year – 1)
 | 15 | 94 | 670.00 | 8% | 6.29 | 13,447 | 6,628 | 0.505 |
 | 16 | 95 | 1,000.00 | 8% | 1.91 | 4,131 | 1,939 | 0.481 |
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghdpc-2021f-q3-1.png)
+Total Incurred Claims = ∑ PV Incurred Claims = 5,984,500
 
 Premium Factor = Sumproduct(PV Premium , Survivors) = 3,378
 
@@ -172,19 +173,12 @@ Gain from Ops = Premium Income – Incurred Claims – Commissions – Admin Exp
 
 PV Profits = (Gain from Ops) / (1 + Discount) ^ (Policy Year)
 
-| Polic y Year | Attd. Age | Premiu m Income 2,725,53 | Incurred Claims | Commission s | Admin Expense s | Gain from Ops | PV Profits |
+| Policy Year | Attd. Age | Premium Income | Incurred Claims | Commissions | Admin Expenses | Gain from Ops | PV Profits |
 |---|---|---|---|---|---|---|---|
-| 1 | 80 | | 1,718,233 | 545,107 | 408,830 | 53,365 | 50,824 |
-| | | 6 | | | | | |
-| | | 1,973,28 | | | | | |
-| 2 | 81 | | 1,295,021 | 197,329 | 295,993 | 184,944 | 167,750 |
-| | | 8 | | | | | |
-| | | 1,502,23 | | | | | |
-| 3 | 82 | | 998,894 | 150,224 | 225,335 | 127,782 | 110,383 |
-| | | 5 | | | | | |
-| | | 1,130,13 | | | | | |
-| 4 | 83 | | 760,937 | 113,013 | 169,520 | 86,663 | 71,298 |
-| | | 3 | | | | | |
+| 1 | 80 | 2,725,536 | 1,718,233 | 545,107 | 408,830 | 53,365 | 50,824 |
+| 2 | 81 | 1,973,288 | 1,295,021 | 197,329 | 295,993 | 184,944 | 167,750 |
+| 3 | 82 | 1,502,235 | 998,894 | 150,224 | 225,335 | 127,782 | 110,383 |
+| 4 | 83 | 1,130,133 | 760,937 | 113,013 | 169,520 | 86,663 | 71,298 |
 | 5 | 84 | 838,942 | 583,996 | 83,894 | 125,841 | 45,211 | 35,424 |
 | 6 | 85 | 613,766 | 432,917 | 61,377 | 92,065 | 27,407 | 20,451 |
 | 7 | 86 | 468,111 | 334,358 | 46,811 | 70,217 | 16,725 | 11,886 |
@@ -198,7 +192,7 @@ PV Profits = (Gain from Ops) / (1 + Discount) ^ (Policy Year)
 | 15 | 94 | 17,147 | 13,447 | - | 2,572 | 1,128 | 543 |
 | 16 | 95 | 5,206 | 4,131 | - | 781 | 294 | 135 |
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghdpc-2021f-q3-2.png)
+Profit Margin = ∑PV profits / (∑PV Incurred Claims / 0.65) = 495,280 / 9,206,922 = **5.4%**
 
 ### Examiner Report
 

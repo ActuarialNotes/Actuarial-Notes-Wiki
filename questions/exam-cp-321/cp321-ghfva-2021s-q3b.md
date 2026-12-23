@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1f38410fdb5e3529b2aa5105290907792fd031031d0eaea90ff239c6abff3db7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:489aa6696a0f908a87da764c534b45bec157df1f478dd42563558f6e562d2143
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 76-76, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 114-114, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO3 Q4 and LO3 A4, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfva-2021s-q3b.md
@@ -43,7 +46,7 @@ The assumed annual interest rate is 4%.
 
 Reserves are set using the following continuance table:
 
-| Claim Duration (in months) | Number of Disabled Individuals by Claim Duration Age 50 at claim | Age 60 at claim |
+| Claim Duration (in months) | Number of Disabled Individuals: Age 50 at claim | Number of Disabled Individuals: Age 60 at claim |
 |---|---|---|
 | 0 | 1,000 | 1,000 |
 | 1 | 950 | 980 |
@@ -61,21 +64,30 @@ Calculate the fixed percentage of salary that will be offered as a benefit based
 
 ### Explanation
 
-**Desc 50 yo 60 yo Total**
+The maximum reserve is at time 3, just before the first benefit payment.
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghfva-2021s-q3b-1.png)
+|  | 50-year-old | 60-year-old | Total |
+|---|---|---|---|
+| Salary | \$72,000 | \$96,000 |  |
+| Monthly benefit at 100% of salary | \$6,000 | \$8,000 |  |
 
-V3 \$16 888 \$23 414 \$40 302
+**Coefficient calculation**
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp321-ghfva-2021s-q3b-2.png)
+|  | Discount | Probability, 50-year-old | Probability, 60-year-old | 50-year-old | 60-year-old |
+|---|---|---|---|---|---|
+| t=3 | 1.000 | 1.000 | 1.000 | \$6,000 | \$8,000 |
+| t=4 | 0.997 | 0.941 | 0.979 | \$5,629 | \$7,804 |
+| t=5 | 0.993 | 0.882 | 0.957 | \$5,260 | \$7,610 |
 
-Calculation example at t=5 for a 50-year-old:
+V3 = \$16,888 + \$23,414 = \$40,302
 
-= \$6,000 x 0.993 x 0.882
+Calculation example at t=5 for a 50-year-old: \$6,000 x 0.993 x 0.882 = \$5,260
 
-= \$5,260
+Max reserve: \$30,000. Formula: \$30,000 / \$40,302 = 74.4%
 
-Final answer: 74.4%
+**Final answer: 74.4%**
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO3 A4*.
 
 ### Examiner Report
 

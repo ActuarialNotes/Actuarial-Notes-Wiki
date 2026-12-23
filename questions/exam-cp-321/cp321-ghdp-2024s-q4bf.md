@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Long-Term+Care+Rate+Increase
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0bd5f051e405e22296d86d58f50a959e92d51a215230dd7b5095d777b704cda1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:46aedeaa2e423feb02e4d6df40bd6c835b06f2a2805c06ef114f1b810934ae2b
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 59-60, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 92-94, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO2 Q26 and LO2 A26, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdp-2024s-q4bf.md
@@ -48,13 +51,52 @@ Many candidates did well on this part. Reasonable descriptions other than those 
 
 You are an LTC actuary working for the publicly traded company GHI on their experience study team.
 
-In the Excel spreadsheet, you are given pricing assumptions and benefit amounts.
+You are given pricing assumptions and benefit amounts:
+
+- Initial claim exposure: 96
+- Interest rate: 0%
+- Elimination period days: 0
+
+| Care Setting | Days per Week of services provided | Max Daily Benefit Amount | Max Annual Paid Claims | Actual Daily Benefit Amount |
+|---|---|---|---|---|
+| Home Health Care | 5 | \$150 | \$1,766,000 | \$135 |
+| Assisted Living Facility | 7 | \$200 | \$2,617,650 | \$175 |
+| Skilled Nursing Facility | 7 | \$300 | \$3,008,500 | \$292 |
+
+**Paid Dollars by Year and Care Setting**
+
+| Care Setting | 20X1 Actual Paid Claims | 20X2 Actual Paid Claims |
+|---|---|---|
+| Home Health Care | \$1,265,623 | \$1,196,090 |
+| Assisted Living Facility | \$2,304,693 | \$2,234,274 |
+| Skilled Nursing Facility | \$2,786,086 | \$3,209,801 |
 
 Calculate the total utilization rates by care setting. Show your work.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO2 A26*.
+- Dollars utilization rate = Actual Daily Benefit / Max Daily Benefit
+- Days utilization = days per week of services / 7
+- Total Utilization Rate = Dollars Utilization Rate \* Days Utilization
+
+| Care Setting | Max Daily Benefit Amount | Actual Daily Benefit Amount | Dollar utilization | Day utilization | Total utilization |
+|---|---|---|---|---|---|
+| Home Health Care | \$150 | \$135 | 90.00% | 71.43% | 64.29% |
+| Assisted Living Facility | \$200 | \$175 | 87.50% | 100.00% | 87.50% |
+| Skilled Nursing Facility | \$300 | \$292 | 97.33% | 100.00% | 97.33% |
+
+**Alternative solution using actual utilization rates**
+
+Actual Utilization Rate = Actual Paid / Maximum Paid, with 20X1 and 20X2 combined.
+
+| Care Setting | Actual Paid | Maximum Paid | Actual Utilization Rate |
+|---|---|---|---|
+| Home Health Care | \$2,461,713 | \$3,532,000 | 69.70% |
+| Assisted Living Facility | \$4,538,967 | \$5,235,300 | 86.70% |
+| Skilled Nursing Facility | \$5,995,887 | \$6,017,000 | 99.65% |
+| Total | \$12,996,567 | \$14,784,300 | 87.91% |
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO2 A26*.
 
 ### Examiner Report
 
@@ -68,7 +110,33 @@ Candidates performed poorly on this part. The study material provided an example
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO2 A26*.
+**(i)**
+
+The expected utilization rate is the total utilization rate calculated in (c).
+
+| Care Setting | Expected Paid | Actual Paid | Maximum Paid |
+|---|---|---|---|
+| Home Health Care | \$2,270,571 | \$2,461,713 | \$3,532,000 |
+| Assisted Living Facility | \$4,580,888 | \$4,538,967 | \$5,235,300 |
+| Skilled Nursing Facility | \$5,856,547 | \$5,995,887 | \$6,017,000 |
+| Total | \$12,708,006 | \$12,996,567 | \$14,784,300 |
+
+| Care Setting | Actual Utilization Rate | Expected Utilization Rate | A:E Ratio |
+|---|---|---|---|
+| Home Health Care | 69.70% | 64.29% | 108.4% |
+| Assisted Living Facility | 86.70% | 87.50% | 99.1% |
+| Skilled Nursing Facility | 99.65% | 97.33% | 102.4% |
+| Total | 87.91% | 85.96% | 102.3% |
+
+**(ii)**
+
+The actual to expected ratio of 102.3% indicates that the aggregate utilization is emerging higher (unfavorable) to expectations.
+
+The result may support an adjustment to pricing assumptions, although a deep dive into variance by care setting is warranted.  For example, why was assisted living favorable (99.1%) while home health care was substantially unfavorable?
+
+Other answers are acceptable if consistent with the A/E analysis and logically sound.
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO2 A26*.
 
 ### Examiner Report
 
@@ -78,13 +146,59 @@ Candidates also need to provide an interpretation of the A/E results that demons
 
 ## Part e (2 points)
 
+You are given:
+
+**Claims Termination by Duration and Industry Cumulative Continuance**
+
+| Duration Month | Claim Terminations | Industry Cumulative Continuance |
+|---|---|---|
+| 1 | 19 | 0.820 |
+| 2 | 11 | 0.705 |
+| 3 | 8 | 0.628 |
+| 4 | 5 | 0.577 |
+| 5 | 3 | 0.543 |
+| 6 | 2 | 0.516 |
+| 7 | 1 | 0.495 |
+
 (i) Develop an actual to expected analysis for the claims termination rates. Show your work.
 
 (ii) Interpret the results of the actual to expected analysis.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO2 A26*.
+**(i)**
+
+Expected claim termination rate = 1 - monthly continuance, where monthly continuance is the industry cumulative continuance divided by the one for the month before.
+
+| Duration Month | Cumulative Continuance | Monthly Continuance | Expected claim termination |
+|---|---|---|---|
+| 1 | 0.820 | 0.8200 | 18.00% |
+| 2 | 0.705 | 0.8598 | 14.02% |
+| 3 | 0.628 | 0.8908 | 10.92% |
+| 4 | 0.577 | 0.9188 | 8.12% |
+| 5 | 0.543 | 0.9411 | 5.89% |
+| 6 | 0.516 | 0.9503 | 4.97% |
+| 7 | 0.495 | 0.9593 | 4.07% |
+
+The claim exposure starts at 96 and falls by each month's terminations. Actual claim termination rate = claim terminations / claim exposure.
+
+| Duration Month | Claim Exposure | Claim Terminations | Actual Claim Termination Rate | Expected Claim Termination Rate | A:E Ratio |
+|---|---|---|---|---|---|
+| 1 | 96 | 19 | 19.79% | 18.00% | 1.10 |
+| 2 | 77 | 11 | 14.29% | 14.02% | 1.02 |
+| 3 | 66 | 8 | 12.12% | 10.92% | 1.11 |
+| 4 | 58 | 5 | 8.62% | 8.12% | 1.06 |
+| 5 | 53 | 3 | 5.66% | 5.89% | 0.96 |
+| 6 | 50 | 2 | 4.00% | 4.97% | 0.80 |
+| 7 | 48 | 1 | 2.08% | 4.07% | 0.51 |
+
+**(ii)**
+
+The actual to expected analysis shows that GHI's claims terminations in durations 1-4 were favorable (>100%) while later durations 5-7 were unfavorable compared to the industry.
+
+Given the low claims and termination counts, the credibility of actual experience is low.  Experience should be monitored closely to see if this pattern continues or if results come closer to expected over time.
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO2 A26*.
 
 ### Examiner Report
 

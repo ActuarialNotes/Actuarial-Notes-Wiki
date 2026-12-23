@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6ccc2c2176f3377e54c2d27cda8796b174b5b81978bbafcc44f78b18716facfb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b44e46c0490e9aa333ae51b219b1b7997c1054ed696a9fd3111a75ab0c68c5ff
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 72-73, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 107-109, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO3 Q1 and LO3 A1, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghvru-2023f-q3.md
@@ -124,7 +127,7 @@ Assess the accuracy of the following statements by identifying which are true or
 
 (i) FALSE – reserves must be factored in to ensure that the insurer is not taking credit (in its profit & loss calculations) for money received that will be needed later to cover expenses which in some way are connected with that money
 
-(ii)
+(ii) FALSE - Liabilities are for obligations that are already incurred and accrued.
 
 (iii) FALSE - Reserves are for obligations which have not yet been incurred or not yet accrued
 

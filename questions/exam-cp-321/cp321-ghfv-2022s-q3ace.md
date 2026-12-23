@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Reserve
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2a8cda70246ed4460a6f278b062ad1e0595399dec7f0f20d19c0ff9b03d9a3bc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ec0cc159dc2a055668e4d4252ca0399eb5e65474d7b2d6cdd1b25dc647dbfb86
+  sources:
+    - "SOA, Course CP 321 Curated Past Exam Questions, p. 84-85, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
+    - "SOA, Course CP 321 Curated Past Exam Solutions, p. 127-130, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
+    - "SOA, Course CP 321 curated questions workbook, tabs LO3 Q10 and LO3 A10, sha256:3b5381668184b138c5594695ceb99aadf45e930767c8eb13049db8928f297b86 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfv-2022s-q3ace.md
@@ -100,8 +103,6 @@ Calculate the gain/loss by duration and in total. Show your work.
 
 ### Explanation
 
-**Other Commentary on Question:**
-
 It is worth noticing that the source material for this type of question discounts the cash flow and reserve amounts to the beginning of the year. If your question does not specify the time period on which to evaluate the Gain/(Loss) just be sure to state the assumption you make to answer the question.
 
 At claim duration 11, the gain/loss is calculated as:
@@ -135,7 +136,24 @@ A similar calculation would be performed for every other duration, leading to a 
 | 1 | \$230,100 | \$219,000 | \$11,100 |
 | Total | \$1,394,120 | \$1,378,000 | \$16,120 |
 
-Alternative answer provided in the accompanying Excel file
+**Alternative answer** (in the SOA's workbook, with every amount discounted to 1/1/2021 at 2%):
+
+| Claim duration | Reserve at 2021-12-31, discounted | Actual 2021 payments, discounted | Best estimate of the reserve needed at 1/1/2021 | Over / (under) reserved |
+|---|---|---|---|---|
+| 11 | \$236,275 | \$47,527 | \$283,802 | -\$2,802 |
+| 10 | \$60,784 | \$12,872 | \$73,656 | -\$2,656 |
+| 9 | \$65,686 | \$14,852 | \$80,538 | -\$1,538 |
+| 8 | \$71,569 | \$15,842 | \$87,411 | -\$4,411 |
+| 7 | \$78,431 | \$18,813 | \$97,244 | -\$3,244 |
+| 6 | \$97,059 | \$17,823 | \$114,881 | -\$1,881 |
+| 5 | \$100,000 | \$15,842 | \$115,842 | \$4,158 |
+| 4 | \$114,706 | \$17,823 | \$132,529 | \$2,471 |
+| 3 | \$143,137 | \$22,773 | \$165,911 | \$3,089 |
+| 2 | \$168,627 | \$37,626 | \$206,253 | \$11,747 |
+| 1 | \$214,706 | \$59,409 | \$274,115 | \$10,885 |
+| Total | | | | \$15,818 |
+
+The SOA's full working is in its [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-excel.xlsx), tab *LO3 A10*.
 
 ### Examiner Report
 

@@ -4,15 +4,15 @@ verification:
   confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8f298f6990d46c249a56009fed2c20da06eab2bf30032fca079529e1d6f3d353
+  content_hash: sha256:4907dbe444095ee2177e86a90361319eb2be4333f422d72bea6fe13f98dd280a
   sources:
-    - "Calculated Risk: Driving Decisions Using the 5/50 Research (SOA Research Institute, January 2025), pp. 10-12 (steps, Eq. 1.1), 31-41 (case study), 42-43 (limits) — https://www.soa.org/globalassets/assets/files/resources/research-report/2023/calculated-risk-driving.pdf (sha256 f06ba62a93a158f8962d1c1f5749b148a38944c88aa46ccc6f48c710340fde09)"
+    - "Calculated Risk: Driving Decisions Using the 5/50 Research (SOA Research Institute, January 2025), pp. 10-14 (steps, Eq. 1.1, limits), 31-41 (case study), 42-43 — https://www.soa.org/globalassets/assets/files/resources/research-report/2023/calculated-risk-driving.pdf (sha256 f06ba62a93a158f8962d1c1f5749b148a38944c88aa46ccc6f48c710340fde09)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Total Risk Analysis.md
 ---
 
-A **Total Risk Analysis** (TRA) is a way to measure the whole risk in a decision that rests on a projected cost, by combining the risk that the projection is wrong with the random variation of actual claims around it. The Society of Actuaries Research Institute sets it out for health care costs, where the projected figure is usually a cost per member per month (PMPM).
+A **Total Risk Analysis** (TRA) is a way to measure the whole risk in a decision that rests on a projected cost, by combining the risk that the projection is wrong with the random variation of actual claims around it. The Society of Actuaries Research Institute sets it out for health care costs, with cost per member per month (PMPM) as the projected figure.
 
 The total risk averages a risk measure over every value the true expected cost might have, so it is
 
@@ -54,9 +54,9 @@ A larger group has less random variation. The Institute's case study uses the sa
 
 ## Using the result
 
-The table shows a pricing decision's risk at each budget or premium level. An employer can see how much a higher margin lowers the chance of a shortfall. In the case study, the actuary also recommends a trend guarantee, under which the plan's administrator gives back fees if the trend is too high, and stop-loss insurance to reduce the variance.
+The table can show the risk at several budget levels. An employer can see how much a higher margin lowers the chance of a shortfall. In the case study, the actuary also recommends a trend guarantee, under which the plan's administrator gives back some or all of its fees if the trend passes a set level, and stop-loss insurance to reduce the variance.
 
-The method assumes that members' costs are independent. The normal approximation can be poor for small groups, because member costs are heavily skewed. Risks that are hard to express as a cost, such as damage to reputation, are left out.
+The method treats the group as a random sample of its population. The normal approximation can be poor for a small group, whose distribution may be skewed. Risks such as damage to reputation are left out unless the analyst can put a value on them.
 
 > [!trap] Treating the best estimate as certain
 > A calculation based only on the spread of claims around the best estimate leaves out projection risk. In the example it would have put the chance of a shortfall at 3.6% instead of 12.1%.

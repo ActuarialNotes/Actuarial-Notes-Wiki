@@ -58,3 +58,13 @@ created: 2026-12-23
 - confidence: high
 - checks_run: G4 sections 3-6 line by line, NAIC MO-120 sections 6-7, Minnesota 2742.0400 subp. 4-5; examples recomputed; links; objective lines of GH-201C, F1GB and GB-M2
 - sources_checked: CLHIA Guideline G4, Coordination of Benefits: Group Health and Dental (2016), sections 3-6 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf (sha256 965f5c51321ea5a79b1be2baab85f9844f1e5e68a74399f85145c28fb1ae6491); Understanding the Coordination of Benefits (CLHIA), scenarios 4, 6, 11 — https://www.clhia.ca/cob (sha256 643f63133689211804bbb63eb95e24918e1ddf169c80e902c4e9bb3eb1f740c1); NAIC Coordination of Benefits Model Regulation, MO-120 (October 2013), sections 3, 6, 7 — https://content.naic.org/sites/default/files/model-law-120.pdf (sha256 6d78fdb47d3a1dc27d97371547c43e82b1c6af7f20c570decf8943c208cc1d21); Minnesota Rules 2742.0400, subparts 4C and 5 — https://www.revisor.mn.gov/rules/2742.0400/ (sha256 1100422573fb023dcc164668e3421e00227a64c6e8dbca57d23232aada1b8004)
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T22:12Z/4857
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Second read, sentence by sentence: every statement traced to a source below, to arithmetic from one, or to an example; unsupported sentences cut or reworded. Earlier checks: G4 sections 3-6 line by line, NAIC MO-120 sections 6-7, Minnesota 2742.0400 subp. 4-5; examples recomputed; links; objective lines of GH-201C, F1GB and GB-M2
+- sources_checked: CLHIA Guideline G4, Coordination of Benefits: Group Health and Dental (2016), sections 3-6 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf (sha256 965f5c51321ea5a79b1be2baab85f9844f1e5e68a74399f85145c28fb1ae6491); Understanding the Coordination of Benefits (CLHIA), scenarios 4, 6, 11 — https://www.clhia.ca/cob (sha256 643f63133689211804bbb63eb95e24918e1ddf169c80e902c4e9bb3eb1f740c1); NAIC Coordination of Benefits Model Regulation, MO-120 (October 2013), sections 3, 6, 7 — https://content.naic.org/sites/default/files/model-law-120.pdf (sha256 6d78fdb47d3a1dc27d97371547c43e82b1c6af7f20c570decf8943c208cc1d21); Minnesota Rules 2742.0400, subparts 4C and 5 — https://www.revisor.mn.gov/rules/2742.0400/ (sha256 1100422573fb023dcc164668e3421e00227a64c6e8dbca57d23232aada1b8004)

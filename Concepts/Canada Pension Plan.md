@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:57bdb52ae76f9c27eb2a396c669437df61b637c26847b14ff30dfb8bc0d51db1
+  content_hash: sha256:46b09ebfdc9f59ade207d0a57ec0bc7f695d4022d563dd872d3e1ad05f6d1e4a
   sources:
     - "CPP contribution rates, maximums and exemptions (CRA, modified 2026-11-09), table — https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html (read on 2026-12-23 through WebFetch; no local copy to hash)"
     - "Second additional CPP contribution rates and maximums (CRA, modified 2026-11-09), table — https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html (read on 2026-12-23 through WebFetch; no local copy to hash)"
@@ -58,7 +58,7 @@ The maximum monthly amounts for benefits starting in January 2026 are:
 | Survivor's pension, survivor under 65 | \$803.54 |
 | Survivor's pension, survivor 65 or older | \$904.59 |
 
-There is also a flat $\$307.81$ a month for a child of a disabled or deceased contributor who is under 18 or a full-time student. The one-time death benefit is $\$2{,}500$, with another $\$2{,}500$ if the contributor left no survivor and never drew a retirement or disability pension. Few people receive the maximum: new retirement pensions at 65 averaged $\$858.34$ a month in July 2026.
+There is also a flat $\$307.81$ a month for a child of a disabled or deceased contributor who is under 18 or a full-time student. The one-time death benefit is $\$2{,}500$, with another $\$2{,}500$ if the contributor left no survivor and never drew a retirement or disability pension. The average is lower than the maximum: new retirement pensions at 65 averaged $\$858.34$ a month in July 2026.
 
 A retirement pension can start from age 60 to 70. It is reduced by 0.6% for each month before 65, up to 36%, and increased by 0.7% for each month after 65, up to 42%.
 

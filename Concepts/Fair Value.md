@@ -4,18 +4,18 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6e2ce6bb486912d92c5ece069880c1a2b38f7023f8ac16b9e25fadf49e267877
+  content_hash: sha256:b7e8fd42a06a047f96c5abdd9e624141927c0ceccc3839014cb245808f9a8359
   sources:
     - "IFRS 13 Fair Value Measurement, About page (IFRS Foundation), About — https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/ (sha256 a23b46dbe9803bb240abf447fcf1ee93aed857cff7481ef701c745912fabd784)"
     - "Good General Insurance (International) Limited, illustrative disclosures (EY, May 2026), accounting policies 2.5(f) and 2.5(j); IFRS 17 policies — https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/en-gl-good-general-insurance-05-2026.pdf (sha256 80fb5d1cc9ebafffcd3b55796e1241245f13e3b90a7cda188f55efb0f8f43ccf)"
     - "RSM IFRS Insurance Limited illustrative annual report, 31 December 2025 (RSM), accounting policies; Note 33 — https://www.rsm.global/sites/default/files/media/PDF/Pinnacle%20IFRS%20Insurance%20Limited%20-%20Annual%20Report%20-%2031122025.pdf (sha256 55a4ec692c2b87d947ec62c1aa2442e6771bed97748259f123e819a936d173c7)"
-    - "Commission Regulation (EU) 2023/1803, consolidated text, IFRS 13 paras 2-3, 9, 16, 24, 72-90, B35-B36; IFRS 9 paras 4.1.1-4.1.5; IFRS 17 para 32 — http://publications.europa.eu/resource/celex/02023R1803-20240109 (sha256 9c7ca00da50c8b2f01865f01ce1986d65c70f8c267db4300218d58b226ee2bb6)"
+    - "Commission Regulation (EU) 2023/1803, consolidated text, IFRS 13 paras 2-3, 9, 16, 24, 57, 61-67, 72-90, B13, B35-B36; IFRS 9 paras 4.1.1-4.1.5, 5.7.10; IFRS 17 paras 32-33 — http://publications.europa.eu/resource/celex/02023R1803-20240109 (sha256 9c7ca00da50c8b2f01865f01ce1986d65c70f8c267db4300218d58b226ee2bb6)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fair Value.md
 ---
 
-A **Fair Value** is the price that would be received to sell an asset, or paid to transfer a liability, in an orderly transaction between market participants on the measurement date. This is the definition in IFRS 13, one of the [[IFRS]] accounting standards. It is an exit price, seen from the side of the holder.
+A **Fair Value** is the price that would be received to sell an asset, or paid to transfer a liability, in an orderly transaction between market participants on the measurement date. This is the definition in IFRS 13, one of the [[IFRS]] accounting standards. It is an exit price, seen from the side of a market participant that holds the asset or owes the liability.
 
 The standard sorts every fair value into a hierarchy by its inputs:
 
@@ -63,10 +63,10 @@ IFRS 13 says how to measure fair value. Other standards say when to use it. Unde
 | Category | On the balance sheet | Change in fair value goes to |
 | :--- | :--- | :--- |
 | Amortised cost | Amortised cost | Not recorded |
-| Fair value through other comprehensive income | Fair value | Other comprehensive income |
+| Fair value through other comprehensive income | Fair value | Other comprehensive income, except credit losses and exchange differences |
 | Fair value through profit or loss | Fair value | Profit or loss |
 
-The category depends on the asset's contractual cash flows and on how the insurer manages the asset. Insurance liabilities are measured under [[IFRS 17]] from the insurer's own fulfilment cash flows, so they are generally not at fair value. An insurer may choose fair value through profit or loss for an asset if this significantly reduces an accounting mismatch with its liabilities.
+The category depends on the asset's contractual cash flows and on how the insurer manages the asset. Insurance liabilities are measured under [[IFRS 17]] from fulfilment cash flows and a contractual service margin, which is not a fair value measurement. An insurer may choose fair value through profit or loss for an asset if this significantly reduces an accounting mismatch with its liabilities.
 
 > [!idea] The idea
 > Fair value asks what the market would pay today, whatever the holder paid or intends to do.

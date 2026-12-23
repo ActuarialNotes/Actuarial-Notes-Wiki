@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:af0f3e524cdef94688d0b0c4f4a76022d005195906cd70ca33cef6a7bb76b7ab
+  content_hash: sha256:4fdc31576906cafd699a9563a7d5f3ac03c5987ba939ad12f897a7b3f3c9da60
   sources:
     - "CLHIA Guideline G4, Coordination of Benefits: Group Health and Dental (2016), sections 3-6 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf (sha256 965f5c51321ea5a79b1be2baab85f9844f1e5e68a74399f85145c28fb1ae6491)"
     - "Understanding the Coordination of Benefits (CLHIA), scenarios 4, 6, 11 — https://www.clhia.ca/cob (sha256 643f63133689211804bbb63eb95e24918e1ddf169c80e902c4e9bb3eb1f740c1)"
@@ -53,7 +53,7 @@ A [[Provincial Health Plan|provincial health plan]] normally pays before a priva
 
 ## United States
 
-The National Association of Insurance Commissioners publishes a model regulation for the states, and its 2013 text has the same structure. The plan covering a person as an employee pays before one covering the person as a dependent, and the birthday rule applies to the children of parents who live together. If the parents share a birthday, the plan that has covered its parent longest pays first, whereas G4 goes by the alphabetical order of the parents' first names. For a person with [[Medicare]] and other coverage, federal rules can change the order.
+The National Association of Insurance Commissioners publishes a model regulation for the states. In its 2013 text, the plan covering a person as an employee pays before one covering the person as a dependent, and the birthday rule applies to the children of parents who live together. If the parents share a birthday, the plan that has covered its parent longest pays first, whereas G4 goes by the alphabetical order of the parents' first names. For a person with [[Medicare]] and other coverage, federal rules can change the order.
 
 State rules can differ from the model. Minnesota, for example, lets a secondary plan use **maintenance of benefits**, which subtracts the first plan's payment from its own normal benefit:
 

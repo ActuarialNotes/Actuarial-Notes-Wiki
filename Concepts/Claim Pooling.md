@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:47d508a44ae4aa4ac4833995cc380d2f76b38038259b482a0a4dda4cb8def46e
+  content_hash: sha256:1963c1e2ead1be0242ea85a32a983e7447cea4371d6e2f586483bb0b3e7a513f
   sources:
     - "A Practical Approach to Assigning Credibility for Group Medical Insurance Pricing (Fuhrer, SOA, December 2015), pp. 10-11 — https://www.soa.org/globalassets/assets/files/research/research-2015-practical-approach-assigning-credibility-group-medical.pdf (sha256 b2c41c7aa7f14d066c0a81990dca632d7e87ed8e8895cffd6b56070303ca3e67)"
     - "Large Claim Pooling information sheet (Victor Group Benefits, 2021), p. 1 — https://www.victorinsurance.ca/content/dam/victor/canada/documents/english/highlight-sheets/group-benefits/Victor_InfoSheetLargeClaimPooling_E.pdf (sha256 2ff26ffedf0c6c6965efeeb04cdbdb4a8f78a9d9e3a914b90b4529b9e479fc04)"
@@ -25,7 +25,7 @@ The claims used in the group's [[Experience Rating|experience rating]] are
 
 - $X_i$ is the total claims of covered person $i$ in the experience period.
 - $L$ is the pooling point.
-- $P$ is the pooling charge, the expected cost of claims above $L$.
+- $P$ is the pooling charge, which covers the expected cost of claims above $L$.
 
 > [!example]- What are the group's claims per member per month before and after pooling? {Example}
 > A group of 300 members had $\$1{,}500{,}000$ of claims last year. Two members had claims of $\$260{,}000$ and $\$90{,}000$, and nobody else exceeded the pooling point of $\$75{,}000$. The pooling charge is $\$45$ per member per month.
@@ -38,7 +38,7 @@ The claims used in the group's [[Experience Rating|experience rating]] are
 
 ## Pooling and credibility
 
-One very large claim can dominate a small group's year. Capping it lowers the variance of the group's experience, so the experience deserves more [[Credibility|credibility]]. The renewal estimate then blends it with the [[Manual Rate|manual rate]]:
+Capping large claims lowers the variance of the group's experience, so the experience deserves more [[Credibility|credibility]]. The renewal estimate then blends it with the [[Manual Rate|manual rate]]:
 
 > $$R = Z\,C + (1 - Z)\,M$$
 
@@ -55,7 +55,7 @@ In Quebec, private drug plans are pooled across insurers, and groups with fewer 
 
 ## Pooling and stop-loss insurance
 
-A [[Self-Insurance Funding|self-insured]] employer gets similar protection from specific stop-loss insurance, which reimburses the plan for one person's claims above a deductible. Pooling is part of an insured group's rating. Specific stop-loss is a separate policy that the employer buys. In a projection for a self-insured plan with stop-loss cover, the claims above the deductible are removed and the stop-loss premium is added, in the same way as a pooling charge.
+A [[Self-Insurance Funding|self-insured]] employer gets similar protection from specific stop-loss insurance, which reimburses the plan for one person's claims above a deductible. In a projection for a self-insured plan with stop-loss cover, the claims above the deductible are removed and the stop-loss premium is added, in the same way as a pooling charge.
 
 > [!trap] Assuming every large claim is pooled
 > Some arrangements pool only claims that are not expected to recur. A member on a costly drug taken every year may then stay in the group's experience, so the terms of the arrangement decide whether the group is protected.

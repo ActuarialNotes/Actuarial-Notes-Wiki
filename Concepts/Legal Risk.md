@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f6b6fef48092d17bc3a725e3768f13b25d26f214c1b29df5a2102d44f23e5b29
+  content_hash: sha256:725e4c38f40bb9e4e6e732f4b2f460bf3a94a2c527aea17abb3e7c6c70a2f359
   sources:
     - "Basel Framework OPE10 (BIS), 10.1 and footnote 1 — https://www.bis.org/committees/bcbs/basel-framework/81437/chapter.pdf (sha256 a79b63ae82d0dcce804f738a01ed0ac85457965880c9f6c59d60a9ebf537ef94)"
     - "The Role of the Actuary in Self-Insurance (SOA, May 2018), pp. 10-17 — https://www.soa.org/globalassets/assets/files/communities/health/archived/2018/self-insurance-strategic-report.zip (sha256 33fca5b77038daec558bc916a045551c8552a71f2bf657624b7a14131b29881f)"
@@ -26,8 +26,8 @@ Legal risk for an insurer or a benefit plan can come from:
 
 | Source | How a loss arises |
 | :--- | :--- |
-| Contract | A court reads the policy or plan as covering a claim that was denied |
-| Regulation | A required form, rate, disclosure or benefit is missing, and the regulator fines the company |
+| Contract | A member sues the plan or insurer for failing to pay a legitimate claim |
+| Regulation | The company breaks a law or regulation and is fined |
 | Conduct | Customers are treated unfairly, and an examination of the insurer's [[Market Conduct Regulation\|market conduct]] ends in a fine, a settlement or an order to reprocess denied claims |
 | Fiduciary duty | Someone who controls plan assets or claim decisions fails to act for the members |
 
@@ -55,13 +55,13 @@ The way a U.S. group plan is funded decides where most of its legal risk falls:
 | Fiduciary duties | Shared, and the employer remains a fiduciary | Mostly the employer's |
 | State insurance law | Applies through the policy | Mostly does not apply, because of [[ERISA]] |
 
-A self-insured employer can have an outside administrator accept fiduciary responsibility for claim decisions. The employer must still choose and monitor the administrator with care, and it stays exposed on any appeal it decides itself. With either kind of funding, an employer that supplies wrong enrolment data keeps that risk.
+A self-insured employer can have an outside administrator accept fiduciary responsibility for claim decisions. The employer must still choose and monitor the administrator with care, and it stays exposed on any appeal it decides itself. Even with an insured plan, an employer that supplies the enrolment data stays exposed to some of the plan's risks.
 
 > [!example]- Who is exposed when this member's claim is denied? {Example}
 > A self-insured employer hires an administrator to process claims. The administrator denies a surgery as not medically necessary. On appeal, the employer upholds the denial, and the member goes to court.
 >
 > - The employer is exposed, because it decided the appeal and pays the claims from its own funds.
-> - With a fully insured plan, the insurer would have made the decision, and most of this risk would have been the insurer's.
+> - With a fully insured plan, the insurer would usually have made the decision, and much of this risk would have passed to it.
 
 ## Reducing it
 

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5ccedef4339c07cf68871ca58df0d51c066dfd691dca18e2fe50e0f34720caac
+  content_hash: sha256:ef5cf3766df264fa839ac921c0f26f5129f36f9b886e7a7f014c5e1bbb55bf03
   sources:
     - "BCBS FEP Vision 2027 brochure, Sections 3-5 and 7 — https://www.fepblue.org/-/media/PDFs/Brochures/2027/BCBS-Vision_2027-Brochure.pdf (sha256 dc9a85b64567de96ebc78f75d16b12387dd44f4d61cbd1925fc0832daebdb8c2)"
     - "Cabral, Claim Timing and Ex Post Adverse Selection (2013 working paper, author hosted at NYU Stern), abstract, pp. 1-3, 13-15 — https://pages.stern.nyu.edu/~agavazza/cabral.PDF (sha256 c10bd2ca0af5608d1f6cebdbffe8551db1c2bcf654ce81e1dad462bc0b2fbcbe)"
@@ -17,9 +17,9 @@ verification:
   log: .verify/Concepts/Vision Benefit.md
 ---
 
-A **Vision Benefit** is the part of a benefits program that pays for routine eye care: eye exams, eyeglass lenses, frames and contact lenses. It is often a separate plan with its own network of eye doctors and optical shops. Treatment of eye disease or injury is normally a medical claim.
+A **Vision Benefit** is the part of a benefits program that pays for routine eye care: eye exams, eyeglass lenses, frames and contact lenses.
 
-The benefit is a schedule. Each item has a copay or an allowance, and a limit on how often it is covered. These are the terms at an independent network provider of one 2027 plan offered to U.S. federal employees, the Standard Option of Blue Cross Blue Shield FEP Vision:
+The benefit can be set out as a schedule, with a copay or an allowance for each item and a limit on how often it is covered. These are the terms at an independent network provider of one 2027 plan offered to U.S. federal employees, the Standard Option of Blue Cross Blue Shield FEP Vision:
 
 | Item | How often | Member pays |
 | :--- | :--- | :--- |
@@ -27,6 +27,8 @@ The benefit is a schedule. Each item has a copay or an allowance, and a limit on
 | Standard lenses | One pair a year | \$10 copay |
 | Frames | Once a year | Cost over a \$160 allowance, less a 20% discount |
 | Contact lenses, in place of glasses | Once a year | Cost over a \$140 allowance, less a 15% discount |
+
+The plan does not cover medical treatment of eye disease or injury.
 
 For an item with an allowance, the member's cost is
 
@@ -61,12 +63,12 @@ As for any coverage, the expected cost per member is [[Frequency|frequency]] tim
 
 ## Network and selection
 
-The plan negotiates rates with its network. A member who goes out of network may be paid only up to a fee schedule, or not at all.
+The same federal plan negotiates rates with its network. Out of network, its High Option pays up to a fee schedule, and its Standard Option normally pays nothing.
 
-Where people can put off care until they have better coverage, a voluntary plan is open to [[Adverse Selection|adverse selection]]. The evidence comes from [[Dental Benefit#Adverse selection|dental plans]], and buying new glasses can often wait in the same way.
+Where people can put off care until they have better coverage, a plan may face [[Adverse Selection|adverse selection]]. The evidence comes from [[Dental Benefit#Adverse selection|dental plans]].
 
 ## United States and Canada
 
 In the U.S., limited-scope vision benefits under a separate policy, or otherwise not an integral part of the group health plan, are *excepted benefits*, which fall outside many of the federal rules for group health plans.
 
-In Canada, glasses and contact lenses are generally left to private plans or the patient, with some provincial help for certain groups. Public coverage of eye exams depends on the province. In Ontario in 2026 the [[Provincial Health Plan|provincial plan]] pays for one major exam every 12 months for people 19 or younger and one every 18 months for people 65 or older, and for others only if they have a listed medical condition.
+In Canada, provinces help certain groups, such as seniors and children, with vision care. Others pay themselves or through private insurance. In Ontario in 2026 the [[Provincial Health Plan|provincial plan]] pays for one major exam every 12 months for people 19 or younger and one every 18 months for people 65 or older, and for others only if they have a listed medical condition.

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e9a4699f32691fc1db35728f6b3723560805230d9cd78b5ce3e7f5f491e336f1
+  content_hash: sha256:79a690ca54d6f01f8590fae64dec666801450379202614273354628614d44316
   sources:
     - "Canada Health Act Annual Report 2023-2024 (Health Canada), opening chapters — https://www.canada.ca/en/health-canada/services/publications/health-system-services/canada-health-act-annual-report-2023-2024.html (read on 2026-12-23 through WebFetch; no local copy to hash)"
     - "Canada's health care system (Health Canada), whole page — https://www.canada.ca/en/health-canada/services/canada-health-care-system.html (read on 2026-12-23 through WebFetch; no local copy to hash)"
@@ -36,7 +36,7 @@ The Act's five criteria are set out under [[Health Care Insurance|health care in
 > > [!answer]-
 > > - OHIP pays for the doctor's visit, the surgery and the standard hospital stay, including drugs given in hospital.
 > > - It does not pay for the antibiotic taken at home, the extra charge for the private room or the glasses.
-> > - A [[Group Health Insurance|group health plan]] is the usual source of cover for those three.
+> > - A [[Group Health Insurance|group health plan]] may cover those three. Otherwise the employee pays.
 
 ## Eligibility
 
@@ -44,7 +44,7 @@ Coverage goes with residence. In Ontario, a person must generally make the provi
 
 ## Travel
 
-Under the Act, an insured service in another province is paid at the host province's rate. Outside Canada the home province pays only its own rate, which can be far below the bill. For emergency care abroad, OHIP pays up to $\$400$ a day for intensive or similar inpatient care, $\$200$ a day for other inpatient care and $\$50$ a day for outpatient care, as of 2026.
+Under the Act, an insured service in another province is paid at the host province's rate. Outside Canada the home province pays at its own rate. For emergency care abroad, OHIP pays up to $\$400$ a day for intensive or similar inpatient care, $\$200$ a day for other inpatient care and $\$50$ a day for outpatient care, as of 2026.
 
 > [!example]- How much of this foreign hospital bill does OHIP leave unpaid? {Example}
 > An Ontario resident spends three days in intensive care and two days on a ward in a foreign hospital. The hospital bill is 60,000 Canadian dollars.
@@ -55,7 +55,7 @@ Under the Act, an insured service in another province is paid at the host provin
 
 ## Private group plans
 
-A group plan is designed around the provincial plan. The provincial plan generally pays first, and the group plan covers what is outside it or left over ([[Coordination of Benefits|coordination of benefits]]). Supplementary benefits differ by province, so what is left for the group plan differs too.
+The provincial plan generally pays first, and a group plan can cover what is left ([[Coordination of Benefits|coordination of benefits]]). Supplementary benefits differ by province, so what is left for the group plan differs too.
 
 > [!trap] Treating Canadian public coverage as one plan
 > The federal Act sets conditions for funding. Supplementary benefits, residence rules and amounts paid abroad are set province by province, so check the province before saying what is covered.

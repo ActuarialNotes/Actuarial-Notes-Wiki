@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Business+Strategy
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:01de888ff4928b9a3d694cdf0188356ada2189ccccdc25e8e86b626340a1f1af
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f0c2f054c239b5091e89eb4bdae3af48414349342fc25adbab73448d55afd9b7
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 70, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 111-113 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021s-q4.md
@@ -116,9 +118,7 @@ Describe two considerations as to whether or not Frenz should proceed with the a
 
 1. Control of supplier can improve product quality. Frenz's business strategy is differentiation. It distinguishes itself from competitors by offering high quality coffee and experience. They currently have several supplier relationships and strive to ensure customer satisfaction of the product. By acquiring a supplier and having a dedicated facility, they would be able to control the quality of product with suitable investment and oversight.
 
-2. Sale of surplus inventory in secondary markets can dilute brand value.
-
-Frenz's competitive advantage is that their coffee quality and café experience is costly to imitate and non-substitutable. Having the same beans used by other competitors may undermine this competitive advantage; however the current economics for the supplier requires secondary market sales to turn a profit.
+2. Sale of surplus inventory in secondary markets can dilute brand value. Frenz's competitive advantage is that their coffee quality and café experience is costly to imitate and non-substitutable. Having the same beans used by other competitors may undermine this competitive advantage; however the current economics for the supplier requires secondary market sales to turn a profit.
 
 ### Examiner Report
 

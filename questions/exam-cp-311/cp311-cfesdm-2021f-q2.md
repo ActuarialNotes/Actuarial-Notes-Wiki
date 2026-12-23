@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/External+Environment
 points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4613fef86be273ee914761dd09ae023408b19393e21014f365dfce724384b319
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f7dc885e96f9974fd5b59d71e42696bfd30eed09a5ccd67a34e767f284e233f6
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 57, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 93-97 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021f-q2.md
@@ -30,6 +32,9 @@ Case Study Fall 2021:
 The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-fall-cp-311-case-study.pdf) covers the same companies, but its figures may differ.
 
 BJA management determines that in the event of a pandemic intercontinental flights would be stopped and they would focus only on domestic and continental routes. There would be only 50 flights possible per day. Instead of minimizing the standard deviation of viral outbreaks on these flights, BJA management would like to maximize the expected profit margin per flight. BJA management determines they can tolerate a possibility of viral outbreaks on these flights to have a standard deviation of at most 0.9.
+
+> [!note] Editor's note
+> The SOA's print leaves out figures its answer uses. The chance of an outbreak on a flight is 1% for domestic flights and 3% for continental flights. The profit margin is 10% without an outbreak and -40% with one for domestic flights, and 15% and -60% for continental flights. The "part (c)" named in part b is part a here.
 
 ## Part a (4 points)
 

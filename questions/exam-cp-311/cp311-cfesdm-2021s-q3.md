@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Decision-Making
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:807892d65749f8f53041a94205c4951c423f052a61df5c29635489dd23121b17
-  sources: []
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 69, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 110 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021s-q3.md

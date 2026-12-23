@@ -12,7 +12,8 @@
   "topic": "Value Measure",
   "concepts": [
    "Value Measure",
-   "Strategic Budgeting"
+   "Strategic Budgeting",
+   "Strategic Management Process"
   ],
   "code": "2d",
   "difficulty": "medium"
@@ -134,7 +135,8 @@
    "Competitive Dynamics",
    "Cognitive Bias",
    "Value Measure",
-   "Performance Evaluation"
+   "Performance Evaluation",
+   "Strategic Management Process"
   ],
   "code": "1b",
   "difficulty": "hard",
@@ -156,8 +158,7 @@
   "topic": "Performance Evaluation",
   "concepts": [
    "Performance Evaluation",
-   "Change Management",
-   "Organic Growth"
+   "Change Management"
   ],
   "code": "2e",
   "difficulty": "medium"
@@ -332,7 +333,8 @@
   "topic": "Value Chain Analysis",
   "concepts": [
    "Value Chain Analysis",
-   "Business-Level Strategy"
+   "Business-Level Strategy",
+   "Strategic Management Process"
   ],
   "code": "1a",
   "difficulty": "medium",
@@ -352,7 +354,8 @@
  "cp311-2026mar-q6": {
   "topic": "Decision-Making",
   "concepts": [
-   "Decision-Making"
+   "Decision-Making",
+   "Organizational Behavior"
   ],
   "code": "4a",
   "difficulty": "medium"

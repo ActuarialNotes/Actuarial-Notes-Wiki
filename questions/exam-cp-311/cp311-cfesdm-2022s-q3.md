@@ -12,15 +12,18 @@ wiki_link:
   - Concepts/Simulation+Modeling
   - Concepts/Stakeholder
   - Concepts/Decision+Analysis
-points: 20
+points: 23
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:30307132601f5212fc1a2e4b64443189837eb7cf6926f1106c72b6881eae98ec
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:924d3e46e65019fcddeb507cdbe84cb6671118a787c71b63d5091d18f75d8867
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 52, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 87-92 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+    - "SOA, CP 311 curated past exam workbook, tabs S22 Q3(c) and S22 Q3(e), sha256:971627d931c22476a8f4262e3e7c1327f355c87ce5861b4bf84dcf955a975aa2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022s-q3.md
 ---
@@ -33,10 +36,9 @@ Big Ben is considering providing financing under the solar energy subsidy progra
 
 I. Capital market stakeholders
 
-| | |
-|---|---|
-| II. | Product market stakeholders |
-| III. | Organizational stakeholders |
+II. Product market stakeholders
+
+III. Organizational stakeholders
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S22 Q3(c)*, *S22 Q3(e)*.
 
@@ -46,12 +48,6 @@ List the stakeholders that are in each category (I through III). Justify your an
 
 ### Explanation
 
-II. Product market stakeholders
-
-III. Organizational stakeholders
-
-List the stakeholders that are in each category (I through III). Justify your answers.
-
 I. Capital market stakeholders
 
 The company, Big Ben or RPPC: Shareholders and debtholders of the company essentially provide the capital necessary to invest in the project. They also share the embedded risk in the project.
@@ -60,7 +56,9 @@ II. Product market stakeholder
 
 Homeowners: They are customers of Big Ben, as they will be borrowing from the bank to pay for their solar panels.
 
-Solar Panel Providers: They are the customers of Big Ben and will depend on Big Ben for processing financing when selling solar panels to customers. Electric Utilities: In this case, the utilities are stakeholders since homeowners can only pay back the loan if utility companies purchase electricity from them.
+Solar Panel Providers: They are the customers of Big Ben and will depend on Big Ben for processing financing when selling solar panels to customers.
+
+Electric Utilities: In this case, the utilities are stakeholders since homeowners can only pay back the loan if utility companies purchase electricity from them.
 
 III. Organizational Stakeholders
 
@@ -89,13 +87,23 @@ Where (for any given year):
 
 The model assumes the following probability distributions for the above variables, based on observed national averages from 5 years ago. This data is also provided in the Excel file for this question.
 
-| EEP (units) | Prob | RP (\$/unit) Normal μ 0.55 σ 0.20 | U (Yes/No) Prob Yes (U=3) 80% No (U=1) 20% |
-|---|---|---|---|
-| 25 | 5% | | |
-| 50 | 20% | | |
-| 75 | 50% | | |
-| 100 | 20% | | |
-| 125 | 5% | | |
+| EEP (units) | Prob |
+|---|---|
+| 25 | 5% |
+| 50 | 20% |
+| 75 | 50% |
+| 100 | 20% |
+| 125 | 5% |
+
+| RP (\$/unit) | Normal |
+|---|---|
+| μ | 0.55 |
+| σ | 0.20 |
+
+| U (Yes/No) | Prob |
+|---|---|
+| Yes (U=3) | 80% |
+| No (U=1) | 20% |
 
 Calculate the expected annual loan repayment. Show your work.
 
@@ -151,7 +159,7 @@ Points were awarded for answers that were relevant to the question and case stud
 
 You are provided simulated values in the same format as above, corresponding to each year in one scenario modelled by Big Ben. This data is also provided in the Excel file for this question.
 
-| Year Distribution | EEP U(0,1) | RP N(0,1) | U U(0,1) | Payment N/A |
+| Year | EEP, drawn from U(0,1) | RP, drawn from N(0,1) | U, drawn from U(0,1) | Payment |
 |---|---|---|---|---|
 | 1 | 0.80 | (0.02) | 0.12 | |
 | 2 | 0.59 | (1.20) | 0.05 | |
@@ -202,29 +210,7 @@ Most candidates were able to set up the first two distributions (EEP and RP) cor
 
 Your analyst repeats the above procedure over 1000 trials to construct the following IRR distribution:
 
-IRR Distribution
-
-12.0%
-
-10.0%
-
-8.0%
-
-6.0%
-
-4.0%
-
-2.0%
-
-0.0%
-
--2.0%
-
--4.0%
-
--6.0%
-
-**Percentile**
+![IRR distribution, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2022s-q3-3.png)
 
 Recommend two risk measures Big Ben should consider when evaluating this investment. Justify your recommendation.
 
@@ -254,17 +240,24 @@ Most candidates received partial points for reasonable answers. However, full po
 
 Assume no relevant factors have been omitted from the model.
 
-### Explanation
-
-The SOA's published set has no model solution for this part.
-
-## Part i
-
-Identify two shortcomings of the simulation model used by Big Ben.
+(i) Identify two shortcomings of the simulation model used by Big Ben.
 
 (ii) Recommend two enhancements to the model that address your findings in part (i). Justify your recommendation.
 
-(i) (3 points) Assume the model does not capture all relevant factors:
+### Explanation
+
+- The payment is not floored at zero which is unrealistic – there is no scenario where the bank would have to put additional funds toward the project as presently defined.
+- The variables do not vary/correlate over time which is may not be realistic as underlying drivers (e.g., weather, energy markets, utilities willingness to participate, etc.) may have cyclical or autocorrelated features.
+- The variables are assumed to be independent which may not be realistic as it is likely that the retail price would influence the utilities' willingness to participate, for example.
+- The Bank does not reflect any potential salvage value of the solar panel after the 20-year period, which may be a factor.
+
+### Examiner Report
+
+Most candidates were able to identify the shortcomings of the simulation model. Full points were awarded only when justifications were provided.
+
+## Part i (3 points)
+
+Assume the model does not capture all relevant factors:
 
 (i) Identify two additional factors Big Ben should consider in its analysis. Justify your answer.
 
@@ -272,28 +265,10 @@ Identify two shortcomings of the simulation model used by Big Ben.
 
 ### Explanation
 
-- The payment is not floored at zero which is unrealistic – there is no scenario where the bank would have to put additional funds toward the project as presently defined.
-
-- The variables do not vary/correlate over time which is may not be realistic as underlying drivers (e.g., weather, energy markets, utilities willingness to participate, etc.) may have cyclical or autocorrelated features.
-
-- The variables are assumed to be independent which may not be realistic as it is likely that the retail price would influence the utilities' willingness to participate, for example.
-
-- The Bank does not reflect any potential salvage value of the solar panel after the 20-year period, which may be a factor.
-
-(i)
-
-(i)
-
-(ii)
-
 - Should consider within an ERM / portfolio context; what is an appropriate rate of return / downside risk for this type of investment given the underlying risk drivers relative to other Bank investments?
-
 - The deal model is based on \$1000 of solar panel financing but is not necessarily scalable to a larger portfolio. In reality, the underlying risk factors are highly correlated / systemic across all such loans (e.g., energy prices) so the law of large numbers doesn't necessarily apply here. The model does not provide any insight on how to diversify the book of loans.
-
 - Potential synergies with other products (e.g., can solar panel financing be embedded in the bank's mortgage process).
 
 ### Examiner Report
-
-Most candidates were able to identify the shortcomings of the simulation model. Full points were awarded only when justifications were provided.
 
 Most candidates were able to identify additional factors and did well on this question.

@@ -15,13 +15,15 @@ wiki_link:
   - Concepts/Business-Level+Strategy
 points: 19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6733e9764dbbd2ba3b5ead5147a7a3824a62cdd042981d855a070e90faf9b9c3
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3cdd51738a4d3ed12718c3a87c1694c5fc3b31f2bfa4266bf1c40e33468fec6c
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 7, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 11-18 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2024f-q5.md
 ---
@@ -62,13 +64,17 @@ Profit = Sales Revenue – Raw Material Costs – Labor Costs
 
 ### Explanation
 
-(i) Objective function based on profit (i.e. revenue – raw material expense – labor cost): max(45\*x + 100\*y), where x = number of
-
-car tires, and y = number of truck tires
+(i) Objective function based on profit (i.e. revenue – raw material expense – labor cost): max(45\*x + 100\*y), where x = number of car tires, and y = number of truck tires
 
 (ii) Constraint functions: x + 2.5\*y &lt;= 5 (in millions, represents production capacity) (1)
 
--0.3\*x + y &lt;= 0 (truck tire limit) (2) 0.05\*x – y &lt;= 0 (truck tire minimum) (3) x >= 0, y >= 0 (positive solutions only) x, y are elements of P (where P is the set of positive integers)
+-0.3\*x + y &lt;= 0 (truck tire limit) (2)
+
+0.05\*x – y &lt;= 0 (truck tire minimum) (3)
+
+x >= 0, y >= 0 (positive solutions only)
+
+x, y are elements of P (where P is the set of positive integers)
 
 ### Examiner Report
 
@@ -86,13 +92,13 @@ For the optimization problem defined in part (a):
 
 ### Explanation
 
+(i)
+
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2024f-q5-1.png)
 
-constraint (3) (see intersection point on above chart), but then need to check integer solutions near that point.
+(ii) Optimal solution occurs where constraint (1) intersects with constraint (3) (see intersection point on above chart), but then need to check integer solutions near that point.
 
 Optimal integer solution is: C = 222,222,225 where x = 4,444,445 and y = 222,222.
-
-BJT will begin producing airplane tires at the new plant, thus the optimization model needs to be reassessed.
 
 ### Examiner Report
 
@@ -110,15 +116,11 @@ BJT will begin producing airplane tires at the new plant, thus the optimization 
 
 (i) Updated objective function from (a) based on profit: maximize the function
 
-**= (100 – 30 – 25)\*x + (300 – 100 – 100)\*y + (2000 – 300 –**
-
-**500)\*z**
+**= (100 – 30 – 25)\*x + (300 – 100 – 100)\*y + (2000 – 300 – 500)\*z**
 
 **= 45x + 100y + 1200z**
 
-Where, x = number of car tires, y = number of truck tires, and z
-
-**= number of airplane tires**
+Where, x = number of car tires, y = number of truck tires, and z = number of airplane tires
 
 (ii) Updated constraint functions:
 
@@ -147,9 +149,7 @@ BJA determines that BJT will produce airplane tires exclusively for BJA. 10% of 
 
 ### Explanation
 
-(i) Since the number of airplane tires, z, is now fixed to account for 10% of the total production capacity, we have z = 10% \* (1 million capacity for
-
-**airplane tires) = 100,000.**
+(i) Since the number of airplane tires, z, is now fixed to account for 10% of the total production capacity, we have z = 10% \* (1 million capacity for airplane tires) = 100,000.
 
 Because z is fixed, it is no longer a variable in the updated objective and constraint functions:
 
@@ -157,15 +157,17 @@ Updated objective function based on profit: maximize (45x + 100y + 100 \* 100,00
 
 Updated constraint functions:
 
-(x + 2.5y &lt;= 4.5) (in millions, noting that capacity has been reduced by 10%) (1) (-0.3x + y &lt;= 0) (truck tire limit) (2) (0.05x - y &lt;= 0) (truck tire minimum) (3) (x >= 0, y >= 0) (positive solutions only)
+(x + 2.5y &lt;= 4.5) (in millions, noting that capacity has been reduced by 10%) (1)
+
+(-0.3x + y &lt;= 0) (truck tire limit) (2)
+
+(0.05x - y &lt;= 0) (truck tire minimum) (3)
+
+(x >= 0, y >= 0) (positive solutions only)
 
 Here, x, y, and z are elements of P, where P is the set of positive integers, indicating that only positive integer solutions are considered.
 
-The updated optimal solution still occurs at the intersection of constraint
-
-(1) and constraint (3). Although the slope of constraint (1) has been slightly modified, it is necessary to check for integer solutions near the optimal point. The updated optimal integer solution is: C = 210,000,000,
-
-with x = 4,000,000, y = 200,000, and z = 100,000 (provided as a constant in the optimization model).
+The updated optimal solution still occurs at the intersection of constraint (1) and constraint (3). Although the slope of constraint (1) has been slightly modified, it is necessary to check for integer solutions near the optimal point. The updated optimal integer solution is: C = 210,000,000, with x = 4,000,000, y = 200,000, and z = 100,000 (provided as a constant in the optimization model).
 
 (ii) On a standalone basis, BJT aims to maximize its own profit. However, since BJT is owned by BJA, two dimensions must be considered: the profit of BJT (which is fully owned by BJA) and the overall operational savings/efficiencies achieved by acquiring airplane tires at a price below market value.
 

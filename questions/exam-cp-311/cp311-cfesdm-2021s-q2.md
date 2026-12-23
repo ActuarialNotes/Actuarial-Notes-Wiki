@@ -11,14 +11,16 @@ session: Spring
 wiki_link:
   - Concepts/Management+Science
   - Concepts/Linear+Optimization
-points: 4.5
+points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f4b6f97bb3a2b9c389a556b4d866cd222d7c0d397f4ae5328bcef57d3646a316
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4db4008a04ec5b05b20c549c1f98ba32e455d57033e9dc7f760e78af12b4f420
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 66, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 106-109 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021s-q2.md
@@ -62,11 +64,14 @@ Forecasting Future Performance of Assets – Darwin can benefit using data to mo
 
 Construction and management of Efficient Portfolios – Darwin's goal is to construct a portfolio that can back the liabilities while also minimizing asset management cost associated with managing the assets. Management science allows the construction of an efficient portfolio where the Sharpe ratio can be minimized which satisfy Darwin's goal.
 
+> [!note] Editor's note
+> The Sharpe ratio should be maximized, not minimized.
+
 ### Examiner Report
 
 Candidates generally performed poorly on this question. Many candidates did not mention management science techniques in their answers. In addition to the techniques listed below, candidates were given points if they mentioned either a) the use of trading strategies to minimize trading costs, or b) the evaluation of financial assets such as options and other derivative securities.
 
-## Part c
+## Part c (7.5 points)
 
 Darwin is considering making a change to its investment strategy. Funds would be invested in Bonds, Mortgages, and Alternatives.
 
@@ -76,7 +81,7 @@ Darwin is considering making a change to its investment strategy. Funds would be
 | Mortgages | 7.0% | 9.0% | 4 | 5 |
 | Alternatives | 16.0% | 25.0% | 8 | 2 |
 
-| Asset | Correlation Matrix Bonds | Mortgages | Alternatives |
+| Correlation | Bonds | Mortgages | Alternatives |
 |---|---|---|---|
 | Bonds | 1 | 0.5 | -0.5 |
 | Mortgages | 0.5 | 1 | -0.25 |
@@ -109,7 +114,11 @@ where...
 
 (i) Minimize either the volatility, or the Sharpe ratio.
 
-- σ = sqrt (Var (Port\_return) = sqrt(A^2 \* var(A\_return) + B^2 \* var(B\_return) + M^2 \* var(M\_return) + AB\*Cov(A\_return, B\_return) + AC\* Cov(A\_return, C\_return) + BM\* Cov(B\_return, M\_return)) σ = sqrt (A^2 \* 0.25 + B^2 \* 0.0025 + M^2 \* 0.09 + AB \* -0.5 \* 0.05 \* 0.5 + AM \* -0.35 \* 0.3 \* 0.5 + BM \* 0.5 \* 0.3 \* 0.05. σ = sqrt (A^2 \* 0.25 + B^2 \* 0.0025 + M^2 \* 0.09 + AB \* -0.5 \* 0.05 \* 0.5 + AM \* -0.25 \* 0.3 \* 0.5 + BM \* 0.5 \* 0.3 \* 0.05.
+- σ = sqrt (Var (Port\_return) = sqrt(A^2 \* var(A\_return) + B^2 \* var(B\_return) + M^2 \* var(M\_return) + AB\*Cov(A\_return, B\_return) + AC\* Cov(A\_return, C\_return) + BM\* Cov(B\_return, M\_return))
+
+  σ = sqrt (A^2 \* 0.25 + B^2 \* 0.0025 + M^2 \* 0.09 + AB \* -0.5 \* 0.05 \* 0.5 + AM \* -0.35 \* 0.3 \* 0.5 + BM \* 0.5 \* 0.3 \* 0.05.
+
+  σ = sqrt (A^2 \* 0.25 + B^2 \* 0.0025 + M^2 \* 0.09 + AB \* -0.5 \* 0.05 \* 0.5 + AM \* -0.25 \* 0.3 \* 0.5 + BM \* 0.5 \* 0.3 \* 0.05.
 - Sharpe ratio = (0.02B + 0.07M + 0.16A - 0) / σ
 
 (ii)
@@ -126,6 +135,9 @@ where...
 Non-linear optimization may find a local maximum which is not necessarily a global maximum.
 
 (iv) Use linear optimization to maximize the numerator and use non-linear optimization to minimize the denominator. Linear optimization will find the optimal rate of return, nonlinear will find the optimal standard deviation. The Sharpe ratio will be maximized with the asset mix that is on the "edge" connecting these two points. Candidates were expected to apply logic similar to finding an integer solution: find the "best" answer, and then move around the neighborhood to find the answer that fits the business limitations.
+
+> [!note] Editor's note
+> In (i), the volatility is minimized or the Sharpe ratio is maximized. Each covariance term in the variance should be doubled, as in 2AB × Cov(A, B). The line with a correlation of -0.35 is a slip for -0.25, which the next line uses, and AC should be AM.
 
 ### Examiner Report
 

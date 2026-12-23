@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Linear+Optimization
 points: 15
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:175fadeb94ba0bb24be2c8da50bb7602be9266a80e11361b7732218342845c07
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:89a9d5b55bd7c37347c80d3bea97b1df5ba2d8ea247d1cf038f051c773596159
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 36, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 62-67 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022f-q1.md
 ---
@@ -141,9 +143,9 @@ Part (i)
 
 The objective is to maximize $S_{1}$ within the constraints. In other words, increase Employee 1's salary enough to retain him, but not to the point where the E score is negatively impacted by more than 10%.
 
-Part (ii) 1- The E\_new &lt;= 1.1 x E\_old: BJT cannot increase the salary to the point where
+Part (ii)
 
-the teamwork score is decreased and the overall net impact on the score is greater than 10%.
+1- The E\_new &lt;= 1.1 x E\_old: BJT cannot increase the salary to the point where the teamwork score is decreased and the overall net impact on the score is greater than 10%.
 
 2- Minimum $S_{1}$ to retain the employee: there will be a minimum salary amount that the employee would be willing to accept to stay with the company.
 

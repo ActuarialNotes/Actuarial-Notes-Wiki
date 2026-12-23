@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Performance+Evaluation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:65d6154bca319891bd8650cd5e82166d1db3e512e866f5cb05d5ab4166ce42b2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:908e806c00eae255663fa7602e0d7e40df7443c72e174b30cf555534696684d0
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 26, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 41-47 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2023s-q1.md
@@ -50,10 +52,9 @@ Leading measures are often referred to as early-warning measures. These indicato
 
 From BJA's scorecard:
 
-| - | Website visits for objective increase direct online sale |
-|---|---|
-| - | Higher tangible assets for objective asset utilization |
-| - | Number of participants for objective enhancing loyalty program |
+- Website visits for objective increase direct online sale
+- Higher tangible assets for objective asset utilization
+- Number of participants for objective enhancing loyalty program
 
 **Lagging Measure:**
 
@@ -61,10 +62,9 @@ Lagging measures, or rearview-mirror-based measures, such as Free Cash Flow, rec
 
 From BJA's scorecard:
 
-| - | Total revenue for objective revenue growth |
-|---|---|
-| - | Business class load factor for frequent business travels |
-| - | Total operating expense for expense reduction |
+- Total revenue for objective revenue growth
+- Business class load factor for frequent business travels
+- Total operating expense for expense reduction
 
 **Efficiency Measure:**
 
@@ -72,9 +72,8 @@ Efficiency (process) measures provide visibility into how well a given process o
 
 From BJA's scorecard:
 
-| - | On time departure for objective turnaround |
-|---|---|
-| - | Decrease staff expenses for labor efficiencies |
+- On time departure for objective turnaround
+- Decrease staff expenses for labor efficiencies
 
 **Effectiveness Measure:**
 
@@ -82,10 +81,9 @@ Effectiveness (output) measures complement efficiency measures and provide instr
 
 From BJA's scorecard:
 
-| - | Industry safety index rank for objective safety |
-|---|---|
-| - | Employee satisfaction for objective labor relationship management |
-| - | Utilization of internet and mobile app for objective booking system |
+- Industry safety index rank for objective safety
+- Employee satisfaction for objective labor relationship management
+- Utilization of internet and mobile app for objective booking system
 
 enhancements
 
@@ -103,7 +101,9 @@ A – Expand the current IT team and acquire employees with mobile app developme
 
 B – Update employee training courses and increase the frequency of employee training
 
-C – Renovate and improve amenities in business lounges in major hubs D – Reduce staff working hours and staffing for short domestic flights
+C – Renovate and improve amenities in business lounges in major hubs
+
+D – Reduce staff working hours and staffing for short domestic flights
 
 (i) State the two questions that the ZBB Ranking Process answers.
 
@@ -159,7 +159,9 @@ B – Update employee training courses and increase the frequency of employee tr
 
 Relevant decision unit: The human resources department at BJA. The HR team's operational expenses include expenses to develop new training.
 
-C – Renovate and improve amenities in business lounges in major hubs Relevant decision unit: Lounge renovation project team. Since this is a niche initiative and it's outside of BJA's core operations, there should be a project team dedicated to this objective. They will be responsible to analyze required costs and expected outcomes of lounge improvement for management's decision making
+C – Renovate and improve amenities in business lounges in major hubs
+
+Relevant decision unit: Lounge renovation project team. Since this is a niche initiative and it's outside of BJA's core operations, there should be a project team dedicated to this objective. They will be responsible to analyze required costs and expected outcomes of lounge improvement for management's decision making
 
 D – Reduce staff working hours and staffing for short domestic flights
 

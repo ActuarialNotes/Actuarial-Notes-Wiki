@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Incentive+Compensation
 points: 20
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c021b8bec95b8606b25cdc373d952ccc06d11411b1e7c803542068b7bc442cb7
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a33c76e4b48a652e019c7af76558c8876cc86060b7116daeb16767343a61b607
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 10, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 19-25 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+    - "SOA, CP 311 curated past exam workbook, tabs S24 Q1 (d) and S24 - 1(d)Solution, sha256:971627d931c22476a8f4262e3e7c1327f355c87ce5861b4bf84dcf955a975aa2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2024s-q1.md
 ---
@@ -114,63 +117,13 @@ Assume that Big Ben's growth rate, as defined for equity DCF, will be 3.5% every
 
 ### Explanation
 
-Value of Commercial Banking Equity = 5,982.6.
+(i) Value of Commercial Banking Equity = 5,982.6. The working is in [the SOA's workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S24 - 1(d)Solution*.
 
 (ii) Big Ben should not decrease its commercial banking operations because it is creating value. This is supported by the return on equity of 11%. The market to book value is also positive. Big Ben should compare this return with ROE from other businesses. Another way to measure the value that commercial banking is creating is to do Multiple Analysis where Big Ben's multiples can be compared with other similar business. The asset management business multiples should not directly be compared to commercial business because they are different business. Care must be taken to choose the right subset of companies to compare the commercial business multiples against.
-
-(g) (LOs 2d)
-
-(i) Critique your colleague's recommendation.
-
-(ii) Recommend an alternative metric. Justify your answer.
-
-(i) Growth in interest income does incentivize employees to grow the loan book; however, it does not consider the riskiness of business nor overall profitability.
-
-(ii) I recommend using total economic spread. This metric tracks growth of the block in absolute terms, addresses profitability, considers riskiness, and would require minimum and maximum targets.
-
-(h) (LOs 1a)
-
-(i) Explain the diversification strategy being proposed.
-
-(ii) Explain how this diversification strategy can be value-creating.
-
-(iii) Explain a potential risk of using a common customer service software. Justify your response.
-
-(i) Related constrained – this diversification strategy is sharing technology (resource) for customer service (operations).
-
-(ii) Economies of scope can create cost savings. In this case, sharing contact center software (resource) is reducing the overall cost.
-
-(iii) Resource sharing requires careful coordination between the two departments. In this case, there could be limited resources to manage the software so there can be challenges in prioritizing support for the software to the benefit of either Big Ben or Darwin Life.
-
-(i) (LOs 1a)
-
-(i) Describe how to transfer a core competency.
-
-(ii) Explain two ways value is created for Darwin by transferring the marketing core competency from Big Ben.
-
-(iii) Explain two potential pitfalls in transferring Big Ben's marketing core competency to Darwin.
-
-(i) To transfer a core competency, the company can transfer staff with key knowledge (such as managers), the firm with the core competency completes work on behalf of another (outsourcing), or the knowledge can be transferred via training meetings, discussions, etc.
-
-(ii) The expense of developing (or outsourcing) a core competency in marketing has been already incurred by Big Ben, therefore it eliminates the need for Darwin to allocate resources to develop it.
-
-Additionally, the recognized industry-wide marketing expertise of Big Ben is an intangible resource and is hard for Darwin's competitors to understand and imitate. By transferring this competency, Darwin should gain an immediate competitive advantage over its rival.
-
-(iii) Transferring managerial resources might be challenging as the manager at Big Ben might be reluctant to transfer key people. Furthermore, these key people might not want to transfer over. If it requires transferring technological knowledge, differences in how the business operates can increase integration costs.
-
-Second, there can be managerial motives at Big Ben to diversify their marketing competency such as increased compensation and reduced managerial risk. This can be value reducing if sufficient controls are not in place to limit managerial tendencies to over diversify.
 
 ### Examiner Report
 
 Many candidates were able to correctly calculate the net income, cash flow to equity, and return on equity components, though several missed deducting income tax in the net income calculation. Candidates struggled with calculating the continuing value, however, and thus did not get the correct value of the commercial banking business equity. Most candidates identified in part (ii) that the commercial banking operations should not be decreased, but some lost points due to inadequate justification.
-
-(i) See Excel Solution for Work.
-
-Most candidates identified that growth in interest income does not consider riskiness or could encourage riskier loans. Few recognized that it is not a good indicator of overall profitability. Alternative metrics differing from total economic spread were accepted for part (ii) if reasonable, but many candidates lost points due to insufficient justification.
-
-Some candidates correctly identified the diversification strategy, while some did not. Most were able to explain that this would create cost savings/economies of scope. Other potential risks were accepted if reasonable and sufficiently justified.
-
-Overall candidates did well on this question. Some candidates received partial credit instead of full marks as they only provided one way to transfer a core competency or did not provide two distinct ways value is created/two distinct pitfalls in (ii) and (iii) – e.g., providing both responses to part (ii) related to competitive advantage or both responses in part (iii) related to integration issues instead of providing two distinct responses on each. Other pitfalls than the ones listed below were accepted if reasonable and sufficiently explained.
 
 ## Part e (2 points)
 
@@ -188,7 +141,13 @@ If Big Ben creates an incentive program to increase the loan portfolio, manageme
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S24 - 1(d)Solution*.
+(i) Growth in interest income does incentivize employees to grow the loan book; however, it does not consider the riskiness of business nor overall profitability.
+
+(ii) I recommend using total economic spread. This metric tracks growth of the block in absolute terms, addresses profitability, considers riskiness, and would require minimum and maximum targets.
+
+### Examiner Report
+
+Most candidates identified that growth in interest income does not consider riskiness or could encourage riskier loans. Few recognized that it is not a good indicator of overall profitability. Alternative metrics differing from total economic spread were accepted for part (ii) if reasonable, but many candidates lost points due to insufficient justification.
 
 ## Part f (2 points)
 
@@ -202,7 +161,15 @@ Big Ben and Darwin have a common owner, but operate independently from one anoth
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S24 - 1(d)Solution*.
+(i) Related constrained – this diversification strategy is sharing technology (resource) for customer service (operations).
+
+(ii) Economies of scope can create cost savings. In this case, sharing contact center software (resource) is reducing the overall cost.
+
+(iii) Resource sharing requires careful coordination between the two departments. In this case, there could be limited resources to manage the software so there can be challenges in prioritizing support for the software to the benefit of either Big Ben or Darwin Life.
+
+### Examiner Report
+
+Some candidates correctly identified the diversification strategy, while some did not. Most were able to explain that this would create cost savings/economies of scope. Other potential risks were accepted if reasonable and sufficiently justified.
 
 ## Part g (3 points)
 
@@ -216,4 +183,16 @@ Big Ben's CFO and Darwin's CFO are also considering transferring Big Ben's marke
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S24 - 1(d)Solution*.
+(i) To transfer a core competency, the company can transfer staff with key knowledge (such as managers), the firm with the core competency completes work on behalf of another (outsourcing), or the knowledge can be transferred via training meetings, discussions, etc.
+
+(ii) The expense of developing (or outsourcing) a core competency in marketing has been already incurred by Big Ben, therefore it eliminates the need for Darwin to allocate resources to develop it.
+
+Additionally, the recognized industry-wide marketing expertise of Big Ben is an intangible resource and is hard for Darwin's competitors to understand and imitate. By transferring this competency, Darwin should gain an immediate competitive advantage over its rival.
+
+(iii) Transferring managerial resources might be challenging as the manager at Big Ben might be reluctant to transfer key people. Furthermore, these key people might not want to transfer over. If it requires transferring technological knowledge, differences in how the business operates can increase integration costs.
+
+Second, there can be managerial motives at Big Ben to diversify their marketing competency such as increased compensation and reduced managerial risk. This can be value reducing if sufficient controls are not in place to limit managerial tendencies to over diversify.
+
+### Examiner Report
+
+Overall candidates did well on this question. Some candidates received partial credit instead of full marks as they only provided one way to transfer a core competency or did not provide two distinct ways value is created/two distinct pitfalls in (ii) and (iii) – e.g., providing both responses to part (ii) related to competitive advantage or both responses in part (iii) related to integration issues instead of providing two distinct responses on each. Other pitfalls than the ones listed below were accepted if reasonable and sufficiently explained.

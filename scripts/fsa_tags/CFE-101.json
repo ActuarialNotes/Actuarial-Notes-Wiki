@@ -4,20 +4,19 @@
   "concepts": [
    "Derivative Instrument",
    "Risk Identification",
-   "Risk Response",
+   "Risk Treatment",
    "Hedging"
   ],
   "code": "3.2c",
   "difficulty": "hard"
  },
  "cfe101-erm-2024f-q3": {
-  "topic": "Capital Allocation",
+  "topic": "Risk Capital",
   "concepts": [
-   "Capital Allocation",
+   "Risk Capital",
    "Risk-Adjusted Performance",
    "Business Unit",
-   "Tail Value at Risk",
-   "Value at Risk"
+   "Risk Measure"
   ],
   "code": "3.3d",
   "difficulty": "hard"
@@ -47,8 +46,9 @@
   "concepts": [
    "Non-Financial Risk",
    "Operational Risk",
-   "Risk Response",
-   "Reinsurance"
+   "Risk Treatment",
+   "Reinsurance",
+   "Legal Risk"
   ],
   "code": "3.2f",
   "difficulty": "medium"
@@ -60,7 +60,10 @@
    "Copula"
   ],
   "code": "2.2c",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "b"
+  ]
  },
  "cfe101-erm-2024s-q4": {
   "topic": "Key Risk Indicator",
@@ -77,9 +80,9 @@
   "topic": "Risk-Return Trade-Off",
   "concepts": [
    "Risk-Return Trade-Off",
-   "Risk Response",
+   "Risk Treatment",
    "Risk Identification",
-   "Value at Risk",
+   "Risk Measure",
    "Credit Rating Migration"
   ],
   "code": "3.1b",
@@ -90,15 +93,15 @@
   "concepts": [
    "Risk Identification",
    "Asset-Liability Management",
-   "Risk Response"
+   "Risk Treatment"
   ],
   "code": "2.1a",
   "difficulty": "medium"
  },
  "cfe101-erm-2023f-q1": {
-  "topic": "Economic Value Added",
+  "topic": "Economic Value",
   "concepts": [
-   "Economic Value Added",
+   "Economic Value",
    "Embedded Value",
    "Risk-Adjusted Performance",
    "Key Risk Indicator",
@@ -112,7 +115,7 @@
   "concepts": [
    "Risk Appetite",
    "Scenario Analysis",
-   "Risk Response",
+   "Risk Treatment",
    "Non-Financial Risk"
   ],
   "code": "3.1a",
@@ -131,23 +134,25 @@
   "difficulty": "hard"
  },
  "cfe101-erm-2023f-q4": {
-  "topic": "Value at Risk",
+  "topic": "Risk Measure",
   "concepts": [
-   "Value at Risk",
    "Risk Measure",
    "Risk Diversification",
    "Reinsurance",
    "Rank Correlation"
   ],
   "code": "3.3c",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "drop": [
+   "a(iii)"
+  ]
  },
  "cfe101-erm-2023f-q5": {
   "topic": "Risk Transfer",
   "concepts": [
    "Risk Transfer",
-   "Risk Response",
-   "Value at Risk",
+   "Risk Treatment",
+   "Risk Measure",
    "Cyber Insurance"
   ],
   "code": "3.2a",
@@ -162,7 +167,10 @@
    "ORSA"
   ],
   "code": "3.3b",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
  },
  "cfe101-erm-2023s-q1": {
   "topic": "Risk Management Function",
@@ -188,10 +196,8 @@
   "difficulty": "medium"
  },
  "cfe101-erm-2023s-q5": {
-  "topic": "Value at Risk",
+  "topic": "Risk Measure",
   "concepts": [
-   "Value at Risk",
-   "Tail Value at Risk",
    "Risk Measure",
    "Model Risk"
   ],
@@ -240,7 +246,8 @@
    "Stress Testing",
    "Scenario Analysis",
    "Economic Capital Model",
-   "Risk Diversification"
+   "Risk Diversification",
+   "Risk Modeling"
   ],
   "code": "2.2d",
   "difficulty": "medium"
@@ -249,7 +256,7 @@
   "topic": "Risk Identification",
   "concepts": [
    "Risk Identification",
-   "Risk Response",
+   "Risk Treatment",
    "Concentration Risk"
   ],
   "code": "2.1a",
@@ -259,18 +266,20 @@
   "topic": "Risk-Adjusted Performance",
   "concepts": [
    "Risk-Adjusted Performance",
-   "Economic Value Added",
-   "Capital Allocation",
+   "Economic Value",
+   "Risk Capital",
    "Agency Theory",
    "Risk Appetite"
   ],
   "code": "3.3e",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "drop": [
+   "a(ii)"
+  ]
  },
  "cfe101-erm-2022s-q1": {
-  "topic": "Capital Allocation",
+  "topic": "Risk Capital",
   "concepts": [
-   "Capital Allocation",
    "Risk Capital",
    "Business Unit",
    "Risk Diversification",
@@ -283,12 +292,15 @@
   "topic": "Scenario Analysis",
   "concepts": [
    "Scenario Analysis",
-   "Value at Risk",
+   "Risk Measure",
    "Stress Testing",
    "Model Risk"
   ],
   "code": "2.2d",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "b"
+  ]
  },
  "cfe101-erm-2022s-q3": {
   "topic": "Stress Testing",
@@ -297,17 +309,22 @@
    "Scenario Analysis",
    "Economic Capital",
    "Operational Risk",
-   "ORSA"
+   "ORSA",
+   "Risk Modeling"
   ],
   "code": "2.2d",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "drop": [
+   "d(iii)",
+   "d(iv)"
+  ]
  },
  "cfe101-erm-2022s-q4": {
   "topic": "Risk Limit",
   "concepts": [
    "Risk Limit",
    "Regulatory Capital",
-   "Value at Risk"
+   "Risk Measure"
   ],
   "code": "3.1a",
   "difficulty": "hard"
@@ -318,7 +335,9 @@
    "Asset-Liability Management",
    "Scenario Analysis",
    "Risk Transfer",
-   "Derivative Instrument"
+   "Derivative Instrument",
+   "Risk-Return Trade-Off",
+   "Economic Value"
   ],
   "code": "3.2e",
   "difficulty": "hard"
@@ -330,13 +349,17 @@
    "Risk Appetite"
   ],
   "code": "3.2b",
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "drop": [
+   "a"
+  ]
  },
  "cfe101-erm-2021f-q1": {
   "topic": "Operational Risk",
   "concepts": [
    "Operational Risk",
-   "Risk Profile"
+   "Risk Profile",
+   "Risk Modeling"
   ],
   "code": "2.2h",
   "difficulty": "medium"
@@ -364,11 +387,14 @@
   "topic": "Risk Appetite",
   "concepts": [
    "Risk Appetite",
-   "Risk Response",
+   "Risk Treatment",
    "Internal Control"
   ],
   "code": "3.1a",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "b"
+  ]
  },
  "cfe101-erm-2021f-q5": {
   "topic": "Enterprise Risk Management",
@@ -383,9 +409,9 @@
   "difficulty": "medium"
  },
  "cfe101-erm-2021f-q6": {
-  "topic": "Risk Response",
+  "topic": "Risk Treatment",
   "concepts": [
-   "Risk Response",
+   "Risk Treatment",
    "Risk Transfer",
    "Reinsurance",
    "Securitization",
@@ -409,7 +435,7 @@
   "concepts": [
    "Reinsurance",
    "Risk Transfer",
-   "Value at Risk"
+   "Risk Measure"
   ],
   "code": "3.2d",
   "difficulty": "hard"
@@ -421,7 +447,10 @@
    "Credit Risk"
   ],
   "code": "2.2g",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
  },
  "cfe101-erm-2021s-q4": {
   "topic": "Derivative Instrument",
@@ -449,17 +478,19 @@
   "concepts": [
    "Risk Identification",
    "Internal Control",
-   "Risk Response"
+   "Risk Treatment"
   ],
   "code": "2.1a",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
  },
  "cfe101-erm-2020f-q1": {
   "topic": "Operational Risk",
   "concepts": [
    "Operational Risk",
-   "Value at Risk",
-   "Tail Value at Risk"
+   "Risk Measure"
   ],
   "code": "2.2h",
   "difficulty": "medium"
@@ -469,7 +500,7 @@
   "concepts": [
    "Derivative Instrument",
    "Risk Identification",
-   "Risk Response",
+   "Risk Treatment",
    "Duration",
    "Hedging"
   ],
@@ -488,20 +519,23 @@
   "difficulty": "hard"
  },
  "cfe101-erm-2020f-q5": {
-  "topic": "Risk Response",
+  "topic": "Risk Treatment",
   "concepts": [
-   "Risk Response",
+   "Risk Treatment",
    "Risk Profile",
    "Internal Control",
    "Risk Identification"
   ],
   "code": "3.2a",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
  },
  "cfe101-erm-2020f-q6": {
-  "topic": "Risk Response",
+  "topic": "Risk Treatment",
   "concepts": [
-   "Risk Response",
+   "Risk Treatment",
    "Risk Transfer",
    "Risk Identification",
    "SWOT Analysis",
@@ -526,7 +560,7 @@
   "topic": "Embedded Value",
   "concepts": [
    "Embedded Value",
-   "Tail Value at Risk"
+   "Risk Measure"
   ],
   "code": "3.3b",
   "difficulty": "hard"
@@ -564,7 +598,7 @@
    "Emerging Risk",
    "Scenario Analysis",
    "Regulatory Capital",
-   "Risk Response"
+   "Risk Treatment"
   ],
   "code": "2.2e",
   "difficulty": "hard"
@@ -574,7 +608,8 @@
   "concepts": [
    "Embedded Value",
    "Risk Profile",
-   "Regulatory Capital"
+   "Regulatory Capital",
+   "Agency Theory"
   ],
   "code": "3.3b",
   "difficulty": "hard"
@@ -591,13 +626,11 @@
   "difficulty": "medium"
  },
  "cfe101-2026mar-q4": {
-  "topic": "Tail Value at Risk",
+  "topic": "Risk Measure",
   "concepts": [
-   "Tail Value at Risk",
-   "Value at Risk",
+   "Risk Measure",
    "Economic Capital",
-   "Risk Diversification",
-   "Risk Measure"
+   "Risk Diversification"
   ],
   "code": "3.3c",
   "difficulty": "medium"
@@ -606,7 +639,7 @@
   "topic": "Balance Sheet",
   "concepts": [
    "Balance Sheet",
-   "Risk Response",
+   "Risk Treatment",
    "Non-Financial Risk",
    "Risk Identification"
   ],
@@ -644,7 +677,7 @@
    "Operational Risk",
    "Model Risk",
    "Risk Identification",
-   "Value at Risk",
+   "Risk Measure",
    "Risk Diversification"
   ],
   "code": "2.2h",
@@ -655,7 +688,7 @@
   "concepts": [
    "Risk Profile",
    "Risk Appetite",
-   "Capital Allocation",
+   "Risk Capital",
    "Pension Risk Transfer"
   ],
   "code": "3.1b",

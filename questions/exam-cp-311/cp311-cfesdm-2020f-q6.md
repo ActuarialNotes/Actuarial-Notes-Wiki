@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Management+Science
 points: 17
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9fd268ec4489e5a9653f023a3d72708e600271a616c6427df222b2906593e0a4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:17c15665ce3ff06873bbf63e3fd10a97ffd4519c4f80465cdc544de74c68e1b1
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 72, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 114-119 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2020f-q6.md
@@ -79,7 +81,11 @@ Let y be the number of "overbooked" passengers who arrive, but are not given a s
 
 (ii) The constraint functions are:
 
-0.02 \* 900 \* x – 1200 \* y >= 0 ; vouchers issued are no more than 2% of final ticket sale revenue 0.01 \* x – y >= 0 ; no more than 1% of customers issued vouchers for overbooking x has a positive integer value
+0.02 \* 900 \* x – 1200 \* y >= 0 ; vouchers issued are no more than 2% of final ticket sale revenue
+
+0.01 \* x – y >= 0 ; no more than 1% of customers issued vouchers for overbooking
+
+x has a positive integer value
 
 ### Examiner Report
 
@@ -99,7 +105,9 @@ For the optimization problem defined in part (b):
 
 **y = max( 0.95\*x – 300, 0)**
 
-if x &lt;= 315 then y = 0 if x > 315 then y > 0
+if x &lt;= 315 then y = 0
+
+if x > 315 then y > 0
 
 when x > 315,
 
@@ -107,13 +115,17 @@ when x > 315,
 
 **= 18\*x >= 1,140\*x – 360,000**
 
-= x &lt;= 360,000/1,122 = 320.86 since x must be discrete, x &lt;= 320
+= x &lt;= 360,000/1,122 = 320.86
+
+since x must be discrete, x &lt;= 320
 
 **0.01\*x – (0.95\*x – 300) >= 0**
 
 **= -0.94\*x >= -300**
 
-= x &lt;= 300/0.94 = 319.15 since x must be discrete, x &lt;= 319
+= x &lt;= 300/0.94 = 319.15
+
+since x must be discrete, x &lt;= 319
 
 Therefore, the optimal solution subject to all the constraints occurs when x = 319. The optimal solution is 900\*319 = 287,100.
 
@@ -137,7 +149,11 @@ Therefore, the objective function remains unchanged as follows: max 900\*x
 
 The new constraint functions are as follows:
 
-0.02 \* 900 \* x – 2400 \* y >= 0 ; vouchers issued are no more than 2% of final ticket sale revenue 0.01 \* x – y >= 0 ; no more than 1% of customers issued vouchers for overbooking x has a positive integer value
+0.02 \* 900 \* x – 2400 \* y >= 0 ; vouchers issued are no more than 2% of final ticket sale revenue
+
+0.01 \* x – y >= 0 ; no more than 1% of customers issued vouchers for overbooking
+
+x has a positive integer value
 
 ### Examiner Report
 
@@ -157,7 +173,9 @@ To obtain full credit, candidates only needed to restate the value of the vouche
 
 **= 18\*x >= 2,280\*x – 720,000**
 
-= x &lt;= 720,000/2,262 = 318.30 since x must be discrete, x &lt;= 318
+= x &lt;= 720,000/2,262 = 318.30
+
+since x must be discrete, x &lt;= 318
 
 Therefore, the new optimal solution subject to all the constraints occurs when x = 318. The optimal solution is 900\*318 = 286,200.
 
@@ -230,8 +248,6 @@ Candidates generally provided adequate answers critiquing the model in light of 
 ## Part h (2 points)
 
 Design a solution to incentivize overbooked customers to choose the voucher over the full cash refund equivalent to the voucher value. Justify using decision architecture.
-
-Spring 2025 Exam
 
 ### Explanation
 

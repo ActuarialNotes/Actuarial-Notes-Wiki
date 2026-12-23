@@ -11,15 +11,16 @@ session: Spring
 wiki_link:
   - Concepts/Performance+Evaluation
   - Concepts/Change+Management
-  - Concepts/Organic+Growth
 points: 10.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c1474aafb5a7d732a82aace6038fbb3db1607abcec79da9b8e9e9ba911ca989e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8fca222e2a0d8be96c8ade68d8f261bd7b019927cd9353cff13e3e6ef3cd4af3
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 50, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 84-86 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022s-q2.md
@@ -32,8 +33,6 @@ Case Study Spring 2022 [The SOA's case study for this sitting](https://www.soa.o
 Define Corporate Performance Management.
 
 ### Explanation
-
-(2a, 2b, 2c) Define Corporate Performance Management.
 
 CPM is defined as "an umbrella term that describes the methodologies, metrics, processes and systems used to monitor and manage the business performance of an enterprise"
 
@@ -58,18 +57,14 @@ Strategy: Expand Service into China
 | Maintain safety record | Safety incidents | By route | Monthly |
 | Service 100,000 passengers | Passenger | | |
 
-| | |
-|---|---|
 | Internal Threats | Leading Indicators to Monitor |
+|---|---|
 | Supply of pilots | Number of Tickets sold |
-
-Supply of maintenance staff
+| Supply of maintenance staff | |
 
 Critique SEA's proposed expansion plan with respect to CPM.
 
 ### Explanation
-
-(2a, 2b, 2c, 2e) Critique SEA's proposed expansion plan with respect to CPM.
 
 - Pros:
   - Each tactic/goal has a measure

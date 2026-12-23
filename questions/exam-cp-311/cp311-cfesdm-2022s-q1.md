@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Decision+Analysis
 points: 20
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:36593f88cf1d1edaf38a5e59a619337c393eaf2cd7e343f0db560fd847a74970
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:769a543c79ff5a69f6fff38531a1d8c36e1cb5e399b7d7e76ab5dabba620554c
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 46, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 77-83 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+    - "SOA, CP 311 curated past exam workbook, tabs S22 Q1(e), sha256:971627d931c22476a8f4262e3e7c1327f355c87ce5861b4bf84dcf955a975aa2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022s-q1.md
@@ -186,26 +189,13 @@ Management wants to maximize Big Ben's 5-year income from their investment. If t
 
 ### Explanation
 
-| Item | Initiative | Initial investment (\$M) | Annual Income (\$M) | # of internal departments impacted | Overall Probability of success |
-|---|---|---|---|---|---|
-| 1 | Digital banking | 9 | 2 | 8 | 60% |
-| 2 | Crypto | 13 | 2.5 | 5 | 30% |
-
-(i)
-
-(ii)
-
-(iii)
-
-(iv)
-
 (i) Metric should include 5-year income, weight by probability of success (as that is a relevant factor) and compare this to the initial investment. We can add up the 5 years of income, weighted by prob of success, and then subtract off the initial investment, to get the dollar contribution of each initiative.
 
 (ii) Digital banking = (2 x 5)(0.6) - 9 = -3
 
 Crypto = (2.5 x 5)(0.3) - 13 = -9.25
 
-(iii) 1.Digital banking 2.Crypto
+(iii) 1. Digital banking, 2. Crypto
 
 (iv) Both projects have a negative metric, which means that the projects are expected to contribute losses to the organization. However, if we had to choose one project from the two choices based only on the metric above, we should choose digital banking as it contributes a smaller loss.
 

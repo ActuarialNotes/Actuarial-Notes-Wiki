@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Decision+Analysis
 points: 18
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c0f201e1d500e84b30460e5a72cdc3a394c443ab84edcdabd61fa142993e3bc3
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2934b9d6475924458a2234c14411e295f7f4e44c8f2da02557515c10d3e3e14e
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 23, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 36-40 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2023f-q5.md
 ---
@@ -79,11 +81,16 @@ State the constraints.
 
 ### Explanation
 
-Profit Margin = (Revenue – Expenses) / Revenue &lt;=10% (35B + 184E + 340,000) / (35B + 184E + 10,000) &lt;= 10%
+Profit Margin = (Revenue – Expenses) / Revenue &lt;=10%
+
+(35B + 184E + 340,000) / (35B + 184E + 10,000) &lt;= 10%
 
 B/E&lt;=5
 
 Non-negativity B, E > 0
+
+> [!note] Editor's note
+> The numerator should have -340,000, not +340,000, because 10,000 - 350,000 = -340,000. Part d uses the right sign.
 
 ### Examiner Report
 
@@ -115,7 +122,13 @@ The optimal solution is where constraints cross, hence solving for the system of
 
 (35B + 184E +10,000 – 350,000)/ (35B + 184E +10,000) &lt; 10% B &lt;= 5E
 
-35B + 184E – 34,0000 &lt; 3.5B + 18.4E + 1,000 31.5B + 165.6E &lt;341,000 (plug in B = 5E) 31.5 \* 5E + 165.6E &lt; 341,000
+35B + 184E – 34,0000 &lt; 3.5B + 18.4E + 1,000
+
+31.5B + 165.6E &lt;341,000
+
+(plug in B = 5E)
+
+31.5 \* 5E + 165.6E &lt; 341,000
 
 E=1,055
 
@@ -165,6 +178,9 @@ List the possible states arising from the Demand and Fuel Cost Scenarios.
 | 2 | 50,000 | 50/passenger up to 7500 | 0.25 |
 | 3 | 500,000 | 200/passenger up to 10000 | 0.25 |
 | 4 | 500,000 | 200/passenger up to 10000 | 0.25 |
+
+> [!note] Editor's note
+> The table repeats two states and leaves out the other two. The four states are each fuel cost (50,000 or 500,000) with each reimbursement (\$50 a passenger up to 7,500, or \$200 a passenger up to 10,000), at 0.25 each. Part g uses these four.
 
 ### Examiner Report
 
@@ -231,7 +247,9 @@ Updated constraints:
 
 Profit Margin = (Revenue – Expenses) / Revenue &lt;=10%
 
-Revenue = (50 \* (4,000 – B) / 3,000 \* B) + (230 \* (2,000 – E) / 1,500 \* E) + min(10,000, 100 \* [50 \* (4,000 – B) / 3,000 + 230 \* (2,000 – E) / 1,500]) Expense = 200,000 + 150,000
+Revenue = (50 \* (4,000 – B) / 3,000 \* B) + (230 \* (2,000 – E) / 1,500 \* E) + min(10,000, 100 \* [50 \* (4,000 – B) / 3,000 + 230 \* (2,000 – E) / 1,500])
+
+Expense = 200,000 + 150,000
 
 1,000 &lt;= B &lt;= 4,000 500 &lt;= E &lt;=2,000
 

@@ -17,8 +17,8 @@ import type { ItemStatus } from '@/data/tracks'
 //                   6C and 8 — their banks converted from the released
 //                   papers — FAM and SRM, from the SOA's sample sets, ALTAM and
 //                   ASTAM from their sample sets and released papers,
-//                   PA, ATPA and PCPA, and seventeen fellowship exams:
-//                   CFE 201, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
+//                   PA, ATPA and PCPA, and nineteen fellowship exams:
+//                   CFE 101, CFE 201, CP 311, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
 //                   GI 301, GI 302, ILA 101, ILA 201, INV 101, RET 101 and RET 201)
 //   'development' — syllabus scaffolding only: no question bank, concept
 //                   pages mostly unwritten. Not something a candidate can
@@ -64,7 +64,7 @@ const READY_EXAMS = new Set<string>(['P'])
 // pipeline (docs/syllabus-pipeline.md) and banks of the SOA's curated questions
 // and released papers. Each leaves this set when it passes the beta bar
 // (`publication_readiness.py --check-beta`), as
-// CFE 201, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
+// CFE 101, CFE 201, CP 311, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
 // GI 301, GI 302, ILA 101, ILA 201, INV 101, RET 101 and RET 201 have.
 // The non-exam requirements — the three VEEs, the SOA's e-learning modules
 // (PAF, ASF, FAP, DMAC), and the professionalism courses (the SOA's APC and FAC,
@@ -74,8 +74,6 @@ const READY_EXAMS = new Set<string>(['P'])
 const IN_DEVELOPMENT_EXAMS = new Set([
   'VEE-MS', 'VEE-ECON', 'VEE-AF',
   'PAF', 'ASF', 'FAP', 'APC', 'FSA-DMAC', 'FSA-FAC', 'CAS-APC',
-  'FSA-CFE101',
-  'FSA-CP311',
   'FSA-INV201',
   'FSA-RET301',
   // The CIA's own pathway: the ACIA modules and Capstone Exam, and each FCIA track's two modules

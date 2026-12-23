@@ -14,14 +14,17 @@ wiki_link:
   - Concepts/Cognitive+Bias
   - Concepts/Value+Measure
   - Concepts/Performance+Evaluation
+  - Concepts/Strategic+Management+Process
 points: 26
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cf70a2c93ba0ca1ae77a2c94b34670aee2ece29f0a1f00f9376e82cb6ed489d6
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:be4e43d9471de96bd56eea80f9b87af6c71b80e1383d58e142561a5094c62633
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 39, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 68-76 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2022f-q2.md
@@ -184,8 +187,6 @@ Darwin has invested in system enhancements to sell new products and be a quick f
 (iii) Darwin is a second mover. As mentioned in the case study, "Darwin has not pursued a first to market strategy but has developed competency to be a fast follower and replicate new product designs in the market". First mover would be the first to introduce new products into the market and be innovative. However from the statement, Darwin will closely follow the market hence is a second mover, rather than a late mover which only follow the market trend after a significant amount of time.
 
 (iv) Second movers are successful if they are able to quickly replicate advances of first-movers while at the same time improving quality and efficiency. Darwin invests heavily in product R&D /Darwin has its innovation program (i.e., scanning and imitating). Darwin has more expenses due to manual processes and legacy systems (i.e., not efficient). Darwin's resources/budgeting are not allocated corrected.
-
-.
 
 ### Examiner Report
 

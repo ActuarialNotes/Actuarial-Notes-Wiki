@@ -16,12 +16,15 @@ wiki_link:
   - Concepts/Business+Strategy
 points: 18
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4ada5e99c6672d7471633c28ee7b5bbc348c74c4e8c34eabd74f64067dc9e49d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a47fa2cc0541e82e41d44641e8fbb856e08e432a4c1108c0d8ff42d2b1dd813a
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 28, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 48-55 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+    - "SOA, CP 311 curated past exam workbook, tabs S23 Q2(j)(k) and S23 - 2(j)(k) Solution, sha256:971627d931c22476a8f4262e3e7c1327f355c87ce5861b4bf84dcf955a975aa2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2023s-q2.md
@@ -39,10 +42,9 @@ Darwin is considering three acquisition targets (I – III) to increase firm val
 
 I. ABC
 
-| | |
-|---|---|
-| II. | XYZ |
-| III. | Yolo |
+II. XYZ
+
+III. Yolo
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S23 Q2(j)(k)*.
 
@@ -172,16 +174,16 @@ Propose one way Darwin's acquisition of Snappy could increase the value of the c
 
 ### Explanation
 
-Propose one way Darwin's acquisition of Snappy could increase the value of the combined firm through value of control. Justify your answer. Commentary on Question:
-
-Candidates did well on this part. There are many ways to change Snappy's operation and thereby add value. Below are some examples that received full marks.
-
 Value of control - change the way Snappy is operated
 
 - Make the executive team more balanced by adding more technical staff as the current team only has sales and marketing background
 - De-risk the pricing process by lessening influence from marketing
 - De-risk the underwriting process by giving more control the automated underwriting (depending on regulatory impacts)
 - Redeploy investment from bonds (majority of Snappy's assets) into higher yield assets
+
+### Examiner Report
+
+Candidates did well on this part. There are many ways to change Snappy's operation and thereby add value. Below are some examples that received full marks.
 
 ## Part f (1 point)
 
@@ -190,24 +192,15 @@ Propose one way Darwin's acquisition of Snappy could increase the value of the c
 ### Explanation
 
 - Economies of scale
-
-○ Same lines of business (whole life, level term)
-
-○ Aligns with Darwin's cost reduction program
+  - Same lines of business (whole life, level term)
+  - Aligns with Darwin's cost reduction program
 
 - Economies of scope / Combination of different functional strengths (transfer of corporate level core competencies)
-
-○ Snappy's digital distribution platform and modernized systems will help implement Darwin's digital distribution plan and improve underdeveloped manual admin system
-
-○ Snappy's combination of AI and Simplified Underwriting is a competitive advantage that can enhance overall sales
-
-○ Lack of capital is a limiting factor for Snappy. The combined entity would allow for higher sales capacity
-
-○ Darwin's well established and experienced actuarial team will complement Snappy's lack of expertise in modeling and financial projections
-
-○ Darwin has a formal risk management function and will help improve
-
-Snappy's risk mitigation strategies
+  - Snappy's digital distribution platform and modernized systems will help implement Darwin's digital distribution plan and improve underdeveloped manual admin system
+  - Snappy's combination of AI and Simplified Underwriting is a competitive advantage that can enhance overall sales
+  - Lack of capital is a limiting factor for Snappy. The combined entity would allow for higher sales capacity
+  - Darwin's well established and experienced actuarial team will complement Snappy's lack of expertise in modeling and financial projections
+  - Darwin has a formal risk management function and will help improve Snappy's risk mitigation strategies
 
 ### Examiner Report
 
@@ -220,16 +213,12 @@ Propose one way Darwin's acquisition of Snappy could increase the value of the c
 ### Explanation
 
 - Cash slack - combination of a firm with excess cash and a firm with high growth
-
-○ Darwin has \$210m cash and Snappy is capital strained
-
-○ Darwin is a larger established insurer and Snappy is new and growing fast
+  - Darwin has \$210m cash and Snappy is capital strained
+  - Darwin is a larger established insurer and Snappy is new and growing fast
 
 - Debt capacity increases compared to individual firms
-
-○ Snappy's earnings have been very volatile in the last 4 years.
-
-○ The combined firm will have steadier and more predictable cash flows.
+  - Snappy's earnings have been very volatile in the last 4 years.
+  - The combined firm will have steadier and more predictable cash flows.
 
 ### Examiner Report
 

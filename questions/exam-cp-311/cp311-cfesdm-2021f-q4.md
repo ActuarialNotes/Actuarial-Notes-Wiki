@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Value+Creation
 points: 22
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b36af616e4284ae8ed8d1ee035b9277cfd3e2778029eb1a4524f32a064b1993e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2ab47b78762db6c6175328db3ab9c74ee733ede5af17f0df0836e4d39177041c
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 60, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 100-103 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021f-q4.md
@@ -51,7 +53,9 @@ Alexis Marino, Darwin's CFO, has been asked to prepare financial information on 
 
 (ii) There are legal and political obstacles in different countries that make cross-border acquisitions more risky.
 
-(iii) Too much diversification (geographic): the scope created by additional amounts of diversification often causes managers to rely on financial rather than strategic controls to evaluate business units' performance, rather than a true understanding of the business. For new regulation and a new portfolio of insurance products, ABC senior management will focus on short-term investments rather than long-term investments Relying on acquisitions (instead of internal development): This results in the ability to innovate decreasing and causing a need for acquisitions to compete.
+(iii) Too much diversification (geographic): the scope created by additional amounts of diversification often causes managers to rely on financial rather than strategic controls to evaluate business units' performance, rather than a true understanding of the business. For new regulation and a new portfolio of insurance products, ABC senior management will focus on short-term investments rather than long-term investments
+
+Relying on acquisitions (instead of internal development): This results in the ability to innovate decreasing and causing a need for acquisitions to compete.
 
 Becoming too large: size can also increase the complexity of the managerial challenge and create diseconomies of scope - not enough economic benefit to outweigh the costs of managing the more complex organization. Because ABC Life's management has a relatively simple product suite and regional scope, the increased complexity that Darwin brings to the organization will reduce or eliminate any economies of scale that could be achieved.
 
@@ -83,15 +87,9 @@ Independent analysts determine Darwin's optimal value is \$1.4 billion.
 
 (i) If control premium is 0%, this implies that the target company is optimally managed and the acquiring company cannot increase value through change in management.
 
-(ii)
+(ii) Existing assets may be are poorly managed → Darwin's margins are low (per case study), but QRS may have sufficient returns to have excess cash to invest and expand.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-1.png)
-
-low (per case study), but QRS may have sufficient returns to have excess cash to invest and expand.
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-2.png)
-
-reduce debt load.
+Management is overusing debt → Per case study. ABC has cash to reduce debt load.
 
 (iii) Control Premium = Optimal value / Fair Market Value – 100%
 
@@ -101,25 +99,15 @@ reduce debt load.
 
 (v) Increase growth from new investments
 
-In 2013 the company expanded annuity distribution into financial institutions. It aims to add major new outlets, penetrate existing outlets,
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-3.png)
-
-Increase firm value.
+In 2013 the company expanded annuity distribution into financial institutions. It aims to add major new outlets, penetrate existing outlets, and expand the agency distribution by 2 - 3 regional offices per year. → Increase firm value.
 
 Lengthening the high growth period
 
-Darwin has invested in technology and staff to service both the customer and distribution channels and established a team so that a client service representative answers the phone within four rings 95% of the time. This attention on customer and distribution sets the company apart from its peer
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-4.png)
-
-firm value.
+Darwin has invested in technology and staff to service both the customer and distribution channels and established a team so that a client service representative answers the phone within four rings 95% of the time. This attention on customer and distribution sets the company apart from its peer group and supports an aggressive organic growth strategy. → Increase firm value.
 
 Increase efficiency in usage of existing assets
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-5.png)
-
-Decrease firm value.
+Unfavourably high leverage, expenses, operating income margin. → Decrease firm value.
 
 ## Part c (4 points)
 
@@ -137,29 +125,13 @@ Explain the cognitive bias in each statement and its potential risks in decision
 
 ### Explanation
 
-(i)
+(i) Optimism bias → it is assumed that there will be at least as much value in the technology applied in Darwin's region as it is in QRS'.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-6.png)
+(ii) Recency bias → more weight is being placed on evidence that confirms previously made claim rather than looking at a complete picture.
 
-the technology applied in Darwin's region as it is in QRS'.
+(iii) Anchoring bias → Too much reliance is being put on the first piece of information being presented.
 
-(ii)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-7.png)
-
-previously made claim rather than looking at a complete picture.
-
-(iii)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-8.png)
-
-information being presented.
-
-(iv)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2021f-q4-9.png)
-
-risk and complexity of the merger, there is still confidence that growth targets can be hit.
+(iv) Overconfidence bias → The statement shows that despite the increased risk and complexity of the merger, there is still confidence that growth targets can be hit.
 
 ## Part d (2 points)
 

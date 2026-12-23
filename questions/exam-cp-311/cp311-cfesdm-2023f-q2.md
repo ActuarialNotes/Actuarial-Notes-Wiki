@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Value+Creation
 points: 10.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8cc6c5015c68a47dbf9186a2b4e4970af7c0a0073e15f850cf80fae5616c52d8
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0379bfc8dd0f7ced29d2aea1fcca293a22354068b982c3b0449dfd5e082d34b0
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 20, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 33-35 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+    - "SOA, CP 311 curated past exam workbook, tabs F23 Q2 (a)(b) and F23 - 2(a)(b) Sol - calcs, sha256:971627d931c22476a8f4262e3e7c1327f355c87ce5861b4bf84dcf955a975aa2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2023f-q2.md
@@ -56,53 +59,35 @@ Select assumptions are in the table below.
 
 ### Explanation
 
-From the SOA's solutions workbook, tab *F23 - 2(a)(b) Sol - case study*:
+From [the SOA's workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *F23 - 2(a)(b) Sol - calcs*, in \$000s:
 
-Summary of Operations (in 000s)
+(i) Snappy
 
-| Balance Sheet (in 000s) |  |  |  |  |
+| Year | EBIT(1 - T) | Reinvestment (40%) | FCFF | Present value |
 |---|---|---|---|---|
-|  | 2022 | 2021 | 2020 | 2019 |
-| Assets |  |  |  |  |
+| 1 | 3,050.2 | 1,220.1 | 1,830.1 | 1,694.9 |
+| 2 | 3,280.8 | 1,312.3 | 1,968.5 | 1,688.3 |
+| 3 | 3,528.9 | 1,411.6 | 2,117.4 | 1,681.8 |
+| 4 | 3,795.8 | 1,518.3 | 2,277.5 | 1,675.3 |
+| 5 | 4,082.8 | 1,633.1 | 2,449.7 | 1,668.8 |
 
-2022 · 2021 · 2020 · 2019
+- Terminal year: EBIT(1 - T) 4,256.4, reinvestment 53.54%, FCFF 1,977.5
+- Terminal value: 1,977.5 / (7.98% - 4.25%) = 53,016.2, with a present value of 36,115.4
+- Value of Snappy: 44,524.3
 
-| Premiums | 11,141 | 6,267 | 8,356 | 4,700 |
+(ii) Snarky
+
+| Year | EBIT(1 - T) | Reinvestment (50%) | FCFF | Present value |
 |---|---|---|---|---|
-| Net investment income | 1,765 | 1,165 | 769 | 507 |
-| Total Revenues | 12,906 | 7,432 | 9,125 | 5,207 |
+| 1 | 421.9 | 210.9 | 210.9 | 194.7 |
+| 2 | 474.6 | 237.3 | 237.3 | 202.2 |
+| 3 | 533.9 | 267.0 | 267.0 | 209.9 |
+| 4 | 600.7 | 300.3 | 300.3 | 218.0 |
+| 5 | 675.8 | 337.9 | 337.9 | 226.4 |
 
-| Bonds | 29,187 | 24,213 | 20,894 | 18,489 |
-|---|---|---|---|---|
-| Cash | 1,410 | 1,692 | 1,949 | 2,180 |
-
-Furniture and Equipment · 126 · 130 · 117 · 105
-
-| Death Benefits | 1,847 | 1,478 | 1,182 | 946 |
-|---|---|---|---|---|
-| Surrender Benefits | 567 | 510 | 459 | 413 |
-| Increase in Reserves | 4,561 | 3,013 | 2,158 | 1,539 |
-| Total Benefits | 6,975 | 5,001 | 3,799 | 2,898 |
-
-Total Assets · 30,723 · 26,036 · 22,960 · 20,774
-
-Liabilities
-
-| Sales Expenses | 623 | 555 | 263 | 263 |
-|---|---|---|---|---|
-| General Insurance Expenses | 1,110 | 1,063 | 681 | 681 |
-| Insurance Taxes, Licenses, and Fees | 417 | 334 | 267 | 214 |
-| Total Expenses | 2,150 | 1,952 | 1,211 | 1,158 |
-
-Statutory Reserves · 28,447 · 23,886 · 20,873 · 18,715
-
-Surplus · 2,276 · 2,150 · 2,087 · 2,059
-
-| Net Gain from Operations before FIT | 3,781 | 479 | 4,115 | 1,151 |
-|---|---|---|---|---|
-| Federal Income Tax | 945 | 120 | 1,029 | 288 |
-| Net Income | 2,836 | 359 | 3,086 | 863 |
-|  | 33% | 33% | 33% | 33% |
+- Terminal year: EBIT(1 - T) 704.5, reinvestment 51.21%, FCFF 343.7
+- Terminal value: 343.7 / (8.34% - 4.25%) = 8,403.8, with a present value of 5,630.3
+- Value of Snarky: 6,681.5
 
 ### Examiner Report
 
@@ -122,6 +107,12 @@ Assume the following.
 - The Reinvestment Rate for 5 years is 41.2%.
 - Snarky will not agree to be acquired for less than \$10 million.
 
+The exam workbook, tab *F23 Q2 (a)(b)*, adds:
+
+- Pre-tax cost of debt: 5%
+- Risk-free rate: 4.5%
+- Risk premium: 4%
+
 (i) Calculate the value of the synergy. Show your work.
 
 (ii) Calculate an additional financial metric to evaluate Snappy's acquisition of Snarky. Justify your answer.
@@ -130,7 +121,11 @@ Assume the following.
 
 ### Explanation
 
-Model solution for part (i) is included in Excel workbook.
+(i) From [the SOA's workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *F23 - 2(a)(b) Sol - calcs*, in \$000s:
+
+- Combined firm with synergy, valued on the cash flows of the combined EBIT of 4,581: 64,273.4
+- Combined firm without synergy: 44,524.3 + 6,681.5 = 51,205.8
+- Value of synergy: 64,273.4 - 51,205.8 = 13,067.6
 
 (ii) Additional metric: Return On Capital. ROC is a good metric for executive performance as it is an useful measure of how efficiently a company is using its capital to generate profits
 
@@ -142,6 +137,9 @@ In the acquisition of Snarky, ROC increases with the combined firm.
 (iii) Recommendation: Acquire Snarky
 
 The synergy calculated in part (i) is positive, however Snappy needs to ensure that not all of the synergy value will be given to Snarky (i.e. needs to retain some synergy value by reducing the purchase price). The increased ROC reaffirms the recommendation.
+
+> [!note] Editor's note
+> In (i), the SOA discounts the combined firm's cash flows at 8.34%, Snarky's cost of capital, but uses the combined firm's 7.35% in the terminal value. Using 7.35% throughout makes the synergy about \$15.9 million instead of \$13.1 million. In (ii), 7.31% and 7.35% are costs of capital, not returns on capital. After tax, the return on capital is 3,781(0.75) / 15,000 = 18.9% for Snappy and 4,581(0.75) / 16,500 = 20.8% for the combined firm. The recommendation in (iii) still holds.
 
 ### Examiner Report
 

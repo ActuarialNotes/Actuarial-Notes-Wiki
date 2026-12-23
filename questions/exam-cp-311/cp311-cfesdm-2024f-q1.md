@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Value+Measure
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:44b35fa93ee23979dc30b569db68aabfdabf284b6d1fd4274d52026018958a5e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e6badcc802a3d7b1dee425756ff50ddc1232a647414351100f6bd7521bbf3391
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 3, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 3-6 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2024f-q1.md
@@ -66,11 +68,7 @@ BJA is considering selling BJT. An automobile company, Motors Inc., is intereste
 
 (i) Financial synergy: Tax benefit. BJT has branches in Canada with lower tax rate. Tax benefit from increasing debt capacity. Both firms have positive earnings and stable net income based on the past 3 year's exhibit. This makes their combined report have an even more stable earnings which allows BJA to borrow more if BJA plans to. And this would create a tax benefit for BJA.
 
-(ii) Operating synergy: Improve cost-efficiency: BJA can have tires directly
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp311-cfesdm-2024f-q1-1.png)
-
-eliminated from the value chain.
+(ii) Operating synergy: Improve cost-efficiency: BJA can have tires directly from BJT rather than shopping at different providers. → mark-up is eliminated from the value chain.
 
 (iii) Financial synergy: BJT has positive cash and cash equivalents in 2023, and a combination of a firm with excess cash can and a firm with high-return projects (buyer's fuel-efficient car project) can yield a payoff in terms of higher value for the combined firm.
 

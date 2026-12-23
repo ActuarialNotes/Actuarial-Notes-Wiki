@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Decision+Analysis
 points: 20
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6d9fe4dda671ccac613dacfd4d1939011faea4a1b6e2ca3a4c561ce1b9a5cb06
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:25af8b069bcf2eec99fe3900b776dc914ffdc43e89ca929376609317df8e45ed
+  sources:
+    - "SOA, CP 311 Curated Past Exam Questions, p. 15, sha256:fea92d911a4f1c5a91865eaf72c9c2a0215a3edbb4c17f7a27f5991e9c116402 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf"
+    - "SOA, CP 311 Curated Past Exam Solutions, pp. 26-29 of the file, sha256:b1f5e105659cf4f39462b3320053a1dfb793f932d4b3a2edfbceffe45728308f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf"
+    - "SOA, CP 311 curated past exam workbook, tabs S24 Q3(a) and S24 - 3(a) Solution, sha256:971627d931c22476a8f4262e3e7c1327f355c87ce5861b4bf84dcf955a975aa2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2024s-q3.md
@@ -36,11 +39,18 @@ A 100-day simulation model will be constructed using the following information. 
 
 | | Input | Original | New |
 |---|---|---|---|
-| N | Flights (per day) | 1 | 0,1,2, or 3 N (Flights) Binomial Probability 50% Number 3.0 |
-| P | Price per flight | \$1,000 | P (Price) Normal μ \$1010 σ 200 |
+| N | Flights (per day) | 1 | 0, 1, 2, or 3. N (Flights) is binomial: probability 50%, number 3.0 |
+| P | Price per flight | \$1,000 | P (Price) is normal: μ \$1010, σ 200 |
 | R | Total revenues (per day) | \$1,000 | N x P |
-| C | Cost (per day) | \$800 | C (Cost) N \$800 0 \$800 1 \$1,550 2 \$2,300 3 |
+| C | Cost (per day) | \$800 | Depends on N, as in the table below |
 | I | Income (per day) | \$200 | R - C |
+
+| N (flights) | C (cost) |
+|---|---|
+| 0 | \$800 |
+| 1 | \$800 |
+| 2 | \$1,550 |
+| 3 | \$2,300 |
 
 It is assumed that each variable is independent with no additional impacts on supply and demand.
 
@@ -57,6 +67,12 @@ Complete the 100-day simulation model template provided in the exam Excel File t
 (iii) Calculate the probability that SEA will lose money on the new route on any given day. Show your work.
 
 ### Explanation
+
+(i) Expected income over 100 days: original route 20,000; new route 25,000.70.
+
+(ii) Probability that the new route earns more than the original route on a given day: 53%.
+
+(iii) Probability that SEA loses money on the new route on a given day: 20%.
 
 The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-excel.xlsx), tab *S24 - 3(a) Solution*.
 

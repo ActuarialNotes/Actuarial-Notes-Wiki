@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a889d94269840b23112657782619c753c1b9dea47623550c4b65d52b746613fc
+  content_hash: sha256:023de7fb8ee9ae369a2ee24759bb9d4a2708b3bd4a29305e00b693011507a057
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for CP-351, all pages, sha256:1064f311cfb7c1ae88c5fd045edb5c776c9ccbf8b7538da0d64d63b0df4755d5 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-351/2026-2027-cp-351-syllabus.pdf"
   open_findings: 0
@@ -57,6 +57,7 @@ verification:
 >
 > 1. Demonstrate an understanding of various [[Risk Identification|risk identification]] tools
 > 2. Evaluate a company’s or a portfolio’s exposures to various risks
+>    - *Key concepts:* [[Interest Rate Risk]], [[Duration]], [[Convexity]]
 > 3. Understand measures of [[Regulatory Capital|regulatory capital]] adequacy for life insurance companies in various jurisdictions
 > 4. Evaluate the difficulties of investing for [[Long-Tail Liability|long-tail liabilities]] (i.e. beyond 30 years) such as [[Inflation|inflation]] and [[Longevity Risk|longevity]]
 >

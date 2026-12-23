@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2c9dab3f8592244dae7927ddd7a08e8df63347037e279e8b2aaeee47d751bc00
+  content_hash: sha256:cc6d5d756ef5641c50a9bd43511511689efe59026adb096df5ff948cdc15470a
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GI-101, all pages, sha256:deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-101/2026-2027-gi-101-syllabus.pdf"
   open_findings: 0
@@ -31,18 +31,22 @@ verification:
 >
 > 1. Identify sources of [[Professional Responsibilities of the Actuary|professionalism requirements]] and good practice
 > 2. Demonstrate knowledge of good practice related to actuarial work
+>    - *Key concepts:* [[Professional Responsibilities of the Actuary]]
 > 3. Use the [[Actuarial Control Cycle|actuarial control cycle]] to frame actuarial work
 > 4. Understand the components of [[Ultimate Loss|ultimate values]]
 > 5. Explain how estimates of ultimate values are used
 >    - *Key concepts:* [[Reserve]], [[Ratemaking]]
 > 6. Demonstrate the importance of understanding key terminology and interrelationships
 > 7. Identify different types of data used for actuarial work
+>    - *Key concepts:* [[Information Gathering]]
 > 8. Explain the responsibilities of the actuary related to data
 >    - *Key concepts:* [[Data Quality]]
 > 9. Describe how and why data are segregated and aggregated
 >    - *Key concepts:* [[Homogeneity]]
 > 10. Describe qualitative information required for actuarial work
+>    - *Key concepts:* [[Information Gathering]]
 > 11. Understand the sources of data and information for actuarial work
+>    - *Key concepts:* [[Information Gathering]]
 > 12. Understand [[Credibility|credibility]] as used for actuarial work
 > 13. Explain the application of [[Trend|trend]] adjustments in actuarial work
 > 14. Illustrate the types of [[Trend|trend]] that influence the future cost of claims, expenses, and premiums
@@ -87,7 +91,9 @@ verification:
 > 9. Adjust [[Development Triangle|data triangles]] for changes in the adequacy of [[Case Reserves|case estimates]] or changes in the rate of [[Settlement Rate|claim settlement]] using a [[Berquist-Sherman Method|Berquist-Sherman]] data adjustment
 > 10. Estimate ultimate claims using the appropriate [[Berquist-Sherman Method|Berquist-Sherman]] data adjustments
 > 11. Explain the effect of changing conditions on the projection methods cited in (e)
+>    - *Key concepts:* [[Chain Ladder Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Frequency-Severity Method]], [[Berquist-Sherman Method]]
 > 12. Assess the appropriateness of the projection methods cited in (e) in varying circumstances
+>    - *Key concepts:* [[Chain Ladder Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Frequency-Severity Method]], [[Berquist-Sherman Method]]
 > 13. Evaluate and justify selections of [[Ultimate Loss|ultimate values]] based on the methods cited in (e)
 >
 > **Readings:**
@@ -141,6 +147,7 @@ verification:
 > The candidate will be able to define an approach for actuarial analyses supporting [[Financial Reporting|financial reporting]] and [[Ratemaking|ratemaking]] analyses under various real-life scenarios. The candidates will be able to define [[Self-Insurance Funding|funding requirements]] for self-insurers.
 >
 > 1. Identify data and information requirements
+>    - *Key concepts:* [[Information Gathering]]
 > 2. [[Data Diagnostic Analysis|Conduct investigative testing]]
 > 3. Choose projection methods to estimate ultimate values
 >    - *Key concepts:* [[Chain Ladder Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Frequency-Severity Method]]

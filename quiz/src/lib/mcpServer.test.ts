@@ -479,9 +479,12 @@ describe('the connector over the real vault', async () => {
 
   it('resolves every syllabus concept that has a page', async () => {
     const pages = new Set(kb.docs.filter(d => d.kind === 'concept').map(d => d.title.toLowerCase()))
+    // The lookup takes only the name, so a concept on several exams is looked up once.
+    const seen = new Set<string>()
     for (const exam of kb.exams) {
       for (const name of exam.objectives.flatMap(o => o.concepts)) {
-        if (!pages.has(name.toLowerCase())) continue
+        if (!pages.has(name.toLowerCase()) || seen.has(name)) continue
+        seen.add(name)
         const out = await run('get_concept', { name })
         expect(out.isError, `${exam.key}: ${name}`).toBeFalsy()
       }

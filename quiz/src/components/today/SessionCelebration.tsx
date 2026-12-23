@@ -71,7 +71,7 @@ export function SessionCelebration({
             <CheckMark className="session-done-pop h-16 w-16 text-foreground" />
           </span>
           <div className="space-y-1.5">
-            <PopupTitle id="session-done-title">Today's session is done</PopupTitle>
+            <PopupTitle id="session-done-title">You finished today's session</PopupTitle>
             <p className="text-[15px]">{finishedSummary(view.steps)}</p>
           </div>
         </div>

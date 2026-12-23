@@ -86,14 +86,14 @@ describe('what the reader sees', () => {
 
   it('writes the notice', () => {
     expect(extensionNotice(ext())).toEqual({
-      title: 'Your Pro now runs to February 15, 2027.',
+      title: 'You have Pro until February 15, 2027',
       lines: [
-        'We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027. You can see the expiry date any time in Settings.',
+        'We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027. You can check the date any time in Settings.',
         'Thank you for your support.',
       ],
     })
     expect(extensionNotice(ext({ exam_id: null, sitting_start: null, sitting_end: null })).lines[0])
-      .toBe('We’ve extended your Actuarial Notes Pro. You can see the expiry date any time in Settings.')
+      .toBe('We’ve extended your Actuarial Notes Pro. You can check the date any time in Settings.')
     expect(extensionSheetLine(ext())).toBe(
       'We’ve extended your Actuarial Notes Pro to cover your Exam FM sitting, February 4 to 15, 2027. It doesn’t renew, and you won’t be charged.')
   })

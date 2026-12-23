@@ -19,6 +19,9 @@ a little dry, never selling harder than the thing deserves. Short, ordinary word
 not "leverage"); contractions are fine; vary the rhythm, since three sentences of one length
 and shape read as generated; and it is allowed to be modest.
 
+It speaks to the reader directly: "you" is the subject wherever it can be, and "we" is what
+Actuarial Notes did.
+
 The voice never changes. The **tone** moves with what the reader is doing, as Mailchimp's
 and Material's guides set it ([Sources](#sources)):
 
@@ -68,7 +71,8 @@ and Material's guides set it ([Sources](#sources)):
     analyzing; decided 2026-11-29).
 14. **When you explain a rule, tell the reader what they can do.** Make "you" the subject, not
     the rule, the score or "it". "You can only go up one level a day" beats "a concept moves up
-    one level a day at most".
+    one level a day at most". The same goes for news and status: "You have 30 days until Exam P"
+    beats "Exam P is 30 days away" (the maintainer, 2026-12-22; `docs/communications.md` §4.3).
 15. **Answer first, then the reason.** The title or first sentence is what the reader wanted to
     know ("Ratemaking can reach Level 2 tomorrow"). A title that repeats their question ("Why
     Ratemaking won't level up") makes them read on for it.

@@ -517,6 +517,19 @@ before touching that area**:
   readers who block it). The team's emails and devices are a private config
   (`USAGE_REPORT_CONFIG` or the git-ignored `config.local.json`), never committed; outputs go
   to the git-ignored `usage-reports/`. Read before answering any question about usage.
+- `docs/communications-report.md` — the **communications report**: the email the app sends, by
+  type and by who got it, and the feedback and content reports readers send back
+  (`scripts/usage_report/comms.py`, the usage report's config and privacy rules). Sign-up mail
+  and the daily plan have no send log, so they are counted from Gmail message IDs (`--mail`).
+- `docs/communications.md` — **the communications guide**: the overview of how the app speaks to a
+  reader — voice, which channel a message goes in, tone by situation, phrases, the email standard
+  (rules, one template, each email's words), recorded speech, and the type scale on screen and in
+  email. It links to the detail docs and each wins on its own subject; what isn't built yet is
+  marked **Proposed** and listed in its §9. **Every email is drawn by one template**
+  (`supabase/functions/_shared/emailTemplate.ts`, each function's words in its `email.ts`, held by
+  `quiz/src/lib/emailTemplate.test.ts`); Supabase Auth's two are its output in `supabase/templates/`,
+  set in the auth settings by hand. Read before writing an email, a recorded line or a new
+  kind of message.
 - `docs/writing-style.md` — **writing for readers**: the one set of rules for every reader-facing
   word (true to the code or the source, one name per thing, no code words, say it once, and the
   table of tells to cut), written from the UI copy review (`docs/ui-copy-review.md`). Every

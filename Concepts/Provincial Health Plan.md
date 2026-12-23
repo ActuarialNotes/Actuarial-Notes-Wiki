@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9ea919566398d02da4238fa5b2fb064b099938b929f69616a54e4f04ed680538
+  content_hash: sha256:7314dc64f26ae103cd4c6a7fc77f8d34eeffffe47390d70bf00e6274e4179256
   sources: []
   open_findings: 0
   open_critical: 0
@@ -33,13 +33,13 @@ Each province designs and runs its own plan. To receive full federal funding, th
 
 ## Eligibility
 
-A resident must be a Canadian citizen or have immigration status, make their home in the province, and register. The provinces differ on waiting periods and days of presence. These were the rules in the SOA's Spring 2024 solution:
+A resident must be a Canadian citizen or have immigration status, make their home in the province, and register. The provinces differ on waiting periods and days of presence. These are the rules in the SOA's Spring 2024 solution, except that the solution still gives Ontario the three-month wait it removed in 2020:
 
 | Province | New resident from another province | Minimum presence |
 | :--- | :--- | :--- |
 | British Columbia | First day of the third month after arrival | 6 months in a calendar year |
 | Quebec | First day of the third month after arrival | 182 days in a calendar year |
-| Ontario | First day of the third month after arrival | 153 days in any 12-month period |
+| Ontario | None since March 19, 2020 | 153 days in any 12-month period |
 
 > [!example]- Which province covers this employee's emergency surgery? {Example}
 > An employee moves permanently from British Columbia to Quebec on January 10. In February she has emergency surgery in a Montreal hospital.

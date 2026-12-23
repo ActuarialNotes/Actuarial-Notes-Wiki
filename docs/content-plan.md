@@ -589,6 +589,32 @@ re-found, before another page changes shape. Then, when asked, the other exams' 
 rule 13. The 14 broken pages each need a full write and a first full fact check, the most expensive
 per page. Exams 7 and 9's pages are long and carry the most quotes (*Retrospective Rating* 33
 distinct sentences, *Expense Provisions* 32), so they are converted last.
+### 3.3b Writing the missing concept pages (C23)
+
+Asked for by the maintainer on 23 Dec 2026: content for every exam that lacks it, the study guides
+fact checked first.
+
+**The study guides.** All 84 were compared with the documents the SOA, CAS and CIA post on 23 Dec
+(`syllabus_watch.py`, `docs/syllabus-pipeline.md`). Thirteen had changed or were wrong and are
+updated; 6U was re-transcribed in full from its Spring 2027 outline. The rest already matched.
+
+**The gap.** 932 concepts linked by the 84 guides had no page; 697 of them are on the CIA's pages only.
+Counting pages an exam at a time hides how unevenly they fall: `find_concept_gaps.py --finish` orders
+the guides so that each step needs the fewest new pages.
+
+| Wave | New pages | Guides whose every link then lands on a page | What is in it |
+|---|---:|---:|---|
+| **1** | 34 | 15 | 6U, 6T, COP, APC, FAC, VEE-MS, GI-101, GI-201, GI-301, CP-312, CP-351, GH-201U, ILA-101, ILA-201I, ILA-201U |
+| **2** | 73 | 13 more (28) | ASF, PAF, VEE-AF, CFE-201, CP-321, CP-341, GH-101, GH-201C, GH-301, GI-302, INV-101, RET-201, and F2PC on the way |
+| **3** | 197 | 14 more (42) | RET-101, RET-301, CFE-101, CP-311, FAP, 6I, DMAC, VEE-ECON, and the first CIA pages (F1ILA, F1PC, F2ILA, F2GB, F3GB, ACIA-M2) |
+| **4** | 628 | 23 more (65) | The CIA's modules, Capstone and FCIA exams, and INV-201 |
+
+Each page is written from a document opened that day, in the standard shape, and checked by a
+different agent. Wave 1's sizing is the guide for the rest.
+
+**The banks** follow C22's order (§3.5): 6U first, whose 372 questions are converted and 244 still to
+check, and which has 32 concepts no question tests; then the SOA's curated sets for the FSA courses.
+
 ### 3.4 The syllabus pipeline
 
 From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and V3's findings:

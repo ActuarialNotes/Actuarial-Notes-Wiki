@@ -290,7 +290,9 @@ before touching that area**:
   the FCIA syllabi list no readings. The linker's links are then curated by hand: a re-render
   keeps a line's links while its words are unchanged, and `scripts/syllabus_plain.json`
   (`syllabus_plain.py list` / `record`) holds, per exam, the phrases read and left plain, which
-  the lint stops asking about (its "Curating the links"). Read
+  the lint stops asking about (its "Curating the links"). `scripts/syllabus_watch.py` compares every
+  exam page with the syllabus its body posts today (CAS overwrites its outlines in place), and
+  `.syllabus/seen.json` lists the documents read and found to change nothing. Read
   before touching `scripts/syllabus_*.py` or regenerating a page for a new sitting.
 - `docs/validation-agent.md` — the VALIDATE agent (`.claude/agents/validate.md`, `/validate`):
   how a sweep picks its batch, what context it loads (the *complete* prior log — that is the
@@ -315,7 +317,8 @@ before touching that area**:
   and the wrong country; the clean-up round's limits; never cite an unauthorized copy), where
   every exam stands, every open content item by workstream, the **phases** they are done in
   (1: ready means ready; 2: the converter, then the beta exams; 3: the SOA ASA prelims; 4: the
-  rest), the content decisions, and the campaign records (the DISC redesign — one page per
+  rest), the missing concept pages in waves (its §3.3b; `find_concept_gaps.py --finish` orders the
+  study guides by the fewest pages left to write), the content decisions, and the campaign records (the DISC redesign — one page per
   lettered section, written from the primary documents the course teaches — and Exam 7).
   `publication_readiness.py --hold` (CI, `content-validation.yml`) fails a PR that costs a
   `ready` exam a structural gate (G2, G3, G6) and warns on the rest. Run

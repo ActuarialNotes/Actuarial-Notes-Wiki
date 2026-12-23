@@ -128,6 +128,7 @@ export const TRACKS: Track[] = [
         label: 'SOA Fellowship Exams',
         items: [
           { id: 'FSA-CP312', name: 'CP 312', color: 'orange' },
+          { id: 'FSA-CP321', name: 'CP 321', color: 'orange' },
           { id: 'FSA-CP341', name: 'CP 341', color: 'orange' },
           { id: 'FSA-CP351', name: 'CP 351', color: 'orange' },
           { id: 'FSA-GH101', name: 'GH 101', color: 'green' },

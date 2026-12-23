@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { companions, parseStrength, pickFocus, TOP_GRACE, type BlockBox } from './spotlight'
+import { companions, parseStrength, pickFocus, spokenBlock, TOP_GRACE, type BlockBox } from './spotlight'
 
 const box = (top: number, bottom: number, candidate = true): BlockBox => ({ top, bottom, candidate })
 const view = { edge: 50, viewBottom: 800, pinned: null }
@@ -78,6 +78,20 @@ describe('companions', () => {
     expect(companions(['heading', 'block', 'block'], 2)).toEqual([0])
     expect(companions(['block'], 0)).toEqual([])
     expect(companions(['block'], -1)).toEqual([])
+  })
+})
+
+describe('spokenBlock', () => {
+  const blocks = [[], [0, 1, 2], [3], [4, 5]]
+
+  it('follows the word Listen is reading', () => {
+    expect(spokenBlock(blocks, 1, false)).toBe(1)
+    expect(spokenBlock(blocks, 5, false)).toBe(3)
+  })
+
+  it('waits on the first block with words, and lifts the dimming at the end', () => {
+    expect(spokenBlock(blocks, null, false)).toBe(1)
+    expect(spokenBlock(blocks, null, true)).toBe(-1)
   })
 })
 

@@ -368,7 +368,7 @@ export function ConceptPagePanel({
         )}
         {content !== null && (
           listenView ? (
-            <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} />
+            <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} spotlight={entry.kind === 'concept'} />
           ) : (
             <>
               {/* The concept's figure leads the page — see ConceptImageBanner. */}

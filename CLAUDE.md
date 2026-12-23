@@ -1814,7 +1814,8 @@ Other important `lib/` modules:
   default, kept in the browser. The block in focus is the first whose top shows under the page's
   top edge (the header, or a pinned section heading), with 12px of grace; a clicked or tapped
   block holds the focus while it is on screen; with a mouse the block under the pointer is in
-  focus, until a scroll hands it back to the top block (scrolling never lifts the dimming). The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
+  focus, until a scroll hands it back to the top block (scrolling never lifts the dimming). In Listen the voice leads:
+  the block being read aloud is in focus (`spokenBlock`, `ListenView`'s `spotlight` prop). The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
   blocks (`data-spotlight`), through `WikiArticle`'s `spotlight` / `spotlightScroll` props, and
   `.spotlight` in `index.css` dims them (headings by colour, since a pinned one has a background).
 - `routeScrollMemory.ts` — **the reader's place** across pages: `PaperRouter` records the

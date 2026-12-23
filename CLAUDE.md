@@ -2554,7 +2554,7 @@ compile — don't "clean up" the flagged code as dead.
   projects, so the SOA publishes nothing to convert into a bank),
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
-  thirteen Fall 2013–Fall 2019 Exam 6-Canada papers, 394 questions — `exam-6u` (the CAS's
+  fourteen Fall 2012–Fall 2019 Exam 6-Canada papers, 431 questions (Fall 2012's 37 unverified) — `exam-6u` (the CAS's
   Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
   fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
   workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, two of them Canadian and so in `exam-6c`;

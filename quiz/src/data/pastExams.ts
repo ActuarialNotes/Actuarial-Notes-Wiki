@@ -85,8 +85,9 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   { exam: 'Exam 5', year: 2011, session: 'Fall' },
   { exam: 'Exam 5', year: 2011, session: 'Spring' },
 
-  // ── CAS Exam 6C ─── Exam 6-Canada. Released papers run from Fall 2013, the
-  //    first on casact.org's list, to Fall 2019 — sat twice a year from 2014 ──
+  // ── CAS Exam 6C ─── Exam 6-Canada. Released papers run from Fall
+  //    2012 (linked only from the Examiners' Reports page) and Fall 2013 to
+  //    Fall 2019, sat twice a year from 2014 ──
   { exam: 'Exam 6C', year: 2019, session: 'Fall' },
   { exam: 'Exam 6C', year: 2019, session: 'Spring' },
   { exam: 'Exam 6C', year: 2018, session: 'Fall' },
@@ -100,6 +101,7 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   { exam: 'Exam 6C', year: 2014, session: 'Fall' },
   { exam: 'Exam 6C', year: 2014, session: 'Spring' },
   { exam: 'Exam 6C', year: 2013, session: 'Fall' },
+  { exam: 'Exam 6C', year: 2012, session: 'Fall' },
 
   // ── CAS Exam 6U ─── Exam 6-United States. Released papers run from Fall
   //    2012 (linked only from the Examiners' Reports page) and Fall 2013 to

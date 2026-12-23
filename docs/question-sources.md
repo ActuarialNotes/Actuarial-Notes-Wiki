@@ -269,7 +269,7 @@ One batch, since they share the reader:
 - **Exams 5, 6C, 7, 8, 9**: the practice-item workbooks into the existing banks, as undated
   questions (the CAS names a range of sittings, not one), ids `cas5-practice-<n>`. The 6C set's
   IFRS 17 questions fill the gap its 73 off-syllabus questions left.
-- **Fall 2012 Exam 6-Canada** into `exam-6c` with the PDF converter.
+- **Fall 2012 Exam 6-Canada** into `exam-6c` with the PDF converter: done 2026-12-23, 37 questions, `unverified`, four of them `off_syllabus`.
 
 ### Step 3. The FSA courses (SOA)
 

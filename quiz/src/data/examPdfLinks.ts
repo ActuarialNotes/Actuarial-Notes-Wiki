@@ -99,11 +99,15 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
   },
 
   // ── CAS Exam 6C — Exam 6-Canada; exam + Examiner's Report ────────────────
-  // Transcribed from casact.org's Past Exams & Pass Marks page, with one
-  // exception: that page's "Fall 2016" link
+  // Transcribed from casact.org's Past Exams & Pass Marks page, with two
+  // exceptions: Fall 2012 is linked only from the Examiners' Reports page, and that page's "Fall 2016" link
   // (`2021-02/admissions_studytools_exam6c_f16-6c.pdf`) serves the *Spring*
   // 2016 paper — its every page is headed SPRING 2016 — so Fall 2016 is the
   // `f16-6c.pdf` the Examiners' Reports page links, headed FALL 2016.
+  'Exam 6C|2012|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-03/f12-6c.pdf?utm_source=ExaminersReports',
+    label: "Examiner's Report",
+  },
   'Exam 6C|2013|fall': {
     url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6c_13-6c.pdf',
     label: "Examiner's Report",

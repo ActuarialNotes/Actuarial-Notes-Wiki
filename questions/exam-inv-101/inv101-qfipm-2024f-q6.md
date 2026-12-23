@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Structured+Finance
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3ee936c6f7a9a11c54ee45ecb3b7f613a2658964ef26145c3b3c3d49dd145291
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:96b52ad0f41047433a0b404d0c0dec5612e1dd28a1122c61eb6b59143fc50ad8
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 15, pp. 186-187, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 15, pp. 327-331, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024f-q6.md
@@ -39,7 +41,9 @@ Shift-interest structure designed mainly to deal with prepayment risk for senior
 
 Since interest rates are expected to decline, prepayment speeds may increase
 
-OC/XS structure used when collateral credit loss is a concern Senior classes have supporting classes, called mezzanines and subs.
+OC/XS structure used when collateral credit loss is a concern
+
+Senior classes have supporting classes, called mezzanines and subs.
 
 Lockout period when all of the unscheduled principal payments are allocated to the senior tranches and the subordinate bonds are locked out from receiving prepayments
 
@@ -87,7 +91,9 @@ Describe the most commonly used methodology to assign a default probability to a
 
 Analyze a counterparty's financial strength and assign a rating to it that represents its perceived financial strength
 
-For smaller companies, access financial data through companies' annual disclosures or by purchasing financials through a data vendor Establish a hierarchy – internal ratings typically rank higher than external ratings.
+For smaller companies, access financial data through companies' annual disclosures or by purchasing financials through a data vendor
+
+Establish a hierarchy – internal ratings typically rank higher than external ratings.
 
 Deal with inconsistencies – if external vendors have different views or split ratings, firms normally adopt a conservative posture and select the lowest indicator.
 

@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Plan+Design
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8c84c77de3b4ac428ab106a78fb17f445f936e1d66a01f95fd9441b85460efeb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:54a6f9fcb974dff5f13a4726d6a4307086158c774d90453a01f42570d62fa580
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 99, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 169-171, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2024s-q7.md
@@ -45,10 +47,9 @@ Describe the advantages and disadvantages of the following pension risk transfer
 
 (ii) Annuity buy-out
 
-**Advantages Disadvantages**
-
-| Relieves administrative responsibilities which may result in cost reductions | Settlement accounting triggered |
+| Advantages | Disadvantages |
 |---|---|
+| Relieves administrative responsibilities which may result in cost reductions | Settlement accounting triggered |
 | Liability completely removed from the balance sheet which reduces the risk the company holds | Premium for annuity buy-out is likely above liability held on balance sheet and may outweigh the unrecognized gains |
 | Employer no longer has to pay PBGF fees | Communication will have to be sent out to participants included in the buy-out, which may create incertitude and questions |
 

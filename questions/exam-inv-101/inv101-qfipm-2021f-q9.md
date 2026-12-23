@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Mortgage+Loan
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2166334d986442d33b9940966212aa769513282bc525060f14c435e495001afc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6844540204fe615e5cfa8988b39cef08f9600508066bec77d77123aee0033708
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 8, pp. 20-22, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 8, pp. 31-34, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2021f-q9.md
@@ -44,18 +46,6 @@ A third approach is for the lender and borrower to work together to restructure 
 A second level of recourse is for the lender to sue for damages under the promissory note, without invoking the mortgage deed.
 
 The third step is to invoke the mortgage deed to bring a foreclosure action.
-
-The borrower is a "single-asset" wealth-maximizing borrowing entity of sufficient size such that it can pay or prepay this loan. The loan is non-recourse and has one payment remaining of 800,000 due one year from now. The borrower has the right to prepay the mortgage today. One year from today, there are only three possible scenarios for the underlying value of the property.
-
-Scenario 1 - 1,000,000
-
-Scenario 2 - 850,000
-
-Scenario 3 - 700,000
-
-If foreclosure occurs, the costs paid to third parties will be 150,000.
-
-If the borrower decided to pursue a strategic default situation, it is expected the borrower and lender would agree to equally share the difference between the amount owed and what the lender would receive in the event of a default.
 
 ### Examiner Report
 

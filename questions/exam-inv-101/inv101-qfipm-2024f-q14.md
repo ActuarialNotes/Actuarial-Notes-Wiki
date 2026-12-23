@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Structured+Finance
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7fa22ed6908f817f7cd9a138a918fcb8b65deb7fdcce6fe74c3552e48a7b9976
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0365ce29679ed14d5e82e27194522c94a63beca4a6f0a7f46182bca1911dd6ca
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 29, pp. 57-59, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 29, pp. 97-100, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024f-q14.md
@@ -33,11 +35,7 @@ Your boss has scheduled a meeting to discuss ABC's investment portfolio, which i
 
 Identify four differences between residential and commercial mortgages.
 
-56
-
 ### Explanation
-
-96
 
 - Individual residential loans are much smaller on average, but much more numerous than commercial loans.
 - Residential owner-occupied properties generate no income, so the lender depends on the individual borrower's income to service the loan, while commercial loans can be serviced from the income produced by the property securing the debt.
@@ -64,8 +62,6 @@ Describe key players in the CMBS securitization process.
 - Investors receive cash flows from the mortgage loans depending on the claim assigned by the tranche.
 - Servicers collect cash flows from the mortgage borrowers, deal with defaults, and receive a portion of the mortgage cash flow for their servicing.
 
-97
-
 ### Examiner Report
 
 Candidates performed as expected for this part. Few candidates were able to identify steps in the securitization process and list the corresponding key players. Some candidates received credit for providing a proper explanation of the key player without correctly naming it or for giving a name without complete explanation.
@@ -76,7 +72,9 @@ Following some discussion, your team has settled on the following Tranches to po
 
 Tranche A: Senior/ Investment Grade, \$125M, 7.5% Coupon
 
-Tranche B: Junior/Non-Investment Grade, \$50M, 12% Coupon IO Strip: Notional Par \$100M, 3% Coupon
+Tranche B: Junior/Non-Investment Grade, \$50M, 12% Coupon
+
+IO Strip: Notional Par \$100M, 3% Coupon
 
 Critique the appropriateness of each of the above tranches that ABC Insurance Co. is considering adding to its investment portfolio.
 
@@ -95,13 +93,9 @@ Candidates performed below average for this part. Most candidates were able to i
 
 Describe moral hazard and adverse selection and how they create challenges for the CMBS industry.
 
-57
-
 ### Explanation
 
 - Moral hazard exists when one party has control over an action or decision that affects the risk of well-being of another party.
-
-98
 
 - Adverse selection occurs when a relevant sample or selection tends to have unfavorable characteristics compared to the average characteristics in a population.
 - An example of moral hazard could be if loan issuers determine the amount of risk in the loans, they issue by underwriting standards they employ, but then immediately pass that risk on to other parties.

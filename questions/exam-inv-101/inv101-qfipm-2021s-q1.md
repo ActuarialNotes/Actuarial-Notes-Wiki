@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Active+Management
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7d85d8744d2bfba7f8589fb162fb36cac4a0d19340ebbe1890ad599630473d78
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:441653ac51ec5491af7fa2de057f38d17cb4d37b5564277e74da3664f222d690
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 5, pp. 73-75, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 5, pp. 122-124, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2021s-q1.md
@@ -32,11 +34,11 @@ Define passive, active, and semi-active equity investing.
 
 ### Explanation
 
--Passive: The investor is not expressing his investment expectations through changes in security holdings.
+- Passive: The investor is not expressing his investment expectations through changes in security holdings.
 
--Active: Investor seeks to outperform a benchmark portfolio by identifying stocks that will perform well and avoiding stocks that will underperform
+- Active: Investor seeks to outperform a benchmark portfolio by identifying stocks that will perform well and avoiding stocks that will underperform
 
--Semi-active: Investor seeks to outperform the benchmark but is mindful of tracking risk relative to the benchmark
+- Semi-active: Investor seeks to outperform the benchmark but is mindful of tracking risk relative to the benchmark
 
 ### Examiner Report
 
@@ -49,9 +51,7 @@ Your firm aims to create a new equity index consisting of a portfolio of 3 stock
 | Ticker | Price (\$) | Market Value (\$ Millions) | Free Float Factor |
 |---|---|---|---|
 | ABC | 84 | 25,000 | 1 |
-
 | PQR | 42 | 40,000 | 0.50 |
-|---|---|---|---|
 | XYZ | 35 | 36,000 | 0.75 |
 
 Calculate the weighting of XYZ under each of the following index weighting methods:
@@ -98,7 +98,8 @@ Explain why the existing manager may have underperformed the index.
 
 - Transaction Costs: the fund manager pays transaction costs to buy/sell securities which they need to do when there are inflows/outflows to the fund. The index does not have transaction costs.
 
-- Illiquidity of Small Cap: small cap stocks are less liquid with higher bid-ask spreads, and full replication means taking many small positions. The index does not reflect bid-ask spreads or illiquidity of index components. - Taxes: the fund must pay takes on dividends and realized capital gains which the index does not reflect.
+- Illiquidity of Small Cap: small cap stocks are less liquid with higher bid-ask spreads, and full replication means taking many small positions. The index does not reflect bid-ask spreads or illiquidity of index components.
+- Taxes: the fund must pay takes on dividends and realized capital gains which the index does not reflect.
 
 ### Examiner Report
 

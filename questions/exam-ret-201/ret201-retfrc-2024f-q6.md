@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Projected+Unit+Credit+Method
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:26eb2ff9ff556bd286325202201dcd562dc99d07e7702e855f8ef82ed7373d44
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6a828cc2d50e1a08ebf4cd0c694d62e2102486912608774ef11575c0e4361549
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 27-28, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 49-50, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab FRC-Fall24-Q6Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2024f-q6.md
@@ -30,8 +33,10 @@ Your client sponsors a non-contributory defined benefit pension plan with two me
 
 **Pension Plan Provisions**
 
-| Normal retirement benefit Normal form of payment | 1.50% of final year's earnings multiplied by service Life only, payable monthly in advance |
+| | |
 |---|---|
+| Normal retirement benefit | 1.50% of final year's earnings multiplied by service |
+| Normal form of payment | Life only, payable monthly in advance |
 | Normal retirement age (NRA) | 65 |
 | Early retirement provisions | Members can retire as early as age 55 with a 1/4% per month reduction from NRA. Members who retire on or after age 62 with 25 years of service are eligible for an unreduced bridging benefit of 0.75% of final year's earnings multiplied by service, payable monthly in advance up until age 65. |
 | Termination benefit | Deferred pension payable at age 65. Retirement from age 55 possible on an actuarially equivalent basis |
@@ -39,8 +44,10 @@ Your client sponsors a non-contributory defined benefit pension plan with two me
 
 **Actuarial Assumptions**
 
-| Discount rate Salary increase rate Retirement rates | 5.00% per year 3.00% per year Age | Rate |
+| Discount rate | 5.00% per year | |
 |---|---|---|
+| Salary increase rate | 3.00% per year | |
+| Retirement rates | Age | Rate |
 | | 62 | 50% |
 | | 63 | 50% |
 | | 64 | 50% |
@@ -93,7 +100,45 @@ Calculate the gains and losses by source for 2024.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q6Ans*.
+From the SOA's [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q6Ans*:
+
+**Asset gains**
+
+|  |  |
+|---|---|
+| Expected market value of assets | 434,548 |
+| Actual market value of assets | 477,048 |
+| Investment gain | 42,500 |
+| Smoothing adjustment at beginning of year | 19,000 |
+| Smoothed assets at beginning of year | 429,000 |
+| Expected smoothed value of assets | 454,498 |
+| Expected smoothing adjustment | 19,950 |
+| Actual smoothing adjustment | -17,333 |
+| Actual smoothed value of assets | 459,715 |
+| Smoothing gain | -37,283 |
+| Total asset gain | 5,217 |
+
+**Contributions**
+
+|  |  |
+|---|---|
+| Expected contribution | 25,951 |
+| Actual contribution | 30,000 |
+| Contribution gain | 4,049 |
+
+**Liability gains**
+
+| Member B | Liability | Gain | Source |
+|---|---|---|---|
+| Expected liability | 52,129 |  |  |
+| Actual liability | 26,702 | 25,427 | Termination |
+
+| Member A | Liability | Gain | Source |
+|---|---|---|---|
+| Expected liability | 484,658 |  |  |
+| Liability, actual decrement | 467,635 | 17,023 | Retirement |
+| Liability, actual salary | 480,721 | -13,086 | Salary |
+| Actual liability | 484,102 | -3,380 | Assumptions |
 
 ### Examiner Report
 

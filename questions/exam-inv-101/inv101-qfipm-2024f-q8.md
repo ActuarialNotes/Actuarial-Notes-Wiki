@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Portfolio+Construction
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b6f14c33af8fa1f09228b0d4948022d0347de9b0827eb0ba475d67d833d8fab9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1cca77909379daf3735eb3d7d50c96d3efa471e390c38be11d475c97d484958c
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 41, pp. 147-148, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 41, pp. 253-257, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024f-q8.md
@@ -56,11 +58,15 @@ Critique the benchmarks below in measuring portfolio performance.
 
 ### Explanation
 
+Investment style index
+
 Pros
 
 - Well known
 - Easy to understand: Benchmark corresponds to the manager's investment style
-- Widely available: Common style indices already exist for reference Cons
+- Widely available: Common style indices already exist for reference
+
+Cons
 - Some style indexes contain weightings in certain securities and economic sectors that are much larger than what many managers consider prudent.
 - The definition of investment style implied in the benchmark may be ambiguous or inconsistent with the investment process of the manager being evaluated.
 - Differing definitions of investment style at times can produce rather extreme return differentials.
@@ -98,7 +104,18 @@ Calculate both the time-weighted rate of return (TWR) and the money-weighted rat
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+*Solution by Actuarial Notes (not yet checked by a person). The SOA's solutions point to an Excel file it doesn't publish.*
+
+TWR $= 1.06 \times 0.97 \times 1.05 \times 1.02 - 1 = 10.12\%$.
+
+The MWR depends on when in quarter 2 the 500 is paid. Either assumption was accepted.
+
+| 500 paid at | Value at the end of quarter 4 | Quarterly rate $r$ | MWR for the year |
+|---|---|---|---|
+| End of quarter 2 | $(1{,}000 \times 1.06 \times 0.97 + 500) \times 1.05 \times 1.02 = 1{,}636.70$ | 2.64% | 10.99% |
+| Start of quarter 2 | $(1{,}000 \times 1.06 + 500) \times 0.97 \times 1.05 \times 1.02 = 1{,}620.64$ | 2.13% | 8.80% |
+
+The quarterly rate solves $1{,}000(1+r)^4 + 500(1+r)^2 = 1{,}636.70$ in the first case and $1{,}000(1+r)^4 + 500(1+r)^3 = 1{,}620.64$ in the second.
 
 ### Examiner Report
 
@@ -124,7 +141,9 @@ Describe the difficulty in creating benchmarks for hedge funds and recommend a s
 
 ### Explanation
 
-A wide variety of active investment strategies fall under the category of hedge funds. Some hedge fund managers have very clearly definable investment universes composed of highly liquid, daily priced securities. Other hedge fund managers, such as macro hedge fund managers, take rapidly changing long-short leveraged positions in an array of asset categories ranging from equities to commodities, which present significant benchmark-building challenges.Solutions to create benchmarks:
+A wide variety of active investment strategies fall under the category of hedge funds. Some hedge fund managers have very clearly definable investment universes composed of highly liquid, daily priced securities. Other hedge fund managers, such as macro hedge fund managers, take rapidly changing long-short leveraged positions in an array of asset categories ranging from equities to commodities, which present significant benchmark-building challenges.
+
+Solutions to create benchmarks:
 
 - Construct separate long and short benchmarks, then combine in appropriate proportions to create a valid benchmark. This requires the historical returns and holdings of the manager's long and short portfolios.
 - Use the Sharpe ratio or information ratio. This is a measure of excess returns over a risk-free return relative to the volatility of returns. It can be calculated without reference to the manager's underlying investment universe. Typically, a hedge fund's Sharpe ratio is compared to that of a universe of other hedge funds that have investment mandates assumed to resemble those of the hedge fund under evaluation.

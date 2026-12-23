@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Pension+Accounting
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:343b914dbce307344496d5af943049f3e886fae5af03808a696a0211057bdc6c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:27fbf8956328e22c980bd496108dcc887613c1ad68c01d6bcfeff95f972febba
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 53, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 95-96, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "SOA RETDAC Case Study, Spring 2024, pp. 6-7, sha256:71dc193342876d561f0e328a142af2992c2eb04c304f27c0cbf8a26b636e0493 — https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-retdac-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2024s-q1.md
@@ -65,6 +68,17 @@ The model solution below is an example of an answer that would receive full cred
 ## Part b (2 points)
 
 You are the actuary for NOC's pension plan. NOC's Chief Financial Officer has asked you to use an expected return on assets assumption of 9.50% for the 2025 Net Periodic Pension Cost.
+
+This question refers to the SOA's [case study](https://www.soa.org/globalassets/assets/files/edu/2024/spring/case-study/spring-2024-retdac-case-study.pdf). It gives the National Oil Pension Plan's return on assets assumption as 6.75% for 2023 and 6.50% for 2024, and its average portfolio mix during 2023 as:
+
+| Asset class | Share |
+|---|---|
+| Domestic Large Cap Equities | 25% |
+| Domestic Small Cap Equities | 13% |
+| Fixed Income | 40% |
+| International Equities | 12% |
+| Real Estate | 6% |
+| Cash | 4% |
 
 Propose a course of action as an actuary in response to the request.
 

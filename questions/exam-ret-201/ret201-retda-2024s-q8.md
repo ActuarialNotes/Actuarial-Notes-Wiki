@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Plan+Curtailment
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:969a895d5f8ecd3fe252b3aa7c3c9da139f3b261b48dee91c55ce5688a681894
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9a92c364d1c02ab251fc0a39e587d92b51036fc0a1d74d1d14b5af869522eac9
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 100-101, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 172-174, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Spring24-Q8Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2024s-q8.md
@@ -42,9 +45,7 @@ You are provided with the following related to the most recent valuation of the 
 
 Company ABC:
 
-- reports under both International Accounting Standard IAS 19, Rev. 2011 (IAS
-
-19) and U.S. Accounting Standard ASC 715 (ASC 715)
+- reports under both International Accounting Standard IAS 19, Rev. 2011 (IAS 19) and U.S. Accounting Standard ASC 715 (ASC 715)
 
 - uses a projection of the most recently completed valuation results for financial reporting
 - ASC 715 amortization method: 10% corridor; amortized over average future working lifetime
@@ -74,7 +75,7 @@ Show all work.
 
 From the SOA's solutions workbook, tab *DAC-Spring24-Q8Ans*:
 
-| 2023 Obligations Roll Forward |  |
+| 2023 Obligations Roll Forward | Amount |
 |---|---|
 | DBO Jan 1, 2023 | 25,650,000 |
 | SC | 670,000 |
@@ -84,26 +85,26 @@ From the SOA's solutions workbook, tab *DAC-Spring24-Q8Ans*:
 | DR change | 5,669,480 |
 | DBO Jan 1, 2024 (4.3%) | 32,353,280 |
 
-| Projected 2024 |  |
+| Projected 2024 | Amount |
 |---|---|
 | SC 2024 (6%) | 690,100 |
 | SC 2024 (4.3%) | 940,849 |
 | BP 2024 | 1,215,400 |
 | Contribution 2024 | 1,586,200 |
 
-| Amort 2024 | ASC 715 |
+| Assets Roll Forward, ASC 715 | Amount |
 |---|---|
-| Assets Roll Forward |  |
 | MVA Jan 1, 2023 | 26,200,000 |
 | Contributions | 1,540,000 |
-| BP | -\$1,180,000 |
+| BP | -1,180,000 |
 | EROA | 1,450,900 |
 | MVA Jan 1, 2024 (expected) | 28,010,900 |
-| MVA Jan 1, 2024 (actual) | \$24,300,000 |
+| MVA Jan 1, 2024 (actual) | 24,300,000 |
 | Gain/(Loss) on assets 2023 | -3,710,900 |
 
-| Unamort at Jan 1, 2023 | 2,200,000 |
+| Amortization, ASC 715 | Amount |
 |---|---|
+| Unamort at Jan 1, 2023 | 2,200,000 |
 | 10% corridor 2023 | 2,620,000 |
 | G/L outside corridor | 0 |
 | Amortisation 2023 | 0 |
@@ -113,7 +114,7 @@ From the SOA's solutions workbook, tab *DAC-Spring24-Q8Ans*:
 | G/L outside corridor | 8,345,052 |
 | Amortisation 2024 | 641,927 |
 
-|  | ASC 715 | IAS 19 |
+| 2024 cost | ASC 715 | IAS 19 |
 |---|---|---|
 | SC | 940,849 | 981,306 |
 | IC on Liab | 1,405,516 | 1,365,060 |

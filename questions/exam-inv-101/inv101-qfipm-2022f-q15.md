@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Credit+Risk+Modeling
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4a00eedaf9629c3afa98bc641345159a393deae32dd4f44bbd1f93a1de960930
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ea106f0f69451217d3b1da11217ce6bbcbd4bdc645ac1810810d72b8c995eae2
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 11, pp. 180-182, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 11, pp. 315-318, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q15.md
@@ -52,13 +54,11 @@ The candidates performed brilliantly on this section. A few candidates only list
 
 Calculate the expectation and volatility of L.
 
-ABC plans to grow and diversify its portfolio by adding new obligors. All obligors are assumed to be identical but independent, and each has an initial value and exposure-at-default of \$100M.
-
-ABC utilizes a risk metric S, which is defined as the volatility of credit portfolio losses over one year as a percentage of the portfolio exposure.
-
 ### Explanation
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q15-1.png)
+$$E(L) = c_1 \cdot p_1 \cdot (1 - R_1) + c_2 \cdot p_2 \cdot (1 - R_2) = 2 \cdot 100 \cdot 0.05 \cdot (1 - 0.3) = \$7$$
+
+$$\sigma(L) = c_1 \cdot (1 - R_1) \cdot \sqrt{2 \cdot p_1 \cdot (1 - p_1)} = \$21.575$$
 
 ### Examiner Report
 
@@ -66,19 +66,36 @@ The candidates performed as expected on this section. Most candidates correctly 
 
 ## Part c
 
+ABC plans to grow and diversify its portfolio by adding new obligors. All obligors are assumed to be identical but independent, and each has an initial value and exposure-at-default of \$100M.
+
+ABC utilizes a risk metric S, which is defined as the volatility of credit portfolio losses over one year as a percentage of the portfolio exposure.
+
 (i) Derive an expression for the volatility of L as a function of the number of obligors N.
 
 (ii) Calculate the minimum number of obligors needed to reduce ABC's risk S below 5%.
 
 ### Explanation
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q15-2.png)
+(i)
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q15-3.png)
+$$var(L) = N \cdot c_1^2 \cdot (1 - R_1)^2 \cdot \sqrt{p_1 \cdot (1 - p_1)}$$
+
+$$\sigma(L) = \sqrt{N} \cdot c_1 \cdot (1 - R_1) \cdot \sqrt{p_1 \cdot (1 - p_1)}$$
+
+$$= \sqrt{N} \cdot 100 \cdot (1 - 0.3) \cdot \sqrt{0.05 \cdot (1 - 0.05)} = 15.256 \cdot \sqrt{N}$$
+
+(ii) $S = L/(100 \cdot N)$
+
+$$\sigma(S) = \frac{\sigma(L)}{100 \cdot \sqrt{N}} = 0.1526/\sqrt{N}$$
+
+$\sigma(S) = 5\%$ implies N=9.31; therefore at least 10 obligors are needed
+
+> [!note] Editor's note
+> The variance of $L$ is $N c^2 (1-R)^2 p(1-p)$, with no square root. The volatility of $S$ divides by $100N$, which gives the stated $0.1526/\sqrt{N}$.
 
 ### Examiner Report
 
-The candidates performed below average on this section. Candidates who were successful on calculating the volatility of L in part (b), were generally more successful in deriving the expression in (c)i. For (c)ii, many candidates
+The candidates performed below average on this section. Candidates who were successful on calculating the volatility of L in part (b), were generally more successful in deriving the expression in (c)i. For (c)ii, many candidates correctly noted that $S = L/(100 \cdot N)$ and $(S) = \dfrac{\sigma(L)}{100 \cdot \sqrt{N}}$, however, some of these candidates calculated a different number of obligors due to not deriving the correct expression in (c)(i). Some candidates omitted this part of the question.
 
 ## Part d
 
@@ -86,21 +103,21 @@ The candidates performed below average on this section. Candidates who were succ
 
 (ii) Derive an approximation for the volatility of L based on the Law of Rare Events for large N, and considering p = 0.05 to be very small.
 
-ABC has grown its portfolio to a total value of \$5 billion.
-
 ### Explanation
 
-(i) When comparing loss distributions generated from a Binomial model
+(i) When comparing loss distributions generated from a Binomial model $Bin(p, N)$, and a Poisson model (defined by $\lambda = Np$). If N is very large and p is very small, these two distributions will coincide with one another, i.e., experience a form of convergence.
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q15-4.png)
+(ii) Variance from Poisson distribution is by $\lambda = Np$
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q15-5.png)
+So approx. $vol(L) = \sqrt{N} \cdot 100 \cdot .7 \cdot \sqrt{.05} = 70 \cdot \sqrt{.05N}$
 
 ### Examiner Report
 
 The candidates performed poorly on this section. The candidates that accurately described the Law of Rare Events were generally successful in deriving the approximation in (d)ii. Many candidates omitted this part of the question.
 
 ## Part e
+
+ABC has grown its portfolio to a total value of \$5 billion.
 
 (i) Calculate the value of risk metric S using the approximation from (d)ii above.
 
@@ -110,7 +127,9 @@ The candidates performed poorly on this section. The candidates that accurately 
 
 (i) N = 5000 / 100 = 50
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q15-6.png)
+Using the approximation from (d)ii, $S = 70 \cdot \sqrt{.05 \cdot 50}\,/\,5000 = 2.21\%$
+
+(ii) Exact answer: $S = \dfrac{0.1526}{\sqrt{N}} = 2.16\%$. Answers are very similar, suggesting N is large and p is small.
 
 ### Examiner Report
 

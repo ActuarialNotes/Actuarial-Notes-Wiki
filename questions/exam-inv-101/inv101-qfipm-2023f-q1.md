@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Private+Equity
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:eb2a5e2e5af4571ecfb7dab179516cfdb80624e98dd305b92cad1db71920037e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9ef8967da8d883f36ff86634bfcb4c94efca07c5ead78359e2b2c6140e7b9da9
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 18, pp. 39-40, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 18, pp. 65-69, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q1.md
@@ -53,9 +55,7 @@ Calculate the total compensation the venture capitalist will receive at the end 
 
 Total Compensation = Management Fee + Incentive Fee
 
-Management Fee = Management Fee Rate \* Committed Capital = 2% \* \$50m
-
-= \$1m
+Management Fee = Management Fee Rate \* Committed Capital = 2% \* \$50m = \$1m
 
 Incentive Fee = Max[20% \* Profits, 0] = 20% \* \$6m = \$1.2m
 
@@ -79,20 +79,18 @@ Option 2 generates a 50% profit with 20% probability and a 20% loss with 80% pro
 
 ### Explanation
 
-- Option 2 has an expected return of \$50m \* 50% \* 20% + \$50m \* -20% \* 80% = -\$3m, while Option 1 has an expected return of \$50m \* 5% \*
-
-90% + \$50m \* -5% \* 10% = \$2m.
-
-### Examiner Report
-
-The candidates performed below average on this section. Many candidates correctly identified Option 2 as the strategy most likely to be chosen by the venture capitalist in (i). Some candidates did not provide any supporting calculations and thus received partial credit. Some candidates incorrectly concluded that the venture capitalist would most likely choose Option 1 solely due to its higher expected return, which doesn't consider the "free" call option on the profits. Partial credit was awarded in such instances, provided the underlying expected return calculations were correct. Additionally, many candidates noted that Option 2 was not beneficial to ABC in (ii), but again, some candidates did not provide any supporting calculations and thus received partial credit.
-
 (i) Option 2 is more likely to be chosen by the venture capitalist because:
 
 - They will earn a 20% incentive fee on any profit the investment generates. The first option is expected to generate an incentive fee of \$50m \* 5% \* 90% \* 20% = \$0.45m, while the second option is expected to generate a greater incentive fee of \$50m \* 50% \* 20% \* 20% = \$1m.
 - The venture capitalist's incentive fee income is similar to the payout of a call option on the profits. This means that the venture capitalist is encouraged to make riskier investments. The venture capitalist will not be penalized if the investment incurs losses (i.e. the call option is free).
 
 (ii) The venture capitalist's choice of Option 2 is not beneficial to ABC because it has a lower expected return.
+
+- Option 2 has an expected return of \$50m \* 50% \* 20% + \$50m \* -20% \* 80% = -\$3m, while Option 1 has an expected return of \$50m \* 5% \* 90% + \$50m \* -5% \* 10% = \$2m.
+
+### Examiner Report
+
+The candidates performed below average on this section. Many candidates correctly identified Option 2 as the strategy most likely to be chosen by the venture capitalist in (i). Some candidates did not provide any supporting calculations and thus received partial credit. Some candidates incorrectly concluded that the venture capitalist would most likely choose Option 1 solely due to its higher expected return, which doesn't consider the "free" call option on the profits. Partial credit was awarded in such instances, provided the underlying expected return calculations were correct. Additionally, many candidates noted that Option 2 was not beneficial to ABC in (ii), but again, some candidates did not provide any supporting calculations and thus received partial credit.
 
 ## Part d
 
@@ -105,7 +103,7 @@ Examples of recommended covenants are:
 - Clawback: Previously paid incentive fees can be recouped at the end/liquidation of the fund if investors have not earned a profit.
 - Escrow Agreement: Agreement where a portion of the incentive fees are held in a segregated account until the fund is liquidated. This ensures the venture capitalist does not walk away with profits unless the limited partners also receive profits.
 
-Prohibition on distribution of profit-sharing fees to the venture capitalist until all committed capital is paid back to the limited partners: The limited partners must be paid back their invested capital before profits are shared with the venture fund. A covenant such as this could also be extended to ensure that the limited partners receive all management fees before the venture capitalist can collect incentive fees.
+- Prohibition on distribution of profit-sharing fees to the venture capitalist until all committed capital is paid back to the limited partners: The limited partners must be paid back their invested capital before profits are shared with the venture fund. A covenant such as this could also be extended to ensure that the limited partners receive all management fees before the venture capitalist can collect incentive fees.
 
 ### Examiner Report
 

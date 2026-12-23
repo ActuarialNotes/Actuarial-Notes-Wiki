@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:68836fb2efff644089ba84f40c54e7a2e7bb33cbc0ab256b0e48057fdf90c9f7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:430dbd30c64328788e69e8f38a37702a103b9180cb825ee1915826ce1fd954e6
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 37, pp. 139-141, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 37, pp. 235-242, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024s-q14.md
@@ -107,17 +109,14 @@ MGC is heavily regulated as a life insurer and must not overly expose its policy
 
 (ii)
 
-**Second +/-**
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2024s-q14-1.png)
-
-| Investmen t Grade Bonds | 2.00% | 3.50% | 65% | -5% | 0% | 60% |
+| Asset Class | Surplus Charge | Yield | Current Allocation | First +/- 5% Adjustment (enter only +/-5% or 0% for no change) | Second +/- 5% adjustment (enter only +/-5% or 0% for no change) | Final Allocation (enter final allocation) |
 |---|---|---|---|---|---|---|
-| High Yield Bonds | 10.00 % | 6.00% | 10% | 0% | -5% | 5% |
+| Investment Grade Bonds | 2.00% | 3.50% | 65% | -5% | 0% | 60% |
+| High Yield Bonds | 10.00% | 6.00% | 10% | 0% | -5% | 5% |
 | Structured Assets | 2.50% | 5% | 5% | 0% | 5% | 10% |
 | Real Estate | 5.00% | 6.00% | 10% | 0% | 0% | 10% |
-| Common Stock | 45.00 % | 8.00% | 10% | 0% | 0% | 10% |
-| Private Equity | 50.00 % | 14.00 % | 0% | 5% | 0% | 5% |
+| Common Stock | 45.00% | 8.00% | 10% | 0% | 0% | 10% |
+| Private Equity | 50.00% | 14.00% | 0% | 5% | 0% | 5% |
 | Total | | | 100% | | | |
 
 New Yield: 5%
@@ -128,19 +127,22 @@ The proposed allocation increases the aggregate yield to 5% satisfying the first
 
 Alternatively, a few candidates proposed the following solution which also meets MGC's constraints and was given full credit:
 
-| Asset Class | Surplu s Charge | Yield | Current Allocatio n | First +/- 5% Adjustmen t (enter only +/-5% or 0% for no change) | Second +/- 5% adjustmen t (enter only +/-5% or 0% for no change) | Final Allocatio n (enter final allocation ) |
+| Asset Class | Surplus Charge | Yield | Current Allocation | First +/- 5% Adjustment (enter only +/-5% or 0% for no change) | Second +/- 5% adjustment (enter only +/-5% or 0% for no change) | Final Allocation (enter final allocation) |
 |---|---|---|---|---|---|---|
-| Investmen t Grade Bonds | 2.00% | 3.50% | 65% | 0% | 0% | 65% |
-| High Yield Bonds | 10.00 % | 6.00% | 10% | 0% | 0% | 10% |
+| Investment Grade Bonds | 2.00% | 3.50% | 65% | 0% | 0% | 65% |
+| High Yield Bonds | 10.00% | 6.00% | 10% | 0% | 0% | 10% |
 | Structured Assets | 2.50% | 5% | 5% | 0% | 0% | 15% |
 | Real Estate | 5.00% | 6.00% | 10% | 0% | 0% | 10% |
-| Common Stock | 45.00 % | 8.00% | 10% | -5% | -5% | 0% |
-| Private Equity | 50.00 % | 14.00 % | 0% | 5% | 5%% | 10% |
+| Common Stock | 45.00% | 8.00% | 10% | -5% | -5% | 0% |
+| Private Equity | 50.00% | 14.00% | 0% | 5% | 5%% | 10% |
 | Total | | | 100% | | | |
 
 New Yield: 5.63%
 
 New Surplus Charge: 8.18%
+
+> [!note] Editor's note
+> In the alternative answer to (ii), both changes to Structured Assets are 0%, so they stay at 5%, not 15%. The new yield is then 5.13% and the surplus charge 7.93%, which still meet both goals.
 
 ### Examiner Report
 

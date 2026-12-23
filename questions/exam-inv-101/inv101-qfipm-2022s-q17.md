@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Mortgage+Loan
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a59a83bdf2396c027ce6c0593a0be4d52c4bdc9fb3510b9b26e8805504ae65f7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:caa85899bb743c8fafaa59cbde87b473b5e1b847b885d8859c539b804e55c65e
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 11, pp. 25-27, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 11, pp. 41-44, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022s-q17.md
@@ -86,9 +88,7 @@ You were also given the underwriting information on two MBS pools. The informati
 | | MBS A | MBS B |
 |---|---|---|
 | Credit Score | 760 | 700 |
-
 | Loan-to-Value Ratio | 80% | 85% |
-|---|---|---|
 | Debt-to-Income Ratio | 30% | 40% |
 
 (i) Explain how this information could be used to determine the credit risk of MBS.

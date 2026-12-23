@@ -16,13 +16,16 @@ wiki_link:
   - Concepts/Plan+Sponsor+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3c838a6d8efbc12e28f643f34ef794e46ab16f58f06339847e4a039a8fb2f8d4
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e800fcfcb18151ca3b97c724e20fea5f35cff647fb6ca250e8fc56b5a42fc271
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 114-115, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 200-205, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab RPIRM-Spring23-Q4, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retrpirm-2023s-q4.md
 ---
@@ -58,6 +61,8 @@ Compare and contrast how the following economic event would have affected the th
 
 ### Explanation
 
+(i) Adoption of glide path with 100% liability-hedging allocation at 100% funded status.
+
 The plan is not currently 100% funded before the event, so there is no immediate impact on asset allocation.
 
 From the question data provided:
@@ -86,13 +91,7 @@ Equity Assets: 75,000,000 = 100M \* 75%
 
 Plan liability duration post-event =
 
-% Active liab. x Active duration ((20.8m/147.6m) \* 20)
-
-| | |
-|---|---|
-| + | % TV liab. x TV duration ((7.2m/147.6m) \* 18) |
-| + | % Retiree liab. x Retiree duration ((119.6m/147.6m) \* 12) |
-| = | 13.42 years |
+% Active liab. x Active duration ((20.8m/147.6m) \* 20) + % TV liab. x TV duration ((7.2m/147.6m) \* 18) + % Retiree liab. x Retiree duration ((119.6m/147.6m) \* 12) = 13.42 years
 
 Plan's Hedge Ratio post-event:
 
@@ -120,13 +119,7 @@ Post buy-out liability (before market event):
 
 Liability duration post buy-out (before market event):
 
-% Active liab. x Active duration ((30m/40m) \* 20)
-
-| | |
-|---|---|
-| + | % TV liab. x TV duration ((10m/40m) \* 18) |
-| + | % Retiree liab. x Retiree duration (0) |
-| = | 19.5 years |
+% Active liab. x Active duration ((30m/40m) \* 20) + % TV liab. x TV duration ((10m/40m) \* 18) + % Retiree liab. x Retiree duration (0) = 19.5 years
 
 Post buy-out assets (before market event):
 
@@ -174,13 +167,7 @@ Post buy-in liability (before market event):
 
 Liability duration post buy-in (before market event):
 
-% Active liab. x Active duration ((30m/180m) \* 20)
-
-| | |
-|---|---|
-| + | % TV liab. x TV duration ((10m/180m) \* 18) |
-| + | % Retiree liab. x Retiree duration ((150m/180m) \* 12) |
-| = | 13.6 years |
+% Active liab. x Active duration ((30m/180m) \* 20) + % TV liab. x TV duration ((10m/180m) \* 18) + % Retiree liab. x Retiree duration ((150m/180m) \* 12) = 13.6 years
 
 Post buy-in assets (before market event):
 
@@ -196,9 +183,7 @@ Buy-in Asset: 150,000,000
 
 Liability post market event:
 
-None of the liability characteristics have changed relative to part
-
-(i) because the retiree liability has remained in the plan, so the calculation is the same
+None of the liability characteristics have changed relative to part (i) because the retiree liability has remained in the plan, so the calculation is the same
 
 | Active: | 20,833,333 |
 |---|---|
@@ -214,7 +199,9 @@ Fixed Income: 10,259,567
 
 Equity Assets: 12,500,000
 
-Buy-in Asset: 119,579,082 (equal to retiree liability) Total: 142,338,649
+Buy-in Asset: 119,579,082 (equal to retiree liability)
+
+**Total: 142,338,649**
 
 **New Funded Ratio = 142,338,649 / 147,594,259 = 96.4%**
 
@@ -237,5 +224,3 @@ The distribution of scores for this question skewed slightly lower than some oth
 Finally, the graders noted that many candidates used a simplified arithmetic methodology for duration adjustment, rather than the more standard geometric adjustment. While full credit was provided for both approaches, it is generally preferred that candidates use the geometric approach for exam questions.
 
 Although the question asks candidates to "compare and contrast," there were a significant number of comparison permutations if candidates misinterpreted the question (and considered the interest rate and equity shocks separately). Credit was therefore provided for appropriate qualitative analysis regardless of whether the answer was presented in a "compare and contrast" format.
-
-(i) Adoption of glide path with 100% liability-hedging allocation at 100% funded status.

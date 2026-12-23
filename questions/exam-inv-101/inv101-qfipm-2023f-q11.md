@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Structured+Finance
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9eae203b8b228b2d87c7efdb7e9a241797f7f04a3dd9064a2155a6fa40816216
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:be9a3de1121947b25aa44afaf81594de525571687bc1c28da77e1e5217443ca8
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 22, pp. 46-47, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 22, pp. 74-77, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q11.md
@@ -34,8 +36,6 @@ Identify the differences in characteristics between commercial and residential r
 ### Explanation
 
 Loan diversification: Commercial mortgage tends to be more diverse in the type of the properties. Residential properties are more homogenous.
-
-73
 
 Credit worthiness: For CMBS, risk management might involve focusing on the property's cash flow, tenant mix, and occupancy rates, as well as monitoring the overall commercial real estate market. For RMBS, risk management could include assessing the borrower's credit history, debt-to-income ratios, and loan-to-value ratios, as well as keeping an eye on the residential housing market.
 
@@ -68,8 +68,6 @@ Tranche A does not suffer any loss unless the total loss of the loan portfolio e
 Therefore, Tranche A does not suffer any loss unless more than 40 out of the 100 loans defaults.
 
 Given the PD is 1% and loans are considered independent, the probably of more than 40 out of 100 default is virtually zero.
-
-74
 
 Tranche A is much safer than the underlying commercial mortgage portfolio, i.e. much less probability to suffer any loss.
 
@@ -108,8 +106,6 @@ Candidates performed poorly on this part. Many candidates did not identify the r
 Recommend changes in future CMBS issues to mitigate the risks.
 
 ### Explanation
-
-75
 
 Mitigation strategies:
 

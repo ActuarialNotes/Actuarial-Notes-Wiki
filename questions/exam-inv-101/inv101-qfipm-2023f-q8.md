@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Real+Estate
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9aee92e2bd1a9fa36f28e5f14bb85add496473ea6df9f3c9c84dd42878164a85
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:510b3571121fe07822ac488798812095b2b5d86178fda88fe51434da6c21aaca
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 30, pp. 123-125, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 30, pp. 205-207, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q8.md
@@ -37,7 +39,7 @@ Other information
 
 ABC's targeted risk objective criteria
 
-- Targeted expected utility is 5%, using the generic formula $U_{m}$ = E($R_{m}$) - 0.5$R_{A(}$$\sigma _{m)}^{2}$
+- Targeted expected utility is 5%, using the generic formula $U_{m}$ = E($R_{m}$) - $0.5R_A(\sigma_m)^2$
 - Targeted safety-first ratio is 0.4 with a corresponding minimal return level of 4%
 
 ## Part a
@@ -48,9 +50,7 @@ ABC's targeted risk objective criteria
 
 ### Explanation
 
-(i) $U_{m}$ = E($R_{m}$) - 0.5$R_{A}$$\sigma _{m}^{2}$ to get 5% = X - 0.5\*4\*0.16^2, where X is the
-
-expected minimum return. X = 10.12% for the expected utility risk objective.
+(i) $U_{m}$ = E($R_{m}$) - 0.5$R_{A}$$\sigma _{m}^{2}$ to get 5% = X - 0.5\*4\*0.16^2, where X is the expected minimum return. X = 10.12% for the expected utility risk objective.
 
 Safety-first ratio = (E($R_{m}$) – $R_{L}$)/$\sigma _{m}$ to get 0.4 = (Y-4%)/0.16, where Y is the expected minimum return. Y= 10.4% for the safety-first ratio objective.
 

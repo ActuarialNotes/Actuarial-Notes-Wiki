@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Active+Management
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:aa35bb8b338dcd7e1b5949f963f3c2bde751d1e9c577f5d16fec5ffd5c97b707
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3158138749160aa37c858ee87abce9b3065e6f4455b088204bb1a2310000abfa
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 3, pp. 70-72, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 3, pp. 116-119, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2020f-q11.md
@@ -42,15 +44,12 @@ An ideal benchmark has the following qualities:
 - Specified in Advance
 - Reflective of current investment opinions
 - Accountable
-- Consistent with managers options
-- Owned by the manager.
 
 The proposed benchmark has a number of flaws that do not meet the criteria for an ideal benchmark:
 
 - The benchmark is not investable. Cannot invest in the top quartile of peer group because that is not known until after
 - Not specified in advance. Cannot know the top quartile until after
 - It is an ambiguous benchmark because there is subjectivity in determining what is included in the "peer group"
-- The benchmark suffers from survivorship bias because only the funds that perform well will still be around at the end. Poor performing funds will be shut down.
 
 ### Examiner Report
 
@@ -135,10 +134,10 @@ Explain the shortcomings of your colleague's recommendation.
 
 ### Explanation
 
-Explain the shortcomings of your colleague's recommendation. Commentary on Question:
-
-The candidates performed poorly on this section. Many candidates did not mention either Qualitative criteria or costs of manager turnover.
-
 My colleague is only considering the additional return DEF offers, but is not considering the additional risk, or the change that each fund actually outperforms the benchmark (in other words, actually provides active management value). Thus, while DEF has a higher average value added return, this return comes with significantly more risk. Also, as determined in part (d), DEF actually has a lower chance of outperforming the benchmark at each year
 
 In summary, average annual value added return is a single metric and no single metric can perfectly tell you what the right investment is. Thus, we should also take into account variability of returns, information ratio, and probability of outperforming benchmark, all of which favors ABC
+
+### Examiner Report
+
+The candidates performed poorly on this section. Many candidates did not mention either Qualitative criteria or costs of manager turnover.

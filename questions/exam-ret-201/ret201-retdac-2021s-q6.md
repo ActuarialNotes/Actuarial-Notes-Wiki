@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Pension+Fund+Investment
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:87867c61e4766616f9ab9444ead58344809e1f812c96c7f0801f9296f621d121
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:96144fd8b372d8009c918939b6d250972681aac4956bf1864dde533348637214
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 35-36, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 56-60, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Spring21-Q6Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retdac-2021s-q6.md
 ---
@@ -49,35 +52,6 @@ Show all work.
 ### Explanation
 
 From the SOA's solutions workbook, tab *DAC-Spring21-Q6Ans*:
-
-Exam RETDAUC:  Spring 2021
-
-Design and Accounting Exam – Canada & US
-
-Exam RETDAUC:  Spring 2021
-
-Design and Accounting Exam – Canada & US
-
-Question 6
-
-Provide answer here for part (a).  Show and label all work.
-
-(a)
-
-(2 points)  Calculate the following for the pension plan portfolio:
-
-(i) Arithmetic return
-
-| Arithmetic Return | Geometric Return | Standard Deviation | Portfolio Allocation |
-|---|---|---|---|
-| 3.2% | 3.0% | 5.5% | 40% |
-| 7.7% | 6.6% | 18.0% | 60% |
-
-(ii) Geometric return
-
-Show all work.
-
-25%
 
 (i) Arithmetic Return
 
@@ -153,7 +127,9 @@ Expected Return on Plan Assets
 Discount Rate
 
 - Based on the rate at which the benefit obligation could be effectively settled (rate of return on high-quality fixed-income investment with similar durations to those of the benefit obligation). i.e. based on marked-to-market bond rates
-- Setting the discount rate equal to the Expected Return on Assets is not compliant with ASC 715 accounting standards. In this case, we know the Expected Return on Plan Assets value includes expectations related to equities Salary Scale
+- Setting the discount rate equal to the Expected Return on Assets is not compliant with ASC 715 accounting standards. In this case, we know the Expected Return on Plan Assets value includes expectations related to equities
+
+Salary Scale
 - When compared to the expected long-term inflation assumption of 2.0%, the salary assumption appears insufficient to provide for future increases in salary.
 - Salary assumption is typically set using a building block approach (inflation + productivity growth + merit). In this case, the assumption does not even provide for inflation.
 

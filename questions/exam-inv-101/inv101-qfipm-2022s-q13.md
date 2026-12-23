@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Corporate+Bond
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6a815152ad6cecd1c6cb669d5e2e748b42c720ab9e79a80d168c0f7d409629a9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:95920d8224438ce241f26f111f9fc0b5f6b3caa54b13e3dd0d536b9ffc294e7b
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 10, pp. 24-25, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 10, pp. 38-41, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022s-q13.md
@@ -54,7 +56,7 @@ Compare and contrast the cash flows for a PIK note with an equity clawback and a
 
 - The bullet structure bond is not callable so it pays semi-annual coupons until maturity at which point it pays a final coupon and the par value of the bond.
 - The PIK note – allows the issuer for a period of time to make semi-annual coupon payments or pay in kind with more bonds that have the same coupon rate and a par value equal to the coupon. During this PIK period it is possible that no cash is paid by the issuer or cash is paid irregularly or that the cash flow pattern matches the bullet structure bond. After this period ends the issuer can only make coupon payments so the cash flow patterns would be the same.
-- The equity clawback gives the issuer the right to refinance some of the bond issue with proceeds from an equity offering. The payment is usually a % of the outstanding bond issue atpar value plus one year of coupon. So the cash flow during this time can include payment of a % of par value plus the clawback premium of one year of coupons.
+- The equity clawback gives the issuer the right to refinance some of the bond issue with proceeds from an equity offering. The payment is usually a % of the outstanding bond issue at par value plus one year of coupon. So the cash flow during this time can include payment of a % of par value plus the clawback premium of one year of coupons.
 
 ### Examiner Report
 

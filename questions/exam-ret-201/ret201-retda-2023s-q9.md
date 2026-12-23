@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Pension+Risk+Transfer
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6557a4f02c5c64318557da164b8e053d259e73fe91fdbd0a9c7a1a72a58e031f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6410ce993999b1f52c99a3c8aacd1628bc111fdca96e294530513d8370d61787
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 90-91, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 157-159, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Spring23-Q9Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2023s-q9.md
@@ -51,81 +54,12 @@ Show all work.
 
 From the SOA's solutions workbook, tab *DAC-Spring23-Q9Ans*:
 
-| Expense for Jan 1 - Dec 31, 2023 |  |
+| Expense for Jan 1 - Dec 31, 2023 | Amount |
 |---|---|
 | Service Cost | 2,739,516 |
 | Interest Cost | 5,255,019 |
 | Expected return on plan assets | -8,174,588 |
 | Total Expense | -180,052 |
-
-Change in PBO/MVA
-
-| Non-Retiree | Retiree | Total |
-|---|---|---|
-| 73,760,000 | 90,127,000 | 163,887,000 |
-| 1,369,758 | 0 | 1,369,758 |
-| 1,217,040 | 1,410,470 | 2,627,510 |
-| 0 | -4,644,000 | -4,644,000 |
-| 76,346,798 | 86,893,470 | 163,240,268 |
-| 3,476,235 | 2,763,495 | 6,239,730 |
-| 79,823,033 | 89,656,965 | 169,479,997 |
-| 0 | 7,633,035 | 7,633,035 |
-| 0 | -97,290,000 | -97,290,000 |
-| 79,823,033 | 0 | 79,823,033 |
-
-PBO at Jan 1, 2023 (DR = 3.30%)
-
-SC
-
-IC
-
-BP
-
-PBO at Jul 1, 2023 (DR = 3.30%)
-
-DR change
-
-PBO at Jul 1, 2023 (DR = 3.00%)
-
-(Gain)/Loss on settlements
-
-Settlement payments
-
-PBO at Jul 1, 2023
-
-| MVA at Jan 1, 2023 | 157,759,000 |
-|---|---|
-| EROA | 4,087,294 |
-| Contributions | 1,122,500 |
-| BP | -4,644,000 |
-| Additional Return on assets | 1,049,206 |
-| Settlement payments | -97,290,000 |
-| MVA at Jul 1, 2023 | 62,084,000 |
-
-Determine expense reflecting buy-out
-
-| SC at Jan 1, 2023 (DR = 3.30%) | 2,652,000 |
-|---|---|
-| SC at Jul 1, 2023 (DR = 3.30%) | 2,695,758 |
-| SC at Jul 1, 2023 (DR = 3.00%) | 2,861,468 |
-
-| Expense for Jul 1 - Dec 31, 2023 |  |
-|---|---|
-| Service Cost | 1,452,195 |
-| Interest Cost | 1,197,345 |
-| Expected return on plan assets | -1,674,972 |
-| Total Expense | 974,568 |
-
-| Jan 1 - Jun 30, 2023 Expense | -90,026 |
-|---|---|
-| Amortization of net (gain)/loss | 5,190,524 |
-| Settlement (gain)/loss recognized | 7,633,035 |
-| Jul 1 - Dec 31, 2023 Expense | 974,568 |
-| Total Expense | 13,708,101 |
-
-OCI
-
-No impact given gains and losses are recognized immediately in the period in which they arise.
 
 ### Examiner Report
 
@@ -160,20 +94,68 @@ Show all work.
 
 ### Explanation
 
-- Impact of the annuity buy-out on liabilities: settlement loss
-- Revision to 2023 Net Periodic Pension Cost after the annuity buy-out, including fully recognizing the gains/losses due to remeasurement and settlement
+From the SOA's solutions workbook, tab *DAC-Spring23-Q9Ans*:
 
-Although the question specifies that gains/losses are recognized immediately in the period in which they arise, many candidates spent time to calculate the 2023 Other Comprehensive Income and thus did not receive credit for Part (ii). Successful candidates were able to explain that the 2023 Other Comprehensive Income is 0.
+| Change in PBO | Non-Retiree | Retiree | Total |
+|---|---|---|---|
+| PBO at Jan 1, 2023 (DR = 3.30%) | 73,760,000 | 90,127,000 | 163,887,000 |
+| SC | 1,369,758 | 0 | 1,369,758 |
+| IC | 1,217,040 | 1,410,470 | 2,627,510 |
+| BP | 0 | -4,644,000 | -4,644,000 |
+| PBO at Jul 1, 2023 (DR = 3.30%) | 76,346,798 | 86,893,470 | 163,240,268 |
+| DR change | 3,476,235 | 2,763,495 | 6,239,730 |
+| PBO at Jul 1, 2023 (DR = 3.00%) | 79,823,033 | 89,656,965 | 169,479,997 |
+| (Gain)/Loss on settlements | 0 | 7,633,035 | 7,633,035 |
+| Settlement payments | 0 | -97,290,000 | -97,290,000 |
+| PBO at Jul 1, 2023 | 79,823,033 | 0 | 79,823,033 |
 
-The model solution uses simple interest; calculations using compound interest approach are also acceptable and received credit.
+| Change in MVA | Amount |
+|---|---|
+| MVA at Jan 1, 2023 | 157,759,000 |
+| EROA | 4,087,294 |
+| Contributions | 1,122,500 |
+| BP | -4,644,000 |
+| Additional Return on assets | 1,049,206 |
+| Settlement payments | -97,290,000 |
+| MVA at Jul 1, 2023 | 62,084,000 |
 
-The model solution for this part is in the Excel spreadsheet.
+| Service cost | Amount |
+|---|---|
+| SC at Jan 1, 2023 (DR = 3.30%) | 2,652,000 |
+| SC at Jul 1, 2023 (DR = 3.30%) | 2,695,758 |
+| SC at Jul 1, 2023 (DR = 3.00%) | 2,861,468 |
+
+| Expense for Jul 1 - Dec 31, 2023 | Amount |
+|---|---|
+| Service Cost | 1,452,195 |
+| Interest Cost | 1,197,345 |
+| Expected return on plan assets | -1,674,972 |
+| Total Expense | 974,568 |
+
+| 2023 expense reflecting the buy-out | Amount |
+|---|---|
+| Jan 1 - Jun 30, 2023 Expense | -90,026 |
+| Amortization of net (gain)/loss | 5,190,524 |
+| Settlement (gain)/loss recognized | 7,633,035 |
+| Jul 1 - Dec 31, 2023 Expense | 974,568 |
+| Total Expense | 13,708,101 |
+
+OCI: No impact given gains and losses are recognized immediately in the period in which they arise.
+
+> [!note] Editor's note
+> The return for July 1 to December 31 counts that half-year's contributions of 1,122,500 as if they were all paid on July 1. The question says they are paid evenly. Counting half, the return is 1,660,099 and the 2023 cost is 13,722,974.
 
 ### Examiner Report
 
 To receive full credit for Part (i), candidates were required to show the following calculations:
 
 - Remeasurement of liabilities as at July 1, 2023 prior to the annuity buy-out
+- Impact of the annuity buy-out on liabilities: settlement loss
+- Revision to 2023 Net Periodic Pension Cost after the annuity buy-out, including fully recognizing the gains/losses due to remeasurement and settlement
+
+Although the question specifies that gains/losses are recognized immediately in the period in which they arise, many candidates spent time to calculate the 2023 Other Comprehensive Income and thus did not receive credit for Part (ii). Successful candidates were able to explain that the 2023 Other Comprehensive Income is 0.
+
+The model solution uses simple interest; calculations using compound interest approach are also acceptable and received credit.
 
 ## Part c (2 points)
 

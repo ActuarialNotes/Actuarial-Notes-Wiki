@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Spot+Rate
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:64329e3a3f549359b3e5b70eee8d7be0f6a3a1c4e1f8eaf2333c0032f69b934f
-  sources: []
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 102, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 175-177, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2024f-q5.md

@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Structured+Finance
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:84c70dc6dfa4d5f37a7433e19499840e5b5b2a4a10c72379f632f86180cfe372
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4a1023756c49c8b86d1f0e8cefd26c808c14e26c27d9e7d2bce61d8de1e0816c
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 26, pp. 52-54, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 26, pp. 88-91, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024s-q5.md
@@ -39,14 +41,10 @@ Compare and contrast residential mortgages and commercial mortgages on the basis
 
 (iv) characteristics of the borrower
 
-51
-
 ### Explanation
 
 - Individual residential loans are much more numerous in the market than commercial loans
 - Individual residential loans are much smaller on average than commercial loans
-
-87
 
 - Commercial properties generate income (e.g., rental payments), whereas Residential owner-occupied properties do not (meaning the lender must depend on the individual borrower's income to service the loan)
 - Residential borrowers are usually not financial or business professionals and are typically in the market only occasionally (on average about once in every 5-10 years), whereas commercial borrowers tend to be commercial or financial entities staffed by business professionals with much greater financial expertise than the typical homeowner.
@@ -89,19 +87,11 @@ Now suppose that the lockout provision has been eliminated from each of the unde
 
 - 25 of the loans maturing at the end of 10 years have repaid the entirety of their outstanding loan balance
 
-52
-
 - 25 of the loans maturing at the end of 5 years have repaid half of their outstanding loan balance
 
 Calculate the amount outstanding in Tranche A and Tranche B after the prepayments.
 
 ### Explanation
-
-88
-
-structure of the CMBS in question. Candidates received full credit for articulating this while also showing their work on calculations for the new par value of Tranche
-
-A. A common error was not properly calculating the amount of par value prepaid.
 
 Tranche A: All of the repaid cash flows pay down its par value. Its original Par Value prior to any prepayment was \$0.5 million \* 100 \* 75% = \$37.5 million. Since a total prepayment of \$18.75 million (25\*\$0.5 million + 25\*\$0.25 million) occurred, all of it would have drawn down Tranche A's par value, giving it a new par value of \$18.75 million.
 
@@ -109,7 +99,7 @@ Tranche B: As all of the prepayments were allocated to Tranche A, none of the or
 
 ### Examiner Report
 
-Candidates performed above average on this section. Candidates were generally able to identify that Tranche B's outstanding par value does not change given the
+Candidates performed above average on this section. Candidates were generally able to identify that Tranche B's outstanding par value does not change given the structure of the CMBS in question. Candidates received full credit for articulating this while also showing their work on calculations for the new par value of Tranche A. A common error was not properly calculating the amount of par value prepaid.
 
 ## Part d
 
@@ -119,11 +109,7 @@ Recommend a strategy that balances your CFO's desire to increase shareholder ret
 
 ### Explanation
 
-One possible strategy would be to purchase a Credit Default Swap (CDS) on a portion of the underlying loans in the pool. In the event that the underlying mortgage loans default, given that Tranche B would absorb the losses, a CDS could reimburse a portion of the credit-related losses. This would balance the CFO's desire to chase a higher financial return (by providing exposure to the tranche bearing the higher potential rate of return) with your concern of potential large losses in the event of a default of the underlying pool of mortgages.
-
 Alternatively, could reduce risk by putting limit on how much is invested in Tranche B so as to reduce the potential amount at risk, or other answers in a similar vein.
-
-89
 
 ### Examiner Report
 

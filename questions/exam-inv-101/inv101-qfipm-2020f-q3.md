@@ -10,22 +10,25 @@ year: 2020
 session: Fall
 wiki_link:
   - Concepts/Leveraged+Loan
-  - Concepts/Structured+Finance
   - Concepts/Corporate+Bond
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4bed785abacf8fd10322a770bd58f9a6486d10484f77b113858f4063a701ab48
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:876c4964a5ec77f7d2f95eabeedf069a9d1d83d763ce8183bf176ae4aba43d2d
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 2, pp. 10-12, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 2, pp. 12-16, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2020f-q3.md
 ---
 
 You work for insurance company ABC, which has a significant amount of assets under management and expertise in investing in leveraged loans. You are looking to sell leveraged loans on the secondary market via either assignment or participation. Your company and the prospective buyers are on good terms with the borrowers. Your company is looking to achieve the best price on the sale.
+
+(parts b and c are no longer covered by the syllabus)
 
 ## Part a
 
@@ -43,39 +46,9 @@ Recommend selling via assignment because both company ABC and the prospective bu
 
 The candidates performed as expected on this question. Successful candidates described the characteristics of Assignment and Participation, how they affect the borrower and buyer, and provided a recommendation that was supported with solid arguments.
 
-## Part b
+## Part d
 
 The CIO likes the fundamentals of leveraged loans and believes the company has a competitive advantage in identifying attractive deals in leveraged loans, but feels that regulatory required capital requirements are too high relative to other asset classes. ABC does not calculate economic capital. The CIO asked you to explore alternative asset classes including CLOs and High Yield Bonds.
-
-Explain two ways by which the creation of a CLO would likely add value for ABC.
-
-### Explanation
-
-The CIO believes the regulatory required capital for leveraged loans is too high. By selling the loans to the CLO, Company ABC can remove them from balance sheet and reduces the required regulatory capital.
-
-Since ABC already has expertise in leveraged loans, by packaging loans into CLO, ABC can earn additional asset management fees.
-
-### Examiner Report
-
-The candidates performed as expected on this question. Successful candidates explained the benefit of the CLO from company ABC's perspective.
-
-## Part c
-
-A colleague states: "Though the equity tranche is at the bottom of the capital structure of a CLO, it is not as risky as it seems. In the case of bankruptcy, the absolute priority rule is often violated, therefore the equity tranche is likely to receive some payment before the senior tranches are paid in full."
-
-Critique your colleague's statement regarding CLOs.
-
-### Explanation
-
-We disagree with the colleague's statement.
-
-The equity tranche is at the bottom of the CLO's capital structure. The absolute priority rule is often violated in practice, in the context of loans and bonds, which results in junior claims getting some payment before senior claims are paid in full. However, CLO is a bankruptcy remote entity, so it cannot be bankrupt. The absolute priority rule will not be violated for a CLO. The CLO's cash flow waterfall ensures senior creditors will be paid before junior creditors.
-
-### Examiner Report
-
-The candidates performed below average on this question. Unsuccessful candidates failed to recall the CLO being a bankruptcy remote entity. Successful candidates were able to explain the waterfall structure and how the absolute priority rule is violated in the context of loans and bonds.
-
-## Part d
 
 The CIO has supplemented the company's investment in leveraged loans with an allocation to high yield bonds. The CIO is concerned about the company's interests in the event the borrower's financial condition deteriorates. Your colleague has suggested researching the following characteristics of high yield bonds:
 
@@ -92,7 +65,9 @@ Put Provision – Put provision allows the bondholder (Company ABC) to accelerat
 
 Call Protection – Call protection limits the ability of the borrower to call the paper for redemption for a period of time. This would provide little value if the borrower's position deteriorated, since the borrower would be unlikely to exercise the call.
 
-Bullet Structure – A bullet structure provides call protection for the entire term of the bond. This would provide little value if the borrower's position deteriorated, since the borrower would be unlikely to exercise the call. Equity Warrants – An equity warrant allows the bondholder to purchase equity at a future date. This would provide little value since the ability to buy equity in the borrower is not valuable if the borrower's position deteriorated.
+Bullet Structure – A bullet structure provides call protection for the entire term of the bond. This would provide little value if the borrower's position deteriorated, since the borrower would be unlikely to exercise the call. 
+
+Equity Warrants – An equity warrant allows the bondholder to purchase equity at a future date. This would provide little value since the ability to buy equity in the borrower is not valuable if the borrower's position deteriorated.
 
 ### Examiner Report
 

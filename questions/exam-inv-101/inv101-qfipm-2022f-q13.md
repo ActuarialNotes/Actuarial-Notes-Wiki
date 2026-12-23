@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Public+Equity
 points: 1.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d3233ce5fb3d88f86c72a808e69072134362864b3dfe1792423285ab557dca5b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a06cdbaf0238419ee27c137684204810b3594939c9fedee85db57332fa789a87
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 21, pp. 105-107, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 21, pp. 173-176, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q13.md
@@ -32,12 +34,14 @@ You are given the task of selecting and monitoring asset managers for an equity 
 |---|---|---|
 | A: Invest in stocks with low P/E ratios | 9% | 3% |
 | B: Looks for stocks with high P/E ratios | 7% | 1% |
-| C: Looks for opportunity among stocks whose price recently went down 10% | | 5% |
+| C: Looks for opportunity among stocks whose price recently went down | 10% | 5% |
 | D: Buy companies with market capitalization below \$50 million | 12% | 4% |
 | E: Specialized in non-fossil energy | 7% | 2% |
 | F: Specialized in agrochemical and agricultural companies | 10% | 2.5% |
 
 The active risk measure is calculated based on the XYZ broad market index, whose mean annual return is 8%. Manager B and manager C are 12.5% correlated.
+
+(part d is no longer covered by the syllabus)
 
 ## Part a
 
@@ -58,6 +62,15 @@ The candidates performed above average on this section. Candidates who attempted
 ## Part b
 
 You are also given the following sub-indices that can be used as benchmark for the different managers:
+
+| | mean return | standard deviation from XYZ index |
+|---|---|---|
+| 1. XYZ mining | 9% | 2% |
+| 2. XYZ commodity | 8% | 2% |
+| 3. XYZ energy | 9% | 1.5% |
+| 4. XYZ small capitalization | 12% | 3% |
+| 5. XYZ value | 9% | 2% |
+| 6. XYZ growth | 6% | 0.5% |
 
 Recommend an appropriate benchmark for each manager.
 
@@ -81,15 +94,6 @@ The candidates performed brilliantly on this section. Most candidates correctly 
 
 ## Part c (1.5 points)
 
-| | mean return | standard deviation from XYZ index |
-|---|---|---|
-| 1. XYZ mining | 9% | 2% |
-| 2. XYZ commodity | 8% | 2% |
-| 3. XYZ energy | 9% | 1.5% |
-| 4. XYZ small capitalization | 12% | 3% |
-| 5. XYZ value | 9% | 2% |
-| 6. XYZ growth | 6% | 0.5% |
-
 Analyze whether it is worth hiring manager C compared to index investing.
 
 ### Explanation
@@ -111,29 +115,3 @@ Because Manager C has a positive true active return and true information ratio, 
 ### Examiner Report
 
 The candidates performed poorly on this section. Very few candidates calculated true active risk, true active return, or the true information ratio. While correctly calculating the true information ratio should have led candidates to recommend hiring manager C, partial credit was awarded to candidates who provided any recommendation and justified their answer in the context of added return vs added risk. Additionally, candidates were not penalized for using an information ratio formula that was based on the formula used in part (a).
-
-## Part d
-
-A colleague suggested that you invest more with manager E and less with manager
-
-F. You agreed with her and decided not to invest with manager F and increased your allocation to manager E.
-
-Justify your decision. (Hint: Explain how manager F may represent more risk than the statistics are telling and how manager E may represent more opportunity.)
-
-### Explanation
-
-Manager F may represent more risk because consumers and the public are continuing the question the role of agriculture in driving deforestation and climate change. Additionally, agrochemical companies could be involved in other controversial practices such as the use of GMO tech and pesticides. Agrochemical and agricultural companies could face the risk of: -Adverse publicity
-
--Public protest
-
--Consumer boycott
-
--Government regulation
-
-Comparatively, Manager E satisfies environmental, social, and governacne (ESG) criteria that may benefit positively from future regulations and consumer tastes and behavior. This has additional benefits for a long-term oriented investment. For that reason, Manager E has substantially more opportunity for investment than Manager F, despite the higher return shown by current statistics.
-
-### Examiner Report
-
-The candidates performed as expected on this section. Most candidates recognized the importance of ESG criteria. Many candidates provided only a brief response to this question and were only awarded partial credit. A wide range of answers were also acceptable, provided the candidate justified their answers.
-
-Some candidates provided quantitative answers in response to this question without expanding on the ESG components or the qualitative differences between E and F. While this was awarded partial credit, the Hint was written to point candidates in the direction of why F may represent "more risk than the statistics are telling and how manager E may represent more opportunity". Thus, a more qualitative answer was expected.

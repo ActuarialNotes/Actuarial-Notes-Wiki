@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Plan+Termination
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:48465b6658d6b9ec43ffb643e20747d2274b2924677a8a97117a0dd0eb89c200
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7e2897867a404c27a2c21a5faf7cd284be054ea92fe77faf0b4a91e777dcd4b1
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 116, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 206-209, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retrpirm-2024s-q3.md
@@ -62,16 +64,22 @@ Recommend one of the following LDI strategies considering Company ABC's primary 
 
 Justify your recommendation.
 
-| Initial asset allocation Triggers Monitoring frequency | Option 1 No immediate change Interest rate level (long term bond index) increases by 0.50% Quarterly | Option 2 35% Equity / 65% Bonds Funded status improves by 2% Monthly |
+| | Option 1 | Option 2 |
 |---|---|---|
+| Initial asset allocation | No immediate change | 35% Equity / 65% Bonds |
+| Triggers | Interest rate level (long term bond index) increases by 0.50% | Funded status improves by 2% |
+| Monitoring frequency | Quarterly | Monthly |
 | % of equity replaced with bonds when a trigger is reached | 15% | 5% |
 | Duration of bonds added to the portfolio | 14.9 years | 7.2 years |
 | End state objective | Hedge ratio = 100% | Funded status = 100% |
 
 ### Explanation
 
-| Initial asset allocation Triggers Monitoring frequency | Option 1 No immediate change Interest rate level (long term bond index) increases by 0.50% Quarterly | Option 2 35% Equity / 65% Bonds Funded status improves by 2% Monthly |
+| | Option 1 | Option 2 |
 |---|---|---|
+| Initial asset allocation | No immediate change | 35% Equity / 65% Bonds |
+| Triggers | Interest rate level (long term bond index) increases by 0.50% | Funded status improves by 2% |
+| Monitoring frequency | Quarterly | Monthly |
 | % of equity replaced with bonds when a trigger is reached | 15% | 5% |
 | Duration of bonds added to the portfolio | 14.9 years | 7.2 years |
 | End state objective | Hedge ratio = 100% | Funded status = 100% |

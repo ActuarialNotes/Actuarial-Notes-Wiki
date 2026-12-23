@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Financial+Economics
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3292657c62e9bd79fd0f7d68760cb9e3fa5508492f8605e0f897c21f6779c7bb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b44932d51df2bc05c9b973452fd2cad8e8c320f1bcc61bdccd6f2b31742ed135
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 106-107, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 183-185, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab RPIRM-Fall24-Q3Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retrpirm-2024f-q3.md
@@ -86,67 +89,19 @@ Calculate the Weight Adjusted Cost of Capital (WACC) using:
 
 From the SOA's solutions workbook, tab *RPIRM-Fall24-Q3Ans*:
 
-Rubric solution for Excel portion items (c) and (e)
+(i) Under the accounting balance sheet:
 
-(c) Calculate the Weight Adjusted Cost of Capital (WACC) using:
+β(Assets) = (β(Debt) × Debt + β(Equity) × Equity) / Assets = (0 × 3,500 + 1.50 × 2,500) / 6,000 = 0.625
 
-i. The accounting balance sheet and
+WACC = Risk free rate + β(Assets) × (Market return - Risk free rate) = 3% + 0.625 × (7% - 3%) = 5.50%
 
-ii. The holistic balance sheet
+(ii) Under the holistic balance sheet:
 
-Under the accouting balance sheet:
+Debt excluding net pension liability = Total Corporate Debt - (PBO - Pension Assets) = 3,500 - (2,000 - 1,500) = 3,000
 
-β(Assets) = (β(Debt) x Debt + β(Equity) x Equity) / Assets
+β(Assets) = (β(Debt) × Debt + β(Equity) × Equity + β(Pension Liab.) × Pension Liab. - β(Pension Assets) × Pension Assets) / Assets = (0 × 3,000 + 1.50 × 2,500 + 0 × 2,250 - 0.60 × 1,500) / 6,000 = 0.475
 
-= (0 x 3,500 + 1.50 x 2,500) / 6000
-
-0.625
-
-WACC = Risk free rate + β (Assets) x (Market return - Risk free rate)
-
-= 3% + 0.625 * (7%-3%)
-
-5.50%
-
-Under the holistic balance sheet:
-
-Debt excluding net pension liability = Total Corporate Debt - (PBO - Pension Assets)
-
-= 3,500 - (2,000 - 1,500)
-
-3000
-
-β(Assets) = (β(Debt) x Debt + β(Equity) x Equity + β(Pension Liab.) x Pension Liab. - β(Pension Assets) x Pension Assets) / Assets
-
-= (0 x 3,000 + 1.50 x 2,500 + 0 x 2,250 - 0.60 x 1,500) / 6000
-
-0.475
-
-WACC = Risk free rate + β (Assets) x (Market return - Risk free rate)
-
-= 3% + 0.475 * (7%-3%)
-
-4.90%
-
-e) Calculate how much equity capital is needed by XYZ Company to maintain the same equity beta if the plan no longer invests in equities.
-
-Equity = (β(Pension Assets) x Pension Assets + β(Corporate Assets) x Corporate Assets – β(Debt) x Debt – β(Pension Liability) x Pension Liability) / β(Equity)
-
-If Pension Assets, Assets, Debt, Pension Liability, β(Corporate Assets), β(Equity and β(Debt) stay fixed:
-
-ΔEquity = Pension Assets x (Δβ(Pension Assets) / β(Equity) – Δβ(Pension liab.) / β(Equity) x (Pension Liab./Pension Assets))
-
-ΔEquity = Pension Assets x Δβ(Pension Assets) / β(Equity)
-
-=1,800 x (0%-60%) / 1.5
-
--720
-
-Equity needed = Equity initial + ΔEquity
-
-= 2,200 - 720
-
-1480
+WACC = Risk free rate + β(Assets) × (Market return - Risk free rate) = 3% + 0.475 × (7% - 3%) = 4.90%
 
 ### Examiner Report
 
@@ -180,7 +135,17 @@ Calculate how much equity capital is needed by XYZ Company to maintain the same 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *RPIRM-Fall24-Q3Ans*.
+From the SOA's solutions workbook, tab *RPIRM-Fall24-Q3Ans*:
+
+Equity = (β(Pension Assets) × Pension Assets + β(Corporate Assets) × Corporate Assets - β(Debt) × Debt - β(Pension Liability) × Pension Liability) / β(Equity)
+
+If Pension Assets, Assets, Debt, Pension Liability, β(Corporate Assets), β(Equity) and β(Debt) stay fixed:
+
+ΔEquity = Pension Assets × (Δβ(Pension Assets) / β(Equity) - Δβ(Pension Liab.) / β(Equity) × (Pension Liab. / Pension Assets))
+
+ΔEquity = Pension Assets × Δβ(Pension Assets) / β(Equity) = 1,800 × (0% - 60%) / 1.5 = -720
+
+Equity needed = Equity initial + ΔEquity = 2,200 - 720 = 1,480
 
 ### Examiner Report
 

@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Projected+Unit+Credit+Method
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:705f2462d6cf5948969ea130bdb50b7b188db7d1af14af850df391de2123316e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:af732dfb0f1910634a96360e75edc075ca726eb18f12a4343b5dcb4c711d4f96
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 25-26, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, p. 48, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab FRC-Fall24-Q4Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2024f-q4.md
@@ -32,8 +35,10 @@ You are given:
 
 **Plan Provisions:**
 
-| Retirement benefit Normal form of payment | 1.25% of final year's earnings per year of service Life only, payable monthly in advance |
+| | |
 |---|---|
+| Retirement benefit | 1.25% of final year's earnings per year of service |
+| Normal form of payment | Life only, payable monthly in advance |
 | Normal retirement age | 65 |
 | Early retirement age | 55 |
 | Early retirement reduction | 3% per year prior to normal retirement age |
@@ -67,7 +72,14 @@ Calculate the accrued liability and normal cost as at January 1, 2024 using the 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q4Ans*.
+From the SOA's [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q4Ans*:
+
+|  | Member A | Member B |
+|---|---|---|
+| Accrued liability | 93,800 | 484,490 |
+| Normal cost | 9,164 | 32,299 |
+
+Member A's normal cost does not include withdrawal normal cost because the decrement is at the beginning of the year.
 
 ### Examiner Report
 
@@ -81,7 +93,13 @@ Calculate the accrued liability and normal cost as at January 1, 2024, using the
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q4Ans*.
+From the SOA's [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q4Ans*:
+
+|  | Member A | Member B |
+|---|---|---|
+| Present value of benefits | 297,085 | 845,723 |
+| Annuity factor (salary-scaled, with decrements) | 18.3661 | 10.2368 |
+| Normal cost | 16,176 | 82,616 |
 
 ### Examiner Report
 
@@ -93,7 +111,13 @@ Explain, in words, why the results from (a) and (b) above are different.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Fall24-Q4Ans*.
+The PUC method bases the calculations on projected pay (depending on whether calculating at termination or retirement), while the ILM method uses the present value of the projected benefit.
+
+The PUC method allocates the accrued liability and normal cost based on the participant's service completed, while the individual level premium method allocates evenly over the participant's expected total service in the plan.
+
+The PUC method results in the accrued liability and normal cost calculations that increase over time as the participant gets closer to retirement
+
+The ILM method results in a more level accrued liability and normal cost over the participant's career.
 
 ### Examiner Report
 

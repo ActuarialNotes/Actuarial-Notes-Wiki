@@ -13,18 +13,22 @@ wiki_link:
   - Concepts/Performance+Measurement
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:12d9ae761d22043df48940515c9a3c7198b419c3330a9e129b1a69a302751de1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2e2a00e4ff29c499f5e0169d7b7f3b57052776b766845a94d6c1d33bc4b3ba16
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 9, pp. 82-84, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 9, pp. 136-139, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2021f-q1.md
 ---
 
 You have recently been hired by an investment management firm to help evaluate the performance of several portfolios. Your first set of tasks relate to the use of benchmarks for existing investment portfolios.
+
+(part d is no longer covered by the syllabus)
 
 ## Part a
 
@@ -90,24 +94,3 @@ ii) Dollar-weighted rate of return
 ### Examiner Report
 
 Candidates performed as expected on this question. In order to receive full marks, candidates were expected to describe both the time-weighted and dollar-weighted rate of return and then to justify why the time-weighted rate of return was appropriate. One common pitfall was candidates only providing a description of the returns without making a recommendation on which metric is appropriate, or only providing a recommendation on which metric is appropriate without justifying it.
-
-## Part d
-
-A colleague is analyzing the following quality control chart for Portfolio Y, which is calibrated at the 80th percentile.
-
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q1-1.png)
-
-Your colleague claims that, based upon the above chart, the portfolio manager is truly skillful as they were able to outperform the benchmark by 1.6% per year over a 20 year period.
-
-Critique your colleague's statement.
-
-### Explanation
-
-- Your colleagues cannot make this conclusion based on the quality control chart
-- Null hypothesis of a quality control chart is that a portfolio manager has no skill
-- Confidence bands represent the range of value-added returns we would expect the portfolio manager to provide during the specified time horizon, assuming the null hypothesis is correct.
-- In this case, the portfolio manager's returns do not exceed the confidence bands within the quality control chart, so we fail to reject the null hypothesis that the portfolio manager has no skill
-
-### Examiner Report
-
-Candidates performed as expected on this question. Many candidates were able to successfully identify that their colleague's statement is incorrect. One common omission from candidates' solutions was stating the null hypothesis of the quality control chart.

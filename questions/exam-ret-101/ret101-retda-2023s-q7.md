@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Defined+Contribution+Plan
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:43ec3b6cb5f8fcb7a6618d56dc4cb5643ca0187d911e8aa5134a5aceae27c6ed
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6a7933c1dd6878c2ed931c2ac590e0d46a6921a623bc0bf1681e3a43966b514a
+  sources:
+    - "Exam RET 101 curated past exam questions, RETDAC/U Spring 2023 Q7, p. 30, sha256:e35c9921930cc6aea8a793aec10ec74420f6798371a7971b5f0a5732264d7ed5 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf"
+    - "Exam RET 101 curated past exam solutions, RETDAC/U Spring 2023 Q7, pp. 75-78, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-101/ret101-retda-2023s-q7.md
@@ -118,11 +120,9 @@ Justify your response.
 
 - Trustees may want to consider alternative asset classes with reasonable inflation matching characteristics and traditionally lower volatility. Asset classes with these characteristics include:
 
-- Real return bond coupons
-
-- Real estate
-
-- Infrastructure
+  - Real return bond coupons
+  - Real estate
+  - Infrastructure
 
 - Reducing equity allocation may reduce risk in the plan, but the asset allocation is directly linked to the actuarial assumption for future returns. Reducing equity may result in the reduction in the plan's discount rate and an increase in the liabilities.
 

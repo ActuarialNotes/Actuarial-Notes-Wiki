@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Performance+Measurement
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:32e894f8a277cad14475086f4d29bd594a0a72157b055a84928aecd2c0e12ef2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2ace81012d201d7b64271e3d1fe3d0c78a67a9e9e3c7086fff928098396ae7fa
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 3, pp. 12-14, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 3, pp. 16-19, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2020f-q8.md
@@ -81,24 +83,11 @@ Candidates performed below average on this question. Candidates in general answe
 
 Your CRO has drafted an investment objective for adding investments to the existing portfolio, which is to maximize the Sharpe ratio and expect to achieve consistent positive returns. She asked you to use the following information and provide her a recommendation:
 
-Portfolio B: Portfolio C:
-
-Portfolio A:
-
-Hedge Managed 90% Portfolio A 90% Portfolio A
-
-Current
-
-Fund Futures +10% Hedge +10% Managed
-
-Portfolio
-
-Fund Futures
-
-| Expected return | 6% | 12% | 9% | |
-|---|---|---|---|---|
-| Std. dev. of return | 12% | | 10% | 9% |
-| Skewness of return | -1 | | -0.9 | 0.3 |
+|  | Portfolio A: Current Portfolio | Hedge Fund | Managed Futures | Portfolio B: 90% Portfolio A + 10% Hedge Fund | Portfolio C: 90% Portfolio A + 10% Managed Futures |
+|---|---|---|---|---|---|
+| Expected return | 6% | 12% | 9% |  |  |
+| Std. dev. of return | 12% |  |  | 10% | 9% |
+| Skewness of return | -1 |  |  | -0.9 | 0.3 |
 
 - Risk-free interest rate is 3.6%;
 

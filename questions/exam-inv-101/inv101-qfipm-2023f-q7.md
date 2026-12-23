@@ -11,16 +11,16 @@ session: Fall
 wiki_link:
   - Concepts/Fixed+Income+Portfolio
   - Concepts/Passive+Management
-  - Concepts/Public+Equity
-  - Concepts/Real+Estate
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1eeb9ec5a7167e2cad051e8edced9d9bc3bd5772b826e9f925122d953c4437e2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9fd2d7b4d546e90d3f955117c2219f4ecd298470c74ef206c0b4ab3be03d98f7
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 29, pp. 120-123, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 29, pp. 200-204, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q7.md
@@ -32,90 +32,7 @@ Client 2 is a medium sized insurance company that has been buying fixed payments
 
 You are preparing a ranking of different asset classes to address the inflation concerns of these two clients, ensuring that the liability profile of each client is considered.
 
-## Part a
-
-Justify a ranking, from best (1) to worst (3), for each of the two clients separately for the following asset classes:
-
-- Nominal Bonds
-- Commodities
-- Materials Equity
-
-### Explanation
-
-Client 1: Identify Short term inflation
-
-Client 2: Identify Long Term Inflation
-
-Chart of Page 28 supports the following rankings:
-
-Client 1: 1-Commodities, 2–Materials Equity, 3-Nominal Bonds
-
-Client 2: 1 Materials Equity, 2Commodities 3-Nominal Bonds
-
-Properties of each asset class that indicate understanding:
-
-Materials Equity (Pages 5-7)
-
-- Both Energy and Materials have been pro-cyclical in the past, but react differently to stages of the cycle. p5
-- "Provide reasonable hedge against rising inflation, in particular when volatility is high" (Materials not quite as good as Energy) p6
-- "cash flow generating so even with lower short term beta, longer term will provide higher returns" p7
-- Sector linked to commodities tend to do better with structural inflation. p7
-
-Commodities (Pages 19-20)
-
-- "Important part of the CPI basket" p19
-- "good relationship of inflation over the short term (p19)
-- Different subsector behave differently. Energy strong (p19)
-- "link to growth for industrial" p20
-- "cautious about consistently provide inflation plus returns due to lack of cash flow generating properties." p20
-
-Nominal Bonds (pages 22-24)
-
-- Corp Bond and US Treasuries tend to have similar relationship to inflation (generally negative in charts) p23
-- Duration component has greatest effect on ability to hedge inflation. p24
-- In absence of crises, we expect an inflation beta of near 0.
-- Nominal bonds are susceptible to rising inflation & this is an issue for investors with a CPI plus target. p24
-- (TIPS were created to behave differently during rising inflation)
-
-### Examiner Report
-
-Candidates did quite poorly on the question overall, largely because the answers provided were not for the questions as asked.
-
-Candidates performed poorly on this section. The main issue was the question intended that the ranking was only on the inflation aspects of the asset classes per the stem above the question. Most candidates however did the ranking on some other aspect.
-
-## Part b
-
-Your colleague has suggested using US market REITS as a better asset class to hedge inflation as compared to Materials Equity. They have noticed that theory suggests that REITS would be good hedge against rising inflation due to liquidity risk of investing in property. They are asking your expertise in doing some additional research about the empirical evidence.
-
-Explain how the empirical evidence of REITs compares to the theory that REITS are a good inflation hedge.
-
-### Explanation
-
-Discussion of reasons why theory and evidence are not in alignment:
-
-- A lag period should theoretically exist between rents and overall property prices to adjust to change in the price level but it doesn't seem to come to fruition. P8
-- Short-term REITS more corelated with equites, longer term with property returns. (and equities have a poor relationship with inflation) p10
-
-### Examiner Report
-
-Candidates performed poorly on this section. Many candidates discussed properties of REITs but provided no commentary on the empirical evidence.
-
-## Part c
-
-Assess whether REITs would be a better inflation hedge than Materials Equity.
-
-### Explanation
-
-Two statements for supporting an answer that REITs would not be a better inflation hedge:
-
-- Short term nature of residential leases allows prices increases be incorporated into contracts with tenants. (keeping pace with longer term inflation.) p10
-- REITS is not that directly related to direct property inflation as some rental income is not able to rise with inflation. p8
-- There are broad subsectors of REITS that have better inflation hedging characteristics analogous to there being subsectors of Equity that provide inflation hedges. P10
-- REITS hedge inflation similarly to Equity, but not necessarily better. P10
-
-### Examiner Report
-
-Candidates performed poorly on this section. Most candidates included very little explanation in their assessment. Partial credit was given for noting that Materials Equity would be the better inflation hedge.
+(parts a, b and c are no longer covered by the syllabus)
 
 ## Part d
 

@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Passive+Management
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bbe88d500eb12d39ff58e6228171a30a07e04c86305830d41853b357a5278d7d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a9fe97f4d6f2d34d4dc18a786a1abfd2604e0b5d21c36ffa467fdfecae6d28ff
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 23, pp. 109-111, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 23, pp. 179-184, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023s-q1.md
@@ -26,10 +28,9 @@ verification:
 
 ABC company offers an U.S. 401(k) plan to its employees. The company recently added four indexed bond funds, named A, B, C, and D as shown below, to its 401(k) investment options. These four indexed funds are managed by XYZ Associates, an investment management firm.
 
-Fund Tracking Index Duration Investment Grade?
-
-| A | Barclay's Corporate High-Yield Bond Index | Medium | Below |
+| Fund | Tracking Index | Duration | Investment Grade? |
 |---|---|---|---|
+| A | Barclay's Corporate High-Yield Bond Index | Medium | Below |
 | B | Barclay's Corporate Intermediate Bond Index | Medium | Yes |
 | C | Merrill Lynch 1 to 3 Year Corporate Bond Index | Short | Yes |
 | D | Merrill Lynch Long-term Corporate Bond Index | Long | Yes |
@@ -99,7 +100,6 @@ XYZ Associates created a five-bond portfolio as below that meets its client's "t
 | Bond1 | \$10,800,000 | 1.25 | Bond1 | \$10,260,000 | 0.60 |
 
 | Bond2 | \$10,300,000 | 4.45 | Bond2 | \$10,403,000 | 4.10 |
-|---|---|---|---|---|---|
 | Bond3 | \$10,600,000 | 5.05 | Bond3 | \$10,812,000 | 4.55 |
 | Bond4 | \$10,000,000 | 5.65 | Bond4 | \$10,050,000 | 5.05 |
 | Bond5 | \$10,100,000 | 5.95 | Bond5 | \$10,201,000 | 5.55 |
@@ -110,11 +110,70 @@ Propose two different trades (without using derivatives) that could be done at t
 
 Using the syllabus definition of portfolio dollar duration
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q1-1.png)
+|  |  Portfolio at the inception: Market Value | Duration  |  Bond Weight  |  Portfolio at time t: Market Value | Duration |  Bond Weight |
+|---|---|---|---|---|---|---|
+| Bond1 | \$10,800,000 | 1.25 | 20.8% | \$10,260,000 | 0.6 | 19.8% |
+| Bond2 | \$10,300,000 | 4.45 | 19.9% | \$10,403,000 | 4.1 | 20.1% |
+| Bond3 | \$10,600,000 | 5.05 | 20.5% | \$10,812,000 | 4.55 | 20.9% |
+| Bond4 | \$10,000,000 | 5.65 | 19.3% | \$10,050,000 | 5.05 | 19.4% |
+| Bond5 | \$10,100,000 | 5.95 | 19.5% | \$10,201,000 | 5.55 | 19.7% |
+| Total | \$51,800,000 |  | 100.0% | \$51,726,000 |  | 100.0% |
+
+Total dollar duration at inception = \$455,073 (sum of market value x duration x bond weight, x 0.01)
+
+Total dollar duration at time t = \$411,082 (same formula)
+
+Proposal 1: Purchase bonds proportionally to restore the target dollar duration of \$455,073. That is, each of the five bond positon is increased by 10.7% (=455073/411082 - 1)
+
+Proposal 2: Adjust the controlling position of the portfolio. Since Bond 1 has the shortest duration, it can be designated as the controlling position and its position needs to be reduced by 37.9% (from \$10,260,000 to \$4,092,661) to restore the portfolio target duration
+
+|  | Market Value | Duration | Bond Weight |
+|---|---|---|---|
+| Bond1 | \$4,092,661 | 0.6 | 9.0% |
+| Bond2 | \$10,403,000 | 4.1 | 22.8% |
+| Bond3 | \$10,812,000 | 4.55 | 23.7% |
+| Bond4 | \$10,050,000 | 5.05 | 22.1% |
+| Bond5 | \$10,201,000 | 5.55 | 22.4% |
+| Total | \$45,558,661 |  | 100% |
+
+Can use trial-and-error or "goal seek" function to arrive at \$4,092,661.
+
+Total dollar duration at time t = \$455,073
 
 Using the common industry practice of portfolio dollar duration
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q1-2.png)
+|  |  Portfolio at the inception: Market Value | Duration  |  Portfolio at time t: Market Value | Duration |
+|---|---|---|---|---|
+| Bond1 | \$10,800,000 | 1.25 | \$10,260,000 | 0.6 |
+| Bond2 | \$10,300,000 | 4.45 | \$10,403,000 | 4.1 |
+| Bond3 | \$10,600,000 | 5.05 | \$10,812,000 | 4.55 |
+| Bond4 | \$10,000,000 | 5.65 | \$10,050,000 | 5.05 |
+| Bond5 | \$10,100,000 | 5.95 | \$10,201,000 | 5.55 |
+| Total | \$51,800,000 |  | \$51,726,000 |  |
+
+Total dollar duration at inception = \$2,294,600 (sum of market value x duration, x 0.01)
+
+Total dollar duration at time t = \$2,053,710 (same formula)
+
+Proposal 1: Purchase bonds proportionally to restore the target dollar duration of \$2,294,600. That is, each of the five bond positon is increased by 11.7% (=2294600/2053710 - 1)
+
+Proposal 2: Adjust the controlling position of the portfolio. Since Bond 5 has the longest duration, it can be designated as the controlling position and its position needs to be increased by 42.55% (from \$10,201,000 to \$14,541,369) to restore the portfolio target duration
+
+|  | Market Value | Duration |
+|---|---|---|
+| Bond1 | \$10,260,000 | 0.6 |
+| Bond2 | \$10,403,000 | 4.1 |
+| Bond3 | \$10,812,000 | 4.55 |
+| Bond4 | \$10,050,000 | 5.05 |
+| Bond5 | \$14,541,369 | 5.55 |
+| Total | \$56,066,369 |  |
+
+Bond5 market value = \$10,201,000 + 100 x (\$2,294,600 - \$2,053,710) / 5.55
+
+Total dollar duration at time t = \$2,294,600
+
+> [!note] Editor's note
+> In the first worksheet, going from \$10,260,000 to \$4,092,661 cuts Bond 1 by 60.1%, not 37.9%. The dollar amounts are right.
 
 ### Examiner Report
 
@@ -136,15 +195,15 @@ Calculate the duration of the cheapest-to-deliver bond, indicating if the future
 
 Use the formula below to calculate the duration of the cheapest-to-deliver (CTD) bond
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q1-3.png)
+$$Duration_{CTD} = \frac{\text{Target dollar duration} - \text{Current dollar duration}}{\text{\# of Futures contract} \cdot Price_{CTD}} \cdot ConversionFactor$$
 
 If using the syllabus definition of portfolio dollar duration:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q1-4.png)
+$$Duration_{CTD} = \frac{455073 - 411082}{6 \cdot 100000 \cdot 0.01} \cdot 1.16 = 8.5$$
 
 If using the common industry practice of portfolio dollar duration:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q1-5.png)
+$$Duration_{CTD} = \frac{2294600 - 2053710}{6 \cdot 100000 \cdot 0.01} \cdot 1.16 = 46.57$$
 
 The trade is to "buy" futures in order to increase the current portfolio dollar duration to its target level.
 

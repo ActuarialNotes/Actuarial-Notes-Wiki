@@ -14,18 +14,24 @@ wiki_link:
   - Concepts/Executive+Retirement+Plan
 points: 14
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0ed18e516f34dfd1621dcad4c7ba31164f89e7e4982b6c7a3e9ac5a1988daaa4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:df4671179064d2d7eff1d1c508c4cb2a2ae69b46fc93ba24f8359db959454cb9
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 63-64, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 119-120, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Spring21-Q5Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
+    - "SOA RETDAC Case Study, Spring/Fall 2021, pp. 2 and 4, sha256:37d385a981c15dc12fff0b9ba7c53cecd0ebb1a53e0ecd1b0ddcc6436e9e0102 — https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/ret-dac-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retdac-2021s-q5.md
 ---
 
 NOC sponsors an unfunded Supplemental Retirement Plan (SRP) for its CEO. The SRP restores the annuity benefit not payable from the National Oil Pension Plan.
+
+This question refers to the SOA's [case study](https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/ret-dac-case-study.pdf). It gives the National Oil Pension Plan's normal retirement benefit as 2% of Best Average Earnings times years of Benefit Service, where Best Average Earnings are the average annual earnings during the 60 consecutive months in which earnings were highest. Pensions from such a plan may not exceed \$3,000 per annum for each year of service.
 
 CEO Employee Data:
 
@@ -55,15 +61,31 @@ Show all work.
 
 ### Explanation
 
-From the SOA's solutions workbook, tab *DAC-Spring21-Q5Ans*:
+From the SOA's [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *DAC-Spring21-Q5Ans*:
 
-(a)
+|  |  |
+|---|---|
+| Service Cost | 242,329 |
+| Net Interest Cost | 87,589 |
+| 2021 Defined Benefit Cost | 329,918 |
 
-(5 points)  Calculate the 2021 Defined Benefit Cost for the SRP under IAS 19.
+**Participant data**
 
-| Earnings History: |  |  |
-|---|---|---|
+|  |  |
+|---|---|
+| Hire Age | 40 |
+| Val Date | 1/1/2021 |
+| Attained Age (AA) | 50 |
+| Assumed Retirement Age (RA) | 62 |
+| Benefit Service at AA | 10 |
+| Best Average Earnings at RA | 1,345,091 |
+| 2021 Expected Benefit Payments | 0 |
+| 2021 Assets | 0 |
+
+**Earnings history**
+
 | Year | Age | Earnings |
+|---|---|---|
 | 2016 | 45 | 800,000 |
 | 2017 | 46 | 850,000 |
 | 2018 | 47 | 900,000 |
@@ -78,40 +100,40 @@ From the SOA's solutions workbook, tab *DAC-Spring21-Q5Ans*:
 | 2027 | 56 | 1,229,874 |
 | 2028 | 57 | 1,266,770 |
 | 2029 | 58 | 1,304,773 |
+| 2030 | 59 | 1,343,916 |
+| 2031 | 60 | 1,384,234 |
+| 2032 | 61 | 1,425,761 |
 
-| Unlimited: |  |
+**Defined Benefit Obligation (DBO)**
+
+SRP DBO: 2,335,701
+
+| Unlimited DBO |  |
 |---|---|
 | Best Average Earnings at RA | 1,345,091 |
 | Benefit Service at AA | 10 |
 | Unlimited benefit | 269,018 |
-| Unlimited at 1/1/2021 | 2,950,712 |
+| Unlimited DBO at 1/1/2021 | 2,628,863 |
 
-Show all work.
-
-The response to this part is to be provided in the Excel spreadsheet.
-
-NOC has decided to freeze benefit accruals in both the National Oil Pension Plan and the SRP effective March 31, 2021.
-
-| Limited: |  |
+| Limited DBO |  |
 |---|---|
 | Limited benefit | 30,000 |
-| Limited DBO at 1/1/2021 | 329,053 |
+| Limited DBO at 1/1/2021 | 293,162 |
 
-SRP assumptions as of March 31, 2021 under IAS 19:
+**SRP Service Cost:** 233,570
 
-| Discount Rate | 3.25% |
-|---|---|
-| Age 62 Annuity Factor at 3.25% | 16.10 |
-| Earnings through March 31, 2021 | \$257,500 |
-
-SRP Service Cost at 1/1/2021: 262,166
-
-All other assumptions remain the same.  No other gains, losses, or assumption changes occurred during 2021.
-
-| Unlimited SC: |  |
+| Unlimited SC |  |
 |---|---|
 | Best Average Earnings at RA | 1,345,091 |
 | Service Increase | 1 |
+| Increase in Unlimited Benefit | 26,902 |
+| Unlimited SC at 1/1/2021 | 262,886 |
+
+| Limited SC |  |
+|---|---|
+| Service Increase | 1 |
+| Increase in Limited Benefit | 3,000 |
+| Limited SC at 1/1/2021 | 29,316 |
 
 ### Examiner Report
 
@@ -142,90 +164,85 @@ Show all work.
 
 ### Explanation
 
-From the SOA's solutions workbook, tab *DAC-Spring21-Q5Ans*:
+From the SOA's [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *DAC-Spring21-Q5Ans*:
 
-(b)
+|  | 1/1/21 - 3/31/21 | 4/1/21 - 12/31/2021 | Total |
+|---|---|---|---|
+| Service Cost | 60,582 | 0 | 60,582 |
+| Net Interest Cost | 21,897 | 41,045 | 62,942 |
+| Curtailment Charge / (Credit) | 0 | -1,026,726 | -1,026,726 |
+| 2021 Defined Benefit Cost | 82,479 | -985,681 | -903,201 |
 
-(5 points)  Calculate the revised 2021 Defined Benefit Cost, including the change to Other Comprehensive Income, for the SRP under IAS 19 reflecting the plan freeze.  Show all work.
+|  | 1/1/2021 | Expected 3/31/2021 | Remeasured 3/31/2021 | Post Amendment 4/1/2021 |
+|---|---|---|---|---|
+| DBO | -2,335,701 | -2,418,180 | -2,710,631 | -1,683,905 |
+| Assets | 0 | 0 | 0 | 0 |
+| Funded Status | -2,335,701 | -2,418,180 | -2,710,631 | -1,683,905 |
+| Discount Rate | 3.75% | 3.75% | 3.25% | 3.25% |
 
-| 2030 | 59 | 1,343,916 |
-|---|---|---|
-| 2031 | 60 | 1,384,234 |
-| 2032 | 61 | 1,425,761 |
-| 2033 | 62 |  |
-| Defined Benefit Obligation (DBO) calculations: |  |  |
+**Remeasured SRP DBO at 1/1/2021:** 2,621,658
 
-| Increase in Unlimited Benefit | 26,902 |
+| Unlimited |  |
 |---|---|
+| Best Average Earnings at RA | 1,345,091 |
+| Benefit Service at AA | 10 |
+| Unlimited benefit | 269,018 |
+| Unlimited at 1/1/2021 | 2,950,712 |
+
+| Limited |  |
+|---|---|
+| Limited benefit | 30,000 |
+| Limited DBO at 1/1/2021 | 329,053 |
+
+**SRP Service Cost at 1/1/2021:** 262,166
+
+| Unlimited SC |  |
+|---|---|
+| Best Average Earnings at RA | 1,345,091 |
+| Service Increase | 1 |
+| Increase in Unlimited Benefit | 26,902 |
 | Unlimited SC at 1/1/2021 | 295,071 |
 
-| Limited SC: |  |
+| Limited SC |  |
 |---|---|
 | Service Increase | 1 |
 | Increase in Limited Benefit | 3,000 |
 | Limited SC at 1/1/2021 | 32,905 |
 
-The response to this part is to be provided in the Excel spreadsheet.
-
-SRP DBO:: 2,335,701
-
-| Unlimited DBO: |  |
-|---|---|
-| Best Average Earnings at RA | 1,345,091 |
-| Benefit Service at AA | 10 |
-| Unlimited benefit | 269,018 |
-| Unlimited DBO at 1/1/2021 | 2,628,863 |
-
-Remeasured Post Plan Freeze
+**Remeasured Post Plan Freeze**
 
 | Accrued Benefit at 3/31/2021 |  |
 |---|---|
-| Best Average Earnings | \$911,500.00 |
+| Best Average Earnings | 911,500 |
 | Benefit Service | 10 |
 
-| Limited DBO: |  |
-|---|---|
-| Limited benefit | 30,000 |
-| Limited DBO at 1/1/2021 | 293,162 |
-
-| Earnings History: |  |
-|---|---|
 | Year | Earnings |
-| 2016 | \$800,000 |
-| 2017 | \$850,000 |
-| 2018 | \$900,000 |
-| 2019 | \$950,000 |
-| 2020 | \$1,000,000 |
-| 2021 (to date) | \$257,500 |
-
-SRP Service Cost: 233,570
-
-| Unlimited SC: |  |
 |---|---|
-| Best Average Earnings at RA | 1,345,091 |
-| Service Increase | 1 |
-| Increase in Unlimited Benefit | 26,902 |
-| Unlimited SC at 1/1/2021 | 262,886 |
+| 2016 | 800,000 |
+| 2017 | 850,000 |
+| 2018 | 900,000 |
+| 2019 | 950,000 |
+| 2020 | 1,000,000 |
+| 2021 (to date) | 257,500 |
 
-| DBO Post Curtailment |  |
+**DBO Post Curtailment**
+
+| Unlimited DBO |  |
 |---|---|
 | Best Average Earnings at 4/31/2021 | 911,500 |
 | Benefit Service at AA | 10 |
 | Unlimited benefit | 182,300 |
 | Unlimited DBO at 4/1/2021 | 2,015,600 |
 
-| Limited SC: |  |
-|---|---|
-| Service Increase | 1 |
-| Increase in Limited Benefit | 3,000 |
-| Limited SC at 1/1/2021 | 29,316 |
-
-| Limited DBO: |  |
+| Limited DBO |  |
 |---|---|
 | Limited benefit | 30,000 |
 | Limited DBO at 4/1/2021 | 331,695 |
 
 SRP DBO at 4/1/2021: 1,683,905
+
+> [!note] Editor's note
+> The question also asks for the change in other comprehensive income, which this answer doesn't state. It is a loss of $2{,}710{,}631 - 2{,}418{,}180$, about 292,450.
 
 ### Examiner Report
 

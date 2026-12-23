@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Private+Equity
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1bdc722042561973798b09721d783237eda939d1347a97d65bcc4312a11268d1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:42754308d8ea13fdbf2d807a73d7d64ac6127755cc4da42bb6cb684df12a34eb
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 5, pp. 15-17, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 5, pp. 23-27, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2021s-q4.md
@@ -82,11 +84,11 @@ Estimate ABC's average net annual return for the past three years.
 
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021s-q4-1.png)
+- Year 1 net return: 12.7% - 2.0% - 20% × (12.7% - 6.0%) = 9.36%
 
 - Year 2 net return: 4.5% - 2.0% = 2.5%
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021s-q4-2.png)
+- Year 3 net return: 7.8% - 2.0% - 20% × (7.8% - 6.0%) = 5.44%
 
 The average annual return is therefore:
 

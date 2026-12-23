@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Funding
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:08806a4f07010495d4f9c2a043ee05813f5dc7704b16b265a55266a55966294c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:50bc20c01e75c0f99ae2c0664bc046d45349e83bc6e294d3f886bbfb8fe42a7d
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 121-124, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 218-221, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retrpirm-2022s-q3.md
@@ -46,8 +48,6 @@ Candidates generally performed well on this question, though many repeated the s
 ## Part b (4 points)
 
 Describe four regulatory incentives that could promote the counter-cyclicality of funding rules.
-
-Spring 2025 Exam
 
 ### Explanation
 

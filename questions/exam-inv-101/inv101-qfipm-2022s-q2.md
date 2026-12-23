@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Real+Estate
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c7cefcb272744b0ae8beb6a8ac37ecc99916184c22cc2cc6d5c0390639fb3634
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:faf85ebeb1115ec6fb0f2a4aeb3ced937172dc5a6c77654310e207c2c654d0c1
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 9, pp. 22-24, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 9, pp. 34-38, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022s-q2.md
@@ -25,7 +27,7 @@ verification:
 
 The ABCD Pension Fund portfolio owns a real estate holding in a local market currently experiencing expanding economic activity. It is evaluating the sale of this property.
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022s-q2-1.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022s-q2-1.png)
 
 Using the Four-Quadrant model:
 
@@ -66,14 +68,6 @@ A semiconductor fabrication company is seeking to build a campus that would in p
 
 Explain investment value (IV) considerations for different investors and developers in a given geographic area.
 
-Let IV be the investment value of the property for the semiconductor company. Consider the following scenarios:
-
-(i) Scenario 1: IV is much greater than market value (MV). To assemble the properties for an industrial campus, the potential buyer has larger plans than is possible for this single property, and thus a higher IV than the general MV of this specific property.
-
-(ii) Scenario 2: IV is much less than MV. Selling specific properties, including the one owned by the pension plan, is more valuable than one large commercial space.
-
-(iii) Scenario 3: IV roughly equals MV, within transaction costs.
-
 ### Explanation
 
 - IV is what the asset is worth to you if you don't sell it for a long time.
@@ -86,6 +80,14 @@ Let IV be the investment value of the property for the semiconductor company. Co
 The candidates performed as expected on this section. Most candidates received partial credit for correctly noting that the IV for a given property can vary between investors depending upon their use of it and also that IV is what the asset is worth if you hold it for a long time. The most successful candidates also explained that the IV is determined by the discounting the user's projected cash flows at their opportunity cost of capital.
 
 ## Part d
+
+Let IV be the investment value of the property for the semiconductor company. Consider the following scenarios:
+
+(i) Scenario 1: IV is much greater than market value (MV). To assemble the properties for an industrial campus, the potential buyer has larger plans than is possible for this single property, and thus a higher IV than the general MV of this specific property.
+
+(ii) Scenario 2: IV is much less than MV. Selling specific properties, including the one owned by the pension plan, is more valuable than one large commercial space.
+
+(iii) Scenario 3: IV roughly equals MV, within transaction costs.
 
 Propose a negotiating strategy for ABCD to sell the property to the semiconductor company for more than the general market price for each of the scenarios above.
 

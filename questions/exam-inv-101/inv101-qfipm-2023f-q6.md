@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Investment+Policy+Statement
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:54263298d2da542d0b6fc91eb928f6f82fe5154ee6ef080880dd1202700ccf99
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b93958688779bbf056bddc874dfd2ae62660468b1e3d43153f08f49326bba200
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 28, pp. 119-120, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 28, pp. 197-200, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q6.md
@@ -30,6 +32,8 @@ ORD is a small sized US regional bank with deposits totaling \$10 billion. ORD f
 - The goal of the endowment is to provide perpetual funding to a charitable organization in the US, while maintaining the fund's long-term purchasing power.
 - The spending rate of the endowment is 4.2% of its assets which are to cover the organization's expenses, which trend with the larger economy's inflation.
 - In addition, the endowment has annual investment management expenses equal to 3% of assets annually.
+
+(part b is no longer covered by the syllabus)
 
 ## Part a
 
@@ -82,41 +86,3 @@ For tax concerns, most candidates recognized that endowments were tax exempt. Ho
 For return objectives, most candidates received a partial score, but very few performed the endowment's target return calculation correctly.
 
 For time horizon, most candidates recognized that the endowment had a long-time horizon, but very few candidates recognized the annual draw needs for endowments.
-
-## Part b
-
-The donor is a believer in the success of ESG policies, and has stipulated that the endowment be a signatory to the Principles of Responsible Investing which has six principles.
-
-1. We will incorporate ESG issues into investment analysis and decision-making.
-
-2. We will be active owners and incorporate ESG issues into our ownership policies and practices.
-
-3. We will seek appropriate disclosure on ESG issues by the entities in which we invest.
-
-4. We will promote acceptance and implementation of the Principles within the investment industry
-
-5. We will work together to enhance our effectiveness in implementing the Principles
-
-6. We will each report on our activities and progress towards implementing the Principles
-
-Describe two actions to incorporate ESG for any two of the principles above (four actions in total).
-
-### Explanation
-
-Possible actions:
-
-- Address ESG issues in investment policy statements
-- Assess the capabilities of external investment managers to incorporate ESG issues.
-
-Principle 4: We will promote acceptance and implementation of the principles within the investment industry.
-
-Possible actions:
-
-- Include Principles-related requirements in requests for proposals (RFPs)
-- Revisit relationships with service providers that fail to meet ESG expectations
-
-### Examiner Report
-
-Overall candidates performed as expected for this part of the question.
-
-Most candidates received partial credit for this question. Many candidates listed the actions correctly but assigned them to the incorrect principle. Credit was given for 2 actions for any two principles. The model solution below demonstrated a possible solution that would garner full credit. The full list of principles and related actions is located in the study note QFIP-136-19 page 6

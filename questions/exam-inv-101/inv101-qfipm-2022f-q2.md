@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Performance+Attribution
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:094afbf696c77e003a14c3d8c7e4006619bd708ba4d71329a07363361197f497
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:60b599ac34a8bba35db1e4343f868299ae215186dca27e2b2b5de06c8b65458f
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 18, pp. 101-102, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 18, pp. 166-168, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q2.md
@@ -66,11 +68,17 @@ Allocation/Selection Interaction =SUMPRODUCT(Weight Diff, Port Sector Return - I
 
 Within-Sector Selection =SUMPRODUCT(Index Weight (%), Port Sector Return - Index Sector Return)/100= -8.45%
 
-Port Return - Index Return = Weighted Average Portfolio Return- Weighted
+Port Return - Index Return = Weighted Average Portfolio Return- Weighted Average Index Return = 0.62%
 
-Average Index Return = 0.62%
+| Sector | Portfolio Weight (%) | Index Weight (%) | Portfolio Return (%) | Index Return (%) | Weight Diff | Index Sector Return - Total Index Return | Port Sector Return - Index Sector Return |
+|---|---|---|---|---|---|---|---|
+| Government bonds | 50.8 | 54.5 | 2.4 | 2.4 | -3.7 | -0.715 | 0 |
+| Corporate bonds | 40.2 | 39 | 3.5 | 3.8 | 1.2 | 0.685 | -0.3 |
+| Mortgaged backed securities | 9 | 6.5 | 5.5 | 5 | 2.5 | 1.885 | 0.5 |
+| Weighted Average |  |  | 3.1212 | 3.115 |  |  |  |
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q2-1.png)
+> [!note] Editor's note
+> The decimal place is wrong. The portfolio returned 3.1212% and the index 3.115%, a difference of 0.0062%, not 0.62%. The effects are 0.0818% for sector allocation, 0.0089% for interaction and -0.0845% for selection. The examiner's comment calls 0.0818% wrong, but it is right.
 
 ### Examiner Report
 

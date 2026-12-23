@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Investment+Policy+Statement
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:78456b38b0f0ea9cbada3192664ae0241329f2fb15778a9e5e87e39b79947908
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5e338585506aba153e88703b7b5e94dc183571b1edee8a1bc87d3d78e35cd49a
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 36, pp. 137-139, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 36, pp. 231-235, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024s-q8.md
@@ -92,8 +94,7 @@ You are given the following information for one of your managed stock portfolios
 |---|---|---|---|---|
 | | Policy (Passive) Weight | Passive Return | Actual Weight | Active Return |
 | Asset Class 1 | 60% | 10% | 50% | 11% |
-
-Asset Class 2 40% 9% 50% 10%
+| Asset Class 2 | 40% | 9% | 50% | 10% |
 
 Calculate the portfolio's return, attributed to each of the following dimensions:
 
@@ -120,8 +121,7 @@ First, calculate the attribution quadrants.
 | I | 9.60% | = Sum of (Passive weight x Passive return) |
 | II | 9.50% | = Sum of (Actual weight x Passive return) |
 | III | 10.60% | = Sum of (Passive weight x Active return) |
-
-IV 10.50% = Sum of (Actual weight x Active return)
+| IV | 10.50% | = Sum of (Actual weight x Active return) |
 
 Attribution analysis
 

@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Active+Management
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6940dc83fae8e876d9efc3da8fa33942f6dc83ef283328a99c19b8b7cbeb313e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f4e6e9ac8d4b1ce3befb9e1884c1b30b302d3830f8cadb8f5b0514b563e48ebe
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 1, pp. 68-69, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 1, pp. 110-113, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2020f-q5.md
@@ -27,6 +29,8 @@ verification:
 You are a retail investor working with a financial advisor who actively manages your retirement portfolio. The price of one of your equity holdings, AAA, has dropped to \$18 since your financial advisor purchased it at \$20 a week ago. You searched for news on AAA but found nothing notable. Getting worried, you discussed this with your advisor and he recommended:
 
 "I wouldn't sell now to realize the losses. AAA has never dropped more than 20% over three months. I analyzed their business model extensively when I bought their shares for another client's portfolio five years ago. Same business today. It's a fantastic name to keep holding."
+
+(part b is no longer covered by the syllabus)
 
 ## Part a
 
@@ -42,25 +46,11 @@ Loss Aversion: Loss-aversion bias is an emotional bias in which people tend to s
 
 The illusion of control is a cognitive bias—the tendency to overestimate one's ability to control events. It can be exacerbated by overconfidence, an emotional bias. If investors believe they have more or better information than what is reflected in the market, they have (excessive) confidence in their ability to generate better outcomes. They may perceive information in what are random price movements, which may lead to more frequent trading, greater concentration of portfolio positions, or a greater willingness to employ tactical shifts in their asset allocation.
 
-Anchoring is the tendency for experts to have a belief and then apply it as a reference point for making future judgments. Because finance practitioners often base their decisions on the first piece of information they receive such as a stock's initial purchase price, they have difficulty modifying their assessment to new information.The advisor referred back to his purchase for another client five years ago. Back then he may have done good analysis but it'd be hard to believe that nothing has changed since then. The advisor is anchoring to the first piece of information he had on the company.
+Anchoring is the tendency for experts to have a belief and then apply it as a reference point for making future judgments. Because finance practitioners often base their decisions on the first piece of information they receive such as a stock's initial purchase price, they have difficulty modifying their assessment to new information. The advisor referred back to his purchase for another client five years ago. Back then he may have done good analysis but it'd be hard to believe that nothing has changed since then. The advisor is anchoring to the first piece of information he had on the company.
 
 ### Examiner Report
 
 The candidates performed as expected. Answers that correctly identified the biases, provided correct descriptions, and related the biases to the context presented received full credit. Candidates received credit for all well-structured reasonable answers based off the syllabus content. Unsuccessful candidates named the biases without any supporting description, while others mixed up concepts between different biases.
-
-## Part b
-
-Explain how the behavior biases of institutional investors could have contributed to AAA's rapid price change.
-
-### Explanation
-
-Herding behavior: Institutional investors display a propensity to herd or to follow each other's trades. They infer information from each other's trades. They also analyze similar information and draw the same conclusions about the fair values of specific securities. As some institutions began to sell AAA for some reason, more institutions likely followed suit, pushing the prices lower.
-
-Momentum Trading: Momentum trading refers to an investment strategy that tries to benefit from the continuance of existing market trends. As AAA began to tend down, the moment traders would have followed the trend to sell and push the prices even lower.
-
-### Examiner Report
-
-The candidates performed below average on this part. Many candidates successfully identified at least one bias. Unsuccessful candidates named biases without providing any explanations relating to the question.
 
 ## Part c
 
@@ -73,23 +63,17 @@ Your retirement portfolio is meant to be globally diversified, but you noticed y
 | MSCI US Index | 15% |
 
 - The portfolio's total active risk computed with respect to MSCI World Index is 6% annually.
-- Your manager's true risk adjusted performance (information ratio) is - 1.118.
+- Your manager's true risk adjusted performance (information ratio) is -1.118.
 
 Calculate your manager's misfit risk.
 
 ### Explanation
 
-Manager's true active return = Manager's return – Manager's normal
+Manager's true active return = Manager's return – Manager's normal benchmark = 10% - 15% = -5%
 
-benchmark = 10% - 15% = -5%
+Manager's true active risk = Manager's true active return / Information Ratio = -5% / -1.118 = 4.47%
 
-Manager's true active risk = Manager's true active return / Information Ratio
-
-= -5% / -1.118 = 4.47%
-
-Manager's misfit risk^2 = Manager's total active risk^2 – Manager's true
-
-active risk^2 = 6%^2 – 4.47%^2
+Manager's misfit risk^2 = Manager's total active risk^2 – Manager's true active risk^2 = 6%^2 – 4.47%^2
 
 Manager's misfit risk = 4%
 

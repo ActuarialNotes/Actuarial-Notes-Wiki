@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Corporate+Bond
 points: 3.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0a2c8a2afb3a750d03c89c35613d78e66f2f39ca5b7029c9770bc169a3e8e7fd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:24485d16e455672b3ed557c43dfcf3f067a19dfd22cc9239e6f3f1c6fe0e2361
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 12, pp. 27-31, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 12, pp. 44-49, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q8.md
@@ -28,12 +30,6 @@ Company XYZ is considering issuing a bond, expected to be rated BBB. The company
 ## Part a
 
 Contrast a make-whole call provision and a fixed-price call.
-
-XYZ issued a 10-year bond with a make whole call provision until year 7.5 as follows:
-
-(i) Par value = \$100,000.
-
-(ii) Annual Coupon = \$6,000, payable at the end of the year.
 
 ### Explanation
 
@@ -48,15 +44,17 @@ The candidates performed above average for this part of the question. Most candi
 
 ## Part b
 
+XYZ issued a 10-year bond with a make whole call provision until year 7.5 as follows:
+
+(i) Par value = \$100,000.
+
+(ii) Annual Coupon = \$6,000, payable at the end of the year.
+
 Selected constant-maturity Treasury (CMT) published by the Treasury at the end of 7.5 years are as follows:
 
-| 6 Mo CMT | 1 Yr CMT | 3 Yr CMT | 7 Yr CMT | 10 Yr CMT |
-|---|---|---|---|---|
-| 0.48 | 1.00 | 1.20 | 2.40 | 3.00 |
-
-**Duration**
-
-**Current Rate**
+| Duration | 6 Mo CMT | 1 Yr CMT | 3 Yr CMT | 7 Yr CMT | 10 Yr CMT |
+|---|---|---|---|---|---|
+| Current Rate | 0.48 | 1.00 | 1.20 | 2.40 | 3.00 |
 
 PV factors which discount future cashflows to yr 7.5 are provided below:
 
@@ -93,6 +91,9 @@ Calculate the call price.
 - Compare discounted cashflows to principal plus accrued interest = 1/2 year coupon.
 - Make whole provision call price = max[(100,000+3,000), 2.945 \* 6,000+100,000 \* (1/(1+1.25/100)^2.5]=max(103,000,114,611)= \$114.611
 
+> [!note] Editor's note
+> The price is \$114,611.
+
 ### Examiner Report
 
 The candidates performed as expected for this part of the question. Almost all candidates identified the cashflows correctly. However, very few candidates performed the interpolation on the appropriate discount rates correctly.
@@ -101,13 +102,9 @@ The candidates performed as expected for this part of the question. Almost all c
 
 XYZ allowed the option to expire and immediately declares a tender offer lasting 6 months using a fixed spread of 12bps. At the end of the 6-month period, selected CMTs published by the treasury are as follows:
 
-| 6 Mo CMT | 1 Yr CMT | 3 Yr CMT | 7 Yr CMT | 10 Yr CMT |
-|---|---|---|---|---|
-| 0.48 | 0.80 | 0.96 | 1.86 | 1.92 |
-
-**Duration**
-
-**Current Rate**
+| Duration | 6 Mo CMT | 1 Yr CMT | 3 Yr CMT | 7 Yr CMT | 10 Yr CMT |
+|---|---|---|---|---|---|
+| Current Rate | 0.48 | 0.80 | 0.96 | 1.86 | 1.92 |
 
 (i) Calculate the tender offer price, at the end of year 8, after the coupon payment has been made.
 
@@ -127,6 +124,9 @@ Tender offer price = PV of yr 9 coupon, PV of yr 10 coupon, and PV par amount. 6
 - Firms employ tender offers to eliminate restrictive covenants or to refund debt
 - The offer can be or "any or all" of the targeted issue, but it can also be for a fixed dollar amount that is less than the outstanding face value.
 - If the firm perceives that the participation is too low, the firm can increase the tender offer price and extend the window.
+
+> [!note] Editor's note
+> The last payment is multiplied by $(1/1.01)^2$, not divided by it. The answer of \$109,852 is right.
 
 ### Examiner Report
 

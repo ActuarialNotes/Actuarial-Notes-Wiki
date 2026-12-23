@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Embedded+Option
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:64c34664a0e6f5ad87632bed2b761937303acdefc96f11967f81662f92cb4c91
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:34270f3a982cfabcddaac9a8aeacbca50e4008c9815c15a100606781ec2c7cd2
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 12, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 25-27, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tabs DAU-Fall22-Q11 and DAU-Fall22-Q11Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retdau-2022f-q11.md
@@ -36,6 +39,31 @@ Company ABC sponsors a cash balance plan. You are given the following for a samp
 - The historical salary has been provided in the Excel spreadsheet
 - The cash balance plan grants a pay credit each year until retirement equivalent to 5.0% of pay (pay credits are assumed to be made at the end of the year)
 - Interest crediting rates are based on actual rate of return on aggregate plan assets (which are provided in the Excel spreadsheet).
+
+Historical data (from the SOA's workbook):
+
+| Year | Salary | Annual return |
+|---|---|---|
+| 2003 | \$100,000 |  |
+| 2004 | \$103,000 | 2.05% |
+| 2005 | \$106,090 | 2.36% |
+| 2006 | \$109,273 | -2.93% |
+| 2007 | \$112,551 | 4.20% |
+| 2008 | \$115,928 | 0.64% |
+| 2009 | \$119,406 | 4.76% |
+| 2010 | \$122,988 | 3.64% |
+| 2011 | \$126,678 | 4.02% |
+| 2012 | \$130,478 | 2.62% |
+| 2013 | \$134,392 | 5.52% |
+| 2014 | \$138,424 | 4.22% |
+| 2015 | \$142,577 | 3.85% |
+| 2016 | \$146,854 | 0.64% |
+| 2017 | \$151,260 | -2.68% |
+| 2018 | \$155,798 | 3.51% |
+| 2019 | \$160,472 | -2.18% |
+| 2020 | \$165,286 | 4.86% |
+| 2021 | \$170,245 | -0.51% |
+| 2022 | \$175,352 | -2.92% |
 
 Calculate the value at the sample participant's retirement of the following:
 
@@ -71,7 +99,6 @@ Contribution Rate: 5%
 | 2020 | \$165,286 | 4.86% | 8,264 | 6,089 | 139,641 | 6,537 | 149,307 | 4,092 | 148,757 |
 | 2021 | \$170,245 | -0.51% | 8,512 | -712 | 147,441 | 1,493 | 159,312 | 4,463 | 161,732 |
 | 2022 | \$175,352 | -2.92% | 8,768 | -4,305 | 151,903 | 1,593 | 169,673 | 4,852 | 175,351 |
-|  |  |  |  |  |  |  |  |  | ` |
 
 | (i) |  | (ii) |  |
 |---|---|---|---|

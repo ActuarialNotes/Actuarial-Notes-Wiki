@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Pension+Risk+Transfer
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c1710dd54509dfb2d721f5d53d6cb1dc73e354a32ed87456672424e0b2fcdfdb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2eec4d51fb6d62130873ed9a403a79bf3046bd207d9444ad3a81ca09f209518f
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 61, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 112-114, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAU-Fall20-Q9Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
+    - "SOA RETDAU Case Study, Spring/Fall 2020, p. 7, sha256:0fafe6de0e058939b55c815b266b45eb0a6d9d919cf18d5452a0efd154e25dea — https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-retdau-exam-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retdau-2020f-q9.md
@@ -39,6 +43,24 @@ The following information has been provided:
 | Assumed Benefit Payment and Contribution date | 10/1/20 |
 | Average Future Working Lifetime as of 7/1/20 | 10.5 |
 
+This question refers to the SOA's [case study](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-retdau-exam-case-study.pdf). The figures it gives for the National Oil Full-Time Pension Plan at January 1, 2020, in thousands of dollars:
+
+|  |  |
+|---|---|
+| Accumulated Benefit Obligation | 961,292 |
+| Projected Benefit Obligation | 1,149,659 |
+| Fair Value of Assets | 668,828 |
+| Unrecognized (gains)/losses | 147,412 |
+| Service cost (beginning of year) | 58,986 |
+| Interest cost | 44,620 |
+| Expected return on assets | 41,742 |
+| Amortization of prior service cost | - |
+| Amortization of (gain)/loss | 2,740 |
+| Discount rate | 3.75% |
+| Return on assets | 6.25% |
+| Expected benefit payments | 37,540 |
+| Gain/loss amortization method | 10% corridor; amortized over average future working lifetime |
+
 ## Part a (7 points)
 
 Calculate the impact of the plan freeze on the 2020 Net Periodic Pension Cost under U.S. Accounting Standard ASC 715.
@@ -47,7 +69,58 @@ Show all work.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *DAU-Fall20-Q9Ans*.
+From the SOA's [workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *DAU-Fall20-Q9Ans*:
+
+|  | 1/1/2020 | 6/30/2020 Rollforward | 6/30/2020 Remeasurement | 6/30/2020 Impact of Plan Freeze |
+|---|---|---|---|---|
+| PBO | -1,149,659,000 | -1,182,692,000 | -1,183,092,350 | 191,382,375 |
+| MVA | 668,828,000 | 688,429,000 | 645,000,000 | 0 |
+| Funded Status | -480,831,000 | -494,263,000 | -538,092,350 | 191,382,375 |
+| Unrecog (G)/L | 147,412,000 | 146,042,000 | 189,871,350 | -189,871,350 |
+| Amount Recognized in Retained Earnings (Accrued/(Prepaid)) | -333,419,000 | -348,221,000 | -348,221,000 | 1,511,025 |
+
+Due to the pay and service accruals freeze, a remeasurement is needed on 6/30/2020.
+
+**Rollforward** (simple interest illustrated; could also be done with compound interest)
+
+- PBO Rollforward = PBO @1/1/2020 + SC\*0.5 + IC\*0.5 - ExpectedBPs\*0.5 = 1,182,692,000
+- FVA Rollforward = FVA @1/1/2020 + EROA\*0.5 + ActualContributions - ExpectedBPs\*0.5 = 688,429,000
+- Unrecog (G)/L Rollforward = Unrecog (G)/L @1/1/2020 - Amort(G)/L\*0.5 = 146,042,000
+- Accrued/(Prepaid) Check Rollforward = Accrued/(Prepaid) @1/1/2020 - NPPC\*0.5 + ActualContributions = -348,221,000
+
+**Remeasurement**
+
+- PBO Remeasurement before plan freeze = (PBO @1/1/2020 + SC\*0.5)\*(1+DR\*0.5) - ActualBPs\*(1+DR\*0.25) = 1,183,092,350
+- PBO (G)/L = PBO Remeasurement - PBO Rollforward = 400,350
+- FVA Remeasurement = 645,000,000 (given)
+- FVA (G)/L = FVA Rollforward - FVA Remeasurement = 43,429,000
+- Unrecog (G)/L Remeasurement = Unrecog (G)/L Rollforward + PBO (G)/L + Asset (G)/L = 189,871,350
+
+**Impact of Plan Freeze**
+
+- PBO after plan freeze = ABO @7/1/2020 = (ABO @1/1/2020 + SC\*0.5)\*(1+DR\*0.5) - ActualBPs\*(1+DR\*0.25) = 991,709,975
+- PBO impact of plan freeze = PBO after plan freeze - PBO before plan freeze = -191,382,375
+
+Since all future service accruals are eliminated, curtailment accounting is needed. Since the PBO impact is a gain and the Unrecognized (G)/L before the freeze is at a loss position, the PBO impact will offset the Unrecognized (G)/L and the excess, if any, will be immediately recognized in the 2020 Net Periodic Pension Cost.
+
+- Unrecog (G)/L impact of plan freeze = -189,871,350
+- The remaining PBO gain of 1,511,025 will be recognized in the 2020 NPPC as a curtailment gain.
+- Curtailment gain = -1,511,025
+
+**2020 NPPC** = NPPC for 1/1/2020-6/30/2020 + NPPC for 7/1/2020-12/31/2020 + Curtailment gain
+
+- NPPC for 1/1/2020-6/30/2020 = Original 2020 NPPC \* 0.5 = 32,302,000
+- NPPC for 7/1/2020-12/31/2020 = SC + IC - EROA + Amort PSC + Amort (G)/L
+  - SC = 0 because plan is frozen
+  - IC = (PBO after plan freeze)\*(DR\*0.5) - ExpectedBPs for 7/1/2020-12/31/2020 \* (DR\*0.25) = 18,425,812
+  - EROA = (FVA @7/1/2020)\*(EROA\*0.5) + (ExpectedContributions - ExpectedBPs)\*(EROA\*0.25) = 20,148,438
+  - Amort PSC = 0 because there is no Unrecognized Prior Service Cost
+  - Amort (G)/L = 0 because the Unrecognized (G)/L after plan freeze is 0
+- NPPC for 7/1/2020-12/31/2020 = -1,722,625
+- 2020 NPPC = 29,068,350
+- Original NPPC = 64,604,000
+
+Impact of the plan freeze on the 2020 Net Periodic Pension Cost = -35,535,650. The impact of the plan freeze on the 2020 Net Periodic Pension Cost is a reduction of 35,535,650.
 
 ### Examiner Report
 

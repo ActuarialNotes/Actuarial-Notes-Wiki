@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Investment+Policy+Statement
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d5be047f22cbf9535d6298832b75914bd56625d938e32b3f48f2b37c1e0c8f55
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:adcc71495afeba1140cf0ac63fb2c03b1dc65f4d2e30051eb8fe809e8531a4fa
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 7, pp. 77-79, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 7, pp. 129-131, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2020f-q10.md
@@ -133,13 +135,9 @@ Below are the results of a micro attribution analysis using fundamental factor m
 
 ### Explanation
 
-(i) The portfolio manager's investment skill or value added = 6.05% -
+(i) The portfolio manager's investment skill or value added = 6.05% - 5.85% = 0.20%
 
-5.85% = 0.20%
-
-The return due to specific (unexplained) = 0.20% - (5.76% - 5.85%) –
-
-(5.24% - 5.85%) – (6% - 5.85%) = 0.75%
+The return due to specific (unexplained) = 0.20% - (5.76% - 5.85%) – (5.24% - 5.85%) – (6% - 5.85%) = 0.75%
 
 (ii) The unexplained return is so large, which suggests it might miss fundamental risk factor or economic sector in the attribution. Or it could indicate the benchmark or normal portfolio is not based solely on the exposures to investment risk factors. In this case, the benchmark portfolio will have a specific or unexplained return component. The difference between it and the portfolio's specific return should be attributed to the investment manager.
 

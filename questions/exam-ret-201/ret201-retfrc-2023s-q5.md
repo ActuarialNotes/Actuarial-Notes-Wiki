@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Actuarial+Accrued+Liability
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a4ddddaf8b69b646b50af20382f4949e222af8da32cd12c6c37bbbd16328c8f4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9ce91085d0c28729659846012f3b31b38e052a16bfa5536b3e59a9eac52f9ae8
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 19-20, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2023s-q5.md
@@ -36,16 +38,22 @@ You are given:
 | Normal form of payment | Life only, payable monthly in advance |
 | Normal retirement age | Age 65 |
 | Early retirement age | Age 55 |
-| Early retirement reduction | 3% per year from age 60 to age 65 6% per year from age 55 to age 60 |
+| Early retirement reduction | 3% per year from age 60 to age 65, 6% per year from age 55 to age 60 |
 | Termination benefit | Deferred pension payable at Normal retirement age |
 
 **Actuarial Assumptions and Methods**
 
-| Discount rate Salary increase rate Retirement rates | 5.0% per year 3.5% per year Age | Rate |
+| Discount rate | 5.0% per year | |
 |---|---|---|
+| Salary increase rate | 3.5% per year | |
+| Retirement rates | Age | Rate |
 | | 60 | 50% |
 | | 65 | 100% |
-| Termination rates | Service 0-3 4-7 8-9 10+ | Rate 20% 10% 5% 0% |
+| Termination rates | Service | Rate |
+| | 0-3 | 20% |
+| | 4-7 | 10% |
+| | 8-9 | 5% |
+| | 10+ | 0% |
 | Other pre-retirement decrements | None | |
 | Actuarial cost method | Aggregate | |
 | Asset method | Market value of assets | |

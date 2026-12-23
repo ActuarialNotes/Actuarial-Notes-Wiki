@@ -1113,5 +1113,14 @@
   ],
   "code": "3c",
   "difficulty": "medium"
+ },
+ "inv101-ilalam-2023f-q4-2": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Portfolio Management Process"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
  }
 }

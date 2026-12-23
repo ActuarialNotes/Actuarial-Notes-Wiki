@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Actuarial+Accrued+Liability
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:48f526dd3311a5b474bb68f0bbb77601d42a99eb98ff67c06fc2b65956d18df7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:dff2c8c5c285834afe8d2b4076b2595fc29c7ec1f1c24a118037baf95488c722
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 23-24, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 44-47, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2024s-q5.md
@@ -90,6 +92,9 @@ Calculate the normal cost of the plan as at December 31, 2023.
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret201-retfrc-2024s-q5-4.png)
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret201-retfrc-2024s-q5-5.png)
+
+> [!note] Editor's note
+> Member B's 561,607 at retirement is twice the member's contributions, a minimum the question gives for termination only. The pension itself is worth 528,026. With it, Member B's liability is 531,718, the total is about 907,335 and the normal cost is about \$27,963, not \$28,866.
 
 ### Examiner Report
 

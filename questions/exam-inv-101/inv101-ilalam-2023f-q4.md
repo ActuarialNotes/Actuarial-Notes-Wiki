@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Portfolio+Construction
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:28f91fa359d6fbb7d311d7b8440a93a95f32141cbc6e9343afec883ce8801789
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5d9d0e382e27e4c77fa0aeae0d4a2efc2dcfe4557f59dea5074fe0fd94bca3fe
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 45, pp. 153-155, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 45, pp. 266-271, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-ilalam-2023f-q4.md
@@ -140,11 +142,18 @@ The company is evaluating bonds to add to the portfolio that backs a 10-year lia
 
 (i)
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-ilalam-2023f-q4-3.png)
+| Bond | Coupon Rate | Coupon frequency | Term (years) | Yield to Maturity (annual) | Maturity Value | Price |
+|---|---|---|---|---|---|---|
+| Bond 1 | 11% | Semi-annual | 10 | 5.0% | 1000 | \$1,467.67 |
+| Bond 2 | 7% | Semi-annual | 20 | 6.1% | 1000 | \$1,103.18 |
+| Bond 3 | 0% | N/A | 15 | 2.2% | 1000 | \$720.22 |
+| Bond 4 | 6% | Semi-annual | 5 | 8.4% | 1000 | \$903.63 |
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-ilalam-2023f-q4-4.png)
+$$Price = \sum_{t=1}^{Term \cdot 2} \frac{\text{Coupon Rate} \cdot .5 \cdot \text{Maturity Value}}{(1 + YTM \cdot .5)^t} + \frac{\text{Maturity Value}}{(1 + YTM \cdot .5)^{Term \cdot 2}}$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-ilalam-2023f-q4-5.png)
+Calculation for bond 1:
+
+$$\sum_{t=1}^{20} \frac{0.055 \cdot 1000}{(1.025)^t} + \frac{1000}{(1.025)^{20}} = 1,467.67$$
 
 Repeat for bonds 2 through 4.
 

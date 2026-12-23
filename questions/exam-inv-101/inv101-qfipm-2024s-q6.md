@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Public+Equity
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ee7e23f191427e8e3f7c4b3cd9f6cc276c832e04b444aef31eee9933439829f2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ecd390f85880ed620668f38427e004a1eecda3e3f7dec4a778604f32f502a1f0
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 34, pp. 132-134, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 34, pp. 222-226, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024s-q6.md
@@ -65,9 +67,7 @@ Although prices yield less direct information about prospective return for other
 
 (ii)
 
-Public common stock asset class has three components to return: income
-
-(dividend yield), growth in income (growth in real dividend), and changing in valuation levels (changes in the values that the market assigns to each dollar of income).
+Public common stock asset class has three components to return: income (dividend yield), growth in income (growth in real dividend), and changing in valuation levels (changes in the values that the market assigns to each dollar of income).
 
 ### Examiner Report
 
@@ -123,9 +123,7 @@ Using the generalized Treynor–Black result from the paper "Fundamental of Effi
 
 The Sharpe ratio of the Market is 6% / 15% = 0.4 = Market return over the risk free rate / active risk for Information risks below
 
-IR (A) = 0/.04 = 0.0 = Return in excess of market/ active risk of factor portfolio
-
-A
+IR (A) = 0/.04 = 0.0 = Return in excess of market/ active risk of factor portfolio A
 
 IR (B) = .01 / .025 = 0.4 = Return in excess of market/ active risk of factor portfolio B
 
@@ -149,17 +147,14 @@ Weight Market portfolio = 1 – 1.25 – 6.25 = -6.5
 
 Portfolio return = weight market portfolio \* market return over risk free + weight portfolio A \* market return over risk free + weight portfolio B \* market return over risk free
 
-Market return portfolio A = market return over risk free + portfolio A return
+Market return portfolio A = market return over risk free + portfolio A return over market = 0.06 + 0.0 =.06
 
-over market = 0.06 + 0.0 =.06
+Market return portfolio B = market return over risk free + portfolio B return over market = 0.06 + 0.01 = .07
 
-Market return portfolio B = market return over risk free + portfolio B return
+Total excess return of maximum possible factor Sharpe Ratio portfolio=-6.5\*.06+1.5\*.06+6.5\*.07 = 12.25%
 
-over market = 0.06 + 0.01 = .07
-
-Total excess return of maximum possible factor Sharpe Ratio portfolio=-
-
-6.5\*.06+1.5\*.06+6.5\*.07 = 12.25%
+> [!note] Editor's note
+> In (i), the information ratios are divided by $1 - \rho^2 = 0.96$, not $1 + \rho$, which gives a Sharpe ratio of $\sqrt{0.16 + 0.16/0.96} = 0.57$. In (ii), the weight of A should divide both of its terms by A's active risk, 0.04. The SOA divides the second term by B's, 0.025. The weight of A is $\frac{0.15}{0.4 \times 0.96} \times \frac{0 + 0.2 \times 0.4}{0.04} = 0.78$, not 1.25, and the market's weight is then $1 - 0.78 - 6.25 = -6.03$. The last line prints 1.5 and 6.5 where 1.25 and 6.25 are meant. The excess return is 12.25% either way.
 
 ### Examiner Report
 

@@ -12,15 +12,16 @@ wiki_link:
   - Concepts/Investment+Policy+Statement
   - Concepts/Institutional+Investor
   - Concepts/Portfolio+Management+Process
-  - Concepts/Portfolio+Construction
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1c2f93ad67ced1a39e7d4e94b5e58a7dee01ffe03a623987ac77376dfcffeb12
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a2cdcb902dce38835dc90273abf972c8f2a476fe01f4d429c53913b36ca7f49a
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 22, pp. 107-109, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 22, pp. 176-179, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q17.md
@@ -30,69 +31,7 @@ Your company sells variable annuity products with various guarantees and also ha
 
 Recently you were asked to join a meeting with the investment committee.
 
-You are presented with the following table of projected current period cash flows for the two products:
-
-| in \$millions Liability Cash Flows | Product A | Product B |
-|---|---|---|
-| Premium | 100 | 0 |
-| Surrender | (10) | (15) |
-| Benefits Payment | (5) | (20) |
-| Commission | (20) | 0 |
-| Expense | (5) | (4) |
-| Asset Cash Flows | | |
-| Investment Income | 5 | 10 |
-| Principal | 10 | 24 |
-| Net Cash Flow | 75 | (5) |
-
-## Part a
-
-(i) Identify each product
-
-(ii) Describe how each product would require portfolio construction differently.
-
-### Explanation
-
-Product A is the active VA business since there is cash in-flow from premium and cash out-flow for commissions.
-
-Product B is the legacy business since there is no premium payment and large benefit payments.
-
-For the VA, premium inflow is heavily related to benefits and contracts are in earlier durations. The asset base is small with little investment income and few bonds maturing. Portfolio construction should be oriented towards a robust, diversified portfolio with durations to match future liabilities.
-
-For the closed block UL product, contracts will be paid out in the near future. Positive cash flow comes from investment income and maturity payments. Investments should be oriented towards building an adequately liquid, high cash flow portfolio with relatively short duration.
-
-### Examiner Report
-
-This question tests candidates understanding of investment policies.
-
-The candidates performed above average on this section. Most candidates identified the two products. Candidates commented on the relative duration and liquidity need between the two portfolios, however often candidates did not meet both.
-
-## Part b
-
-The portfolio backing the legacy block of business contains several bonds with five years remaining until maturity with a book yield of 6%. The current market yield for a 5-year bond is 4%. It is estimated that the liability duration for this block is less than ten years. The portfolio manager thinks we can sell these bonds to harvest a capital gain.
-
-Critique the proposal.
-
-### Explanation
-
-In general, selling these bonds could shorten the duration of the portfolio, depending on what is done with the proceeds, creating a potential duration mismatch.
-
-The company may be constrained by EV/EVA, which means the present value of distributed earnings need to be intact when a security is sold.
-
-When the bond is sold it would create a capital gain. The proceeds need to be invested to produce the future cash flows so the EV/EVA is intact.
-
-If we sell the bond and replace it with a new 10 year bond for EV/EVA purpose, it will lengthen the duration of the portfolio
-
-Capital gains are normally subject to tax, therefore the proceeds would be insufficient to produce the desired cash flow and EV/EVA will be decreased.
-
-However since tax is calculated on consolidated basis and gains and losses are netted against each other, it may be recommended to sell to realize the gain.
-
-The sale may also have a negative impact on credited rates.
-
-We should also be careful not to reduce a portfolio's credit quality, cash flow matching or maturity structure, or increase concentration risk in a single issuer.
-
-### Examiner Report
-
-The candidates performed below average on this section. Most candidates identified that the capital gain would result in a mismatched portfolio and reinvestment would be required in a lower rate environment. Some candidates identified the tax implications. Few candidates described the EV impact from the sale.
+(parts a and b are no longer covered by the syllabus)
 
 ## Part c
 

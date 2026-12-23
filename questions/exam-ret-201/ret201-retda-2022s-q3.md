@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Pension+Risk+Transfer
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2a86a934586439062c507dbad650a741829ca2371e616e60bb8ac8546372fdd4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:203600aaff2e66ffb00acab4555bfa0bd176d325f5fe2311b3f6932265a07124
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 72-73, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 131-133, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Spring22-Q3Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2022s-q3.md
@@ -66,28 +69,16 @@ Show all work.
 
 From the SOA's solutions workbook, tab *DAC-Spring22-Q3Ans*:
 
-2022
-
-|  | 2022 |
-|---|---|
-| Assumptions |  |
-| DR BOY | 3.75% |
-| DR EOY | 4.25% |
-| EROA BOY | 6.25% |
-| EROA EOY | 6.25% |
-| PBO Sens | 15% |
-| SC Sens | 20% |
-
-| Assumptions |  |
+| Assumptions | Amount |
 |---|---|
 | DR BOY | 3.75% |
 | DR EOY | 3.75% |
 | EROA BOY | 6.25% |
 | EROA EOY | 6.25% |
 | PBO Sens | 15% |
-| SC Sens | 20% |
+| SC Sens | 0.2000 |
 
-| PBO |  |
+| PBO | Amount |
 |---|---|
 | PBO BOY | 1,164,740 |
 | SC | 59,347 |
@@ -96,16 +87,7 @@ From the SOA's solutions workbook, tab *DAC-Spring22-Q3Ans*:
 | EXPERIENCE | 0 |
 | PBO EOY | 1,229,342 |
 
-| PBO |  |
-|---|---|
-| PBO BOY | 1,164,740 |
-| SC | 59,347 |
-| IC | 45,155 |
-| BP | -39,900 |
-| EXPERIENCE | -82,975 |
-| PBO EOY | 1,146,367 |
-
-| Assets |  |
+| Assets | Amount |
 |---|---|
 | Assets BOY | 1,264,714 |
 | CONT | 35,849 |
@@ -113,15 +95,7 @@ From the SOA's solutions workbook, tab *DAC-Spring22-Q3Ans*:
 | RETURN | 78,918 |
 | Assets EOY | 1,339,581 |
 
-| Assets |  |
-|---|---|
-| Assets BOY | 1,264,714 |
-| CONT | 35,849 |
-| BP | -39,900 |
-| RETURN | 103,337 |
-| Assets EOY | 1,364,000 |
-
-| Net (G)/L |  |
+| Net (G)/L | Amount |
 |---|---|
 | Net (G)/L BOY | 373,966 |
 | Amortization | -20,798 |
@@ -129,25 +103,13 @@ From the SOA's solutions workbook, tab *DAC-Spring22-Q3Ans*:
 | Asset (G)/L | 0 |
 | Net (G)/L EOY | 353,168 |
 
-| Net (G)/L |  |
+| Amortization | Amount |
 |---|---|
-| Net (G)/L BOY | 373,966 |
-| Amortization | -20,798 |
-| Liab (G)/L | -82,975 |
-| Asset (G)/L | -24,419 |
-| Net (G)/L EOY | 245,774 |
-
 | Corridor | 133,958 |
-|---|---|
 | Net (G)/L Amortization | 17,822 |
-| AFWL | 12 |
+| AFWL | 12.3 |
 
-| Corridor | 136,400 |
-|---|---|
-| Net (G)/L Amortization | 8,892 |
-| AFWL | 12 |
-
-| Expense | 2023 |
+| 2023 expense | Amount |
 |---|---|
 | SC | 61,127 |
 | IC | 47,600 |
@@ -155,20 +117,9 @@ From the SOA's solutions workbook, tab *DAC-Spring22-Q3Ans*:
 | Amortization | 17,822 |
 | Total Expense | 43,015 |
 
-| Expense | 2023 |
+| 2023 cash flows | Amount |
 |---|---|
-| SC | 55,801 |
-| IC | 50,193 |
-| EROA | -85,060 |
-| Amortization | 8,892 |
-| Total Expense | 29,826 |
-
 | Expected Cont | 36,207 |
-|---|---|
-| Expected BP | -42,294 |
-
-| Expected Cont | 36,207 |
-|---|---|
 | Expected BP | -42,294 |
 
 ### Examiner Report
@@ -195,7 +146,60 @@ Show all work.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *DAC-Spring22-Q3Ans*.
+From the SOA's solutions workbook, tab *DAC-Spring22-Q3Ans*:
+
+| Assumptions | Amount |
+|---|---|
+| DR BOY | 3.75% |
+| DR EOY | 4.25% |
+| EROA BOY | 6.25% |
+| EROA EOY | 6.25% |
+| PBO Sens | 15% |
+| SC Sens | 0.2000 |
+
+| PBO | Amount |
+|---|---|
+| PBO BOY | 1,164,740 |
+| SC | 59,347 |
+| IC | 45,155 |
+| BP | -39,900 |
+| EXPERIENCE | -82,975 |
+| PBO EOY | 1,146,367 |
+
+| Assets | Amount |
+|---|---|
+| Assets BOY | 1,264,714 |
+| CONT | 35,849 |
+| BP | -39,900 |
+| RETURN | 103,337 |
+| Assets EOY | 1,364,000 |
+
+| Net (G)/L | Amount |
+|---|---|
+| Net (G)/L BOY | 373,966 |
+| Amortization | -20,798 |
+| Liab (G)/L | -82,975 |
+| Asset (G)/L | -24,419 |
+| Net (G)/L EOY | 245,774 |
+
+| Amortization | Amount |
+|---|---|
+| Corridor | 136,400 |
+| Net (G)/L Amortization | 8,892 |
+| AFWL | 12.3 |
+
+| 2023 expense | Amount |
+|---|---|
+| SC | 55,801 |
+| IC | 50,193 |
+| EROA | -85,060 |
+| Amortization | 8,892 |
+| Total Expense | 29,826 |
+
+| 2023 cash flows | Amount |
+|---|---|
+| Expected Cont | 36,207 |
+| Expected BP | -42,294 |
 
 ### Examiner Report
 

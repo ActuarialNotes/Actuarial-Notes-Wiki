@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Convexity
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6ac36f3a890cfeb8187c16db3ae6e9b34a7ff8b4c98cd4ecb24b90807b5e4398
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:18351937646e1882d6fa2fa9009c7987b1178ea948af44e067c4870e4d6f9249
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 92-93, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 160-162, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Fall23-Q5Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2023f-q5.md
@@ -50,40 +53,25 @@ Show all work.
 
 From the SOA's solutions workbook, tab *DAC-Fall23-Q5Ans*:
 
-i): Effective Duration
+(i) Effective Duration
 
-| Settlement Credit/(Cost) |  |  |
+Effective Duration = (Liability at 3% - Liability at 5%) / (2 × Liability at 4% × (5% - 3%)/2)
+
+| | Amount | Working |
 |---|---|---|
-| Duration for Rate increase |  |  |
-| Numerator | 0.09 | 1 - (DBO5%/DBO4%) |
-| Denominator | 1% | =5%-4% |
-| Answer | 9.00 |  |
+| Numerator | 200,000 | \$1,110,000 - \$910,000 |
+| Denominator | 20,000 | 2 × 1,000,000 × ((5% - 3%)/2) |
+| Answer | 10.00 | |
 
-Effective Duration = (Liability3% - Liability5%)/(2 * Liability4% * (5% - 3%)/2)
+(ii) Convexity
 
-Numerator · 200,000 · =\$1,110,000 - \$910,000
+Convexity = (Liability at 3% + Liability at 5% - 2 × Liability at 4%) / [2 × Liability at 4% × ((5% - 3%)/2)²]
 
-Denominator · 20,000 · =2*1,000,000*((5%-3%)/2)
-
-| New Pensioner DBO at 4.70% |  |  |
+| | Amount | Working |
 |---|---|---|
-| Answer | 936,115 | =DBO4% * [(1-9/100)^.7) |
-
-Answer: 10.00
-
-ii): Convexity
-
-| Settlement Credit/(Cost) |  |  |
-|---|---|---|
-| Answer | -53,885 | = 936,115 - 990,000 |
-
-Coxvexity = (Liability3% + Liability5% - 2 * Liability4%)/[2 * Liability4% * ((5% - 3%)/2)2]
-
-Numerator · 20,000 · =\$1,110,000 + \$910,000 - 2 (\$1,000,000)
-
-Denominator · 200 · =2*1,000,000*[(5%-3%)/2]2
-
-Answer: 100
+| Numerator | 20,000 | \$1,110,000 + \$910,000 - 2 × \$1,000,000 |
+| Denominator | 200 | 2 × 1,000,000 × [(5% - 3%)/2]² |
+| Answer | 100 | |
 
 ### Examiner Report
 
@@ -105,7 +93,17 @@ Show all work.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *DAC-Fall23-Q5Ans*.
+From the SOA's solutions workbook, tab *DAC-Fall23-Q5Ans*:
+
+| Duration for a rate increase | | Working |
+|---|---|---|
+| Numerator | 0.09 | 1 - (DBO at 5% / DBO at 4%) |
+| Denominator | 1% | 5% - 4% |
+| Answer | 9.00 | |
+
+New pensioner DBO at 4.70% = DBO at 4% × (1 - 9/100)^0.7 = 936,115
+
+Settlement credit/(cost) = 936,115 - 990,000 = -53,885
 
 ### Examiner Report
 

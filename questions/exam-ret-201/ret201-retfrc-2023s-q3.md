@@ -13,14 +13,17 @@ wiki_link:
   - Concepts/Actuarial+Accrued+Liability
   - Concepts/Normal+Cost
   - Concepts/Projected+Unit+Credit+Method
-points: 6
+points: 25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:13ea35cafc28ada05d7ef6a62f120bc9d38b37eac67d4fd2a26510d84dcca5d2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4c4ff85262a749a33363ed6899204b04e6caf789f9209010601bf63a35f0caa0
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 15-18, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 32-38, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tabs FRC-Spring23-Q3 and FRC-Spring23-Q3Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2023s-q3.md
@@ -58,8 +61,9 @@ Going Concern Assumptions
 
 Solvency Assumptions
 
-| Discount rate Pre-retirement mortality | 2.5% (per year) None |
+| Discount rate | 2.5% (per year) |
 |---|---|
+| Pre-retirement mortality | None |
 | Windup expense assumption | \$100,000 |
 | Retirement age | As per the Standards of Practice |
 
@@ -117,37 +121,79 @@ The minimum required contributions were made to the plan in 2022.
 
 [Provided in the Excel worksheet]
 
+Going concern annuity factors (from the SOA's workbook):
+
+| Discount rate | Age 55 | Age 60 | Age 61 | Age 65 | Age 76 |
+|---|---|---|---|---|---|
+| 3.5% | 18.9 | 17.2 | 16.9 | 15.3 | 10.5 |
+| 5.0% | 15.7 | 14.5 | 14.3 | 13.2 | 9.5 |
+
+Solvency annuity factors at 2.3%, for active members aged 40 and 43, by age when the pension starts:
+
+| Starting age | Member aged 40 | Member aged 43 |
+|---|---|---|
+| 55 | 16.4 | 17.5 |
+| 56 | 15.8 | 16.8 |
+| 57 | 15.1 | 16.1 |
+| 58 | 14.5 | 15.5 |
+| 59 | 13.9 | 14.8 |
+| 60 | 13.3 | 14.2 |
+| 61 | 12.7 | 13.5 |
+| 62 | 12.1 | 12.9 |
+| 63 | 11.6 | 12.3 |
+| 64 | 11.0 | 11.8 |
+| 65 | 10.5 | 11.2 |
+
+Solvency annuity factors at 2.3%, other members:
+
+| Member | Factor |
+|---|---|
+| 4, aged 51, pension starting at 65 | 13.3 |
+| 3, aged 55 | 22.7 |
+| 5, aged 61 | 19.9 |
+| 6, aged 76 | 11.8 |
+
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *FRC-Spring23-Q3*.
 
 *Parts (a), (e), (f) are no longer on this exam and left out.*
 
-## Part b
+## Part b (9 points)
 
-(WOULD BE DIFFERENT ON RET 201 TO EXCLUDE CANADA-SPECIFIC MATERIAL) (9 points) Calculate the total normal cost, going concern liability, and the unfunded actuarial liability as at January 1, 2023.
+(WOULD BE DIFFERENT ON RET 201 TO EXCLUDE CANADA-SPECIFIC MATERIAL) Calculate the total normal cost, going concern liability, and the unfunded actuarial liability as at January 1, 2023.
 
 ### Explanation
 
-| | | |
+**Going concern funding target**
+
+| Going concern liabilities: |  |
+|---|---|
+| Active members | 992,862 |
+| Deferred pensioners | 113,425 |
+| Pensioners | 1,505,252 |
+| Subtotal | 2,611,539 |
+| PfAD | 182,808 |
+| Total | 2,794,346 |
+
+|  | Without PfAD | With PfAD |
 |---|---|---|
-| Going concern funding target Going concern liabilities: | | |
-| Active members Deferred pensioners Pensioners | 992,862 | |
-| | 113,425 | |
-| | 1,505,252 | |
-| Subtotal 2,611,539 | | |
-| PfAD | 182,808 | |
-| Total 2,794,346 Without PfAD With PfAD Funding excess (shortfall) -11,539 -194,346 | | |
+| Funding excess (shortfall) | -11,539 | -194,346 |
 | Normal cost | 59,535 | 63,702 |
 
 Active members (DR=3.5%):
 
-| Member 1 x | Svc(x) | y | r | Svc(y) | v^(r-x) | qy | (y-x)px | FAE(y) | B(y) | f(x) | B(x) | annuity(r) | AL(x) | NC(x) |
+Member 1
+
+| x | Svc(x) | y | r | Svc(y) | v^(r-x) | qy | (y-x)px | FAE(y) | B(y) | f(x) | B(x) | annuity(r) | AL(x) | NC(x) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 40 | 11 | 45 | 65 | 16 | 0.4231 | 0.10 | 1.00 | 97,281 | 28,017 | 0.6875 | 19,262 | 15.3 | 12,470 | 1,134 |
 | 40 | 11 | 55 | 65 | 26 | 0.4231 | 0.05 | 0.90 | 130,738 | 61,185 | 0.4231 | 25,886 | 15.3 | 7,542 | 686 |
 | 40 | 11 | 60 | 60 | 31 | 0.5026 | 1.00 | 0.86 | 151,561 | 84,571 | 0.3548 | 30,009 | 17.2 | 221,789 | 20,163 |
 | | | | | | | | | | | | | | 241,800 | 21,982 |
-| Member 2 | | | | | | | | | | | | | | |
+
+Member 2
+
 | x | Svc(x) | y | r | Svc(y) | v^(r-x) | qy | (y-x)px | FAE(y) | B(y) | f(x) | B(x) | annuity(r) | AL(x) | NC(x) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 43 | 20 | 45 | 65 | 22 | 0.4692 | 0.10 | 1.00 | 147,167 | 58,278 | 0.9091 | 52,980 | 15.3 | 38,029 | 1,901 |
 | 43 | 20 | 55 | 65 | 32 | 0.4692 | 0.05 | 0.90 | 201,646 | 116,148 | 0.6250 | 72,593 | 15.3 | 23,448 | 1,172 |
 | 43 | 20 | 60 | 60 | 37 | 0.5572 | 1.00 | 0.86 | 233,763 | 155,686 | 0.5405 | 84,155 | 17.2 | 689,584 | 34,479 |
@@ -185,14 +231,16 @@ Candidates were asked to perform full going concern and solvency valuations incl
 
 Candidates generally performed well on this part of the question. Most candidates were able to calculate the liabilities for the deferred and pensioners correctly but fewer candidates correctly calculated the liabilities for active members. Some common mistakes were miscalculating final average earnings, using the wrong early retirement reductions, or wrong factors.
 
-## Part c
+## Part c (10 points)
 
-(WOULD BE DIFFERENT ON RET 201 TO EXCLUDE CANADA-SPECIFIC MATERIAL) (10 points) Calculate the gains and losses on a going concern basis by source for 2022, excluding PfAD.
+(WOULD BE DIFFERENT ON RET 201 TO EXCLUDE CANADA-SPECIFIC MATERIAL) Calculate the gains and losses on a going concern basis by source for 2022, excluding PfAD.
 
 ### Explanation
 
-| Funding excess (shortfall) at January 1, 2022, excluding PfAD 802,000 Sources | |
+| | |
 |---|---|
+| Funding excess (shortfall) at January 1, 2022, excluding PfAD | 802,000 |
+| Sources | |
 | Interest on funding excess (shortfall) before PfAD | 40,100 |
 | PfAD contributions with interest | 6,720 |
 | Investment return | -259,720 |
@@ -201,18 +249,23 @@ Candidates generally performed well on this part of the question. Most candidate
 | Mortality | -11,700 |
 | Miscellaneous | -203 |
 | Impact of changes in assumptions | -591,744 |
-| Funding excess (shortfall) at January 1, 2023, excluding PfAD -11,539 | |
+| Funding excess (shortfall) at January 1, 2023, excluding PfAD | -11,539 |
 
 Active members (DR=5%):
 
-| Member 1 x | Svc(x) | y | r | Svc(y) | v^(r-x) | qy | (y-x)px | FAE(y) | B(y) | f(x) | B(x) | annuity(r) | AL(x) | NC(x) |
+Member 1
+
+| x | Svc(x) | y | r | Svc(y) | v^(r-x) | qy | (y-x)px | FAE(y) | B(y) | f(x) | B(x) | annuity(r) | AL(x) | NC(x) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 40 | 11 | 45 | 65 | 16 | 0.2953 | 0.10 | 1.00 | 97,281 | 28,017 | 0.6875 | 19,262 | 13.2 | 7,508 | 683 |
 | 40 | 11 | 55 | 65 | 26 | 0.2953 | 0.05 | 0.90 | 130,738 | 61,185 | 0.4231 | 25,886 | 13.2 | 4,541 | 413 |
 | 40 | 11 | 60 | 60 | 31 | 0.3769 | 1.00 | 0.86 | 151,561 | 84,571 | 0.3548 | 30,009 | 14.5 | 140,217 | 12,747 |
 | | | | | | | | | | | | | | 152,266 | 13,842 |
-| Member 2 | | | | | | | | | | | | | | |
+
+Member 2
+
 | x | Svc(x) | y | r | Svc(y) | v^(r-x) | qy | (y-x)px | FAE(y) | B(y) | f(x) | B(x) | annuity(r) | AL(x) | NC(x) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 43 | 20 | 45 | 65 | 22 | 0.3418 | 0.10 | 1.00 | 147,167 | 58,278 | 0.9091 | 52,980 | 13.2 | 23,907 | 1,195 |
 | 43 | 20 | 55 | 65 | 32 | 0.3418 | 0.05 | 0.90 | 201,646 | 116,148 | 0.6250 | 72,593 | 13.2 | 14,741 | 737 |
 | 43 | 20 | 60 | 60 | 37 | 0.4363 | 1.00 | 0.86 | 233,763 | 155,686 | 0.5405 | 84,155 | 14.5 | 455,192 | 22,760 |
@@ -264,13 +317,15 @@ Calculate the solvency funded position as at January 1, 2023.
 
 ### Explanation
 
-| | |
+|  |  |
 |---|---|
-| Net assets 2,500,000 Present value of accrued benefits for: | |
-| Active members Deferred pensioners Pensioners | 873,464 |
-| | 159,600 |
-| | 1,759,890 |
-| Total solvency liability 2,792,954 Solvency excess (shortfall) -292,954 | |
+| Net assets | 2,500,000 |
+| Present value of accrued benefits for: |  |
+| Active members | 873,464 |
+| Deferred pensioners | 159,600 |
+| Pensioners | 1,759,890 |
+| Total solvency liability | 2,792,954 |
+| Solvency excess (shortfall) | -292,954 |
 
 Active members (DR=2.3%):
 

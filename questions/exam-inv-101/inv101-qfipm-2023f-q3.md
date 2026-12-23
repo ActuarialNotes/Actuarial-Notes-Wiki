@@ -14,39 +14,20 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:03d3e52742b161c956f4baf9570d651b6eab30e11d12388604187ceed3a0e1cd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c4762024deb05bf7bc149898391bd529ec654baed54786bf33aae29d3eeb992c
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 20, pp. 42-44, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 20, pp. 71-74, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q3.md
 ---
 
-You are the chief investment officer for a defined-benefit pension plan. Recently, the plan's Board members asked you to help them understand the three super asset classes below.
-
-- Capital assets
-- Assets that can be used as economic inputs
-- Assets that are a store of value
-
-## Part a
-
-Define each of the above super asset classes, including an asset example for each class in your answer.
-
-### Explanation
-
-- Capital assets: capital assets are defined by their claim on future cash flows of an enterprise and provide a source of on-going value.
-  - Stocks, bonds, financial derivatives
-- Assets used in economic inputs: physical assets that are consumed as part of the production cycle (i.e. consumable or transformable assets that can be converted to another asset).
-  - Grains, metals, energy products, livestock
-- Assets that store value: assets that are not associated with their claim on future cash flows and is a finished product.
-  - Art, gold and precious metals not used in the production of other goods
-
-### Examiner Report
-
-The candidates performed as expected on this section. Some candidates provided correct examples for each asset class but did not provide the correct definition.
+(part a is no longer covered by the syllabus)
 
 ## Part b
 
@@ -100,8 +81,6 @@ Recommend which portfolio to use.
 - Distressed debt investors seek to invest in debt securities of distressed companies, with the objective of converting the cheap debt holdings to equity, turn the company around, and benefit from stock appreciation.
 - Given the potential exposure to equity through distressed debt conversion, portfolio B is does not achieve the second objective.
 - Since only portfolio A achieves both objectives, it is recommended despite a lower Sharpe ratio overall.
-
-72
 
 ### Examiner Report
 

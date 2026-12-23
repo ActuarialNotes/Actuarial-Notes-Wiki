@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Leveraged+Loan
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0c677fbde7954fe10df838e51022a9b52ad1eab4235de95a052e8c2f1061b43f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d080f3deb1d57533c061206efd152df7c5b4352fdb4598d0a930ede0f73bd8b3
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 30, pp. 59-60, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 30, pp. 100-102, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2021f-q14.md
@@ -31,12 +33,6 @@ ABC life insurance is considering applying for a syndicated leveraged loan.
 
 Describe three purposes that common covenants in a leveraged loan obligation serve.
 
-58
-
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q14-1.png)
-
-INV 101
-
 ### Explanation
 
 - Preservation of capital – not just of existing assets but those acquired as well.
@@ -44,15 +40,7 @@ INV 101
 - Business risk – curb the borrower's ability to make business decisions that benefit equity holders before lenders.
 - Performance requirements – tracking against coverage ratios, leverage ratios, etc.
 
-99
-
 - Reporting requirements – require budgets, projections, and other internal reports.
-
-100
-
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q14-2.png)
-
-INV 101
 
 ### Examiner Report
 

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Credit+Risk
 points: 2.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:520edc601cf7e7291059316bf8420a6f31ae7bae433e781811412bd1361c3d9b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2c4ddad4dee7b276ab64160aeee0e3057c70fd1c5dc909ea2746cf38f66466f7
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 8, pp. 176-177, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 8, pp. 310-311, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022s-q14.md
@@ -55,13 +57,17 @@ Exposure
 
 - Gross exposure
 
-In this agreement, there is bilateral exposure – either party could have exposure to the other from the perspective of SLR, the exposure is limited to the value of the future payments BYR is obligated to pay from the perspective of BYR, the exposure is limited to the value of future alterative flour deliveries SLR is obligated to make
+In this agreement, there is bilateral exposure – either party could have exposure to the other
+
+from the perspective of SLR, the exposure is limited to the value of the future payments BYR is obligated to pay
+
+from the perspective of BYR, the exposure is limited to the value of future alterative flour deliveries SLR is obligated to make
 
 - Net exposure
   - There is no collateral pledge here
 - Dynamic exposure
   - The market price of the flour may vary within the 3 years period
-- Thus it may be more than 1000\$ per month of exposure
+    - Thus it may be more than 1000\$ per month of exposure
   - The exposure is a function of the time remaining in the contract
 
 Default probability

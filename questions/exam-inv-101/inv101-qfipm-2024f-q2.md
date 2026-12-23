@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Corporate+Bond
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f24c87fbfaf1752ba8838e5de3c757148bdad8d63705fd9049b8be92a412f39a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:56c28ff03608459e28ed71c14ac913ec851f8594564a491256c9c953629b1171
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 27, pp. 54-56, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 27, pp. 91-94, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024f-q2.md
@@ -26,22 +28,22 @@ verification:
 
 You are asked to review a portfolio that is currently backing a block of fixed deferred annuities. The portfolio consists of government and corporate bonds. Senior management is interested in adding alternative fixed income assets, such as private debt funds or high yield bonds, to the portfolio to improve the overall returns.
 
+(part c is no longer covered by the syllabus)
+
 ## Part a
 
 Compare in terms of return, risk, market, and cash flow characteristics each of the following as they relate to investment grade bonds.
 
 (i) Private debt funds
 
-53
-
 (ii) High yield bonds
 
 ### Explanation
 
+Private Debt Funds
+
 - Return: Higher Yield compared to IG bonds
 - Risk: Default rate and Recovery rate highly depends on the skills, due diligence and monitoring of the GPs. On average, it is lower default and higher recovery rates than public bonds
-
-90
 
 - Market: Invest through partnership. Not traded in public. Not rated. Lack of transparency. GPs control all the investment decisions
 - Cash Flow: Loan coupon and principal. Early repayment penalties. portfolio company's fees. Investments on the secondary markets
@@ -72,32 +74,9 @@ High yield bond is recommended for this block of business.
 - However, the credit risk of the private debt fund is harder to manage as it is less transparent and highly depends on the skills and due diligence of the GPs of the private debt funds
 - Private debt fund is regards as illiquid as they are not traded in public market and investment period end when GP exists investments and distributes all proceeds to investors (LPs)
 
-91
-
 - The default information of High yield bonds is more readily available
 - High yield bond is more liquid as it is traded in public market
 
 ### Examiner Report
 
 Candidates performed as expected for this question. Many candidates made the correct recommendation and earned at least partial scores for the explanations. Candidates who did not receive full credit did not provide enough support for their recommendation.
-
-## Part c
-
-An analyst on the asset management team suggests selling credit default swaps (CDS) with reference to high yield bonds instead of investing in high yield bonds directly. This would limit the cash outflow and eliminate interest rate risk.
-
-Critique the analyst's suggestion.
-
-54
-
-### Explanation
-
-- Both instruments are exposed to the credit risk of the reference bond
-- CDS sellers have less cash outflow compared to bond investors. Both investors receive regular cash payments while bond investors need to pay principal and repayment at the start and end of the term. Sellers of CDS only have cash outflow in the event of default of the reference bond.
-- CDS is a swap. It introduces counterparty risk to the portfolio (a more modern reference may refer to central counterparty risk)
-- CDS does not eliminate interest rate risk. The present value of the loss payment leg or the premium leg are sensitive to interest rate fluctuation.
-
-92
-
-### Examiner Report
-
-Candidates performed below average for this question. Many candidates explained the credit risk exposure and some candidates mentioned the cash flow characteristics. Some candidates failed to understand the interest rate risk impact correctly. Very few candidates mentioned the counterparty risk. Candidates needed to cover all four aspects to get the full score.

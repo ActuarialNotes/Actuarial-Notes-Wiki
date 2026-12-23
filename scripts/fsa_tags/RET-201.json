@@ -896,5 +896,15 @@
   ],
   "code": "4c",
   "difficulty": "medium"
+ },
+ "ret201-retda-2024f-q10": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Experience Study"
+  ],
+  "code": "2a",
+  "difficulty": "medium",
+  "case": true
  }
 }

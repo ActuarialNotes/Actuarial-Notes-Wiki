@@ -12,18 +12,22 @@ wiki_link:
   - Concepts/Private+Equity
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bc420b352f82284006188fc44db6520079cc45e16aac7a68f53a72a15bb83e80
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:58c03f2755cf292db3bdcd9f1d806801e35c449f56b46f22600a5b61f98761b8
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 7, pp. 17-20, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 7, pp. 28-31, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2021f-q4.md
 ---
 
 ABC is an insurance company whose assets are currently invested in fixed income instruments. The Company has developed an interest in private equity (PE) investments; in particular, venture capital (VC) investments. As an investment actuary, you are asked to make some suggestions.
+
+(parts c and e are no longer covered by the syllabus)
 
 ## Part a
 
@@ -48,22 +52,6 @@ These investments are still generally in the cash-burning stage and may be sever
 ### Examiner Report
 
 The candidates performed as expected on this section. Candidates that included the cash-burning feature of the investment in their response received full credit. Candidates received partial credit for providing other reasonable responses, such as no market data and unpredictable cash flows.
-
-## Part c
-
-You are helping to prepare the limited partnership agreement (LPA). The LPA lays out conditions aimed at discouraging the general partner from moral hazard and adverse selection.
-
-Compare and contrast moral hazard and adverse selection with examples.
-
-### Explanation
-
-Adverse selection takes place before a transaction is completed, when the decisions made by one party cause less desirable parties to be attracted to the transaction. For example, if an LP decides to seek GPs that charge very low fees and offer funds with very favorable terms, the LP is likely to attract unskilled GPs that claim to be skilled.
-
-Moral hazard, in contrast, takes place after a transaction is completed and can be defined as the changes in behavior of one or more parties as a result of incentives that come into play once a contract is in effect. For example, without proper monitoring, a GP may take excessive risk in order to increase the potential performance fee, or an unskilled manager may decide not to make any investment and just collect the management fee.
-
-### Examiner Report
-
-The candidates performed as expected on this section. Many candidates received partial credit for explaining moral hazard. Candidates that included examples related to VC or insurance received full credit.
 
 ## Part d
 
@@ -92,29 +80,3 @@ GP gets \$10+\$15 = \$25M
 ### Examiner Report
 
 The candidates performed as expected on this section. Candidates that calculated preferred return for LP and catch-up for GP received full credit. Some candidates received partial credit for simply using 25%/75% to split the 100m gain.
-
-## Part e
-
-The Company has built a good relationship with the fund manager through previous investments. The management now considers exploring different routes for investing in PE. They have the following specific requirements.
-
-- Avoid cash-burning stage.
-- Focus on life science industry so the in-house insurance expertise will add value.
-- Reduce the information asymmetry in the investment process.
-
-Four different routes for investing in private equity are available for the Company: PE fund, fund of funds, direct investment, and co-investment.
-
-Recommend the best route for investing in private equity, based on the Company's requirements.
-
-### Explanation
-
-Avoid cash-burning: If an LP follows the policy of co-investment only in portfolio companies that are already profitable or that would reach profitability soon, this could, for example, mitigate the exposure to cash-burning start-ups.
-
-Focus on specific industry - Co-investments are a tool for building a targeted allocation to specific investments. Co-investments provide flexibility to capitalize on industry-specific and country-specific opportunities as they arise.
-
-Reduce information asymmetry: As an indirect benefit, a co-investment allows for improved monitoring of the funds and a further reduction of the information asymmetry between fund managers and their investors. It can help LPs better understand the investment process and environment, allowing for better fund selections and reinvestment decisions.
-
-Recommend co-investment.
-
-### Examiner Report
-
-The candidates performed below average on this section. Many candidates received partial credit for successfully identifying co-investment as the best route or for explaining why other routes are not good. Candidates that explained how co-investment meets the requirement received full credit.

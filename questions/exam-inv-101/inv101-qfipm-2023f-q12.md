@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Structured+Finance
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7b89585faa509867bb4cd1eca8cc3c961ce56672e2a2e321dc972ea21bfc01ec
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0845fa4c8155f7089d4ad34155cdb43dd4f2ff9937d8b667ebcbe6f412e3481d
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 23, pp. 47-49, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 23, pp. 77-83, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q12.md
@@ -26,15 +28,13 @@ verification:
 
 A pension fund, currently invested in traditional bonds is looking to improve the investment returns using high-yield bonds or as debt holders of a Collateralized Loan Obligation (CLO). These investments have increased in popularity on the buy-side because institutional investors are seeking higher yields.
 
+(parts (b)(i) to (iii) are no longer covered by the syllabus)
+
 ## Part a
 
 Describe two additional reasons for this increase in popularity.
 
 ### Explanation
-
-76
-
-the perception of risk reduction for liquidity, diversification and research of higher return for investors.
 
 2 reasons other than yield-seeking institutional investors the increase in popularity for HY bonds and CLO are:
 
@@ -44,73 +44,15 @@ As banks retrenched after the Global Financial Crisis due to increased bank regu
 
 ### Examiner Report
 
-The candidates performed poorly on this section. Only a minority of candidates were able to describe the reasons associated with the reluctance of traditional lenders such as banks to lend due to more strict regulations and an increase in liquidity risk with the Global Financial Crisis. Almost all candidates focused only on
+The candidates performed poorly on this section. Only a minority of candidates were able to describe the reasons associated with the reluctance of traditional lenders such as banks to lend due to more strict regulations and an increase in liquidity risk with the Global Financial Crisis. Almost all candidates focused only on the perception of risk reduction for liquidity, diversification and research of higher return for investors.
 
 ## Part b
 
 Describe the cash flow structures of the following instruments and how they impact the issuer and the pension plan:
 
-(i) Deferred interest bonds
-
-(ii) Step-up bonds
-
-(iii) Payment-in-kind bonds
-
 (iv) CLOs
 
 ### Explanation
-
-77
-
-Most candidates were able to provide relevant explanation for the cash flow structures. Almost all candidates failed to mention the favorable impact on liquidity for the issuer and the risk on liquidity for the pension plan. Some candidates successfully described the credit risk and liquidity risk associated with the increase in bond value of the issuer.
-
-The candidates performed as expected on part (iv) of this section.
-
-Successful candidates identified a complete description of the cash flow from the pool of loans and the distribution that take account of the seniority.
-
-However, all missed the fact that the CLO can call for funding.
-
-(i)
-
-Issuers:
-
-Receive less cash at issue since discounts.
-
-Not pay coupons for an initial period of 3 to 7 years, after higher cash disbursements with a higher interest rate for coupons.
-
-Investor:
-
-Less cash needed at issue since discount.
-
-No cash flow coupons for 3-7 years and higher coupons cash flow later.
-
-(ii)
-
-Issuer:
-
-Lower cash flows to pay since low initial coupon rate and higher cash outflows after an initial period.
-
-Investor:
-
-Lower cash flow from coupons for an initial period and higher after.
-
-Need more cash than deferred interest bonds since no discount.
-
-78
-
-(iii) Payment-in-kind (PIK)
-
-Issuer:
-
-Permit to keep its liquidity.
-
-Option to pay coupons in cash or as a new bond with the same coupon rate with value equal to the value of the coupon.
-
-Permit to keep its liquidity.
-
-Investor:
-
-For bond holders reduce projection of liquidity and increase bond value in the company and the credit risk associated with this company.
 
 (iv) CLO:
 
@@ -132,14 +74,6 @@ The debt holder received cash flow, according to seniority.
 
 CLO can call for funding within some specified time period.
 
-79
-
-### Examiner Report
-
-The candidates performed above average on part (i) and part (ii) of this section. Most candidates were able to provide relevant explanations for the cash flow structures. However almost all candidates did not mention the impact on cash flow at issue. Partial credit was given to some candidates as they showed an understanding of the cash flow structures without correctly identifying the issuer or the pension plan.
-
-The candidates performed above average on part (iii) of this section.
-
 ## Part c
 
 As an investor considering that high-yield bonds may provide higher yield, the financial risk profile of the company is an important determinant.
@@ -158,11 +92,7 @@ The CLO structure allows inve.stors to purchase an interest in a diversified por
 
 Risk appetite:
 
-The CLO provide a division and distribution of the risk of the CLO's assets to parties that have
-
-80
-
-different risk appetites.
+The CLO provide a division and distribution of the risk of the CLO's assets to parties that have different risk appetites.
 
 High rating investors of CLO's and lower rating investors of CLO's share the same leveraged Loans with the same risk.
 
@@ -191,8 +121,6 @@ Critique this statement.
 CLO cannot go into bankruptcy, either voluntarily or through the action of an aggrieved creditor.
 
 CLO will not be caught up in the bankruptcy of any other entity.
-
-81
 
 CLO Cannot have any legal liability for sins of the past.
 

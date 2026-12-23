@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Early+Retirement
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:19a40978a8da864dfab8a3ad72dee505d29b875f44b4c0de77de2c0c764068cf
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2a11f272395b67db6753b93e175a0b65096d4eee8b4cc799f7f7bcfcd1c009f7
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 67-68, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 123-125, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tab DAC-Fall21-Q8Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
+    - "SOA RETDAC Case Study, Spring/Fall 2021, pp. 6-7, sha256:37d385a981c15dc12fff0b9ba7c53cecd0ebb1a53e0ecd1b0ddcc6436e9e0102 — https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/ret-dac-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retdac-2021f-q8.md
@@ -44,6 +48,19 @@ You are given the following (dollars in thousands):
 | Total Plan Defined Benefit Obligation (DBO) reflecting immediate decrement of the 400 employees who accepted offer | \$1,200,000 |
 | Total Plan DBO reflecting enhanced benefit of the 400 employees who accepted offer | \$1,210,000 |
 | Full year Service Cost for the remaining employees | \$51,580 |
+
+This question refers to the SOA's [case study](https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/ret-dac-case-study.pdf). The figures it gives for the National Oil Pension Plan at January 1, 2021 (dollars in thousands):
+
+|  |  |
+|---|---|
+| Defined Benefit Obligation | 1,164,740 |
+| Fair Value of Assets | 696,839 |
+| Service Cost (beginning of year) | 59,347 |
+| Interest Cost (net) | 19,100 |
+| Discount rate | 3.75% |
+| Expected employer contributions | 35,849 |
+| Expected benefit payments | 39,900 |
+| Duration of plan liabilities | 12.9 |
 
 Assume this is a 2021 event and all contributions and benefit payments are uniformly distributed.
 

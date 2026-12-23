@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Institutional+Investor
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:99fd7fa6d3808629c1a3caf40d639c00baee0aef82509a7006ec8ee488c2fcda
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9462af61e7d0f432442950ca87b5617db105ebaefe1c563e7009640d5aa3d464
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 16, pp. 97-98, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 16, pp. 161-163, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022s-q9.md
@@ -50,15 +52,6 @@ List eight typical elements of an investment policy statement.
 - Define any other investment constraints
 - Establish performance monitoring
 - Define process for rebalancing of portfolios to targets
-- A brief client description
-- The purpose of establish policies and guidelines
-- The duties and investment responsibilities of parties involved, particularly those relating to fiduciary duties, communication, operational efficiency, and accountability. Parties involved include the client, any investment committee, the investment manager, and the bank custodian.
-- The statement of investment goals, objectives, and constraints.
-- The schedule for review of investment performance as well as the IPS itself.
-- Performance measures and benchmarks to be used in performance evaluation.
-- Any considerations to be taken into account in developing the strategic asset allocation.
-- Investment strategies and investment style(s).
-- Guidelines for rebalancing the portfolio based on feedback.
 
 ### Examiner Report
 

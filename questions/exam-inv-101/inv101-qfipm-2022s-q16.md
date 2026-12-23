@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Fixed+Income+Portfolio
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9ff5f4a55661d0ef999dfbeca38bc7a25b15ab60e011879644cfe817345a962d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6bfcd296462e1980f5d354762c6502d2b98a601080e0b55d31f6f619a5ebfaf2
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 17, pp. 98-101, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 17, pp. 163-166, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022s-q16.md
@@ -72,11 +74,11 @@ Evaluate if cashflow matching is an appropriate method for these liabilities.
 
 ### Explanation
 
-Evaluate if cashflow matching is an appropriate method for these liabilities. Commentary on Question:
+Cashflow matching works well in this case since the liabilities are known in advance. Available assets can be found to match the fixed stream of cashflows.
+
+### Examiner Report
 
 Candidates performed below average on this section. Most candidates made the wrong recommendation that cash flow matching was inappropriate.
-
-Cashflow matching works well in this case since the liabilities are known in advance. Available assets can be found to match the fixed stream of cashflows.
 
 ## Part d
 
@@ -91,11 +93,7 @@ Calculate the amount of assets above that you will need to purchase to immunize 
 
 ### Explanation
 
-The dollar duration of assets is 550 x 8 x 0.01 = 44. Similarly, liability duration
-
-is 540 x 12 x 0.01 = 64.8. This difference of 20.8 is hedged by purchasing 20.8
-
-/ 0.08 = \$260 million of assets.
+The dollar duration of assets is 550 x 8 x 0.01 = 44. Similarly, liability duration is 540 x 12 x 0.01 = 64.8. This difference of 20.8 is hedged by purchasing 20.8 / 0.08 = \$260 million of assets.
 
 ### Examiner Report
 
@@ -128,6 +126,9 @@ Calculate the number of full future contracts that would need to be bought or so
 ### Explanation
 
 The formula needed is (Target – initial duration) x 550 / (duration of hedge contract x price of CTD bond) x CTD factor. Substituting, the answer is -2 x 550 / (7 x 10) x 1.2 = -18.57, 19 contract sales are required.
+
+> [!note] Editor's note
+> $-2 \times 550 / (7 \times 10) \times 1.2$ is $-18.86$, not $-18.57$. The answer is still 19 contracts sold.
 
 ### Examiner Report
 

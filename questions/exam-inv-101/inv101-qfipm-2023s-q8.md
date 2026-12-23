@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Performance+Attribution
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:549dcbef6e4801218921bbc3a229e45da30602e8ff96b2f0045ac598a479f5dc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:71abac2581cca5e60f0566f93ac7f4f6300f6cce7ed724da105141f1f9ad1b22
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 26, pp. 115-116, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 26, pp. 192-194, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023s-q8.md
@@ -43,8 +45,10 @@ The candidates performed below average on this section. Many candidates received
 
 You were given a draft micro attribution analysis using a fundamental factor model:
 
-| (%) Market Normal Portfolio | Portfolio Exposure | Normal Exposure | Factor Return (Beta) | Return 5.05 4.95 |
+| (%) | Portfolio Exposure | Normal Exposure | Factor Return (Beta) | Return |
 |---|---|---|---|---|
+| Market | | | | 5.05 |
+| Normal Portfolio | | | | 4.95 |
 | Cash Timing | 2.05 | 0.05 | -0.05 | |
 | Beta Timing | 1.04 | 1.00 | 2.00 | |
 | -- Total Market Timing | | | | |
@@ -79,7 +83,7 @@ Calculate the attribution of the active impact into market timing, fundamental r
 
 Total active exposure = -1.7546%. Attribution is as given below:
 
-| (%) Market Normal Portfolio | Portfolio Exposure (a) | Normal Exposure (b) | Factor Return (Beta) | Active Exposure (c) = (a) – (b) | Active Impact =(c)\*Beta |
+| (%) | Portfolio Exposure (a) | Normal Exposure (b) | Factor Return (Beta) | Active Exposure (c) = (a) – (b) | Active Impact =(c)\*Beta |
 |---|---|---|---|---|---|
 | Cash Timing | 2.05 | 0.05 | -0.05 | 2.00 | -0.1 |
 | Beta Timing | 1.04 | 1.00 | 2.00 | 0.04 | 0.08 |

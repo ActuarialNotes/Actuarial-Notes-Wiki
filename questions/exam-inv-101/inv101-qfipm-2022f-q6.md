@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Immunization
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:45315272a683a3c47655bab6c0e5941f401de110831926c8dee813ef80895d0a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:632d4945ffe2c104be88892e197550caf1b3ac2561115cac5da34bd165c60800
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 20, pp. 104-105, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 20, pp. 170-172, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q6.md
@@ -53,14 +55,6 @@ The candidates performed as expected on this section. Most candidates identified
 
 Explain three factors that can drive the repo rate to be a drag on the fund's return.
 
-You examine the performance metrics of the fund, and notice:
-
-- The fund returned 8% over the previous year.
-- Estimated return from the underlying bond holdings is 3.5%.
-- The fund is leveraged at a borrowing rate of 2%.
-
-You assume the leverage ratio remains constant over the previous year.
-
 ### Explanation
 
 The repo rate will be a drag on the funds return if the repo rate increases. The repo rate can be affected negatively (increase) by the following factors:
@@ -75,7 +69,41 @@ The candidates performed as expected on this section. Most candidates identified
 
 ## Part c
 
+You examine the performance metrics of the fund, and notice:
+
+- The fund returned 8% over the previous year.
+- Estimated return from the underlying bond holdings is 3.5%.
+- The fund is leveraged at a borrowing rate of 2%.
+
+You assume the leverage ratio remains constant over the previous year.
+
 Calculate the return on the bond holdings that would have resulted in the complete exhaustion of the fund over the past year.
+
+### Explanation
+
+First we find the leverage of the fund (B/E):
+
+$$R_p = r_f + B/E(r_f - k)$$
+
+We need to solve for B/E:
+
+$$\frac{B}{E} = \frac{(R_p - r_f)}{(r_f - k)} = \frac{8\% - 3.5\%}{3.5\% - 2\%} = 3$$
+
+i.e. the fund borrowed \$3 for every \$1 of equity.
+
+The fund would become 0 when $R_p = -100\%$. We solve for $r_f$:
+
+$$-1 = 4r_f - 3k$$
+
+$$r_f = (3k - 1)/4$$
+
+$$r_f = -23.5\%$$
+
+### Examiner Report
+
+The candidates performed below average on this section. While many candidates correctly calculated the leverage ratio of the fund, a common mistake was to interpret "complete exhaustion of the fund" as the fund generating a return of 0% instead of fully depleting its market value (i.e. returning -100%).
+
+## Part d
 
 Recently, your company sold a Guaranteed Investment Contract (GIC) to a large institutional client. The terms of the transaction are:
 
@@ -83,18 +111,6 @@ Recently, your company sold a Guaranteed Investment Contract (GIC) to a large in
 - The contract matures at the end of year 2 with guaranteed maturity value of \$166 million.
 
 The yield curve is flat at 2.40% at the contract inception.
-
-### Explanation
-
-First we find the leverage of the fund (B/E):
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q6-1.png)
-
-### Examiner Report
-
-The candidates performed below average on this section. While many candidates correctly calculated the leverage ratio of the fund, a common mistake was to interpret "complete exhaustion of the fund" as the fund generating a return of 0% instead of fully depleting its market value (i.e. returning -100%).
-
-## Part d
 
 Design an immunization strategy to manage the investment portfolio for this GIC contract.
 

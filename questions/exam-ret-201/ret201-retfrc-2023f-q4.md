@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Asset+Valuation+Method
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:52b0a08947638ff15e02e9c7bcb1260d594d098c76bef765a72b65a59b39dbd4
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e6b72da79bb0cb5d62d77166ea024d4c1ff85db68077633baba9b67375ca58e1
+  sources:
+    - "Exam RET 201 curated past exam questions, pp. 21-22, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 41-43, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2023f-q4.md
 ---
@@ -116,6 +118,9 @@ Compare and contrast the two asset smoothing methods taking into consideration t
 | Generally free of bias | Method is generally free from any bias. It uses a symmetrical corridor. | Method is generally free from any bias. Uses an expected return assumption equal to the going concern discount rate (principles underlying the determination of an appropriate expected return assumption should be similar and/or consistent to the principles underlying the determination of an appropriate going concern interest rate assumption). |
 | Has no undue influence on investment decisions and vice versa | Smooths unrealized gains and losses only; May influence the decision to liquidate certain asset positions based on the impact it would have on the smoothed asset value. | Does not have influence on investment decisions |
 | Is consistent with the length of typical economic cycles | Inappropriate. The smoothing period is only 2 years | Appropriate. The smoothing period is within a typical economic cycle of 5 years |
+
+> [!note] Editor's note
+> Method 1 smooths realized gains and losses over 2 years, as the question defines it, not unrealized ones.
 
 ### Examiner Report
 

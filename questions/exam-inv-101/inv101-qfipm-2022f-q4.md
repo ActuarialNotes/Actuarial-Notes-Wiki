@@ -12,14 +12,16 @@ wiki_link:
   - Concepts/Alternative+Investment
   - Concepts/Institutional+Investor
   - Concepts/Real+Estate
-points: 6
+points: 5.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:76942fb5137f6f29a572b46b010b76af6107b20cd055561da0c29388cbead92b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8521906da4cc8e1570144eece46a29fe5e644f4be53e23479c684a0d67ab8dd3
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 47, pp. 157-160, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 47, pp. 276-279, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q4.md
@@ -27,20 +29,7 @@ verification:
 
 You have recently been hired by a pension plan to assist with designing and implementing a de-risking strategy for the plan. The plan is currently overfunded and uses an asset-only approach for managing the investment portfolio. A colleague has proposed moving to an asset liability management (ALM) approach to better manage the pension plan's overall risk.
 
-## Part a (0.5 points)
-
-List two reasons why it may be appropriate to use an ALM approach for the pension plan.
-
-### Explanation
-
-The following items would be considered acceptable reasons for why it is more appropriate to use ALM:
-
-- Liabilities are interest rate sensitive
-- There are high penalties for not meeting obligations
-
-### Examiner Report
-
-The candidates performed above average on this section. Most candidates were able to list that the liabilities are interest rate sensitive. Candidates often missed that the penalties for not meeting liability obligations are high.
+(part a is no longer covered by the syllabus)
 
 ## Part b (2.5 points)
 
@@ -67,7 +56,7 @@ For each of the alternative asset classes:
 
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q4-1.png)
+The definition of the Sharpe ratio is $Sharpe\ Ratio = \dfrac{E(R_p) - R_F}{\sigma_P}$, where $E(R_p)$ is the expected return on portfolio/asset, $\sigma_P$ is the standard deviation of the return on portfolio/asset, and $R_F$ is the risk free rate.
 
 Based on the above definition, the Sharpe ratios for each asset class is:
 
@@ -79,13 +68,11 @@ Based on the above definition, the Sharpe ratios for each asset class is:
 | Duration | 20 | 19 | N/A | N/A |
 | Sharpe Ratio | 0.300 | 0.250 | 0.222 | 0.233 |
 
-176
-
 A new asset class should be added to a portfolio when the following condition is met:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022f-q4-2.png)
+$$\frac{E(R_{New}) - R_F}{\sigma_{New}} > \frac{E(R_p) - R_F}{\sigma_P} \times Corr(R_{New}, R_P)$$
 
-the correlation between the two series.
+where $R_{New}$ is the returns on the new asset, $R_P$ is the return on the existing portfolio, and $Corr(R_{New}, R_P)$ is the correlation between the two series.
 
 The TIPS asset class and real estate asset class meets the risk-adjusted returns requirement. Private equity does not meet the risk-adjusted return requirement.
 
@@ -106,8 +93,6 @@ Evaluate how well each asset class addresses the above-mentioned concerns.
 ### Explanation
 
 With a large number of plan members coming close to retirement, there is an increased liquidity concern due to the cash value option of the portfolio. Real estate (direct ownership) and private equity are highly illiquid assets, so investing in these asset classes may be risky. TIPS trade in a liquid market. As a result, TIPS satisfy the first risk criteria.
-
-177
 
 Indexed benefits grow with time – will need assets that are correlated with inflation to help manage inflation risk. All three asset classes are correlated with inflation rates, which would make them suitable.
 

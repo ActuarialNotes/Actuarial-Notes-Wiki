@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Performance+Measurement
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0873531338cf8a1054eb57f2a3b8d0f0325f1566bb03ee97e1cc9221e33daa40
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d55514f3cee76ca59a7e24d85694412c7d202f052a1319654f5d9b60d914fec0
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 32, pp. 128-130, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 32, pp. 214-219, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023f-q13.md
@@ -76,7 +78,7 @@ The candidates performed as expected on this section. Most candidates described 
 
 You are given the following information for Manager 1's portfolio:
 
-| Economic Sectors | Benchmark Weight | Return | Portfolio Weight | Return |
+| Economic Sectors | Benchmark Weight | Benchmark Return | Portfolio Weight | Portfolio Return |
 |---|---|---|---|---|
 | Basic Materials | 60% | 10% | 40% | 11% |
 | Energy | 40% | 12% | 60% | 12% |
@@ -125,9 +127,9 @@ Negative effects from active underweighting the Basic materials sector due to th
 
 Positive effects from active security selection decisions within sectors.
 
-iv) Total value Added = 0.80% = Sum of (Portfolio weights x Portfolio returns)
+iv) Total value Added = 0.80% = Sum of (Portfolio weights x Portfolio returns) - Total benchmark return
 
-- Total benchmark return OR = Pure sector allocation + Allocation/selection interaction + Within-sector selection
+OR = Pure sector allocation + Allocation/selection interaction + Within-sector selection
 
 Overall positive effects from the active management of the portfolio.
 
@@ -139,14 +141,9 @@ The candidates performed as expected on this section. Most candidates were able 
 
 You are given the following information for Manager 2's portfolio:
 
-Average over
-
-Evaluation
-
-Period
-
-| Portfolio return | 11% |
+| | Average over Evaluation Period |
 |---|---|
+| Portfolio return | 11% |
 | Market index return | 10% |
 | Risk-free rate | 2% |
 
@@ -160,13 +157,9 @@ Calculate the following performance metrics for this portfolio:
 
 ### Explanation
 
-(i) Jensen's Alpha = (portfolio return – Current risk-free rate) – Beta x (Current market index return – Current risk-free rate) = (0.11 – 0.02) –
+(i) Jensen's Alpha = (portfolio return – Current risk-free rate) – Beta x (Current market index return – Current risk-free rate) = (0.11 – 0.02) – 0.5 x (0.10 – 0.02) = 0.05
 
-0.5 x (0.10 – 0.02) = 0.05
-
-(ii) Treynor Measure = (Average portfolio return – Average risk-free rate) /
-
-Beta = (0.11- 0.02) / 0.5 = 0.18
+(ii) Treynor Measure = (Average portfolio return – Average risk-free rate) / Beta = (0.11- 0.02) / 0.5 = 0.18
 
 ### Examiner Report
 

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Private+Equity
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9d126825348a7ea8cff0ffd83cf482859862ec81ae760f8547534e84ed1ce6db
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5378ec3f9f70eae06788c76e6d5b7025f3bd53eaa415f980519d7a8cbf8390a1
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 17, pp. 36-39, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 17, pp. 62-65, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2023s-q12.md
@@ -56,7 +58,7 @@ Value of long-term cash flow = EBITDA after LBO / (Discount Rate - Long-Term Gro
 
 Total Return = (Value of Long-Term Cash Flow / Equity Financing) ^(1/years) - 1
 
-[\$2.5billion/\$100million]1/9 - 1 = 43.0%
+[\$2.5billion/\$100million]$^{1/9}$ - 1 = 43.0%
 
 ### Examiner Report
 
@@ -79,37 +81,38 @@ Candidates performed below average on this section. Many candidates were able to
 
 ## Part d
 
-The LBO firm now considers two new buyout candidates, Company B and Company
+The LBO firm now considers two new buyout candidates, Company B and Company C. During last year, Company B shares declined approximately 17% and Company C shares move up approximately 2%.
 
-C. During last year, Company B shares declined approximately 17% and Company C shares move up approximately 2%.
+**Income Statement**
 
-| Income Statement | | | Balance Sheet | | |
-|---|---|---|---|---|---|
-| | | Company Compan | | | Compan Compan |
-| (In \$ thousands) | B | y C | (In \$ thousands) | y B | y C |
+| (In \$ thousands) | Company B | Company C |
+|---|---|---|
+| Net sales | 16,000 | 19,000 |
+| Less cost of goods sold | 10,000 | 14,000 |
+| Less selling & admin. | 4,000 | 3,000 |
+| Operation income | 2,000 | 1,800 |
+| Interest expense | 300 | 500 |
+| Nonoperating expenses | 250 | 300 |
+|  | 1,450 | 1,000 |
+| Income tax | 305 | 210 |
+| Net income | 1,145 | 790 |
 
-Net sales 16,000 19,000 Current assets 6,000 5,000
+**Balance Sheet**
 
-Less cost of goods sold 10,000 14,000 Noncurrent assets 3,500 6,000
+| (In \$ thousands) | Company B | Company C |
+|---|---|---|
+| Current assets | 6,000 | 5,000 |
+| Noncurrent assets | 3,500 | 6,000 |
+| Other assets | 400 | 200 |
+| Total assets | 9,900 | 11,200 |
+| Current liabilities | 2,000 | 5,000 |
+| Noncurrent liabilities | 3,000 | 3,500 |
+| Total debt | 5,000 | 8,500 |
+| Shareholders' equity | 4,900 | 2,700 |
 
-Less selling & admin. 4,000 3,000 Other assets 400 200
-
-Operation income 2,000 1,800 Total assets 9,900 11,200
-
-Interest expense 300 500 Current liabilities 2,000 5,000
-
-Nonoperating expenses 250 300 Noncurrent liabilities 3,000 3,500
-
-1,450 1,000 Total debt 5,000 8,500
-
-Income tax 305 210
-
-Net income 1,145 790 Shareholders' equity 4,900 2,700
-
-| Free Cash Flow (In | | Company Company | | |
-|---|---|---|---|---|
-| \$ thousands) | B | | C | |
-| Free cash flow | | 1,200 | | 500 |
+| Free Cash Flow (In \$ thousands) | Company B | Company C |
+|---|---|---|
+| Free cash flow | 1,200 | 500 |
 
 Recommend an LBO candidate to the firm.
 
@@ -139,6 +142,9 @@ Recommend Company B.
 5. A weak stock price.
 
 - Price per share of Company B has languished
+
+> [!note] Editor's note
+> The 51% and 76% are debt to assets, not debt to equity. Company C's operating income is $19{,}000 - 14{,}000 - 3{,}000 = 2{,}000$, not 1,800.
 
 ### Examiner Report
 

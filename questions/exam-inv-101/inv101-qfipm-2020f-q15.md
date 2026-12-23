@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Investment+Benchmark
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:000ab05e5501246cfc0b17e6aef8a2b9eee66d2586458228db1d3f5dc2bb9b22
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:722e9994eef0480d45d29954fe71a694f763df69e3d2fc2c0a980694be28a955
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 4, pp. 72-73, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 4, pp. 119-122, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2020f-q15.md
@@ -27,20 +29,18 @@ verification:
 
 You are reviewing the performance of the investment team in the company with three portfolio managers managing a \$700 million portfolio. You are given the following summary information:
 
-**Manager Manager Manager**
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2020f-q15-1.png)
-
-**Assets under management 200 100 400 (\$ million)**
-
-| Number of stocks | 30 | 20 | 95 | 100 |
+|  | Manager A | Manager B | Manager C | Benchmark |
 |---|---|---|---|---|
+| Assets under management (\$ million) | 200 | 100 | 400 |  |
+| Number of stocks | 30 | 20 | 95 | 100 |
 | Dividend yield | 3% | 5% | 4% | 4% |
 | P/E ratio | 7.1 | 3.0 | 4.9 | 5.0 |
 | P/B ratio | 4.1 | 2.5 | 3.1 | 3.0 |
 | EPS growth (5-year projected) | 17% | 11% | 15% | 15% |
-| Active return | 2% | 3% | 0% | |
-| Tracking risk | 4% | 5% | 0% | |
+| Active return | 2% | 3% | 0% |  |
+| Tracking risk | 4% | 5% | 0% |  |
+
+(part c is no longer covered by the syllabus)
 
 ## Part a
 
@@ -56,13 +56,13 @@ Manager C: does not contribute active return nor active risk than the benchmark 
 
 Portfolio active return
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2020f-q15-2.png)
+$$= \left(\frac{200}{200+100+400}\right) \times (2\%) + \left(\frac{100}{200+100+400}\right) \times (3\%) + \left(\frac{400}{200+100+400}\right) \times (0\%)$$
 
 = 1%
 
 Portfolio tracking risk
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2020f-q15-3.png)
+$$= \left[\left(\frac{200}{200+100+400}\right)^2 \times (4\%)^2 + \left(\frac{100}{200+100+400}\right)^2 \times (5\%)^2 + \left(\frac{400}{200+100+400}\right)^2 \times (0\%)^2\right]^{0.5}$$
 
 = 1.35%
 
@@ -90,22 +90,6 @@ Investment style: value investing because of the following reasons:
 
 Candidates performed above average on this part. Most candidates were able to identify the investment style and strategy, and also give an explanation for it.
 
-## Part c
-
-Describe the structure of the overall portfolio.
-
-### Explanation
-
-The managers' portfolios represent a core-satellite portfolio.
-
-Manager C has an indexed investment, which represents more than half the portfolio's value and acts as a core.
-
-Other actively managed portfolios represent the satellite portfolios surrounding the core.
-
-### Examiner Report
-
-Candidates performed above average on this part. Most candidates correctly identified the approach, and also correctly identified the reason for it.
-
 ## Part d
 
 You wonder if the benchmark is a good indicator for the performance measurement and would like to find out more using either returns-based or holdings-based style analyses.
@@ -125,10 +109,8 @@ Compare and contrasts of the two style analyses
 | | Requires minimum information | It is more data intensive |
 | | More cost effective and can be executed quickly | |
 | | Different models usually give largely similar results and portfolio characterizations | It requires specification of classification attributes for style; different specifications may give different results. |
-
-| Errors in specifying indices in the model may lead to inaccurate conclusions | Does not have to specify any underlying indices |
-|---|---|
-| It is a clear theoretical basis for portfolio categorization | |
+| | Errors in specifying indices in the model may lead to inaccurate conclusions | Does not have to specify any underlying indices |
+| | It is a clear theoretical basis for portfolio categorization | |
 
 ### Examiner Report
 

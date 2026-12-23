@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Passive+Management
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cb911925704411e639742ca358311bfc2a9972a742bbc3079510ed0ea8386353
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e263d03653dbd72887f1fba8b8a37fadc0a8b6d9d0199b737daf3a4ee6f3f992
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 39, pp. 143-146, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 39, pp. 245-250, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024f-q5.md
@@ -82,7 +84,17 @@ Assess which manager gives the highest IR.
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+*Solution by Actuarial Notes (not yet checked by a person). The SOA's solutions print no answer for this part.*
+
+The fundamental law is $IR = IC \times \sqrt{\text{Breadth}}$, where breadth counts independent forecasts only.
+
+| Manager | IC | Breadth | IR |
+|---|---|---|---|
+| A | 0.03 | 200 | 0.424 |
+| B | 0.04 | 100 | 0.400 |
+| C | 0.02 | 200 | 0.283 |
+
+Manager C's 100 dependent forecasts add nothing. Manager A has the highest information ratio.
 
 ### Examiner Report
 
@@ -161,6 +173,9 @@ IR = True Active Return / True Active Risk
 IR = 1% / 6.403%
 
 IR = 0.156 = 15.6%
+
+> [!note] Editor's note
+> In (ii), the information ratio divides by the true active risk of 5%, not the total of 6.403%, as the answer's own formula and the examiner's comment say. It is $1\% / 5\% = 0.20$.
 
 ### Examiner Report
 

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Real+Estate
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5f30843dd398ff189a4403e598b14599ba6b54a485d69baf32dab533f91a6549
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:40cd99f856d5c8f912bd8ed813e33ade6d92d92a9c8db331566c853a8dbf5e53
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 28, pp. 56-57, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 28, pp. 94-97, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024f-q13.md
@@ -56,11 +58,13 @@ Final conclusion: Do not agree with Analyst A's comment.
 
 Reasons:
 
--Real estate markets are far from fully predictable – though asset prices move more slowly in response to news, and thus only partially adjusting in a short/medium time horizon.
+- Real estate markets are far from fully predictable – though asset prices move more slowly in response to news, and thus only partially adjusting in a short/medium time horizon.
 
--Transaction costs in buying and selling assets in the direct property market are much greater than in the securities market and can easily remove much of the profit investors could otherwise obtain from trading on predictable asset movements. -Transaction costs can be mitigated by holding RE investment for long periods of time, but long holding periods also mitigate the per-annum percentage profit that can be earned from timing the volatility of the markets.
+- Transaction costs in buying and selling assets in the direct property market are much greater than in the securities market and can easily remove much of the profit investors could otherwise obtain from trading on predictable asset movements.
 
--Investment returns over long holding periods are often more sensitive to how well the property is managed than to the timing of the transactions.
+- Transaction costs can be mitigated by holding RE investment for long periods of time, but long holding periods also mitigate the per-annum percentage profit that can be earned from timing the volatility of the markets.
+
+- Investment returns over long holding periods are often more sensitive to how well the property is managed than to the timing of the transactions.
 
 ### Examiner Report
 
@@ -71,8 +75,6 @@ Candidates performed as expected on this section. Most students were able to ide
 Analyst B recommends REITs, based on favorable NAVs, share prices, and cost of capital projections.
 
 Contrast the quantification of REIT NAVs and REIT share prices.
-
-55
 
 ### Explanation
 
@@ -85,8 +87,6 @@ Contrast the quantification of REIT NAVs and REIT share prices.
 - REIT share prices consider future growth opportunities
 
 ### Examiner Report
-
-94
 
 Candidates performed much worse than expected on this question. Many earned partial credit for mentioning REIT share prices and future growth. However, many students confused the definition of REIT NAVs and REIT share prices.
 
@@ -107,8 +107,6 @@ The OCC for evaluating a given property should reflect the risk in the property,
 
 - The cost of capital of a company is an average based on the company's current holding, and is different from the marginal cost of capital of the new property.
 - A higher P/E ratio means that a stock's price is higher relative to earnings and possibly overvalued. Investors may use this metric to determine a stock's market value and future earnings growth of a company
-
-95
 
 However, REIT Company C may be able to afford to pay a higher amount due to other metrics, for example, it may have a higher Investment Value to the company (e.g. tax benefits, synergies with the existing property holdings and etc.).
 

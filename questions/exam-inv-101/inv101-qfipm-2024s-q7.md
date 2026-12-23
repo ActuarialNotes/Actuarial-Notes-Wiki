@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Performance+Measurement
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:deb56403821a129b99c654f506404f0d76a8f1b02d100248af5715c5d870add7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:58197fd89bf65b6e2b63f09383957be58786f8a45f46cb4f7db4ad64b70fa0c2
+  sources:
+    - "SOA, INV 101 Curated Past Exam Questions, question 35, pp. 134-137, sha256:eef88e7e54c48f1479665e7659216541b24c91f0a4521e0ab738f312c7d61ea7 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf"
+    - "SOA, INV 101 Curated Past Exam Solutions, question 35, pp. 227-230, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2024s-q7.md
@@ -30,8 +32,10 @@ There are currently three funds which are invested in individual securities to r
 
 The benchmarks currently in use to assess performance are as follows:
 
-| Fund Fund A Fund B | Investment Style Mid Cap Value Large Cap Growth | # of stocks used D E | Number of independent trades per year X Y | Information Coeffficient .03 .02 |
+| Fund | Investment Style | # of stocks used | Number of independent trades per year | Information Coeffficient |
 |---|---|---|---|---|
+| Fund A | Mid Cap Value | D | X | .03 |
+| Fund B | Large Cap Growth | E | Y | .02 |
 | Fund C | Small Cap Core | 400 | 100 | .05 |
 
 The Information Coefficient is defined as the correlation between the forecasted return and the actual return.
@@ -46,7 +50,6 @@ You are given the following information about Fund B
 | P/E | 25 | 20 |
 
 | EPS Growth (5 year projected) | 10% | 12% |
-|---|---|---|
 | Earnings Variability of stocks | 0.5 | 1.0 |
 | Sector Weights | | |
 | Consumer Discretionary | 13% | 13% |
@@ -60,75 +63,7 @@ You are given the following information about Fund B
 | Telecommunications | 10% | 10% |
 | Utilities | 10% | 7% |
 
-## Part a
-
-Assess whether the stock selection above is consistent with a Growth Style.
-
-### Explanation
-
-- A growth-oriented portfolio has lower dividend payout ratios – consistent.
-- A growth-oriented portfolio very clear bias toward higher P/Es, relative to the market – consistent.
-- A growth-oriented portfolio has a higher EPS growth rate – inconsistent.
-- A growth-oriented portfolio has a lower Earnings Variability – consistent.
-- A growth-oriented portfolio has a lower weight to Finance -consistent.
-- A growth-oriented portfolio has a higher weight to Health Care - inconsistent.
-- A growth-oriented portfolio has a higher weight to Information Technology -consistent.
-- A growth-oriented portfolio has a lower weight to Utilities -inconsistent.
-
-### Examiner Report
-
-This question is intended to test the candidate's understanding on constructing and managing portfolios of equity and alternative investments under various strategies, including active, passive and style management and explaining the manager selection process.
-
-Overall, candidates performed below average on this question, especially on parts
-
-(b) and (e).
-
-The candidates performed as expected on this section. Most candidates were able to identify some of the stock selection that's consistent or inconsistent with the Growth Style but not all of them, hence only got partial credit. Full credit was only given to candidates who correctly accessed all 8 areas of the stock selection. No credits were given for assessing the number of stocks or market cap as they are not associated with growth stocks.
-
-## Part b
-
-The funds do not allow short selling stocks.
-
-Explain two reasons why short selling stocks may be a strategy to consider.
-
-### Explanation
-
-- Many investors look only for undervalued stocks, but because of impediments to short selling, relatively few search for overvalued stocks. These impediments prevent investor pessimism from being fully expressed.
-- Opportunities to short a stock may arise because of management fraud, ''window dressing'' of accounts, or negligence. Few parallel opportunities exist on the long side because of the underlying assumption that management is honest and that the accounts are accurate. Rarely do corporate managers deliberately understate profits.
-- Sell-side analysts issue many more reports with buy recommendations than with sell recommendations. One explanation for this phenomenon is related to commissions that a recommendation may generate: Although most customers may be potential buyers of a stock, only those who already own shares or who are short sellers—usually a smaller group— can sell it.
-- Sell-side analysts may be reluctant to issue negative opinions on companies' stocks for reasons other than generic ones such as that a stock has become relatively expensive. Most companies' managements have a vested interest in seeing their share price rise because of personal shareholdings and stock options. After an analyst issues a sell recommendation, therefore, he can find himself suddenly cut off from communicating with management and threatened with libel suits.
-
-### Examiner Report
-
-The candidates performed below average on this section. Some candidates were able to identify one reason, hence only got partial credits. Full credits were only given to candidates who correctly explained two reasons [out of four].
-
-## Part c
-
-The expectation of each fund is to have a similar Information Ratio under Grinold and Kahn's Fundamental Law of Active Management.
-
-(i) Calculate the number of annual independent trades per year necessary for Fund A to have the same Information Ratio as Fund C.
-
-(ii) Explain why Portfolio B should require a higher number of annual trades in order to achieve the same Information Ratio.
-
-### Explanation
-
-(i) Determine Information ratio for Fund C (Use formula 7-1),
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2024s-q7-1.png)
-
-Breadth = active investment decisions each year.
-
-IC = Information Coefficient = The information coefficient is more formally defined as the correlation between forecast return and actual return.
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2024s-q7-2.png)
-
-(ii) As portfolio B has less insight through a lower IC, it would need to acquire more information via more active investment decisions to generate a similar knowledge about the fund.
-
-### Examiner Report
-
-The candidates performed as expected on this section. For (i), most candidates were able to identify the formula for the Information Ratio. Partial credits were given to candidates who correctly calculated the Information Ratio for Fund C, but did not correctly calculate the number of annual independent trades per year for Fund A to get the full credits.
-
-For (ii), partial credits were given to candidates who identified that Fund B has a lower IC. Only a few candidates who mentioned about insight into fund and acquiring information got the full credits.
+(parts a, b and c are no longer covered by the syllabus)
 
 ## Part d
 

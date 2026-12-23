@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Spot+Rate
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:32267c9aa963009406ff0f476a1dcc3d372b9425d66f9a217d12cb32e69b6f12
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:638c4de1c02b0e2cd5790f0963043d1055396a9cf308e77cd65b25ee4c3c9249
+  sources:
+    - "Exam RET 201 curated past exam questions, p. 80, sha256:a2c68b75d7785854b2169e6910a364fad4fb2a155087e89f60bf6a492b77ebf8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf"
+    - "Exam RET 201 curated past exam solutions, pp. 144-145, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Exam RET 201 curated past exam workbook, tabs DAC-Fall22-Q5 and DAC-Fall22-Q5Ans, sha256:411dc08ecbc2d59120e6f492a54092f7eb1a8436029234458c8395a128c731a0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retda-2022f-q5.md
@@ -52,6 +55,24 @@ This question tested the candidates' knowledge of how the shape of the yield cur
 ## Part b (6 points)
 
 You have been provided a set of cash flows and spot rates in the Excel spreadsheet for a pension plan with frozen benefit accruals. All cash flows are made at the end of the year.
+
+| Year | Cash flow | Spot rate |
+|---|---|---|
+| 1 | 100,000 | 0.5% |
+| 2 | 97,000 | 0.7% |
+| 3 | 94,000 | 0.9% |
+| 4 | 91,000 | 1.1% |
+| 5 | 88,000 | 1.3% |
+| 6 | 85,000 | 1.5% |
+| 7 | 82,000 | 1.7% |
+| 8 | 79,000 | 1.9% |
+| 9 | 76,000 | 2.1% |
+| 10 | 73,000 | 2.3% |
+| 11 | 70,000 | 2.5% |
+| 12 | 67,000 | 2.7% |
+| 13 | 64,000 | 2.9% |
+| 14 | 61,000 | 3.1% |
+| 15 | 58,000 | 3.3% |
 
 Calculate the following using both the Traditional and Spot Rate Approaches:
 
@@ -99,13 +120,7 @@ From the SOA's solutions workbook, tab *DAC-Fall22-Q5Ans*:
 |---|---|---|
 |  | Spot Rate: effective discount rate for PBO | 2.17% |
 |  | Traditional: effective discount rate for PBO | 2.17% |
+|  | Spot Rate: effective discount rate for interest cost | 1.64% |
+|  | Traditional: effective discount rate for interest cost | n/a |
 
-use goal seek to deterrmine what interest rate will make value in cell M37 = value in cell M36
-
-Spot Rate: effective discount rate for interest cost
-
-1.64%
-
-n/a
-
-Traditional: effective discount rate for interest cost
+The workbook finds the 2.17% with goal seek: it is the one rate that makes the Traditional PBO equal the Spot Rate PBO.

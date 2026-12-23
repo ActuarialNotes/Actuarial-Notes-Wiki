@@ -4,7 +4,7 @@ import { CalendarClock, ExternalLink } from 'lucide-react'
 import { NOTICE_ACTION, Notice } from '@/components/ui/Notice'
 import { REGISTRATION_PAGES, registrationStatus } from '@/lib/store'
 import { STORE_EXAMS } from '@/lib/storeExams'
-import { closesIn, monthDay, registrationNudge } from '@/lib/registrationNudge'
+import { timeToRegister, monthDay, registrationNudge } from '@/lib/registrationNudge'
 import { todayISO } from '@/lib/studyPlan'
 
 const DISMISSED_KEY = 'actuarial_registration_nudge_dismissed'
@@ -47,7 +47,7 @@ export default function RegistrationNudge({ examKey }: { examKey: string }) {
   return (
     <Notice
       icon={CalendarClock}
-      title={<>{examName} registration closes {closesIn(nudge.daysLeft)}</>}
+      title={<>{timeToRegister(nudge.daysLeft)} for {examName}</>}
       onDismiss={dismiss}
       testId="registration-nudge"
       actions={<>
@@ -67,7 +67,7 @@ export default function RegistrationNudge({ examKey }: { examKey: string }) {
         </Link>
       </>}
     >
-      For the {monthDay(nudge.sittingStart)} sitting. The deadline is {monthDay(nudge.deadline)}{nudge.deadlineNote ? `, ${nudge.deadlineNote}` : ''}.
+      This is for the {monthDay(nudge.sittingStart)} sitting. You can register until {monthDay(nudge.deadline)}{nudge.deadlineNote ? `, ${nudge.deadlineNote}` : ''}.
     </Notice>
   )
 }

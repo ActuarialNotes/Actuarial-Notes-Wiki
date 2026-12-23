@@ -18,7 +18,7 @@ describe('ConceptImageBanner', () => {
     setFiguresCollapsed(false)
   })
 
-  it('starts shown, with Hide on the figure', async () => {
+  it('starts shown, under a Hide link', async () => {
     // A fresh module graph, so the store is back at its default rather than
     // whatever the last test left it at.
     vi.resetModules()
@@ -27,14 +27,14 @@ describe('ConceptImageBanner', () => {
       <Fresh images={[img('Media/Figures/One.svg')]} onOpen={() => {}} />,
     )
     expect(html).toContain('<img')
-    expect(html).toContain('aria-label="Hide figure"')
+    expect(html).toContain('Hide figure')
   })
 
-  it('folds to one row with a thumbnail and Show', () => {
+  it('folds to a Show link, with no picture', () => {
     setFiguresCollapsed(true)
     const html = render([img('Media/Figures/One.svg'), img('Media/Figures/Two.svg')])
-    expect(html).toContain('aria-label="Show 2 figures"')
-    expect(html).toContain('Media/Figures/One.svg')
+    expect(html).toContain('Show 2 figures')
+    expect(html).not.toContain('<img')
     expect(html).not.toContain('full screen')
     expect(html).not.toContain('Next figure')
   })
@@ -90,9 +90,13 @@ describe('ConceptImageBanner', () => {
     expect(html).toContain('border-border')
   })
 
-  it('puts Hide on the figure itself', () => {
-    const html = render([img('Media/Figures/One.svg'), img('Media/Figures/Two.svg')])
-    expect(html).toContain('aria-label="Hide 2 figures"')
+  it('keeps the link in the same place shown or hidden', () => {
+    const images = [img('Media/Figures/One.svg'), img('Media/Figures/Two.svg')]
+    const shown = render(images)
+    expect(shown.indexOf('Hide 2 figures')).toBeGreaterThan(-1)
+    expect(shown.indexOf('Hide 2 figures')).toBeLessThan(shown.indexOf('<img'))
+    setFiguresCollapsed(true)
+    expect(render(images)).toContain('Show 2 figures')
   })
 
   it('shows the concept figure beneath the simulator card', () => {

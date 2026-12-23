@@ -695,6 +695,12 @@ export default function Quiz() {
   // After a miss, another question on the same concept to queue next
   // (lib/similarQuestion.ts). None to offer: no button.
   const currentState = segments[currentIndex]?.state
+  // The answer just given, for Question info's Attempts: it is saved only when
+  // the quiz ends. None while its result is held back or a part is ungraded.
+  const currentResponse = currentQuestion ? responses[currentQuestion.id] : undefined
+  const currentAttempt = showExplanation && currentResponse && currentState && currentState !== 'answered' && currentState !== 'pending'
+    ? { at: new Date().toISOString(), state: currentState, seconds: currentResponse.timeSpent || null }
+    : null
   const missed = showExplanation && (currentState === 'incorrect' || currentState === 'partial')
   const quizIds = useMemo(() => storeQuestions.map(q => q.id), [storeQuestions])
   const similar = useSimilarQuestion(missed ? (currentQuestion ?? null) : null, quizIds)
@@ -958,6 +964,7 @@ export default function Quiz() {
             showStudyMeta={isLocked}
             onOpenConcept={openTaggedConcept}
             practised={practised}
+            currentAttempt={currentAttempt}
             onClose={() => setShowQuestionInfo(false)}
           />
         </Suspense>

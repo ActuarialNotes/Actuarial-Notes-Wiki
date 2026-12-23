@@ -19,6 +19,8 @@ import type { Question } from '@/lib/parser'
 import { playSound } from '@/lib/soundEngine'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { ConceptPageIcon } from '@/components/ConceptPageIcon'
+import { QuestionHistoryRow } from '@/components/QuestionHistoryRow'
+import type { QuestionAttempt } from '@/lib/questionHistory'
 import { conceptCredits, creditShort, creditWords } from '@/lib/masteryCredit'
 
 /**
@@ -49,6 +51,8 @@ export interface QuestionInfoDialogProps {
   onOpenConcept?: (links: string[], index: number) => void
   /** The concepts the quiz was started to practise (`practisedConcepts`): each gets a full point. */
   practised?: ReadonlySet<string>
+  /** The answer just given in a quiz that isn't saved yet, once its result shows. */
+  currentAttempt?: QuestionAttempt | null
   onClose: () => void
 }
 
@@ -57,6 +61,7 @@ export function QuestionInfoDialog({
   showStudyMeta = false,
   onOpenConcept,
   practised,
+  currentAttempt,
   onClose,
 }: QuestionInfoDialogProps) {
   const [showFactCheck, setShowFactCheck] = useState(false)
@@ -179,6 +184,7 @@ export function QuestionInfoDialog({
             openConceptOverlay(question.wiki_link.map(link => slugForLink(link) ?? conceptLabel(link)), i, { raised: true })
           }}
         />
+        <QuestionHistoryRow key={question.id} questionId={question.id} current={currentAttempt} />
       </Group>
 
       {showStudyMeta && (

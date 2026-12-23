@@ -522,6 +522,19 @@ before touching that area**:
   readers who block it). The team's emails and devices are a private config
   (`USAGE_REPORT_CONFIG` or the git-ignored `config.local.json`), never committed; outputs go
   to the git-ignored `usage-reports/`. Read before answering any question about usage.
+- `docs/communications-report.md` — the **communications report**: the email the app sends, by
+  type and by who got it, and the feedback and content reports readers send back
+  (`scripts/usage_report/comms.py`, the usage report's config and privacy rules). Sign-up mail
+  and the daily plan have no send log, so they are counted from Gmail message IDs (`--mail`).
+- `docs/communications.md` — **the communications guide**: the overview of how the app speaks to a
+  reader — voice, which channel a message goes in, tone by situation, phrases, the email standard
+  (rules, one template, each email's words), recorded speech, and the type scale on screen and in
+  email. It links to the detail docs and each wins on its own subject; what isn't built yet is
+  marked **Proposed** and listed in its §9. **Every email is drawn by one template**
+  (`supabase/functions/_shared/emailTemplate.ts`, each function's words in its `email.ts`, held by
+  `quiz/src/lib/emailTemplate.test.ts`); Supabase Auth's two are its output in `supabase/templates/`,
+  set in the auth settings by hand. Read before writing an email, a recorded line or a new
+  kind of message.
 - `docs/writing-style.md` — **writing for readers**: the one set of rules for every reader-facing
   word (true to the code or the source, one name per thing, no code words, say it once, and the
   table of tells to cut), written from the UI copy review (`docs/ui-copy-review.md`). Every
@@ -1813,7 +1826,8 @@ Other important `lib/` modules:
   default, kept in the browser. The block in focus is the first whose top shows under the page's
   top edge (the header, or a pinned section heading), with 12px of grace; a clicked or tapped
   block holds the focus while it is on screen; with a mouse the block under the pointer is in
-  focus, until a scroll hands it back to the top block (scrolling never lifts the dimming). The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
+  focus, until a scroll hands it back to the top block (scrolling never lifts the dimming). In Listen the voice leads:
+  the block being read aloud is in focus (`spokenBlock`, `ListenView`'s `spotlight` prop). The rule is pure and tested here; `hooks/useSpotlight.ts` measures and marks the
   blocks (`data-spotlight`), through `WikiArticle`'s `spotlight` / `spotlightScroll` props, and
   `.spotlight` in `index.css` dims them (headings by colour, since a pinned one has a background).
 - `routeScrollMemory.ts` — **the reader's place** across pages: `PaperRouter` records the
@@ -2646,7 +2660,7 @@ compile — don't "clean up" the flagged code as dead.
   figure is black and white in the **Mass** style (ink and ground only, no grey — the test
   fails one that draws grey); read `scripts/figures/BRIEF.md` before drawing one. The figures
   are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. In the app
-  a figure is shown by default with **Hide** on its corner, folding to a row with Show, one
+  a figure is shown by default under a small **Hide figure** link at the top right that stays put and reads **Show figure** once hidden, one
   choice for the concept page and the reader (`components/wiki/FigureFold.tsx`,
   `hooks/useFiguresCollapsed.ts`; `docs/image-refresh-plan.md`).
 - `question_image_tones.py` — which question scans invert in dark mode (greyscale on white

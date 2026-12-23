@@ -162,9 +162,9 @@ export function extensionCovers(ext: Pick<ProExtension, 'exam_id' | 'sitting_sta
 /** The notice on Today: the email's words. */
 export function extensionNotice(ext: ProExtension): { title: string; lines: string[] } {
   return {
-    title: `Your Pro now runs to ${longDate(ext.through_date)}.`,
+    title: `You have Pro until ${longDate(ext.through_date)}`,
     lines: [
-      `${extensionCovers(ext)} You can see the expiry date any time in Settings.`,
+      `${extensionCovers(ext)} You can check the date any time in Settings.`,
       'Thank you for your support.',
     ],
   }

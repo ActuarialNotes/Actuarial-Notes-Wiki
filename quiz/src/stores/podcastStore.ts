@@ -126,7 +126,8 @@ let lastSaved = 0
 let pendingResume = 0
 const played = new Set<string>()
 
-function episodeId(ep: PodcastEpisode): string {
+/** One episode: the exam, the day and the clips it plays. */
+export function episodeId(ep: PodcastEpisode): string {
   return `${ep.examKey}|${ep.date}|${ep.entries.map(e => e.key).join(',')}`
 }
 

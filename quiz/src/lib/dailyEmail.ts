@@ -81,18 +81,6 @@ export function isVacationDay(plan: EmailPlanSnapshot, today: string): boolean {
   return kept.has(d.getUTCDay())
 }
 
-/** Human phrasing for the plan's pacing status, used as the email's status line. */
-export function describePacing(status: string | undefined): string {
-  switch (status) {
-    case 'on_track': return 'On track'
-    case 'ahead': return 'Ahead of schedule'
-    case 'behind': return 'Behind schedule'
-    case 'review_mode': return 'Every concept is at Level 3'
-    case 'target_passed': return 'Past your ready date, paced to your exam date'
-    default: return ''
-  }
-}
-
 /** Cap for concepts listed in full in the email body; the rest collapse to "+N more". */
 export const MAX_EMAIL_CONCEPTS = 12
 

@@ -2,8 +2,9 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test, type Page } from './test'
-import { PLACEHOLDER, signIn } from './fixtures/signedIn'
+import { PLACEHOLDER, USER_ID, signIn } from './fixtures/signedIn'
 import { PODCAST_BRIDGES, podcastClipKey, podcastIndexFile, scriptHash, type PodcastClip } from '../src/lib/podcast'
+import { todaySessionKey } from '../src/lib/todayConcepts'
 import { briefScript, refresherScript } from '../src/lib/podcastScripts'
 
 // The daily podcast (docs/daily-podcast.md): a Pro reader with a study plan
@@ -98,6 +99,24 @@ test('Today plays today\'s episode, and it keeps playing across the app', async 
   await expect(panel).toBeHidden()
   await page.goto('/wiki')
   await expect(page.getByTestId('podcast-player')).toBeHidden() // a full load ends playback…
+})
+
+test('Listen reads the concepts on the card, not the plan rebuilt under it', async ({ page }) => {
+  await setUp(page)
+  // Today's session was built earlier in the day, from a plan since replaced.
+  const learn = ['Percentile', 'Variance']
+  await page.addInitScript(({ key, names }) => {
+    localStorage.setItem(key, JSON.stringify({ day: '2026-10-31', choice: 'plan', minutes: 20, fix: [], fixOf: 0, learn: names, review: [] }))
+  }, { key: todaySessionKey(USER_ID, 'P'), names: learn })
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /Today's episode/ })
+  const chapters = panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem')
+  await expect(chapters).toHaveCount(learn.length + 2)
+  for (const [i, name] of learn.entries()) await expect(chapters.nth(i + 1)).toContainText(name)
+  await page.screenshot({ path: 'test-results/podcast-matches-card.png' })
+  await page.keyboard.press('Escape')
+  await page.screenshot({ path: 'test-results/podcast-card.png' })
 })
 
 test('the pill follows the reader around the app', async ({ page }) => {

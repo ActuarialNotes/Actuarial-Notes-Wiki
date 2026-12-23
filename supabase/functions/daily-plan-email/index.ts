@@ -13,16 +13,16 @@
 //   RESEND_API_KEY               — Resend API key
 //   DAILY_PLAN_EMAIL_FROM        — optional From header override
 //
-// The plan-derivation helpers below (deriveTodaysConcepts, describePacing,
-// localDateHour) are mirrored verbatim from the tested source of truth in
+// The plan-derivation helpers below (deriveTodaysConcepts, localDateHour) are mirrored verbatim from the tested source of truth in
 // quiz/src/lib/dailyEmail.ts — this function cannot import from quiz/src.
 // If you change them there, update them here (same contract as the league
 // math mirrored into SQL — docs/leagues.md).
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { dailyPlanEmail, type ExamSection, type Pacing } from './email.ts'
 
 const APP_URL = 'https://quiz.actuarialnotes.com'
-// Where the preference lives: the Dashboard's bell. `?reminders=1` opens it.
+// Where the preference lives: Settings' Daily email popup. `?reminders=1` opens it over Today.
 const PREFS_URL = `${APP_URL}/dashboard?reminders=1`
 // The session link opens the Dashboard, where Today's session and its Start
 // button are. It carries UTM parameters: GA4 credits the visit to this email,
@@ -114,19 +114,6 @@ function isVacationDay(plan: EmailPlanSnapshot, today: string): boolean {
   if (Number.isNaN(d.getTime())) return false
   return kept.has(d.getUTCDay())
 }
-
-function describePacing(status: string | undefined): string {
-  switch (status) {
-    case 'on_track': return 'On track'
-    case 'ahead': return 'Ahead of schedule'
-    case 'behind': return 'Behind schedule'
-    case 'review_mode': return 'Every concept is at Level 3'
-    case 'target_passed': return 'Past your ready date, paced to your exam date'
-    default: return ''
-  }
-}
-
-const MAX_EMAIL_CONCEPTS = 12
 
 // ── The quiz link ─────────────────────────────────────────────────────────────
 
@@ -375,19 +362,6 @@ async function loadPodcastClips(supabaseUrl: string): Promise<PodcastClips> {
 
 // ── Email composition ─────────────────────────────────────────────────────────
 
-interface ExamSection {
-  examId: string
-  label: string
-  concepts: string[]
-  reviewConcepts: string[]
-  pacingLine: string
-  catchUp: boolean
-  /** Today's episode, when any of today's concepts is recorded. */
-  episode: { minutes: string; concepts: number } | null
-  /** Today's quiz on this exam's concepts, when it has a question bank. */
-  quizUrl: string | null
-}
-
 function daysBetweenISO(fromISO: string, toISO: string): number {
   const from = Date.parse(`${fromISO}T00:00:00Z`)
   const to = Date.parse(`${toISO}T00:00:00Z`)
@@ -406,18 +380,15 @@ function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, cl
     .filter(c => typeof c === 'string' && !listed.has(c.toLowerCase()))
   if (concepts.length === 0 && reviewConcepts.length === 0) return null
 
-  const pieces: string[] = []
   // The plan's own day count, as the app shows it. Review mode has no
   // schedule (its totalDays is 1), so it has no day line.
-  if (plan.status !== 'review_mode' && plan.dayNumber && plan.totalDays) {
-    pieces.push(`Day ${plan.dayNumber} of ${plan.totalDays}`)
-  }
-  const pacing = describePacing(plan.status)
-  if (pacing) pieces.push(pacing)
+  const scheduled = plan.status !== 'review_mode'
   const readyDate = plan.effectiveReadyDate
-  if (readyDate && readyDate >= today && plan.status !== 'review_mode' && plan.status !== 'target_passed') {
-    const days = daysBetweenISO(today, readyDate)
-    pieces.push(days === 0 ? 'Ready date today' : days === 1 ? 'Ready date tomorrow' : `Ready date in ${days} days`)
+  const pacing: Pacing = {
+    status: plan.status,
+    day: scheduled && plan.dayNumber ? plan.dayNumber : null,
+    total: scheduled && plan.totalDays ? plan.totalDays : null,
+    daysToReady: scheduled && readyDate && readyDate >= today ? daysBetweenISO(today, readyDate) : null,
   }
 
   const episode = planEpisode(concepts, reviewConcepts, plan.status, clips)
@@ -427,7 +398,7 @@ function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, cl
     label: examLabel(examId),
     concepts,
     reviewConcepts,
-    pacingLine: pieces.join(' · '),
+    pacing,
     catchUp: !!plan.generatedDate && plan.generatedDate < today,
     episode: episode.concepts > 0 ? { minutes: episodeMinutesLabel(episode.seconds), concepts: episode.concepts } : null,
     // The app's own Today's Plan quiz: the review list in review mode, else the
@@ -441,81 +412,6 @@ function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, cl
 // it; utm_content tells the two buttons apart.
 function episodeUrl(examId: string): string {
   return `${APP_URL}/dashboard?episode=${encodeURIComponent(examId)}&${UTM}&utm_content=podcast`
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
-function renderConceptList(concepts: string[]): string {
-  const shown = concepts.slice(0, MAX_EMAIL_CONCEPTS)
-  const extra = concepts.length - shown.length
-  const items = shown
-    .map(c => `<li style="margin:4px 0;color:#1f2937;">${escapeHtml(c)}</li>`)
-    .join('')
-  const more = extra > 0
-    ? `<li style="margin:4px 0;color:#6b7280;list-style:none;">…and ${extra} more in the app</li>`
-    : ''
-  return `<ul style="margin:8px 0 0;padding-left:20px;">${items}${more}</ul>`
-}
-
-function renderHtml(sections: ExamSection[], friendlyDate: string): string {
-  const body = sections.map(s => `
-    <div style="margin:24px 0;padding:16px 20px;border:1px solid #e5e7eb;border-radius:12px;">
-      <h2 style="margin:0;font-size:16px;color:#111827;">${escapeHtml(s.label)}</h2>
-      ${s.pacingLine ? `<p style="margin:6px 0 0;font-size:13px;color:#6b7280;">${escapeHtml(s.pacingLine)}</p>` : ''}
-      ${s.concepts.length > 0 ? `
-        <p style="margin:14px 0 0;font-size:14px;font-weight:600;color:#111827;">Today's concepts</p>
-        ${renderConceptList(s.concepts)}
-        ${s.catchUp ? '<p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Includes anything scheduled since your last visit.</p>' : ''}
-      ` : ''}
-      ${s.reviewConcepts.length > 0 ? `
-        <p style="margin:14px 0 0;font-size:14px;font-weight:600;color:#111827;">Worth a refresher</p>
-        ${renderConceptList(s.reviewConcepts)}
-      ` : ''}
-      ${s.quizUrl ? `
-        <a href="${escapeHtml(s.quizUrl)}" style="display:inline-block;margin-top:16px;margin-right:8px;padding:8px 16px;background:#4f46e5;color:#ffffff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">Start today's quiz</a>
-      ` : ''}
-      ${s.episode ? `
-        <a href="${escapeHtml(episodeUrl(s.examId))}" style="display:inline-block;margin-top:16px;padding:8px 16px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">&#127911; Listen to today's plan &middot; ${escapeHtml(s.episode.minutes)}</a>
-      ` : ''}
-    </div>`).join('')
-
-  return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;">
-    <h1 style="font-size:20px;color:#111827;margin:0;">Your study plan for ${escapeHtml(friendlyDate)}</h1>
-    ${body}
-    ${sections.some(s => s.quizUrl) ? '' : `<a href="${escapeHtml(SESSION_URL)}" style="display:inline-block;margin-top:4px;padding:10px 22px;background:#4f46e5;color:#ffffff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">Open today's session</a>`}
-    <p style="margin-top:28px;font-size:12px;color:#9ca3af;">
-      You're receiving this because you turned on the daily study plan email.
-      You can change the time or turn it off from the bell on your
-      <a href="${PREFS_URL}" style="color:#6b7280;">Dashboard</a>.
-    </p>
-  </div>`
-}
-
-function renderText(sections: ExamSection[], friendlyDate: string): string {
-  const lines: string[] = [`Your study plan for ${friendlyDate}`, '']
-  for (const s of sections) {
-    lines.push(s.label)
-    if (s.pacingLine) lines.push(s.pacingLine)
-    if (s.concepts.length > 0) {
-      lines.push("Today's concepts:")
-      for (const c of s.concepts.slice(0, MAX_EMAIL_CONCEPTS)) lines.push(`  - ${c}`)
-      const extra = s.concepts.length - MAX_EMAIL_CONCEPTS
-      if (extra > 0) lines.push(`  ...and ${extra} more in the app`)
-    }
-    if (s.reviewConcepts.length > 0) {
-      lines.push('Worth a refresher:')
-      for (const c of s.reviewConcepts.slice(0, MAX_EMAIL_CONCEPTS)) lines.push(`  - ${c}`)
-    }
-    if (s.quizUrl) lines.push(`Start today's quiz: ${s.quizUrl}`)
-    if (s.episode) lines.push(`Listen to today's plan (${s.episode.minutes}): ${episodeUrl(s.examId)}`)
-    lines.push('')
-  }
-  if (!sections.some(s => s.quizUrl)) lines.push(`Open today's session: ${SESSION_URL}`)
-  lines.push(`Change the time or turn this email off: ${PREFS_URL}`)
-  return lines.join('\n')
 }
 
 // The email is today's study plan, and the study plan is a Pro feature, so the
@@ -620,19 +516,14 @@ Deno.serve(async (req: Request) => {
       const email = userData?.user?.email
       if (userErr || !email) throw new Error(userErr?.message ?? 'no email on account')
 
-      const friendlyDate = new Intl.DateTimeFormat('en-US', {
-        timeZone: row.timezone || 'UTC', weekday: 'long', month: 'long', day: 'numeric',
-      }).format(now)
-
+      const message = dailyPlanEmail(sections, localDate, { session: SESSION_URL, settings: PREFS_URL, episode: episodeUrl })
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from,
           to: [email],
-          subject: `Your study plan for ${friendlyDate}`,
-          html: renderHtml(sections, friendlyDate),
-          text: renderText(sections, friendlyDate),
+          ...message,
         }),
       })
       if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`)

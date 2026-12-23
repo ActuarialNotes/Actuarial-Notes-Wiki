@@ -44,7 +44,7 @@ test('a reader reads the reply on You and chooses to publish their report', asyn
   await page.getByTestId('your-report-row').click()
 
   const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('Your report got a reply')
+  await expect(dialog).toContainText('We replied to your report')
   await expect(page.getByTestId('report-reply-card')).toContainText('Fixed')
   await expect(dialog).toContainText('Add this to the page’s Fact Check record?')
   await expect.poll(() => calls.some(c => c.name === 'seen')).toBe(true)

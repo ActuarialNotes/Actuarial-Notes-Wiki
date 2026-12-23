@@ -248,7 +248,7 @@ export default function WikiConcept() {
       {content !== null && (
         <div className="mt-4">
           {listen ? (
-            <ListenView markdown={content} recordingFor={conceptName} />
+            <ListenView markdown={content} recordingFor={conceptName} spotlight />
           ) : (
             <div data-fact-check-page={`Concepts/${conceptName}.md`}>
               <WikiArticle

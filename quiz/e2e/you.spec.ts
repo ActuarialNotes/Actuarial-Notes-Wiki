@@ -298,13 +298,13 @@ test.describe('You, on a phone', () => {
     })
 
     await page.goto('/dashboard')
-    const notice = page.getByTestId('notification-notice').filter({ hasText: 'Your Pro now runs' }).first()
-    await expect(notice).toContainText('Your Pro now runs to February 15, 2027.', { timeout: 30_000 })
+    const notice = page.getByTestId('notification-notice').filter({ hasText: 'You have Pro until' }).first()
+    await expect(notice).toContainText('You have Pro until February 15, 2027', { timeout: 30_000 })
     await expect(notice).toContainText('cover your Exam FM sitting, February 4 to 15, 2027')
     await expect(notice).toContainText('Thank you for your support.')
     await expect(notice).toContainText('Good luck in February.')
     await notice.getByRole('button', { name: 'Dismiss' }).click()
-    await expect(page.getByTestId('notification-notice').filter({ hasText: 'Your Pro now runs' })).toHaveCount(0)
+    await expect(page.getByTestId('notification-notice').filter({ hasText: 'You have Pro until' })).toHaveCount(0)
     await expect.poll(() => seen).toBe('ext-e2e')
 
     // Read, it stays in the notifications to read again.
@@ -325,12 +325,12 @@ test.describe('You, on a phone', () => {
     await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
     await page.goto('/dashboard')
     const notice = page.getByTestId('notification-notice')
-    await expect(notice).toContainText('Every right answer now counts toward a level', { timeout: 30_000 })
+    await expect(notice).toContainText('You now earn points for every right answer', { timeout: 30_000 })
     await expect(page.getByTestId('profile-button').getByTestId('unread-dot')).toBeVisible()
 
     await notice.getByTestId('notification-notice-more').click()
     await expect(page).toHaveURL(/\/you\/notifications\?item=2026-12-level-points/)
-    const item = page.getByTestId('notification').filter({ hasText: 'Every right answer now counts' })
+    const item = page.getByTestId('notification').filter({ hasText: 'You now earn points for every right answer' })
     await expect(item).toHaveAttribute('data-new', 'true')
     await expect(item).toContainText('1 for Level 1, 2 for Level 2 and 3 for Level 3')
 
@@ -341,14 +341,14 @@ test.describe('You, on a phone', () => {
 
     // Still there, no longer new.
     await page.goto('/you/notifications')
-    await expect(page.getByTestId('notification').filter({ hasText: 'Every right answer now counts' })).not.toHaveAttribute('data-new', 'true')
+    await expect(page.getByTestId('notification').filter({ hasText: 'You now earn points for every right answer' })).not.toHaveAttribute('data-new', 'true')
   })
 
   test('opened straight from its address, the notifications mark what was unread as New', async ({ page }) => {
     await account(page)
     await page.clock.setFixedTime(new Date('2026-12-20T10:00:00Z'))
     await page.goto('/you/notifications')
-    await expect(page.getByTestId('notification').filter({ hasText: 'Every right answer now counts' })).toHaveAttribute('data-new', 'true', { timeout: 30_000 })
+    await expect(page.getByTestId('notification').filter({ hasText: 'You now earn points for every right answer' })).toHaveAttribute('data-new', 'true', { timeout: 30_000 })
   })
 
   test('a visitor who hasn’t answered anything isn’t told about a change', async ({ page }) => {

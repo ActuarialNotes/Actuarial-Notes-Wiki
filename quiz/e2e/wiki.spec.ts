@@ -439,6 +439,40 @@ test.describe('learn', () => {
     await expect(page.locator('[data-pill][aria-current="true"]')).toBeInViewport()
   })
 
+  test('Spotlight follows the voice while Listen reads the page', async ({ page }) => {
+    // A headless browser has no voice and would be done at once: hold it on its word.
+    await page.addInitScript(() => {
+      window.speechSynthesis.speak = u => { setTimeout(() => u.onstart?.(new Event('start') as SpeechSynthesisEvent), 0) }
+      window.speechSynthesis.cancel = () => {}
+    })
+    await page.goto('/wiki/concept/Conditional+Probability?from=p-1')
+    const concept = page.getByTestId('concept-page')
+    const more = concept.getByRole('button', { name: 'More for Conditional Probability' })
+    const menu = page.locator('[data-play-menu]')
+    await more.click()
+    await menu.getByRole('menuitemcheckbox', { name: /Spotlight/ }).click()
+    await menu.getByRole('menuitem', { name: 'Listen' }).click()
+
+    // One block is lit, the one holding the spoken word, and the rest are dimmed.
+    const lit = concept.locator('.spotlight > [data-spotlight="on"]')
+    await expect(lit).toHaveCount(1)
+    await expect(lit.locator('.tts-tok--active')).toHaveCount(1)
+    const dimmed = concept.locator('.spotlight > p:not([data-spotlight])').first()
+    await expect.poll(() => dimmed.evaluate(el => Number(getComputedStyle(el).opacity))).toBeLessThan(0.6)
+    const first = await lit.textContent()
+
+    // The next paragraph takes the light with it.
+    await concept.getByRole('button', { name: 'Next paragraph' }).click()
+    await expect(lit.locator('.tts-tok--active')).toHaveCount(1)
+    await expect.poll(() => lit.textContent()).not.toBe(first)
+
+    // Off, the page is read with nothing dimmed.
+    await more.click()
+    await menu.getByRole('menuitemcheckbox', { name: /Spotlight/ }).click()
+    await expect(concept.locator('.spotlight')).toHaveCount(0)
+    await expect(concept.locator('.tts-tok--active')).toHaveCount(1)
+  })
+
   test('Back from a concept page opened from its exam puts it back in the reader', async ({ page }) => {
     await page.goto(EXAM)
     await expect(page.locator('[data-objective]').first()).toBeVisible()

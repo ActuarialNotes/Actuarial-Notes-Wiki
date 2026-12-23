@@ -12,18 +12,23 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
   - Concepts/Macaulay+Duration
   - Concepts/Duration
-points: 1
+points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2f8c0bf77b2400c6f9fb2cb1477535963aa999cf48336f45d9eaa6b6eb88cacf
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2f37b836693c3e510a0bf822589d647c9fedb660f9e254f80fcad03177c6096a
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.44, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.63-65, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab ILA LAM F23 Q6(a); ILA LAM F23 Q6(c), sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2023f-q6.md
 ---
+
+*Part (b) is no longer on this exam and left out.*
 
 You are given the following information about a bond:
 
@@ -36,16 +41,6 @@ You are given the following information about a bond:
 ## Part a (1 point)
 
 Calculate the Macaulay Duration of the bond.
-
-You want to exchange one bond issue for another that you believe is undervalued.
-
-| | Existing Bond | New Bond |
-|---|---|---|
-| Market Value | 350,000 | n/a |
-| Price | 90 | 115 |
-| Duration | 5 | 7 |
-
-(c) (1 point) Determine the par value of the new bond needed to keep the duration of the portfolio constant.
 
 ### Explanation
 
@@ -69,7 +64,23 @@ Detailed calculations below:
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-ilalam-2023f-q6-1.png)
 
-(c) Determine the par value of the new bond needed to keep the duration of the portfolio constant.
+### Examiner Report
+
+Candidates generally did well on this part of the question. Common errors included not halving the coupon rate, discounting at the annual yield instead of the semi-annual yield, and weighting with annual coupons instead of semi-annual coupons (ie. t=1, 2, 3... instead of t=0.5, 1, 1.5,...) and partial credit was given accordingly.
+
+## Part c (1 point)
+
+You want to exchange one bond issue for another that you believe is undervalued.
+
+| | Existing Bond | New Bond |
+|---|---|---|
+| Market Value | 350,000 | n/a |
+| Price | 90 | 115 |
+| Duration | 5 | 7 |
+
+Determine the par value of the new bond needed to keep the duration of the portfolio constant.
+
+### Explanation
 
 Dollar duration(old) = price(old) \* duration(old) / 100 = 90 \* 5 / 100 = 4.5
 
@@ -85,30 +96,9 @@ MV(new) = dollar duration (old) / dollar duration (new) \* 100 \* #units
 
 Par value = MV(new) / price(new) \* 100 = 217,391 / 115 \* 100 = 189,036
 
-(d)
-
-(i) Explain why insurance companies have different liquidity concerns than banks.
-
-(ii) Describe two possible liquidity risk metrics your company can use.
-
-(i)
-
-- In the insurance business model, the payments/premiums are collected upfront and services/claims/benefits provided in the future. The cycle makes insurers liquidity rich.
-- Insurers, unlike banks, generally have liabilities with a longer maturity than their assets, which makes them less vulnerable to customer runs. In addition, insurers' liabilities are in general less liquid than bank deposits, as the possibilities for savings withdrawals are restricted in most insurance contracts and are also more costly for customers (owing to tax and surrender penalties).
-- Liability-side liquidity risks still exist for insurers. For example, life insurers, in particular, face the risk of simultaneous withdrawals or policy surrenders by policyholders.
-- Insurance companies are much less interconnected than banks and by pooling a large number of risks and retaining the bulk of the risks underwritten on their balance sheet, potential liquidity issues are likely to be idiosyncratic.
-- Liquidity is a key factor in insurers' investment strategies but it is less of a risk for the sector players than for banks which rely primarily on the wholesale funding market and engage in maturity transformation.
-
-(ii) Metrics include liquidity coverage ratio, a calculation covering an excess or deficit liquidity amount, survival period, asset (only) liquidity, or liability (only) liquidity.
+> [!note] Editor's note
+> The par value is 217,391, not 189,036. The dollar durations here are per 100 of par, so $\frac{4.5}{8.05} \times 100 \times 3{,}889 = 217{,}391$ is already the par value of the new bond. At a price of 115 it is worth 250,000. Check: $250{,}000 \times 7 = 350{,}000 \times 5 = 1{,}750{,}000$, so the duration is kept.
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
-Candidates generally did well on this part of the question. Common errors included not halving the coupon rate, discounting at the annual yield instead of the semi-annual yield, and weighting with annual coupons instead of semi-annual coupons (ie. t=1, 2, 3... instead of t=0.5, 1, 1.5,...) and partial credit was given accordingly.
-
 Candidates did poorly on this part of the question. The majority of candidates incorrectly calculated dollar duration based on market value instead of price. Partial credit was awarded to those who correctly calculated dollar durations.
-
-Candidates received full credit for identifying at least four of the points below for part (i). Candidates generally did well on part (i) of this question. Most candidates correctly identified the long-term nature of insurance liabilities and upfront premiums leading to insurers being liquidity rich and the contrast with banks facing runs. Fewer candidates mentioned insurance liabilities being less liquid and that liability side risks still exist for insurers.
-
-Candidates generally did very well on part (ii) of this question. Some candidates provided risk measures such as VaR and CTE and did not receive any credit.

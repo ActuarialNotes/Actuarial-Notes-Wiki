@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Rank+Correlation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:326e51c661f02258d46add953056b6ed7c3d387fc31ee8273185a08436118485
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8e3d9fc6fcf4255b6fbea0ba47a148b9eefcc1b7d640903d3e6f7c0ad541e1a5
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.54-56, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.80-82, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM S21 Q2b; QFI IRM S21 Q2c, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2021s-q2.md
@@ -51,27 +54,29 @@ Candidates performed well on this part of the question. Most candidates provided
 
 This client also invests in two corporate bond portfolios, X and Y. They are concerned that large losses in one portfolio may frequently occur simultaneously with large losses in the other.
 
-To assist the client, you gather a 9 month sample of loss data for each portfolio and
+To assist the client, you gather a 9 month sample of loss data for each portfolio and calculate the Pearson correlation coefficient and Kendall's $\tau$, shown in the table below.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-1.png)
-
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-2.png)
-
-| 4 | 28 | 280 |
+| $Month_i$ | $Loss_X$ | $Loss_Y$ |
 |---|---|---|
+| 1 | 30 | 390 |
+| 2 | 9 | 230 |
+| 3 | 400 | 400 |
+| 4 | 28 | 280 |
 | 5 | 3 | 301 |
 | 6 | 10 | 308 |
 | 7 | 22 | 302 |
 | 8 | 0 | 0 |
 | 9 | 35 | 398 |
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-3.png)
+| Risk Measure | Value |
+|---|---|
+| Pearson correlation coefficient | 0.398 |
+| Kendall's $\tau$ | 0.722 |
+| Spearman correlation coefficient | |
 
 (i) Calculate the sample Spearman correlation coefficient.
 
-(ii)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-4.png)
+(ii) Calculate the concordance for the first pair $(x_1, y_1)$.
 
 (iii) Assess your client's concern using the risk measures above. Justify your response.
 
@@ -81,9 +86,9 @@ To assist the client, you gather a 9 month sample of loss data for each portfoli
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-5.png)
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-6.png)
+Calculate the sample Pearson calculation on the ranks:
 
-ranks:
+![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-6.png)
 
 (ii) Total concordance for the first pair can be found following the table
 
@@ -97,11 +102,7 @@ Candidate performance was fair on this question. Most candidates were able to ca
 
 ## Part c (2.5 points)
 
-The client manages their combined portfolio risks with a 95% CTE loss limit of \$200M. The client wishes to perform a reverse stress test. The joint dependency structure of the
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-8.png)
-
-also provided the following information:
+The client manages their combined portfolio risks with a 95% CTE loss limit of \$200M. The client wishes to perform a reverse stress test. The joint dependency structure of the annual change in portfolio value $(N, M)$ is assumed to follow a Gumbel copula. You are also provided the following information:
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-9.png)
 
@@ -114,9 +115,7 @@ also provided the following information:
 
 (ii) Calculate the 95% CTE if an independence copula is used.
 
-(iii)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021s-q2-11.png)
+(iii) Determine the smallest value of Kendall's $\tau$ such that the limit is breached.
 
 ### Explanation
 
@@ -126,8 +125,10 @@ also provided the following information:
 
 (ii) Given an independence copula, the joint probability distribution is:
 
-| Loss (Millions) \$200 (Loss in Both Portfolios) \$100 (Loss in One Portfolio Only) | Probability 1.83% = 1/$e^{2}$ \* 1/$e^{2}$ 23.40% = 1/$e^{2}$ \* (1-1/$e^{2}$) \* 2 |
+| Loss (Millions) | Probability |
 |---|---|
+| \$200 (Loss in Both Portfolios) | 1.83% = 1/$e^{2}$ \* 1/$e^{2}$ |
+| \$100 (Loss in One Portfolio Only) | 23.40% = 1/$e^{2}$ \* (1-1/$e^{2}$) \* 2 |
 | \$0 (No Loss in Either Portfolio) | 74.76% |
 
 95% CTE = Average loss above the 95th percentile

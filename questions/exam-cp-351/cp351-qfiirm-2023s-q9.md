@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Spot+Rates+and+Forward+Rates
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:374c3f68a2f511de502148ec8c94e277d9be7e92a44b35ad31f4e71a13a7ce68
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:705f32dac8b102055686b122c7122cb0ba56947be5a45f0fdf2cdc6d39f6e9b0
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.64-65, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.92-94, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM S23 Q9, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2023s-q9.md
@@ -69,9 +72,7 @@ Consider that it's now July 1, 2000. You receive the discount factors Z(0,T) in 
 |---|---|
 | 0.25 | 0.9848 |
 | 0.5 | 0.9692 |
-
 | 0.75 | 0.9545 |
-|---|---|
 | 1 | 0.9402 |
 
 (i) Calculate the value of the FRA on $t_{1}$, July 1, 2000.
@@ -121,6 +122,9 @@ Z(0, 0.05)\* (Pfwd – K) = 0.9692\*(98.4833 – 99.12) = -0.6171
 Call from Put-Call Parity = 0.1044 – 0.6171 = \$-0.5127
 
 (ii) Strategy should be to long call, short put, and short forward. This will give a positive cashflow of \$0.8061 at no risk.
+
+> [!note] Editor's note
+> The positions are the wrong way round. The call trades at \$0.2934, above its parity value of -\$0.5127, so it is overpriced. The arbitrage sells the call, buys the put and goes long the forward. That collects the \$0.8061.
 
 (iii) \$0.2934 – ( - \$0.5127) = \$0.8061
 

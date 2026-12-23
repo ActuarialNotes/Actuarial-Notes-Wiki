@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Copula
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bc5ae439f11fa104ae0f32d8674716c21457ee6bc2747b4933ca412dc47bc273
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1260e351c1994ecaf6a174da505bb125cb6c2d14b68b3e98190f594cb9707f81
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.57-59, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.83-87, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2021f-q4.md
@@ -67,9 +69,7 @@ Form A : $C_{1}$ ( u, v) = max (u, v)
 
 Form B : $C_{2}$ (u, v) = uv
 
-(i) List three requirements a function C :[ 0,1]${}^{2}$ → [0,1] must meet for C to
-
-be a copula.
+(i) List three requirements a function C :[ 0,1]${}^{2}$ → [0,1] must meet for C to be a copula.
 
 (ii) Assess whether each of Form A and Form B is a copula. Justify your response.
 
@@ -77,17 +77,11 @@ be a copula.
 
 ### Explanation
 
-(i)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021f-q4-1.png)
-
-copula:
+(i) A function $C: [0,1]^2 \to [0,1]$ must meet the following three criteria to be a copula:
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021f-q4-2.png)
 
-(ii) Form A is not a copula as it fails the condition (for example) that the
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021f-q4-3.png)
+(ii) Form A is not a copula as it fails the condition (for example) that the marginal distributions be uniform: $C(u, 1) = \max(u, 1) = 1 \neq u$.
 
 Form B is a copula, as it can be demonstrated to satisfy all three requirements to be a copula as follows:
 
@@ -136,13 +130,11 @@ And upper tail dependence is given by
 
 (iii)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021f-q4-10.png)
-
-tail dependence. Further, the lower tail dependence of the copula can be calculated as follows:
+The copula $C_c(u, v)$ is a Clayton copula which is known to exhibit lower tail dependence. Further, the lower tail dependence of the copula can be calculated as follows:
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2021f-q4-11.png)
 
-B$\mathrm{ecause}_{4}^{1}$ > 0, the copula is shown to exhibit lower tail dependence.
+Because $\frac{1}{4} > 0$, the copula is shown to exhibit lower tail dependence.
 
 ### Examiner Report
 

@@ -12,16 +12,20 @@ wiki_link:
   - Concepts/Embedded+Option
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8a6b0f57677f2af8413b8318db4a0be1021a90cff42b4805ee509c6e22c02b2e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:441184b96199dbe4565488a86dd8a13075125a397d90dd66c7580b5ce26c6347
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.23, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.28-30, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2023f-q3c.md
 ---
+
+*Parts (a), (b) are no longer on this exam and left out.*
 
 ## Part c (6 points)
 

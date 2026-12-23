@@ -14,16 +14,21 @@ wiki_link:
   - Concepts/Callable+Bond
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6e63c4a63dd0ea025297a889e564f0ff880ea23a0133b46994e4508c8055c57b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3f70542897439d62cfd8a40356347f34795e29a836b512f577b2bbbc927d0617
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.36-37, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.51-53, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab ILA LAM F20 Q2-Solution, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2020f-q2.md
 ---
+
+*Parts (a), (b), (c) are no longer on this exam and left out.*
 
 CW Life is attempting to acquire a block of insurance. You have been asked to recommend a discount curve and assess the interest rate exposure of the block. You are given:
 
@@ -85,7 +90,9 @@ Income Impact = –(20 / 10,000) × 0.05 × 1,000,000 = –100
 
 Rate Change = +15 bps, Net KRD = 0.5 – 0.15 = 0.35
 
-Income Impact = –(15 / 10,000) × 0.35 × 1,000,000 = –525 10-Year:
+Income Impact = –(15 / 10,000) × 0.35 × 1,000,000 = –525
+
+**10-Year:**
 
 Rate Change = –30 bps, Net KRD = 0.9 – 0.4 = 0.5
 

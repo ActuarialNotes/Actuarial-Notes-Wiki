@@ -14,16 +14,21 @@ wiki_link:
   - Concepts/Interest+Rate+Derivative
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1c2c73c58b6aa0da270316c1c6ae455c9a90b8698cb8e6e01afe84704915e841
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1125b5556c5cb12cf1bdd175e1aa6ed55f442ec160ae386629b5ebdfa61e9d0f
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.38-39, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.54-55, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab ILA LAM S21 Q2b; ILA LAM S21 Q2c, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2021s-q2.md
 ---
+
+*Part (a) is no longer on this exam and left out.*
 
 MRK Life is a company writing long duration interest-sensitive insurance policies.
 
@@ -93,8 +98,10 @@ MRK is considering the following two bond portfolios:
 
 Interest rates experience the following change:
 
-| Rate 10-year 20-year | Change +0.05 +0.1 |
+| Rate | Change |
 |---|---|
+| 10-year | +0.05 |
+| 20-year | +0.1 |
 | 30-year | -0.05 |
 
 Calculate the change in return for each portfolio. Show all work.

@@ -12,16 +12,20 @@ wiki_link:
   - Concepts/Copula
 points: 6.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:02e992c5c5f66d93c04e330e97b1ce57a418b72da971be56ba4f5f2f5f372666
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2f3652d0c5868a94d5cd6ee75d5a1bd9f7bb17c30106d1c848dfb705754fed57
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.51-53, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.77-79, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2020f-q4.md
 ---
+
+*Part (d) is no longer on this exam and left out.*
 
 You are an analyst in the investment department of a large insurance company. You wish to simulate a collateralized debt obligation (CDO) after calibrating your copula to fit market prices.
 
@@ -33,10 +37,11 @@ You are an analyst in the investment department of a large insurance company. Yo
 
 ### Explanation
 
-1. From the copula distribution, draw a joint sample of uniforms
+(i)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2020f-q4-1.png)
-
+1. From the copula distribution, draw a joint sample of uniforms $(u_1, u_2, \ldots, u_n)$
+2. For each uniform calculate the percentile of the risk-distribution $F_i^{-1}(u_i)$
+3. Sum the individual distribution percentiles to get the total loss $\sum_i F_i^{-1}(u_i)$
 4. Repeat 1-3 for sufficient number of samples to produce the simulated loss disitribution
 
 (ii)
@@ -57,9 +62,7 @@ CDO A contains 100 equally-weighted, investment-grade issuers. You are given the
 | Seniority | Correlation |
 |---|---|
 | Equity | 20% |
-
 | Mezzanine | 18% |
-|---|---|
 | Senior | 25% |
 
 Your coworker reviews your results and states:
@@ -131,6 +134,8 @@ You are considering the following potential actions:
 Assess the effectiveness of each action in meeting the company's objectives.
 
 ### Explanation
+
+1. Sell protection on super-senior tranches instead of mezzanine tranches
 
 Effective in limited credit losses: It is very unlikely that super-senior tranches would experience any credit losses or material impacts from single-name defaults, even in a financial crisis similar to 2008.
 

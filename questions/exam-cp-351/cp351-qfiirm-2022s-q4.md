@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Risk+Identification
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:73012afc1d7858d412a2a0f5adda09f5022c7ad31572d63885df409b8803c5e2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bfb5e2396668608a97f603d822bc32bdf54f9e6c7728dcdc97c6a07021dbf775
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.9-11, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.9-12, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2022s-q4.md
@@ -62,9 +64,7 @@ Organization B
 |---|---|
 | The 2008 global financial crisis | Should separate parties responsible for trading and back-office work Importance of incentives: Bonuses should reflect the term of the instrument being traded; Full bonuses should not be awarded until the risk inherent in any deal has run its course |
 | LTCM | Model risk – heavy reliance on models at the expense of good judgement can be damaging |
-| The 2008 global financial crisis | Model risk: should be used as tools; those making decisions using the output from models should |
-
-understand the model's capabilities and limitations
+| The 2008 global financial crisis | Model risk: should be used as tools; those making decisions using the output from models should understand the model's capabilities and limitations |
 
 Organization C
 
@@ -108,6 +108,8 @@ You are given a list of risk identification tools:
 
 ### Explanation
 
+**Organization A:**
+
 SWOT analysis: covers both internal and external risk management contexts. Covers both positive and negative aspects of the risks for the small company. These align with the goal for the workshop.
 
 Risk check lists: The company has been established for sufficiently long (since 2012) that experience is likely available to draw from in creating the risk check list. Having the COO (a founder) in the group brings experiential knowledge, and documentation provides historical information, both of which act as sources for creating the check list.
@@ -146,7 +148,10 @@ The risk identification workshop will be one hour long and will be led by a faci
 
 (i) Org A: Delphi technique;
 
-- Inappropriate given several iterations are required, need time between iterations for analysis. The workshop will only be 1-hour long. Org B: Independent group analysis;
+- Inappropriate given several iterations are required, need time between iterations for analysis. The workshop will only be 1-hour long.
+
+Org B: Independent group analysis;
+
 - Inappropriate since too many portfolio managers – finance/model risk may be ranked too highly
 
 Org C: Brainstorming;

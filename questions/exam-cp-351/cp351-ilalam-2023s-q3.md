@@ -14,16 +14,21 @@ wiki_link:
   - Concepts/Immunization
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:147f055c983ebc1ae768e1eec7dbb6c638163f89df920cdf5394bcb0c505fcf8
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c7ba0f7e5bd20069f3339a3a9bd32a9efb02968d5c8f7f306506dfc27b37ace5
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.42-43, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.59-62, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab ILA LAM S23 Q3(b)(i), sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2023s-q3.md
 ---
+
+*Part (a) is no longer on this exam and left out.*
 
 Your company is reviewing an annuity product which provides policyholders level annual annuity payments for the next 10 years. The company plans to invest evenly between 5- year and 10-year zero coupon bonds to back this liability.
 
@@ -102,10 +107,6 @@ Because there is a cash flow timing mismatch of asset (5 and 10 year bonds) and 
 ### Examiner Report
 
 This goal of this question is to test the candidate's understanding of the steps required to establish a process for strategic asset allocation. It also tests the candidate's ability to interpret various efficient frontiers, and the calculation and use of key rate durations.
-
-Partial points were granted if the candidates opined on the accuracy of each statement. Full marks were only given when candidate critiqued each statement and defended their conclusion with information that aligns with source material.
-
-Most of the candidates were able to receive partial credits
 
 Many of candidates were able to calculate the surplus change under each shock correctly. Almost all the candidates concluded the investment strategy does not immunize the company's surplus. However only a few candidates commented on the shocks and investment strategies.
 

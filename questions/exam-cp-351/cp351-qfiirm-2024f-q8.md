@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Delta+Hedging
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dcc92dac38d15f1de01590847113cab6900a6d3b55c67c0ba4c00b2e49fd7355
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6143fe7cd9ea479f74787804bde19c965c6a6b8682f0e25a19b3dd6240126e8c
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.77-78, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.111-113, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM F24 Q8 (Solution), sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2024f-q8.md
@@ -166,8 +169,6 @@ With hedging at t = 0.05, S = 22
 - Delta = 202.8 – 624.3 \* N(-d1) = 66.4389
 - 1-day VaR\_99% = delta \* z\_99% \* sqrt(1/250) \* σ = 64.5166
 - As % of portfolio value = 64.5166 / 5,045 = 1.28%
-
-\\
 
 ### Examiner Report
 

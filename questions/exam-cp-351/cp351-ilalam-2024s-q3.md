@@ -13,16 +13,20 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:42098e77b24311522ba38bb183fc7ad35c4f5f8f75bdfbd1d20694b7647038ae
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b685588272d45e87d1c66d4cf41ae155ba2247e91ce6d9ce6cb6970cf058b79c
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.24, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.31-32, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2024s-q3.md
 ---
+
+*Part (a) is no longer on this exam and left out.*
 
 RXZ Life sells a fixed deferred annuity with the following features:
 
@@ -41,10 +45,6 @@ The assets backing this product are 10-year bonds whose yield provides a target 
 
 (ii) Assess how changes in the interest rate environment can trigger policyholders to exercise the options described in (i).
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-ilalam-2024s-q3-1.png)
-
-CP 351
-
 ### Explanation
 
 (i) - The right to deposit additional premium constitutes a call on the value of future annuity payments. Policyholder have the right to purchase future growth on fund value at the guaranteed rate.
@@ -54,38 +54,6 @@ CP 351
 (ii) - When interest rates are low, policyholders can deposit additional premiums for the purposes of earning a guaranteed return on their premium payment that is higher than the prevailing market interest rates.
 
 - When interest rates are high, policyholders can surrender their policies for a return of fund value (minus a surrender charge), and reinvest the money in a newer policy that credits a higher rate.
-
-**Exam Model Solutions – CP 351 Learning Objective 2**
-
-Learning Objectives: The candidate will understand how to measure risks from assets and liabilities.
-
-| Exam | Question Part | Exam Points | Source Material | Learning Outcomes |
-|---|---|---|---|---|
-| QFIIRM Spring 22 | 3c | 1 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Fall 23 | 1b | 2 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Fall 23 | 1c | 3 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models Understanding the Connection Between RW and RN Generators, Strommen, 2022, sections 1-5 - Companion Excel-based Tool | 2a, 2b |
-| QFIIRM Fall 23 | 1d | 0.5 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Fall 23 | 1e | 1.5 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Fall 23 | 1f | 1 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Spring 24 | 3a | 2.5 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Spring 24 | 3b | 2.5 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Spring 24 | 6a | 1.5 | IAIS Application Paper on Liquidity Risk Management | 2b |
-| QFIIRM Spring 24 | 6b | 1.5 | IAIS Application Paper on Liquidity Risk Management | 2b |
-| QFIIRM Spring 24 | 6c | 1 | IAIS Application Paper on Liquidity Risk Management | 2b |
-| QFIIRM Spring 24 | 6d | 1 | IAIS Application Paper on Liquidity Risk Management | 2b |
-| QFIIRM Spring 24 | 6e | 1 | IAIS Application Paper on Liquidity Risk Management | 2b |
-| QFIIRM Fall 24 | 5a | 2 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Fall 24 | 5b | 2 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| QFIIRM Fall 24 | 5c | 2 | Quantitative Enterprise Risk Management, Ch. 8: Market Risk Models | 2b |
-| ILA LAM Fall 20 | 2d, 2e | 6 | Key Rate Durations: Measures of Interest Rate Risk | 2a |
-| ILA LAM Spring 21 | 2b, 2c | 6 | Key Rate Durations: Measures of Interest Rate Risk | 2a |
-| ILA LAM Fall 21 | 3b | 3 | Key Rate Durations: Measures of Interest Rate Risk | 2a |
-| ILA LAM Spring 23 | 3b | 6 | Key Rate Durations: Measures of Interest Rate Risk IAIS Application Paper on Liquidity Risk Mgmt | 2a, 2b |
-| ILA LAM Fall 23 | 6a,6c,6d | 2 | ALM for Life, Annuities, and Pensions (section 4) | 2a |
-| ILA LAM Fall 24 | 4a,4b,4c | 11 | Key Rate Durations: Measures of Interest Rate Risk ALM for Life, Annuities, and Pensions (section 4) | 2a |
-| ILA LAM Fall 24 | 6b | 4 | ALM for Life, Annuities, and Pensions (section 4) | 2a |
-
-Ch 4 of Fixed Income Securities: Tools for Today's Markets, Tuckman, Bruce and Serrat, Angel, 4th Edition, 2022
 
 ### Examiner Report
 

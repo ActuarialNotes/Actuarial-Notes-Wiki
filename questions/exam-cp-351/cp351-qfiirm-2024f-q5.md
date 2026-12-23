@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Model+Selection
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5c4821fe66a336bce9ea4854fa9e01dca8b61398e0cea5dbcb19fbcf537d7d16
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:941072543b578665423c70f0c77b6ecb2ac7818399bb3d23657894e284a65c78
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.35, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.47-50, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM F24 Q5; QFI IRM F24 Q5 (Solution), sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2024f-q5.md
@@ -100,6 +103,9 @@ Akaike Information Criteria (AIC) or Bayes Information Criterion (BIC) should be
 | ILN | 595 | 1335 | 2 | 1,333 | 1,332 | 593 | 592 |
 | GARCH(1,1) | 611 | 1609 | 4 | 1,605 | 1,604 | 607 | 606 |
 | RSLN | 619 | 1579 | 6 | 1,573 | 1,571 | 613 | 611 |
+
+> [!note] Editor's note
+> The BIC columns use a base-10 logarithm. The BIC takes the natural logarithm, and $\ln(500) = 6.215$ gives daily figures of 1,328.8 (ILN), 1,596.6 (GARCH) and 1,560.4 (RSLN), and monthly figures of 588.8, 598.6 and 600.4. The recommended models don't change.
 
 ILN fit is poor for both data sets. Therefore, it is not recommended.
 

@@ -13,16 +13,21 @@ wiki_link:
   - Concepts/Asset-Liability+Management
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:98eb11c445b843bf80ff6781797a43397a5f0a10e326722d47c57c5e6e704d79
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9df2f411aaeed1220a3c1dc1088cb25efa42a6387f9d968624bfcb22ff4188a7
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.40-41, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.56-58, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab ILA LAM F21 Q3-Solution, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-ilalam-2021f-q3.md
 ---
+
+*Part (a) is no longer on this exam and left out.*
 
 ## Part b (3 points)
 
@@ -33,12 +38,9 @@ You are given the following information on one of PBJ Life's asset segments supp
 | | | MV (\$million) |
 |---|---|---|
 | Liability | Single payout in Yr 19 | 100 |
-| | 5yr ZCB | 20 |
-| Assets | | |
+| Assets (Zero Coupon Bonds (ZCB)) | 5yr ZCB | 20 |
 | | 10yr ZCB | 30 |
-| (Zero Coupon | | |
 | | 30yr ZCB | 50 |
-| Bonds (ZCB)) | | |
 | | Total | 100 |
 
 You are given the following interest rate shock scenarios:
@@ -102,35 +104,24 @@ Linearly interpolate Shock for year 19
 
 = 0.005375
 
-| | | KRD - | KRD - | KRD - | KRD - | Effective |
+| | MV (\$million) | KRD - 5yr | KRD - 10yr | KRD - 19yr | KRD - 30yr | Effective Duration |
 |---|---|---|---|---|---|---|
-| | MV (\$million) | 5yr | 10yr | 19yr | 30yr | Duration |
 | Liability | 100 | | | 19 | | 19 |
 | Asset | 100 | 1 | 3 | | 15 | 19 |
 
-**5yr 10yr 19yr 30yr Change**
-
-Parallel shock -
-
-| Scenario 1 | 50bp | -0.005 | -0.005 | -0.005 | -0.005 | in MV |
-|---|---|---|---|---|---|---|
-| | Change in | | | | | |
-| | liability | 0 | 0 | 9.5 | 0 | 9.5 |
-| | Change in assets | 0.5 | 1.5 | 0 | 7.5 | 9.5 |
-| | Change in net | | | | | |
-| | surplus | | | | | 0 |
-
-| | | 5yr | 10yr | 19yr | 30yr | Change |
-|---|---|---|---|---|---|---|
-| Scenario 2 | Unparallel shock | -0.005 | -0.0025 | 0.005375 | 0.015 | in MV |
-
-Change in
-
-| liability | 0 | 0 | -10.2125 | 0 | -10.2125 |
+| Scenario 1 | 5yr | 10yr | 19yr | 30yr | Change in MV |
 |---|---|---|---|---|---|
-| Change in assets | 0.5 | 0.75 | 0 | -22.5 | -21.25 |
+| Parallel shock - 50bp | -0.005 | -0.005 | -0.005 | -0.005 | |
+| Change in liability | 0 | 0 | 9.5 | 0 | 9.5 |
+| Change in assets | 0.5 | 1.5 | 0 | 7.5 | 9.5 |
+| Change in net surplus | | | | | 0 |
 
-Change in net surplus -11.0375
+| Scenario 2 | 5yr | 10yr | 19yr | 30yr | Change in MV |
+|---|---|---|---|---|---|
+| Unparallel shock | -0.005 | -0.0025 | 0.005375 | 0.015 | |
+| Change in liability | 0 | 0 | -10.2125 | 0 | -10.2125 |
+| Change in assets | 0.5 | 0.75 | 0 | -22.5 | -21.25 |
+| Change in net surplus | | | | | -11.0375 |
 
 Conclusion:
 

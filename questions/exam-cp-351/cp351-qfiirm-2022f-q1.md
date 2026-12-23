@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Copula
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f2336243ebcf09e4ed98f3606f702bd6c6df51e036e3f04bf0e1a64616c97dee
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0ff7ed426a6a10ed19f14275fbe72ce811eb5b78eb033952e8661e05aff74070
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.60-61, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.88-89, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM F22 Q1a to Q1c, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2022f-q1.md
 ---
@@ -87,9 +90,9 @@ For part (i),
 
 1. Calculate the probability of loss for each index
 
-a. P (A &lt; 0) = 30.85%
+a. P (A < 0) = 30.85%
 
-b. P (B &lt; 0) = 31.74%
+b. P (B < 0) = 31.74%
 
 2. Use the Gumbel Copula to calculate the joint loss chance
 

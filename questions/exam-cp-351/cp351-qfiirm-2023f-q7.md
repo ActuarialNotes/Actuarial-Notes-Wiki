@@ -11,28 +11,51 @@ session: Fall
 wiki_link:
   - Concepts/Interest+Rate+Derivative
   - Concepts/Interest+Rate+Risk
-points: 3.5
+points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:97c4f9f6bfaaef42727ecc2a111b3a5b2e70cf6a1cbf0eaffc8e134384c86a23
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f5590fa3ae9be4cd2e5266c9dadf7ef1a20369aa221b95ad0648fc47c43470b0
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.13, 70-71, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.14, 102-103, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM F23 Q7, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2023f-q7.md
 ---
+
+*Part (b) is no longer on this exam and left out.*
 
 You work as a financial analyst for a car dealer, Company XYZ. On October 1, 2007, your company lost a lawsuit and must pay \$100 million in 9 months. To pay the lawsuit, the company decided to sell one of its warehouses to raise cash.
 
 Company ABC offers to buy the warehouse for \$95 million and deliver the payment in cash in 6 months.
 
+## Part a (0.5 points)
+
+Identify the risks that Company XYZ is facing after losing the lawsuit.
+
+### Explanation
+
+**Reputational Risk**
+
+Since the company loses a lawsuit, it will hurt its public image and have potential impact from the reputational risk such as lower sales, tighten regulation, etc.
+
+**Credit Risk**
+
+There is a risk that the buyer doesn't have the capability to pay the XYZ cash in 6 months.
+
+### Examiner Report
+
+Candidates generally did well on this question. Most candidates were able to identify at least two risks and provided brief explanations to receive full marks. Some candidate only identified the risks without any explanation and therefore, only received partial credits.
+
+## Part c (1 point)
+
 Your company decided to enter into a Eurodollar futures contract with expiration on April 1, 2008 to hedge interest rate risk. The underlying instrument is 3-month LIBOR. The company will buy 100 contracts, each with notional value of \$1 million.
 
 The price of a 90-day Eurodollar futures contract expiring on April 1, 2008 is \$95.39.
-
-## Part c (1 point)
 
 Determine the minimum bid price your company should accept from Company ABC that will allow the company to pay the lawsuit, ignoring interest earned between April 1 and July 1, 2008.
 
@@ -71,6 +94,9 @@ Total = \$99.3359
 The total amount available to the firm after 90 days is:
 
 99.3359 x (1 +3.7088%/4) = \$100.2569 million
+
+> [!note] Editor's note
+> The question's two figures don't match. When the futures contract expires, its price is 100 less the 90-day LIBOR rate, so \$97.2912 goes with 2.7088%, not 3.7088%. At 2.7088% the total is $99.3359 \times \left(1 + \frac{0.027088}{4}\right)$ = \$100.0086 million, still enough to pay the lawsuit.
 
 ### Examiner Report
 

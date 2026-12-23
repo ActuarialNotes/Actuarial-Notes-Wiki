@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Lognormal+Distribution
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0210dc52d34955a48cf7de5c621bb4de6a2d879550c070734787a29287e9f288
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b3dfc3fd49a421444d0a126e1fe1397e8c0447146fa4b6bfc1d8ab652b7568d8
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.31-32, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.40-43, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
+    - "CP 351 curated past exam workbook, tab QFI IRM S24 Q3, sha256:5d28bb3f45dae8baae552e175276cbc027f70f7075e8bc5ebe4a20476b4be79e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2024s-q3.md
 ---
@@ -37,9 +40,7 @@ You decide to use the independent lognormal model (ILN) to model the stock price
 
 ## Part a (2.5 points)
 
-(i)
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2024s-q3-1.png)
+(i) (1 point) Estimate the monthly mean log-return, $\hat{\mu}$, and monthly volatility, $\hat{\sigma}$, from the provided data.
 
 IJK's current share price is \$35.
 

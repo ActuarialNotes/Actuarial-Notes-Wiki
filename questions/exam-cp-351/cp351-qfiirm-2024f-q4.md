@@ -10,18 +10,22 @@ year: 2024
 session: Fall
 wiki_link:
   - Concepts/Copula
-points: 3
+points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e340022152790b39c29d7b582cea174defaac78edca2c067b2b457a0692e7ba1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:489029887fefe949465e3e76a663adf1acc070495fac1920417ea8575a4c1c61
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.76, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.109-110, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2024f-q4.md
 ---
+
+*Part (b) is no longer on this exam and left out.*
 
 You are studying risk modeling techniques, including copulas.
 
@@ -69,11 +73,9 @@ Follow up using Mardia's test on joint multivariate samples. Test statistics bas
 
 Few candidates were able to identify two tests and describe them in enough detail to receive full credit for this part.
 
-## Part e
+## Part e (1 point)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2024f-q4-1.png)
-
-copula.
+List three properties of the generating function $\phi(u)$ of an Archimedean copula.
 
 ### Explanation
 

@@ -15,13 +15,14 @@ wiki_link:
   - Concepts/Credit+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:38b90f4a5146036e4a80cf134985f361ee178d7e436ca31074f61b6e9d34133f
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5448c55ae814e53e26411132d22c85597995184071ba8668178c248075182b91
+  sources:
+    - "CIA, FCIA Exam 3 Retirement benefits, April 2025 (one ZIP): exam p.7-8 (file sha256:c52bef22fb2b6f1a9230e5a73aa2f4a470973e158b7fef432dcaccd059739881), sample solutions pp.11-12 (file sha256:11eb5ce2cfd2372ef50462959729a2683543d0da2f57cc3b007c6d8165cab9a6), sample solutions workbook tabs Q4.d.i and Q4.e.i; ZIP sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q4.md
 ---
@@ -124,17 +125,25 @@ Perform the following tasks:
 
 **(i)**
 
-|  |  |  |  | 99% |  |  |
-|---|---|---|---|---|---|---|
-|  | cash flows | interest | PV if survive | PV if not survive |  |  |
-| coupon | 5 | 0.9708737864 | 4.854368932 | 3.398058252 | EPV | 101.6359223 |
-| face | 100 | 0.9708737864 | 97.08737864 | 67.96116505 |  |  |
+|  | cash flows | interest | PV if survive | PV if not survive |
+|---|---|---|---|---|
+| coupon | 5 | 0.9708737864 | 4.854368932 | 3.398058252 |
+| face | 100 | 0.9708737864 | 97.08737864 | 67.96116505 |
+|  |  |  | 101.9417476 | 71.3592233 |
 
-101.9417476: 71.3592233
+survival: 99%
+
+EPV: 101.6359223
 
 **(ii)**
 
 The EPV is different from the bond price since the EPV takes into account the probabiliy of the random walk. Therefore the EPV will always be lower than the actual bond price.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71%, in part e) is above the 1% used for the EPV.
 
 ## Part e (1.25 points)
 

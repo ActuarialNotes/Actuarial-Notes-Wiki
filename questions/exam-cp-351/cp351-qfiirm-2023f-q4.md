@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Model+Governance
 points: 6.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:eb678dcc1bc4c01f8b232ca539a953a35dc5e9d53f384e70a32eea00343b6345
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:daaece269ed93258953f86966d322fd21c1ca49e830d67c414114275809fbf58
+  sources:
+    - "CP 351 curated past exam questions (version 2026-1), p.68-69, sha256:294df5ee4ab8f2a8cdb68535dd84a645de4e972e8f6c870a1bfff1daacc9a51d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf"
+    - "CP 351 curated past exam solutions, p.99-101, sha256:9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-351/cp351-qfiirm-2023f-q4.md
@@ -39,7 +41,7 @@ The first interviewer asks about model risk and model governance.
 
 (i) Model Risk can be from misused model or from incorrect models.
 
-(ii)
+(ii) The main purposes of model governance are:
 
 - Managing different life stages
 - Managing inventory
@@ -85,9 +87,7 @@ The interviewer notes that client companies are very concerned about estimating 
 
 (ii) (0.5 points) Describe the key advantage of Bayesian methods over MLE for assessing parameter uncertainty.
 
-(iii) (1.5 points) Describe the steps to simulate values from the predictive distribution using the Markov Chain Monte-Carlo (MCMC) algorithm
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2023f-q4-1.png)
+(iii) (1.5 points) Describe the steps to simulate values from the predictive distribution using the Markov Chain Monte-Carlo (MCMC) algorithm given a prior $p$ and likelihood function $L$.
 
 ### Explanation
 
@@ -98,21 +98,15 @@ The interviewer notes that client companies are very concerned about estimating 
 
 (iii)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2023f-q4-2.png)
-
-= 1, 2, ..., N.
-
-3. Convert the uniform random variates to values from the predictive distribution
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-qfiirm-2023f-q4-3.png)
+1. Generate N samples parameter sets $(\theta_i)$ from the posterior $\pi = c \times L(\boldsymbol{\theta}) \times p(\boldsymbol{\theta})$ (only 1 pt if posterior function is not defined)
+2. Generate N uniform variates $U_j$ from the uniform distribution on (0,1), where j = 1, 2, ..., N.
+3. Convert the uniform random variates to values from the predictive distribution by calculating values $X_j$ such that the CDF of each $X_j$ using $\boldsymbol{\theta_i}$ is $U_i$
 
 i.e., F($X_{j}$ |a = $a_{j}$,θ = $\theta _{j}$) = $U_{j}$
 
 ### Examiner Report
 
-Most candidates struggled with this part, particularly the more technical subparts
-
-(i) and (iii). To receive full credit on (i), candidates needed to call out both the normality assumptions and the necessary sample size. For (iii), candidates often failed to describe each of the required steps from prior to simulation.
+Most candidates struggled with this part, particularly the more technical subparts (i) and (iii). To receive full credit on (i), candidates needed to call out both the normality assumptions and the necessary sample size. For (iii), candidates often failed to describe each of the required steps from prior to simulation.
 
 ## Part d (1 point)
 

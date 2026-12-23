@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Asset+Valuation+Method
 points: 32
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fc27491c68798643b207c1042a8f28ae59697c648e11dc4dbd495043213d8650
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f173c03d9cd38f8583e60bf8410c28a669eb6f510c1a1500d46d358484e77ce7
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 98-104, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 151-164, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tabs FRC-Spring22-Q4, FRC-Spring22-Q4-Extra Space, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2022s-q4.md
 ---
@@ -115,7 +118,9 @@ Your client sponsors a non-contributory defined benefit pension plan registered 
 | Gains (losses) – realized or unrealized | 100,300 | -100,000 | 28,900 |
 | December 31 market value of assets: | 1,064,440 | 1,027,320 | 1,116,820 |
 
-There are no in-transit amounts as at December 31, 2020 or December 31, 2021. Investment Policy:
+There are no in-transit amounts as at December 31, 2020 or December 31, 2021.
+
+**Investment Policy:**
 
 | Fixed Income Component (L) (Investment Grade) | 40% |
 |---|---|
@@ -137,6 +142,9 @@ Provided in Excel
 Provided in Excel
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx), tab *FRC-Spring22-Q4*, *FRC-Spring22-Q4-Extra Space*.
+
+> [!note] Editor's note
+> The special payment table above shows \$1,400 a month for the second solvency payment. The SOA's workbook and answer both use \$2,400. Use \$2,400 to follow the answer.
 
 ## Part a (15 points)
 
@@ -197,36 +205,30 @@ Pensioners:
 | Employer current service cost contributions | 83,143 |
 | Special payments | 43,200 |
 | Minimum required contributions for 2021 | 126,343 |
+
 | 2022 Employer Minimum Contribution Requirements | |
+|---|---|
 | Employer current service cost contributions (roll forward with interest) | 84,748 |
 | Special payments | 40,628 |
 | Minimum required contributions for 2022 | 125,376 |
 
 - Calculation of normal cost:
 
-| | |
-|---|---|
-| Member ID | ID1 |
-| Current age | 49 |
-| Service | 4.00 |
+Member ID1: current age 49, service 4.00
 
-| | | Projected | NC | |
+| | Age | Projected pension (NC) | NC (indexed) | NC (non-indexed) |
 |---|---|---|---|---|
-| | Age | pension (NC) | (indexed) | NC (non-indexed) |
 | Termination | 49 | 5,075 | 227 | 183 |
 | EURD=NRD | 65 | 8,318 | 12,010 | 9,683 |
-| | | | 12,236 | 9,866 |
-| | | | 4.0000000 | |
-| Member ID | ID2 | | | |
-| Current age | 54 | | | |
-| Service | 12.00 | | | |
+| Total | | | 12,236 | 9,866 |
 
-| | | Projected | NC | |
+Member ID2: current age 54, service 12.00
+
+| | Age | Projected pension (NC) | NC (indexed) | NC (non-indexed) |
 |---|---|---|---|---|
-| | Age | pension (NC) | (indexed) | NC (non-indexed) |
 | EURD | 62 | 20,711 | 9,399 | 7,497 |
 | NRD | 65 | 22,631 | 8,229 | 6,634 |
-| | | | 17,627 | 14,132 |
+| Total | | | 17,627 | 14,132 |
 
 - Calculation of elements of Total Employer Current Service Cost:
 
@@ -245,7 +247,7 @@ Discount Rates for Amortization
 
 GC = 4.90%
 
-Solvency = 1.88% (Blended Discount Rate
+Solvency = 1.88% (Blended Discount Rate)
 
 Going Concern Deficit = \$0
 
@@ -255,34 +257,22 @@ Reduced Solvency Deficit = \$207,059
 
 **Existing Special Payments Schedule (from previous valuation schedule)**
 
-**Monthly Remaining**
-
-| Type | Start | End | Amount | Months | |
-|---|---|---|---|---|---|
-| GC existing | 1/1/2020 | 12/31/2020 | 4,000 | | 12 |
-| GC consolidated | 1/1/2021 | 12/31/2030 | 1,500 | | 120 |
-| Solvency One | 1/1/2017 | 12/31/2021 | 1,200 | | 12 |
-| Solvency Two | 1/1/2021 | 12/31/2025 | 2,400 | | 60 |
+| Type | Start | End | Monthly Amount | Remaining Months |
+|---|---|---|---|---|
+| GC existing | 1/1/2020 | 12/31/2020 | 4,000 | 12 |
+| GC consolidated | 1/1/2021 | 12/31/2030 | 1,500 | 120 |
+| Solvency One | 1/1/2017 | 12/31/2021 | 1,200 | 12 |
+| Solvency Two | 1/1/2021 | 12/31/2025 | 2,400 | 60 |
 
 **New Special Payments Schedule**
 
-**Solvency**
-
-| | | | Monthly Remaining | | PV (5 |
+| Type | Start | End | Monthly Amount | Remaining Months | Solvency PV (5 years) |
 |---|---|---|---|---|---|
-| Type | Start | End | Amount | Months | years) |
-
-GC \*\*none\*\*
-
+| GC \*\*none\*\* | | | | | |
 | Solvency One | 1/1/17 | 12/31/21 | 1,200 | 12 | \$14,256 |
-|---|---|---|---|---|---|
 | Solvency Two | 1/1/21 | 12/31/25 | 2,400 | 60 | \$137,407 |
-
-Solvency Three
-
-\*\*new\*\* 1/1/22 12/31/26 986 60 \$55,396
-
-\$207,059
+| Solvency Three \*\*new\*\* | 1/1/22 | 12/31/26 | 986 | 60 | \$55,396 |
+| Total | | | | | \$207,059 |
 
 ### Examiner Report
 
@@ -321,10 +311,8 @@ The next required valuation date is December 31, 2021. You are asked to complete
 
 | | |
 |---|---|
-| Discount rate: | 3.60% |
-| Benchmark discount rate (BDR): | 4.50% |
-
-(per year) (per year)
+| Discount rate: | 3.60% (per year) |
+| Benchmark discount rate (BDR): | 4.50% (per year) |
 
 All other assumptions are the same as at December 31, 2020.
 
@@ -413,22 +401,13 @@ Calculate the funded position on a going concern basis including PfAD, under the
 | Increase in total Market Value of Assets | 2.80% |
 | Market Value after Shock = 1,324,900 \* 1.028 = | \$1,361,997 |
 
-**Smoothed assets**
-
-2021 297,097
-
-Unrecognized capital gains (losses) realized or unrealized 2020 28,900
-
-Market Value after Shock 1,361,997 Yr 1 (2/3 of Unrecognized capital gains (losses) realized
-
--198,065
-
-or unrealized for 2021)
-
-Yr 2 (2/3 of Unrecognized capital gains (losses) realized
-
-| or unrealized for 2020) | -9,633 |
+| Smoothed assets | Amount |
 |---|---|
+| Unrecognized capital gains (losses), realized or unrealized: 2021 | 297,097 |
+| Unrecognized capital gains (losses), realized or unrealized: 2020 | 28,900 |
+| Market Value after Shock | 1,361,997 |
+| Yr 1 (2/3 of Unrecognized capital gains (losses) realized or unrealized for 2021) | -198,065 |
+| Yr 2 (2/3 of Unrecognized capital gains (losses) realized or unrealized for 2020) | -9,633 |
 | AVA after Shock | 1,154,299 |
 
 - Calculation of Liabilities after shock
@@ -464,25 +443,19 @@ PfAD = 12.00% x 904,605 = 108,553
 | Decrease in total Market Value of Assets | -9.00% |
 | Market Value after Shock = 1,324,900 \* 0.91 = | 1,205,659 |
 
-**Smoothed assets**
-
-2021 140,759
-
-Unrecognized capital gains (losses) realized or unrealized 2020 28,900
-
-Market Value after Shock 1,205,659 Yr 1 (2/3 of Unrecognized capital gains (losses) realized
-
--198,065
-
-or unrealized for 2021)
-
-Yr 2 (2/3 of Unrecognized capital gains (losses) realized
-
-| or unrealized for 2020) | -9,633 |
+| Smoothed assets | Amount |
 |---|---|
+| Unrecognized capital gains (losses), realized or unrealized: 2021 | 140,759 |
+| Unrecognized capital gains (losses), realized or unrealized: 2020 | 28,900 |
+| Market Value after Shock | 1,205,659 |
+| Yr 1 (2/3 of Unrecognized capital gains (losses) realized or unrealized for 2021) | -198,065 |
+| Yr 2 (2/3 of Unrecognized capital gains (losses) realized or unrealized for 2020) | -9,633 |
 | AVA after Shock | 1,102,186 |
 
 - Calculation of Liabilities after shock – None – Equity Shock does not impact the liabilities.
+
+> [!note] Editor's note
+> Two labels in the smoothed assets don't match the figures. After the equity shock, the 2021 adjustment is two thirds of 140,759, or -93,839, and that is what gives the printed 1,102,186. The -198,065 belongs to the other shock. The 2020 adjustment of -9,633 is one third of 28,900, not two thirds.
 
 ### Examiner Report
 

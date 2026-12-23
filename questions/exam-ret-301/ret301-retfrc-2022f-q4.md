@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Income+Tax+Act
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a808a28c0e282e70328dfd897b3905836fb65eb6c92cd3d836493f665d6ca9ae
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:edd517cf62fc49313c64486e11f3dcac7757d82cef2b389308aefdb5816b35a4
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 73-75, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 112-113, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall22-Q4, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2022f-q4.md
@@ -93,15 +96,17 @@ Calculate the 2022 Pension Adjustments for all members.
 
 ### Explanation
 
-| | | EE Service Annualized earnings Benefit entitlement | | PA |
+| EE | Service | Annualized earnings | Benefit entitlement | PA |
 |---|---|---|---|---|
 | #1 | 0.5 | \$70,000 | 295.30 | \$2,058 |
 | #3 | 0.5 | \$132,000 | 729.30 | \$5,964 |
 | #6 | 0.75 | \$116,000 | 925.95 | \$7,734 |
-| EE | | Reasons why no PA needs to be reported | | |
-| #2 | | reached service cap of 35 years - no service accrual, no PA | | |
-| #4 | | died - no need to report PA for year of death | | |
-| #5 | | over 65 - no service accrual (actuarial increase only), no PA | | |
+
+| EE | Reasons why no PA needs to be reported |
+|---|---|
+| #2 | reached service cap of 35 years - no service accrual, no PA |
+| #4 | died - no need to report PA for year of death |
+| #5 | over 65 - no service accrual (actuarial increase only), no PA |
 
 ### Examiner Report
 
@@ -124,9 +129,7 @@ PAR = A + B - C - D
 
 Employee #1: A = 4,894 + 2,058 = 6,952, C = 6,500, PAR = 6,952 - 6,500 = 452
 
-Employee #6: A = 48,000, C = 5,420, D = 42,000, PAR = 48,000 – 5,420 –
-
-42,000 = 580
+Employee #6: A = 48,000, C = 5,420, D = 42,000, PAR = 48,000 – 5,420 – 42,000 = 580
 
 ### Examiner Report
 

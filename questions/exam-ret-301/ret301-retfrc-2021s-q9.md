@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Funding+Rule
 points: 15
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dde22c4164815d572b42cf3510976228814da865f5cce972d2a2eaa7a627193a
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:efc572572ef8007c1b127d24b471c87781760c6e0b796af7e19e2df32d3428f0
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 87-91, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 134-139, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Spring21-Q9, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2021s-q9.md
 ---
@@ -38,7 +41,7 @@ You are given:
 | Normal form | Life only; Joint & 60% survivor for participants with a spouse on retirement, actuarially equivalent to Life only |
 | Eligibility for early retirement | Age 55 |
 | Early retirement benefit | Reduced by 4% per year from age 65 |
-| Termination benefit | Deferred pension starting at age 65 Payable from age 55 on an actuarially equivalent basis |
+| Termination benefit | Deferred pension starting at age 65. Payable from age 55 on an actuarially equivalent basis |
 | Portability | Participants may choose a lump-sum commuted value in lieu of an immediate or deferred pension at all ages |
 | Cost-of-living adjustments | None |
 
@@ -59,28 +62,21 @@ You are given:
 
 **Going Concern Valuation Assumptions**
 
-| Salary increases Mortality rates (post-retirement) Mortality rates (pre-retirement) Retirement Rates | 3.00% per year, inclusive of merit and promotion CPM2014 Mortality Table (Combined) with mortality improvements in accordance with CPM Improvement Scale B None Age | Rate |
-|---|---|---|
-| | 60 | 15% |
-| | 62 | 15% |
-| | 65 | 100% |
-| | All other ages | 0% |
-| Termination Rates | Age | Rate |
-| | 35 | 3% |
-| | 40 | 2% |
-| | 45 | 1% |
-| | All other ages | 0% |
-| Timing of Decrements | Beginning of year | |
+| | |
+|---|---|
+| Salary increases | 3.00% per year, inclusive of merit and promotion |
+| Mortality rates (post-retirement) | CPM2014 Mortality Table (Combined) with mortality improvements in accordance with CPM Improvement Scale B |
+| Mortality rates (pre-retirement) | None |
+| Retirement Rates | Age 60: 15%; Age 62: 15%; Age 65: 100%; All other ages: 0% |
+| Termination Rates | Age 35: 3%; Age 40: 2%; Age 45: 1%; All other ages: 0% |
+| Timing of Decrements | Beginning of year |
 
 **Projection assumptions required for Solvency Incremental Cost**
 
 | New entrants | None |
 |---|---|
-| Option Election upon Termination or Retirement | 100% of active participants assumed to elect a lump-sum commuted value |
-
-| | The lump-sum commuted value is calculated using solvency valuation assumptions |
-|---|---|
-| All other assumptions | In accordance with Going Concern Valuation Assumptions Assume inactive participants survive to the next valuation |
+| Option Election upon Termination or Retirement | 100% of active participants assumed to elect a lump-sum commuted value. The lump-sum commuted value is calculated using solvency valuation assumptions |
+| All other assumptions | In accordance with Going Concern Valuation Assumptions. Assume inactive participants survive to the next valuation |
 
 **Participant Data at December 31, 2020**
 
@@ -93,7 +89,7 @@ You are given:
 
 **Annuity Factors**
 
-| Age | # of years of deferral | Annuity Factor December 31, 2020 | December 31, 2021 |
+| Age | # of years of deferral | Annuity Factor: December 31, 2020 | Annuity Factor: December 31, 2021 |
 |---|---|---|---|
 | 33 | 22 | 12.78 | 12.79 |
 | 33 | 23 | 12.24 | 12.26 |
@@ -133,7 +129,7 @@ You are given:
 
 **Annuity Factors**
 
-| Age | # of years of deferral | Annuity Factors December 31, 2020 | December 31, 2021 |
+| Age | # of years of deferral | Annuity Factor: December 31, 2020 | Annuity Factor: December 31, 2021 |
 |---|---|---|---|
 | 41 | 16 | 14.14 | 14.16 |
 | 41 | 17 | 13.53 | 13.55 |

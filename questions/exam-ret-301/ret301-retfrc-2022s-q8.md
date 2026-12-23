@@ -14,12 +14,17 @@ wiki_link:
   - Concepts/Income+Tax+Act
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:67f8432f65b0a2423fc80704e17a2c94d964472f14d490da7a23fbe10932840d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e37c3964ba06c27776da623e43da05a7f31d70212a289b04a783b9b6e9bfa14a
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 29-31, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 55-59, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Spring22-Q8, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+    - "CIA Standards of Practice (effective April 1, 2026), s. 3540.06, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "CIA Final Standards, Changes to Section 3500 (document 221103, September 2021), p. 2, para. 3540.06, effective February 1, 2022, sha256:7be81071d7ce1f26bfec33e0e1fa34342d7610bcd02358ab4a94041fa7c07fb3 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35909&fid=16237"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2022s-q8.md
@@ -29,15 +34,16 @@ You are given the following information for two members terminating from a singl
 
 **Member data:**
 
-| | | |
+| | Member A | Member B |
 |---|---|---|
-| Date of birth: Date of termination: | Member A January 1, 1973 January 1, 2023 | Member B January 1, 1988 January 1, 2023 |
+| Date of birth: | January 1, 1973 | January 1, 1988 |
+| Date of termination: | January 1, 2023 | January 1, 2023 |
 | Pensionable service (years): | 4 | 10.5 |
 | Eligibility service (years): | 5 | 10.5 |
 
 You are given:
 
-| Year | Member A Service | Salary | Member B Service | Salary | ITA Maximum DB Pension Limit |
+| Year | Member A: service | Member A: salary | Member B: service | Member B: salary | ITA Maximum DB Pension Limit |
 |---|---|---|---|---|---|
 | 2012 | 0 | | 0.5 | \$28,000 | \$2,646.67 |
 | 2013 | 0 | | 1 | \$61,000 | \$2,696.67 |
@@ -59,7 +65,7 @@ You are given:
 | Normal retirement benefit: | 2.0% per year of service times the average of the best 3 years of salary |
 | Eligibility for early retirement: | Age 55 |
 | Early retirement benefit: | Unreduced at age 62; otherwise 3% reduction from age 62 |
-| Termination benefit: | Deferred pension starting at the Normal Retirement Age Payable from age 55, reduced by 4% per year from age 65 |
+| Termination benefit: | Deferred pension starting at the Normal Retirement Age. Payable from age 55, reduced by 4% per year from age 65 |
 | Portability: | Participants may choose a lump-sum commuted value in lieu of an immediate or deferred pension at all ages |
 | Cost-of-living adjustments: | CPI minus 1%, pre- and post-retirement |
 | ITA Maximum Pension Test: | Calculated at pension commencement date |
@@ -75,8 +81,8 @@ You are given:
 | Month | Mid-Term Provincial Bond Index | Long-Term Provincial Bond Index | Mid-Term Corporate Bond Index | Long-Term Corporate Bond Index | Mid-Term Federal Non- Agency Bond Index | Long-Term Federal Non- Agency Bond Index |
 |---|---|---|---|---|---|---|
 | January 2023 | 1.149% | 2.165% | 1.802% | 2.994% | 0.683% | 1.316% |
-| Decembe r 2022 | 1.104% | 2.010% | 1.843% | 2.878% | 0.614% | 1.124% |
-| Novembe r 2022 | 1.191% | 2.051% | 1.996% | 2.957% | 0.608% | 1.060% |
+| December 2022 | 1.104% | 2.010% | 1.843% | 2.878% | 0.614% | 1.124% |
+| November 2022 | 1.191% | 2.051% | 1.996% | 2.957% | 0.608% | 1.060% |
 
 **Annuity factors:**
 
@@ -103,40 +109,30 @@ Calculate the commuted value interest rates under Section 3500 of the Canadian I
 
 - Annualize published figures for December 2022 (one-month lag)
 
-| Month | i7 | iL | rL | | | |
+| Month | i7 | iL | rL |
+|---|---|---|---|
+| Dec-22 | 0.48% | 1.24% | -0.24% |
+
+| Month | Mid-Term Provincial Bond Index | Long-Term Provincial Bond Index | Mid-Term Corporate Bond Index | Long-Term Corporate Bond Index | Mid-Term Federal Non-Agency Bond Index | Long-Term Federal Non-Agency Bond Index |
 |---|---|---|---|---|---|---|
-| Dec-22 | 0.48% | 1.24% | -0.24% | | | |
-| | | | | | Mid-Term Federal | Long-Term Federal |
-| | Mid-Term Provincial | Long-Term Provincial | Mid-Term Corporate | Long-Term Corporate | Non- Agency | Non- Agency |
-| Month | Bond Index | Bond Index | Bond Index | Bond Index | Bond Index | Bond Index |
 | Dec-22 | 1.11% | 2.02% | 1.85% | 2.90% | 0.61% | 1.13% |
 
 - Calculate midterm real rate: $r_{7}$ = $i_{7}$ x $r_{L}$ / $i_{L}$ = 0.48% x -0.24 / 1.24 = -0.09%
 - Calculate Spread components:
-  - $\mathrm{PS}_{1-10}$ = (Canada Mid-term provincial bond index yield, annualized) – (Canada Mid-term federal non-agency bond index yield, annualized) =
+  - $\mathrm{PS}_{1-10}$ = (Canada Mid-term provincial bond index yield, annualized) – (Canada Mid-term federal non-agency bond index yield, annualized) = 1.11% - 0.61% = 0.50%
 
-1.11% - 0.61% = 0.50%
-
-  - $\mathrm{CS}_{1-10}$ = (Canada Mid-term corporate bond index yield, annualized) – (Canada Mid-term federal non-agency bond index yield, annualized) =
-
-1.85% - 0.61% = 1.24%
+  - $\mathrm{CS}_{1-10}$ = (Canada Mid-term corporate bond index yield, annualized) – (Canada Mid-term federal non-agency bond index yield, annualized) = 1.85% - 0.61% = 1.24%
 
   - $\mathrm{PS}_{10+}$ = (Canada Long-term provincial bond index yield, annualized) – (Canada Long-term federal non-agency bond index yield, annualized) = 2.02% - 1.13% = 0.89%
   - $\mathrm{CS}_{10+}$ = (Canada Long-term corporate bond index yield, annualized) – (Canada Long-term federal non-agency bond index yield, annualized) = 2.90% - 1.13% = 1.77%
 - Calculate the spreads:
-  - $s_{1-10}$ = Min[1,5%;(0.667 \* $\mathrm{PS}_{1-10}$) + (0.333 \* $\mathrm{CS}_{1-10}$)] =
+  - $s_{1-10}$ = Min[1,5%;(0.667 \* $\mathrm{PS}_{1-10}$) + (0.333 \* $\mathrm{CS}_{1-10}$)] = Min[1,5%;0.667\*0.49%+1.24%\*0.333] = 0.74%
 
-Min[1,5%;0.667\*0.49%+1.24%\*0.333] = 0.74%
-
-  - $s_{10+}$ = Min[1,5%;(0.667 \* $\mathrm{PS}_{10+}$) + (0.333 \* $\mathrm{CS}_{10+}$)] =
-
-Min[1,5%;0.667\*0.89%+1.77%\*0.333] = 1.19%
+  - $s_{10+}$ = Min[1,5%;(0.667 \* $\mathrm{PS}_{10+}$) + (0.333 \* $\mathrm{CS}_{10+}$)] = Min[1,5%;0.667\*0.89%+1.77%\*0.333] = 1.19%
 
 - Calculate the non-indexed rates:
   - $i_{1-10}$ = $i_{7}$ + $s_{1-10}$ = 0.48% + 0.74% = 1.22% (rounded to 1.20%)
-  - $i_{10+}$ = $i_{L}$ + 0.5 \* ($i_{L}$ – $i_{7}$ ) + $s_{10+}$ = 1.24% + 0.5\*(1.24%- 0.48%) + 1.19%
-
-= 2.81% (2.80% rounded)
+  - $i_{10+}$ = $i_{L}$ + 0.5 \* ($i_{L}$ – $i_{7}$ ) + $s_{10+}$ = 1.24% + 0.5\*(1.24%- 0.48%) + 1.19% = 2.81% (2.80% rounded)
 
 - Calculate the implied inflation:
   - $c_{1-10}$ = (1+$i_{7}$) / (1+$r_{7}$) – 1 = (1 + 0.48%) / (1 + -0.24%) = 0.57% (0.60% rounded)
@@ -144,6 +140,9 @@ Min[1,5%;0.667\*0.89%+1.77%\*0.333] = 1.19%
 - Calculate the indexed rates:
   - $i_{-1\%(1-10)}$ = (1+ $i_{1-10}$)/(1+ Max[0;100%\*$c_{1-10}$ - 1%])-1 = (1 + 1.20%) / (1 + Max[0;100% \* 0.57% - 1%]) - 1 = 1.20% (rounded)
   - $i_{-1\%(10+)}$ = (1+ $i_{10+}$)/(1+ Max[0 ; 100%\*$c_{10+}$ - 1%])-1 = (1 + 2.80%) / (1 + Max[0;100% \* 1.95% - 1%]) - 1 = 1.80% (rounded)
+
+> [!note] Editor's note
+> The formula for the seven-year real rate was out of date for these members. For commuted values from February 1, 2022, the CIA's Standards of Practice, 3540.06, use $r_7 = (1 + r_L)(1 + i_7)/(1 + i_L) - 1$. That gives $r_7$ = -0.99% and implied inflation of 1.5% in both periods. The non-indexed rates stay at 1.2% and 2.8%, and the indexed rates become 0.7% and 2.3%. The examiners gave the same points for either standard. In the working for $c_{1-10}$, -0.24% should be -0.09%.
 
 ### Examiner Report
 
@@ -161,36 +160,23 @@ Calculate the commuted value at the members' date of termination assuming the me
 
 ### Explanation
 
-Member A Member B
-
-BAE = (\$161,000 + \$167,000 + = (\$70,500 + \$71,500 +
-
-\$172,000)/3 \$71,500)/3
-
-= \$166,667 = \$71,167
-
-Benefit = 2.0% \* BAE3 \* Service = 2.0% \* BAE3 \* Service
-
-= 2.0\$ \* \$166,667 \* 4 = 2.0\$ \* \$71,167 \* 10.5
-
-= \$13,333 = \$14,945
-
-Grow- 55 points at termination so grow- 35 + 10.5 = 45.5 points &lt; 55
-
-in in applies points at termination so no grow-in
+| | Member A | Member B |
+|---|---|---|
+| BAE | (\$161,000 + \$167,000 + \$172,000)/3 = \$166,667 | (\$70,500 + \$71,500 + \$71,500)/3 = \$71,167 |
+| Benefit | 2.0% \* BAE3 \* Service = 2.0% \* \$166,667 \* 4 = \$13,333 | 2.0% \* BAE3 \* Service = 2.0% \* \$71,167 \* 10.5 = \$14,945 |
+| Grow-in | 55 points at termination so grow-in applies | 35 + 10.5 = 45.5 points < 55 points at termination so no grow-in |
 
 Estimate AWI to determine the maximum pension at pension commencement:
 
-  - $\mathrm{AWI}_{1-10}$ = CPI + 1% = 0.6% ($c_{1-10}$) + 1% = 1.60%
-  - $\mathrm{AWI}_{1+0}$ = CPI + 1% = 1.90% ($c_{1-10}$) + 1% = 2.90%
+- $\mathrm{AWI}_{1-10}$ = CPI + 1% = 0.6% ($c_{1-10}$) + 1% = 1.60%
+- $\mathrm{AWI}_{10+}$ = CPI + 1% = 1.90% ($c_{1-10}$) + 1% = 2.90%
 
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret301-retfrc-2022s-q8-1.png)
 
-| | Member B | | | | | Involuntary/Voluntary |
+Member B (involuntary and voluntary)
+
+| Age | Pre-ret index benefit | ITA pension at retirement | Pension | Factor | ERR | CV |
 |---|---|---|---|---|---|---|
-| | | ITA | | | | |
-| | Pre-ret index | pension at | | | | |
-| | Age benefit | retirement | Pension | Factor | ERR | CV |
 | 55 | \$20,126.99 | \$56,015.24 | \$20,126.99 | 16.4 | 60% | \$198,492.99 |
 | 56 | \$20,489.28 | \$57,639.69 | \$20,489.28 | 15.7 | 64% | \$205,388.44 |
 | 57 | \$20,858.08 | \$59,311.24 | \$20,858.08 | 14.9 | 68% | \$211,567.64 |
@@ -202,7 +188,11 @@ Estimate AWI to determine the maximum pension at pension commencement:
 | 63 | \$23,214.59 | \$70,409.17 | \$23,214.59 | 11.0 | 92% | \$233,922.71 |
 | 64 | \$23,632.45 | \$72,451.04 | \$23,632.45 | 10.4 | 96% | \$235,203.87 |
 | 65 | \$24,057.84 | \$74,552.12 | \$24,057.84 | 9.8 | 100% | \$235,801.37 |
-| | | | 50% \* Best Age + 50% \* EURA | | | \$235,801.37 |
+
+50% \* Best Age + 50% \* EURA = \$235,801.37
+
+> [!note] Editor's note
+> The tables index the pension before retirement at 1.2% a year for 10 years and 1.8% after. Those are discount rates from part a. The plan indexes at CPI less 1%, and part a gives CPI of 0.6% and then 1.9%, so the indexing is 0% for 10 years and 0.9% after. On the SOA's part a rates, the commuted values are then about \$203,230 for Member A leaving voluntarily, \$238,250 for Member A leaving involuntarily, and \$176,460 for Member B. Even on the SOA's own table, Member A's involuntary value should be \$267,262, not \$237,743, which is the voluntary result. With the inflation from the standard in force (see part a), the indexing is 0.5% a year throughout. The adjustment reversals in part c are still zero.
 
 ### Examiner Report
 
@@ -248,7 +238,9 @@ Member B - Total PA = \$116,430
 
 2016 PA = 9 \* 1 \* Min(\$2,890.00, 2% \* \$64,500) - 600 = \$11,010
 
-2017 PA = 9 \* 1 \* Min(\$2,914.44, 2% \* \$67,000) - 600 = \$11,460 2018 PA = 9 \* 1 \* Min(\$2,944.44, 2% \* \$68,000) - 600 = \$11,640
+2017 PA = 9 \* 1 \* Min(\$2,914.44, 2% \* \$67,000) - 600 = \$11,460
+
+2018 PA = 9 \* 1 \* Min(\$2,944.44, 2% \* \$68,000) - 600 = \$11,640
 
 2019 PA = 9 \* 1 \* Min(\$3,025.56, 2% \* \$70,500) - 600 = \$12,090
 
@@ -259,6 +251,9 @@ Member B - Total PA = \$116,430
 2022 PA = 9 \* 1 \* Min(\$3,420.00, 2% \* \$71,500) - 600 = \$12,270
 
 PAR = Max[0, \$116,430 + 0 - \$235,801] = 0
+
+> [!note] Editor's note
+> The 2022 adjustment for Member A should be \$30,180, not \$20,180. The total of \$112,650 uses \$30,180.
 
 ### Examiner Report
 

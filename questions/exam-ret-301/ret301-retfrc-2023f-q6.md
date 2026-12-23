@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Solvency+Valuation
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ca839053e9bef2b4d15a1008b98316ce71dad86b07890dd643eb88189aeae606
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:21bdca1ea02e028c08f5dcd6359f223e0f7e75236f3b579e76426a745e8b34fb
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 41-42, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 70-74, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall23-Q6, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2023f-q6.md
@@ -29,9 +32,8 @@ You are given the following information as at January 1, 2023.
 
 **Valuation data:**
 
-| | | | | Earnings | |
+| Member | Age (years) | Service (years) | Earnings: 2020 | Earnings: 2021 | Earnings: 2022 |
 |---|---|---|---|---|---|
-| Member | Age (years) | Service (years) | 2020 | 2021 | 2022 |
 | A | 49 | 5 | 70,000 | 73,000 | 75,000 |
 | B | 60 | 30 | 90,000 | 95,000 | 98,000 |
 
@@ -127,12 +129,9 @@ Unreduced Age = Age 60 = \$78,117
 
 \$87,001\*.5 + \$78,117 \*.5 = \$82,559
 
-**Age Deferral Ret A. Reduction B. Factor C. Accrued Solvency**
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret301-retfrc-2023f-q6-1.png)
-
-| 50 | 5 | 55 | 20% | 12.07 | 9,010 | 87,001 |
+| Age | Deferral | Ret Age | A. Reduction (4%/yr from 60) | B. Factor (5%) | C. Accrued Pension | Solvency Liability [(1-A) x C x B] |
 |---|---|---|---|---|---|---|
+| 50 | 5 | 55 | 20% | 12.07 | 9,010 | 87,001 |
 | 50 | 6 | 56 | 16% | 11.32 | 9,010 | 85,674 |
 | 50 | 7 | 57 | 12% | 10.60 | 9,010 | 84,045 |
 | 50 | 8 | 58 | 8% | 9.92 | 9,010 | 82,229 |
@@ -173,9 +172,14 @@ Optimal retirement age test required (ages 60-65)
 
 Maximum Value = Unreduced Age = Age 60 = \$912,392
 
-**Age Deferral Ret A. Reduction B. Factor C. Accrued Solvency**
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret301-retfrc-2023f-q6-2.png)
+| Age | Deferral | Ret Age | A. Reduction (4%/yr from 60) | B. Factor (4%) | C. Accrued Pension | Solvency Liability [(1-A) x C x B] |
+|---|---|---|---|---|---|---|
+| 60 | 0 | 60 | 0% | 16.12 | 56,600 | 912,392 |
+| 60 | 1 | 61 | 0% | 15.14 | 56,600 | 856,924 |
+| 60 | 2 | 62 | 0% | 14.20 | 56,600 | 803,720 |
+| 60 | 3 | 63 | 0% | 13.30 | 56,600 | 752,780 |
+| 60 | 4 | 64 | 0% | 12.45 | 56,600 | 704,670 |
+| 60 | 5 | 65 | 0% | 11.63 | 56,600 | 658,258 |
 
 **Time 1 (January 1, 2024) Calculations**
 
@@ -183,9 +187,13 @@ Optimal retirement age test required (ages 61-65)
 
 Maximum Value = Unreduced Age = Age 61 = \$959,812
 
-**Age Deferral Ret A. Reduction B. Factor C. Accrued Solvency**
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret301-retfrc-2023f-q6-3.png)
+| Age | Deferral | Ret Age | A. Reduction (4%/yr from 60) | B. Factor (4%) | C. Accrued Pension | Solvency Liability [(1-A) x C x B] |
+|---|---|---|---|---|---|---|
+| 61 | 0 | 61 | 0% | 15.80 | 60,748 | 959,812 |
+| 61 | 1 | 62 | 0% | 14.82 | 60,748 | 900,279 |
+| 61 | 2 | 63 | 0% | 13.89 | 60,748 | 843,784 |
+| 61 | 3 | 64 | 0% | 12.99 | 60,748 | 789,111 |
+| 61 | 4 | 65 | 0% | 12.14 | 60,748 | 737,476 |
 
 Solvency Incremental Cost at Time 0 (January 1, 2023)
 

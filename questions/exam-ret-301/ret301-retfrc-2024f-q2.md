@@ -11,16 +11,19 @@ session: Fall
 wiki_link:
   - Concepts/Plan+Merger+and+Spin-Off
   - Concepts/Canadian+Pension+Legislation
-  - Concepts/Pension+Regulatory+Policy
   - Concepts/Solvency+Valuation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:27849413d4f306508889483eddee9712e9f80b9b61d373df69c7da2e1d2fc86c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d95343641bb95da9d5edd3e9793d2c913e3c9db1ff752bb6e78810b49858514f
+  sources:
+    - "Exam RET 301 curated past exam questions, p. 81, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 122-125, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall24-Q2, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+    - "O. Reg. 310/13 (Asset Transfers under Sections 79.2, 80 and 81 of the Act), sha256:67fc416365c06c9a438e046662f88d1998b2844b4e7363fd6b64602b2a3d44cf — https://www.ontario.ca/laws/regulation/130310"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2024f-q2.md

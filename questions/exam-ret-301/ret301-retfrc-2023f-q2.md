@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Asset+Valuation+Method
 points: 27
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:798269dc73a4bf6e261c9e7b9a5eab613b1b6d8cea8894cf8368ec09addfa0ec
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:af3679b11781180e69e2ad6ab90e71a8474c9cc877ea15b0f7598bae3a7da9ab
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 107-110, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 169-178, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2023f-q2.md
@@ -178,11 +180,13 @@ Total GC Value of Asset = AVA at 1/1/2022 + Buy-in contract value
 | Insured liabilities | 850,000 | |
 | Total Going Concern Liability | 2,847,116 | |
 
-| Going concern Value of Assets Going concern liabilities: PfAD | 2,102,669 |
+| | |
 |---|---|
-| | 2,711,000 |
-| | 136,116 |
-| Total 2,847,116 Going concern excess/(shortfall) at 1/1/2022 (744,447) | |
+| Going concern Value of Assets | 2,102,669 |
+| Going concern liabilities | 2,711,000 |
+| PfAD | 136,116 |
+| Total | 2,847,116 |
+| Going concern excess/(shortfall) at 1/1/2022 | (744,447) |
 | Going Concern Funded Ratio at 1/1/2022 | 74% |
 
 **Calculate the funded status of the plan on a solvency basis at January 1, 2022**
@@ -199,12 +203,14 @@ Total solvency liability = sum of all liabilities (including insured pensioners)
 
 = \$2,790,100
 
-| Solvency assets Total solvency liability | 1,876,700 |
+| | |
 |---|---|
-| | 2,790,100 |
-| Solvency excess (shortfall) (913,400) | |
+| Solvency assets | 1,876,700 |
+| Total solvency liability | 2,790,100 |
+| Solvency excess (shortfall) | (913,400) |
 | Solvency ratio\* | 71% |
-| \*adding back windup expense in solvency ratio calculation | |
+
+\*adding back windup expense in solvency ratio calculation
 
 ### Examiner Report
 
@@ -241,9 +247,9 @@ Total 2022 special payment = sum of going concern and solvency payments
 
 | 2022 minimum required employer contributions | |
 |---|---|
-| Employer current service cost contributions Special payments | 54,863 |
-| | 30,000 |
-| Total 84,863 | |
+| Employer current service cost contributions | 54,863 |
+| Special payments | 30,000 |
+| Total | 84,863 |
 
 Blended solvency rate\* = [Transfer value discount rate x Active members solvency liability + Annuity purchase discount rate x retired members solvency liability]/ [total liabilities] = [2.1% x 1,242,100 + 3.0% x \$678,000]/[\$1,242,100 + \$678,000]
 
@@ -265,21 +271,21 @@ Reduced Solvency excess/ (shortfall) = Solvency asset – 85% x Solvency liabili
 
 **Existing Special Payments Schedule (from previous valuation schedule)**
 
-| GC PV per annum Solvency PV per Type Start End Monthly amount GC Period Solvency Period (using 5.7%) annum (using 2.42%) | | | | | |
-|---|---|---|---|---|---|
-| GC One | 1/1/2021 12/31/2021 1,800 | - | | - | |
-| GC Two | 1/1/2022 12/31/2031 1,000 | 120 | 60 | 91,907 | 56,496 |
-| Solvency One | 1/1/2022 12/31/2026 1,500 | | 60 | | 84,744 |
-| | | | 120 | 91,907 | 141,239 |
+| Type | Start | End | Monthly amount | GC Period | Solvency Period | GC PV per annum (using 5.7%) | Solvency PV per annum (using 2.42%) |
+|---|---|---|---|---|---|---|---|
+| GC One | 1/1/2021 | 12/31/2021 | 1,800 | - | | - | |
+| GC Two | 1/1/2022 | 12/31/2031 | 1,000 | 120 | 60 | 91,907 | 56,496 |
+| Solvency One | 1/1/2022 | 12/31/2026 | 1,500 | | 60 | | 84,744 |
+| Total | | | | | 120 | 91,907 | 141,239 |
 
 **New Special Payment Schedule**
 
-| Solvency PV per Type Start End Monthly amount GC Period Solvency Period GC PV per annum annum | | | | | | | |
+| Type | Start | End | Monthly amount | GC Period | Solvency Period | GC PV per annum | Solvency PV per annum |
 |---|---|---|---|---|---|---|---|
 | Existing GC | 1/1/2022 | 12/31/2022 | 1,000 | 12 | 12 | 11,647 | 11,846 |
 | New GC | 1/1/2023 | 12/31/2032 | 8,427.74 | 120 | 60 | 732,800 | 464,881 |
 | Solvency One | 1/1/2022 | 1/30/2023 | 1,500 | | 12.3 | | 18,158 |
-| | | | | | | 744,447 | 494,885 |
+| Total | | | | | | 744,447 | 494,885 |
 
 New Going Concern Special payment of \$8,428 was calculated using discount rate of 5.7% per annum (i.e., 0.46% per month) and amortization period of 10 years (i.e., 120 months), taking into account 1-year of existing going concern special payment.
 
@@ -287,8 +293,10 @@ Note that the end period for the existing solvency special payment schedule has 
 
 **New amortization Schedule**
 
-| Type Going concern One Going concern Two | Monthly amortization payment 1,000 8,428 | Date established 12/31/2020 12/31/2021 | Start date 1/1/2022 1/1/2023 | Date of last payment 12/31/2022 12/31/2032 |
+| Type | Monthly amortization payment | Date established | Start date | Date of last payment |
 |---|---|---|---|---|
+| Going concern One | 1,000 | 12/31/2020 | 1/1/2022 | 12/31/2022 |
+| Going concern Two | 8,428 | 12/31/2021 | 1/1/2023 | 12/31/2032 |
 | Going concern Three | - | - | - | - |
 | Solvency One | 1,500 | 12/31/2021 | 1/1/2022 | 1/30/2023 |
 | Solvency Two | - | - | - | - |
@@ -306,7 +314,9 @@ You are asked to complete the January 1, 2023 actuarial valuation based on the i
 
 | | |
 |---|---|
-| Going concern discount rate: Annuity purchase discount rate: Transfer value discount rates: | 6.5% per year 4.9% per year 4.30% per year for 10 years; 4.70% per year thereafter |
+| Going concern discount rate: | 6.5% per year |
+| Annuity purchase discount rate: | 4.9% per year |
+| Transfer value discount rates: | 4.30% per year for 10 years; 4.70% per year thereafter |
 | Actual CPI increase for 2022: | 6.3% |
 
 All other assumptions and methods are unchanged from the prior valuation.
@@ -355,7 +365,7 @@ Calculate the funded status of the plan on going concern and solvency bases at J
 
 Calculation of Final average earning (FAE) and projected pension benefit at each decrement
 
-| Age | Actual earnings/projected earnings at 2.5% Year-2 | Year - 1 | Year - 0 | Final Average Earning (FAE) | Service | Projected pension (1.8%xFAExSvc) |
+| Age | Actual earnings/projected earnings at 2.5%: Year - 2 | Year - 1 | Year - 0 | Final Average Earning (FAE) | Service | Projected pension (1.8%xFAExSvc) |
 |---|---|---|---|---|---|---|
 | 45 | 83,000 | 85,000 | 85,000 | 84,333 | 5 | 7,590 |
 | 50 | 91,536 | 93,824 | 96,170 | 93,843 | 5 | 8,446 |
@@ -375,7 +385,11 @@ Where B(x) is the projected pension calculated above times ERF. ERF = 100% at te
 
 ID1 will be entitled to unreduced pension at age 62 based on plan provision [i.e., retire with 10 or more years of service]
 
-At age 45, indexed factor for deferred pension = 14.44/ [1.065^(65-45)] = 4.0980 At age 50, indexed factor for deferred pension = 14.44/ [1.065^(65-50)] = 5.6147 At age 62/65, ID1 will be entitled to immediate pension.
+At age 45, indexed factor for deferred pension = 14.44/ [1.065^(65-45)] = 4.0980
+
+At age 50, indexed factor for deferred pension = 14.44/ [1.065^(65-50)] = 5.6147
+
+At age 62/65, ID1 will be entitled to immediate pension.
 
 **NC(x) = AL(x) / Svc(x)**
 
@@ -411,9 +425,9 @@ ID1 is under the age of 55 and member's benefit is assumed to be settled by comm
 
 **For ID2 - Calculation of going concern liability and normal cost:**
 
-Similar methodology as above
+Similar methodology as above. Member ID2: current age 63, service 30. Earnings in 2020, 2021 and 2022: 120,000, 140,000, 143,500
 
-| Member ID Current age Service | ID2 63 30 Age | Years to Decrement | 2020 2021 2022 Projected earnings | 120,000 140,000 143,500 Projected pension | ERF | QxT | QxR | tPxV | Factor (indexed) | Factor (non- indexed) | AL (indexed) | AL (non- indexed) | Projected pension (NC) | NC (indexed) | NC (non- indexed) |
+| | Age | Years to Decrement | Projected FAE | Projected pension | ERF | QxT | QxR | tPxV | Factor (indexed) | Factor (non-indexed) | AL (indexed) | AL (non-indexed) | Projected pension (NC) | NC (indexed) | NC (non-indexed) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | EURA | 63 | 0 | 134,500 | 72,630 | 100% | 0% | 0% | 1.0000 | 15.08 | 12.25 | 0 | 0 | 75,051 | 0 | 0 |
 | NRD | 65 | 2 | 147,117 | 79,443 | 100% | 0% | 100% | 0.8817 | 14.44 | 11.85 | 1,011,407 | 829,998 | 82,092 | 33,714 | 27,667 |
@@ -427,9 +441,8 @@ ID2 is entitled to earliest unreduced pension at current age (63), liability is 
 |---|---|---|---|---|---|---|
 | EURA (also Optimal age) | 63 | 134,500 | 0 | 72,630 | 14.53 | 1,055,314 |
 
-| | | |
+| Going concern liabilities | indexed | non-indexed |
 |---|---|---|
-| Going concern funding target Going concern liabilities: | indexed | non-indexed |
 | Subtotal (AL of ID1, ID2, ID3, ID4) | 1,709,590 | 1,407,305 |
 | PfAD (9%\* 1,407,305) | 126,657 | |
 | Insured liabilities (ID5) | 323,977 | |
@@ -485,14 +498,19 @@ Total GC Value of Asset = AVA at 1/1/2023 + Buy-in contract value
 | Insured annuities | 314,563 |
 | Total solvency liability | 2,043,124 |
 
-| Going concern value of assets Going concern liabilities PfAD | 1,541,626 |
+| | |
 |---|---|
-| | 2,033,567 |
-| | 126,657 |
-| Total 2,160,224 Going concern excess/(shortfall) at 1/1/2023 (618,598) | |
-| Solvency assets Total solvency liability | 1,506,726 |
-| | 2,043,124 |
-| Solvency excess (shortfall) (536,398) | |
+| Going concern value of assets | 1,541,626 |
+| Going concern liabilities | 2,033,567 |
+| PfAD | 126,657 |
+| Total | 2,160,224 |
+| Going concern excess/(shortfall) at 1/1/2023 | (618,598) |
+
+| | |
+|---|---|
+| Solvency assets | 1,506,726 |
+| Total solvency liability | 2,043,124 |
+| Solvency excess (shortfall) | (536,398) |
 
 ### Examiner Report
 
@@ -506,16 +524,18 @@ Calculate the minimum required employer contributions for 2023 and the special p
 
 | 2023 employer minimum contribution requirements | |
 |---|---|
-| Employer current service cost contributions Special payments | 47,684 |
-| | 101,133 |
-| Total 148,817 | |
+| Employer current service cost contributions | 47,684 |
+| Special payments | 101,133 |
+| Total | 148,817 |
 
 2023 special payment = 8,427.74 x 12
 
 Amortization schedule:
 
-| Type Going concern One Going concern Two | Monthly amortization payment 8,428 6,241 | Date established 12/31/2020 12/31/2021 | Start date 1/1/2023 1/1/2024 | Date of last payment 12/31/2023 12/31/2033 |
+| Type | Monthly amortization payment | Date established | Start date | Date of last payment |
 |---|---|---|---|---|
+| Going concern One | 8,428 | 12/31/2020 | 1/1/2023 | 12/31/2023 |
+| Going concern Two | 6,241 | 12/31/2021 | 1/1/2024 | 12/31/2033 |
 | Going concern Three | - | - | - | - |
 | Solvency One | | - | - | - |
 | Solvency Two | - | - | - | - |
@@ -548,34 +568,36 @@ From part (c)
 
 | Calculate minimum required contributions | 2023 |
 |---|---|
-| Total Normal Cost PfAD on Non-Indexed CSC (9% x 36,376) Total Employer Current Service Cost Contributions | 44,410 |
-| | 3,274 |
-| | 47,684 |
+| Total Normal Cost | 44,410 |
+| PfAD on Non-Indexed CSC (9% x 36,376) | 3,274 |
+| Total Employer Current Service Cost Contributions | 47,684 |
 
 | Going Concern excess/(shortfall) | (618,598) |
 |---|---|
 | Solvency excess/(shortfall) | (536,398) |
-| Reduced Solvency excess/(shortfall) | |
-| = 1,506,726 - 0.85\* 2,043,124 | (229,930) |
+| Reduced Solvency excess/(shortfall) = 1,506,726 - 0.85\* 2,043,124 | (229,930) |
 
 **Existing GC special payment schedule**
 
-| GC PV per Solvency annum PV (using Monthly Solvency (using 4.52% per Type Start End amount GC Period Period 6.5% p.a.) annum) | | | | | | | |
+| Type | Start | End | Monthly amount | GC Period | Solvency Period | GC PV (using 6.5% p.a.) | Solvency PV (using 4.52% per annum) |
 |---|---|---|---|---|---|---|---|
 | GC One | 1/1/2023 | 12/31/2032 | 8,428 | 120 | 60 | 1,404,926 | 564,834 |
-| | | | | | 60 | 1,404,926 | 564,834 |
+| Total | | | | | 60 | 1,404,926 | 564,834 |
 
 **New special payment schedule**
 
-| Solvency Monthly Solvency GC PV per PV per Type Start End amount GC Period Period annum annum | | | | | | | |
+| Type | Start | End | Monthly amount | GC Period | Solvency Period | GC PV per annum | Solvency PV per annum |
 |---|---|---|---|---|---|---|---|
 | Existing GC | 1/1/2023 | 12/31/2023 | 8,428 | 12 | 12 | 97,757 | 98,749 |
 | New GC | 1/1/2024 | 12/31/2033 | 6,241 | 120 | 60 | 520,434 | 320,876 |
-| | | | | | | 618,191 | 419,625 |
+| Total | | | | | | 618,191 | 419,625 |
 
 New Going Concern Special payment of \$6,241 was calculated using discount rate of 6.5% per annum (i.e., 0.53% per month) and amortization period of 10 years (i.e., 120 months), taking into account 1-year of existing going concern special payment.
 
 No solvency special payment is required based on the reduced solvency shortfall and the existing/new going concern special payments.
+
+> [!note] Editor's note
+> In the existing schedule, \$1,404,926 and \$564,834 are the values of the payments at the end of their terms. The present values are about \$748,440 and \$452,840. The new payment of \$6,241 a month funds \$618,191, not the full shortfall of \$618,598, which needs \$6,246 a month.
 
 ### Examiner Report
 
@@ -593,17 +615,7 @@ Assess the reasonableness of the gain/(loss) analysis completed by your analyst 
 | Retirement | (130,000) |
 | Salary | (10,000) |
 
-Spring 2025 Exam
-
 ### Explanation
-
-| Source | Gain/(loss) amount |
-|---|---|
-| Investment return | 127,000 |
-| Mortality | 500,000 |
-| Inflation | 70,000 |
-| Retirement | (130,000) |
-| Salary | (10,000) |
 
 | Source | Gain/ (Loss) | Actuary's comment |
 |---|---|---|
@@ -624,7 +636,7 @@ Spring 2025 Exam
 | Administration expenses | (45,000) |
 | Expected return | 62,953 |
 | Actual Investment gain | 190,000 |
-| Investment Gain 127,047 | |
+| Investment Gain | 127,047 |
 
 Expected return = MVA 2021.12.31 \* 5.7% + sum of cash flow \* 5.7% /2
 
@@ -647,6 +659,8 @@ Estimated expected liability (ID6) = pben x 12 x annuity x (1+DR) – 6 x pben x
 
 = 492,152
 
+**Inflation**
+
 Inflation loss on the non-insured annuities only
 
 Expected inflation: 2.0%
@@ -657,7 +671,7 @@ Actual inflation: 6.3%
 |---|---|---|---|---|
 | 3 | 1,200 | 1,224 | 1,276 | (9,709) |
 | 4 | 2,500 | 2,550 | 2,658 | (16,370) |
-| | | | Inflation loss (26,079) | |
+| Inflation loss | | | | (26,079) |
 
 **Retirement**
 
@@ -679,7 +693,12 @@ Rough estimate gain/(loss) = 70,209 – 38, 200 = \$32, 009
 |---|---|---|---|---|
 | ID1 | 54,794 | 53,482 | 1,311 | |
 | ID2 | 1,011,407 | 1,011,407 | 0 | none since actual salary increase is 2.5% which is inline with assumptions |
-| | | Salary gain 1,311 | | |
+| Salary gain | | | 1,311 | |
+
+> [!note] Editor's note
+> The answer uses employer contributions of \$84,863 and closing assets of \$1,292,163. The question gives \$85,262 and \$1,292,562. Both differ by \$399, so the investment gain is almost the same.
+>
+> The inflation line expects 2.0%, but the valuation assumes 1.8%. With 1.8%, the inflation loss is about \$27,290. It is still a small loss.
 
 ### Examiner Report
 

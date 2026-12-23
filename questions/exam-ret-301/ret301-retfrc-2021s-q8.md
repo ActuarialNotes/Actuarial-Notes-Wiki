@@ -14,13 +14,18 @@ wiki_link:
   - Concepts/Plan+Member+Rights
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e7ef0cf92836ef7568c0e61f4105db2c9af1dfd2b8c6a16173de28af4f659d9d
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:484aaa7d710d24b0d9da62ac98d4f28010be6852f1d46ec88a22f4b6eebe4833
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 23-25, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 47-49, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Spring21-Q8, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+    - "CIA Standards of Practice (effective April 1, 2026), s. 3540.06, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "CIA Final Standards, Changes to Section 3500 (document 221103, September 2021), p. 2, para. 3540.06, effective February 1, 2022, sha256:7be81071d7ce1f26bfec33e0e1fa34342d7610bcd02358ab4a94041fa7c07fb3 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35909&fid=16237"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2021s-q8.md
 ---
@@ -29,8 +34,9 @@ You are given the following information for a member terminating from a single-e
 
 **Member data:**
 
-| Date of birth Date of termination | January 1, 1966 January 1, 2021 |
+| Date of birth | January 1, 1966 |
 |---|---|
+| Date of termination | January 1, 2021 |
 | Pensionable service (years) | 10 |
 | Eligibility service (years) | 11 |
 | Accrued benefit | \$ 25,000 |
@@ -42,7 +48,7 @@ You are given the following information for a member terminating from a single-e
 | Normal retirement benefit | 1.5% times the sum of earnings for each year of pensionable service |
 | Eligibility for early retirement | Age 55 |
 | Early retirement benefit | Unreduced with 80 age-plus-service points (service based on Eligibility service); otherwise 2% per year from age 65 |
-| Termination benefit | Deferred pension starting at age 65 Payable from age 55 in accordance with the Early retirement benefit |
+| Termination benefit | Deferred pension starting at age 65. Payable from age 55 in accordance with the Early retirement benefit |
 | Portability | Participants may choose a lump-sum commuted value in lieu of an immediate or deferred pension at all ages |
 | Cost-of-living adjustments | 50% of CPI, pre- and post-retirement |
 
@@ -98,7 +104,9 @@ CS10+ = (Canada Long-term corporate bond index yield, annualized) – (Canada Lo
 
 - Calculate the spreads:
 
-s1-10 = (0.667 \* PS1-10) + (0.333 \* CS1-10) = 0.667\*0.54%+1.31%\*0.333) = 0.79% s10+ = (0.667 \* PS10+) + (0.333 \* CS10+) = 0.667\*0.79%+1.65%\*0.333) = 1.08%
+s1-10 = (0.667 \* PS1-10) + (0.333 \* CS1-10) = 0.667\*0.54%+1.31%\*0.333) = 0.79%
+
+s10+ = (0.667 \* PS10+) + (0.333 \* CS10+) = 0.667\*0.79%+1.65%\*0.333) = 1.08%
 
 - Calculate the non-indexed rates:
 
@@ -117,6 +125,9 @@ c10+ = (1+iL + 0.5 \* (iL – i7)) /(1+rL + 0.5 \* (rL – r7)) – 1 = 1.37%
 i50%(1-10) = (1+ i1-10)/(1+ 0.5\*c1-10)-1 = 1.80% (rounded)
 
 i50%(10+) = (1+ i10+)/(1+ 0.5\*c10+)-1 = 2.10% (rounded)
+
+> [!note] Editor's note
+> The formula for the seven-year real rate has changed. For commuted values from February 1, 2022, the CIA's Standards of Practice, 3540.06, use $r_7 = (1 + r_L)(1 + i_7)/(1 + i_L) - 1$. The answer was right at its sitting.
 
 ### Examiner Report
 
@@ -139,11 +150,7 @@ Calculate the commuted value at the member's date of termination assuming the me
 
 ### Explanation
 
-Grow-In (Involuntary Term) No Grow-In
-
-Annuity
-
-| | Factor | Points | Reduction Reduced Factor | | Points | Reduction Reduced Factor | |
+|  | Annuity Factor | Grow-In (Involuntary Term): Points | Grow-In: Reduction | Grow-In: Reduced Factor | No Grow-In: Points | No Grow-In: Reduction | No Grow-In: Reduced Factor |
 |---|---|---|---|---|---|---|---|
 | Immediate | 23.9 | 66 | 0.8 | 19.1 | 66 | 0.8 | 19.1 |
 | Deferred to 56 | 22.9 | 68 | 0.82 | 18.8 | 67 | 0.82 | 18.8 |

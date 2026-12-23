@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Plan+Amendment
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dc6297f5aa8b951e8e05ea439839fbd21957bc8531230530601a0c409052051d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7af6f8fd7fade74a9cb087b869fed0a2a515465d1f26e663c3ff9b846b2db8c7
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 58-59, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 86-89, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2024f-q7.md
@@ -41,8 +43,9 @@ Actuarial Assumptions & Methods
 
 We have adjusted the actuarial assumptions from the most recent actuarial valuation report. The assumption changes that had a material impact on the results are:
 
-| Retirement age | Valuation – January 1, 2023 50% at 63, 50% at 65 | Costing – January 1, 2024 100% at 65 |
+| | Valuation – January 1, 2023 | Costing – January 1, 2024 |
 |---|---|---|
+| Retirement age | 50% at 63, 50% at 65 | 100% at 65 |
 | Discount rate | 5.5% | 6.0% |
 
 Results
@@ -103,8 +106,8 @@ Recommend a course of action to address the non-compliance. Justify your answer.
   - After this initial conversation, if it is determined that there is rationale for their actions (for example, there is a supporting document with the missing information and the assumptions used are reasonable), no further action is necessary.
   - If the prior actuary admits to the noncompliance and rectifies the problem, the affected work must be corrected, users of the work must be notified, and the consequences of that notification must be resolved.
   - The noncompliance is not resolved if any of the following takes place:
-- The prior actuary in apparent noncompliance did not agree to a discussion;
-- The discussion did not result in an agreement as to whether a noncompliance has taken place; or
-- There was agreement that noncompliance has taken place, but no corrective action was taken as a result.
+    - The prior actuary in apparent noncompliance did not agree to a discussion;
+    - The discussion did not result in an agreement as to whether a noncompliance has taken place; or
+    - There was agreement that noncompliance has taken place, but no corrective action was taken as a result.
   - If there is no resolution, the member is obliged to report the noncompliance to the Canadian Institute of Actuaries Committee on Professional Conduct (CPC).
   - A member of the CIA can ask questions to a member of the CIA in confidence if the interpretation or application of the standards is not immediately clear

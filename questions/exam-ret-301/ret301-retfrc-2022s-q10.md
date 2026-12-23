@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ae6f878b96ff958daebffafa5c96c988dcf06f320fec26d89466d7c7f11e50ad
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d399e51a3ced8817185b2846fb7cc671760bf6ac54ac50f941fa84ba60556dde
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 8-9, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 15-16, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2022s-q10.md
@@ -68,6 +70,9 @@ Describe the considerations for using the annuity quote from September 30, 2021 
   - The date should coincide with the valuation date, which it does not.
   - If the date does not coincide, it should be within six (6) months before or after the valuation date. The previous annuity quote as at September 30, 2020 is no longer valid, given it is over 6 months old.
 - Must consider if circumstances have changed significantly between the valuation date and the quotation date.
+
+> [!note] Editor's note
+> The question dates the previous annuity quote September 30, 2021, not September 30, 2020.
 
 ### Examiner Report
 

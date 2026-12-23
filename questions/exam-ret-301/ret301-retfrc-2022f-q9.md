@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a30659282054881bf08d2383b965bb0e6632c041fa5452d9cda1951c64f1331b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:072e296846f7eae386bbb8e32dc548fa6e7de059efbef1c3318e2747eea1ab18
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 12-13, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 28-30, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2022f-q9.md
@@ -96,6 +98,9 @@ Possible Solution 2: Assuming Active Management with extra expense from active m
 | Additional Fees due to active management | -0.03% |
 | Diversification and rebalancing | 0.20% |
 | Total | 3.30% |
+
+> [!note] Editor's note
+> Both solutions count the risk-free rate twice. The question gives total expected returns, which already include it, and weighted by the new target mix they come to 2.28%. Adding 0.96% to that counts it again. The rates should be 2.28% - 0.10% - 0.24% + 0.20% = 2.14% in solution 1, and 2.34% in solution 2.
 
 ### Examiner Report
 

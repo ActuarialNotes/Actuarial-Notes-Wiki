@@ -38,7 +38,7 @@
     { "page": "Exam INV-201 (SOA).md", "exam_id": "INV-201", "wiki_id": "inv-201", "progress_key": "FSA-INV201", "body": "SOA", "bank": "exam-inv-201", "status": "development" },
     { "page": "Exam RET-101 (SOA).md", "exam_id": "RET-101", "wiki_id": "ret-101", "progress_key": "FSA-RET101", "body": "SOA", "bank": "exam-ret-101", "status": "beta" },
     { "page": "Exam RET-201 (SOA).md", "exam_id": "RET-201", "wiki_id": "ret-201", "progress_key": "FSA-RET201", "body": "SOA", "bank": "exam-ret-201", "status": "beta" },
-    { "page": "Exam RET-301 (SOA).md", "exam_id": "RET-301", "wiki_id": "ret-301", "progress_key": "FSA-RET301", "body": "SOA", "bank": "exam-ret-301", "status": "development" },
+    { "page": "Exam RET-301 (SOA).md", "exam_id": "RET-301", "wiki_id": "ret-301", "progress_key": "FSA-RET301", "body": "SOA", "bank": "exam-ret-301", "status": "beta" },
     { "page": "DMAC (SOA).md", "exam_id": "DMAC", "wiki_id": "dmac-1", "progress_key": "FSA-DMAC", "body": "SOA", "bank": null, "status": "development", "weighted": false },
     { "page": "FAC (SOA).md", "exam_id": "FAC", "wiki_id": "fac-1", "progress_key": "FSA-FAC", "body": "SOA", "bank": null, "status": "development", "weighted": false },
     { "page": "Exam MAS-I (CAS).md",  "exam_id": "MAS-I",  "wiki_id": "mas-i",  "progress_key": "MAS-I",  "body": "CAS", "bank": "exam-mas-i",  "status": "beta" },

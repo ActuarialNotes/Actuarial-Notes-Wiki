@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Plan+Member+Rights
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d79570d1ff465b2b688ea7f29ae4f5bbf191ebb87146e022917f3f2107f8089f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:57ec7070221eefc47195d683a70f2d08d9e3d59bcba6c1adca69d414e5e1eb43
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 26-28, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 50-54, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall21-Q2, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2021f-q2.md
@@ -92,53 +95,6 @@ Show all work.
 
 ### Explanation
 
-The model solution answers the parts together, under part (d).
-
-### Examiner Report
-
-Commentary listed underneath question component.
-
-Most candidates performed well on this question. Many candidates failed to receive full marks due to one or more of the following.
-
-- Failing to annualize the semi-annual published rates
-- Failing to recognize the one-month lag required by the standard
-- Incorrectly calculating the spread on provincial and federal bonds – in many cases a spread was not calculated, and the candidate used one of the provincial or federal bond rates in place of the spread
-- Final rates were not rounded
-
-Most candidates performed well on this question, recognizing that members 1 and 2 are not eligible for grow-in (voluntary termination) or bridge benefits, and the result of the CV retirement assumption is age 65.
-
-Most candidates performed well on this question, recognizing that member 1 did not meet grow-in eligibility and member 2 did meet the 55 point grow-in eligibility requirement.
-
-Candidates did not perform as well in this section of the question. In particular, many candidates could only identify some points related to CV calculations differences under a target benefit plan.
-
-## Part b (3 points)
-
-Calculate the commuted value for each active member assuming they voluntarily terminated employment on January 1, 2022.
-
-Show all work.
-
-### Explanation
-
-The model solution answers the parts together, under part (d).
-
-## Part c (3 points)
-
-Calculate the commuted value for each active member assuming the plan was wound up on January 1, 2022.
-
-Show all work.
-
-### Explanation
-
-The model solution answers the parts together, under part (d).
-
-## Part d (2 points)
-
-Describe how the calculation of the commuted value would differ if the plan were a target benefit plan in accordance with the Canadian Institute of Actuaries' Standards of Practice.
-
-### Explanation
-
-(i) Calculate the discount rates applicable to commuted value calculations for terminations in January 2022.
-
 Candidate is expected to show the following to get full points:
 
 - Annualize published figures (from December rates): (1+i/2)^2-1
@@ -155,21 +111,13 @@ Candidate is expected to show the following to get full points:
 
 - Calculate spread components:
 
-$\mathrm{PS}_{1-10}$ = (FTSE Canada Mid-term Provincial bond index yield, annualized - FTSE Canada Mid-term
+$\mathrm{PS}_{1-10}$ = (FTSE Canada Mid-term Provincial bond index yield, annualized - FTSE Canada Mid-term Federal non-agency bond index yield, annualized) = 0.49210%
 
-Federal non-agency bond index yield, annualized) = 0.49210%
+$\mathrm{CS}_{1-10}$ = (FTSE Canada Mid-term Corporate bond index yield, annualized - FTSE Canada Mid-term Federal non-agency bond index yield, annualized) = 1.23655%
 
-$\mathrm{CS}_{1-10}$ = (FTSE Canada Mid-term Corporate bond index yield, annualized - FTSE Canada Mid-term
+$\mathrm{PS}_{10+}$ = (FTSE Canada Long-term Provincial bond index yield, annualized - FTSE Canada Long-term Federal non-agency bond index yield, annualized) = 0.89294%
 
-Federal non-agency bond index yield, annualized) = 1.23655%
-
-$\mathrm{PS}_{10+}$ = (FTSE Canada Long-term Provincial bond index yield, annualized - FTSE Canada Long-term
-
-Federal non-agency bond index yield, annualized) = 0.89294%
-
-$\mathrm{CS}_{10+}$ = (FTSE Canada Long-term Corporate bond index yield, annualized - FTSE Canada Long-term
-
-Federal non-agency bond index yield, annualized) = 1.77155%
+$\mathrm{CS}_{10+}$ = (FTSE Canada Long-term Corporate bond index yield, annualized - FTSE Canada Long-term Federal non-agency bond index yield, annualized) = 1.77155%
 
 - Calculate spreads:
 
@@ -185,31 +133,45 @@ $i_{1-10}$ = $i_{7}$ + $S_{1-10}$ = 1.22058% (1.20% rounded)
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret301-retfrc-2021f-q2-1.png)
 
-(ii) Calculate the commuted value for each active member assuming they voluntarily terminated employment on January 1, 2022.
+### Examiner Report
 
-Member 1 2
+Commentary listed underneath question component.
 
-FAE = (\$85,000 + \$79,000 + \$75,000) / 3 = (\$102,000 + \$100,000 + \$97,500) / 3
+Most candidates performed well on this question. Many candidates failed to receive full marks due to one or more of the following.
 
-= \$79,666.67 = \$99,833.33
+- Failing to annualize the semi-annual published rates
+- Failing to recognize the one-month lag required by the standard
+- Incorrectly calculating the spread on provincial and federal bonds – in many cases a spread was not calculated, and the candidate used one of the provincial or federal bond rates in place of the spread
+- Final rates were not rounded
 
-Benefit = 1.25% x FAS x Years of service = 1.25% x FAS x Years of service
+## Part b (3 points)
 
-= 1.25% x 79,666,67 x 9 years = 1.25% x 99,833,33 x 11 years
+Calculate the commuted value for each active member assuming they voluntarily terminated employment on January 1, 2022.
 
-= \$8,962.50 = \$13,727.08
+Show all work.
 
-Best Age 65 65
+### Explanation
 
-EURA 65 65
+| | Member 1 | Member 2 |
+|---|---|---|
+| FAE | (\$85,000 + \$79,000 + \$75,000) / 3 = \$79,666.67 | (\$102,000 + \$100,000 + \$97,500) / 3 = \$99,833.33 |
+| Benefit | 1.25% x FAS x Years of service = 1.25% x 79,666.67 x 9 years = \$8,962.50 | 1.25% x FAS x Years of service = 1.25% x 99,833.33 x 11 years = \$13,727.08 |
+| Best Age | 65 | 65 |
+| EURA | 65 | 65 |
+| Factor | 8.7 | 11.3 |
+| CV | (8.7 x \$8,962.50 x 1.0) = \$77,973.75 | (11.3 x \$13,727.08 x 1.0) = \$155,116.04 |
 
-Factor 8.7 11.3
+### Examiner Report
 
-CV = (8.7 x \$8,962.50 x 1.0) = (11.3 x \$13,727.08 x 1.0)
+Most candidates performed well on this question, recognizing that members 1 and 2 are not eligible for grow-in (voluntary termination) or bridge benefits, and the result of the CV retirement assumption is age 65.
 
-= \$77,973.75 = \$155,116.04
+## Part c (3 points)
 
-(iii) Calculate the commuted value for each active member assuming the plan was wound up on January 1, 2022.
+Calculate the commuted value for each active member assuming the plan was wound up on January 1, 2022.
+
+Show all work.
+
+### Explanation
 
 Determining grow-in eligibility: Age + service greater than 55 points
 
@@ -241,7 +203,18 @@ Member 2 retirement assumption:
 
 Member 2 CV = 0.5 x \$215,858.39 + 0.5 x \$200,415.42 = 208,136.90
 
-(iv) Describe how the calculation of the commuted value would differ if the plan were a target benefit plan in accordance with the Canadian Institute of Actuaries' Standards of Practice.
+> [!note] Editor's note
+> For Member 1, the unchanged commuted value of \$77,973.75 is in part b, not part a.
+
+### Examiner Report
+
+Most candidates performed well on this question, recognizing that member 1 did not meet grow-in eligibility and member 2 did meet the 55 point grow-in eligibility requirement.
+
+## Part d (2 points)
+
+Describe how the calculation of the commuted value would differ if the plan were a target benefit plan in accordance with the Canadian Institute of Actuaries' Standards of Practice.
+
+### Explanation
 
 - CVs are calculated using the same going concern assumptions as used in the latest actuarial valuation report or cost certificate filed with applicable pension legislator.
 - Going concern assumptions used for the CV calculations would not include any margins or provisions for adverse deviations unless required by applicable legislation or terms of the plan.
@@ -250,3 +223,7 @@ Member 2 CV = 0.5 x \$215,858.39 + 0.5 x \$200,415.42 = 208,136.90
 - Mortality assumption appropriate for overall plan membership and would not vary for different subsets of plan population (other than age and gender).
 - When calculating the CV of a deferred pension, assumptions used would be assumptions that are appropriate for purposes of performing actuarial valuation only for deferred pensioners of the plan (e.g., assumed retirement age of deferreds).
 - May be adjusted to reflect funded status of the pension plan only as required by applicable legislation or by the terms of the plan.
+
+### Examiner Report
+
+Candidates did not perform as well in this section of the question. In particular, many candidates could only identify some points related to CV calculations differences under a target benefit plan.

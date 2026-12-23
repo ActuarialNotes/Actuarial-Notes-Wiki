@@ -12,14 +12,19 @@ wiki_link:
   - Concepts/Income+Tax+Act
   - Concepts/Plan+Termination
   - Concepts/Registered+Retirement+Savings+Plan
+  - Concepts/Registered+Pension+Plan
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cf0306747e17798071f75fdeef30f007edd998f6cf10aab365db7b52f312ad81
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6ca17a42eaf908e648f4d82fee2247edba4a3d64dfa3bdc88f7df84180457193
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 65-66, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 96-99, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall20-Q11, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+    - "Income Tax Act (Canada), s. 147(5.1), consolidation current to November 12, 2026, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2020f-q11.md
@@ -64,7 +69,9 @@ Show all work.
 
 General Formula = (9 x benefit entitlement) - \$600
 
-Benefit Entitlement = Accrued Pension as plan is a career average earnings Must annualize earnings:
+Benefit Entitlement = Accrued Pension as plan is a career average earnings
+
+Must annualize earnings:
 
 $S_{2020}^{A}$ = \$104,000 /0.75 = \$138,667
 
@@ -106,7 +113,9 @@ $\mathrm{AP}_{2020}^{A}$ = \$1,859.88
 
 $\mathrm{AP}_{2020}^{B}$ = \$2,319.17
 
-2. Calculate the total accrued pension as of September 30, 2020 $\mathrm{AP}_{\mathrm{Tot}}^{A}$ = \$1,859.88 + \$72,405 = \$74,264.88
+2. Calculate the total accrued pension as of September 30, 2020
+
+$\mathrm{AP}_{\mathrm{Tot}}^{A}$ = \$1,859.88 + \$72,405 = \$74,264.88
 
 $\mathrm{AP}_{\mathrm{Tot}}^{B}$ = \$2,319.17 + \$59,455 = \$61,774.17
 
@@ -144,8 +153,8 @@ Show all work.
 | | Member | A | B |
 |---|---|---|---|
 | 1 | RRSP Deduction Limit for 2020 | \$6,400 | \$8,600 |
-| 2 | Minus: Allowable RRSP Contributions Deduction for $2020^{2}$ | \$2,000 | \$0 |
-| 3 | Plus: 18% of 2020 Earned Income up to a Maximum of \$27,$830^{3}$ | \$25,380 | \$27,830 |
+| 2 | Minus: Allowable RRSP Contributions Deduction for 2020 (note 2) | \$2,000 | \$0 |
+| 3 | Plus: 18% of 2020 Earned Income up to a Maximum of \$27,830 (note 3) | \$25,380 | \$27,830 |
 | 4 | Minus: 2020 Pension Adjustment | \$16,139 | \$20,272 |
 | 5 | Minus: 2020 Net Past Service Pension Adjustment | \$0 | \$0 |
 | 6 | Plus: 2020 Pension Adjustment Reversal | \$0 | \$0 |
@@ -163,7 +172,9 @@ B: 2020 earnings = 46,000 + 128,000 = 174,000
 
 =>Min (\$27,830 ; \$174,000 x 18%) = \$27,830
 
-5: Assumed to be \$0 6: Assumed to be \$0 since members aged 62 and 66 PAR would normally be NIL.
+5: Assumed to be \$0
+
+6: Assumed to be \$0 since members aged 62 and 66 PAR would normally be NIL.
 
 Younger members would have been subject to a PAR. If Plan was underfunded and benefits were reduced, it would also have triggered a PAR.
 
@@ -225,6 +236,9 @@ B: Min (\$27,830 ; \$16,158) = \$16,158
 A: Min (\$14,265 ; 9% x 144,000) = \$12,960
 
 B: Min (\$14,265 ; 9% x 177,000) = \$14,265
+
+> [!note] Editor's note
+> In (iii), the 9% limit is wrong. The Income Tax Act, 147(5.1)(a), limits the contribution to the lesser of half the money purchase limit and 18% of pay. For Member A that is the lesser of \$14,265 and \$25,920, so the limit is \$14,265, not \$12,960. Member B's answer doesn't change.
 
 ### Examiner Report
 

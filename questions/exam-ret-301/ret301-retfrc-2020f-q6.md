@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Optional+Form+of+Payment
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e64960d7976b1b4bfcaf8e8fe48f4c8f3d96deb173ae0f305441c2fae0f847af
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5b7da1944551cc0eff48248c6c8b7b296d4cb9385e2dc4e7ae2f2845367d3c85
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 61-62, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 90-92, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall20-Q6, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2020f-q6.md
 ---
@@ -43,8 +46,12 @@ You are given:
 
 The following two plan members are retiring effective January 1, 2021:
 
-| Member Age Spouse's Age Credited Service Continuous Service | A 59 years Not Applicable 8 years 11 years | B 59 years 56 years 29 years 29 years |
+| Member | A | B |
 |---|---|---|
+| Age | 59 years | 59 years |
+| Spouse's Age | Not Applicable | 56 years |
+| Credited Service | 8 years | 29 years |
+| Continuous Service | 11 years | 29 years |
 | 2020 Pensionable Earnings | \$240,000 | \$300,000 |
 | 2019 Pensionable Earnings | \$250,000 | \$275,000 |
 | 2018 Pensionable Earnings | \$230,000 | \$260,000 |
@@ -69,9 +76,7 @@ Pension payable Member A
 
 Life-time Retirement Benefit (LRB):
 
-LRB no cap = 1.5% \* FAE3 \* credited service \* Plan ERF = 1.5% \* (240,000+250,000+230,000)/3 \* 8 \*
-
-(1-.04\*3) = \$25,344 per annum or \$2,112 per month
+LRB no cap = 1.5% \* FAE3 \* credited service \* Plan ERF = 1.5% \* (240,000+250,000+230,000)/3 \* 8 \* (1-.04\*3) = \$25,344 per annum or \$2,112 per month
 
 Age when 80 points = 59 + (80 – (59+11))/2 = 64
 
@@ -118,7 +123,9 @@ Specific commentary on each part is provided separately.
 Candidates did every well on part (a). Some minor errors were noticed in some candidates' papers, for example:
 
 - For the "30, 60, 80" ITA reduction, some candidates used credited service to calculate the date when 30 years is reached, but this should be based on continuous service
-- For the maximum bridge calculation, some candidates missed the 10 years of credited service adjustment or forgot the reduction for pre-age 60 However, these were relatively small errors and candidates were not penalized for subsequent calculations that relied on these intermediate calculations.
+- For the maximum bridge calculation, some candidates missed the 10 years of credited service adjustment or forgot the reduction for pre-age 60
+
+However, these were relatively small errors and candidates were not penalized for subsequent calculations that relied on these intermediate calculations.
 
 ## Part b (5 points)
 
@@ -143,9 +150,7 @@ Pension payable Member B
 
 Life-time Retirement Benefit (LRB):
 
-LRB no cap = 1.5% \* FAE3 \* credited service \* Plan ERF = 1.5% \* (300,000+275,000+260,000)/3 \* 29 \*
-
-(1-.04\*3) = \$106,546 per annum or \$8,878.83 per month
+LRB no cap = 1.5% \* FAE3 \* credited service \* Plan ERF = 1.5% \* (300,000+275,000+260,000)/3 \* 29 \* (1-.04\*3) = \$106,546 per annum or \$8,878.83 per month
 
 LRB payable in JS100% before ITA maximum = 8,873.83 \* Life Only Factor / JS100% Factor
 
@@ -161,13 +166,9 @@ Maximum ITA LRB = \$3,130.22 \* 29 = \$90,776.38 or \$7,564.70 per month
 
 Maximum Form of Pension payable under ITA is JS66.67% guaranteed 5 years
 
-Maximum Value of Pension under ITA = ITA Max \* Maximum Form of Pension = \$3,130.22 \* 29 \*
+Maximum Value of Pension under ITA = ITA Max \* Maximum Form of Pension = \$3,130.22 \* 29 \* 16.981 = \$1,541,473.
 
-16.981 = \$1,541,473.
-
-ITA Max pension payable under JS100% = Maximum Value Pension Payable under ITA/JS100% Factor =
-
-\$1,541,473.71/17.851 = \$86,352.23 per annum or \$7,196.02 per month
+ITA Max pension payable under JS100% = Maximum Value Pension Payable under ITA/JS100% Factor = \$1,541,473.71/17.851 = \$86,352.23 per annum or \$7,196.02 per month
 
 LRB payable to member B is \$7,196.02 per month
 

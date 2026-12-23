@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/Income+Tax+Act
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2dda8e7a8e019f95194d16c54acc4d4a7329f231b4e529bc4872ec528cca025e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cde680e911bedf017c2c97ca10e87b9c016be69a11dabb1c3148ff7d842804c6
+  sources:
+    - "Exam RET 301 curated past exam questions, p. 71, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 107-109, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall21-Q9, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+    - "Income Tax Regulations (C.R.C., c. 945), s. 8301(6)(a), consolidation current to November 12, 2026, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2021f-q9.md
@@ -152,6 +156,9 @@ ITA Maximum Accrual = \$3,245.56 x 0.1667= 541.03
 2021 PA = 9 x min (\$50, \$541.03) – 600 = -\$150
 
 Since calculated PA is negative, 2021 PA = \$0
+
+> [!note] Editor's note
+> For Member A, the answer takes off the \$600 offset twice. Both periods were with the same employer, so it applies once. The total is 9 × (\$1,622.78 + \$811.39) - \$600 = \$21,308, not \$20,708. Member C had two employers, so two offsets are right there.
 
 ### Examiner Report
 

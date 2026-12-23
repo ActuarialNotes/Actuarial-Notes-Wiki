@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Funding+Rule
 points: 22
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b28fd670141db3f739242a1ecf110d17ae6d1e7a211adacfdf3c9e6fbabe2141
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c6129fbac371784d2cc23d57a1350838417036e93d0a1b8c13e6dc7783fe2abe
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 51-55, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 81-83, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tabs FRC-Fall24-Q3, FRC-Fall24-Q3Ans, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2024f-q3.md
@@ -97,7 +100,111 @@ Calculate the funded status of the plan on going concern, solvency, and hypothet
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx), tab *FRC-Fall24-Q3Ans*.
+From the SOA's workbook, tab *FRC-Fall24-Q3Ans*:
+
+| Going concern | |
+|---|---|
+| Actuarial value of assets | \$1,888,770 |
+| Going concern liabilities: actives | \$348,351 |
+| Going concern liabilities: deferred | \$262,607 |
+| Going concern liabilities: pensioners | \$673,100 |
+| Subtotal | \$1,284,058 |
+| PfAD | \$117,974 |
+| Total | \$1,402,031 |
+| Funding excess (shortfall) | \$486,739 |
+
+| | Solvency | Hypothetical wind-up |
+|---|---|---|
+| Assets | \$1,788,770 | \$1,788,770 |
+| Liabilities: actives | \$257,921 | \$378,798 |
+| Liabilities: deferred | \$249,900 | \$323,400 |
+| Liabilities: pensioners | \$625,400 | \$826,800 |
+| Liabilities: total | \$1,133,221 | \$1,528,998 |
+| Excess (shortfall) | \$655,549 | \$259,772 |
+| Solvency ratio / transfer ratio | 1.67 | 1.24 |
+
+**Working: liabilities by member**
+
+| Member | GC AL, indexed | GC AL, non-indexed | Normal cost, indexed | Normal cost, non-indexed | Wind-up (indexed) | Solvency (non-indexed) |
+|---|---|---|---|---|---|---|
+| ID1 | \$194,681 | \$157,754 | \$16,223 | \$13,146 | \$208,376 | \$127,801 |
+| ID2 | \$153,670 | \$126,374 | \$21,953 | \$18,053 | \$170,422 | \$130,120 |
+| ID3 | \$262,607 | \$215,959 | | | \$323,400 | \$249,900 |
+| ID4 | \$673,100 | \$572,400 | | | \$826,800 | \$625,400 |
+| Total | \$1,284,058 | \$1,072,487 | \$38,176 | \$31,200 | \$1,528,998 | \$1,133,221 |
+
+| PfAD component | |
+|---|---|
+| 1 | 5.00% |
+| 2 | 6.00% |
+| 3 | 0.00% |
+| PfAD | 11.00% |
+
+**Member ID1, going concern**
+
+| Age | Accrued benefit | Decrement | Survival (l_x) | Annuity factor at the pension start, indexed | Annuity factor, non-indexed | AL, indexed | AL, non-indexed |
+|---|---|---|---|---|---|---|---|
+| 43 | \$17,080 | Termination 5% | 1.0000 | deferred to 65 | deferred to 65 | \$4,437 | \$3,649 |
+| 44 | \$17,708 | Termination 5% | 0.9500 | deferred to 65 | deferred to 65 | \$4,371 | \$3,594 |
+| 62 | \$33,169 | Retirement 65% | 0.9025 | 16.3 | 13.1 | \$125,513 | \$100,872 |
+| 65 | \$36,775 | Retirement 100% | 0.3159 | 15.2 | 12.5 | \$60,360 | \$49,638 |
+| Total | | | | | | \$194,681 | \$157,754 |
+| Normal cost | | | | | | \$16,223 | \$13,146 |
+
+**Member ID2, going concern**
+
+| Age | Accrued benefit | Decrement | Survival (l_x) | AL, indexed | AL, non-indexed |
+|---|---|---|---|---|---|
+| 62 | \$12,430 | Retirement 65%, actuarially equivalent (AE) to 65 | 1.0000 | \$96,224 | \$79,132 |
+| 65 | \$13,781 | Retirement 100% | 0.3500 | \$57,446 | \$47,242 |
+| Total | | | | \$153,670 | \$126,374 |
+| Normal cost | | | | \$21,953 | \$18,053 |
+
+**Members ID3 and ID4**
+
+| Member | Age | Benefit | GC factor, indexed | GC factor, non-indexed | Deferred to 65 | Wind-up factor, indexed | Solvency factor, non-indexed |
+|---|---|---|---|---|---|---|---|
+| ID3 | 61 | \$21,000 | 15.2 | 12.5 | 0.8227 | 15.4 | 11.9 |
+| ID4 | 75 | \$53,000 | 12.7 | 10.8 | | 15.6 | 11.8 |
+
+**Member ID1, solvency and hypothetical wind-up** (grow-in: yes, 55 points; 20 years of service at age 51)
+
+| Age | ERF | Reduced benefit | Factor, indexed | Factor, non-indexed | AL, indexed | AL, non-indexed |
+|---|---|---|---|---|---|---|
+| 55 | 75% | \$12,810 | 15.3 | 10.0 | \$195,993 | \$128,100 |
+| 56 | 80% | \$13,664 | 14.7 | 9.4 | \$200,861 | \$128,442 |
+| 57 | 85% | \$14,518 | 14.0 | 8.9 | \$203,252 | \$129,210 |
+| 58 | 90% | \$15,372 | 13.4 | 8.4 | \$205,985 | \$129,125 |
+| 59 | 95% | \$16,226 | 12.8 | 7.9 | \$207,693 | \$128,185 |
+| 60 | 100% | \$17,080 | 12.2 | 7.4 | \$208,376 | \$126,392 |
+| 61 | 100% | \$17,080 | 11.6 | 7.0 | \$198,128 | \$119,560 |
+| 62 | 100% | \$17,080 | 11.0 | 6.6 | \$187,880 | \$112,728 |
+| 63 | 100% | \$17,080 | 10.5 | 6.2 | \$179,340 | \$105,896 |
+| 64 | 100% | \$17,080 | 10.0 | 5.8 | \$170,800 | \$99,064 |
+| 65 | 100% | \$17,080 | 9.5 | 5.5 | \$162,260 | \$93,940 |
+
+| | Wind-up | Solvency |
+|---|---|---|
+| Optimal value | \$208,376 | \$129,210 |
+| Earliest unreduced (age 60) | \$208,376 | \$126,392 |
+| Liability | \$208,376 | \$127,801 |
+
+Used age 60 based on reduction formula. For candidates using age 62 based on plan provision, marks will not be deducted as a result.
+
+**Member ID2, solvency and hypothetical wind-up**
+
+Member has less than 20 years of service, only eligible for early retirement deferred to 65 benefit or pension benefit will be reduced based on actuarial equivalent factor and hence, CV will be the same at all ages.
+
+| Age | Service | Accrued benefit | Annuity, indexed | Annuity, non-indexed | CV, indexed | CV, non-indexed |
+|---|---|---|---|---|---|---|
+| 60 | 7 | \$11,515 | 19.0 | 15.5 | \$170,422 | \$130,120 |
+| 61 | 8 | \$11,515 | 18.1 | 14.6 | \$170,422 | \$130,120 |
+| 62 | 9 | \$11,515 | 17.2 | 13.7 | \$170,422 | \$130,120 |
+| 63 | 10 | \$11,515 | 16.4 | 12.9 | \$170,422 | \$130,120 |
+| 64 | 11 | \$11,515 | 15.6 | 12.1 | \$170,422 | \$130,120 |
+| 65 | 12 | \$11,515 | 14.8 | 11.3 | \$170,422 | \$130,120 |
+
+Best age = EURD (since only eligible to deferred to 65).
 
 ### Examiner Report
 
@@ -117,7 +224,26 @@ Calculate the available actuarial surplus and minimum required and maximum permi
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx), tab *FRC-Fall24-Q3Ans*.
+From the SOA's workbook, tab *FRC-Fall24-Q3Ans*:
+
+| 2024 | |
+|---|---|
+| Actuarial excess (going concern) | \$486,739 |
+| Assets in excess of 105% of wind-up liabilities | \$283,322 |
+| **Available actuarial surplus** (lesser of the above) | **\$283,322** |
+| Current service cost (CSC) contributions | \$38,176 |
+| CSC PfAD | \$3,432 |
+| Explicit expenses | \$50,000 |
+| PfAD (expenses) | \$5,500 |
+| Total CSC (with expenses) | \$97,108 |
+| Employee contribution (6.5%) | \$11,895 |
+| Employer contribution | \$85,213 |
+| Use of surplus | \$97,108 |
+| Remaining available surplus | \$186,214 |
+| **Minimum required employer contributions** | **\$0** |
+| Going concern funded ratio | 134.7% |
+| Going concern ratio > 125%? | Y |
+| **Maximum permissible contributions** | **\$0** |
 
 ### Examiner Report
 
@@ -163,7 +289,35 @@ Calculate the extrapolated going concern and hypothetical wind-up funded positio
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx), tab *FRC-Fall24-Q3Ans*.
+From the SOA's workbook, tab *FRC-Fall24-Q3Ans*:
+
+| Going concern | |
+|---|---|
+| Actuarial value of assets | \$1,700,000 |
+| Estimated going concern liabilities | \$1,458,934 |
+| Estimated funding excess (shortfall) | \$241,066 |
+
+| Hypothetical wind-up | |
+|---|---|
+| Hypothetical wind-up assets | \$1,600,000 |
+| Estimated hypothetical wind-up liabilities | \$1,599,768 |
+| Estimated hypothetical wind-up excess (shortfall) | \$232 |
+| Transfer ratio | 106.3% |
+
+**Working**
+
+AL (rollforward) = (AL + NC) × (1 + DR) - PBEN × (1 + DR/2)
+
+Going concern discount rate: 5.00%. Wind-up discount rate: 4.55%, calculated using non-indexed rates.
+
+| December 31, 2024 | GC, indexed | GC, non-indexed | Wind-up (indexed) |
+|---|---|---|---|
+| AL (rollforward) | \$1,337,096 | \$1,107,621 | \$1,599,768 |
+| PfAD | | \$121,838 | |
+| Total AL | \$1,458,934 | | |
+| Assets | \$1,700,000 | | |
+| Funding excess (shortfall) | \$241,066 | | |
+| Funded ratio | 116.5% | | 106.3% |
 
 ### Examiner Report
 
@@ -179,7 +333,26 @@ Calculate the minimum required and maximum permissible employer contributions fo
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx), tab *FRC-Fall24-Q3Ans*.
+From the SOA's workbook, tab *FRC-Fall24-Q3Ans*:
+
+| 2025 | |
+|---|---|
+| Actuarial excess (going concern) | \$241,066 |
+| Assets in excess of 105% of wind-up liabilities | \$20,243 |
+| **Available actuarial surplus** (lesser of the above) | **\$20,243** |
+| Current service cost (CSC) contributions | \$40,085 |
+| CSC PfAD | \$3,604 |
+| Explicit expenses | \$50,000 |
+| PfAD (expenses) | \$5,500 |
+| Total CSC (with expenses) | \$99,189 |
+| Employee contribution (6.5%) | \$12,311 |
+| Employer contribution | \$86,877 |
+| Use of surplus | \$20,243 |
+| Remaining available surplus | \$20,243 |
+| **Minimum required employer contributions** | **\$66,634** |
+| Going concern funded ratio | 116.5% |
+| Going concern ratio > 125%? | N |
+| **Maximum permissible contributions** | **\$86,877** |
 
 ### Examiner Report
 

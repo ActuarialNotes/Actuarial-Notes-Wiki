@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Commuted+Value
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3127b7c292a690007a41bd9d6fc965c5ca2945f32694615b1411bcb87529f935
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0a44d6bde31eb087d2fad3c4e817b6aad7a2778b5fe6e14d4633720651d4071a
+  sources:
+    - "Exam RET 301 curated past exam questions, pp. 63-64, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
+    - "Exam RET 301 curated past exam solutions, pp. 93-95, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "Exam RET 301 curated past exam workbook, tab FRC-Fall20-Q10, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2020f-q10.md
@@ -66,17 +69,15 @@ Show all work.
 
 Member A
 
-| - | FAE3= \$69,667 |
-|---|---|
-| - | Formula pension= FAE3\*1.75%\*Svc = \$69,667\*1.75%\*16 = \$19,506.7 |
-| - | Age+Svc= 40+16 = 56 |
-
+- FAE3= \$69,667
+- Formula pension= FAE3\*1.75%\*Svc = \$69,667\*1.75%\*16 = \$19,506.7
+- Age+Svc= 40+16 = 56
 - Age+Svc with 56 points, Member A entitled to grow-in benefit of an earliest retirement age of 60, as he already has 10+ years of service, reduction is 3% before age 60
 - Earliest unreduced age: 60
 - Optimal age: 55
 - CV for Member A= \$230,471
 
-| Age | Reductio n | Formula Pension | Factor v n x äx(12) | Value | Probabilit y | CV | Age | Continuing service |
+| Age | Reduction | Formula Pension | Factor v n x äx(12) | Value | Probability | CV | Age | Continuing service |
 |---|---|---|---|---|---|---|---|---|
 | 55 | 85% | \$16,580.67 | 13.9 | \$230,471.28 | 100% | \$230,471.28 | 55 | 31 |
 | 56 | 88% | \$17,165.87 | 13.2 | \$226,589.45 | 0% | \$0.00 | 56 | 32 |
@@ -88,25 +89,27 @@ Member A
 
 Member B
 
-| - | FAE3= \$85,000 |
-|---|---|
-| - | Formula pension= FAE3\*1.75%\*Svc = \$85,000\*1.75%\*5 = \$7,437.50 |
-| - | Age+Svc= 60+5 = 65 |
-
+- FAE3= \$85,000
+- Formula pension= FAE3\*1.75%\*Svc = \$85,000\*1.75%\*5 = \$7,437.50
+- Age+Svc= 60+5 = 65
 - Age+Svc with 65 points, Member B already entitled to early retirement subsidy of 3% before 65. Member B does not have 10+ years of service, so he won't be eligible for the additional grow-in benefit (i.e., the 3% before 60), reduction is 3% before age 65
 - Earliest unreduced age: 60
 - Optimal age: 60
 - CV for Member B= \$123,909
 
-| Age | Reductio n | Formula Pension | Factor v n x äx(12) | Value | Probabilit y | CV | Age | Continuing service |
+| Age | Reduction | Formula Pension | Factor v n x äx(12) | Value | Probability | CV | Age | Continuing service |
 |---|---|---|---|---|---|---|---|---|
 | 60 | 85% | \$6,321.88 | 19.6 | \$123,908.75 | 100% | \$123,908.75 | 60 | 5 |
 | 61 | 88% | \$6,545.00 | 18.6 | \$121,737.00 | 0% | \$0.00 | 61 | 6 |
 | 62 | 91% | \$6,768.13 | 17.6 | \$119,119.00 | 0% | \$0.00 | 62 | 7 |
 | 63 | 94% | \$6,991.25 | 16.7 | \$116,753.88 | 0% | \$0.00 | 63 | 8 |
 | 64 | 97% | \$7,214.38 | 15.7 | \$113,265.69 | 0% | \$0.00 | 64 | 9 |
-| 65 | 100% | \$7,437.50 | 14.9 | \$110,818.75 | 0% CV for | \$0.00 | 65 | 10 |
-| | | | | | Member B | \$123,909 | | |
+| 65 | 100% | \$7,437.50 | 14.9 | \$110,818.75 | 0% | \$0.00 | 65 | 10 |
+
+**CV for Member B \$123,909**
+
+> [!note] Editor's note
+> For Member B, the earliest unreduced age is 65, not 60. The reduction is 3% for each year before 65, as part b says.
 
 ### Examiner Report
 
@@ -128,35 +131,24 @@ Both members are not entitled to grow-in benefits as they voluntarily terminated
 
 Member A
 
-| - | FAE3= \$69,667 |
-|---|---|
-| - | Formula pension= FAE3\*1.75%\*Svc = \$69,667\*1.75%\*16 = \$19,506.7 |
-| - | The member is not eligible for early retirement subsidies |
-| - | The member is entitled to the termination benefits (i.e. an actuarially reduced |
-
-pension to normal retirement age)
+- FAE3= \$69,667
+- Formula pension= FAE3\*1.75%\*Svc = \$69,667\*1.75%\*16 = \$19,506.7
+- The member is not eligible for early retirement subsidies
+- The member is entitled to the termination benefits (i.e. an actuarially reduced pension to normal retirement age)
 
 - Optimal age: 65
-
-- CV for Member A= pension\* =19,506.7\*8.4=\$163,856
+- CV for Member A= pension\*25\|ä${}_{40}^{(12)}$ =19,506.7\*8.4=\$163,856
 
 Member B
 
-| - | FAE3= \$85,000 |
-|---|---|
-| - | Formula pension= FAE3\*1.75%\*Svc = \$85,000\*1.75%\*5 = \$7,437.50 |
-| - | Reduction is 3% before age 65, since member is over age 55 but has less than |
+- FAE3= \$85,000
+- Formula pension= FAE3\*1.75%\*Svc = \$85,000\*1.75%\*5 = \$7,437.50
+- Reduction is 3% before age 65, since member is over age 55 but has less than 10 years of service
 
-10 years of service
-
-| - | Earliest unreduced age: 65 |
-|---|---|
-| - | Optimal age: 60 |
-
-- CV for Member B= pension\*reduction\* =7,437.50\*(1- 3%\*5)\*19.6=\$123,909
+- Earliest unreduced age: 65
+- Optimal age: 60
+- CV for Member B= pension\*reduction\*5\|ä${}_{60}^{(12)}$ =7,437.50\*(1- 3%\*5)\*19.6=\$123,909
 
 ### Examiner Report
 
-Most candidates correctly responded to this part of the question. However, for Member A, a few candidates incorrectly assumed that the optimal age was at age
-
-55. For Member B, a few candidates incorrectly assumed that the optimal age was at age 65.
+Most candidates correctly responded to this part of the question. However, for Member A, a few candidates incorrectly assumed that the optimal age was at age 55. For Member B, a few candidates incorrectly assumed that the optimal age was at age 65.

@@ -1074,6 +1074,19 @@ def to_json(r: dict) -> dict:
     return out
 
 
+def unwritten_links() -> list[tuple[str, list[str]]]:
+    """Every objective link that opens no page, as (concept, the guides linking it), by the
+    publication gate's own rule (G2). The ranking above sets some of these aside for a person
+    (one-word and ambiguous targets, noise), but a guide isn't finished while one is left."""
+    import publication_readiness as PR
+    vault, tables = PR.VL.Vault(), PR.VL.load_aliases()
+    by: dict[str, tuple[str, set[str]]] = {}
+    for exam in PR.VL.load_catalog():
+        for name in PR.unresolved_links(PR.REPO_ROOT / exam["page"], vault, exam["wiki_id"], tables):
+            by.setdefault(concept_key(name), (name, set()))[1].add(exam["page"])
+    return [(name, sorted(guides)) for name, guides in by.values()]
+
+
 def finish_order(gaps: list[tuple[str, list[str]]]) -> list[tuple[str, list[str]]]:
     """The order that finishes study guides soonest: each step is the guide
     needing the fewest pages still unwritten, with those pages. `gaps` is
@@ -1130,7 +1143,7 @@ def main() -> int:
             fh.write(text[:a] + render(r) + text[b:])
     if args.finish:
         total = 0
-        for guide, new in finish_order([(g.name, g.guides) for g in r["gaps"]]):
+        for guide, new in finish_order(unwritten_links()):
             total += len(new)
             print(f"{total:5}  {guide} (+{len(new)}): {', '.join(new)}")
     if args.check is not None:

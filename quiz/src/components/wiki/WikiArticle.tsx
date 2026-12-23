@@ -275,8 +275,8 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
       // The vault's distribution plots are static snapshots of four parameter
       // choices; swap them for the live thing.
       if (distribution) return <DistributionSimulator spec={distribution} className="my-3" />
-      // A generated concept figure is shown with Hide on its corner, or behind a
-      // Show figure link, and opens the viewer on tap (`FigureFold.tsx`).
+      // A generated concept figure sits under its Show / Hide link and opens
+      // the viewer on tap (`FigureFold.tsx`).
       if (src && isThemedFigure(src)) return <ArticleFigure src={src} alt={alt ?? ''} />
       return <img src={src} alt={alt ?? ''} className="max-w-full" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} />
     },

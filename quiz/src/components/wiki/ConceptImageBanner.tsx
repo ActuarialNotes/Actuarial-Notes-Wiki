@@ -10,7 +10,7 @@ import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
 import { useTheme } from '@/hooks/useTheme'
 import { isThemedFigure, themedFigureSrc } from '@/lib/figureTheme'
 import { figureLabel, pictureImages } from '@/lib/conceptFigures'
-import { FigureHideButton, FigureShowLink } from '@/components/wiki/FigureFold'
+import { FigureToggleLink } from '@/components/wiki/FigureFold'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
 
@@ -41,8 +41,9 @@ import { cn } from '@/lib/utils'
  * and the Hide control belong to the pictures alone.
  *
  * A picture is shown by default, at most 200 px tall so the definition is
- * still above the fold on a phone, with **Hide** on its corner. Hidden, only
- * a small **Show figure** link is left, top right (`FigureFold.tsx`). The state is global
+ * still above the fold on a phone, under a small **Hide figure** link at the
+ * top right, which stays put and reads **Show figure** once it is hidden
+ * (`FigureFold.tsx`). The state is global
  * and persisted (`hooks/useFiguresCollapsed`), and the concept page shares it.
  * The simulator card is not collapsible: it is already a single row.
  */
@@ -197,14 +198,18 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
         </button>
       ))}
 
-      {current && collapsed && (
-        <FigureShowLink label={figureLabel(pictures.length)} onShow={() => setCollapsed(false)} />
+      {current && (
+        <FigureToggleLink
+          label={figureLabel(pictures.length)}
+          collapsed={collapsed}
+          onToggle={() => setCollapsed(!collapsed)}
+        />
       )}
 
       {current && !collapsed && (
         // A generated figure is near-square, so 200 px tall is about 200 px
-        // wide; the wrapper is that wide so Hide sits on the figure's corner.
-        <div className={`relative ${isThemedFigure(current.src) ? 'mx-auto max-w-[200px]' : ''}`}>
+        // wide; the wrapper is that wide so its press area is the figure.
+        <div className={`mt-2 ${isThemedFigure(current.src) ? 'mx-auto max-w-[200px]' : ''}`}>
           <button
             type="button"
             onClick={() => onOpen(images.indexOf(current))}
@@ -225,7 +230,6 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
               onError={() => setFailed(prev => new Set(prev).add(current.src))}
             />
           </button>
-          <FigureHideButton label={figureLabel(pictures.length)} onHide={() => setCollapsed(true)} />
         </div>
       )}
 

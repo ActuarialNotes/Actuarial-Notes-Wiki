@@ -158,8 +158,8 @@ Direction A was chosen. Its kit is `scripts/figures/mass_kit.py` and its brief `
 2. **Covers** (§4.2, as decided in I2). All paper, the subject drawn in ink, no grey and no
    publisher colour; the publisher is named in the imprint. `docs/resource-covers.md`.
 3. **Display** (§4.3 to 4.5, as decided in I3 and I4).
-   - A figure is shown by default (`useFiguresCollapsed`), with **Hide** on its top-right
-     corner. Hidden, only a small **Show figure** link is left, top right
+   - A figure is shown by default (`useFiguresCollapsed`), under a small **Hide figure**
+     link at the top right, which stays in place and reads **Show figure** once hidden
      (`components/wiki/FigureFold.tsx`). One choice for the concept page and the reader. The
      More menu's figure row and the guide header's rainbow toggle are gone.
    - In the reader a figure is at most 200 px tall. On the concept page it is up to 360 px

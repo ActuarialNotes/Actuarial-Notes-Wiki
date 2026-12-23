@@ -3,8 +3,8 @@ import { useSyncExternalStore } from 'react'
 /**
  * Whether concept figures are collapsed in the concept popup.
  *
- * Figures are **shown** by default (`docs/image-refresh-plan.md`, I3). Hide on
- * the figure's corner leaves a Show figure link (`components/wiki/FigureFold`),
+ * Figures are **shown** by default (`docs/image-refresh-plan.md`, I3). The
+ * Hide figure link above it reads Show figure once hidden (`components/wiki/FigureFold`),
  * and that choice is what gets remembered.
  *
  * The preference is deliberately *global*, not per-concept: someone who folds

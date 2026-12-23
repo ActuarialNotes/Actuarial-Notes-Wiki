@@ -13,13 +13,17 @@ wiki_link:
   - Concepts/Retrospective+Rating
 points: 4.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8392e8b4105cf0c0eeb3ab4f7c530b3cd4ed1da493c476ce00667a3339446420
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bd0e494dff7065224e7102eb6fbfb85ae7cb7d71923088522d2b612f5df50db9
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIFREU, Fall 2020, Q15, p. 100, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIFREU, Fall 2020, Q15, pp. 125-126, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F20FREUQ15, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F20FREUQ15, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-gifreu-2020f-q15.md
 ---
@@ -96,6 +100,8 @@ $\mathrm{CPDLD}_{5}$ = (2% × 0.0) / (2%) = 0
 ### Examiner Report
 
 This question tests a candidate's ability to calculate the premium asset on retrospectively rated policies and the statutory accounting treatment of this amount. This question required the candidate to use Excel. The model solution for this question included in this document does not represent the actual model solution. It is for explanatory purposes only. Refer to the Excel solution file for an example of a full credit solution in Excel.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F20FREUQ15*.
 
 There are many different ways that this calculation can be displayed in Excel. The model solution in the Excel file is an example of a full credit solution. The solution shown in this file outlines the calculation from the Excel solution. Amounts are shown in millions of dollars.
 

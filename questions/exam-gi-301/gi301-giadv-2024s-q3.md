@@ -16,12 +16,15 @@ wiki_link:
   - Concepts/Maximum+Likelihood+Estimation
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b31a7aca61f0fd8006a77f6acc1a0680746b98d6af1a20a2eed33a8506b6e361
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e731f189a525cefe90828eac95d69a2f12d5cab78520dcf812d1e43511c73af7
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2024, Q3, pp. 25-26, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2024, Q3, pp. 30-31, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S24ADVQ3, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024s-q3.md
@@ -76,7 +79,7 @@ The calculations are incorrect. When obtaining the likelihood value, the increme
 
 Critique Part 3.
 
-Part 3: I have calculated the estimate of the scale factor in cells M7:M44 as σˆ${}^{2}$ = 309.1.
+Part 3: I have calculated the estimate of the scale factor in cells M7:M44 as $\hat{\sigma}^{2}$ = 309.1.
 
 ### Explanation
 

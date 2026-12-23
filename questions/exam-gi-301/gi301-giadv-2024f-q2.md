@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Experience+Rating
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8d1232ab71c52c0f602cf43d40150aada38dcfad6572938c7a55f46b2459deaa
-  sources: []
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q2, p. 119, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q2, pp. 154-155, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024f-q2.md

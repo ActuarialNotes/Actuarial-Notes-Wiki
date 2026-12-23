@@ -13,13 +13,17 @@ wiki_link:
   - Concepts/Panjer+Recursion
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b62ee807e43b519284611c5c668cbe20025698740e8d493f56fc135bfbff6cc7
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:746bf2080ab4d0cfcc47d906016a7ad1007b90756ca916a292dc2e389c45e4a3
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2021, Q1, pp. 132-133, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2021, Q1, pp. 172-173, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F21ADVQ1, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F21ADVQ1, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2021f-q1.md
 ---
@@ -98,6 +102,8 @@ The probability of aggregate losses equal to 5 billion is the sum of the probabi
 ### Examiner Report
 
 This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F21ADVQ1*.
 
 This question could be answered using recursion or first principles. Both approaches were acceptable for full credit. Both solutions are presented.
 

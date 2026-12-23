@@ -16,12 +16,16 @@ wiki_link:
   - Concepts/Unpaid+Claims
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4052f53e6a183a54d6f57d3044ba946060a932301d0384834d486fde3e92aa8a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e3a8b6dfe4df4c0d94734a06f881a0cc7defcb2f33cf842d8ad6bcc21917983a
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2021, Q3, pp. 10-11, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2021, Q3, pp. 12-13, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F21ADVQ3, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F21ADVQ3, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2021f-q3.md
@@ -46,7 +50,7 @@ You are given the following data extracted from a triangle of cumulative paid lo
 
 The maximum likelihood estimate of θ is 8.15473.
 
-The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx), tab *F21ADVQ3*, *F21RRQ3*.
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx), tab *F21ADVQ3*.
 
 ## Part a (2 points)
 
@@ -67,6 +71,8 @@ ULT2020 = 5,300 / 0.5208633 = 10,175
 ### Examiner Report
 
 This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F21ADVQ3*.
 
 ## Part b (1 point)
 

@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Internal+Systemic+Risk
 points: 2.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8068d300c363c4e1adfffe74450d8614d06b8f859b6095f7cb4d2f9498b84694
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:adf78bf970fdbed3dac90ceaff9e4926a7254cb543eeb2b1c5280237ff8759a7
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2022, Q6, p. 55, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2022, Q6, pp. 67-68, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2022s-q6.md
@@ -27,12 +29,9 @@ verification:
 
 In "A Framework for Assessing Risk Margins," Marshall et al. (Marshall) categorize risk into the following sources of uncertainty:
 
-I. Independent risk
-
-| | |
-|---|---|
-| II. | Internal systemic risk |
-| III. | External systemic risk |
+- I. Independent risk
+- II. Internal systemic risk
+- III. External systemic risk
 
 ## Part a (0.5 points)
 
@@ -60,12 +59,6 @@ Describe the three main sources of internal systemic risk:
 
 (iii) Data error
 
-(i)
-
-(ii)
-
-(iii)
-
 ### Explanation
 
 (i) The error that can arise from an inability to build a model that is fully representative of the underlying insurance process.
@@ -73,38 +66,3 @@ Describe the three main sources of internal systemic risk:
 (ii) The error that can arise because the model is unable to adequately measure all predictors of claim cost outcomes or trends in these predictors.
 
 (iii) The error that can arise due to poor data or unavailability of data required to conduct a credible valuation.
-
-(d) Identify which main source of internal systemic risk corresponds to each of the following potential risk indicators:
-
-(i) Best predictors have been identified
-
-(ii) Extent, timeliness, consistency and reliability of information
-
-(iii) Knowledge of past processes affecting predictors
-
-(iv) Number and importance of subjective adjustments to factors
-
-(v) Ability to detect trends in key claim cost indicators
-
-(vi) Value of predictors used
-
-(i)
-
-(ii) Data error
-
-(iii) Data error
-
-(iv)
-
-(v)
-
-(vi)
-
-(e) Provide the reasoning behind using a CoV scale with these two characteristics.
-
-- Nonlinearity: The marginal improvement in outcomes between fair and good modelling infrastructures is less than the marginal improvement between poor and fair modelling infrastructures.
-- Higher for long-tail lines: Key predictors are often less stable for long-tail LoBs and past episodes of systemic risk more likely to impair the ability to fit a good model.
-
-### Examiner Report
-
-The model solution provides reasoning for each. Alternative correct responses were acceptable. For example, an alternative correct response for the characteristic "higher for long-tail lines" is that "it is generally more difficult to develop a modelling approach that is representative of the underlying insurance process for long-tail LoBs."

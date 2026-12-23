@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/Catastrophe+Risk+Load
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cd7da82501155ed97f3efb7e72088c50833dafec690fbeff12c7a434cd2855b3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:01b5389f5c5efcacfcdd14aa9ccafbad30d5efea104a5c5f5098018b4660e49d
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2021, Q5, p. 169, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2021, Q5, pp. 222-223, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S21ADVQ5, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab S21ADVQ5, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2021s-q5.md
@@ -38,6 +42,8 @@ Under the Marginal Variance method, the renewal risk load for account X is great
 ### Examiner Report
 
 This question required the candidate to respond in Excel for part (c). An example of a full credit solution for part (c) is in the Excel solutions spreadsheet. The model solution in this file for part (c) is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *S21ADVQ5*.
 
 ## Part b (1 point)
 
@@ -76,38 +82,20 @@ Calculate the renewal risk load for each account using the following methods:
 
 (i)
 
-| X | Y | X+Y |
-|---|---|---|
-| 5,764,994 | 2,883,138 | 11,719,844 |
-| 8,836,706 | 5,954,850 | |
-| 397.65 | 267.97 | |
-
-Variance
-
-Change in variance
-
-Marginal Variance -
-
-Risk Load
+| | X | Y | X+Y |
+|---|---|---|---|
+| Variance | 5,764,994 | 2,883,138 | 11,719,844 |
+| Change in variance | 8,836,706 | 5,954,850 | |
+| Marginal Variance - Risk Load | 397.65 | 267.97 | |
 
 (ii)
 
-| X | Y |
-|---|---|
-| 5,764,994 | 1,535,856 |
-| 1,535,856 | 2,883,138 |
+| Covariances | X | Y |
+|---|---|---|
+| X | 5,764,994 | 1,535,856 |
+| Y | 1,535,856 | 2,883,138 |
 
-Covariances
-
-X
-
-Y
-
-| X | Y |
-|---|---|
-| 7,300,850 | 4,418,994 |
-| 328.54 | 198.85 |
-
-Shapley value
-
-Shapley - Risk Load
+| | X | Y |
+|---|---|---|
+| Shapley value | 7,300,850 | 4,418,994 |
+| Shapley - Risk Load | 328.54 | 198.85 |

@@ -13,14 +13,18 @@ wiki_link:
   - Concepts/Chain+Ladder+Assumptions
   - Concepts/Chain+Ladder+Method
   - Concepts/Unpaid+Claims
-points: 7.5
+points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6486be432a5a817986e6369679e5bcc05930c9f1d3836c786ac95f92bdeda196
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bf49b605d37f3aa8cd73ea13e3f461c84248eb51702376329915822715083f83
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2020, Q4, pp. 6-7, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2020, Q4, pp. 7-9, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F20ADVQ4, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F20ADVQ4, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2020f-q4.md
@@ -48,7 +52,7 @@ Mack's method of estimating reserve variability is to be applied to this triangl
 | 5 | 8.759 | | | | | | | |
 | 6 | 4.260 | | | | | | | |
 | $f_{k}$ | 2.925 | | | | | | | |
-| $\alpha ^{2}$ k | 40,350 | | | | | | | |
+| $\alpha_{k}^{2}$ | 40,350 | | | | | | | |
 
 ## Part a (1.5 points)
 
@@ -63,6 +67,8 @@ State the three statistical assumptions underlying the chain ladder model.
 ### Examiner Report
 
 This question required the candidate to respond in Excel for parts (b) through (e). An example of a full credit solution for these parts is in the Excel solutions spreadsheet. The model solutions in this file for parts (b) through (e) are for explanatory purposes only. In Excel, the candidate was provided with data from the question with response cells color coded as indicated in the Excel version of the question, parts (b) through (e).
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F20ADVQ4*.
 
 ## Part b (1 point)
 
@@ -86,9 +92,9 @@ The factors are calculated for each accident year as the paid claims at developm
 
 The color-coded cells from C32 to H37 were indicated as the response cells for part (b). Cells C32 to C37 were already prefilled with factors.
 
-## Part c
+## Part c (1.5 points)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gi301-giadv-2020f-q4-1.png)
+Calculate the remaining values of $f_{k}$ and $\alpha_{k}^{2}$.
 
 ### Explanation
 

@@ -16,12 +16,16 @@ wiki_link:
   - Concepts/Likelihood+Ratio+Test
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c3b48e8344a92992e2fe46602ed0fec6d86a0a0fb12f10dca8b2e18e8b514b1e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b84015246b5af70ed2055402b9349877866c955b318bb1eadd3ea75420005f55
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2023, Q3, p. 24, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2023, Q3, pp. 28-29, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F23ADVQ3, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F23ADVQ3, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2023f-q3.md
@@ -60,6 +64,8 @@ The Cape Cod method requires that fewer parameters be estimated. The Cape Cod me
 
 This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
 
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F23ADVQ3*.
+
 ## Part b (2 points)
 
 The maximum likelihood estimate (MLE) of θ is 6.8410 and of ω is 0.9804.
@@ -77,7 +83,7 @@ For each row of data provided, calculate G(at the end of the interval). The end 
 
 ## Part c (1 point)
 
-Calculate σˆ${}^{2}$ , the estimate of the scale factor.
+Calculate $\hat{\sigma}^{2}$, the estimate of the scale factor.
 
 ### Explanation
 
@@ -114,5 +120,3 @@ Explain why this reduction is to be expected.
 ### Explanation
 
 The slight change in this parameter will lead to small changes in the MLEs of the other parameters. As a result, the numerator of the scale factor will be similar. However, the denominator will change from 4 to 5, leading to a significant reduction.
-
-.

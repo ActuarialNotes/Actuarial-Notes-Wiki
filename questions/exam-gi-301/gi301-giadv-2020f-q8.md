@@ -15,13 +15,17 @@ wiki_link:
   - Concepts/Finite+Reinsurance
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ff4d5c871ee8a68f3e603e591dcc5490267498cb62e6a183bce6491e77e7f4f6
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7ea5b6f1e612e3e8739817099194cb1f16114097bea6a17c62094400aba383ed
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2020, Q8, pp. 126-127, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2020, Q8, pp. 165-167, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F20ADVQ8, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F20ADVQ8, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2020f-q8.md
 ---
@@ -65,25 +69,6 @@ Complete the following aggregate loss probability table:
 
 ### Explanation
 
-| Aggregate Losses (millions) | Probability |
-|---|---|
-| 0 | |
-| 1 | 0.1673 |
-| 2 | 0.1966 |
-| 3 | 0.1496 |
-| 4 | |
-| 5 | |
-| 6 | 0.0411 |
-| 7 | |
-| 8 | |
-| 9 | |
-| 10 | |
-| 11 | |
-| 12 | |
-| 13 | |
-| 14 | 0.0001 |
-| 15 | 0.0000 |
-
 Let $p_{y}$ = probability of loss size of y million.
 
 The annual number of losses is Poisson with mean 1.5. That is, λ = 1.5.
@@ -118,6 +103,8 @@ The table of values is then given by:
 ### Examiner Report
 
 This question required the candidate to respond in Excel for parts (a) and (b). An example of a full credit solution for these parts is in the Excel solutions spreadsheet. The model solutions in this file for parts (a) and (b) are for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F20ADVQ8*.
 
 Note that the calculation of the probability of 0 for aggregate losses is from the Poisson distribution and is equal to $e^{-\lambda}$. The probability of 0 for aggregate losses could have been estimated as 1 minus the sum of the probabilities for aggregate losses from 1 to 15 million. This is not exact because aggregate losses could exceed 15 million. There was a minor deduction for using this approximation.
 

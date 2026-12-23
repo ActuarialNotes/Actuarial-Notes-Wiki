@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Retrospective+Rating
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:67293bb5fb7f619d8858633d17e7146e5ce934661580fb7a0df31c4ab3743034
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6b0b5613c83afe18e045c675a26a2239a0a8b89cf4dca50e9b8cdbea7ee7c446
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2023, Q7, pp. 105-106, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2023, Q7, pp. 131-132, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S23ADVQ7, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab S23ADVQ7, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2023s-q7.md
@@ -42,6 +46,8 @@ A is (Premium with no incurred losses / Standard premium) minus one. B is the sl
 ### Examiner Report
 
 This question required the candidate to respond in Excel for part (d). An example of a full credit solution for this part is in the Excel solutions spreadsheet. The solution in this file for part (d) is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *S23ADVQ7*.
 
 ## Part b (1 point)
 

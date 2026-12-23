@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Reinsurance
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2cde4940696f61fb3c2cf4630d09b5565d5b9f18aad8b876dec38907c890e0d6
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2c95677a040cd8c600c8087b4d00cbc380e4d0f83abe926a7f652ef73716f76b
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q9, pp. 156-157, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q9, pp. 205-206, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024f-q9.md
@@ -28,25 +30,15 @@ Quantitative tests are generally required to determine if a reinsurance contract
 
 The following is a list of attributes that may be applied to certain quantitative tests of risk transfer:
 
-I. Uses net economic outcomes
-
-| | |
-|---|---|
-| II. | Relatively simple to determine given a loss distribution |
-| III. | Has a single-point focus |
-| IV. | Provides the average frequency of the worst outcomes |
-
-V. Requires a subjective threshold selection
-
-| | |
-|---|---|
-| VI. | Measures risk relative to expected return |
-| VII. | Based on a fixed percentile |
-| VIII. | Fails to recognize catastrophe cover as transferring sufficient insurance |
-
-risk
-
-IX. Provides the average severity of the worst outcomes events
+- I. Uses net economic outcomes
+- II. Relatively simple to determine given a loss distribution
+- III. Has a single-point focus
+- IV. Provides the average frequency of the worst outcomes
+- V. Requires a subjective threshold selection
+- VI. Measures risk relative to expected return
+- VII. Based on a fixed percentile
+- VIII. Fails to recognize catastrophe cover as transferring sufficient insurance risk
+- IX. Provides the average severity of the worst outcomes events
 
 ## Part a (2 points)
 
@@ -59,12 +51,6 @@ Complete the following table with the attributes listed above. Note that an attr
 | Expected Reinsurer Deficit (ERD) | | |
 
 ### Explanation
-
-| Quantitative Test | Advantage(s) | Disadvantage(s) |
-|---|---|---|
-| Value-at-Risk (VaR) | | |
-| Tail Value-at-Risk (TVaR) | | |
-| Expected Reinsurer Deficit (ERD) | | |
 
 | Quantitative Test | Advantage(s) | Disadvantage(s) |
 |---|---|---|
@@ -85,10 +71,6 @@ State the following:
 (i) The accounting treatment for a reinsurance contract that is categorized as not transferring sufficient insurance risk.
 
 (ii) A type of reinsurance coverage deemed to transfer sufficient risk transfer despite being not "reasonably self-evident" and not fulfilling quantitative risk transfer tests.
-
-(i)
-
-(ii)
 
 ### Explanation
 

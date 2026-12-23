@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Sliding+Scale+Commissions
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:74a29bf6096fed6efd123ae758879e28549760854c09be49f75046684c775372
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f056dd1797d2fbd2924d46a9443302ad7dc0f75374ae6a27045ea857f5cc3cf8
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2021, Q8, pp. 130-131, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2021, Q8, pp. 170-171, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S21ADVQ8, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab S21ADVQ8, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2021s-q8.md
@@ -61,6 +65,8 @@ Profit = 100% - 54% - 31% - 8% = 7%
 ### Examiner Report
 
 This question required the candidate to respond in Excel for parts (a) through (d). An example of a full credit solution for these parts is in the Excel solutions spreadsheet. The model solutions in this file for parts (a) through (d) are for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *S21ADVQ8*.
 
 ## Part b (1.5 points)
 

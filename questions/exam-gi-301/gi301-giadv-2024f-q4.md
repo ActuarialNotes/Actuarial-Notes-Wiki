@@ -12,14 +12,18 @@ wiki_link:
   - Concepts/Mack+Chain+Ladder+Model
   - Concepts/Chain+Ladder+Method
   - Concepts/Unpaid+Claims
-points: 3.5
+points: 4.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ea155928347c9e4daf2ef54f72220893b20dc572ab5d8b319f2ed2ce1687a5ee
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fede9900aa65407f26cb6b53e85bdce35a6479b23b8b9bb8e00564a52c802d6f
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q4, pp. 30-31, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q4, pp. 37-39, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F24ADVQ4, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F24ADVQ4, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024f-q4.md
@@ -65,9 +69,11 @@ $c_{j,k}$ = $c_{j,k-1}$ × $f_{k-1}$
 
 This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
 
-## Part b
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F24ADVQ4*.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gi301-giadv-2024f-q4-1.png)
+## Part b (1 point)
+
+Calculate the values of $\alpha_{8}^{2}$ and $\alpha_{9}^{2}$.
 
 ### Explanation
 
@@ -85,7 +91,7 @@ $\mathrm{SE}_{k}$ = standard error of the AY k reserve estimator
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gi301-giadv-2024f-q4-3.png)
 
-So we get $\mathrm{SE}_{2}$ = $\mathrm{VAR}_{2}$ and $\mathrm{SE}_{3}$ = $\mathrm{VAR}_{3}$ .
+So we get $\mathrm{SE}_{2} = \sqrt{\mathrm{VAR}_{2}}$ and $\mathrm{SE}_{3} = \sqrt{\mathrm{VAR}_{3}}$.
 
 ## Part e (0.5 points)
 

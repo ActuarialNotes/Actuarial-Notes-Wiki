@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Shapley+Value
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3854557b6bf7ac09b697f8db9d21e94ab6df10c501cd192bea8c325244138194
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e7d41694341e4a0e72f280ac202983b84194bb2d74582bdf96744134f11e901d
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q5, p. 176, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q5, pp. 236-237, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F24ADVQ05, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F24ADVQ05, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024f-q5.md
@@ -37,6 +41,8 @@ The Marginal Surplus method uses standard deviation of the risk. The square root
 ### Examiner Report
 
 This question tested a candidate's ability to calculate property catastrophe risk loads based upon Mango's approach. This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F24ADVQ05*.
 
 The model solution is an example of a full credit solution.
 
@@ -106,12 +112,6 @@ L(J | AA+BB), L(J | AA+CC), and L(J | BB+CC)
 ## Part d (0.5 points)
 
 Demonstrate that the Shapley method does not have the problem identified in part (a).
-
-**Old GIADV to New GI 301**
-
-**Spring 2025 Exam Mapping to new LOs**
-
-**GI 301**
 
 ### Explanation
 

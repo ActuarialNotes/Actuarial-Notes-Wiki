@@ -15,13 +15,17 @@ wiki_link:
   - Concepts/Sliding+Scale+Commissions
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:eb1d75a599339230cbb31f2517c42fc4db1035b5d659438756c682ed04b04899
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:188a8188c691b9aa9c8a5d365156b75b6b286f9671a7f70973e219bab823cc0b
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2024, Q1, pp. 151-152, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2024, Q1, pp. 196-198, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S24ADVQ01, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab S24ADVQ01, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024s-q1.md
 ---
@@ -88,6 +92,8 @@ Therefore, the probability is 22.7% ( = 1 – .7726 in % form).
 ### Examiner Report
 
 This question tested a candidate's ability to analyze aspects of a pricing analysis for a proportional treaty. This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *S24ADVQ01*.
 
 Note that the question did not indicate whether the loss distribution provided was discreet or continuous. Assuming either form for the distribution was acceptable and would earn full credit if answered correctly with that assumption. The model solution assumes that the loss distribution is continuous. Because of this assumption, x is set to the midpoint of loss amounts. Note that if the assumption was a discrete loss distribution, x would be set to the loss amount.
 

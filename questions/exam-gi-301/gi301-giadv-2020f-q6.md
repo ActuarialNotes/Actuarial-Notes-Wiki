@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/External+Systemic+Risk
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a4d2d3d0c599c1292207f500dd4efbe0f21af6be9b5e90d7589b212c3584506d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:148c31164af18a3f4776430603dcbd6baf4a0b906029e93210696212cc719f8b
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2020, Q6, p. 51, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2020, Q6, pp. 62-63, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F20ADVQ6, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F20ADVQ6, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2020f-q6.md
@@ -40,6 +44,8 @@ Internal risk is the extent to which the adopted actuarial valuation approach is
 ### Examiner Report
 
 This question required the candidate to respond in Excel for parts (c) and (d). An example of a full credit solution for these parts is in the Excel solutions spreadsheet. The model solutions in this file for parts (c) and (d) are for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F20ADVQ6*.
 
 ## Part b (1 point)
 
@@ -90,7 +96,9 @@ $\rho _{IND(MH)}$ = correlation between motor and home liabilities for IND
 
 $\rho _{ISR(MH)}$ = correlation between motor and home liabilities for ISR
 
-$\rho _{ESR(MH)}$ = correlation between motor and home liabilities for ESR IND CoV
+$\rho _{ESR(MH)}$ = correlation between motor and home liabilities for ESR
+
+IND CoV =
 
 = [$p_{M}^{2}$ × $\mathrm{IND}_{M}^{2}$ + $p_{H}^{2}$ × $\mathrm{IND}_{H}^{2}$ + 2 × $p_{M}$ × $p_{H}$ × $\mathrm{IND}_{M}$ × $\mathrm{IND}_{H}$ × $\rho _{IND(MH)}$]${}^{0.5}$
 

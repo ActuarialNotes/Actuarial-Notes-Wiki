@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Exposure+Curves
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d62021189b8984e5ca0c7b7ef51fd3c19d1e609fc579ad1073db9bbf883ee76b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f2cd471738b3fd10d7f689a63ac08ddd94e1985743b64e7bf72157274a5d1384
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q1, p. 155, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q1, pp. 203-204, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab F24ADVQ01, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab F24ADVQ01, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024f-q1.md
@@ -73,13 +77,15 @@ Step 4: Calculate b as (-step 2 amounts) divided by step 3 amount.
 
 We get 1.0000 for J and 0.8013 for K.
 
-Step 5: Calculate a as ELF[200,000] divided [200,$000^{(-step4amounts)}$].
+Step 5: Calculate a as ELF[200,000] divided [$200{,}000^{(-\text{step 4 amounts})}$].
 
 We get 6,000 for J and 1,220.8056 for K.
 
 ### Examiner Report
 
 This question tested a candidate's ability to analyze aspects of a pricing analysis for workers compensation excess of loss reinsurance. This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *F24ADVQ01*.
 
 ## Part b (2.5 points)
 

@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Reinsurance
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9dd412ff94c60b9e1afb02427e9f392017111f5be8b4bac5fc8d101e7b181ff7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5f4037fb4d4398fffe7cf1ffdd7068da601917692cf1ba9f632c794b8a0a38c5
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2021, Q1, pp. 128-129, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2021, Q1, pp. 168-169, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S21ADVQ1, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab S21ADVQ1, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2021s-q1.md
@@ -55,6 +59,8 @@ mu = ln(300) - (1.683^2)/2 = 4.287
 ### Examiner Report
 
 This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
+
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *S21ADVQ1*.
 
 The appropriate formulas for the lognormal distribution are sigma = (ln[(sd/mean)^2+1])^0.5 and mu = ln(mean)-(sigma^2)/2. Using these formulas one can demonstrate that mu and sigma are as shown. An alternative solution is to use the estimated parameters to calculate the mean and standard deviation.
 

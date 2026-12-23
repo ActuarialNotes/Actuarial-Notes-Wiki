@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Schedule+Rating
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7c187980f2e24bd4c69921b39292d939feb1b2962cd7b6a5fe6e41ce644be8ed
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a8b2d51c5499871fd062b5acbe90d7b95f04f7fba752204ab553eee98d0cb00b
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2023, Q2, pp. 103-104, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2023, Q2, pp. 129-130, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2023s-q2.md
@@ -60,9 +62,7 @@ To incorporate judgment about specific risk characteristics of the insured that 
 
 The basic formula for the experience modification factor in prospective experience rating is as follows:
 
-AZ + E(1- Z)
-
-E
+$$\frac{AZ + E(1-Z)}{E}$$
 
 Where:
 

@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Shapley+Value
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7dab80083300f5294061298572f07a4ba8195e237a962edb916b80586c077fbd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a55d65a9eb0fd0f4d4f924fca55df4916fdfadaeac16018b8a1e8317890affa7
+  sources:
+    - "SOA Exam GI 301 curated past questions, GIADV, Spring 2022, Q5, p. 171, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
+    - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2022, Q5, pp. 226-228, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
+    - "SOA Exam GI 301 curated Excel questions, tab S22ADVQ5, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
+    - "SOA Exam GI 301 curated Excel solutions, tab S22ADVQ5, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2022s-q5.md
@@ -38,7 +42,7 @@ An insurer is renewing two portfolios of business, A and B, each of which is exp
 - p(i) represents the probability of event i.
 - The risk load multiplier, λ, is 2.4 × $10^{-7}$.
 
-## Part d (1.5 points)
+## Part a (1.5 points)
 
 Calculate the following for each portfolio and for the two portfolios combined:
 
@@ -64,7 +68,9 @@ Calculate the following for each portfolio and for the two portfolios combined:
 
 This question required the candidate to respond in Excel. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only.
 
-## Part e (3 points)
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx), tab *S22ADVQ5*.
+
+## Part b (3 points)
 
 Calculate the renewal risk load by portfolio using each of the following methods:
 
@@ -110,7 +116,7 @@ For (iii), Risk Load = λ× (Var + Covariance to Share)
 | Var + Cov to Share | 172,783,414,690 | 304,057,361,910 |
 | Risk Load | 41,468 | 72,974 |
 
-## Part f (0.5 points)
+## Part c (0.5 points)
 
 Demonstrate for each method in part (b) whether or not the risk load is renewal additive.
 

@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:537a1f0858000cd582b0d507d3602b31897f934ffaee8a85fdfdfba137ebe623
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b22bec6ef77ebe8b8df716a4a26255c30b4597b1e09d375d6f4cedb9cdcacfb6
+  sources:
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Introduction to Part 2, printed p.27; Ch. 3, printed pp.28-37; Ch. 4, printed pp.44-48; Ch. 7, printed p.96; Ch. 15, printed p.349 (stronger case outstanding overstates reported development), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Information Gathering.md
@@ -64,7 +65,7 @@ The actuary asks about anything that could change how claims are reported, settl
 | Systems | New systems, or changes in how claims are coded |
 | Outside the insurer | New laws, court decisions, inflation and interest rates |
 
-An actuary employed by the insurer may collect this information in regular conversations. A consultant usually schedules formal meetings, often once a year.
+An actuary employed by the insurer may collect this information in regular conversations. A consultant usually schedules formal meetings, at least once a year.
 
 > [!trap] Collecting the data and stopping there
 > A triangle cannot say why it changed. An operational change that management could have explained is easily read as a change in the cost of claims, and projected forward.

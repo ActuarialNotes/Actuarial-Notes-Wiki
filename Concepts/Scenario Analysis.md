@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fe8166d4c403342439ca68151b91e1bf3e6f725d4f05bb6e4132e259fe09d738
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b39ae8cc53495a38976fa494169585537a35b2375bdb91f7b5efdfd2d5a6ff40
+  sources:
+    - "IAA, Stress Testing and Scenario Analysis (July 2013), Definitions, printed pp.3-5; Uses of scenarios, pp.7-11; Types of scenarios, pp.14-16; Time frame, p.18; Secondary Consequences, p.27, sha256:3444752f60c5d8086490b13e9754b47dba51ae84dff8fb99eecf873309935d4c — https://actuaries.org/app/uploads/2025/04/StressTestingPaper.pdf"
+    - "IAA Risk Book, Appropriate Applications of Stress and Scenario Testing (Feb 2020), Executive Summary, printed pp.2-3; Section 4, p.6; Sections 5.1-5.3, pp.8-10; Section 6.3, p.11, sha256:bf119704de88711337d6228c32d13978fe3cc1553a8faf71984ec975751012e4 — https://actuaries.org/app/uploads/2025/08/IAA_Risk_Book-_Appropriate_Applications_of_Stress_and_Scenario_Testing_2020-02.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Scenario Analysis.md
@@ -49,8 +51,8 @@ An analysis has four steps:
 A regulator may also prescribe a scenario. Its results can be compared across companies, but it may leave out the risks that matter most to one of them.
 
 > [!example]- A life insurer uses only the 2007–2009 financial crisis as its scenario. What does this miss? {Example}
-> - The crisis was a market event, so it does not test mortality or lapses, which are among a life insurer's main risks.
-> - A historical scenario is no more severe than the event it copies.
+> - The crisis was a market event, so it does not test mortality, which is among a life insurer's main risks.
+> - A historical scenario is no more severe than the event it copies, unless it is adjusted to be.
 > - Markets and regulation have changed since, so the same event could have a different effect today.
 > - The insurer should add a scenario built on its own exposures, such as a pandemic that raises claims while interest rates fall.
 

@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:763394b77f4e949e66f5b3e6f7e7c9987019e5c20ae7dcee966bd9b9b1adc8f9
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bb251f5c3d865a0002bc10cd472ea5f62d7c27ba24de0726559bbd83755c0ad3
+  sources:
+    - "SOA, Fundamentals of Actuarial Practice (FAP): Module Objectives (2020), Monitoring Results, Sections 1-4, pp.17-18, sha256:e855d315b38ae73b89c8d2a4b04698ffaf1e0c45e9f2f7f36d7fc2192a374c11 — https://www.soa.org/globalassets/assets/files/edu/2020/fap-module-objectives.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Introduction to Part 2, printed p.27; Ch. 4, printed pp.44-47; Ch. 7, printed pp.96-97; Ch. 8, printed p.133; Ch. 13, printed p.288; Ch. 15, printed pp.350-353, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
+    - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), implication 6 on high or low diagonals, sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/2021-03/7_Venter_Factors.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Monitoring Results.md
@@ -46,7 +49,7 @@ A difference in total claims can be split into the part from [[Frequency|claim c
 
 | Cause | Example | Typical response |
 | --- | --- | --- |
-| Random fluctuation | One large loss | Keep the estimate and continue monitoring |
+| Random fluctuation | One large loss | Keep the [[IBNR]], add the loss itself, and continue monitoring |
 | A change in operations | Case reserves strengthened, or claims settled faster | Adjust the development pattern or the data |
 | A change in experience | Fewer accidents after a safety program | Revise the expected claims |
 | A change in the business | Higher deductibles, or a new mix of risks | Restate the history on the new basis |

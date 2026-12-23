@@ -5,13 +5,14 @@ syllabus:
   source_sha256: deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cc6d5d756ef5641c50a9bd43511511689efe59026adb096df5ff948cdc15470a
+  content_hash: sha256:17bd2875355979a26acb589bea01cef83f7aeff9223c1010191853a69d4ff955
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GI-101, all pages, sha256:deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-101/2026-2027-gi-101-syllabus.pdf"
+    - "SOA course page for GI-101, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-101/"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam GI-101 (SOA).md
@@ -91,9 +92,9 @@ verification:
 > 9. Adjust [[Development Triangle|data triangles]] for changes in the adequacy of [[Case Reserves|case estimates]] or changes in the rate of [[Settlement Rate|claim settlement]] using a [[Berquist-Sherman Method|Berquist-Sherman]] data adjustment
 > 10. Estimate ultimate claims using the appropriate [[Berquist-Sherman Method|Berquist-Sherman]] data adjustments
 > 11. Explain the effect of changing conditions on the projection methods cited in (e)
->    - *Key concepts:* [[Chain Ladder Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Frequency-Severity Method]], [[Berquist-Sherman Method]]
+>    - *Key concepts:* [[Chain Ladder Method]], [[Frequency-Severity Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Benktander Method]], [[Cape Cod Method]], [[Generalized Cape Cod Method]]
 > 12. Assess the appropriateness of the projection methods cited in (e) in varying circumstances
->    - *Key concepts:* [[Chain Ladder Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Frequency-Severity Method]], [[Berquist-Sherman Method]]
+>    - *Key concepts:* [[Chain Ladder Method]], [[Frequency-Severity Method]], [[Expected Loss Method]], [[Bornhuetter-Ferguson Method]], [[Benktander Method]], [[Cape Cod Method]], [[Generalized Cape Cod Method]]
 > 13. Evaluate and justify selections of [[Ultimate Loss|ultimate values]] based on the methods cited in (e)
 >
 > **Readings:**

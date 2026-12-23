@@ -10,7 +10,7 @@ import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
 import { useTheme } from '@/hooks/useTheme'
 import { isThemedFigure, themedFigureSrc } from '@/lib/figureTheme'
 import { figureLabel, pictureImages } from '@/lib/conceptFigures'
-import { FigureFoldedRow, FigureHideButton } from '@/components/wiki/FigureFold'
+import { FigureHideButton, FigureShowLink } from '@/components/wiki/FigureFold'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
 
@@ -41,8 +41,8 @@ import { cn } from '@/lib/utils'
  * and the Hide control belong to the pictures alone.
  *
  * A picture is shown by default, at most 200 px tall so the definition is
- * still above the fold on a phone, with **Hide** on its corner. Hidden, it is
- * one row with a thumbnail and **Show** (`FigureFold.tsx`). The state is global
+ * still above the fold on a phone, with **Hide** on its corner. Hidden, only
+ * a small **Show figure** link is left, top right (`FigureFold.tsx`). The state is global
  * and persisted (`hooks/useFiguresCollapsed`), and the concept page shares it.
  * The simulator card is not collapsible: it is already a single row.
  */
@@ -170,7 +170,7 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
     'group block w-full rounded-lg text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
   return (
-    <div className={`not-prose mb-4${className ? ` ${className}` : ''}`}>
+    <div className={`not-prose ${current && collapsed ? 'mb-2' : 'mb-4'}${className ? ` ${className}` : ''}`}>
       {simulators.map(({ img, spec }) => (
         <button
           key={img.src}
@@ -198,11 +198,7 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
       ))}
 
       {current && collapsed && (
-        <FigureFoldedRow
-          src={themedFigureSrc(current.src, theme)}
-          label={figureLabel(pictures.length)}
-          onShow={() => setCollapsed(false)}
-        />
+        <FigureShowLink label={figureLabel(pictures.length)} onShow={() => setCollapsed(false)} />
       )}
 
       {current && !collapsed && (

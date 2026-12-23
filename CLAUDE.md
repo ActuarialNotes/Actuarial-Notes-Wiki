@@ -2639,7 +2639,7 @@ compile — don't "clean up" the flagged code as dead.
   figure is black and white in the **Mass** style (ink and ground only, no grey — the test
   fails one that draws grey); read `scripts/figures/BRIEF.md` before drawing one. The figures
   are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. In the app
-  a figure is shown by default with **Hide** on its corner, folding to a row with Show, one
+  a figure is shown by default with **Hide** on its corner, leaving a small Show figure link at the top right, one
   choice for the concept page and the reader (`components/wiki/FigureFold.tsx`,
   `hooks/useFiguresCollapsed.ts`; `docs/image-refresh-plan.md`).
 - `question_image_tones.py` — which question scans invert in dark mode (greyscale on white

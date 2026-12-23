@@ -30,11 +30,11 @@ describe('ConceptImageBanner', () => {
     expect(html).toContain('aria-label="Hide figure"')
   })
 
-  it('folds to one row with a thumbnail and Show', () => {
+  it('folds to a Show link, with no picture', () => {
     setFiguresCollapsed(true)
     const html = render([img('Media/Figures/One.svg'), img('Media/Figures/Two.svg')])
-    expect(html).toContain('aria-label="Show 2 figures"')
-    expect(html).toContain('Media/Figures/One.svg')
+    expect(html).toContain('Show 2 figures')
+    expect(html).not.toContain('<img')
     expect(html).not.toContain('full screen')
     expect(html).not.toContain('Next figure')
   })

@@ -35,8 +35,8 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   per exam the reader has added (`claim_podcast_gems`,
   `supabase/migrations/20261214_podcast_gems.sql`). "Heard" is the seconds of the track that
   played, each counted once: a skip or a drag of the scrubber hears nothing, and nine tenths of
-  the episode must be heard. Until it is paid the button carries the gems (*· 💎 20*); once paid
-  the player says so above its controls and the glass beads (`reward`) sound.
+  the episode must be heard. The button doesn't mention them (*· 💎 20* beside the
+  minutes read as a price, removed 2026-12-23); once paid the player says so above its controls and the glass beads (`reward`) sound.
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
 

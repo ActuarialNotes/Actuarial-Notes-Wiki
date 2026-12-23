@@ -10,6 +10,7 @@ import {
   clockLabel,
   episodeChapters,
   episodeFacts,
+  planSessionEpisode,
   episodeMinutesLabel,
   isCurrentClip,
   joinClips,
@@ -381,5 +382,20 @@ describe('over the real vault', () => {
       if (!brief) continue
       expect(brief, name).not.toMatch(/\[\[|\]\]|\$|\\[a-z]+\{|\*\*/)
     }
+  })
+})
+
+describe('planSessionEpisode', () => {
+  const clip = { h: 'h', d: 60 }
+  const clips = Object.fromEntries(['learn-a', 'review-b', 'plan-only'].flatMap(s => [[`brief/${s}`, clip], [`refresher/${s}`, clip]]))
+
+  it("reads the card's concepts in order, each in full, and adds none", () => {
+    const episode = planSessionEpisode(['Learn A', 'Review B'], 'on_track', clips)
+    expect(episode.entries.map(e => [e.kind, e.name])).toEqual([['brief', 'Learn A'], ['brief', 'Review B']])
+  })
+
+  it('reads refreshers for a plan in review mode', () => {
+    const episode = planSessionEpisode(['Review B'], 'review_mode', clips)
+    expect(episode.entries.map(e => [e.kind, e.name])).toEqual([['refresher', 'Review B']])
   })
 })

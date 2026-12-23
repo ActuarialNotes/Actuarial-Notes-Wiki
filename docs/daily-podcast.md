@@ -1,7 +1,7 @@
 # The Daily Podcast — Today's Study Plan, read aloud
 
 A Pro reader's study plan, as an episode they can play on a commute: today's concepts, each read
-from its page, then a few worth a refresher. It is reached from **Today's Study Plan** on the
+from its page. It is reached from **Today's Study Plan** on the
 Dashboard and from a **Listen** button in the [daily email](daily-plan-email.md), and it keeps
 playing as the reader moves around the app, with controls on a phone's lock screen.
 
@@ -11,6 +11,11 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   free account sees that card locked, as before.
 - **The button**: *Listen to today's plan · 5 concepts · 9 min*. It appears only when there is an
   episode — none of today's concepts recorded yet is no button, not a disabled one.
+- **It reads the concepts on Today's card** (`planSessionEpisode`, from `sessionPlanItems`): the
+  session's Learn and Review rows, in order, and no others. Never the plan itself: the session is
+  kept for the day while the plan can be rebuilt under it, and it can leave out a plan concept or
+  go on past the plan. The email has only the cached plan to go by, so its minutes can differ
+  from the episode it opens.
 - **The player** is a pill in the resume dock (beside the quiz's and Quiz Battle's pills) and,
   opened, a popup that fills a phone's screen: the exam and the facts the audio can't say (*Day 12
   of 56 · 45 days to go · On track*), a scrubber, ±15 s and speed, held at the top; under them the
@@ -60,9 +65,9 @@ spoken the way Listen speaks it), with fixed sentences around them.
 | Part | Script (`lib/podcastScripts.ts`) | Typical length |
 |---|---|---|
 | Intro (shared) | `PODCAST_BRIDGES.intro` | 5 s |
-| Each concept on today's plan — a **brief** | the name; the definition paragraph; the first **two** formula boxes; up to three of the opening's bullets or later paragraphs (~110 words); *The idea* card, if any; the first of its *Exam traps* | ~70 s (median 170 words) |
+| Each concept on Today's card — a **brief** | the name; the definition paragraph; the first **two** formula boxes; up to three of the opening's bullets or later paragraphs (~110 words); *The idea* card, if any; the first of its *Exam traps* | ~70 s (median 170 words) |
 | The link to the refreshers (shared) | `PODCAST_BRIDGES.refreshers` | 4 s |
-| Each concept worth a refresher — a **refresher** | the name and the definition paragraph | ~15 s |
+| Each concept, for a plan in review mode — a **refresher** | the name and the definition paragraph | ~15 s |
 | Outro (shared) | `PODCAST_BRIDGES.outro` | 6 s |
 
 Rules the script keeps: the opening ends at the first heading, callout, figure or all-bold line;
@@ -102,7 +107,7 @@ Concepts/*.md ──► podcastScripts.ts ──► scripts/podcast-segments.mjs
 | Scripts from a page (pure, tested over the real vault) | `quiz/src/lib/podcastScripts.ts` |
 | Index, episode planning, chapters (pure, tested) | `quiz/src/lib/podcast.ts`, `podcastPlayback.ts` |
 | Script hashes at build time | `virtual:podcast-scripts` (`podcastScriptsPlugin` in `vite.config.ts`) |
-| Today's plan → an episode | `quiz/src/hooks/usePodcastEpisode.ts` |
+| Today's session → an episode | `quiz/src/hooks/usePodcastEpisode.ts` |
 | The one `<audio>`, Media Session, analytics (and a Community show's episode, `playShow`) | `quiz/src/stores/podcastStore.ts` |
 | The scrubber: a thick bar, a large thumb, the time (and chapter) in a bubble while dragged | `quiz/src/components/podcast/Scrubber.tsx` |
 | Button / player | `quiz/src/components/podcast/PodcastButton.tsx` (in `ReadinessCard`), `PodcastPlayer.tsx` (in `ResumeDock`), both lazy |

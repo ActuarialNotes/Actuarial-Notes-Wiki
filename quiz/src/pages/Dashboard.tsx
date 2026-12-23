@@ -532,10 +532,12 @@ export default function Dashboard() {
     />
   ) : null
 
-  // The daily podcast (Pro): today's plan read aloud, the session card's secondary button.
-  const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && planConcepts.length > 0 ? (
+  // The daily podcast (Pro), the session card's secondary button: it reads the
+  // concepts the card lists, so the two never name different ones.
+  const listenConcepts = sessionPlanItems(session.view).map(item => item.key)
+  const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && listenConcepts.length > 0 ? (
     <Suspense fallback={null}>
-      <PodcastButton plan={plan} examKey={activeKey} examLabel={activeSyllabus.examLabel} />
+      <PodcastButton plan={plan} concepts={listenConcepts} examKey={activeKey} examLabel={activeSyllabus.examLabel} />
     </Suspense>
   ) : null
 

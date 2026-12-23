@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/European+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9f5ae20a2d13f5dd6e7ce7626f46ff437f0c75aef60b42927ffe73d12cdbfe72
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:59812c7831002aecc63c8bd56ef3a4a88cb86b1e5a06aa8cb026595e8e3a3337
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2022, Question 11, PDF pp. 59-61, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2022, Question 11, PDF pp. 129-131, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2022s-q11.md
@@ -55,8 +57,6 @@ Candidates did well on this part of the question. Most candidates were able to i
 
 Explain why Figure 3 looks similar to Figure 4.
 
-Assume that transaction cost is proportional to the value of the stocks traded.
-
 ### Explanation
 
 Unless we rebalance an option at the realized volatility, increasing the frequency of replication will not significantly diminish the replication error in the P&L. The reason is evident from Chapter 5: If the option is not hedged at the realized volatility, the incremental P&L dP&L(I, R) in Equation 5.35 of Chapter 5 contains a term proportional to (ΔI - ΔR) dS. This dependence on dS introduces a random noise into the P&L whose standard deviation does not diminish with more frequent hedging.
@@ -69,11 +69,11 @@ Candidates did well on this part of the question. Most candidates were able to e
 
 ## Part c
 
+Assume that transaction cost is proportional to the value of the stocks traded.
+
 (i) Sketch the histograms of relative P&L for Strategy 1 and Strategy 3, respectively. Note: You need not mark any values on your x-axis and y-axis. The key is to show the shape or contour of the histogram.
 
 (ii) Explain the key drivers for the differences in the histogram.
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022s-q11-3.png)
 
 ### Explanation
 
@@ -81,11 +81,16 @@ Candidates did well on this part of the question. Most candidates were able to e
 
 When introducing transaction costs, increasing the hedging frequency can lower the variance of relative P&L, but will also increase the hedging cost at the same time. Transaction costs will shift the mean of both distributions below 0.
 
+> [!note] Editor's note
+> The second chart should be titled Strategy 3. Both histograms are drawn with means near 0, but transaction costs shift both means below 0, as the text says.
+
 ### Examiner Report
 
 Many candidates were able to identify key drivers for the differences between the strategies
 
 ## Part d
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022s-q11-3.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022s-q11-5.png)
 

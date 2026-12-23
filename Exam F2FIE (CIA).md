@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b3c7522a76373375ea024ac8bfa0ee88236fdd67033c689c44e8ef55b20ed618
+  content_hash: sha256:308d7d5c7708953d2e82c4fdc93657ee4cd18c8ba210d36588e764cbe7120831
   sources: []
   open_findings: 0
   open_critical: 0
@@ -123,7 +123,7 @@ verification:
 > [!example]- Machine learning, neural networks, application of blockchain on insurance {10%}
 >
 > 1. Understand the defining features of [[Blockchain|blockchain technology]], [[Smart Contract|smart contracts]], and components of blockchain. (B2)
-> 2. Discuss the applications of [[Cryptocurrency|cryptocurrency]] and [[Blockchain|blockchain]] for insurance use cases such as claims processing, reinsurance and swaps, tokenisations of insurance risk, and the decentralized use of data. (B5)
+> 2. Discuss the applications of [[Cryptocurrency|cryptocurrency]] and [[Blockchain|blockchain]] for insurance use cases such as claims processing, reinsurance and [[Swap|swaps]], tokenisations of insurance risk, and the decentralized use of data. (B5)
 > 3. Describe and evaluate the stages, risks, and challenges to [[Blockchain|blockchain adoption]]. (C5)
 > 4. Discuss examples and understand the characteristics of various [[Supervised Learning|supervised]] and [[Unsupervised Learning|unsupervised machine learning]] methods. (B4)
 > 5. Describe and evaluate various key areas of [[Machine Learning|machine learning]] practice for actuarial tasks - including [[Model Training and Evaluation|model evaluation]], [[Bias-Variance Tradeoff|generalisation error]] and [[Model Validation|model validation]], [[Feature Scaling|feature scaling]], [[Regularization|regularisation]], and [[Feature Engineering|feature engineering]]. (A5)

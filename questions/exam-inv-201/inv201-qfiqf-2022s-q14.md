@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Target+Volatility+Fund
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8cec69a6b23ee732f49e71c8cd0ad315fab781d64366d129a594529de50cf8f2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d581c692e78f8a1a98450d60a55a11f26c77f398cb4f80dfb387c3159ec6f456
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2022, Question 14, PDF pp. 62-64, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2022, Question 14, PDF pp. 133-135, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2022s-q14.md
@@ -46,10 +48,8 @@ Calculate the resulting target volatility fund prices X and Y in Table 2, assumi
 | Equity % | 0.75 | 0.375 | 1.5 | 0.5 | 0.75 |
 | Bond % | 0.25 | 0.625 | -0.5 | 0.5 | 0.25 |
 | Equity Price | 100 | 88 | 105 | 110 | 93 |
-| Bond Index | | | 106.183 | 109.417 | |
-| Price | 100 | 103.0455 | 7 | 4 | 112.7497 |
-| Target Vol | | | 100.155 | 105.784 | |
-| Fund Price | 100 | 91.7614 | 4 | 3 | 99.2209 |
+| Bond Index Price | 100 | 103.0455 | 106.1837 | 109.4174 | 112.7497 |
+| Target Vol Fund Price | 100 | 91.7614 | 100.1554 | 105.7843 | 99.2209 |
 
 (See formula in QFI 132-21, page 1520.)
 
@@ -72,9 +72,7 @@ The fund manager is concerned about how the fund volatility will perform under b
 | Positive | = $\sigma _{T}$ |
 | Negative | &lt;$\sigma _{T}$ |
 
-Compare the relative performance of the target volatility fund, capped volatility fund, and underlying asset under the scenarios in Table 3, where the target volatility = $\sigma _{T}$ and cap
-
-volatility = $\sigma _{C}$ and $\sigma _{T}$ &lt; $\sigma _{C}$.
+Compare the relative performance of the target volatility fund, capped volatility fund, and underlying asset under the scenarios in Table 3, where the target volatility = $\sigma _{T}$ and cap volatility = $\sigma _{C}$ and $\sigma _{T}$ &lt; $\sigma _{C}$.
 
 ### Explanation
 

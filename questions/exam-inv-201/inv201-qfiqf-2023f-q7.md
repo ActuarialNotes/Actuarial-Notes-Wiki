@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Call+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:da426604e2967df8068ab883e89a8a19858cc7d721ab34f287a397feea5d0d36
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6e388ffe243f3d398bffed8d0d43bfd86a84df4ebb920c359f7890b68f5b7de7
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2023, Question 7, PDF pp. 72-73, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2023, Question 7, PDF pp. 149-152, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2023f-q7.md
@@ -39,15 +41,12 @@ List the pros and the cons of hedging with implied volatility and actual volatil
 
 ### Explanation
 
-| - | No local fluctuations in profit and loss (continually making a profit) |
-|---|---|
-| - | Only need to be on the right side of the trade to profit (buy when actual is going to be |
+Pros of hedging with implied volatility:
 
-higher than implied and sell if lower)
-
-| - | The number that goes into the delta is implied volatility, which is easy to observe |
-|---|---|
-| - | The profit each day is deterministic |
+- No local fluctuations in profit and loss (continually making a profit)
+- Only need to be on the right side of the trade to profit (buy when actual is going to be higher than implied and sell if lower)
+- The number that goes into the delta is implied volatility, which is easy to observe
+- The profit each day is deterministic
 
 Cons of hedging with implied volatility:
 
@@ -105,7 +104,9 @@ Thus, the volatility arbitrage strategy is to:
 
 (b) Sell the stock XYZ by shares determined by the Delta N(d1) where d1 is calculated using actual volatility
 
-(c) Invest the cash earning the risk-free rate or borrow paying the risk-free rate The strategy needs to be executed and the delta hedge to be rebalanced as frequently as possible (e.g., daily)
+(c) Invest the cash earning the risk-free rate or borrow paying the risk-free rate
+
+The strategy needs to be executed and the delta hedge to be rebalanced as frequently as possible (e.g., daily)
 
 ### Examiner Report
 
@@ -126,8 +127,6 @@ S=100, K=100, r=0%, T=1
 Plug in all the values, the Black-Scholes formula for the call option can be simplified because of r=0, d=0, T=1, and S/K=1
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023f-q7-2.png)
-
-c =
 
 ### Examiner Report
 

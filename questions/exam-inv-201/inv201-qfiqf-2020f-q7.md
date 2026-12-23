@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Stochastic+Volatility
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:106049365cc78a140e9f7d20e5580fc00766a859956460e16eb47acd40e90664
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d1e83ad7d812adc7cce83b9be0e273373592d2b5c15d5a3f420e9e44f603e3fa
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2020, Question 7, PDF pp. 9-11, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2020, Question 7, PDF pp. 13-16, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2020f-q7.md
@@ -65,15 +67,15 @@ Describe the most salient characteristics of the equity volatility smile.
 
 ### Explanation
 
-Describe the most salient characteristics of the equity volatility smile. Commentary on Question:
-
-Candidates demonstrated modest understanding in part (b).
-
 - Its most notable character is the negative slope as a function of the strike.
 - The negative slope is generally steeper for short expiration.
 - Implied volatility and index returns are negatively correlated.
 - Equity smile is often a smirk than a smile – increase and decrease in implied volatility are often asymmetric. skew is partially due to an asymmetry in the way equity index movement: large negative returns are much more frequent than large positive returns.
 - There is also a demand component that contributes to smile, people are willing to pay additional premium for hedge of large movement.
+
+### Examiner Report
+
+Candidates demonstrated modest understanding in part (b).
 
 ## Part c
 
@@ -84,6 +86,9 @@ Identify the trades of the replicating portfolio.
 By offering return of premium and a cap on T&T growth, the index annuity longs an at-the-money call and shorts an out-of-the-money call at 5 delta.
 
 Assume no lapse or redemption before renewal, to hedge this liability, company should buy an at-the-money call and sell an out-the-money call at 105%, at inception.
+
+> [!note] Editor's note
+> "At 5 delta" should be "at 105% of the index". The cap is 5%, so the strike is 105, as the next sentence says.
 
 ### Examiner Report
 
@@ -126,6 +131,9 @@ When a portfolio of options with non-negative (non-positive) payoff actually has
 Since we are long an at-the-money call (paying \$5.80) and short an out-the-money call (receiving \$6.50), we are receiving \$0.7 by constructing this portfolio, while the portfolio will have a non-negative payoff (call spread).
 
 Therefore, arbitrage exists, due to unreasonable volatility smile.
+
+> [!note] Editor's note
+> The prices should be those from part d: \$7.49 for the call bought and \$7.93 for the call sold, so \$0.44 is received, not \$0.70. The conclusion is the same.
 
 ### Examiner Report
 

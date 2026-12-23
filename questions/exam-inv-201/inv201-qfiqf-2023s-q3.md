@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Numeraire
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fb0e8992be7e4329ce6e7126155ecc3365a645fea5d6e4ac9167e94d05b2202e
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b1c7e615e9cb796b4f1b8f42b49c87b22a1ff15032ca8db5757d2f0692e986ff
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2023, Question 3, PDF pp. 32-33, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2023, Question 3, PDF pp. 66-69, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2023s-q3.md
 ---
@@ -53,7 +55,7 @@ Candidates generally performed well on this part. Candidates who stated $Z_{t}$ 
 
 ### Examiner Report
 
-Candidate who attempted to perform Ito's Lemma directly on ln ($S_{t}$$E_{t}$) often left out a cross-term. Those who first determined the form of d($S_{t}$$E_{t}$) or followed the alternate approach were most successful. Some candidates conflated the notion of arithmetic Brownian motion and martingale. A clear conclusion was required for full credit.
+Candidate who attempted to perform Ito's Lemma directly on $\ln(S_tE_t)$ often left out a cross-term. Those who first determined the form of $d(S_tE_t)$ or followed the alternate approach were most successful. Some candidates conflated the notion of arithmetic Brownian motion and martingale. A clear conclusion was required for full credit.
 
 ## Part c
 
@@ -67,4 +69,4 @@ Candidate who attempted to perform Ito's Lemma directly on ln ($S_{t}$$E_{t}$) o
 
 ### Examiner Report
 
-For full credit, candidates needed to show an understanding of Girsanov's Theorem
+For full credit, candidates needed to show an understanding of Girsanov's Theorem as well as the form of a martingale under risk-neutral measure $\mathbb{Q}$. Many candidates only received partial credit for calculating the SDE of $e^{-rt}S_tE_t$.

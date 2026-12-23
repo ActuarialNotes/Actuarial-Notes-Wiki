@@ -529,6 +529,7 @@
     "asian option": "Exotic Option",
     "daily margin variation": "Daily Settlement",
     "daily settle": "Daily Settlement",
+    "variation margin": "Daily Settlement",
     "derivatives strategy": "Option Trading Strategy",
     "derivatives trading": "Central Clearing",
     "floor": "Payoff",

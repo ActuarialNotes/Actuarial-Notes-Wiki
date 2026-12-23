@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Embedded+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6ceec36a6ddc194f258949356351e3875a1e1ddefd796942107be5888fc9abc7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9864e1d0b9801ab9187971d69fee1f0f92a36d31445fe9e2565a3c66f42431dd
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2024, Question 12, PDF pp. 78-79, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2024, Question 12, PDF pp. 165-168, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2024f-q12.md
@@ -42,6 +44,8 @@ Show that the guarantee rate is 1.25%.
 
 ### Examiner Report
 
+This question tests the candidates' ability to apply theories in quantitative finance to the valuation and risk management of a variable annuity with GMAB option. Specifically, a candidate needs to apply the properties of an equity return process following a Geometric Brownian Motion to derive the guarantee and cap rate under given contexts, price a GMAB option with cliquet feature, and critique on probabilistic statements based on differences in the risk neutral and real-world measures. Many candidates did not make an attempt for this question.
+
 The candidates performed below average on this section. While many candidates were able to derive the return process under the participation feature, few candidates correctly derived the expression of the price expectation.
 
 ## Part b
@@ -62,21 +66,24 @@ The candidates did poorly on this section. Among the few reasonable attempts mad
 
 Derive the appropriate cap rate.
 
-After further discussion, your team has decided to offer the product with a cliquet design, including the cap rate. The guarantee rate is 1.25%. You are given that
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q12-6.png)
-
 ### Explanation
 
 The question asks for the value of cap rate c such that
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q12-7.png)
 
+> [!note] Editor's note
+> The question asks for the nearest whole percent, so the cap is 14%, which part d uses.
+
 ### Examiner Report
 
 The candidates performed poorly on this section. Few candidates correctly established the required probability expression.
 
 ## Part d
+
+After further discussion, your team has decided to offer the product with a cliquet design, including the cap rate. The guarantee rate is 1.25%. You are given that
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q12-6.png)
 
 Calculate the risk-neutral price for a 5-year cliquet EIA.
 
@@ -97,8 +104,6 @@ The candidates performed poorly on this section. Most of the candidates left it 
 Critique the following statement made by your analyst:
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q12-10.png)
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q12-11.png)
 
 ### Explanation
 

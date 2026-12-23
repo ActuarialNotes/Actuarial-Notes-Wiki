@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Volatility
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:baf18f708de4493e136ef92f53e105c25757e01739c4d386c24329609b080a6e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:90c609199b9d6347110c0ce4197604cba39da5a32673b733a6d9b4af46317182
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2020, Question 10, PDF pp. 47-50, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2020, Question 10, PDF pp. 101-105, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2020f-q10.md
@@ -44,13 +46,13 @@ Calculate the position in each of the three assets at time 0.
 
 ### Examiner Report
 
+This question is to test candidates' understanding on the features of guaranteed riders of a VA contract and hedging strategies against equity, interest rate and volatility risk.
+
 A few candidates answered this question and very few of them successfully identify the position. Most candidates left this part as blank.
 
 ## Part b
 
 Define the objective of the hedging strategy in terms of the insurer's hedged loss at maturity.
-
-Suppose that the hedge position is determined based on the Black-Scholes-Vasicek (BSV) model for parts (c) and (d).
 
 ### Explanation
 
@@ -62,21 +64,9 @@ More than half of candidates performed well in this question. The remaining cand
 
 ## Part c
 
+Suppose that the hedge position is determined based on the Black-Scholes-Vasicek (BSV) model for parts (c) and (d).
+
 State one problem with using the forward-looking approach to calibrate the stock volatility.
-
-Next, 100,000 daily market scenarios were projected under each of the three different market models below (where the Brownian motions driving the interest rate and equity processes are independent of each other). These models are data-generating models used to simulate the impact of model risk on the insurer's hedged losses (where model risk refers to deviation between the data-generating model and insurer's hedging model).
-
-| Model | Equity Model | Interest Rate Model |
-|---|---|---|
-| A | Black-Scholes | One-factor CIR |
-| B | Black-Scholes | Three-factor CIR |
-| C | Heston | Three-factor CIR |
-
-The table below presents the Conditional Tail Expectation (CTE) 95% measure of the insurer's hedged loss at maturity under each market model. However, the names of the corresponding market models are not disclosed in the results below.
-
-| Table | Model X | Model Y | Model Z |
-|---|---|---|---|
-| CTE 95% | 1.8 | 0.5 | 4.0 |
 
 ### Explanation
 
@@ -92,11 +82,23 @@ Only a few candidates successfully identified relevant problems that describe th
 
 ## Part d
 
+Next, 100,000 daily market scenarios were projected under each of the three different market models below (where the Brownian motions driving the interest rate and equity processes are independent of each other). These models are data-generating models used to simulate the impact of model risk on the insurer's hedged losses (where model risk refers to deviation between the data-generating model and insurer's hedging model).
+
+| Model | Equity Model | Interest Rate Model |
+|---|---|---|
+| A | Black-Scholes | One-factor CIR |
+| B | Black-Scholes | Three-factor CIR |
+| C | Heston | Three-factor CIR |
+
+The table below presents the Conditional Tail Expectation (CTE) 95% measure of the insurer's hedged loss at maturity under each market model. However, the names of the corresponding market models are not disclosed in the results below.
+
+| Table | Model X | Model Y | Model Z |
+|---|---|---|---|
+| CTE 95% | 1.8 | 0.5 | 4.0 |
+
 (i) Identify the sources of model risk in your hedging strategy under each of Models A, B, and C.
 
 (ii) Identify the corresponding market model by matching Model X, Y, and Z to Model A, B, or C. Justify your answer.
-
-You asked your actuarial student to graph the insurer's hedged loss against the stock market volatility for each market model (i.e., Model A, B, C). In the report, you noticed the insurer's hedged loss is mostly centered at zero (without any trends) in all three models.
 
 ### Explanation
 
@@ -126,9 +128,9 @@ For candidates who answered this question, candidates performed well in part (i)
 
 ## Part e (1 point)
 
-Explain whether you agree with the student's result.
+You asked your actuarial student to graph the insurer's hedged loss against the stock market volatility for each market model (i.e., Model A, B, C). In the report, you noticed the insurer's hedged loss is mostly centered at zero (without any trends) in all three models.
 
-You expect the interest rate will steadily rise throughout the term of the VA contracts.
+Explain whether you agree with the student's result.
 
 ### Explanation
 
@@ -141,6 +143,8 @@ Because this hedge does not protect against Vega risk, the hedged loss should no
 Only a few candidates successfully identified the student is wrong. For some of those who disagreed with the students, they failed to provide appropriate justifications. Successful candidates noticed the hedge strategy didn't hedge market volatility and considered its impact on hedged loss.
 
 ## Part f (1 point)
+
+You expect the interest rate will steadily rise throughout the term of the VA contracts.
 
 (i) Explain how a delta-only hedging strategy would affect the insurer's hedged loss if your expectation becomes a reality.
 

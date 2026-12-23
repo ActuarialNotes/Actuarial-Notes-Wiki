@@ -14,25 +14,27 @@ wiki_link:
   - Concepts/Embedded+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cabc39c20d8bbd8f7bf07e46a637af58f159efd1e7191ca5a37e1597b2bb3884
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a64aeabffe274b05ee8343059d86d33a664f5fb747fed257952c6c0cf31de3ab
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2023, Question 10, PDF pp. 66-69, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2023, Question 10, PDF pp. 138-146, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2023s-q10.md
 ---
 
 For its proposed GMMB rider offering, QFI Life is assessing 3 volatility management strategies with investments referencing an equity (S).
 
-| GMMB | Guaranteed Term | 100% deposit 2 Years |
+| | | |
 |---|---|---|
-| | Current Price ($S_{0}$) | 100 |
-
-| Reference Equity (S) | Current Volatility ($\sigma _{0,0}$) | 20% |
-|---|---|---|
+| GMMB | Guaranteed | 100% deposit |
+| | Term | 2 Years |
+| Reference Equity (S) | Current Price ($S_{0}$) | 100 |
+| | Current Volatility ($\sigma _{0,0}$) | 20% |
 | | Dividend (d) | 0% |
 | Other Assumptions | Death Rate (q) | 0% |
 | | Lapse Rate (l) | 0% |
@@ -46,12 +48,6 @@ Volatility Management Strategies
 ## Part a
 
 Describe the principal objectives for an insurer in designing an equity-based guarantee.
-
-Your co-worker, Robin asks your help to build a prototype for risk-neutral scenario
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q10-2.png)
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q10-3.png)
 
 ### Explanation
 
@@ -73,21 +69,19 @@ Do the volatility management strategies reduce Statutory reserve requirement (an
 
 ### Examiner Report
 
+The question is mainly trying to test the candidates understanding of the principles of volatility management strategies and ability to apply them when designing and managing a product with equity guarantee.
+
 Most candidates could list out the principal objectives for an insurer in designing an equity-based guarantee, but failed to demonstrate their understanding of these objectives with descriptions, especially for stabilizing ALM and hedging performance.
 
 ## Part b
 
+Your co-worker, Robin asks your help to build a prototype for risk-neutral scenario
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q10-2.png)
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q10-3.png)
+
 Calculate the guarantee cost at the end of year 1 (t=1) for the GMMB rider under each of the 3 volatility management strategies. (Initial deposit = \$100)
-
-Robin simulates 10,000 scenarios and analyzes the 2 key metrics for each of the volatility management strategies but forgets to label the results. (Initial deposit = \$100)
-
-| Strategies | Guarantee Cost (t=0) | Hedge P&L (Cumulative) |
-|---|---|---|
-| 100% Static allocation in Equity (S) | 12.30 | Loss of 4.6% |
-| B | 10.01 | Loss of 1.2% |
-| C | 12.45 | Loss of 5.0% |
-| D | 12.14 | Loss of 1.5% |
-| E | 12.18 | Loss of 4.1% |
 
 ### Explanation
 
@@ -209,15 +203,17 @@ Very few candidates attempted to calculate the guaranteed cost by taking weighte
 
 ## Part c
 
-Identify the 4 volatility management strategies from the table above including no volatility management strategy.
+Robin simulates 10,000 scenarios and analyzes the 2 key metrics for each of the volatility management strategies but forgets to label the results. (Initial deposit = \$100)
 
-Robin re-simulates the guaranteed cost under the two scenarios below:
-
-| Strategies | Guarantee Cost (t=0) Volatility = 10% | Volatility = 40% |
+| Strategies | Guarantee Cost (t=0) | Hedge P&L (Cumulative) |
 |---|---|---|
-| Asset Transfer Program | 4.38 | 10.35 |
-| Capped volatility fund | 7.55 | 20.91 |
-| VIX-Indexed Fee | 7.35 | 21.50 |
+| 100% Static allocation in Equity (S) | 12.30 | Loss of 4.6% |
+| B | 10.01 | Loss of 1.2% |
+| C | 12.45 | Loss of 5.0% |
+| D | 12.14 | Loss of 1.5% |
+| E | 12.18 | Loss of 4.1% |
+
+Identify the 4 volatility management strategies from the table above including no volatility management strategy.
 
 ### Explanation
 
@@ -255,13 +251,19 @@ Lots of candidates failed to differentiate between D and E by recognizing that C
 
 ## Part d
 
+Robin re-simulates the guaranteed cost under the two scenarios below:
+
+| Strategies | Guarantee Cost (t=0) Volatility = 10% | Volatility = 40% |
+|---|---|---|
+| Asset Transfer Program | 4.38 | 10.35 |
+| Capped volatility fund | 7.55 | 20.91 |
+| VIX-Indexed Fee | 7.35 | 21.50 |
+
 (i) Calculate the Vega under each of the 3 volatility management strategies (Hint: use finite difference approximation).
 
 (ii) Explain how low Vega can benefit the hedge program.
 
 (iii) Propose a volatility management strategy from the insurer's perspective based on the results in part (c) and (d) (i).
-
-QFI's target market are high-net-worth clients, who are interested in, and willing to pay for upside investment potential. Your manager, Joe considers implementing the asset transfer program strategy.
 
 ### Explanation
 
@@ -273,6 +275,9 @@ Asset Transfer Program:
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q10-5.png)
 
+> [!note] Editor's note
+> In part (i), one vega should be (10.35 - 4.38) / (40% - 10%) = 19.90, not 20.23. The ranking of the strategies is the same.
+
 ### Examiner Report
 
 For part i), many candidates could correctly calculate the Vega given the provided data.
@@ -282,6 +287,8 @@ For part ii), most candidates knew that Vega was the sensitivity to the change i
 For part iii), only some candidates recognized that Asset Transfer Program is the strategy that best addresses the insurer's principal objectives in manufacturing an equity-based guarantee.
 
 ## Part e
+
+QFI's target market are high-net-worth clients, who are interested in, and willing to pay for upside investment potential. Your manager, Joe considers implementing the asset transfer program strategy.
 
 Critique whether Joe's proposal meets the needs of the clients in the target market.
 

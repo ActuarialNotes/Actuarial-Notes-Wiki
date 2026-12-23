@@ -14,15 +14,19 @@ wiki_link:
   - Concepts/Volatility+Smile
   - Concepts/Strangle
   - Concepts/Exotic+Option
+  - Concepts/Butterfly+Spread
+  - Concepts/Equity+Risk
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c3764a6cc43c5ba4cb4e2c34230233494c345f8d0d8901648c237a79f3844b71
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:55361463290b489fc07913aea9a129d8d37bb547329626957ff8d2374cfbf2c9
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2021, Question 12, PDF pp. 54-58, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2021, Question 12, PDF pp. 116-125, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2021f-q12.md
 ---
@@ -73,16 +77,14 @@ Candidates did okay for this question. Most candidates were able to sketch the p
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-6.png)
 
-Your coworker proposes to trade on the convexity of volatility skew with option E.
-
 ### Explanation
 
 (i)
 
 | Delta | change in option price with relatively small changes in | price of underlying asset |
 |---|---|---|
-| Vega | | volatility |
-| Theta | | passage of time. |
+| Vega | change in option price with relatively small changes in | volatility |
+| Theta | change in option price with relatively small changes in | passage of time. |
 | Gamma | change in Delta with relatively small changes in | price of underlying asset |
 
 (ii)
@@ -95,6 +97,9 @@ Your coworker proposes to trade on the convexity of volatility skew with option 
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-9.png)
 
+> [!note] Editor's note
+> In part (ii), the last two points are for one option, not two. Option E with $m = 2$ is two calls less two puts, so its delta tends to 2 at both ends. Between them it falls to about 1.3, as the chart shows.
+
 ### Examiner Report
 
 Candidates did well for the part b(i).
@@ -105,21 +110,13 @@ For b(iii), most candidates were able to identify the chart for theta and knew t
 
 ## Part c
 
+Your coworker proposes to trade on the convexity of volatility skew with option E.
+
 (i) Explain what the volatility skew is.
 
 (ii) List three reasons why the volatility skew exists.
 
 (iii) Explain why option E is not the suitable vehicle to trade on convexity of volatility skew.
-
-You are given the following for vanilla options on non-dividend paying stock.
-
-| Underlying S | 100 | 100 | 100 | 100 |
-|---|---|---|---|---|
-| Strike K | 50 | 100 | 150 | 200 |
-
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-10.png)
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-11.png)
 
 ### Explanation
 
@@ -147,6 +144,16 @@ Most candidates could explain what volatility skew is and identify the high dema
 For part ii), only some of candidates were able to identify that option E was equivalent to risk reversal with cash position, and was unsuitable to trade on convexity of volatility skew.
 
 ## Part d
+
+You are given the following for vanilla options on non-dividend paying stock.
+
+| Underlying S | 100 | 100 | 100 | 100 |
+|---|---|---|---|---|
+| Strike K | 50 | 100 | 150 | 200 |
+
+![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-10.png)
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-11.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-12.png)
 
@@ -181,6 +188,9 @@ The inital price of Option E\*:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-15.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q12-16.png)
+
+> [!note] Editor's note
+> After the fall to 80, the values of $N(d_1)$ and $N(d_2)$ for the 50 strike don't match the volatility of 27.7% given for it. With $d_1$ = 1.23 and $d_2$ = 0.61 they are 0.891 and 0.729. The put is then worth about 3.50, not 6.69, and the gain is about 10.9, not 20.5. Option E* still gains.
 
 ### Examiner Report
 

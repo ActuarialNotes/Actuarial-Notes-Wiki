@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Exotic+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c7cd696c887eaedb4322b1f86ba40c435288faf10328042c1f5975ba09f95dc1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:dfb9644408b26db861e5f607ec81512c8b5017fd4906c91330f7c50b854a69e1
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2023, Question 2, PDF pp. 31-32, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2023, Question 2, PDF pp. 61-66, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2023s-q2.md
@@ -33,15 +35,19 @@ verification:
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-2.png)
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-3.png)
-
 ### Explanation
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-4.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-5.png)
 
+### Examiner Report
+
+In general, this part of the question was the one found most accessible for candidates. Most candidates derived part i) correctly. A handful found part ii) difficult. Many used their results in i) to justify ii), despite being asked explicitly to show "using the definition" which means the martingale property must be shown explicitly. Others did not adequately demonstrate the martingale property and mixed up when you could remove arguments outside of the expectation. Many failed to show that E(abs(M(t)) could be simplified to M(0)
+
 ## Part b
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-3.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-6.png)
 
@@ -71,7 +77,7 @@ Determine, using Ito's lemma and Girsanov Theorem, whether the normalized proces
 
 ### Examiner Report
 
-Overall, candidates performed fairly well on this question with most recognizing it was
+Overall, candidates performed fairly well on this question with most recognizing it was not a Q-martingale but was a $\mathbb{Q}^A$-martingale. Some lost marks by not including clear statements that it was not a Q martingale (and instead relied upon the examiner to infer the candidate knew because it had a drift term in the stochastic dynamics it was not a martingale). Some made errors in the Q dynamics but correctly applied Girsanov's theorem to find the dynamics under $\mathbb{Q}^A$ and were not penalized again for the mistake under Q. Some candidates missed full marks as they did not adequately explain that it was Girsanov's theorem that let them incorporate the $\mathbb{Q}^A$ Brownian motion, instead just applying the transformation without any justification.
 
 ## Part d
 
@@ -82,6 +88,9 @@ Overall, candidates performed fairly well on this question with most recognizing
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-13.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-14.png)
+
+> [!note] Editor's note
+> The denominator of $d_1$ and $d_2$ should be $|\alpha - \vartheta|\sqrt T$. The formula printed holds only when $\alpha > \vartheta$, and the question says only that they differ.
 
 ### Examiner Report
 

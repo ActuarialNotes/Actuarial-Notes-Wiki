@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Call+Spread
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:005418032d26b609aad43523446e2f3724b3ec008749621b4d0332383dc42231
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:10f6a4b64cd76073b531bafef40a07e35bebddc10e8c7480e81c27f6b131c623
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2021, Question 13, PDF pp. 51-53, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2021, Question 13, PDF pp. 108-114, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2021s-q13.md
@@ -35,7 +37,7 @@ You are an actuary working on an investment product, where the interest credited
 
 ## Part a
 
-Derive the replicating portfolio using options for the interest credited above the guaranteed rate, i.e. Interest Cr$\mathrm{edited}_{t}$ - g. Specify each option, including position, option type, term, and strike ratio K / $S_{t-1}$ .
+Derive the replicating portfolio using options for the interest credited above the guaranteed rate, i.e. $\text{Interest Credited}_t - g$. Specify each option, including position, option type, term, and strike ratio $K / S_{t-1}$.
 
 ### Explanation
 
@@ -61,6 +63,9 @@ Turning point:
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q13-8.png)
 
+> [!note] Editor's note
+> The graph shows the interest credited, which runs from 0.01 to 0.05. The portfolio in part a pays only the interest above the 1% guarantee, so its payoff is 0.01 lower throughout: 0 up to a growth rate of 1.11%, rising to 0.04 at 5.56%.
+
 ### Examiner Report
 
 Correct shape of the curve as well as identification of both the turning points are required for full credit.
@@ -70,8 +75,6 @@ Correct shape of the curve as well as identification of both the turning points 
 (i) Calculate the interest credited on Dec 31, 2019.
 
 (ii) Calculate the cost of the replicating portfolio for the interest credited above the guaranteed rate on Dec 31, 2018.
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q13-9.png)
 
 ### Explanation
 
@@ -89,11 +92,17 @@ For part (ii), each step needs to be shown clearly and demonstrate how each para
 
 ## Part d
 
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q13-9.png)
+
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q13-12.png)
 
 ### Explanation
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q13-13.png)
+
+### Examiner Report
+
+For part (i), solutions using the variance formula $\sigma^2 \pm 2\sigma k\sqrt{\frac{2}{\pi dt}}$ are awarded full credit as well.
 
 ## Part e
 

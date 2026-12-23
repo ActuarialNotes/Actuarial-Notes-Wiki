@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Exotic+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7a28247941953ef1ddc7eed5b53c2cc48dcf84b031d98e377af1c45de3d4ef5e
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d14994f9dd2138a4696f260fd749d2cb61b7d8502726e2f8d908849284825283
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2022, Question 2, PDF pp. 29-30, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2022, Question 2, PDF pp. 56-58, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2022f-q2.md
 ---
@@ -63,7 +65,10 @@ In the same manner, the lower barrier 70 can be hit only if the first 4 movement
 
 Therefore, the real-world probability of the double barrier option being exercized is:
 
-(0.65)(0.6)(0.55)(0.5$)^{2}$ + (0.35)(0.4)(0.45)(0.5) = 8.5125%.
+$(0.65)(0.6)(0.55)(0.5)^2 + (0.35)(0.4)(0.45)(0.5) = 8.5125\%$.
+
+> [!note] Editor's note
+> The up-move probability in year 5 is 0.7 - 5/20 = 0.45, not 0.5. The answer should be (0.65)(0.6)(0.55)(0.5)(0.45) + (0.35)(0.4)(0.45)(0.5) = 7.98%, not 8.51%.
 
 ### Examiner Report
 

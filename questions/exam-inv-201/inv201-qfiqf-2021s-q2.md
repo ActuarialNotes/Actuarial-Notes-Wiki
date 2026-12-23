@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Itō's+Lemma
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:43dbdbebcc95b3f994f30aa6eb0d6bcf514f20288a1ff7aa3564b2bff185f555
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:217ad1ae29be11818578c919173058ffab4a71b941f092d212b6c26a68bc301a
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2021, Question 2, PDF pp. 15-16, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2021, Question 2, PDF pp. 26-27, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2021s-q2.md
@@ -32,7 +34,7 @@ verification:
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q2-4.png)
 
 ### Examiner Report
 

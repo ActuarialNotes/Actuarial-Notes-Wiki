@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Itō's+Lemma
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ca53b05884ba345b58906b64c0a7555b8b8e6aac13c668cd4e0499e98ca2e45c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e3302f2421444338b68a5c79b4b608ea971b5319ade205b3e195df37c838ab9d
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2021, Question 8, PDF pp. 26-28, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2021, Question 8, PDF pp. 48-53, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2021f-q8.md
@@ -47,6 +49,14 @@ Using Ito's Lemma:
 
 ### Examiner Report
 
+This question generally tests candidates' understanding of the following concepts:
+- Ito's Lemma
+- Bond pricing
+- Yield curve
+- Implications of a zero floor for interest rate under different scenarios
+
+Most candidates attempted the question and performed as expected.
+
 Most candidates were able to list out the key points in this question:
 
 - Condition to eliminate the interest rate risk
@@ -72,8 +82,6 @@ Candidates did well in this question.
 
 Describe the key features of this interest rate model.
 
-You are given data on one month T-bill rates from 1960 to 2010.
-
 ### Explanation
 
 - Interest rate is mean reverting, which means that if they diverge too much from a central value, they tend to revert back to it.
@@ -88,14 +96,9 @@ Full marks were given to candidates who identified 4 key features. Most candidat
 
 ## Part d
 
+You are given data on one month T-bill rates from 1960 to 2010.
+
 Explain how to estimate the interest rate model parameters, using the given data. Identify the estimated parameters that can be used in pricing interest rate derivative.
-
-Given the following information:
-
-- Long-run mean of the spot rate: b = 0.05
-- Speed of mean reversion: a = 0.25
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q8-8.png)
 
 ### Explanation
 
@@ -112,11 +115,21 @@ Most candidates did not identify the estimated parameters that can be used in pr
 
 ## Part e
 
+Given the following information:
+
+- Long-run mean of the spot rate: b = 0.05
+- Speed of mean reversion: a = 0.25
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q8-8.png)
+
 Calculate the default-free discount bond price with 30-year maturity with r = 0.1%, 5%, and 10%, respectively.
 
 ### Explanation
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q8-9.png)
+
+> [!note] Editor's note
+> The last term of $R$ should be $\sigma^2/(2a^2)$, not $\sigma^2/a^2$. $R$ is then 5.42%, and the three prices are 0.2425, 0.1993 and 0.1632.
 
 ### Examiner Report
 
@@ -129,6 +142,9 @@ Generate the yield curves for the same set of spot rates in part (e) with differ
 ### Explanation
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q8-10.png)
+
+> [!note] Editor's note
+> The curves in the chart are right, but the table uses the wrong $R$ (see the note in part e). The yields at 1, 5, 10 and 30 years should be 0.73%, 2.42%, 3.50% and 4.72% for a spot rate of 0.1%; 5.07%, 5.22%, 5.30% and 5.38% for 5%; and 9.49%, 8.07%, 7.13% and 6.04% for 10%.
 
 ### Examiner Report
 

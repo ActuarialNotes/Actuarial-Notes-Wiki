@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Put+Option
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:215326d822b91c01892e97e47752dc84229cd2edd09cb2556240a173fffa3f9b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:465b047eae20f453c5c9c029a98050fd57020198cb7d746c410e60fa2d8fc535
+  sources:
+    - "SOA INV 201 curated past questions, Spring 2022, Question 12, PDF pp. 61-62, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Spring 2022, Question 12, PDF pp. 131-133, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2022s-q12.md
@@ -40,17 +42,20 @@ Show that the Gamma of the European call is:
 
 ### Explanation
 
-Show that the Gamma of the European call is:
+The SOA's published set has no model solution for this part.
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022s-q12-4.png)
+> [!note] Editor's note
+> Differentiating the call price gives $\frac{\partial C}{\partial S} = N(d_1) + \frac{S N'(d_1) - Ke^{-rT}N'(d_2)}{S\sigma\sqrt T}$, where $T$ is the time to expiry. The second term is zero by the identity given, so delta is $N(d_1)$. Differentiating again gives $\Gamma = \frac{N'(d_1)}{S\sigma\sqrt T}$. *Solution by Actuarial Notes (not yet checked by a person).*
+
+### Examiner Report
+
+Overall, candidates performed well on this question. For part a, to receive full credit, candidates must also show the derivation of the first derivative. For part e, to receive full credit, candidates must provide appropriate critique that is consistent with the source material.
 
 ## Part b
 
 Prove that the Gamma of a European call is equal to the Gamma of an otherwise equivalent European put.
 
 ### Explanation
-
-Prove that the Gamma of a European call is equal to the Gamma of an otherwise equivalent European put.
 
 Apply the put-call parity equation:
 
@@ -69,16 +74,6 @@ Identify whether each of the following statements is true or false. Briefly just
 (iv) For an option that happens to be right at-the-money very near to the expiry date, a stable Gamma is likely to be observed.
 
 ### Explanation
-
-Identify whether each of the following statements is true or false. Briefly justify your answer.
-
-(i) Gamma approaches 0 for deep-in-the money calls.
-
-(ii) Gamma approaches 1 for deep-out-of-the-money puts.
-
-(iii) For an out-of-the-money option with an underlying asset price that is exhibiting low volatility, Gamma is expected to be relatively low.
-
-(iv) For an option that happens to be right at-the-money very near to the expiry date, a stable Gamma is likely to be observed.
 
 (i) True. For deep-in-the-money calls, the delta has to stay close to +1. The delta will not change much irrespective of the change in the price of the underlying, and thus the rate of change (i.e., gamma) must be close to 0.
 

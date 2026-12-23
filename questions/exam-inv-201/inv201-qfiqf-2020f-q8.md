@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Itō+Isometry
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e24352c52079e8c5ae73edc37718876f559134d0aa5fac6db2a5a30248ff1afb
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:80dfbc8e86cb189704c627ac3d9d93e5e8d88e8c36923e9891c3a3bf06631a4f
+  sources:
+    - "SOA INV 201 curated past questions, Fall 2020, Question 8, PDF pp. 12-13, sha256:97227e3b608cb4a5f7af5d0312b2c79b46acf9dc289b9d5827fd371ef8ad4f1a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf"
+    - "SOA INV 201 curated past solutions, Fall 2020, Question 8, PDF pp. 16-19, sha256:5bdc8b93dea6a802bea631600426ca20ddb5aba46c9530fd38c3fe2475cce9e7 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-inv-201/inv201-qfiqf-2020f-q8.md
 ---
@@ -70,6 +72,10 @@ Candidates performed okay on this part of the question. Most had no issue with t
 ### Explanation
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2020f-q8-8.png)
+
+### Examiner Report
+
+Candidates performed well on this section. Most common mistake was with the $\frac{\partial Z}{\partial t}$ term either including an incorrect extra term or omitting the $r$ term on $\frac{\partial B}{\partial t}$ component.
 
 ## Part e
 

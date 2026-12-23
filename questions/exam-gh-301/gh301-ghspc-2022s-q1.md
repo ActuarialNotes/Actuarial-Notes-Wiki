@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Logistic+Regression
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:27dfb132b6154d023c1437c88388354c317c4b251b647c0fbdcdf46ce4767e01
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d4ca96ec4e9d0706967e52566dad1f259be9e436297eabcf4c3995dafad672c7
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 61-62, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 96-98, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO2 Q7 and A7, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2022s-q1.md
@@ -34,12 +38,9 @@ $\beta _{\mathrm{gender}}$ = 0.3
 
 $\beta _{\mathrm{plan}}$ = -0.2
 
-Benefit
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh301-ghspc-2022s-q1-1.png)
-
-| 1 | 25 | 0 (male) | 1 (HMO) |
+| Member | Age | Gender | Benefit Plan |
 |---|---|---|---|
+| 1 | 25 | 0 (male) | 1 (HMO) |
 | 2 | 35 | 1 (female) | 0 (PPO) |
 
 ## Part a (2 points)

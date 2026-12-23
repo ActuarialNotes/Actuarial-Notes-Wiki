@@ -3,24 +3,27 @@ id: "gh301-ghspc-2022s-q5"
 exam: "Exam GH-301"
 originally_exam: "Exam GHSPC"
 topic: "Health Risk Adjustment"
-learning_objective: "Healthcare Risk Adjustment1"
+learning_objective: "Healthcare Risk Adjustment"
 difficulty: medium
 type: multi-part
 year: 2022
 session: Spring
 wiki_link:
   - Concepts/Health+Risk+Adjustment
-  - Concepts/Affordable+Care+Act
   - Concepts/Medicaid
 points: 6
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f409b091a9265d5e157eac7e35200e62de054b2cefc38518e63e6cc0fe49e7b6
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:745a927483c71cb2390d8a0077b4b07d45b75f4d39af03de51b2870b479f7a27
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 88-90, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 142-144, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO3 Q7 and A7, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2022s-q5.md
 ---
@@ -58,7 +61,7 @@ You are given the following:
 | All MCOs Long Cohort | 0.8069 | 0.4029 | 0.4029 | n/a |
 | All MCOs Short Cohort | 0.1931 | n/a | 0.4022 | 0.4022 |
 
-| ABC Insurance Company | TANF | SSI with Medicare | SSI without Medicare | Non- Medicaid |
+| ABC Insurance Company | TANF | SSI with Medicare | SSI without Medicare | Non-Medicaid |
 |---|---|---|---|---|
 | 10-01-20 Capitation Rate Per Member Per Month (PMPM) | \$100 | \$150 | \$700 | \$150 |
 | Bid Risk Contingency PMPM | \$2 | \$3 | \$14 | \$10 |
@@ -80,13 +83,9 @@ Calculate the risk adjusted capitation rates for ABC Insurance Company. Show you
 
 Imputed ERG Factor for Short Cohort = 0.3910 ÷ 0.4000 × 0.3500 = 0.3421
 
-Weighted Condition Factor = 0.5 × Age/Sex Factor + 0.5 × Imputed ERG =
+Weighted Condition Factor = 0.5 × Age/Sex Factor + 0.5 × Imputed ERG = 0.5 × 0.35 + 0.5 × 0.3421 = 0.3461
 
-0.5 × 0.35 + 0.5 × 0.3421 = 0.3461
-
-Total Average Risk Score = 0.82 × 0.3910 + 0.18 × Short Cohort Weighted Condition Factor
-
-(0.3461) = 0.3829
+Total Average Risk Score = 0.82 × 0.3910 + 0.18 × Short Cohort Weighted Condition Factor (0.3461) = 0.3829
 
 Relative Risk Score = 0.3829 ÷ 0.4028 = 0.9506
 
@@ -125,6 +124,9 @@ Risk Adjusted Capitation Rate (SSI w/Medicare) = 133.77 + 3 + 12 + 3.04 = \$151.
 Risk Adjusted Capitation Rate (SSI w/out Medicare) = 616.55 + 14 + 56 + 14.01 = \$700.57
 
 Risk Adjusted Capitation Rate (non-Medicaid) = 89.77 + 10 + 40 + 9.97 = \$149.74
+
+> [!note] Editor's note
+> The factor should read 1.0009, not 1.009. The result, $14 \times 1.0009 = \$14.01$, is right.
 
 ### Examiner Report
 

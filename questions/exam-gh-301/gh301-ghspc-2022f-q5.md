@@ -3,24 +3,27 @@ id: "gh301-ghspc-2022f-q5"
 exam: "Exam GH-301"
 originally_exam: "Exam GHSPC"
 topic: "Health Risk Adjustment"
-learning_objective: "Healthcare Risk Adjustment1"
+learning_objective: "Healthcare Risk Adjustment"
 difficulty: medium
 type: multi-part
 year: 2022
 session: Fall
 wiki_link:
   - Concepts/Health+Risk+Adjustment
-  - Concepts/Affordable+Care+Act
   - Concepts/Medicare
 points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ee593d051d89f5c2ee482903a38da727642c556f61f4e614e5197a61adc63bde
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:99096b485648208247d0671b6eb450de675bb2752a15ce858f9912a6d883147a
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 91-93, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 145-147, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO3 Q9 and A9, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2022f-q5.md
 ---
@@ -69,8 +72,8 @@ You are given the following:
 
 | Member | Age and Gender | Status | Months in Base Period | Diagnoses |
 |---|---|---|---|---|
-| A | 71 Male | Community, non- dual, aged | 12 | Diabetes without complications and multiple sclerosis |
-| B | 73 Male | Community, non- dual, aged | 12 | Two diabetes diagnoses (without complications and neuropathy) and multiple sclerosis |
+| A | 71 Male | Community, non-dual, aged | 12 | Diabetes without complications and multiple sclerosis |
+| B | 73 Male | Community, non-dual, aged | 12 | Two diabetes diagnoses (without complications and neuropathy) and multiple sclerosis |
 | C | 65 Female | Non-Medicaid, not originally disabled | 6 | None |
 
 Age/Gender Risk Factors
@@ -111,9 +114,7 @@ Justification: This calculation should use diabetes with complications and shoul
 
 Member C Risk Score: 0.7 age/gender = 0.7
 
-Sum the risk scores weighted by months in base year: 1.3\*(12/12)+1.6\*(12/12)+0.7\*(6/12) =
-
-1.3+1.7+0.3 = 3.25
+Sum the risk scores weighted by months in base year: 1.3\*(12/12)+1.6\*(12/12)+0.7\*(6/12) = 1.3+1.7+0.3 = 3.25
 
 The average risk score is the sum of the risk scores weighted by months in the base year divided by member months in the base period: 3.25/(12/12 + 12/12 + 6/12) = 3.25/2.5 = 1.3
 
@@ -122,6 +123,9 @@ Part C Contract year risk score:
 1.30 \* 1.011^2 \* 1.005^2 \* 1/1.03 \* .98 = 1.2769
 
 Annual trend/population change should be squared because there are two years between the base and projection, and it is an annual trend.
+
+> [!note] Editor's note
+> The sum should read $1.3 + 1.6 + 0.35 = 3.25$. The total is right.
 
 ### Examiner Report
 

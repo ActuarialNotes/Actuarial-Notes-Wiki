@@ -7,12 +7,12 @@ syllabus:
 verification:
   status: stale
   confidence: null
-  last_checked: 2026-10-18
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d53a785f453fd3be074d773c2997b13f423468e54ba1c3748456a2c5eaf7b0cd
+  content_hash: sha256:5c055cd8a3e78b22d980722bc47ef2368432ce21b1c32ba2f43abbdeec6d4221
   sources:
-    - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-301, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
-  open_findings: 0
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Exam GH-301 (SOA).md
 ---
@@ -70,7 +70,7 @@ verification:
 > - GH301-106-25: End-of-Life Outcomes with or without Early Palliative Care: A Propensity Score Matched, Population-Based Cancer Cohort Study (2b)
 > - Reimagining Pharmacy Financing, SOA Research Institute, Mar 2024, Sections 2 (background) & 3 (2b)
 
-> [!example]- Healthcare Risk Adjustment1 {15–25%}
+> [!example]- Healthcare Risk Adjustment {15–25%}
 > The candidate will understand how to apply [[Health Risk Adjustment|risk adjustment]] in actuarial work.
 >
 > 1. Apply [[Health Risk Adjustment|risk adjustment]] to [[Underwriting|underwriting]], pricing, claims, and [[Care Management Program|care management]] situations (applications include [[Medicare]], [[Medicaid]], and [[Affordable Care Act|ACA products]])
@@ -168,6 +168,8 @@ verification:
 >      - Outcomes 1a
 > - [[Surprises in the No Surprises Act - An Interview with Greg Fann (Health Watch - 2024)|Surprises in the No Surprises Act: An Interview with Greg Fann, Health Watch, Sep 2024]]
 >      - Outcomes 1a, 1b
+> - Surprises in the No Surprises Act: An Interview with Greg Fann (Part 2), Health Watch, Nov 2024
+>      - Outcomes 1a, 1b
 > - [[Managing and Evaluating Healthcare Intervention Programs (Duncan - 2014)|Managing and Evaluating Healthcare Intervention Programs, Duncan, Ian G., 2nd Edition, 2014]]
 >      - Ch. 3: Care Management Programs and Interventions (2a)
 >      - Ch. 8: Understanding the Economics of Care Management Programs (2b)
@@ -200,7 +202,6 @@ verification:
 >      - Outcomes 3c
 > - [[ASOP 45 - The Use of Health Status Based Risk Adjustment Methodologies|ASOP 45: The Use of Health Status Based Risk Adjustment Methodologies (excluding Appendices)]]
 >      - Outcomes 3c
-> - 1 Risk Adjustment in this course refers to adjusting revenue or capitation rates as applicable to the US health insurance market. This is distinct from the IFRS concept of risk adjustment.
 > - [[eLearning Module - FSA - Terminology and Analytical Use of Data for Healthcare Actuaries|eLearning Module: FSA: Terminology and Analytical Use of Data for Healthcare Actuaries]]
 >      - Outcomes 4a-4h
 > - [[GH301-108-25 - Social Determinants of Health in the Work of Health Actuaries|GH301-108-25: Social Determinants of Health in the Work of Health Actuaries]]

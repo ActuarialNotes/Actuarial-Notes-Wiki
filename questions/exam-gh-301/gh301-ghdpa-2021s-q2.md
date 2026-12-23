@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Provider+Contracting
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1f4ba86c854a5f03b77b3a3825dd5873a10041961d332fb43af9b5b780c88a20
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8fedebc3d8c52e11dac09b125536b705005bfdddf0281f141c4d09f941327897
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 12-15, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 17-20, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO1 Q5 and A5, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghdpa-2021s-q2.md
@@ -159,9 +163,7 @@ Some candidates did not recognize the claim data represented three deliveries an
 
 Hospital B's final offer is a DRG base rate of \$9,000. GHI projects healthcare cost trend to be 5% per year over the next five years.
 
-List questions GHI should consider before finalizing the contract with Hospital
-
-B.
+List questions GHI should consider before finalizing the contract with Hospital B.
 
 ### Explanation
 
@@ -177,7 +179,9 @@ Will there be a phased-in approach?
 
 How will the payment model promote continuous improvement of the service delivery model and adapt accordingly?
 
-How will the proposal impact GHI's utilization, technical, insurance, and performance risks? Does the proposal make financial sense for both parties?
+How will the proposal impact GHI's utilization, technical, insurance, and performance risks?
+
+Does the proposal make financial sense for both parties?
 
 Are there any other payment models that would be more appropriate to consider?
 

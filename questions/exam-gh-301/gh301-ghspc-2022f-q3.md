@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Medical+Cost+Trend
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c0838e7966e2c36b49c796c16a578b1c8209171a831560b71b8d012a12ef0a10
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7100c2118015e89bc3bd6de00a4e54b95fa8a01c15c53c70b7b7eca25553b73e
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 65-66, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 102-104, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO2 Q10 and A10, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2022f-q3.md
@@ -88,9 +92,9 @@ Calculate the before and after PMPMs for the three cohorts.
 | COPD | \$3,172 | \$3,578 |
 | Diabetes & COPD | \$3,537 | \$3,324 |
 
-Calculate the PMPM in aggregate for the before period, re-weighted with year 1 enrollment. Rewieghted Before PMPM = (\$2,582 x 337 + \$3,172 x 405 + \$3,537 x 966) / (337 + 405 + 966) =
+Calculate the PMPM in aggregate for the before period, re-weighted with year 1 enrollment.
 
-\$3,261.86
+Rewieghted Before PMPM = (\$2,582 x 337 + \$3,172 x 405 + \$3,537 x 966) / (337 + 405 + 966) = \$3,261.86
 
 Calculate the PMPM in aggregate for the after period.
 

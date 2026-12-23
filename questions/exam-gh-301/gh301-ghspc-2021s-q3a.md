@@ -3,7 +3,7 @@ id: "gh301-ghspc-2021s-q3a"
 exam: "Exam GH-301"
 originally_exam: "Exam GHSPC"
 topic: "Affordable Care Act"
-learning_objective: "Healthcare Risk Adjustment1"
+learning_objective: "Healthcare Risk Adjustment"
 difficulty: easy
 type: multi-part
 year: 2021
@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Health+Risk+Adjustment
 points: 2
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:34e851db977a5b49845649b77d63f6be97eedfda200b5f1b819490b58c58891d
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:429e7fe7a1d723e9446427cbba2be87cf17990134cdbe6d27c04e9bdef60794e
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 85-86, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 137-138, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2021s-q3a.md

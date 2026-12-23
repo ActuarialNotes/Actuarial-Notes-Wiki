@@ -3,7 +3,7 @@ id: "gh301-ghspc-2020f-q5"
 exam: "Exam GH-301"
 originally_exam: "Exam GHSPC"
 topic: "Health Risk Adjustment"
-learning_objective: "Healthcare Risk Adjustment1"
+learning_objective: "Healthcare Risk Adjustment"
 difficulty: hard
 type: multi-part
 year: 2020
@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Affordable+Care+Act
 points: 6
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5d568107f736ce7c3716c6619a47ef21c6bd06e185c55e226564ae2179e9eedf
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b7fc45af676edc9dce33e9f6413427c51a2eb7826c9f88663d22b6aca1893ec0
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 83-84, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 132-135, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO3 Q2 and A2, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2020f-q5.md
@@ -63,9 +67,7 @@ You are given the following information:
 | Allowable Rating Factor (ARF) | 1.952 | 1.952 | 1.952 |
 | Member Months | 24,000 | 9,600 | 14,400 |
 | Risk x Induced Demand x Geographic | 1.0368 | 0.936 | 1.104 |
-
 | Average Premium PMPM | \$500 | \$440 | \$540 |
-|---|---|---|---|
 | Total Premium | \$12,000,000 | A | B |
 | Target Loss Ratio for Pricing | N/A | 85% | 85% |
 | Claims | \$10,200,000 | \$3,590,400 | \$6,609,600 |
@@ -83,17 +85,29 @@ Calculate the values for A through I in the table above. Show your work.
 | Allowable Rating Factor (ARF) | 1.952 | 1.952 | 1.952 |
 | Member Months | 24,000 | 9,600 | 14,400 |
 | Risk x Induced Demand x Geographic | 1.0368 | 0.936 | 1.104 |
-
 | Average Premium PMPM | \$500 | \$440 | \$540 |
-|---|---|---|---|
 | Total Premium | \$12,000,000 | 4,224,000 | 7,776,000 |
 | Target Loss Ratio for Pricing | N/A | 85% | 85% |
 | Claims | \$10,200,000 | \$3,590,400 | \$6,609,600 |
-| ACA risk adjustment transfer amount | \$0 | (-466,667) | 466,667 |
+| ACA risk adjustment transfer amount | \$0 | -466,667 | 466,667 |
 | Net Income | | 166,933 | 1,633,067 |
 | Net Income as % of Premium | | 4% | 21% |
 
-See the accompanying Excel file for the full solution
+See the accompanying Excel file for the full solution:
+
+| | State | Blue Note | Yellow Bird |
+|---|---|---|---|
+| With risk: PLRS x IDF x GCF | 1.0368 | 0.936 | 1.104 |
+| Without risk: AV x ARF x IDF x GCF | 1.3664 | 1.3664 | 1.3664 |
+| Transfer PMPM | | -48.61 | 32.41 |
+| Total premium | 12,000,000 | 4,224,000 | 7,776,000 |
+| Total claims | 10,200,000 | 3,590,400 | 6,609,600 |
+| Gain/loss | 1,800,000 | 633,600 | 1,166,400 |
+| Transfers | 0 | -466,667 | 466,667 |
+| Net income | 1,800,000 | 166,933 | 1,633,067 |
+| % of premium | 15.0% | 4.0% | 21.0% |
+
+The induced demand factor (IDF) and geographic cost factor (GCF) are assumed to be 1.0.
 
 ### Examiner Report
 

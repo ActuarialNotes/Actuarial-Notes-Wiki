@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Provider+Contracting
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:670318261f78ff393295424dce1547f5f68e56cea37924dc9b0e7b95e63f7c0e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e7c4199ea3660d6ba35d304869c43f1c020bdf198de76b0ef07e42ffbc43a0d0
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 18-20, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 26-28, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO1 Q8 and A8, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghdpa-2021f-q2bc.md
@@ -62,13 +66,25 @@ Group 1 and DEF agree to a Pay for Performance (P4P) agreement for knee replacem
 
 3) The complication rate is below 7% in Year 1
 
-| Group 1's Total Knee Replacement Episode Costs Year 0 Place of Discharge | % Total Episodes | Cost | Complication Rate | Year 1 Place of Discharge | % Total Episodes | Cost | Complication Rate |
-|---|---|---|---|---|---|---|---|
-| Home | 10% | \$23,000 | 15% | Home | 15% | \$24,000 | 15% |
-| Rehab | 48% | \$35,000 | 8% | Rehab | 47% | \$34,500 | 6% |
-| Facility | 42% | \$40,000 | 5% | Facility | 38% | \$40,000 | 4% |
+Group 1's Total Knee Replacement Episode Costs, Year 0:
 
-| National Total Knee Replacement Episode Costs Year 1 Place of Discharge | % Total Episodes | Cost | Complication Rate |
+| Place of Discharge | % Total Episodes | Cost | Complication Rate |
+|---|---|---|---|
+| Home | 10% | \$23,000 | 15% |
+| Rehab | 48% | \$35,000 | 8% |
+| Facility | 42% | \$40,000 | 5% |
+
+Group 1's Total Knee Replacement Episode Costs, Year 1:
+
+| Place of Discharge | % Total Episodes | Cost | Complication Rate |
+|---|---|---|---|
+| Home | 15% | \$24,000 | 15% |
+| Rehab | 47% | \$34,500 | 6% |
+| Facility | 38% | \$40,000 | 4% |
+
+National Total Knee Replacement Episode Costs, Year 1:
+
+| Place of Discharge | % Total Episodes | Cost | Complication Rate |
 |---|---|---|---|
 | Home | 56% | \$22,755 | 20% |
 | Rehab | 32% | \$32,931 | 7% |
@@ -98,7 +114,9 @@ Year 1 PCP Group 1 Cost = (15% \* \$24,000) + (47% \* \$34,500) + (38% \* \$40,0
 
 Year 1 National Cost = (56% \* \$22,755) + (32% \* \$32,931) + (12% \* \$40,226) = \$28,108
 
-Cost Ratio = Year 1 APP Cost / Year 1 National Cost – 1 = \$35,015/\$28,108 – 1 = 24.6% FAIL
+Cost Ratio = Year 1 APP Cost / Year 1 National Cost – 1 = \$35,015/\$28,108 – 1 = 24.6%
+
+FAIL
 
 Criteria 3: The complication rate must be below 7% in Year 1
 

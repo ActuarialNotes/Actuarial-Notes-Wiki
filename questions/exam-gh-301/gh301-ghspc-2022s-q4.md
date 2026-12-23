@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Care+Management+Program
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fd5d99c74f5c1f007a155ca8bca92c1e0dddd781151d4040e728d6863bf96aac
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:21c87081fab511f4a01e044927fb1ccb15d3d8688017bd295216a37fad177680
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 62-64, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 98-101, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2022s-q4.md
@@ -40,8 +43,7 @@ Describe opportunity analysis.
 - The components of an Opportunity Analysis include:
   - Analytics – members are segmented by condition into subpopulations suitable to different types of interventions (episodic, chronic, mental and behavioral health, emerging). Utilization is compared to benchmark, and may require further drill downs into
   - Evidence – search the evidence base for knowledge of what works and what doesn't. Search for relevant publications that are efficacious, cost-effective, and generalizable
-
-Economics – members of the population are risk ranked to determine at which point in the risk ranking it is economically feasible to intervene
+  - Economics – members of the population are risk ranked to determine at which point in the risk ranking it is economically feasible to intervene
 
 ### Examiner Report
 
@@ -77,11 +79,11 @@ Evaluate the accuracy of the following statements. Justify your response.
 
 (v) False – mental health conditions can be hard to treat because they often have several comorbidities involved, which means managing a larger population and set of conditions than just mental health. Also, mental health data is much more protected and may be harder to obtain and analyze.
 
-(vi) True-A further useful segmentation may be made by cost and frequency. Examples of such sub-analyses are:
+(vi) True – A further useful segmentation may be made by cost and frequency. Examples of such sub-analyses are:
 
-1.Conditions that are high cost regardless of frequency
-
-2. Conditions that moderate in cost but high frequency 3.Treatments whose frequency varies greatly between different geographical areas or between different providers compared with national utilization benchmarks, having adjusted for age, sex, and comorbidities.
+1. Conditions that are high cost regardless of frequency
+2. Conditions that moderate in cost but high frequency
+3. Treatments whose frequency varies greatly between different geographical areas or between different providers compared with national utilization benchmarks, having adjusted for age, sex, and comorbidities.
 
 Segmentation by cost and frequency may present sub-populations that represent an opportunity to improve quality while reducing utilization and costs, e.g. end of life members.
 

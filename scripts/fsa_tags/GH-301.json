@@ -458,7 +458,6 @@
   "topic": "Health Risk Adjustment",
   "concepts": [
    "Health Risk Adjustment",
-   "Affordable Care Act",
    "Medicaid"
   ],
   "code": "3a",
@@ -477,7 +476,6 @@
   "topic": "Health Risk Adjustment",
   "concepts": [
    "Health Risk Adjustment",
-   "Affordable Care Act",
    "Medicare"
   ],
   "code": "3a",
@@ -497,7 +495,8 @@
   "concepts": [
    "Health Risk Adjustment",
    "Medicare",
-   "Data Quality"
+   "Data Quality",
+   "Affordable Care Act"
   ],
   "code": "3a",
   "difficulty": "hard"
@@ -734,6 +733,16 @@
    "Care Management Program"
   ],
   "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2021s-q4ab": {
+  "topic": "Study Design",
+  "concepts": [
+   "Study Design",
+   "Care Management Program",
+   "Health Risk Adjustment"
+  ],
+  "code": "2b",
   "difficulty": "medium"
  }
 }

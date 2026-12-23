@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Utilization
 points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:82c38d09bdde0bd50c8a2579ab8a21b01c8bc4e4c978201c9f2aeadb72b4796d
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:40bb79d4a65dda6be1e3fb3f5599618ade7706598d1fdc0a115c8dfefd31e38f
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 56-57, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 85-88, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghspc-2020f-q2.md
 ---
@@ -89,9 +92,7 @@ Hurdle rate of 100% = Net ROI of 100% = Gross ROI of 200%
 
 Total Savings Needed = 200 % \* \$21,000 = \$42,000
 
-Reduction in Hospitalizations Needed = Total Savings Needed / Cost Per Hospitalization = \$42,000 /
-
-**\$12,000 = 3.5 fewer hospitalizations**
+Reduction in Hospitalizations Needed = Total Savings Needed / Cost Per Hospitalization = \$42,000 / \$12,000 = 3.5 fewer hospitalizations
 
 ### Examiner Report
 
@@ -107,9 +108,7 @@ The CEO has requested a recommendation from you on whether to continue the EHM p
 
 ### Explanation
 
-(i) Expected hospitalizations in measurement period = Baseline period hospitalizations \* trend =
-
-50 \* 1.02 = 51
+(i) Expected hospitalizations in measurement period = Baseline period hospitalizations \* trend = 50 \* 1.02 = 51
 
 Reduced hospitalizations in measurement period = Expected hospitalizations in measurement period – Actual hospitalizations in measurement period = 51 – 3 = 48
 
@@ -131,6 +130,9 @@ Reasons for continuing the program:
 - There could be savings from other areas, like reduced ER visits.
 
 (ii) It is recommended to continue the program. While the hurdle rate was not met, the ROI was still positive. The leading indicator of reduced LDLs means that members will achieve greater savings, and the program could be reasonably expected to produce more savings in future years. Savings could also potentially be found in other service categories besides inpatient hospitalizations. All of these indicators lead to reasons to continue the program.
+
+> [!note] Editor's note
+> In (i), the subtraction should read 51 - 48 = 3, the reduction in hospitalizations that the next line uses.
 
 ### Examiner Report
 

@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Medicare
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9a91331e6fff26157ce59344ab7198568704daa327a419b1e68d9293ce39713f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6d1b226e3e4f47fdbdb12a4e5d5883e069d721ce8cd632330178f12f23268f21
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 8-11, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 10-14, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO1 Q3 and A3, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghdpa-2020f-q6.md
@@ -104,26 +108,18 @@ Step 5: calculate total average copay under each copay structure
 
 Step 6: calculate the difference in copays
 
-A B C D E
-
-| Plan | Projected 2021 Average Enrollment | 2019 Utilization per 1000 Members | 2021 Utilization % at Physicians First | 2021 Copays - Physicians First | 2021 Copays - Dynamic Doctors |
+| Plan | A: Projected 2021 Average Enrollment | B: 2019 Utilization per 1000 Members | C: 2021 Utilization % at Physicians First | D: 2021 Copays - Physicians First | E: 2021 Copays - Dynamic Doctors |
 |---|---|---|---|---|---|
 | A | 30,000 | 4,800 | 55% | \$10 | \$15 |
 | B | 20,000 | 5,500 | 100% | \$0 | N/A |
 | C | 10,000 | 5,000 | 50% | \$15 | \$15 |
 
-F J K
-
-=B x G H =(\$15 x F) / (1000 x =(G x D + \$15 x H) /
-
-(1+1%)^2 =F x C =F - G 12) (1000 x 12)
-
-| 2021 Util per 1000 | 2021 Physicians First Util | 2021 Dynamic Doctors Util | 2020 Copay PMPM | 2021 Copay PMPM |
-|---|---|---|---|---|
-| 4,896 | 2,693 | 2,203 | \$6.12 | \$5.00 |
-| 5,611 | 5,611 | 0 | \$7.01 | \$0.00 |
-| 5,101 | 2,550 | 2,550 | \$6.38 | \$6.38 |
-| | | Total | \$6.46 =SUMPRODUCT( A,J)/SUM(A) | \$3.56 =SUMPRODUCT(A, K)/SUM(A) |
+| Plan | F: 2021 Util per 1000 = B x (1+1%)^2 | G: 2021 Physicians First Util = F x C | H: 2021 Dynamic Doctors Util = F - G | J: 2020 Copay PMPM = (\$15 x F) / (1000 x 12) | K: 2021 Copay PMPM = (G x D + \$15 x H) / (1000 x 12) |
+|---|---|---|---|---|---|
+| A | 4,896 | 2,693 | 2,203 | \$6.12 | \$5.00 |
+| B | 5,611 | 5,611 | 0 | \$7.01 | \$0.00 |
+| C | 5,101 | 2,550 | 2,550 | \$6.38 | \$6.38 |
+| Total |  |  |  | \$6.46 = SUMPRODUCT(A,J)/SUM(A) | \$3.56 = SUMPRODUCT(A,K)/SUM(A) |
 
 PMPM Difference \$6.46 - \$3.56 = \$2.90
 
@@ -159,33 +155,32 @@ Step 1: calculate allowed cost per visit (paid + copay)
 
 Step 2: calculate 2021 visits by physician group, based on enrollment, trended utilization, and utilization splits between Physicians First and Dynamic Doctors
 
-Step 3: calculate 2021 total allowed cost by physician group before the 3% contract change to
+Step 3: calculate 2021 total allowed cost by physician group before the 3% contract change to Dynamic Doctors
 
-Dynamic Doctors
+Step 4: apply the 3% contract change to find the allowed cost for Dynamic Doctors
 
-Step 4: apply the 3% contract change to find the allowed cost for Dynamic Doctors Step 5: find the difference in Dynamic Doctors allowed costs
+Step 5: find the difference in Dynamic Doctors allowed costs
 
 Step 6: divide step 5 difference by the Physicians First allowed cost to find the required reduction
 
-A B C D E F G
-
-| Plan | Projected 2021 Average Enrollment | 2019 Utilization per 1000 Members | 2021 Utilization % at Physicians First | 2021 Copays Physicians First | Dynamic Doctors | 2019 Net Paid Cost Per Visit Physicians First | Dynamic Doctors |
+| Plan | A: Projected 2021 Average Enrollment | B: 2019 Utilization per 1000 Members | C: 2021 Utilization % at Physicians First | D: 2021 Copays Physicians First | E: 2021 Copays Dynamic Doctors | F: 2019 Net Paid Cost Per Visit Physicians First | G: 2019 Net Paid Cost Per Visit Dynamic Doctors |
 |---|---|---|---|---|---|---|---|
 | A | 30,000 | 4,800 | 55% | \$15 | \$15 | \$85 | \$90 |
 | B | 20,000 | 5,500 | 100% | \$15 | \$15 | \$80 | \$85 |
 | C | 10,000 | 5,000 | 50% | \$15 | \$15 | \$75 | \$82 |
 
-K L
+| Plan | H: 2021 Allowed Cost Per Visit Physicians First = \$15 + F | J: 2021 Allowed Cost Per Visit Dynamic Doctors = \$15 + G | K: 2021 Visits Physicians First = A x [B x (1.01)^2 / 1000] x C | L: 2021 Visits Dynamic Doctors = A x [B x (1.01)^2 / 1000] x (1 - C) |
+|---|---|---|---|---|
+| A | \$100 | \$105 | 80,792 | 66,102 |
+| B | \$95 | \$100 | 112,211 | 0 |
+| C | \$90 | \$97 | 25,503 | 25,503 |
 
-= A x [B = A x [B x
-
-J x (1.01)^2 (1.01)^2 /
-
-H =\$15 + / 1000] x 1000] x (1- M N P
-
-=\$15 + F G C C) =H x K =J x L = N x (1+3%)
-
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh301-ghdpa-2020f-q6-1.png)
+| Plan | M: Allowed Cost before the contract change, Physicians First = H x K | N: Allowed Cost before the contract change, Dynamic Doctors = J x L | P: Dynamic Doctors Allowed Cost after the contract change = N x (1+3%) |
+|---|---|---|---|
+| A | \$8,079,192 | \$6,940,760 | \$7,148,983 |
+| B | \$10,660,045 | \$0 | \$0 |
+| C | \$2,295,225 | \$2,473,743 | \$2,547,955 |
+| Total | \$21,034,462 | \$9,414,503 | \$9,696,938 |
 
 | | |
 |---|---|

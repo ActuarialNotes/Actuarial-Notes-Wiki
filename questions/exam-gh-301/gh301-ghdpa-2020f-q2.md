@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Utilization
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7659ce52b610069e0186ceec86182bf0d740e70df8b707fc94784f2815d9ac11
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7ae7663649891ae48d35465c9e50b1ba7067b9a3e39a47b52b9dccae15c3d9bc
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 4-6, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 4-7, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO1 Q1 and A1, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghdpa-2020f-q2.md
@@ -40,8 +44,6 @@ Bundled payment contracts provide the following benefits to providers:
 - Gaining the cooperation of physicians in reducing cost
 
 ### Examiner Report
-
-Commentary listed underneath question component.
 
 This question asks for the rationale of providers choosing these contracts. The most common mistake was to list reasons the payors might favor these plans.
 
@@ -64,13 +66,12 @@ Calculate a bundled payment rate for hip replacement surgery that would reduce A
 
 Calculate the average price for ancillary services associated with hip replacement surgery:
 
-Emergency Department total cost = 1,500\* 225 / 1,000 = 337.5
-
-+ Inpatient Acute Stay = 20,000 \* 100 / 1,000 = 2,000
-
-+ Skilled Nursing Facility = 16,000 \* 200 / 1,000 = 3,200
-
-+ Long Term Care Facility = 85,000 \* 10 / 1,000 = 850
+| Service | Total cost |
+|---|---|
+| Emergency Department | 1,500 \* 225 / 1,000 = 337.5 |
+| + Inpatient Acute Stay | 20,000 \* 100 / 1,000 = 2,000 |
+| + Skilled Nursing Facility | 16,000 \* 200 / 1,000 = 3,200 |
+| + Long Term Care Facility | 85,000 \* 10 / 1,000 = 850 |
 
 Total ancillary services = \$6,387.50
 
@@ -119,9 +120,7 @@ Calculate the cumulative marginal revenue that will result from XYZ performing o
 
 ### Explanation
 
-The response assumes no trend and no change in membership or risk over the three year period
-
-2018-2020.
+The response assumes no trend and no change in membership or risk over the three year period 2018-2020.
 
 All values are displayed in thousands.
 
@@ -131,9 +130,7 @@ Original Benchmark = 0.05\*1,000 + 0.35\*1,050 + 0.60\*1,025 = 1,032.5
 
 The revised benchmark is derived by adding the cost of one additional hip surgery (\$35,000) to 2020 and then recalculating the benchmark.
 
-Revised Benchmark with one 35k additional hip surgery in 2020 = 0.05\*1,000 + 0.35\*1,050 +
-
-0.60\*(1,025+35,000/1,000) = 1,053.5
+Revised Benchmark with one 35k additional hip surgery in 2020 = 0.05\*1,000 + 0.35\*1,050 + 0.60\*(1,025+35,000/1,000) = 1,053.5
 
 The impact of the additional surgery is calculated as the difference between the benchmarks. 1,053.5 – 1,032.5 = 21
 

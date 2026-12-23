@@ -14,15 +14,15 @@ wiki_link:
   - Concepts/Long-Term+Care+Rate+Increase
 points: 4
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:d1360c84e1da305269775edf401e0524b8b845776eb247c4976b9ec066273c3c
   sources:
     - "SOA, Course CP 321 Curated Past Exam Questions, p. 7-9, sha256:7ee53cdf85208eb00605fa557fb595b54568aa557f8d4e873acbd0be2ca728e6 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf"
     - "SOA, Course CP 321 Curated Past Exam Solutions, p. 6-9, sha256:80e32dcce088e8308ac3b467aaa16431bcdebfd63bf121d446856ac30f0e8698 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghspc-2022f-q4ab.md
 ---

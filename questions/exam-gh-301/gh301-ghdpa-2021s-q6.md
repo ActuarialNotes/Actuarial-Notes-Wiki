@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/Provider+Contracting
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9283188a6d88ad5a14a9863a11c938c839882968a82461c0ed3015202e444996
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9caad0f93f4d8bd8caaec4a8927791e6eebeb052966a4c183a7f1bf771fb29d8
+  sources:
+    - "SOA GH 301 Curated Past Exam Questions, pp. 16-18, sha256:61ea7f8d58290f2f280dbd96ab1e0d09425142593615e51b37aa6158fd6d54fc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf"
+    - "SOA GH 301 Curated Past Exam Solutions, pp. 21-26, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
+    - "SOA GH 301 curated questions workbook, tabs LO1 Q7 and A7, sha256:55c73e42b342bbceb1f124e2d76bf657dd4a7129d30f169f037e0ee8b1cbcf3f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx"
+    - "SOA GH 301 Syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-301/gh301-ghdpa-2021s-q6.md
@@ -80,7 +84,7 @@ Calculate the physician cost profile for physicians A, B, and C. Show your work.
 
 ### Explanation
 
-| | | Physician A | Physician B | Physician C |
+| Item | Symbol | Physician A | Physician B | Physician C |
 |---|---|---|---|---|
 | Physician cost averages | J | 318 | 316 | 372 |
 | Total cost average for all claims | K | 337 | 337 | 337 |
@@ -139,9 +143,7 @@ Recommend a shift assumption. Justify your response.
 
 ### Explanation
 
-I recommend assuming 50% of the population using Physician C and other physicians shift to
-
-Physician A and B (i.e. 6 members).
+I recommend assuming 50% of the population using Physician C and other physicians shift to Physician A and B (i.e. 6 members).
 
 With 20% coinsurance structure, insured members will have to pay around double the cost for a visit to Physician C and other physicians, and this reduces their likelihood to continue with the less preferred tier.
 
@@ -159,8 +161,9 @@ Calculate the impact of the TNHP on HIJ's costs using your proposed cost sharing
 
 ### Explanation
 
-| Claims under the Control of non- preferred Providers (N%) | 55.1% | = total cost from non-preferred providers / total cost from all providers = \$4,271 / \$7,754 |
+| Item | Value | Calculation |
 |---|---|---|
+| Claims under the Control of non-preferred Providers (N%) | 55.1% | = total cost from non-preferred providers / total cost from all providers = \$4,271 / \$7,754 |
 | Shift | 50.0% | from part F |
 | Member Liability Differential (M%) | 11.1% | = 1 - AV non-pref / AV pref = 1- (1-20%) / (1-10%) ; design from part d. M represents savings to plan from utilization staying at non-preferred providers due to higher member cost share. |
 | Cost Differential Between Tier Providers (P%) | 11.0% | = 1 – [net paid from preferred provider cost / net paid from non-preferred provider] = 1 – (\$316.64\*90%) / (\$355.92\*90%); P represents savings to plan from utilization moving to preferred providers with lower costs |
@@ -174,36 +177,32 @@ Most candidates were able to utilize the formula from the source material to cal
 
 Physician C agrees to a 10% reduction in allowed charges following implementation of the TNHP.
 
+(i) Recalculate the cost profiles and TNHP impact. Show your work.
+
+(ii) Explain how this impacts your proposed tiering and shift assumptions.
+
 ### Explanation
 
-| New Cost Profiles | | Physician A | Physician B | Physician C |
+(i)
+
+| New Cost Profiles | Symbol | Physician A | Physician B | Physician C |
 |---|---|---|---|---|
 | Physician Cost Averages | J | 318 | 316 | \$372 \* 0.9 = 335 |
 | Total cost average for all claims (including new Phys C claims) | K | 329 | 329 | 329 |
 | New cost profile | J / K | 0.966 | 0.959 | 1.019 |
 
-| New Tiered Network Health Plan Savings | | |
+| New Tiered Network Health Plan Savings | Value | Calculation |
 |---|---|---|
-| Claims under the Control of non- preferred Providers (N%) | 54.0% | = total cost from non-preferred providers / total cost from all providers = \$4,085 / \$7,568 |
+| Claims under the Control of non-preferred Providers (N%) | 54.0% | = total cost from non-preferred providers / total cost from all providers = \$4,085 / \$7,568 |
 | Shift | 50% | from Part F |
 | Member Liability Differential (M%) | 11.1% | = 1 - AV non-pref / AV pref = 1- (1-20%) / (1-10%) ; design from part d |
 | Cost Differential between Tier Providers (P%) | 7.0% | = 1 – [net paid from preferred provider cost / net paid from non-preferred provider] = 1 – [\$316.60\*90% / \$340.40\*90%] |
 | Savings | 4.9% | Savings = N% x [M% + Shift (P% - M%)] |
 
-The tiering can remain the same as Physician C's costs are still higher than average, but the cost sharing differential could be reconsidered since the cost difference is not as drastic.
+(ii) The tiering can remain the same as Physician C's costs are still higher than average, but the cost sharing differential could be reconsidered since the cost difference is not as drastic.
 
 The shift assumption would need to change, as members using Physician C would realize less of a cost savings from switching to a preferred provider after this reduction.
 
 ### Examiner Report
 
 This part required repeating calculations from prior sections. Most candidates were able to adjust Physician C claims and recalculate the amounts. Some candidates failed to reproduce both the cost profiles and the Tiered Network savings.
-
-## Part i
-
-Recalculate the cost profiles and TNHP impact. Show your work.
-
-(ii) Explain how this impacts your proposed tiering and shift assumptions.
-
-### Explanation
-
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx), tab *LO1 A7*.

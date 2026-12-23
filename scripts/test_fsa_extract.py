@@ -24,6 +24,7 @@ class Headings(unittest.TestCase):
         self.assertEqual(self.one("GIRR Fall 2020 Question 15 (LOs 1d)"), ("GIRR", 2020, "Fall", 15, ["1d"]))
         self.assertEqual(self.one("QFI PM Fall 2020, Question 2")[:4], ("QFIPM", 2020, "Fall", 2))
         self.assertEqual(self.one("GH FVA Fall 2020 #1.")[:4], ("GHFVA", 2020, "Fall", 1))
+        self.assertEqual(self.one("4 Spring 2021 SPC #4a-b")[:4], ("SPC", 2021, "Spring", 4))
         self.assertEqual(self.one("2. Fall 2024 ERM Exam (LOs 2.1a, 3.2c)"), ("ERM", 2024, "Fall", 2, ["2.1a", "3.2c"]))
         self.assertEqual(self.one("5. Fall 2023 ILA-LFMU (LO 1a)"), ("ILALFMU", 2023, "Fall", 5, ["1a"]))
         self.assertEqual(self.one("2. Fall 2022 Exam ERM (LOs 2.1a, 3.2c)"), ("ERM", 2022, "Fall", 2, ["2.1a", "3.2c"]))

@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:26f6c9c403a258a0b44873e15ba01f9a2acb8380e915be08c95ebf4ffda3f313
@@ -11,7 +11,7 @@ verification:
     - "SOA, Exam CP-341 questions and solutions from earlier exams, PDF pp. 7-8 (Fall 2024 question 5), p. 58 (Fall 2020 question 6) and pp. 85-87 (Spring 2022 question 7, net amount at risk), sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
     - "SOA, Exam CP-341 November 2025 solutions, question 8, p. 20, sha256:39e81c46185cb9c7b0721cb94a72f2f861b4f553a3c295e879ac134bbf0f7f89 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf"
     - "SOA, Exam CP-341 March 2026 solutions, question 1, p. 2, sha256:c6a5ba25308bf6f2aa4c8a97b160998e32278603661a46d9b37d73dee63e6d57 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp341-solution.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Yearly Renewable Term Reinsurance.md
 ---

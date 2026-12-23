@@ -1,12 +1,16 @@
 ---
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:aaf420f6166af4592a19ac14feb6d48b7ec0ee6137852acab8b90ae8289cf6b0
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1a7db0dd68803d4798e1d0ca2eaa621433c87a7491e09331842934a8ba1fd9bd
+  sources:
+    - "SOA, Exam CP-341 questions and solutions from earlier exams (PDF page numbers), Spring 2024 question 2, pp. 17-19, Spring 2023 question 6, pp. 53-56 (settlement and balance) and Spring 2021 question 6, pp. 66-67 (balance sheets), sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
+    - "SOA, Exam CP-341 July 2026 solutions, question 1, p. 2, question 2, p. 6 (treaty investment guidelines), and question 7, p. 30 (security), sha256:acdbe9910d0faae14bee1205faf280d06fa957dfd757676088e42d096bf14cbe — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf"
+    - "SOA, Exam CP-341 November 2025 solutions, question 1, pp. 2-3, sha256:39e81c46185cb9c7b0721cb94a72f2f861b4f553a3c295e879ac134bbf0f7f89 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), Chapter 10, Section 10.3.1 (collateral, funds withheld and the 5-year example), sha256:0ddfe31f86876948f1908a9c331d94546d6315d5faa5a308c61a315164a4a2d3 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Funds Withheld Reinsurance.md
 ---
@@ -39,7 +43,7 @@ A negative settlement is paid by the reinsurer to the cedant.
 > > [!answer]-
 > > - The income credited is $0.05(100) = 5$.
 > > - The settlement is $100 + 5 + 10 - 6 - 1 - 104 = 4$.
-> > - The cedant pays the reinsurer $4$ million, which is the reinsurer's gain for the year.
+> > - The cedant pays the reinsurer $4$ million, which is the reinsurer's gain for the year before its own expenses.
 
 ## Why the assets are withheld
 

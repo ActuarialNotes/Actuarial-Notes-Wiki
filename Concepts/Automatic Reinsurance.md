@@ -1,12 +1,15 @@
 ---
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2f0b53b801766b5fdafb363dcc2cc6e86dd3c419aba545269e27d235943e92f4
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:80fc56082fa86241bcb8a1c9ae68e50fcebc70ce4635cd386c78e8f0abda6479
+  sources:
+    - "Reinsurance Agreement between John Hancock Life and Generali USA Life, filed with the SEC (2013), Article II (automatic and facultative requirements), liability article, Exhibit E-I (pool capacity), Exhibit E-III (jumbo limit) and the residency rules, sha256:83a616655555c998bf4469c3a7364510d194f014deccd97ddae4295ef6d1019e — https://www.sec.gov/Archives/edgar/data/801019/000119312513464749/d629605dex99g2.htm"
+    - "SOA, Exam CP-341 November 2025 solutions, question 3, pp. 6-7, and question 9, p. 21 (conditions for automatic reinsurance), sha256:39e81c46185cb9c7b0721cb94a72f2f861b4f553a3c295e879ac134bbf0f7f89 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf"
+    - "SOA, Exam CP-341 July 2026 solutions, question 8, pp. 31-32 (automatic pool compared with facultative), sha256:acdbe9910d0faae14bee1205faf280d06fa957dfd757676088e42d096bf14cbe — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Automatic Reinsurance.md
 ---
@@ -35,7 +38,7 @@ A policy usually qualifies when:
 > > - Policy A cedes $1{,}500{,}000$, and the insurance on the life is $2{,}000{,}000$. Both are within the limits, so it is reinsured automatically.
 > > - Policy B cedes $3{,}500{,}000$, which is over the binding limit.
 > > - Policy C cedes only $1{,}500{,}000$, but the insurance on the life is $11{,}000{,}000$, which is over the jumbo limit.
-> > - The cedant must submit B and C to a reinsurer as [[Facultative Reinsurance|facultative]] cases.
+> > - The cedant can submit B and C to a reinsurer as [[Facultative Reinsurance|facultative]] cases, cede them under another treaty, or keep the whole amount.
 
 ## Automatic and facultative reinsurance
 
@@ -46,7 +49,7 @@ A policy usually qualifies when:
 | Administration | Low cost for each policy | Higher cost, and slower |
 | Best suited to | Large numbers of ordinary policies | Large, impaired or unusual risks |
 
-The reinsurer relies on the cedant's underwriting, so before it agrees to a treaty it reviews the cedant's guidelines and experience. An insurer often uses both forms, with facultative cover for the policies its automatic treaty doesn't take.
+The reinsurer relies on the cedant's underwriting, because it doesn't review each policy. An insurer often uses both forms, with facultative cover for the policies its automatic treaty doesn't take.
 
 ## Pools
 
@@ -57,4 +60,4 @@ An insurer can share its automatic business among several reinsurers, each takin
 > - It is $0.7(5) + 0.3(9) = 6.2$ per $1{,}000$.
 
 > [!trap] Ceding a policy the treaty doesn't cover
-> A policy issued outside the treaty's conditions isn't covered, even if the cedant has paid the reinsurance premium. An error found at the time of a claim can leave the cedant with the whole loss.
+> Paying the reinsurance premium doesn't bring a policy within the treaty. If a claim shows that the policy never met the conditions, the reinsurer may deny all of its share or the part above a limit. Some treaties have an errors and omissions clause that restores cover after an honest mistake.

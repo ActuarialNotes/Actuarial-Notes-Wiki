@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:a85632c2c14b8a6cd68fcba1548ffc98a91d7e5dc91c84b79af909718e3b14b8
@@ -11,7 +11,7 @@ verification:
     - "SOA, Exam CP-341 questions and solutions from earlier exams, PDF pp. 7-8 (Fall 2024 question 5), pp. 36-37 (Fall 2023 question 4: who holds the reserve and the assets) and pp. 52-53 (Spring 2023 question 6: exposure to the reinsurer), sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
     - "SOA, Exam CP-341 March 2026 solutions, question 4, p. 12 (modified coinsurance reduces exposure to the reinsurer), sha256:c6a5ba25308bf6f2aa4c8a97b160998e32278603661a46d9b37d73dee63e6d57 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp341-solution.pdf"
     - "SOA, Exam CP-341 July 2026 solutions, question 2, pp. 5-6, sha256:acdbe9910d0faae14bee1205faf280d06fa957dfd757676088e42d096bf14cbe — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Coinsurance Reinsurance.md
 ---

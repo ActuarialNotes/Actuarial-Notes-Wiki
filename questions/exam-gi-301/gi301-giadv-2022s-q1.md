@@ -20,13 +20,13 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e5674057eba6a23bb9e50cf0c8a389e85c8d9e579b8d129e9d8123be8a8d7f47
+  content_hash: sha256:e28f18a7df06e5e3ff662c82502de27d94b9258851e6b3c286ac326f25cc0284
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Spring 2022, Q1, pp. 136-137, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2022, Q1, pp. 176-177, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
     - "SOA Exam GI 301 curated Excel questions, tab S22ADVQ1, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
     - "SOA Exam GI 301 curated Excel solutions, tab S22ADVQ1, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2022s-q1.md
 ---
@@ -79,6 +79,9 @@ For each AY:
 | 2019 | 486,203 | 236,203 | 303,877 | 422,212 | 600,000 | 70.4% |
 | 2020 | 1,041,863 | 500,000 | 694,575 | 1,125,000 | 600,000 | 187.5% |
 | 2021 | 275,625 | 25,625 | 330,750 | 129,663 | 600,000 | 21.6% |
+
+> [!note] Editor's note
+> The 2020 row caps the layer loss at the policy limit of 750,000 but divides the ALAE by the uncapped trended loss. The SOA's answer to the Fall 2020 paper's Question 1 divides by the capped loss. On that basis the 2020 figure is $\left(500{,}000 + 694{,}575 \times \frac{500}{750}\right) \times 1.35 = 1{,}300{,}118$, and the loss ratio is 216.7% rather than 187.5%.
 
 ### Examiner Report
 

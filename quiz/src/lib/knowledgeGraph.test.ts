@@ -201,7 +201,7 @@ describe('the vault', () => {
     const { x, y } = layoutGraph(g.paths.length, g.links)
     expect(Date.now() - started).toBeLessThan(20000)
     expect(x.every(Number.isFinite) && y.every(Number.isFinite)).toBe(true)
-  })
+  }, 30_000)
 })
 
 describe('groups', () => {

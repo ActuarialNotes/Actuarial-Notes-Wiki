@@ -16,12 +16,13 @@ wiki_link:
   - Concepts/Risk+Transfer
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ce1de7c9ab10e3ddf5edc0e0ab27947b4d00724e31ce62cdc6a621c404f3ecbc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fece84cf0ecc37467a21043f3138e5f8ddc2d0e9546f6583ac7f07acafe8e0b7
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.61-68, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2021s-q6.md
@@ -33,39 +34,29 @@ includes the following terms:
 
 | Policy Assumptions | |
 |---|---|
-| Plan of Insurance Face Amount Amount Reinsured Premium Rate per 1000 | Whole Life 500,000 250,000 15 |
-
-**Annual Policy Fee 50**
-
-**Mean reserves per 1000**
-
-| Year 1: | 1.00 |
-|---|---|
-| Year 2: | 7.00 |
-
-**Commissions**
-
-| Year 1: | 95% |
-|---|---|
-| Year 2: | 8% |
+| Plan of Insurance | Whole Life |
+| Face Amount | 500,000 |
+| Amount Reinsured | 250,000 |
+| Premium Rate per 1000 | 15 |
+| Annual Policy Fee | 50 |
+| Mean reserves per 1000, Year 1 | 1.00 |
+| Mean reserves per 1000, Year 2 | 7.00 |
+| Commissions, Year 1 | 95% |
+| Commissions, Year 2 | 8% |
 | Premium Tax | 2% |
-
-**Expenses**
-
-| | |
-|---|---|
-| Underwriting and Issue: | 455 per policy |
-| Maintenance: | 20 per policy annually |
+| Expenses, Underwriting and Issue | 455 per policy |
+| Expenses, Maintenance | 20 per policy annually |
 
 | Ceding Company and Reinsurer Assumptions | ABC Life | XYZ Re |
 |---|---|---|
 | Initial Surplus: | 1000 | 1000 |
 | Investment Rate of Return: | 10% | 10% |
-| Reinsurance Expenses: | | |
-| Issue: | (included in policy expenses) | 20 |
-| Maintenance: | | 10 |
+| Reinsurance Expenses, Issue: | (included in policy expenses) | 20 |
+| Reinsurance Expenses, Maintenance: | (included in policy expenses) | 10 |
 
-| Reinsurance Allowance Assumptions Policy Year | Expense Allowance |
+**Reinsurance Allowance Assumptions**
+
+| Policy Year | Expense Allowance |
 |---|---|
 | 1 | 100% |
 | 2-10 | 20% |
@@ -93,8 +84,12 @@ Calculate the following for ABC and XYZ:
 
 ### Explanation
 
-| Revenue Premiums | Gain from Operations Year 1 ABC Life | XYZ Re | Year 2 ABC Life | XYZ Re |
+**Gain from Operations**
+
+| | Year 1, ABC Life | Year 1, XYZ Re | Year 2, ABC Life | Year 2, XYZ Re |
 |---|---|---|---|---|
+| Revenue | | | | |
+| Premiums | | | | |
 | Gross | 7,550 | 3,750 | 7,550 | 3,750 |
 | Ceded | 3,750 | 0 | 3,750 | 0 |
 | Net | 3,800 | 3,750 | 3,800 | 3,750 |
@@ -116,14 +111,15 @@ Calculate the following for ABC and XYZ:
 | Commissions | 7,173 | 3,750 | 604 | 750 |
 | Acquisition | 455 | 20 | 0 | 0 |
 | Maintenance | 20 | 10 | 20 | 10 |
-
 | Premium Tax | 151 | 75 | 151 | 75 |
-|---|---|---|---|---|
 | TOTAL EXPENSES | 7,799 | 3,855 | 775 | 835 |
 | GAIN FROM OPERATIONS | (324) | (255) | 2,443 | 1,515 |
 
-| Assets | Balance Sheet Year 1 ABC Life | XYZ Re |
+**Balance Sheet, Year 1**
+
+| | ABC Life | XYZ Re |
 |---|---|---|
+| Assets | | |
 | Invested Assets | 926 | 995 |
 | TOTAL ASSETS | 926 | 995 |
 | Liabilities & Capital | | |
@@ -134,8 +130,7 @@ Calculate the following for ABC and XYZ:
 | TOTAL LIABILITIES | 250 | 250 |
 | Surplus | 676 | 745 |
 | TOTAL CAPITAL | 676 | 745 |
-| TOTAL LIABILITIES & | 926 | 995 |
-| CAPITAL | | |
+| TOTAL LIABILITIES & CAPITAL | 926 | 995 |
 
 ### Examiner Report
 
@@ -157,8 +152,9 @@ Calculate the differences between the Balance Sheet for the above coinsurance ar
 
 ### Explanation
 
-| Assets | Funds Withheld Coins Year 1 ABC Life | Modified Coins XYZ Re | Year 1 ABC Life | XYZ Re |
+| Year 1 | Funds Withheld Coins, ABC Life | Funds Withheld Coins, XYZ Re | Modified Coins, ABC Life | Modified Coins, XYZ Re |
 |---|---|---|---|---|
+| Assets | | | | |
 | Invested Assets | 1,176 | 745 | 1,176 | 745 |
 | Accounts Receivable | 0 | 250 | 0 | 0 |
 | TOTAL ASSETS | 1,176 | 995 | 1,176 | 745 |
@@ -168,9 +164,7 @@ Calculate the differences between the Balance Sheet for the above coinsurance ar
 | Ceded | 250 | 0 | 0 | 0 |
 | Net | 250 | 250 | 500 | 0 |
 | Accounts Payable | 250 | 0 | 0 | 0 |
-
 | TOTAL LIABILITIES | 500 | 250 | 500 | 0 |
-|---|---|---|---|---|
 | Surplus | 676 | 745 | 676 | 745 |
 | TOTAL CAPITAL | 676 | 745 | 676 | 745 |
 | TOTAL LIABILITIES & CAPITAL | 1,176 | 995 | 1,176 | 745 |
@@ -190,6 +184,15 @@ With respect to coinsurance:
 (i) Assess ABC's ability to claim the reserve credit under each of the terms proposed.
 
 (ii) For each treaty term, if appropriate, propose changes to make them acceptable for the credit reserve.
+
+> [!note] Editor's note
+> The SOA lists the proposed treaty terms only in its answer. They are:
+>
+> 1. XYZ Re is required to terminate the reinsurance agreement after 10 years.
+> 2. ABC Life will retain the assets for investment purposes while still obtaining the surplus relief.
+> 3. ABC Life will be insulated from selling at a loss when surrenders or policy loans increase while asset values are low.
+> 4. XYZ Re will be responsible for funding any increases to the reserve, less a credit for the investment income.
+> 5. XYZ Re is required to guarantee the future performance of the reinsured business.
 
 ### Explanation
 

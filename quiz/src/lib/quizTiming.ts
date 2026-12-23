@@ -85,6 +85,32 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   // "An open-book, six-hour exam": four hours on the common section and two on the
   // specialized one. May 2025 set 25 points a question, four common and two specialized.
   'Exam ACIA-CAPSTONE': { minutes: 360, per: 'point', units: 150, questions: 6 },
+  // The FSA courses. Each one's introductory study note (2026–27): "three hours of
+  // written-answer questions worth 50 points". The question counts are the averages
+  // of the papers sat since November 2025, off their covers.
+  'Exam CFE-101': { minutes: 180, per: 'point', units: 50, questions: 4 },
+  'Exam CFE-201': { minutes: 180, per: 'point', units: 50, questions: 5 },
+  'Exam CP-311': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam CP-312': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam CP-321': { minutes: 180, per: 'point', units: 50, questions: 8 },
+  'Exam CP-341': { minutes: 180, per: 'point', units: 50, questions: 8 },
+  'Exam CP-351': { minutes: 180, per: 'point', units: 50, questions: 8 },
+  'Exam GH-101': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam GH-201C': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam GH-201U': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam GH-301': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam GI-101': { minutes: 180, per: 'point', units: 50, questions: 11 },
+  'Exam GI-201': { minutes: 180, per: 'point', units: 50, questions: 12 },
+  'Exam GI-301': { minutes: 180, per: 'point', units: 50, questions: 11 },
+  'Exam GI-302': { minutes: 180, per: 'point', units: 50, questions: 10 },
+  'Exam ILA-101': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam ILA-201I': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam ILA-201U': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam INV-101': { minutes: 180, per: 'point', units: 50, questions: 9 },
+  'Exam INV-201': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam RET-101': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam RET-201': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam RET-301': { minutes: 180, per: 'point', units: 50, questions: 7 },
 }
 
 /** Seconds a pace allows per question (or per point). */

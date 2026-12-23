@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Funds+Withheld+Reinsurance
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f047427e15a5fa4165867d6c6849deb41d04e71684b4cd5ee73ffa877d3c022e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b48e7ae91ebaf73a80e81b8927576ab5ac171ea1f36e2b5a4286d4928958ec3c
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.57-60, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
+    - "Exam CP 341 curated questions, Excel workbook, tab for this question, sha256:8864b4071364677a75cad749a5a4a0ec54d3502edd6f00ee48acbd4f7be13209 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2020f-q6.md
@@ -110,7 +112,9 @@ Life Co is entering a Mod-Co reinsurance arrangement with Reinsurance Inc.
 | Reserves | 1,500 | 1,800 |
 | Benefits Paid | 0 | 50 |
 | Investment Income | 10% | 10% |
+
 | Reinsurance Co. | Year 1 | Year 2 |
+|---|---|---|
 | Allowance | 10% | 10% |
 | Mod-Co Interest Rate | 5% | 5% |
 
@@ -120,7 +124,49 @@ Life Co is entering a Mod-Co reinsurance arrangement with Reinsurance Inc.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx), tab *A LPM Fall 2020 6(b)*.
+From the SOA's solutions workbook, tab *A LPM Fall 2020 6(b)* ([workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx)):
+
+Assumed Coinsurance %: 100%
+
+| Mod-Co Adjustment | Year 1 | Year 2 |
+|---|---|---|
+| Ending Reserves | 1,500 | 1,800 |
+| Beginning Reserves | | 1,500 |
+| Interest on Beginning Reserves | 0 | 75 |
+| Mod-Co Adjustment | 1,500 | 225 |
+
+(i)
+
+| Gain from Operations | Life Co, Year 1 | Life Co, Year 2 | Reinsurance Inc, Year 1 | Reinsurance Inc, Year 2 |
+|---|---|---|---|---|
+| Premium, Gross | 2,000 | 0 | 2,000 | 0 |
+| Premium, Ceded | -2,000 | 0 | | |
+| Net Premium | 0 | 0 | 2,000 | 0 |
+| Investment Income on Surplus | | -10 | | |
+| Investment Income on Reserves | | 150 | | |
+| Reinsurance Allowance | 200 | 0 | | |
+| Mod-Co Adjustment | 1,500 | 225 | | |
+| Total Revenue | 1,700 | 365 | 2,000 | 0 |
+| Claims, Gross | 0 | 50 | 0 | 50 |
+| Claims, Ceded | 0 | -50 | | |
+| Net Claims | 0 | 0 | 0 | 50 |
+| Increase in Reserves | 1,500 | 300 | | |
+| Mod-Co Adjustment | | | 1,500 | 225 |
+| Total Benefits | 1,500 | 300 | 1,500 | 275 |
+| Expenses | 50 | 10 | 200 | 0 |
+| Commissions | 250 | 0 | | |
+| Total Expenses | 300 | 10 | 200 | 0 |
+| Gain from Operations | -100 | 55 | 300 | -275 |
+
+(ii)
+
+| Balance Sheet, Reinsurance Inc | Year 1 | Year 2 |
+|---|---|---|
+| Invested Assets | 300 | 25 |
+| Total Assets | 300 | 25 |
+| Total Liabilities | 0 | 0 |
+| Surplus | 300 | 25 |
+| Total Liabilities & Surplus | 300 | 25 |
 
 ### Examiner Report
 

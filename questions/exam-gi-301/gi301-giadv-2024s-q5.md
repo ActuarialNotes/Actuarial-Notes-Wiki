@@ -17,13 +17,13 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1d6497e11ac509e849ce1ef74603346e18db525c32a258659575bcb8e9e2066f
+  content_hash: sha256:6fc4b48a6a9dcbcc8e17c6a3ad6ce85d734988c98b19fe47029cf8c00a50c666
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Spring 2024, Q5, p. 175, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2024, Q5, pp. 234-235, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
     - "SOA Exam GI 301 curated Excel questions, tab S24ADVQ05, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
     - "SOA Exam GI 301 curated Excel solutions, tab S24ADVQ05, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024s-q5.md
 ---
@@ -72,6 +72,9 @@ For each account, the Shapley value is the sum of its variance and the covarianc
 with the other two accounts (i.e., sum of the account column)
 
 For each account, the risk load is the Shapley value for the account times λ.
+
+> [!note] Editor's note
+> Two corrections. In (i), the variance subtracted is that of the other two accounts combined, which includes the covariance between them. In (ii), a covariance multiplies the two losses once each, so $\text{Loss}_k(i)$ should not be squared.
 
 ### Examiner Report
 

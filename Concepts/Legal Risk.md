@@ -1,0 +1,88 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2e5671758dd317dac69be57523d1bc71d7c86ff576ba585f1d8aa302d52e1ce9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Legal Risk.md
+---
+
+A **Legal Risk** is the risk of loss from lawsuits, penalties, or contracts and actions that turn out not to comply with the law. Bank capital rules in the United States count it as part of [[Operational Risk|operational risk]], along with failures of processes, people and systems. For an insurance or benefit contract, it usually comes from one of four sources:
+
+1. **The contract's words.** A court may read an ambiguous term against the party that wrote it, which is the insurer or the employer.
+2. **Regulation.** The benefit, the price or the sale breaks a statute or a rule.
+3. **Duty.** A person responsible for the plan fails to act in the members' interest.
+4. **Administration.** Claims are denied wrongly, notices are late or records are lost.
+
+> [!example]- What legal risk does each of these actions create for the employer or its insurer? {Example}
+> 1. A self-insured employer pays a manager's claim that the plan document excludes.
+> 2. A health plan charges a \$75 copay for mental health visits and \$30 for medical visits.
+> 3. An employer picks a claims administrator owned by its finance director, without asking for other bids.
+> 4. An insurer leaves a state's required fertility benefit out of a group policy.
+>
+> > [!answer]-
+> > - 1: a breach of duty. A fiduciary must follow the plan document. The plan's stop-loss insurer may also refuse to repay the claim.
+> > - 2: a breach of mental health parity rules, which forbid harsher cost sharing for mental health than for medical care.
+> > - 3: a breach of the duty to act only in the members' interest, for which the fiduciary may be personally liable.
+> > - 4: a breach of a state mandate. The insurer may have to pay the benefit without having charged for it.
+
+## Insured and self-insured plans
+
+In the United States, an employer's benefit plan is governed by the federal Employee Retirement Income Security Act (ERISA). Its **preemption** clause overrides state laws that relate to employee benefit plans. A **savings clause** keeps state insurance laws in force, and a **deemer clause** says a self-insured plan is not to be treated as an insurer. The result is that the two ways of funding a plan carry different legal risks:
+
+| | Fully insured plan | Self-insured plan |
+| --- | --- | --- |
+| State benefit mandates and premium tax | Apply, through the insurer | Do not apply |
+| Federal rules (ERISA, the [[Affordable Care Act]]) | Apply | Apply |
+| Who decides and defends claims | Mostly the insurer | The employer, though an administrator may process them |
+| Plan that favours the highly paid | Tested under a different rule | Their benefits can become taxable |
+| Who bears a wrong decision | Mostly the insurer | The employer |
+
+Under ERISA, a **fiduciary** must act solely in the interest of the participants, with the care of a prudent person familiar with such matters, and must follow the plan documents. A participant may sue to recover benefits or enforce rights under the plan.
+
+## Legal risk by type of contract
+
+| Contract | Examples of legal risk in the United States |
+| --- | --- |
+| Medical | Mandated benefits, parity for mental health, privacy of health data, and employer penalties |
+| [[Pharmacy Benefit]] | Yearly federal reports on drug spending and on rebates from manufacturers |
+| Dental and vision | Fewer federal rules when offered separately. The risk is losing that status by making the benefit an integral part of the medical plan |
+| [[Group Life Insurance]] | Loss of favourable tax treatment for key employees if the plan discriminates in their favour |
+
+## Employer penalties
+
+The Affordable Care Act's employer mandate applies to an employer with 50 or more full-time employees, counting part-time hours as equivalents. It may owe one of two payments a year, but not both:
+
+> $$\text{Payment A} = a\,(N - 30) $$
+
+> $$\text{Payment B} = b \times n$$
+
+- $N$ is the number of full-time employees.
+- $n$ is the number of full-time employees who buy cover on an exchange with a premium tax credit.
+- $a$ and $b$ are amounts per employee, $\$2{,}000$ and $\$3{,}000$ a year in the law and indexed each year. In 2023 they were $\$2{,}880$ and $\$4{,}320$.
+
+Payment A applies when the employer offers coverage to fewer than 95% of its full-time employees and at least one of them gets a tax credit. Payment B applies when it offers coverage to enough of them, but some still get a credit, usually because the coverage was unaffordable or did not meet the minimum value. Payment B is never more than payment A would have been. The payments are worked out month by month.
+
+> [!example]- What does this employer owe if it offered coverage to 90% of its employees, and if it offered it to 98%? {Example}
+> An employer had 120 full-time employees throughout 2023, and 5 of them had a premium tax credit all year.
+>
+> > [!answer]-
+> > - At 90% it is below the 95% test. It owes $2{,}880 \times (120 - 30) = \$259{,}200$.
+> > - At 98% it passes, so it owes $4{,}320 \times 5 = \$21{,}600$.
+> > - Offering coverage to about ten more employees avoids $\$237{,}600$ of penalty.
+
+## Controlling legal risk
+
+- Have counsel review contracts, plan documents and marketing before use.
+- Follow the plan document in every claim, and record the reasons for a denial.
+- Give an appeal process and required notices on time.
+- Track changes in law, and price new mandates.
+- Choose vendors by a documented, competitive process and review them.
+- Buy [[Fiduciary Liability Insurance|fiduciary liability insurance]], and stop-loss wording that matches the plan document.
+
+> [!trap] Assuming a self-insured plan has no legal risk because state law doesn't apply
+> Self-insuring removes state mandates and premium tax. It leaves the federal rules, and it gives the employer the duties and lawsuits that an insurer would otherwise handle.

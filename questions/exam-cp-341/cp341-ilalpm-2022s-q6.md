@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Reinsurance
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:94f89e600e0507dfdc8c6197b2c872f421301a9b71a5cf55ceb04d39eaab6a93
-  sources: []
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.79-83, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2022s-q6.md

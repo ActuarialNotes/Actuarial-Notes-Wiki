@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0ea0f96332462c868acb396c3b06cb20a93515eb11ac31f1f2e7859bc895d244
+  content_hash: sha256:3d05b17bce979866b69413f38fbc1410cc593b43b30e62698714a9da17a8e0f4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -210,10 +210,10 @@ verification:
 > [!example]- Loss or damage coverages
 >
 > 1. Describe the different types of [[Loss or Damage Coverage|loss or damage coverages]], including:
->    - a. Specified perils.
+>    - a. Specified [[Peril|perils]].
 >    - b. Comprehensive.
 >    - c. Collision or upset.
->    - d. All perils.
+>    - d. All [[Peril|perils]].
 > 2. Describe [[Exclusion|exclusions]] under loss or damage coverages, including consequences of [[Impaired Driving|impaired driving]] and cannabis use.
 > 3. Describe the [[Deductible Clause|deductible clause]] and deductible under loss or damage coverages.
 > 4. Identify and explain additional benefits under [[Loss or Damage Coverage|loss or damage coverages]], including:

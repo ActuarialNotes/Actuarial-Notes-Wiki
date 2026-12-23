@@ -16,12 +16,13 @@ wiki_link:
   - Concepts/Risk+Transfer
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ea74a6070f030a274fbceaddcb54126c073cf5a6d1fddd89cb23d4d9485ea8c9
-  sources: []
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.16-21, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2024s-q2.md

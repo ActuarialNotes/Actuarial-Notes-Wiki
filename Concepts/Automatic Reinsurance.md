@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:80fc56082fa86241bcb8a1c9ae68e50fcebc70ce4635cd386c78e8f0abda6479
@@ -9,7 +9,7 @@ verification:
     - "Reinsurance Agreement between John Hancock Life and Generali USA Life, filed with the SEC (2013), Article II (automatic and facultative requirements), liability article, Exhibit E-I (pool capacity), Exhibit E-III (jumbo limit) and the residency rules, sha256:83a616655555c998bf4469c3a7364510d194f014deccd97ddae4295ef6d1019e — https://www.sec.gov/Archives/edgar/data/801019/000119312513464749/d629605dex99g2.htm"
     - "SOA, Exam CP-341 November 2025 solutions, question 3, pp. 6-7, and question 9, p. 21 (conditions for automatic reinsurance), sha256:39e81c46185cb9c7b0721cb94a72f2f861b4f553a3c295e879ac134bbf0f7f89 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf"
     - "SOA, Exam CP-341 July 2026 solutions, question 8, pp. 31-32 (automatic pool compared with facultative), sha256:acdbe9910d0faae14bee1205faf280d06fa957dfd757676088e42d096bf14cbe — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Automatic Reinsurance.md
 ---

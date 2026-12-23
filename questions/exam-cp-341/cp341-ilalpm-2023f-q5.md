@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Reinsurance+Transaction
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cbd3b32730d86d71ee37fa797cbe30bd22facd69db12f5e61cf3dc1e0427c2db
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:861afc86f98a2047b7d94bac8abad1fa678d390909fcf8586da589bf849d4ec9
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.38-41, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2023f-q5.md
@@ -63,6 +64,9 @@ Option 3: The reinsurance premium for the reinsured portion will never exceed th
 | Ceded Premium – Allowance = (A)- (B) | 3,560,000 | 3,550,000 | 3,080,000 |
 
 Option 1 would yield the highest ceded premium net of allowance.
+
+> [!note] Editor's note
+> The Option 3 rate is 10 per 1,000, which is 1% of the face amount, not 10%: $1\% \times 350{,}000{,}000 = 3{,}500{,}000$.
 
 ### Examiner Report
 

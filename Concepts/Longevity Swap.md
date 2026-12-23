@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:c33ef90eaad12b6818ebd45ccda488491bc5d511805d4015e9c2ed4dc0730d2d
@@ -9,7 +9,7 @@ verification:
     - "Joint Forum (BIS), Longevity Risk Transfer Markets, December 2013, executive summary, p. 1; sections 2.2 and 2.3, pp. 6-7; section 3.3, p. 12; section 4.2, pp. 15-16, sha256:51aaae298139ab3441389c416d631dba49d44fc3ab794b52949615a41430d87d — https://www.bis.org/publications/longevity-risk-transfer-markets-market-structure-growth-drivers-and-impediments-and-potential-risks.pdf"
     - "Blake, Cairns, Dowd and Kessler, Still Living with Mortality, Pensions Institute PI-1804, section 5.3.3, p. 14, and Table 6, p. 25 (index and customized hedges), sha256:bea5e085bff5ab3c18babd785acd5254e16191ddfee76469e3a71fc0b348c849 — https://openaccess.city.ac.uk/id/eprint/23979/1/www.pensions-institute.org_wp-content_uploads_2019_workingpapers_wp1804.pdf"
     - "Baxter (Hymans Robertson), Longevity Indices: Is the time ripe?, Mortality and Longevity Seminar 2018, slide 6 (index swaps need no tracking of members), sha256:1052f8143d809a176ff385bfdeb384b1f15e29430fe80521b829d5237a5ebe06 — https://www.actuaries.org.uk/system/files/field/document/180619%20Longevity%20indices%20-%20is%20the%20time%20right%20%28final%2C%20pdf%20version%29.pdf"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Longevity Swap.md
 ---

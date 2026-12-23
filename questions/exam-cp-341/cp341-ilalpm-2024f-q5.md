@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8fba4ad149e17ef7f81fb7af84061c56f0c279356cd4617bd4d273d41bf1730f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ac8adeb77719a4a9e12e42349dfd224f98952f468335639a9960e704cc3b098c
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.6-9, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
+    - "Exam CP 341 curated questions, Excel workbook, tab for this question, sha256:8864b4071364677a75cad749a5a4a0ec54d3502edd6f00ee48acbd4f7be13209 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2024f-q5.md
@@ -47,9 +49,7 @@ You are given:
 | Investment Income on Surplus | 80 | 40 |
 | Investment Income on Reserves | 0 | 36 |
 | Total Revenue | 11,355 | 11,351 |
-
 | Claims | 0 | 0 |
-|---|---|---|
 | Surrenders | 0 | 0 |
 | Reserve Increase | 450 | 4,050 |
 | Total Benefits | 450 | 4,050 |
@@ -134,31 +134,53 @@ Many candidates understood the main point of why the gain from operations may be
 
 From the SOA's solutions workbook, tab *A LPM Fall 2024 5(c)*:
 
-| (c) (ii) | Show work below |  |
+(i)
+
+| ABC Statutory Gain from Operations (80% Coinsurance), Year 1 | 80% Co-Ins But No Expense Allowance | 80% Co-Ins With Expense Allowance |
 |---|---|---|
-|  |  | XYZ Re |
-|  |  | Year 1 |
-|  | Gross Premiums | 9000 |
-|  | Investment Income on Surplus | 80 |
-|  | Investment Income on Reserves | 0 |
-|  | Total Revenue | 9080 |
+| Gross Premiums | 11,275 | 11,275 |
+| Ceded Premiums | -9,000 | -9,000 |
+| Investment Income on Surplus | 80 | 80 |
+| Investment Income on Reserves | 0 | 0 |
+| Premium Tax Reimbursement from Reinsurer | 180 | 180 |
+| Reinsurance Allowance | 0 | 8,958 |
+| Total Revenue | 2,535 | 11,493 |
+| Claims | 0 | 0 |
+| Surrenders | 0 | 0 |
+| Reserve Increase | 450 | 450 |
+| Ceded Reserve | -360 | -360 |
+| Total Benefits | 90 | 90 |
+| Commissions | 10,147.5 | 10,147.5 |
+| Acquisition | 1,000 | 1,000 |
+| Maintenance | 30 | 30 |
+| Premium Tax | 225.5 | 225.5 |
+| Total Expenses | 11,403 | 11,403 |
+| Gain from Operations | -8,958 | 0 |
 
-XYZ Statutory Gain from Operations (80% Coinsurance)
+With Reinsurance but no expense allowance the gain would be: -8,958
 
-| Claims | 0 |
+Thus need an allowance of 8,958 to make gain \$0
+
+The expense allowance as a % of ceded premium is: 99.533%
+
+(ii)
+
+| XYZ Statutory Gain from Operations (80% Coinsurance) | XYZ Re, Year 1 |
 |---|---|
+| Gross Premiums | 9,000 |
+| Investment Income on Surplus | 80 |
+| Investment Income on Reserves | 0 |
+| Total Revenue | 9,080 |
+| Claims | 0 |
 | Surrenders | 0 |
 | Reserve Increase | 360 |
 | Total Benefits | 360 |
-
-| Commissions | 8958 |
-|---|---|
+| Commissions | 8,958 |
 | Acquisition | 40 |
 | Maintenance | 20 |
 | Premium Tax | 180 |
-| Total Expenses | 9198 |
-
-Gain from Operations: -478
+| Total Expenses | 9,198 |
+| Gain from Operations | -478 |
 
 XYZ has a surplus of 1000 at the start of year 1
 
@@ -167,14 +189,6 @@ Its gain from operations is (478) which includes the funding of its 360 liabilit
 Its surplus at the end of year 1 is 1000 + (-478) = 522
 
 Since it has a positive surplus at end of yr 1 yes it can afford the expense allowance of 8,958 without exhausting surplus
-
-Can XYZ Re afford to pay this first year expense allowance without exhausting all of its surplus in year 1? (Show work proving this answer in the lines above)
-
-Yes
-
-Responses for parts (a) and (b) is to be provided in the Word document.
-
-Responses for (d) is to be provided on another tab in this Excel workbook.
 
 ### Examiner Report
 
@@ -200,25 +214,18 @@ To avoid surplus strain means the surplus under the updated YRT rates should not
 | Investment Income on Surplus | 80 | 40 | 80 | 74 | 74 |
 | Investment Income on Reserves | 0 | 36 | 0 | 2 | 2 |
 | Total Revenue | 11,355 | 11,351 | 11,355 | 11,351 | 10,811 |
-
 | Claims | 0 | 0 | 0 | 0 | 0 |
-|---|---|---|---|---|---|
 | Surrenders | 0 | 0 | 0 | 0 | 0 |
 | Reserve Increase | 450 | 4,050 | 450 | 4,050 | 4,050 |
 | Ceded Reserve | 0 | 0 | -420 | -120 | -120 |
 | Total Benefits | 450 | 4,050 | 30 | 3,930 | 3,930 |
-
 | Commissions | 10,148 | 1,128 | 10,148 | 1,128 | 1,128 |
-|---|---|---|---|---|---|
 | Acquisition | 1,000 | 0 | 1,000 | 0 | 0 |
 | Maintenance | 30 | 30 | 30 | 30 | 30 |
 | Premium Tax | 226 | 226 | 226 | 226 | 226 |
 | Total Expenses | 11,403 | 1,383 | 11,403 | 1,383 | 1,383 |
-
-Gain from Operations · -498 · 5,918 · -78 · 6,038 · 5,498
-
+| Gain from Operations | -498 | 5,918 | -78 | 6,038 | 5,498 |
 | Surplus Beginning of Year | 1,000 | 502 | 1,000 | 922 | 922 |
-|---|---|---|---|---|---|
 | Surplus End of Year | 502 | 6,420 | 922 | 6,960 | 6,420 |
 
 | Max ceded premium so that surplus in yr2 not lower with reinsurance than without (i.e. so that G94 = D94 by changing G73, this is shown in column H) | -540 |
@@ -226,9 +233,8 @@ Gain from Operations · -498 · 5,918 · -78 · 6,038 · 5,498
 | Max increase ABC could accept as a % of ceded face per 1000 | 90% |
 | Or said differently, max YRT premium rate yr 2 per 1000: | \$0.90 |
 
-Responses for parts (a) and (b) is to be provided in the Word document.
-
-Responses for (c) is to be provided on another tab in this Excel workbook.
+> [!note] Editor's note
+> The table's 90% is a rate of \$0.90 per \$1,000 of ceded face, not the increase. The proposed rate is \$0.80, so the most ABC could accept is an increase of \$0.10 per \$1,000.
 
 ### Examiner Report
 

@@ -19,13 +19,13 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:188a8188c691b9aa9c8a5d365156b75b6b286f9671a7f70973e219bab823cc0b
+  content_hash: sha256:71b3560c779cca7e2e8c9ac46cc323c2c588e8eb9395e285f2cd8a4055217815
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Spring 2024, Q1, pp. 151-152, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2024, Q1, pp. 196-198, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
     - "SOA Exam GI 301 curated Excel questions, tab S24ADVQ01, sha256:61d0ea12f82b37b6abb1d8138cc5abf8f8a80e2bffe526e58b1451fd4df7d1f6 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-questions.xlsx"
     - "SOA Exam GI 301 curated Excel solutions, tab S24ADVQ01, sha256:a754ad8c7f753a1c10c842b0d6c25ac666856cd8111b19ebbf4949e085ea3106 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-excel-solutions.xlsx"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-301/gi301-giadv-2024s-q1.md
 ---
@@ -146,6 +146,9 @@ The revised reinsured CR(x) is the sum of the revised LR(x) from part (b), the c
 2. The expected CR is the sum of the revised reinsured CR(x) from step 1 times the p(x) from part (a) divided by the sum of p(x) for all x.
 
 The expected CR is 81.1%.
+
+> [!note] Editor's note
+> For loss ratios between 40% and 60% the commission is $25\% + 0.5 \times (60\% - LR)$, not $(LR - 40\%)$. It falls as the loss ratio rises, from 35% to 25%. The SOA's results use the right version.
 
 ### Examiner Report
 

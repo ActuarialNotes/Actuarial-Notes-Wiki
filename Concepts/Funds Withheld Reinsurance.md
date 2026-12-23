@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:1a7db0dd68803d4798e1d0ca2eaa621433c87a7491e09331842934a8ba1fd9bd
@@ -10,7 +10,7 @@ verification:
     - "SOA, Exam CP-341 July 2026 solutions, question 1, p. 2, question 2, p. 6 (treaty investment guidelines), and question 7, p. 30 (security), sha256:acdbe9910d0faae14bee1205faf280d06fa957dfd757676088e42d096bf14cbe — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf"
     - "SOA, Exam CP-341 November 2025 solutions, question 1, pp. 2-3, sha256:39e81c46185cb9c7b0721cb94a72f2f861b4f553a3c295e879ac134bbf0f7f89 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), Chapter 10, Section 10.3.1 (collateral, funds withheld and the 5-year example), sha256:0ddfe31f86876948f1908a9c331d94546d6315d5faa5a308c61a315164a4a2d3 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Funds Withheld Reinsurance.md
 ---

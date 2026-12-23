@@ -16,12 +16,13 @@ wiki_link:
   - Concepts/Reinsurance
 points: 0
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:af0f8b86955623cfed37bb6349453b0ad12c9fc56a850a08d8e1ced412fb33f2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:85ad41bacd8f346a499815ee5daf07d24d0a14c2410a21af943ae5b76b740654
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.90-94, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2022f-q8.md
@@ -38,6 +39,8 @@ Explain the benefits and/or limitations of the following types of reinsurance fo
 (iii) Spread Loss
 
 ### Explanation
+
+**Stop Loss**
 
 - Provides protection against an excessive amount of claims, above an attachment point
 - Ceding company can increase its retention limit
@@ -69,8 +72,9 @@ A reinsurer has provided two options with the same price of 100,000 for one year
 
 Assume that the specific individual life limit has been applied when calculating total claims for both options.
 
-| Maximum Retention | Option A 100,000 per life | Option B 100,000 per life |
+| | Option A | Option B |
 |---|---|---|
+| Maximum Retention | 100,000 per life | 100,000 per life |
 | Expected Claims | 10,000,000 | 10,000,000 |
 | Attachment Point | 105% of expected claims, subject to a minimum of 10,500,000 | 115% of expected claims, subject to a minimum of 11,500,000 |
 | Limits | 90% of all covered claims in excess of the attachment point amount, up to a total maximum of 1,000,000, with a maximum on any single life of 100,000 | 90% of all covered claims in excess of the attachment point amount, up to a total maximum of 3,000,000, with a maximum on any single life of 100,000 |
@@ -80,16 +84,6 @@ Assume that the specific individual life limit has been applied when calculating
 (ii) Recommend which option the company should proceed with in preparing for a future pandemic. Justify your answer.
 
 ### Explanation
-
-| Maximum Retention | Option A 100,000 per life | Option B 100,000 per life |
-|---|---|---|
-| Expected Claims | 10,000,000 | 10,000,000 |
-| Attachment Point | 105% of expected claims, subject to a minimum of 10,500,000 | 115% of expected claims, subject to a minimum of 11,500,000 |
-| Limits | 90% of all covered claims in excess of the attachment point amount, up to a total maximum of 1,000,000, with a maximum on any single life of 100,000 | 90% of all covered claims in excess of the attachment point amount, up to a total maximum of 3,000,000, with a maximum on any single life of 100,000 |
-
-(i)
-
-(ii)
 
 Part (i)
 

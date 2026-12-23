@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-17
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a3fbe18e1087c6bc36a68f055b889e1c1f90b5b1f12818b3bed6aad7c877a060
+  content_hash: sha256:46b441343cd0b747bc699c9fb080aed3e68e26827aaa1b89e27a6bb5ba19d7cd
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-101, all pages, sha256:fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806 — https://www.soa.org/globalassets/assets/files/edu/2026/gh-101/2026-2027-gh-101-syllabus.pdf"
   open_findings: 0
@@ -55,6 +55,7 @@ verification:
 > 4. Calculate and recommend a [[Manual Rate|manual rate]] (includes developing a [[Manual Rate|base rate]] and applying a [[Manual Rate|rating manual]])
 > 5. Identify critical metrics to evaluate [[Actual vs Expected Analysis|actual vs. expected results]]
 > 6. Apply actuarial best practices in evaluating and projecting claim data
+>    - *Key concepts:* [[Actuarial Standards of Practice]], [[Data Quality]]
 >
 > **Readings:**
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021

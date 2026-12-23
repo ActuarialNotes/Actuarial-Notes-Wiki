@@ -14,26 +14,27 @@ wiki_link:
   - Concepts/Reinsurance+Credit+Risk
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7c3333c851942456903dfb7068df479c06a0fe95df73e1079373c51756c76d81
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:31c33485fe75905fa2c7e7d7c9937aab1e9d7e18372c42b5cff9c0b9b05ddeed
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.69-73, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2021f-q7.md
 ---
 
-Your company is investigating the use of reinsurance and has
-
-summarized the main motivations in three broad categories:
+Your company is investigating the use of reinsurance and has summarized the main motivations in three broad categories:
 
 1. Structured protection and risk transfer
 
 2. Corporate finance driven
 
 3. Enabling strategy and growth
+
+*Part (b) is no longer on this exam and left out.*
 
 ## Part a
 
@@ -79,25 +80,6 @@ Solution for Mutual Insurers would map to Corporate Finance Driven and Enabling 
 Few candidates provided the complete answer for this section. Most provided limited information. Most candidates provided some detail to the Corporate Finance Driven section of part a(i). For the other motivations, candidates did not provide enough details that supported the correct answer. Overall students performed poorly on part a(i).
 
 Candidates performed fairly well on the second part of the question, a(ii). Most understood the question and was able to provide at least one mapping answer for each category.
-
-## Part b
-
-Describe areas where reinsurance provides value to buyers and sellers in merger and acquisition deals.
-
-### Explanation
-
-- The reinsurer can provide a flexible/efficient form of financing for the M&A deal, without increasing the leverage for the buyer. This capital financing can be done before or after the deal has been completed.
-- Reinsurance can be used to restructure the risks in a way that would improve the value of a business to make it more attractive for an M&A deal.
-- Reinsurance can be used to transfer away risks that are not attractive or risks that the acquirer does not want to retain after an M&A
-- There is more confidence that the dividends of the merged business can be met over a longer term horizon which helps to manage the expectations of policyholders and shareholders
-- The reinsurer can also provide advice and risk management expertise both before and after the deal has been completed
-- Reinsurers can provide confidence to all stakeholders and external audiences in an M&A deal. They provide assurance that the best risk management practices and due diligence have been applied throughout the M&A process
-- Reinsurers provide stakeholders with more confidence that they are making a financial commitment
-- Finally, it provides stakeholders with reassurance that the merged/acquired entity will be managed using best practices in terms of risk management moving forward
-
-### Examiner Report
-
-Candidates demonstrated a good understanding of what was being asked in this question. Most were not able to provide all the details for the answer but almost all candidates that attempted an answer received some credit. A typical response from candidates included about 3-5 bullet points. For full credit, about 8-10 bullet points were needed.
 
 ## Part c
 

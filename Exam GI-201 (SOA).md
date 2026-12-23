@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1db0a316f6317c5ca7e4ea903241291cd6a3c947de4525df4d4cc8a166009d8a
+  content_hash: sha256:16c6218a5c74407b08d239c3041b11119a9780a68b48736a8892c806f8fb05a0
   sources:
     - "SOA, Nov 2026/Mar 2027 syllabus PDF for GI-201, all pages, sha256:4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf"
   open_findings: 1
@@ -88,6 +88,7 @@ verification:
 > 7. Discuss the influence of the U.S. [[Tort Law|tort law]] environment in other countries.
 > 8. Discuss the issue of [[Social Inflation|social inflation]] and its effect on general insurance.
 > 9. Describe and interpret legal cases/issues included in the syllabus resources.
+>    - *Key concepts:* [[Punitive Damages]]
 >
 > **Readings:**
 > - Excerpts from Business Law for Insurance Professionals, Assignments 1 & 2 (3a, 3i)

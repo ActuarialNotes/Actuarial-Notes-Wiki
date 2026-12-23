@@ -14,13 +14,14 @@ wiki_link:
   - Concepts/Structured+Settlement
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:41bbc24cce79f08e77e6e1c5d2b4300e09b692ebb5015844b7f82dbc3fcc8273
-  sources: []
-  open_findings: 0
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.10-15, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2024s-q1.md
 ---

@@ -13,12 +13,13 @@ wiki_link:
   - Concepts/Annuity+Contract
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d7a0b491fc640ce93b0454854f8612024fc7c335a95bdc0d6f3c702b91451855
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ba2ea7c6445478b6b90ded172d04803aec106905c6ec353d72e709a35b979f24
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.22-25, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2024s-q5.md
@@ -28,7 +29,7 @@ ONA Life specializes in long term care insurance, individual annuities, and the 
 
 The partners at DNS, a small legal firm, wish to continue offering a pension benefit but would like to know more about converting it to a group annuity. They have asked ONA Life to develop a proposal to understand the process.
 
-*Part (c) is no longer on this exam and left out.*
+*Parts (b)(iii) and (c) are no longer on this exam and left out.*
 
 ## Part a
 
@@ -58,15 +59,11 @@ Critique each of the following statements from the proposal to DNS:
 
 (ii) The best way to mitigate longevity risk is to fully reinsure the business.
 
-(iii) Since this is an established block of business for ONA Life, a deterministic model with a single set of assumptions would be sufficient.
-
 ### Explanation
 
 (i) This is not an appropriate plan. Individual and Group annuity experience are often different due to the nature of who uses each product. Individual annuities are selected by individual customers where group contracts are generally based on the customers type of employment. This can cause differences in data. ONA would be better to look at internal group data and supplement it with relevant industry data for group products.
 
 (ii) This is not the case. For a well-established life insurer typically the best way is to naturally hedge longevity risk with products containing mortality risk like permanent life insurance or term insurance. It does not appear ONA has mortality risk products based on their specialties listed, but this is the first suggestion. Reinsurance can still be a tool but not the best way to mitigate longevity risk.
-
-(iii) A deterministic model with a single set of assumptions is not sufficient. Experience can vary and it is unlikely that one model will have every assumption precisely accurate. Sensitivity testing a variety of assumptions in a deterministic model can work to assess the range and magnitude of possible risks. Depending on the size of risk and length of contract a stochastic model for interest rates or mortality may also be appropriate. But either way a deterministic model with one set of assumptions will not suffice to assess the potential risks.
 
 ### Examiner Report
 

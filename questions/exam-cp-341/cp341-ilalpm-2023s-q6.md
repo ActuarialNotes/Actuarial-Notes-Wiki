@@ -16,20 +16,19 @@ wiki_link:
   - Concepts/Reinsurance+Transaction
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5e188b2f165064db74ad4650540c1d7b08284f678bc6389293b43ec57e00afcd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:403a5ae2a93211474f3312f85c1198710461273d25497e9d4bb306caeb7138db
+  sources:
+    - "Exam CP 341 curated past exam questions and solutions, p.52-56, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2023s-q6.md
 ---
 
-TPL Life is seeking to transfer a portion of investment risk on a block
-
-of Universal Life business via reinsurance. They will partner with XYZ Re, a newly established reinsurer, for this transaction.
+TPL Life is seeking to transfer a portion of investment risk on a block of Universal Life business via reinsurance. They will partner with XYZ Re, a newly established reinsurer, for this transaction.
 
 Although the statutory reserves will be ceded to XYZ Re, TPL Life wishes to retain control over the investment strategy of the assets backing the reserves, as well as limit their counterparty credit exposure. In addition, TPL Life intends to recapture the underlying business eventually.
 
@@ -89,90 +88,47 @@ The following information is provided for the transaction:
 
 (i) Coinsurance
 
-**TPL Life**
+**TPL Life Reinsurance Report: Coinsurance - Year 2**
 
-**Reinsurance Report**
-
-**Coinsurance - Year 2**
-
-| Ceded premiums = Direct premiums \* Coinsurance % | 64.00 |
+| | |
 |---|---|
+| Ceded premiums = Direct premiums \* Coinsurance % | 64.00 |
 | Allowances = Ceded premiums \* Allowance % | 12.80 |
 | Benefits = Gross Death Benefits \* Coinsurance % | 8.00 |
 | Experience refund | 6.00 |
 
-Total due to XYZ Re = Ceded Premiums – Allowances – Benefits –
-
-Experience refund = 37.2
+Total due to XYZ Re = Ceded Premiums – Allowances – Benefits – Experience refund = 37.2
 
 (ii) and (iii) Funds withheld coinsurance
 
-**TPL Life**
+**TPL Life Reinsurance Report: Funds withheld coinsurance - Year 1**
 
-**Reinsurance Report**
-
-**Funds withheld coinsurance - Year 1**
-
-Funds withheld beginning balance 0
-
-Ceded premiums = Direct premiums \* Coinsurance
-
-| % | 80 |
+| | |
 |---|---|
+| Funds withheld beginning balance | 0 |
+| Ceded premiums = Direct premiums \* Coinsurance % | 80 |
 | Allowances = Ceded premiums \* Allowance % | 16 |
 | Benefits | 0 |
 | Experience refund | 0 |
 | Risk charge | 0 |
-
-Total due to XYZ Re = Ceded Premiums –
-
-| Allowances – Benefit – Experience | 64 |
-|---|---|
+| Total due to XYZ Re = Ceded Premiums – Allowances – Benefit – Experience | 64 |
 | Funds withheld ending balance | 64 |
 
-**TPL Life**
+**TPL Life Reinsurance Report: Funds withheld coinsurance - Year 2**
 
-**Reinsurance Report**
-
-**Funds withheld coinsurance - Year 2**
-
-Funds withheld beginning balance 64.00
-
-Ceded premiums = Direct premiums \* Coinsurance
-
-% 64.00
-
-FWH investment income = Funds withheld beginning balance \* Invested asset earned rate 5.12
-
-| Allowances = Ceded premiums x allowance % | 12.80 |
+| | |
 |---|---|
+| Funds withheld beginning balance | 64.00 |
+| Ceded premiums = Direct premiums \* Coinsurance % | 64.00 |
+| FWH investment income = Funds withheld beginning balance \* Invested asset earned rate | 5.12 |
+| Allowances = Ceded premiums x allowance % | 12.80 |
 | Benefits = Gross Death Benefits \* Coinsurance % | 8.00 |
 | Experience refund | 6.00 |
 | Risk charge | 3.00 |
 
-**Total due to XYZ Re at the end of year 2 =**
+Total due to XYZ Re at the end of year 2 = Ceded Premiums + FWH Investment Income - Allowances - Benefits - Experience Refund = \$64 + 5.12 – 12.80 – 8 – 6 = 42.32
 
-**+ Ceded Premiums**
-
-**+ FWH Investment Income**
-
-**- Allowances**
-
-**- Benefits**
-
-**- Experience Refund =**
-
-**\$64 + 5.12 – 12.80 – 8 – 6 = 42.32**
-
-**Funds withheld ending balance =**
-
-**+ BOY FWH Balance**
-
-**+ Total due XYZ Re**
-
-**– Risk Charge =**
-
-**\$64 + 42.32 - 3 = 103.32**
+Funds withheld ending balance = BOY FWH Balance + Total due XYZ Re – Risk Charge = \$64 + 42.32 - 3 = 103.32
 
 ### Examiner Report
 

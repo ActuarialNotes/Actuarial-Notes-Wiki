@@ -7,22 +7,24 @@ date: "2025"
 Type: "Guideline"
 Code: "SSAP No. 62R"
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:57a9003dcea17ec2d104a1772ec8302acb7973bd4d9d97ab32554344c15e2957
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:18ccc4b2b1ac54bc5b90e442038d39e9aaf396dfeed010c8c48b2da69c0f3718
+  sources:
+    - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., Appendix IV, PDF pp.223 and 270, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
+    - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.7-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
   open_findings: 0
   open_critical: 0
-  log: .verify/Resources/Books/SSAP 62R Property and Casualty Reinsurance (NAIC - 2024).md
+  log: .verify/Resources/Books/SSAP 62R Property and Casualty Reinsurance (NAIC - 2025).md
 ---
-![[SSAP 62R Property and Casualty Reinsurance (NAIC - 2024) - Cover.svg]]
+![[SSAP 62R Property and Casualty Reinsurance (NAIC - 2025) - Cover.svg]]
 
 Statement of Statutory Accounting Principles No. 62R of the NAIC's Accounting Practices and Procedures Manual. It establishes statutory accounting principles for property and casualty reinsurance, dealing with the more commonly employed methods of structuring reinsurance arrangements, including the required terms of agreements, risk transfer, prospective and retroactive accounting, deposit accounting, provisions for unauthorized reinsurance and commutations.
 
 > [!info] On the syllabus
-> - [[Exam 6U (CAS)|Exam 6U]] — objectives C1–C2, D2–D3 and D5; NAIC Accounting Practices and Procedures Manual, 2025, SSAP No. 62R, paragraphs 1-111, available in Appendix IV of the COPLFR P&C Practice Note (as the content outline states it)
+> - [[Exam 6U (CAS)|Exam 6U]] — objectives C1–C2, D2 and D5; NAIC Accounting Practices and Procedures Manual, 2025, SSAP No. 62R, paragraphs 1-111, available in Appendix IV of the COPLFR P&C Practice Note (as the content outline states it)
 
 ## Scope of Statement
 - The statement establishes statutory accounting principles for property and casualty reinsurance and deals with the more commonly employed methods, since a wide range of methods can be used to structure reinsurance arrangements.
@@ -93,8 +95,8 @@ Statement of Statutory Accounting Principles No. 62R of the NAIC's Accounting Pr
 ## Supplemental Schedule for Reinsurance Counterparty Reporting Exception – Asbestos and Pollution Contracts
 
 ## Related readings
-- [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2024)]] — its Appendix IV reproduces this statement, as the content outline notes
+- [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2025)]] — its Appendix IV reproduces this statement, as the content outline notes
 
 ## Sources
-- [Property and Casualty Practice Note 2025 (American Academy of Actuaries, COPLFR)](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf) — the text of SSAP No. 62R as reproduced in its Appendix IV (pp. 62-1 to 62-50, marked © 1999-2025 NAIC): status table, contents, section headings and the opening paragraphs of the sections summarized above (348 pages, sha256 299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3); sections listed by heading only were not summarized, and the NAIC's own Accounting Practices and Procedures Manual is sold by the NAIC and was not read
-- [CAS Exam 6U Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf) — the citation (Accounting Practices and Procedures Manual, 2025), the assigned paragraphs and the note that the material is in Appendix IV of the COPLFR practice note
+- [Property and Casualty Practice Note 2025 (American Academy of Actuaries, COPLFR)](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf) — the text of SSAP No. 62R as reproduced in its Appendix IV (pp. 62-1 to 62-50, marked © 1999-2025 NAIC): status table, contents, section headings and the opening paragraphs of the sections summarized above (348 pages, sha256 299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3); sections listed by heading only were not summarized, and the NAIC's own Accounting Practices and Procedures Manual was not read
+- [CAS Exam 6U Content Outline, Spring 2027](https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf) — the citation (Accounting Practices and Procedures Manual, 2025), the assigned paragraphs and the note that the material is in Appendix IV of the COPLFR practice note

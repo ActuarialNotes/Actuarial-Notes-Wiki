@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bbe3511c420bf4f4aca69d1214ea8bd1eeef87118b5347b19f5d2953dac75066
+  content_hash: sha256:357b28e92361d01e7789342b48efcedda33f7459906afbc0468a0f32136b3080
   sources: []
   open_findings: 0
   open_critical: 0
@@ -120,7 +120,7 @@ The **International Regulation and Financial Reporting Exam 6I** is the internat
 >      - A3
 > - [[General Takaful - A Conceptual Framework|“General Takaful: A Conceptual Framework”]]
 >      - A1–A2; pp. 2–5, 8–10, 14–17, 25–26
-> - [[Government Insurers Study Note]]
+> - [[Government Insurers Study Note (Germani et al. - 2017)]]
 >      - A2; pp. 1–5, excluding Crop Insurance
 > - [[Reinsurance Contracts Held - An Example of Proportional Coverage (IFRS Foundation)|IFRS Foundation, “Reinsurance contracts held: an example of proportional coverage”]]
 >      - D4–D5; pp. 1–4

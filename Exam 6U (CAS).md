@@ -4,10 +4,16 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c4037e217a103f63beafb741b6b8a5ed6426b04f96d274c9384182710c67954e
+  content_hash: sha256:1249d9eca6e13f9f3d28d0864795c926feea2c0153d78c0da079332270589fa5
   sources:
     - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
-  open_findings: 1
+    - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., PDF pp.1-4 and 223-348, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
+    - "2025 Excess and Surplus Lines Laws Manual, ed. Emmanuel and Lerner, Troutman Pepper Locke LLP, revised 04/2025, 192 pp., PDF pp.1-12, sha256:dba7dd4e194b6eaa332577bab8cf2546545d78ba4d38ec72bff78092cad782db — https://www.surplusmanual.com/wp-content/uploads/2025/04/TPL_ExcessSurplusLinesLawsManual2025.pdf"
+    - "NAIC, IRIS Ratios Manual, 2025 Edition, 58 pp., PDF pp.1-4 and 9-38, sha256:cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec — https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf"
+    - "Germani, Klann, Levine, McNair-Grove and Smolen, Government Insurers Study Note, CAS, April 2017, 18 pp., PDF pp.1 and 16-17, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
+    - "Allstate Insurance Company, Annual Statement for the year ended December 31, 2025, 706 pp., PDF pp.1-4, sha256:a5e27827a681eccff1593a306558d276acd3525b6fe814dc6ca82fa1022c4f50 — https://www.allstatecorporation.com/resources/allstate/attachments/about/2025-4th-quarter-aic-quarterly-statutory-info.pdf"
+    - "Liberty Mutual Insurance Company and affiliates, Combined Annual Statement for the year ended December 31, 2024, 107 pp., PDF pp.1-2, sha256:4c3cfad3e1fcfaa7e4b12bcd9e52c66e63cfa9c7f4d16f7183b5f47720af1d24 — https://www.libertymutualgroup.com/about-lm/investor-relations/documents/liberty-mutual-group-combined-annual-statements.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam 6U (CAS).md
 ---
@@ -119,11 +125,11 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >      - D1, D4 — including errata
 > - [[Nuclear Verdicts Tort Liability and Legislative Responses (Cole & Marzen - 2023)]]
 >      - A4, A6–A7 — pp. 9–19
-> - [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2024)]]
+> - [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2025)]]
 >      - C5–C8 — the 2025 edition; excluding Appendix I.1.3 (NAIC Title SAO Instructions) and Appendix IV (SSAPs), though SSAP 5R, 9, 53, 62R and 66 in Appendix IV are readings for C1–C2
 > - [[Personal Insurance (Cook - 2013)]]
 >      - B1–B3 — pp. 2.13–2.15 and 7.32–7.36
-> - [[2024 Excess and Surplus Lines Laws Manual (Emmanuel & Lerner - 2024)]]
+> - [[2025 Excess and Surplus Lines Laws Manual (Emmanuel & Lerner - 2025)]]
 >      - A4 — the 2025 edition (revised April 2025), pp. 5–7 (stop at Calculation of Surplus Lines Taxes Under NRRA) and 8–12, excluding NAIC Approval, Industrial Insurance, and Ocean Marine and Transportation Insurance
 > - [[Annual Report on the Insurance Industry Dodd-Frank (FIO - 2024)]]
 >      - A1 — Sections I, IA and I-B1
@@ -137,7 +143,7 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >      - B1–B3 — pp. 4–5, 7 and 10–11
 > - [[Freihaut and Vendetti]]
 >      - D2 — Appendices A and B may be used to understand the calculation, but candidates are not responsible for the data
-> - [[Government Insurers Study Note]]
+> - [[Government Insurers Study Note (Germani et al. - 2017)]]
 >      - B1–B3 — pp. 1–16
 > - [[Private Flood Insurance and the National Flood Insurance Program (Horn & Webel - 2023)]]
 >      - B1–B3 — Summary and pp. 1–21
@@ -153,27 +159,27 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >      - A3–A4, C3 — excluding Section 2 paragraphs 15–18, 26–28, 32–34 and 41–42; Appendices 1 and 2; Section 3 paragraphs 9, 13–15, 23–32 and 38–39; Section 4; and Section 5 paragraphs 9, 20–45 and 61–86
 > - [[Accounting Practices and Procedures Manual Preamble (NAIC - 2025)]]
 >      - A2, C1–C2
-> - [[SSAP 5R Liabilities Contingencies and Impairment of Assets (NAIC - 2024)]]
+> - [[SSAP 5R Liabilities Contingencies and Impairment of Assets (NAIC - 2025)]]
 >      - C1–C2 — the 2025 manual, paragraphs 1–13, 31–34 and 38–39
-> - [[SSAP 9 Subsequent Events (NAIC - 2024)]]
+> - [[SSAP 9 Subsequent Events (NAIC - 2025)]]
 >      - C7 — the 2025 manual, paragraphs 1–8
-> - [[SSAP 53 Property Casualty Contracts Premiums (NAIC - 2024)]]
+> - [[SSAP 53 Property Casualty Contracts Premiums (NAIC - 2025)]]
 >      - C1–C7 — the 2025 manual, paragraphs 1–18
-> - [[SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2024)]]
+> - [[SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2025)]]
 >      - C1–C2 — the 2025 manual, paragraphs 1–6 and 11–19
-> - [[SSAP 62R Property and Casualty Reinsurance (NAIC - 2024)]]
+> - [[SSAP 62R Property and Casualty Reinsurance (NAIC - 2025)]]
 >      - C1–C2, D2, D5 — the 2025 manual, paragraphs 1–111
-> - [[SSAP 63 Underwriting Pools (NAIC - 2024)]]
+> - [[SSAP 63 Underwriting Pools (NAIC - 2025)]]
 >      - C1–C2, C8 — the 2025 manual, paragraphs 1–11
-> - [[SSAP 65 Property and Casualty Contracts (NAIC - 2024)]]
+> - [[SSAP 65 Property and Casualty Contracts (NAIC - 2025)]]
 >      - C1–C2 — the 2025 manual, paragraphs 1–46
-> - [[SSAP 66 Retrospectively Rated Contracts (NAIC - 2024)]]
+> - [[SSAP 66 Retrospectively Rated Contracts (NAIC - 2025)]]
 >      - D2 — the 2025 manual, paragraphs 1–5, 7.a, 8, 9.a and 10–14
-> - [[NAIC Insurance Regulatory Information System IRIS Ratios Manual (NAIC - 2024)]]
+> - [[NAIC Insurance Regulatory Information System IRIS Ratios Manual (NAIC - 2025)]]
 >      - A3, C4, C8 — the 2025 manual, Section II, Property/Casualty Ratios, pp. 5–26
 > - [[Official 2025 NAIC Annual Statement Blanks Property and Casualty (NAIC - 2025)]]
 >      - C1–C8 — pp. 2–13; Notes to the Financial Statement (p. 14), as described in Odomirok et al.; Schedules D (pp. SI04–SI10), F (pp. 20–29), H (pp. 30–32) and P (pp. 33–93)
-> - [[NAIC Annual Statement Examples Allstate Liberty Mutual (NAIC - 2024)]]
+> - [[NAIC Annual Statement Examples Allstate Liberty Mutual (NAIC - 2025)]]
 >      - C2 — Allstate and The Liberty Mutual Group; candidates are not responsible for company-specific data
 > - [[Price Optimization White Paper (NAIC - 2015)]]
 >      - A5 — pp. 1–16

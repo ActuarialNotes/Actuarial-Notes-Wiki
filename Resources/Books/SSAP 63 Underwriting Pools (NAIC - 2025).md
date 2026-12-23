@@ -7,22 +7,24 @@ date: "2025"
 Type: "Guideline"
 Code: "SSAP No. 63"
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:17a22237cc821736f4ca7c599fcbf09916a4dd6ac3dfd247529922625e0496f4
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:44f40b0d20bc591222de55b1197dc43540ae1c78b538980f829bf80b1e92ed67
+  sources:
+    - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., Appendix IV, PDF pp.223 and 320, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
+    - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.7-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
   open_findings: 0
   open_critical: 0
-  log: .verify/Resources/Books/SSAP 63 Underwriting Pools (NAIC - 2024).md
+  log: .verify/Resources/Books/SSAP 63 Underwriting Pools (NAIC - 2025).md
 ---
-![[SSAP 63 Underwriting Pools (NAIC - 2024) - Cover.svg]]
+![[SSAP 63 Underwriting Pools (NAIC - 2025) - Cover.svg]]
 
 Statement of Statutory Accounting Principles No. 63 of the NAIC's Accounting Practices and Procedures Manual. It establishes statutory accounting principles for underwriting pools and associations, including intercompany pooling arrangements, and sets out the three categories of pool: involuntary, voluntary and intercompany.
 
 > [!info] On the syllabus
-> - [[Exam 6U (CAS)|Exam 6U]] — objectives C1–C2; NAIC Accounting Practices and Procedures Manual, 2025, SSAP No. 63, paragraphs 1-11, available in Appendix IV of the COPLFR P&C Practice Note (as the content outline states it)
+> - [[Exam 6U (CAS)|Exam 6U]] — objectives C1–C2 and C8; NAIC Accounting Practices and Procedures Manual, 2025, SSAP No. 63, paragraphs 1-11, available in Appendix IV of the COPLFR P&C Practice Note (as the content outline states it)
 
 ## Scope of Statement
 - The statement establishes statutory accounting principles for underwriting pools and associations, including intercompany pooling arrangements.
@@ -42,8 +44,8 @@ Statement of Statutory Accounting Principles No. 63 of the NAIC's Accounting Pra
 - Relevant Issue Papers
 
 ## Related readings
-- [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2024)]] — its Appendix IV reproduces this statement, as the content outline notes
+- [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2025)]] — its Appendix IV reproduces this statement, as the content outline notes
 
 ## Sources
-- [Property and Casualty Practice Note 2025 (American Academy of Actuaries, COPLFR)](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf) — the text of SSAP No. 63 as reproduced in its Appendix IV (pp. 63-1 to 63-4, marked © 1999-2025 NAIC): status table, contents, paragraphs 1-13 and references (348 pages, sha256 299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3); the NAIC's own Accounting Practices and Procedures Manual is sold by the NAIC and was not read
-- [CAS Exam 6U Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf) — the citation (Accounting Practices and Procedures Manual, 2025), the assigned paragraphs and the note that the material is in Appendix IV of the COPLFR practice note
+- [Property and Casualty Practice Note 2025 (American Academy of Actuaries, COPLFR)](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf) — the text of SSAP No. 63 as reproduced in its Appendix IV (pp. 63-1 to 63-4, marked © 1999-2025 NAIC): status table, contents, paragraphs 1-13 and references (348 pages, sha256 299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3); the NAIC's own Accounting Practices and Procedures Manual was not read
+- [CAS Exam 6U Content Outline, Spring 2027](https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf) — the citation (Accounting Practices and Procedures Manual, 2025), the assigned paragraphs and the note that the material is in Appendix IV of the COPLFR practice note

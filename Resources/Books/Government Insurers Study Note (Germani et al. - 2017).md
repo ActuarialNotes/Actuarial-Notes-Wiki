@@ -7,24 +7,27 @@ date: "2017"
 Type: "Study Note"
 Available from: "[casact.org](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf)"
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1f77504a5d152af11da8236a73cad9de546e07515de56c8c3eee5cb74b4cca41
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c153e142200af339177a27693d73733a6f66399a087301c926ae98c547ec7827
+  sources:
+    - "Germani, Klann, Levine, McNair-Grove and Smolen, Government Insurers Study Note, CAS, April 2017, 18 pp., PDF pp.1 and 16-17, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
+    - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.7-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
+    - "CAS, Exam 6C Content Outline, Spring 2027 (Exam_6C_CO_2027_S v01 2026_12_3), PDF p.10, sha256:551aa465ddf460ff368c54e86b062e1d76228ff23c23111d1b674d314a6c139b — https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf"
   open_findings: 0
   open_critical: 0
-  log: .verify/Resources/Books/Government Insurers Study Note.md
+  log: .verify/Resources/Books/Government Insurers Study Note (Germani et al. - 2017).md
 ---
-![[Government Insurers Study Note - Cover.svg]]
+![[Government Insurers Study Note (Germani et al. - 2017) - Cover.svg]]
 
 A CAS study note (April 2017) on why U.S. federal and state governments act as insurers, and on how they take part in crop and workers compensation insurance. It summarizes the main reasons for government insurance, the levels at which government participates — as exclusive insurer, as partner of private insurers or as their competitor — and the questions for evaluating a program, then describes the federal crop insurance program, federal and state workers compensation programs, and the interaction of workers compensation with Medicare.
 
 > [!info] On the syllabus
 > - [[Exam 6C (CAS)|Exam 6C]] — objectives B1–B3; pp. 1–5, excluding Crop Insurance.
 > - [[Exam 6I (CAS)|Exam 6I]] — objective A2; pp. 1–5, excluding Crop Insurance.
-> - [[Exam 6U (CAS)|Exam 6U]] — objectives B1–B3.
+> - [[Exam 6U (CAS)|Exam 6U]] — objectives B1–B3; pp. 1–16.
 
 ## Introduction
 - Federal and state governments take part in insurance as regulators and as insurers, either as the sole insurer, in partnership with insurance companies or in competition with them ([[Government and Industry Insurance Programs|government insurance programs]]).
@@ -68,3 +71,4 @@ A CAS study note (April 2017) on why U.S. federal and state governments act as i
 ## Sources
 - [Government Insurers Study Note (CAS, 2017)](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) — the document: title page, authors, headings and bookmarks, and the text of pp. 1–5
 - [CAS Exam 6C Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf) — the citation and the assigned pages and exclusion
+- [CAS Exam 6U Content Outline, Spring 2027](https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf) — the citation (Germani, W., et al., CAS Study Note, April 2017) and the assigned pages

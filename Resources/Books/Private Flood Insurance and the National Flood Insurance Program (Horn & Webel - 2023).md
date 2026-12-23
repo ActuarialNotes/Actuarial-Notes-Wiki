@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9a1fd276982cfdafaf20344ac39d018693beb6210683ed2bf1ab5b1a7676fcc6
+  content_hash: sha256:b6bd4e258acbf5cb7a9a7e52607823f10af620bf524b9cd6c0d6f097be50b9ca
   sources: []
   open_findings: 0
   open_critical: 0
@@ -68,7 +68,7 @@ A Congressional Research Service report (updated January 9, 2023) on the role of
 ## Related readings
 - [[FHCF 2024 Annual Report (SBA Florida - 2024)]] — assigned with it for objectives B1–B3
 - [[Personal Insurance (Cook - 2013)]] — assigned with it for objectives B1–B3
-- [[Government Insurers Study Note]] — assigned with it for objectives B1–B3
+- [[Government Insurers Study Note (Germani et al. - 2017)]] — assigned with it for objectives B1–B3
 
 ## Sources
 - [Private Flood Insurance and the National Flood Insurance Program (CRS Report R45242, updated January 9, 2023)](https://www.everycrsreport.com/files/2023-01-09_R45242_0215c25b34147ea4ad21d0a520bf71e25498ee7b.pdf) — the document, as archived by EveryCRSReport.com: title page, summary, contents, introduction and the section headings (31 pages, sha256 d4a40d9f2f2247d0e9ddca98303425be40ecc063457675239787877d58d95e90); the CRS's own site could not be reached from here, and the CAS's file for this reading is a one-page pointer to the report

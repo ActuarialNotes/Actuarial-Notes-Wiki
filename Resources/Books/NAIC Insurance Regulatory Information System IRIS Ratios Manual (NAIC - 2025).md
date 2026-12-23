@@ -6,22 +6,24 @@ Year: "2025"
 date: "2025"
 Type: "Guideline"
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e0f52b41deb839d6df68ba6f5c3cbc3fd274ddabc010dc7b5dbe8d664208f1cc
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:88a5b221e69a2e566f95ff7ae883fc968395ca8497e1bb1b9376622e73d479bc
+  sources:
+    - "NAIC, IRIS Ratios Manual, 2025 Edition, 58 pp., PDF pp.1-4 and 9-38, sha256:cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec — https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf"
+    - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.7-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
   open_findings: 0
   open_critical: 0
-  log: .verify/Resources/Books/NAIC Insurance Regulatory Information System IRIS Ratios Manual (NAIC - 2024).md
+  log: .verify/Resources/Books/NAIC Insurance Regulatory Information System IRIS Ratios Manual (NAIC - 2025).md
 ---
-![[NAIC Insurance Regulatory Information System IRIS Ratios Manual (NAIC - 2024) - Cover.svg]]
+![[NAIC Insurance Regulatory Information System IRIS Ratios Manual (NAIC - 2025) - Cover.svg]]
 
 The NAIC Insurance Regulatory Information System (IRIS) is a collection of analytical solvency tools and databases that give state insurance departments an integrated approach to screening and analyzing the financial condition of the insurers operating in their states. The 2025 edition of this manual is designed to help state insurance departments and the public understand the IRIS ratios for property/casualty and life/accident and health insurers.
 
 > [!info] On the syllabus
-> - [[Exam 6U (CAS)|Exam 6U]] — objectives A2, C3 and C7; the 2025 manual, Section II, Property/Casualty Ratios, pp. 5-26 (as the content outline states it)
+> - [[Exam 6U (CAS)|Exam 6U]] — objectives A3, C4 and C8; the 2025 manual, Section II, Property/Casualty Ratios, pp. 5-26 (as the content outline states it)
 
 ## I The System
 - Introduction
@@ -73,4 +75,4 @@ The NAIC Insurance Regulatory Information System (IRIS) is a collection of analy
 
 ## Sources
 - [Insurance Regulatory Information System (IRIS) Manual, 2025 Edition (NAIC)](https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf) — the document: title page, table of contents, bookmarks and the Introduction (58 pages, sha256 cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec); the ratio sections are listed by title only
-- [CAS Exam 6U Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf) — the citation (IRIS Ratios Manual, 2025, Section II, pp. 5-26) and the objectives it serves
+- [CAS Exam 6U Content Outline, Spring 2027](https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf) — the citation (IRIS Ratios Manual, 2025, Section II, pp. 5-26) and the objectives it serves

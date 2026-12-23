@@ -7,17 +7,19 @@ date: "2025"
 Type: "Guideline"
 Code: "SSAP No. 55"
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:41804b5974604929877c966266aa0175904c6e8d91960ac3f091435c0a5ac56c
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d6093f5d6bf2950d6428cdbb726d8a7ea22507f49bfc54d587768c8f421e7b6b
+  sources:
+    - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., Appendix IV, PDF pp.223 and 247, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
+    - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.7-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
   open_findings: 0
   open_critical: 0
-  log: .verify/Resources/Books/SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2024).md
+  log: .verify/Resources/Books/SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2025).md
 ---
-![[SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2024) - Cover.svg]]
+![[SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2025) - Cover.svg]]
 
 Statement of Statutory Accounting Principles No. 55 of the NAIC's Accounting Practices and Procedures Manual. It establishes statutory accounting principles for recording liabilities for unpaid claims and claim adjustment expenses on life and accident and health contracts and unpaid losses and loss adjustment expenses on property and casualty contracts, for direct and reinsurance-assumed obligations alike.
 
@@ -53,8 +55,8 @@ Statement of Statutory Accounting Principles No. 55 of the NAIC's Accounting Pra
 - Relevant Issue Papers
 
 ## Related readings
-- [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2024)]] — its Appendix IV reproduces this statement, as the content outline notes
+- [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2025)]] — its Appendix IV reproduces this statement, as the content outline notes
 
 ## Sources
-- [Property and Casualty Practice Note 2025 (American Academy of Actuaries, COPLFR)](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf) — the text of SSAP No. 55 as reproduced in its Appendix IV (pp. 55-1 to 55-10, marked © 1999-2025 NAIC): status table, contents, paragraphs 1-19 and references (348 pages, sha256 299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3); paragraphs 7-10 (life, accident and health and managed care) were not summarized; the NAIC's own Accounting Practices and Procedures Manual is sold by the NAIC and was not read
-- [CAS Exam 6U Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf) — the citation (Accounting Practices and Procedures Manual, 2025), the assigned paragraphs and the note that the material is in Appendix IV of the COPLFR practice note
+- [Property and Casualty Practice Note 2025 (American Academy of Actuaries, COPLFR)](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf) — the text of SSAP No. 55 as reproduced in its Appendix IV (pp. 55-1 to 55-10, marked © 1999-2025 NAIC): status table, contents, paragraphs 1-19 and references (348 pages, sha256 299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3); paragraphs 7-10 (life, accident and health and managed care) were not summarized; the NAIC's own Accounting Practices and Procedures Manual was not read
+- [CAS Exam 6U Content Outline, Spring 2027](https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf) — the citation (Accounting Practices and Procedures Manual, 2025), the assigned paragraphs and the note that the material is in Appendix IV of the COPLFR practice note

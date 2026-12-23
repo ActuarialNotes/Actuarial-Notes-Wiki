@@ -10,7 +10,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:dcc0e35fc154ac3e3a069af23889b5d4c0a50f4642812ab33b89d31d5eb229a9
+  content_hash: sha256:3269640ca9016976cf688aecb0770bd22c484b3cb71ed0d8bde5b1196e1243e1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -49,14 +49,14 @@ The Statements of Statutory Accounting Principles (SSAPs) in Volume One of the N
 ## SSAP No. 66 Retrospectively Rated Contracts
 
 ## Related readings
-- [[SSAP 5R Liabilities Contingencies and Impairment of Assets (NAIC - 2024)]] — SSAP No. 5R, read from the Appendix IV reproduction in the AAA practice note
-- [[SSAP 9 Subsequent Events (NAIC - 2024)]] — SSAP No. 9, read from the same reproduction
-- [[SSAP 53 Property Casualty Contracts Premiums (NAIC - 2024)]] — SSAP No. 53, read from the same reproduction
-- [[SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2024)]] — SSAP No. 55, read from the same reproduction
-- [[SSAP 62R Property and Casualty Reinsurance (NAIC - 2024)]] — SSAP No. 62R, read from the same reproduction
-- [[SSAP 63 Underwriting Pools (NAIC - 2024)]] — SSAP No. 63, read from the same reproduction
-- [[SSAP 65 Property and Casualty Contracts (NAIC - 2024)]] — SSAP No. 65, read from the same reproduction
-- [[SSAP 66 Retrospectively Rated Contracts (NAIC - 2024)]] — SSAP No. 66, which the syllabus notes is included in Appendix IV of the practice note
+- [[SSAP 5R Liabilities Contingencies and Impairment of Assets (NAIC - 2025)]] — SSAP No. 5R, read from the Appendix IV reproduction in the AAA practice note
+- [[SSAP 9 Subsequent Events (NAIC - 2025)]] — SSAP No. 9, read from the same reproduction
+- [[SSAP 53 Property Casualty Contracts Premiums (NAIC - 2025)]] — SSAP No. 53, read from the same reproduction
+- [[SSAP 55 Unpaid Claims Losses and Loss Adjustment Expenses (NAIC - 2025)]] — SSAP No. 55, read from the same reproduction
+- [[SSAP 62R Property and Casualty Reinsurance (NAIC - 2025)]] — SSAP No. 62R, read from the same reproduction
+- [[SSAP 63 Underwriting Pools (NAIC - 2025)]] — SSAP No. 63, read from the same reproduction
+- [[SSAP 65 Property and Casualty Contracts (NAIC - 2025)]] — SSAP No. 65, read from the same reproduction
+- [[SSAP 66 Retrospectively Rated Contracts (NAIC - 2025)]] — SSAP No. 66, which the syllabus notes is included in Appendix IV of the practice note
 
 ## Sources
 - [Accounting Practices and Procedures Manual, As of March 2026 (NAIC)](https://content.naic.org/sites/default/files/publication-app-manual.pdf) — the document: the bookmark list of Volume One's SSAPs and the text of SSAP No. 29 (2,117 pages, sha256 572b86e1e45582656f23d218d4695ba5a102e5f13f00c4cb34ae68e54d3830a0); the file is the 2026 edition, not the 2025 one the syllabus's other citations imply, so titles and paragraph numbering may differ from the assigned edition (SSAP No. 29 has paragraphs 1-6 in it, the syllabus assigns 1-4)

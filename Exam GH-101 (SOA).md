@@ -5,11 +5,11 @@ syllabus:
   source_sha256: fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-17
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:46b441343cd0b747bc699c9fb080aed3e68e26827aaa1b89e27a6bb5ba19d7cd
+  content_hash: sha256:51ab33acd2f454be68011ae44d9826a4c216d002e68291f1918bcd9c3489b967
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-101, all pages, sha256:fb38566593b51f11720abf5149d56c97dd9fe9da3ba1b784894060c5ed065806 — https://www.soa.org/globalassets/assets/files/edu/2026/gh-101/2026-2027-gh-101-syllabus.pdf"
   open_findings: 0
@@ -30,6 +30,7 @@ verification:
 > The candidate will understand how to describe plan provisions typically offered under [[Short-Term Insurance Coverage|short duration contracts]] ([[Group Health Insurance|medical]], [[Dental Benefit|dental]], [[Vision Benefit|vision]], [[Pharmacy Benefit|prescription drug]], [[Group Life Insurance|group life]]).
 >
 > 1. Describe typical organizations offering these contracts
+>    - *Key concepts:* [[Group Health Insurance#Organizations that offer group cover|Group Health Insurance]]
 > 2. Describe each of the contracts listed above
 >    - *Key concepts:* [[Short-Term Insurance Coverage]]
 > 3. Evaluate the potential [[Moral Hazard|moral hazard]] and financial and [[Legal Risk|legal risks]] associated with each type of contract

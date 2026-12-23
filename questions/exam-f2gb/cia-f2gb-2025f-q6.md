@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Group+Life+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5d5983b37229029160f86a52ca25941cfee380821e5cea7dae18704324f1ce0c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:72763185bb5bd5afc2eb1e50c61991e52bc856eb95c884e2e9a78ea2bab96c13
+  sources:
+    - "CIA, FCIA Exam 2-GB, Fall 2025, question paper, Question 6, p. 10, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034"
+    - "CIA, FCIA Exam 2-GB, Fall 2025, sample solutions, Question 6, p. 12, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034"
+    - "CIA, FCIA Exam 2-GB, Fall 2025, solutions workbook, tabs F2GB Q6 Data, Q6a, Q6b and Q6c, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q6.md
@@ -33,19 +36,14 @@ The manual rate table and EC's demographics are presented in the "F2GB Q6 Data" 
 EC's group life contract is experience rated with refund components and has the following terms:
 
 - Claims fluctuation reserve (CFR) 10% of premium
-
-| | |
-|---|---|
-| o | No interest earnings assessed |
-| o | Refunds paid back to the employer once the CFR is fully funded |
-| o | Deficits required to be paid back in 3 years or on termination of the contract |
-
+  - No interest earnings assessed
+  - Refunds paid back to the employer once the CFR is fully funded
+  - Deficits required to be paid back in 3 years or on termination of the contract
 - Aggregate large amount pooling threshold: 110% of premium
 - Excess pooling threshold: \$250,000 per claim
 - Total expenses (including administration fees, pooling charges and risk charges) corresponding to 5% of paid premiums
 - No premium waiver
-
-Ignore any taxes
+- Ignore any taxes
 
 | Manual life insurance rate per \$1,000 per month |  |  |
 |---|---|---|
@@ -105,8 +103,7 @@ Calculate the year 1 expected claims and expected number of death claims. Please
 |  | Male | Female |  |  |
 |---|---|---|---|---|
 | Annual Claims | 2,568,815 | 1,975,783 | 4,544,599 | Expected Annual Claim |
-
-Average Death · 31.78332 · 25.41096 · 57.19 · Expected Number of Death
+| Average Death | 31.78332 | 25.41096 | 57.19 | Expected Number of Death |
 
 ## Part b (3 points)
 

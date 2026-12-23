@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Claim+Pooling
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c9581362f9fc724bf14661b0da8452a2515313790bfa27d720e3e9250904df4a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:56033b963601de30a6d21510c5df634733f8700d8783444a073a1968f76ca7c1
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP, Fall 2022, Q9cf, pp. 78-79, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP, Fall 2022, Q9cf, pp. 101-103, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q9 and LO3 A9, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdp-2022f-q9cf.md
@@ -46,7 +49,9 @@ Items from Group Insurance Chapter 29:
 - Ease of administration
 - Level of participation
 - Prior persistency
-- Items from Role of the Actuary in Self-Insurance:
+
+Items from Role of the Actuary in Self-Insurance:
+
 - Eligibility and enrollment information, including the location of the self-insured plan and its members' residences;
 - Underlying health benefit plan design, which might consist of the benefit schedule, the SPD or, if available, the plan document;
 - Competition, which might include current rates, proposed renewal rates and name of the incumbent;
@@ -86,17 +91,15 @@ Company REF's high cost claim experience is:
 
 - Year 3
 
-| o Employee A | \$75,000 |
-|---|---|
-| o Employee B | \$100,000 |
-| o Employee C | \$80,000 |
+  - Employee A: \$75,000
+  - Employee B: \$100,000
+  - Employee C: \$80,000
 
 - Year 4
 
-| o Employee A | \$80,000 |
-|---|---|
-| o Employee B | \$30,000 |
-| o Employee D | \$100,000 |
+  - Employee A: \$80,000
+  - Employee B: \$30,000
+  - Employee D: \$100,000
 
 You are given:
 
@@ -154,6 +157,9 @@ Base Premium = Paid Claims Fund + All Administrative Expenses (Quality Improveme
 Base Premium = (327.23+20+100-5)/(1-0.02) = \$451.25
 
 \*Note that based on the reading, level funding products have 5 cost components; however, costs of stop loss coverages and reserve fund are not given in the question. It is not necessary to assume them in the calculations.
+
+> [!note] Editor's note
+> In (ii), $60{,}000 / 2{,}160$ is \$27.78, not \$27.28. The answers use 27.78.
 
 ### Examiner Report
 

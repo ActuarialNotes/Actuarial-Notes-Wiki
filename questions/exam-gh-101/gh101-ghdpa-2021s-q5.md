@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Underwriting
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:15aa256207d56feed3a29c33fbdbc59b540a7b3ab6fbcbe29e6c57393e3bab3c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:24c869d287a65b6df1a9ee5c27cc24e44edea31ef89a306575f059f529f8d19f
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-A, Spring 2021, Q5, pp. 62-64, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-A, Spring 2021, Q5, pp. 85-87, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q3 and LO3 A3, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpa-2021s-q5.md
@@ -94,17 +97,17 @@ You are given:
 - Small Group base premium rate is \$400 PMPM
 - Aggregate Stop Loss corridor is 120%
 
-| | Company A | | Company B | |
+|  | Company A: Monthly Membership | Company A: Avg Cost PMPM | Company B: Monthly Membership | Company B: Avg Cost PMPM |
 |---|---|---|---|---|
-| | Monthly | Avg Cost | Monthly | Avg Cost |
-| | Membership | PMPM | Membership | PMPM |
 | Low Risk | 650 | \$50 | 250 | \$125 |
 | Med Risk | 300 | \$250 | 625 | \$450 |
 | High Risk | 50 | \$2,250 | 125 | \$3,500 |
-| | Company A | | Company B | |
-| Average Age | 24.8 | | 37.3 | |
-| City | Phoenix | | New York | |
-| Tobacco Usage | 0% | | 55% | |
+
+|  | Company A | Company B |
+|---|---|---|
+| Average Age | 24.8 | 37.3 |
+| City | Phoenix | New York |
+| Tobacco Usage | 0% | 55% |
 
 | Coverage Cost Estimates (PMPM) | Company A | Company B |
 |---|---|---|
@@ -117,17 +120,18 @@ Calculate the Relative Risk Factor for each company. Show your work.
 
 ### Explanation
 
-| | Company A | | Company B | | |
-|---|---|---|---|---|---|
-| | Individuals | Avg Cost | Individuals | Avg Cost | |
-| Low Risk | 650 | \$50 | 250 | \$125 | |
-| Med Risk | 300 | \$250 | 625 | \$450 | |
-| High Risk | 50 | \$2,250 | 125 | \$3,500 | Base Rate |
-| Combined | 1000 | \$220.00 | 1000 | \$750.00 | \$400.00 |
+|  | Company A: Individuals | Company A: Avg Cost | Company B: Individuals | Company B: Avg Cost |
+|---|---|---|---|---|
+| Low Risk | 650 | \$50 | 250 | \$125 |
+| Med Risk | 300 | \$250 | 625 | \$450 |
+| High Risk | 50 | \$2,250 | 125 | \$3,500 |
+| Combined | 1000 | \$220.00 | 1000 | \$750.00 |
 
-Relative Risk Factor 0.550 1.875
+Base Rate: \$400.00
 
-=(220/400) =(750/400)
+|  | Company A | Company B |
+|---|---|---|
+| Relative Risk Factor | 0.550 =(220/400) | 1.875 =(750/400) |
 
 ### Examiner Report
 
@@ -154,11 +158,7 @@ Pricing:
 | Base Prem | \$400 | \$400 |
 | Average Age Factor | 0.90 | 1.10 |
 | Average Area Factor | 1.00 | 1.15 |
-
-Average Tobacco
-
-| Factor | 1.00 | 1.275 |
-|---|---|---|
+| Average Tobacco Factor | 1.00 | 1.275 |
 | Premium | \$360 | \$645 |
 
 Level Funding:
@@ -193,12 +193,9 @@ Show your work. Explain your results.
 
 refund = claims paid fund - claims below specific stop loss, where claims paid fund is the estimation of claims below specific stop loss deductible times the aggregate attachment factor
 
-Scenario 1 Scenario 2 Scenario 3
-
-Paid Claims Fund Maximum
-
-| Liability | \$150.00 | \$150.00 | \$150.00 |
+|  | Scenario 1 | Scenario 2 | Scenario 3 |
 |---|---|---|---|
+| Paid Claims Fund Maximum Liability | \$150.00 | \$150.00 | \$150.00 |
 | Actual Claims | \$223.00 | \$177.00 | \$304.00 |
 | Surplus/Refund | \$0.00 | \$0.00 | \$0.00 |
 

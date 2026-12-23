@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Employee+Benefit+Plan
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b95e8daef15202dbb04896496a67c88c4836b74d149fc2939ad52c0e177f6400
-  sources: []
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP, Fall 2022, Q1ab, p. 110, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP, Fall 2022, Q1ab, p. 145, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdp-2022f-q1ab.md

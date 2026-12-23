@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c0751ec30c1a5dda39c52e3ef262258a29711d188521a3f65f2b99de4b7b8e18
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7431fc8b45754c7917b85db8e3c94e7ac837f0672a91feca5c49b6fa9922ca09
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Fall 2020, Q2, pp. 10-11, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Fall 2020, Q2, pp. 11-12, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO2 Q1 and LO2 A1, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2020f-q2.md
@@ -50,7 +53,9 @@ Describe analytical pricing considerations in developing prescription drug plan 
 
 Timing of Rebates – Plans typically collect rebates from the PBM quarterly or semi-annually, which creates a lag between when rebates are earned and when the plan receives the rebate payment.
 
-Credibility – Some plans may not have sufficient experience to use when projecting future claims. Integrated Plans – Many plans integrate the medical and drug benefit designs.
+Credibility – Some plans may not have sufficient experience to use when projecting future claims.
+
+Integrated Plans – Many plans integrate the medical and drug benefit designs.
 
 Fixed Cost Leveraging – Trend in plan liability will be greater than the trend in allowed costs whenever deductibles or copays are part of the plan design.
 
@@ -71,23 +76,22 @@ You are given:
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh101-ghdpc-2020f-q2-1.png)
 
-| | Exhibit 2 - Rx Information | | | |
+Exhibit 2 - Rx Information
+
+|  |  | 2017 | 2018 | 2019 |
 |---|---|---|---|---|
-| | | 2017 | 2018 | 2019 |
-| | Generic | \$45 | \$50 | \$55 |
-| Average | Preferred Brand | \$200 | \$190 | \$205 |
-| Wholesale Price | Non-Preferred Brand | \$235 | \$245 | \$250 |
-| | Specialty | \$2,585 | \$2,675 | \$2,700 |
-| | Generic | 70% | 75% | 75% |
-| | Preferred Brand | 15% | 20% | 25% |
-| Discounts | | | | |
-| | Non-Preferred Brand | 10% | 12% | 15% |
-| | Specialty | 8% | 8% | 10% |
-| | Generic | \$1.50 | \$1.50 | \$2.00 |
-| | Preferred Brand | \$1.50 | \$1.50 | \$2.00 |
-| Dispensing Fees | | | | |
-| | Non-Preferred Brand | \$1.50 | \$1.50 | \$2.00 |
-| | Specialty | \$1.50 | \$1.50 | \$2.00 |
+| Average Wholesale Price | Generic | \$45 | \$50 | \$55 |
+| Average Wholesale Price | Preferred Brand | \$200 | \$190 | \$205 |
+| Average Wholesale Price | Non-Preferred Brand | \$235 | \$245 | \$250 |
+| Average Wholesale Price | Specialty | \$2,585 | \$2,675 | \$2,700 |
+| Discounts | Generic | 70% | 75% | 75% |
+| Discounts | Preferred Brand | 15% | 20% | 25% |
+| Discounts | Non-Preferred Brand | 10% | 12% | 15% |
+| Discounts | Specialty | 8% | 8% | 10% |
+| Dispensing Fees | Generic | \$1.50 | \$1.50 | \$2.00 |
+| Dispensing Fees | Preferred Brand | \$1.50 | \$1.50 | \$2.00 |
+| Dispensing Fees | Non-Preferred Brand | \$1.50 | \$1.50 | \$2.00 |
+| Dispensing Fees | Specialty | \$1.50 | \$1.50 | \$2.00 |
 
 Calculate the change in plan liability from 2018 to 2019 for the generic drug tier. Show your work.
 

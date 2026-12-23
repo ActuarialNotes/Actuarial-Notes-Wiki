@@ -13,22 +13,18 @@ wiki_link:
   - Concepts/Moral+Hazard
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ee5084e155b8c96d14bf70eec4f264f5988fcae68ef2d64cf5ccda3b175d8b7a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:00bf99897165a21c71dc5473c3e6b5822b50c96520edb4ccabac7c3af1c9c9a2
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Fall 2020, Q6, pp. 101-102, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Fall 2020, Q6, pp. 134-136, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2020f-q6.md
 ---
-
-GH101-103-25 – ER Cont. Strategies
-
-GH101-104-25 – EE Benefits Strategy
-
-Skwire 5 – Medical Benefits (US)
 
 ## Part a (1 point)
 

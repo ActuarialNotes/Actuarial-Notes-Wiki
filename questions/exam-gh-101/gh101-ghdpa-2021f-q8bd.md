@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Claim+Pooling
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d307268c175e389e200ba2bf91ce164be76f61f56272e71d099e7b7a877d91b1
-  sources: []
-  open_findings: 0
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-A, Fall 2021, Q8bd, pp. 67-68, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-A, Fall 2021, Q8bd, pp. 91-92, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q5 and LO3 A5, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpa-2021f-q8bd.md
 ---

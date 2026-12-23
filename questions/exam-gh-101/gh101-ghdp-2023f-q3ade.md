@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Claim+Pooling
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:79710187a6c13653c4d9faefac98b64af17dff88ee74bb343401b1a8eabbc153
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:47c679fcfb1dc6902df88b86416209a5e96423003e3e97b7f1a96a24c47ae18f
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP, Fall 2023, Q3ade, pp. 85-86, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP, Fall 2023, Q3ade, pp. 110-112, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q12 and LO3 A12, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdp-2023f-q3ade.md
@@ -69,6 +72,47 @@ You are given:
 | Age/sex factor | 0.90 | 0.95 | 1.10 |
 | Region | 1 | 3 | 4 |
 | Benefit Plan Deductible | \$500 | \$100 | \$250 |
+
+- Age and sex factors are computed separately by group, and are provided with the experience of each group being rated
+- Groups are re-rated every 12 months
+- Large claims (over \$50,000) are pooled for both prospective and retrospective rating
+- Credibility = Min[(employee months)/6,000, 1]
+
+Base monthly manual claim rates effective January 1, 20X4:
+
+| Total claims (including pooling charge) | Rate |
+|---|---|
+| Employee Only | \$175 |
+| Employee and Dependents | \$350 |
+| Pooling charge per employee | \$40 |
+
+Monthly claims trend applied to Total Claims and Pooling Charges:
+
+| 20X2 | 20X3 | 20X4 |
+|---|---|---|
+| 0.7% | 0.9% | 1.5% |
+
+Retention charges:
+
+| Total employees | Monthly admin fee per employee | Commission (% of gross premium) | Risk load (% of gross premium) |
+|---|---|---|---|
+| Under 50 | \$18 | 10% | 7% |
+| 50-250 | \$15 | 8% | 6% |
+| 250-500 | \$12 | 7% | 5% |
+| Over 500 | \$10 | 6% | 4% |
+
+| Area | Factor |
+|---|---|
+| Region 1 | 0.90 |
+| Region 2 | 1.00 |
+| Region 3 | 1.10 |
+| Region 4 | 1.20 |
+
+| Benefit Plan Deductible | Factor |
+|---|---|
+| \$100 | 0.85 |
+| \$250 | 0.75 |
+| \$500 | 0.70 |
 
 Calculate renewal rates for Groups 1, 2, and 3 on a composite per employee basis using the prospective rating method. Show your work.
 

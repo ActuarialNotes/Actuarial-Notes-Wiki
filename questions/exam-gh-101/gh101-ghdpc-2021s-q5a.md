@@ -12,18 +12,18 @@ wiki_link:
   - Concepts/Employee+Benefit+Plan
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:53eb757db1da70ae80b6c2afda6c993d78281239356fd360ba7c678ea21ecba7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:97f9dbb9b6fd0127ab88bd27808532cf30fc9d6fd6ab422c228ccb2ba67172e6
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Spring 2021, Q5a, p. 106, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Spring 2021, Q5a, p. 140, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2021s-q5a.md
 ---
-
-GH101-106-25 – Handbook of EE Ben.
 
 ## Part a (2 points)
 

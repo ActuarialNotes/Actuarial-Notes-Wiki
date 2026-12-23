@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Actual+vs+Expected+Analysis
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:592cf2319969f1e96c13f1319db17524b4004800fbd2609a224b6658e72d9975
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5a9805b45e7783870cabac1824afedb4876d53dc41ca42bc61a0ccb5bbbe0ed1
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-A, Fall 2021, Q7, pp. 65-66, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-A, Fall 2021, Q7, pp. 88-90, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q4 and LO3 A4, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpa-2021f-q7.md
@@ -49,17 +52,32 @@ On this part, candidates often described types of experience rather than how the
 
 Company DEF offers a single medical plan in 2020 but will offer employees a choice between three plans in 2021. You are given:
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh101-ghdpa-2021f-q7-1.png)
+|  | Current | Proposed HMO | Proposed PPO | Proposed POS |
+|---|---|---|---|---|
+| 2020 Claims per Employee | \$10,000 | n/a | n/a | n/a |
+| Relative Benefit Level | 1.00 | 0.80 | 0.95 | 1.05 |
+| Provider Discount | 1.00 | 0.85 | 0.95 | 1.10 |
+| Utilization Savings | 1.00 | 0.80 | 0.90 | 1.15 |
+| Annual Trend | 1.15 | 1.10 | 1.12 | 1.15 |
+| Projected Enrollment Mix | N/A | 25% | 50% | 25% |
+| Selection Factor | 1.00 | 0.80 | 0.95 | 1.20 |
 
 Calculate the expected 2021 medical claims cost per employee for DEF. Show your work.
 
 ### Explanation
 
-Calculation HMO PPO POS
+|  | Calculation | HMO | PPO | POS |
+|---|---|---|---|---|
+| (a) 2020 Claims per Employee |  | \$10,000 | \$10,000 | \$10,000 |
+| (b) Relative Benefit Level |  | 0.80 | 0.95 | 1.05 |
+| (c) Provider Discount |  | 0.85 | 0.95 | 1.10 |
+| (d) Utilization Savings |  | 0.80 | 0.90 | 1.15 |
+| (e) Annual Trend |  | 1.10 | 1.12 | 1.15 |
+| (f) Selection Factor |  | 0.80 | 0.95 | 1.20 |
+| (g) 2021 claims prior to Mix | =(a)\*(b)\*(c)\*(d)\*(e)\*(f) | \$4,787 | \$8,642 | \$18,330 |
+| (h) Projected Enrollment Mix |  | 25% | 50% | 25% |
 
-| (a) 2020 Claims per Employee (b) Relative Benefit Level (c) Provider Discount (d) Utilization Savings (e) Annual Trend (f) Selection Factor (g) 2021 claims prior to Mix (h) Projected Enrollment Mix | \$10,000 \$10,000 \$10,000 0.80 0.95 1.05 0.85 0.95 1.10 0.80 0.90 1.15 1.10 1.12 1.15 0.80 0.95 1.20 =(a)\*(b)\*(c)\*(d)\*(e)\*(f) \$4,787 \$8,642 \$18,330 25% 50% 25% |
-|---|---|
-| (i) 2021 claims per employee | =sumproduct(g,h) \$10,100 |
+(i) 2021 claims per employee =sumproduct(g,h) = \$10,100
 
 ### Examiner Report
 
@@ -77,11 +95,12 @@ Calculate the revised medical claims cost per employee for DEF based on the actu
 
 ### Explanation
 
-Calculation HMO PPO POS
+|  | Calculation | HMO | PPO | POS |
+|---|---|---|---|---|
+| (a) 2021 Claims before Enrollment Mix | (g) from Part B | \$4,787 | \$8,642 | \$18,330 |
+| (b) Actual Enrollment Mix |  | 20% | 40% | 40% |
 
-| (a) 2021 Claims before Enrollment Mix (b) Actual Enrollment Mix | (g) from Part B \$4,787 \$8,642 \$18,330 20% 40% 40% |
-|---|---|
-| 2021 claims per employee | =sumproduct(a,b) \$11,746 |
+2021 claims per employee =sumproduct(a,b) = \$11,746
 
 ### Examiner Report
 
@@ -126,14 +145,14 @@ Calculate the risk-sharing agreement results for 2021 based on your proposal in 
 
 ### Explanation
 
-| | |
-|---|---|
-| Benchmark | \$10,100 |
-| Actual Cost | \$11,746 |
-| Savings/(Loss) | -\$1,646 Benchmark-Actual |
-| Minimum Savings/Loss | -\$202 Benchmark \* 2%, threshold met |
-| Shared Savings/Loss % | 50% |
-| Shared Losses | -\$823 |
+|  |  |  |
+|---|---|---|
+| Benchmark | \$10,100 |  |
+| Actual Cost | \$11,746 |  |
+| Savings/(Loss) | -\$1,646 | Benchmark-Actual |
+| Minimum Savings/Loss | -\$202 | Benchmark \* 2%, threshold met |
+| Shared Savings/Loss % | 50% |  |
+| Shared Losses | -\$823 |  |
 
 ### Examiner Report
 

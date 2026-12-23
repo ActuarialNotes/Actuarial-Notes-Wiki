@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Actual+vs+Expected+Analysis
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:85b4e823167cc9470209f05972d4522e9f1dc0de8b2235fcfd41d3ef9c3d7e89
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1870273d8170e79b59cbc4f1d765b187c7f1bc17f58f0d2afce687e7b126e12d
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Fall 2021, Q2, pp. 18-20, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Fall 2021, Q2, pp. 21-25, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO2 Q5 and LO2 A5, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2021f-q2.md
 ---
@@ -56,11 +59,8 @@ Most candidates were able to describe the trend components and provide examples.
 
 You are given:
 
-| | | 2020 (Actual) | | 2021 (Projected) | |
+| Medical Category | Medical Subcategory | 2020 (Actual): Utilization per 1,000 | 2020 (Actual): Cost Per Service | 2021 (Projected): Utilization per 1,000 | 2021 (Projected): Cost Per Service |
 |---|---|---|---|---|---|
-| | | Utilization per | | Utilization per | |
-| Medical Category | Medical Subcategory | Cost Per Service | | Cost Per Service | |
-| | | 1,000 | | 1,000 | |
 | Hospital Services | Inpatient - Medical | 100 | 4,000 | 110 | 4,100 |
 | Hospital Services | Inpatient - Surgical | 80 | 9,000 | 85 | 9,100 |
 | Hospital Services | Inpatient - Maternity | 25 | 3,500 | 35 | 3,600 |
@@ -114,10 +114,16 @@ Calculate the components of core cost trend for 2021. Show your work.
 | Rx | 7,000 | 75 | 7,005 | 80 | 39.4% | 39.3% |
 | Physical Therapy | 700 | 115 | 705 | 120 | 3.9% | 4.0% |
 | Other | 120 | 200 | 125 | 200 | 0.7% | 0.7% |
-| =(SUMPRODUCT of columns D & E) / Unit Cost Trend 4.50% (SUMPRODUCT of columns B & E) - 1 | | | | | | |
-| =(SUMPRODUCT of columns B & F) / Severity 2.87% (SUMPRODUCT of columns B & E) - 1 | | | | | | |
-| =(1+Core Cost Trend) / Service Mix (Balancing) -0.05% ((1+Unit Cost Trend)\*(1+Severity Trend))-1 | | | | | | |
-| =((SUMPRODUCT of columns C & D)/sum(D)) / ((SUMPRODUCT of columns A & B)/sum(B)) - 1 Core Cost Trend 7.45% Or =(SUMPRODUCT of columns F & D) / (SUMPRODUCT of columns E & B) - 1 | | | | | | |
+
+|  |  | Formula |
+|---|---|---|
+| Unit Cost Trend | 4.50% | =(SUMPRODUCT of columns D & E) / (SUMPRODUCT of columns B & E) - 1 |
+| Severity | 2.87% | =(SUMPRODUCT of columns B & F) / (SUMPRODUCT of columns B & E) - 1 |
+| Service Mix (Balancing) | -0.05% | =(1+Core Cost Trend) / ((1+Unit Cost Trend)\*(1+Severity Trend))-1 |
+| Core Cost Trend | 7.45% | =((SUMPRODUCT of columns C & D)/sum(D)) / ((SUMPRODUCT of columns A & B)/sum(B)) - 1 Or =(SUMPRODUCT of columns F & D) / (SUMPRODUCT of columns E & B) - 1 |
+
+> [!note] Editor's note
+> The first formula for the core cost trend should divide by the utilization columns, sum(C) and sum(A), not sum(D) and sum(B). The 7.45% is right.
 
 ### Examiner Report
 

@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Medical+Cost+Trend
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c0364b4c461068f1cdb8ecf248fa58f4804e3f1afd45f174d83b0f717573db5e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c4dbe6b23a18a449b55b7de96e3d32ffbb64bd09591935b6527de712b169e7a6
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Fall 2020, Q4, p. 4, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Fall 2020, Q4, pp. 3-4, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO1 Q1 and LO1 A1, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2020f-q4.md
@@ -59,17 +62,12 @@ Compare and contrast the following dental provider reimbursement methods:
 
 ### Explanation
 
-**FFS PPO Capitation**
-
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh101-ghdpc-2020f-q4-1.png)
-
-| Maximum | Lower of a high percentile of | Typically set by insurers based on an | No maximum fee schedule |
+|  | FFS | PPO | Capitation |
 |---|---|---|---|
-| reimbursement | nationally charged fees; a high | analysis of the distribution of fee | established |
-| level | percentile of the locally charged fees This stat provides a R&C fee that varies by geography | levels in the local community, similar to the analysis of R&C maximum schedules but with lower percentile, thus lower maximum. | |
+| Method of reimbursement | A dentist performs a service for a covered member and is paid for that service | Contracts with a limited number of dentists in each region and agrees to list the dentist in its network in exchange for a reduced fee schedule, above which the dentist may not bill | The dentist is paid a fixed amount per member enrolled, or a per capita amount. |
+| Maximum reimbursement level | Lower of a high percentile of nationally charged fees; a high percentile of the locally charged fees. This stat provides a R&C fee that varies by geography | Typically set by insurers based on an analysis of the distribution of fee levels in the local community, similar to the analysis of R&C maximum schedules but with lower percentile, thus lower maximum. | No maximum fee schedule established |
 | Balance bill | Permitted | Not permitted | Not permitted |
-| Network | Least restrictive | Narrower than FFS, may use tiered | Usually associated with |
-| restriction | | network and reward providers with lower cost, best outcome at the lowest cost or higher ACO scores | Dental HMO plans. Network is a narrowest subset of providers. |
+| Network restriction | Least restrictive | Narrower than FFS, may use tiered network and reward providers with lower cost, best outcome at the lowest cost or higher ACO scores | Usually associated with Dental HMO plans. Network is a narrowest subset of providers. |
 
 ### Examiner Report
 
@@ -96,7 +94,7 @@ Calculate the dampening effect on trend of a \$1,500 annual maximum. Show your w
 
 ### Explanation
 
-| Percent Insureds | Expected Claim Cost | No Maximum Before Trend | After Trend | \$1,500 Maximum Before Trend | After Trend |
+| Percent Insureds | Expected Claim Cost | No Maximum: Before Trend | No Maximum: After Trend | \$1,500 Maximum: Before Trend | \$1,500 Maximum: After Trend |
 |---|---|---|---|---|---|
 | 30.0% | \$0.00 | \$0.00 | \$0.00 | \$0.00 | \$0.00 |
 | 25.0% | \$20.00 | \$20.00 | \$21.00 | \$20.00 | \$21.00 |
@@ -104,11 +102,8 @@ Calculate the dampening effect on trend of a \$1,500 annual maximum. Show your w
 | 15.0% | \$250.00 | \$250.00 | \$262.50 | \$250.00 | \$262.50 |
 | 9.0% | \$800.00 | \$800.00 | \$840.00 | \$800.00 | \$840.00 |
 | 1.0% | \$2000.00 | \$2000.00 | \$2100.00 | \$1500.00 | \$1500.00 |
-| Average | | \$148.50 | \$155.93 | \$143.50 | \$149.93 |
-
-**claims**
-
-**Cost Increase 5.0% 4.5%**
+| Average claims | | \$148.50 | \$155.93 | \$143.50 | \$149.93 |
+| Cost Increase | | | 5.0% | | 4.5% |
 
 Dampening effect = 5.0% - 4.5% = 0.5%
 

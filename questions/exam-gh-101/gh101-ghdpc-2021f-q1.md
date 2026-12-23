@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Moral+Hazard
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4e0a2c1bb44c5ed26319af271a7b9bd8b8c217ca464cdbc5f8c5e2fc132f17c6
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ee65d494b9572884892cc87808a03e6037a574635a6662ba58bd34979ff04ab1
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Fall 2021, Q1, p. 5, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Fall 2021, Q1, pp. 5-6, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2021f-q1.md
@@ -35,7 +37,9 @@ verification:
 
 The three dimensions of medical benefit plans, including examples, are as follows:
 
-1. The definition of services covered and conditions under which they are covered Definition of incurral date, Covered services (limitations and exclusions), Covered facilities, Covered professional services, Other covered services
+1. The definition of services covered and conditions under which they are covered
+
+Definition of incurral date, Covered services (limitations and exclusions), Covered facilities, Covered professional services, Other covered services
 
 2. The degree to which the insured shares in the cost of medical services (commonly referred to as cost sharing)
 

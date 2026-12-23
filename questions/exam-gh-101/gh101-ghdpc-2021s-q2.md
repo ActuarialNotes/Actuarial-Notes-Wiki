@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Credibility
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2ff7c9a56b5ea43149cb20cc7ace2f6a9a529b13e9edb5922379c47f06425789
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7ef2f406470085fd043607067dd155601f1223c00e078a5cd93842b5763bf364
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Spring 2021, Q2, pp. 16-17, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Spring 2021, Q2, pp. 19-20, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2021s-q2.md
@@ -59,7 +61,9 @@ Royale Health requested that you review a large group product quote one of its a
   - Employee only coverage: \$300 PMPM
   - Employee and family coverage: \$800 PMPM
 
-| Manual Claim Costs PMPM (Q1 2020) Plan | Product Type | Manual Rate |
+Manual Claim Costs PMPM (Q1 2020)
+
+| Plan | Product Type | Manual Rate |
 |---|---|---|
 | PPO500 | PPO | \$399.50 |
 | PPO1000 | PPO | \$370.15 |

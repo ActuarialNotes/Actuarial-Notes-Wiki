@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Adverse+Selection
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:afe443c28e94e3f5ca909acc2f010ad2c53e829b8339df0c139aac4c5618acf8
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f269c41edda3e2bfb15ce2981315f1524fc7bea7f6c1f1305cc10babb5a47452
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP, Spring 2023, Q1ab, p. 6, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP, Spring 2023, Q1ab, pp. 7-8, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdp-2023s-q1ab.md
@@ -42,7 +44,9 @@ Financial benefits, if successful
 
 **Disadvantages**
 
-The expenses that come with innovation of a product design from the staff needed to implement, the infrastructure, the marketing material, the education of the sales organization, and others Risk of mispricing, since there are no current pricing standards
+The expenses that come with innovation of a product design from the staff needed to implement, the infrastructure, the marketing material, the education of the sales organization, and others
+
+Risk of mispricing, since there are no current pricing standards
 
 ### Examiner Report
 

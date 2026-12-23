@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Adverse+Selection
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ea265e3035b64c2ac7681c4b8b1185c51bce0b838cc778209e74ec3792087080
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2be5b6e6906a8206d75a8298f904c2ddda0e07a0d110a1d37ea517e3e7ee336d
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Fall 2020, Q5, pp. 12-13, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Fall 2020, Q5, pp. 13-14, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO2 Q2 and LO2 A2, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2020f-q5.md
@@ -32,7 +35,16 @@ You are given:
 - 2020 claims trend: 5%
 - An expected claims cost table, providing projected allowed claims for a plan with no deductible or maximum
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh101-ghdpc-2020f-q5-1.png)
+2019 Expected Claims
+
+| Range of Claims | Percent Insureds | 2019 Expected Claim Cost |
+|---|---|---|
+| \$0 | 15.0% | \$0.00 |
+| \$0.01 - \$50 | 25.0% | \$19.05 |
+| \$50.01 - \$150 | 30.0% | \$66.67 |
+| \$150.01 - \$500 | 20.0% | \$238.10 |
+| \$500.01 - \$1500 | 9.5% | \$761.90 |
+| >\$1,500.01 | 0.5% | \$1904.76 |
 
 ## Part a (3 points)
 
@@ -46,7 +58,14 @@ Show your work.
 
 ### Explanation
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh101-ghdpc-2020f-q5-2.png)
+| Range of Claims | Percent Insureds (a) | 2019 Expected Claim Cost | 2020 Expected Claim Cost (b) | Annual Cost (c) = (a)\*(b) | Accumulated Frequency (d) | Accumulated Annual Cost (e) |
+|---|---|---|---|---|---|---|
+| \$0 | 15.0% | \$0.00 | \$0.00 | \$0.00 | 100.0% | \$162.00 |
+| \$0.01 - \$50 | 25.0% | \$19.05 | \$20.00 | \$5.00 | 85.0% | \$162.00 |
+| \$50.01 - \$150 | 30.0% | \$66.67 | \$70.00 | \$21.00 | 60.0% | \$157.00 |
+| \$150.01 - \$500 | 20.0% | \$238.10 | \$250.01 | \$50.00 | 30.0% | \$136.00 |
+| \$500.01 - \$1500 | 9.5% | \$761.90 | \$800.00 | \$76.00 | 10.0% | \$86.00 |
+| >\$1,500.01 | 0.5% | \$1904.76 | \$2,000.00 | \$10.00 | 0.5% | \$10.00 |
 
 Value of claims with no deductible: \$162
 
@@ -78,7 +97,9 @@ Current provider discounts, expected cost, and utilization are provided in the f
 | Broad | 20% | 65% |
 | 90th Percentile | 5% | N/A |
 
-| Tight Network Services Class | Tight Network: 2019 Annual Services per 1,000 Members | Tight Network: 2019 Avg Cost per Service |
+**Tight Network Services**
+
+| Class | Tight Network: 2019 Annual Services per 1,000 Members | Tight Network: 2019 Avg Cost per Service |
 |---|---|---|
 | Class I | 4,500 | \$75 |
 | Class II | 1,500 | \$238 |
@@ -107,6 +128,9 @@ Calculate the 2020 net benefit cost. Show your work.
 | Class II | 1,500 | \$238 | \$219.69 | \$27.46 | 20% | \$5.49 | \$21.97 |
 | Class III | 500 | \$2,500 | \$2,307.69 | \$96.15 | 50% | \$48.08 | \$48.08 |
 | Subtotal | | | | \$149.58 | | \$53.57 | \$96.01 |
+
+> [!note] Editor's note
+> Column (3) leaves out the 5% claims trend from 2019 to 2020 that the question gives and part (a) applies. With it, the 2020 net benefit cost is $96.01 \times 1.05 = 100.81$ PMPM, not 96.01.
 
 ### Examiner Report
 

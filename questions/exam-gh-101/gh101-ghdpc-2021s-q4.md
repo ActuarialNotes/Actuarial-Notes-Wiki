@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Employee+Benefit+Plan
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:acacc1750eaed5bb38d85cb046d4cff546acd1724b69d5dbb5f0a0b1ca4a07e5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ebb5a53b500afb1b49ad647c46a4e60a0591746be0b35a05f35e940c9037b6c9
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-C, Spring 2021, Q4, pp. 103-105, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-C, Spring 2021, Q4, pp. 137-139, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO4 Q3 and LO4 A3, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpc-2021s-q4.md
@@ -77,15 +80,24 @@ Dr. No's Herbal Tea is a startup firm, co-founded by Dr. No and Dr. Honey. Dr. N
 
 Dr. No's started offering a fully insured managed care health plan to its employees in 2016. Dr. No's provides all employees (census shown below) with a subsidy of \$170 monthly per employee towards the 2021 health insurance premium shown below:
 
-| Exhibit – Monthly Premium Single | EE + Spouse | EE+ Children | Family |
+Exhibit – Monthly Premium
+
+| Single | EE + Spouse | EE+ Children | Family |
 |---|---|---|---|
 | \$351 | \$705 | \$452 | \$857 |
 
 Dr. No is considering the following income-based payroll contribution strategy:
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh101-ghdpc-2021s-q4-1.png)
+| Annual Salary | Employer Contribution |
+|---|---|
+| &lt;\$35,000 | 25.0% |
+| \$35,000 - \$50,000 | 22.5% |
+| \$50,000 - \$80,000 | 20.0% |
+| > \$80,000 | 17.5% |
 
-| Exhibit – Census Sex | Age | # of Employee s | Annual Salary | Family Composition |
+Exhibit – Census
+
+| Sex | Age | # of Employees | Annual Salary | Family Composition |
 |---|---|---|---|---|
 | F | &lt;25 | 0 | N/A | N/A |
 | F | 25-29 | 2 | 28,500 | Single |
@@ -119,8 +131,9 @@ Show your work. State your assumptions.
 
 The model solution for this part is in the accompanying Excel spreadsheet.
 
-| Sex F | Age &lt;25 | # of Employe es 0 | Annual Salary N/A | Family Composition | Premium From Case Study | Defined Contributio n Premium Premium - 170 | Defined Benefit Premium Premium \* (1-22%) | DB-DC Difference | Income Based Contribution Premium Based on Salary | Premium \* (1-prior column) | IBC-DC Difference |
+| Sex | Age | # of Employees | Annual Salary | Family Composition | Premium From Case Study | Defined Contribution Premium: Premium - 170 | Defined Benefit Premium: Premium \* (1-22%) | DB-DC Difference | Income Based Contribution: Based on Salary | Income Based Premium: Premium \* (1-prior column) | IBC-DC Difference |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| F | &lt;25 | 0 | N/A | N/A | | | | | | | |
 | F | 25-29 | 2 | \$28,500 | Single | \$351 | \$181 | \$274 | \$93 | 25.0% | \$263 | \$82.25 |
 | F | 30-34 | 5 | \$33,000 | EE + Spouse | \$705 | \$535 | \$550 | \$15 | 25.0% | \$529 | (\$6.25) |
 | F | 35-39 | 7 | \$37,500 | Family | \$857 | \$687 | \$668 | (\$19) | 22.5% | \$664 | (\$22.82) |

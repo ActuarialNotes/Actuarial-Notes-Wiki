@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Adverse+Selection
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:511d50d0db26a417ed1b0b0a4e411c1b0e9ea14c5be54a75fa783840393ed209
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7c5d6052fd0d1d4e8d19f42c08b8c872c70b7158ec64db5772bc40a812c82b78
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-A, Spring 2021, Q3, pp. 60-61, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-A, Spring 2021, Q3, pp. 82-84, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q2 and LO3 A2, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpa-2021s-q3.md
@@ -51,7 +54,11 @@ Describe the impact employee contributions have on selection.
 
 ### Explanation
 
-The monthly employee contribution amount has a significant impact on employee selection Employees will pay more monthly for what they perceive to be a more valuable plan Could be better benefits, broader network, lower cost sharing
+The monthly employee contribution amount has a significant impact on employee selection
+
+Employees will pay more monthly for what they perceive to be a more valuable plan
+
+Could be better benefits, broader network, lower cost sharing
 
 Many employers use a defined contribution model, offering employees a fixed amount towards premiums, and allowing employee to choose among several plan options
 
@@ -135,54 +142,47 @@ Show your work.
 
 From the SOA's solutions workbook, tab *LO3 A2*:
 
-| Health Plan | Benefits | Contribution | EE Premims |
-|---|---|---|---|
-| A | Lean | \$400 | \$100 |
-| B | Moderate | \$400 | \$200 |
-| C | Rich | \$400 | \$300 |
+Year 2
 
-<--- Making assumption that all moderate EE's pick Plan B
+| Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims |
+|---|---|---|---|---|---|---|---|---|
+| A | 70 | 70 | 0 | 0 | 0.500 | \$550 | \$400 | \$150 |
+| B | 100 | 5 | 95 | 0 | 0.975 | \$660 | \$400 | \$260 |
+| C | 30 | 0 | 5 | 25 | 2.250 | \$770 | \$400 | \$370 |
 
-Part c
+Total cost \$135,575, total premium \$127,600, selection factor 6.2%
 
-|  | Year 1 |  |  |  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Plan Rel. | Plan | # of EE's | Relative Health Status | Premiums | Contribution | EE Premims | Cost | Premium | Cost/Prem | Selection Factor |
-| 71% | A | 75 | 0.5 | \$500 | \$400 | \$100 | \$18,750 | \$37,500 | 50.0% |  |
-| 86% | B | 100 | 1 | \$600 | \$400 | \$200 | \$60,000 | \$60,000 | 100.0% |  |
-| 100% | C | 25 | 2.5 | \$700 | \$400 | \$300 | \$43,750 | \$17,500 | 250.0% |  |
-|  |  |  |  |  |  |  | \$122,500 | \$115,000 | 106.5% | 6.5% |
+Year 3
 
-|  | Year 2 |  |  |  |  |  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  | Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims | Total cost | Total Prem |  |
-| 71% | A | 70 | 70 | 0 | 0 | 0.5 | \$550 | \$400 | \$150 | \$135,575 | \$127,600 | 6.2% |
-| 86% | B | 100 | 5 | 95 | 0 | 0.975 | \$660 | \$400 | \$260 |  |  |  |
-| 100% | C | 30 | 0 | 5 | 25 | 2.25 | \$770 | \$400 | \$370 |  |  |  |
-|  |  |  | 75 | 100 | 25 | 1 |  |  |  |  |  |  |
-|  | Year 3 |  |  |  |  |  |  |  |  |  |  |  |
-|  | Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims | Total cost | Total Prem |  |
-| 71% | A | 65 | 65 | 0 | 0 | 0.5 | \$605 | \$400 | \$205 | \$150,040 | \$141,570 | 6.0% |
-| 86% | B | 100 | 10 | 90 | 0 | 0.95 | \$726 | \$400 | \$326 |  |  |  |
-| 100% | C | 35 | 0 | 10 | 25 | 2.071428571 | \$847 | \$400 | \$447 |  |  |  |
-|  |  |  | 75 | 100 | 25 | 1 |  |  |  |  |  |  |
-|  | Year 4 |  |  |  |  |  |  |  |  |  |  |  |
-|  | Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims | Total cost | Total Prem |  |
-| 71% | A | 60 | 60 | 0 | 0 | 0.5 | \$666 | \$400 | \$266 | \$166,042 | \$157,058 | 5.7% |
-| 86% | B | 100 | 15 | 85 | 0 | 0.925 | \$799 | \$400 | \$399 |  |  |  |
-| 100% | C | 40 | 0 | 15 | 25 | 1.9375 | \$932 | \$400 | \$532 |  |  |  |
-|  |  |  | 75 | 100 | 25 | 1 |  |  |  |  |  |  |
-|  | Year 5 |  |  |  |  |  |  |  |  |  |  |  |
-|  | Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims | Total cost | Total Prem |  |
-| 71% | A | 55 | 55 | 0 | 0 | 0.5 | \$732 | \$400 | \$332 | \$183,745 | \$174,228 | 5.5% |
-| 86% | B | 100 | 20 | 80 | 0 | 0.9 | \$878 | \$400 | \$478 |  |  |  |
-| 100% | C | 45 | 0 | 20 | 25 | 1.833333333 | \$1,025 | \$400 | \$625 | Years 2-5 |  |  |
-|  |  |  | 75 | 100 | 25 | 1 |  |  |  | Total cost | Total Prem |  |
-|  |  |  |  |  |  |  |  |  | Part d | \$635,402 | \$600,456 |  |
+| Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims |
+|---|---|---|---|---|---|---|---|---|
+| A | 65 | 65 | 0 | 0 | 0.500 | \$605 | \$400 | \$205 |
+| B | 100 | 10 | 90 | 0 | 0.950 | \$726 | \$400 | \$326 |
+| C | 35 | 0 | 10 | 25 | 2.071 | \$847 | \$400 | \$447 |
 
-Selection factor
+Total cost \$150,040, total premium \$141,570, selection factor 6.0%
 
-5.8%
+Year 4
+
+| Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims |
+|---|---|---|---|---|---|---|---|---|
+| A | 60 | 60 | 0 | 0 | 0.500 | \$666 | \$400 | \$266 |
+| B | 100 | 15 | 85 | 0 | 0.925 | \$799 | \$400 | \$399 |
+| C | 40 | 0 | 15 | 25 | 1.938 | \$932 | \$400 | \$532 |
+
+Total cost \$166,042, total premium \$157,058, selection factor 5.7%
+
+Year 5
+
+| Plan | # of EE's | Low | Med | High | Relative Health Status | Premiums | Contribution | EE Premims |
+|---|---|---|---|---|---|---|---|---|
+| A | 55 | 55 | 0 | 0 | 0.500 | \$732 | \$400 | \$332 |
+| B | 100 | 20 | 80 | 0 | 0.900 | \$878 | \$400 | \$478 |
+| C | 45 | 0 | 20 | 25 | 1.833 | \$1,025 | \$400 | \$625 |
+
+Total cost \$183,745, total premium \$174,228, selection factor 5.5%
+
+Years 2-5: total cost \$635,402, total premium \$600,456. Selection factor 5.8%
 
 ### Examiner Report
 

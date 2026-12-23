@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2d2a630795cbc7ed98ba50837c147ba9b5b985ec5d2436ba4266bdaf65a0aa64
+  content_hash: sha256:d53a785f453fd3be074d773c2997b13f423468e54ba1c3748456a2c5eaf7b0cd
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-301, all pages, sha256:2b82384993b1cb676fe74d312b7fcf5fd309d063ae2bd1366085014fe87dcdbd — https://www.soa.org/globalassets/assets/files/edu/2026/gh-301/2026-2027-gh-301-syllabus.pdf"
   open_findings: 0
@@ -97,6 +97,7 @@ verification:
 > The candidate will understand how to describe [[Medical Coding|medical coding]], sources of data, and [[Data Quality|data quality]].
 >
 > 1. Identify various medical terms, diseases, and treatment options relevant to health actuarial work
+>    - *Key concepts:* [[Chronic Condition]]
 > 2. Identify and explain the use of [[Medical Coding|coding sets]] used in health practice ([[Current Procedural Terminology|CPT]], [[ICD-10]], [[Diagnosis-Related Group|DRG]], [[Medical Coding|Revenue Codes]])
 > 3. Describe how [[Medical Coding|coding sets]] change over time and evaluate the potential impact on actuarial analysis
 > 4. Evaluate impacts of changes in coding structures on [[Provider Reimbursement|provider reimbursement]]
@@ -104,6 +105,7 @@ verification:
 > 6. Distinguish between [[Healthcare Data|public and private data]]
 > 7. Evaluate types of [[Study Design|study methods]] and identify the method used for a given study
 > 8. Research a question using multiple data sources
+>    - *Key concepts:* [[Healthcare Data#Combining multiple data sources|Healthcare Data]]
 >
 > **Readings:**
 > - eLearning Module: FSA: Terminology and Analytical Use of Data for Healthcare Actuaries (4a-4h)
@@ -113,6 +115,7 @@ verification:
 >
 > 1. Explain the [[Social Determinants of Health|social determinants of health]] and how they impact the cost of healthcare
 > 2. Describe program design and economic techniques used to measure program performance
+>    - *Key concepts:* [[Care Management Program]] · [[Return on Investment]] · [[Study Design]]
 > 3. Describe the current use of [[Social Determinants of Health|SDOH]] in traditional actuarial practices
 > 4. Evaluate applications of [[Social Determinants of Health|SDOH]] derived statistics in actuarial models
 >

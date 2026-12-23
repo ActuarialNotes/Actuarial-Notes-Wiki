@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:20edf96286dc12d599a96103305514aa16b1b0cd7d19ea3f21a8e6ae22c69fde
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0e17d18a44a434ba78a03241b108992dde202e80c7ea55fc29793fa3aa0e4b0d
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP, Fall 2023, Q5bc, pp. 45-46, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP, Fall 2023, Q5bc, pp. 59-61, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO2 Q15 and LO2 A15, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdp-2023f-q5bc.md
@@ -29,8 +32,10 @@ You are a health actuary at QRS Insurance working on pharmacy pricing. You are g
 - No change in membership or plan design
 - Average Wholesale Price (AWP) will increase 10% from Year 1 to Year 2
 
-| Cost Component Contracted Discounts | Tier Brands Generics | Year 1 AWP - 14% AWP - 70% | Year 2 AWP - 15% AWP - 73% |
+| Cost Component | Tier | Year 1 | Year 2 |
 |---|---|---|---|
+| Contracted Discounts | Brands | AWP - 14% | AWP - 15% |
+| | Generics | AWP - 70% | AWP - 73% |
 | Dispensing Fee (per script) | Brands | \$1.00 | \$1.06 |
 | | Generics | \$0.50 | \$0.53 |
 | Administrative Fee (per script) | Brands | \$0.10 | \$0.11 |
@@ -38,7 +43,9 @@ You are a health actuary at QRS Insurance working on pharmacy pricing. You are g
 | Member cost share | Brands | 40% | 40% |
 | | Generics | 10% | 10% |
 
-| Claims Experience Year 1 Tier | Scripts | Average Cost per Script Paid by Member |
+Claims Experience Year 1
+
+| Tier | Scripts | Average Cost per Script Paid by Member |
 |---|---|---|
 | Brands | 80,000 | \$60.00 |
 | Generics | 400,000 | \$7.00 |
@@ -51,7 +58,9 @@ Calculate the change in QRS's cost from Year 1 to Year 2. Show your work.
 
 In year 1 begin with the given cost share and back into AWP
 
-In year 2 trend forward AWP and then calculate pieces needed to arrive at the incurred cost Note that administrative fees are not included in drug cost amounts shown
+In year 2 trend forward AWP and then calculate pieces needed to arrive at the incurred cost
+
+Note that administrative fees are not included in drug cost amounts shown
 
 **Brand**
 
@@ -81,11 +90,11 @@ In year 2 trend forward AWP and then calculate pieces needed to arrive at the in
 |---|---|---|
 | \$25,200,000 | \$24,960,600 | Inc claims |
 
-\$32,448,000 \$32,840,001 Total combined cost
-
-\$392,001 Cost difference
-
-1.2% % difference
+| Year 1 | Year 2 | |
+|---|---|---|
+| \$32,448,000 | \$32,840,001 | Total combined cost |
+| | \$392,001 | Cost difference |
+| | 1.2% | % difference |
 
 ### Examiner Report
 

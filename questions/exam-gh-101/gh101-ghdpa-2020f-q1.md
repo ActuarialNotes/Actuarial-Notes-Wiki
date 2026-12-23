@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Health+Risk+Adjustment
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f056ce233172a6b8c3d0f563c99cee38125fa700c6ce25a810f3dd7cfe0b4e97
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:010da929d5c2e491c7dda85c926057318a646edab04568b05c067b342b5fec2e
+  sources:
+    - "SOA Exam GH 101 curated past questions, GHDP-A, Fall 2020, Q1, p. 59, sha256:b5769683e5b51910b80dc11b23586172f7f507685e3016632522ace4fa8e576d — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf"
+    - "SOA Exam GH 101 curated past solutions, GHDP-A, Fall 2020, Q1, pp. 79-81, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA Exam GH 101 curated workbook, tabs LO3 Q1 and LO3 A1, sha256:39b273826fe54460ffbe3c3a761d942e643cea38e3a9432d3991d254edb53db0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-101/gh101-ghdpa-2020f-q1.md
@@ -51,13 +54,15 @@ Describe criteria used in risk classification schemes.
 
 This question assesses the candidate's ability to describe risk classes and the risk adjustment mechanisms allowable for health plans, as well as calculate appropriate risk relativities for an industry with two insurers of different risk profiles. The question brings these ideas together for the candidate to assess and recommend (which would require substantiation and/or reasoning for the recommendation) whether risk factors should be implemented in this simple two-insurer scenario.
 
+The chapter from which this question arises (Skwire 34) has a specific focus for the topic of health risk adjustment. The "chapter focuses on the use of risk adjustment for payment purposes and discusses applications under which the risk adjustment methodology is used to move money from organizations with lower than average risk to organizations with higher than average risk." The answers provided (especially parts b-d) have that focus in mind.
+
 The majority of candidates provided appropriate descriptions, which afforded them full credit.
 
 ## Part b (1 point)
 
 You are given the following experience:
 
-| Risk Class | Insurer A Members | Average Claim Cost | Risk Factor | Insurer B Members | Average Claim Cost | Risk Factor |
+| Risk Class | Insurer A: Members | Insurer A: Average Claim Cost | Insurer A: Risk Factor | Insurer B: Members | Insurer B: Average Claim Cost | Insurer B: Risk Factor |
 |---|---|---|---|---|---|---|
 | Low | 400 | \$100 | 0.70 | 200 | \$100 | 0.65 |
 | Average | 500 | \$150 | 0.90 | 250 | \$150 | 0.95 |
@@ -67,27 +72,22 @@ Calculate the normalized relative risk factors for Insurers A and B. Show your w
 
 ### Explanation
 
-| Members | Average Claim (Normalized to 1.00 Risk Score) |
-|---|---|
-| 400 | \$142.86 |
-| Insurer | |
-| 500 | \$166.67 |
-| A | |
-| 100 | \$454.55 |
-| 200 | \$153.85 |
-| Insurer | |
-| 250 | \$157.89 |
-| B | |
-| 50 | \$416.67 |
+|  | Members | Average Claim (Normalized to 1.00 Risk Score) |
+|---|---|---|
+| Insurer A | 400 | \$142.86 |
+| Insurer A | 500 | \$166.67 |
+| Insurer A | 100 | \$454.55 |
+| Insurer B | 200 | \$153.85 |
+| Insurer B | 250 | \$157.89 |
+| Insurer B | 50 | \$416.67 |
 
-A: Weighted Average Claim
-
-| Cost (WACC) at 1.00 | \$185.93 |
+|  |  |
 |---|---|
+| A: Weighted Average Claim Cost (WACC) at 1.00 | \$185.93 |
 | B: WACC at 1.00 | \$182.15 |
 | Total: WACC at 1.00 | \$184.67 |
-
-Relativity A ($\mathrm{WACC}_{A}$/$\mathrm{WACC}_{\mathrm{TOTAL}}$) 1.007 Relativity B ($\mathrm{WACC}_{B}$/$\mathrm{WACC}_{\mathrm{TOTAL}}$) 0.986
+| Relativity A (WACC A / WACC Total) | 1.007 |
+| Relativity B (WACC B / WACC Total) | 0.986 |
 
 ### Examiner Report
 

@@ -4,12 +4,11 @@
 // of the scrubber) hears nothing, and playing the first minute twice still
 // counts one minute. The database pays (`claim_podcast_gems`,
 // supabase/migrations/20261214_podcast_gems.sql); the flag below only saves
-// asking twice and lets Today say the day's gems are in.
+// asking twice.
 
 import { supabase } from './supabase'
 import { todayISO } from './studyPlan'
 import { addDailyGems } from './dailyProgressStore'
-import { PODCAST_GEMS } from './gemEconomy'
 
 /** The share of an episode that must be heard for it to pay. */
 export const HEARD_SHARE = 0.9
@@ -48,9 +47,6 @@ export function podcastGemsClaimed(examKey: string, day: string = todayISO()): b
   }
 }
 
-/** Fired when the podcast's gems are paid, with `{ examKey, amount }`. */
-export const PODCAST_GEMS_EVENT = 'podcast-gems'
-
 /**
  * Ask for the gems for the episode of `day` on an exam (its progress key).
  * Resolves to what was paid: 0 for a visitor, an exam already paid today, or
@@ -76,10 +72,7 @@ export async function claimPodcastGems(examKey: string, day: string): Promise<nu
   try { localStorage.setItem(podcastGemsKey(examKey, day), JSON.stringify({ amount })) } catch { /* private window */ }
   if (amount > 0) {
     window.dispatchEvent(new CustomEvent('gems-awarded', { detail: { amount } }))
-    window.dispatchEvent(new CustomEvent(PODCAST_GEMS_EVENT, { detail: { examKey, amount } }))
     addDailyGems(amount)
   }
   return amount
 }
-
-export { PODCAST_GEMS }

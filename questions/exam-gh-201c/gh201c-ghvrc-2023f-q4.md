@@ -13,15 +13,19 @@ wiki_link:
   - Concepts/Health+Care+System
   - Concepts/Canada+Pension+Plan
   - Concepts/Group+Health+Insurance
-points: 8
+points: 11
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1202ee905743e6637ceebd502c9d5b7e2d52ead51eafb454d0c26e17b769d2b6
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:19f3e0aeceaa1b1407cfbe4d10fa2c7269ac7078465eec9ab21703d6391c9bcb
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q4, pp. 120-122, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q4, pp. 220-225, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 23 #4, GH VRC Fall 23 #4 DATA, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "Government of Canada, Quarterly Canada Pension Plan and Old Age Security benefit amounts, April to June 2023, read 2026-12-23 — https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2023-quarterly-april-june.html"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023f-q4.md
 ---
@@ -48,9 +52,7 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 ## Part a (2 points)
 
-(i) LEARNING OBJECTIVE 4
-
-Critique the CFO's assertion concerning the CPP disability benefit.
+(i) Critique the CFO's assertion concerning the CPP disability benefit.
 
 (ii) Describe how the disabled employee's group benefits would be impacted if the plan were to terminate.
 
@@ -65,15 +67,18 @@ Critique the CFO's assertion concerning the CPP disability benefit.
 
 (ii) Every contract of Group Insurance with a Life Waiver of Premium provision should provide that, upon termination of the contract or benefit provision, the insurance on the life of a Plan Member who is disabled according to the definition of disability included in the contract of Group Insurance at the time of the termination will be continued as though the contract or benefit provision were in full force and effect. Similarly, every contract of Group Insurance with a Disability Income Benefit should provide that, upon termination of the contract or benefit provision, the Disability Income Benefit of a Plan Member who is disabled according to the definition of disability included in the contract of Group Insurance at the time of its termination will be continued as though the contract or benefit provision were in full force and effect. This assumes that the LTD benefit is insured.
 
+> [!note] Editor's note
+> In (i), the 2023 monthly maximum for the CPP disability benefit was \$1,538.67.
+
 ### Examiner Report
 
 Candidates were expected to understand the regulatory and policy making process in Canada, including how the Canada Health Transfer payments are determined. Candidates were also expected to be able to critique recommendations with consideration to the impacts towards group and federal benefit programs and their internal mechanics. Most candidates showed an understanding towards CPP disability benefits and group disability insurance but were generally unable to describe the mechanics of the Canada Health Transfer payments and their 2014 changes.
 
 Most candidates were able to critique the CFO's comments and understood how the CFO's requested changes impact group benefits coverage for current employees.
 
-## Part b
+## Part b (3 points)
 
-LEARNING OBJECTIVE 5 (3 points) With respect to the CFO's concerns over government offloading of costs, you review the 2014 revisions to the Canada Health Transfer (CHT) payment calculations.
+With respect to the CFO's concerns over government offloading of costs, you review the 2014 revisions to the Canada Health Transfer (CHT) payment calculations.
 
 (i) List and describe how the federal government supports provinces and territories with the funding of health care expenditures.
 
@@ -121,38 +126,66 @@ Calculate the following:
 
 (ii) The raise in employee salaries that the result in (i) would fund.
 
+State any assumptions and show your work.
+
+**Employee profiles**
+
+| Employee profile | Headcount | Salary (20X1) |
+|---|---|---|
+| Active\_1 | 5 | \$35,000 |
+| Active\_2 | 3 | \$50,000 |
+| Active\_3 | 2 | \$65,000 |
+| Active\_4 | 1 | \$90,000 |
+| Active\_5 | 1 | \$150,000 |
+| Long Term Disabled\_1 | 1 | \$75,000 (pre-disability) |
+
+**Plan provisions and premium rates**
+
+| Benefit | Coverage | Waiver of premium | Monthly premium rate | Basis |
+|---|---|---|---|---|
+| Basic Life Insurance | Two times annual salary up to \$500,000 | Yes | \$0.263 | Per \$1,000 of coverage |
+| Short Term Disability (STD) | 75% of weekly salary, maximum \$1,000 per week; benefit period 26 weeks | Yes | \$0.66 | Per \$10 of weekly benefit |
+| Long Term Disability (LTD) | 67% of monthly salary, maximum \$5,000 per month; benefit period from the end of STD to age 65 | Yes | \$3.55 | Per \$100 of monthly benefit |
+| Extended Health Care | 80% coinsurance | No | \$120 | Per employee |
+| Dental | 80% coinsurance | No | \$86 | Per employee |
+
+**Health Care Spending Account (HCSA)**
+
+- Funding: \$500 per year per employee
+- Average utilization: 65%
+- Administrative expenses: 3% of claims
+- Carry-forward: none, unused funds are forfeited
+
+**Taxes**
+
+- Premium tax: 2%
+- Retail sales tax: 8%
+
+**Payroll contributions, 20X2**
+
+| Program | Employer contribution rate | Limits |
+|---|---|---|
+| Canada Pension Plan (CPP) | 5.95% | Basic exemption \$3,500; year's maximum pensionable earnings \$66,600 |
+| Employment Insurance (EI) | 2.282% | Maximum annual insurable earnings \$61,500 |
+| Employer Health Tax (EHT) | 1.95% of payroll |  |
+
 ### Explanation
 
 (i)
 
-| Employee profile | Basic Life Insurance Calculation |
-|---|---|
-| Active\_1 | \$1,104.60 \$946.80 Volume x rate / 1000 x \$820.56 headcount x 12 \$568.08 \$946.80 |
-| Active\_2 | |
-| Active\_3 | |
-| Active\_4 | |
-| Active\_5 | |
-| Long Term Disabled\_1 | \$0.00 |
-| Employee profile Short Term Disability Calculation | |
-| Active\_1 \$1,999.04 Active\_2 \$1,713.46 Volume x rate / 10 x headcount Active\_3 \$1,485.00 x 12 Active\_4 \$792.00 Active\_5 \$792.00 | |
-| Long Term Disabled\_1 \$0.00 | |
-| Employee profile Long Term Disability Calculation | |
-| Active\_1 \$4,162.38 Active\_2 \$3,567.75 Volume x rate / 100 x Active\_3 \$3,092.05 headcount x 12 Active\_4 \$2,130.00 Active\_5 \$2,130.00 | |
-| Long Term Disabled\_1 \$0.00 | |
-| Employee profile Extended Health Care Dental Calculation | |
-| Active\_1 \$7,200.00 \$5,160.00 Active\_2 \$4,320.00 \$3,096.00 rate x headcount x 12 Active\_3 \$2,880.00 \$2,064.00 Active\_4 \$1,440.00 \$1,032.00 Active\_5 \$1,440.00 \$1,032.00 | |
-| Long Term Disabled\_1 \$1,440.00 \$1,032.00 | |
-| Health Care Spending Account Employee profile Salary (20X1) (HCSA) | Calculation |
-| Active\_1 \$35,000 \$1,673.75 | headcount x HSA amount x utilization x (1+admin exp) |
-| Active\_2 \$50,000 \$1,004.25 | |
-| Active\_3 \$65,000 \$669.50 | |
-| Active\_4 \$90,000 \$334.75 | |
-| Active\_5 \$150,000 \$334.75 | |
-| Long Term Disabled\_1 \$75,000 (pre-disability) \$334.75 | |
+Calculations: Basic Life, volume x rate / 1000 x headcount x 12. Short Term Disability, volume x rate / 10 x headcount x 12. Long Term Disability, volume x rate / 100 x headcount x 12. Extended Health Care and Dental, rate x headcount x 12. HCSA, headcount x HSA amount x utilization x (1 + admin exp).
 
-| | | Short Term | | Extended Health | | Health Care |
+| Employee profile | Basic Life Insurance | Short Term Disability | Long Term Disability | Extended Health Care | Dental | Health Care Spending Account (HCSA) |
 |---|---|---|---|---|---|---|
-| | Basic Life Insurance | Disability | Long Term Disability | Care | Dental | Spending Account |
+| Active\_1 | \$1,104.60 | \$1,999.04 | \$4,162.38 | \$7,200.00 | \$5,160.00 | \$1,673.75 |
+| Active\_2 | \$946.80 | \$1,713.46 | \$3,567.75 | \$4,320.00 | \$3,096.00 | \$1,004.25 |
+| Active\_3 | \$820.56 | \$1,485.00 | \$3,092.05 | \$2,880.00 | \$2,064.00 | \$669.50 |
+| Active\_4 | \$568.08 | \$792.00 | \$2,130.00 | \$1,440.00 | \$1,032.00 | \$334.75 |
+| Active\_5 | \$946.80 | \$792.00 | \$2,130.00 | \$1,440.00 | \$1,032.00 | \$334.75 |
+| Long Term Disabled\_1 | \$0.00 | \$0.00 | \$0.00 | \$1,440.00 | \$1,032.00 | \$334.75 |
+
+| | Basic Life Insurance | Short Term Disability | Long Term Disability | Extended Health Care | Dental | Health Care Spending Account |
+|---|---|---|---|---|---|---|
 | Annual Premium | \$4,386.84 | \$6,781.50 | \$15,082.18 | \$18,720.00 | \$13,416.00 | \$4,351.75 |
 | Premium Tax | included | included | included | included | included | \$87.04 |
 | Retail sales tax | \$350.95 | \$542.52 | \$1,206.57 | \$1,497.60 | \$1,073.28 | \$348.14 |
@@ -169,7 +202,7 @@ Salary Increase Percentage: 10.6% --> use goal seek
 
 Total increase to payroll: \$73,564.26
 
-| Employee | Salary | Headcount | Salary | Salary | EI | Additional costs (per EE) CPP | EHT | Total | Grand Total |
+| Employee | Salary (20X1) | Headcount | Salary (20X2) | Salary increase | EI | CPP | EHT | Total cost per employee | Grand Total |
 |---|---|---|---|---|---|---|---|---|---|
 | Active\_1 | \$35,000 | 5 | \$38,705 | \$3,705 | \$85 | \$220 | \$72 | \$4,082 | \$20,409 |
 | Active\_2 | \$50,000 | 3 | \$55,292 | \$5,292 | \$121 | \$315 | \$103 | \$5,831 | \$17,494 |
@@ -183,8 +216,6 @@ Total increase to payroll: \$73,564.26
 Nearly all candidates were able to calculate total costs per employee, except for application of premium tax and retail sales tax. Some candidates forgot to exclude certain benefits for the employee on disability.
 
 ## Part d (1 point)
-
-State any assumptions and show your work.
 
 Recommend whether ABC Company should eliminate its group benefits plan in exchange for higher employee salaries. Justify your response.
 

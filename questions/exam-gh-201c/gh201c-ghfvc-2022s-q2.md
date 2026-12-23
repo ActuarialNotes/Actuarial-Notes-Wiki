@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Seasonality
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:33d2ad43cc7a87ee35dbce0dba94593f318393290fae2bd19d273508b980854e
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8c672f8a0147f7ef35fa96607baecb5a1f0b29100072c5b2c5850bb55f16a2aa
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Spring 2022, Q2, pp. 22-24, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Spring 2022, Q2, pp. 32-36, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVC Spring 22 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022s-q2.md
 ---
@@ -92,8 +95,6 @@ Your direct report has put together the table below listing considerations for e
 
 ### Explanation
 
-In general, Part (ii) was not very well answered. Most candidates thought all considerations impacted both long term and short term reserves, without going into detail or providing support. Some candidates only stated a true/false without supporting arguments. Some candidates only called out what was wrong in the table, without confirming the correct elements of the table.
-
 (i) FALSE, seasonality is a short term consideration. Claims may increase or decrease significantly at various times of the year.
 
 (ii) TRUE, internal company practices are a short term consideration. Fluctuating payment patterns can be caused by staffing practices and staffing events (vacations, layoffs, unusual weather), changes in computer systems, and other company specific practices.
@@ -113,6 +114,8 @@ In general, Part (ii) was not very well answered. Most candidates thought all co
 ### Examiner Report
 
 In general, Part (i) was well answered. Insurance characteristics in particular was not answered very well. In some cases, the descriptions were repetitive and didn't clearly outline the consideration itself.
+
+In general, Part (ii) was not very well answered. Most candidates thought all considerations impacted both long term and short term reserves, without going into detail or providing support. Some candidates only stated a true/false without supporting arguments. Some candidates only called out what was wrong in the table, without confirming the correct elements of the table.
 
 ## Part c (1 point)
 

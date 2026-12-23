@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Health+Care+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:728a9d167f09d7cc2440c9d7c9dff0a987466cac7ee7fc4284f17a144194560b
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:61b4c4ed5de6265197ef3334f7306c0ef762df487c7fec3ade32ebfbd61d69ac
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Spring 2021, Q4, pp. 141-142, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Spring 2021, Q4, pp. 259-262, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVCC Spring 21 #4, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021s-q4.md
 ---
@@ -58,9 +61,16 @@ You are given the following information on the two partners:
 | Employee Age | 66 | 60 |
 | Salary | \$350,000 | \$230,000 |
 | Drug Claims | \$100 | \$900 |
-| Spouse Name Spouse Employment Spouse Age Drug Claims | N/A | Penelope Unemployed 48 \$1,000 |
-| Child's Name Child's Age Drug Claims | N/A | Kevin 19 \$20,000 |
-| Child's Name Child's Age Drug Claims | N/A | Charlotte 17 \$50 |
+| Spouse Name | N/A | Penelope |
+| Spouse Employment | | Unemployed |
+| Spouse Age | | 48 |
+| Drug Claims | | \$1,000 |
+| Child's Name | N/A | Kevin |
+| Child's Age | | 19 |
+| Drug Claims | | \$20,000 |
+| Child's Name | N/A | Charlotte |
+| Child's Age | | 17 |
+| Drug Claims | | \$50 |
 
 Calculate the funding OHIP would receive from Sally & Sam Inc. State any assumptions and show your work.
 

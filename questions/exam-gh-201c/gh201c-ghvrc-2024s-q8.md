@@ -15,13 +15,17 @@ wiki_link:
   - Concepts/IFRS
 points: 11
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:201ac8559ac2739031bbe71556b56e31fb8ea41f6d1a57846245a4bf7de3ca10
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1488ba50d86005a35aa63fa7ae4eb3b2b3dbee57931e7ed83c459543ccd3f4b9
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q8, pp. 78-79, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q8, pp. 146-150, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 24 #8, GH VRC Spring 24 #8 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "OSFI, Life Insurance Capital Adequacy Test 2025, sections 1.1, 6.4 and 6.6, sha256:4953dacbdecc6e2b248447bfe65ebfef59788988c6cb02f905f12eabebd459f5 — https://www.osfi-bsif.gc.ca/sites/default/files/documents/2025-licat-guideline-ligne-directrice-tsav-en.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q8.md
 ---
@@ -30,8 +34,12 @@ You are the actuary at XYZ responsible for the valuation of Life Insurance Capit
 
 You are given the following information on a closed block of Group Long-Term Disability (LTD) policies as of December 31, 20X1:
 
-| Number of disabled lives in the closed block Best estimate probability of claim termination Monthly benefit Maintenance expenses | 100, all age 45 1% per month, no morbidity improvement \$2,000 per month, up to age 65 Payable at the end of the month No indexation and no offset \$75 per month, increasing 0.2% per month |
+| Item | Value |
 |---|---|
+| Number of disabled lives in the closed block | 100, all age 45 |
+| Best estimate probability of claim termination | 1% per month, no morbidity improvement |
+| Monthly benefit | \$2,000 per month, up to age 65. Payable at the end of the month. No indexation and no offset |
+| Maintenance expenses | \$75 per month, increasing 0.2% per month |
 | Spot discount rate | 5.30% |
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #8*.
@@ -76,17 +84,29 @@ Calculate the value of total components for the following risks in LICAT as of D
 
 (ii) Expense risk
 
+State any assumptions and show your work.
+
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #8 SOLUTION*.
+(i) Morbidity risk
+
+- Level risk: a 25% decrease in the termination rate, from 1% to 0.75% per month. The present value of benefits for one life rises from \$133,923.12 to \$158,215.85, a difference of \$24,292.73.
+- Volatility risk = 0 and catastrophe risk = 0, since both are one-time shocks to first-year incidence for active lives.
+- Trend risk = 0, because no morbidity improvement is used.
+- Morbidity risk for 100 lives = **\$2,429,272.69**
+
+(ii) Expense risk
+
+- Expenses rise by 20% in the first year and 10% after it. The present value for one life rises from \$5,721.63 to \$6,376.92.
+- Expense risk for 100 lives = **\$65,529.26**
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #8 SOLUTION*.
 
 ### Examiner Report
 
 Some candidates were able to correctly calculate the risks while others demonstrated some understanding but failed to provide full answer. A few candidates failed to notice the benefit are monthly and mistakenly applied annualized calculation. Partial points were given for these candidates.
 
 ## Part c (4 points)
-
-State any assumptions and show your work.
 
 Under IFRS 4, you selected a margin for the termination rates that is within the range recommended from the CIA Standard of Practice. Your boss has asked if you could use the same margin for the risk adjustment for non-financial risk under IFRS 17.
 
@@ -132,8 +152,6 @@ On part (iii), successful candidate demonstrated their understanding of the cons
 
 Explain how the selected risk adjustment for non-financial risk will impact your LICAT ratio.
 
-The Excel spreadsheet has additional data and information applicable to this question
-
 ### Explanation
 
 - The Risk Adjustment has no impact on the LICAT ratio.
@@ -142,6 +160,9 @@ The Excel spreadsheet has additional data and information applicable to this que
 
 - The amount of the Surplus Allowance used in the calculation of the Total and Core Ratios is equal to the risk adjustment. Although the risk adjustment increases liabilities and therefore decreases available capital, the surplus allowance (risk adjustment) is added back so there is no impact on the numerator.
 - The Base Solvency Buffer is calculated using best estimate assumptions (no risk adjustment) so there is no impact on the denominator.
+
+> [!note] Editor's note
+> The risk adjustment has no effect on the Total Ratio only. The Core Ratio adds back 70% of the surplus allowance, so a larger risk adjustment lowers it.
 
 ### Examiner Report
 

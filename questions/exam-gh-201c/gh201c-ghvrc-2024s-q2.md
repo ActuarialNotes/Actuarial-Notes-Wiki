@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 5
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7134e9d85fabaf57867fba9cc3a649cc4fede8a0df17e13ad6fcd02abfb9186a
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1ece6770e76cc8f96a2c27966e3ecd64bbd6c9c840196c1bb300b67156caba96
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q2, pp. 75-76, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q2, pp. 140-143, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Spring 24 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q2.md
 ---
@@ -75,9 +78,53 @@ Calculate the following performance metrics for Portwater and Carabelle separate
 
 (iv) Return on Equity
 
+Exhibit 1, for the year ending December 31, 20X2 (in thousands):
+
+|  | Carabelle | Portwater |
+|---|---|---|
+| Premium Income | 13,717 | 66,599 |
+| Administrative Fees Income | 2,553 | 5,050 |
+| Other revenue | 0 | 45 |
+| **Total Operating Revenue** | **16,270** | **71,694** |
+| Net Investment Income | 3,178 | 749 |
+| Net Realized Gains (Losses) on Investments | 0 | 321 |
+| **Total Revenues** | **19,448** | **72,764** |
+| Benefit Expenses | 9,431 | 57,230 |
+| Commissions | 1,941 | 1,541 |
+| General and Administrative Expense | 4,084 | 9,246 |
+| Premium Taxes | 274 | 1,332 |
+| Interest Expense | 350 | 752 |
+| Amortization of Other Intangible Assets | 265 | 298 |
+| **Total Expenses** | **16,345** | **70,399** |
+| **Income Before Income Tax Expense** | **3,103** | **2,365** |
+| Income Tax Expense | 621 | 1,251 |
+| **Net Income** | **2,482** | **1,114** |
+| **Total Current Assets** | **14,587** | **28,097** |
+| Long-Term Investments | 6,892 | 28,273 |
+| **Total Assets** | **21,479** | **56,370** |
+| Actuarial and Policy Liabilities | 8,230 | 7,564 |
+| Amounts on deposit | 678 | 876 |
+| Deferred Gains | 4 | 5 |
+| Long-Term Debt | 345 | 456 |
+| Other Liabilities | 795 | 856 |
+| **Total Liabilities** | **10,052** | **30,382** |
+| Preferred Stock | 0 | 0 |
+| Common Stock | 5 | 0 |
+| Additional Paid-in Capital | 326 | 12,094 |
+| Retained Earnings | 1,865 | 13,513 |
+| Accumulated Income | 9,231 | 381 |
+| **Total Shareholder's Equity** | **11,427** | **25,988** |
+
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #2*.
+| Metric | Formula | Carabelle | Portwater |
+|---|---|---|---|
+| Total Asset Turnover | Revenues / total assets | 0.9054 | 1.2908 |
+| Return on Assets | Net income / total assets | 11.56% | 1.98% |
+| Total Leverage Ratio | Total assets / shareholders' equity | 1.8797 | 2.1691 |
+| Return on Equity | Net income / shareholders' equity | 21.72% | 4.29% |
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #2*.
 
 ### Examiner Report
 
@@ -89,7 +136,14 @@ Calculate the two annual profit margin ratios most commonly used by financial an
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #2*.
+| Ratio | Formula | Carabelle | Portwater |
+|---|---|---|---|
+| Net Profit Margin | Net income / revenues | 12.76% | 1.53% |
+| Operating Profit Margin | Operating profits / operating revenues | 1.69% | 2.86% |
+
+Operating profits are \$275 thousand for Carabelle and \$2,047 thousand for Portwater.
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #2*.
 
 ### Examiner Report
 
@@ -109,8 +163,12 @@ Critique the accuracy of the intern's statements. Justify your answer.
 
 ### Explanation
 
-Critique the accuracy of the intern's statements. Justify your answer. Commentary on Question:
+![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024s-q2-3.png)
+
+> [!note] Editor's note
+> The reason given for the first statement supports it. Profit margins on insured business are overstated in the sense the intern describes, because they leave out the more conservative statutory reserves.
+
+### Examiner Report
 
 The question asks to critique the intern's statements and then justify. Many candidates who correctly restates the intern's statements failed to explicitly state if the intern's statements were true or false.
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024s-q2-3.png)

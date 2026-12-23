@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Social+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d552f0b6864b08e66d12fb02edaad163d454e861d31d8ab6ddefabe150a49fac
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:abb5455bff9e77d60a703455c7a8617daff27fc2061ee576625aba64d8ac05f5
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Fall 2022, Q11, pp. 154-156, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q11, pp. 281-284, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH FVC Fall 22 #11, GH FVC Fall 22 #11 CASE STUDY, GH FVC Fall 22 #11 DATA, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "SOA, Fall 2022 GHFVC case study, Exhibit 3, sha256:1361699da878c95dd5221ea01a377c9bf436bca21bb6163c7fe357049198e4fe — https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022f-q11.md
@@ -29,8 +33,6 @@ verification:
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf)
 
 **Each question should be answered independently.**
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 You are a consulting actuary. Your client, Another Day, has asked you to review its benefit and retirement programs. Another Day is interested in learning more about government programs and how private insurance plans work within the framework of social programs in Canada.
 
@@ -98,9 +100,24 @@ Assumptions:
 
 Calculate the difference in Another Day's CPP contributions for its current active employees between year 2018 before CPP enhancements and 2025 after changes are fully implemented. State any assumptions and show your work.
 
+Active employees of Another Day (from the case study):
+
+| Age | Annual salary | Employees |
+|---|---|---|
+| 25 | \$50,000 | 225 |
+| 35 | \$65,000 | 400 |
+| 45 | \$80,000 | 425 |
+| 53 | \$85,000 | 15 |
+| 55 | \$100,000 | 325 |
+| 57 | \$90,000 | 10 |
+| 65 | \$105,000 | 75 |
+| 75 | \$110,000 | 25 |
+
 ### Explanation
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghfvc-2022f-q11-1.png)
+
+The difference is \$2,209,968.
 
 ### Examiner Report
 
@@ -130,6 +147,18 @@ The maximum CPP disability benefit for 2022 is the following:
 
 Calculate the monthly CPP disability benefits payable to John. State any assumptions and show your work.
 
+Monthly salaries:
+
+| Months | John | Ella |
+|---|---|---|
+| July 2016 to June 2017 | \$3,239 | n/a |
+| July 2017 to June 2018 | \$3,401 | n/a |
+| July 2018 to June 2019 | \$3,571 | n/a |
+| July 2019 to January 2020 | \$3,750 | n/a |
+| February 2020 to June 2020 | \$3,750 | \$7,500 |
+| July 2020 to June 2021 | \$3,938 | \$7,875 |
+| July 2021 to June 2022 | \$4,134 | \$8,269 |
+
 ### Explanation
 
 - Step (1) Calculating the adjusted average pensionable earnings (2018- 2022): \$59,700
@@ -150,8 +179,6 @@ Candidates did either very well or very poor on this part. Candidates either kne
 ## Part e (1 point)
 
 Explain two possible reasons for Ella's rejection for CPP disability benefits. Justify your answer.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

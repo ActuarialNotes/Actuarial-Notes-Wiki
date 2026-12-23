@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/Trend
 points: 9
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:79c23736c37d23d619c811d787da5acb7822ba8850fc4f089cb07a87b1dcfaaa
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9bde6923b72f230f3ce91dbdaa132be3b94fd10f6a7be356503467aacf7e81e7
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2020, Q3, pp. 85-87, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2020, Q3, pp. 161-165, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2020f-q3.md
 ---
@@ -130,8 +132,6 @@ Aging $\mathrm{Factor}^{(AverageAge-55)}$ = $1.02^{(63.1-55)}$ = 1.174
 
 - For 2020 (Indoor):
 
-857,359
-
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghfvc-2020f-q3-2.png)
 
 4. The sum of the present value from 2020 through 2023 represented the total contribution for the employer.
@@ -144,7 +144,7 @@ Aging $\mathrm{Factor}^{(AverageAge-55)}$ = $1.02^{(63.1-55)}$ = 1.174
 | 2023 | \$1,500 | 608 | 1.2037 | 1.0997 | \$1,207,240 | \$1,107,287 |
 | | | | | | | \$3,958,500 |
 
---> discount to 1/1/2020 --> discount to 1/1/2020 --> discount to 1/1/2020 --> discount to 1/1/2020
+Each year --> discount to 1/1/2020
 
 Part (ii): Calculate contribution for outdoor employers:
 
@@ -156,7 +156,10 @@ Part (ii): Calculate contribution for outdoor employers:
 | 2023 | \$900 | 114 | 1.2037 | 1.1647 | \$143,842 | \$131,933 |
 | | | | | | | \$481,291 |
 
---> discount to 1/1/2020 --> discount to 1/1/2020 --> discount to 1/1/2020 --> discount to 1/1/2020
+Each year --> discount to 1/1/2020
+
+> [!note] Editor's note
+> The labels are swapped. Average age 59.1 and 527 retirees belong to the outdoor group, so \$846,839 is the outdoor cost and \$109,580 the indoor one.
 
 ### Examiner Report
 
@@ -187,6 +190,9 @@ State any assumptions and show your work.
 - The refund would be 40% of the 2020 costs, calculated in c, for outdoor employers only.
 
 = 40% x (109,580) = \$54,790
+
+> [!note] Editor's note
+> In (i), the whole contribution of \$4,439,790 is paid and deductible in 2020, so the refund is 40% of it, \$1,775,916, not \$382,568. In (ii), the outdoor cost is \$846,839, and 40% of it is \$338,735, not \$54,790.
 
 ### Examiner Report
 

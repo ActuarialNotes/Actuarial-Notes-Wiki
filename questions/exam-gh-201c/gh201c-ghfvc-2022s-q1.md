@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2fc531e05dbc5c210ba62d0d86201fd975eeee84cc27e46aa3670b5fe98be0c2
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:36b2a5c129cee7e0c9cd92edab04bb9e3dc35f21ac074de5065eb437a0604fdb
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Spring 2022, Q1, p. 21, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Spring 2022, Q1, pp. 28-31, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH FVC Spring 22 #1, GH FVC Spring 22 #1 Data, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022s-q1.md
 ---
@@ -111,15 +114,9 @@ To calculate the IBNR, candidates had to perform the following steps:
 
 | Lag Month | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Lag Factor (6 | | | | | | | | | | | | | |
-| | 15.356 | 1.374 | 1.057 | 1.031 | 1.014 | 1.005 | 1.005 | 1.003 | 1.002 | 1.003 | 1.001 | 1.001 | 1.000 |
-| Mo Avg) | | | | | | | | | | | | | |
-| Completion | | | | | | | | | | | | | |
-| | 4.2% | 64.5% | 88.7% | 93.8% | 96.7% | 98.1% | 98.6% | 99.1% | 99.4% | 99.6% | 99.9% | 99.9% | 100.0% |
-| Factor | | | | | | | | | | | | | |
-| Projection | | | | | | | | | | | | | |
-| Method | Yes | No | No | No | No | No | No | No | No | No | No | No | No |
-| Required? | | | | | | | | | | | | | |
+| Lag Factor (6 Mo Avg) | 15.356 | 1.374 | 1.057 | 1.031 | 1.014 | 1.005 | 1.005 | 1.003 | 1.002 | 1.003 | 1.001 | 1.001 | 1.000 |
+| Completion Factor | 4.2% | 64.5% | 88.7% | 93.8% | 96.7% | 98.1% | 98.6% | 99.1% | 99.4% | 99.6% | 99.9% | 99.9% | 100.0% |
+| Projection Method Required? | Yes | No | No | No | No | No | No | No | No | No | No | No | No |
 
 - Step 5: Calculate the trended PMPM to use for the projection method. Start by using 1/2019-12/2020 experience to calculate a PMPM. Then trend the PMPM for 23.5 months (trending mid-point of experience period to mid-point of reserve estimate month; i.e., 1/1/2020 to 12/15/2021).
 

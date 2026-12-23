@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fdf81aeb707491e669a8e892db419442ea160dd544934c82b797c3418b7f31df
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:392ae18b915b5b73d4bd414738921faebe0d9b21ee31fe58c9854475d0e57645
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2024, Q4, pp. 80-81, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2024, Q4, pp. 151-155, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 24 #4, GH VRC Fall 24 #4 DATA, GH VRC Fall 24 #4 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "OSFI, Life Insurance Capital Adequacy Test 2025, sections 1.1, 1.2, 6.4 and 6.6, sha256:4953dacbdecc6e2b248447bfe65ebfef59788988c6cb02f905f12eabebd459f5 — https://www.osfi-bsif.gc.ca/sites/default/files/documents/2025-licat-guideline-ligne-directrice-tsav-en.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024f-q4.md
@@ -56,7 +60,7 @@ Explain how to determine the required capital for the different insurance risk c
 
 ### Explanation
 
-(i)
+(i) Group Life including Waiver of Premium
 
 Mortality risk applies to group life insurance
 
@@ -64,6 +68,8 @@ Mortality risk applies to group life insurance
 - Trend risk ($\mathrm{RC}_{\mathrm{trend}}$)
 - Volatility risk ($\mathrm{RC}_{\mathrm{vol}}$)
 - Catastrophe risk($\mathrm{RC}_{\mathrm{cat}}$)
+
+$$RC_{mortality} = \sqrt{RC_{vol}^2 + RC_{cat}^2} + RC_{level} + RC_{trend}$$
 
 The insurer should partition its policies into sets with similar products and characteristics and then determine if each individual set is life supported or death supported. Level and trend risk components must be combined for this calculation.
 
@@ -86,7 +92,7 @@ Expense Risk
 - The combined shock is a permanent shock on the Best Estimate Assumptions for expenses including inflation. The shock is an increase of 20% in the first year followed by a permanent increase of 10% in all subsequent policy years. Expense shocks are applied to maintenance expenses. Premium taxes and investment income tax are excluded.
 - Required capital for expense risk is the difference between the present value of the shocked cash flows and the present value of Best Estimate Cash Flows.
 
-(ii)
+(ii) Group Critical Illness
 
 Morbidity Risk
 
@@ -144,10 +150,14 @@ Supervisory target ratio
 - The Core Ratio focuses on financial strength.
 - The formula used to calculate the Core Ratio is:
 
+$$\frac{\text{Tier 1 Capital} + 70\%\text{ of Surplus Allowance} + 70\%\text{ of Eligible Deposits}}{\text{Base Solvency Buffer}}$$
+
 Total Ratio:
 
 - The Total Ratio focuses on policyholder and creditor protection.
 - The formula used to calculate the Total Ratio is:
+
+$$\frac{\text{Available Capital} + \text{Surplus Allowance} + \text{Eligible Deposits}}{\text{Base Solvency Buffer}}$$
 
 ### Examiner Report
 
@@ -169,18 +179,59 @@ Calculate the following:
 
 State any assumptions and show your work.
 
+All amounts in \$000s.
+
+| Balance sheet | Amount |
+|---|---|
+| Common shares | 2,500 |
+| Contributed surplus | 1,500 |
+| Adjusted Retained earnings | 1,000 |
+| Adjusted accumulated Other Comprehensive Income (AOCI) | 500 |
+| Goodwill and other intangible assets | 300 |
+| Net defined benefit pension plan assets | 1,000 |
+| Cash Surrender Value (CSV) Deficiencies | 300 |
+| Policy-by-policy negative reserves | 800 |
+| Tier 2 Capital Instruments | 4,000 |
+| Claim Fluctuation Reserves (CFR) | 200 |
+| Excess deposits from unregistered reinsurance | 800 |
+| Surplus Allowance | 950 |
+
+| Risk components | Amount |
+|---|---|
+| Credit risk | 1,500 |
+| Market risk | 2,500 |
+| Insurance risk | 4,000 |
+| Segregated funds guarantee | 200 |
+| Operational risk | 500 |
+| Participating & Adjustable Credit | 100 |
+| Diversification benefit | 300 |
+| Scalar | 1.01 |
+
 ### Explanation
 
-- Application of the reduction % to the Policy-by-policy negative reserves in the Tier 1 and Tier 2 capital deduction.
-- Application of the rules that do not allow Tier 2 capital to exceed 100% of Tier 1 capital.
+| Item | Calculation (\$000s) | Result |
+|---|---|---|
+| Gross Tier 1 Capital | 2,500 + 1,500 + 1,000 + 500 | 5,500 |
+| Tier 1 deductions | 300 + 1,000 + 300 + 70% x 800 | 2,160 |
+| Net Tier 1 Capital | 5,500 - 2,160 | 3,340 |
+| Tier 2 before the limit | 4,000 + 70% x 800 | 4,560 |
+| Net Tier 2 Capital | limited to 100% of Net Tier 1 | 3,340 |
+| Eligible Deposits | 200 + 800 | 1,000 |
+| Available Capital | 3,340 + 3,340 | 6,680 |
+| Base Solvency Buffer | (1,500 + 2,500 + 4,000 + 200 + 500 - 100 - 300) x 1.01 | 8,383 |
+| **Total Ratio** | (6,680 + 950 + 1,000) / 8,383 | **102.95%** |
+| **Core Ratio** | (3,340 + 70% x 950 + 70% x 1,000) / 8,383 | **56.13%** |
 
-The model solution for this part is in the Excel spreadsheet.
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #4 SOLUTION*.
 
 ### Examiner Report
 
 Successful candidates were able to calculate all of the components from the data given to ultimately calculate the Total Ratio and Core Ratio. If candidates made errors, they were carried throughout the calculation and not penalized more than once.
 
 Common challenges encountered were:
+
+- Application of the reduction % to the Policy-by-policy negative reserves in the Tier 1 and Tier 2 capital deduction.
+- Application of the rules that do not allow Tier 2 capital to exceed 100% of Tier 1 capital.
 
 ## Part e (1 point)
 

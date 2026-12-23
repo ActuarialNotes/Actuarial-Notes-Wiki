@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Investment+Income+Tax
 points: 8
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:66328d0a50c025aa561653edd9db295664effb7e8b5fd6ed9b5db09879c4091c
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:de7ba0404e1d3226c9463dbdd609eb0ef133b477adf5b341efd186ce72ace744
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2021, Q2, pp. 93-94, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2021, Q2, pp. 173-179, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVCC Fall 21 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021f-q2.md
 ---
@@ -95,8 +98,9 @@ The intent of the question was for candidates to recall the deductions from inco
 
 You have been given the following information on three blocks of life insurance policies as at December 31, 2020:
 
-| Issue date | Universal Life Policy 01-Apr-16 | Group Life Policy 01-Jul-20 | 10-year Term Policy 01-Jul-18 |
+| | Universal Life Policy | Group Life Policy | 10-year Term Policy |
 |---|---|---|---|
+| Issue date | 01-Apr-16 | 01-Jul-20 | 01-Jul-18 |
 | Number of Policies | 100 | 1 | 50 |
 | Total life reserves (December 31, 2019) | \$5,695,403 | \$0 | \$2,175,000 |
 | Total life reserves (December 31, 2020) | \$6,291,667 | \$250,000 | \$2,450,000 |
@@ -109,10 +113,6 @@ You have been given the following information on three blocks of life insurance 
 Calculate the investment income tax on these three blocks of policies as of December 31, 2020. State any assumptions and show your work.
 
 ### Explanation
-
-Calculate the investment income tax on these three blocks of policies as of December 31, 2020. State any assumptions and show your work. Commentary on Question:
-
-Successful candidates were able to use the information from above to calculate the components of the Investment Income Tax correctly. Marks were given for successfully calculating Life Investment Income, Experience Rating Refund, Canadian life investment losses carried forward if applicable, and the final investment income tax.
 
 - The model solution has been broken down into 3 distinct steps: Life investment income, experience rating refund, and Canadian life investment losses carried forward which must be applied to all three lines of business (UL Policy, Group Life Policy, and 10-year Term). Once all 3 steps are calculated the Tax of the three lines of business are summed:
 - Step 1: Calculation of the Life Investment Income
@@ -197,3 +197,10 @@ Experience rating refund reserve adjustment: Calculated in Step 2 Amounts report
 **Total Investment Tax**
 
 = Sum of the Investment Income Tax of UL Policy, Group Life Policy, and 10-year term
+
+> [!note] Editor's note
+> The total tax is \$8,326, not \$7,922. Most rows of the Total column leave out the second policy.
+
+### Examiner Report
+
+Successful candidates were able to use the information from above to calculate the components of the Investment Income Tax correctly. Marks were given for successfully calculating Life Investment Income, Experience Rating Refund, Canadian life investment losses carried forward if applicable, and the final investment income tax.

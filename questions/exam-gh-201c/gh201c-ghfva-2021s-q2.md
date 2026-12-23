@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4da4fc6c68635c7c0eaa7e153b1b3975d1452b2744c0bcf19aa7b9f28f67d089
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4e1b5e181c16d00cdb7051f6d152b8268b0e019a42c57fe7aeae475a83ec571d
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVA, Spring 2021, Q2, pp. 11-12, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVA, Spring 2021, Q2, pp. 8-12, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVA Spring 21 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfva-2021s-q2.md
 ---
@@ -54,20 +57,6 @@ Describe challenges you may face in the valuation of Northern Insurance Company'
 - Group administration practices apply even to groups that, for valuation purposes, behave like individual business. As a result, policy data and valuation systems may not be readily available for the actuary's valuation purposes. Moreover, while the seriatim valuation basis of the future claims liability is well accepted for some coverage (e.g., paid-up life and creditor insurance), it is not common practice for others like association group business.
 - If refund accounting applies in such cases, the refund accounting rules may not include a future claim liability of this nature. This may complicate the actuary's valuation of the liability for future experience rating refunds.
 
-Employer A has an experience rating refund (ERR) provision in its contract. The future experience of Employer A through the end of its rate guarantee period is projected as follows:
-
-- Premium: \$1,000,000
-- Expense Premium: \$300,000
-- Profit Charges: \$10,000
-- Policy Holder Liabilities on New Claims: \$600,000
-- Interest Credited: \$10,000
-- Interest Required on Existing Policyholder Liabilities: \$15,000
-- Policyholder Margin on Existing Claim Liabilities: \$3,000
-- Policyholder Margin on New Claim Liabilities: \$6,00
-- Policyholder Valuation Expense: \$10,000
-- Claims Administration Charges: \$20,000
-- Discount Rate: 0%
-
 ### Examiner Report
 
 The focus of the entire question was on the material from the CIA Educational Note – Valuation of Group Life and Health Policy Liabilities. Questions were based on different sections which tested the candidates understanding of valuation challenges, experience rating refunds, and reserve adequacy.
@@ -95,8 +84,6 @@ Employer A has an experience rating refund (ERR) provision in its contract. The 
 Calculate the future ERR liability for Employer A. Show your work.
 
 ### Explanation
-
-Calculate the future ERR liability for Employer A. Show your work. Describe potential concerns regarding your use of this data.
 
 The future experience rating refund (ERR) liability is calculated by summing the present value of the following:
 
@@ -130,16 +117,6 @@ The future experience rating refund (ERR) liability is calculated by summing the
 = \$3,000 + \$6,000 + \$10,000 - \$15,000 + \$10,000 - \$20,000 +\$1,000,000 -
 
 \$300,000 - \$10,000 - \$600,000 = \$84,000
-
-Employer B has been a policyholder for several years. You are given the following information on Employer B's claim reserve development during 2020. Amounts are in thousands of dollars.
-
-| Claim Duration | Reserve at 1 Jan 2020 | Actual Claim Payments | Valuation Interest Amount | Reserve at 31 Dec 2020 |
-|---|---|---|---|---|
-| 5+ | 300 | 50 | 10.0 | 260 |
-| 4 | 140 | 25 | 4.6 | 130 |
-| 3 | 180 | 20 | 6.4 | 160 |
-| 2 | 230 | 50 | 7.2 | 190 |
-| 1 | 300 | 65 | 9.4 | 240 |
 
 ### Examiner Report
 

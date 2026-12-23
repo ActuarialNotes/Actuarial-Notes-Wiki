@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Workers+Compensation+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d067e8c3910457df0d854d082b779136a15a65eee969d865e729cc52aa415783
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0a9e175a2430fcd2d5590b8854c093e0de291802e0a38db318ac9b138c5cf596
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2023, Q6, pp. 118-119, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2023, Q6, pp. 215-219, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Spring 23 #6, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023s-q6.md
@@ -70,7 +73,7 @@ Justify whether the situation described above would be considered an eligible AD
 
 Toronto Professional Firefighters' Association v. Toronto (City), (2007) 223 O.A.C. 146 (DC)
 
-- Firefighter developed cancer, which arbitrator considered an illness, but Ontario Superior Court of Justice overturned arbitrator decision Firefighter not entitled to AD&D benefits
+- Firefighter developed cancer, which arbitrator considered an illness, but Ontario Superior Court of Justice overturned arbitrator decision. Firefighter not entitled to AD&D benefits
 - Court found that the cancer was due to multiple exposures to toxic substances over the course of the Firefighter's career
 - Court ruled his death was caused by unexpected events causing exposure to toxins while performing his duties as a firefighter. He did not intend or expect to expose himself to the toxins, so the court considered the circumstances accidental. This sentiment could be argued for Company XYZ's case.
 
@@ -117,8 +120,6 @@ Pertaining to this specific situation:
 (ii) Describe the responsibilities of the first carrier.
 
 (iii) Calculate the amount reimbursed by each plan. State any assumptions and show your work.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

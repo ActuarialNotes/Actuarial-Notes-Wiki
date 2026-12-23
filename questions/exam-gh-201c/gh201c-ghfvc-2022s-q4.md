@@ -14,13 +14,17 @@ wiki_link:
   - Concepts/Claims+Processing+Changes
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:708a293548736bdae150fc642d91ed7191b1eb2082523807bb39be90ae278004
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a3133c09500f09f72d7e582d3f27456b98e6b80575500cce5fa696bbf32da5ae
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Spring 2022, Q4, pp. 28-29, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Spring 2022, Q4, pp. 37-40, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVC Spring 22 #4, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "FASB, Accounting Standards Update No. 2018-12, Targeted Improvements to the Accounting for Long-Duration Contracts, p. 2, sha256:bf0f479fa68098b0ea9fffa32854a174da74c15c378fb1cd32698cdef3165c4d — https://storage.fasb.org/ASU%202018-12.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022s-q4.md
 ---
@@ -127,8 +131,6 @@ Many candidates identified that a lice outbreak would not affect accident claims
 ## Part e (2 points)
 
 Compare and contrast how this outbreak affects the reserves held for the ACA and Accident blocks of business.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

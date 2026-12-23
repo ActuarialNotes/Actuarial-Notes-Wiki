@@ -11,14 +11,17 @@ session: Spring
 wiki_link:
   - Concepts/Group+Health+Insurance
   - Concepts/Pharmacy+Benefit
-points: 3
+points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c3995bd7114f53a77825ecd69394eb6dc55c6b4f43ee5e3bc165d2a71af298c5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1f3318f9151d8d1d244d800a0be3c03ddebd2c2a2d32e46ee1d56bdae187a4f4
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q6, pp. 126-128, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q6, pp. 230-235, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 24 #6, GH VRC Spring 24 #6 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q6.md
@@ -31,17 +34,20 @@ You are given the latest information on internal and industry pooling mechanisms
 | EP3 Thresholds (per certificate) | 20X1 | 20X2 | 20X3 |
 |---|---|---|---|
 | EP3 Pooling Threshold | \$10,000 | \$10,000 | \$10,000 |
-| Canadian Drug Insurance Pooling Corporation (CDIPC) | | | |
+
+Canadian Drug Insurance Pooling Corporation (CDIPC)
+
 | | 20X1 | 20X2 | 20X3 |
+|---|---|---|---|
 | Initial Threshold | \$65,000 | \$65,000 | \$65,000 |
 | Ongoing Threshold | \$32,500 | \$32,500 | \$32,500 |
 | Coinsurance (amount pooled) | 85% | 85% | 85% |
 | Maximum Pooled Amount | \$500,000 | \$500,000 | \$500,000 |
-| Quebec Drug Insurance Pooling Corporation (QDIPC) – 20X3 | | | |
-| Size of Group (number of certificates) | Pooling threshold | Annual | Annual |
-| | | factor | factor - |
-| | | - Without | With |
-| | | dependants | dependants |
+
+Quebec Drug Insurance Pooling Corporation (QDIPC) – 20X3
+
+| Size of Group (number of certificates) | Pooling threshold | Annual factor - Without dependants | Annual factor - With dependants |
+|---|---|---|---|
 | Fewer than 25 | \$10,000 | \$276 | \$771 |
 | Between 25 and 49 | \$18,000 | \$188 | \$527 |
 | Between 50 and 124 | \$32,500 | \$100 | \$339 |
@@ -76,9 +82,7 @@ Describe the rationale for the creation of the following industry pooling progra
 
 (i) QDIPC
 
-(ii) LEARNING OBJECTIVE 3
-
-CDIPC
+(ii) CDIPC
 
 ### Explanation
 
@@ -100,21 +104,23 @@ CDIPC
 
 Many candidates had difficulties describing the rationale, specifically that drugs should be affordable for Quebec residents. Also, the financial implication was not well understood by most candidates.
 
-## Part c
+## Part c (3 points)
 
-LEARNING OBJECTIVE 3 AND 4 (3 points) Summarize QDIPC and CDIPC with respect to:
+Summarize QDIPC and CDIPC with respect to:
 
-(vi) Participation of insurers
+(i) Participation of insurers
 
-(vii) Covered plans
+(ii) Covered plans
 
-(viii) Pooling thresholds
+(iii) Pooling thresholds
 
-(ix) Sharing of pooled claims among participating insurers
+(iv) Sharing of pooled claims among participating insurers
 
-(x) Pricing of groups within a participating insurer
+(v) Pricing of groups within a participating insurer
 
 ### Explanation
+
+(i)
 
 - QDIPC – Participation is mandatory
 - CDIPC – Open to participation from any company in Canada that is a member, or is eligible to be member, of the CLHIA
@@ -127,23 +133,23 @@ LEARNING OBJECTIVE 3 AND 4 (3 points) Summarize QDIPC and CDIPC with respect to:
 (iii)
 
 - QDIPC
-- Per certificate
-- The pooling thresholds vary by group size where the number of certificates is calculated considering participants in all provinces, but only claims incurred for Quebec residents are subject to pooling.
+  - Per certificate
+  - The pooling thresholds vary by group size where the number of certificates is calculated considering participants in all provinces, but only claims incurred for Quebec residents are subject to pooling.
 - CDIPC
-- Per certificate (family)
-- To quality, the certificate must exceed \$65,000 (Initial threshold) for at least two consecutive years
-- In year 2 and in each subsequent year where the drug certificate exceeds \$32,500 (ongoing threshold), the amount over 32,500 will be pooled.
+  - Per certificate (family)
+  - To quality, the certificate must exceed \$65,000 (Initial threshold) for at least two consecutive years
+  - In year 2 and in each subsequent year where the drug certificate exceeds \$32,500 (ongoing threshold), the amount over 32,500 will be pooled.
 
 (iv)
 
 - QDIPC
-- A formula using cumulative strata is used. With this formula, claims below \$18,000 (in 2016) are pooled only among groups with fewer than 50 certificates. On the other hand, claims between \$18,000 and \$32,500 are pooled among the first strata (fewer than 50 and 50 to 124 certificates) while claims above \$115,000 are pooled among all strata in 2016, except the last one (3,000 certificates or more).
+  - A formula using cumulative strata is used. With this formula, claims below \$18,000 (in 2016) are pooled only among groups with fewer than 50 certificates. On the other hand, claims between \$18,000 and \$32,500 are pooled among the first strata (fewer than 50 and 50 to 124 certificates) while claims above \$115,000 are pooled among all strata in 2016, except the last one (3,000 certificates or more).
 - CDIPC
-- Three industry pools are proposed based on differences in provincial drug programs.
-- Pool 1 – Alberta + Ontario + Maritimes + Territories
-- Pool 2 – Resident of Quebec
-- Pool 3 – BC + Manitoba + Saskatchewan
-- The total pooled drugs claims will be shared by all participating insurers based on their market share of total paid drug claims for all insured business in applicable provinces.
+  - Three industry pools are proposed based on differences in provincial drug programs.
+    - Pool 1 – Alberta + Ontario + Maritimes + Territories
+    - Pool 2 – Resident of Quebec
+    - Pool 3 – BC + Manitoba + Saskatchewan
+  - The total pooled drugs claims will be shared by all participating insurers based on their market share of total paid drug claims for all insured business in applicable provinces.
 
 (v)
 
@@ -152,13 +158,13 @@ LEARNING OBJECTIVE 3 AND 4 (3 points) Summarize QDIPC and CDIPC with respect to:
 - CDIPC
   - Carriers can have multiple EP3 solutions for different market segments if they choose.
   - Participating insures must place all large drug claims in an EP3 pool.
-- Individual participating insurers can set premiums based on the experience of the entire EP3 pool, or based on any non-client level experience data.
-- All other aspects of the EP3 can be customized by each participating insurer including:
-  - Pricing
-  - the pooling threshold (must be &lt;= ongoing only)
-  - whether the pooling is done at the individual or certificate level
-  - requiring co-payments or deductibles (subject to a cap of \$1,100 for deductibles)
-  - formulary design.
+  - Individual participating insurers can set premiums based on the experience of the entire EP3 pool, or based on any non-client level experience data.
+  - All other aspects of the EP3 can be customized by each participating insurer including:
+    - Pricing
+    - the pooling threshold (must be <= ongoing only)
+    - whether the pooling is done at the individual or certificate level
+    - requiring co-payments or deductibles (subject to a cap of \$1,100 for deductibles)
+    - formulary design.
 
 ### Examiner Report
 
@@ -171,7 +177,7 @@ Candidates had difficulties identifying the following differences:
 
 Candidates did not need to list the exact number for each QDIPC strata to get the full credits. Candidates have not been penalized if their answer were based on the 2016 QDIPC protection levels, i.e. from the source material and as illustrated in the solution below, or the ones applicable for the year 2023, as provided in the question. Same logic were applied for the initial and ongoing threshold for CDIPC, i.e. candidates have not been penalized if they use the one from the source material or the ones applicable for the year 2023, as provided in the question.
 
-## Part d
+## Part d (2 points)
 
 You are given the following drug claim amounts for XYZ, a small client of ABC, having 6 employees all located in Nova Scotia:
 
@@ -187,19 +193,19 @@ You are given the following drug claim amounts for XYZ, a small client of ABC, h
 | 5 | Child | \$400 | \$200 | \$500 |
 | 6 | Employee | \$125,000 | \$130,000 | \$0 |
 
-LEARNING OBJECTIVE 3 AND 4 (2 points) Calculate the claim amounts for 20X3 assumed by:
+Calculate the claim amounts for 20X3 assumed by:
 
-(iv) Industry pooling mechanisms
+(i) Industry pooling mechanisms
 
-(v) XYZ
+(ii) XYZ
 
-(vi) ABC
+(iii) ABC
+
+State any assumptions and show your work.
 
 ### Explanation
 
 From the SOA's solutions workbook, tab *GH VRC Spring 24 #6 SOLUTION*:
-
-(d)
 
 | Cert | 202X | 202X+1 | 202X+2 | CDIPC | XYZ | ABC |
 |---|---|---|---|---|---|---|
@@ -215,17 +221,13 @@ From the SOA's solutions workbook, tab *GH VRC Spring 24 #6 SOLUTION*:
 
 Many candidates did break down the numbers into the required buckets but did not fill in the amounts correctly.
 
-## Part e
+## Part e (1 point)
 
-State any assumptions and show your work.
-
-LEARNING OBJECTIVE 3 AND 4 (1 point) Calculate the claim amounts in (d) assuming that this group's employees were located in Quebec. State any assumptions and show your work.
+Calculate the claim amounts in (d) assuming that this group's employees were located in Quebec. State any assumptions and show your work.
 
 ### Explanation
 
 From the SOA's solutions workbook, tab *GH VRC Spring 24 #6 SOLUTION*:
-
-(e)
 
 | Cert | 202X | 202X+1 | 202X+2 | QDIPC | Free amount | CDIPC | XYZ | ABC |
 |---|---|---|---|---|---|---|---|---|
@@ -241,9 +243,9 @@ From the SOA's solutions workbook, tab *GH VRC Spring 24 #6 SOLUTION*:
 
 Many candidates did break down the numbers into the required buckets but did not fill in the amounts correctly.
 
-## Part f
+## Part f (1 point)
 
-LEARNING OBJECTIVE 3 AND 4 (1 point) Propose a change to the CDIPC pooling program that will help to further preserve the viability and affordability of employers' drug programs. Justify your answer.
+Propose a change to the CDIPC pooling program that will help to further preserve the viability and affordability of employers' drug programs. Justify your answer.
 
 ### Explanation
 

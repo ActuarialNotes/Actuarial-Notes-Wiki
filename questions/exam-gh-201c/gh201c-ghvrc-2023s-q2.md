@@ -16,13 +16,17 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 11
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5ba350d92a7569cfe2786e701b0f1afa66edb4e8cc39ce1d6791ef75f17b06fb
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:31aad9cb31237189a24902841c83f5a852d3a6c1bc13fcb557aaccc7c3a03f48
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2023, Q2, pp. 157-158, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2023, Q2, pp. 285-290, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 23 #2, GH VRC Spring 23 #2 DATA Case#1, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q11(b) and (e), pp. 281-284, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+  open_findings: 4
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023s-q2.md
 ---
@@ -93,13 +97,43 @@ Naming at least four of the items below with an accurate description of each was
 
 One of ABC's cost control methods is to make sure plan members apply for government assistance where possible. You have been provided with three different cases related to specific employees.
 
-Case #1 – The Excel spreadsheet provides information on Nancy, an employee of the
-
-Toronto office:
+Case #1 – The Excel spreadsheet provides information on Nancy, an employee of the Toronto office:
 
 (i) Assess if Nancy's family is eligible for reimbursement under any of the public plans in Ontario. Justify your answer.
 
 (ii) Calculate the claim amounts paid by ABC, the Ontario public plans and Nancy's family from August 2022 to July 2023. State any assumptions and show your work.
+
+Nancy's family: Nancy (employee) has a net income of \$55,000 and her spouse Leo \$65,000. Their child Nick was born on March 21, 2008.
+
+- All claims are covered on the provincial drug formulary and ABC's drug formulary.
+- Eligible costs under both the public and the private plan are the same as the submitted costs.
+
+Nick's drug claims:
+
+| Date incurred | Amount claimed |
+|---|---|
+| August 15, 2022 | \$1,500 |
+| September 30, 2022 | \$1,500 |
+| October 2, 2022 | \$1,200 |
+| October 31, 2022 | \$1,500 |
+| November 30, 2022 | \$1,500 |
+| December 31, 2022 | \$1,500 |
+| January 15, 2021 | \$320 |
+| January 31, 2023 | \$1,500 |
+| February 28, 2023 | \$1,500 |
+| March 31, 2023 | \$1,500 |
+| April 30, 2023 | \$1,500 |
+| May 31, 2023 | \$1,500 |
+| June 30, 2023 | \$1,500 |
+| July 31, 2023 | \$1,500 |
+
+Gas Plus drug plan in Ontario: 80% coinsurance, a \$4,000 plan maximum and a benefit year from August to July.
+
+| Ontario public programs | Deductible per prescription | Annual deductible |
+|---|---|---|
+| Trillium Drug Program (TDP) | \$2 | 4% of net household income |
+| Ontario Drug Benefit (ODB) Program, all others except TDP recipients | \$6.11 | \$100 |
+| OHIP+: Children and Youth Pharmacare | n/a | n/a |
 
 ### Explanation
 
@@ -132,9 +166,7 @@ Several candidates correctly identified that Nancy's family was eligible for TDP
 
 ## Part d (3 points)
 
-Case #2 – The Excel spreadsheet provides information on John, a single employee of the
-
-Vancouver office:
+Case #2 – The Excel spreadsheet provides information on John, a single employee of the Vancouver office:
 
 Calculate the difference in paid amount in 2023 by BC Pharmacare, ABC and John if John uses Remicade or Inflectra for all of 2023. State any assumptions and show your work.
 
@@ -184,8 +216,6 @@ Case #3 – The Excel spreadsheet provides information on Kevin, a disabled empl
 
 (ii) Calculate the net monthly disability benefit that Kevin will receive from ABC if he is approved for CPP. State any assumptions and show your work.
 
-The Excel spreadsheet has additional data and information applicable to this question.
-
 ### Explanation
 
 Step 1: Calculating the adjusted average pensionable earnings (2019-2023)
@@ -221,6 +251,9 @@ Step 5: CPP for Kevin is equal to a flat-rate pension plus an earnings-related c
 Step 6: Calculate ABC's net monthly disability benefit.
 
 - \$2,146.46 = Min (\$5,000 ; 66.67% x \$65,000 / 12) - CPP disability benefit of \$1,464.83.
+
+> [!note] Editor's note
+> The answer leaves out (i). To qualify, a person must have a severe and prolonged disability and have contributed in four of the last six years, or in three of the last six with at least 25 years of contributions. In (ii), the 33.33% rate applies only to contributions since 2019 and builds up over time. At the base rate of 25%, the CPP benefit is \$1,299.54 and ABC pays \$2,311.75, before a small addition for the enhancement.
 
 ### Examiner Report
 

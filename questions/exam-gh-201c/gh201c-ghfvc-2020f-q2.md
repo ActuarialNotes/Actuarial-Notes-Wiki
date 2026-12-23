@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Contractual+Service+Margin
 points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b7376d05975fdeb49ff37307d9c2398f549bf3223430b7dbc58bbc8525517cdc
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:36ed74ae4c8b6177c9ecad42ad8f44114bb6ef8827b3a6256ffda80c1dc069d5
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2020, Q2, pp. 44-46, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2020, Q2, pp. 74-80, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2020f-q2.md
 ---
@@ -173,9 +175,7 @@ State any assumptions and show your work.
 | Probability of Survival (tpx) | 100% | 95% | 90% | 86% |
 | (A) Current service (CUt) | 703,500 | 668,325 | 634,909 | 603,163 |
 | (B) Current + future service | 2,912,069 | 2,208,569 | 1,540,244 | 905,335 |
-| CSM amortization factor | | | | |
-| | 24.2% | 30.3% | 41.2% | 66.6% |
-| [(A)/(B)] | | | | |
+| CSM amortization factor [(A)/(B)] | 24.2% | 30.3% | 41.2% | 66.6% |
 | Opening CSM | 225,000 | 170,644 | 119,006 | 69,950 |
 | Insurance finance expense | 0 | 0 | 0 | 0 |
 | CSM amortized | 54,356 | 51,638 | 49,056 | 46,603 |
@@ -187,9 +187,7 @@ State any assumptions and show your work.
 | Probability of Survival (tpx) | 81% | 77% | 74% | 70% |
 | (A) Current service (CUt) | 81,451 | 77,378 | 73,509 | 69,834 |
 | (B) Current + future service | 302,172 | 220,721 | 143,343 | 69,834 |
-| CSM amortization factor | | | | |
-| | 27.0% | 35.1% | 51.3% | 100.0% |
-| [(A)/(B)] | | | | |
+| CSM amortization factor [(A)/(B)] | 27.0% | 35.1% | 51.3% | 100.0% |
 | Opening CSM | 23,347 | 17,054 | 11,075 | 5,396 |
 | Insurance finance expense | 0 | 0 | 0 | 0 |
 | CSM amortized | 6,293 | 5,979 | 5,680 | 5,396 |
@@ -209,9 +207,7 @@ State any assumptions and show your work.
 | Probability of Survival (tpx) | 100% | 95% | 90% | 86% |
 | (A) Current service (CUt) | 1,175,000 | 1,175,000 | 1,175,000 | 1,175,000 |
 | (B) Current + future service | 8,700,000 | 7,525,000 | 6,350,000 | 5,175,000 |
-| CSM amortization factor | | | | |
-| | 13.5% | 15.6% | 18.5% | 22.7% |
-| [(A)/(B)] | | | | |
+| CSM amortization factor [(A)/(B)] | 13.5% | 15.6% | 18.5% | 22.7% |
 | Opening CSM | 225,000 | 194,612 | 164,224 | 133,836 |
 | Insurance finance expense | 0 | 0 | 0 | 0 |
 | CSM amortized | 30,388 | 30,388 | 30,388 | 30,388 |
@@ -223,9 +219,7 @@ State any assumptions and show your work.
 | Probability of Survival (tpx) | 81% | 77% | 74% | 70% |
 | (A) Current service (CUt) | 1,000,000 | 1,000,000 | 1,000,000 | 1,000,000 |
 | (B) Current + future service | 4,000,000 | 3,000,000 | 2,000,000 | 1,000,000 |
-| CSM amortization factor | | | | |
-| | 25.0% | 33.3% | 50.0% | 100.0% |
-| [(A)/(B)] | | | | |
+| CSM amortization factor [(A)/(B)] | 25.0% | 33.3% | 50.0% | 100.0% |
 | Opening CSM | 103,448 | 77,586 | 51,724 | 25,862 |
 | Insurance finance expense | 0 | 0 | 0 | 0 |
 | CSM amortized | 25,862 | 25,862 | 25,862 | 25,862 |

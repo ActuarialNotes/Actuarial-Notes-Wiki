@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 13
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9a0556356872955e3e1f5fa2e8eab8ab154b59af8e9657a3f9d6197d44814dd5
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:df607b9f657d8eae93e9b46c60da1d94142c2fee9a6024860fae95eb12d1ee82
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2024, Q6, pp. 82-84, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2024, Q6, pp. 156-160, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 24 #6, GH VRC Fall 24 #6 DATA, GH VRC Fall 24 #6 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 3
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024f-q6.md
 ---
@@ -40,7 +43,19 @@ iii. Describe how each "building block" under the GMA compares to the Canadian A
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+(i) The CSM represents the unearned profit from a group of insurance contracts. At contract inception, if the FCF including all cash flows of the contract (i.e., including acquisition expenses and all premiums) is less than zero, the CSM is established to offset that negative amount so there is no front-ending of profit. The CSM is then released into income as insurance contract services are provided.
+
+(ii) Three building blocks:
+
+- The estimated future cash flows laying within the boundary of the contract, based on the "expected value (i.e., the probability-weighted mean) of the full range of possible outcomes" and reflecting "conditions existing at the measurement date" (that is, there is no lock-in of assumptions).
+- The impact of discounting for the time value of money.
+- Risk adjustment to reflect "the compensation that the entity requires for bearing the uncertainty about the amount and timing of the cash flows".
+
+(iii) General Measurement Approach (GMA) vs CALM:
+
+- Present value of future cash flows: Conceptually, this is similar to the current CIA liability PfADs. Projected cashflows may be different under IFRS17 due to level of aggregation, contract boundary, and the concept of probability weighted cashflows.
+- Risk adjustment for non-financial risk: Conceptually, this is similar to current CIA PfADs for non-economic risk. Under IFRS17 there are no asset related MfADs, such as asset default, investment expenses, or reinvestment risk (C3). Diversification of risks may be viewed differently.
+- Contractual service margin (CSM): CSM is a new concept versus current CIA standards, which allow front-ending of profit at issue.
 
 ### Examiner Report
 
@@ -59,9 +74,47 @@ XYZ's term life block of business will be assessed using the GMA.
 
 Calculate the components of the liability on initial recognition as of January 1, 2023. State any assumptions and show your work.
 
+2023 term life business, in \$ million CAD:
+
+| Year | Sum insured | Expected premiums | Expected claims |
+|---|---|---|---|
+| 2023 | 151 | 45 | 1 |
+| 2024 | 121 | 36 | 15 |
+| 2025 | 100 | 30 | 18 |
+| 2026 | 95 | 29 | 25 |
+| 2027 | 87 | 26 | 30 |
+| 2028 | 85 | 26 | 30 |
+| 2029 | 75 | 23 | 26 |
+| 2030 | 63 | 19 | 34 |
+| 2031 | 50 | 15 | 22 |
+| 2032 | 21 | 6 | 10 |
+
+| Valuation assumption | Value |
+|---|---|
+| 2023 discount rate | 4.50% |
+| Commissions | 5% of premium |
+| Mortality risk adjustment | 1.50% of sum insured |
+| Asset earned rate | 5.50% |
+| Acquisition expense | None |
+
+Premiums are assumed to be paid at the beginning of each year, and claims at the end of each year.
+
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+In \$ million:
+
+| Component | Amount |
+|---|---|
+| PV Premiums | 221.2091 |
+| PV Claims | -162.7977 |
+| PV Commissions | -11.0605 |
+| PV Risk Adjustment CFs | -11.0393 |
+| **CSM at initial recognition** | **36.3117** |
+| Liability on Initial Recognition | 0 |
+
+The opening balances are BEL -47.3510, risk adjustment 11.0393 and CSM 36.3117.
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
 
 ### Examiner Report
 
@@ -73,7 +126,22 @@ Construct the CSM Amortization Schedule for years 2023 to 2032. State any assump
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+Assume total sum insured used as coverage units. As this is a 2023 cohort, the 2023 interest rate is used, the CSM locked-in rate. In \$ million:
+
+| Year | Coverage units | Amortization | CSM beginning of year | Interest | CSM amortization | CSM end of year |
+|---|---|---|---|---|---|---|
+| 2023 | 151 | 17.81% | 36.31 | 1.63 | -6.76 | 31.19 |
+| 2024 | 121 | 17.36% | 31.19 | 1.40 | -5.66 | 26.93 |
+| 2025 | 100 | 17.36% | 26.93 | 1.21 | -4.89 | 23.26 |
+| 2026 | 95 | 19.96% | 23.26 | 1.05 | -4.85 | 19.46 |
+| 2027 | 87 | 22.83% | 19.46 | 0.88 | -4.64 | 15.69 |
+| 2028 | 85 | 28.91% | 15.69 | 0.71 | -4.74 | 11.65 |
+| 2029 | 75 | 35.89% | 11.65 | 0.52 | -4.37 | 7.81 |
+| 2030 | 63 | 47.01% | 7.81 | 0.35 | -3.84 | 4.32 |
+| 2031 | 50 | 70.42% | 4.32 | 0.19 | -3.18 | 1.34 |
+| 2032 | 21 | 100.00% | 1.34 | 0.06 | -1.40 | 0.00 |
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
 
 ### Examiner Report
 
@@ -85,7 +153,16 @@ Calculate the components of the Insurance Financial Expense for the year 2023. S
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+In \$ million:
+
+| Component | Calculation | Amount |
+|---|---|---|
+| IFE on Best Estimate Liabilities | (-47.3510 + 45 - 2.25) x 4.5% | -0.2070 |
+| IFE on Risk Adjustment | 11.0393 x 4.5% | 0.4968 |
+| IFE on Contractual Service Margin | 36.3117 x 4.5% | 1.6340 |
+| **Insurance Finance Expense** |  | **1.9238** |
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
 
 ### Examiner Report
 
@@ -97,7 +174,33 @@ Construct the Statement of Expected Profit or Loss for the year 2023. State any 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+Expected profit or loss for 2023, in \$ million:
+
+| Item | Amount |
+|---|---|
+| **Insurance Service Revenue** |  |
+| Release of CSM | 6.7569 |
+| Release of Risk Adjustment | 2.2650 |
+| Expected Claims | 1.0000 |
+| Expected Expenses | 2.2500 |
+| Recovery of Acquisition Cash Flows | 0.0000 |
+| **Insurance Service Revenue** | **12.2719** |
+| **Insurance Service Expense** |  |
+| Claims Incurred | 1.0000 |
+| Expenses Incurred | 2.2500 |
+| Amortization of Acquisition Cash Flows | 0.0000 |
+| **Insurance Service Expense** | **3.2500** |
+| Other expenses | 0.0000 |
+| **Financial Gain/Loss** |  |
+| Investment Income | 2.2963 |
+| Insurance Financial Expense | -1.9238 |
+| **Financial Gain/Loss** | **0.3725** |
+| **Expected Profit or Loss** | **9.3944** |
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+
+> [!note] Editor's note
+> Claims are paid at the end of the year, so the whole \$42.75 million of premium less commission earns 5.5%. That is \$2.3513 million, and the profit is \$9.4494 million, not \$9.3944 million.
 
 ### Examiner Report
 
@@ -129,10 +232,6 @@ Most candidates did well in recalling this information. Not all the points below
 ## Part g (2 points)
 
 Recommend portfolios XYZ should include in their 2024 accounting disclosure according to IFRS 17. Justify your response.
-
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024f-q6-1.png)
-
-Exam GH 201-C
 
 ### Explanation
 

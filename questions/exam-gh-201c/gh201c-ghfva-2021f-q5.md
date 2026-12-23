@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Trend
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2e5531f162a33587c0998aa1ab20731aa97c136bc508d26a60fb384b34912ebc
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ae0d5b065cb9039698b567d69d313dddfe48b73b65d60f9f5b9b553a1ed3d6d0
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVA, Fall 2021, Q5, p. 20, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVA, Fall 2021, Q5, pp. 25-27, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVA Fall 21 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfva-2021f-q5.md
 ---
@@ -43,14 +46,10 @@ You are given the following:
 
 ## Part a (4 points)
 
-Calculate the incurred but not reported (IBNR) reserve as of September 30, Year 4. Show your work.
-
-### Explanation
-
-4. Show your work.
-
-| Incurred Date Sep-Year 3 | (A) Paid Through Dec \$1,871,000 \$2,298,000 | (B) Paid 4th qtr Year 4 | (C) = (A) - (B) Paid thru Sep Year 4 | Sep-Year 3 | (D) Cumulative | (E) CF 100% 100% | (F) = (C) / (E) Calculate Ultimate | (G) = (F) - (C) Reserve |
+Calculate the incurred but not reported (IBNR) reserve as of September 30, Year | Incurred date | (A) Paid through Dec | (B) Paid 4th qtr Year 4 | (C) = (A) - (B) Paid thru Sep Year 4 | Lag | (D) Sep-Year 3 cumulative | (E) CF | (F) = (C) / (E) Calculate ultimate | (G) = (F) - (C) Reserve |
 |---|---|---|---|---|---|---|---|---|
+| Aug-Year 3 | \$1,871,000 | | | | | 100% | | |
+| Sep-Year 3 | \$2,298,000 | | | | | 100% | | |
 | Oct-Year 3 | \$2,185,000 | \$0 | \$2,185,000 | Lag 12 | \$2,298,000 | 100.0% | \$2,185,000 | \$0 |
 | Nov-Year 3 | \$2,436,000 | \$4,000 | \$2,432,000 | Lag 11 | \$2,293,000 | 99.8% | \$2,437,303 | \$5,303 |
 | Dec-Year 3 | \$1,782,000 | \$13,000 | \$1,769,000 | Lag 10 | \$2,289,000 | 99.6% | \$1,775,955 | \$6,955 |
@@ -94,8 +93,10 @@ Calculate the difference between the original reserve and the revised reserve fr
 
 ### Explanation
 
-| Lag 17 Lag 16 | Aug-Year 3 Sep-Year 3 | (H) Paid Thru Dec - Year 4 \$1,871,000 \$2,298,000 | (I) Lag factors from part a 100.0% 100.0% | (J) = (A) / (E) Revised Ultimate | (K) = (J) - (H) Reserve as of 12/31/Year 4 | (L) 4th Qtr Payments | (M) = (K) + (L) Run-out Reserve | (N) = (G) Original Reserve |
+| Lag | Incurred date | (H) Paid thru Dec - Year 4 | (I) Lag factors from part a | (J) = (A) / (E) Revised ultimate | (K) = (J) - (H) Reserve as of 12/31/Year 4 | (L) 4th qtr payments | (M) = (K) + (L) Run-out reserve | (N) = (G) Original reserve |
 |---|---|---|---|---|---|---|---|---|
+| Lag 17 | Aug-Year 3 | \$1,871,000 | 100.0% | | | | | |
+| Lag 16 | Sep-Year 3 | \$2,298,000 | 100.0% | | | | | |
 | Lag 15 | Oct-Year 3 | \$2,185,000 | 100.0% | \$2,185,000 | \$0 | \$0 | \$0 | \$0 |
 | Lag 14 | Nov-Year 3 | \$2,436,000 | 100.0% | \$2,436,000 | \$0 | \$4,000 | \$4,000 | \$5,303 |
 | Lag 13 | Dec-Year 3 | \$1,782,000 | 100.0% | \$1,782,000 | \$0 | \$13,000 | \$13,000 | \$6,955 |

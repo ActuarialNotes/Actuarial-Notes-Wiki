@@ -15,13 +15,17 @@ wiki_link:
   - Concepts/Insurance+Regulation
 points: 9
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a3cf07a87c9bec9b5d530520a298e03133518092bd5669d16cdf5ea583837b61
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8d6df6a052db83be241392282449c2921e28e35a8d8134bea5f2e41e77ae1505
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q2, pp. 161-163, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q2, pp. 297-303, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Fall 23 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "PMPRB, 2022-23 Departmental Results Report, p. 7, sha256:698ec00fb16e8c36064fd6cb09519e0a15dc0742cc0a670425390e79371d0115 — https://www.canada.ca/content/dam/pmprb-cepmb/documents/transparency/departmental-results-report/2023/PMPRB_2022-23%20DRR_EN_Final.pdf"
+  open_findings: 3
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023f-q2.md
 ---
@@ -80,6 +84,9 @@ List and describe the proposed changes to the Patented Medicines Regulations to 
   - Consider the size of the market: a drug should not be priced at a level that may result in rationing by payers.
   - Consider GDP and GDP per capita: A medicine should not be priced at a level that patients and/or payer cannot afford.
 
+> [!note] Editor's note
+> These changes took effect on July 1, 2022, with a basket of eleven countries instead of the seven listed.
+
 ### Examiner Report
 
 Candidates had to list and briefly describe the proposed changes for full credit. A full description (similar to what is listed below) was not necessary for full credit. Partial credit was given where candidates only listed the proposed changes.
@@ -118,8 +125,11 @@ You are provided with the following:
 - The employee is age 60 and is assumed to retire at 65
 - Other information:
 
-| Monthly cost of biologic Monthly cost of biosimilar Treatment schedule | \$2,500, increasing at 7.00% annually \$1,875, increasing at 6.00% annually One injection on the 1st of every month |
+| Item | Value |
 |---|---|
+| Monthly cost of biologic | \$2,500, increasing at 7.00% annually |
+| Monthly cost of biosimilar | \$1,875, increasing at 6.00% annually |
+| Treatment schedule | One injection on the 1st of every month |
 | Annual interest rate | 4.00% |
 | Employee salary | \$100,000 |
 | Marginal income tax rate | 35.00% |
@@ -163,8 +173,6 @@ Recommend whether Company ABC should implement either of the below changes. Just
 (i) Participating in the insurer's biosimilar program
 
 (ii) Eliminating the employer dental program
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

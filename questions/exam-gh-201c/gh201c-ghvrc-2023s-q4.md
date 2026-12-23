@@ -14,15 +14,18 @@ wiki_link:
   - Concepts/Claim+Reserve
   - Concepts/Actual+vs+Expected+Analysis
   - Concepts/Disability+Income+Insurance
-points: 4
+points: 11
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e8304ba198e5ff9d639de31db87872dcf29b28df3d7728231839100bab3cdc07
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:965e450d984b583e35a1cd50ee1aad4f36c93b126a960819ca0262e0b8737638
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2023, Q4, pp. 34-36, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2023, Q4, pp. 54-59, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Spring 23 #4, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 3
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023s-q4.md
 ---
@@ -106,11 +109,11 @@ Assumptions made:
 
 Candidates did fairly well on this section. Stating the formula and/or a properly labelled table was required for full credit as part of showing work. An assumption on which interest to use was required. Candidates needed to provide a reasonable explanation for their assumption selection.
 
-## Part c
+## Part c (2 points)
 
 As IFRS 17 became effective for the period beginning on January 1st, 2023, XYZ is exploring the different IFRS 17 approaches for the recognition of future revenues on the acquired block of business.
 
-Learning Objective 2 (2 points) Compare and contrast the following approaches for revenue recognition under IFRS 17:
+Compare and contrast the following approaches for revenue recognition under IFRS 17:
 
 (i) Liability for Incurred Claims (LIC) approach
 
@@ -126,6 +129,8 @@ Unique for LIC approach:
 - CMS amortization based on PV of future payments
 - Coverage unit calculated as:
 
+$$CU_t = PV(\text{Annuity Payments})_t \times {}_tp_x$$
+
 Unique for LRC approach
 
 - No coverage for contract holders while in disabled life status
@@ -133,6 +138,8 @@ Unique for LRC approach
 - Considers the insured events as both the uncertain event of the policyholder becoming disabled, and also remaining disabled and eligible to claim.
 - Slower amortization pattern than the LIC approach
 - Coverage unit calculated as:
+
+$$CU_t = (\text{Annualized Annuity Payment})_t \times {}_tp_x$$
 
 Similarities between LIC and LRC approaches:
 
@@ -145,13 +152,15 @@ Similarities between LIC and LRC approaches:
 
 In general, candidates did not score well on this section. Most candidates did not mention any similarities between the two approaches. Not all points listed below was required for full credit.
 
-## Part d
+## Part d (4 points)
 
-Learning Objective 2 (4 points) Construct the CSM amortization schedule as of the valuation date under the following approaches, using Policyholder A as a representative point for the acquired block of business:
+Construct the CSM amortization schedule as of the valuation date under the following approaches, using Policyholder A as a representative point for the acquired block of business:
 
 (i) LIC approach
 
 (ii) LRC approach
+
+State any assumptions and show your work.
 
 ### Explanation
 
@@ -185,15 +194,16 @@ Learning Objective 2 (4 points) Construct the CSM amortization schedule as of th
 | CSM Amortization | | - | 5,451.54 | 4,581.91 | 3,851.01 | 3,236.69 | 2,720.38 | 2,286.42 | 1,921.69 | 1,615.14 | 1,357.50 | 1,140.95 |
 | EoY CSM | | 25,000.00 | 20,298.46 | 16,325.49 | 12,964.25 | 10,116.49 | 7,699.60 | 5,644.17 | 3,891.80 | 2,393.41 | 1,107.72 | - |
 
+> [!note] Editor's note
+> In (i), the LIC schedule weights by survival twice, because the present values of \$109,991 and so on already include it. Without the second weighting, 27.2% of the CSM, or \$7,011, is released in 2023, not \$10,359.72. LIC still releases the CSM faster than LRC.
+
 ### Examiner Report
 
 Candidates did not score well on this question and had difficulties with the practical application of LIC and LRC in calculations.
 
-## Part e
+## Part e (1 point)
 
-State any assumptions and show your work.
-
-Learning Objective 2 (1 point) Recommend an approach for XYZ for revenue recognition of the acquired block of business. Justify your answer.
+Recommend an approach for XYZ for revenue recognition of the acquired block of business. Justify your answer.
 
 ### Explanation
 
@@ -234,8 +244,6 @@ Only partial credit was awarded for calculating the A/E ratios. For full credit,
 ## Part g (1 point)
 
 Propose questions that XYZ should ask to ABC in order to get a deeper understanding of their 2022 experience study results.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

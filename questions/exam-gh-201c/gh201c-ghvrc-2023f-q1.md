@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1e7092b8ebc99a37ee543015de579515a365d673337bc749f46054165a26c65a
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:654ab7116e4975e0af3174adc38e9691c44970f53d734b9e8206d143daa9eb52
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q1, pp. 37-38, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q1, pp. 60-63, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 23 #1, GH VRC Fall 23 #1 Data Exh 1, GH VRC Fall 23 #1 Data Exh 2, GH VRC Fall 23 #1 Data Exh 3, GH VRC Fall 23 #1 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023f-q1.md
 ---
@@ -36,7 +39,9 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 ### Explanation
 
-(i) Tabular method –
+(i)
+
+**Tabular method –**
 
 Under this method, a reserve is computed for each claim (rather than for the block as a whole), using a table of expected recovery and mortality rates. The actuary projects future benefits expected to be paid to the claimant, and then determines the present value of those benefits, discounting for recovery and mortality (using the tabular rates) as well as for interest.
 
@@ -48,19 +53,21 @@ Under this method, claim department or other qualified personnel are asked to es
 
 This method is generally used for reserves that are easily estimated due to a short lag or run off period. Utilizes historical factor (percent of premium, claims PMPM factor etc.) to project future ultimate claims.
 
-(ii) Tabular method – This method is used for long term products such as long term disability and long term care.
+(ii)
+
+**Tabular method –**
+
+This method is used for long term products such as long term disability and long term care.
 
 **Examiner's method –**
 
 This method can be used for the following types of products:
 
-Short Term Medical Products
+- Short Term Medical Products to estimate very large catastrophic claims.
 
-- to estimate very large catastrophic claims.
+- Short Term Disability and Hospital Income where the present value of amounts not yet due is easily estimated and not particularly impacted by termination rates or other contingencies.
 
-Short Term Disability and Hospital Income
-
-- where the present value of amounts not yet due is easily estimated and not particularly impacted by termination rates or other contingencies. Factor method –
+**Factor method –**
 
 This method is used for Group Life and Medical Products.
 
@@ -134,7 +141,43 @@ Calculate the IBNR as of January 31, 20X2 using your recommendation from (c). Sh
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 23 #1 SOLUTION*.
+Using February as the basis, with lag 12 as ultimate:
+
+| Lag | February cumulative paid | Percent of ultimate |
+|---|---|---|
+| 1 | 2,000 | 19.48% |
+| 2 | 5,250 | 51.14% |
+| 3 | 7,300 | 71.12% |
+| 4 | 8,525 | 83.05% |
+| 5 | 9,125 | 88.89% |
+| 6 | 9,500 | 92.55% |
+| 7 | 9,730 | 94.79% |
+| 8 | 9,940 | 96.83% |
+| 9 | 10,065 | 98.05% |
+| 10 | 10,190 | 99.27% |
+| 11 | 10,215 | 99.51% |
+| 12 | 10,265 | 100.00% |
+
+Ultimate = paid to date / percent of ultimate, and reserve = ultimate - paid to date.
+
+| Incurred month | Paid to date | Percent of ultimate | Ultimate claims | Reserve |
+|---|---|---|---|---|
+| Jan 20X1 | 14,900 | 100.00% | 14,900 | 0 |
+| Feb 20X1 | 10,265 | 100.00% | 10,265 | 0 |
+| Mar 20X1 | 10,445 | 99.51% | 10,496 | 51 |
+| Apr 20X1 | 9,680 | 99.27% | 9,751 | 71 |
+| May 20X1 | 9,695 | 98.05% | 9,888 | 193 |
+| Jun 20X1 | 9,520 | 96.83% | 9,831 | 311 |
+| Jul 20X1 | 9,470 | 94.79% | 9,991 | 521 |
+| Aug 20X1 | 9,365 | 92.55% | 10,119 | 754 |
+| Sep 20X1 | 8,955 | 88.89% | 10,074 | 1,119 |
+| Oct 20X1 | 8,900 | 83.05% | 10,717 | 1,817 |
+| Nov 20X1 | 6,550 | 71.12% | 9,210 | 2,660 |
+| Dec 20X1 | 5,075 | 51.14% | 9,923 | 4,848 |
+| Jan 20X2 | 2,625 | 19.48% | 13,473 | 10,848 |
+| Total |  |  |  | **23,192** |
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 23 #1 SOLUTION*.
 
 ### Examiner Report
 

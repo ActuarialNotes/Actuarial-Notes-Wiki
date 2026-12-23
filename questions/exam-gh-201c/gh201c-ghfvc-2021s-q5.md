@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Long-Term+Insurance+Coverage
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f415f973e2c73a11a57c0904c6184099bd45fdde04f00e6591b98d4daf5357b3
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e4e62ece7ebebafdb31f7156e7313c400c0618ac0eb0dc66949c90d24ad235f3
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Spring 2021, Q5, pp. 50-51, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Spring 2021, Q5, pp. 85-90, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVCC Spring 21 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 3
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021s-q5.md
 ---
@@ -71,6 +74,8 @@ List and describe the components of a SOE analysis to be included under the foll
 
 ### Explanation
 
+Management Actions:
+
 - Changes in price of product
 - Changes in fees or fee structure
 - Changes in asset mix, whether in category of asset, quality of asset, duration, etc.
@@ -116,23 +121,20 @@ First, calculate the expected 2019 results, based on the information found in th
 
 | | Actual 2019 | Budget 2019 |
 |---|---|---|
-| Premium | 7,660 | 7,$660^{1}$ |
-| Other Revenue | 1,542 | 1,$542^{1}$ |
+| Premium | 7,660 | 7,660 (1) |
+| Other Revenue | 1,542 | 1,542 (1) |
 | Operating Revenue | 9,202 | 9,202 |
-| Investment Income | 351 | $546^{3}$ |
-| G/L on Investment | 321 | $0^{4}$ |
+| Investment Income | 351 | 546 (3) |
+| G/L on Investment | 321 | 0 (4) |
 | Total Revenue | 9,874 | 9,748 |
-
-| Benefit | 5,193 | 6,$279^{2}$ |
-|---|---|---|
-| Commissions | 1,149 | 1,$149^{2}$ |
-| Expense | 735 | $623^{2}$ |
-| Premium tax | 153 | $153^{2}$ |
-| Interest Expense | 50 | $45^{3}$ |
-| Amortization | 298 | $287^{3}$ |
+| Benefit | 5,193 | 6,279 (2) |
+| Commissions | 1,149 | 1,149 (2) |
+| Expense | 735 | 623 (2) |
+| Premium tax | 153 | 153 (2) |
+| Interest Expense | 50 | 45 (3) |
+| Amortization | 298 | 287 (3) |
 | Total Expense | 7,578 | 8,536 |
-
-Income before tax 2,296 1,212
+| Income before tax | 2,296 | 1,212 |
 
 Footnotes (information from question):
 

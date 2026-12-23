@@ -13,13 +13,17 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:65a4151ed00fc487f90cfe3b0df57ff7aea5093cf6fc61f7c8d0fcaf1e1ac3e7
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8ce1665b5f2ced225e3029185a17534b577b9cc5f9720da37409d35a9cf1c94e
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2023, Q7, pp. 68-69, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2023, Q7, pp. 123-128, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 23 #7, GH VRC Spring 23 #7 Data, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "OSFI, Life Insurance Capital Adequacy Test 2025, section 6.2, sha256:4953dacbdecc6e2b248447bfe65ebfef59788988c6cb02f905f12eabebd459f5 — https://www.osfi-bsif.gc.ca/sites/default/files/documents/2025-licat-guideline-ligne-directrice-tsav-en.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023s-q7.md
 ---
@@ -74,6 +78,8 @@ List and describe key elements of:
 (ii) LICAT ratios
 
 ### Explanation
+
+(i) FCT
 
 - Development of a base scenario:
   - As stated in the SOP, this would normally be consistent with the insurer's business plan.
@@ -149,9 +155,17 @@ The Excel spreadsheet provides the liability cash flows under various mortality 
 
 Calculate the required capital for the mortality risk component as of December 31, 2022. State any assumptions and show your work.
 
-### Explanation
+Liability cash flows (in thousands) by projected year:
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2023s-q7-2.png)
+| Scenario | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Best estimate assumptions | 11,290 | 11,711 | 11,879 | 12,022 | 12,163 | 12,350 | 12,399 | 12,551 | 12,456 | 12,338 |
+| First-year mortality +25% | 17,686 | 14,928 | 14,336 | 13,719 | 13,093 | 12,496 | 11,902 | 11,177 | 10,422 | 9,674 |
+| First-year mortality +20% | 17,271 | 14,945 | 14,352 | 13,734 | 13,108 | 12,510 | 11,915 | 11,189 | 10,434 | 9,685 |
+| Mortality -15% | 14,364 | 15,062 | 14,465 | 13,842 | 13,211 | 12,609 | 12,009 | 11,277 | 10,516 | 9,761 |
+| First-year mortality +1 per 1,000 | 16,000 | 14,996 | 14,402 | 13,781 | 13,153 | 12,553 | 11,956 | 11,228 | 10,470 | 9,718 |
+
+### Explanation
 
 **Volatility**
 
@@ -163,13 +177,15 @@ Calculate the required capital for the mortality risk component as of December 3
 
 **Trend Risk**
 
-As Mortality Improvement = 0 0
+As Mortality Improvement = 0, Trend Risk = 0
 
 **Catastrophe Risk**
 
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2023s-q7-5.png)
 
-Mortality Risk = 14 745
+**Mortality Risk** = 14 745
+
+$$RC_{mortality} = \sqrt{RC_{vol}^2 + RC_{cat}^2} + RC_{level} + RC_{trend}$$
 
 ### Examiner Report
 

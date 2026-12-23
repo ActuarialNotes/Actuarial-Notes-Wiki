@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Data+Quality
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8f769266b84760a7256bbf993370b6a8f3327253afa9283242c6e2c1dcbfeb2f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fdc4bb5c23a4d949f87011462436b06e11a7885068a5a51162c75301a352eb9c
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q1, pp. 39-40, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q1, pp. 64-69, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Spring 24 #1, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "SOA Exam GH 201-U curated workbook, tabs LO1 Q14 and LO1 A14, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q1.md
@@ -27,7 +31,7 @@ verification:
 
 You work for a company that added small group commercial health business six months ago, and you are responsible for coming up with the hospital claims reserve. You have three years of detailed hospital claim information for large group commercial health business in the same market. You only have total admits and paid hospital claims by month for the small group business.
 
-The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #1*.
+The SOA's GH 201-C workbook prints another question under this one's name. The data for this question are in [its GH 201-U workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO1 Q14*.
 
 ## Part a (3 points)
 
@@ -83,6 +87,24 @@ In the Excel spreadsheet, you are provided information on the hospital claims as
 
 (ii) Recommend the hospital IBNR reserve that you would record at 6/30/20X2. Justify your answer and show your work.
 
+|  | Jan 20X2 | Feb 20X2 | Mar 20X2 | Apr 20X2 | May 20X2 | Jun 20X2 | Total |
+|---|---|---|---|---|---|---|---|
+| Members | 410 | 430 | 480 | 600 | 650 | 675 | 3,245 |
+| Pre-authorized admissions | 2 | 4 | 5 | 4 | 7 | 7 | 29 |
+| Revenue | \$328,000 | \$346,150 | \$388,800 | \$489,000 | \$529,750 | \$573,750 | \$2,655,450 |
+| Physician paid claims | \$104,676 | \$124,546 | \$186,527 | \$235,091 | \$284,077 | \$190,300 | \$1,125,217 |
+| Hospital paid claims | \$64,913 | \$129,879 | \$161,629 | \$128,651 | \$220,025 | \$208,007 | \$913,104 |
+
+The intern's estimate of the small group hospital IBNR at 6/30/20X2:
+
+| Item | Amount |
+|---|---|
+| Cost per admission | \$58,000 |
+| x Average member months | 540.83 |
+| Total incurred claims | \$31,368,333 |
+| - Total paid claims | \$2,038,321 |
+| Hospital IBNR | \$29,330,012 |
+
 ### Explanation
 
 (i)
@@ -127,6 +149,16 @@ Calculate the unpaid claim liabilities as of 8/1/20X2 using a development method
 
 Leveraging the provided claims triangle and enrollment, PMPM claims triangle is calculated.
 
+| Completion factor by run-out | 3-month average | 6-month average | 9-month average |
+|---|---|---|---|
+| 0 months | 0.171 | 0.158 | 0.152 |
+| 1 month | 0.566 | 0.536 | 0.524 |
+| 2 months | 0.741 | 0.714 | 0.704 |
+| 3 months | 0.840 | 0.817 | 0.804 |
+| **Unpaid claim liability** | **\$1,133,159,387** | **\$1,291,548,662** | **\$1,368,079,682** |
+
+The SOA's full working is in [its GH 201-U workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO1 A14*.
+
 ### Examiner Report
 
 Candidates generally were able to do well in this question, however, there are certain ways to organize the data to facilitate the calculations faster. This revolves around the idea of being able to drag formulae as opposed to having to change formulae manually. Candidates were also asked to address the enrollment decline. Candidates were able to use either a PMPM approach prior to deriving completion ratios or a weighted average approach to calculating the average completion ratios. While the PMPM approach doesn't impact the final result (due to each successive incurral month's completion ratio derivation from cumulative claims being based on the same headcount), candidates were required to at least address the enrollment in some way.
@@ -134,8 +166,6 @@ Candidates generally were able to do well in this question, however, there are c
 ## Part d (1 point)
 
 Recommend which completion ratios to use in your final estimate. Justify your answer.
-
-The Excel spreadsheet has additional data and information applicable to this question
 
 ### Explanation
 

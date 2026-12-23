@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Seasonality
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4ba8fbeef460724256cdece636deef30a8a3865d6910ca3c4b35a3113804c141
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a03a0cc3a9854a359409492ec60cc8a911743ee6a4c1020063667efcc428e1bc
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2024, Q1, pp. 41-43, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2024, Q1, pp. 70-73, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 24 #1 DATA, GH VRC Fall 24 #1 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024f-q1.md
 ---
@@ -34,21 +37,23 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 Define the following terms:
 
-(iii) Valuation date
+(i) Valuation date
 
-(iv) Incurral date
+(ii) Incurral date
 
-(v) Reporting date
+(iii) Reporting date
 
-(vi) Reporting lag
+(iv) Reporting lag
 
-(vii) Payment lag
+(v) Payment lag
 
 ### Explanation
 
 Valuation date = the date on which reserves are estimated
 
-Incurral date = the date on which an event either causes a reserve or a liability. Can either be the date of death, disability, medical service, or other insured event. Any claim incurred before the valuation date generates a reserve. Reporting date = the date on which the claim is reported
+Incurral date = the date on which an event either causes a reserve or a liability. Can either be the date of death, disability, medical service, or other insured event. Any claim incurred before the valuation date generates a reserve.
+
+Reporting date = the date on which the claim is reported
 
 Reporting lag = the time between the incurral date and the reporting date
 
@@ -76,18 +81,48 @@ In the Excel spreadsheet, you are provided claim and membership information for 
 
 Calculate the incurred but not reported (IBNR) claims on the emerging small group block as of June 20X2. Show your work.
 
+Large group cumulative paid claims, by months from the incurral month to the paid month (\$000s). Claims do not change after month 4.
+
+| Incurral month | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Jan 20X1 | 50 | 98 | 119 | 122 | 126 |
+| Feb 20X1 | 55 | 58 | 58 | 78 | 87 |
+| Mar 20X1 | 51 | 93 | 114 | 119 | 128 |
+| Apr 20X1 | 52 | 89 | 116 | 121 | 125 |
+| May 20X1 | 53 | 53 | 54 | 65 | 74 |
+| Jun 20X1 | 55 | 75 | 82 | 88 | 96 |
+| Jul 20X1 | 60 | 84 | 88 | 95 | 95 |
+| Aug 20X1 | 62 | 87 | 99 | 106 | 110 |
+| Sep 20X1 | 58 | 72 | 92 | 113 | 115 |
+| Oct 20X1 | 65 | 86 | 104 | 128 | 129 |
+| Nov 20X1 | 49 | 50 | 71 | 71 | 79 |
+| Dec 20X1 | 50 | 76 | 92 | 113 | 115 |
+
+Small group cumulative paid claims, by paid month (\$000s):
+
+| Paid month | Jan 20X2 | Feb 20X2 | Mar 20X2 | Apr 20X2 | May 20X2 |
+|---|---|---|---|---|---|
+| Jan 20X2 | 100 |  |  |  |  |
+| Feb 20X2 | 196 | 89 |  |  |  |
+| Mar 20X2 | 295 | 193 | 90 |  |  |
+| Apr 20X2 | 393 | 294 | 190 | 111 |  |
+| May 20X2 | 492 | 398 | 292 | 219 | 120 |
+
+Small group membership and premium, 20X2:
+
+|  | January | February | March | April | May |
+|---|---|---|---|---|---|
+| Members | 1,000 | 1,050 | 1,025 | 1,075 | 1,100 |
+| Premium PMPM | \$500 | \$505 | \$510 | \$525 | \$550 |
+
 ### Explanation
 
 From the SOA's solutions workbook, tab *GH VRC Fall 24 #1 SOLUTION*:
 
-(b)             (3 points)  Calculate the incurred but not reported (IBNR) claims on the emerging small group block as of June 20X2.
+Large group development factors (month to month):
 
-Show your work.
-
-| Table 1:  Large group claims (\$000s) |  |  |  |  |  |  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|  | Incurral Month |  |  |  |  |  |  |  |  |  |  |  |
 | Paid Month | Jan 20X1 | Feb 20X1 | Mar 20X1 | Apr 20X1 | May 20X1 | Jun 20X1 | Jul 20X1 | Aug 20X1 | Sep 20X1 | Oct 20X1 | Nov 20X1 | Dec 20X1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Jan 20X1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | Feb 20X1 | 1.9600 |  |  |  |  |  |  |  |  |  |  |  |
 | Mar 20X1 | 1.2143 | 1.0545 |  |  |  |  |  |  |  |  |  |  |
@@ -125,22 +160,11 @@ Calculate the ultimate for each small group cell as of June 20X2. Then subtract 
 | Incurral Month | Lag | Total Paid | Completion Factor | Ultimate | IBNR | Comment |
 |---|---|---|---|---|---|---|
 | Jan 20X2 | 5 | \$492 | 1 | \$492 | \$0 | LG experience shows 100% completion at lag 5 |
-| Feb 20X2 | 4 | \$398 | 0.9464 | \$421 | \$22.55 |  |
-| Mar 20X2 | 3 | \$292 | 0.8368 | \$349 | \$56.95 |  |
-| Apr 20X2 | 2 | \$219 | 0.4850 | \$452 | \$232.50 |  |
-| May 20X2 | 1 | \$120 | 0.2479 | \$484 | \$364.00 |  |
-|  |  |  |  |  | . |  |
-|  |  |  | \$675,996 |  |  |  |
-
-Use the development method, using the Lag 4 calculation
-
-Use the development method, using the Lag 3 calculation
-
-Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio.
-
-Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio.
-
-Small Group IBNR Estimate as of June 20X2
+| Feb 20X2 | 4 | \$398 | 0.9464 | \$421 | \$22.55 | Use the development method, using the Lag 4 calculation |
+| Mar 20X2 | 3 | \$292 | 0.8368 | \$349 | \$56.95 | Use the development method, using the Lag 3 calculation |
+| Apr 20X2 | 2 | \$219 | 0.4850 | \$452 | \$232.50 | Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio. |
+| May 20X2 | 1 | \$120 | 0.2479 | \$484 | \$364.00 | Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio. |
+| **Total** |  |  |  |  | **\$676.00** | Small Group IBNR Estimate as of June 20X2: \$675,996 |
 
 ### Examiner Report
 
@@ -175,10 +199,6 @@ iv. The small group block only offers high-deductible health plans.
 v. EMC experiences an increase in the proportion of its total claims that are inpatient claims.
 
 vi. EMC changes its provider reimbursements from a fee-for-service model to a capitation model.
-
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024f-q1-1.png)
-
-Exam GH 201-C
 
 ### Explanation
 

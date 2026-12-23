@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3e4efd839d0214b301d27f7e40c385cebf293dbce29e2ebbea38ea9aca44af28
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d841d812e53619349cd5d0510aae4e81eef5b2bf3c2684b204f8e295d5de5395
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q6, pp. 123-125, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q6, pp. 226-229, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Fall 23 #6, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023f-q6.md
@@ -65,6 +68,8 @@ List the advantages and disadvantages of a self-insured LTD plan.
 
 ### Explanation
 
+Advantages:
+
 - There are immediate cost savings from not being required to set up a reserve.
 - Potential cost savings from the pay-as-you-go model. Instead of being required to pay a premium each year, they are only required to pay the claims as they come.
 - Potential to also earn a greater return by more aggressively investing their funds themselves, rather than turning them over to an insurer to fund a reserve.
@@ -78,8 +83,6 @@ Disadvantages:
 ### Examiner Report
 
 This question was well answered as most candidates were able to get full marks. Candidates understood the advantages, disadvantages and risks related to self-insuring LTD.
-
-Advantages:
 
 ## Part c (2 points)
 
@@ -98,16 +101,6 @@ Great Product pays 90% of the cost of the group benefits plan, and the CHRO woul
 (ii) Identify changes to the table in (i), if any, for employees residing in Quebec.
 
 ### Explanation
-
-| Benefit | Are premiums paid or contributions made by the employer taxable income for the employee? | | Are benefits received by the employee taxable income for the employee? | |
-|---|---|---|---|---|
-| | Federal level | Provincial level | Federal level | Provincial level |
-| Basic life | | | | |
-| Accidental Death and Dismemberment (AD&D) insurance | | | | |
-| LTD insurance | | | | |
-| Health and dental benefits | | | | |
-
-(ii)
 
 (i)
 
@@ -148,9 +141,7 @@ Calculate the total amount paid by each plan. State any assumptions and show you
 
 - Great Product's plan is the first payer as John is an employee of Great Product and the group plan where John is a spouse is the second payer.
 - As an employee of Great Product = Min (75% x \$1,000; \$750) = \$750
-- As a spouse under his spouse's plan = Min (\$1,000 - \$750; Min (80% x
-
-(\$1,000 - \$100); \$1,500)) = \$250
+- As a spouse under his spouse's plan = Min (\$1,000 - \$750; Min (80% x (\$1,000 - \$100); \$1,500)) = \$250
 
 - Total = \$750 + \$250 = \$1,000
 

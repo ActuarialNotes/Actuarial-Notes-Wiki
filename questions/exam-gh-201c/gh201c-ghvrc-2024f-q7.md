@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a84a784094b258a74a40c7d00bb027188626a801fbe7920fd19297279cf43b91
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0982d09da0025f94a38586072413772921a177a8c9d7d96735feb63bc99aeed5
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2024, Q7, pp. 134-136, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2024, Q7, pp. 247-249, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Fall 24 #7, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024f-q7.md
@@ -85,97 +88,45 @@ In the Excel spreadsheet, you are provided with the tax returns filed for years 
 
 Revise ABC's tax returns for 2021 to 2023 reflecting the results of the internal audit. State any assumptions and show your work.
 
+Tax returns as filed:
+
+|  | 2021 | 2022 | 2023 |
+|---|---|---|---|
+| Taxable capital gains | \$1,000,000 | \$1,500,000 | \$750,000 |
+| Foreign investment income | \$2,000,000 | \$2,500,000 | \$3,000,000 |
+| Other investment income | \$10,000,000 | \$11,000,000 | \$14,000,000 |
+| **Total income** | **\$13,000,000** | **\$15,000,000** | **\$17,750,000** |
+| Carrying charges and interest expenses | \$500,000 | \$300,000 | \$500,000 |
+| Plan administration expenses | \$1,700,000 | \$1,500,000 | \$2,000,000 |
+| Amounts paid or payable to beneficiaries | \$12,000,000 | \$12,000,000 | \$17,000,000 |
+| **Total expenses** | **\$14,200,000** | **\$13,800,000** | **\$19,500,000** |
+| **Net income** | **-\$1,200,000** | **\$1,200,000** | **-\$1,750,000** |
+| **Tax owing** | **\$0** | **\$360,000** | **\$0** |
+
 ### Explanation
 
 From the SOA's solutions workbook, tab *GH VRC Fall 24 #7c SOLUTION*:
 
-2021 TAX RETURN
+Revised tax returns:
 
-2022 TAX RETURN
-
-2023 TAX RETURN
-
-Step 1 - Calculate total income
-
-Step 1 - Calculate total income
-
-Step 1 - Calculate total income
-
-| Taxable capital gains | \$1,000,000 |
-|---|---|
-| Foreign investment income | \$2,000,000 |
-| Other investment income | \$10,000,000 |
-| Total income | \$13,000,000 |
-
-| Taxable capital gains | \$1,500,000 |
-|---|---|
-| Foreign investment income | \$2,500,000 |
-| Other investment income | \$11,000,000 |
-| Total income | \$15,000,000 |
-
-| Taxable capital gains | \$750,000 |
-|---|---|
-| Foreign investment income | \$3,000,000 |
-| Other investment income | \$14,000,000 |
-| Total income | \$17,750,000 |
-
-Step 2 - Calculate expenses
-
-Step 2 - Calculate expenses
-
-Step 2 - Calculate expenses
-
-| Carrying charges and interest expenses | \$500,000 |
-|---|---|
-| Plan administration expenses | \$1,700,000 |
-| Amounts paid or payable to beneficiaries | \$12,500,000 |
-| Total expenses | \$14,700,000 |
-
-| Carrying charges and interest expenses | \$300,000 |
-|---|---|
-| Plan administration expenses | \$1,500,000 |
-| Amounts paid or payable to beneficiaries | \$12,400,000 |
-| Total expenses | \$14,200,000 |
-
-| Carrying charges and interest expenses | \$500,000 |
-|---|---|
-| Plan administration expenses | \$2,000,000 |
-| Amounts paid or payable to beneficiaries | \$17,450,000 |
-| Total expenses | \$19,950,000 |
-
-Step 3 - Calculate net income
-
-Step 3 - Calculate net income
-
-Step 3 - Calculate net income
-
-Net income: -\$1,700,000
-
-| Net income prior to carry-forward: | \$800,000 |
-|---|---|
-| Carry-forward of losses: | -\$1,700,000 |
-| Net income for tax purposes: | -\$900,000 |
-| Step 4 - Determine tax owing |  |
-
-| Net income prior to carry-forward: | -\$2,200,000 |
-|---|---|
-| Carry-forward of losses: | -\$900,000 |
-| Net income for tax purposes: | -\$3,100,000 |
-| Step 4 - Determine tax owing |  |
-
-Step 4 - Determine tax owing
-
-Tax owing: \$0
-
-Tax owing: \$0
-
-Tax owing: \$0
+|  | 2021 | 2022 | 2023 |
+|---|---|---|---|
+| Taxable capital gains | \$1,000,000 | \$1,500,000 | \$750,000 |
+| Foreign investment income | \$2,000,000 | \$2,500,000 | \$3,000,000 |
+| Other investment income | \$10,000,000 | \$11,000,000 | \$14,000,000 |
+| **Total income** | **\$13,000,000** | **\$15,000,000** | **\$17,750,000** |
+| Carrying charges and interest expenses | \$500,000 | \$300,000 | \$500,000 |
+| Plan administration expenses | \$1,700,000 | \$1,500,000 | \$2,000,000 |
+| Amounts paid or payable to beneficiaries | \$12,500,000 | \$12,400,000 | \$17,450,000 |
+| **Total expenses** | **\$14,700,000** | **\$14,200,000** | **\$19,950,000** |
+| Net income prior to carry-forward | -\$1,700,000 | \$800,000 | -\$2,200,000 |
+| Carry-forward of losses |  | -\$1,700,000 | -\$900,000 |
+| **Net income for tax purposes** | **-\$1,700,000** | **-\$900,000** | **-\$3,100,000** |
+| **Tax owing** | **\$0** | **\$0** | **\$0** |
 
 ### Examiner Report
 
 Some candidates were not able to attempt this part. For those who attempted, candidates were able to calculate the current year deductions. To obtain full marks, the carry forward deductions must be calculated correctly.
-
-The model solution for this part is in the Excel spreadsheet.
 
 ## Part d (2 points)
 
@@ -185,9 +136,14 @@ In the Excel spreadsheet, you are given assumptions and projections for 2024.
 
 Construct the projected tax return for 2024. State any assumptions and show your work.
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024f-q7-1.png)
-
-Exam GH 201-C
+| Assumptions and projections for 2024 | Value |
+|---|---|
+| Taxable Capital Gains | \$1,500,000 |
+| Investment Income | 2% increase over 2023 |
+| Carrying Charges and Interest Expenses | \$500,000 |
+| Plan Administration Expenses | 15% of projected costs |
+| Projected Benefits Paid to Beneficiaries (Base Plan Prior to Changes) | \$20,000,000 |
+| Projected HCSA | \$5,000,000 |
 
 ### Explanation
 
@@ -224,5 +180,3 @@ Tax owing: \$87,000
 ### Examiner Report
 
 Candidates did either very well or not at all on this part of this question. Successful candidates were able to include all given assumptions in the calculations. Most candidates either missed including the plan costs reduction % or carry forward losses in calculation.
-
-The model solution for this part is in the Excel spreadsheet.

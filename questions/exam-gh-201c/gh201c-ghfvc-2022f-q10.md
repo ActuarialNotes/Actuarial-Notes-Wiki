@@ -14,13 +14,19 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:daeb968721d163e2e5a824cce922b7e3c877c9d63ec9044b6f4af263b6128d04
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7acc85fde4692e79682c7ac51d0f1db0c7a19583e0dff9f436a8218f72ba07ca
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Fall 2022, Q10, pp. 113-115, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q10, pp. 207-209, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVC Fall 22 #10, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "Assuris, Group Life Insurance, read 2026-12-23, sha256:3a4978b919feaa87de049208b27ec03b8f795c11c040de4bb4110d828f319ace — https://assuris.ca/how-am-i-protected/assuris-protection/life-insurance/group-life-insurance/"
+    - "Assuris, Group Health Expense, read 2026-12-23, sha256:5708f3f5cac77b8d2947ec1625a89c0409eb44cf6ed75d576f0b8132393f1dbf — https://assuris.ca/how-am-i-protected/assuris-protection/health-expense/group-health-expense/"
+    - "Assuris, Group Disability Income, read 2026-12-23, sha256:b676dd7df5004f7c1ba571ffd2cc1bdb626ae9583a5f8ee269dba11172a7c533 — https://assuris.ca/how-am-i-protected/assuris-protection/disability-income/group-disability-income/"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022f-q10.md
 ---
@@ -64,6 +70,9 @@ Ancillary Benefits
 - The guarantee on LTC policy is the same as for monthly disability income.
 - The guarantee for other unique products is dictated by whether they would most closely be categorized as monthly income, cash value, or health expense.
 
+> [!note] Editor's note
+> Assuris has raised its limits. It now guarantees the higher of \$1,000,000 and 90% of a group death benefit, \$5,000 a month and 90% of group disability income, and \$250,000 and 90% of group health expense.
+
 ### Examiner Report
 
 Commentary listed underneath question component.
@@ -91,11 +100,10 @@ Calculate Pinewood's life insurance investment income tax for Year 4. State any 
 
 ### Explanation
 
-| MTAR Calculation | | December 31, Year 3 | December 31, Year 4 |
+| | MTAR Calculation | December 31, Year 3 | December 31, Year 4 |
 |---|---|---|---|
-| | reserve in respect to life insurance policies unearned premium reserves (UPR) in | \$2,269,000 | \$2,469,000 |
-| | | \$506,000 | \$491,000 |
-| + | respect of group term policies | | |
+| | reserve in respect to life insurance policies | \$2,269,000 | \$2,469,000 |
+| + | unearned premium reserves (UPR) in respect of group term policies | \$506,000 | \$491,000 |
 | + | unpaid claims reserves | \$0 | \$0 |
 | + | experience rating refund reserve (ERR) | \$245,000 | \$506,000 |
 | = | Maximum Tax Actuarial Reserves (MTAR) | \$3,020,000 | \$3,466,000 |
@@ -120,23 +128,16 @@ x 15%
 
 **Year 4**
 
-insurer's average MTAR for its taxable life insurance policies for
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghfvc-2022f-q10-1.png)
-
-prescribed yield 1.65%
-
-**Life Investment Income \$53,510**
-
-**Experience rating refund reserve adjustment (\$6,196)**
-
-**Amounts reported to policyholders as includable in income of the policyholder \$0**
-
-**Canadian life investment loss carryforward \$0**
-
-**Taxable Canadian life investment income \$47,314**
-
-**Investment Income Tax \$7,097**
+|  | Amount |
+|---|---|
+| insurer's average MTAR for its taxable life insurance policies for the year | \$3,243,000 |
+| prescribed yield | 1.65% |
+| Life Investment Income | \$53,510 |
+| Experience rating refund reserve adjustment | (\$6,196) |
+| Amounts reported to policyholders as includable in income of the policyholder | \$0 |
+| Canadian life investment loss carryforward | \$0 |
+| Taxable Canadian life investment income | \$47,314 |
+| Investment Income Tax | \$7,097 |
 
 ### Examiner Report
 
@@ -162,8 +163,6 @@ Many candidates received partial marks for this question. Any reasonable answers
 The name of the new combined entity is Royale Pine. In their integration process, Royale Pine plans to use, for the Canadian market, the group insurance policy of Royale Health with some adjustments.
 
 List and describe the standard policy provisions that Royale Pine would need to include in their group life insurance policy to ensure they are aligned with the Canadian market.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

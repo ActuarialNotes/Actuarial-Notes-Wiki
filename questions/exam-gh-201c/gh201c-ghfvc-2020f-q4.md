@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Canada+Pension+Plan
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2ffa5094516b6e710109401b96a164c65aec5d0c7ae77263081dfb6a68e106fa
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:27915706149670eb5559bb16a01f9df19e3b797443e7efdbc7ae36c7dbde1e29
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2020, Q4, pp. 137-138, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2020, Q4, pp. 250-254, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2020f-q4.md
 ---
@@ -38,6 +40,8 @@ List the eligibility criteria for:
 (ii) Guaranteed Income Supplement (GIS)
 
 ### Explanation
+
+Old Age Security (OAS)
 
 - Lived in Canada for at least 40 years after turning 18; or
 - Reached the age of 25 on or before July 1, 1977, and at that time:

@@ -14,13 +14,17 @@ wiki_link:
   - Concepts/Coordination+of+Benefits
 points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cc84f558ab3bf4fb58f81043ac9ab327f432382fcdc986ad2ac4174ac9f05c46
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0040adbbd409c73ed85887d42ffe1db16556f69e6653e5d1a67f30c1e65f56da
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2021, Q7, pp. 98-100, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2021, Q7, pp. 183-187, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVCC Fall 21 #7, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "Manitoba Finance, Retail Sales Tax Bulletin No. 061, Insurance (revised July 2020), sha256:5ab5fd0c23c9a9808783cda6609e05943ab7a9647559deff464fe5d5813b4b1a — https://www.gov.mb.ca/finance/taxation/pubs/bulletins/061.pdf"
+  open_findings: 3
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021f-q7.md
 ---
@@ -80,9 +84,7 @@ Calculate the total amount of taxes paid by Another Day for the HCSA benefit. St
 | Provincial sales tax (on total claims and fees) | \$34,907 | \$20,840 | \$14,067 | \$0 |
 | Total taxes | \$45,556 | \$26,050 | \$19,506 | \$0 |
 
-**Provincial Sale**
-
-| | Premium Tax | Taxes | Total |
+| | Premium Tax | Provincial Sales Taxes | Total |
 |---|---|---|---|
 | Ontario | \$5,210 | \$20,840 | \$26,050 |
 | Quebec | \$5,439 | \$14,067 | \$19,506 |
@@ -213,6 +215,9 @@ Calculate the annual LTD employee cost for each category under a taxable arrange
   - Employee paid premium = \$1,190.06
   - RST = \$0
   - Total cost = \$2,190.06 + \$0.00 = \$1,190.06
+
+> [!note] Editor's note
+> Manitoba's sales tax has been 7% since July 1, 2019, not 8%. At 7% the tax in Category 2 is \$59.50 and the total is \$909.54.
 
 ### Examiner Report
 

@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6b70ac3240048517d07a46d48f08f72bc166a18adc491b15e38a0f48b6890369
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0463dc3d43e7e199208a1254a7fc6133db1f67bb15221d74b70f837a30a7c0a7
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Fall 2022, Q4, pp. 30-31, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q4, pp. 41-45, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH FVC Fall 22 #4, GH FVC Fall 22 #4 Data, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022f-q4.md
 ---
@@ -102,20 +105,19 @@ Evaluate the reasonableness of the reserve from (c) using membership and premium
 
 ### Explanation
 
-| Average PMPM for complete data after pandemic: | 17.07 | June 2020-November 2020 |
+| Complete data after the pandemic | Average | Months |
 |---|---|---|
-| Average LR for complete data after pandemic: | | 71% June 2020-November 2020 |
+| Average PMPM for complete data after pandemic | 17.07 | June 2020-November 2020 |
+| Average LR for complete data after pandemic | 71% | June 2020-November 2020 |
 
 Implied Incurred for Incomplete Months
 
-Loss
-
-| | PMPM | Ratio | |
-|---|---|---|---|
-| | 1/1/2021 17.22 | | 72.0% |
-| | 2/1/2021 19.59 | | 81.8% |
-| | 3/1/2021 17.93 | | 74.3% |
-| Average | 18.22 | | 75.9% |
+| | PMPM | Loss Ratio |
+|---|---|---|
+| 1/1/2021 | 17.22 | 72.0% |
+| 2/1/2021 | 19.59 | 81.8% |
+| 3/1/2021 | 17.93 | 74.3% |
+| Average | 18.22 | 75.9% |
 
 The PMPM and loss ratio is reasonably aligned with historical average.
 
@@ -141,8 +143,6 @@ BigCo requests a memorandum outlining your findings, including any limitations. 
 (i) (2 points) Assess the level of compliance for each listed consideration. Justify your answer.
 
 (ii) (1 point) Recommend improvements to BigCo for each deficient consideration.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Provincial+Health+Plan
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:687b78b8c4f9fe7962fe94a11bdaadd22199ba5eb8b9ed427176e40ae8650354
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f9f402bda45cb1fdc0bd7377483f251b12d2167eff6de577ec68d71451c2bc06
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Spring 2022, Q11, pp. 104-107, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Spring 2022, Q11, pp. 193-198, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH FVC Spring 22 #11, GHFVC Spr 22 #11 Liv Daylights, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "SOA, Spring 2022 GHFVC case study, Exhibit 1 pp. 12 and 27, sha256:31211f4fc0e4cba44ca20463a7ee62cbb3be9083f981b03d01f88f9a7440f898 — https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-ghfvc-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022s-q11.md
@@ -47,16 +51,18 @@ Compare individual and group insurance with respect to:
 
 ### Explanation
 
+1) Underwriting
+
 - Individual Insurance
   - The individual must meet the insurer's underwriting criteria
 - Group Insurance
   - The group must meet the insurer's underwriting criteria
   - Individuals usually are not required to present EOI
   - Examples of group U/W criteria:
-- The purpose of the group must be unrelated to obtaining insurance
-- Benefits must be determined by someone other than the group persons insured
-- The size of the group affects the reliability of the group's prior claim experience and, thus, the premium rate that must be charged
-- The contract must include provisions to reduce the plan's administrative costs
+    - The purpose of the group must be unrelated to obtaining insurance
+    - Benefits must be determined by someone other than the group persons insured
+    - The size of the group affects the reliability of the group's prior claim experience and, thus, the premium rate that must be charged
+    - The contract must include provisions to reduce the plan's administrative costs
 
 2) Premiums
 
@@ -71,17 +77,17 @@ Compare individual and group insurance with respect to:
 
 - Eligibility provisions
   - Individual Insurance
-- Not required, since the contract identifies the person who is insured
+    - Not required, since the contract identifies the person who is insured
   - Group Insurance
-- The contract must define which members of the group are eligible to be covered by the contract
+    - The contract must define which members of the group are eligible to be covered by the contract
 - Incontestable clause
   - Individual Insurance
-- The applicant and the life insured have a statutory duty to disclose the material facts within their knowledge
-- The contract is incontestable based on material misrepresentation after it has been in force for 2 years
+    - The applicant and the life insured have a statutory duty to disclose the material facts within their knowledge
+    - The contract is incontestable based on material misrepresentation after it has been in force for 2 years
   - Group Insurance
-- The applicant and the group insured have a statutory duty to disclose material facts within their knowledge
-- The contract is incontestable based on material misrepresentation after it has been in force for 2 years
-- Each group insured's coverage is incontestable after it has been in effect for 2 years
+    - The applicant and the group insured have a statutory duty to disclose material facts within their knowledge
+    - The contract is incontestable based on material misrepresentation after it has been in force for 2 years
+    - Each group insured's coverage is incontestable after it has been in effect for 2 years
 
 ### Examiner Report
 
@@ -246,8 +252,6 @@ Candidates had difficulty with this part of the question if they could not corre
 ## Part g (1 point)
 
 Explain how integration of provincial plan benefits differs from coordination of benefits between group insurance plans.
-
-The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

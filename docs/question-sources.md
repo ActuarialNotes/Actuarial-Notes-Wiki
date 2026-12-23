@@ -345,6 +345,9 @@ How it was done, and what the pilot settled:
   solution, `scripts/fsa_write.py` writes the files. No printed word is retyped. A model gave each
   question only its topic, concepts, outcome and difficulty. Where the text layer can't be rebuilt
   (typeset mathematics, some tables) the page itself is shown as a picture.
+- `scripts/fsa_struck.py` lists the question parts the SOA has crossed out of a set as no longer on the
+  course. The line is a drawing, so the extraction can't see it. Run it after converting a set, and take
+  those parts out (23 December 2026: GH-201C, CFE-201 and INV-101 had most of them).
 - **Ids** are `<course>-<old exam>-<year><s|f>-q<n>` (`gi101-girr-2021f-q2`).
 - **Workbook answers.** Most solutions print their working. One that says only "see Excel" shows the
   workbook's tab as tables where it is small enough, and otherwise links the SOA's workbook.

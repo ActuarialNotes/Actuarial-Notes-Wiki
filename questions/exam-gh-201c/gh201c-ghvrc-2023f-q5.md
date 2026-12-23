@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/IFRS+17
 points: 13
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dc5e0c5052636ccc72eef8d4ade58c68b961f19aedbb695e51575b3e1e5c8cbd
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c0ea78a3bea975d34781e5c836e1eaf6ac9ebc6ff7111b807bab5b6af2a99230
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q5, pp. 70-72, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q5, pp. 129-134, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH VRC Fall 23 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023f-q5.md
 ---
@@ -73,25 +76,27 @@ Calculate the following:
 
 (ii) Non-directly attributable expenses
 
+State any assumptions and show your work.
+
 ### Explanation
 
-| Expense Items | Expenses Incurral Time | | (\$000s) Expense Category | |
+| Expense Items | Expenses Incurral Time | (\$000s) | Expense Category | |
 |---|---|---|---|---|
 | Claim handling | Recur annually | 3 | Directly attributable | Maintenance |
-| Company holiday party | Recur annually | 4 | Non-Directly Attributable Maintenance | |
-| Insurance company tax filing | Recur annually | 3 | Non-Directly Attributable Maintenance | |
-| Recruitment of employees working for the produc | Incur prior to Issuance | 2.5 | Directly attributable | Acquistion |
+| Company holiday party | Recur annually | 4 | Non-Directly Attributable | Maintenance |
+| Insurance company tax filing | Recur annually | 3 | Non-Directly Attributable | Maintenance |
+| Recruitment of employees working for the product | Incur prior to Issuance | 2.5 | Directly attributable | Acquisition |
 | Investment management | Recur annually | 17 | GREY | Maintenance |
-| Marketing | Incur prior to Issuance | 10 | GREY | Acquistion |
-| Policy issuance and renewal | Incur prior to Issuance | 5 | Directly attributable | Acquistion |
-| Pricing | Incur prior to Issuance | 16.5 | Directly attributable | Acquistion |
-| CEO salary | Recur annually | 8 | Non-Directly Attributable Maintenance | |
+| Marketing | Incur prior to Issuance | 10 | GREY | Acquisition |
+| Policy issuance and renewal | Incur prior to Issuance | 5 | Directly attributable | Acquisition |
+| Pricing | Incur prior to Issuance | 16.5 | Directly attributable | Acquisition |
+| CEO salary | Recur annually | 8 | Non-Directly Attributable | Maintenance |
 | Services of external risk management consultants | Recur annually | 15 | GREY | Maintenance |
 | Statutory reporting | Recur annually | 12 | GREY | Maintenance |
-| Medical underwriting | Incur at Inception | 12 | Directly attributable | Acquistion |
-| Other directly attributable expenses | Incur prior to Issuance | 45 | Directly attributable | Acquistion |
-| Other non-directly attributable Expenses | Incur at Inception | 30 | Non-Directly Attributable Acquistion | |
-| | | Total | Acquistion | Maintenance |
+| Medical underwriting | Incur at Inception | 12 | Directly attributable | Acquisition |
+| Other directly attributable expenses | Incur prior to Issuance | 45 | Directly attributable | Acquisition |
+| Other non-directly attributable Expenses | Incur at Inception | 30 | Non-Directly Attributable | Acquisition |
+| | | Total | Acquisition | Maintenance |
 | | Directly attributable | 84 | 81 | 3 |
 | | Non-Directly Attributable | 45 | 30 | 15 |
 | | GREY | 54 | 10 | 44 |
@@ -108,8 +113,6 @@ Calculate the following:
 Candidates performed either very well or not on this part of the question. An area where most candidates left marks on the table was consistently classifying grey area expenses.
 
 ## Part c (4 points)
-
-State any assumptions and show your work.
 
 The chief actuary has also requested that you prepare a projected statement of profit or loss for the new product.
 
@@ -143,13 +146,13 @@ Describe the primary factors affecting directly attributable expense projections
 
 ### Explanation
 
-Describe the primary factors affecting directly attributable expense projections. Commentary on Question:
-
-Some candidates were able to identify expected policy growth strategy as a primary factor affecting directly attributable expense projections, but many candidates did not provide information to earn full marks on this question.
-
 - The entity's expected overall expense growth: expense growth would be influenced by general inflation and by the entity's cost management strategy. It may be reasonable to assume that the entity's fixed cost base would increase over time at the expected rate of general inflation, unless the entity has a credible cost containment (or expansion) strategy.
 - The entity's expected policy growth strategy: a growing aggregate policy base over time could result in lower fixed expense allocations to the group, as the entity's fixed costs would be spread over a broader base of contracts. Variable costs would grow proportionally to the growth in the policy base, perhaps adjusted for general inflation.
 - In a growing entity, it may be possible that unit cost allocations would decrease over time if the entity's policy growth exceeds its fixed expense growth. Conversely, in an entity that is not growing (runoff of inforce exceeds new business), unit cost allocations would likely increase at a faster rate than the entity's expense growth. For these reasons, reasonable new business and inforce run off projections, and an understanding of the fixed/variable nature of the entity's expenses, are likely to be fundamental inputs into the projection of expenses in the FCF.
+
+### Examiner Report
+
+Some candidates were able to identify expected policy growth strategy as a primary factor affecting directly attributable expense projections, but many candidates did not provide information to earn full marks on this question.
 
 ## Part e (3 points)
 
@@ -160,6 +163,9 @@ Create the projected statement of profit or loss in accordance with the instruct
 ### Explanation
 
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2023f-q5-2.png)
+
+> [!note] Editor's note
+> In scenario 2, other expenses for year 3 should be 59.00, as in every year after the first, which makes that year's profit 92.75. Total profit is then 331, the same as in scenario 1.
 
 ### Examiner Report
 

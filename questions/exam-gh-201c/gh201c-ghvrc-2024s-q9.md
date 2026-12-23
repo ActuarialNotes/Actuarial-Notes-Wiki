@@ -12,15 +12,18 @@ wiki_link:
   - Concepts/Provincial+Health+Plan
   - Concepts/Coordination+of+Benefits
   - Concepts/Group+Health+Insurance
-points: 2
+points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:70ffb8c482844502708d8238cb0e183349ad2a730371f5b53c440ab421af2fb8
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b396fd8d41181d4847f0cadfdc9a59954c5df5b5c1ad55c59e57065844a00ca8
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q9, pp. 131-132, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q9, pp. 239-243, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "Health Canada, Canada Health Act Annual Report 2024-2025, Ontario, section 4.1, read 2026-12-23 — https://www.canada.ca/en/health-canada/services/publications/health-system-services/canada-health-act-annual-report-2024-2025.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q9.md
 ---
@@ -33,9 +36,9 @@ Prior to the COVID-19 pandemic, all employees resided in British Columbia (BC) a
 |---|---|
 | Employee 2 | Moved to Ontario on January 1, 20X1 |
 
-## Part a
+## Part a (1 point)
 
-LEARNING OBJECTIVE 3 (1 point) Describe concerns with respect to Company ABC's group benefits for these two employees.
+Describe concerns with respect to Company ABC's group benefits for these two employees.
 
 ### Explanation
 
@@ -78,11 +81,14 @@ Ontario
 - New residents who move from elsewhere in Canada, where they had provincial/territorial health coverage, become eligible on the first day of the third month following the date of their arrival in Ontario. All other new residents are entitled to coverage after a waiting period of three full calendar months following the date of permanent residence in Ontario.
 - You are in Ontario for at least 153 days in any 12-month period; and you are not outside Ontario for more than 212 days in a 12-month period.
 
+> [!note] Editor's note
+> Ontario removed its waiting period for new and returning residents on March 19, 2020.
+
 ### Examiner Report
 
 The vast majority of candidates had difficulties on this part of the question. Candidates received partial credits for assuming waiting period and physical presence period requirements as the similarities, but the majority of candidates did not recognize the differences in these requirements for eligibility in GHIP. A few candidates mentioned the differences in drug programs.
 
-## Part c
+## Part c (4 points)
 
 In February 20X1, two employees experience the claims outlined in the table below:
 
@@ -92,7 +98,7 @@ In February 20X1, two employees experience the claims outlined in the table belo
 | 1 | Emergency surgery | The pain worsens and an emergency surgery is required. |
 | 2 | Out-of-province | Travels to the United States and has a minor accident resulting in a broken arm. Individual travel coverage was purchased prior to the trip and this provider is contacted first. |
 
-LEARNING OBJECTIVE 3 AND 4 (4 points) Describe how the costs of the services in the table above would be coordinated between:
+Describe how the costs of the services in the table above would be coordinated between:
 
 - Each employee
 - The Company ABC group benefits plan
@@ -100,8 +106,6 @@ LEARNING OBJECTIVE 3 AND 4 (4 points) Describe how the costs of the services in 
 - GHIPs
 
 State any assumptions made.
-
-The Excel spreadsheet has additional data and information applicable to this question
 
 ### Explanation
 
@@ -160,6 +164,9 @@ In this case:
 1. The GHIP plan from BC covers \$75.00 per day.
 
 2. The exact provisions of the Company ABC and individual plans are not known, but if both plans covered the full claim, half the claim (net of reimbursement from BC) would be recoverable.
+
+> [!note] Editor's note
+> Ontario has had no waiting period since March 19, 2020, so Employee 2 doesn't have to wait three months for OHIP.
 
 ### Examiner Report
 

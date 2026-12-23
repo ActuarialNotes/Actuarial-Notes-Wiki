@@ -11,14 +11,17 @@ session: Fall
 wiki_link:
   - Concepts/Group+Health+Insurance
   - Concepts/Pharmacy+Benefit
-points: 1
+points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fbfa16a648fcae35d1da82e9b63ba855171cbfb742acfad4b888414c81fe3e7c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bf7e27d95ecd3a83b9035343f23d3c27ada92943c6c6f2cc09ef1f2ed16eeb9d
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2021, Q6, pp. 95-97, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2021, Q6, pp. 180-182, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tab GH FVCC Fall 21 #6, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021f-q6.md
@@ -32,9 +35,9 @@ ABC is a company located in British Columbia (BC) and offers a supplemental medi
 
 During the benefit review with Living Daylights, the CEO of ABC expressed his concern regarding ABC's significantly higher brand drug utilization relative to its peer companies.
 
-## Part a
+## Part a (1 point)
 
-LEARNING OBJECTIVE 4 (1 point) List and describe the three recommendations of the Canadian Life and Health Insurance Association (CLHIA) to ensure affordable prescription drugs in Canada.
+List and describe the three recommendations of the Canadian Life and Health Insurance Association (CLHIA) to ensure affordable prescription drugs in Canada.
 
 ### Explanation
 
@@ -52,7 +55,7 @@ Commentary listed underneath question component.
 
 All candidates received partial mark on this question, but no full mark was given. No candidate was able to fully recall the three recommendations made by CLHIA.
 
-## Part b
+## Part b (3 points)
 
 You are given the following information for ABC for 2020:
 
@@ -83,7 +86,7 @@ You are also given the following information:
 
 The CEO is considering providing a salary increase in 2021 instead of offering the supplemental medical plan.
 
-LEARNING OBJECTIVE 4 (3 points) Calculate the 2021 salary increase that would be cost neutral for ABC. State any assumptions and show your work.
+Calculate the 2021 salary increase that would be cost neutral for ABC. State any assumptions and show your work.
 
 ### Explanation
 
@@ -114,11 +117,11 @@ Assess the impact of the proposed change for employees. Justify your answer.
 
 All candidates received partial mark on this question, but no full mark was given.
 
-## Part d
+## Part d (1 point)
 
 Instead of eliminating its supplemental medical plan entirely, Living Daylights is considering implementing changes to its drug plan.
 
-LEARNING OBJECTIVE 4 (1 point) Recommend cost saving options to address the CEO's concern regarding ABC's higher brand drug utilization relative to its peer companies. Justify your answer.
+Recommend cost saving options to address the CEO's concern regarding ABC's higher brand drug utilization relative to its peer companies. Justify your answer.
 
 ### Explanation
 

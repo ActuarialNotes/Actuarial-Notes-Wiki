@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4ba0e409f6c81758761de754e575bbd5ef8d3b8988b4046b1ca4dce8a83ec31a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f74ed64726304d5cfb7b6f59659646b2fde980307b407e2155854fe1f6a710ea
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH FVC, Fall 2022, Q12, pp. 61-64, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q12, pp. 109-116, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH FVC Fall 22 #12, GH FVC Fall 22 #12 C Study Data, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "SOA, Fall 2022 GHFVC case study, Exhibits 3 and 6, sha256:1361699da878c95dd5221ea01a377c9bf436bca21bb6163c7fe357049198e4fe — https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-ghfvc-case-study.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022f-q12.md
@@ -46,6 +50,8 @@ Calculate the following metrics for Year 3 and Year 4:
 
 (v) Return on equity
 
+State any assumptions and show your work.
+
 ### Explanation
 
 | | Year | 3 | 4 |
@@ -70,19 +76,21 @@ Candidates did very well on these calculations.
 
 ## Part b (1 point)
 
-State any assumptions and show your work.
-
 Explain the deterioration between Year 3 and Year 4 using the DuPont formula. Justify your answer.
 
 ### Explanation
 
 **Return on Assets (Deterioration)**
 
-Net income has decreased because of the deterioration in revenue of the legacy block. The assets to support the liabilities and business have remained the same. This would indicate that the runoff has not been as good as expected on the legacy business. Total Leverage Ratio (Deterioration)
+Net income has decreased because of the deterioration in revenue of the legacy block. The assets to support the liabilities and business have remained the same. This would indicate that the runoff has not been as good as expected on the legacy business.
+
+**Total Leverage Ratio (Deterioration)**
 
 Total assets have remained flat from year 3 to year 4 while the shareholder equity has grown. Likely Quantum's position on leveraging their shareholder investment has become more conservative as results have deteriorated.
 
-This indicates that there are a number of fixed assets supporting the long-term legacy debt. Return on Equity (Deterioration)
+This indicates that there are a number of fixed assets supporting the long-term legacy debt.
+
+**Return on Equity (Deterioration)**
 
 Net income has dropped year over year and shareholder equity has risen. The deterioration in net income is attributed to revenues dropping \$9M while expenses dropped by \$5M and offset by tax of \$1.5M. (Total of \$2.5M)
 
@@ -155,16 +163,17 @@ Create the same-size income statements for Year 4 for the following individual p
 
 (iii) Grandfathered plans
 
+State any assumptions and show your work.
+
 ### Explanation
 
-| Revenues | Revenue Splits HMO | PPO | Grandfathered | Total |
+| Year 4 (\$000s) | HMO | PPO | Grandfathered | Total |
 |---|---|---|---|---|
 | Premium Revenues | 22,637 | 6,407 | 18,780 | 47,824 |
 | Administrative fees income | 9 | 3 | 8 | 20 |
 | Miscellaneous income | 498 | 141 | 413 | 1,052 |
 | Net investment income | 392 | 111 | 325 | 828 |
 | Total Revenues | 23,536 | 6,662 | 19,526 | 49,724 |
-| Expenses | Individual HMO | Individual PPO | Individual Grandfathered | Total |
 | Benefit Expenses | 19,500 | 5,574 | 15,860 | 40,934 |
 | Commissions | 451 | 128 | 374 | 953 |
 | General Insurance Expenses | 2,789 | 789 | 2,319 | 5,897 |
@@ -173,29 +182,26 @@ Create the same-size income statements for Year 4 for the following individual p
 | Total Expenses | 23,300 | 6,848 | 19,148 | 49,296 |
 | Income before Tax | 236 | -186 | 378 | 428 |
 
-| Same-Size HMO | PPO | Grandfathered | Total |
-|---|---|---|---|
-| 96.18% | 96.17% | 96.18% | 96.18% |
-| 0.04% | 0.05% | 0.04% | 0.04% |
-| 2.12% | 2.12% | 2.12% | 2.12% |
-| 1.67% | 1.67% | 1.66% | 1.67% |
-| 100.00% | 100.00% | 100.00% | 100.00% |
-| Individual HMO | Individual PPO | Individual Grandfathered | Total |
-| 82.85% | 83.67% | 81.23% | 82.32% |
-| 1.92% | 1.92% | 1.92% | 1.92% |
-| 11.85% | 11.84% | 11.88% | 11.86% |
-| 2.12% | 2.12% | 2.12% | 2.12% |
-| 0.26% | 3.24% | 0.93% | 0.93% |
-| 99.00% | 102.79% | 98.06% | 99.14% |
-| 1.00% | -2.79% | 1.94% | 0.86% |
+| Same-size | HMO | PPO | Grandfathered | Total |
+|---|---|---|---|---|
+| Premium Revenues | 96.18% | 96.17% | 96.18% | 96.18% |
+| Administrative fees income | 0.04% | 0.05% | 0.04% | 0.04% |
+| Miscellaneous income | 2.12% | 2.12% | 2.12% | 2.12% |
+| Net investment income | 1.67% | 1.67% | 1.66% | 1.67% |
+| Total Revenues | 100.00% | 100.00% | 100.00% | 100.00% |
+| Benefit Expenses | 82.85% | 83.67% | 81.23% | 82.32% |
+| Commissions | 1.92% | 1.92% | 1.92% | 1.92% |
+| General Insurance Expenses | 11.85% | 11.84% | 11.88% | 11.86% |
+| Insurance taxes, licenses and fees, excluding federal income tax | 2.12% | 2.12% | 2.12% | 2.12% |
+| Write-in | 0.26% | 3.24% | 0.93% | 0.93% |
+| Total Expenses | 99.00% | 102.79% | 98.06% | 99.14% |
+| Income before Tax | 1.00% | -2.79% | 1.94% | 0.86% |
 
 ### Examiner Report
 
 Candidates needed to use the individual plan figures in order to receive full marks.
 
 ## Part e (2 points)
-
-State any assumptions and show your work.
 
 Create the per member per month (PMPM) income statements for Year 4 for the following individual plans:
 
@@ -204,6 +210,8 @@ Create the per member per month (PMPM) income statements for Year 4 for the foll
 (ii) PPO plans
 
 (iii) Grandfathered plans
+
+State any assumptions and show your work.
 
 ### Explanation
 
@@ -229,8 +237,6 @@ Create the per member per month (PMPM) income statements for Year 4 for the foll
 General formula leverages the income statement from d) multiplied by 1,000 on the basis of the member per months.
 
 ## Part f (1 point)
-
-State any assumptions and show your work.
 
 Propose four solutions to improve the financial performance of Quantum. Justify your proposal.
 

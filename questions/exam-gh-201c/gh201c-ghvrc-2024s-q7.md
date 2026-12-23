@@ -13,13 +13,19 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f6f20e9d45d2ad6c71547b912d4d8f2f299bd0facca9f1a04a8089f0376b5769
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cb4bca9bd91aeef5dd82f0abdca465859d11305a9e8b56c7ab68cc541f40c8fd
+  sources:
+    - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q7, pp. 129-130, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
+    - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q7, pp. 236-238, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 24 #7, GH VRC Spring 24 #7 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
+    - "Assuris, Group Life Insurance, read 2026-12-23, sha256:3a4978b919feaa87de049208b27ec03b8f795c11c040de4bb4110d828f319ace — https://assuris.ca/how-am-i-protected/assuris-protection/life-insurance/group-life-insurance/"
+    - "Assuris, Group Health Expense, read 2026-12-23, sha256:5708f3f5cac77b8d2947ec1625a89c0409eb44cf6ed75d576f0b8132393f1dbf — https://assuris.ca/how-am-i-protected/assuris-protection/health-expense/group-health-expense/"
+    - "Assuris, Group Disability Income, read 2026-12-23, sha256:b676dd7df5004f7c1ba571ffd2cc1bdb626ae9583a5f8ee269dba11172a7c533 — https://assuris.ca/how-am-i-protected/assuris-protection/disability-income/group-disability-income/"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q7.md
 ---
@@ -32,7 +38,23 @@ verification:
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #7 SOLUTION*.
+(i)
+
+- Assuris is a Non-Profit organization under Canadian federal regulation
+- Its goal is to minimizes the loss of benefits should a life insurer become insolvent.
+- Every life insurance company authorized to sell insurance policies in Canada must be a member.
+- Assuris guarantees apply to life insurance, critical illness, health expense, disability income, LTC, annuities, and segregated funds.
+- Assuris works closely with OFSI to perform financial analysis of member companies and monitor at risk companies.
+- Assuris reviews regulatory filings (annual regulatory filling, financial statements, AA's report, DCAT).
+- As companies progress through regulatory concern stages, Assuris takes a more active role in review of business plans and auditor reports and developing preliminary restructuring plan.
+- Assuris develops a detailed restructuring plan for a "troubled member", estimate its coverage exposure, and formulate a detailed contingency plan for managing liquidation and funding coverage commitments.
+
+(ii)
+
+- Assuris receives funding through member companies via a risk assessment based on required capital.
+- Assuris maintains a liquidity fund of at least \$100 million to provide immediate cash to meet obligations before assessing members
+- If an event occurs beyond the existing liquidity fund, the structure allows additional member assessments.
+- It is industry funded.
 
 ### Examiner Report
 
@@ -84,9 +106,8 @@ This part of the question has been well answered by many candidates. Successful 
 
 You are given the following information on two group insurance members:
 
-| Death Benefit | Monthly Disability Income Benefit | Health Claim Allowed Amount | |
+| Member | Death Benefit | Monthly Disability Income Benefit | Health Claim Allowed Amount |
 |---|---|---|---|
-| Member | | | |
 | 1 | \$300,000 | N/A | \$125,000 |
 | 2 | N/A | \$1,800 | \$70,000 |
 
@@ -96,7 +117,18 @@ Calculate the Assuris guaranteed amount for each member. State any assumptions a
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #7 SOLUTION*.
+Under Assuris's old limits:
+
+| Member | Life insurance | Monthly disability income | Health |
+|---|---|---|---|
+| 1 | \$300,000: 85% is \$255,000, above \$200,000 | N/A | \$125,000 less 30% = \$87,500: 85% is \$74,375, above \$60,000 |
+| Guaranteed | **\$255,000** |  | **\$74,375** |
+| 2 | N/A | \$1,800: limited to the original benefit | \$70,000 less 30% = \$49,000: limited to the original benefit |
+| Guaranteed |  | **\$1,800** | **\$49,000** |
+
+Under Assuris's new limits (90%, or \$1,000,000, \$5,000 a month and \$250,000 if greater), every benefit is covered in full: \$300,000 and \$87,500 for member 1, \$1,800 a month and \$49,000 for member 2.
+
+The SOA's full working is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #7 SOLUTION*.
 
 ### Examiner Report
 
@@ -113,10 +145,6 @@ Calculate the additional amount each member will receive above the Assuris guara
 ### Explanation
 
 From the SOA's solutions workbook, tab *GH VRC Spring 24 #7 SOLUTION*:
-
-Part (d)
-
-Part (d)
 
 | Member | Life Insurance Claim | Monthly Disability Insurance Claim | Health Claim Allowed Amount | Recover amount (Max of 90% x Coverage or \$200,000) | Recover Amount (Max of 90% x Coverage or \$2,000) | Member Coinsurance (30%) | Original Insurance Coverage Amount | Recover Amount (Max of 90% x Coverage and \$60,000) |
 |---|---|---|---|---|---|---|---|---|

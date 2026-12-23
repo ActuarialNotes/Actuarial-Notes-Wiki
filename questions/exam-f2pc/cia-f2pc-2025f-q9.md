@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Fulfilment+Cash+Flows
 points: 9.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9c8e4786f6e69d3ace60e32eb9d26c68ef736d89a168b0176cf71fa7f2c6cfa8
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:04819beec9c30f799e6049a2f3f023cef631ea4b6f578c9f6b27ffe94cfe42a7
+  sources:
+    - "CIA Exam F2PC Fall 2025 paper, Q9, pp. 11-14, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions, Q9, sha256:b1bc94e17224e3e05e0bde4f43beb214fb3e8d8c6c063578bb640c7932fa4aa0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/Fall%202025%20F2PC%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions workbook, Q9 tabs, sha256:5dc6bc17c9247ddf0ab49092ccbb56d878a566e864d991f21c0634eb75db0a94 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2PC%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2025f-q9.md
@@ -106,6 +109,12 @@ Calculate the present value of the projected cash flows using the appropriate ad
 | Expected losses | 4250000 | 2550000 | 1700000 |  |  |
 |  |  |  |  | Total |  |
 | PV Disc | 4,094,412 | 2,353,111 | 1,508,404 | 7,955,927 | Liability only; lack of time |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer covers only the liability line, and that figure is right. New Lights adds 3,506,596 and Refurbished 2,877,993, which makes the present value for all the business 14,340,516.
 
 ## Part d (4 points)
 

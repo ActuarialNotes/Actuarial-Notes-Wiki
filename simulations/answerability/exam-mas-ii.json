@@ -2808,7 +2808,15 @@
        "page": "Markov Chain Monte Carlo",
        "quote": "- Draw a candidate $y^*$ from $J(\\,\\cdot \\mid y_{t-1})$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Markov Chain Monte Carlo",
+      "quote": "a candidate $y^*$ is drawn from a proposal distribution and accepted with probability $\\min(1, R)$",
+      "note": "Reworded so one sentence states the proposal and the acceptance probability",
+      "date": "2026-12-23",
+      "run": "chk-pc-new2"
+     }
     },
     {
      "id": "r3",

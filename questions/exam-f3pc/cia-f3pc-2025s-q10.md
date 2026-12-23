@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Catastrophe+Risk
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f1e191728a6591e453e7ca7b649b0f61867422eee79cbb5dfb93b35f848ec92e
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:af5b8d7fee5517f424c13ea180decace0063ce99866866ed92b9dcd80ff421d6
+  sources:
+    - "CIA Exam F3PC April 2025 paper, Q10, pp. 15-16, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions, Q10, sha256:1573658ee964da66c94bd5928adc25d04444be98eb3ff215a2e7fec73269e39f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions workbook, Q10 tabs, sha256:3daabf4f3564277062242994d3a47319183838bcd0e67123af7cd50f84a8a7fb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=F3PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3pc/cia-f3pc-2025s-q10.md
@@ -39,27 +42,20 @@ As you begin the ECM validation exercise, you observe the following:
 
 You hold separate meetings with the members of the ECM team responsible for reserve risk and those responsible for CAT risk to learn more about their modelling processes. The notes from these meetings are provided below.
 
-**CGIC ECM team – reserve risk meeting CGIC ECM team – CAT risk meeting**
+**CGIC ECM team – reserve risk meeting**
 
-|  |  |
-|---|---|
-| - CGIC ECM team performs reserve risk modelling in-house. | - CGIC ECM team primarily relies on the results from CAT risk modelling performed externally by the reinsurance broker using the vendor model. |
-| - Include development triangles, which are used in |  |
-| the ECM, include all property claims including CAT claims. | - ECM team also considers a simplified CAT model built in-house. |
-| - Believe that it is important to include CAT claims to reflect their unique development characteristics. | - Believe that new CAT risks should be captured as part of CAT risk in the ECM as the claims meet CGIC's threshold of large losses and the losses |
-| - The risks of large property claims (including CAT |  |
+- CGIC ECM team performs reserve risk modelling in-house.
+- Include development triangles, which are used in the ECM, include all property claims including CAT claims.
+- Believe that it is important to include CAT claims to reflect their unique development characteristics.
+- The risks of large property claims (including CAT and non-CAT) are included in the calculations of reserving risk.
+- view that separate CAT risk modelling for ECM purposes only captures events that are not included in historical data.
 
-occurred as a result of single CAT events.
+**CGIC ECM team – CAT risk meeting**
 
-and non-CAT) are included in the calculations of
-
-| reserving risk. | - Disagree with the reserving team's belief that CAT risk modelling should only consider events not in |
-|---|---|
-| - view that separate CAT risk modelling for ECM |  |
-
-historical data.
-
-purposes only captures events that are not included in historical data.
+- CGIC ECM team primarily relies on the results from CAT risk modelling performed externally by the reinsurance broker using the vendor model.
+- ECM team also considers a simplified CAT model built in-house.
+- Believe that new CAT risks should be captured as part of CAT risk in the ECM as the claims meet CGIC's threshold of large losses and the losses occurred as a result of single CAT events.
+- Disagree with the reserving team's belief that CAT risk modelling should only consider events not in historical data.
 
 Due to the increased frequency of CAT claims, the ECM team decided to determine insurance risk capital at VaR(99.5%) instead of VaR(99%) as was the historical practice.
 

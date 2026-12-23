@@ -3,8 +3,7 @@
   "source_sha256": "53c27ef43c4f7348d2ae8d61bd839613ddece48ba2101f51f9b89949c9515e5e",
   "reviewed": false,
   "errors": [
-   "The trend is the one-year change from 2022 to 2023 (6.2%), so trending 2022 and 2023 with it gives the same pure premium by construction (724.73 for each). Averaging the two adds nothing, and one year's change is a thin basis for a trend.",
-   "The answer says it uses only the latest year, then selects the average of the last two."
+   "The trend is the one-year change from 2022 to 2023 (6.2%), so trending 2022 and 2023 with it gives the same pure premium by construction (724.73 for each). Averaging the two adds nothing, and one year's change is a thin basis for a trend."
   ]
  },
  "q4b": {
@@ -19,8 +18,8 @@
   "source_sha256": "0c99ad159479b75e434721be01291a3d95b14bd8c918dd51bad7a31303ed9081",
   "reviewed": false,
   "errors": [
-   "The trend factor is wrong. 2.5% a quarter over 2.75 years (11 quarters, 1 July 2024 to 1 April 2027) is 1.025^11 = 1.3121, the 10.4% a year the answer states. Its trended losses of 64,358,559 put a factor of 2.617 on the 24,591,400 of ultimate loss and ALAE.",
-   "With 1.3121, the trended ultimate loss and LAE is 24,591,400 × 1.3121 × 1.10 = 35,492,653, a ratio of 72.2% to the 49,182,800 of earned premium. With fixed expenses of 2,817,960 (5.7% of earned premium) and a permissible loss ratio of 67% (1 − 20% − 5% − 10% + 2%), the indicated rate change is about +16%, not +103.86%."
+   "The 2024 loss and LAE of 20,000,000 is counted twice. The trended losses of 64,358,559 are (24,591,400 + 20,000,000) × 1.3121 × 1.10, but the 24,591,400 of ultimate loss and ALAE already includes the 20,000,000. The trend factor itself, 1.025^11 = 1.3121 over the 2.75 years, is right.",
+   "Without the double count, the trended ultimate loss and LAE is 24,591,400 × 1.3121 × 1.10 = 35,492,653, a ratio of 72.2% to the 49,182,800 of earned premium. With fixed expenses of 2,817,960 (5.7% of earned premium) and a permissible loss ratio of 67% (1 − 20% − 5% − 10% + 2%), the indicated rate change is about +16%, not +103.86%."
   ]
  },
  "q5d": {
@@ -28,7 +27,7 @@
   "reviewed": false,
   "errors": [
    "The answer says the 10 million annual aggregate deductible is not reached, yet cedes 2,707,455. The losses in the layer above 3 million an occurrence add to 2,707,455, below the aggregate deductible, so the treaty recovers nothing for 2024 and no losses should be taken out as ceded.",
-   "It carries the trend error from part (c). With a trend of 1.025^11 and no recovery, the pure premium is 35,492,653 ÷ 20,493 = 1,732 and the indicated rate (1,732 + 244 + 138) ÷ 0.67 = 3,154, a change of about +31% on the current rate of 2,400."
+   "It carries the double count from part (c): its 57,272,834 starts from 24,591,400 + 20,000,000. Counting the losses once, with no recovery, the pure premium is 35,492,653 ÷ 20,493 = 1,732 and the indicated rate (1,732 + 244 + 138) ÷ 0.67 = 3,154, a change of about +31% on the current rate of 2,400."
   ]
  },
  "q8c": {

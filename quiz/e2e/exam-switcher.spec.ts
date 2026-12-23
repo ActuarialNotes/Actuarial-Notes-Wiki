@@ -21,7 +21,8 @@ test('a visitor\'s Today is Add an exam, and adding one lands on Today', async (
   await expect(add.getByRole('button', { name: 'SOA' })).toHaveAttribute('aria-pressed', 'true')
   await expect(add.getByRole('button', { name: /^Exam FAM/ })).toBeVisible()
   await expect(add.getByRole('link', { name: /PAF/ })).toHaveCount(0)
-  await add.getByRole('button', { name: /^In development/ }).click()
+  // The ASA's fold; the fellowship section below has one of its own.
+  await add.getByRole('button', { name: /^In development/ }).first().click()
   await expect(add.getByRole('link', { name: /PAF/ })).toBeVisible()
 
   await add.getByRole('button', { name: /^Exam P\b/ }).click()
@@ -334,7 +335,7 @@ test('Practice with no exams is Add an exam, and an exam with no questions says 
   await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
 
   await page.evaluate(() => localStorage.setItem('quiz.browserExams', JSON.stringify([
-    { exam_id: 'CAS-PCPA', status: 'in_progress', target_date: null },
+    { exam_id: 'CIA-F3FIE', status: 'in_progress', target_date: null },
   ])))
   await page.reload()
   const none = page.getByTestId('quiz-no-bank')

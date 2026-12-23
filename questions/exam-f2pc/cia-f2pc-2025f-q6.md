@@ -14,12 +14,19 @@ wiki_link:
   - Concepts/Insurance+Companies+Act
 points: 11
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:24e3713b4c6580cd15fc840390eaf57856a0cd33fe6169d0cff608fed6845ca1
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:01fbdd497add1569a47719395b2080a1b22cea381736a1553d7d2ec7e63b2dec
+  sources:
+    - "CIA Exam F2PC Fall 2025 paper, Q6, pp. 9-11, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions, Q6, sha256:b1bc94e17224e3e05e0bde4f43beb214fb3e8d8c6c063578bb640c7932fa4aa0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/Fall%202025%20F2PC%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions workbook, Q6 tabs, sha256:5dc6bc17c9247ddf0ab49092ccbb56d878a566e864d991f21c0634eb75db0a94 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2PC%20Sample%20solutions.xlsx"
+    - "OSFI, Guideline E-15, Appointed Actuary: Legal Requirements, Qualifications and Peer Review (2023), sha256:30445a63428b0d701222c334f4a6f526ba68a5f1865399d78aea46cfa490be6f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/appointed-actuary-legal-requirements-qualifications-peer-review-guideline-2023"
+    - "CIA, Standards of Practice (effective April 1, 2026), sections 2520.02 and 2520.33, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "CIA, Bylaws (effective January 1, 2023), penalties of a disciplinary tribunal, sha256:56d8e6a837bf979910dda467dba06e645b8b51fcf9221ddc39946ee2c99b112b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36043&fid=16575"
+    - "CIA, The Canadian Institute of Actuaries Disciplinary Process, sha256:84a6a5934e517ae0d11546493d81ade99e275cc38d2dcb992b193089f41ad9d7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=217598&fid=217606"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2025f-q6.md
@@ -563,6 +570,13 @@ Multiplier: 50%
 
 Unpaid ULAE: \$31,532,112
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The case estimates of 98,229,068 are 40% of the direct outstanding claims, which are 245,572,669. The answer leaves reinsurance out of its ratio, so it should use the direct amount. With the same ratio and IBNR, the unpaid ULAE is 12.78% × (50% × 245,572,669 + 197,591,140) = 40,948,301, not 31,532,112.
+> - The IBNR of 197,591,140 also includes assumed business, which the ratio leaves out. With the direct IBNR of 77,334,004 from question 2, the unpaid ULAE is 25,577,915.
+
 ## Part b (0.5 points)
 
 Based on your estimate in part (a), please use the textbox in Brightspace to provide your answers to the following questions:
@@ -676,3 +690,10 @@ The entity would have consequences from the superintendant
 **(iii)** His appointment could be revoked and since he is not following accepted actuarial practice his fellowhip would be revoked too.
 
 **(iv)** The peer-reviewer could find out and report to regulations. The potential investor could make a decision based on inadequate numbers.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Part (i) leaves out the board. Under OSFI Guideline E-15 the Appointed Actuary reports the matter in writing to the chief executive officer and the chief financial officer with a copy to the board, and to the Superintendent if suitable action isn't taken. The CIA's Standards of Practice also have the financial condition testing report go to the board.
+> - Part (ii) asks for professional consequences, and both of those given are regulatory. Under Guideline E-15 it is the directors who may revoke the appointment; the Superintendent may disqualify or remove a senior officer found unsuitable. A professional consequence comes from the CIA: its disciplinary tribunal can reprimand, fine, suspend or expel a member who breaks the Standards of Practice or the Rules of Professional Conduct. Losing the fellowship, which the answer puts under part (iii), is one of these, but it isn't automatic.

@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Frequency-Severity+Method
 points: 6.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:973bde1f35fff5cc53688be6ffbfe3b4c80e697df49cbfd9f2cdb95ffa431963
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:30523d2142487c357b3659d411233bb899891498bd467e9ddfb95574a9a25fbb
+  sources:
+    - "CIA Exam F2PC Fall 2025 paper, Q5, pp. 7-9, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions, Q5, sha256:b1bc94e17224e3e05e0bde4f43beb214fb3e8d8c6c063578bb640c7932fa4aa0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/Fall%202025%20F2PC%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions workbook, Q5 tabs, sha256:5dc6bc17c9247ddf0ab49092ccbb56d878a566e864d991f21c0634eb75db0a94 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2PC%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2025f-q5.md
@@ -1028,6 +1031,13 @@ RECEIVES 40% OF ULT
 | 1.141 | 0.983 | 1.016 | 1.066 | 1.049 | 1.024 | 0.994 | 1.005 | 1.001 | 0.993 | 0.993 | 0.952 | 0.997 | 0.988 | 0.991 | 0.996 | 0.986 | 0.992 | 1.000 |
 | 21.922 | 17.507 | 16.439 | 15.364 | 14.070 | 12.736 | 11.385 | 10.288 | 9.188 | 8.096 | 7.080 | 6.016 | 5.025 | 4.013 | 2.989 | 1.996 | 0.995 | 0.000 | -1.000 |
 | 17.000 | 16.000 | 15.000 | 14.000 | 13.000 | 12.000 | 11.000 | 10.000 | 9.000 | 8.000 | 7.000 | 6.000 | 5.000 | 4.000 | 3.000 | 2.000 | 1.000 |  |  |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - First answer: every period but the latest uses the development factor of the period after it (202401 uses 2.342 rather than 1.7237), and the 202402 reported claims of 57,475,249 include the period label 202402. On the answer's own five-year factors, Assura's ultimate is 1,852,770,173 and its IBNR 245,715,537. Reliance's 40% share is 741,108,069 and 98,286,215.
+> - Second answer: the cumulative factors multiply in the reported claims as well as the age-to-age factors, which is why the totals are so large. On the answer's own averages, Assura's ultimate is 1,842,812,216 and its IBNR 235,757,580. Reliance's 40% share is 737,124,887 and 94,303,032.
 
 ## Part b (3 points)
 

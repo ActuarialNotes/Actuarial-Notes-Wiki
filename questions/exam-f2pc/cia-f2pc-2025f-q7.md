@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Contractual+Service+Margin
 points: 9.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9e6cc3450d3db8872c4288e87148ffb0c25e8efbb259c55444caf56534ca1987
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:b8269b125d5f9d1d168f215d5d1462f70952f600a5fd8a6d712389868b2fa275
+  sources:
+    - "CIA Exam F2PC Fall 2025 paper, Q7, pp. 11-12, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions, Q7, sha256:b1bc94e17224e3e05e0bde4f43beb214fb3e8d8c6c063578bb640c7932fa4aa0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/Fall%202025%20F2PC%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions workbook, Q7 tabs, sha256:5dc6bc17c9247ddf0ab49092ccbb56d878a566e864d991f21c0634eb75db0a94 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2PC%20Sample%20solutions.xlsx"
+    - "IFRS 17, paragraphs 53 and 54, as adopted by Commission Regulation (EU) 2021/2036, sha256:ca60fe3f74332d87cab044702a3d8de422b5bd6b232ff65dd3ecf7de90b420ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2025f-q7.md
@@ -154,6 +158,13 @@ total lights: 9200000
 **(iv)** Based on the difference betwen GAM and PAA, the New lights is eligible since the difference is not material, under 2M.
 
 **(v)** The CSM is released based on coverage units representing the insurance contract service provided in the period compared to the insurance contract services expected to be provided in the future. The length would be related to the contract length, which is 24 months here. The quantity of benefits to released would generally not be based on expected claims or release of risk adjustment. If the policy limit is the same in the contract period, an uniform release is appropriate
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Part (iii): the risk adjustment should be 5.8% × 3,800,000 = 220,400, not 199,909. The liability is then 4,167,112 and the difference from the premium allocation approach -1,832,888. These figures are for premiums already received, not premiums still to come as the answer says.
+> - Part (iv): that difference is about 31% of the 6,000,000 under the premium allocation approach, and the answer gives no reason for its threshold of 2 million. The coverage period is 24 months, so IFRS 17 (paragraph 53) allows the approach only if the company reasonably expects a liability that isn't materially different from the general measurement approach's. A 31% difference doesn't support that.
 
 ## Part e (0.5 points)
 

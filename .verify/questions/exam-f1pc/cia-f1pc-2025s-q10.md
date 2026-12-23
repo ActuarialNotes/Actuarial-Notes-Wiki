@@ -12,3 +12,26 @@ created: 2026-12-13
 - checks_run: stem diffed both ways against the booklet's English pages and the answer workbook's tabs (verify_paper.py); published answers compared line by line with the sample solutions PDF and workbook; calculation solutions recomputed from the question's tables by scripts/cia_solve.py
 - sources_checked: CIA Exam F1PC Spring 2025 paper, Q10, pp. 17-18, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC Spring 2025 sample solutions, Q10, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC Spring 2025 answer workbook, Q10 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx; CIA Exam F1PC Spring 2025 sample solutions workbook, Q10 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx
 - note: Transcription checked against the CIA's own files: stem diffed both ways against the booklet's English pages and the answer workbook's tabs (verify_paper.py); published answers compared line by line with the sample solutions PDF and workbook; calculation solutions recomputed from the question's tables by scripts/cia_solve.py. The file also carries Actuarial Notes' additions (English translations, notes on errors in the published answers, or solutions to parts the CIA left unanswered), labelled in the file as not yet checked by a person; the status stays in_review until a person reviews them.
+
+## [F-001] The effect on overall sales is not answered
+- entry_type: finding
+- author: agent:validate-chk-pc-cia
+- run_id: 2026-12-23T23:21Z/5bb8
+- date: 2026-12-23
+- severity: minor
+- status: open
+- locus: Part c, explanation
+- claim: The answer gives no effect on overall sales.
+- evidence: The question asks for it (paper, pp. 17-18); the sample solution deals only with the segments.
+- proposed_action: Keep the participant's words and list this under "Errors in this answer".
+- applied: false
+- fingerprint: e31322ae3968
+
+## [C-002] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk-pc-cia
+- run_id: 2026-12-23T23:21Z/5bb8
+- date: 2026-12-23
+- status_set: in_review
+- checks_run: questions, points, tables and figures compared with the paper and answer workbook; answers compared with the sample solutions and their workbook; every calculation redone in code; objective and concept tags read against the CIA's syllabus; English translation read against the French; error notes and Actuarial Notes' own solutions recomputed or read against their sources
+- sources_checked: CIA Exam F1PC June 2025 paper, Q10, pp. 17-18, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC June 2025 sample solutions, Q10, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC June 2025 sample solutions workbook, Q10 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx

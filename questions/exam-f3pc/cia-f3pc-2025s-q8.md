@@ -15,13 +15,17 @@ wiki_link:
   - Concepts/Insurance+Risk
 points: 8.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:10a5f9a0eee20950bd3d04c2e338d71ac8b171d3e137ae7680e1c3e0046e8dc7
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:3bfee44e2bcbba9702fc49a36b8d1cbf6b7ad4fec78ee5184af8c94d55a55d71
+  sources:
+    - "CIA Exam F3PC April 2025 paper, Q8, pp. 11, 13, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions, Q8, sha256:1573658ee964da66c94bd5928adc25d04444be98eb3ff215a2e7fec73269e39f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions workbook, Q8 tabs, sha256:3daabf4f3564277062242994d3a47319183838bcd0e67123af7cd50f84a8a7fb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=F3PC%20Sample%20Solutions.xlsx"
+    - "OSFI, Minimum Capital Test Guideline (2025), chapters 1, 4 and 5, sha256:c9e2f9936a1a923ae85542d3be934bef36fa8f2aa45e80d11f70893d45596093 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2025"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3pc/cia-f3pc-2025s-q8.md
 ---
@@ -35,7 +39,7 @@ You are tasked with filling out the minimum capital test (MCT) quarterly return 
 
 The reserving team provided you with the data in the following table.
 
-| Line of business | Liability for incurred claims Liability for insured claims | Risk adjustment | Unexpired coverage for insurance contracts issued Unexpired coverage for insurance contracts issued | Risk adjustment | Premiums received in the past 12 months |
+| Line of business | Liability for incurred claims: liability for insured claims | Liability for incurred claims: risk adjustment | Unexpired coverage for insurance contracts issued: unexpired coverage | Unexpired coverage for insurance contracts issued: risk adjustment | Premiums received in the past 12 months |
 |---|---|---|---|---|---|
 | Commercial property | 1,281,250 | 31,250 | 435,625 | 10,625 | 5,430,000 |
 | General liability | 3,807,375 | 232,375 | 1,597,500 | 97,500 | 8,000,000 |
@@ -949,6 +953,12 @@ Accident and Sickness
 
 Quarterly MCT/BAAT return for property and casualty insurance companies – PC4 (2023)
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Part (i) has no factor or capital for commercial property. OSFI's Minimum Capital Test guideline has a factor of 10% for it, which gives 1,250 × 10% = 125. The capital required is 1,018.75, or 1,120.6 with the multiplier of 1.10, not 893.75 and 983.125.
+
 > [!quote]- Original answer (French)
 >
 > **(i)** Assureur canadien/étranger
@@ -1716,6 +1726,12 @@ Quarterly MCT/BAAT return for property and casualty insurance companies – PC4 
 
 Sunnyside is indeed operating above the capital targets set for supervisory purposes, because this target is set at 150% and Sunnyside has an MCT ratio of 181%.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer carries the 983 from part (b). With 1,120.6 instead, insurance risk is 2,166, the diversification credit 111 and the total capital required 2,869. The minimum capital is 1,913, the excess 1,387 and the MCT ratio 172.5%, not 181%. It is still above the supervisory target of 150%.
+
 > [!quote]- Original answer (French)
 >
 > **(i)** 10
@@ -1832,3 +1848,9 @@ this error will have no impact on the DC since it impacts the operational risk, 
 **(ii)**
 
 if this error was carried forward the mct ratio would decrease from 176% to 130% which would mean it is below supervisory target level. This would cause OSFI to intervene and cause concern about the ongoing viability of the insurer/ risk to policyholders and creditors. management should create remediation plan and review all assumptions/risk and see which management actions would be appropriate
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer starts from a ratio of 176%. From the corrected 172.5% of part (d), the ratio falls to 127.9%. The conclusion doesn't change.

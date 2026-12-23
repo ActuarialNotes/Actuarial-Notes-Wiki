@@ -12,13 +12,16 @@ wiki_link:
   - Concepts/Stress+Testing
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
   content_hash: sha256:c6ea198ad6819d636d97f4f2da017a4ffa81af31447d93133bc406dce3347a67
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA Exam F3PC April 2025 paper, Q6, pp. 8, 10, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions, Q6, sha256:1573658ee964da66c94bd5928adc25d04444be98eb3ff215a2e7fec73269e39f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions workbook, Q6 tabs, sha256:3daabf4f3564277062242994d3a47319183838bcd0e67123af7cd50f84a8a7fb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=F3PC%20Sample%20Solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3pc/cia-f3pc-2025s-q6.md
 ---

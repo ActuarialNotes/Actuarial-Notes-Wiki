@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Peer+Review
 points: 6
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6cbed0794a2e9d16e4f167b770bcb08c049d00096c45942872f3ded5cf052866
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:91c653afeb16f4d24fb2087bd99b33d388ce39b0e590440fa8cd70514e2450b0
+  sources:
+    - "CIA Exam F3PC April 2025 paper, Q5, pp. 8-9, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions, Q5, sha256:1573658ee964da66c94bd5928adc25d04444be98eb3ff215a2e7fec73269e39f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F3PC April 2025 sample solutions workbook, Q5 tabs, sha256:3daabf4f3564277062242994d3a47319183838bcd0e67123af7cd50f84a8a7fb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=F3PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3pc/cia-f3pc-2025s-q5.md
@@ -121,6 +124,12 @@ Assumptions: major hail storm hits major city, increasing claim frequency . Infl
 Ripple effects: potential insolvency of one or more reinsurers, loss of reinsurance for remainder of term, increase in insurance contract liabilities, forced sale or liquidation of assets.
 
 Management corrections: Review reinsurance held coverage terms, implement rate increses, restrict writing in hazard prone areas.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The 501,393 is the 95th percentile of past losses in dollars, held flat for all three years. The book has grown, so the scenario gets milder each year (63%, 61% and 59% of premium). Fitted to the past loss ratios instead, the 95th percentile is 74.1%, or losses of about 592,498, 611,014 and 633,233.
 
 ## Part b (1 point)
 

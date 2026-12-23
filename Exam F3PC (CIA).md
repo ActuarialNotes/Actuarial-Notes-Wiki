@@ -5,12 +5,13 @@ syllabus:
   source_sha256: 0575840476ad793f948c74b31fa387d8c7381fb377295679a9347728644b9a39
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f01addd621533ce0886c6e328d32ea4164b00ba9d2ac773ca4f337cb1690119e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-new3
+  content_hash: sha256:104912172fdb14ebd078ad9b470044a1d070f9336695f147c57626935850ee36
+  sources:
+    - "CIA, FCIA Syllabus, Property and casualty track, Exam F3PC, pp. 13-16, sha256:0575840476ad793f948c74b31fa387d8c7381fb377295679a9347728644b9a39 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F3PC (CIA).md
@@ -58,12 +59,12 @@ verification:
 >    - d. [[Risk Monitoring|Risk monitoring]].
 >    - e. [[Risk Limit|Risk limits]].
 >    - f. [[Risk Mitigation|Risk mitigation]].
->    - g. [[Risk Capacity|Risk capacity]].
+>    - g. [[Risk Appetite#Risk appetite and risk capacity|Risk capacity]].
 >    - h. [[Risk Tolerance|Risk tolerances]].
->    - i. [[Desired Risk Profile|Desired risk profile]].
+>    - i. [[Risk Profile|Desired risk profile]].
 >    - j. [[Risk Management Objectives|Risk objectives]].
 >    - k. [[Risk Reporting|Risk reporting]].
-> 7. Assess the implications of financial and other risks and opportunities for [[Strategic Planning|strategic planning]]. (C4)
+> 7. Assess the implications of financial and other risks and opportunities for [[Business Strategy|strategic planning]]. (C4)
 > 8. Describe the [[Risk Management Process|risk management control cycle]], including the relevance of external influences and [[Emerging Risk|emerging risks]]. (C2)
 > 9. Utilize methods to [[Risk Identification|identify risks]] and their causes and implications. (D4)
 
@@ -82,18 +83,19 @@ verification:
 >    - h. [[Regulatory Risk|Regulatory risk]].
 >    - i. [[Political Risk|Political risk]].
 >    - j. [[Reputational Risk|Reputational risk]].
->    - k. [[Strategic Risk|Strategic risk]].
+>    - k. [[Business Risk|Strategic risk]].
 > 4. Analyze the relationship between [[Systemic Risk|systemic risk]] vs. non-systemic and [[Specific Risk|specific risk]] vs. [[Concentration Risk|concentration of risk]]. (B4)
 
 > [!example]- Economic capital modelling and aggregation of risks {25%}
 >
 > 1. Describe the extent to which each of the risks in 3.3 can be amenable to quantitative analysis. (B2)
+>    - *Key concepts:* [[Stochastic Model]] · [[Scenario Analysis]]
 > 2. Demonstrate an understanding of the use of [[Correlation|correlation]] measures.
->    - a. Describe [[Enterprise-Wide Risk Aggregation|enterprise-wide risk-aggregation]] techniques that incorporate the use of [[Correlation|correlation]]. (C5)
+>    - a. Describe [[Risk Diversification|enterprise-wide risk-aggregation]] techniques that incorporate the use of [[Correlation|correlation]]. (C5)
 >    - b. Apply different [[Correlation|correlation]] measures based on their relative merits and implications. (C4)
 > 3. Apply [[Copula|copulas]] as part of the process of modelling multivariate risks and evaluate different types of copulas for a given situation. (C5)
-> 4. Reflect the importance of the tails of distributions, [[Tail Correlation|tail correlations]], and [[Low-Frequency High-Severity Risk|low frequency/high severity events]]. (C4)
-> 5. Describe how [[Extreme-Value Theory|extreme-value theory]] can be used to help model risks that have a low probability. (C2)
+> 4. Reflect the importance of the tails of distributions, [[Copula|tail correlations]], and low frequency/high severity events. (C4)
+> 5. Describe how [[Extreme Value Theory|extreme-value theory]] can be used to help model risks that have a low probability. (C2)
 > 6. Demonstrate how [[Model Risk|model]] and [[Parameter Risk|parameter risk]] can be incorporated into an [[Economic Capital|economic capital]] model. (C4)
 > 7. Use [[Economic Capital|economic capital]] models in the overall ERM decision-making process. (C4)
 >    - a. Describe the development and use of models for decision-making purposes in [[Enterprise Risk Management|ERM]]. (B2)
@@ -102,9 +104,10 @@ verification:
 
 > [!example]- Risk measurement and assessment {30%}
 >
-> 1. Using common [[Risk Measure|risk measures]] (such as [[Value at Risk|VAR]], [[Tail Value at Risk|TVAR]], and [[Probability of Ruin|probability of ruin]]), determine risk exposures and [[Risk Tolerance|tolerances]] using these measures. (C3)
+> 1. Using common [[Risk Measure|risk measures]] (such as [[Risk Measure|VAR]], [[Risk Measure|TVAR]], and [[Probability of Ruin|probability of ruin]]), determine risk exposures and [[Risk Tolerance|tolerances]] using these measures. (C3)
 > 2. Understand the key considerations in deriving and applying [[Economic Capital Model|economic capital modelling]] techniques using deterministic and stochastic models. (D2)
 > 3. Recommend a specific choice of model based on the results of both quantitative and qualitative analysis of financial and insurance data. (D5)
+>    - *Key concepts:* [[Economic Capital Model]] · [[Model Risk]]
 > 4. Describe approaches, including parameterization and [[Model Validation|validation]], for the assessment of [[Regulatory Capital|capital requirements]] for the following risk types: (C2)
 >    - a. Catastrophe.
 >    - b. Underwriting and pricing.
@@ -117,7 +120,7 @@ verification:
 > 6. Calculate [[MCT|regulatory capital requirement]] (P&C-4). (C4)
 > 7. Demonstrate an understanding of regulators’ guidance and context for different approaches to [[Responsible Investment|responsible investment]] and, specifically, the integration of [[ESG|environmental, social, and governance (ESG)]] factors in the investment process. (C3)
 > 8. Demonstrate an understanding of the underlying issues that constitute factors within each of the [[ESG]] areas. (C3)
-> 9. Demonstrate an understanding of the [[ESG Market|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities. (C3)
+> 9. Demonstrate an understanding of the [[Responsible Investment|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities. (C3)
 
 > [!example]- Stress and scenario testing {10%}
 >
@@ -126,7 +129,7 @@ verification:
 > 3. Explain the primary categories of [[Climate Risk|risk associated with climate change]] from a P&C insurer’s perspective, including:
 >    - a. [[Transition Risk|Transition risk]]; (A2)
 >    - b. [[Physical Risk|Physical risk]] and [[Environmental Risk|environmental risks]]; and (A2)
->    - c. [[Liability Risk|Liability risk]]. (A2)
+>    - c. [[Climate Liability Risk|Liability risk]]. (A2)
 > 4. Describe the actuary’s role with respect to [[Climate Risk|climate-change risk]]. (B2)
 
 > [!example]- Capital management {15%}
@@ -136,7 +139,7 @@ verification:
 >    - a. Utilize the concept of [[Economic Value|economic measures of value]] and [[Economic Capital|capital]] and their uses in corporate decision-making processes. (D5)
 >    - b. Evaluate different [[Risk Measure|risk measures]] and capital-assessment approaches. (D5)
 >    - c. Demonstrate the ability to develop a [[Economic Capital Model|capital model]] for a representative financial firm. (D6)
-> 3. Compare techniques for [[Capital Allocation|allocating capital]] across an organization. (C4)
+> 3. Compare techniques for [[Risk Capital|allocating capital]] across an organization. (C4)
 
 ## Source Material
 > [!answer]- Source Material

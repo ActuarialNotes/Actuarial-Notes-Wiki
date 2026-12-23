@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Cost+of+Capital
 points: 4.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f4e1f381e83baedda22f4cc2dc40f6d875ace621e9b3f560e42d48a1f6e99ba5
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:677987404c8749885a10afcc78172095b291a50cf55e79b69f2eaaee31a83fc5
+  sources:
+    - "CIA Exam F2PC Fall 2025 paper, Q8, pp. 11-13, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions, Q8, sha256:b1bc94e17224e3e05e0bde4f43beb214fb3e8d8c6c063578bb640c7932fa4aa0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/Fall%202025%20F2PC%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2PC Fall 2025 sample solutions workbook, Q8 tabs, sha256:5dc6bc17c9247ddf0ab49092ccbb56d878a566e864d991f21c0634eb75db0a94 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2PC%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2025f-q8.md
@@ -71,6 +74,12 @@ claims: 3000000
 |  | 30857.14286 | 3265.306122 |
 | RA | 34122.44898 |  |
 | RA (%) | 1.14% |  |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Capital is held on all the claims still unpaid. In year 1 that is 20% × 3,000,000 = 600,000, not 540,000, so the capital charges are 36,000 and 3,600. Discounted, they are 34,285.71 and 3,265.31. The risk adjustment is 37,551, or 1.25% of expected losses, not 34,122 and 1.14%.
 
 ## Part b (2 points)
 

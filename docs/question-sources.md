@@ -413,9 +413,9 @@ them. Each error is reworked from the paper's own figures. `--answer-hashes` pri
 every part's answer, to key a new note. The app reads neither callout as part of the answer: the
 suggested grade reads where the answer ends above them (`numericCheck.ts`), and the essay
 checklist never makes a callout or the italic notes a point (`essayChecklist.ts`).
-F1PC June 2025 has notes on seven parts: 2(c), 4(b), 5(c), 5(d), 8(c), 9(c) and 10(b). Q5(c)'s
-trend factor is the largest: 2.617 where 1.025^11 = 1.312, which turns an indication of about
-+16% into +103.86%.
+F1PC June 2025 has notes on seven parts: 2(c), 4(b), 5(c), 5(d), 8(c), 9(c) and 10(b). Q5(c)'s is
+the largest: the 2024 loss and LAE of 20,000,000 is counted twice, which turns an indication of
+about +16% into +103.86%. F2PC Fall 2025 has notes on ten parts and F3PC April 2025 on five.
 
 **Solutions to the parts with none.** Where the CIA prints "No solutions deemed sufficient were
 available.", the maintainer asked (13 Dec 2026) for Actuarial Notes to write one. They are a third
@@ -477,9 +477,13 @@ share at it, which is how a set-up is given to the part it belongs to. F2ILA has
 workbook, and three of its tabs were worked above the answer marker, so those whole tabs are
 the answer (`WORKED_ABOVE`). F1FIE's blank workbook was published with the answers on it.
 The French answers are translated, and where only some paragraphs are French, only those are.
-Six answers carry an error note, each reworked from the paper's figures; the converters listed
-about forty more that look wrong, for the fact check. No person has read a translation or a note
-yet, and no part without a solution has one from Actuarial Notes yet. The Capstone's Q2 prints
+Six answers carried an error note at first, each reworked from the paper's figures; the converters
+listed about forty more that look wrong, for the fact check. Those of F2PC and F3PC are checked and
+noted (23 Dec 2026). No person has read a translation or a note
+yet, and no part without a solution has one from Actuarial Notes yet. Five F3PC
+questions were corrected by hand after converting, and a re-run would undo it: the header row of the
+reserving table in Q7, Q8 and Q9 (the paper's two-row header had run together) and the meeting notes
+in Q10 and Q11 (printed in two columns, read as broken tables). The Capstone's Q2 prints
 part points that its sub-parts don't add to (8 against 6, 17 against 9), as does F3RET Q8(a)
 (2.25 against 3.25): the CIA's own figures, kept.
 

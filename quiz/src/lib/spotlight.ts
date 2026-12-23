@@ -19,6 +19,8 @@
  *   any of it is on screen, then the rule above takes over again.
  * - Headings and pictures are never in focus themselves (`candidate: false`).
  * - Scrolling, fast or slow, never lifts the dimming: one block stays in focus.
+ * - While the page is read aloud (Listen), the voice leads: the block in focus
+ *   is the one holding the spoken word, a heading included (`spokenBlock`).
  */
 
 export type SpotlightStrength = 'gentle' | 'medium' | 'strong'
@@ -116,6 +118,16 @@ export function companions(
     }
   }
   return out
+}
+
+/**
+ * The block Listen's voice is on: `blocks` are the token indexes each one
+ * holds, `token` the word being spoken. Before the first word it is the first
+ * block with words; once the page has been read (`ended`) nothing is dimmed.
+ */
+export function spokenBlock(blocks: number[][], token: number | null, ended: boolean): number {
+  if (token != null) return blocks.findIndex(tokens => tokens.includes(token))
+  return ended ? -1 : blocks.findIndex(tokens => tokens.length > 0)
 }
 
 export function parseStrength(value: string | null): SpotlightStrength {

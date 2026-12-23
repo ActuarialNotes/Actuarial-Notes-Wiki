@@ -10,21 +10,22 @@ year: 2021
 session: Fall
 wiki_link:
   - Concepts/Rating+Agency
-  - Concepts/Embedded+Value
-points: 7.5
+points: 1.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:05c8092d828de891a5dc43cff629b9d8ef04e2cd723c29ee3f55b7271df15766
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:733719f5a03c8305c1817a4b11e012b5c11182eb93128c30dc406c62fbdd0ac6
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 41–44, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 82–86, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021f-q1.md
 ---
 
-*Parts (b), (c) are no longer on this exam and left out.*
+*Parts (b), (c), (d) and (e) are no longer on this exam and left out.*
 
 ## Part a (1.5 points)
 
@@ -52,58 +53,4 @@ Stable Outlook
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 This part of the question tested candidates' knowledge on rating agency outlooks and their corresponding results. Candidates generally provided the definitions of the three outlooks without stating the possible outcome. Full credit was received for providing both the definitions and outcomes.
-
-## Part d (3 points)
-
-ABC Bank and DEF Life have independently prepared actuarial appraisals as part of a competitive bidding process to acquire XYZ Life. DEF's appraisal resulted in a higher value than ABC's. ABC Bank currently does not have any insurance operations while DEF Life is one of the largest global life insurers. XYZ Life is a small life insurer offering products similar to those of DEF Life.
-
-Identify four differences between the inputs to an actuarial appraisal and the inputs to an AM Best Issuer Credit Rating.
-
-### Explanation
-
-Items in an actuarial appraisal but not in an AM Best ICR
-
-- Assumptions: an appraisal is heavily dependent upon assumptions, but they do not play a large role in the development of an ICR
-
-- Discounted cash flows: an appraisal is heavily dependent upon discounted cash flows, but they do not impact the development of an ICR
-
-Items in an AM Best ICR but not in an actuarial appraisal
-
-- Internal capital models: in an appraisal, the buyer may impose their own calculations for capital
-
-- Interim management reports: in an appraisal, these reports may influence how major changes or management views are reflected, but they don't have a large impact on the appraisal value
-
-### Examiner Report
-
-There are many differences between the inputs to an Actuarial Appraisal and the inputs to an AM Best Issuer Credit Rating. Full credited was received if any four differences were provided with an explanation. A sample of acceptable solutions are provided below.
-
-## Part e (3 points)
-
-Describe possible reasons why DEF's appraisal value is higher than ABC's, considering each of the three main components of an actuarial appraisal.
-
-### Explanation
-
-Adjusted book value (ABV)
-
-- Should be very similar between the two companies
-
-- ABV is calculated on a statutory basis with minimal room for deviation
-
-Value of in-force business
-
-- Should not be too different
-
-- Assumptions should largely be the same, though life insurer's valuation is likely to be somewhat higher due to administrative synergies resulting in lower expenses
-
-Value of future business capacity
-
-- Could be very different
-
-- Life insurer's valuation could be considerably higher due to more synergies, especially in the areas of distribution channels, underwriting and administration
-
-### Examiner Report
-
-Candidates generally understood the three components that affect the appraisal value. Full credit was received by describing whether the components are different between the two appraisals and why they are different or similar.

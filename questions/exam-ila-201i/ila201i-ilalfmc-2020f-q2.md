@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Rating+Agency
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c23c6cfcabf592dc0deb5255d5374b904090cc231786313f82fa143b554b8097
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6943606b395344e062157effceaa43ac7533bd8d8554d1079723aea019013a79
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 6–7, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 8–11, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F20 Q2 Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2020f-q2.md
@@ -70,13 +73,12 @@ AKL has the following Best's Capital Adequacy Ratio (BCAR) components:
 | C3-Int | 15 |
 
 | C3-Mkt | 5 |
-|---|---|
 | C4 | 2 |
 | Available Capital | 100 |
 
 Net Required Capital =
 
-(C1-Non Eq + C3-Int$)^{2}$ +( C1-Eq + C3-Mkt$)^{2}$ +( C2$)^{2}$ + C4
+$$\sqrt{(\text{C1-Non Eq}+\text{C3-Int})^2+(\text{C1-Eq}+\text{C3-Mkt})^2+(\text{C2})^2}+\text{C4}$$
 
 Calculate the BCAR for AKL. Show all work, including writing out relevant formulas used in any calculations.
 
@@ -113,15 +115,6 @@ AKL is considering buying a block of term life insurance business and selling a 
 (ii) Identify two considerations other than the BCAR score that should be taken into account when making the recommendation.
 
 ### Explanation
-
-| | Buy term | Sell VA | Both |
-|---|---|---|---|
-| Change in Net Required Capital | 1 | -2 | -1 |
-| Change in Available Capital | -2 | 1 | -1 |
-
-(i)
-
-(ii)
 
 (i) :
 

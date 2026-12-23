@@ -14,16 +14,21 @@ wiki_link:
   - Concepts/Case+Reserves
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9aab2563879d092e5500debaf558652fe372291d21e1ca77b12d28999f5611e1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bef7fae203c2812b849ee612a2259a5e7a9ec7800a1beb237492dd7fb4307c8c
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 35, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 53-54, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S21 Q10, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021s-q10.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/gifreu.pdf)
 
 R-Dan management contends that it had strengthened its case reserves in 2017 and 2018 with a focus on claims occurring on or after January 1, 2013 for the Private Passenger Auto Liability/Medical (PPA) line of business:
 
@@ -48,13 +53,9 @@ Develop a table of data to assess R-Dan management's contention that it strength
 
 ### Examiner Report
 
-This question tests a candidate's knowledge the reporting of reserves and Schedule P using information from the GI FREU Case Study. This question required the candidate to respond in Excel for part (a). Data from the GI FREU Case Study was preloaded in
+This question tests a candidate's knowledge the reporting of reserves and Schedule P using information from the GI FREU Case Study. This question required the candidate to respond in Excel for part (a). Data from the GI FREU Case Study was preloaded in Excel for the candidate to use in their solution. An example of a full credit solution for this part is in the Excel solutions spreadsheet. The model solution in this file for part (a)is for explanatory purposes only.
 
-Excel for the candidate to use in their solution. An example of a full credit solution for this part is in the Excel solutions spreadsheet. The model solution in this file for part (a)is for explanatory purposes only.
-
-To test for case reserve strengthening, one should review changes in average case reserves at the same age of development. Average case reserves (for losses and
-
-DCC) can be calculated using Schedule P information as follows:
+To test for case reserve strengthening, one should review changes in average case reserves at the same age of development. Average case reserves (for losses and DCC) can be calculated using Schedule P information as follows:
 
 - Case reserves by AY and development [cumulative incurred losses (SchP2B) minus cumulative paid losses (SchP3B) minus bulk & IBNR reserves (SchP4B)]
 

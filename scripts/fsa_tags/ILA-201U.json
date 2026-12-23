@@ -614,5 +614,183 @@
   ],
   "code": "4d",
   "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2023f-q5": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles",
+   "Term Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023f-q6": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Deferred Annuity"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023f-q7": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Universal Life Insurance",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023s-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "ORSA",
+   "Capital Adequacy"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2023s-q2": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve",
+   "Indexed Annuity"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023s-q3": {
+  "topic": "Deferred Acquisition Cost",
+  "concepts": [
+   "Deferred Acquisition Cost",
+   "GAAP"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023s-q4": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve",
+   "Term Life Insurance"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023s-q5": {
+  "topic": "Commissioners Reserve Valuation Method",
+  "concepts": [
+   "Commissioners Reserve Valuation Method",
+   "Deferred Annuity",
+   "Nonforfeiture Benefit"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023s-q6": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Limited Fluctuation Credibility"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2023s-q7": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Universal Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2023s-q10": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022f-q3": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022f-q4": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Fair Value",
+   "Guaranteed Minimum Death Benefit"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022f-q5": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022f-q6": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Risk-Based Capital"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022f-q7": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Deferred Acquisition Cost",
+   "Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022f-q8": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila201u-ilalfmu-2022f-q9": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Reserve"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila201u-ilalfmu-2022f-q10": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Statutory Accounting Principles",
+   "Term Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
  }
 }

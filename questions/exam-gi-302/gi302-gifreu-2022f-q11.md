@@ -14,16 +14,21 @@ wiki_link:
   - Concepts/Schedule+F
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f160261247edcc889b98fd66b3f90a8fa7b0afbc28d7f21cf2a573cd4abefcd2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:eadfbf083bb114de568a02efef8c1a0b9949b99a7edf5b66a9c1dfb13d48d6b6
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 71-73, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 102-104, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab F22 Q11, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022f-q11.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/case-study/gifreu-case-study.pdf)
 
 A-Eye Holdings (A-Eye) has an opportunity to purchase a U.S. general insurance company, O-Bot. O-Bot began operations in 2019 and only writes homeowners insurance policies.
 
@@ -85,23 +90,57 @@ Complete the following Schedule P parts for O-Bot's year-end 2021 Annual Stateme
 
 (ii) (2 points) O-Bot – Schedule P – Part 2 – Summary
 
+Include only the lines and columns as indicated in the Excel file.
+
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx), tab *F22 Q11*.
+From the SOA's solutions workbook, tab *F22 Q11*:
+
+(i) O-Bot – Schedule P – Part 1 – Summary (\$000 Omitted)
+
+| Year in Which Premiums Were Earned and Losses Incurred | Premiums Earned: Direct & Assumed | Premiums Earned: Ceded | Premiums Earned: Net | Total Net Paid Loss and Loss Expenses | Total Net Loss and Loss Expenses Unpaid | Total Loss and Loss Expenses Incurred: Direct & Assumed | Total Loss and Loss Expenses Incurred: Ceded | Total Loss and Loss Expenses Incurred: Net |
+|---|---|---|---|---|---|---|---|---|
+| | 1 | 2 | 3 | 11 | 24 | 26 | 27 | 28 |
+| 01. Prior | XXX | XXX | XXX | 240 | 60 | XXX | XXX | XXX |
+| 02. 2012 | 106,920 | 1,590 | 105,330 | 79,680 | 60 | 83,940 | 4,200 | 79,740 |
+| 03. 2013 | 113,070 | 2,340 | 110,730 | 84,060 | 60 | 85,380 | 1,290 | 84,090 |
+| 04. 2014 | 113,850 | 2,220 | 111,630 | 90,030 | 120 | 91,560 | 1,410 | 90,150 |
+| 05. 2015 | 118,080 | 2,160 | 115,920 | 100,770 | 330 | 102,030 | 990 | 101,040 |
+| 06. 2016 | 123,150 | 1,950 | 121,200 | 101,100 | 600 | 103,140 | 1,380 | 101,760 |
+| 07. 2017 | 129,390 | 2,160 | 127,230 | 114,060 | 1,890 | 119,040 | 3,060 | 115,980 |
+| 08. 2018 | 135,330 | 2,490 | 132,840 | 117,240 | 4,500 | 122,760 | 1,020 | 121,740 |
+| 09. 2019 | 151,080 | 2,580 | 148,500 | 124,620 | 9,300 | 134,910 | 990 | 133,920 |
+| 10. 2020 | 180,360 | 3,540 | 176,820 | 134,040 | 19,290 | 154,500 | 1,200 | 153,300 |
+| 11. 2021 | 209,670 | 3,870 | 205,800 | 128,370 | 59,190 | 189,360 | 1,830 | 187,530 |
+| 12. Totals | XXX | XXX | XXX | 1,074,210 | 95,400 |  |  |  |
+
+(ii) O-Bot – Schedule P – Part 2 – Summary (\$000 Omitted)
+
+| Year in Which Losses Were Incurred | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | Development: One Year | Development: Two Year |
+|---|---|---|---|---|---|---|---|---|
+| | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| 01. Prior | 19,770 | 19,740 | 19,890 | 20,070 | 20,340 | 20,580 | 240 | 510 |
+| 02. 2012 | 69,420 | 69,450 | 69,450 | 69,420 | 69,420 | 69,420 | 0 | 0 |
+| 03. 2013 | 75,930 | 75,300 | 75,330 | 75,360 | 75,390 | 75,390 | 0 | 30 |
+| 04. 2014 | 82,350 | 81,840 | 82,110 | 81,930 | 81,630 | 81,630 | 0 | -300 |
+| 05. 2015 | 92,010 | 91,920 | 91,980 | 91,710 | 91,260 | 91,320 | 60 | -390 |
+| 06. 2016 | 92,220 | 91,560 | 92,220 | 92,310 | 91,590 | 91,890 | 300 | -420 |
+| 07. 2017 | XXX | 99,360 | 103,290 | 104,280 | 102,900 | 103,530 | 630 | -750 |
+| 08. 2018 | XXX | XXX | 100,980 | 108,960 | 108,360 | 110,910 | 2,550 | 1,950 |
+| 09. 2019 | XXX | XXX | XXX | 109,320 | 117,120 | 120,630 | 3,510 | 11,310 |
+| 10. 2020 | XXX | XXX | XXX | XXX | 133,710 | 137,520 | 3,810 | XXX |
+| 11. 2021 | XXX | XXX | XXX | XXX | XXX | 167,070 | XXX | XXX |
+| | | | | | | 12. Totals | 11,100 | 11,940 |
 
 ### Examiner Report
 
 This question tested a candidate's knowledge of how pooling arrangements affect the various pages and exhibits in the Annual Statement. It required the candidate to respond in Excel using data from the GI FREU Case Study. Data from the GI FREU Case Study was preloaded in Excel for the candidate to use. The model solution in this document does not represent the actual model solution. It is for explanatory purposes only. Refer to the Excel solutions file for an example of a full credit solution.
 
-Note that while O-Bot only writes Homeowners, its business is pooled with all of
-
-R-Dan's business not just Homeowners. O-Bot Schedule P – Part 1 after pooling would be the pooled business times 30%. For years prior to 2019, it would be 30% of R-Dan Part 1 for all lines of business. For years 2019 to 2021, it would be 30% of the Part 1 amounts for the two companies combined for all lines of business.
+Note that while O-Bot only writes Homeowners, its business is pooled with all of R-Dan's business not just Homeowners. O-Bot Schedule P – Part 1 after pooling would be the pooled business times 30%. For years prior to 2019, it would be 30% of R-Dan Part 1 for all lines of business. For years 2019 to 2021, it would be 30% of the Part 1 amounts for the two companies combined for all lines of business.
 
 Refer to the Excel solutions file for an example of a full credit solution.
 
 ## Part b (5 points)
-
-Include only the lines and columns as indicated in the Excel file.
 
 Complete the following UWIE parts from R-Dan's year-end 2021 Annual Statement under this pooling arrangement scenario:
 
@@ -111,21 +150,13 @@ Complete the following UWIE parts from R-Dan's year-end 2021 Annual Statement un
 
 (iii) (2 points) R-Dan – UWIE – Part 2A – Unpaid Losses and Loss Adjustment Expenses
 
+Include only the lines and columns as indicated in the Excel file.
+
 ### Explanation
 
 From the SOA's solutions workbook, tab *F22 Q11*:
 
-(b)
-
-(5 points)  Complete the following UWIE parts from R-Dan's year-end 2021 Annual Statement under this pooling arrangement scenario:
-
-(i)
-
-(1.5 points)  R-Dan – UWIE – Part 1B – Premiums Written
-
-Answer in the table below. Include only the lines and columns as shown in the table.
-
-R-Dan – UWIE – Part 1B – Premiums Written (\$000 Omitted)
+(i) R-Dan – UWIE – Part 1B – Premiums Written (\$000 Omitted)
 
 | Line of Business | Direct Business | Reinsurance Assumed |  | Reinsurance Ceded |  | Net Premiums Written |
 |---|---|---|---|---|---|---|
@@ -138,13 +169,7 @@ R-Dan – UWIE – Part 1B – Premiums Written (\$000 Omitted)
 | Auto physical damage | 179,000 | 0 | 0 | 53,460 | 800 | 124,740 |
 | TOTALS | 618,100 | 138,700 | 0 | 223,080 | 13,200 | 520,520 |
 
-(ii)
-
-(1.5 points)  R-Dan – UWIE – Part 2 – Losses Paid and Incurred
-
-Answer in the table below. Include only the lines and columns as shown in the table.
-
-R-Dan – UWIE – Part 2  – Losses Paid and Incurred (\$000 Omitted)
+(ii) R-Dan – UWIE – Part 2  – Losses Paid and Incurred (\$000 Omitted)
 
 | Line of Business | Losses Paid Less Salvage |  |  |  | Net Losses Unpaid Curr. Year | Net Losses Unpaid Prior Year | Losses Incurred Curr. Year |
 |---|---|---|---|---|---|---|---|
@@ -157,13 +182,7 @@ R-Dan – UWIE – Part 2  – Losses Paid and Incurred (\$000 Omitted)
 | Auto physical damage | 128,800 | 0 | 38,640 | 90,160 | 1,190 | 280 | 91,070 |
 | TOTALS | 452,900 | 77,000 | 158,970 | 370,930 | 184,100 | 151,550 | 338,380 |
 
-(iii)
-
-(2 points)  R-Dan – UWIE – Part 2A  – Unpaid Losses and Loss Adjustment Expenses
-
-Answer in the table below. Include only the lines and columns as shown in the table.
-
-R-Dan – UWIE – Part 2A – Unpaid Losses and Loss Adjustment Expenses (\$000 Omitted)
+(iii) R-Dan – UWIE – Part 2A – Unpaid Losses and Loss Adjustment Expenses (\$000 Omitted)
 
 | Line of Business | Reported Losses |  |  |  | Net Unpaid Loss Adjustment Expenses |
 |---|---|---|---|---|---|
@@ -176,17 +195,16 @@ R-Dan – UWIE – Part 2A – Unpaid Losses and Loss Adjustment Expenses (\$000
 | Auto physical damage | 6,300 | 0 | 1,890 | 4,410 | 1,470 |
 | TOTALS | 166,900 | 19,530 | 68,599 | 117,831 | 38,500 |
 
+> [!note] Editor's note
+> In (ii), the losses incurred for all lines add to $147{,}420 + 163{,}800 + 1{,}190 + 91{,}070 = 403{,}480$, not 338,380. The homeowners row also uses 77,000 for O-Bot's direct paid losses, where the question gives 77,700. With 77,700 the homeowners row has 59,490 recovered, 138,810 net payments and 147,910 losses incurred.
+
 ### Examiner Report
 
-For the UWIE, the lead insurer, R-Dan, treats O-Bot's direct business as reinsurance assumed and the amounts sent back to O-Bot as reinsurance ceded to affiliates. O-Bot's amounts ceded to non-affiliates would be included as part of R-
-
-Dan's ceded to non-affiliates, under the assumption that R-Dan would have purchased the same external reinsurance. This is what is presented in the Excel solution file. It was also acceptable to make the assumption that O-Bot would still purchase the external reinsurance it had purchased and then ceded the net amount to the pool. This is not shown in the Excel solutions file.
+For the UWIE, the lead insurer, R-Dan, treats O-Bot's direct business as reinsurance assumed and the amounts sent back to O-Bot as reinsurance ceded to affiliates. O-Bot's amounts ceded to non-affiliates would be included as part of R-Dan's ceded to non-affiliates, under the assumption that R-Dan would have purchased the same external reinsurance. This is what is presented in the Excel solution file. It was also acceptable to make the assumption that O-Bot would still purchase the external reinsurance it had purchased and then ceded the net amount to the pool. This is not shown in the Excel solutions file.
 
 Refer to the Excel solutions file for an example of a full credit solution.
 
 ## Part c (1 point)
-
-Include only the lines and columns as indicated in the Excel file.
 
 Calculate the following Schedule F entries from R-Dan's year-end 2021 Annual Statement under this pooling arrangement scenario:
 
@@ -210,6 +228,4 @@ Note that there was a labeling error for part (ii) in the Excel file as what was
 
 For part (i), Schedule F Part 1 treats business coming into the pool from affiliates as assumed business. R-Dan's Schedule F – Part 1 column 7 total should equal the sum of columns 13, 17 and 21 from O-Bot's Schedule P – Part 1A.
 
-For part (ii), Schedule F Part 3 treats ceded business the same as the UWIE.
-
-R-Dan's Schedule F – Part 3 column 8 total should equal the sum of columns 4 and 5 from R-Dan's UWIE Part 1B.
+For part (ii), Schedule F Part 3 treats ceded business the same as the UWIE. R-Dan's Schedule F – Part 3 column 8 total should equal the sum of columns 4 and 5 from R-Dan's UWIE Part 1B.

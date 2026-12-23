@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Life+Insurance+Company+Taxation
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:90f4cde7902c644c584a095216d95e55348f16423641cd223b22dea7bc5a1c12
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9d1773f986c8ee79e84c802ad0b90b467acbe3224f739b7db344ed2ab581524e
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 105–107, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 185–188, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F23 Q3(b),(c),(d) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023f-q3.md
@@ -32,9 +35,9 @@ With respect to the Income Tax Act of Canada:
 
 You are given the following information for a block of life insurance policies issued in 2020:
 
-| Maximum Tax Actuarial Reserves (MTAR) 31-Dec-20 | 31-Dec-21 |
-|---|---|
-| 30,000 | 25,000 |
+| | 31-Dec-20 | 31-Dec-21 |
+|---|---|---|
+| Maximum Tax Actuarial Reserves (MTAR) | 30,000 | 25,000 |
 
 - Average interest rate on long term government of Canada bonds = 4.8%
 - Investment income reported to policyholders during 2021 = 100

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Valuation+Principle
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0d2810107f3056f7a7eb0f3cbc6c733bc27c0b2e3b1684bb0a61f4133aeb297c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b923faa97b0295d2321fd09352b1923b27fea8dab5332cfe1a5f8cbef0d5419b
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 15–17, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 26–30, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2020f-q7.md
@@ -70,31 +72,31 @@ In general, candidates did well in identifying the four principles but did not p
 
 Critique the following statements with respect to the valuation of gross policy liabilities and reinsurance recoverables under IFRS 4:
 
-A. (LOs 1a, 1b, 3a, 3b) An insurer can offset reinsurance recoverables against the related gross liabilities; ceded liabilities are not required to be disclosed for financial reporting or regulatory purposes.
+A. An insurer can offset reinsurance recoverables against the related gross liabilities; ceded liabilities are not required to be disclosed for financial reporting or regulatory purposes.
 
-B. (LOs 1a, 1b) The actuary's report should describe the valuation and presentation of policy liabilities and reinsurance recoverables for the insurer's balance sheet and income statement, and the actuary's opinion on the appropriateness of those liabilities and recoverable and on the fairness of their presentation.
+B. The actuary's report should describe the valuation and presentation of policy liabilities and reinsurance recoverables for the insurer's balance sheet and income statement, and the actuary's opinion on the appropriateness of those liabilities and recoverable and on the fairness of their presentation.
 
-C. (LOs 1a, 1b, 3a, 3b) A simple "gross-up" of the net liability can be used to determine the gross liability for all elements of an insurer's net liability. The reinsurance recoverables can then be calculated as the difference between the gross and net liabilities.
+C. A simple "gross-up" of the net liability can be used to determine the gross liability for all elements of an insurer's net liability. The reinsurance recoverables can then be calculated as the difference between the gross and net liabilities.
 
-D. (LOs 3a, 3b) Any provision for impairment of the reinsurance recoverables should be included in the gross liability
+D. Any provision for impairment of the reinsurance recoverables should be included in the gross liability
 
-E. (LOs 1a, 1b) Direct written contracts are to be classified as insurance contracts, financial instruments or service contracts. The corresponding ceded reinsurance contract must follow the classification of the direct contract.
+E. Direct written contracts are to be classified as insurance contracts, financial instruments or service contracts. The corresponding ceded reinsurance contract must follow the classification of the direct contract.
 
-F. (LOs 1a, 1b, 3a, 3b) It is expected that margins would be consistent between the gross liability and the net liability.
+F. It is expected that margins would be consistent between the gross liability and the net liability.
 
 ### Explanation
 
-A. (LOs 1a, 1b, 3a, 3b) It is incorrect. Insurer shall not offset reinsurance recoverable against the related gross liabilities. Ceded liabilities are required to be disclosed.
+A. It is incorrect. Insurer shall not offset reinsurance recoverable against the related gross liabilities. Ceded liabilities are required to be disclosed.
 
-B. (LOs 1a, 1b) It is correct.
+B. It is correct.
 
-C. (LOs 1a, 1b, 3a, 3b) It is incorrect. It is unlikely that a gross-up methodology would be appropriate for all elements of the net liability. For example, it would not be appropriate for temporary tax timing differences as the effect on the gross liability would not be proportionate to the effect on the net liability.
+C. It is incorrect. It is unlikely that a gross-up methodology would be appropriate for all elements of the net liability. For example, it would not be appropriate for temporary tax timing differences as the effect on the gross liability would not be proportionate to the effect on the net liability.
 
-D. (LOs 3a, 3b) It is incorrect. The provision related to recoverability should be included in the net liability.
+D. It is incorrect. The provision related to recoverability should be included in the net liability.
 
-E. (LOs 1a, 1b) It is incorrect. The classification of direct written contracts and the corresponding ceded reinsurance contract may differ. Examples include some financial reinsurance arrangements.
+E. It is incorrect. The classification of direct written contracts and the corresponding ceded reinsurance contract may differ. Examples include some financial reinsurance arrangements.
 
-F. (LOs 1a, 1b, 3a, 3b) It is correct.
+F. It is correct.
 
 ### Examiner Report
 

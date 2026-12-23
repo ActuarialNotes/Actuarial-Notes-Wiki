@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/ORSA
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:861d192f1b8f8b28cf3540ea58e6995158254af03bf7da1a094fe0925c6fadc4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b6b4baee7630501a9b646e2084f77cad3fb3cedcacf3a98c518327acbd5d539d
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 97–98, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 173–175, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S23 Q5(b) i_ii Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023s-q5.md
@@ -106,37 +109,7 @@ Show all work.
 
 ### Explanation
 
-| Base solvency buffer | 8,000 |
-|---|---|
-| Surplus allowance | 1,000 |
-| Eligible deposits | 1,000 |
-| Contributed surplus | 3,000 |
-| Adjusted retained earnings | 3,000 |
-| Adjusted other comprehensive income (AOCI) | 1,000 |
-| Goodwill | 2,000 |
-| Policy-by-policy negative reserves | 2,000 |
-| Tier 2 capital instruments | 2,500 |
-
-Assume:
-
-- All business is individually underwritten Canadian life business
-- Negative reserves are not recoverable on surrender
-
-(i)
-
-(ii)
-
-(iii)
-
-Core ratio is below supervisory target. Company will be subject to increased supervision
-
-(iv)
-
-Show all work.
-
-(i) Total Ratio = (Available Capital + Surplus Allowance + Eligible Deposits)/Base
-
-Solvency Buffer
+(i) Total Ratio = (Available Capital + Surplus Allowance + Eligible Deposits)/Base Solvency Buffer
 
 Available Capital = Tier 1 + Tier 2
 
@@ -148,15 +121,33 @@ Tier 2 = tier 2 capital instruments + 70% Negative reserves
 
 Tier 2 cannot be more than 100% of tier 1 capital
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2023s-q5-1.png)
+| | |
+|---|---|
+| Gross Tier 1 | 7,000 |
+| Deductions from Tier 1 | 3400 |
+| Net Tier 1 | 3,600 |
+| Tier 2 capital instruments | 2,500 |
+| Negative reserves | 1400 |
+| Total Tier 2 | 3,900 |
+| Limited to a max tier 1 | 3,600 |
+| **Total ratio** | |
+| Total Capital | 7,200 |
+| Eligible Deposits | 1,000 |
+| Surlus Allowance | 1,000 |
+| Base solvency Buffer | 8,000 |
+| Ratio | 115 |
 
-(ii) Core Ratio = (Tier 1 Capital + 70% Surplus Allowance + 70% Eligible
+(ii) Core Ratio = (Tier 1 Capital + 70% Surplus Allowance + 70% Eligible Deposits)/base Solvency Buffer
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2023s-q5-2.png)
+| Core Ratio | |
+|---|---|
+| Tier 1 Capital | 3,600 |
+| 70% Eligible Deposits | 700 |
+| 70% Surplus allowance | 700 |
+| BSB | 8,000 |
+| Ratio | 62.5 |
 
-(iii) Core ratio is below supervisory target. Company will be subject to increased
-
-supervision
+(iii) Core ratio is below supervisory target. Company will be subject to increased supervision
 
 (iv) Obtain more capital and cede more business.
 

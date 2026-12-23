@@ -13,14 +13,16 @@ wiki_link:
   - Concepts/Risk-Based+Capital
   - Concepts/Deposit+Accounting
   - Concepts/Reinsurance+Accounting
-points: 1
+points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3182da6bc97e81c923832251decb5f2fcef1eccae252133148cab1431556f554
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:abe78f546f1ee1dc25ec7135214c6cd3e5539d8540f153330646359d1d5d6042
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 63, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 94-95, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022f-q1.md
@@ -28,7 +30,7 @@ verification:
 
 Compare deposit accounting to reinsurance accounting, with respect to how it affects the following items:
 
-(i) Liabilities in the statutory Annual Statement
+(i) (1 point) Liabilities in the statutory Annual Statement
 
 (ii) (1 point) Assets in the statutory Annual Statement
 
@@ -44,9 +46,7 @@ Compare deposit accounting to reinsurance accounting, with respect to how it aff
 
 (iii) Under both accounting methods, total policyholders' surplus is the same.
 
-(iv) Under reinsurance accounting, $R_{4}$ capital requirements will be lower as loss reserves benefit from reinsurance recoverables. However, $R_{3}$ Credit
-
-Risk capital requirements will be higher.
+(iv) Under reinsurance accounting, $R_{4}$ capital requirements will be lower as loss reserves benefit from reinsurance recoverables. However, $R_{3}$ Credit Risk capital requirements will be higher.
 
 Under deposit accounting, $R_{4}$ capital requirements will be higher as loss reserves do not get reduced by the deposit asset. However, $R_{3}$ Credit Risk capital requirements will be lower.
 

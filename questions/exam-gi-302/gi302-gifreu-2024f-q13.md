@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Statement+of+Actuarial+Opinion
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bbd6db2ff333be3bb60efd256268beb0fd774569aa0262062f12052ce78591e7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6d336a2de7e62e0231027db48e4d56a6eee697f81f15dbee74daf268cf198bf8
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 134-135, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 215-216, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2024f-q13.md
@@ -75,12 +77,6 @@ State the two conditions for a contract to be categorized as a long-duration con
 If the AA issues a qualified SAO for a U.S general insurer, four disclosures specific to a qualified opinion are required.
 
 Describe these four required disclosures.
-
-**Old GFREU to New GI 302**
-
-**Spring 2025 Exam Mapping to new LOs**
-
-**GI 302**
 
 ### Explanation
 

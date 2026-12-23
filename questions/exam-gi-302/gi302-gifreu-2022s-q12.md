@@ -13,16 +13,21 @@ wiki_link:
   - Concepts/Insurance+Expense+Exhibit
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:af30ef340387953fd390171ac535226d3084840590c99930da32c7416bde4fcb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:93f18504d188994a74e678f62c3b34a76ff648330df6c2f065888344bda72314
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 59, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 86-87, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S22 Q12, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q12.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/2022-gifreu-spring-case-study.pdf)
 
 You are given the following information for R-Dan's private passenger auto liability (PPAL) line of business:
 
@@ -55,11 +60,11 @@ Prepaid expenses for PPAL =
 
 Commission and brokerage expenses incurred for PPAL
 
-+ Taxes, licenses and fees incurred for PPAL
+\+ Taxes, licenses and fees incurred for PPAL
 
-+ Other acquisition, field supervision, collection expenses incurred for PPAL
+\+ Other acquisition, field supervision, collection expenses incurred for PPAL
 
-+ One-half of general expenses incurred for PPAL
+\+ One-half of general expenses incurred for PPAL
 
 = 7.4 + (5.8 + 1.0) + 13.7 + (13.3 / 2) = 34.55
 
@@ -69,9 +74,7 @@ $\mathrm{PPE}_{\mathrm{PPAL}}$ = 34.55 / 242.9 = 14.224%
 
 IGR = IG / Investable assets
 
-IG = 33.0 + 0.6 = 33.6 (note that IEE is on pretax basis so we must add back
-
-the capital gains tax to have pretax IG)
+IG = 33.0 + 0.6 = 33.6 (note that IEE is on pretax basis so we must add back the capital gains tax to have pretax IG)
 
 Investable assets = Mean LR + Mean UPR – Mean AB + Mean PHS
 
@@ -101,13 +104,11 @@ $\mathrm{IG}_{\mathrm{PPAL}}$
 
 = 5.41% × [231.35 + 59.7 +106.111 – (22 + 19.3)/2] = 20.362
 
-$\mathrm{IG}_{\mathrm{PPAL}}$(INS) = IGR × (Mean $\mathrm{LR}_{\mathrm{PPAL}}$ + Mean $\mathrm{UPR}_{\mathrm{PPAL}}$ × (1 – $\mathrm{PPE}_{\mathrm{PPAL}}$) –
-
-Mean $\mathrm{AB}_{\mathrm{PPAL}}$)
+$\mathrm{IG}_{\mathrm{PPAL}}$(INS) = IGR × (Mean $\mathrm{LR}_{\mathrm{PPAL}}$ + Mean $\mathrm{UPR}_{\mathrm{PPAL}}$ × (1 – $\mathrm{PPE}_{\mathrm{PPAL}}$) – Mean $\mathrm{AB}_{\mathrm{PPAL}}$)
 
 = 5.41% × [231.35 + 59.7 × (1 – .14224) – 20.65] = 14.164
 
-$\mathrm{IG}_{\mathrm{PPAL}}$(CS) = $\mathrm{IG}_{\mathrm{PPAL}}$ – $\mathrm{IGP}_{\mathrm{PAL}}$(INS) = 20.362 – 14.164 = 6.198
+$\mathrm{IG}_{\mathrm{PPAL}}$(CS) = $\mathrm{IG}_{\mathrm{PPAL}}$ – $\mathrm{IG}_{\mathrm{PPAL}}$(INS) = 20.362 – 14.164 = 6.198
 
 ### Examiner Report
 

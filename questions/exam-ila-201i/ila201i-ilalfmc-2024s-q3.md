@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Risk+Diversification
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:da8d801095006eb4570196a3aa6a42bc3cfafb10b5444332b512726a07602f1d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a0eb15196a03ed3eb8b00c7134677d121c432cfba2b787680d64de6d35596628
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 117–118, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 209–212, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S24 3b i Question, S24 3b i Solution, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024s-q3.md
@@ -96,6 +99,20 @@ You are given the following about DJS, a Canadian life insurance company:
 Part (i)
 
 The solution to this part of the question is in Excel.
+
+From the SOA's workbook, tab *S24 3b i Solution*:
+
+WACC = 7.78%
+
+| t | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| (a) Average Capital at t | 177.75 | 225 | 267.75 | 292.5 |
+| (b) Wacc | 7.78% | 7.78% | 7.78% | 7.78% |
+| (c) a\*b at t | 13.83 | 17.50 | 20.83 | 22.75 |
+| (d) vt | 0.9524 | 0.9070 | 0.8638 | 0.8227 |
+| c\*d | 13.17 | 15.87 | 17.99 | 18.72 |
+
+Summation = 65.75
 
 Part (ii)
 

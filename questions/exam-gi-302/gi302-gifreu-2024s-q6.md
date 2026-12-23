@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7f4771404a1b8cf3bf63b4e81db2a318077c92ca690f350cb7df5a7c88dcc0e4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b48fa78bd0be09a8c783a5cb0085c40fe23e6a1412009b9d2fa9790c1a300cc2
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 96, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 139-141, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2024s-q6.md
@@ -58,11 +60,7 @@ Under tax accounting, it is WP minus 80% of the change in the UPR. This is equiv
 
 Under SAP, it is paid losses plus the change in loss and loss adjustment expense (L&LAE) reserves from the beginning to the end of the year, in which the L&LAE reserves are generally undiscounted, and the insurer's own anticipated salvage and subrogation is used to reduce these reserves.
 
-Under tax accounting, it is paid losses plus the change in tax-basis
-
-L&LAE reserves from the beginning to the end of the year. Tax-basis
-
-L&LAE reserves are discounted using IRS prescribed discount factors.
+Under tax accounting, it is paid losses plus the change in tax-basis L&LAE reserves from the beginning to the end of the year. Tax-basis L&LAE reserves are discounted using IRS prescribed discount factors.
 
 Furthermore, tax accounting does not use the insurer's own anticipated salvage and subrogation. Tax accounting reduces L&LAE reserves with a provision for anticipated salvage and subrogation using industry-based factors.
 

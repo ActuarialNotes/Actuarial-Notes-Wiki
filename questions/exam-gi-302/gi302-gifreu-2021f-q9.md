@@ -14,16 +14,21 @@ wiki_link:
   - Concepts/Schedule+P
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0a74c6c45bcf876522a7b6c3fbddf2098949a5f98f39e2c8b84a0cb1176ed97a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a6e02c3e77e9f80ddd5d0205163488b7566d2c1537f543adb34d5248c5739801
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 44, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 64-65, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab F21 Q09, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021f-q9.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/gifreu-case-study.pdf)
 
 You are given the following simplified assumptions applying to tax year 2020 Private Passenger Auto Liability/Medical (PPA):
 
@@ -67,7 +72,7 @@ Tax basis premium revenue
 
 = statutory EP [AS page 4, row 1, col 1]
 
-+ 20% of the change in the UPR [AS page 3, row 9, col 1 minus col 2]
+\+ 20% of the change in the UPR [AS page 3, row 9, col 1 minus col 2]
 
 = 578,500 + 0.2 × (208,800 – 179,600) = 584,340
 
@@ -79,7 +84,7 @@ CY 2018 paid losses {can also take this amount directly from UWIE }
 
 = CY 2018 Incurred [AS page 4, rows 2 and 3 for col 1]
 
-+ Unpaid L&LAE YE 2017 [AS page 3, rows 1 and 3 for col 2]
+\+ Unpaid L&LAE YE 2017 [AS page 3, rows 1 and 3 for col 2]
 
 – Unpaid L&LAE YE 2018 [AS page 3, rows 1 and 3 for col 1]
 
@@ -95,6 +100,4 @@ Tax basis underwriting income = 584,340 – 558,100 – 98,200 = – 71,960
 
 ### Examiner Report
 
-EP = Earned Premium, UPR = Unearned Premium Reserve, CY = Calendar
-
-Year, AS = Annual Statement, L&LAE = Losses and Loss Adjustment Expenses
+EP = Earned Premium, UPR = Unearned Premium Reserve, CY = Calendar Year, AS = Annual Statement, L&LAE = Losses and Loss Adjustment Expenses

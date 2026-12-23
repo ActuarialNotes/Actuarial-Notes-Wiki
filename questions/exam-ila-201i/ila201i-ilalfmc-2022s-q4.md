@@ -14,32 +14,30 @@ wiki_link:
   - Concepts/Mortality+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:76ff1f4cb14fb9e435ab209560a47eec7afa2fcb2904c06ae37cc9860f03a242
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:751e23e15a51245481ec748bf91bb8d34285ea6782806832fe1ebbe20f93e905
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 64–66, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 116–120, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2022s-q4.md
 ---
 
-*Part (a) is no longer on this exam and left out.*
+*Part (a), and statements D and E of part (b), are no longer on this exam and left out.*
 
 ## Part b (5 points)
 
 The following statements summarize how a company determines its best estimate assumptions and margins for adverse deviation (MfAD). Critique the following statements.
 
-A. (LOs 1a, 1b – partial) Considerations in properly estimating best estimate morbidity assumptions include operational risks, seasonal variations in experience, and contract wording to protect against the impact of medical advances.
+A. Considerations in properly estimating best estimate morbidity assumptions include operational risks, seasonal variations in experience, and contract wording to protect against the impact of medical advances.
 
-B. (LOs 1a, 1b – partial) Due to lack of credibility, an addition of 17.5% of the best estimate of morbidity termination rates is applied, and a subtraction of 17.5% of the best estimate morbidity incidence rates is applied. The MfAD would not reflect any expected correlation between incidence and termination rates.
+B. Due to lack of credibility, an addition of 17.5% of the best estimate of morbidity termination rates is applied, and a subtraction of 17.5% of the best estimate morbidity incidence rates is applied. The MfAD would not reflect any expected correlation between incidence and termination rates.
 
-C. (LOs 1a, 1b) Best estimate expense assumption in the valuation of insurance contracts considers overhead, marketing and premium taxes. Expenses are well understood and managed, so an MfAD of 2.5% is applied.
-
-D. (NO LONGER ELEVANT) Death supported products include an MfAD of -5/$e_{x}$. Death supported products include all 20-year Term and Term-to-100 policies that are reinsured on at least an 80% quota share basis.
-
-E. (NO LONGER ELEVANT) The best estimate assumption for mortgage asset depreciation considers assets that are impaired at the valuation date and includes loss of interest, loss of principal, and expense of managing depreciation. The MfAD for mortgage asset depreciation considers assets that are impaired after the valuation date.
+C. Best estimate expense assumption in the valuation of insurance contracts considers overhead, marketing and premium taxes. Expenses are well understood and managed, so an MfAD of 2.5% is applied.
 
 ### Explanation
 
@@ -49,15 +47,11 @@ B. It is appropriate to set the MfAD margin at the higher end of the range due t
 
 C. It is correct that the best estimate assumption includes overhead and premium taxes. However, best estimate does not include marketing. Provided that expenses are well understood, setting MfAD at 2.5% is appropriate.
 
-D. Negative MfAD for death supported is appropriate as it will increase policy liabilities. T-100 is death supported; however, T20 is not death supported. Quota Share reinsurance will not change whether the policies are death supported or death sensitive.
-
-E. The best estimate assumption for mortgage assets depreciation considers assets that are impaired both at and after valuation date. The MfAD considers assets that are impaired at the valuation date. The rest of the statement is correct.
-
 ### Examiner Report
 
 This question tested the candidates' knowledge of pre-IFRS 17 valuation principles.
 
-Candidates generally did well in critiquing statements A, B and C. For statement D, candidates were generally able to comment on the appropriateness of the direction of the MfAD. Some candidates were able to critique the statement on the death supported/sensitive feature of T100 and T20, and the impact of QS reinsurance on the death supported/sensitive features. Candidates generally did not demonstrate knowledge in critiquing Statement E.
+Candidates generally did well in critiquing statements A, B and C.
 
 ## Part c (4 points)
 
@@ -84,11 +78,7 @@ You are given:
 
 (ii) There are a few considerations:
 
-- There is currently a significantly amount of internal company
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2022s-q4-1.png)
-
-ago, there is one less significant consideration.
+- There is currently a significantly amount of internal company experience. The credibility is at $\sqrt{\frac{1500}{3007}}$ = 71%. Compared to 10 years ago, there is one less significant consideration.
 
 - The company now is having a more robust admin process. Hence operational risk is less likely.
 - Given the business mix of the portfolio is predominately a wide range of blue collar industries, the portfolio is not homogenous and lacks diversification.
@@ -100,9 +90,11 @@ Possible recommendation:
 - No changes given the uncertainty and not being fully credible business
 - Or any other recommendations with appropriate justification.
 
-(iii)
+(iii) Answer depends on the recommendation provided in part (ii) above.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2022s-q4-2.png)
+- If reduce to 5%, the impact is a reduction of:
+
+$$\$5\text{m}\times\left(1-\frac{5\%}{6.5\%}\right)=\$1.15\text{m}$$
 
 ### Examiner Report
 

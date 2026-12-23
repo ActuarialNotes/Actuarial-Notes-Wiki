@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Schedule+P
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6f5a9a1a85efe506593453c8c1c8e033486e21eecfcfe2aac6d44e65f8904793
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5ea28eb76a85695b7425d04aa72e791cbddb5a686219e7c3e2f806f2f0fdfee6
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 60-61, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 90-91, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q16.md
@@ -55,12 +57,6 @@ Determine how an intercompany pooling agreement will affect the following compon
 
 - Losses and loss and adjustment expenses
 - Surplus as regards policyholders
-
-(i)
-
-(ii)
-
-(iii)
 
 ### Explanation
 

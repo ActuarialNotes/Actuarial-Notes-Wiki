@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:31bd5ab26302e189be12842e10635575563cf6abbf14870fabe1cdb6ee959fa3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:36ae588e109635c82e37b0d569b0fe8cc75ce24ba9b9f0e5a236cd8deeef919e
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 53, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 77-78, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q2.md
@@ -55,18 +57,6 @@ Determine the admitted amount that should be booked by this company for each of 
 (v) Goodwill from the purchase of an entity. The purchase price was \$3 million and the acquired entity's surplus was \$2.2 million.
 
 (vi) Operating system software, with a useful life of four years, purchased for \$360,000 two years ago.
-
-(i)
-
-(ii)
-
-(iii)
-
-(iv)
-
-(v)
-
-(vi)
 
 ### Explanation
 

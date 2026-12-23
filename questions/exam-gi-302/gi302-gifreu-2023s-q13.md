@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Excess+and+Surplus+Lines
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ba5785e1bd5fc2930fc941c83ea575ffe4221a101dfdd02bb81bd7daef8df150
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c5f6b7bbea851e886de2d48fb934c4e32dd434ed3a83dfe4cc27589313e9706c
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 13, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, p. 22, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Dodd-Frank Wall Street Reform and Consumer Protection Act, Pub. L. 111-203, pp. 215-221, sections 511 to 533, sha256:8460069ded90a39c98fffe52d169d021b91335cf0540138f30f9778084271466 — https://www.govinfo.gov/content/pkg/PLAW-111publ203/pdf/PLAW-111publ203.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q13.md
@@ -60,6 +63,9 @@ Describe two of these provisions.
 
 - Prohibits a state from denying credit for reinsurance if the domiciliary state of the ceding insurer recognizes such credit and is an NAIC-accredited state.
 - Implements "streamlined" federal standards allowing a commercial purchaser to access surplus lines insurance.
+
+> [!note] Editor's note
+> The first bullet comes from the reinsurance part of the Dodd-Frank Act (section 531). The non-admitted insurance part is sections 521 to 527. Under it, for example, only the insured's home state may tax the premium or regulate the placement.
 
 ### Examiner Report
 

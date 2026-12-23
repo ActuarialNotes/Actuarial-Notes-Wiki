@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/IFRS+17
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7f787304984718f240536aa67c52923af93e4f266be32ccd9683c7f6f4998c25
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:89b4a6e1c737734177abe78c6db5de83ff9bc42ddb540776afc991a0068ec01f
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 145–148, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 258–259, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F24 Q7 Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024f-q7.md
@@ -79,8 +82,6 @@ Calculate the contractual service margin after a -35% price shock (p = - 0.35)
 (ii) with the use of the risk mitigation exception, with hedge ineffectiveness reflected in CSM
 
 (iii) with the use of the risk mitigation exception, with hedge ineffectiveness reflected in Profit/Loss
-
-**Spring 2025 Exam**
 
 ### Explanation
 

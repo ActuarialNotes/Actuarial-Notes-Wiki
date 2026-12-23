@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Investment+Income+Tax
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9f730b9e3586806b49ab8112bbe86769671348d710bc7f10c382d18d9e9f1c40
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:15147bafe3bcd3d2655ae94dbc29c0b9d88818f28b01f17a814b43690082d591
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 111–112, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 193–198, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F23 Q6(c) Question, F23 Q6(c) Solution, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023f-q6.md
@@ -82,21 +85,21 @@ Assess how each of the following expenses would be treated under IFRS 17, includ
 
 ### Explanation
 
-(i) . These expenses are incurred with the main purpose being issuing of new insurance contracts. However, since they don't ultimately sell the business, there are no insurance contracts actually issued to attribute the expenses to.
+(i) These expenses are incurred with the main purpose being issuing of new insurance contracts. However, since they don't ultimately sell the business, there are no insurance contracts actually issued to attribute the expenses to.
 
 These would be product development cash flows that cannot be directly attributed to a block of business.
 
-(ii) . The incurred expenses arise as a direct result of acquiring new business. These costs are required by XYZ to administer the business, as without the costs they would not own the block.
+(ii) The incurred expenses arise as a direct result of acquiring new business. These costs are required by XYZ to administer the business, as without the costs they would not own the block.
 
 Therefore, these costs are directly attributable.
 
-(iii) . This is outlined in the source as a grey area and could be either attributable or non-attributable. Reasoning:
+(iii) This is outlined in the source as a grey area and could be either attributable or non-attributable. Reasoning:
 
 Non-attributable: These costs are not related to the issuance of contracts (two-steps removed)
 
 Attributable: XYZ could not fulfill their obligations of the contracts without these costs, so should be attributable.
 
-(iv) . Similar grey area as iii) (listed as "generic marketing" in the source)
+(iv) Similar grey area as iii) (listed as "generic marketing" in the source)
 
 Non-attributable: The campaign's purpose is brand-awareness, which does not have a direct influence on a particular product to allocate the expenses to.
 

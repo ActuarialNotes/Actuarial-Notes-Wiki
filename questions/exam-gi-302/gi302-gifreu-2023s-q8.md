@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Actuarial+Opinion+Summary
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c5b6a112226a2b8ff4ea7f104a0a25c0b24fcada01f50de0f458872a6d4bec19
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:00dd0517f142acc98630ab108fa1a930156a2479bf82b885e7a443b93d8e1836
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 126, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 198-200, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S23 FREU Q8, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q8.md
@@ -27,12 +30,15 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
 
-(4 points) The auditor for R-Dan produced an independent actuarial analysis of R-Dan's loss and loss adjustment expense (Loss & LAE) reserves as of December 31, 2022.
+The auditor for R-Dan produced an independent actuarial analysis of R-Dan's loss and loss adjustment expense (Loss & LAE) reserves as of December 31, 2022.
 
 The results of the auditing actuary's analysis were as follows:
 
-| Analysis of Loss & LAE Reserves (\$000) as of Dec. 31, 2022 Line of Business Homeowners Multiple Peril | Net Point Estimate 48,000 | Low End of Range | High end of Range | Gross Point Estimate 77,600 | Low End of Range | High end of Range |
+Analysis of Loss & LAE Reserves (\$000) as of Dec. 31, 2022
+
+| Line of Business | Net: Point Estimate | Net: Low End of Range | Net: High end of Range | Gross: Point Estimate | Gross: Low End of Range | Gross: High end of Range |
 |---|---|---|---|---|---|---|
+| Homeowners Multiple Peril | 48,000 | | | 77,600 | | |
 | Total Automobile Liability | | 252,300 | 285,700 | | 258,500 | 292,200 |
 | All Other Lines | 5,500 | | | 6,000 | | |
 

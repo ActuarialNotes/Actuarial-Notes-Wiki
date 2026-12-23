@@ -13,16 +13,21 @@ wiki_link:
   - Concepts/Annual+Statement+Schedules
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f29aec86b102dd55bd51a7c5780211292404d3e389c08723cc4cbce2bbc11ad2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:396f0406fa33e5c5e2831b14c51e2c7780d9bde12810b77c51d47f30b039811a
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 56-57, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 83-85, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S22 Q10, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q10.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/2022-gifreu-spring-case-study.pdf)
 
 ## Part a (2.5 points)
 
@@ -76,9 +81,7 @@ Amounts in \$000
 
 - No loss sensitive adjustment is required
 - Loss concentration factor = 70% + 30% × 85.98% = 95.793%
-- Reserve charge before excess growth and conditional adjustment = 33,625 ×
-
-0.95793 = 32,210
+- Reserve charge before excess growth and conditional adjustment = 33,625 × 0.95793 = 32,210
 
 - Gross Written Premium growth rates [13.6%, 10.3%, 6.4%]
 - RBC Average Growth Rate = average growth rate in excess of 10% = 0.085%
@@ -138,9 +141,7 @@ Calculate R-Dan's 2021 NAIC RBC Ratio.
 
 Amounts in \$000
 
-- RBC before Operational Risk = 60 + (8,$820^{2}$ + 5,$280^{2}$ + 2,$210^{2}$ + 33,$860^{2}$ +
-
-47,$000^{2}$ + 21,$860^{2}$$)^{0.5}$ = 62,861
+- RBC before Operational Risk = 60 + ($8{,}820^{2}$ + $5{,}280^{2}$ + $2{,}210^{2}$ + $33{,}860^{2}$ + $47{,}000^{2}$ + $21{,}860^{2}$)$^{0.5}$ = 62,861
 
 - RBC = 1.03 × 62,861 = 64,746
 - Total Adjusted Surplus = 209,400

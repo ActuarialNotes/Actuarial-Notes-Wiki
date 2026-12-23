@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Life+Insurance+Company+Taxation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:baa1884ff7eaa280ff8162bff5befd1c027e0b32b1ae2d324e0b8b83ca7e05ce
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:414fb21e71647e97144134f8e5df472038934c127d7a4be8075a44eaab83bb23
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 48–49, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 91–93, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F21 Q5 Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021f-q5.md
@@ -55,7 +58,7 @@ You are given the following information for a Canadian life insurance company fo
 | IIT rate | 2.5% |
 | Corporate tax rate | 20% |
 
-(LO 4d) Calculate the following:
+Calculate the following:
 
 (i) (1 point) Premium tax payable.
 
@@ -124,6 +127,9 @@ Gross Statutory Income = 365.71 + 10 = 375.71
 Net Statutory Income = Gross Statutory Income - Corporate Tax Payable
 
 Net Statutory Income = 375.71 - 73.14 = 302.57
+
+> [!note] Editor's note
+> In (ii), the 0.15% should be 15%, the investment income tax rate, and $15\% \times 2.25 = 0.3375$. The 2.5% that the question calls the IIT rate is the interest rate applied to the reserves.
 
 ### Examiner Report
 

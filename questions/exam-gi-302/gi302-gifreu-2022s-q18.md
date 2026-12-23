@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e799aa5b3f67171f741a6a6ab8ecec4cb71a6e598533067059f2cf7a9f3c2728
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:094527668b42109601603144e88b78ee5e8fc77d7464bd4cb79a502768d6fd1e
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 62, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 92-93, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S22 Q18, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q18.md
 ---
@@ -78,13 +81,9 @@ Total other income = (3.2) + 1.5 + 0 = (1.7)
 
 (iii) Net income
 
-= Net underwriting gain (loss) + Net investment gain (loss) + Total other income
+= Net underwriting gain (loss) + Net investment gain (loss) + Total other income – Dividends to policyholders – Income taxes
 
-- Dividends to policyholders – Income taxes
-
-Income taxes = 21% of the sum of underwriting gain, investment income earned
-
-and total other income = 0.21 × (16 + 55 + (1.7)) = 14.553
+Income taxes = 21% of the sum of underwriting gain, investment income earned and total other income = 0.21 × (16 + 55 + (1.7)) = 14.553
 
 Net income = 16 + 72.38 + (1.7) – 0.25 – 14.553 = 71.877
 
@@ -100,15 +99,13 @@ Capital changes: Paid in = 2 million shares × \$1.50 = 3
 
 Surplus adjustments: Paid in = 2 million shares × (\$2.00 – \$1.50) = 1
 
-(vi)
+(vi) Change in surplus as regards policyholders
 
 = Net income + Change in net unrealized capital gains less tax - Change in net deferred income tax - Change in nonadmitted assets – Change in provision for reinsurance + Paid in capital and surplus -Dividends to stockholders
 
 Change in net unrealized capital gains less tax = (10 – (0.21 × 10)) = 7.9
 
-Change in net deferred income tax = increase in deferred tax liability on
-
-unrealized capital gains = 0.21
+Change in net deferred income tax = increase in deferred tax liability on unrealized capital gains = 0.21
 
 Change in net deferred income tax = change in DTAs = 0.8 + 2.4 = 3.2
 
@@ -120,8 +117,9 @@ Change in surplus as regards policyholders
 
 = 71.877 + 7.9 – 3.2 – 2 – 6.5 + 4 – 1.75 = 70.327
 
+> [!note] Editor's note
+> In (vi), the 3.2 increase in deferred tax assets raises surplus, so it is added, not subtracted. The change in surplus is $71.877 + 7.9 + 3.2 - 2 - 6.5 + 4 - 1.75 = 76.727$, not 70.327.
+
 ### Examiner Report
 
-This question tested a candidate's ability to calculate certain amounts in the Statutory
-
-Statement of Income. This question required the candidate to use Excel. The model solution in this document does not represent the actual model solution. It is for explanatory purposes only. Refer to the Excel solution file for an example of a full credit solution.
+This question tested a candidate's ability to calculate certain amounts in the Statutory Statement of Income. This question required the candidate to use Excel. The model solution in this document does not represent the actual model solution. It is for explanatory purposes only. Refer to the Excel solution file for an example of a full credit solution.

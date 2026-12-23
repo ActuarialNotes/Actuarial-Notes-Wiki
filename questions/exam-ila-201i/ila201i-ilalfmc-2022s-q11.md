@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Longevity+Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:04c7986ec4f3d601dcbd8fb9522c0b349592e9a545e5535168d2bfed950972fd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:57198f6dd72f79bb1e1aacdf35a427b701c225d0e21090f35b1b96d953930a43
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 80–81, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 144–147, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2022s-q11.md
@@ -84,8 +86,6 @@ Discuss why the level of the following required capital components may change if
 (ii) Interest rate risk component
 
 (iii) Credit risk component
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

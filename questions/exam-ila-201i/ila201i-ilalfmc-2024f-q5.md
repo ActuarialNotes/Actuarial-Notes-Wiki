@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1756fe8a3444407ecf2169cfee15bbd1be0a7628a50b20138754a4a6dd9d3993
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9f00ad5efd5c83f120f438d30de3526a5a23bcc0fe9c45370aff5071a14208c1
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 140–141, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 250–253, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F24 Q5 Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024f-q5.md
@@ -43,8 +46,6 @@ A US-domiciled insurance company is redomiciling to Bermuda. On the effective da
 
 ### Examiner Report
 
-Commentary listed underneath question component.
-
 This question tested the candidates' understanding of the impacts of changing the accounting basis. Most candidates correctly identified that the company is transitioning from a book value basis to a market value basis for reporting. However, some candidates overlooked that this change would result in an increase in reported assets.
 
 ## Part b (4 points)
@@ -64,6 +65,7 @@ You are given the following information for a block of business in Bermuda:
 | $C_{\mathrm{Credit}}$ | 0 |
 | Operational risk charge (%) | 2% |
 | Loss absorbing capacity adjustment | 0 |
+| Bermuda Solvency Capital Requirement (BSCR) | 175% |
 
 | Correlation Matrix | $C_{\mathrm{Market}}$ | $C_{P\&C}$ | $C_{\mathrm{LT}}$ | $C_{\mathrm{Credit}}$ |
 |---|---|---|---|---|
@@ -71,8 +73,6 @@ You are given the following information for a block of business in Bermuda:
 | $C_{P\&C}$ | 0.25 | 1 | 0.5 | 0.25 |
 | $C_{\mathrm{LT}}$ | 0.125 | 0.5 | 1 | 0 |
 | $C_{\mathrm{Credit}}$ | 0.125 | 0.25 | 0 | 1 |
-
-Bermuda Solvency Capital Requirement (BSCR) 175%
 
 Assume the following:
 
@@ -85,31 +85,46 @@ Assume the following:
 
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-1.png)
+(i)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-2.png)
+$$\text{BSCR before operational risk}=\sqrt{C_{Market}^2+C_{LT}^2+2\times C_{Market}\times C_{LT}\times Corr(C_{Market},C_{LT})}$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-3.png)
+$$\sqrt{40^2+10^2+2\times40\times10\times0.125}=42.43$$
 
-= 43.27
+Operational risk = BSCR before operational risk × Operational risk charge (%) = 42.43 × 2% = 0.85
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-4.png)
+BSCR = BSCR before operational risk + Operational risk = 42.43 + 0.85 = 43.27
 
-(ii)
+BSCR at 175% = BSCR × 175% = 43.27 × 175% = 75.73
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-5.png)
+(ii) Required capital (exc. Market) as % of BEL:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-6.png)
+$$\frac{C_{LT}\times(1+\text{Operational risk charge (\%)})}{\text{BEL at time 0}}=\frac{10\times(1+2\%)}{900}=1.13\%$$
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-7.png)
+Required capital (exc. Market) = Required capital as % of BEL × BEL
 
-9.07 8.16 6.35 3.85
+| | Time 0 | Year 1 | Year 2 | Year 3 | Year 4 |
+|---|---|---|---|---|---|
+| Required capital (exc. Market) | 1.13% × 900 = 10.2 | 9.07 | 8.16 | 6.35 | 3.85 |
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-8.png)
+CoC Rate = 6% (prescribed)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024f-q5-9.png)
+$$RM=CoC\times\sum_t\frac{SCR(t)}{(1+r(t+1))^{t+1}}$$
 
-= 902.02
+Where:
+
+- CoC denotes the Cost-of-Capital rate;
+- SCR(t) denotes the Solvency Capital Requirement after t years;
+- r(t + 1) denotes the basic risk-free interest rate for the maturity of t + 1 years.
+
+The basic risk-free interest rate (r(t+1)) shall be chosen in accordance with the currency used for the financial statements of the insurance and reinsurance undertaking.
+
+$$\text{RM at time 0}=10.2+\frac{9.07}{1+4.5\%}+\frac{8.16}{(1+4.5\%)^2}+\frac{6.35}{(1+4.5\%)^3}+\frac{3.85}{(1+4.5\%)^4}=2.02$$
+
+Technical Provision at time 0 = RM at time 0 + BEL at time 0 = 2.02 + 900 = 902.02
+
+> [!note] Editor's note
+> The line for the risk margin leaves out the 6% cost of capital and one year of discounting. In full it is $6\% \times \left(\frac{10.2}{1.045} + \frac{9.07}{1.045^2} + \frac{8.16}{1.045^3} + \frac{6.35}{1.045^4} + \frac{3.85}{1.045^5}\right) = 2.02$.
 
 ### Examiner Report
 

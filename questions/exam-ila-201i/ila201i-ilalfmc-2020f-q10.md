@@ -13,13 +13,17 @@ wiki_link:
   - Concepts/Mortality+Risk
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4a9430404f90dffa90381c35f001a06c18415b6261ce3aafbfd2efc726374560
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:956a12db62e8362d07a70b4958fef8ba23add97fe6b1b178dc271a650876822d
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 22–24, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 41–44, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F20 Q10 Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
+    - "OSFI, Life Insurance Capital Adequacy Test 2025, sections 1.1.5 (p. 6), 1.2 (p. 8) and 2.1, sha256:4953dacbdecc6e2b248447bfe65ebfef59788988c6cb02f905f12eabebd459f5 — https://www.osfi-bsif.gc.ca/sites/default/files/documents/2025-licat-guideline-ligne-directrice-tsav-en.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2020f-q10.md
 ---
@@ -80,7 +84,11 @@ Show all work, including writing out relevant formulas used in any calculations.
 
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2020f-q10-1.png)
+(i) Mortality Risk Requirement:
+
+$$\sqrt{MVR^2+MCR^2}+MLR+MTR$$
+
+$$\text{Mortality Volatility Risk (MVR)}=2.7\times A\times E/F$$
 
 where A is the Deviation of the upcoming year's projected net death claims,
 
@@ -108,7 +116,11 @@ Mortality Catastrophe Risk (MCR): Shock is an absolute increase of 1 death per 1
 
 MCR = PV shocked CFs (1/1000) - PV BEL CF = 22,500 – 20,000 = 2,500
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2020f-q10-2.png)
+$$\text{Total Mortality Risk Requirement}=\sqrt{MVR^2+MCR^2}+MLR+MTR=12{,}698$$
+
+(ii) Lapse Risk Requirement:
+
+$$\sqrt{VR^2+CR^2}+LR+TR$$
 
 Lapse Level and Trend (LR+TR) is calculated for level and trend risk combined. The combined shock is a permanent ±30% change in Best Estimate Assumptions for lapse rate at each age and duration.
 
@@ -122,7 +134,7 @@ Lapse catastrophe (CR) is an absolute increase of 20 percentage points in the Be
 
 CR = 21,000 – 20,000 = 1,000
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2020f-q10-3.png)
+$$\text{Total Lapse Risk Requirement}=\sqrt{VR^2+CR^2}+LR+TR=1{,}781$$
 
 (iii) Operational Risk Requirement = Business volume required capital + Large increase in business volume required capital + General required capital
 
@@ -141,21 +153,28 @@ where Total insurance risk = 12,698 + 1,781 = 14,478 from part (i) and (ii) abov
 
 Operational Risk Requirement = Business volume required capital + Large increase in business volume required capital + General required capital = 125 + 0 +1,074 = 1,199
 
-(iv) Diversified (within risk) Insurance risk requirement =
+(iv) Diversified (within risk) Insurance risk requirement:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2020f-q10-4.png)
+$$\sqrt{\sum_{i,j=1}^{7}\rho_{ij}\times(IR_i-0.5\times LT_i)\times(IR_j-0.5\times LT_j)}+PC$$
 
 Mortality -0.5\*(MLR+MTR) = 9,589
 
 Lapse -0.5\*(MLR+MTR) = 1,531
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2020f-q10-5.png)
+| $\rho_{ij}$ | Mort | Lapse |
+|---|---|---|
+| Mort | 1 | 0.5 |
+| Lapse | 0.5 | 1 |
 
 Diversified Insurance risk requirement (I) = MAX (Diversified (within risk) Insurance risk requirement, highest insurance risk requirement – 0.5\*LT) = 10,438
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2020f-q10-6.png)
+(v) Total Insurance risk requirement:
 
-**D = 13,055.72**
+$$D=\sqrt{A^2+A\times I+I^2}$$
+
+A = market risk requirement + credit risk requirement = 4,200
+
+D = 13,055.72
 
 ### Examiner Report
 
@@ -190,6 +209,9 @@ Allowance+Eligible Deposit))/Base Solvency Buffer = 156%
 Deposit)/Base Solvency Buffer = 213%
 
 (iii) Insurers are required, at minimum, to maintain a Total LICAT Ratio of 90% and a Core LICAT Ratio of 55%. The regulator also requires a supervisory target of Total LICAT Ratio of 100% and Core LICAT Ratio at 70%. This company is of good capital standing.
+
+> [!note] Editor's note
+> This answer multiplies by a scalar of 1.05. The scalar in OSFI's LICAT 2025 guideline is 1.0. With it, the base solvency buffer is 14,254.72, the Core Ratio is 163.7% and the Total Ratio is 223.8%. The conclusion doesn't change.
 
 ### Examiner Report
 

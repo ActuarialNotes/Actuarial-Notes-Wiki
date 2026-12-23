@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Life+Insurance+Company+Taxation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bbc855034b02a84fb78abdf16a3d710c3dbc4b2072c664ae69fa8be0c3706017
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f1ddef70be10635c52198aac17e2ec8d5d636f32dfccff73f97c5c1635f5db87
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 119–121, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 213–215, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S24 4b Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024s-q4.md
@@ -55,6 +58,16 @@ To receive full credit, the candidates must clearly state whether the statement 
 
 A Canadian resident life insurer only does business in Canada and acquired a property on July 1, 2023.
 
+You are given:
+
+| Cost of the property | 10,000 |
+|---|---|
+| Expenditures during the year | 1,500 |
+| Income earned during the year | 50 |
+| Average annual rate of interest | 5% |
+
+Calculate the imputed cost for income tax reporting in 2023. Show all work.
+
 ### Explanation
 
 A. Identify the interest rate to be used: i = 5%
@@ -73,6 +86,9 @@ E. Identify the Income derived during the period = \$50
 
 F. Calculate the final imputed cost for income tax = D – E = \$269.49 - \$50 = \$219.49
 
+> [!note] Editor's note
+> July 1 to December 31 is 184 days, not 183. The gross benefit is then \$270.96 and the imputed cost is \$220.96.
+
 ### Examiner Report
 
 Most candidates were able to come up with the general formula as the Imputed Cost for Income Tax = Net Cost during the year \* Annual rate – Income earned during the year.
@@ -86,16 +102,6 @@ However, many candidates could not correctly calculate all components in the for
 Partial credit was received if candidates could identify (but not necessarily accurately calculate) the key components of the Imputed Cost for Income Tax.
 
 ## Part c (4 points)
-
-You are given:
-
-| Cost of the property | 10,000 |
-|---|---|
-| Expenditures during the year | 1,500 |
-| Income earned during the year | 50 |
-| Average annual rate of interest | 5% |
-
-Calculate the imputed cost for income tax reporting in 2023. Show all work.
 
 Explain how an insurance company would classify and treat each of the following for taxable income reporting:
 
@@ -113,15 +119,15 @@ Explain how an insurance company would classify and treat each of the following 
 
 Corporate bond will be treated as Specified Debt Obligation (SDO). Since the corporate bond will be held to maturity, it is considered SDO that is not marked to market. This asset is carried at amortized cost. Income from this asset (fixed semi-annual coupons) is determined using a level yield method.
 
-(ii)
+(ii) Corporate bond with fixed semi-annual coupons held at fair value
 
 Since the corporate bond is held at fair value, it is treated as SDO that is marked to markets. The value of this assets is determined on a fair value basis. All changes in the value will flow through income and be taxed immediately.
 
-(iii)
+(iii) Share of a corporation where insurer holds an immaterial interest
 
 Share where the insurer does not hold a material interest should be treated as marked to market. The value of the share is carried at fair value and any changes in the value of the share will flow through income and be taxed immediately.
 
-(iv)
+(iv) Property acquired with the intent of generating rental income
 
 Since the property was acquired with the intent of generating rental income, it will be treated as a capital property. Income will be determined on a realized basis, and only 50% of the capital gain will be subject to income tax.
 

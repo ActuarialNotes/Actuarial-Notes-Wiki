@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/IFRS+17
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6b2db09b65ca31e3b2edadaa2cbe12b39af3b92ba86320af1fa16f65460d025e
-  sources: []
+  sources:
+    - "ILA 201I Questions, Spring 2021 LFMC Question 10, p.36-37, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "ILA201I Solutions, Spring 2021 LFMC Question 10, p.73-74, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021s-q10.md

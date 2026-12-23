@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Dodd-Frank
 points: 2.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6c3e1895f71c5232817184779b837933151c3de53a2ce9812436132b02403116
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cbc7a7c54b28a2b2e46e3e783908e778eeb06fcd4e9f85a3d39433c8062e2bcf
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 11, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 18-19, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022f-q13.md
@@ -43,6 +45,8 @@ This question tested a candidate's knowledge of the Dodd-Frank Act as it pertain
 There are several changes that were introduced. Only one was required for full credit. The model solution is an example of a full credit solution.
 
 ## Part d (1 point)
+
+The Dodd-Frank Act established the Federal Insurance Office (FIO) within the U.S. Treasury. FIO's scope of authority extends to most lines of insurance.
 
 One of the FIO's primary functions is monitoring.
 

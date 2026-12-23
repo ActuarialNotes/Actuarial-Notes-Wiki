@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/IFRS+17
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:acb329a62e5f8111900aca25ebe9561d68ba4243fefc7bf7fa5076ed785f26a7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3e962f82b91a743e6f374f3d82e559893c51f114f1a01553b181895b3fe95fa6
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 50–52, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 94–97, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021f-q6.md
@@ -51,6 +53,8 @@ B. For efficiencies on our closed block of Term to 100 business, we will amortiz
 C. Due to a system conversion a few years ago, we were unable to retain certain historical data and, thus, at transition our universal life business will be grouped using the fair value approach. New universal life policies issued after transition will be added to the group until May 31. On June 1, our newly priced universal life product will be launched. From June 1 onwards, each reprice will be grouped separately, with a reprice every 10 to 14 months.
 
 ### Explanation
+
+A.
 
 - First sentence:
   - CSM is for a group of contracts. One contract cannot be measured without considering others like it.

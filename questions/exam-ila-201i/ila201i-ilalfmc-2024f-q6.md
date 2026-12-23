@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/IFRS+17
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:363812ea3fee64895ab59be2ad26d5ae0b9779abb4dfca2e9d7a5a59bbc6dfd4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fc852b74cdeea533d582922539fd2fd7eed828dfb33f8fb67712478ab7ea175f
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 142–144, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 254–257, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F24 Q6 Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024f-q6.md
@@ -103,13 +106,7 @@ Adjusted FCF = 7914.90
 
 To calculate the cost of capital, the target available capital at each year is required. The available capital each year is the base solvency buffer \* target capital ratio \* (1- diversification credit) - RA balance, where the BSB is the BEL balance \* capital requirement %. For example, at year 0 the available capital = \$1578.32 = PV BEL \$7721.73 \* 22% \* 120% \* (1-15%) - RA 154.43.
 
-The cost of capital is the available capital at beginning of year \* WACC, where WACC =
-
-40%\*12% + 60%\*6% = 8.4%. For example, the cost of capital at end of first year =
-
-\$1578.32 \* 8.4% = \$132.58. The PV of the 10 years of CoC discounted at the hurdle rate
-
-of 12% = \$508.10.
+The cost of capital is the available capital at beginning of year \* WACC, where WACC = 40%\*12% + 60%\*6% = 8.4%. For example, the cost of capital at end of first year = \$1578.32 \* 8.4% = \$132.58. The PV of the 10 years of CoC discounted at the hurdle rate of 12% = \$508.10.
 
 The risk provision is the PV of the 10 years of \$20 RA cashflows discounted at the hurdle rate of 12% = \$113.00
 

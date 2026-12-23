@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4d3681fe5f6b623e46bb59d5953cede51bcb289e2ff48bb64d7e41d18aafd76c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b6c12ceb13a3e3a35f76feef3086c593c88adae8edc74601610a81e98bcb19a8
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 130–131, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 231–234, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S24 9c Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024s-q9.md
@@ -86,7 +89,8 @@ C. XYZ is not allowed by regulation to acquire the term block if it would cause 
 
 A. Disagree
 
-- Lapse risk component applies to both lapse-supported & lapse-sensitive products. - Since the new business is being added, the risk will increase, and this required capital component would increase.
+- Lapse risk component applies to both lapse-supported & lapse-sensitive products.
+- Since the new business is being added, the risk will increase, and this required capital component would increase.
 
 B. Disagree
 
@@ -114,31 +118,35 @@ Calculate the Total Operational Risk Capital for XYZ as of December 31, 2024. Sh
 
 1) General formula for the calculation of the operational risk required capital
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-1.png)
+Operation Risk RC = Business Volume RC + Large Increase in Business Volume RC + General RC
 
 2) Calculate the business volume required capital
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-2.png)
+Business Volume RC = Factor × Premiums (over last year)
+
+Business Volume RC = 2.50% × (400 + 250 + 250) = 22.50
 
 3) Calculate the large increase in business volume required capital
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-3.png)
+Large Increase in Business Volume RC = Factor × [Premiums in excess of a 20% year-over-year increase]
 
-Other business.
+This formula should be applied separately for Individual Life, Group Life and Other business.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-4.png)
+Large Increase in Business Volume RC (Individual) = Max(0; 2.50% × {(400 + 250) - 1.2 × (500 + 0)}) = 1.25
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-5.png)
+Large Increase in Business Volume RC (Group) = Max(0; 2.50% × {250 - 1.2 × 200}) = 0.25
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-6.png)
+Large Increase in Business Volume RC = 1.25 + 0.25 = 1.50
 
 4) Calculate the general required capital
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-7.png)
+General RC = $Factor_1$ × [Credit, Market, Insurance RC net of reinsurance & credit] + $Factor_2$ × [Seg Fun Guarantee RC] + $Factor_3$ × [Premiums for reinsurance held contracts]
+
+General RC = 5.75% × (100 + 320 + 130 - 20) = 30.475
 
 5) Calculate the operational risk required capital
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2024s-q9-8.png)
+Operation Risk RC = 22.50 + 1.50 + 30.475 = 54.475
 
 ### Examiner Report
 

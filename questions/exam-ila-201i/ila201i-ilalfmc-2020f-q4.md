@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Policyholder+Taxation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b4003d5d4212f83b2fc04fc40c339ac90047da2fa77a4cdf5d20dba7e6e15a13
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:534752988eeb78365db919f3282b7253c9fb02b6b1dc51f22f30a7e006327cdb
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 8–9, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 12–15, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F20 Q4(b) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2020f-q4.md
@@ -54,8 +57,7 @@ Level Face Amount = 100,000
 | 3 | 6,000 |
 | 4 | 7,815 |
 | 5 | 9,490 |
-
-6+ 0
+| 6+ | 0 |
 
 You are given the following actuarial present value functions, where $A_{x:n}$ is the present value of a life insurance policy which endows at attained age x+n:
 
@@ -72,6 +74,8 @@ Determine the tax-exempt status at issue of the above policy:
 Show all work, including writing out relevant formulas used in any calculations.
 
 ### Explanation
+
+(i)
 
 | Discount Rate | Endowment Age | Duration | Discount rate |
 |---|---|---|---|

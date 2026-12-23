@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Statement+of+Actuarial+Opinion
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bf58cf8402c6489ff7b070b4e49a69279b813eb8b7fc0414847c46f628eb1300
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0fa3692667f454d14cee607c3a00d00567faa2fca4745707bb734f48080fc7f1
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 121-122, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 190-191, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022f-q7.md
@@ -31,8 +33,9 @@ The external auditor for the Company makes use of a consulting actuary to provid
 
 The Company booked reserves in the amount of \$355 million. The AA developed a central estimate for the SAO while the auditor's consultant developed a reasonable range of reserves for the Company. The results are as follows:
 
-| Amounts (in \$ millions) AA's estimate | Low end of reasonable range xxx | Central Estimate 350 | High end of reasonable range xxx |
+| Amounts (in \$ millions) | Low end of reasonable range | Central Estimate | High end of reasonable range |
 |---|---|---|---|
+| AA's estimate | xxx | 350 | xxx |
 | Consultant's estimate | 380 | 390 | 400 |
 
 The AA and the auditor's consultant have compared the analyses supporting their estimates and have determined that the difference is due to a single line of business, personal automobile (PAuto). The source of this difference is that recent legislation was expected to increase the cost of all open claims for PAuto. Historically, PAuto claim liabilities have been about one third of the total claim liabilities for the Company.

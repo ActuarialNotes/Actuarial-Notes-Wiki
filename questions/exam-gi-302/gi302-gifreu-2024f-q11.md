@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Market+Conduct+Regulation
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ac17d554d27000a9e9a0900d79af3477f254002323ec57e5297cc26d2855cbee
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e43417d57d6cabf247cee2706b8aeb992ba1180262fd089a4d95eaa1b97d07a3
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 19, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 31-32, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2024f-q11.md
@@ -30,19 +32,13 @@ Describe how each of the following may influence insurance regulation.
 
 I. Consumers
 
-| | |
-|---|---|
-| II. | News media |
-| III. | Insurance Regulatory Examiners Society (IRES) |
-| IV. | Insurance industry trade associations |
+II. News media
+
+III. Insurance Regulatory Examiners Society (IRES)
+
+IV. Insurance industry trade associations
 
 ### Explanation
-
-| | |
-|---|---|
-| II. | News media |
-| III. | Insurance Regulatory Examiners Society (IRES) |
-| IV. | Insurance industry trade associations |
 
 I. Consumers indirectly influence insurance regulation through filing complaints against insurers with the regulator. Regulators may see a need to change regulations to address complaints.
 
@@ -50,9 +46,7 @@ II. News media indirectly influence insurance regulation through their access to
 
 III. IRES is a regulatory professional association in the United States for market conduct regulatory personnel. One of its functions is to improve the professionalism of insurance regulators, which, in turn, improves state insurance regulation.
 
-IV. Insurance industry trade associations perform services for their members
-
-(insurers, reinsurers, producers, claims personnel). Members can have prompt access to legislative developments and can use association personnel as their lobbying forum to change regulations.
+IV. Insurance industry trade associations perform services for their members (insurers, reinsurers, producers, claims personnel). Members can have prompt access to legislative developments and can use association personnel as their lobbying forum to change regulations.
 
 ### Examiner Report
 

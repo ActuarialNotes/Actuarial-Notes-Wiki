@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Schedule+P
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dd09ea8fe04e679881d7cf641ce052533b6e77a100a043ea84e117b4a854b73e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f051fd60bbd43d7217ebed5f5a87ee3a18d0c6eca187e7ef4e134591905dae01
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 92, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 131-132, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023f-q13.md
@@ -50,9 +52,7 @@ Explain the effect on a company's Schedule P Parts 2 to 5 if one of its reinsure
 For claims reinsured by this reinsurer, claims recoverables on case reserves would be reduced to zero.
 
 - Part 2 (Incurred loss and DCC) would increase by the recoverable reduction and would show as adverse development (in the calendar year that the recoverables were reduced).
-- Part 3 (Paid loss and DCC), Part 4 (Bulk and IBNR) and Part 5 (Claim
-
-Counts) are not directly affected by this.
+- Part 3 (Paid loss and DCC), Part 4 (Bulk and IBNR) and Part 5 (Claim Counts) are not directly affected by this.
 
 ## Part c (2 points)
 

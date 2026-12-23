@@ -661,5 +661,26 @@
   "code": "3.1b",
   "difficulty": "hard",
   "case": true
+ },
+ "cfe101-erm-2022f-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Credit Risk",
+   "Risk Diversification"
+  ],
+  "code": "3.3a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe101-erm-2022f-q2": {
+  "topic": "Hedging",
+  "concepts": [
+   "Hedging",
+   "Economic Capital",
+   "Risk Identification"
+  ],
+  "code": "3.2c",
+  "difficulty": "hard"
  }
 }

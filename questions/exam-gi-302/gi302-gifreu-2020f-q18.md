@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Loss+Reserve+Discounting
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6d0a7db72a892f54d286ca6729c5a3db3cbcdea92eb804199017b99b322675c7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:42615ce15f1e59a1116724c38adae73134a2015ea56c36de6635b61866f96e5a
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 29-30, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 42-44, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2020f-q18.md
@@ -74,19 +76,13 @@ Identify the difference between U.S. GAAP and U.S. statutory accounting with res
 
 ### Examiner Report
 
-The model solution is provided in tabular format. This was not required for full credit. Furthermore, some of the parts had more than one correct response (e.g.,
-
-(iv) for U.S. statutory accounting could be the State DOI or the NAIC and (iv) for
-
-U.S. GAAP could be FASB or the SEC). The model solution is an example of a full credit solution.
+The model solution is provided in tabular format. This was not required for full credit. Furthermore, some of the parts had more than one correct response (e.g., (iv) for U.S. statutory accounting could be the State DOI or the NAIC and (iv) for U.S. GAAP could be FASB or the SEC). The model solution is an example of a full credit solution.
 
 ## Part c (1 point)
 
 Describe an accounting transaction with different treatment under U.S. GAAP vs. U.S. statutory accounting.
 
 ### Explanation
-
-U.S. statutory accounting.
 
 Under U.S. statutory accounting, policy acquisition costs are expensed as they are incurred. U.S. GAAP defers these costs and amortizes them over the premium recognition period.
 

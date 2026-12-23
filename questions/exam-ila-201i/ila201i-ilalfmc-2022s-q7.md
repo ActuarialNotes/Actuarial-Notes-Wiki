@@ -13,20 +13,21 @@ wiki_link:
   - Concepts/Life+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6790abeb5b5b7a1c791a383d31b0753a16e27195f318ec462b46c937cb271804
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:78a678e1ffed8c607ec457f0c6c7b69b342dc78f0a8e8dad12f16e3205dab8e2
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 70–72, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 125–128, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S22 Q7(b) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2022s-q7.md
 ---
 
-Company DEF sells a mix of 10-year term (T10) and whole life (WL) products. The T10 products can be renewed at guaranteed premium rates at the option of the policyholder. You are the actuary in charge of converting the modeling of reserves under CALM to IFRS 17. All policies were issued on the same date, at the start of Year
-
-1. After inputting the assumptions into the modeling system, the following output is produced by the valuation system.
+Company DEF sells a mix of 10-year term (T10) and whole life (WL) products. The T10 products can be renewed at guaranteed premium rates at the option of the policyholder. You are the actuary in charge of converting the modeling of reserves under CALM to IFRS 17. All policies were issued on the same date, at the start of Year 1. After inputting the assumptions into the modeling system, the following output is produced by the valuation system.
 
 | | T10 | Whole Life |
 |---|---|---|
@@ -34,8 +35,7 @@ Company DEF sells a mix of 10-year term (T10) and whole life (WL) products. The 
 | PV of benefits | 11,000,000 | 8,000,000 |
 | PV of directly attributable maintenance expenses | 700,000 | 1,200,000 |
 | Directly attributable acquisition expenses | 1,200,000 | 1,700,000 |
-
-**Risk Adjustment 1,000,000 1,600,000**
+| Risk Adjustment | 1,000,000 | 1,600,000 |
 
 | Year | T10 Coverage Units | Whole Life Coverage Units |
 |---|---|---|

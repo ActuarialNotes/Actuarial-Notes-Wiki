@@ -12,14 +12,17 @@ wiki_link:
   - Concepts/Regulatory+Capital
   - Concepts/Capital+Adequacy
   - Concepts/ORSA
-points: 4
+points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:46d1af0c05048886e84fbe79bf24ea7eb4c6116907cd0074abef695f06c8da00
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:54d69f286095fc68a644b5f01c1c8979ff630cf5be3ddb92f48fe093c619e0fb
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 113–114, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 199–203, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F23 Q8(b) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023f-q8.md
@@ -39,48 +42,7 @@ C. Set the target considering expected new business
 
 D. Set the target to 140% of the LICAT total ratio.
 
-a) (LO 2a) (3 points) You are provided with the following mortality capital components:
-
-Life Annuity
-
-| Level | 100 | 50 |
-|---|---|---|
-| Trend | 75 | 40 |
-| Volatility | 25 | 10 |
-| Catastrophe | 10 | 5 |
-
-Assume that the life block is life supported and the annuity block is death supported.
-
-Calculate the LICAT total mortality buffer for the combined blocks. Show all work.
-
-b) (LO 2a, 3c) (3 points) ABC Life is considering reinsuring a block of business with an unregistered reinsurer. Assume that the ceded liabilities are positive.
-
-(i) Describe the impact of using an unregistered reinsurer on ABC Life's total LICAT capital ratio as compared to using a registered reinsurer.
-
-(ii) Identify the available options to limit any adverse capital impacts from using unregistered reinsurance.
-
 ### Explanation
-
-The candidate will understand international capital requirements, the approaches and tools of financial capital management for international life insurance companies.
-
-(c) The candidate will understand various approaches to manage and evaluate life insurance risks.
-
-**Learning Outcomes:**
-
-| | |
-|---|---|
-| (2a) | Explain and calculate regulatory capital using various international frameworks |
-| (3c) | Explain and understand the use and application of the Own Risk Solvency |
-
-Assessment (ORSA) report
-
-**Sources:**
-
-OSFI: Own Risk and Solvency Assessment (E-19), December 2017 (3c)
-
-ILA201-604-25: OSFI Guideline – Life Insurance Capital Adequacy Test (LICAT), November 2024, Ch. 1-6 (excluding Sections 4.2-4.4) (2a)
-
-OSFI Guideline A-4 Internal Target Capital Ratio for Insurance Companies, December 2017 (2a)
 
 A. Internal Targets should be based on an insurer's assessment of its own capital needs. For example, Internal Targets should normally not be determined by simply adding a margin on the Supervisory Targets.
 
@@ -90,7 +52,15 @@ C. The assessment of adequacy of capital should consider the capital needed to s
 
 D. While 140% could be a possible target, it should be based on scenarios while assessing its own capital needs. Also, life insurers are expected to also determine an Internal Target of core capital
 
-(b) (LO 2a) You are provided with the following mortality capital components:
+### Examiner Report
+
+This question tested the candidates' knowledge of the methods, approaches and tools of financial management.
+
+Candidates generally did well on this part of the question and were able to critique each approach while providing rationale. Most candidates were able to critique whether the approach is correct/incorrect and provide rationale of supporting such. To receive full credit, candidates must provide rationale to support their assessment of whether an approach is correct or incorrect.
+
+## Part b (3 points)
+
+You are provided with the following mortality capital components:
 
 | | Life | Annuity |
 |---|---|---|
@@ -101,9 +71,9 @@ D. While 140% could be a possible target, it should be based on scenarios while 
 
 Assume that the life block is life supported and the annuity block is death supported.
 
-Calculate the LICAT total mortality buffer for the combined blocks.
+Calculate the LICAT total mortality buffer for the combined blocks. Show all work.
 
-Show all work.
+### Explanation
 
 RC mort = Sqrt (RC vol ^ 2 + RC cat ^2 ) + RC level + RC trend
 
@@ -131,13 +101,22 @@ diversification credit = 142.12
 
 Mortality Buffer for the combined block = 160.99
 
-(c) (LO 2a, 3c) ABC Life is considering reinsuring a block of business with an
+> [!note] Editor's note
+> In the line for RC aggregate, the last "+" should be a multiplication: $\sqrt{175^2 + 90^2 - 1.5 \times 175 \times 90} = 122.88$.
 
-unregistered reinsurer. Assume that the ceded liabilities are positive.
+### Examiner Report
 
-(i)
+Most candidates were able to demonstrate their understanding of the LICAT mortality capital calculation by determining the mortality capital for the life block and annuity block separately; and received partial credit. However, many candidates were not able to determine and calculate the aggregate capital, diversification credit and final mortality buffer for the combined block.
 
-(ii)
+## Part c (3 points)
+
+ABC Life is considering reinsuring a block of business with an unregistered reinsurer. Assume that the ceded liabilities are positive.
+
+(i) Describe the impact of using an unregistered reinsurer on ABC Life's total LICAT capital ratio as compared to using a registered reinsurer.
+
+(ii) Identify the available options to limit any adverse capital impacts from using unregistered reinsurance.
+
+### Explanation
 
 (i) ABC will lose their capital credits for registered reinsurance, resulting in an increase in required capital.
 
@@ -149,11 +128,5 @@ ABC will have to adjust their available capital to account for ceded liabilities
 - Obtaining collateral. Collateral assets must be held in Canada, be owned by the unregistered reinsurer, be held to secure payments, and be freely transferrable.
 
 ### Examiner Report
-
-This question tested the candidates' knowledge of the methods, approaches and tools of financial management.
-
-Candidates generally did well on this part of the question and were able to critique each approach while providing rationale. Most candidates were able to critique whether the approach is correct/incorrect and provide rationale of supporting such. To receive full credit, candidates must provide rationale to support their assessment of whether an approach is correct or incorrect.
-
-Most candidates were able to demonstrate their understanding of the LICAT mortality capital calculation by determining the mortality capital for the life block and annuity block separately; and received partial credit. However, many candidates were not able to determine and calculate the aggregate capital, diversification credit and final mortality buffer for the combined block.
 
 Candidates generally did not do well on part (i). Most candidates did not demonstrate their understanding of the differences between registered reinsurance and unregistered reinsurance, and the capital implications of using either. Candidates must explain the impacts on required capital and available capital when using an unregistered reinsurance (vs. a registered reinsurance) to receive full credit. For part (ii) most candidates were able to identify the options to limit adverse capital impacts from using unregistered reinsurance and received full credit by identifying them.

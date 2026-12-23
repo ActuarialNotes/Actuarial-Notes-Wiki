@@ -10,14 +10,17 @@ year: 2020
 session: Fall
 wiki_link:
   - Concepts/Risk-Based+Capital
-points: 0
+points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d0dd44cef64f2d6aa12f33d9a607f95e39b0258e96b8ccd945e9ce84418f37bc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9e5e47eb2d8ecb5cf8bfbbb962e241117cc21d35f9c460fa4734fe213da569ed
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 25, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 38-39, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab F20 Q10, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2020f-q10.md
@@ -25,7 +28,7 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/intro-study-notes/fall-2020-exam-gifreu-case-study.pdf)
 
-(6 points) You are given the following information for R-Dan's NAIC RBC calculation as of December 31, 2018:
+You are given the following information for R-Dan's NAIC RBC calculation as of December 31, 2018:
 
 | Risk Charge category | Calculated Risk Charge (in thousands) |
 |---|---|
@@ -52,33 +55,25 @@ Calculate the following for R-Dan's 2018 NAIC RBC:
 
 (i) $R_{1}$
 
-adjustment [modify to add in required information for
-
-| (ii) | $R_{3}$ after conditional |
-|---|---|
-| | revised calculations-OK] |
+(ii) $R_{3}$ after conditional adjustment [modify to add in required information for revised calculations-OK]
 
 (iii) RBC Ratio
 
 ### Explanation
 
-(ii) $R_{3}$ after conditional adjustment
-
-(iii) RBC Ratio
-
 (i) $R_{1}$ = Fixed income risk charge
 
 = (Bond charges for bonds not issued by USGA × bond size adjustment factor)
 
-+ Bond charges from USGA bonds
+\+ Bond charges from USGA bonds
 
-+ (Cash & other short-term investments × 0.3%)
+\+ (Cash & other short-term investments × 0.3%)
 
-+ (Mortgage/collateral loans × 5%)
+\+ (Mortgage/collateral loans × 5%)
 
-+ (Investments in non-insurance subsidiaries × 22.5%)
+\+ (Investments in non-insurance subsidiaries × 22.5%)
 
-+ Asset concentration charge for fixed-income securities
+\+ Asset concentration charge for fixed-income securities
 
 - Bond charges (bonds exc. USGA) = 500 + 1,040 + 730 + 1,100 + 1,220 + 1,830 = 6,420
 - Bond size adjustment factor = 2.5 for the first 50, 1.3 for the next 50, 1 for the next 900 where the counts exclude USGA bonds.
@@ -102,13 +97,13 @@ $R_{3}$ before conditional adjustment
 
 = Investment income due and accrued × 1% [page 2, line 14 column 3]
 
-+ Federal tax recoverables × 5% [page 2, line 18.1 column 3]
+\+ Federal tax recoverables × 5% [page 2, line 18.1 column 3]
 
-+ Guaranty fund receivables × 5% [page 2, line 19 column 3]
+\+ Guaranty fund receivables × 5% [page 2, line 19 column 3]
 
-+ Recoverable from affiliates × 5% [page 2, line 23 column 3]
+\+ Recoverable from affiliates × 5% [page 2, line 23 column 3]
 
-+ Reinsurance recoverables for unrated authorized uncollateralized × 10%
+\+ Reinsurance recoverables for unrated authorized uncollateralized × 10%
 
 [Schedule F Part 6, line 6 column 2]
 
@@ -126,7 +121,7 @@ ACL = 50% of Total RBC
 
 Total RBC = $R_{0}$ + [$R_{1}^{2}$ + $R_{2}^{2}$ + $R_{3}^{2}$ + $R_{4}^{2}$ + $R_{5}^{2}$ + $R_{\mathrm{CAT}}^{2}$]${}^{0.5}$
 
-= 60 + [8,$804^{2}$ + 5,$280^{2}$ + 2,$521^{2}$ + (34,650 + 1,860$)^{2}$ + 53,$110^{2}$ + 20,$100^{2}$]${}^{0.5}$
+= 60 + [$8{,}804^{2}$ + $5{,}280^{2}$ + $2{,}521^{2}$ + $(34{,}650 + 1{,}860)^{2}$ + $53{,}110^{2}$ + $20{,}100^{2}$]${}^{0.5}$
 
 = 68,393
 
@@ -134,10 +129,9 @@ Total RBC = $R_{0}$ + [$R_{1}^{2}$ + $R_{2}^{2}$ + $R_{3}^{2}$ + $R_{4}^{2}$ + $
 
 RBC Ratio = 209,400 / (0.5 × 68,393) = 612%
 
+> [!note] Editor's note
+> The SOA's workbook gives a slightly different result, with an $R_3$ of 2,211 and a ratio of 613.9%. It still uses the $R_3$ formula from before the fifth edition of the textbook, and this answer uses the later one.
+
 ### Examiner Report
 
-This question tests a candidate's knowledge of the RBC calculation. This question uses information from the GI FREU Case Study. This question required the candidate to use
-
-Excel. Data from the GI FREU Case Study was preloaded in Excel for the candidate to use in their solution. The model solution for this question in this document does not represent the actual model solution. It is for explanatory purposes only. Refer to the
-
-Excel solution file for an example of a full credit solution in Excel.
+This question tests a candidate's knowledge of the RBC calculation. This question uses information from the GI FREU Case Study. This question required the candidate to use Excel. Data from the GI FREU Case Study was preloaded in Excel for the candidate to use in their solution. The model solution for this question in this document does not represent the actual model solution. It is for explanatory purposes only. Refer to the Excel solution file for an example of a full credit solution in Excel.

@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/GAAP
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d53f06d9a2845403900a4365d41cff59259b31ed59d06f1c791b731197fd4cfe
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1a67a333cb2677f8280f018f4d7f406fd0875bd1b878d28e43a322ec270e0b08
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 48-49, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 71-72, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab F21 Q16, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021f-q16.md
@@ -53,12 +56,6 @@ Describe the accounting treatment under U.S. statutory accounting, including val
 
 (iii) Electronic data processing equipment and software
 
-(i)
-
-(ii)
-
-(iii)
-
 ### Explanation
 
 (i) Valued at depreciated value and classified as a nonadmitted asset if treated as an asset. Alternatively, it is treated as an expense and expensed immediately.
@@ -88,9 +85,7 @@ You are given the following information for a U.S. general insurer:
 | Statutory policyholders' surplus | 1,105 |
 | Statutory loss and LAE reserves | 1,830 |
 | Estimated deficiency in statutory loss and LAE reserves | 125 |
-
 | Cost of holding capital for loss and LAE reserves | 175 |
-|---|---|
 | Unearned premium reserves | 893 |
 | Equity in the unearned premium reserves | 150 |
 | Nonadmitted assets | 136 |

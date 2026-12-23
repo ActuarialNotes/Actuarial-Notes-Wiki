@@ -14,16 +14,20 @@ wiki_link:
   - Concepts/Appointed+Actuary+Responsibilities
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:764716c5979d6697827b6c6f58283a6d18417d75b53537b5f7abcd80fb0ef574
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:abfea0cf8fed283ff783cc04689a91992fecc2ca1352d7a9243f23489e6e078f
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 116, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 181-183, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021f-q12.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/gifreu-case-study.pdf)
 
 Sue Calvin is the Appointed Actuary (AA) for R-Dan General Insurance Company (R-Dan). In her Statement of Actuarial Opinion (SAO), Sue Calvin opined that R-Dan's reserves made a reasonable provision for the liabilities she specified.
 

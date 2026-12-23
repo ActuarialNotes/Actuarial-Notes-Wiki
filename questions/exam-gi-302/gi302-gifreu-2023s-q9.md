@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Financial+Health
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ec48b30ad3a94070f6b974e5a6081bf09828581268297121d5ffb268eaef20ea
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a91d7293edc20e63381b9301c4b7f7f821b19db6b29242ed05290573a1d1d53f
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 81-82, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 116-119, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S23 Q09, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q9.md
@@ -27,7 +30,7 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/spring/study-note/gifreu-2023-spring-case-study.pdf)
 
-(10 points) R-Dan's year-end 2022 reported liabilities, underwriting income and investment income were reported correctly. However, year-end 2022 reported values for admitted amounts invested in bonds were overstated by 2.25%.
+R-Dan's year-end 2022 reported liabilities, underwriting income and investment income were reported correctly. However, year-end 2022 reported values for admitted amounts invested in bonds were overstated by 2.25%.
 
 ## Part a (5 points)
 
@@ -78,9 +81,7 @@ If all income was reported properly, this overstatement would also affect policy
 
 This question tested a candidate's ability to calculate IRIS ratios and RBC ratios using amounts from the Annual Statement after making revisions. It made use of information included in the GI FREU Case Study.
 
-This question required the candidate to respond in Excel. Data from the GI FREU Case
-
-Study was preloaded in Excel for the candidate to use. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only. Amounts are shown in thousands.
+This question required the candidate to respond in Excel. Data from the GI FREU Case Study was preloaded in Excel for the candidate to use. An example of a full credit solution is in the Excel solutions spreadsheet. The solution in this file is for explanatory purposes only. Amounts are shown in thousands.
 
 ## Part b (1 point)
 
@@ -140,6 +141,8 @@ Determine R-Dan's 2022 NAIC RBC ratio after correcting for the overstatement und
 
 ### Explanation
 
+(i) Overstatement uniform across all bonds
+
 | Bonds | Other | Asset Conc. | R1 | |
 |---|---|---|---|---|
 | 8,148 | 20 | 649 | 8,817 | Before correction |
@@ -157,7 +160,7 @@ Determine R-Dan's 2022 NAIC RBC ratio after correcting for the overstatement und
 
 NAIC RBC ratio 618.32%
 
-(ii)
+(ii) Overstatement from non-U.S. government guaranteed bonds in Class 1 and Class 2 only
 
 | Bond Charge | Before corr. | ADJ | After corr. |
 |---|---|---|---|

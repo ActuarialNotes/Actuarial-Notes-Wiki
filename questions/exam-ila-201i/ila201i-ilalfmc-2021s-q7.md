@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/IFRS+17
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8068a96754a1ecc1e8284fd2a26375419861111d2d40e54d26526cf06856c846
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f3fa748ae4ae6a9d39f63829b0b917bc2af3cda428304096c6a227f0c5606dcd
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 30–32, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 58–62, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S21 Q7(b) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
+    - "IFRS 17 as adopted in Commission Regulation (EU) 2021/2036, paragraphs 63 and 64, sha256:42c903d0e0a5b8f812e54c857318ebcbf392d2209306ec6dca4a512aab54d1fa — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021s-q7.md
@@ -46,6 +50,8 @@ The risk-free rate as at December 31, 2023 is 2.0%.
 
 ### Explanation
 
+(i) Advantages in using a reference portfolio to determine the IFRS 17 discount rates:
+
 - Using a reference portfolio makes the construction of discount rate curves operationally simpler.
 - Separation between insurance contract reference portfolio and actual asset portfolios, easier to make adjustments to align liquidity.
 - Actual trading activity will not affect the discount rates.
@@ -72,11 +78,9 @@ Assume a 100% margin (or any other margin the candidate chooses that is reasonab
 
 UCL (NHA NBS) = 0.00%
 
-IFRS 17 discount rate based on the reference portfolio is then calculated by blending the
+IFRS 17 discount rate based on the reference portfolio is then calculated by blending the adjusted yields of the Corporate Bond and the NHA NBS by the fair MV.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2021s-q7-1.png)
-
-= 2.80%
+$$\frac{600}{600+200}\times(2.0\%+1.2\%-0.15\%-0.15\%)+\frac{200}{600+200}\times(2.0\%+0.5\%)=2.80\%$$
 
 (iii) Bottom-Up method: Start with the risk-free rates and add back a liquidity premium. The liquidity premium can be determined using a market-based approach.
 
@@ -125,7 +129,9 @@ D. DDT Re will have a longer contract boundary than BMS Life due to DDT Re's low
 
 (i) With a 80% confidence level, from the standard Normal Table, find P(Z ≤ 0.8) = 0.842
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2021s-q7-2.png)
+Therefore, Risk Adjustment (RA) = σ (benefit payment) × P(Z ≤ 0.8):
+
+$$\sqrt{3000}\times0.842=46.12$$
 
 PV (FCF) = RA + PV (Benefits) – PV (Premiums)
 
@@ -156,6 +162,9 @@ B: This is incorrect. Reinsurance contract should not be modelled using variable
 C: This is correct.
 
 D: This is incorrect. Contract boundary is the period when there are sustentative rights and obligations exist between the reinsurer and BMS. Contract boundary is not determined by the experience of the reinsurer. The boundary of a reinsurance contract held is the same as the boundary of the corresponding reinsurance contract issued.
+
+> [!note] Editor's note
+> Statement C in (ii) is incorrect. The risk that the reinsurer doesn't pay goes into the estimates of future cash flows for the reinsurance contract (IFRS 17, paragraph 63). The risk adjustment covers only the non-financial risk passed to the reinsurer (paragraph 64). In (i), 1.12% and -0.12% should be 1.12 and -0.12. The 995.55 is right.
 
 ### Examiner Report
 

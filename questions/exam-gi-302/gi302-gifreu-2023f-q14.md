@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Premium+Deficiency
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2ea89e37e6e24868755e4498e1b77eb38b9875bf74a41552f32822c9733eaee3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d27c257d60b99ae9c91701a47e0c2c5cd0cc20acb93190cecf7b5b97bd035392
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 93, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 133-134, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023f-q14.md
@@ -38,9 +40,7 @@ Describe two methods that can be used for the computation of the unearned premiu
 
 ### Examiner Report
 
-This question tested a candidate's knowledge of several U.S. Statements of Statutory
-
-Accounting Principles.
+This question tested a candidate's knowledge of several U.S. Statements of Statutory Accounting Principles.
 
 ## Part b (1 point)
 

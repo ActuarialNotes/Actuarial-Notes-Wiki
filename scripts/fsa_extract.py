@@ -57,6 +57,8 @@ HEADINGS = [
     re.compile(r"^\d+\. ?" + SITTING + r" (?P<exam>[A-Z][A-Z\-]{1,5}),? #(?P<num>\d+)(?P<parts>[a-z](?:[-,]? ?[a-z])*)?(?P<rest>.*)$"),
     # 2. Fall 2024 ERM Exam (LOs 2.1a, 3.2c)
     re.compile(r"^(?P<num>\d+)\.? *" + SITTING + r" (?P<exam>[A-Z][A-Za-z\- ]{1,14}?) Exam\b(?P<rest>.*)$"),
+    # 5. Fall 2023 ILA-LFMU (LO 1a) · 1. Fall 2022 Exam ERM (LOs 2.2b, …
+    re.compile(r"^(?P<num>\d+)\. *" + SITTING + r" (?:Exam )?(?P<exam>[A-Z][A-Z\-]{1,14})(?P<rest> \(LOs? .*)$"),
 ]
 CHAPTER = re.compile(r"^" + SITTING + r" (?P<exam>[A-Z][A-Z\- ]+?) Exam$")
 

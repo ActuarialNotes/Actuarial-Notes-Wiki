@@ -11,15 +11,18 @@ session: Fall
 wiki_link:
   - Concepts/IFRS+17
   - Concepts/Life+Insurance
-points: 3
+points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:65d8615f2840b66ef7ff39d094dfee0d71ed4184b3c99c062c0360a80ba167f1
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:34f4699ebaa429a555299aca833a0d5cbac9ff15f38a8a929335896f04d95846
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 82–83, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 148–152, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F22 Q7(b) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2022f-q7.md
 ---
@@ -33,8 +36,9 @@ The reserves for the policy are calculated under IFRS 17.
 
 You are given:
 
-| Expected Mortality | Descriptions 0% for the first 4 years, 10% at the end of year 5 |
+| | Descriptions |
 |---|---|
+| Expected Mortality | 0% for the first 4 years, 10% at the end of year 5 |
 | Expected Lapse | 0% |
 | Premium | 3,000 at the beginning of the year for 5 years |
 | Cost of Insurance deducted at the beginning of each year | 4% of Net Amount at Risk |
@@ -50,12 +54,6 @@ Identify the cash flows included for the UL product under the:
 
 (ii) Core Cash Flows view
 
-(a) (LO 1b) (5 points) Calculate the Best Estimate Liability at issue using:
-
-(i) The Whole Contract view
-
-(ii) The Core Cash Flows view
-
 ### Explanation
 
 (i) The whole contract view includes all cashflows transferred between the insurer and the policyholder. This view includes cash flows that do not vary such as premium, fixed death benefit costs and expenses; and cash flows that do vary such as account value payable on death.
@@ -68,13 +66,13 @@ This question tested the candidates' knowledge of IFRS 17.
 
 Candidates received full credit by providing a complete description of cash flows included in both views.
 
-## Part b (2 points)
+## Part b (5 points)
 
-Describe the approach for deriving the discount rates applied to cash flows that do not vary with returns on underlying items using the following two approaches:
+Calculate the Best Estimate Liability at issue using:
 
-(i) Top down approach
+(i) The Whole Contract view
 
-(ii) Bottom up approach
+(ii) The Core Cash Flows view
 
 ### Explanation
 
@@ -90,7 +88,7 @@ Describe the approach for deriving the discount rates applied to cash flows that
 
 Where
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2022f-q7-1.png)
+$$AV_t=AV_{t-1}+(\text{Premium}-\text{COI charge})\times(1+\text{Credit rate})\times(1-\text{MER}\%)$$
 
 | t = | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
@@ -153,13 +151,28 @@ Therefore,
 
 = -\$5,319.52
 
-(c) (LO 1a) Describe the approach for deriving the discount rates applied to cash
+> [!note] Editor's note
+> The best estimate liability in (i) is $4{,}204.97 + 4{,}384.85 - 13{,}637.85 = -\$5{,}048.03$. The SOA's answer repeats the first term, \$4,204.97, as the result.
 
-flows that do not vary with returns on underlying items using the following two approaches:
+### Examiner Report
 
-(i)
+Candidates generally did well on this part of the question. Common errors for this part of the question include:
 
-(ii)
+1. In the Whole contract view, the COI charge is calculated based on (DB + Account Value) or (DB – Account Value);
+
+2. The MER % or Credit rate is applied to Premium rather than (Premium – COI charge);
+
+3. The survival benefit is not considered when calculating the Best Estimate Liability for the whole contract view.
+
+## Part c (2 points)
+
+Describe the approach for deriving the discount rates applied to cash flows that do not vary with returns on underlying items using the following two approaches:
+
+(i) Top down approach
+
+(ii) Bottom up approach
+
+### Explanation
 
 (i) In the top-down approach, a reference portfolio of assets is selected with characteristics that are similar to those of the insurance contract liability. The yield on the reference portfolio would be adjusted to remove the portion of the yield attributed to credit and market risks on the assets.
 
@@ -178,14 +191,6 @@ The liquidity premium can be calculated using the difference between an asset re
 The liquidity premium can also be calculated using market-based techniques, which quantify the liquidity premium using the spread difference between covered bonds (where there is no credit risk) and the risk-free rates.
 
 ### Examiner Report
-
-Candidates generally did well on this part of the question. Common errors for this part of the question include:
-
-1. In the Whole contract view, the COI charge is calculated based on (DB + Account Value) or (DB – Account Value);
-
-2. The MER % or Credit rate is applied to Premium rather than (Premium – COI charge);
-
-3. The survival benefit is not considered when calculating the Best Estimate Liability for the whole contract view.
 
 Most candidates provided general descriptions for top-down and bottom-up approaches. For the top-down approach, candidates received full credit if they identified and describe the approaches to derive the credit risk adjustment. For the bottom-up question, candidates received full credit if they described:
 

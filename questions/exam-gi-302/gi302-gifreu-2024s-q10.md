@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Appointed+Actuary+Responsibilities
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2b04292791c8d457e7b7927ad3d51fb99fa3f0c8c0d75662605a703ac7a10d58
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:41b647c2306f5623927c0e66cfd99e2a110e68a4cabf536ce0e550b769b5e912
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 131-132, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 210-212, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2024s-q10.md
@@ -47,8 +49,12 @@ The model solution is a full credit solution that identifies the two possibiliti
 
 R-Dan's Actuarial Report included an exhibit that revealed the following differences between the actuarial data used in the report and the information in Schedule P Part 1.
 
-| Actuarial Data minus Schedule P Part 1 Data (in \$ millions) Line of Business Homeowners/Farmowners Private Passenger Liability/Medical | Earned Premium during Calendar Year 2023 Gross +0.2 +15.1 | Net +0.1 +15.1 | Paid Losses & DCC during Calendar Year 2023 Gross +0.4 +0.6 | Net +0.4 +0.6 | Reserves for Unpaid Loss & DCC as of Year End 2023 Gross +0.1 +0.5 | Net +0.1 +0.5 |
+Actuarial Data minus Schedule P Part 1 Data (in \$ millions)
+
+| Line of Business | Earned Premium during Calendar Year 2023: Gross | Earned Premium during Calendar Year 2023: Net | Paid Losses & DCC during Calendar Year 2023: Gross | Paid Losses & DCC during Calendar Year 2023: Net | Reserves for Unpaid Loss & DCC as of Year End 2023: Gross | Reserves for Unpaid Loss & DCC as of Year End 2023: Net |
 |---|---|---|---|---|---|---|
+| Homeowners/Farmowners | +0.2 | +0.1 | +0.4 | +0.4 | +0.1 | +0.1 |
+| Private Passenger Liability/Medical | +15.1 | +15.1 | +0.6 | +0.6 | +0.5 | +0.5 |
 | Commercial Auto | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | Special Property | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | Auto Physical Damage | -15.0 | -15.0 | -0.6 | -0.6 | -0.4 | -0.4 |
@@ -91,12 +97,9 @@ The disclosure on the risk of material adverse deviation (RMAD) in the Relevant 
 
 I. A recent appellate court decision relaxed the burden of proof for plaintiffs in cases of bad faith against insurers.
 
-| | |
-|---|---|
-| II. | R-Dan increased its use of external claim adjusters to handle business growth. |
-| III. | There was persistent general inflation over the past two and a half years, |
+II. R-Dan increased its use of external claim adjusters to handle business growth.
 
-that is significantly higher than that experienced historically.
+III. There was persistent general inflation over the past two and a half years, that is significantly higher than that experienced historically.
 
 IV. There were significant increases to several mandatory automobile personal accident no-fault benefits that were implemented in Michigan over the past year. There is the potential for additional significant increases over the next few years.
 

@@ -13,16 +13,21 @@ wiki_link:
   - Concepts/Premium+Deficiency
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7d3fa087dd86ed889e85c3b34b649fa559fe442545048698461ef98fe8d1a37a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3aecaa0fbafefbde108fdd18fa969bcdb4c4348555d52dcef822c2cb326ec640
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 46-47, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 69-70, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab F21 Q11, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021f-q11.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/case-study/gifreu-case-study.pdf)
 
 An audit of R-Dan's financial statement for year-end 2020 indicated that the financial statements should include a premium deficiency reserve (PDR). R-Dan management does not agree with the auditor's conclusion. R-Dan management provided the following analysis to support the position that a PDR was not required.
 
@@ -82,11 +87,7 @@ Calculate a year-end 2020 PDR for R-Dan following the principles of U.S. statuto
 
 The model solution is an example using Schedule P line of business as the PDR calculation grouping. This is not the only acceptable grouping possible.
 
-For parts (b) and (c), if we use Schedule P line of business as the PDR calculation grouping, a quick review of results by line shows that only Private
-
-Passenger Liability/Medical (PP-AL) has a loss ratio high enough to create a
-
-PDR. Thus, the calculation of the PDR is only completed for PP-AL.
+For parts (b) and (c), if we use Schedule P line of business as the PDR calculation grouping, a quick review of results by line shows that only Private Passenger Liability/Medical (PP-AL) has a loss ratio high enough to create a PDR. Thus, the calculation of the PDR is only completed for PP-AL.
 
 ## Part c (1.5 points)
 
@@ -94,8 +95,6 @@ Provide a rationale for the inputs used in your calculation of the PDR in part (
 
 ### Explanation
 
-For (1): A detailed loss ratio projection analysis is not possible with the data available. Noting the consistent adverse development experienced for the PP-AL line of business, it is not appropriate to look at just the accident year (AY) 2020 loss ratio. Therefore, it is reasonable to assume that the expected loss ratio for the unexpired policies will be fairly represented by an average loss ratio over a number of AYs. In this case, a five-year average appears appropriate. Referring to
-
-Schedule P Part 1B column 31, the PP-AL AY average loss ratio is 96.5%.
+For (1): A detailed loss ratio projection analysis is not possible with the data available. Noting the consistent adverse development experienced for the PP-AL line of business, it is not appropriate to look at just the accident year (AY) 2020 loss ratio. Therefore, it is reasonable to assume that the expected loss ratio for the unexpired policies will be fairly represented by an average loss ratio over a number of AYs. In this case, a five-year average appears appropriate. Referring to Schedule P Part 1B column 31, the PP-AL AY average loss ratio is 96.5%.
 
 For (2): It is reasonable to assume that the current 2020 PP-AL maintenance expense ratio will continue into the projection period regarding the unexpired portion of the policies.

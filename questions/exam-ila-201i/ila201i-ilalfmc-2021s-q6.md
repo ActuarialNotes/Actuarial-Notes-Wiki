@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/IFRS+17
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:78cec4542d8182d4c8e2cb95d0736fef4b3a0d4965138e081bbc5462936bc693
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5c08c2cb32316dfbef9b0f72b6fe05a3f347b0abec289ab852d472a108fbfcf2
+  sources:
+    - "ILA 201I Questions, Spring 2021 LFMC Question 6, p.28-29, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "ILA201I Solutions, Spring 2021 LFMC Question 6, p.55-57, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021s-q6.md
@@ -54,7 +56,11 @@ Calculate the profit or loss recognized through the CSM every year using each of
 
 (ii) Notional CSM
 
+Show all work.
+
 ### Explanation
+
+**Simple sum of Contractual Coverages**
 
 | Year | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
@@ -113,7 +119,8 @@ Whole Life base policy
 | P&L Recognised | 81.26 | 81.57 | 81.98 | 82.30 | 82.87 | 62.94 | 63.33 | 63.76 |
 | Total Ending CSM | 518.74 | 437.17 | 355.19 | 272.89 | 190.03 | 127.09 | 63.76 | 0.00 |
 
-**Difference in P&L 4.64 4.68 4.73 4.77 4.82 -7.83 -7.88 -7.93**
+| Difference in P&L | 4.64 | 4.68 | 4.73 | 4.77 | 4.82 | -7.83 | -7.88 | -7.93 |
+|---|---|---|---|---|---|---|---|---|
 
 ### Examiner Report
 
@@ -122,8 +129,6 @@ This question tested the candidates' knowledge of IFRS 17. Candidates generally 
 Candidates generally showed a better understanding of part (i) than part (ii). Common mistakes include omitting the element of interest in the calculation of CSM and omitting tPx in the calculation of current service. For part (ii), some candidates had trouble with the Notional CSM method and did not calculate the CSM by the Whole Life and CI rider separately, and instead combined them at the beginning instead. Few candidates received the full credit since they did not calculate the profit & loss recognition.
 
 ## Part b (1 point)
-
-Show all work.
 
 Recommend an approach of coverage unit development for this in-force block based on the above result. Justify your answer.
 

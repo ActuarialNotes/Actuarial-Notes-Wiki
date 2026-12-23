@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Rating+Agency
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7706dc6ad34b917af068882962b05e7e52812a86c998fb552a119666840ef136
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:616deea7108d572810dc6b7032280bb047cf2d6e1d1003934a99181c919f87a6
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 45–47, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 87–90, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F21 Q2(a)(b) Question, F21 Q2 Solution, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021f-q2.md
@@ -32,13 +35,10 @@ The following information is provided:
 
 - Risk threshold by financial variables
 
-| Financial Variable | Risk Threshold- | Risk Threshold- | Company |
+| Financial Variable | Risk Threshold-Name | Risk Threshold-Quantity | Company Rating |
 |---|---|---|---|
-| | Name | Quantity | Rating |
-| RBC Ratio | Default | 100% of | D or |
-| | | authorized level | Below |
-| S&P Capital Adequacy | One-Notch | 150% | BB or |
-| Ratio (CAR) | Downgrade | | Below |
+| RBC Ratio | Default | 100% of authorized level | D or Below |
+| S&P Capital Adequacy Ratio (CAR) | One-Notch Downgrade | 150% | BB or Below |
 
 - Simulated capital information
 
@@ -64,7 +64,7 @@ From the SOA's solutions workbook, tab *F21 Q2 Solution*:
 | Mean of risk capital | 650,000 | \$740,000 |
 | Annual Discount Rate | 3% | 4% |
 
-| Financial Variable | Risk Threshold-Name | Risk Threshold-Quantity (%-age of  of authorized level) | Company Rating |
+| Financial Variable | Risk Threshold-Name | Risk Threshold-Quantity (%-age of of authorized level) | Company Rating |
 |---|---|---|---|
 | RBC Ratio | Default | 100% | D or Below |
 | S&P CAR | One-Notch Downgrade | 150% | BB or Below |
@@ -124,6 +124,8 @@ D. One of the advantages of VaR, relative to CTE, is that it can lead to consist
 
 ### Explanation
 
+A. Economic capital is a key measure of risk from a regulatory perspective and used only for capital adequacy.
+
 False. Economic capital is a key measure of risk from a company perspective. It is not only used for capital adequacy, but is also used for performance measurement and management, risk-based decision making, business strategic decision making, M&A etc.
 
 B. In consideration of all stakeholders' risk and capital adequacy objectives, the economic capital method is an appropriate measure. All current capital approaches apply only to the insurance industry.
@@ -155,5 +157,3 @@ For statement B, candidates need to critique both sentences to receive full cred
 For statement C, full credit was received if the candidate critiqued all three parts of the statements. Partial credit was received if a candidate only mentioned both capital metrics have real consequences without substantiating those consequences. Some candidates had difficulty articulating that the RBC and S&P factors are based on industry information applied to company data. There was some confusion that the factors were based on company specific data.
 
 For statement D, candidates generally received full credit. Some candidates gave alternative advantages instead, which received partial credit. Some candidates noted that VAR is not coherent and leads to inconsistent results when aggregating capital. Many candidates responded from the perspective of what CTE is rather than what VAR is not, which received partial credit.
-
-A. Economic capital is a key measure of risk from a regulatory perspective and used only for capital adequacy.

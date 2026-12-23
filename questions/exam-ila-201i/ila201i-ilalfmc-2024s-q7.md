@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/IFRS+17
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c2e1f1818b486edbf4ca964d84d07e1336472ce1d20b4651976f7f03356d12fa
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:504e2998a0725773855fc468aa0b3e70f93c7c6a5d7dc9b6c6a452fe8aa8c996
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 126–127, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 223–226, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S24 7b i Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024s-q7.md
@@ -27,7 +30,15 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 ## Part a (4 points)
 
-Critique the following statements with respect to IFRS 17.
+Critique the following statements with respect to IFRS 17. Justify your response.
+
+A. For products with asymmetrical cash flows, the risk adjustment should include a provision to account for this risk.
+
+B. Cash flows that are assumed to vary with assumptions related to financial risk should be projected using returns on assets backing the cash flows.
+
+C. Insurance contracts have the same contractual service margin (CSM) at initial recognition when measured with either the variable fee approach or the general measurement model. The CSM will be different in subsequent periods under the two approaches.
+
+D. The ceded risk adjustment will always be proportional to the direct risk adjustment.
 
 ### Explanation
 
@@ -65,36 +76,24 @@ Most candidates did not correctly critique statement D. Most candidates mentione
 
 ## Part b (4 points)
 
-Justify your response.
-
-A. For products with asymmetrical cash flows, the risk adjustment should include a provision to account for this risk.
-
-B. Cash flows that are assumed to vary with assumptions related to financial risk should be projected using returns on assets backing the cash flows.
-
-C. Insurance contracts have the same contractual service margin (CSM) at initial recognition when measured with either the variable fee approach or the general measurement model. The CSM will be different in subsequent periods under the two approaches.
-
-D. The ceded risk adjustment will always be proportional to the direct risk adjustment.
-
 You are given the following information for a potential 50% coinsurance arrangement.
 
 Assume the net risk adjustment is calculated and apportioned between the direct and ceded amounts on the basis of the amount insured.
 
 (i) (3 points) Complete the following chart in the Excel spreadsheet:
 
-| Direct | Ceded | Net |
-|---|---|---|
-| PV Premium | 1,250 | (1,695) |
-| PV Claims | (1,250) | 1,250 |
-| Best estimate liability | 0 | |
-| Risk adjustment | (320) | 320 |
-| CSM before reinsurance offset | | 125 |
-| Reinsurance offset (Loss Recovery Component) | | |
-| CSM after reinsurance offset | | |
-| CSM after zero floor | | |
+| | Direct | Ceded | Net |
+|---|---|---|---|
+| PV Premium | | 1,250 | (1,695) |
+| PV Claims | | (1,250) | 1,250 |
+| Best estimate liability | | 0 | |
+| Risk adjustment | | (320) | 320 |
+| CSM before reinsurance offset | | | 125 |
+| Reinsurance offset (Loss Recovery Component) | | | |
+| CSM after reinsurance offset | | | |
+| CSM after zero floor | | | |
 
-(ii) (1 point) Recommend whether to proceed with the 50% coinsurance
-
-arrangement. Justify your response.
+(ii) (1 point) Recommend whether to proceed with the 50% coinsurance arrangement. Justify your response.
 
 ### Explanation
 
@@ -105,7 +104,6 @@ arrangement. Justify your response.
 | PV Premium | (2,945) | 1,250 | (1,695) |
 
 | PV Claims | 2,500 | (1,250) | 1,250 |
-|---|---|---|---|
 | BEL | (445) | 0 | (445) |
 | RA | 641 | (320) | 320 |
 | CSM before reinsurance offset | (195) | 320 | 125 |
@@ -143,9 +141,7 @@ Net CSM after zero floor = ceded CSM after zero floor = 223
 
 Most candidates correctly calculated the Direct PV Premium, Direct PV Claims, BEL, RA, and CSM before reinsurance offset.
 
-Most candidates calculated the reinsurance offset incorrectly. The most common mistake was to set the Ceded reinsurance offset to be 50% of Direct CSM, when the correct calculation should be: Direct reins offset = 50%\*direct CSM = 97.7. Ceded reins offset
-
-= net - direct = 0 - 97.7 = (97.7).
+Most candidates calculated the reinsurance offset incorrectly. The most common mistake was to set the Ceded reinsurance offset to be 50% of Direct CSM, when the correct calculation should be: Direct reins offset = 50%\*direct CSM = 97.7. Ceded reins offset = net - direct = 0 - 97.7 = (97.7).
 
 Another common mistake was that the Net CSM after zero floor was set equal to the Net CSM after reins offset when the correct calculation should be that Net CSM after zero floor = Ceded CSM after zero floor.
 

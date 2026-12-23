@@ -13,16 +13,21 @@ wiki_link:
   - Concepts/Financial+Health
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1353d31264f1ea639ec5b8441c060a7a2641dedf9fd1921e6a78f7248325b724
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f94aec728db2ddf0a5c2d21cf5c67deb0c06afa43668375c5b3ca287df03ff78
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 36-37, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 55-57, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S21 Q11, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021s-q11.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/gifreu.pdf)
 
 Some members of R-Dan's management team were concerned that the company has been booking the low end of Sue Calvin's range for net reserves over the past few years. They believed that R-Dan should be booking net reserves that are closer to Sue Calvin's estimated net reserves of \$318 million at year-end 2018.
 
@@ -38,9 +43,7 @@ Any booked amount within the range is reasonable. There is no requirement to boo
 
 This question tests a candidate's knowledge the reporting of reserves and Schedule P using information from the GI FREU Case Study.
 
-This question required the candidate to respond in Excel for part (b). Data from the GI
-
-FREU Case Study was preloaded in Excel for the candidate to use in their solution. An example of a full credit solution for this part is in the Excel solutions spreadsheet. The model solution in this file for part (b)is for explanatory purposes only.
+This question required the candidate to respond in Excel for part (b). Data from the GI FREU Case Study was preloaded in Excel for the candidate to use in their solution. An example of a full credit solution for this part is in the Excel solutions spreadsheet. The model solution in this file for part (b)is for explanatory purposes only.
 
 The model solution is an example of a full credit solution.
 
@@ -69,17 +72,9 @@ Recalculate R-Dan's 2018 NAIC IRIS Ratios 11, 12 and 13 using Sue Calvin's point
 
 Calculate amounts (A) to (F) as follows to use in calculating the IRIS ratios:
 
-(A) One-year development (revised) = One-year development + increased
+(A) One-year development (revised) = One-year development + increased reserves for accident years 2017 and prior = 36.2 + [(318 – 188) – (289.5 – 170.6)] = 47.3
 
-reserves for accident years 2017 and prior = 36.2 + [(318 – 188) – (289.5 –
-
-170.6)] = 47.3
-
-(B) Two-year development (revised) = Two-year development + increased
-
-reserves for accident years 2016 and prior = 38.9 + [(318 – 188 – 67) –
-
-(289.5 – 170.6 – 62.6)] = 45.6
+(B) Two-year development (revised) = Two-year development + increased reserves for accident years 2016 and prior = 38.9 + [(318 – 188 – 67) – (289.5 – 170.6 – 62.6)] = 45.6
 
 (C) Developed reserves to premium ratio-1st prior(revised) = (booked reserves first prior year-end + one-year development (revised) / prior year net earned premium = [(203.2 + 45.7) + (A)] / 511.6 = 57.90%
 

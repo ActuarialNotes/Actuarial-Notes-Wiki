@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/IFRS+17
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:177bfe241db193f8cbd21471e262ee7f475768028be84ad1f99d7125dd51d5a9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:48175d3b09e7ca411b6f256e43f6505ed163e15588b0b5df91c4866f2130f634
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 108–110, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 189–192, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs F23 Q4(c),(d)ii_iii Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
+    - "IFRS 17 as adopted in Commission Regulation (EU) 2021/2036, paragraphs 66A, 66B and B119D, sha256:42c903d0e0a5b8f812e54c857318ebcbf392d2209306ec6dca4a512aab54d1fa — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023f-q4.md
@@ -78,14 +82,10 @@ Determine the impact to profit or loss at initial recognition for each group. Sh
 |---|---|---|
 | PV of premiums | 2,500 | 2,500 |
 | PV of benefits | 1,000 | 1,200 |
-| PV of directly attributable | 450 | 450 |
-| maintenance expenses | | |
-| PV of non-attributable | 50 | 50 |
-| maintenance expenses | | |
-| Directly attributable | 510 | 510 |
-| acquisition expenses | | |
-| Non-attributable acquisition | 35 | 35 |
-| expenses | | |
+| PV of directly attributable maintenance expenses | 450 | 450 |
+| PV of non-attributable maintenance expenses | 50 | 50 |
+| Directly attributable acquisition expenses | 510 | 510 |
+| Non-attributable acquisition expenses | 35 | 35 |
 | Risk Adjustment | 400 | 400 |
 | CSM at Initial Recognition (no floor) | =2500-1000-450-510-400 =140 | =2500-1200-450-510-400 =-60 |
 | CSM at Initial Recognition (cannot be less than zero) | 140 | 0 |
@@ -124,18 +124,6 @@ You are given the following information with respect to the reinsurance contract
 
 ### Explanation
 
-| Proportion of loss covered | 75% |
-|---|---|
-| PV of reinsurance premiums payable | 800 |
-| PV of reinsurance claims recoverable | 900 |
-| Risk Adjustment ceded | 20 |
-
-(i)
-
-(ii)
-
-(iii)
-
 i) Assumptions should be consistent but not necessarily identical.
 
 Differences need to be justified.
@@ -153,6 +141,9 @@ iii) Loss component for direct issued contracts is 100 (given in stem of part (d
 Loss recovery component from 120 \* 75% = 90
 
 Reduces loss to 100 - 90 = 10
+
+> [!note] Editor's note
+> In (iii), the 75% applies to the loss on the underlying contracts, not to the gain on the treaty (IFRS 17, paragraph B119D). The loss recovery component is $100 \times 75\% = 75$, not 90, and the loss falls to $100 - 75 = 25$, not 10.
 
 ### Examiner Report
 

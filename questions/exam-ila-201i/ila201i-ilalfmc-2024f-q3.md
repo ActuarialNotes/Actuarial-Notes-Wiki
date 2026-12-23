@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2a8ddd3fe7656c6d40c77448e3dfaa8a139b359d34cd283b8db3ad3c21d43b07
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:642f48040eb57bd0f066365e0f7c7e6ec34227b8ce42bfd65efaee5155b16df6
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 134–136, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 241–244, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024f-q3.md
@@ -48,7 +50,8 @@ There are not concerned with over-capitalization or the cost-of-capital. The mor
 
 (iii) Shareholders have multiple objectives:
 
-- maximize their return through lower capital; do not want inefficient use of capital - maintaining enough capital to absorb shocks
+- maximize their return through lower capital; do not want inefficient use of capital
+- maintaining enough capital to absorb shocks
 
 - maintain enough capital to support growth
 

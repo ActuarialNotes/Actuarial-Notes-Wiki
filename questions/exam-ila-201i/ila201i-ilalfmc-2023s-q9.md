@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/IFRS+17
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2b4509184ede75ef74bf88d6f33c95f7c42b46c51f059fa1765b11114b03d82c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f54389240b88d23d59595e5e29832d8a9285e1af6658516965b18c29020b4e6c
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 102–104, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 181–184, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S23 Q9(c) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023s-q9.md
@@ -124,21 +127,15 @@ Best Estimate Liabilities (BEL) = PV (Best estimate cash flows @ IFRS 17 discoun
 
 Risk Adjustment (RA) = PV (Risk adjustment @ IFRS 17 discount rate) = \$108.24
 
-Non-Directly Attributable Expenses = PV (Non-Directly Attributable Expenses @ IFRS
-
-17 discount rate) = \$216.47
+Non-Directly Attributable Expenses = PV (Non-Directly Attributable Expenses @ IFRS 17 discount rate) = \$216.47
 
 Adjusted fulfilment cash flows = BEL + RA + Non-Directly Attributable Expenses = \$4,654.19
 
-Cost of Capital rate = Hurdle rate – Earned Rate on Surplus × (1 – Tax rate) = 10% - 4%
-
-× (1 – 25%) = 7%
+Cost of Capital rate = Hurdle rate – Earned Rate on Surplus × (1 – Tax rate) = 10% - 4% × (1 – 25%) = 7%
 
 Cost of Capital = Cost of Capital rate \* PV(Target Capital @ hurdle rate) = \$260.82
 
-Profit Margin = Cost of Capital – PV (Risk adjustment @ hurdle rate) = \$260.82 –
-
-\$94.77 = \$166.05
+Profit Margin = Cost of Capital – PV (Risk adjustment @ hurdle rate) = \$260.82 – \$94.77 = \$166.05
 
 Fair Value (FV) = Adjusted fulfilment cash flows + Profit margin = \$4,820.23
 

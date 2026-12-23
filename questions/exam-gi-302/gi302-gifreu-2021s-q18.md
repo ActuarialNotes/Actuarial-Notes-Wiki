@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Notes+to+Financial+Statements
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b2b546f5e89e2178b9171877f75f2a7374958e744734e9b74bc35cb58d65593f
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d44ca4068c634cf7fb7adf475a51c6564522e745dcb66996e4a5cfd4fbd9789a
+  sources:
+    - "Exam GI 302 curated past exam questions, pp. 40-41, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 61-63, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S21 Q18, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021s-q18.md
 ---
@@ -44,9 +47,7 @@ However, a reduction is permitted for structured settlements. This is because st
 
 ### Examiner Report
 
-This question tested the candidate's knowledge of the statutory accounting treatment of structured settlements. This question required the candidate to respond in Excel for parts
-
-(b) and (c). An example of a full credit solution for these parts is in the Excel solutions spreadsheet. The model solutions in this file for parts (b) and (c) are for explanatory purposes only.
+This question tested the candidate's knowledge of the statutory accounting treatment of structured settlements. This question required the candidate to respond in Excel for parts (b) and (c). An example of a full credit solution for these parts is in the Excel solutions spreadsheet. The model solutions in this file for parts (b) and (c) are for explanatory purposes only.
 
 There are several key reasons. Only one was required for full credit. The model solution is an example of a full credit solution.
 
@@ -87,9 +88,7 @@ Unrecorded loss contingencies
 
 This part of the question required the candidate to respond in Excel. An example of a full credit solution for this part is in the Excel solutions spreadsheet. The model solution in this file for this part is for explanatory purposes only.
 
-Note 27 Part A requires the calculation of loss reserves eliminated by annuities and the unrecorded loss contingencies. Loss reserves eliminated by annuities are calculated as the total amount of reserves at the valuation date for all structured settlements with the claimant as the payee. Unrecorded loss contingencies are calculated as the amount for which it is contingently liable (i.e., no release obtained). For loss reserves eliminated by annuities in this question, we need the total reserves for annuities (A), (C), (E), (G), and (H). For unrecorded loss contingencies, the contingently liable amount is total amount of reserves eliminated by annuities less the amounts from which they obtain a release of liability (rated A or higher). In this question, release was obtained for annuities
-
-(A) and (E).
+Note 27 Part A requires the calculation of loss reserves eliminated by annuities and the unrecorded loss contingencies. Loss reserves eliminated by annuities are calculated as the total amount of reserves at the valuation date for all structured settlements with the claimant as the payee. Unrecorded loss contingencies are calculated as the amount for which it is contingently liable (i.e., no release obtained). For loss reserves eliminated by annuities in this question, we need the total reserves for annuities (A), (C), (E), (G), and (H). For unrecorded loss contingencies, the contingently liable amount is total amount of reserves eliminated by annuities less the amounts from which they obtain a release of liability (rated A or higher). In this question, release was obtained for annuities (A) and (E).
 
 Note that the question did not provide the amount of loss reserves for the claims.
 

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/IFRS+17
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:61f454448f6092e8ae973b6cc32d3777cbd50795af43b3f8524ac5f6d42da89f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5d1bea83f89f239e2d0903098a0cce2e2ed4e4c60e7ea181bef0925be3b140d1
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 84–86, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 153–156, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2022f-q8.md
@@ -108,9 +110,7 @@ Explain the impact on the CSM or loss component at the end of year 1 and the Ins
 
 (iii) Additional premium-related expenses of 100,000 in Group A.
 
-(iv) A favourable change in non-financial assumptions of 1,000,000 in Group
-
-A.
+(iv) A favourable change in non-financial assumptions of 1,000,000 in Group A.
 
 (v) A favourable change in non-financial assumptions of 150,000 in Group B.
 

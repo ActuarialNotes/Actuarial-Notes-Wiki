@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:edf34786b4b4cafd5a2868ce3b4f5eb5db0f1ff727b76f88dae6c21d76bfdc4a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:088b151732dc3904d90dd0d89787556fcc08527d1da10ad7dd751dd552033d0f
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 38–40, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 76–81, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2021s-q11.md
@@ -88,16 +90,15 @@ Polar Bear Life Insurance (PBLI) would like to set up a YRT reinsurance treaty f
 | Base Solvency Buffer (before reinsurance) | 500 |
 | Base Solvency Buffer (after reinsurance) | 450 |
 | Diversification Benefits | 0 |
+| Reinsurance Assets and Receivables | 0 |
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201i-ilalfmc-2021s-q11-1.png)
+(i) (1.5 points) Calculate PBLI's LICAT Total Ratio before and after incorporating the reinsurance agreement with XYZ. Show all work.
 
-(i) (LO 2a) (1.5 points) Calculate PBLI's LICAT Total Ratio before and after incorporating the reinsurance agreement with XYZ. Show all work.
-
-(ii) (Losa 1a, 1b) (0.5 points) Recommend whether PBLI should pursue reinsurance with XYZ from a capital perspective.
+(ii) (0.5 points) Recommend whether PBLI should pursue reinsurance with XYZ from a capital perspective.
 
 ### Explanation
 
-(i)
+(i) LICAT Total Ratio before incorporating XYZ reinsurance agreement
 
 = (Available Capital + Surplus Allowance + Eligible Deposits) / Base Solvency Buffer
 
@@ -132,8 +133,6 @@ Describe key impacts of reinsurance to each of the following components of the L
 (iii) Eligible Deposit
 
 (iv) Base Solvency Buffer
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

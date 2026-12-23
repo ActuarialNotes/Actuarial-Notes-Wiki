@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Appointed+Actuary+Responsibilities
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ac50f950f4f3365f711a1372a5691d02315e4bd9c3d9ed189ca9ed1eb17a8e26
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:efe53373703ed16fd28c1bcd9c8d0387b558ec9ff5586de4351cc04cc0de6876
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 113, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, p. 176, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021s-q6.md
@@ -39,7 +41,9 @@ First the board must notify the DOI of the change. The board must also provide t
 
 - Name, title and name of the firm.
 - Identification of when the appointment was made.
-- Statement that the person meets the requirements of a Qualified Actuary. Then the board must provide the DOI with a letter describing the material disagreement with the former AA and the nature of its resolution. Concurrent to this letter, BCD must write a letter to the former AA requesting that they indicate whether or not they agree with BCD's statements in the letter, and, if not, providing reasons for not being in agreement with the statements. A copy of this letter is to be sent to the DOI. When the former AA provides a response to this request, BCD is required to forward this response to the DOI.
+- Statement that the person meets the requirements of a Qualified Actuary.
+
+Then the board must provide the DOI with a letter describing the material disagreement with the former AA and the nature of its resolution. Concurrent to this letter, BCD must write a letter to the former AA requesting that they indicate whether or not they agree with BCD's statements in the letter, and, if not, providing reasons for not being in agreement with the statements. A copy of this letter is to be sent to the DOI. When the former AA provides a response to this request, BCD is required to forward this response to the DOI.
 
 ### Examiner Report
 

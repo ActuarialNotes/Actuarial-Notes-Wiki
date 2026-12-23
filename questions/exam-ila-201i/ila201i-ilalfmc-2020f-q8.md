@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Life+Insurance
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:19c173c2bc6d3c63ec210a0c0ef436e47b6072539059737b295d395836ce7a34
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bad2aafeb1e6f85f13f75b65d482df22684e8b97bfd39ba294245e9769ba3c3e
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 18–19, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 31–35, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2020f-q8.md
@@ -133,6 +135,4 @@ In terms of margins, it's possible that the margin for premium persistency is im
 
 This part of the question tested the candidates' knowledge of valuation assumptions for different products. Candidates were generally able to explain how best-estimate assumptions would differ, but few candidates were able to properly describe the considerations for determining margins. Many candidates stated that margins should be higher when the best-estimate assumption is more adverse, which may not always be true. For example, if the product with simplified underwriting has fully credible experience and the product with full underwriting is new and there is no prior experience.
 
-Generally, candidates did well for parts (i) and (iii). In part (ii) many candidates commented on the fact UL A would have lower expenses because it had simplified underwriting, even though the question was pertaining to valuation assumptions. Part
-
-(iv) was generally not well done, with many candidates misunderstanding the concept of premium persistency. Most candidates stated that the minimum funded product would have lower premium persistency, when the opposite is likely true.
+Generally, candidates did well for parts (i) and (iii). In part (ii) many candidates commented on the fact UL A would have lower expenses because it had simplified underwriting, even though the question was pertaining to valuation assumptions. Part (iv) was generally not well done, with many candidates misunderstanding the concept of premium persistency. Most candidates stated that the minimum funded product would have lower premium persistency, when the opposite is likely true.

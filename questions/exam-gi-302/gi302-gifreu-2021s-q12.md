@@ -13,16 +13,21 @@ wiki_link:
   - Concepts/Insurance+Expense+Exhibit
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4f3eefe5e6dfd3193142400e36def435e15e6c501abce762eba3f7d176b26fe2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cdce78895af92f1acac18a8a54d40769d424656f8c90728c7bfcc8ae12c27d7e
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 38, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 58-60, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "Exam GI 302 curated solutions workbook, tab S21 Q12, sha256:0f4adc46cb7d1784810315e5fd574613f1c653f2a7d6daa1ac0e4642d6e50b1d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-excel-solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2021s-q12.md
 ---
+
+[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/case-study/gifreu.pdf)
 
 You are given the following information for R-Dan's homeowners (HO) line of business that was used in the completion of the 2018 Insurance Expense Exhibit (IEE):
 
@@ -56,11 +61,11 @@ $\mathrm{PPE}_{\mathrm{HO}}$ = Prepaid expenses for HO / WP for HO
 
 Prepaid expenses = Commission and brokerage expenses incurred
 
-+ Taxes, licenses and fees incurred
+\+ Taxes, licenses and fees incurred
 
-+ Other acquisition, field supervision and collection expenses incurred
+\+ Other acquisition, field supervision and collection expenses incurred
 
-+ One-half of general expenses incurred.
+\+ One-half of general expenses incurred.
 
 These amounts are in IEE Part II columns 23, 25, 27 and 29, row 4 for HO
 
@@ -90,11 +95,11 @@ Mean PHS = Mean of AS page 3 line 37 where current year is reduced by 20M
 
 IGR = 33.6 / (269.2 + 194.2 – 51.35 + 199.25) = 5.5%
 
-(iii)
+(iii) Investment gain on funds attributable to insurance transactions for HO
 
 This is indirectly affected by the reporting error regarding PHS as it uses the IGR which was directly affected.
 
-IG(IT$)_{\mathrm{HO}}$ = IGR × [Mean $\mathrm{LR}_{\mathrm{HO}}$ + Mean $\mathrm{UPR}_{\mathrm{HO}}$ × (1 – $\mathrm{PPE}_{\mathrm{HO}}$) – Mean $\mathrm{AB}_{\mathrm{HO}}$]
+$\mathrm{IG(IT)}_{\mathrm{HO}}$ = IGR × [Mean $\mathrm{LR}_{\mathrm{HO}}$ + Mean $\mathrm{UPR}_{\mathrm{HO}}$ × (1 – $\mathrm{PPE}_{\mathrm{HO}}$) – Mean $\mathrm{AB}_{\mathrm{HO}}$]
 
 Mean $\mathrm{LR}_{\mathrm{HO}}$ = ((29.3 + 1.6 + 5.2) + (24.9 + 1.4 + 4.7)) / 2 = 33.55
 
@@ -102,7 +107,7 @@ Mean $\mathrm{UPR}_{\mathrm{HO}}$ = (98.7 + 81.8) / 2 = 90.25
 
 Mean $\mathrm{AB}_{\mathrm{HO}}$ = (16.7 + 14.7) / 2 = 15.7
 
-IG(IT$)_{\mathrm{HO}}$ = .055 × [33.55 + 90.25 × (1 – 0.13) – 15.7] = 5.3
+$\mathrm{IG(IT)}_{\mathrm{HO}}$ = .055 × [33.55 + 90.25 × (1 – 0.13) – 15.7] = 5.3
 
 ### Examiner Report
 

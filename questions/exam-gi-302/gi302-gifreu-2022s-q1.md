@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Financial+Health
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e308d195d239126a931bc96857b8b0cc945be86d09fbba33a37ae7f47c705070
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:529565d6496f02dc37fd573df0f047eff2394978f551b7d74d1ffc9161dffbcd
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 52, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 75-76, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2022s-q1.md
@@ -71,14 +73,6 @@ Provide the following regarding IRIS Ratio 4:
 (iii) The effect that an exceptionally high value has on other IRIS ratios
 
 (iv) The additional IRIS calculations that would likely need to be done when this ratio produces an exceptional value
-
-(i)
-
-(ii)
-
-(iii)
-
-(iv)
 
 ### Explanation
 

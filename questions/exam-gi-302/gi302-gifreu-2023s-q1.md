@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Structured+Settlement
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a53497a8b17dc9a71002e5482a4eabc8c602208091b7aed248c1708c6e3933e6
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f52ff0926b83b5f2c8cf671f0bbfe81c4d194bd341b63cb9dc45debf78db0a0f
+  sources:
+    - "Exam GI 302 curated past exam questions, p. 76, sha256:f06567c5e9267b7fbd4cf14bfa13ddf6b1b9aa0fc78f3d577e54368f15965f8a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf"
+    - "Exam GI 302 curated past exam solutions, pp. 107-108, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-302/gi302-gifreu-2023s-q1.md
 ---
@@ -47,9 +49,7 @@ Provide the following as per SSAP No. 65:
 
 ### Examiner Report
 
-This question tested a candidate's understanding of several reporting standards under
-
-U.S. statutory accounting.
+This question tested a candidate's understanding of several reporting standards under U.S. statutory accounting.
 
 The model solution is an example of a full credit solution.
 

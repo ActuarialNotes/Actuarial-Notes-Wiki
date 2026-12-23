@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/IFRS+17
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:75205db3aac9693f39ae22db35a981cbb53dff5d5e3fadebd98267e55bc2feb4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:85adb5d97aec6b4eb3f0bbbe659ae351365e7d887df9eb1a4458d8044075ad0f
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 67–69, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 121–124, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
+    - "SOA, ILA 201-I curated past exam workbook, tabs S22 Q6(d)(ii) Question, sha256:0c39c5e6b5ebc8297c3e4ca8414d43f1d4df1a32cc141ce46104d51d58e6cce4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2022s-q6.md
@@ -130,27 +133,6 @@ You are given the following information from a LICAT exercise:
 (ii) (3 points) Calculate the minimum risk adjustment for non-financial risk required to get a confidence level corresponding to the 75th percentile given the data above. Show all work.
 
 ### Explanation
-
-| Credit Risks | 3,000 |
-|---|---|
-| Market Risks | |
-| Interest Rates | 5,500 |
-| Others | 3,500 |
-| Insurance Risks | |
-| Level | 10,000 |
-| Trend | 8,000 |
-| Volatility | 2,500 |
-| Catastrophe | 2,000 |
-| Operational Risks | 500 |
-| Diversification Adjustment | 20% |
-
-| Percentile | 75% | 85% | 95% |
-|---|---|---|---|
-| Standard Normal Value | 0.67449 | 1.036433 | 1.644854 |
-
-(i)
-
-(ii)
 
 (i) LICAT results can be used to quantify an equivalent confidence level for IFRS 17 reporting using the following steps:
 

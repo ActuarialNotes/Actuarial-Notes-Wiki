@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Valuation+Principle
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8d8a9f02fc79ab904a2eac059652d8a3715427e161ebd0008990ee1a60645267
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:78d8cf1e8ac786c59fbc6c9ef0175dafe859a8e0efa6034db4165d63cbadea8e
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 20–21, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 36–40, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2020f-q9.md
@@ -32,50 +34,6 @@ With respect to methods of valuing segregated fund policy liabilities:
 (ii) List five other desirable features.
 
 ### Explanation
-
-Explain and calculate regulatory capital using various international frameworks
-
-3(a), 3(b) The Candidate will be able to:
-
-a) Analyze the impact of risk diversification, including considerations for modeling and offsets between mortality and longevity risk
-
-## Part b (3 points)
-
-With respect to hedging in the context of CALM valuations:
-
-(i) (1 point) Describe the steps required for a first-principles application of CALM with a dynamic hedging program.
-
-(ii) (2 points) Describe the risks and costs of hedging to reflect in valuation.
-
-### Explanation
-
-Understand the role and framework used by regulators and credit rating agencies for evaluating life insurance companies
-
-(1a) The Candidate will be able to:
-
-- Compare and apply methods for life and annuity product reserves
-- Evaluate, calculate, and interpret liabilities
-- Recommend and justify appropriate valuation assumptions
-
-**Sources:**
-
-2(a) ILA201-604-25: OSFI Guideline – Life Insurance Capital Adequacy Test
-
-(LICAT), November 2024, Ch. 1-6 (excluding Sections 4.2-4.4)
-
-3(a), 3(b) CIA Educational Note: Financial Condition Testing, Jan 2023 (Appendix
-
-A only)
-
-Report of the Task Force on Segregated Fund Liability and Capital Methodologies (Aug 2010) [Can-1-32]
-
-CIA Educational Note: Reflection of Hedging in Segregated Fund Valuation – May 2012 [Can-1-13]
-
-(a) (LO 2a) With respect to methods of valuing segregated fund policy liabilities:
-
-(i) Explain why avoiding excessive and unnecessary pro-cyclicality is a desirable feature.
-
-(ii) List five other desirable features.
 
 (i) Pro-cyclicality is the idea that value of the guarantee increases when markets crash due to the increased in-the-moneyness and the fact that market volatility increases after a crash. This impacts the expected guarantee payoff and the cost of hedging. Segregated fund guarantees are often long duration and the unhedged liabilities are driven by long-term views on investment returns. Given the contracts are long-duration liabilities, it may not make sense to fully reflect short-term volatility that arises from market crashes, which is not expected to persist.
 
@@ -93,11 +51,23 @@ CIA Educational Note: Reflection of Hedging in Segregated Fund Valuation – May
 
 6. Avoid excessive and unnecessary pro-cyclicality
 
-(b) (LO 2a) With respect to hedging in the context of CALM valuations:
+### Examiner Report
 
-(i)
+This question tested the candidates' knowledge of the valuation of segregated fund guarantees.
 
-(ii)
+For part (i) candidates were expected to define pro-cyclicality and describe why it is undesirable in valuation. In general, candidates did not relate long duration liabilities to short term market variability nor explain why a market crash may result in increased guarantees and increase in hedging costs.
+
+For part (ii) full credit was received if candidates explained features without listing the actual names.
+
+## Part b (3 points)
+
+With respect to hedging in the context of CALM valuations:
+
+(i) (1 point) Describe the steps required for a first-principles application of CALM with a dynamic hedging program.
+
+(ii) (2 points) Describe the risks and costs of hedging to reflect in valuation.
+
+### Explanation
 
 (i) Steps for a first-principles approach to CALM dynamic hedging:
 
@@ -137,12 +107,6 @@ d. Perform a roll-forward CALM cash flow test to determine the amount of require
 
 ### Examiner Report
 
-This question tested the candidates' knowledge of the valuation of segregated fund guarantees.
-
-For part (i) candidates were expected to define pro-cyclicality and describe why it is undesirable in valuation. In general, candidates did not relate long duration liabilities to short term market variability nor explain why a market crash may result in increased guarantees and increase in hedging costs.
-
-For part (ii) full credit was received if candidates explained features without listing the actual names.
-
 Candidates generally did well on part (i). For part (ii), most candidates did not describe enough risks and costs required for full credit.
 
 ## Part c (4 points)
@@ -156,6 +120,8 @@ For valuation, NewCo is considering using either the Adapted Risk Neutral Method
 (ii) (3 points) Recommend an approximation method. Justify your answer.
 
 ### Explanation
+
+(i) Pros and Cons of each approximation:
 
 a. Adapted Risk Neutral Method
 

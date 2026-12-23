@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Policyholder+Taxation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d4e100e6a9d648bac0fd3b4a3d3b49ab06152311dfda7c6c3da48e248d9b0f4e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:823bcce2f2ee73290da2780bfead8a47426029d6e4a0a70c580f5e5a7c6b75a3
+  sources:
+    - "ILA 201I Questions, Spring 2023 LFMC Question 7, p.100-101, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "ILA201I Solutions, Spring 2023 LFMC Question 7, p.178-180, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023s-q7.md
@@ -65,7 +67,9 @@ A. Partially True
 
 (i) The accumulating fund of the policy must be less than the accumulating fund of the exempt test policy
 
-(ii) This must be true on a projected basis to age 85 (iii)These must have always been true
+(ii) This must be true on a projected basis to age 85
+
+(iii) These must have always been true
 
 B. False
 
@@ -85,10 +89,7 @@ Candidates generally did well in their critique of statements A and C. Candidate
 
 You are given the following information for a UL policy:
 
-- The policy is issued on January 1, 2020 to a female non-smoker, age
-
-50.
-
+- The policy is issued on January 1, 2020 to a female non-smoker, age 50.
 - The policy has a level death benefit of 100,000.
 - The cost of insurance is deducted at the beginning of the year
 - Interest is credited at the end of each policy year at a rate of 5%.
@@ -96,7 +97,9 @@ You are given the following information for a UL policy:
 - The policy is considered to be an exempt policy.
 - There are no policy loans.
 
-| Age | Rates / 1000 of death benefit Cost-of-Insurance | Net cost of pure insurance (NCPI) |
+Rates / 1000 of death benefit:
+
+| Age | Cost-of-Insurance | Net cost of pure insurance (NCPI) |
 |---|---|---|
 | 50 | 0.5 | 1.0 |
 | 51 | 1.0 | 1.5 |
@@ -114,15 +117,15 @@ Interest Credited Rate = 5%
 
 Premium = 10,000
 
-$\mathrm{NAAR}_{t}$ = Face Amount – Fund at beginning of $\mathrm{year}_{t}$
+$NAAR_t$ = Face Amount – Fund at beginning of $year_t$
 
-Insurance $\mathrm{costs}_{t}$ = $\mathrm{NAAR}_{t}$ × Cost-of-Insurance $\mathrm{Rate}_{t}$
+$Insurance\ costs_t$ = $NAAR_t$ × $Cost\text{-}of\text{-}Insurance\ Rate_t$
 
-In$\mathrm{terest}_{t}$ = (Fund at beginning of $\mathrm{year}_{t}$ – Insurance $\mathrm{costs}_{t}$) × Interest Credited Rate
+$Interest_t$ = (Fund at beginning of $year_t$ – $Insurance\ costs_t$) × Interest Credited Rate
 
-Fund at end of $\mathrm{year}_{t}$ = Fund at beginning of $\mathrm{year}_{t}$ – Insurance $\mathrm{costs}_{t}$ + In$\mathrm{terest}_{t}$
+Fund at end of $year_t$ = Fund at beginning of $year_t$ – $Insurance\ costs_t$ + $Interest_t$
 
-$\mathrm{NCPI}_{t}$ = $\mathrm{NAAR}_{t}$ × NCPI $\mathrm{Rate}_{t}$
+$NCPI_t$ = $NAAR_t$ × $NCPI\ Rate_t$
 
 | | Fund at beginning of year | Net amount at risk (NAAR) | Insurance costs | Interest | Fund at end of year | NCPI |
 |---|---|---|---|---|---|---|

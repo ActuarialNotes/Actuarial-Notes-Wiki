@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Capital+Adequacy
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d9c4e2f23da8beab2ed1396e19ff695473c18ed4327f99e1c6c6cfa2998f6705
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e7f0a082f4181d3fcdb4714533efea0007bcd703578f5dd8513aae6973c41087
+  sources:
+    - "SOA, ILA 201-I curated past exam questions, PDF pp. 93–94, sha256:e3392b55d90377e255acd1dbfcd57bdcae019935edf7a7499f66c87aee0684d4 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf"
+    - "SOA, ILA 201-I curated past exam solutions, PDF pp. 164–167, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2023s-q1.md
@@ -27,7 +29,7 @@ verification:
 
 ## Part a (1 point)
 
-List the key elements of Own Risk and Solvency Assessment
+List the key elements of Own Risk and Solvency Assessment (ORSA).
 
 ### Explanation
 
@@ -46,8 +48,6 @@ This question tested the candidates' understanding of capital management.
 Candidates generally listed some of the major areas. Some candidates missed the major areas and listed minor parameters such as "scope of the report", "time horizon", "accounting basis", etc. which did not receive credit.
 
 ## Part b (5 points)
-
-(ORSA).
 
 Critique the following statements:
 
@@ -89,17 +89,17 @@ True. It is important to note that even under the finite risk horizon approach, 
 
 ### Examiner Report
 
-Candidates generally did well in their critique of this statement.
+A. Candidates generally did well in their critique of this statement.
 
-Most candidates correctly identified that this statement was false but did not provide sufficient rationale to receive full credit.
+B. Most candidates correctly identified that this statement was false but did not provide sufficient rationale to receive full credit.
 
-Most candidates correctly distinguished the difference in objectives between rating agencies and shareholders and addressed the opposing objectives shareholders face.
+C. Most candidates correctly distinguished the difference in objectives between rating agencies and shareholders and addressed the opposing objectives shareholders face.
 
-Candidates generally did not do well in their critique of this statement.
+D. Candidates generally did not do well in their critique of this statement.
 
 Most candidates correctly identified that the first sentence was correct. Many candidates identified the second sentence as incorrect when in fact it was correct. Many candidates did not identify the last sentence as incorrect. For the second and third sentences, a common mistake was around understanding how risk scenarios are related to the Correlation Matrix Approach.
 
-Candidates generally did not do well in their critique of this statement. The most common error was to state that a run-off project was not required.
+E. Candidates generally did not do well in their critique of this statement. The most common error was to state that a run-off project was not required.
 
 ## Part c (2 points)
 

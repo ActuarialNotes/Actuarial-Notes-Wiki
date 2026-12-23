@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f82e8b099aa3531aa7e03c370f0d5de43abf84f322187939cd14caf3124b9ba6
+  content_hash: sha256:aa804e90e9491c123904c1f6ab80d537a832e0cf6646396760fbdafa024ffc32
   sources:
     - "Travelers, Understanding the Three Parties in a Surety Contract, whole article — https://www.travelers.com/resources/business-topics/surety-bond/parties-in-surety-contract (sha256 e1f01f6037761134d4cfac3799020dbd6636875dd48e57140350c4208272534a)"
     - "Federal Acquisition Regulation Part 28, 28.001, 28.102-1, 28.102-2 — https://www.acquisition.gov/far/part-28 (sha256 441168be60bb20c632b89163a495fb7ea9e064eede8ca31cf94af484676c9edb)"
@@ -16,6 +16,7 @@ verification:
     - "eCFR, 48 CFR 28.102-1 as of 15 December 2026, (a) — https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-48.xml?part=28&section=28.102-1 (sha256 eecb538c3c457a4c08bdc245cdf97ba415d5a242948c72a5e671ebcd6f7c89b9)"
     - "eCFR, 48 CFR 28.102-2 as of 15 December 2026, (b) — https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-48.xml?part=28&section=28.102-2 (sha256 1c7c0a49f9c9e473eb6bfa723f7b740d20dd95d0da5d665112be5fa37a806067)"
     - "eCFR, 31 CFR 223.10 as of 15 December 2026, (a) — https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-31.xml?part=223&section=223.10 (sha256 d06b57a2bfadd9cf891ee10f95862eccfad30f06fddaca97b8f7bfb85e25bcc4)"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), PDF p.28 — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf (sha256 6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Surety Bond.md
@@ -27,7 +28,7 @@ The three parties are:
 
 - The **principal** has the obligation, such as a contractor that must complete a building.
 - The **obligee** is owed the obligation and holds the bond, such as the building's owner.
-- The **surety** is the guarantor, usually an insurance company.
+- The **surety** is the guarantor, such as an insurance company.
 
 > $$\text{Surety's Payment} = \min\big(\text{Obligee's Loss},\ \text{Penal Sum}\big)$$
 
@@ -57,8 +58,8 @@ Contract bonds support a specific contract. Commercial bonds are those that gove
 | :--- | :--- | :--- |
 | Parties | Insurer and insured | Surety, principal and obligee |
 | Whose loss is paid | The insured's, or a third party's on the insured's behalf | The obligee's |
-| After a payment | The insured does not repay the insurer | The principal must reimburse the surety, under an indemnity agreement |
-| What is underwritten | The chance of an accidental loss | The principal's finances, record and ability to perform |
+| Who bears the loss | The insurer, which has accepted the risk | The principal, which must reimburse the surety under an indemnity agreement |
+| What is underwritten | The characteristics of the risk | The principal's finances, record and ability to perform |
 
 For accounting purposes a surety bond can still be an [[Insurance Contract|insurance contract]] under [[IFRS 17]].
 
@@ -69,4 +70,4 @@ The Miller Act requires a performance bond and a payment bond on federal constru
 The U.S. Treasury certifies the companies that may write these bonds. A certified surety may not take a single risk above $10\%$ of its paid-up capital and surplus unless the excess is protected, for example by coinsurance or [[Reinsurance|reinsurance]].
 
 > [!trap] Thinking the bond protects the business that buys it
-> The principal obtains and pays for the bond, but the obligee is the one protected. A contractor that defaults still owes the surety whatever the surety paid.
+> The principal applies for the bond, but the obligee is the one protected. A contractor that defaults still owes the surety whatever the surety paid.

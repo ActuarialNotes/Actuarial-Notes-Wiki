@@ -4,17 +4,18 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9e6d33ad03e071e3a651d320883f6416e278f43c553a213023022b09a9dc9f14
+  content_hash: sha256:e918499bc29ca3ac9dc11e883ee923b1c4a581f6171d5d8a09b0a8814fa5f27f
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), PDF pp.36, 102, 431 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf (sha256 5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464)"
     - "SOA, General Insurance Operations (Study Note, May 2025), PDF p.22 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-gi-operations.pdf (sha256 8c08a87d1564bbc3745ba4bb69e18fdcf361c85eb2135ddbb4f94d84b4130bd2)"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), PDF pp.230-231 — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf (sha256 6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c)"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), PDF p.122 — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf (sha256 6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/High-Frequency Low-Severity Risk.md
 ---
 
-A **High-Frequency Low-Severity Risk** is a risk that produces many claims, each of them small. Automobile physical damage is a typical example. The total cost is stable from year to year because no single claim makes much difference to it.
+A **High-Frequency Low-Severity Risk** is a risk that produces many claims, each of them small. Automobile physical damage is a typical example. The total cost tends to be stable from year to year because no single claim makes much difference to it.
 
 A total can come from many small claims or a few large ones. If the number of claims follows a [[Poisson Distribution|Poisson distribution]], the variation of the total relative to its mean is
 
@@ -37,7 +38,7 @@ A larger claim count makes the total more predictable, which is the [[Law of Lar
 
 - **The insurer's own data is often enough.** With many claims the experience has high [[Credibility|credibility]]. A common full credibility standard is 1,082 claims, which gives a $90\%$ chance that observed experience is within $5\%$ of its expected value when claims are all the same size. A line with thousands of claims can pass it in one year.
 - **Finer detail is possible.** Splitting the data by territory, coverage or type of claim makes each group more alike, and a large volume keeps the groups credible.
-- **Counts matter as much as amounts.** With reliable claim counts, [[Frequency|frequency]] and [[Severity|severity]] can be studied and trended separately.
+- **Counts are analyzed as well as amounts.** Trending [[Frequency|frequency]] and [[Severity|severity]] separately shows what is driving a change.
 
 ## What it means for estimates
 

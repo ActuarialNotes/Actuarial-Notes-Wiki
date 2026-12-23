@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a3ec9f0cfadbbd96b5cbb23f24b9f5b9174149ca54e3f36f3a3de68ce37f457e
+  content_hash: sha256:2c1efd6f7eb1246b68dc1971da07d5d61dcaf6521ff51dd4a8ca21db042e9068
   sources:
     - "IFRS 17 Insurance Contracts (IFRS Foundation, 2026 issued standards), paras 32-34, 37, B37-B41, B65(a), App. A — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs17.html (sha256 81fe96357c6c94d322df581daed3d3ade75c7273274b5fadd232aa4c5239cfdf)"
     - "CIA educational note, Application of IFRS 17 Insurance Contracts (October 2021), paras 32-34, 37, B37-B41, B65(a), App. A — https://www.casact.org/sites/default/files/2022-05/6C_CIA_IRFS_Ins_Contracts.pdf (sha256 65a95da09b5890eeb227c41adb727139c2e1ee5162b276c77d91d8b591247735)"
@@ -25,7 +25,7 @@ A **Best-Estimate Reserve** is an estimate of an insurer's future payments that 
 - $x_i$ is the total of the future payments in scenario $i$.
 - $p_i$ is the probability of scenario $i$, and the probabilities add to $1$.
 
-The scenarios cover the full range of outcomes, good and bad. The mean is generally different from the most likely outcome (the [[Mode|mode]]) and from the [[Median|median]].
+The scenarios cover the full range of outcomes, good and bad. The mean can be different from the most likely outcome (the [[Mode|mode]]) and from the [[Median|median]].
 
 > [!example]- What is the best estimate, and how does it compare with the most likely outcome? {Example}
 > An insurer expects its [[Unpaid Claims|unpaid claims]] to settle for $\$8$ million with probability $60\%$, $\$12$ million with probability $30\%$, or $\$30$ million with probability $10\%$.
@@ -59,7 +59,7 @@ IFRS 17 keeps the parts of the liability separate. The [[Fulfilment Cash Flows|f
 IFRS 17 does not require the actuary to write out every scenario or to use a stochastic model. The estimate must use all reasonable and supportable information available without undue cost or effort, and reflect conditions at the measurement date.
 
 - **Property and casualty claims.** Methods such as the [[Chain Ladder Method|chain ladder method]] give the estimate. The data may hold too few very large claims, and the actuary may then have to adjust it upward for them, as with [[Low-Frequency High-Severity Risk|low-frequency, high-severity risks]].
-- **Life and health benefits.** Premiums still to come within the [[Contract Boundary|contract boundary]] reduce the estimate. One projection on best-estimate assumptions is enough when good and bad outcomes roughly offset. A guarantee embedded in the contract breaks that symmetry, so its payments may have to be averaged over many economic scenarios.
+- **Life and health benefits.** Premiums still to come within the [[Contract Boundary|contract boundary]] reduce the estimate. One projection on best-estimate assumptions can be enough when good and bad outcomes roughly offset. A guarantee embedded in the contract breaks that symmetry, so its payments may have to be averaged over many economic scenarios.
 
 ## Naming the measure
 

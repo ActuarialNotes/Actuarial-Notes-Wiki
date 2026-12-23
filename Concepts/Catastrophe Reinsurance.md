@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5f5b822c54cf1148bdb6d765bb80afbdb0b475379abeb9268b77b6c036222b28
+  content_hash: sha256:a1944d8bc00f60c7b5f54a09b05f8e8251f84458d31b1977f5615491d001b8aa
   sources:
     - "Friedland, Reserving for Reinsurance (CAS Exam 7 study note, 2022), PDF pp.21-23, 66-67 — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf (sha256 6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb)"
     - "Clark, Basics of Reinsurance Pricing (CAS study note, rev. 2014), s.5A, PDF pp.43-46 — https://www.casact.org/sites/default/files/old/studynotes_clark_2014.pdf (sha256 1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63)"
@@ -33,7 +33,7 @@ Reinsurance that pays first and so reduces the loss passed to the catastrophe tr
 
 ## Reinstatement
 
-One large event can use up the whole limit. Most catastrophe treaties therefore restore it after a loss, often for an extra premium. [[Reinstatements]] covers the premium and the limit it produces for the year.
+One large event can use up the whole limit. Most catastrophe treaties therefore restore it after a loss, with or without an extra premium. [[Reinstatements]] covers the premium and the limit it produces for the year.
 
 An actuary tracks reinstatement premium separately. It appears only after a loss, so mixing it with other premium distorts the relationship between premiums and losses.
 
@@ -52,13 +52,13 @@ A risks-attaching treaty can therefore make the reinsurer pay two limits for one
 
 ## Pricing
 
-Past losses alone rarely support a price, so [[Catastrophe Modelling|catastrophe models]] are the usual basis. The model gives the average annual loss to the layer, as in [[Catastrophe Expected Loss Cost]]. It must reflect the inuring reinsurance and any exposure the model leaves out, such as fire following an earthquake.
+[[Catastrophe Modelling|Catastrophe models]] are the generally accepted basis for the price. The model gives the average annual loss to the layer, as in [[Catastrophe Expected Loss Cost]]. It must reflect the inuring reinsurance and any exposure the model leaves out, such as fire following an earthquake.
 
 ## Unpaid claims
 
-Triangles of catastrophe losses develop erratically. An ice storm in January is nearly settled by December, while a hurricane in December has barely been reported. The [[Chain Ladder Method|chain ladder method]] can fail for this reason, and many actuaries take catastrophe losses out of the triangle.
+Triangles of catastrophe losses develop erratically. An ice storm in January is nearly settled by December, while a hurricane in December is at a much earlier stage. The [[Chain Ladder Method|chain ladder method]] may not suit them for this reason, and many actuaries take catastrophe losses out of the triangle.
 
-Reinsurers commonly estimate these losses one event and one contract at a time, from the ceding insurers' reports and the exposures in the area. Soon after the event, when adjusters may not have reached the area, a catastrophe model can supplement that information.
+Reinsurers commonly estimate these losses one contract at a time, from the ceding insurers' reports and exposures. Soon after the event, when adjusters may not have reached the area, a catastrophe model can supplement that information.
 
 > [!trap] Applying the retention to each policy
 > A house with a $\$2$ million loss does not trigger a treaty with a $\$10$ million retention, but a hundred such houses in one storm do. The losses are added across policies first, and the retention is taken once.

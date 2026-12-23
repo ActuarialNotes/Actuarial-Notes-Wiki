@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5b294865bac50510cac7bf8716f8855321c0c69f2be20a188e597b79523e0ad3
+  content_hash: sha256:f8332b9078cb9be134378592dd49707b84245bc847c76aee439cff0cec1713bc
   sources:
     - "IFRS 17 Insurance Contracts (IFRS Foundation, 2026 issued standards), paras 3, 7; App. A; B17-B27 — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs17.html (sha256 81fe96357c6c94d322df581daed3d3ade75c7273274b5fadd232aa4c5239cfdf)"
     - "Insurance Act [RSBC 2012] c.1, Part 1, current to 15 December 2026, s.1 — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/12001_01 (sha256 35d4067face153e34b531f49450812f442e13259f5376223fff984d7816eae4c)"
@@ -25,7 +25,7 @@ An **Insurance Contract** is an agreement in which an insurer accepts a risk fro
 
 ## Legal requirements
 
-An insurance contract must meet the requirements of any contract, plus three of its own:
+Three principles apply to an insurance contract:
 
 1. **Insurable interest.** The insured must stand to lose if the event occurs. An [[Insurable Interest|insurable interest]] separates insurance from a wager.
 2. **Indemnity.** Property and liability insurance restores the loss and does not leave the insured better off. [[Insurance Contract Characteristics#Indemnity|Indemnity]] is why recovery is limited to the loss.
@@ -33,11 +33,11 @@ An insurance contract must meet the requirements of any contract, plus three of 
 
 ## Changing and ending a contract
 
-The provinces set these rules. The ones below are from British Columbia's *Insurance Act*, current to December 2026, and other provinces may differ.
+These rules are from British Columbia's *Insurance Act*, current to December 2026, and other provinces may differ.
 
 - **Assignment.** A property contract still covers the loss after title passes by death, succession or operation of law. A sale is not on that list. A life insurance contract can be assigned to another person, unless the contract says otherwise. An assignee who gives the insurer written notice has priority over any assignee who has not already done so.
 - **Termination.** For property and most other general insurance, the insurer must give 15 days' notice by registered mail, or 5 days' written notice delivered in person. The insured may end the contract at any time.
-- **Refund.** If the insurer terminates, it keeps only the premium proportional to the time expired. If the insured terminates, the insurer keeps a higher *short rate* amount.
+- **Refund.** If the insurer terminates, it keeps the premium proportional to the time expired, or any higher minimum the contract sets. If the insured terminates, the insurer keeps the *short rate* premium set out in the contract, subject to the same minimum.
 - **Renewal.** The insurer can renew with a renewal receipt that identifies the contract by number or date, without setting out the terms again.
 
 > [!example]- What refund is due? {Example}

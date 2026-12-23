@@ -12,18 +12,23 @@ wiki_link:
   - Concepts/Affordable+Care+Act
 points: 6
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7229393be4fc6141600e6bce3e3af32039ab326701349b3f7d8d4e708ff2cfa3
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:107a6ced039efd261cda10b32f844fddc71c6ae60a98876cadc95b162afcf694
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 132-133, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 190-192, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO4 Q10 and A10, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021s-q6acd.md
 ---
 
 You are writing a white paper on the individual insurance market in 2014.
+
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO4 Q10*.
 
 ## Part a (2 points)
 
@@ -43,7 +48,8 @@ Risk Adjustment – Risk adjustment was introduced across each market in each st
 
 Premium subsidies – Premium subsidies are offered to individuals who meet the following requirements:
 
-- Individual must have an income level between 100% and 400% of the Federal Poverty Level - Individual must purchase a plan in an individual exchange
+- Individual must have an income level between 100% and 400% of the Federal Poverty Level
+- Individual must purchase a plan in an individual exchange
 
 - Individual is not eligible for other coverage
 
@@ -100,21 +106,13 @@ Calculate the premium rates that this individual was required to pay for the low
 
 ### Explanation
 
-Federal Poverty Level = 2013 Income ÷ 2013 Federal Poverty Level Amount = \$31,597.50 ÷
+Federal Poverty Level = 2013 Income ÷ 2013 Federal Poverty Level Amount = \$31,597.50 ÷ \$11,490.00 = 275%
 
-\$11,490.00 = 275%
+Maximum Percent of Income = Interpolation of 250% FPL and 300% FPL = 50% × 8.05% + 50% × 9.50% = 8.775%
 
-Maximum Percent of Income = Interpolation of 250% FPL and 300% FPL = 50% × 8.05% + 50% ×
+Maximum Contribution = FPL Amount × FPL Level × Maximum Percent of Income ÷ 12 = \$11,490 × 275% × 8.775% ÷ 12 = \$231.06
 
-9.50% = 8.775%
-
-Maximum Contribution = FPL Amount × FPL Level × Maximum Percent of Income ÷ 12 = \$11,490
-
-× 275% × 8.775% ÷ 12 = \$231.06
-
-Calculated Subsidy = Benchmark Plan (Second Lowest Silver Plan) – Maximum Contribution =
-
-\$324.88 – \$231.06 = \$93.82
+Calculated Subsidy = Benchmark Plan (Second Lowest Silver Plan) – Maximum Contribution = \$324.88 – \$231.06 = \$93.82
 
 Individual's Net Premium = Premium Rate – Premium Subsidy:
 
@@ -135,6 +133,9 @@ Premium Subsidies for Individuals – Premium credits are available to qualified
 Cost Sharing Reductions – These plan design subsidies are available to individuals and families for plans purchased through the exchanges. Currently, individuals and families with incomes up to 250% of the FPL. CSR plans reflect lower cost-sharing amounts and limits, and are established as variations of silver plans, with targeted actuarial values of 94%, 87% and 73%.
 
 Small Business Tax Credits – Employers with 25 or fewer employees and average annual wages of less than \$50,000 can receive a tax credit if they purchase health insurance for employees through the SHOP exchange. Beginning in 2014, employees are required to contribute at least 50% of the total premium cost. The maximum credit is 35% of the employer's contribution to employers with 10 or fewer employees and average annual wages of less than \$25,000.
+
+> [!note] Editor's note
+> For the small business tax credit, it is the employer who must contribute at least 50% of the premium, not the employees. Since 2014 the credit has been up to 50% of that contribution, or 35% for a tax-exempt employer (26 U.S.C. 45R). The income range for the premium subsidies is 100% to 400% of the poverty level, as in part (a), not 133% to 400%.
 
 ### Examiner Report
 

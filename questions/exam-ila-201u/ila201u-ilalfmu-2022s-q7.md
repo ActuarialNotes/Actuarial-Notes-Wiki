@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Deferred+Annuity
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:72237f786a6b5275da386ba9329b1ca9ca326a36f4c5bbb18d51d1b5c98960e7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:71c06421d9d1e75c1afb818f966b5c23f03252d8432b0682393440e442c4870c
+  sources:
+    - "ILA201U Questions, Spring 2022 LFMU Question 7, p.108-109, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "ILA201U Solutions, Spring 2022 LFMU Question 7, p.159-161, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2022s-q7.md
@@ -26,7 +28,17 @@ verification:
 
 You are given for a Single Premium Fixed Deferred Annuity:
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2022s-q7-1.png)
+| Item | Value and Units |
+|---|---|
+| Single Premium | 10,000 |
+| Initial Guaranteed Interest Rate | 5% |
+| Initial Guaranteed Rate Term | 4 years |
+| Ultimate Guaranteed Minimum Interest Rate | 2% |
+| Surrender Charge by policy year | 10%, 8%, 6%, 4%, 2% |
+| Front-End Load (% of Premium) | 1.5% |
+| Statutory Valuation Interest Rate | 3% |
+
+Contract expires after 7th anniversary
 
 ## Part a (3 points)
 
@@ -40,24 +52,24 @@ Front-End Load (% of Premium) is a one-time expense taken at time 0. The Account
 
 **Cash Surrender Value:**
 
-To calculate Cash Surrender Value, deduct Surrender Charge from Account Value. The Surrender charge deduction does not reduce the Account Value. CARVM Reserve:
+To calculate Cash Surrender Value, deduct Surrender Charge from Account Value. The Surrender charge deduction does not reduce the Account Value.
+
+**CARVM Reserve:**
 
 The Cash Surrender Value of each year is calculated until end of year 7. The Present Value is calculated with interest discounting and survivorship. Since mortality is assumed to be 0, the Statutory Valuation Interest Rate of 3% is used for discounting.
 
 The final CARVM Reserve is the Max Present Value of Cash Surrender Value of all 7 years.
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2022s-q7-2.png)
-
-| Year | | Premium | Load | Value | Interest | schedule | Value | Rate | Value | Reserve |
-|---|---|---|---|---|---|---|---|---|---|---|
-| | 0 | 10000 | 1.5% | 9,850.00 | | | 9,850.00 | | 9,850.00 | 10,432.07 |
-| | 1 | | | 10,342.50 | 5% | 10% | 9,308.25 | 3% | 9,037.14 | |
-| | 2 | | | 10,859.63 | 5% | 8% | 9,990.86 | 3% | 9,417.34 | |
-| | 3 | | | 11,402.61 | 5% | 6% | 10,718.45 | 3% | 9,808.90 | |
-| | 4 | | | 11,972.74 | 5% | 4% | 11,493.83 | 3% | 10,212.12 | |
-| | 5 | | | 12,212.19 | 2% | 2% | 11,967.95 | 3% | 10,323.66 | |
-| | 6 | | | 12,456.44 | 2% | 0% | 12,456.44 | 3% | 10,432.07 | |
-| | 7 | | | 12,705.56 | 2% | 0% | 12,705.56 | 3% | 10,330.79 | |
+| Year | Premium | Load | Account Value | Interest | SC schedule | Cash Surrender Value | Stat Val Rate | Discounted Value | CARVM Reserve |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 10000 | 1.5% | 9,850.00 | | | 9,850.00 | | 9,850.00 | 10,432.07 |
+| 1 | | | 10,342.50 | 5% | 10% | 9,308.25 | 3% | 9,037.14 | |
+| 2 | | | 10,859.63 | 5% | 8% | 9,990.86 | 3% | 9,417.34 | |
+| 3 | | | 11,402.61 | 5% | 6% | 10,718.45 | 3% | 9,808.90 | |
+| 4 | | | 11,972.74 | 5% | 4% | 11,493.83 | 3% | 10,212.12 | |
+| 5 | | | 12,212.19 | 2% | 2% | 11,967.95 | 3% | 10,323.66 | |
+| 6 | | | 12,456.44 | 2% | 0% | 12,456.44 | 3% | 10,432.07 | |
+| 7 | | | 12,705.56 | 2% | 0% | 12,705.56 | 3% | 10,330.79 | |
 
 ### Examiner Report
 
@@ -134,6 +146,9 @@ Non-elective benefits need to be considered in each integrated benefit stream.
 **Statement D:**
 
 This statement is correct.
+
+> [!note] Editor's note
+> In the answer to statement B, "0% interest rate" should be "0% incidence rate".
 
 ### Examiner Report
 

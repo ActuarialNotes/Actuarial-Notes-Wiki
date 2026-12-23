@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Trend
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d191cbe92e95489b9ce2dad236a73a99daf10797f1e2bb2cfc4ef05ec7f81f50
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9c8bf7693487d6b897d65854dab0b10a86faee1b5c311f419638016f875d7122
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 135-137, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 195-196, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO4 Q12 and A12, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q11.md
@@ -51,9 +54,7 @@ Candidates were able to obtain full credit if they identified the plans (by pric
 
 ## Part b (3 points)
 
-Chris and James are both making \$35,000 per year. Chris just turned 30 and James just turned
-
-40. Through your research, you find out that the maximum contribution percentage for individuals making \$35,000 per year is 7.5%.
+Chris and James are both making \$35,000 per year. Chris just turned 30 and James just turned 40. Through your research, you find out that the maximum contribution percentage for individuals making \$35,000 per year is 7.5%.
 
 For each individual, Chris and James:
 
@@ -65,7 +66,21 @@ Show your work.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO4 A12*.
+From the SOA's solutions workbook, tab *LO4 A12*:
+
+(i) The subsidy is the same for every plan:
+
+| Individual/Age | Income | Maximum Contribution % | Maximum Contribution \$ | Benchmark | Subsidy |
+|---|---|---|---|---|---|
+| Chris / 30 | \$35,000.00 | 7.5% | \$218.75 | \$360.00 | \$141.25 |
+| James / 40 | \$35,000.00 | 7.5% | \$218.75 | \$400.00 | \$181.25 |
+
+(ii) Net Premium:
+
+| Individual/Age | BestPrice Bronze | BestPrice Silver | QualityXR Bronze | QualityXR Silver | ValueNow Bronze | ValueNow Silver |
+|---|---|---|---|---|---|---|
+| Chris / 30 | \$138.75 | \$218.75 | \$158.75 | \$233.75 | \$128.75 | \$208.75 |
+| James / 40 | \$138.75 | \$208.75 | \$168.75 | \$233.75 | \$118.75 | \$218.75 |
 
 ### Examiner Report
 
@@ -89,7 +104,28 @@ Calculate the new net monthly premium for each plan for both Chris and James. Sh
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO4 A12*.
+From the SOA's solutions workbook, tab *LO4 A12*:
+
+New gross premium for BestPrice Silver:
+
+| Individual/Age | Original Gross Premium | Original Claims | Original MLR | New Claims | New Gross Premium |
+|---|---|---|---|---|---|
+| Chris / 30 | \$360.00 | \$310.00 | 86.1% | \$294.00 | \$341.42 |
+| James / 40 | \$390.00 | \$335.00 | 85.9% | \$318.00 | \$370.21 |
+
+Updated subsidy:
+
+| Individual/Age | Income | Maximum Contribution % | Maximum Contribution \$ | New Benchmark | Subsidy |
+|---|---|---|---|---|---|
+| Chris / 30 | \$35,000.00 | 7.5% | \$218.75 | \$350.00 | \$131.25 |
+| James / 40 | \$35,000.00 | 7.5% | \$218.75 | \$400.00 | \$181.25 |
+
+Net Premium:
+
+| Individual/Age | BestPrice Bronze | BestPrice Silver | QualityXR Bronze | QualityXR Silver | ValueNow Bronze | ValueNow Silver |
+|---|---|---|---|---|---|---|
+| Chris / 30 | \$148.75 | \$210.17 | \$168.75 | \$243.75 | \$138.75 | \$218.75 |
+| James / 40 | \$138.75 | \$188.96 | \$168.75 | \$233.75 | \$118.75 | \$218.75 |
 
 ### Examiner Report
 
@@ -108,7 +144,21 @@ Calculate the net monthly premium for each plan for both Chris and James in this
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO4 A12*.
+From the SOA's solutions workbook, tab *LO4 A12*:
+
+Subsidy:
+
+| Individual/Age | Income | Maximum Contribution % | Maximum Contribution \$ | New Benchmark | Subsidy |
+|---|---|---|---|---|---|
+| Chris / 30 | \$35,000.00 | 7.5% | \$218.75 | \$320.00 | \$101.25 |
+| James / 40 | \$35,000.00 | 7.5% | \$218.75 | \$370.00 | \$151.25 |
+
+Net Premium:
+
+| Individual/Age | NewHealth Silver | SteelPlan Silver | CityPlan Silver | BestPrice Bronze | BestPrice Silver | QualityXR Bronze | QualityXR Silver | ValueNow Bronze | ValueNow Silver |
+|---|---|---|---|---|---|---|---|---|---|
+| Chris / 30 | \$198.75 | \$218.75 | \$298.75 | \$178.75 | \$240.17 | \$198.75 | \$273.75 | \$168.75 | \$248.75 |
+| James / 40 | \$198.75 | \$218.75 | \$298.75 | \$168.75 | \$218.96 | \$198.75 | \$263.75 | \$148.75 | \$248.75 |
 
 ### Examiner Report
 

@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Reserve
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ce00afed1929617a4a8a678ecb89883d15d6aa20b77e3e9297fc1f95b9342e17
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e0d7a679276f20af06265d1d28d733d98427ea6c386a8bbc7c32c55d068933c4
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 42-43, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 59-61, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO1 Q17 and A17, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024f-q4.md
@@ -139,13 +142,15 @@ Long Duration Products use total projection to evaluate PDR.
 | 20X5 | 1 | 0.8227024748 | \$0.82 |
 | 20X6 | 0.5 | 0.7835261665 | \$0.39 |
 |  |  |  | \$6.75 |
-| XYZ total PDR: | As of 20X1 |  |  |
-| Comprehensive (combine ACA) | \$19.05 |  |  |
-| Group LTD | \$0.00 |  |  |
-| Individual LTC | \$0.00 |  |  |
-| Total | \$19.05 |  |  |
 
 Long Duration Products use total projection to evaluate PDR.
+
+| XYZ total PDR: | As of 20X1 |
+|---|---|
+| Comprehensive (combine ACA) | \$19.05 |
+| Group LTD | \$0.00 |
+| Individual LTC | \$0.00 |
+| Total | \$19.05 |
 
 ### Examiner Report
 

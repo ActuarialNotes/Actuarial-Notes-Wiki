@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Health+Care+System
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0fcf760d0b6b7e64e5e21185043878492ff5fbf60f5825b70f6bd33c0ed704bb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:18b92580298c09c6d2958474633925626231bca9a6af04cf82227b11653a0e21
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 62-63, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 85-88, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfv-2022s-q8.md
@@ -76,6 +78,8 @@ You are given the following information:
 
 a. (1 point) Create the accounting entry for this program on May 31, 2021.
 
+b. (1 point) Create the accounting entry for this program on December 31, 2021.
+
 ### Explanation
 
 (i) Since reporting entries are as at May 31, 2021, \$2.4 million should be prorated by 5/12 to \$1.0 million. Therefore:
@@ -96,11 +100,7 @@ For part (i), candidates should recognize the entries are as at May 31, 2021 whi
 
 ## Part d (2 points)
 
-b. (1 point) Create the accounting entry for this program on December 31, 2021.
-
-In May 2022, DARC informs AIC that one of the quality metrics used to calculate the \$2.0M payment was incorrect, which caused an overpayment from AIC to DARC at
-
-Dec 31, 2021.
+In May 2022, DARC informs AIC that one of the quality metrics used to calculate the \$2.0M payment was incorrect, which caused an overpayment from AIC to DARC at Dec 31, 2021.
 
 Describe challenges associated with provider incentive programs for insurers.
 

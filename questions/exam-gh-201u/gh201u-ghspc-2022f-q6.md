@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/State+and+Federal+Insurance+Regulation
 points: 6
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:33db929ef8e7b739f67d9d997b1f7bca1757bb0e3ddbd88ce8f68d4180476a35
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9d2bc09f3587b1149e8b29c075cb80b8f17c874544a0d899ea66c296cc073dd2
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 108-109, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 157-159, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO3 Q14 and A14, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghspc-2022f-q6.md
 ---
@@ -31,7 +34,11 @@ Describe regulatory actions based on Total Adjusted Capital to Authorized Contro
 
 ### Explanation
 
-150-200% Company Action Level – Company suggests changes to TAC/ACL. No regulator impact. 100-150% Regulatory Action Level – Regulator suggests changes, no potential for takeover. 70 -100% Authorized Control Level – Regulator suggests changes and may take control of the company.
+150-200% Company Action Level – Company suggests changes to TAC/ACL. No regulator impact.
+
+100-150% Regulatory Action Level – Regulator suggests changes, no potential for takeover.
+
+70 -100% Authorized Control Level – Regulator suggests changes and may take control of the company.
 
 &lt;70% Mandatory Control Level – Regulator must take control of the company.
 
@@ -65,6 +72,9 @@ Company 2 had a ratio of 89%, this falls under regulatory action. Regulators wil
 Company 3 had a ratio of 402%. This is above the company action level and will not result in regulator action.
 
 Company 4 had a ratio of 112%. This falls under regulatory actions. Regulators will make suggestions and the company will implement them,
+
+> [!note] Editor's note
+> In (ii), Company 2's ratio of 89% is between 70% and 100%, which part (a) puts at the Authorized Control Level, not the Regulatory Action Level. The SOA's workbook also gives the Authorized Control Level.
 
 ### Examiner Report
 

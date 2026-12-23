@@ -13,18 +13,23 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8d5a7053ef5754e301384962383e8d65bf182ea57b480deb17e9422e95646d79
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:69f097d9c9c77327cbe1ca66e208aac218bb8422030f4529825ab9abe8be145f
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 5-6, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 5-8, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tab LO1 Q2, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfva-2020f-q3.md
 ---
 
 You are a valuation actuary for Ridge Run Consulting and have been asked to calculate the year-end reserves for your clients using the development method.
+
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO1 Q2*.
 
 ## Part a (2 points)
 
@@ -161,11 +166,21 @@ Etc.
 
 The total year-end reserve should be set at \$8,529,000.
 
-| Cumulative Month Lag CF Claims Ultimate Claims Reserve | |
-|---|---|
-| January 11 100.0% \$7,025 \$7,025 \$0 February 10 100.0% \$8,026 \$8,026 \$0 March 9 99.9% \$8,220 \$8,226 \$6 April 8 99.5% \$7,320 \$7,357 \$37 May 7 99.2% \$7,510 \$7,569 \$59 June 6 98.8% \$7,430 \$7,521 \$91 July 5 98.2% \$7,480 \$7,616 \$136 August 4 97.2% \$7,530 \$7,745 \$215 September 3 95.4% \$7,600 \$7,969 \$369 October 2 85.4% \$7,200 \$8,430 \$1,230 November 1 69.8% \$4,300 \$6,165 \$1,865 December 0 28.5% \$1,800 \$6,323 \$4,523 | |
-| Total Reserve | \$8,529 |
-| (000's) | |
+| Month | Lag | CF | Cumulative Claims | Ultimate Claims | Reserve |
+|---|---|---|---|---|---|
+| January | 11 | 100.0% | \$7,025 | \$7,025 | \$0 |
+| February | 10 | 100.0% | \$8,026 | \$8,026 | \$0 |
+| March | 9 | 99.9% | \$8,220 | \$8,226 | \$6 |
+| April | 8 | 99.5% | \$7,320 | \$7,357 | \$37 |
+| May | 7 | 99.2% | \$7,510 | \$7,569 | \$59 |
+| June | 6 | 98.8% | \$7,430 | \$7,521 | \$91 |
+| July | 5 | 98.2% | \$7,480 | \$7,616 | \$136 |
+| August | 4 | 97.2% | \$7,530 | \$7,745 | \$215 |
+| September | 3 | 95.4% | \$7,600 | \$7,969 | \$369 |
+| October | 2 | 85.4% | \$7,200 | \$8,430 | \$1,230 |
+| November | 1 | 69.8% | \$4,300 | \$6,165 | \$1,865 |
+| December | 0 | 28.5% | \$1,800 | \$6,323 | \$4,523 |
+| Total Reserve (000's) | | | | | \$8,529 |
 
 ### Examiner Report
 

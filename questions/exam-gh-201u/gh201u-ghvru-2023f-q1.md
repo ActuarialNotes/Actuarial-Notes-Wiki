@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4ef322b7e34311480504bcf6d31e494e546625d4183e1aaf3a8f6caf9a3d56ba
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9513e672e72bce710e1a8805b275d1211fb1f8ecf4e7e3badadca8c003a6f0b1
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 30-31, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 39-42, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO1 Q12 and A12, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2023f-q1.md
@@ -137,6 +140,25 @@ Calculate the IBNR as of January 31, 20X2 using your recommendation from (c). Sh
 ### Explanation
 
 The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO1 A12*.
+
+Its reserve by month:
+
+| Incurred | Inc & Paid | Lag applied | CF | Ultimate | IBNP |
+|---|---|---|---|---|---|
+| Jan 20X1 | 14,900 | 13 | 1.0000 | 14,900 | 0 |
+| Feb 20X1 | 10,265 | 12 | 1.0000 | 10,265 | 0 |
+| Mar 20X1 | 10,445 | 11 | 0.9951 | 10,496 | 51 |
+| Apr 20X1 | 9,680 | 10 | 0.9927 | 9,751 | 71 |
+| May 20X1 | 9,695 | 9 | 0.9805 | 9,888 | 193 |
+| Jun 20X1 | 9,520 | 8 | 0.9683 | 9,831 | 311 |
+| July 20X1 | 9,470 | 7 | 0.9479 | 9,991 | 521 |
+| Aug 20X1 | 9,365 | 6 | 0.9255 | 10,119 | 754 |
+| Sep 20X1 | 8,955 | 5 | 0.8889 | 10,074 | 1,119 |
+| Oct 20X1 | 8,900 | 4 | 0.8305 | 10,717 | 1,817 |
+| Nov 20X1 | 6,550 | 3 | 0.7112 | 9,210 | 2,660 |
+| Dec 20X1 | 5,075 | 2 | 0.5114 | 9,923 | 4,848 |
+| Jan 20X2 | 2,625 | 1 | 0.1948 | 13,473 | 10,848 |
+| Total | | | | | 23,192 |
 
 ### Examiner Report
 

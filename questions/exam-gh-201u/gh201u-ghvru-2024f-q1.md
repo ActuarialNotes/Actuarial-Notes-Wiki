@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Seasonality
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b52ed0c2b80fb142a044229938547bc9ad20a368e3833f435294eaf31604b702
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a684daf861ad6a15b68ce8cded6dc30f1b0b687b8aab9e98d501dd5c668c76e3
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 39-41, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 55-58, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO1 Q16 and A16, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024f-q1.md
@@ -82,18 +85,6 @@ Calculate the incurred but not reported (IBNR) claims on the emerging small grou
 
 From the SOA's solutions workbook, tab *LO1 A16*:
 
-Exam GHVRU: Fall 2024
-
-Group and Health Valuation and Regulation Exam
-
-Question 1
-
-Provide anwser here for part (b).  Show and lable all work
-
-(b)             (3 points)  Calculate the incurred but not reported (IBNR) claims on the emerging small group block as of June 20X2.
-
-Show your work.
-
 | Table 1:  Large group claims (\$000s) |  |  |  |  |  |  |  |  |  |  |  |  |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 |  | Incurral Month |  |  |  |  |  |  |  |  |  |  |  |
@@ -135,22 +126,12 @@ Calculate the ultimate for each small group cell as of June 20X2. Then subtract 
 | Incurral Month | Lag | Total Paid | Completion Factor | Ultimate | IBNR | Comment |
 |---|---|---|---|---|---|---|
 | Jan 20X2 | 5 | \$492 | 1 | \$492 | \$0 | LG experience shows 100% completion at lag 5 |
-| Feb 20X2 | 4 | \$398 | 0.9464 | \$421 | \$22.55 |  |
-| Mar 20X2 | 3 | \$292 | 0.8368 | \$349 | \$56.95 |  |
-| Apr 20X2 | 2 | \$219 | 0.4850 | \$452 | \$232.50 |  |
-| May 20X2 | 1 | \$120 | 0.2479 | \$484 | \$364.00 |  |
-|  |  |  |  |  | . |  |
-|  |  |  | \$675,996 |  |  |  |
+| Feb 20X2 | 4 | \$398 | 0.9464 | \$421 | \$22.55 | Use the development method, using the Lag 4 calculation |
+| Mar 20X2 | 3 | \$292 | 0.8368 | \$349 | \$56.95 | Use the development method, using the Lag 3 calculation |
+| Apr 20X2 | 2 | \$219 | 0.4850 | \$452 | \$232.50 | Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio. |
+| May 20X2 | 1 | \$120 | 0.2479 | \$484 | \$364.00 | Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio. |
 
-Use the development method, using the Lag 4 calculation
-
-Use the development method, using the Lag 3 calculation
-
-Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio.
-
-Use the Loss Ratio Method. The ultimate claims expected equals Membership * Premium * Pricing Loss Ratio.
-
-Small Group IBNR Estimate as of June 20X2
+Small Group IBNR Estimate as of June 20X2: \$675,996
 
 ### Examiner Report
 
@@ -196,7 +177,7 @@ A change in computer systems may be preceded by a speed up in claim processing t
 
 Expect ultimate claims to be significantly lower. May not want to use unadjusted development factors created during the timeframe of office closures for future reporting periods when claims volume returns to status quo.
 
-(iii)
+(iii) Small group subject to risk adjustment
 
 May be a speed-up of claims processing before the risk adjustment data submission cutoff date in order to increase risk scores. Take caution when applying completion factors or using completion data in future reporting periods.
 

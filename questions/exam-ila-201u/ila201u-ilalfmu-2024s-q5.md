@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Valuation
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5f7061f18d9f86b39464b998123332f38b66af926b7446be475eb56173acb42e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:623cc5fc30b09a43db641c0ff8d581768449672a5c78fec73e5178582fb03edc
+  sources:
+    - "ILA201U Questions, Spring 2024 LFMU Question 5, p.28-29, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "ILA201U Solutions, Spring 2024 LFMU Question 5, p.44-47, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024s-q5.md
@@ -41,7 +43,8 @@ You are given:
 | Mortality | 100% of past experience | 10% increase |
 | Maintenance expense | 2,000 per policy | 2,000 per policy with 3% inflation |
 | Claim expense | 1,000 per claim | 1,000 per claim, decreasing by 5% each year, floored at 500 |
-| PGY's experience is considered fully credible | | |
+
+PGY's experience is considered fully credible
 
 Assess the current year directional impact of the assumption update (while holding all other assumptions constant) for each of the above assumptions with regard to each of the following:
 
@@ -79,21 +82,13 @@ Candidates generally did well on this part of the question in identifying the im
 
 Critique the following statements for ULSG under VM-20:
 
-| A. | The VM-20 Minimum Reserves for a group of individual life insurance policies that pass both the deterministic and stochastic exclusion tests is NPR+Max[0, DR-NPR]. |
-|---|---|
-| | ANSWER: |
-| B. | The process for calculating the NPR assumes that at issue, all policies are level premium permanent plans that will expire on the maturity date with a minimum guaranteed benefit. |
-| | ANSWER: |
-| B. | When calculating the NPR floor, the COI would be determined to the next paid-to-date using credibility weighted company experience. |
-| | ANSWER: |
-
-### Explanation
-
 A. The VM-20 Minimum Reserves for a group of individual life insurance policies that pass both the deterministic and stochastic exclusion tests is NPR+Max[0, DR-NPR].
 
 B. The process for calculating the NPR assumes that at issue, all policies are level premium permanent plans that will expire on the maturity date with a minimum guaranteed benefit.
 
 C. When calculating the NPR floor, the COI would be determined to the next paid-to-date using credibility weighted company experience.
+
+### Explanation
 
 A. True, under VM-20, a a ULSG will always need to calculate the DR regardless of whether both the DET and SET have been passed.
 

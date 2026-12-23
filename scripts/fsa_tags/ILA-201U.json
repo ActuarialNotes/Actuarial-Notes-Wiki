@@ -697,7 +697,7 @@
   "topic": "Principles-Based Reserving",
   "concepts": [
    "Principles-Based Reserving",
-   "Limited Fluctuation Credibility"
+   "Statutory Accounting Principles"
   ],
   "code": "1a",
   "difficulty": "medium"
@@ -741,7 +741,8 @@
  "ila201u-ilalfmu-2022f-q5": {
   "topic": "GAAP",
   "concepts": [
-   "GAAP"
+   "GAAP",
+   "Indexed Annuity"
   ],
   "code": "1b",
   "difficulty": "hard"
@@ -778,16 +779,17 @@
   "topic": "GAAP",
   "concepts": [
    "GAAP",
+   "Annuity Contract",
    "Reserve"
   ],
   "code": "1b",
   "difficulty": "hard"
  },
  "ila201u-ilalfmu-2022f-q10": {
-  "topic": "Principles-Based Reserving",
+  "topic": "Commissioners Reserve Valuation Method",
   "concepts": [
+   "Commissioners Reserve Valuation Method",
    "Principles-Based Reserving",
-   "Statutory Accounting Principles",
    "Term Life Insurance"
   ],
   "code": "1a",

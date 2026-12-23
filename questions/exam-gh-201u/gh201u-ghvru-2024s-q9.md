@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Affordable+Care+Act
 points: 9
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3d6e3c6f65e10554bc251e8c9d49488ccbf60c61c781d07da6ee5ef068cf7b3a
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:04fabda92a52b7f3bd01804c221150ec29ed2f9d97b7e2f056eaa56833ca12f4
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 103-104, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 148-150, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO3 Q11 and A11, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q9.md
 ---
@@ -152,10 +155,11 @@ From the SOA's solutions workbook, tab *LO3 A11*:
 | B | January 1, 20X1 | Eligible | 18 | 12 | \$1,224.00 | 6 | \$660.96 | 0 | \$0.00 |
 | C | February 1, 20X2 | Eligible | 18 | 0 | \$0.00 | 11 | \$2,423.52 | 7 | \$1,665.62 |
 | D | February 1, 20X1 | Not Eligible due to gross misconduct | NA | 0 | \$0.00 | 0 | \$0.00 | 0 | \$0.00 |
-| E | April 1, 20X1 |  | NA | 0 | \$0.00 | 0 | \$0.00 | 0 | \$0.00 |
+| E | April 1, 20X1 | Not Eligible due to late election of COBRA (post 60 days) | NA | 0 | \$0.00 | 0 | \$0.00 | 0 | \$0.00 |
 |  |  |  |  |  | \$3,672.00 |  | \$4,406.40 |  | \$1,665.62 |
 
-Not Eligible due to late election of COBRA (post 60 days)
+> [!note] Editor's note
+> COBRA coverage runs from the date of the qualifying event, not the date of election, for 18 months (29 U.S.C. 1162(2)). Member C is covered for 12 months of 20X2, which cost \$2,643.84, and 6 months of 20X3, which cost \$1,427.67.
 
 ### Examiner Report
 

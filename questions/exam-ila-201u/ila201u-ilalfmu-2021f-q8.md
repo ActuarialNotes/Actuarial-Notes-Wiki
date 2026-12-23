@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1d3addf0446fc1e5b686688598d301baf4f2271f9eea50ab1aba65ccec48b9d6
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0cb8456ee3c795d156c100f171c14161b9bfe515925967c98be6d8b1d66a9d06
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 136-138, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 206-210, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q8.md
@@ -42,7 +45,9 @@ Describe the minimum reserve components required to be calculated under VM-20 fo
 
 Minimum Reserve = NPR + Max[0, DR – (NPR – DDPA)]
 
-(ii) Since the stochastic exclusion test was passed, the stochastic reserve (SR) is not needed. This block of policies is eligible for the deterministic exclusion test. If the test is passed, the Minimum Reserve is simply the net premium reserve (NPR). If the test is not passed, it must calculate the deterministic reserve (DR), the net premium reserve (NPR), and will also need any due and deferred premium asset (DDPA) held on account for those policies. Minimum Reserve = NPR + Max[0, DR – (NPR – DDPA)]
+(ii) Since the stochastic exclusion test was passed, the stochastic reserve (SR) is not needed. This block of policies is eligible for the deterministic exclusion test. If the test is passed, the Minimum Reserve is simply the net premium reserve (NPR). If the test is not passed, it must calculate the deterministic reserve (DR), the net premium reserve (NPR), and will also need any due and deferred premium asset (DDPA) held on account for those policies.
+
+Minimum Reserve = NPR + Max[0, DR – (NPR – DDPA)]
 
 (iii) Since the stochastic exclusion test was not passed, the stochastic reserve (SR) is needed. This block of policies is not eligible for the deterministic exclusion test, so it must calculate the deterministic reserve (DR), as well as the net premium reserve (NPR), and any due and deferred premium asset (DDPA) held on account for those policies.
 
@@ -63,9 +68,7 @@ Calculate one of the scenario reserves for the VM-20 stochastic reserve assuming
 | 0 | 11,350 | |
 | 1 | -915 | 1.83% |
 | 2 | -970 | 0.25% |
-
 | 3 | 1,065 | 1.56% |
-|---|---|---|
 | 4 | -900 | 0.10% |
 | 5 | -1,105 | 0.89% |
 | 6 | -875 | 0.12% |
@@ -75,20 +78,6 @@ Calculate one of the scenario reserves for the VM-20 stochastic reserve assuming
 | 10 | 9,450 | 0.29% |
 
 ### Explanation
-
-| Projection Period (y) | Statement Value of Assets | One-Year Forward Treasury Rate |
-|---|---|---|
-| 0 | 11,350 | |
-| 1 | -915 | 1.83% |
-| 2 | -970 | 0.25% |
-| 3 | 1,065 | 1.56% |
-| 4 | -900 | 0.10% |
-| 5 | -1,105 | 0.89% |
-| 6 | -875 | 0.12% |
-| 7 | -1,000 | 2.60% |
-| 8 | -1,125 | 0.15% |
-| 9 | -920 | 0.61% |
-| 10 | 9,450 | 0.29% |
 
 | Projection Period (y) | Step 1 Negative Statement Value of Assets | Step 2 105% of Treasury | Step 3 Cumulative Discount Factor (y) | Step 4 Discounted Negative Accumulated Deficiencies | Step 5 Greatest Present Value of Accumulated Deficiency (GPVAD) | Step 6 Scenario Reserve |
 |---|---|---|---|---|---|---|

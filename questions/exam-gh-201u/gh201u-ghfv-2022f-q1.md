@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Reserve
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6ecef2b9f7816cfb629d6c794276ea12d41ecfbbe3b2570a0053b5f7ac19b6f7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ca42072588a3c83da80045e85ba5a4bce1996496db20f86a5462578bf7f8c3eb
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 21-23, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 26-29, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfv-2022f-q1.md
@@ -35,21 +37,31 @@ ii. Factors impacting how the contract grouping is accomplished
 
 ### Explanation
 
-(i) .
+(i)
 
-Similarities - Both grouping levels are a way to group a company's business to determine whether a PDR is necessary.
+**Similarities**
+
+- Both grouping levels are a way to group a company's business to determine whether a PDR is necessary.
 
 - Both grouping levels may have regulatory requirements but also require actuarial judgment.
 
-Differences - The testing level is the initial level and its purpose is to achieve a contract grouping so that the projections will provide meaningful results based on reasonable and credible assumptions.
+**Differences**
+
+- The testing level is the initial level and its purpose is to achieve a contract grouping so that the projections will provide meaningful results based on reasonable and credible assumptions.
 
 - The reporting level is an aggregation of the testing level results to align with external reporting in the appropriate statutory financial format. For GAAP reporting, groupings are generally at a corporate consolidated level and statutory reporting is generally at a legal entity level.
 
-(ii) .
+(ii)
 
-| Similarities | - For both the testing and reporting groups, the materiality of each grouping relative to the whole reporting entity should be considered. - Groups that are not material by themselves should be combined with the most similar other group. |
-|---|---|
-| Differences | - Because reporting groups are framed around external reporting, considerations in establishing the groupings are defined in the respective regulations: SSAP 54 for statutory and FAS 60 for GAAP." - Other factors to consider when determining reporting level groupings include how policies are acquired, marketed, serviced, and measured. |
+**Similarities**
+
+- For both the testing and reporting groups, the materiality of each grouping relative to the whole reporting entity should be considered.
+- Groups that are not material by themselves should be combined with the most similar other group.
+
+**Differences**
+
+- Because reporting groups are framed around external reporting, considerations in establishing the groupings are defined in the respective regulations: SSAP 54 for statutory and FAS 60 for GAAP."
+- Other factors to consider when determining reporting level groupings include how policies are acquired, marketed, serviced, and measured.
 
 ### Examiner Report
 
@@ -68,7 +80,9 @@ Describe the components that should be included when documenting the assessment 
   - An indication of which lines of business were combined due to immateriality
   - The basis of changes from prior years
 - All assumptions used in the projections, such as discount rate, premium rate increase, claims trend
-- Discussion of time periods chosen for the projections, over which the deficiency is calculated The basis on which losses will be offset by the release of the reserve – based on timeline or on an index such as earned premiums or membership
+- Discussion of time periods chosen for the projections, over which the deficiency is calculated
+
+  The basis on which losses will be offset by the release of the reserve – based on timeline or on an index such as earned premiums or membership
 
 ### Examiner Report
 
@@ -104,7 +118,9 @@ Describe American Academy of Actuaries guidance concerning the treatment of expe
 
 - Expenses directly attributable to the business being modeled must be reflected in the PDR calculation for that business
 - Expenses that are not relevant at all to the business being modeled do not have to be included in any fashion
-- All other expenses, including even fixed and indirect expenses, must be supported by some business There is flexibility to allocate some expenses to lines of business (e.g., life and annuity) that fall entirely outside the health PDR calculations as long as it can be demonstrated that those other lines can support those expenses
+- All other expenses, including even fixed and indirect expenses, must be supported by some business
+
+  There is flexibility to allocate some expenses to lines of business (e.g., life and annuity) that fall entirely outside the health PDR calculations as long as it can be demonstrated that those other lines can support those expenses
 
 ### Examiner Report
 

@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/Risk-Based+Capital
 points: 3
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e7d447d5d356411e14e2b3d67f51840417176075ca9fce5a446c704bde39fddd
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d0c773c08b73db73b5c46e79e24a86a278cec5961cc153c5d59534007e77668b
+  sources:
+    - "Exam GH 201-U curated past exam questions, p. 90, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 129-130, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021s-q3.md
 ---
@@ -30,7 +32,9 @@ List and describe three types of measures US regulators use to assess insurer so
 
 ### Explanation
 
-Capital requirements – Insurers are required to meet minimum capital requirements before beginning operations in a particular regulatory jurisdiction. State regulators use Risk Based Capital formulas that vary by life insurance, property and casualty, and various types of managed care organizations. Guaranty funds – The funds make a monetary assessment of all similar insurers to cover some of the financial consequences of insolvency.
+Capital requirements – Insurers are required to meet minimum capital requirements before beginning operations in a particular regulatory jurisdiction. State regulators use Risk Based Capital formulas that vary by life insurance, property and casualty, and various types of managed care organizations.
+
+Guaranty funds – The funds make a monetary assessment of all similar insurers to cover some of the financial consequences of insolvency.
 
 Reserves – Requirement of adequate levels of reserves for future payment of current liabilities. Examples include claim reserves and liabilities, contract reserves, provider liabilities, and premium deficiency reserves.
 
@@ -87,6 +91,9 @@ Liquidation of the company.
 Liquidation of a portion of the company to improve capital position.
 
 Use of guaranty funds.
+
+> [!note] Editor's note
+> In (i), a ratio of 175% is below the 200% threshold that the question gives for corrective action. That doesn't make the company insolvent: it has \$5 million of equity.
 
 ### Examiner Report
 

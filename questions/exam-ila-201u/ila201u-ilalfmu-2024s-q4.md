@@ -10,14 +10,18 @@ year: 2024
 session: Spring
 wiki_link:
   - Concepts/Principles-Based+Reserving
-points: 4
+points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ed33adc12d0ee2b81051ef8f24a87e474a2a9831f754ecb18983eb86f8c479cd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b1b1f38fc1877ed3d4bda09d65c085666570945af9de129afb48d28421c540f3
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 26-27, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 40-43, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U curated questions workbook, tab S24 Q4(b) Question; S24 Q4 Solution, sha256:5b600f92bb1da4f2a623efc84c206be71759bd5c7c4ca14529f68bd2afb304c4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-excel.xlsx"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024s-q4.md
@@ -55,9 +59,9 @@ B. This is a composite statement and is best analyzed as such. In discussing the
 
 C. Candidates generally did not do well critiquing this statement.
 
-## Part b
+## Part b (2 points)
 
-(partially relevant) (2 points) Calculate the Scenario Reserve given the projected scenario below. Show all work.
+Calculate the Scenario Reserve given the projected scenario below. Show all work.
 
 | Projection period | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -76,18 +80,14 @@ From the SOA's solutions workbook, tab *S24 Q4 Solution*:
 | Projection period | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (1) Statement Value of Assets | 20,000.00 | 11,000.00 | 2,000.00 | -7,000.00 | -3,000.00 | 1,000.00 | 5,000.00 | 9,000.00 | 13,000.00 | 17,000.00 | 21,000.00 |
-|  | -20,000.00 | -11,000.00 | -2,000.00 | 7,000.00 | 3,000.00 | -1,000.00 | -5,000.00 | -9,000.00 | -13,000.00 | -17,000.00 | -21,000.00 |
+| (2) Negative of the Statement Value of Assets, -1 * (1) | -20,000.00 | -11,000.00 | -2,000.00 | 7,000.00 | 3,000.00 | -1,000.00 | -5,000.00 | -9,000.00 | -13,000.00 | -17,000.00 | -21,000.00 |
 | (3) One-Year Treasury Rate (BOY) |  | 1.34% | 0.65% | 0.14% | 1.03% | 1.08% | 0.74% | 0.59% | 1.05% | 0.57% | 0.48% |
 | (4) Treasury Rate x 105%        (3) * 1.05 | 1.05 | 1.41% | 0.68% | 0.15% | 1.08% | 1.13% | 0.78% | 0.62% | 1.10% | 0.60% | 0.50% |
 | (5)  Discount Factor 1/[1+(4)] | 1 | 0.9861252182 | 0.9932212649 | 0.9985321577 | 0.9893007128 | 0.9887871537 | 0.9922899074 | 0.9938431417 | 0.9890952251 | 0.9940506071 | 0.9949852742 |
 | (6) Accumulative Discount Factor |  | 0.9861252182 | 0.9794405365 | 0.9780028723 | 0.9675389387 | 0.9566900732 | 0.9493139042 | 0.9434691131 | 0.9331807948 | 0.9276289356 | 0.9229771309 |
-|  |  | -10,847.38 | -1,958.88 | 6,846.02 | 2,902.62 | -956.69 | -4,746.57 | -8,491.22 | -12,131.35 | -15,769.69 | -19,382.52 |
+| (7) Discounted Negative Accumulated Deficiency, (2) * (6) | | -10,847.38 | -1,958.88 | 6,846.02 | 2,902.62 | -956.69 | -4,746.57 | -8,491.22 | -12,131.35 | -15,769.69 | -19,382.52 |
 | (8) GPVAD [Max (7)] | 6,846.02 |  |  |  |  |  |  |  |  |  |  |
 | (9) Scenario Reserve (Starting Asset + GPVAD) | 26,846.02 |  |  |  |  |  |  |  |  |  |  |
-
-(2) Negative of the Statement Value of Assets = -1 * (1)
-
-(7) Discounted Negative Accumulated Deficiency (2)*(6)
 
 ### Examiner Report
 

@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ee18ff06c09d2da5a4543e20fee81071c2685db84c30791a84f9fa889a0be18c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8e810365e58ac14b50d5fb6d7e649a628df2a6dbaef7e0a7ea7565da43da3651
+  sources:
+    - "Exam GH 201-U curated past exam questions, p. 80, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 114-116, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q10.md
@@ -30,13 +32,13 @@ You are an actuary responsible for financial reporting at Company X. Customer pr
 
 Describe three accounting sub-entries related to group medical premiums using the table below:
 
-| Purpose of the sub- | Description of the | Description of the | Timing of the sub- |
+| Purpose of the sub-entry | Description of the asset/debit item | Description of the liability/credit item | Timing of the sub-entry |
 |---|---|---|---|
-| entry | asset/debit item | liability/credit item | entry |
+| | | | |
 
 ### Explanation
 
-| Purpose of the sub- entry | Description of the asset/debit item | Description of the liability/credit item | Timing of the sub- entry |
+| Purpose of the sub-entry | Description of the asset/debit item | Description of the liability/credit item | Timing of the sub-entry |
 |---|---|---|---|
 | Insurer's obligation to provide insurance coverage for the month commences | Due & Unpaid Premium | Unearned Premium | Beginning of the month |
 | Customer pays monthly premium | Cash or 'Paid in Advance' | Due & Unpaid Premium | When insurer physically receives premium from customer |

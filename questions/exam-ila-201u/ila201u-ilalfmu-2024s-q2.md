@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Deferred+Acquisition+Cost
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:470babed7877f459f6c56d9b8537a3a884af95b2f86478c05406eeca50f32090
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:23460c6c57eeb14499366bd3838d9a9c69b149b08a8498af64eb2e2311396d4a
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 23-25, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 34-39, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024s-q2.md
@@ -35,9 +38,8 @@ For the new LTC product, you are given:
 
 **Claim projections**
 
-| Incurral Year | Projection Year | | | | |
+| Incurral Year | Projection Year 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| | 1 | 2 | 3 | 4 | 5 |
 | 1 | 2,500 | 2,250 | - | - | - |
 | 2 | | 6,063 | 5,456 | - | - |
 | Total | 2,500 | 8,313 | 5,456 | - | - |
@@ -141,8 +143,6 @@ Justify your answer.
 
 ### Explanation
 
-Candidates generally did well on this part of the question. Many candidates demonstrated their knowledge of which commission schedule had expenses which were eligible for deferral into a DAC asset and available for amortization. Candidates also demonstrated their understanding how deferability of an expense or lack of deferability impacts statutory surplus, GAAP net income, and the relationship between statutory and GAAP income statements. For part (iii) candidates received full credit if they answered Schedule B, Schedule C, or Schedules B and C.
-
 (i) The commission schedule which results in the least statutory surplus strain at issue is the commission schedule which produces the least amount of expenses in the first year. Expenses are expensed as incurred in a statutory income statement. Thus, Schedule B with its 1% of commission on all premium collected will produce the least amount of expenses among the three schedules in the first year.
 
 (ii) The commission schedule which results in the highest GAAP income is Schedule A because its commissions are deferrable and amortized over 30 years since its commissions are in excess of 0% ultimate commissions. Annually such expenses would be amortized (expensed) in a GAAP income statement as 1/3% of premiums in each year on a straight-line basis for 30 years. The commissions for both Schedules B and C are not deferrable and would be expensed as incurred. The amortized expenses for Schedule A are lower than the expenses incurred by Schedules B and C and results in the least expense reduction of the three schedules.
@@ -150,5 +150,7 @@ Candidates generally did well on this part of the question. Many candidates demo
 (iii) The commission schedules that result in the least mismatch between statutory income and GAAP income are Schedules B and C. Schedule B's commissions are not deferrable since its commission schedule are a level percent of premium without a lower ultimate commission and thus, its expenses are identically expensed as incurred in both Statutory and GAAP income statements. Schedule C's commissions are classified as fixed expenses since they do not directly vary with sales and as a result, are not deferrable and thus, as similar to Schedule B, its expenses are identically expensed as incurred in both Statutory and GAAP income statements. This is not true for Schedule A since its commissions are deferrable and therefore, its expenses in a GAAP income statement will not match the expenses in a Statutory income statement.
 
 ### Examiner Report
+
+Candidates generally did well on this part of the question. Many candidates demonstrated their knowledge of which commission schedule had expenses which were eligible for deferral into a DAC asset and available for amortization. Candidates also demonstrated their understanding how deferability of an expense or lack of deferability impacts statutory surplus, GAAP net income, and the relationship between statutory and GAAP income statements. For part (iii) candidates received full credit if they answered Schedule B, Schedule C, or Schedules B and C.
 
 For this part of the question, candidates were required to evaluate the impact of three proposed commission scales to GAAP and statutory income statements.

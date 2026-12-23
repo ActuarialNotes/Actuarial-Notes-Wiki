@@ -12,64 +12,39 @@ wiki_link:
   - Concepts/Principles-Based+Reserving
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3bc8b795f9f4d5e7ccffee95a575b6eeb9b333f82833ae0d6b9429483823ebeb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8c8e3dca8f3257f7e4789d8ec632bcbfeeed5582aab2d117c5ba3ba6dfd6f7ba
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 167-170, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 253-257, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2020f-q4.md
 ---
 
-*Part (b) is no longer on this exam and left out.*
+*Parts (a)(ii) and (b) are no longer on this exam and left out.*
 
 ## Part a (3 points)
 
-(i) (LO 1a) Describe two reasons why the credibility of a company's mortality experience is important under VM-20.
+(i) Describe two reasons why the credibility of a company's mortality experience is important under VM-20.
 
 ### Explanation
 
-(i) Reason 1:
+(i) **Reason 1:**
 
-Credibility of experience mortality will determine the mortality margin - Higher credibility will result in a lower margin
+Credibility of experience mortality will determine the mortality margin
+
+- Higher credibility will result in a lower margin
 
 **Reason 2:**
 
 Credibility of experience mortality will determine the schedule for grading into the industry table
 
 - Higher credibility will result in grading starting at a later duration
-
-(ii) Limited Fluctuation
-
-Advantages:
-
-- only requires data from the company
-
-- relatively easy to understand, implement and interpret
-
-Disadvantages:
-
-- does not specify procedures to estimate certain parameters (overcome in VM-20 by prescribed values)
-
-- only considers the accuracy of the company's experience and does not consider any relationship to industry experience
-
-- no quantities can be optimized in the calculation due to an a priori assumption that the data is normally distributed
-
-**Buhlmann Empirical Bayesian**
-
-Advantages:
-
-- systematic approach with assumptions and optimizations defined, with no need to arbitrarily select parameters
-
-- reflects the accuracy in both company and industry data through two variance calculations
-
-Disadvantages:
-
-- hard to interpret and explain
-
-- requires the company to rely on statistical agents for industry data (overcome in VM-20 by a formulaic approximation)
 
 ### Examiner Report
 
@@ -135,28 +110,22 @@ Show all work, including writing out relevant formulas used in any calculations.
 
 ### Explanation
 
-| Policy Level | |
-|---|---|
-| Net premium reserve (NPR) | 245 |
-| Product Group Level | |
-| Deterministic reserve (DR) | 4,100 |
-| Sum of policy NPRs | 3,280 |
+Step 1: calculate excess of DR over NPR at product group level
 
-Assume:
+820 = 4100 – 3280
 
-- The product group passes the stochastic exclusion test
-- There is no reinsurance
+Step 2: divide Step 1 by NPR at product group level
 
-Calculate the VM-20 reserve for the policy.
+0.25 = 820 / 3280
 
-Show all work, including writing out relevant formulas used in any calculations. Commentary on Question:
+Step 3: multiply the policy's NPR by Step 2
+
+61.25 = 245 x 0.25
+
+Step 4: calculate the policy's VM-20 reserve by adding Step 3 to the policy's NPR
+
+306.25 = 61.25 + 245
+
+### Examiner Report
 
 Candidates generally did well on this part of the question.
-
-Step 1: calculate excess of DR over NPR at product group level 820 = 4100 – 3280
-
-Step 2: divide Step 1 by NPR at product group level 0.25 = 820 / 3280
-
-Step 3: multiply the policy's NPR by Step 2 61.25 = 245 x 0.25
-
-Step 4: calculate the policy's VM-20 reserve by adding Step 3 to the policy's NPR 306.25 = 61.25 + 245

@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8aaef62e20f96ee591b65a3c611d0597d58a647a8bb5bc75215dd372d858379b
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c4878a100dc1068c63bb6b70b00174958b69edbe84ce0713565aa1465bfd1424
+  sources:
+    - "Exam GH 201-U curated past exam questions, p. 79, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 111-113, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q16 and A16, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q7.md
 ---
@@ -32,11 +35,11 @@ Describe the four core activities of health insurance operations.
 
 ### Explanation
 
-and part (d) questions were relatively straightforward
-
 **Premium cycle**
 
-The insurer collects premiums from customers in exchange for providing insurance coverage. Investments cycle
+The insurer collects premiums from customers in exchange for providing insurance coverage.
+
+**Investments cycle**
 
 The insurer invests excess funds, generating income from those investments.
 
@@ -50,7 +53,7 @@ The insurer makes various other types of expenditures other than the payment of 
 
 ### Examiner Report
 
-Candidates received full credits if they understood the accounting entries of assets vs liabilities from a balance sheet and accounting entries of revenues vs expenses from an income statement given part
+Candidates received full credits if they understood the accounting entries of assets vs liabilities from a balance sheet and accounting entries of revenues vs expenses from an income statement given part (a) and part (d) questions were relatively straightforward
 
 Most of candidates were able to describe these four core activities and received full credits.
 
@@ -136,13 +139,26 @@ Compare and contrast the relationship and responsibilities of a Responding Actua
 
 ### Explanation
 
-Responsibilities common to both handle confidential information in accordance with Code of Professional Conduct.
+**Responsibilities common to both**
 
-may produce independent documentation appropriate for their respective teams or principals
+- handle confidential information in accordance with Code of Professional Conduct.
+- may produce independent documentation appropriate for their respective teams or principals
 
-Responding actuary cooperate with Reviewing Actuary be responsive to requests from auditor/examiner should help with compilation of information work with auditor/examiner if timelines cannot be met be prepared to discuss data, assumptions, methods, models, and controls used with reviewing actuary and auditor/examiner document information provided to the auditor/examiner
+**Responding actuary**
 
-Reviewing actuary cooperate with Responding Actuary communicate in writing with entity what is requested, including time frames and whether information requested in scope with audit/review/examination discuss disagreements with responding actuary with auditor/examiner of the entity document findings from the actuarial procedures
+- cooperate with Reviewing Actuary
+- be responsive to requests from auditor/examiner
+- should help with compilation of information
+- work with auditor/examiner if timelines cannot be met
+- be prepared to discuss data, assumptions, methods, models, and controls used with reviewing actuary and auditor/examiner
+- document information provided to the auditor/examiner
+
+**Reviewing actuary**
+
+- cooperate with Responding Actuary
+- communicate in writing with entity what is requested, including time frames and whether information requested in scope with audit/review/examination
+- discuss disagreements with responding actuary with auditor/examiner of the entity
+- document findings from the actuarial procedures
 
 ### Examiner Report
 

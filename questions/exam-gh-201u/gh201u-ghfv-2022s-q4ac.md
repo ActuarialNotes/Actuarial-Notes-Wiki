@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d99305ee5899eff0a40cee188d6962e37322b8cde56b096bcbf82931aa53196b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9219b534a208f461a7c263f2b31465e670c231663b65e6729ef559094fb3c1b2
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 44-45, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 62-63, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfv-2022s-q4ac.md
@@ -53,7 +55,7 @@ Recommend which method from (a) FIC should use for the ACA business. Justify you
 
 ### Explanation
 
-A Case Reserve should be used since it can be established outside the normal IBNR process and easily tracked and explained to regulators and auditors. I would recommend that this case reserve be calculated as [number of members &lt; 18] x [infection rate assumption] x [avg claim cost]. FIC can quantify the number of its current members who are less than 18 years old, and historical industry trend (or other credible resources) could be used it help set the infection rate as the average claim cost
+A Case Reserve should be used since it can be established outside the normal IBNR process and easily tracked and explained to regulators and auditors. I would recommend that this case reserve be calculated as [number of members < 18] x [infection rate assumption] x [avg claim cost]. FIC can quantify the number of its current members who are less than 18 years old, and historical industry trend (or other credible resources) could be used it help set the infection rate as the average claim cost
 
 ### Examiner Report
 
@@ -75,33 +77,19 @@ Your team has compiled the following information about the ACA business.
 
 Calculate the Premium Deficiency Reserve (PDR) that should be recorded at 12/31/Year 2. Show your work.
 
-**GH 201-U – Valuation and Regulation**
-
 ### Explanation
 
-PDR for 12/31/2021 is based on the 2022 forecast PDR
+PDR for 12/31/2021 is based on the 2022 forecast
 
-= Claims + Expenses – Premium
+PDR = Claims + Expenses – Premium
 
-PDR = [Claims PMPM] \* Members\*12 +[Marketing Expense PMPM] \*
+PDR = [Claims PMPM] \* Members\*12 +[Marketing Expense PMPM] \* Members\*12+ [Claims Department PMPM] \* Members \*12 + Salaries – [Premium PMPM] \* Members \*12
 
-Members\*12+ [Claims Department PMPM] \* Members \*12 + Salaries –
-
-[Premium PMPM] \* Members \*12
-
-PDR = \$513\*215,000\*12 + \$52\* 215,000\*12 + \$26\* 215,000\*12 + \$67,080,000
-
--\$626\* 215,000\*12
-
-= (\$23,220,000)
+PDR = \$513\*215,000\*12 + \$52\* 215,000\*12 + \$26\* 215,000\*12 + \$67,080,000 - \$626\* 215,000\*12 = (\$23,220,000)
 
 A PDR less than 0 means no PDR is needed.
 
 Recorded PDR at 12/31/2021 = \$0
-
-**Group and Health Course 201-U**
-
-**Curated Past Exam Solutions**
 
 ### Examiner Report
 

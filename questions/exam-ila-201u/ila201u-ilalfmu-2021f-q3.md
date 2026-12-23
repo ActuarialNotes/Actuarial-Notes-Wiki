@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Capital+Management
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5978dc00ca86964d806e79640692c59430656d21a8e28f388b029978283344c5
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7eff1ff926b1169c3b5e887588c7b8213e915d52be06efe065a40e0c047e200b
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 122-124, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 183-187, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q3.md
 ---
@@ -111,9 +114,11 @@ Calculate the scenario-specific C-3 measure. Show all work.
 
 ### Explanation
 
-Few candidates correctly realized only years 1-3 & 18-20 might contribute to a min PV Surplus as all other years are =>0. More specifically, without calculation, a candidate can realize it is either -50 (year 2) or -80 (year 20) that will control min PV Surplus and it will depend on adjustments and discount rates as to which and to exact value.
+Step 1: Adjust rates, multiply by 1.05 and (1 - 0.21) to make it after-tax
 
-Step 1: Adjust rates, multiply by 1.05 and (1 - 0.21) to make it after-tax Step 2: Discount rates, 1 / (1+Step 1 adjusted rate) & discount to time 0 Step 3: PV Surplus: Multiply Surplus by Step 2 discount rate
+Step 2: Discount rates, 1 / (1+Step 1 adjusted rate) & discount to time 0
+
+Step 3: PV Surplus: Multiply Surplus by Step 2 discount rate
 
 Step 4: Find minimum PV Surplus
 
@@ -123,30 +128,30 @@ Step 4: Find minimum PV Surplus
 | 2 | -50 | 3% | .024885 | .95980 | -47.99 | &lt;Minimum |
 | 3 | -30 | 4% | .033180 | .92897 | -27.87 | |
 | 4 | 0 | 4% | .033180 | .89914 | 0.00 | |
-
-| 5 | 30 | 4% | .033180 | .87026 | 26.11 |
-|---|---|---|---|---|---|
-| 6 | 60 | 4% | .033180 | .84232 | 50.54 |
-| 7 | 90 | 4% | .033180 | .81527 | 73.37 |
-| 8 | 120 | 4% | .033180 | .78908 | 94.69 |
-| 9 | 140 | 4% | .033180 | .76374 | 106.92 |
-| 10 | 130 | 4% | .033180 | .73922 | 96.10 |
-| 11 | 120 | 4% | .033180 | .71548 | 85.86 |
-| 12 | 110 | 4% | .033180 | .69250 | 76.17 |
-| 13 | 100 | 4% | .033180 | .67026 | 67.03 |
-| 14 | 80 | 4% | .033180 | .64873 | 51.90 |
-| 15 | 60 | 4% | .033180 | .62790 | 37.67 |
-| 16 | 30 | 4% | .033180 | .60774 | 18.23 |
-| 17 | 0 | 4% | .033180 | .58822 | 0.00 |
-| 18 | -20 | 3% | .024885 | .57394 | -11.48 |
-| 19 | -50 | 2% | .016590 | .56457 | -28.23 |
-| 20 | -80 | 1% | .008295 | .55993 | -44.79 |
+| 5 | 30 | 4% | .033180 | .87026 | 26.11 | |
+| 6 | 60 | 4% | .033180 | .84232 | 50.54 | |
+| 7 | 90 | 4% | .033180 | .81527 | 73.37 | |
+| 8 | 120 | 4% | .033180 | .78908 | 94.69 | |
+| 9 | 140 | 4% | .033180 | .76374 | 106.92 | |
+| 10 | 130 | 4% | .033180 | .73922 | 96.10 | |
+| 11 | 120 | 4% | .033180 | .71548 | 85.86 | |
+| 12 | 110 | 4% | .033180 | .69250 | 76.17 | |
+| 13 | 100 | 4% | .033180 | .67026 | 67.03 | |
+| 14 | 80 | 4% | .033180 | .64873 | 51.90 | |
+| 15 | 60 | 4% | .033180 | .62790 | 37.67 | |
+| 16 | 30 | 4% | .033180 | .60774 | 18.23 | |
+| 17 | 0 | 4% | .033180 | .58822 | 0.00 | |
+| 18 | -20 | 3% | .024885 | .57394 | -11.48 | |
+| 19 | -50 | 2% | .016590 | .56457 | -28.23 | |
+| 20 | -80 | 1% | .008295 | .55993 | -44.79 | |
 
 Scenario-specific C-3 measure = -47.99 or 47.99 greatest accumulated deficiency
 
 ### Examiner Report
 
-Most candidates adjusted the interest rate by 1.05, but not the tax adjustment (1- 0.21) as described in Step 1. Some candidates did not create discount rates that discounted to time 0 in Step 2. In general candidates instead adjusted the tax rate to the PV balances. In discounting, some candidates discounted a rate back by itself alone instead of following rates from the path provided for each prior year. Few candidates created a CTE calculation as if 20 scenario results were provided or summed PV Surplus amounts.
+Few candidates correctly realized only years 1-3 & 18-20 might contribute to a min PV Surplus as all other years are =>0. More specifically, without calculation, a candidate can realize it is either -50 (year 2) or -80 (year 20) that will control min PV Surplus and it will depend on adjustments and discount rates as to which and to exact value.
+
+Most candidates adjusted the interest rate by 1.05, but not the tax adjustment (1 - 0.21) as described in Step 1. Some candidates did not create discount rates that discounted to time 0 in Step 2. In general candidates instead adjusted the tax rate to the PV balances. In discounting, some candidates discounted a rate back by itself alone instead of following rates from the path provided for each prior year. Few candidates created a CTE calculation as if 20 scenario results were provided or summed PV Surplus amounts.
 
 ## Part d (2 points)
 
@@ -182,9 +187,7 @@ Risk-Capital Balance Sheet
 - Customers provide a small amount as "catastrophe" loss is rare. Customer asset insurance is 10 (= 1,000 – 990), where 990 is GIC liability
 - Debtholders provide some amount as "disaster" is unlikely. Debtholder asset insurance is 50 (= 1,000 – 950), where 950 is debt
 - Equity holders will have the "residual" of asset insurance. Equity holder asset insurance is 140 (= 200 – 10 – 50)
-- Equity factor (70% = 140/ (0+200)) >> debt factor (5% = 50/1000) >>
-
-customer factor (1% = 10/1000); As a reasonableness check this holds true 
+- Equity factor (70% = 140/ (0+200)) >> debt factor (5% = 50/1000) >> customer factor (1% = 10/1000); As a reasonableness check this holds true 
 
 - Asset portfolio matches Total cash capital; Equity holder capital = 0 (= Asset portfolio – Cash capital excluding equity).
 

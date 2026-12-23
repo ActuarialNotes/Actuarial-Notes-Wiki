@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:480143fccd07ad803198d0c5d47493ac3ab9567faaf8877fcc551e271a75d664
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d832cd492c914428012bd429c2cac790a059881a6f9991cc8ac63717f42077af
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 9-12, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 12-18, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024f-q2.md
@@ -96,9 +99,7 @@ You are given the following information from the pricing model used to develop a
 |---|---|---|---|
 | Premium | 9,500,000 | 8,550,000 | 7,600,000 |
 | Death benefits | 7,350,000 | 6,825,000 | 6,300,000 |
-
 | Surrender benefits | 1,550,000 | 1,500,000 | 1,475,000 |
-|---|---|---|---|
 | Commissions | 715,000 | 650,000 | 600,000 |
 | Claim expense | 73,500 | 68,250 | 63,000 |
 | All other expenses | 175,000 | 162,500 | 150,000 |
@@ -114,36 +115,6 @@ Calculate the following at issue:
 (ii) Deterministic reserves under VM-20
 
 ### Explanation
-
-| Best estimate assumptions | PV @3.5% | PV @4% | PV @5% |
-|---|---|---|---|
-| Premium | 10,000,000 | 9,000,000 | 8,000,000 |
-| Death benefits | 7,000,000 | 6,500,000 | 6,000,000 |
-| Surrender benefits | 1,500,000 | 1,480,000 | 1,460,000 |
-| Commissions | 750,000 | 675,000 | 600,000 |
-| Claim expense | 70,000 | 65,000 | 60,000 |
-| All other expenses | 175,000 | 162,500 | 150,000 |
-
-| Prudent estimate assumptions | PV @3.5% | PV @4% | PV @5% |
-|---|---|---|---|
-| Premium | 9,500,000 | 8,550,000 | 7,600,000 |
-| Death benefits | 7,350,000 | 6,825,000 | 6,300,000 |
-| Surrender benefits | 1,550,000 | 1,500,000 | 1,475,000 |
-| Commissions | 715,000 | 650,000 | 600,000 |
-| Claim expense | 73,500 | 68,250 | 63,000 |
-| All other expenses | 175,000 | 162,500 | 150,000 |
-
-- The net asset earned rate is 5%
-- The upper-medium quality fixed income yield is 4%
-- The statutory valuation interest rate is 3.5%
-
-Calculate the following at issue:
-
-(i)
-
-The response for this part is to be provided in the Excel spreadsheet.
-
-(ii)
 
 (i) In calculating the Net Premium Ratio, all values are projected using
 

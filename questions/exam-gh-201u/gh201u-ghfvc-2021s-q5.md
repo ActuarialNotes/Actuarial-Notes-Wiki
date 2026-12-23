@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Medicaid
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1f99c8ba4f9c2c71c84e7765a647b1f150977bea3631e5c3a1af6a6d8311d892
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f84881a178264c98d17245b509c919bc66ff722bf3eef23b228680f9e9243067
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 130-131, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 186-189, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO4 Q9 and A9, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021s-q5.md
@@ -26,6 +29,8 @@ verification:
 You are the Medicaid Actuary for a Managed Care Organization (MCO) operating in Snowy State.
 
 Snowy State recently received approval for a §1115 waiver that allows their Medicaid program to remove Early and Periodic Screening, Diagnostic, and Treatment (EPSDT) eligibility for 19-20 year-olds. This will require rate cells to be structured differently than in the past.
+
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO4 Q9*.
 
 ## Part a (1 point)
 
@@ -88,18 +93,18 @@ Calculate the projected 19-25 year old statewide medical cost without EPSDT. Sho
 
 ### Explanation
 
-Medical (Excluding EPSDT) for Age Range 16-20 = 181.42 = (6,000/8,000)\*172.35 + (2,000/8,000)\* Medical (Excluding EPPSDT Costs) for Age 19-20
+Medical (Excluding EPSDT) for Age Range 16-20 = 181.42 = (6,000/8,000)\*172.35 + (2,000/8,000)\* Medical (Excluding EPSDT Costs) for Age 19-20
 
 208.63 Solved for Medical (Excluding EPSDT Costs for Age 19-20)
 
-| Age Range Medical (Excluding EPSDT) | | MMOS | |
-|---|---|---|---|
-| 19-20 | 208.63 | | 2,000 |
-| 21-25 | 250.45 | | 4,000 |
+| Age Range | Medical (Excluding EPSDT) | MMOS |
+|---|---|---|
+| 19-20 | 208.63 | 2,000 |
+| 21-25 | 250.45 | 4,000 |
 
-| 236.51 | Medical (Excluding EPSDT) Cost PMPM for Age 19-25 = SUMPRODUCT(Medical Cost, MMOS)/SUM(MMOS) for Age 19-25 |
-|---|---|
-| 6,000 | MMOS Age 19-25 |
+236.51 Medical (Excluding EPSDT) Cost PMPM for Age 19-25 = SUMPRODUCT(Medical Cost, MMOS)/SUM(MMOS) for Age 19-25
+
+6,000 MMOS Age 19-25
 
 1419060 Statewide Projected Medical Cost age 19-25 no EPSDT =Medical Cost (Excluding EPSDT) PMPM \* MMOS
 
@@ -121,51 +126,29 @@ Show your work.
 
 **Before Waiver Approval**
 
-**Medical**
-
-Cost PMPM =
-
-Medical
-
-Age range EPSDT portion Excluding
-
-**(excluding EPSDT)**
-
-EPSDT +
-
-EPSDT
-
-| | | | Portion | MMOS |
+| Age range | Medical (excluding EPSDT) | EPSDT portion | Cost PMPM = Medical Excluding EPSDT + EPSDT Portion | MMOS |
 |---|---|---|---|---|
 | 16-20 | \$181.42 | \$2.50 | \$183.92 | 8,000 |
 | 21-25 | 250.45 | - | \$250.45 | 4,000 |
 
 206.0966667 Claim Cost PMPM Including EPSDT Before Waiver Approval
 
-90% Medical Loss Ratio 229.00 Expected Total Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (Before Waiver Approval)
+90% Medical Loss Ratio
+
+229.00 Expected Total Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (Before Waiver Approval)
 
 **After Waiver Approval**
 
-**Medical**
-
-Cost PMPM =
-
-Medical
-
-Age range EPSDT portion Excluding
-
-**(excluding EPSDT)**
-
-EPSDT +
-
-EPSDT
-
-| | | | Portion | MMOS |
+| Age range | Medical (excluding EPSDT) | EPSDT portion | Cost PMPM = Medical Excluding EPSDT + EPSDT Portion | MMOS |
 |---|---|---|---|---|
 | 16-18 | \$172.35 | \$2.50 | \$174.85 | 6,000 |
 | 19-25 | 236.51 | - | \$236.51 | 6,000 |
 
-205.68 Claim Cost PMPM Including EPSDT Before Waiver Approval 90% Medical Loss Ratio 228.53 Expected Total Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (After Waiver Approval)
+205.68 Claim Cost PMPM Including EPSDT Before Waiver Approval
+
+90% Medical Loss Ratio
+
+228.53 Expected Total Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (After Waiver Approval)
 
 ### Examiner Report
 
@@ -185,49 +168,29 @@ Show your work.
 
 **Before Waiver Approval**
 
-**Medical**
-
-Cost PMPM = MCO's
-
-| | Medical | MMOS = |
-|---|---|---|
-| Age range | EPSDT portion Excluding | Statewide |
-
-**(excluding EPSDT)**
-
-| | | | EPSDT + | MMOS \* |
+| Age range | Medical (excluding EPSDT) | EPSDT portion | Cost PMPM = Medical Excluding EPSDT + EPSDT Portion | MCO's MMOS = Statewide MMOS \* MCO's Share |
 |---|---|---|---|---|
-| | | | EPSDT | MCO's |
-| | | | Portion | Share |
 | 16-20 | \$181.42 | \$2.50 | \$183.92 | 2500 |
 | 21-25 | 250.45 | - | \$250.45 | 1000 |
 
 \$202.93 Claim Cost PMPM Including EPSDT Before Waiver Approval
 
-90% Medical Loss Ratio 225.48 Expected MCO Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (Before Waiver Approval)
+90% Medical Loss Ratio
+
+225.48 Expected MCO Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (Before Waiver Approval)
 
 **After Waiver Approval**
 
-**Medical**
-
-Cost PMPM = MCO's
-
-| | Medical | MMOS = |
-|---|---|---|
-| Age range | EPSDT portion Excluding | Statewide |
-
-**(excluding EPSDT)**
-
-| | | | EPSDT + | MMOS \* |
+| Age range | Medical (excluding EPSDT) | EPSDT portion | Cost PMPM = Medical Excluding EPSDT + EPSDT Portion | MCO's MMOS = Statewide MMOS \* MCO's Share |
 |---|---|---|---|---|
-| | | | EPSDT | MCO's |
-| | | | Portion | Share |
 | 16-18 | \$172.35 | \$2.50 | \$174.85 | 1,800 |
 | 19-25 | 236.51 | - | \$236.51 | 1,700 |
 
 204.7991429 Claim Cost PMPM Including EPSDT Before Waiver Approval
 
-90% Medical Loss Ratio 227.55 Expected MCO Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (After Waiver Approval)
+90% Medical Loss Ratio
+
+227.55 Expected MCO Composite Cost PMPM = Claim Cost PMPM / Medical Loss Ratio (After Waiver Approval)
 
 ### Examiner Report
 

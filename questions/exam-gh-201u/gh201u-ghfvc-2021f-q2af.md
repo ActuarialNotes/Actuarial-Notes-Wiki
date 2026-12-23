@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Reinsurance
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dd6f6dcb92026d985214600c44b172294a7909e8cbf927cf1c0deae55c67c2d5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:efdf7f71d87cfa095321c70287344bccc98ea04ef420e4c7498bd50cd540fec6
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 56-58, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 77-80, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q5 and A5, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021f-q2af.md
@@ -94,7 +97,9 @@ Recommend which reinsurance coverage ABC should purchase from XYZ, if at all, in
 
 Full credit was given if candidates correctly calculated ABC's profits for 2018/2019/2020 under all three scenarios; No Reinsurance, 50% Quota Share Reinsurance, and Excess Loss Reinsurance and gave a justified recommendation. Partial credit was given if the candidate calculated sub-parts correctly and/or gave a weak justification.
 
-No Reinsurance 3-Yr Total Profit: \$580,000 50% Quota Share Reinsurance 3-Yr Total Profit: \$340,950
+No Reinsurance 3-Yr Total Profit: \$580,000
+
+50% Quota Share Reinsurance 3-Yr Total Profit: \$340,950
 
 Excess Loss Reinsurance 3-Yr Total Profit: \$409,446
 
@@ -124,7 +129,9 @@ Candidate gave a recommendation and a well thought out justification for their r
 
 **If originally recommended no reinsurance**
 
-Not changing: the total profit is still higher on the no reinsurance scenario, so not changing Changing: changing to new option because the profit was second highest and risk was significantly minimized
+Not changing: the total profit is still higher on the no reinsurance scenario, so not changing
+
+Changing: changing to new option because the profit was second highest and risk was significantly minimized
 
 **If originally recommended quota share**
 
@@ -134,7 +141,9 @@ Changing: much higher profits, still have reinsurance protection, and pay lower 
 
 **If originally recommended excess-of-loss**
 
-Not changing: greater protection in bad years, made more money when claims were worse Changing: higher average profits and lower premium such that ABC doesn't lose as significantly when the claims run very well
+Not changing: greater protection in bad years, made more money when claims were worse
+
+Changing: higher average profits and lower premium such that ABC doesn't lose as significantly when the claims run very well
 
 ### Examiner Report
 

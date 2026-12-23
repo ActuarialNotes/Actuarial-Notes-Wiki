@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/Statement+of+Actuarial+Opinion
 points: 6
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5996347d511a41581534a0b0f27d61e6f21d18948856c2711b76041ef8d203d9
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0acf8dfb4580068393a046e382eae0151d8f866c57c162ecdec500c49b56bd98
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 65-66, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 91-92, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfv-2022f-q2.md
 ---
@@ -27,6 +29,19 @@ verification:
 ## Part a (1 point)
 
 List the Academy qualifications required for issuing a Statement of Actuarial Opinion.
+
+### Explanation
+
+- Basic education
+- Experience
+- Continuing education
+- Actuary must document continuing education activities and attest to satisfying standards annually
+
+### Examiner Report
+
+The answer was simply the three components of AAA qualifications standards stated at the beginning of the article. Several candidates missed on this component. No points were awarded for merely stating that credentials were required as the question asked what goes into obtaining and maintaining these credentials
+
+## Part b (4 points)
 
 You are a consulting actuary who has been engaged by US-domiciled ABC Health Insurer to provide a Statement of Actuarial Opinion for the NAIC health annual statement as of December 31, 2021. You have been provided all of the data files and calculations used by the opining actuary in the prior year. As part of your initial effort, you have noted the following:
 
@@ -44,22 +59,26 @@ You are a consulting actuary who has been engaged by US-domiciled ABC Health Ins
 
 (vii) ABC has a closed line of business selling Individual Disability Insurance. Policies that are issue age rated and not subject to rate increases. The sum of claims and changes in reserves has exceeded premiums for each of the last 3 years. The only liabilities you have found for this line of business are unearned premiums, unpaid claim liabilities, claim adjustment expense liability, policy reserves, and claim reserves.
 
-### Explanation
-
-- Basic education
-- Experience
-- Continuing education
-- Actuary must document continuing education activities and attest to satisfying standards annually
-
-### Examiner Report
-
-The answer was simply the three components of AAA qualifications standards stated at the beginning of the article. Several candidates missed on this component. No points were awarded for merely stating that credentials were required as the question asked what goes into obtaining and maintaining these credentials
-
-## Part b (4 points)
-
 Assess whether any of the prescribed opinion statements have been violated for each of the items noted above. Justify your answer.
 
 ### Explanation
+
+- Violated 5. ABC changed reserve basis between years, and this has to be disclosed in the opinion a statement. Often times, the statement will be qualified in cases where the actuary is not involved in the prior year work or lacks knowledge on how it was done, or if it's a new item that did not exist in the prior year.
+- Violated 6. ABC must participate in the mandatory risk adjustment program. The strategy to attract healthy members will likely lead to risk score below the average of the market. Therefore, ABC needs to establish a liability for the risk adjustment payable amount.
+- Violated 3. Even though the individual line lacks credible, the two LOB are too different to be a good proxy for completion factors. Medicare Supplement has cost sharing features and demographics that cannot apply to the individual business without significant adjustments. It would be preferable to use other methods, such as loss ratio projection, or to acquire data from a more similar product.
+- Violated 1. According to ASOP, an asset adequacy analysis must be performed. There is considerable asset-liability mismatch risk with ABC's strategy that requires testing.
+- No violation. The changes are only applied to new issues
+- Violation of 4. ABC assumptions will likely lead to reserves that are too high, thus provisions that are not "good", especially for claims in later months of run-off.
+- Violated 6. Based on patterns of losses on a closed group where rate increases are not possible, a premium deficiency reserve (PDR) should be established. A gross premium valuation (GPV) has to be performed to determine the proper reserve amount.
+
+> [!note] Editor's note
+> In (iii), the reason given fits statement 2, appropriate actuarial assumptions, not statement 3, the requirements of the state.
+
+### Examiner Report
+
+Candidates did generally well on this question, but candidates generally struggled with some subpoints (mainly i and vi). On vi, candidates that declared that including PAD implicitly was correct for sufficient provisions, but that explanation on the reasoning should be required and that an explicit margin would be preferable got partial credits.
+
+A good answer clearly stated whether there was a violation or not, which prescribed statement was violated and an explanation as to why. Candidates would still get full marks even if they did not specify the correct prescribed statement that was violated if the rationale was good. Prescribed opinion statements are:
 
 1. The liabilities are in accordance with accepted actuarial standards...
 
@@ -72,20 +91,6 @@ Assess whether any of the prescribed opinion statements have been violated for e
 5. ... consistent with the preceding year-end...
 
 6. ... provision for all items which ought to be established...
-
-- Violated 5. ABC changed reserve basis between years, and this has to be disclosed in the opinion a statement. Often times, the statement will be qualified in cases where the actuary is not involved in the prior year work or lacks knowledge on how it was done, or if it's a new item that did not exist in the prior year.
-- Violated 6. ABC must participate in the mandatory risk adjustment program. The strategy to attract healthy members will likely lead to risk score below the average of the market. Therefore, ABC needs to establish a liability for the risk adjustment payable amount.
-- Violated 3. Even though the individual line lacks credible, the two LOB are too different to be a good proxy for completion factors. Medicare Supplement has cost sharing features and demographics that cannot apply to the individual business without significant adjustments. It would be preferable to use other methods, such as loss ratio projection, or to acquire data from a more similar product.
-- Violated 1. According to ASOP, an asset adequacy analysis must be performed. There is considerable asset-liability mismatch risk with ABC's strategy that requires testing.
-- No violation. The changes are only applied to new issues
-- Violation of 4. ABC assumptions will likely lead to reserves that are too high, thus provisions that are not "good", especially for claims in later months of run-off.
-- Violated 6. Based on patterns of losses on a closed group where rate increases are not possible, a premium deficiency reserve (PDR) should be established. A gross premium valuation (GPV) has to be performed to determine the proper reserve amount.
-
-### Examiner Report
-
-Candidates did generally well on this question, but candidates generally struggled with some subpoints (mainly i and vi). On vi, candidates that declared that including PAD implicitly was correct for sufficient provisions, but that explanation on the reasoning should be required and that an explicit margin would be preferable got partial credits.
-
-A good answer clearly stated whether there was a violation or not, which prescribed statement was violated and an explanation as to why. Candidates would still get full marks even if they did not specify the correct prescribed statement that was violated if the rationale was good. Prescribed opinion statements are:
 
 ## Part c (1 point)
 

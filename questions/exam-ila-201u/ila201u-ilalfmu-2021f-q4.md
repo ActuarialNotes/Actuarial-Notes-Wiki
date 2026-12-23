@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Life+Insurance+Company+Taxation
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:46002850b08d07b87633a7d82414792ecd9043baf17975f8db38e5ce0ad82e88
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fe35bf321cb7e18b6a7af29759956ae430d44749cb2a8674f3664735ab0b2912
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 125-126, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 188-192, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q4.md
 ---
@@ -33,7 +36,14 @@ QRS Life is a U.S. life insurance company. You are given the following informati
 
 - Projected values
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q4-1.png)
+| Year | Premium | Insurance In Force at Beginning of Year |
+|---|---|---|
+| 2022 | 15,000 | 1,500,000 |
+| 2023 | 14,700 | 1,470,000 |
+| 2024 | 14,400 | 1,440,000 |
+| 2025 | 14,100 | 1,410,000 |
+| ⋮ | ⋮ | ⋮ |
+| Total | 250,000 | 25,000,000 |
 
 - First year commission: 15% of premium
 - Renewal year commission: 3% of premium
@@ -114,15 +124,11 @@ Since QRS has more than 15 million of specified policy acquisition expenses each
 
 Calculations:
 
-Step 1: Calculate the amount capitalized in 2022: 9.2% x 2022 premium = 0.092 x
-
-15,000 = 1380.
+Step 1: Calculate the amount capitalized in 2022: 9.2% x 2022 premium = 0.092 x 15,000 = 1380.
 
 Step 2: For the amount capitalized in 2022, calculate the amount amortized in 2023. Since the premium was received in 2022, there will be a full year of amortization in 2023: (1380 / 15) = 92
 
-Step 3: Calculate the amount capitalized in 2023: 9.2% x 2023 premium = 0.092 x
-
-14,700 = 1352.40
+Step 3: Calculate the amount capitalized in 2023: 9.2% x 2023 premium = 0.092 x 14,700 = 1352.40
 
 Step 4: For the amount capitalized in 2023, calculate the amount amortized in 2023. Since the premium was received in 2023, there will be a half year of amortization: (1352.40 / 15)\*0.5 = 45.08
 

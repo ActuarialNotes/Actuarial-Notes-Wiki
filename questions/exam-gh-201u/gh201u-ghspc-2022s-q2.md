@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:89f24119fe94e2e1ae163fba046fed5b0730b2b9e6cdb69b51917648780bd1a9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:37017d8275efb4914b78b4f199eff76c9164d47a2bd2d41723a7b024978fee22
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 106-107, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 153-156, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO3 Q13 and A13, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghspc-2022s-q2.md
@@ -149,9 +152,9 @@ Calculate the required increase in risk to achieve an \$800 marginal impact of R
 
 ### Explanation
 
-RBC After Covariance Before Operational Risk = H0 + {H$1^{2}$ + H$2^{2}$ + H$3^{2}$ + H$4^{2}$}${}^{1/2}$
+RBC After Covariance Before Operational Risk = $H_{0} + \{H_{1}^{2} + H_{2}^{2} + H_{3}^{2} + H_{4}^{2}\}^{1/2}$
 
-RBCAC Before Operational Risk = 0 + ($40^{2}$ + $100^{2}$ + $25^{2}$ + $30^{2}$$)^{1/2}$ = 115
+RBCAC Before Operational Risk = $0 + (40^{2} + 100^{2} + 25^{2} + 30^{2})^{1/2}$ = 115
 
 The \$800 marginal impact is a multiplicative factor of 8 (800/100) on the RBC components added to the original component amount
 
@@ -163,7 +166,7 @@ H3: 25 + (25 \* 8) = \$225
 
 H4: 30 + (30 \* 8) = \$270
 
-RBCAC Before Operational Risk = 0 + (\$$360^{2}$ + \$$900^{2}$ + \$$225^{2}$ + \$$270^{2}$$)^{1/2}$ = \$1,031
+RBCAC Before Operational Risk = $0 + (360^{2} + 900^{2} + 225^{2} + 270^{2})^{1/2}$ = \$1,031
 
 Increase in RBC = \$1,031 – \$115 = \$916
 

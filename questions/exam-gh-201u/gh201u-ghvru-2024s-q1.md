@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Data+Quality
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9bd28a17a665c400a580655ff76ebdb22e92cf5873115dee5aad99f016abacf9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ead98d997936169eb998a5ef23744f66375016e01c6fc4d7c927b90d71d2d796
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 35-36, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 48-51, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO1 Q14 and A14, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q1.md
@@ -32,6 +35,8 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 ## Part a (3 points)
 
 a. Describe four ways you could set a monthly Incurred But Not Reported (IBNR) reserve estimate for small group hospital claims, including the data needed to use each approach.
+
+b. Propose a ranking of the four methodologies listed in part (a) (i), with #1 being the best and #4 being the worst in terms of methodologies to use when setting the small group IBNR reserve for hospital claims. Justify your answer.
 
 ### Explanation
 
@@ -74,8 +79,6 @@ This question aimed to test candidates on Incurred But Not Reported reserving, i
 Majority of candidates were able to name four ways to set up Incurred But Not Reported (IBNR) reserves and ranking them, however, candidates whom identified reserving techniques suitable for IBNR and also specifically highlighted data requirements were able to get full marks. Model solution incorporates acceptable methods, however, other methods were also acceptable given that they were described, including the data needed, and ranked with justification. Candidates were required to include subtraction of paid claims to date in order to receive full marks.
 
 ## Part b (3 points)
-
-b. Propose a ranking of the four methodologies listed in part (a) (i), with #1 being the best and #4 being the worst in terms of methodologies to use when setting the small group IBNR reserve for hospital claims. Justify your answer.
 
 In the Excel spreadsheet, you are provided information on the hospital claims as well as your intern's IBNR reserve estimate of \$29,330,000 as of 6/30/20X2.
 
@@ -126,6 +129,16 @@ c. 9-month average completion ratios
 ### Explanation
 
 The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO1 A14*.
+
+Its results as of 8/1/20X2:
+
+| | 3-month average | 6-month average | 9-month average |
+|---|---|---|---|
+| Completion factor, 0 months of run-out | 0.171 | 0.158 | 0.152 |
+| Completion factor, 1 month | 0.566 | 0.536 | 0.524 |
+| Completion factor, 2 months | 0.741 | 0.714 | 0.704 |
+| Completion factor, 3 months | 0.840 | 0.817 | 0.804 |
+| Unpaid claim liability | \$1,133,159,387 | \$1,291,548,662 | \$1,368,079,682 |
 
 ### Examiner Report
 

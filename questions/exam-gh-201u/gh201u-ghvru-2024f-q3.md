@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/GAAP
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:36d17e41f69f0c67d03c37605403ecd22472a0c70fd06ac531859f3727d50ae0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7e25c5385f6a9c3185a410083d9e6d1759ba901b3a9f75ba33f8011ee90ff656
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 83-84, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 119-121, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q19, Q19 Data and A19, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024f-q3.md
@@ -34,10 +37,8 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 Explain how each party uses different types of XYZ's financial statements by completing the table below.
 
-| Party | Type(s) of financial | How party uses XYZ's financial statements |
+| Party | Type(s) of financial statement(s) typically reviewed | How party uses XYZ's financial statements |
 |---|---|---|
-| | statement(s) typically | |
-| | reviewed | |
 | Management | | |
 | Shareholders/Investors | | |
 | Creditors | | |
@@ -45,10 +46,8 @@ Explain how each party uses different types of XYZ's financial statements by com
 
 ### Explanation
 
-| Party | Type(s) of financial | How party uses XYZ's financial statements |
+| Party | Type(s) of financial statement(s) typically reviewed | How party uses XYZ's financial statements |
 |---|---|---|
-| | statement(s) typically | |
-| | reviewed | |
 | Management | Internal financial reporting is typically based on GAAP. | Used to evaluate and communicate XYZ"s overall performance. Used to compare actual to expected financial performance. |
 | Shareholders/Investors | GAAP based financial reporting required by the SEC such as the 10-K and 10-Q | Use financial statements to model performance directly, which, when compared to XYZ's stock price, may indicate whether to buy or sell XYZ's stock |
 | Creditors | GAAP based financial reporting required by the SEC such as the 10-K and 10-Q | Use financial statements to evaluate XYZ's solvency to ensure that XYZ will be able to repay any loans. |
@@ -76,7 +75,23 @@ Show your work.
 
 From the SOA's solutions workbook, tab *LO2 A19*:
 
-b) · Fully-insured loss ratio · 83.6% · 83.7%
+| | CY 20X1 | CY 20X2 |
+|---|---|---|
+| Fully insured Revenue | \$573,542,924 | \$561,109,342 |
+| ASO revenue | \$54,289,051 | \$64,546,611 |
+| Total Revenue | \$627,831,975 | \$625,655,954 |
+| Fully insured Claims | \$479,481,884 | \$469,648,520 |
+| Fully insured expenses | \$69,398,694 | \$66,210,902 |
+| ASO expenses | \$52,062,427 | \$60,419,049 |
+| Total Claims & Expenses | \$600,943,006 | \$596,278,471 |
+| Operating Income | \$26,888,969 | \$29,377,483 |
+| Taxes | \$4,840,014 | \$5,287,947 |
+| Net Income | \$22,048,955 | \$24,089,536 |
+| Net Profit Margin | 3.51% | 3.85% |
+| Total Assets | \$241,854,086 | \$264,441,672 |
+| ROA | 9.12% | 9.11% |
+| Total Equity | \$128,542,458 | \$149,942,836 |
+| ROE | 17.15% | 16.07% |
 
 ### Examiner Report
 
@@ -112,7 +127,32 @@ Calculate the impact of each expansion initiative on XYZ's Net Profit Margin and
 
 From the SOA's solutions workbook, tab *LO2 A19*:
 
-d) · Fully-insured enrollment as % of total · 72% · 68%
+Baseline projection to CY 20X4, before either initiative:
+
+| | CY 20X2 | Trend for 2 years | CY 20X4 |
+|---|---|---|---|
+| Total revenue | \$625,655,954 | 1.04 ^ 2 | \$676,709,480 |
+| Net profit | \$24,089,536 | 1.06 ^ 2 | \$27,067,002 |
+| Total assets | \$264,441,672 | 1.025 ^ 2 | \$277,829,032 |
+| Net Profit Margin | | | 4.00% |
+| Return on Assets | | | 9.74% |
+
+With each initiative:
+
+| | Fully-insured initiative | ASO initiative |
+|---|---|---|
+| Added revenue | \$10,000,000 | \$3,000,000 |
+| Added operating income | \$1,200,000 | \$240,000 |
+| Taxes (18%) | \$216,000 | \$43,200 |
+| Added net income | \$984,000 | \$196,800 |
+| Added assets | \$850,000 | \$75,000 |
+| Total revenue, 20X4 | \$686,709,480 | \$679,709,480 |
+| Total net income, 20X4 | \$28,051,002 | \$27,263,802 |
+| Total assets, 20X4 | \$278,679,032 | \$277,904,032 |
+| Net Profit Margin | 4.08% | 4.01% |
+| Impact on Net Profit Margin | 0.09% | 0.01% |
+| Return on Assets | 10.07% | 9.81% |
+| Impact on Return on Assets | 0.32% | 0.07% |
 
 ### Examiner Report
 

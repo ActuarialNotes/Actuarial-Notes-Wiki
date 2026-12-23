@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Principles-Based+Reserving
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d8da0ab244eb0e263900f120d0f96f8452195aa68bb9b297c895639d9e0ae53a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:51b39f31cdb39cadac19a267758a5db9807dd35990eb4694765abead2eff04cb
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 149-150, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 224-227, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021s-q3.md
@@ -29,9 +32,10 @@ With respect to Principle Based Reserve (PBR) calculations:
 
 You are given the following model output for a block of life insurance as of the valuation date:
 
-| | | | | PV With Margins | | | | | PV With No Margins | | | | Reinsurance |
+The first Benefits to Expenses columns are the PV With Margins; the second are the PV With No Margins.
+
+| Scenario | NPR | COI | Due & Deferred Premium Asset | With margins: Benefits | Premiums | Taxes | Expenses | Reinsurance Reserve Credit (with Margins) | With no margins: Benefits | Premiums | Taxes | Expenses | Reinsurance Reserve Credit (without Margins) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Scenario | Due & Deferred Premium NPR COI Asset | | | Benefits Premiums Taxes Expenses | | | | Reinsurance Reserve Credit (with Margins) | Expens Benefits Premiums Taxes es | | | | Reserve Credit (without Margins) |
 | 1 | 310 | 70 | 45 | 800 | 200 | -57 | 150 | 480 | 760 | 202 | -51 | 143 | 456 |
 | 2 | 310 | 70 | 45 | 828 | 200 | -59 | 151 | 497 | 787 | 202 | -54 | 144 | 472 |
 | 3 | 310 | 70 | 45 | 882 | 204 | -63 | 151 | 529 | 838 | 206 | -57 | 144 | 503 |
@@ -60,35 +64,6 @@ You are given the following model output for a block of life insurance as of the
 
 ### Explanation
 
-| | | | | PV With Margins | | | | | PV With No Margins | | | | Reinsurance |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Scenario | Due & Deferred Premium NPR COI Asset | | | Benefits Premiums Taxes Expenses | | | | Reinsurance Reserve Credit (with Margins) | Expens Benefits Premiums Taxes es | | | | Reserve Credit (without Margins) |
-| 1 | 310 | 70 | 45 | 800 | 200 | -57 | 150 | 480 | 760 | 202 | -51 | 143 | 456 |
-| 2 | 310 | 70 | 45 | 828 | 200 | -59 | 151 | 497 | 787 | 202 | -54 | 144 | 472 |
-| 3 | 310 | 70 | 45 | 882 | 204 | -63 | 151 | 529 | 838 | 206 | -57 | 144 | 503 |
-| 4 | 310 | 70 | 45 | 824 | 202 | -59 | 152 | 494 | 782 | 204 | -53 | 144 | 469 |
-| 5 | 310 | 70 | 45 | 843 | 203 | -60 | 153 | 506 | 801 | 205 | -55 | 145 | 480 |
-| 6 | 310 | 70 | 45 | 802 | 200 | -57 | 152 | 481 | 762 | 202 | -52 | 144 | 457 |
-| 7 | 310 | 70 | 45 | 854 | 202 | -61 | 150 | 513 | 812 | 204 | -55 | 143 | 487 |
-| 8 | 310 | 70 | 45 | 869 | 200 | -63 | 151 | 521 | 825 | 202 | -57 | 144 | 495 |
-| 9 | 310 | 70 | 45 | 836 | 204 | -59 | 152 | 502 | 794 | 206 | -54 | 145 | 477 |
-| 10 | 310 | 70 | 45 | 854 | 200 | -61 | 151 | 512 | 811 | 202 | -56 | 143 | 487 |
-| 11 | 310 | 70 | 45 | 840 | 200 | -60 | 152 | 504 | 798 | 202 | -55 | 145 | 479 |
-| 12 | 310 | 70 | 45 | 847 | 202 | -61 | 152 | 508 | 804 | 204 | -55 | 145 | 483 |
-| 13 | 310 | 70 | 45 | 870 | 201 | -63 | 151 | 522 | 826 | 203 | -57 | 143 | 496 |
-| 14 | 310 | 70 | 45 | 854 | 203 | -61 | 152 | 512 | 811 | 205 | -55 | 144 | 487 |
-| 15 | 310 | 70 | 45 | 802 | 202 | -57 | 153 | 481 | 761 | 204 | -52 | 145 | 457 |
-| 16 | 310 | 70 | 45 | 861 | 200 | -62 | 152 | 517 | 818 | 202 | -57 | 144 | 491 |
-| Baseline | 310 | 70 | 45 | 836 | 204 | -59 | 152 | 502 | 794 | 206 | -54 | 145 | 477 |
-| Deterministic | 310 | 70 | 45 | 847 | 202 | -61 | 152 | 508 | 804 | 204 | -55 | 145 | 483 |
-| CTE70 | | | | 861 | 203 | -62 | 152 | 517 | 818 | 205 | -56 | 145 | 491 |
-| CTE90 | | | | 873 | 204 | -63 | 153 | 524 | 829 | 206 | -57 | 145 | 498 |
-| CTE95 | | | | 880 | 204 | -63 | 153 | 528 | 836 | 206 | -58 | 145 | 502 |
-
-(i)
-
-(ii)
-
 (i) Stochastic Exclusion Ratio (SER) Test is passed, if
 
 (b - a) / c &lt; 6%
@@ -104,36 +79,21 @@ c = PV benefits net of reinsurance = 318
 | Scenario | PV without margin Benefits | Premiums | Expenses | RI reserve credit | Adjusted DR = PV(Benefits) + PV(Expense) - PV(Premium) - PV(Reinsurance Credit) without margin |
 |---|---|---|---|---|---|
 | 1 | 760 | 202 | 143 | 456 | 245 |
-| 2 | 787 | 202 | 144 | 472 | |
-| 3 | 838 | 206 | 144 | 503 | |
-| 4 | 782 | 204 | 144 | 469 | |
-| 5 | 801 | 205 | 145 | 480 | |
-| 6 | 762 | 202 | 144 | 457 | |
-| 7 | 812 | 204 | 143 | 487 | |
-| 8 | 825 | 202 | 144 | 495 | |
-| 9 | 794 | 206 | 145 | 477 | |
-| 10 | 811 | 202 | 143 | 487 | |
-| 11 | 798 | 202 | 145 | 479 | |
-| 12 | 804 | 204 | 145 | 483 | |
-| 13 | 826 | 203 | 143 | 496 | |
-| 14 | 811 | 205 | 144 | 487 | |
-| 15 | 761 | 204 | 145 | 457 | |
-| 16 | 818 | 202 | 144 | 491 | |
-| | | | | | 256 |
-| | | | | | 273 |
-| | | | | | 253 |
-| | | | | | 261 |
-| | | | | | 247 |
-| | | | | | 264 |
-| | | | | | 271 |
-| | | | | | 257 |
-| | | | | | 266 |
-| | | | | | 261 |
-| | | | | | 262 |
-| | | | | | 271 |
-| | | | | | 264 |
-| | | | | | 245 |
-| | | | | | 270 |
+| 2 | 787 | 202 | 144 | 472 | 256 |
+| 3 | 838 | 206 | 144 | 503 | 273 |
+| 4 | 782 | 204 | 144 | 469 | 253 |
+| 5 | 801 | 205 | 145 | 480 | 261 |
+| 6 | 762 | 202 | 144 | 457 | 247 |
+| 7 | 812 | 204 | 143 | 487 | 264 |
+| 8 | 825 | 202 | 144 | 495 | 271 |
+| 9 | 794 | 206 | 145 | 477 | 257 |
+| 10 | 811 | 202 | 143 | 487 | 266 |
+| 11 | 798 | 202 | 145 | 479 | 261 |
+| 12 | 804 | 204 | 145 | 483 | 262 |
+| 13 | 826 | 203 | 143 | 496 | 271 |
+| 14 | 811 | 205 | 144 | 487 | 264 |
+| 15 | 761 | 204 | 145 | 457 | 245 |
+| 16 | 818 | 202 | 144 | 491 | 270 |
 | Max | | | | | 273 |
 | Baseline | 794 | 206 | 145 | 477 | 257 |
 | Deterministic | 804 | 204 | 145 | 483 | 262 |
@@ -189,10 +149,9 @@ The company specific mortality experience could be reflected in the x-factors.
 
 VM 31 requires the following considerations be disclosed:
 
-\* Grading decisions from experience to industry tables
-
-\* Details on Mortality Segmenting Decisions, with evidence that mortality is not lower
-
-\* Justification of any adjustments to company experience \* Details on Source of Data when company experience not used \* Details on margins assumed for company mortality
-
-\* Pre PBR Disclosure is not as extensive, although details are included in Exhibit 5
+- Grading decisions from experience to industry tables
+- Details on Mortality Segmenting Decisions, with evidence that mortality is not lower
+- Justification of any adjustments to company experience
+- Details on Source of Data when company experience not used
+- Details on margins assumed for company mortality
+- Pre PBR Disclosure is not as extensive, although details are included in Exhibit 5

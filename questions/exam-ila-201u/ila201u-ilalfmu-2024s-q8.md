@@ -10,20 +10,25 @@ year: 2024
 session: Spring
 wiki_link:
   - Concepts/Embedded+Value
-points: 7
+points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5d2a8ade31c6ca2d02decd137da5e3c0359f20c5477ca50fb4099b28dfb22530
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e3096ed1e2d6d34d3f4ff667f47e2ef38bae0fa290e3fa0993d80883f6d4bbf4
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 37-39, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 58-62, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024s-q8.md
 ---
 
 CWY Asset Management is acquiring ELF Insurance Company
+
+*Part (a)(ii) is no longer on this exam and left out.*
 
 ## Part a (2 points)
 
@@ -45,11 +50,6 @@ You are given:
 - Select companies with the same or similar regulatory, accounting and tax rules.
 - The peer group should sell in the company's core or dominant segments
 - Analyze companies that are similar performers in the same LOB
-
-(ii) Range of appraisal value
-
-- Lower end of range 1000 X 1.1 X (1 + 0.15) = 1,265
-- Upper end of range 1000 X 1.8 X (1 + 0.15) = 2,070
 
 ### Examiner Report
 
@@ -109,18 +109,17 @@ Book Profit = After Tax Stat Income – int on required capital on after tax bas
 
 Yearly Values
 
-| Revenue | 638 | 581 | 525 | 468 | 412 |
+| | 12/2024 | 12/2025 | 12/2026 | 12/2027 | 12/2028 |
 |---|---|---|---|---|---|
+| Revenue | 638 | 581 | 525 | 468 | 412 |
 | Benefits/Exp | 210 | 209 | 208 | 207 | (1,294) |
 | Pre tax Stat | 428 | 372 | 317 | 261 | 1,706 |
 | Tax | 90 | 78 | 67 | 55 | 358 |
 | After tax Stat | 338 | 294 | 250 | 206 | 1,347 |
+| Req Capital Charge | 14 | 14 | 13 | 13 | 12 |
+| Book Profit | 324 | 280 | 237 | 194 | 1,335 |
 
 Req Capital Charge = Required Capital X Earned Rate X (1-Tax Rate)
-
-= 14 14 13 13 12
-
-Book Profit 324 280 237 194 1,335
 
 (ii)
 
@@ -128,13 +127,17 @@ Cost of Capital Rate = 10% - 6% X (1 – 0.21) = 5.26%
 
 Cost of Capital = Required Capital (t-1) X (Discount Rate – Investment Return)
 
-= 15.78 15.25 14.73 14.20 13.68
+= 15.78, 15.25, 14.73, 14.20, 13.68
 
 (iii)
 
 IBV = PV Book Profit – PV Cost Of Capital using 10% rate
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2024s-q8-1.png)
+| | 12/2023 | 12/2024 | 12/2025 | 12/2026 | 12/2027 |
+|---|---|---|---|---|---|
+| PV Book Profit | 1,665 | 1,508 | 1,378 | 1,279 | 1,214 |
+| PV COC | 56 | 46 | 35 | 24 | 12 |
+| IBV | 1,609 | 1,462 | 1,343 | 1,255 | 1,201 |
 
 (iv) Embedded Value
 
@@ -144,13 +147,16 @@ ANW = Req Capital + Free Surplus
 
 ANW = Required Capital in all years as Free Surplus is always zero.
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2024s-q8-2.png)
+| | 12/2023 | 12/2024 | 12/2025 | 12/2026 | 12/2027 |
+|---|---|---|---|---|---|
+| ANW | 300 | 290 | 280 | 270 | 260 |
+| EV | 1,909 | 1,752 | 1,623 | 1,525 | 1,461 |
 
 ### Examiner Report
 
 Many candidates did not properly handle the change in the statutory reserve in the presentation of income or take into account federal income taxes. Most candidates also missed the adjustment for interest on required capital in the book profit calculation.
 
-## Part c
+## Part c (2 points)
 
 Critique the following statements. Justify your answers.
 

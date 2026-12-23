@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/Principles-Based+Reserving
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a6926bc67a7d60696d6e3ac0f55bc19c60caf607286e7d31b24be0a6db8ccdf2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7714fcf56f0b20f60231ac8c801ab3e76d94d8b2c64a9b91cb32382b1d69669b
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 110-111, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 162-166, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+    - "NAIC, Valuation Manual, 2022 Edition, VM-20 Section 6 (pp. 20-21 to 20-26) and VM-21 Sections 6 and 12 (pp. 21-30 to 21-39, 21-76 and 21-77), sha256:803e9c23ae8a26abf8bdfda8452cb7bedbd223bc6ad90454d6cff7bea19e0023 — https://content.naic.org/sites/default/files/pbr_data_valuation_manual_2022_edition.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2022s-q8.md
@@ -100,6 +104,9 @@ Example: Policy ID 2: 840,000 X 16% = 133,365
 Step 4: Reserve is the greater of CTE Allocated + Standard Scenario, or the Cash Value
 
 Example: Policy ID 2: Greater of 292,658 or 135,365 + 301,438 = 428,023
+
+> [!note] Editor's note
+> In the Step 3 example, $840{,}000 \times 8{,}780 / 54{,}484$ is 135,365, as in the table, not 133,365. Two steps also differ from VM-21. In Step 4, the allocated amount is added to the cash value, as the table does: $292{,}658 + 135{,}365 = 428{,}023$ for policy 2, not to the standard projection amount. In Step 3, VM-21 (section 12) allocates only the part of the aggregate reserve above the total cash value, not the whole of it. The cash values here add to 1,314,709, which is already more than 840,000, so there would be nothing to allocate.
 
 ### Examiner Report
 

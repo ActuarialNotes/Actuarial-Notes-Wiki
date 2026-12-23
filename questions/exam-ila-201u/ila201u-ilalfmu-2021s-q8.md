@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Capital+Adequacy
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9fb764f1146583c80fc7061f03bc539f3c6a05f1435c813593d81654d96f8203
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:14babcc0979739453767e50f3c58cc047e902736139412185b0abf518baf3a8f
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 158-160, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 241-245, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021s-q8.md
@@ -80,7 +83,9 @@ Potential positive outcomes:
 - Fewer insolvencies
 - Increased consumer confidence in the insurance industry
 - Increased investor confidence in the insurance industry
-- Potential negative outcomes:
+
+Potential negative outcomes:
+
 - Higher costs or reduced benefits for consumers
 - Inefficient use of capital
 - Unwarranted company and regulatory actions
@@ -102,9 +107,7 @@ You are given the following RBC information for MSP (in millions):
 | Amount of insurance inforce for ordinary life | 7,500 |
 | Reserves for ordinary life | 500 |
 | Reserves for annuity contracts with a market value adjustment | 200 |
-
 | Reserves for annuity contracts with a book value withdrawal and no surrender charge | 100 |
-|---|---|
 | Business Risk | 10 |
 | Total Adjusted Capital (TAC) | 40 |
 | Policy loans | 0 |
@@ -113,24 +116,24 @@ Authorized Control Level (ACL) RBC formula:
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021s-q8-1.png)
 
-| Insurance Risk Net Amount at Risk | RBC Factor |
+| Insurance Risk: Net Amount at Risk | RBC Factor |
 |---|---|
 | First 500 million | 0.0023 |
 | Next 4,500 million | 0.0015 |
 | Next 20,000 million | 0.0012 |
 | Over 25,000 million | 0.0009 |
 
-| Interest Rate Risk Risk Category | RBC Factor |
+| Interest Rate Risk: Risk Category | RBC Factor |
 |---|---|
 | Low | 0.0077 |
 | Medium | 0.0154 |
 | High | 0.0308 |
 
-### Explanation
-
 (i) Calculate the ACL RBC for MSP. Show all work.
 
 (ii) Describe the regulatory action triggered by MSP's RBC ratio. Show all work.
+
+### Explanation
 
 (i) C0 = Asset Risk Affiliated = 2 million
 
@@ -148,7 +151,13 @@ C2 = Insurance Risk =
 
 MIN [ 500 million, NAR] x 0.0023 +
 
-MAX [0, MIN (4,500 million, NAR - 500 million)] x 0.0015 + MAX [0, MIN (20,000 million, NAR - 5,000 million)] x 0.0012 + MAX [0, NAR - 25,000 million] x 0.0009 = (500 x 0.0023) + (4,500 x 0.0015) + (2,000 x 0.0012) + (0 x 0.0009) = 10.3 million
+MAX [0, MIN (4,500 million, NAR - 500 million)] x 0.0015 +
+
+MAX [0, MIN (20,000 million, NAR - 5,000 million)] x 0.0012 +
+
+MAX [0, NAR - 25,000 million] x 0.0009
+
+= (500 x 0.0023) + (4,500 x 0.0015) + (2,000 x 0.0012) + (0 x 0.0009) = 10.3 million
 
 Low Risk Reserves =
 

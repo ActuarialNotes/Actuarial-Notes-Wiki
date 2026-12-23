@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Seasonality
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2518d626e01f58a74f79000779cfc76cd9375de35c643b4a3b43a993312c66a2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0a39d9a1f98c28e567c4b104476a5a23f6316c688bb5e9a89ed29525f49fed66
+  sources:
+    - "Exam GH 201-U curated past exam questions, p. 4, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 3-4, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfva-2020f-q1.md
@@ -80,9 +82,13 @@ Another client inquired about the use of stochastic reserve methods.
 
 ### Explanation
 
-(i) Monte Carlo Sampling and Simulation: Significant practical value when trying to combine results from any of the other stochastic models
+(i)
 
-Parametric Distribution –Works best when the process being modeled is stationary over time Ordinary Least Squares Regression: Used when we want to investigate the effects of specific explanatory variables, such as time or seasonality.
+Monte Carlo Sampling and Simulation: Significant practical value when trying to combine results from any of the other stochastic models
+
+Parametric Distribution –Works best when the process being modeled is stationary over time
+
+Ordinary Least Squares Regression: Used when we want to investigate the effects of specific explanatory variables, such as time or seasonality.
 
 Generalized Linear Models: Best to use when a dependent variable is either bounded or not normally distributed
 

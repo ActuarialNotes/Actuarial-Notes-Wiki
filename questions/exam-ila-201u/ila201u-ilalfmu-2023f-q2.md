@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Reserve
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fb769b258785855c1427019f72df186bde1c4167003f3a5007d20aa34e937844
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:94a63581e8e5b70062ee2d4204767c51c8b632614d30570f6768bb725fbc42c1
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 43-44, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 68-71, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2023f-q2.md
@@ -95,9 +98,7 @@ Step 3: Calculate Guaranteed Value Death Benefits (n) = Mortality \* Guaranteed 
 
 Step 4: Calculate Guaranteed Value Surrender Benefits (n) = Lapse \* Guaranteed Value at end of year (n) \* (1 - Mortality).
 
-Step 5: Calculate Excess Benefits (n) = Index AV Death Benefits (n) + Index AV Surrender
-
-Benefits (n) - Guaranteed Value Death Benefits (n) - Guaranteed Value Surrender Benefits (n).
+Step 5: Calculate Excess Benefits (n) = Index AV Death Benefits (n) + Index AV Surrender Benefits (n) - Guaranteed Value Death Benefits (n) - Guaranteed Value Surrender Benefits (n).
 
 Step 6: Calculate VED (n) = NPV (Discount Rate, Future Excess Benefits).
 
@@ -115,17 +116,14 @@ Step 10: GAAP Reserve (n) = Value of Host Contract (n) + VED (n)
 
 Below is a table of all the values for each step with the final answer highlighted in yellow.
 
-**Step 1 Step 2 Step 3 Step 4 Step 5 Step 6 Step 7 Step 8 Step 9 Step 10**
-
-| Year | Index Account Value Death Benefits | Index Account Value Surrender Benefits | Guaranteed Value Death Benefits | Guaranteed Value Surrender Benefits | Excess Benefits | Value of Embedded Derivative | Host Cash Flow | Host Contract Interest Rate | Value of Host Contract | GAAP Reserve |
+| Year | Step 1: Index Account Value Death Benefits | Step 2: Index Account Value Surrender Benefits | Step 3: Guaranteed Value Death Benefits | Step 4: Guaranteed Value Surrender Benefits | Step 5: Excess Benefits | Step 6: Value of Embedded Derivative | Step 7: Host Cash Flow | Step 8: Host Contract Interest Rate | Step 9: Value of Host Contract | Step 10: GAAP Reserve |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | | | | | | 27,377 | 72,623 | 10.59% | 72,623 | 100,000 |
 | 1 | 1,031 | 5,101 | 1,005 | 4,975 | 152 | 28,183 | (5,980) | | 74,335 | 102,518 |
 | 2 | 1,062 | 5,258 | 1,010 | 5,000 | 310 | 28,859 | (6,010) | | 76,198 | 105,057 |
 | 3 | 1,095 | 5,418 | 1,015 | 5,025 | 473 | 29,396 | (6,040) | | 78,228 | 107,624 |
 | 4 | 1,128 | 5,584 | 1,020 | 5,050 | 642 | 29,782 | (6,070) | | 80,443 | 110,225 |
-| 5 | 1,163 | 5,755 | 1,025 | 5,075 | 818 | 30,007 | (6,100) | | 82,863 | |
-| | | | | | | | | | | 112,869 |
+| 5 | 1,163 | 5,755 | 1,025 | 5,075 | 818 | 30,007 | (6,100) | | 82,863 | 112,869 |
 | 6 | 1,198 | 5,931 | 1,030 | 5,100 | 999 | 30,058 | (6,131) | | 85,508 | 115,566 |
 | 7 | 1,235 | 6,113 | 1,036 | 5,126 | 1,186 | 29,924 | (6,161) | | 88,402 | 118,326 |
 | 8 | 1,273 | 6,300 | 1,041 | 5,151 | 1,380 | 29,591 | (6,192) | | 91,573 | 121,164 |

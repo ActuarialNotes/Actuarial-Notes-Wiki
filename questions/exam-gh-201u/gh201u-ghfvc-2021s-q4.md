@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Reserve
 points: 14
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:78740cf787b46e7e7cde51cc4936c25d5b170e8e4b3cddbc3259da28b2207057
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4c81c7c72858b5f401b81cea3678cda928b13eec6127867a4d2b483b6bf9a8f1
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 51-52, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 70-74, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q3 and A3, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021s-q4.md
@@ -32,6 +35,8 @@ Under the SR product, Royale Health takes responsibility for any claims risk. Ho
 
 - If an employer's loss ratio for a policy year falls below a "floor" of X%, the employer receives a refund from Royale Health at the end of that year to bring the loss ratio back up to X%.
 - If an employer's loss ratio for a policy year exceeds a "ceiling" of Y%, any potential refund for the following year is applied to the prior year's loss ratio to bring it back down to Y%. Any remaining refund is then distributed to the employer.
+
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO2 Q3*.
 
 ## Part a (2 points)
 
@@ -85,26 +90,12 @@ Calculate the refund that Royale Health owes to its clients on 12/31/2019 for ca
 
 | (\$ in thousands) | Client A | Client B | Client C | Client D | Client E |
 |---|---|---|---|---|---|
-| Contract | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 |
-
-**Effective Date 2018 Annual \$1,000 \$1,500 \$2,000 \$2,500 \$3,000**
-
-**Earned Premium**
-
-**2019 Annual \$1,200 \$1,700 \$2,200 \$2,700 \$3,200**
-
-**Earned Premium**
-
-**2020 Annual \$1,400 \$1,900 \$2,400 \$2,900 \$3,400**
-
-**Earned Premium**
-
-**Insurer's Expected 85% 85% 85% 95% 80%**
-
-**Annual Loss Ratio**
-
+| Contract Effective Date | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 |
+| 2018 Annual Earned Premium | \$1,000 | \$1,500 | \$2,000 | \$2,500 | \$3,000 |
+| 2019 Annual Earned Premium | \$1,200 | \$1,700 | \$2,200 | \$2,700 | \$3,200 |
+| 2020 Annual Earned Premium | \$1,400 | \$1,900 | \$2,400 | \$2,900 | \$3,400 |
+| Insurer's Expected Annual Loss Ratio | 85% | 85% | 85% | 95% | 80% |
 | Loss Ratio Floor | 80% | 80% | 80% | 90% | 75% |
-|---|---|---|---|---|---|
 | Loss Ratio Ceiling | 90% | 90% | 90% | 100% | 85% |
 | Claims: | | | | | |
 | 1Q'18 | \$215 | \$300 | \$1,000 | \$750 | \$800 |
@@ -126,7 +117,9 @@ Calculate the refund that Royale Health owes to its clients on 12/31/2019 for ca
 | 2019 Surplus: | \$0 | \$260 | \$760 | \$30 | \$0 |
 | 2019 Deficit: | \$0 | \$0 | \$0 | \$0 | \$1,280 |
 
-Net Surplus to Clients \$0 \$260 \$60 \$0 \$0 \$320 in Dec 2019:
+| | Client A | Client B | Client C | Client D | Client E | Total |
+|---|---|---|---|---|---|---|
+| Net Surplus to Clients in Dec 2019: | \$0 | \$260 | \$60 | \$0 | \$0 | \$320 |
 
 ### Examiner Report
 
@@ -166,35 +159,12 @@ Show your work.
 
 | (\$ in thousands) | Client A | Client B | Client C | Client D | Client E |
 |---|---|---|---|---|---|
-| Contract | | | | | |
-| | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 |
-
-**Effective Date 2018 Annual**
-
-\$1,000 \$1,500 \$2,000 \$2,500 \$3,000
-
-**Earned Premium**
-
-**2019 Annual**
-
-\$1,200 \$1,700 \$2,200 \$2,700 \$3,200
-
-**Earned Premium**
-
-**2020 Annual**
-
-\$1,400 \$1,900 \$2,400 \$2,900 \$3,400
-
-**Earned Premium**
-
-**Insurer's Expected**
-
-85% 85% 85% 95% 80%
-
-**Annual Loss Ratio**
-
+| Contract Effective Date | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 | 1/1/2018 |
+| 2018 Annual Earned Premium | \$1,000 | \$1,500 | \$2,000 | \$2,500 | \$3,000 |
+| 2019 Annual Earned Premium | \$1,200 | \$1,700 | \$2,200 | \$2,700 | \$3,200 |
+| 2020 Annual Earned Premium | \$1,400 | \$1,900 | \$2,400 | \$2,900 | \$3,400 |
+| Insurer's Expected Annual Loss Ratio | 85% | 85% | 85% | 95% | 80% |
 | Loss Ratio Floor | 80% | 80% | 80% | 90% | 75% |
-|---|---|---|---|---|---|
 | Loss Ratio Ceiling | 90% | 90% | 90% | 100% | 85% |
 | Claims: | | | | | |
 | 1Q'18 | \$215 | \$300 | \$1,000 | \$750 | \$800 |

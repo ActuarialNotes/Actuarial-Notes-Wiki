@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:08c274e276f61edfc1d288f1d1d3fa4a01a5d9ef5f9ef9c5640732fe2ea654ef
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e15126b9a0a55ea5858d31085254bc2a7d6c96f2af61e9cbc81392e123ecd98a
+  sources:
+    - "Exam GH 201-U curated past exam questions, p. 20, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 23-25, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tab LO1 Q8, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+    - "SOA GH FVU Spring 2022 solutions, Q1, pp. 1-3, sha256:c0a5313ac4e2c40f6171c01e6cf2b122b6d6a4134a861f36dc57d61b98edb631 — https://www.soa.org/globalassets/assets/files/edu/2022/spring/solutions/edu-2022-spring-solutions-ghfvu.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfv-2022s-q1.md
@@ -35,7 +39,12 @@ Describe the considerations regarding the quality of data to be used for reservi
 
 ### Explanation
 
-To receive full credit, candidates needed to make at least one statement describing data quality related to reserving. Credit was awarded for descriptions not identified in the list below. Most candidates described several considerations relating generally to data quality but nothing specific to reserving, and therefore only received partial credit. No credit was given for responses that only listed key terms.
+From the SOA's own Spring 2022 solutions:
+
+- Actuaries should use data that is appropriate to the work being performed.
+- The data should be reviewed for general reasonableness and consistency, but the review does not need to be an audit.
+- The actuary should disclose any reliance on others who reviewed the data.
+- For claims reserves, the review and documentation should address the reconciliation of paid claims against the general ledger. Proper reserve estimates should include some attempt to account for all paid claims related to a line of business.
 
 ### Examiner Report
 
@@ -106,15 +115,9 @@ To calculate the IBNR, candidates had to perform the following steps:
 
 | Lag Month | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Lag Factor (6 | | | | | | | | | | | | | |
-| | 15.356 | 1.374 | 1.057 | 1.031 | 1.014 | 1.005 | 1.005 | 1.003 | 1.002 | 1.003 | 1.001 | 1.001 | 1.000 |
-| Mo Avg) | | | | | | | | | | | | | |
-| Completion | | | | | | | | | | | | | |
-| | 4.2% | 64.5% | 88.7% | 93.8% | 96.7% | 98.1% | 98.6% | 99.1% | 99.4% | 99.6% | 99.9% | 99.9% | 100.0% |
-| Factor | | | | | | | | | | | | | |
-| Projection | | | | | | | | | | | | | |
-| Method | Yes | No | No | No | No | No | No | No | No | No | No | No | No |
-| Required? | | | | | | | | | | | | | |
+| Lag Factor (6 Mo Avg) | 15.356 | 1.374 | 1.057 | 1.031 | 1.014 | 1.005 | 1.005 | 1.003 | 1.002 | 1.003 | 1.001 | 1.001 | 1.000 |
+| Completion Factor | 4.2% | 64.5% | 88.7% | 93.8% | 96.7% | 98.1% | 98.6% | 99.1% | 99.4% | 99.6% | 99.9% | 99.9% | 100.0% |
+| Projection Method Required? | Yes | No | No | No | No | No | No | No | No | No | No | No | No |
 
 - Step 5: Calculate the trended PMPM to use for the projection method. Start by using 1/2019-12/2020 experience to calculate a PMPM. Then trend the PMPM for 23.5 months (trending mid-point of experience period to mid-point of reserve estimate month; i.e., 1/1/2020 to 12/15/2021).
 
@@ -122,17 +125,13 @@ To calculate the IBNR, candidates had to perform the following steps:
 |---|---|
 | 2019-2020 Members | 276,327 |
 | PMPM | \$155.15 |
-
-Trend at 10% for 23.5 months
-
-**Trended PMPM \$186.99**
+| Trend at 10% for 23.5 months | |
+| **Trended PMPM** | **\$186.99** |
 
 - Step 6: Calculate reserves using the appropriate method for each month.
   - For months that are at least 30% complete, divide the claims paid to date by the completion factor to determine the incurred claims.
   - For months that are less than 30% complete, multiply the trended PMPM by the membership to determine the incurred claims.
-  - Subtract the claims paid to date from the incurred claims to determine the
-
-IBNR.
+  - Subtract the claims paid to date from the incurred claims to determine the IBNR.
 
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201u-ghfv-2022s-q1-1.png)
 

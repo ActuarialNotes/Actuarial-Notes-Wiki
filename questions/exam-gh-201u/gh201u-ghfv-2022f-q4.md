@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b142d502b88437967a87d1bda9660f8a2714442825e026c1e835956949372220
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a71b5fc833fc113794c5f12db6b6f82f6432a48337f061820290314d57469c86
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 24-27, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 30-33, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO1 Q10 and LO1 A10, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfv-2022f-q4.md
 ---
@@ -79,8 +82,6 @@ Paid to Paid factor
 
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201u-ghfv-2022f-q4-1.png)
 
-3/1/2021
-
 | | Inc. and Pd | Age to Ult. | Incurred. | IBNR |
 |---|---|---|---|---|
 | 12/1/2020 | 387 | 1 | 387 | 0 |
@@ -100,20 +101,19 @@ Evaluate the reasonableness of the reserve from (c) using membership and premium
 
 ### Explanation
 
-| Average PMPM for complete data after pandemic: | 17.07 | June 2020-November 2020 |
+| | | |
 |---|---|---|
-| Average LR for complete data after pandemic: | | 71% June 2020-November 2020 |
+| Average PMPM for complete data after pandemic: | 17.07 | June 2020-November 2020 |
+| Average LR for complete data after pandemic: | 71% | June 2020-November 2020 |
 
 Implied Incurred for Incomplete Months
 
-Loss
-
-| | PMPM | Ratio | |
-|---|---|---|---|
-| | 1/1/2021 17.22 | | 72.0% |
-| | 2/1/2021 19.59 | | 81.8% |
-| | 3/1/2021 17.93 | | 74.3% |
-| Average | 18.22 | | 75.9% |
+| | PMPM | Loss Ratio |
+|---|---|---|
+| 1/1/2021 | 17.22 | 72.0% |
+| 2/1/2021 | 19.59 | 81.8% |
+| 3/1/2021 | 17.93 | 74.3% |
+| Average | 18.22 | 75.9% |
 
 The PMPM and loss ratio is reasonably aligned with historical average.
 
@@ -133,7 +133,7 @@ BigCo requests a memorandum outlining your findings, including any limitations. 
 | Review of Data | | |
 | Use of Data | | |
 | Reliance on Data Supplied by Others | | |
-| Reliance on Other Information Relevant to the Use of Data◌ۛ | | |
+| Reliance on Other Information Relevant to the Use of Data | | |
 | Confidentiality | | |
 
 (i) (2 points) Assess the level of compliance for each listed consideration. Justify your answer.

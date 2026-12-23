@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Medicare
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:207009cd2a58040bdf010d0ffb2165283f1b3a8e56392add76dd7dce553d2325
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:457bc32ffaa018623f9b8c2235468a8bbc531ed507420ea7121f172e441253bc
+  sources:
+    - "Exam GH 201-U curated past exam questions, p. 134, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 193-194, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021f-q1.md
@@ -57,7 +59,7 @@ Explain three fundamental long-range financing challenges facing the Medicare pr
 
 ### Explanation
 
-**1 - HI trust fund income falls short of the amount to fund the HI benefits**
+1 - HI trust fund income falls short of the amount to fund the HI benefits
 
 HI expenditures are projected to exceed HI revenues based on current law, particularly for MA beneficiaries
 
@@ -71,7 +73,9 @@ SMI financing is reset each year
 
 SMI general revenue funding is projected to nearly double in the next 75 years as a % of GDP
 
-3 – Increases in total Medicare spending threaten the program's sustainability Need to consider the share of GDP that will be consumed by Medicare
+3 – Increases in total Medicare spending threaten the program's sustainability
+
+Need to consider the share of GDP that will be consumed by Medicare
 
 Medicare spending currently outpaces GDP growth
 
@@ -95,7 +99,9 @@ Raise the current eligibility age for benefits
 
 Adjust reimbursement to providers of care
 
-Encourage new initiatives and expand existing initiatives that slow grown in health care costs Any other valid approach.
+Encourage new initiatives and expand existing initiatives that slow grown in health care costs
+
+Any other valid approach.
 
 ### Examiner Report
 

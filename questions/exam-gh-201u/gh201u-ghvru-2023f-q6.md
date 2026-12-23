@@ -16,13 +16,15 @@ wiki_link:
   - Concepts/Key+Financial+Measures
 points: 12
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:be33472910c9d773cac1b4cf7bafbe93085b3eefb00f524533e34c441b3c2d11
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a99ed61f5cc98f2ffc25cb7d9ff2c1461d6be0cca16be2757dce141018edf661
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 73-75, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 101-105, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2023f-q6.md
 ---
@@ -100,8 +102,6 @@ Calculate the following financial metrics for each company. Show your work.
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201u-ghvru-2023f-q6-1.png)
 
-**SOA**
-
 ### Examiner Report
 
 Candidates generally scored well on this section. Partial credit was provided when the appropriate process was followed and minor mistakes were carried through. The most common mistakes were omitting the taxes from the net income calculation, miscalculating shareholder equity, and miscalculating total assets.
@@ -119,6 +119,9 @@ Calculate the increase in revenue required for each company to maintain the same
 ### Explanation
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201u-ghvru-2023f-q6-2.png)
+
+> [!note] Editor's note
+> Company C's return on equity in part (c) is 2.18%, not 2.22%. At 2.18% the required revenue is \$16,090,766, an increase of \$1,090,766 or 7.27%. Companies A and B are right.
 
 ### Examiner Report
 
@@ -151,6 +154,9 @@ Describe the differences in accounting for fully-insured and ASO contracts.
 - Under SAP, ASO fees are recognized as contra-expense, and not revenue
 - ASO providers do not require as much assets compared to insured plans, and thus have lower asset turnover
 
+> [!note] Editor's note
+> Asset turnover is revenue divided by total assets, so needing fewer assets raises it. In part (g) the ASO business has the higher turnover, 1.11 against 0.32.
+
 ### Examiner Report
 
 Candidates generally performed poorly on this section. Candidates provided a lot of detail of ASO and fully-insured contracts but not necessarily the differences in the accounting. Four distinct contrasts were required for full credit.
@@ -174,8 +180,6 @@ Calculate the following projected financial metrics for Company C. Show your wor
 ### Explanation
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201u-ghvru-2023f-q6-3.png)
-
-**SOA**
 
 ### Examiner Report
 

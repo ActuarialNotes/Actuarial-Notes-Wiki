@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Key+Financial+Measures
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1caaa4c1cc454727115dc8a3d89d685b46335e717b7995e13043758d1e469518
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0e2964fb3cd7c83244a5fe4d4173b06d2a03a1b361a85ed0a8bf524df5b78610
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 76-77, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 106-108, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q14 and A14, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q2.md
@@ -95,6 +98,18 @@ From the SOA's solutions workbook, tab *LO2 A14*:
 | Total Leverage Ratio | 1.880 | 2.169 |
 | Return on Equity | 21.7% | 4.3% |
 
+### Examiner Report
+
+This question was answered very well. Candidates that lost points often made small mistakes like using the Total Current Assets rather than the Total Assets in their calculations.
+
+## Part d (1 point)
+
+Calculate the two annual profit margin ratios most commonly used by financial analysts for Carabelle and Portwater separately. Show your work.
+
+### Explanation
+
+From the SOA's solutions workbook, tab *LO2 A14*:
+
 |  | Carabelle | Portwater Health |
 |---|---|---|
 | Revenues | 19,448,000 | 72,764,000 |
@@ -108,18 +123,6 @@ From the SOA's solutions workbook, tab *LO2 A14*:
 |---|---|---|
 | Net Profit Margin | 12.8% | 1.5% |
 | Operating Profit Margin | 1.7% | 2.9% |
-
-### Examiner Report
-
-This question was answered very well. Candidates that lost points often made small mistakes like using the Total Current Assets rather than the Total Assets in their calculations.
-
-## Part d (1 point)
-
-Calculate the two annual profit margin ratios most commonly used by financial analysts for Carabelle and Portwater separately. Show your work.
-
-### Explanation
-
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO2 A14*.
 
 ### Examiner Report
 

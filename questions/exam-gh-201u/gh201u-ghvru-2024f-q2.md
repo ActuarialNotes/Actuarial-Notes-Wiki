@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Key+Financial+Measures
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c8149ba395e780a72be82b858da03a37779591ffafc612f9f772e2e3c7dde901
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c420e48aa22329caa97c0467e39d4e3c6a2da0e98d74ef1a88105f8b1144789e
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 81-82, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 117-118, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q18, Q18 Data and A18, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024f-q2.md
 ---
@@ -43,7 +46,13 @@ Calculate the new stock price if the required rate of return for an equity inves
 
 From the SOA's solutions workbook, tab *LO2 A18*:
 
-a decrease of · -0.8% · in percentage points
+| | |
+|---|---|
+| Current price | \$50 |
+| Dividend per share: net income divided by 10 million shares | \$2.7223 |
+| k, required rate of return | 10% |
+| g, growth rate in dividend, solved from P/d = 1/(k – g) | 4.56% |
+| **Stock price at a required rate of return of 12%** | **\$36.57** |
 
 ### Examiner Report
 
@@ -57,7 +66,23 @@ Calculate the change in return on equity if this plan is implemented. Show your 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO2 A18*.
+From the SOA's solutions workbook, tab *LO2 A18*:
+
+| | Current | After Change |
+|---|---|---|
+| Total Revenues | \$600,000,000 | \$600,000,000 |
+| Health Benefit Expenses - Medical | \$330,000,000 | \$330,000,000 |
+| Health Benefit Expenses - Pharmacy | \$180,000,000 | \$180,000,000 |
+| Administrative Expenses | \$66,000,000 | \$67,980,000 |
+| Total Expenses | \$576,000,000 | \$577,980,000 |
+| Investment Income | \$11,355,000 | \$11,355,000 |
+| Pretax Income | \$35,355,000 | \$33,375,000 |
+| Income Taxes | \$8,131,650 | \$7,676,250 |
+| Net Income | \$27,223,350 | \$25,698,750 |
+| Total Equity/Net Worth | \$150,000,000 | \$140,000,000 |
+| Return on Equity | 18.15% | 18.36% |
+
+Return on Equity would increase from 18.1% to 18.4%, an increase of 0.21 percentage points.
 
 ### Examiner Report
 
@@ -77,7 +102,27 @@ Show your work.
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO2 A18*.
+From the SOA's solutions workbook, tab *LO2 A18*:
+
+| | Current | After Change |
+|---|---|---|
+| Total Revenues | \$600,000,000 | \$600,000,000 |
+| Health Benefit Expenses - Medical | \$330,000,000 | \$320,100,000 |
+| Health Benefit Expenses - Pharmacy | \$180,000,000 | \$174,600,000 |
+| Administrative Expenses | \$66,000,000 | \$66,000,000 |
+| Total Expenses | \$576,000,000 | \$560,700,000 |
+| Investment Income | \$11,355,000 | \$11,355,000 |
+| Pretax Income | \$35,355,000 | \$50,655,000 |
+| Income Taxes | \$8,131,650 | \$11,650,650 |
+| Net Income | \$27,223,350 | \$39,004,350 |
+| Total Assets | \$216,250,000 | \$291,250,000 |
+| Return on Assets | 12.59% | 13.39% |
+| Total Equity/Net Worth | \$150,000,000 | \$225,000,000 |
+| Return on Equity | 18.15% | 17.34% |
+
+(i) Return on Assets would increase from 12.6% to 13.4%, an increase of 0.8 percentage points.
+
+(ii) Return on Equity would decrease from 18.1% to 17.3%, a decrease of 0.8 percentage points.
 
 ### Examiner Report
 

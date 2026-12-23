@@ -12,13 +12,16 @@ wiki_link:
   - Concepts/Reserve
 points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:28f93fb8ba281b24b684a4e77055eaeced50e3cb4b5875894a912566b4774280
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a74a555e82309af3f0adcb8d224caf073f275b039b4cb14d8fb6d6bf7ecf7cbb
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 37-38, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 52-54, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO1 Q15 and A15, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024s-q4.md
 ---
@@ -55,11 +58,7 @@ a. A contract reserve is set up for policies in which level premiums are applied
 
 (ii)
 
-| | |
-|---|---|
-| Premium Deficiency Reserve Impact: | HGA should perform a PDR calculation to determine if |
-| one needs to be set up (or increased) due to higher inflation. The following should be | |
-| incorporated when performing this calculation: | |
+Premium Deficiency Reserve Impact: HGA should perform a PDR calculation to determine if one needs to be set up (or increased) due to higher inflation. The following should be incorporated when performing this calculation:
 
 a. Claims Trend: Anticipated increases in costs due to reasonably expected claims cost inflation should be included in the calculation
 
@@ -126,19 +125,15 @@ From the SOA's solutions workbook, tab *LO1 A15*:
 
 \$106,000.00: <--- implied reserve held at 12/31/20X3
 
-| Gain / Loss at 12/31/20X3 |  |
+| Gain / Loss at 12/31/20X3 | |
 |---|---|
 | \$2,488,000 | UW G/L before PDR and Reserve adjustment |
-| \$106,000 |  |
-| \$1,094,000 |  |
+| \$106,000 | impact from the change in reserves held at EOY 20X3 and 20X2 |
+| \$1,094,000 | impact from the change in PDR w/o reserves held at EOY 20X3 and 20X2 |
+| \$1,288,000 | Total Gain / Loss net of impacts from reserves and PDR |
 
-impact from the change in reserves held at EOY 20X3 and 20X2
-
-impact from the change in PDR w/o reserves held at EOY 20X3 and 20X2
-
-\$1,288,000.00
-
-Total Gain / Loss net of impacts from reserves and PDR
+> [!note] Editor's note
+> In (i), part (a)'s method subtracts current reserves from the deficiency of \$1,094,000. For the result to be \$1,200,000, the reserves would have to be -\$106,000. The \$106,000 follows only if the \$1,200,000 is the premium deficiency reserve and the claim and contract reserves together.
 
 ### Examiner Report
 

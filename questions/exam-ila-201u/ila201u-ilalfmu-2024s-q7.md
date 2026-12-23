@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b8400a7ab9e991a200a44d055a662b5599fcb72ea6406dfe60148cc86dbaa279
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b9c7eff2162e3b507da23dfb136731f746da99e2805550257e423d7dbd4ee2e5
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 34-36, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 54-57, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024s-q7.md
@@ -69,6 +72,8 @@ B. The stress tests used in ORSA calculations were based on historic worst cases
 C. SPW Life defines solvency as having enough liquid assets, limited to cash and US Treasury bonds, to ensure all obligations will be able to be met within the next 3 years.
 
 ### Explanation
+
+A.
 
 - ORSA guidance proposes that both qualitative and quantitative analysis be performed.
 - Using stochastic analysis can be appropriate for certain risks.

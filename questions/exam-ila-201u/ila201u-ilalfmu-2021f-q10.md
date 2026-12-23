@@ -12,13 +12,16 @@ wiki_link:
   - Concepts/Principles-Based+Reserving
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c2c3258d0788d0eb01aef4e65f978e5410a997059de65c8b378b83c12dc7495b
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a1bace230e50ac265be45689d265e0c3e5ea892d17ad353ed0403e94dd43d520
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 142-145, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 215-219, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q10.md
 ---
@@ -37,7 +40,9 @@ You are given:
 
 **VM-21 model output: Scenario 1 of 1,000**
 
-| Year | Projection of Accumulated Deficiencies Cash Surrender Value | Assets - Separate Account | Assets - General Account | Projections of the Additional Invested Assets Portfolio Projection A | Projection B | Projection C |
+Cash Surrender Value and the two Assets columns are the Projection of Accumulated Deficiencies. Projections A, B and C are the Projections of the Additional Invested Assets Portfolio.
+
+| Year | Cash Surrender Value | Assets - Separate Account | Assets - General Account | Projection A | Projection B | Projection C |
 |---|---|---|---|---|---|---|
 | 0 | 141,900 | 99,330 | 25,670 | 38,400 | 39,150 | 40,350 |
 | 1 | 147,650 | 105,080 | 22,739 | 39,641 | 40,391 | 41,591 |
@@ -62,9 +67,7 @@ You are given:
 | 20 | 4,390 | 3,073 | (29,604) | 58,923 | 59,673 | 60,873 |
 | 21 | 3,307 | 2,315 | (33,176) | 59,943 | 60,693 | 61,893 |
 | 22 | 2,563 | 1,794 | (36,368) | 60,963 | 61,713 | 62,913 |
-
 | 23 | 2,217 | 1,552 | (39,427) | 61,986 | 62,736 | 63,936 |
-|---|---|---|---|---|---|---|
 | 24 | 1,862 | 1,303 | (42,255) | 63,010 | 63,760 | 64,960 |
 | 25 | - | - | (47,411) | 64,036 | 64,786 | 65,986 |
 | 26 | - | - | (52,523) | 65,063 | 65,813 | 67,013 |
@@ -81,7 +84,7 @@ You are given:
 
 ### Explanation
 
-(i) :
+(i)
 
 The additional asset projection must:
 
@@ -91,7 +94,13 @@ The additional asset projection must:
 
 1. Portfolio A covers all deficiencies except in year 30, when the asset portfolio value of 69,190 is less than the deficiency of 69,936 in the General Account. Portfolio B and C cover all deficiencies at all points in the projection.
 
-2. Portfolio A: Starting Assets of 38,400 + 25,670 GA Assets = 64,070 Portfolio B: Starting Assets of 39,150 + 25,670 GA Assets = 64,820 Portfolio C: Starting Assets of 39,150 + 25,670 GA Assets = 66,020 General Account Assets available at the Valuation Date: 65,550
+2. Starting assets against the General Account Assets available:
+
+- Portfolio A: Starting Assets of 38,400 + 25,670 GA Assets = 64,070
+- Portfolio B: Starting Assets of 39,150 + 25,670 GA Assets = 64,820
+- Portfolio C: Starting Assets of 39,150 + 25,670 GA Assets = 66,020
+
+General Account Assets available at the Valuation Date: 65,550
 
 Portfolios A and B appropriately start with fewer assets than available in the General Account. Portfolio C starts with more assets than available in the General Account, so it is not appropriate for selection for the NAER method.
 
@@ -99,7 +108,7 @@ Thus, only Portfolio B satisfies both criteria.
 
 (ii) Scenario Reserve = starting assets + Greatest PV of deficiencies
 
-| Year | NAER = Portfol$\mathrm{ioBVal}_{t}$ / Portfol$\mathrm{ioBVal}_{t-1}$ | $v_{t}$ = NAER discount factor | Deficiency = -(GA Assets + SA Assets) | PV Deficiency = Deficiency \* $v_{t}$ |
+| Year | NAER = $\text{PortfolioBVal}_{t}$ / $\text{PortfolioBVal}_{t-1}$ | $v_{t}$ = NAER discount factor | Deficiency = -(GA Assets + SA Assets) | PV Deficiency = Deficiency \* $v_{t}$ |
 |---|---|---|---|---|
 | 0 | | 1.0000 | (125,000) | (125,000) |
 | 1 | 3.17% | 0.9693 | (127,819) | (123,892) |
@@ -113,9 +122,7 @@ Thus, only Portfolio B satisfies both criteria.
 | 9 | 2.11% | 0.8062 | (42,226) | (34,043) |
 | 10 | 2.07% | 0.7899 | (31,876) | (25,178) |
 | 11 | 2.03% | 0.7742 | (25,918) | (20,065) |
-
 | 12 | 1.99% | 0.7591 | (18,006) | (13,668) |
-|---|---|---|---|---|
 | 13 | 1.95% | 0.7445 | (9,535) | (7,099) |
 | 14 | 1.92% | 0.7305 | (2,387) | (1,744) |
 | 15 | 1.88% | 0.7170 | 4,142 | 2,970 |

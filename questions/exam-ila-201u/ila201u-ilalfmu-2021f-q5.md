@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Universal+Life+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4cc2e0161e4d06d3e35739f7cfab27b07336688011535cc73a2bbc905248765b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:544d4b923c1a5380e36e151ae9e0db27abaaf31cc68cd39ca088e823fadca5b1
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 127-129, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 193-196, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q5.md
@@ -64,49 +67,57 @@ Show all work.
 
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-1.png)
+(i)
 
-Where PF = participation floor = (1+1.5%$)^{3}$ -1 = 0.0457
+$$\text{credited rate}=\max\left(PF,\ \min\left(PC,\ PR\times\left(\frac{I_{2019}}{I_{2016}}-1\right)-PM\right)\right)$$
 
-PC = participation cap = (1+10%$)^{3}$ – 1 = 0.3310
+Where PF = participation floor = $(1+1.5\%)^{3}-1$ = 0.0457
+
+PC = participation cap = $(1+10\%)^{3}-1$ = 0.3310
 
 PR = participation rate = 75%
 
-PM = participation margin = (1+0.5%$)^{3}$ -1 = 0.0151
+PM = participation margin = $(1+0.5\%)^{3}-1$ = 0.0151
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-2.png)
+$$\text{credited rate}=\max\left(0.0457,\ \min\left(0.3310,\ 0.75\times\left(\frac{3231}{2252}-1\right)-0.0151\right)\right)=0.3110$$
 
 (ii)
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-3.png)
+$$\text{credited rate}=\max\left(PF,\ \min\left(PC,\ PR\times\left(\frac{I_{max}}{I_{2016}}-1\right)-PM\right)\right)$$
 
-Where PF = participation floor = (1+1.5%$)^{3}$ -1 = 0.0457
+Where PF = participation floor = $(1+1.5\%)^{3}-1$ = 0.0457
 
-PC = participation cap = (1+10%$)^{3}$ – 1 = 0.3310
+PC = participation cap = $(1+10\%)^{3}-1$ = 0.3310
 
 PR = participation rate = 75%
 
-PM = participation margin = (1+0.5%$)^{3}$ -1 = 0.0151
+PM = participation margin = $(1+0.5\%)^{3}-1$ = 0.0151
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-4.png)
+$$\text{credited rate}=\max\left(0.0457,\ \min\left(0.3310,\ 0.75\times\left(\frac{3248}{2252}-1\right)-0.0151\right)\right)=0.3166$$
 
 (iii) During the initial participation period, the indexed credited interest rate is determined using the following formula:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-5.png)
+$$ic_0^{IGRM}=ic_0^{G}+oc_0\times(1+Si)$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-6.png)
+Where $ic_0^{G}$ is the guaranteed credited rate (the participation floor in this case) of 1.5%
 
-$\mathrm{oc}_{0}$ is the option cost of 3.0%
+$oc_0$ is the option cost of 3.0%
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-7.png)
+$Si$ is the statutory valuation rate of 4%.
+
+$$ic_0^{IGRM}=1.5\%+3.0\%\times(1+4.0\%)=4.62\%$$
 
 (iv) After the initial participation period, the indexed credited interest rate is determined using the following formula:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-8.png)
+$$ic_0^{IGRM}=ic_0^{G}+oc_{MA}\times(1+Si)$$
 
-$\mathrm{oc}_{\mathrm{MA}}$ is the moving average option cost of 2.5%
+Where $ic_0^{G}$ is the guaranteed credited rate of 1.5%
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q5-9.png)
+$oc_{MA}$ is the moving average option cost of 2.5%
+
+$Si$ is the statutory valuation rate of 4%.
+
+$$ic_0^{IGRM}=1.5\%+2.5\%\times(1+4.0\%)=4.10\%$$
 
 ### Examiner Report
 

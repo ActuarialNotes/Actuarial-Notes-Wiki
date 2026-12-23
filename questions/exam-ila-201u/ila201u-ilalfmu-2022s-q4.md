@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Equity-Linked+Insurance
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:90280a05d3f51df42aa81d61bd8514f3b214d8a55045b4775aacf2c28cb0ea30
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8a71542298dc83e77e1c5a5be52f1718e7c5541cc3ab5782b2ffbee9429c8d3c
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 105-107, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 155-158, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+    - "NAIC, Valuation Manual, 2022 Edition, VM-20 Section 6 (pp. 20-21 to 20-26) and VM-21 Sections 6 and 12 (pp. 21-30 to 21-39, 21-76 and 21-77), sha256:803e9c23ae8a26abf8bdfda8452cb7bedbd223bc6ad90454d6cff7bea19e0023 — https://content.naic.org/sites/default/files/pbr_data_valuation_manual_2022_edition.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2022s-q4.md
@@ -125,7 +129,9 @@ Method 1:
 
 Ʃ $\mathrm{GPVAD}_{\mathrm{policy}}$ - $\mathrm{GPVAD}_{\mathrm{Aggregate}}$
 
-Take the sum of the individual GPVAD: 20 + 10 + 0 + 50 + 6 = 86 Aggregate GPVAD: 75
+Take the sum of the individual GPVAD: 20 + 10 + 0 + 50 + 6 = 86
+
+Aggregate GPVAD: 75
 
 Impact of aggregation for Method 1 = 86 – 75 = 11
 
@@ -147,6 +153,9 @@ For each policy, take the greater of CSV and PV of Net Liability:
 Impact of aggregation for Method 2: 1070 - 1050 = 20
 
 Since 20 > 11, Method 2 has the greater impact.
+
+> [!note] Editor's note
+> In the Method 2 table, two headings are swapped. The column headed CSV holds the present value of net liabilities, and the next holds the cash surrender value. The results don't change.
 
 ### Examiner Report
 

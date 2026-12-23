@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Economic+Capital
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:356854c80211535d9af8018d2ddcb4285af55639e15ae6e341c2dfbb583cdaa2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:942c8e94cdc2b268c14bbc9adab366e204387c0266d5049a72752b3de2196df8
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 18-20, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 26-30, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024f-q7.md
@@ -63,9 +66,7 @@ Stakeholder 1: We care about policyholder security and our aim is to meet our ob
 
 Stakeholder 2: The regulatory requirements for CJA Life appear to be quite onerous and capital intensive. The key is optimizing capital efficiently for CJA Life to achieve record high returns. Any more is a waste of capital.
 
-Stakeholder 3: We need to go above and beyond our minimum requirements.
-
-Reducing the risk of insolvency is key to our future success. CJA Life needs to strengthen their credit rating to attract new business.
+Stakeholder 3: We need to go above and beyond our minimum requirements. Reducing the risk of insolvency is key to our future success. CJA Life needs to strengthen their credit rating to attract new business.
 
 You are also given:
 
@@ -93,25 +94,7 @@ Candidates did well on this part of the question if they correctly identified th
 
 You are given:
 
-additional assets needed over reserves to maintain solvency
-
-600
-
-500
-
-400
-
-300
-
-200
-
-100
-
-(100)
-
-80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99
-
-Percentile
+![Bar chart of the additional assets needed over reserves to maintain solvency, in millions, at the 80th to 99th percentiles, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2024f-q7-1.png)
 
 - Current RBC is set at 200 million.
 - The company's risk objective is to maintain solvency with 98% confidence.

@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 11
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1c2f459f8d52104920486dfcfceb5a9d0051c7fced6d61fc4a9978b8aeb6df80
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0fbbfb3cc685e4f5db9bcf5e64dfcb25a007096428a7eda7f27dfa3e3c2ddf60
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 110-111, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 160-162, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO3 Q15 and A15, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2024f-q5.md
 ---
@@ -50,9 +53,9 @@ Compare and contrast patent exclusivity and regulatory exclusivity.
 
 | | Patent Exclusivity | Regulatory Exclusivity |
 |---|---|---|
-| Operation | Operate separately; drugs may have one, both, or neither | |
-| Concurrency | May or may not run concurrently | |
-| Coverage | Can cover similar or different aspects of drug | |
+| Operation | Operate separately; drugs may have one, both, or neither | Operate separately; drugs may have one, both, or neither |
+| Concurrency | May or may not run concurrently | May or may not run concurrently |
+| Coverage | Can cover similar or different aspects of drug | Can cover similar or different aspects of drug |
 | Reform | Generally focus of reform due to longer timeframe and ability to lengthen | |
 | Timeframe | Fixed 20 Year Timeframe | Seven Different Types: Term varies depending on type from 180 days (new generic) to seven years (orphan drug) |
 | Applicability | Shared with other industries | Unique to pharmaceutical industry |
@@ -80,7 +83,16 @@ Calculate Brand X's estimated revenue for Panacea over its exclusivity window. S
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO3 A15*.
+From the SOA's solutions workbook, tab *LO3 A15*:
+
+| | |
+|---|---|
+| Patent granted | 2020 |
+| Exclusivity end | 2040 |
+| Years of exclusivity on market | 15 |
+| Eligible and electing | 20,000 |
+| Price | \$20,000 |
+| **Total Revenue** | **\$6,000,000,000** |
 
 ### Examiner Report
 
@@ -105,7 +117,18 @@ Calculate Brand X's estimated revenue from the end of exclusivity through 2060. 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO3 A15*.
+From the SOA's solutions workbook, tab *LO3 A15*:
+
+| | Jan 2040 - Dec 2044 | Jan 2045- Dec 2060 |
+|---|---|---|
+| New Panacea Price | \$17,000 | \$10,000 |
+| New Panacea Market Share | 1/2 | 1/3 |
+| Revenue | \$850,000,000 | \$1,000,000,000 |
+
+**Total Revenue thru 2060: \$1,850,000,000**
+
+> [!note] Editor's note
+> January 2045 to December 2060 is 16 years, so the revenue for that period is \$1,066,666,667, not \$1,000,000,000. The total through 2060 is \$1,916,666,667.
 
 ### Examiner Report
 
@@ -125,7 +148,40 @@ Calculate the total revenue for Panacea over its exclusivity window if the secon
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO3 A15*.
+From the SOA's solutions workbook, tab *LO3 A15*:
+
+New exclusivity end date: 2050. Years of exclusivity on market: 25.
+
+Years 1-5: \$2,000,000,000
+
+Years 6-25, with 30,000 patients (newly eligible + original):
+
+| Year | Drug Cost |
+|---|---|
+| 6 | \$22,000 |
+| 7 | \$24,200 |
+| 8 | \$26,620 |
+| 9 | \$29,282 |
+| 10 | \$32,210 |
+| 11 | \$35,431 |
+| 12 | \$38,974 |
+| 13 | \$42,872 |
+| 14 | \$47,159 |
+| 15 | \$51,875 |
+| 16 | \$57,062 |
+| 17 | \$62,769 |
+| 18 | \$69,045 |
+| 19 | \$75,950 |
+| 20 | \$83,545 |
+| 21 | \$91,899 |
+| 22 | \$101,089 |
+| 23 | \$111,198 |
+| 24 | \$122,318 |
+| 25 | \$134,550 |
+
+Total Revenue (6-25): \$37,801,499,666
+
+**Total Revenue (1-25): \$39,801,499,666**
 
 ### Examiner Report
 

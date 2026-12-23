@@ -12,12 +12,16 @@ wiki_link:
   - Concepts/Principles-Based+Reserving
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8c6747ae203fedd44ac768c75048d1909cd8a45d2b202b8c0ae9b94a813dd414
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:17145456e3c11a3645c5bb3b442bbfe58b9b8eb0e05d3c7a919ee72302631be6
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 101-102, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 148-151, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+    - "NAIC, Valuation Manual, 2022 Edition, VM-20 Section 6 (pp. 20-21 to 20-26) and VM-21 Sections 6 and 12 (pp. 21-30 to 21-39, 21-76 and 21-77), sha256:803e9c23ae8a26abf8bdfda8452cb7bedbd223bc6ad90454d6cff7bea19e0023 — https://content.naic.org/sites/default/files/pbr_data_valuation_manual_2022_edition.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2022s-q2.md
@@ -81,17 +85,20 @@ B. ALF's term and ULSG products are eligible for SET.
 
 ### Explanation
 
-No partial credit was received for suggesting that Term or ULSG policies are sometimes eligible for the DET.
-
-Candidates generally did well critiquing statement B. Candidates who confirmed that each product was eligible for the SET but failed to mention that this is due to the lack of a clearly defined hedging strategy received partial credit.
-
 A. Without the consideration of PLT shock lapses and adverse selection, term policies will be able to fund future obligations because the PLT (Post Level Term) premium is much higher than the level term premium. However, a lot of policyholders surrender their policies at renewal due to sharp increase in PLT premium rates, leaving a lot of term products underfunded in later years. In other words, the anticipated premium revenue is inadequate to fund the future obligations. Therefore, it is not eligible for the DET. It is also true that ULSG is ineligible for the DET.
 
 B. True – both products are eligible for SET because there is no Clearly Defined Hedging Strategy.
 
 ### Examiner Report
 
+No partial credit was received for suggesting that Term or ULSG policies are sometimes eligible for the DET.
+
+Candidates generally did well critiquing statement B. Candidates who confirmed that each product was eligible for the SET but failed to mention that this is due to the lack of a clearly defined hedging strategy received partial credit.
+
 Most candidates correctly identified that both Term and ULSG products are eligible for DET. The key issue with the statement regarding the post level period is the impact of shock lapse in the post level period. Some candidates attempted to refute the statement by discussing prescribed assumptions and limits from actuarial guideline XXX and/or the net premium reserve rules for VM-20, neither of which are relevant to the accuracy of the statement or the calculation of the deterministic reserve.
+
+> [!note] Editor's note
+> The examiner report says both products are eligible for the deterministic exclusion test. Under VM-20, section 6.B, term insurance can't use the test, and a material block of ULSG policies is taken not to pass it, as the answer above says.
 
 ## Part d (2 points)
 

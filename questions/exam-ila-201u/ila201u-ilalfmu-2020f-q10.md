@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/GAAP
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2adae9242d1d5938d3edda4f04f69a8b344fa18bebdbe2bae96ba30a84601832
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:130c84dd19ab34965ecc13e9beaea2bf895cdf6d8464b48dd7f25549431ff93a
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 179-182, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 270-274, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2020f-q10.md
@@ -77,11 +80,17 @@ Show all work, including writing out relevant formulas used in any calculations.
 | Amortization | -106.71 | -157.09 | -141.38 | -127.24 | -114.52 | -103.07 | 0.00 |
 | DAC (BOY) | 0 | 393.29 | 486.20 | 344.82 | 217.58 | 103.07 | 0.00 |
 
-Amort Rate is only calculated when new Deferred Acquisition Expenses occur. Amort Rate = (DAC + Deferred Acquisition Expenses) / Sum In-force Amort Rate2017=2.1342%=(0+500)/(5000+4500+4050+3645+3280.50+2952.45) Amort Rate2018=3.4908%=(393.29+250)/(4500+4050+3645+3280.5+2952.45)
+Amort Rate is only calculated when new Deferred Acquisition Expenses occur.
 
-Amorti$\mathrm{zation}_{n}$ = - In-force $\mathrm{Amount}_{n}$ \* Amort $\mathrm{Rate}_{n}$
+Amort Rate = (DAC + Deferred Acquisition Expenses) / Sum In-force
 
-$\mathrm{DAC}_{n}$ = $\mathrm{DAC}_{n-1}$ + Deferred Acquisition Ex$\mathrm{penses}_{n-1}$ + Amorti$\mathrm{zation}_{n-1}$
+Amort Rate 2017 = 2.1342% = (0+500)/(5000+4500+4050+3645+3280.50+2952.45)
+
+Amort Rate 2018 = 3.4908% = (393.29+250)/(4500+4050+3645+3280.5+2952.45)
+
+$\text{Amortization}_{n} = -\text{In-force Amount}_{n} \times \text{Amort Rate}_{n}$
+
+$\text{DAC}_{n} = \text{DAC}_{n-1} + \text{Deferred Acquisition Expenses}_{n-1} + \text{Amortization}_{n-1}$
 
 DAC (2020) = 344.82
 
@@ -105,13 +114,11 @@ You are given the following updated information:
 - Actual mortality rate in 2018 was 25%.
 - BLL made no adjustments to mortality assumptions in years 2019 and later.
 
-(i) (3 points) Recalculate the DAC balance as of 1/1/2020 under ASU 2018- 12 using a full retrospective approach.
+(i) (3 points) Recalculate the DAC balance as of 1/1/2020 under ASU 2018-12 using a full retrospective approach.
 
 Show all work, including writing out relevant formulas used in any calculations.
 
 (ii) (1 point) Describe if the change in mortality experience alters the recommendation in part (b)(ii).
-
-**Spring 2025 Exam**
 
 ### Explanation
 
@@ -122,22 +129,24 @@ Show all work, including writing out relevant formulas used in any calculations.
 | Assumed Mortality Rate | 10% | 10% | 10% | 10% | 10% | 100% | --- |
 | In-force Amount (BOY) | 5000.00 | 4500.00 | 4050.00 | 3645.00 | 3280.50 | 2952.45 | 0.00 |
 | Additional Terminations | 0% | 15% | 0% | 0% | 0% | 0% | --- |
-| Updated In- force (BOY) | 5000.00 | 4500.00 | 3375.00 | 3037.50 | 2733.75 | 2460.38 | 0.00 |
+| Updated In-force (BOY) | 5000.00 | 4500.00 | 3375.00 | 3037.50 | 2733.75 | 2460.38 | 0.00 |
 | Amortization Rate | 2.1342% | 3.4908% | 3.4908% | 3.4908% | 3.4908% | 3.4908% | --- |
 | Deferred Acquisition Expenses | 500 | 250 | 0 | 0 | 0 | 0 | 0 |
 | Amortization | -106.71 | -157.09 | -117.82 | -106.03 | -95.43 | -85.89 | 0.00 |
 | Experience Adjustment | 0 | -81.03 | 0 | 0 | 0 | 0 | 0 |
 | DAC (BOY) | 0 | 393.29 | 405.17 | 287.35 | 181.32 | 85.89 | 0.00 |
 
-Amort Rate is only calculated when new Deferred Acquisition Expenses occur. Amort Rate = (DAC + Deferred Acquisition Expenses) / Sum In-force
+Amort Rate is only calculated when new Deferred Acquisition Expenses occur.
+
+Amort Rate = (DAC + Deferred Acquisition Expenses) / Sum In-force
 
 Amort Rate 2017 = 2.1342% (no change)
 
 Amort Rate 2018 = 3.4908% (no change)
 
-Amorti$\mathrm{zation}_{n}$ = - In-force $\mathrm{Amount}_{n}$ \* Amort $\mathrm{Rate}_{n}$
+$\text{Amortization}_{n} = -\text{In-force Amount}_{n} \times \text{Amort Rate}_{n}$
 
-$\mathrm{DAC}_{n}$ = $\mathrm{DAC}_{n-1}$ + Deferred Acquisition Ex$\mathrm{penses}_{n-1}$ + Amorti$\mathrm{zation}_{n-1}$
+$\text{DAC}_{n} = \text{DAC}_{n-1} + \text{Deferred Acquisition Expenses}_{n-1} + \text{Amortization}_{n-1}$
 
 Experience Adjustment = Amort Rate \* (Sum PV In-force Difference 2019-2022)
 

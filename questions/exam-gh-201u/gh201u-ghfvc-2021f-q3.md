@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/State+and+Federal+Insurance+Regulation
 points: 10
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e667f15ac0baba535858698b534b7f17ff3ce24ddd1f52595b2832d562facd88
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:984dfb396c9bcfa377fc1f5239725ae1031885a03988630dee28fc148f8a781c
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 91-93, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 131-133, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021f-q3.md
 ---
@@ -97,16 +99,20 @@ Most candidates received full credit on this part of the question identifying ty
 
 Steve has decided that selling health insurance is too difficult, and instead opened up a consulting firm. You have agreed to help him out. Your first client is an employer, Grind My Gears. The CEO is determined to offer a benefit package to employees that minimizes the amount of taxes payable by Grind My Gears on the benefit package.
 
+**Grind My Gears Employee Population Data:**
+
 | | |
 |---|---|
-| Grind My Gears Employee Population Data: | |
 | Only Employee Benefits (no spouse / child benefits) | |
 | Employer size: | 10 |
 | Employee average salary: | \$100,000 |
 | Corporate tax rate: | 35% |
 | Individual tax rate: | 25% |
-| Possible Benefit Offerings: | |
+
+**Possible Benefit Offerings:**
+
 | Benefit | Annual Cost to Employer |
+|---|---|
 | Cash | \$20,000 |
 | Retirement | \$10,000 |
 | Health Insurance with Actuarial Value of 95% | \$12,000 |
@@ -149,6 +155,9 @@ Steve has decided that selling health insurance is too difficult, and instead op
 | Total Tax Saved | \$ 11,570 | | |
 
 \*Cadillac Tax = (Benefit Amt. – Tax Threshold) \* Tax = (\$12k - \$10.2k)\*40%
+
+> [!note] Editor's note
+> In (ii), the "Cadillac tax" was repealed in December 2019, before it took effect. Without it, health insurance belongs in the package and the tax saved is \$10,850.
 
 ### Examiner Report
 

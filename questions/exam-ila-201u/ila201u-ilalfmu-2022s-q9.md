@@ -16,12 +16,15 @@ wiki_link:
   - Concepts/Equity-Linked+Insurance
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e1d40786315c299303d74774f5fe2ccf5661ca33107079fb74dc7117a75a44ea
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:124865defbaf6afe59798a0565c8b6dbf139122da2a8bc79a18447a0da6ef85b
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 112-113, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 166-170, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2022s-q9.md
@@ -113,15 +116,13 @@ Some candidates answered the questions from the assumption review and unlocking 
 
 Calculate the following reserves for the policy when the policyholder attains age 69.
 
-(i) (source partially answers) US GAAP reserves
+(i) US GAAP reserves
 
 (ii) US statutory reserves
 
-(iii) (source partially answers) Tax reserves
+(iii) Tax reserves
 
 ### Explanation
-
-(iii) (LO 4e source partially answers) Tax reserves
 
 (i) GAAP Reserve
 
@@ -169,9 +170,9 @@ Tax Reserve (4) = 150,909 = .9281 \* 162,600
 
 Note: Immediate annuity has no CV. By using tax factor Tax &lt; STAT.
 
-Reasonableness checks: STAT => GAAP => TAX 
+Reasonableness checks: STAT => GAAP => TAX ✓
 
-Reserves somewhat close to provided fund value 
+Reserves somewhat close to provided fund value ✓
 
 ### Examiner Report
 

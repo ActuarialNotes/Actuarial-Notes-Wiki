@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Valuation
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9c7d8ce1ffee8eb52e4dd1aca8b448f266b0e4eecfc77bd549f06a52ad9827b9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0f9cd48ef2f2d64bb3cb6d4cb6ae2ff008983affac4fa0e434fe71a6ba0759a9
+  sources:
+    - "ILA201U Questions, Fall 2021 LFMU Question 9, p.139-141, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "ILA201U Solutions, Fall 2021 LFMU Question 9, p.212-214, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q9.md
@@ -50,7 +52,16 @@ You are given the following for policy C:
 | 1000$A_{x+5}$ = | 412.33 |
 | 1000$A_{x+6}$ = | 424.62 |
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q9-1.png)
+| $\ddot{a}_{x}$ = | 19.29 |
+|---|---|
+| $\ddot{a}_{x:\overline{10}\vert}$ = | 8.52 |
+| $\ddot{a}_{x:\overline{20}\vert}$ = | 14.20 |
+| $\ddot{a}_{x+1:\overline{9}\vert}$ = | 7.79 |
+| $\ddot{a}_{x+1:\overline{19}\vert}$ = | 13.67 |
+| $\ddot{a}_{x+5:\overline{5}\vert}$ = | 4.64 |
+| $\ddot{a}_{x+5:\overline{15}\vert}$ = | 11.46 |
+| $\ddot{a}_{x+6:\overline{4}\vert}$ = | 3.78 |
+| $\ddot{a}_{x+6:\overline{14}\vert}$ = | 10.87 |
 
 Assume Policy C was issued on July 1 with death benefit of 250,000, its level premiums are paid annually, and there is no premium deficiency. Calculate the semi-continuous CRVM mean reserve as of 12/31/2020. Show your work.
 
@@ -88,6 +99,9 @@ The mean reserve is the average of the (terminal reserve at time 5 + benefit pre
 
 For 250,000 we get 250 x 253.41 = 63,352.51
 
+> [!note] Editor's note
+> The labels on the two allowances are swapped. The 46.87 is the 10-pay figure ($365.14 / 7.79$) and the 26.71 is the 20-pay figure ($365.14 / 13.67$, printed as 356.14). In the line for time 6, the last factor should be 3.78, not 4.64. The 256.44 and the final reserve are right.
+
 ### Examiner Report
 
 This question tested the candidates' knowledge of U.S. Statutory valuation principles and methods.
@@ -98,8 +112,11 @@ This part of the question required the calculation of reserves according to a sp
 
 You are given the following for the policies subject to PBR:
 
-| Plan Asset Segment Backing Liabilities | Amounts in Millions Accumulation UL Segment # 1 | UL w Lifetime Secondary Guarantee Segment # 2 | Agency Term Segment # 1 | Direct Response Term Segment # 2 | Whole Life Segment # 1 |
+Amounts in Millions:
+
+| Plan | Accumulation UL | UL w Lifetime Secondary Guarantee | Agency Term | Direct Response Term | Whole Life |
 |---|---|---|---|---|---|
+| Asset Segment Backing Liabilities | Segment # 1 | Segment # 2 | Segment # 1 | Segment # 2 | Segment # 1 |
 | PV Premium | 15 | 19 | 44 | 26 | 44 |
 | PV Expenses | 3 | 6 | 14 | 6 | 12 |
 | PV Benefits | 6 | 16 | 49 | 14 | 35 |

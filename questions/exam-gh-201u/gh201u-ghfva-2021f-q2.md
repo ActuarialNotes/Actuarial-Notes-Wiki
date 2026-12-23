@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Reserve
 points: 9
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:088216deba72b61493b907a2c24779fee8fc37640f3e52e5670e34ff7cb031ab
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b021e799f01e0d9ea89b4fcab2bdbc65906e97e77c0c113968ab717fb3f1694f
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 11-14, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 15-18, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfva-2021f-q2.md
 ---
@@ -126,6 +128,9 @@ Calculate the PDR at each testing level for the Denmain businesses including the
 | Bayshore Group Medical | \$4 | (\$6) | \$1 | | | |
 | Combined Major Medical | (\$18) | (\$6) | \$16 | | | \$24 |
 
+> [!note] Editor's note
+> The year 5 amount for Individual Major Medical is \$5 in the question's table, not \$15. No reserve changes, because the losses end in year 4.
+
 ### Examiner Report
 
 Many candidates did well on this part and calculated the testing level PDRs correctly. Few candidates combined the existing individual and acquired group contracts for testing purposes.
@@ -198,6 +203,9 @@ Calculate the PDR at the reporting level for each product using the method recom
 | Total | | \$1,262 | | | |
 
 Product PDR = Grouping PDR \* % of grouping
+
+> [!note] Editor's note
+> The two lines are swapped. Major Medical has the premium of \$472, so its share is $\frac{472}{1{,}262} \times 17 = \$6.4$. Medicare Supplement has \$47, so its share is $\frac{47}{1{,}262} \times 17 = \$0.6$.
 
 ### Examiner Report
 

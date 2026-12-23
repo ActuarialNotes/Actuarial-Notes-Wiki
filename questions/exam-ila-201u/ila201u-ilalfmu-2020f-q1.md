@@ -16,12 +16,15 @@ wiki_link:
   - Concepts/Capital+Management
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2f4e568b99700116346c0c3d7c99551f69dc11f48e0501e9fa352f225ca29b74
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b4e1691069cdf6d35d115edadc6bae9679ae4656230eb3891da4eb9f16732b22
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 164-166, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 249-252, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2020f-q1.md
@@ -29,11 +32,13 @@ verification:
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-excel.xlsx), tab *F20 Q1 (d) Question*.
 
+*Part (a)(ii) is no longer on this exam and left out.*
+
 ## Part a (2 points)
 
 With regard to solvency regulation:
 
-(i) (LO 3b) List two reasons U.S. regulators would be interested in international regulatory developments.
+(i) List two reasons U.S. regulators would be interested in international regulatory developments.
 
 ### Explanation
 
@@ -42,13 +47,6 @@ With regard to solvency regulation:
 - U.S. regulators might be interested in international developments to identify potential improvements in U.S. regulation that they believe have merit.
 - U.S. regulators may feel pressure to adopt certain methods to meet international standards or to prevent conflicts over "regulatory equivalency".
 - U.S. regulators may wish to avoid federal intrusions into state regulation by adopting reforms that are reasonably consistent with international standards and address any perceived deficiencies in the current regulations.
-
-(ii)
-
-- The RBC approach is a one-size-fits-all approach, whereas a model-based approach can be tailored towards individual company characteristics.
-- The RBC formula omits some risks, such as catastrophe and operational, that could be better quantified using a model.
-- A model-based approach compels insurers to take a more forward-looking and comprehensive view of their risk and they can determine a regulatory capital amount that is more suited to their circumstances.
-- The vast majority of U.S. insurance companies have regulatory capital significantly greater than the minimum amount that would require RBC action levels to be triggered; this calls into question how accurately the RBC formulas are actually measuring companies' financial risks.
 
 ### Examiner Report
 
@@ -117,8 +115,6 @@ LHR has three major business units, denoted X, Y, and Z. You are given the follo
 | Y+Z | 520 |
 | X+Z | 600 |
 | X+Y+Z | 700 |
-
-The response for this part is to be provided in either the ANSWER box below or in the Excel document.
 
 Critique the following statements:
 

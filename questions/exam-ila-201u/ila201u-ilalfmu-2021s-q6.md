@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Commissioners+Reserve+Valuation+Method
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:95a3dbb36ab72bbc41b2aa6b049953d036b17dc76ba3a307c4ec48c375356253
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:52182351fa1aae6d8f4e420f8a404a62363912470b119f334b142311721823b0
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 154-155, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 233-237, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021s-q6.md
@@ -50,7 +53,7 @@ First, we need to determine if more than one segment is needed. Since the premiu
 
 To begin the calculation, we need to calculate the PV of Future Benefits and a level annuity at time 0 to calculate the net level premium:
 
-| Time | Mortalit y | Survivorship | v | PV of Expected Benefit |
+| Time | Mortality | Survivorship | v | PV of Expected Benefit |
 |---|---|---|---|---|
 | 0 | 0.00% | 100% | 1.00 | - |
 | 1 | 0.90% | 99.1% | 0.96 | 861 |
@@ -58,7 +61,7 @@ To begin the calculation, we need to calculate the PV of Future Benefits and a l
 | 3 | 1.09% | 97.0% | 0.88 | 937 |
 | 4 | 1.20% | 95.9% | 0.84 | 977 |
 | 5 | 1.32% | 94.6% | 0.80 | 1,016 |
-| Comment | Given | =$p_{x-1}$\*$q_{x}$ | =1/(1+4.5%)^ t | =100,000\*surviv$\mathrm{orship}_{t-}$ 1\*Mortality\*$v_{t}$ |
+| Comment | Given | =$p_{x-1} \cdot q_x$ | =1/(1+4.5%)^t | =100,000\*$\text{survivorship}_{t-1}$\*Mortality\*$v_t$ |
 
 Using the table above, AB = sum of PV of Expected Benefits
 
@@ -66,7 +69,7 @@ Using the table above, AB = sum of PV of Expected Benefits
 
 =\$4689
 
-a=$v_{0}$\*Surviv$\mathrm{orship}_{0}$+ $v_{1}$\*Surviv$\mathrm{orship}_{1}$+ $v_{2}$\*Surviv$\mathrm{orship}_{2}$+ $v_{3}$\*Surviv$\mathrm{orship}_{3}$+ $v_{4}$\*Surviv$\mathrm{orship}_{4}$
+a=$v_{0}$\*$\text{Survivorship}_{0}$+ $v_{1}$\*$\text{Survivorship}_{1}$+ $v_{2}$\*$\text{Survivorship}_{2}$+ $v_{3}$\*$\text{Survivorship}_{3}$+ $v_{4}$\*$\text{Survivorship}_{4}$
 
 =4.501
 
@@ -86,15 +89,17 @@ This needs to be amortized over 5 years, so the annual contribution will be: PE=
 
 Now we need to calculate the reserve at the end of 2017. Using the same approach as above we generate the following table:
 
-| Time | Mortalit y | Survivorship | v | PV of Expected Benefit |
+| Time | Mortality | Survivorship | v | PV of Expected Benefit |
 |---|---|---|---|---|
 | 0 | 0.00% | 100% | 1.00 | - |
 | 1 | 1.09% | 98.9% | 0.96 | 1,043 |
 | 2 | 1.20% | 97.7% | 0.92 | 1,087 |
 | 3 | 1.32% | 96.4% | 0.88 | 1,130 |
-| Comment | Given | =$p_{x-1}$\*$q_{x}$ | =1/(1+4.5%)^ t | =100,000\*surviv$\mathrm{orship}_{t-}$ 1\*Mortality\*$v_{t}$ |
+| Comment | Given | =$p_{x-1} \cdot q_x$ | =1/(1+4.5%)^t | =100,000\*$\text{survivorship}_{t-1}$\*Mortality\*$v_t$ |
 
-AB=SumPVofExpectedBenefit=1043+1087+1130=3260.33 a=$v_{0}$\*Surviv$\mathrm{orship}_{0}$+ $v_{1}$\*Surviv$\mathrm{orship}_{1}$+ $v_{2}$\*Surviv$\mathrm{orship}_{2}$=2.841
+AB=SumPVofExpectedBenefit=1043+1087+1130=3260.33
+
+a=$v_{0}$\*$\text{Survivorship}_{0}$+ $v_{1}$\*$\text{Survivorship}_{1}$+ $v_{2}$\*$\text{Survivorship}_{2}$=2.841
 
 VB=AB-a\*PB=3260.33-2.841\*1041.71=300.42
 
@@ -137,6 +142,9 @@ Impact of CSV Floor is 5, so tax reserve = 185.62+5=190.65
 
 This is less than the total statutory reserve, so the final tax reserve is 190.65.
 
+> [!note] Editor's note
+> $185.62 + 5$ is 190.62, not 190.65.
+
 ### Examiner Report
 
 Candidates were generally able to apply the correct factor to the reserve (92.81%), and most realized that the Deficiency Reserve should be deducted for calculating the tax reserve. Candidates generally did not demonstrate that there is a cap on the tax reserve equal to the statutory reserve, and that the Asset Adequacy Reserve should also be excluded from the calculation of the tax reserve.
@@ -151,8 +159,6 @@ With respect to GHI's term insurance products:
 
 ### Explanation
 
-Candidates generally did not do well on part (ii). Many candidates provided additional commentary on the changes in the Act instead of providing strategies. The solution below contains three different possibilities; however, only one was required for full credit. Strategies not included below generally received credit if proper justification was provided.
-
 (i) The four main changes from the 2017 Tax Cuts and Job Act and their impact on profitability are:
 
 a. Decreased tax rate from 35% to 21%. This increases profitability since a lower tax rate results in a lower tax obligation.
@@ -163,8 +169,6 @@ c. Tax DAC capitalization rates increased from 7.7 to 9.2 with amortization incr
 
 d. Updated RBC factors due to the lower tax rate resulting in higher capital requirements due to a higher post-tax base. This will decrease profitability.
 
-c
-
 (ii) Possible strategies to offset some of the tax burden from the 2017 Tax Cuts and Job Acts include:
 
 a. Increase premiums in order to reduce the deficiency reserve so that the statutory reserve is closer to the tax reserve.
@@ -174,5 +178,7 @@ b. Use reinsurance to reduce RBC requirements. A properly designed reinsurance t
 c. Redesign asset management strategy to reduce required capital on assets. Care would need to be taken to ensure that the new asset strategy maintains appropriate matching and that any reduction in yields doesn't hurt income more than the reduced capital benefits it.
 
 ### Examiner Report
+
+Candidates generally did not do well on part (ii). Many candidates provided additional commentary on the changes in the Act instead of providing strategies. The solution below contains three different possibilities; however, only one was required for full credit. Strategies not included below generally received credit if proper justification was provided.
 
 Candidates generally did well on part (i). Some candidates did not describe the capital implications, but generally described the other three impacts.

@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Claim+Reserve
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:573a8efaf8e05e3126e259cc7e4c5bd8abcd7666fb0ab244a379058a0ab0ef43
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0be25c1ee030fce587c00dba9ffaee9cb7e7ac3b54f7830252c3cba43246a648
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 59-61, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 81-84, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO2 Q6 and A6, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfvc-2021f-q4.md
 ---
@@ -36,7 +39,7 @@ Describe the differences between the "accounting view" and the "actuarial view" 
 
 ### Explanation
 
-(i)
+(i) Claims Expense
 
 Accounting view:
 
@@ -70,10 +73,10 @@ The answers for part (i) and part (ii) were very similar. A lot of candidates kn
 
 You are given the following information:
 
-| | | | | Claims Paid: | | | |
+Claims Paid:
+
+| Service Month | Within Service Month | 1 Month After Service Month | 2 Months After Service Month | 3 Months After Service Month | 4 Months After Service Month | 5 Months After Service Month | 6 Months After Service Month |
 |---|---|---|---|---|---|---|---|
-| | Within | 1 Month After | 2 Months After 3 Months After 4 Months After 5 Months After 6 Months After | | | | |
-| Service Month | | Service Month Service Month Service Month Service Month Service Month Service Month Service Month | | | | | |
 | Jan-21 | \$600 | \$300 | \$200 | \$100 | \$50 | \$25 | \$0 |
 | Feb-21 | \$550 | \$350 | \$150 | \$50 | \$25 | \$50 | \$0 |
 | Mar-21 | \$650 | \$250 | \$100 | \$150 | \$100 | \$75 | \$0 |
@@ -87,14 +90,9 @@ You are given the following information:
 | Nov-21 | \$400 | \$400 | \$300 | \$400 | \$50 | \$25 | \$0 |
 | Dec-21 | \$800 | \$400 | \$200 | \$100 | \$50 | \$25 | \$0 |
 
-**UNPAID CLAIMS**
-
-**LIABILITY\***
-
-**As Of**
-
-| Jan-21 | \$700 |
+| As Of | UNPAID CLAIMS LIABILITY\* |
 |---|---|
+| Jan-21 | \$700 |
 | Feb-21 | \$900 |
 | Mar-21 | \$1,100 |
 | Apr-21 | \$1,250 |
@@ -116,6 +114,8 @@ Calculate the claims expense for each quarter of 2021 using:
 (i) (2 points) The "accounting view"
 
 (ii) (2 points) The "actuarial view"
+
+Show your work.
 
 ### Explanation
 
@@ -189,8 +189,6 @@ Q4 = 1,325 + 1,575 + 1,575 = \$4,475
 This is the calculation portion that is worth the most grading points. Some candidates got a bit confused about how to apply the Unpaid Claims Liability (UCL) and provision for adverse deviation (PfAD).
 
 ## Part c (1 point)
-
-Show your work.
 
 Describe what additional information you would need to calculate the "actuarial view" of claims expense for 1Q'22 at the end of March 2022.
 

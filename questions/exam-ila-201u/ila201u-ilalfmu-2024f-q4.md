@@ -10,14 +10,17 @@ year: 2024
 session: Fall
 wiki_link:
   - Concepts/Principles-Based+Reserving
-points: 5
+points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e961e1cf6ad528d40376c528f0da4fa65c9599e72be24464a12f2ae75f98f381
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:35199a8b507d06ae410c689c36c8ceebd794aebbbf72fb6863da102f4b5e7b30
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 15-17, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 22-25, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024f-q4.md
@@ -40,9 +43,7 @@ Determine if the policy passes the Stochastic Exclusion Test given the following
 | 07- Down/Up, High Equity | 330 |
 | 08- Down/Up, Low Equity | 330 |
 | 09- Baseline Scenario | 325 |
-
 | 10- Inverted Yield Curves | 320 |
-|---|---|
 | 11- Volatile Equity Returns | 322 |
 | 12- Deterministic for Valuation | 344 |
 | 13- Delayed Pop Up, High Equity | 280 |
@@ -92,6 +93,8 @@ Explain which component of VM-20 reserves will likely dominate for each company.
 
 ### Explanation
 
+(i) Company B
+
 - Has higher premiums, which leads to lower deterministic reserve.
 - Has higher credibility, which leads to lower margin and lower deterministic reserve.
 - Will be more likely to have NPR dominate.
@@ -106,9 +109,9 @@ Explain which component of VM-20 reserves will likely dominate for each company.
 
 Most candidates recognized that higher premium versus lower premium would have an effect on the level of reserve. Some candidates recognized credibility may be a factor in determining the likely controlling reserve among the various Life PBR components. Some candidates mentioned only one of premium level or credibility level when mention of both was expected. Many candidates had difficulty recognizing drivers of the Deterministic Reserve vs Net Premium Reserve.
 
-## Part c
+## Part c (3 points)
 
-) (3 points) For an indexed universal life insurance contract, you were given the following information:
+For an indexed universal life insurance contract, you were given the following information:
 
 Indexed Fund
 
@@ -116,9 +119,7 @@ Indexed Fund
 |---|---|
 | Expense charge | 9% |
 | Minimum guaranteed interest rate | 3.5% |
-
 | Participation Rate | 80% |
-|---|---|
 | Participation period | 1 year |
 
 Call Option Terms

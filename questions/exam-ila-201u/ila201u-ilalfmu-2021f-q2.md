@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Rating+Agency
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e881d2c8739782becd346d2b0425373d06d9b9738d1c42b5f205a5c7a08565b1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1393f9403756a5c81a474682ba3699c85895c61ad04537fa5fcdde18ad178180
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 119-121, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 179-182, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U curated questions workbook, tab F21 2(a)(b) Solution, sha256:5b600f92bb1da4f2a623efc84c206be71759bd5c7c4ca14529f68bd2afb304c4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-excel.xlsx"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q2.md
@@ -32,20 +36,16 @@ The following information is provided:
 
 - Risk threshold by financial variables
 
-| Financial Variable | Risk Threshold- | Risk Threshold- | Company |
+| Financial Variable | Risk Threshold-Name | Risk Threshold-Quantity | Company Rating |
 |---|---|---|---|
-| | Name | Quantity | Rating |
-| RBC Ratio | Default | 100% of | D or |
-| | | authorized level | Below |
-| S&P Capital Adequacy | One-Notch | 150% | BB or |
-| Ratio (CAR) | Downgrade | | Below |
+| RBC Ratio | Default | 100% of authorized level | D or Below |
+| S&P Capital Adequacy Ratio (CAR) | One-Notch Downgrade | 150% | BB or Below |
 
 - Simulated capital information
 
-**RBC Default S&P CAR**
-
-| Probability of One-Notch downgrade or default over 1 year | 0.05% | 2% |
+| | RBC Default | S&P CAR |
 |---|---|---|
+| Probability of One-Notch downgrade or default over 1 year | 0.05% | 2% |
 | Value at Risk (VaR) of RBC or S&P CAR | 160% | 190% |
 | Mean of risk capital | 650,000 | 740,000 |
 | Annual Discount Rate | 3% | 4% |
@@ -127,25 +127,19 @@ D. One of the advantages of VaR, relative to CTE, is that it can lead to consist
 
 ### Explanation
 
-False. Economic capital is a key measure of risk from a company perspective. It is not only used for capital adequacy, but is also used for performance measurement and management, risk-based decision making, business strategic decision making, M&A etc.
+A. False. Economic capital is a key measure of risk from a company perspective. It is not only used for capital adequacy, but is also used for performance measurement and management, risk-based decision making, business strategic decision making, M&A etc.
 
-B. In consideration of all stakeholders' risk and capital adequacy objectives, the economic capital method is an appropriate measure. All current capital approaches apply only to the insurance industry.
-
-Both sentences in the statement are false. The economic capital method is not an appropriate measure as it only considers one view from a company perspective. It does not consider multiple stakeholder view. Instead, a multi-stakeholder approach should be used since it produces capital indications across various key financial measures, time horizons, and risk tolerances.
+B. Both sentences in the statement are false. The economic capital method is not an appropriate measure as it only considers one view from a company perspective. It does not consider multiple stakeholder view. Instead, a multi-stakeholder approach should be used since it produces capital indications across various key financial measures, time horizons, and risk tolerances.
 
 Economic capital, as well as multi-stakeholder approach can be applied beyond the insurance industry to any industry where there are multiple stakeholders e.g Banking sector.
 
-C. A similarity in the RBC ratio and S&P CAR is that both have a real consequence if you fall below a certain threshold and both have a solvency focus. Risks in RBC ratio are modeled and calibrated based on industry experience, but S&P CAR is based on company experience.
-
-Partially correct. Both RBC and S&P CAR have real consequences under certain threshold. For RBC, this is a solvency requirement where regulatory intervention such as submission of action plans to a regulatory takeover of the management of the company can happen.
+C. Partially correct. Both RBC and S&P CAR have real consequences under certain threshold. For RBC, this is a solvency requirement where regulatory intervention such as submission of action plans to a regulatory takeover of the management of the company can happen.
 
 S&P CAR impacts the rating of the company. Having a lower level of capital under the threshold can lead to a rating downgrade, which has implications for the company such as the cost of attracting new capital, perception from policyholders' and agents' on the ability of the company to fulfill its obligations.
 
 Both RBC and S&P CAR are based on industry experience rather than company experience. They are based on formula-based, fairly objective and consistently applied across the industry, making the resulting ratios more straightforward to calculate, decompose and compare. Most of the information to calculate these formulas are publicly available.
 
-D. One of the advantages of VaR, relative to CTE, is that it can lead to consistent results when aggregating capital.
-
-False. VaR does not lead to consistent results when aggregating capital because it not a coherent measure.
+D. False. VaR does not lead to consistent results when aggregating capital because it not a coherent measure.
 
 ### Examiner Report
 
@@ -158,5 +152,3 @@ For statement B, candidates need to critique both sentences to receive full cred
 For statement C, full credit was received if the candidate critiqued all three parts of the statements. Partial credit was received if a candidate only mentioned both capital metrics have real consequences without substantiating those consequences. Some candidates had difficulty articulating that the RBC and S&P factors are based on industry information applied to company data. There was some confusion that the factors were based on company specific data.
 
 For statement D, candidates generally received full credit. Some candidates gave alternative advantages instead, which received partial credit. Some candidates noted that VAR is not coherent and leads to inconsistent results when aggregating capital. Many candidates responded from the perspective of what CTE is rather than what VAR is not, which received partial credit.
-
-A. Economic capital is a key measure of risk from a regulatory perspective and used only for capital adequacy.

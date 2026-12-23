@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f4341845bf51508336319358004a7dd28c9d98493146bb5fafba589d5588fb3d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ad596fa1e85f07391bef1b3847376a5e52dfdbdec76b053624de2484f41817f8
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 116-118, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 167-169, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tabs LO4 Q2 and A2, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghdp-2023s-q4be.md
@@ -160,14 +163,14 @@ Show your work.
 
 Cost Share before ICL: 25%
 
-| Phase | Member | | Health Plan | Manufacturers | Total | |
-|---|---|---|---|---|---|---|
-| Deductible | | 435 | 0 | 0 | | 435 |
-| ICL | | 896 | 2,689 | 0 | | 3,585 |
-| Donut Hole -G | | 180 | 540 | 0 | | 720 |
-| Donut Hole -B | | 825 | 165 | 2,310 | | 3,300 |
-| Total | | 2,336 | 3,394 | 2,310 | | 8,040 |
-| Cost as % of Paid | | 29.06% | 42.21% | 28.73% | | 100.00% |
+| Phase | Member | Health Plan | Manufacturers | Total |
+|---|---|---|---|---|
+| Deductible | 435 | 0 | 0 | 435 |
+| ICL | 896 | 2,689 | 0 | 3,585 |
+| Donut Hole -G | 180 | 540 | 0 | 720 |
+| Donut Hole -B | 825 | 165 | 2,310 | 3,300 |
+| Total | 2,336 | 3,394 | 2,310 | 8,040 |
+| Cost as % of Paid | 29.06% | 42.21% | 28.73% | 100.00% |
 
 ### Examiner Report
 

@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Trend
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4ec81669fcb8c490675d075917cf0ef5b319826b3a68fe222094f9fc9a4a0e9a
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:da6aa61beec391c856f98165dded5c499769b52565fb7023920eb6f8340a5a18
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 18-19, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 21-22, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
+    - "Exam GH 201-U curated past exam workbook, tab LO1 Q7 Data, sha256:efc26ed5b6f12be478ed6bd67bcbfbb9dd939b47c9054ceefb3601f011aeded2 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfva-2021f-q5.md
 ---
@@ -37,7 +40,7 @@ You are given the following:
   - Utilize the corresponding month of the prior year for the PMPM or projection method.
   - Use a 7% annual trend assumption for the PMPM method.
 
-The SOA has taken this sitting's case study off its site.
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-excel.xlsx), tab *LO1 Q7 Data*. It has the claims and enrollment from the case study.
 
 ## Part a (4 points)
 
@@ -45,8 +48,10 @@ Calculate the incurred but not reported (IBNR) reserve as of September 30, Year 
 
 ### Explanation
 
-| Incurred Date Sep-Year 3 | (A) Paid Through Dec \$1,871,000 \$2,298,000 | (B) Paid 4th qtr Year 4 | (C) = (A) - (B) Paid thru Sep Year 4 | Sep-Year 3 | (D) Cumulative | (E) CF 100% 100% | (F) = (C) / (E) Calculate Ultimate | (G) = (F) - (C) Reserve |
+| Incurred Date | (A) Paid Through Dec | (B) Paid 4th qtr Year 4 | (C) = (A) - (B) Paid thru Sep Year 4 | Sep-Year 3 | (D) Cumulative | (E) CF | (F) = (C) / (E) Calculate Ultimate | (G) = (F) - (C) Reserve |
 |---|---|---|---|---|---|---|---|---|
+| | \$1,871,000 | | | | | 100% | | |
+| Sep-Year 3 | \$2,298,000 | | | | | 100% | | |
 | Oct-Year 3 | \$2,185,000 | \$0 | \$2,185,000 | Lag 12 | \$2,298,000 | 100.0% | \$2,185,000 | \$0 |
 | Nov-Year 3 | \$2,436,000 | \$4,000 | \$2,432,000 | Lag 11 | \$2,293,000 | 99.8% | \$2,437,303 | \$5,303 |
 | Dec-Year 3 | \$1,782,000 | \$13,000 | \$1,769,000 | Lag 10 | \$2,289,000 | 99.6% | \$1,775,955 | \$6,955 |
@@ -90,8 +95,10 @@ Calculate the difference between the original reserve and the revised reserve fr
 
 ### Explanation
 
-| Lag 17 Lag 16 | Aug-Year 3 Sep-Year 3 | (H) Paid Thru Dec - Year 4 \$1,871,000 \$2,298,000 | (I) Lag factors from part a 100.0% 100.0% | (J) = (A) / (E) Revised Ultimate | (K) = (J) - (H) Reserve as of 12/31/Year 4 | (L) 4th Qtr Payments | (M) = (K) + (L) Run-out Reserve | (N) = (G) Original Reserve |
+| | | (H) Paid Thru Dec - Year 4 | (I) Lag factors from part a | (J) = (A) / (E) Revised Ultimate | (K) = (J) - (H) Reserve as of 12/31/Year 4 | (L) 4th Qtr Payments | (M) = (K) + (L) Run-out Reserve | (N) = (G) Original Reserve |
 |---|---|---|---|---|---|---|---|---|
+| Lag 17 | Aug-Year 3 | \$1,871,000 | 100.0% | | | | | |
+| Lag 16 | Sep-Year 3 | \$2,298,000 | 100.0% | | | | | |
 | Lag 15 | Oct-Year 3 | \$2,185,000 | 100.0% | \$2,185,000 | \$0 | \$0 | \$0 | \$0 |
 | Lag 14 | Nov-Year 3 | \$2,436,000 | 100.0% | \$2,436,000 | \$0 | \$4,000 | \$4,000 | \$5,303 |
 | Lag 13 | Dec-Year 3 | \$1,782,000 | 100.0% | \$1,782,000 | \$0 | \$13,000 | \$13,000 | \$6,955 |

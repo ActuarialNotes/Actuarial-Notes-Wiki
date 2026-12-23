@@ -14,13 +14,16 @@ wiki_link:
   - Concepts/Deferred+Acquisition+Cost
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ff688222660ef0a80d7f52e2c4395d60a91cad134058a63a5521473792713b93
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:501582b4facabdc63311cecbd9390fab09b2108252118d021e2fb589f708d1a8
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 5-8, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 5-11, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024f-q1.md
 ---
@@ -99,7 +102,9 @@ Etc.
 
 The benefit reserve at time 1 is the liability for future policy benefits (LFPB) at time 1. The LFPB at time 1 is the present value of the annuity benefits from years 2-10, discounted to time 1 using the 4.5% discount rate.
 
-(Year 2 Benefit \* v + Year 3 benefit \* v^2 + Year 4 benefit \* v^3...) 200,000 \* (1.045^-1) + 160,000\*(1.045^-2) + 140,000\*(1.045^-3) + 120,000\*(1.045^-4) + 100,000\*(1.045^-5) + 80,000\*(1.045^-6) + 60,000\*(1.045^-7) + 40,000\*(1.045^-8) + 20,000\*(1.045^-9) = 788,565.20
+(Year 2 Benefit \* v + Year 3 benefit \* v^2 + Year 4 benefit \* v^3...)
+
+200,000 \* (1.045^-1) + 160,000\*(1.045^-2) + 140,000\*(1.045^-3) + 120,000\*(1.045^-4) + 100,000\*(1.045^-5) + 80,000\*(1.045^-6) + 60,000\*(1.045^-7) + 40,000\*(1.045^-8) + 20,000\*(1.045^-9) = 788,565.20
 
 The full commission should be capitalized, so the time 0 DAC is initial premium \* policy count \* commission % = 10,000 \* 100 \* 5% = 50,000
 
@@ -119,15 +124,11 @@ Retrospective method: DPL(t) = DPL(t-1) \* (1 + i) – DPL amortization percenta
 
 Prospective method: DPL(t) = LFPB(t) \* DPL amortization percentage
 
-Under both methods the DPL amortization percentage = initial DPL / time 0
-
-LFPB, where the initial DPL = max(0, initial policy count \* initial premium – time 0 LFPB)
+Under both methods the DPL amortization percentage = initial DPL / time 0 LFPB, where the initial DPL = max(0, initial policy count \* initial premium – time 0 LFPB)
 
 To calculate the time 0 LFPB use the same method as was used for the time 1 LFPB but with the additional year of benefits.
 
-200,000 \* (1.045^-1) + 200,000 \* (1.045^-2) +160,000\*(1.045^-3) + 140,000\*(1.045^-4) + 120,000\*(1.045^-5) + 100,000\*(1.045^-6) + 80,000\*(1.045^-7) + 60,000\*(1.045^-8) + 40,000\*(1.045^-9) + 20,000\*(1.045^-
-
-10) = 945,995.41
+200,000 \* (1.045^-1) + 200,000 \* (1.045^-2) +160,000\*(1.045^-3) + 140,000\*(1.045^-4) + 120,000\*(1.045^-5) + 100,000\*(1.045^-6) + 80,000\*(1.045^-7) + 60,000\*(1.045^-8) + 40,000\*(1.045^-9) + 20,000\*(1.045^-10) = 945,995.41
 
 Initial DPL = max(0, 100 \* 10,000 – 945,995.41) = 54,004.59
 
@@ -175,31 +176,11 @@ Based on actual experience, a revised in-force projection, and market conditions
 
 ### Explanation
 
-| Policy year | Survivors (beginning of year, based on actual and assumed mortality) |
-|---|---|
-| 0 | 100 |
-| 1 | 95 |
-| 2 | 85 |
-| 3 | 75 |
-| 4 | 65 |
-| 5 | 55 |
-| 6 | 45 |
-| 7 | 35 |
-| 8 | 25 |
-| 9 | 15 |
-| 10 | 0 |
-
 (i)
-
-(ii)
 
 The DPL calculation should be done in the same manner as in part A, with the only difference between the updated survivorship experience and projections. Both the initial DPL and the DPL amortization percentage must be recalculated based on the time 0 LFPB using the updated assumptions and the locked-in discount rate.
 
-Time 0 LFPB = 200,000 \* (1.045^-1) + 200,000 \* (1.045^-2) +170,000\*(1.045^-
-
-3) + 150,000\*(1.045^-4) + 130,000\*(1.045^-5) + 110,000\*(1.045^-6) + 90,000\*(1.045^-7) + 70,000\*(1.045^-8) + 50,000\*(1.045^-9) + 30,000\*(1.045^-
-
-10) = 1,006,396.91
+Time 0 LFPB = 200,000 \* (1.045^-1) + 200,000 \* (1.045^-2) +170,000\*(1.045^-3) + 150,000\*(1.045^-4) + 130,000\*(1.045^-5) + 110,000\*(1.045^-6) + 90,000\*(1.045^-7) + 70,000\*(1.045^-8) + 50,000\*(1.045^-9) + 30,000\*(1.045^-10) = 1,006,396.91
 
 Initial DPL = max(0, 100 \* 10,000 – 1,006,396.91) = 0
 
@@ -215,15 +196,13 @@ DPL(3) = 0 \* (1+.045) – 0% \* 170,000 = 0
 
 Prospective method: DPL(3) = Time 3 reserve \* 0% = 0
 
+(ii)
+
 AOCI = LFPB using discount rate (4.5%) at inception - LFPB using revised discount rate (6.0%). AOCI is meant to capture changes in discount rates only, so both so the LFPB must be calculated with current inforce projections.
 
 LFPB using discount rate (4.5%) at inception = 150,000\*(1.045^-1) + 130,000\*(1.045^-2) + 110,000\*(1.045^-3) + 90,000\*(1.045^-4) + 70,000\*(1.045^-5) + 50,000\*(1.045^-6) + 30,000\*(1.045^-7) = 551,059.92
 
-LFPB using revised discount rate (6.0%) = 150,000\*(1.06^-1) + 130,000\*(1.06^-
-
-2) + 110,000\*(1.06^-3) + 90,000\*(1.06^-4) + 70,000\*(1.06^-5) + 50,000\*(1.06^-
-
-6) + 30,000\*(1.06^-7) = 528,363.33
+LFPB using revised discount rate (6.0%) = 150,000\*(1.06^-1) + 130,000\*(1.06^-2) + 110,000\*(1.06^-3) + 90,000\*(1.06^-4) + 70,000\*(1.06^-5) + 50,000\*(1.06^-6) + 30,000\*(1.06^-7) = 528,363.33
 
 551,059.92 - 528,363.33 = 22,697.59
 
@@ -243,12 +222,12 @@ B. When a payout annuity liability is established upon the derecognition of a ma
 
 ### Explanation
 
-Most candidates demonstrated less understanding of statement B. Maximum credit was earned by candidates who demonstrated an understanding that the DPL is based on the difference between the derecognized MRB amount and the LFPB, not based on the amount of attributed fees. Partial credit was earned by candidates who correctly stated that attributed fees are not part of the DPL calculation.
-
 Statement A is false. This payout annuity contract has significant mortality risk because only the first two years are term-certain and would therefore be classified as an insurance contract. The DPL is needed because the premium is received over a limited period that is shorter than the coverage period. The DPL ensures that profit is reflected over the full coverage period.
 
 Statement B is also false. Accumulated attributed fees are not used in the DPL calculation. The initial DPL is the excess of the fair value of the derecognized market risk benefit over the initial LFPB.
 
 ### Examiner Report
+
+Most candidates demonstrated less understanding of statement B. Maximum credit was earned by candidates who demonstrated an understanding that the DPL is based on the difference between the derecognized MRB amount and the LFPB, not based on the amount of attributed fees. Partial credit was earned by candidates who correctly stated that attributed fees are not part of the DPL calculation.
 
 For statement A, candidates generally identified the payout annuity contract as an insurance contract rather than an investment contract. Fewer candidates were successful in articulating the reason why the DPL is needed for limited pay contracts. In addition to identifying the contract as an insurance contract, candidates who earned the most credit explained the role of DPL in smoothing profit emergence.

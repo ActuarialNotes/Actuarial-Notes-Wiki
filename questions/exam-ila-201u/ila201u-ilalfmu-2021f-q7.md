@@ -13,13 +13,17 @@ wiki_link:
   - Concepts/State+and+Federal+Insurance+Regulation
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c11b35bb78678442a16b119d7b26e72ea2ed430849ec29db5e9be2b916ca245d
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:54f7c794946fa7b8ab6a8c7acc268aec22b4b8f33a9f1bf3142edd3443988c8b
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 133-135, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 201-205, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+    - "SOA ILA 201U Solutions, March 2026, Question 5(c), sha256:02fade98bc5fb0820f95bcd6582048ccea9d1f1122151bf0c3e8ab3ba9b2f720 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ila201u-solution.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021f-q7.md
 ---
@@ -91,7 +95,7 @@ You are given the following information on LGA's Year End balance sheet entries:
 
 Authorized Control Level Risk-Based Capital Formula:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q7-1.png)
+$$0.50\cdot\left[C_0+C_{4a}+\sqrt{(C_{1o}+C_{3a})^2+(C_{1cs}+C_{3c})^2+C_2^2+C_{3b}^2+C_{4b}^2}\right]$$
 
 Determine whether your company has triggered any regulatory action level. Show all work.
 
@@ -131,35 +135,20 @@ C3c = 0
 
 C4a = 3.08%\*Annual Premium = 3.08%\*8 = 0.2464
 
-ACL =
-
-= 6.0267
+$$ACL=0.50\cdot\left[C_0+C_{4a}+\sqrt{(C_{1o}+C_{3a})^2+(C_{1cs}+C_{3c})^2+C_2^2+C_{3b}^2+C_{4b}^2}\right]=6.0267$$
 
 RBC Ratio = TAC / ACL = 14 / 6.0267 = 232%
 
 Regulatory Action Level = 200-300% = Trend Test Corridor
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila201u-ilalfmu-2021f-q7-2.png)
-
-| | Company must submit RBC action plan to |
-|---|---|
-| Company Action Level | 150-200% commissioner |
-
-Commissioner works with insurer and an RBC
-
-Regulatory Action Level 100-150%
-
-actional plan
-
-| | Commissioner can take control or any other steps |
-|---|---|
-| Authorized Control | 70-100% necessary |
-
-Commissioner is mandated to take control of
-
-Authorized Control &lt;70%
-
-insurance company
+| Action Levels | RBC Range | Action Level |
+|---|---|---|
+| Above Minimum Limit | > 300% | No action triggered |
+| Trend Test Corridor | 200-300% | Company needs to perform trend test |
+| Company Action Level | 150-200% | Company must submit RBC action plan to commissioner |
+| Regulatory Action Level | 100-150% | Commissioner works with insurer and an RBC actional plan |
+| Authorized Control | 70-100% | Commissioner can take control or any other steps necessary |
+| Authorized Control | &lt;70% | Commissioner is mandated to take control of insurance company |
 
 ### Examiner Report
 

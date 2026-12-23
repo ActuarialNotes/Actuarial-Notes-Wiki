@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Health+Insurance+Plans
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:61890afdd7e655388892e3bc7cdd92daeb2eddb4fd90d8c64689d975f6218f47
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0f1a69f758a296328398b346c1158d12cedc95c7165f852773cb7131559418aa
+  sources:
+    - "Exam GH 201-U curated past exam questions, pp. 101-102, sha256:f8e94b763e54b83572dc9e11c67688d7c23965441606e61a7948b5c19726cae8 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf"
+    - "Exam GH 201-U curated past exam solutions, pp. 145-147, sha256:203daae6937e9861a305fb30bd68ea6d52d8655cecdcd52c69d2417bdb7ebf00 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghvru-2023f-q8a.md
@@ -55,6 +57,8 @@ From the email above:
 (ii) Assess the likelihood of each recommendation violating state law into: likely, unlikely, or not enough information. Justify your answer.
 
 ### Explanation
+
+For companies that don't mind disruption, there should be an option for an Exclusive Provider Organization (EPO) as well. We would be the only one in the market who does this. It could be a big win!
 
 Classification: Provider Protection
 
@@ -137,5 +141,3 @@ For the Classification piece, the graders were looking for specific regulation n
 Many candidates missed out on points for giving only an assessment, missing the justification. No credit was given for the Assessment section without justification. In cases where the candidate did not provide the same assessment as the model solution but gave a satisfactory justification, credit was given
 
 Additional credit was given for candidates who were able to provide sufficient background across parts (i) and (ii) to show they understood the general dynamics of the PPO Regulations and how they came into play in the question scenario.
-
-For companies that don't mind disruption, there should be an option for an Exclusive Provider Organization (EPO) as well. We would be the only one in the market who does this. It could be a big win!

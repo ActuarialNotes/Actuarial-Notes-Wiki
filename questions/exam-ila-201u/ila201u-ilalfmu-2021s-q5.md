@@ -12,13 +12,16 @@ wiki_link:
   - Concepts/Commissioners+Reserve+Valuation+Method
 points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6e2ac00cde4e41c80e41c43eb6e13bd1807f405dd4f1082badefeacf0456ced0
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f94b002ce6540ce3f1f23fee1bd88c026dc8653c14f036915ff8f24b28fcc321
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 151-153, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 228-232, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021s-q5.md
 ---
@@ -41,11 +44,7 @@ You are also given:
 | Annual contract charge | 50 |
 | Valuation Rate – Elective Benefits | 3.00% |
 | Valuation Rate – Non-Elective Benefits | 3.50% |
-
-| | |
-|---|---|
-| Surrender Charges (as a percent of | First year: 6% |
-| account value) | Second year: 4% Third year: 3% Fourth year: 2% Fifth year: 1% |
+| Surrender Charges (as a percent of account value) | First year: 6%; Second year: 4%; Third year: 3%; Fourth year: 2%; Fifth year: 1% |
 
 ## Part a (3 points)
 
@@ -139,15 +138,13 @@ CARVM Discount rate = 3.00%, surrender and GLWB are elective
 
 (i) GLWB payment = $\mathrm{AV}_{0}$\*GLWB % = 100,000\*4% = 4,000
 
-| Yea r | Premiu m | Annual Contrac t Charge | GLWB Withdra wal | Guaranteed AV EOY | Surr Chg | CSV | Disc CSV |
+| Year | Premium | Annual Contract Charge | GLWB Withdrawal | Guaranteed AV EOY | Surr Chg | CSV | Disc CSV |
 |---|---|---|---|---|---|---|---|
 | 1 | 100,000 | 50 | 4,000 | 97,950.00 | 6% | 92,073.00 | 89,391.26 |
-
-| 2 | 50 | 4,000 | 95,859.00 | 4% | 92,024.64 | 86,742.05 |
-|---|---|---|---|---|---|---|
-| 3 | 50 | 4,000 | 93,726.18 | 3% | 90,914.39 | 83,199.55 |
-| 4 | 50 | 4,000 | 91,550.70 | 2% | 89,719.69 | 79,714.78 |
-| 5 | 50 | 4,000 | 89,331.72 | 1% | 88,438.40 | 76,287.74 |
+| 2 | | 50 | 4,000 | 95,859.00 | 4% | 92,024.64 | 86,742.05 |
+| 3 | | 50 | 4,000 | 93,726.18 | 3% | 90,914.39 | 83,199.55 |
+| 4 | | 50 | 4,000 | 91,550.70 | 2% | 89,719.69 | 79,714.78 |
+| 5 | | 50 | 4,000 | 89,331.72 | 1% | 88,438.40 | 76,287.74 |
 
 Max(Disc CSV) = 89,391.26
 
@@ -201,7 +198,7 @@ Identify the election timing option which should be used to set the CARVM reserv
 
 Integrating (i) and (iii), election in year 1:
 
-| Disc CSV | Sum Disc GLWB | Integrate d Stream |
+| Disc CSV | Sum Disc GLWB | Integrated Stream |
 |---|---|---|
 | 89,391.26 | 3,883.50 | 93,274.76 |
 | 86,742.05 | 7,653.88 | 94,395.93 |
@@ -213,7 +210,7 @@ Max (Integrated Stream) = 94,606.57
 
 Integrating (ii) and (iv), election in year 5:
 
-| Disc CSV | Sum Disc GLWB | Integrate d Stream |
+| Disc CSV | Sum Disc GLWB | Integrated Stream |
 |---|---|---|
 | 93,041.75 | | 93,041.75 |
 | 94,053.58 | | 94,053.58 |

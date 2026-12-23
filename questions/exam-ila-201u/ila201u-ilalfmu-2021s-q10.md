@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Reserve
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:fe515e64d377db8cd3e214f819fa091e0f359489a2d6c9761691e026b2312d9d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d3058a9050fae7b9b25ff7d07d3639831817e3025dc72e56fc96d459e8a5d4ef
+  sources:
+    - "SOA ILA 201U Curated Past Exam Questions, pp. 161-163, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 201U Curated Past Exam Solutions, pp. 246-248, sha256:3f746970ef53565202457b9014c5f0866b92cc02da78922bafecc29f107de27c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf"
+    - "SOA ILA 201U Syllabus, 2026-2027, learning objectives, sha256:daa04ce74955f3f9410aa18ae501d020420272b16de1fe550a788bf89c1d4e87 — https://www.soa.org/globalassets/assets/files/edu/2026/ila-201u/2026-2027-ila-201u-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2021s-q10.md
@@ -69,22 +72,22 @@ For a single premium variable deferred annuity with a Guaranteed Minimum Withdra
 
 You are given the following risk-neutral scenario projections for a single policy:
 
-| Projection date: At-issue | Projection date: 1 year after issue, | Projection date: 1 year after issue, |
-|---|---|---|
-| Discount rates: risk- neutral interest rates plus the instrument specific credit risk | Discount rates: updated risk-neutral interest rates plus the at-issue instrument specific credit risk | Discount rates: updated risk-neutral interest rates plus updated instrument specific credit risk |
+- Projection 1 (at issue): discount rates are risk-neutral interest rates plus the instrument specific credit risk
+- Projection 2 (1 year after issue): discount rates are updated risk-neutral interest rates plus the at-issue instrument specific credit risk
+- Projection 3 (1 year after issue): discount rates are updated risk-neutral interest rates plus updated instrument specific credit risk
 
-| Scenario | PV of M&E Fees | PV Of GMWB Excess Benefits | Scenario | PV of M&E Fees | PV Of GMWB Excess Benefits | Scenario | PV of M&E Fees | PV Of GMWB Excess Benefits |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 100 | 20 | 1 | 94 | 17 | 1 | 93 | 16 |
-| 2 | 93 | 26 | 2 | 87 | 25 | 2 | 86 | 25 |
-| 3 | 95 | 29 | 3 | 91 | 30 | 3 | 90 | 29 |
-| 4 | 107 | 10 | 4 | 102 | 11 | 4 | 101 | 10 |
-| 5 | 102 | 15 | 5 | 98 | 15 | 5 | 97 | 15 |
-| 6 | 97 | 30 | 6 | 91 | 29 | 6 | 90 | 29 |
-| 7 | 92 | 40 | 7 | 87 | 41 | 7 | 86 | 41 |
-| 8 | 108 | 20 | 8 | 104 | 21 | 8 | 103 | 21 |
-| 9 | 106 | 18 | 9 | 102 | 16 | 9 | 101 | 16 |
-| 10 | 100 | 22 | 10 | 94 | 25 | 10 | 93 | 24 |
+| Scenario | Projection 1: PV of M&E Fees | PV of GMWB Excess Benefits | Projection 2: PV of M&E Fees | PV of GMWB Excess Benefits | Projection 3: PV of M&E Fees | PV of GMWB Excess Benefits |
+|---|---|---|---|---|---|---|
+| 1 | 100 | 20 | 94 | 17 | 93 | 16 |
+| 2 | 93 | 26 | 87 | 25 | 86 | 25 |
+| 3 | 95 | 29 | 91 | 30 | 90 | 29 |
+| 4 | 107 | 10 | 102 | 11 | 101 | 10 |
+| 5 | 102 | 15 | 98 | 15 | 97 | 15 |
+| 6 | 97 | 30 | 91 | 29 | 90 | 29 |
+| 7 | 92 | 40 | 87 | 41 | 86 | 41 |
+| 8 | 108 | 20 | 104 | 21 | 103 | 21 |
+| 9 | 106 | 18 | 102 | 16 | 101 | 16 |
+| 10 | 100 | 22 | 94 | 25 | 93 | 24 |
 
 (i) Calculate the MRB fair value 1 year after issue. Show all work.
 
@@ -92,28 +95,7 @@ You are given the following risk-neutral scenario projections for a single polic
 
 ### Explanation
 
-**Projection date: 1 year after Projection date: 1 year after**
-
-**Projection date: At-issue**
-
-**issue, issue,**
-
-| Discount rates: risk-neutral interest rates plus the instrument specific credit risk Scenario | PV of M&E Fees | PV Of GMWB Excess Benefits | Discount rates: updated risk-neutral interest rates plus the at-issue instrument specific credit risk Scenario | PV of M&E Fees | PV Of GMWB Excess Benefits | Discount rates: updated risk-neutral interest rates plus updated instrument specific credit risk Scenario | PV of M&E Fees | PV Of GMWB Excess Benefits |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 100 | 20 | 1 | 94 | 17 | 1 | 93 | 16 |
-| 2 | 93 | 26 | 2 | 87 | 25 | 2 | 86 | 25 |
-| 3 | 95 | 29 | 3 | 91 | 30 | 3 | 90 | 29 |
-| 4 | 107 | 10 | 4 | 102 | 11 | 4 | 101 | 10 |
-| 5 | 102 | 15 | 5 | 98 | 15 | 5 | 97 | 15 |
-| 6 | 97 | 30 | 6 | 91 | 29 | 6 | 90 | 29 |
-| 7 | 92 | 40 | 7 | 87 | 41 | 7 | 86 | 41 |
-| 8 | 108 | 20 | 8 | 104 | 21 | 8 | 103 | 21 |
-| 9 | 106 | 18 | 9 | 102 | 16 | 9 | 101 | 16 |
-| 10 | 100 | 22 | 10 | 94 | 25 | 10 | 93 | 24 |
-
 (i)
-
-(ii)
 
 The Attributable Fee % = Min(100%,Avg PV of Excess Bens / Avg PV of Fees)
 
@@ -122,6 +104,8 @@ AF% = 23 / 100 = 23%
 $\mathrm{MRB}_{1}$=(Avg PV of excess benefits) – AF% X Avg PV of Fees (calculated using right most columns)
 
 =22.6 – 23% X 94 = 0.98.
+
+(ii)
 
 Amount recognized in OCI = change in MRB due to change in instrument specific credit risk
 

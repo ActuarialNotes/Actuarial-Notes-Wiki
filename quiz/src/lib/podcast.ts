@@ -316,6 +316,23 @@ export function planEpisode(
   return { entries, seconds, unread, concepts }
 }
 
+/**
+ * The episode for the session on Today's card: the concepts its Learn and
+ * Review rows name, in that order, and no others. The card's session is kept
+ * for the day while the plan under it can be rebuilt, or hold a concept the
+ * session left out, so the episode is never read off the plan itself.
+ */
+export function planSessionEpisode(
+  concepts: string[],
+  status: string | undefined,
+  clips: Record<string, { d: number; h: string }>,
+  isCurrent?: (key: string, hash: string) => boolean,
+): EpisodePlan {
+  return status === 'review_mode'
+    ? planEpisode([], concepts, status, clips, isCurrent)
+    : planEpisode(concepts, [], status, clips, isCurrent)
+}
+
 // ── Playing it ────────────────────────────────────────────────────────────────
 
 /** Where each entry starts and ends once the clips are joined end to end. */

@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b2ebf5bfbe07b61d2198c8d9c4e7ed64dac7531ab3bd625be2536f4c01cfc377
+  content_hash: sha256:61679aba99b058fed046aae350bb021f5f14e222193b880d96da0dcfc2a64f4d
   sources:
     - "AMA, CPT overview and code approval, page — https://www.ama-assn.org/practice-management/cpt/cpt-overview-and-code-approval (sha256 82da754bc02a8ace49eef0543e310110c2658df140c3c7b8667caa0aa1f32c90)"
     - "AMA, AMA releases CPT 2027 code set, page — https://www.ama-assn.org/press-center/ama-press-releases/ama-releases-cpt-2027-code-set (sha256 06adcd9aa35cf6963589257248ef65e6298d40e5cf39c2ca23586c7caa27ef95)"
@@ -46,7 +46,7 @@ CPT is also Level I of the Healthcare Common Procedure Coding System (HCPCS). Le
 
 A fee schedule in a [[Provider Contracting|provider contract]] is a list of amounts by code. Medicare gives each code relative value units and multiplies them by a conversion factor, as set out under [[Provider Reimbursement#Fee-for-service|fee-for-service payment]], and many private payers build on Medicare's figures.
 
-For an actuary the codes sort professional claims into service categories, such as office visits, surgery and imaging. A code's utilization per 1,000 members a year is
+Because Category I is ordered by type of service, the codes can sort claims into categories such as surgery and imaging. A code's utilization per 1,000 members a year is
 
 > $$\text{Utilization per 1,000} = \frac{\text{Units}}{\text{Member months}} \times 12{,}000$$
 
@@ -64,4 +64,4 @@ An independent panel appointed by the AMA meets three times a year to add, revis
 > > - A trend study should compare the total maternity cost per delivery across the two years, because units before and after are different things.
 
 > [!trap] Using CPT codes to find inpatient hospital procedures
-> A hospital reports inpatient procedures with ICD-10-PCS. CPT codes appear on the professional bills and on outpatient claims, so a search of the hospital's inpatient claims for CPT codes misses the procedures.
+> A hospital reports inpatient procedures with ICD-10-PCS. CPT describes the services of physicians and other professionals, so a search of the hospital's inpatient claims for CPT codes misses the procedures.

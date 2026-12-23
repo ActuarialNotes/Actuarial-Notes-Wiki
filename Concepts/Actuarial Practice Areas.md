@@ -1,10 +1,10 @@
 ---
 verification:
   status: verified
-  confidence: high
+  confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8c1052754c1fcbb00f92fbb80f07fd89311b42b5a6c3cf44486283ef5d48a09d
+  content_hash: sha256:f61cb9ca6ee306bec57b204f2f444567b97221c5081a1d25de4b4f35b07375f1
   sources:
     - "SOA, FAP Module Objectives (2020), p.4 — https://www.soa.org/globalassets/assets/files/edu/2020/fap-module-objectives.pdf (sha256 e855d315b38ae73b89c8d2a4b04698ffaf1e0c45e9f2f7f36d7fc2192a374c11)"
     - "SOA, Career Paths, table of examples; Communities menu — https://www.soa.org/future-actuaries/career-paths/ (sha256 8af4e3fe023513112c72173ec1704cfb34656fb0801af187501abc4a5573fa49)"
@@ -21,14 +21,14 @@ verification:
   log: .verify/Concepts/Actuarial Practice Areas.md
 ---
 
-The **Actuarial Practice Areas** are the fields in which actuaries work, grouped by the kind of risk or financial system they deal with. Four are traditional, and the others apply the same methods to newer problems.
+The **Actuarial Practice Areas** are the fields in which actuaries work, grouped by the kind of risk or financial system they deal with. Four are traditional, and actuarial skills are applied in others too.
 
 | Traditional area | Main uncertainty | Typical work |
 | :--- | :--- | :--- |
-| Life insurance and annuities | How long people live | Pricing, reserves and capital for long contracts |
-| Property and casualty, or general, insurance | How often losses occur and how large they are | Setting rates and estimating unpaid claims |
-| Health insurance | How much care people use and what it costs | Pricing health plans and forecasting medical cost |
-| Retirement benefits | How long members live and what assets earn | Valuing plans and certifying the contributions they need |
+| Life insurance and annuities | How long people live and stay healthy | Pricing, reserves and required capital |
+| Property and casualty, or general, insurance | Loss of or damage to property, and liability to others | Setting rates and reserves |
+| Health insurance | The cost of and demand for health care | Setting premium rates and designing benefit programs |
+| Retirement benefits | Life expectancy, salary changes and investment returns | Designing plans and certifying the contributions they need |
 
 > [!example]- In which practice area does each of these tasks fall? {Example}
 > 1. Estimating the unpaid claims on an auto insurance portfolio.
@@ -44,12 +44,12 @@ The **Actuarial Practice Areas** are the fields in which actuaries work, grouped
 
 ## Wider fields
 
-- **[[Enterprise Risk Management|Enterprise risk management]]** identifies, measures and manages all the risks of an organization together.
+- **[[Enterprise Risk Management|Enterprise risk management]]** identifies, assesses and manages risks across an organization.
 - **Investments** covers asset risk, hedging and the matching of assets to liabilities.
 - **Banking** applies the same skills to credit, liquidity and market risk.
 - **Predictive analytics** finds patterns in large data sets for business use.
-- **[[Climate Risk|Climate]]** work assesses what a changing climate means for insurers and other institutions.
-- **Reinsurance and consulting** cut across the traditional areas. Reinsurance actuaries work on risks accepted from insurers, and consultants advise clients in any field.
+- **[[Climate Risk|Climate]]** work makes insurers aware of the risks of climate change.
+- **Reinsurance** covers risks accepted from insurers, and **consulting** advises clients, usually on employee benefits and insurance.
 
 Each professional body draws the list its own way. In December 2026 the Canadian Institute of Actuaries lists 13 areas, including workers' compensation, individual insurance, academia and actuarial evidence, which is expert reporting and testimony in legal proceedings. The U.S.-based Society of Actuaries has member communities for general insurance, health, life and annuities, retirement, and investment and risk management.
 
@@ -59,6 +59,4 @@ Each professional body draws the list its own way. In December 2026 the Canadian
 
 ## What the areas have in common
 
-The [[Actuarial Control Cycle|control cycle]] applies in all of them. The actuary defines the problem, designs a solution, usually with a [[Actuarial Model|model]], and monitors the results. The problem nearly always involves uncertain future cash flows. The areas differ in which uncertainty dominates, how long the contracts last, who regulates the work and what data exist.
-
-These differences decide which technique is used. A one-year auto policy can be repriced at its next renewal, while a life annuity pays for the rest of the customer's life at the price first charged. Long contracts therefore put more weight on interest and [[Longevity Risk|longevity]] assumptions.
+The [[Actuarial Control Cycle|control cycle]] applies in all of them. The actuary defines the problem, designs a solution, usually with a [[Actuarial Model|model]], and monitors the results. The problem usually involves uncertain future cash flows.

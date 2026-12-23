@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3df6ef1d1051094e62ea696220aa5481bef96fafa9fb22b1d057cb73454c9776
+  content_hash: sha256:150fa867af47ce6e734c7fe10714519567195e0272faea4f78806a87e22715cb
   sources:
     - "CDC, Principles of Epidemiology in Public Health Practice, Lesson 1, Section 7: Analytic Epidemiology, Section 7 — https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section7.html (sha256 dd106c756f20b4e0ee2b9e16b1c338410236c4d240c1faee53fb839a2ca3da62)"
     - "OpenStax, Population Health for Nurses, 12.4 Types of Study Design, 12.4 — https://openstax.org/books/population-health/pages/12-4-types-of-study-design (sha256 24debfd35dfefa77bb327988829afbb31a09cf9e62857a63ff1360613b532839)"
@@ -15,7 +15,7 @@ verification:
   log: .verify/Concepts/Study Design.md
 ---
 
-A **Study Design** is the plan that sets who is observed, what they are compared with, and when, so that a difference in outcomes can be credited to a treatment or program. In health work the design decides how far a reported effect or saving can be believed, because every design has its own way of estimating what would have happened without the treatment.
+A **Study Design** is the plan that sets who is observed, what they are compared with, and when, so that a difference in outcomes can be credited to a treatment or program. Designs differ in the comparison group they use to estimate what would have happened without the treatment, and some give more valid results than others.
 
 The first division is who decides which people are exposed:
 
@@ -75,4 +75,4 @@ Matching is a way to build a fairer control group inside an observational design
 
 - $x$ is the set of characteristics measured before treatment, such as age, conditions and earlier hospital use.
 
-It is usually fitted with a [[Logistic Regression|logistic regression]], and each treated person is matched with an untreated one of nearly the same score. The match balances only the characteristics that were measured, so an unrecorded difference such as motivation can still bias the result.
+It can be estimated with a [[Logistic Regression|logistic regression]], and each treated person is matched with an untreated one of nearly the same score. The match balances only the characteristics that were measured, so an unrecorded difference such as motivation can still bias the result.

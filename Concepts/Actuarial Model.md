@@ -1,20 +1,23 @@
 ---
 verification:
   status: verified
-  confidence: high
+  confidence: medium
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:443501d9ec7a6f98b582c65b822eb99f5535531b558c23115624a038bc24972e
+  content_hash: sha256:4ca096daad14619759d9e40734fa9da4d6100e66663361aa1c84af5d17530648
   sources:
     - "ASB, ASOP No. 56, Modeling, s.2.6, 2.8-2.10, 3.1, 3.6 — https://www.actuarialstandardsboard.org/wp-content/uploads/2020/01/asop056_195-1.pdf (sha256 fba1fcec717852b4ce7611104841f39659e94cbe46f4dfb7d621b2cbf8e41f33)"
     - "Understanding Actuarial Management: the actuarial control cycle, 2nd ed. (published excerpt: contents and Introduction), pp.5-6 — https://www.soa.org/globalassets/assets/files/pubs/book-understanding-act.pdf (sha256 38d894def2a563e9aab167631ce7426af6dc1020bf6909089247bd27dacc3642)"
     - "SOA, FAP Module Objectives (2020), pp.9-11 — https://www.soa.org/globalassets/assets/files/edu/2020/fap-module-objectives.pdf (sha256 e855d315b38ae73b89c8d2a4b04698ffaf1e0c45e9f2f7f36d7fc2192a374c11)"
+    - "CAPSA Guideline No. 7, Pension Plan Funding Policy, footnotes 2-3 on deterministic and stochastic projections — https://www.capsa-acor.org/Documents/View/1846 (sha256 5927bba0abd82213c1d18b9f00e6e62f7b87c7f22dd3e08a15b6ce15462ea33f)"
+    - "SOA, Pension Risk Transfer (June 2021), passage on stochastic forecasting — https://www.soa.org/globalassets/assets/files/resources/research-report/2021/2021-pension-risk-transfer.pdf (sha256 e414e083234a5d4af6211be0641dd8743d8300fe612c6f655ddfb0517e00d80f)"
+    - "SOA, Career Paths, table of examples — https://www.soa.org/future-actuaries/career-paths/ (sha256 8af4e3fe023513112c72173ec1704cfb34656fb0801af187501abc4a5573fa49)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Actuarial Model.md
 ---
 
-An **Actuarial Model** is a simplified representation of real events and relationships, built from statistical, financial, economic or mathematical concepts, that an actuary uses to estimate uncertain future amounts. It may forecast the cash flows of an annuity, the claims on an insurance portfolio or the contributions a pension plan will need.
+An **Actuarial Model** is a simplified representation of real events and relationships, built from statistical, financial, economic or mathematical concepts, that an actuary uses in solving a problem. It may forecast the cash flows of an annuity, the claims on an insurance portfolio or the contributions a pension plan will need.
 
 Every model has three parts:
 
@@ -43,12 +46,12 @@ Many actuarial models project cash flows and discount them. The expected present
 
 The same framework serves several purposes:
 
-- **Pricing** models find the premium or fee that covers the expected cost, expenses and profit.
-- **Reserving** models find the present liability for future claims.
-- **Funding and capital** models find what must be set aside, and how much more in case experience is worse than expected.
-- **Predictive** models estimate an outcome from the characteristics of a risk.
+- **Pricing** models help decide the premium to charge.
+- **Reserving** models find the current liability for future claims.
+- **Funding and capital** models find what must be built up for future needs, and what more to hold in case experience is worse than expected.
+- **Predictive** models find patterns and relationships in large data sets.
 
-A **deterministic** model uses one set of assumptions and gives one answer. A **stochastic** model draws many scenarios at random and gives a distribution of answers. The question being asked decides which form fits.
+A **deterministic** projection uses one predetermined set of assumptions. A **stochastic** projection runs many scenarios and gives a probability distribution of outcomes. The question being asked decides which form fits.
 
 > [!example]- Which form of model fits each of these questions? {Example}
 > 1. What premium covers the average cost of a term policy?
@@ -62,9 +65,9 @@ A **deterministic** model uses one set of assumptions and gives one answer. A **
 
 ## Is the model fit for its purpose?
 
-A model is built for an **intended purpose**, and it is judged against that purpose. The actuary considers whether it has enough detail, whether it captures the dependencies and volatility that matter, and whether its assumptions are reasonable one by one and together. A model fitted too closely to past data, called overfitting, describes that data well and predicts poorly.
+A model is built for an **intended purpose**, and it is judged against that purpose. The actuary considers whether it has enough detail, whether it captures the dependencies and volatility that matter, and whether its assumptions are appropriate and consistent with one another. A model fitted too closely to past data, called overfitting, describes that data well and predicts poorly.
 
-Testing covers the inputs, which are [[Data Reconciliation|reconciled]] to their source, the formulas and logic, and the way results respond when an assumption is changed. [[Model Validation]] compares the output with something independent of it. The chance of a bad decision from a flawed or misused model is [[Model Risk|model risk]]. In the United States, Actuarial Standard of Practice No. 56 sets the requirements for work on models.
+Testing covers the inputs, which are [[Data Reconciliation|reconciled]] to their source, the formulas and logic, and the way results respond when an assumption is changed. [[Model Validation]] may compare the output with past results, with hold-out data or with another model. The risk of harm from relying on a model that represents its subject poorly, or from misusing or misreading it, is [[Model Risk|model risk]]. In the United States, Actuarial Standard of Practice No. 56 sets the requirements for work on models.
 
 > [!trap] Reusing a model without checking its purpose
-> A model that gives a good average premium may ignore volatility altogether. Used to set capital, the same model gives an answer that looks precise and leaves out the risk being measured.
+> A model's capability must be consistent with its intended purpose. One that gives only an expected value can't show volatility around it, so it can't answer a question about bad outcomes.

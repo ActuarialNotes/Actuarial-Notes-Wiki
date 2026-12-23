@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2668cd82adda41665a7ddc2a4579489e3e8b3ce546a7b26726e5ba7cf7b6c0e9
+  content_hash: sha256:92c1d77f90e84f4dcb75b56531c26653794e9d2a563da6c8cae4d23842608980
   sources:
     - "HealthCare.gov Glossary, Allowed amount, entry — https://www.healthcare.gov/glossary/allowed-amount/ (sha256 f5a9926459c99f68bb4467fafe0e08d587a6793b27730975a7f64e915d789fc6)"
     - "HealthCare.gov Glossary, Balance billing, entry — https://www.healthcare.gov/glossary/balance-billing/ (sha256 8e65b739c6ed089e5b2887149053f5af98c1391a4b7001b25769010e9d319234)"
@@ -12,6 +12,7 @@ verification:
     - "APTA, Managed Care Contracting, pp.5-10 — https://www.apta.org/contentassets/4571fe610daf4bf7b434e9e6521ac6ca/managed-care-contracting.pdf (sha256 87fdd4af5d26ff1d2bb8959701d24ffef0d157955e96768aa87edca2b9e20499)"
     - "SOA / Milliman, Provider Payment Arrangements, Provider Risk, and Their Relationship with the Cost of Health Care (October 2015), pp.14-21, 37-41; Appendix C pp.C-2 to C-3 — https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2015-10-provider-payment-report.pdf (sha256 3e6de22898a202d7a445aeabdcdfcb82697d6c1d5a098c9262290cea1eb695ed)"
     - "CMS, Know your rights when using insurance, sections The No Surprises Act, Planned care, Exceptions — https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/know-your-rights/insurance (sha256 dd4637d2ed855d61eccc9db773302ac9903065a76309e7ade81366f2ef6394d1)"
+    - "CMS, Case Mix Index, definition — https://www.cms.gov/medicare/medicare-fee-for-service-payment/acuteinpatientpps/acute-inpatient-files-for-download-items/cms022630 (sha256 67a8f4e34943cd80dbcf3af31e2b6922d12ca12569f860a43682c2cdbffe1d83)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Provider Contracting.md
@@ -31,7 +32,7 @@ The central term is the **allowed amount**, the most the plan will pay for a cov
 
 ## What a contract contains
 
-- **Payment terms** give the method and the rates, usually as a fee schedule for professionals and a case-rate or per diem schedule for hospitals. A "lesser of" clause pays the billed charge when it is below the scheduled rate.
+- **Payment terms** give the method and the rates, such as a fee schedule, or a case rate or per diem for hospital stays. A "lesser of" clause pays the billed charge when it is below the scheduled rate.
 - **Clean claim terms** say what a claim must contain to be paid without further questions.
 - **Medical necessity terms** define the services the plan will pay for and may limit how often.
 - **Network terms** set the credentials a provider needs and the plan products it takes part in.
@@ -42,16 +43,16 @@ The central term is the **allowed amount**, the most the plan will pay for a cov
 
 Each method shares risk differently, as set out under [[Provider Reimbursement]]. Four kinds matter in a negotiation:
 
-- **Utilization risk** is that the number of services or admissions differs from expected.
-- **Technical risk** is that the terms are priced or built wrongly, for example with a poor target or trend.
-- **Insurance risk** is that the members are sicker or unluckier than expected.
+- **Utilization risk** comes from how the payment method responds to a change in the number of services.
+- **Technical risk** is that the contract's technical terms don't suit the population and circumstances.
+- **Insurance risk** comes from normal variation in members' need for care, such as an unusual number of high-cost cases.
 - **Performance risk** is that the provider delivers care of lower quality or less efficiently than the contract assumes.
 
-A provider can manage performance, but it can't control who falls ill. When a contract passes insurance risk to a provider, it is limited by a larger population, [[Health Risk Adjustment|risk adjustment]], stop loss, risk corridors or carve-outs. An [[Accountable Care Organization#Shared savings|accountable care contract]] also has to settle how members are attributed, how the target cost is set and trended, and which quality measures affect the payment.
+When a contract passes insurance risk to a provider, the risk can be limited by a larger population, [[Health Risk Adjustment|risk adjustment]], stop loss, risk corridors or carve-outs. An [[Accountable Care Organization#Shared savings|accountable care contract]] also has to settle how members are attributed, how the target cost is set and trended, and which quality measures affect the payment.
 
 ## Evaluating an offer
 
-A plan compares offers by repricing the same past claims under each. For hospital admissions, a percent-of-charges contract and a [[Diagnosis-Related Group|DRG]] contract cost the same when the base rate is
+Two offers can be compared by pricing the same past claims under each. For hospital admissions, a percent-of-charges contract and a [[Diagnosis-Related Group|DRG]] contract cost the same when the base rate is
 
 > $$B^{*} = \frac{c \times \bar{Q}}{\text{CMI}}$$
 
@@ -69,4 +70,4 @@ A plan compares offers by repricing the same past claims under each. For hospita
 > > - After an 8% rise in charges, percent of charges costs $\$16{,}200$ per admission and the DRG price hasn't moved. The gap becomes $500 \times 1{,}350 = \$675{,}000$.
 > > - The DRG offer is cheaper and more predictable. The plan should still track readmissions, since the hospital now gains from short stays.
 
-Price is only part of the evaluation. The network must also be large enough and close enough to members. Plans test **access**, such as the share of members with two primary care physicians within 10 miles, and **adequacy**, such as the number of physicians per 1,000 members. State and federal rules set minimum standards, so a plan may have to accept a higher price from the only suitable provider in an area.
+Price is only part of the evaluation. The network must also be large enough and close enough to members. Plans test **access**, such as the share of members with two primary care physicians within 10 miles, and **adequacy**, such as the number of physicians per 1,000 members. State and federal rules also set requirements.

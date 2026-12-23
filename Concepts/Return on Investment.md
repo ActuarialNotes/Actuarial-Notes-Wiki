@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4d021368bcaf1a8fd94a4f7f36b3f72d1381719d4c95a4f975e4b1bfb28c3205
+  content_hash: sha256:d484e803ef0c8a1845d0b53002bbdf6f13ff794270379631c48138456695842c
   sources:
     - "SOA (Duncan), Paper 4: Understanding the Economics of Disease Management Programs (2004), pp.3-20; appendix p.17 — https://www.soa.org/globalassets/assets/files/research/projects/paper4-economics-of-dm-programs.pdf (sha256 906d2bb88df402146cf50fd08f1391dafa64b6dbe07a9696dc6a1d2fc0100d69)"
     - "Smith, Pricing in a Return-On-Equity Environment (SOA Product Development Section Monograph M-AS99-3), pp.79, 82-83 (PDF pp.1, 4-5) — https://www.soa.org/globalassets/assets/library/monographs/50th-anniversary/product-development-section/1999/january/m-as99-3-04.pdf (sha256 41440ace2fac8d5cd2dfbce729ed92a70de189d59a479f4fcb3fe521e7cae87a)"
@@ -13,7 +13,7 @@ verification:
   log: .verify/Concepts/Return on Investment.md
 ---
 
-A **Return on Investment** (ROI) is a measure of what an outlay produces relative to its size. Its exact definition depends on the field, so a stated ROI means little until its numerator, its denominator and its basis are known.
+A **Return on Investment** (ROI) is a measure of what an outlay produces relative to its size. Its definition varies, so two ROIs can be compared only when they are calculated on the same basis.
 
 In the evaluation of [[Care Management Program|care management programs]], the traditional ROI is
 
@@ -43,7 +43,7 @@ A program breaks even at a gross ROI of 1 and a net ROI of 0.
 
 ## ROI and the size of a program
 
-A program usually reaches the highest-risk members first, where each dollar avoids the most cost. Extending it to lower-risk members lowers the ROI but keeps adding net savings while an extra dollar saves more than a dollar. The size that maximizes the ROI is therefore smaller than the size that maximizes net savings. A high ROI can also come from leaving costs out of the denominator.
+A program aimed at the highest-risk members returns high savings relative to its cost. Extending it to lower-risk members eventually lowers the ROI but keeps adding net savings while an extra dollar saves more than a dollar. The size that maximizes the ROI is therefore smaller than the size that maximizes net savings when that maximum ROI is above 1. A high ROI can also come from leaving costs out of the denominator.
 
 The savings themselves are an estimate. They depend on the [[Study Design|study design]], and a method such as the [[Actuarially Adjusted Historical Control Methodology|adjusted historical control]] is needed to say what claims would have been without the program. The periods for savings and costs need not match, because costs often come first.
 

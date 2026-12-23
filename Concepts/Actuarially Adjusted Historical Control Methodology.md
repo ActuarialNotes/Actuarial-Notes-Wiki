@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b3c2c181e694f7f105ab4bd23ddb5fae6667a5db22240b7682345e535737a231
+  content_hash: sha256:b5baa8f46b205258123d4aef769c655ef7c136a03ccebcc5632d3f725111b73a
   sources:
     - "SOA (Duncan), Paper 6: An Actuarial Method for Evaluating Disease Management Outcomes (2005), pp.2-14, 17-21 — https://www.soa.org/globalassets/assets/files/research/projects/paper6-actuarial-methodology-for-evaluating-dm.pdf (sha256 943308be7017615515b160824e6e24f644465dce855b4a88b9572d3ceb99e03a)"
     - "SOA (Duncan, Owen, Dove), Paper 8: Testing Actuarial Methods for Evaluating Disease Management Savings Outcomes (2006), base case and Tables 5-6; summary table — https://www.soa.org/globalassets/assets/files/research/projects/paper_8_testingactuarial-methods.pdf (sha256 de33af8c548d570d91ce30895b230ae0a85afbc273f7306fcb062b616376d3ff)"
@@ -15,7 +15,7 @@ verification:
   log: .verify/Concepts/Actuarially Adjusted Historical Control Methodology.md
 ---
 
-An **Actuarially Adjusted Historical Control Methodology** is a way of estimating the savings of a [[Care Management Program|care management program]] by comparing a population's experience after the program with its own earlier experience, projected forward with a trend. Its usual application is disease management, where the population is every member who meets the definition of the chronic condition.
+An **Actuarially Adjusted Historical Control Methodology** is a way of estimating the savings of a [[Care Management Program|care management program]] by comparing a population's experience after the program with its own earlier experience, projected forward with a trend. Its usual application is disease management, where the population is the members who meet the definition of the chronic condition.
 
 The savings can't be observed directly, because nobody sees what the same members would have cost without the program. They are derived as the expected experience less the actual experience. For a utilization statistic such as admissions, the savings are
 
@@ -52,11 +52,11 @@ The exclusions apply to the index population too, so that its trend describes co
 > [!example]- A member with diabetes can't be reached by phone and never joins the program. Is the member measured? {Example}
 > - The member meets the claims-based definition of the condition, so the member belongs to the chronic population in both periods.
 > - Whether the member was reached or enrolled plays no part in the criteria.
-> - The member's experience stays in $U_1$, which dilutes the measured effect and keeps the comparison free of selection bias.
+> - The member's experience stays in $U_1$. Measuring only the members who were reached or enrolled would introduce bias.
 
 ## Sensitivity to the choices
 
-The result depends heavily on definitions that look like administrative detail. In a 2006 study of a U.S. Medicare population, the base case showed first-year savings of $\$41.54$ per member per month. Changing one choice at a time gave these results:
+The result depends on the definitions chosen. In a 2006 study of a U.S. Medicare population, the base case showed first-year savings of $\$41.54$ per member per month. Each alternative was tested against it:
 
 | Change to the base case | Effect on first-year savings |
 | :--- | :--- |
@@ -66,4 +66,4 @@ The result depends heavily on definitions that look like administrative detail. 
 | Follow a fixed cohort | 4.7% lower |
 | Reclassify members as chronic in all periods once identified | Savings vanish, at $-\$0.47$ |
 
-The last change affects the trend. When members move from the index population to the chronic one during the study, they take their cost with them and distort both trends. A report on savings therefore states every definition it used, and the trend may be adjusted with [[Health Risk Adjustment|risk scores]].
+The last change removes the movement of members from the index population to the chronic one during the study, which can bias the trend. The trend may also be adjusted with [[Health Risk Adjustment|risk scores]].

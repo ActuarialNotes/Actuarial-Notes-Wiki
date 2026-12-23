@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6dc4d95787e51a5db0b2f53fd1f0313f5700d6126897e844d5a4fbe6168aefc6
+  content_hash: sha256:413686b23fb99756d9ccc944ea2b08b84fc7d95cc838ddbd970b43661086c2fd
   sources:
     - "CMS, MS-DRG Classifications and Software, overview; Version 44 files — https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps/ms-drg-classifications-and-software (sha256 d5cfe2aab39738a250d447c16f8d8a0d451790e08b0eec799fb42d2456792c0f)"
     - "CMS, Acute Inpatient PPS, overview — https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps (sha256 6144e3f3edf731e82b3366f3c70612154f6b2f3852677274ac2a681b1840ffd7)"
@@ -12,6 +12,8 @@ verification:
     - "CMS, MLN Matters MM14592, Inpatient and Long-Term Care Hospital PPS FY 2027 Changes, grouper section — https://www.cms.gov/files/document/mm14592-inpatient-long-term-care-hospital-prospective-payment-systems-fy-2027-changes.pdf (sha256 dc7117663035c1c29ff8b4be09bc5512b3e704c94a6b32e3f86150e317357f85)"
     - "CMS, Errata, ICD-10 MS-DRGs Version 44 Effective October 1, 2026 (with ICD-10-PCS FY 2027 update summary), p.1 — https://www.cms.gov/files/document/2027-errata-icd-10-ms-drgs-version-44.pdf (sha256 411bc5c892c8750da929514da3bfeef048a47fa2c0fcbcd1db97c5276a2f3456)"
     - "SOA / Milliman, Provider Payment Arrangements, Provider Risk, and Their Relationship with the Cost of Health Care (October 2015), pp.19, 40-41 and grouper section — https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2015-10-provider-payment-report.pdf (sha256 3e6de22898a202d7a445aeabdcdfcb82697d6c1d5a098c9262290cea1eb695ed)"
+    - "42 U.S.C. 1395ww, subsection (d)(4)(A)-(C) — https://www.law.cornell.edu/uscode/text/42/1395ww (sha256 d44fa61d540d500a2ad4f4f90c636998e53f6db6860b3684ecf3afdb03007880)"
+    - "CMS, Case Mix Index, definition — https://www.cms.gov/medicare/medicare-fee-for-service-payment/acuteinpatientpps/acute-inpatient-files-for-download-items/cms022630 (sha256 67a8f4e34943cd80dbcf3af31e2b6922d12ca12569f860a43682c2cdbffe1d83)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Diagnosis-Related Group.md
@@ -45,7 +47,7 @@ A commercial DRG contract settles several points beyond the base rate:
 
 - A maximum number of days per case, with a per diem for each day beyond it.
 - Carve-outs for specialty drugs and implants, which are paid separately.
-- A stop loss that raises the payment on very costly cases.
+- A stop loss that applies case by case.
 - Which weights apply. Medicare's are calculated from Medicare cost reports and may not suit services such as maternity care, so a payer may recalibrate them.
 
 > [!example]- A contract pays a per diem beyond day 6. What happens to the outlier payment when an 8-day stay is cut to 7 days? {Example}

@@ -67,6 +67,16 @@ A question since removed from the bank is left out and said so under the heading
 are read back with the grades the reader gave them (`written_part_grades.session_id`, keyed as the
 quiz keyed them, `gradesFrom`).
 
+## One question's attempts
+
+**Free, signed in.** Question info has an **Attempts** row: folded, the latest attempt (a dot in the
+answer colours, the day, the time it took); open, every attempt, newest first. It reads that one
+question's `question_responses` when the panel opens (`hooks/useQuestionHistory.ts`), so answers
+banked one at a time (`kind = 'review'`) count here although the list below leaves them out. In a
+quiz, the answer just given leads the list once its result shows (`currentAttempt` in
+`pages/Quiz.tsx`): it isn't saved until the quiz ends. Logic `lib/questionHistory.ts`, drawing
+`components/QuestionHistoryRow.tsx`.
+
 ## What is listed
 
 What `quiz_sessions` holds, less `kind = 'review'`: the answers the Tutor, a class or a question's

@@ -70,3 +70,14 @@ created: 2026-10-09
 - checks_run: Delta re-verify of commit b99eff32, the only change since the 2026-10-09 pass (git diff b99eff32~1..HEAD on the file: objectives A5 and A6 link targets only). Re-downloaded the outline the last pass cited; sha256 306e7a7b…1964521 is unchanged. With links reduced to display text, A5 reads 'Evaluate the validity of rate classes.' and A6 'Calculate the loss cost of a class or group.', word for word outline p.3 tasks 5 and 6. Re-ran the whole-page check: all 20 preamble/task lines (A preamble + 9 tasks; B preamble, 3 sub-headed paragraphs, 6 tasks) are whitespace-normalised substrings of the outline text. New link targets resolve (Concepts/Rate Class Validity.md, Concepts/Loss Cost.md, Concepts/Rating Class.md exist). Sitting: CAS page still links only the October 2026 outline, window Oct 19-27 2026.
 - sources_checked: CAS, Exam Content Outline — Advanced Ratemaking – Exam 8, Fall 2026 (Exam_8_CO_2026_F v03 2026_6_22, 6 pp.), PDF pp.1-6 incl. link annotations, sha256:306e7a7b6351597e46fd82fd74c294fce3afc8b1f9227ea8c001f3b081964521 — https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf; CAS, Exam 8 — Advanced Ratemaking exam page, read 2026-10-17: exams scheduled October 19 - October 27, 2026; 'October 2026 Content Outline' (2026-03/Exam_8_CO_2026_Fall.pdf) the only outline linked, sha256:99ed1d2d6bd4b57e72d3daf87600173669f08a37028fa3bdbdcc7a270c5e2d6f — https://www.casact.org/exam/exam-8-advanced-ratemaking
 - note: Verified high. The edit changed link targets only; every objective line is still the Fall 2026 outline's own wording. F-001 (Goldburd link/year 2020 vs the 2025 revision) stays open and is now mirrored on the Goldburd resource page as its F-003. F-002 (Couret & Venter link name drops 'in Workers Compensation') stays open: the resource page was since written under the truncated file name, with the full title in its Title field, so closing it now means renaming that page and its links.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: CAS, Exam 8 Content Outline, Spring 2027 (Exam_8_CO_2027_S v01 2026_10_27), PDF pp.1-6, sha256:2c79be52b5d054ee3201590c3e8b425544c8c492606d45d9b19f61568ca5e65e — https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf
+- note: The page holds to the Spring 2027 outline. F-001 and F-002, both about how a reading's page is named, stay open.

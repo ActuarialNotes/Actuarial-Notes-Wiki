@@ -79,3 +79,14 @@ created: 2026-10-09
 - checks_run: Delta re-check. Last pass (C-002, run 2026-10-09T20:35Z/cdb5) hashed sha256:bc30ac0f…83b7; recomputing content_hash on cb521624's copy reproduces it, and git diff cb521624..HEAD (one commit, f9322160) changes exactly two lines: task 4 'layers of coverage' retargeted [[Layer of Insurance]] -> [[Layer Development Factor]]; task 9 'mean' unlinked (was [[Expected Value]]). Wording: links stripped, both lines are whitespace-normalised substrings of outline p.3 ('4. Estimate unpaid claims for various layers of coverage.', '9. Calculate the mean and prediction error of a reserve.'); outline sha256 identical to the 10-09 pass, and the CAS Exam 7 page (fetched today) still links only the 'October 2026 Content Outline' (2026-03/Exam_7_CO_2026_Fall.pdf). Target: outline p.5 assigns A.ii.3 (= task 4) to Sahasrabuddhe and Siewert only; Concepts/Layer Development Factor.md is Sahasrabuddhe's layer factor F^X_{i,j} (Eq. 3.7, 3.10) and states it gives Siewert's limited and excess LDFs, so it is a page about this objective (Layer of Insurance is generic layer definition). Dropping the Expected Value link leaves 'mean' plain text, no claim changed. syllabus_lint: 0 errors, 0 warnings. All other content byte-identical to the 10-09 verified pass, whose checks (delivery, domain, preamble, 17 tasks, readings, codes, scope notes, bibliographic conflicts C-001) carry forward.
 - sources_checked: https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf, PDF pp.3-5 (tasks A.ii.3 and A.iii.4; Sahasrabuddhe and Siewert citations A.ii.3), sha256:be1833c4f35a9344e33b1c48336dca9724d6556890997b3d8715f9de709ca5ed — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf
 - note: Verified high (delta). Only two objective link targets changed since the 2026-10-09 verified pass; objective wording still the Fall 2026 outline's verbatim, new A4 target is the Sahasrabuddhe/Siewert layer-development page, A9 'mean' now unlinked. Target page itself is unverified; that is its own gate, not this page's.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: CAS, Exam 7 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-6, sha256:e95df415e1a47597af75da3b67ebac19b46b7d188c2dc9bfc7f8704b48118c21 — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf
+- note: The page holds to the Spring 2027 outline. No corrections.

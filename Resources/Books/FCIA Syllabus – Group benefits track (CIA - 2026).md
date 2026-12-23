@@ -2,8 +2,8 @@
 Title: "FCIA Syllabus – Group benefits track"
 Authors: "Canadian Institute of Actuaries"
 Publisher: "Canadian Institute of Actuaries"
-Year: "2024"
-date: "2024"
+Year: "2026"
+date: "2026"
 Type: "Syllabus"
 Code: "Document 223036"
 Available from: "[cia-ica.ca](https://www.cia-ica.ca/publications/223036e/)"
@@ -12,13 +12,13 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d42a59793a09e3e78f0f75e78c69c771f622fde9186473191af1fd929e5001bb
+  content_hash: sha256:3088adea1c8fec7acfe9e398d1133a204711b5f61f131a1dc0b2bd8cf4b55aee
   sources: []
   open_findings: 0
   open_critical: 0
-  log: ".verify/Resources/Books/FCIA Syllabus – Group benefits track (CIA - 2024).md"
+  log: ".verify/Resources/Books/FCIA Syllabus – Group benefits track (CIA - 2026).md"
 ---
-![[FCIA Syllabus – Group benefits track (CIA - 2024) - Cover.svg]]
+![[FCIA Syllabus – Group benefits track (CIA - 2026) - Cover.svg]]
 
 This document outlines the group benefits (GB)-track exams and modules syllabuses. The Canadian Institute of Actuaries' syllabus for one of the five education tracks to its Fellowship (FCIA) designation: the track's 3 exams — each an open-book, four-hour exam requiring analysis in the context of a problem and written responses, with the weight of each topic in parentheses and the level of each objective on the revised Bloom's taxonomy — and its two online modules.
 
@@ -86,4 +86,4 @@ This document outlines the group benefits (GB)-track exams and modules syllabuse
     - 7. Communication and organizational behaviour
 
 ## Sources
-- [FCIA Syllabus – Group benefits track (Canadian Institute of Actuaries)](https://www.cia-ica.ca/publications/223036e/) — the document: its title, its description, its date (publication page dated 3 February 2023, "Version: Current"; the PDF it links was created in January 2024 and prints © 2024) and, from the PDF the page links (sha256 9da8271fdd48491e46fcc1e9c4482e7e747a8c16ea2b8d4814ff0979968316de), its headings, the exams and modules it holds with their topics and weights, and the facts the lead states
+- [FCIA Syllabus – Group benefits track (Canadian Institute of Actuaries)](https://www.cia-ica.ca/publications/223036e/) — the document: its title, its description, its date (publication page dated 3 February 2023, "Version: Current"; the PDF it links was created on 5 November 2026 and prints © 2026) and, from the PDF the page links (sha256 bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634), its headings, the exams and modules it holds with their topics and weights, and the facts the lead states

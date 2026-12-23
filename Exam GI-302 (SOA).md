@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1abdda4ff4739d46d930d6fbe8fdd6dad95ebf0c9673d0580e5b9525ec51275e
+  content_hash: sha256:5fb73b1ed91b08b634a857607c62e931c6df612643ed735be35b3adcc1358a41
   sources:
     - "SOA, Jul 2027 syllabus PDF for GI-302, all pages, sha256:4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-302/2027-07-gi-302-syllabus.pdf"
   open_findings: 0
@@ -22,7 +22,7 @@ verification:
 </div>
 
 # Exam GI-302
-**GI 302 – General Insurance in the U.S.** is an exam of the Society of Actuaries' Fellowship (FSA) pathway. Its syllabus covers the Jul 2027 sittings.
+**GI 302 – General Insurance in the U.S.** is an exam of the Society of Actuaries' Fellowship (FSA) pathway. Its syllabus covers the Jul 2027 sitting.
 
 ## Learning Objectives
 

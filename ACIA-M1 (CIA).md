@@ -2,14 +2,14 @@
 syllabus:
   source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
   sitting: ""
-  source_sha256: 2a0fb1facb47c97a76ac956d86f0514bcb9e5459ecdc0a973bd3f6f155e3d291
-  extracted_at: 2026-10-19
+  source_sha256: e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559
+  extracted_at: 2026-12-23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2ff7282c39626b5246cea6c32614e2d76d1044cc9a2bc0188790ceb114c97dd6
+  content_hash: sha256:021ff174de9c5695c46a43bdbd740d23e902e718e5eddc79bb505876b808c910
   sources: []
   open_findings: 0
   open_critical: 0

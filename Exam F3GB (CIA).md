@@ -2,15 +2,16 @@
 syllabus:
   source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015"
   sitting: ""
-  source_sha256: 9da8271fdd48491e46fcc1e9c4482e7e747a8c16ea2b8d4814ff0979968316de
-  extracted_at: 2026-10-19
+  source_sha256: bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634
+  extracted_at: 2026-12-23
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1ea1ac17c4c9684a221b26de9de53519086dcdf233e6b114a07c39e569d4c565
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:be6be317e09d122123f6dcf377b7f60ca71c24e6169bb0469c77962b89b34351
+  sources:
+    - "CIA, FCIA Syllabus, Group benefits track, PDF pp.3-4 and 11-13, sha256:bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F3GB (CIA).md
@@ -129,10 +130,10 @@ verification:
 > 7. Interpret and develop appropriate presentation of results. (C6)
 > 8. Evaluate the impacts of [[Interest-Crediting Rate|interest-crediting rates]] on pricing for new business. (C5)
 > 9. Evaluate the impacts of [[Interest-Crediting Rate|interest-crediting rates]] on [[Valuation|valuation]] of liabilities. (C5)
-> 10. Assess [[Risk Margin|risk margins]] related to the [[Rate of Return|rate of return]] of assets. (C5)
+> 10. Establish [[Discount Rate|discount rates]] under [[IFRS 17]], including consideration of liability liquidity. (C5)
 
 ## Source Material
 > [!answer]- Source Material
 >
-> - [[FCIA Syllabus – Group benefits track (CIA - 2024)]]
+> - [[FCIA Syllabus – Group benefits track (CIA - 2026)]]
 >      - Exam F3GB (pp. 11–13)

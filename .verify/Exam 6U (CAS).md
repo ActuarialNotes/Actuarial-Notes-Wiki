@@ -197,3 +197,93 @@ created: 2026-10-09
 - checks_run: Delta re-check after PR #1629 (commit 3ee3ec5). git diff cb52162..HEAD: 7 Source Material link lines changed, nothing else. Each new target resolves to an existing Resources/Books page; each matched against the outline's citation (pp.7-12) — same documents. Outline re-fetched 2026-10-17: sha256 identical to the 2026-10-09 read. syllabus_lint: 0 errors.
 - sources_checked: CAS, Exam Content Outline — United States Regulation and Financial Reporting – Exam 6U, Fall 2026 (Exam_6U_CO_2026_F v02 2026_4_2, 12 pp.), PDF pp.1-12, sha256:11d626dc3093e467832cce0b86eca970c6add2904bb028d36f4c5b6e80356951 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf; CAS, Exam 6U — Regulation and Financial Reporting (US) exam page, read 2026-10-09: window October 19 - October 27, 2026; register by Sep. 29, 2026; refund deadline October 6, 2026; fee $850 ($680 students); 'October 2026 Content Outline' the only outline linked, sha256:ec11b08b8decba6cb4c7372bbb5b3a6afdf164ae5042fbc1b9017d996008713c — https://www.casact.org/exam/exam-6u-regulation-and-financial-reporting-us
 - note: In review, not verified: the retargets are sound, but the nine findings from the 2026-10-09 pass (three major: F-001, F-002, F-004) remain open and untouched by this change. See the comment above for F-009's partial progress.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-001
+- status: resolved
+- note: Domain A now lists the outline's tasks A1-A7 in its words, the functions of the NAIC included. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-002
+- status: resolved
+- note: Domain C now lists the outline's nine tasks, with the RBC and IRIS calculations. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-003
+- status: resolved
+- note: The domain B and D tasks now carry the outline's own wording and e.g. lists. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-004
+- status: resolved
+- note: Every reading's task codes were compared with the outline's reading list, pp.7-12, and match. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-005
+- status: resolved
+- note: Tasks are now numbered A1-A7, B1-B3, C1-C9 and D1-D5. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-007
+- status: resolved
+- note: The four domain introductions are now the outline's own words. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-008/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-008
+- status: resolved
+- note: Each reading now carries the outline's page, section and exclusion limits; all were compared with pp.7-12. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-010/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-010
+- status: resolved
+- note: The opening now gives the 4.5-hour appointment and the 15-minute break. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [C-005] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- note: F-009 is partly fixed and stays open. The Annual Statement Blanks link now names the 2025 edition, the Porter link no longer says 'Chapters 2-8', and each affected reading's line now says it is the 2025 edition or manual. The links to the COPLFR practice note, Emmanuel's surplus lines manual, SSAPs 5R, 9, 53, 55, 62R, 63, 65 and 66 and the IRIS manual still lead to pages named for 2024, and the Government Insurers link has no author or year.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- note: The page holds to the Spring 2027 outline. Eight earlier findings are resolved; F-009 (edition years in reading names) stays open.

@@ -3,13 +3,13 @@ syllabus:
   source_url: "https://www.soa.org/globalassets/assets/files/edu/dmac-objectives.pdf"
   sitting: ""
   source_sha256: 385e9f848ae0dae0f846f7f37a25a836ac807b44c16a2549f10eeb8797ec3c64
-  extracted_at: 2026-10-17
+  extracted_at: 2026-12-23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ffa3595e2aa15efd3f662e4696d9490aece8f438bdee2e25af695c4b0f5edbea
+  content_hash: sha256:65159aff05a2ebe2b1ec2d563eca7eeb8ceb416fae4c737ebbde5a7b3b418aa6
   sources: []
   open_findings: 0
   open_critical: 0

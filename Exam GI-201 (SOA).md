@@ -1,18 +1,18 @@
 ---
 syllabus:
-  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf"
-  sitting: "Nov 2026/Mar 2027"
-  source_sha256: 4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9
-  extracted_at: 2026-10-09
+  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf"
+  sitting: "Mar 2027"
+  source_sha256: fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab
+  extracted_at: 2026-12-23
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1db0a316f6317c5ca7e4ea903241291cd6a3c947de4525df4d4cc8a166009d8a
+  content_hash: sha256:115bb83d22c6db34ed4e209d77641850487d4d814fbb9d945122e284c2061d9b
   sources:
-    - "SOA, Nov 2026/Mar 2027 syllabus PDF for GI-201, all pages, sha256:4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf"
-  open_findings: 1
+    - "SOA, GI 201 syllabus, March 2027, PDF pp.1-9, sha256:fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/Exam GI-201 (SOA).md
 ---
@@ -22,7 +22,7 @@ verification:
 </div>
 
 # Exam GI-201
-**GI 201 – Operational, Financial, Regulatory and Legal** is an exam of the Society of Actuaries' Fellowship (FSA) pathway. Its syllabus covers the Nov 2026/Mar 2027 sittings.
+**GI 201 – Operational, Financial, Regulatory and Legal** is an exam of the Society of Actuaries' Fellowship (FSA) pathway. Its syllabus covers the Mar 2027 sitting.
 
 ## Learning Objectives
 
@@ -41,12 +41,11 @@ verification:
 > 10. Demonstrate knowledge of the issues regarding [[International Insurance|international business]] for insurance companies.
 >
 > **Readings:**
-> - General Insurance Company Operations, SOA, May 2025 (1a-g)
-> - Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022 (1d)
+> - General Insurance Company Operations, SOA, available January 2027 (1a-g, 1j)
+> - Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022 (1d)
 >     - Ch. 29: Manual Ratemaking
 > - IAA Risk Book: Non-Life Perils and Coverages, Insurance Regulation Committee, International Actuarial Association, May 2023, sections 3-7, and 8.1-8.2 (1h)
 > - IAA Risk Book: Reinsurance, Insurance Regulation Committee, International Actuarial Association, May 2023, sections 2-4, 7 and 11 (1i)
-> - Excerpts from Business Law for Insurance Professionals, Assignment 3, pp. 3.29-3.39 (begin on pp. 3.29 with “Financial Considerations in International Business”) (1j)
 
 > [!example]- Regulatory Environment {20–32%}
 > The candidate will understand the [[Insurance Regulation|regulatory environment]] for general insurance.
@@ -63,10 +62,10 @@ verification:
 >
 > **Readings:**
 > - The General Insurance Regulatory Environment, SOA, May 2025 (2a-b)
-> - Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022 (2a)
+> - Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022 (2a)
 >     - Ch. 28: Rate Regulation
 > - IAA Risk Book: Non-Life Perils and Coverages, Insurance Regulation Committee, International Actuarial Association, May 2023, sections 8.5-8.7 (2a, 2c)
-> - Insurance and the Discrimination Laws: Motor and Travel Insurance, Edmunds, T., House of Commons Library Standard Note SN04601, Mar 2013 (report dated Oct 2015), pp. 4- (2c)
+> - Insurance and the Discrimination Laws: Motor and Travel Insurance, Edmunds, T., House of Commons Library Standard Note SN04601, Mar 2013 (report dated Oct 2015), pp. 4-11 (2c)
 > - Usage Based Insurance and Telematics, SOA, May 2025 (2d)
 > - IAA Risk Book: Non-Life Perils and Coverages, Insurance Regulation Committee, International Actuarial Association, May 2023, sections 8.3-8.4 (2e)
 > - Government Provision of General Insurance, SOA, May 2025, sections 1-3, 5, 6, and 9 (2e)
@@ -90,13 +89,11 @@ verification:
 > 9. Describe and interpret legal cases/issues included in the syllabus resources.
 >
 > **Readings:**
-> - Excerpts from Business Law for Insurance Professionals, Assignments 1 & 2 (3a, 3i)
 > - IAA Risk Book: Non-Life Perils and Coverages, Insurance Regulation Committee, International Actuarial Association, May 2023, section 8.10 (3a)
-> - Tort Law – Topics for General Insurance Actuaries, SOA, May 2025, sections 1-5 (excluding 5.1 & 5.5) Note: Regarding the table in 5.4 (pp. 35-37), candidates are only expected to be familiar with the cases BMW of North America v. Gore and State Farm Mutual Auto. v. Campbell. (3b-d, 3i)
+> - Insurance Law for General Insurance Contracts, SOA, available January 2027 (3a 3f)
+> - Understanding Tort Law: A Review for General Insurance Actuaries, SOA, available January, 2027 (3a-d, 3f-g, 3i)
 > - Government Provision of General Insurance, SOA, Section 10, Appendix – No-Fault Insurance (3e)
-> - Excerpts from Business Law for Insurance Professionals, Assignment 3, 3.11-3.29 (begin on pp. 3.11 with “Legal Systems”, end before “Financial Considerations…” on pp. 3.29) (3f)
-> - Tort Law – Topics for General Insurance Actuaries, SOA, May 2025, section 6 (excluding 6.2.1-6.2.9) (3i)
-> - Social Inflation: Navigating the Evolving Claims Environment, The Geneva Association, Dec 2020 (pp. 6-17, 19-34 & 36-38) (3h-i)
+> - Social Inflation: Navigating the Evolving Claims Environment, The Geneva Association, Dec 2020 (pp. 6-17, 19-34, and 36-38) (3h-i)
 
 > [!example]- Financial Economics {5–8%}
 > The candidate will understand elements of [[Financial Economics|financial economics]] relevant to general insurance.
@@ -108,7 +105,7 @@ verification:
 > **Readings:**
 > - Behavioral Finance, J. Ritter, Pacific-Basin Finance Journal, Volume 11, Issue 4, Sep 2003, sections 1-3 (pp. 429-434) (4a)
 > - ALM Strategies for General Insurers, SOA, May 2025 (4b)
-> - Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4 & 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading. (4c)
+> - Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4, and 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading. (4c)
 
 > [!example]- Financial Reporting {10–20%}
 > The candidate will understand elements of [[Financial Reporting|financial reporting]] for general insurance companies.
@@ -123,9 +120,9 @@ verification:
 > - IAA Risk Book: Liabilities for General Insurance, Insurance Regulation Committee, International Actuarial Association, May 2023 (pp. 2-22) (5a)
 > - General Insurance Financial Reporting Topics, Society of Actuaries, 5th Edition, 2021: (5b-c)
 >     - Ch. 1: Accounting Concepts for General Insurance
->     - Ch. 2: Accounting for Insurance Contracts (excluding 2.3.3-2.3.4, 2.5.1-2.5.2.1, 2.7.2-2.7.4 & 2.8 after the Insight box on pp. 36)
->     - Ch. 4: Accounting for Reinsurance Contracts (excluding 4.4.2, 4.6.3-4.6.5, 4.8.3 & 4.9)
-> - Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022 (5d)
+>     - Ch. 2: Accounting for Insurance Contracts (excluding 2.3.3-2.3.4, 2.5.1-2.5.2.1, 2.7.2-2.7.4, and 2.8 after the Insight box on pg. 36)
+>     - Ch. 4: Accounting for Reinsurance Contracts (excluding 4.4.2, 4.6.3-4.6.5, 4.8.3, and 4.9)
+> - Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022 (5d)
 >     - Ch. 24: Claim Liabilities
 > - General Insurance Financial Reporting Topics, Society of Actuaries, 5th Edition, 2021: (5e)
 >     - Ch. 3: Accounting for Financial Instruments (excluding 3.4.3)
@@ -133,10 +130,10 @@ verification:
 > [!example]- Financial Health Measurement {15–20%}
 > The candidate will understand the analysis of a general [[Financial Health|insurer’s financial health]].
 >
-> 1. Understand the various considerations for [[Key Financial Measures|performance measurement]] of a general insurer.
-> 2. Understand and apply [[Financial Health|financial health]] ratios.
-> 3. Demonstrate knowledge of [[Solvency Monitoring|solvency monitoring]] for general insurance companies.
-> 4. Understand and apply the [[Solvency II|EU Solvency II capital requirement]].
+> 1. Demonstrate knowledge of the various considerations for [[Key Financial Measures|performance measurement]] of a general insurer.
+> 2. Understand the use of [[Financial Health|financial health]] ratios.
+> 3. Understand [[Solvency Monitoring|solvency monitoring]] for general insurance companies.
+> 4. Demonstrate knowledge of the [[Solvency II|EU Solvency II capital requirement]].
 > 5. Demonstrate knowledge of [[ORSA]].
 > 6. Discuss the function of [[Rating Agency|credit rating agencies]] and their influence on general insurers.
 >
@@ -146,8 +143,8 @@ verification:
 >     - Ch. 11: Financial Ratios for Insurers (excluding 11.6.2, 11.7.1, 11.8, and 11.10-11.11) (6a-b)
 >     - Ch. 12: Solvency Monitoring (excluding 12.5.3, 12.9.2-12.9.3, 12.10.2, 12.11 and 12.13) (6c-e)
 > - IAA Risk Book: Reinsurance, Insurance Regulation Committee, International Actuarial Association, May 2023, section 9 (6a, c-d, f)
-> - IAA Risk Book: Own Risk Solvency Assessment, Insurance Regulation Committee, International Actuarial Association, May 2023, pp. 3-19 (excluding sections 10.1 & 11) (6e)
-> - NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, NAIC, as of Dec 2022, pp. 1-5 & 7-16 (6e)
+> - IAA Risk Book: Own Risk Solvency Assessment, Insurance Regulation Committee, International Actuarial Association, May 2023, pp. 3-19 (excluding sections 10.1 and 11) (6e)
+> - NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, NAIC, as of Dec 2022, pp. 1-5, 7-16 (6e)
 > - Deriving Value from ORSA: Board Perspective, International Actuarial Association, Apr 2015, pp. 1-8 (6e)
 > - General Insurance Financial Reporting Topics, Society of Actuaries, 5th Edition, 2021: (6f)
 >     - Ch. 13: General Insurance Financial Ratings (excluding sections 13.4.3-13.4.6.4, 13.5.2 and the first paragraph on page 376 after the Insight box)
@@ -155,25 +152,25 @@ verification:
 > [!example]- Responsibilities of the Actuary {5–10%}
 > The candidate will understand the [[Actuarial Standards of Practice|standards of practice]] and professionalism required of the actuary.
 >
-> 1. Describe, interpret and apply [[Principles of Professionalism|professionalism principles]] as defined by the [[International Actuarial Association]] ([[International Actuarial Association|IAA]]).
-> 2. Describe, interpret and apply [[Actuarial Standards of Practice|Standards of Practice]] as defined by the [[International Actuarial Association|IAA]].
+> 1. Describe, interpret and apply the IAA’s [[Principles of Professionalism|professionalism principles]].
+> 2. Describe, interpret and apply [[Actuarial Standards of Practice|Standards of Practice]] as defined by the [[International Actuarial Association]] (IAA).
 > 3. Demonstrate knowledge of the general [[Statement of Actuarial Opinion|insurance actuarial opinion]] and the role of the [[Appointed Actuary|appointed actuary]].
 > 4. Describe and apply the concept of [[Materiality|materiality]].
 >
 > **Readings:**
-> - IAA Risk Book: Professional Standards, Insurance Regulation Committee, IAA, May 2023, pp. 2-7 (7a)
-> - International Standard of Actuarial Practice 1, General Actuarial Practice, IAA, Revision adopted Dec 2018 (7b)
-> - International Standard of Actuarial Practice 4, IFRS 17 Insurance Contracts, IAA, Nov 2019, pp. 1-9 (excluding sections 2.8 and 2.10) (7c)
+> - IAA Risk Book: Professional Standards, Insurance Regulation Committee, International Actuarial Association May 2023, pp. 2-7 (7a)
+> - International Standard of Actuarial Practice 1, General Actuarial Practice, International Actuarial Association, Revision adopted Dec 2018 (7b)
+> - International Standard of Actuarial Practice 4, IFRS 17 Insurance Contracts, International Actuarial Association, Nov 2019, pp. 1-9 (excluding sections 2.8 and 2.10) (7c)
 > - General Insurance Financial Reporting Topics, Society of Actuaries, 5th Edition, 2021 (7c)
->     - Ch. 14: The General Insurance Actuarial Opinion (excluding 14.2.6.1-14.3.6, 14.4 & 14.6-14.8)
-> - IAA Risk Book: Materiality, Proportionality and Similar Terms, Insurance Regulation Committee, IAA, Apr 2023, pp. 2-10 (7d)
+>     - Ch. 14: The General Insurance Actuarial Opinion (excluding 14.2.6.1-14.3.6, 14.4, and 14.6-14.8)
+> - IAA Risk Book: Materiality, Proportionality and Similar Terms, Insurance Regulation Committee, International Actuarial Association, Apr 2023, pp. 2-10 (7d)
 
 ## Source Material
 > [!answer]- Source Material
 >
-> - [[General Insurance Company Operations (SOA - 2025)|General Insurance Company Operations, SOA, May 2025]]
->      - Outcomes 1a-g
-> - [[Fundamentals of General Insurance Actuarial Analysis (Friedland - 2022)|Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022]]
+> - [[General Insurance Company Operations (SOA - 2025)|General Insurance Company Operations, SOA, available January 2027]]
+>      - Outcomes 1a-g, 1j
+> - [[Fundamentals of General Insurance Actuarial Analysis (Friedland - 2022)|Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022]]
 >      - Ch. 29: Manual Ratemaking (1d)
 >      - Ch. 28: Rate Regulation (2a)
 >      - Ch. 24: Claim Liabilities (5d)
@@ -186,13 +183,9 @@ verification:
 >      - Outcomes 1i
 >      - Outcomes 2i
 >      - Outcomes 6a, c-d, f
-> - [[Excerpts from Business Law for Insurance Professionals|Excerpts from Business Law for Insurance Professionals, Assignment 3, pp. 3.29-3.39 (begin on pp. 3.29 with “Financial Considerations in International Business”)]]
->      - Outcomes 1j
->      - Outcomes 3a, 3i
->      - Outcomes 3f
 > - [[The General Insurance Regulatory Environment (SOA - 2025)|The General Insurance Regulatory Environment, SOA, May 2025]]
 >      - Outcomes 2a-b
-> - [[Insurance and the Discrimination Laws - Motor and Travel Insurance (Edmunds - 2013)|Insurance and the Discrimination Laws: Motor and Travel Insurance, Edmunds, T., House of Commons Library Standard Note SN04601, Mar 2013 (report dated Oct 2015), pp. 4-]]
+> - [[Insurance and the Discrimination Laws - Motor and Travel Insurance (Edmunds - 2013)|Insurance and the Discrimination Laws: Motor and Travel Insurance, Edmunds, T., House of Commons Library Standard Note SN04601, Mar 2013 (report dated Oct 2015), pp. 4-11]]
 >      - Outcomes 2c
 > - [[Usage Based Insurance and Telematics (SOA - 2025)|Usage Based Insurance and Telematics, SOA, May 2025]]
 >      - Outcomes 2d
@@ -206,42 +199,43 @@ verification:
 >      - Outcomes 2g
 > - [[Captive Insurance (SOA - 2025)|Captive Insurance, SOA, May 2025]]
 >      - Outcomes 2h
-> - [[Tort Law – Topics for General Insurance Actuaries (SOA - 2025)|Tort Law – Topics for General Insurance Actuaries, SOA, May 2025, sections 1-5 (excluding 5.1 & 5.5) Note: Regarding the table in 5.4 (pp. 35-37), candidates are only expected to be familiar with the cases BMW of North America v. Gore and State Farm Mutual Auto. v. Campbell.]]
->      - Outcomes 3b-d, 3i
->      - Outcomes 3i
+> - [[Insurance Law for General Insurance Contracts (SOA - 2027)|Insurance Law for General Insurance Contracts, SOA, available January 2027]]
+>      - Outcomes 3a 3f
+> - [[Understanding Tort Law - A Review for General Insurance Actuaries (SOA - 2027)|Understanding Tort Law: A Review for General Insurance Actuaries, SOA, available January, 2027]]
+>      - Outcomes 3a-d, 3f-g, 3i
 > - [[Government Provision of General Insurance (SOA - 2025)|Government Provision of General Insurance, SOA, Section 10, Appendix – No-Fault Insurance]]
 >      - Outcomes 3e
-> - [[Social Inflation - Navigating the Evolving Claims Environment (The Geneva Association - 2020)|Social Inflation: Navigating the Evolving Claims Environment, The Geneva Association, Dec 2020 (pp. 6-17, 19-34 & 36-38)]]
+> - [[Social Inflation - Navigating the Evolving Claims Environment (The Geneva Association - 2020)|Social Inflation: Navigating the Evolving Claims Environment, The Geneva Association, Dec 2020 (pp. 6-17, 19-34, and 36-38)]]
 >      - Outcomes 3h-i
 > - [[Behavioral Finance (Ritter - 2003)|Behavioral Finance, J. Ritter, Pacific-Basin Finance Journal, Volume 11, Issue 4, Sep 2003, sections 1-3 (pp. 429-434)]]
 >      - Outcomes 4a
 > - [[ALM Strategies for General Insurers (SOA - 2025)|ALM Strategies for General Insurers, SOA, May 2025]]
 >      - Outcomes 4b
-> - [[Ratemaking - A Financial Economics Approach (D’Arcy - 1997)|Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4 & 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading.]]
+> - [[Ratemaking - A Financial Economics Approach (D’Arcy - 1997)|Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4, and 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading.]]
 >      - Outcomes 4c
 > - [[IAA Risk Book - Liabilities for General Insurance (Insurance Regulation Committee - 2023)|IAA Risk Book: Liabilities for General Insurance, Insurance Regulation Committee, International Actuarial Association, May 2023 (pp. 2-22)]]
 >      - Outcomes 5a
 > - [[General Insurance Financial Reporting Topics (SOA - 2021)|General Insurance Financial Reporting Topics, Society of Actuaries, 5th Edition, 2021:]]
 >      - Ch. 1: Accounting Concepts for General Insurance (5b-c)
->      - Ch. 2: Accounting for Insurance Contracts (excluding 2.3.3-2.3.4, 2.5.1-2.5.2.1, 2.7.2-2.7.4 & 2.8 after the Insight box on pp. 36) (5b-c)
->      - Ch. 4: Accounting for Reinsurance Contracts (excluding 4.4.2, 4.6.3-4.6.5, 4.8.3 & 4.9) (5b-c)
+>      - Ch. 2: Accounting for Insurance Contracts (excluding 2.3.3-2.3.4, 2.5.1-2.5.2.1, 2.7.2-2.7.4, and 2.8 after the Insight box on pg. 36) (5b-c)
+>      - Ch. 4: Accounting for Reinsurance Contracts (excluding 4.4.2, 4.6.3-4.6.5, 4.8.3, and 4.9) (5b-c)
 >      - Ch. 3: Accounting for Financial Instruments (excluding 3.4.3) (5e)
 >      - Ch. 10: Performance Measurement for General Insurers (excluding 10.4.3, and 10.8.3.1-10.9.1) (6a)
 >      - Ch. 11: Financial Ratios for Insurers (excluding 11.6.2, 11.7.1, 11.8, and 11.10-11.11) (6a-b)
 >      - Ch. 12: Solvency Monitoring (excluding 12.5.3, 12.9.2-12.9.3, 12.10.2, 12.11 and 12.13) (6c-e)
 >      - Ch. 13: General Insurance Financial Ratings (excluding sections 13.4.3-13.4.6.4, 13.5.2 and the first paragraph on page 376 after the Insight box) (6f)
->      - Ch. 14: The General Insurance Actuarial Opinion (excluding 14.2.6.1-14.3.6, 14.4 & 14.6-14.8) (7c)
-> - [[IAA Risk Book - Own Risk Solvency Assessment (Insurance Regulation Committee - 2023)|IAA Risk Book: Own Risk Solvency Assessment, Insurance Regulation Committee, International Actuarial Association, May 2023, pp. 3-19 (excluding sections 10.1 & 11)]]
+>      - Ch. 14: The General Insurance Actuarial Opinion (excluding 14.2.6.1-14.3.6, 14.4, and 14.6-14.8) (7c)
+> - [[IAA Risk Book - Own Risk Solvency Assessment (Insurance Regulation Committee - 2023)|IAA Risk Book: Own Risk Solvency Assessment, Insurance Regulation Committee, International Actuarial Association, May 2023, pp. 3-19 (excluding sections 10.1 and 11)]]
 >      - Outcomes 6e
-> - [[NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual (NAIC - 2022)|NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, NAIC, as of Dec 2022, pp. 1-5 & 7-16]]
+> - [[NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual (NAIC - 2022)|NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, NAIC, as of Dec 2022, pp. 1-5, 7-16]]
 >      - Outcomes 6e
 > - [[Deriving Value from ORSA - Board Perspective (International Actuarial Association - 2015)|Deriving Value from ORSA: Board Perspective, International Actuarial Association, Apr 2015, pp. 1-8]]
 >      - Outcomes 6e
-> - [[IAA Risk Book - Professional Standards (Insurance Regulation Committee - 2023)|IAA Risk Book: Professional Standards, Insurance Regulation Committee, IAA, May 2023, pp. 2-7]]
+> - [[IAA Risk Book - Professional Standards (Insurance Regulation Committee - 2023)|IAA Risk Book: Professional Standards, Insurance Regulation Committee, International Actuarial Association May 2023, pp. 2-7]]
 >      - Outcomes 7a
-> - [[International Standard of Actuarial Practice 1 (General Actuarial Practice - 2018)|International Standard of Actuarial Practice 1, General Actuarial Practice, IAA, Revision adopted Dec 2018]]
+> - [[International Standard of Actuarial Practice 1 (General Actuarial Practice - 2018)|International Standard of Actuarial Practice 1, General Actuarial Practice, International Actuarial Association, Revision adopted Dec 2018]]
 >      - Outcomes 7b
-> - [[International Standard of Actuarial Practice 4 (IAA - 2019)|International Standard of Actuarial Practice 4, IFRS 17 Insurance Contracts, IAA, Nov 2019, pp. 1-9 (excluding sections 2.8 and 2.10)]]
+> - [[International Standard of Actuarial Practice 4 (IAA - 2019)|International Standard of Actuarial Practice 4, IFRS 17 Insurance Contracts, International Actuarial Association, Nov 2019, pp. 1-9 (excluding sections 2.8 and 2.10)]]
 >      - Outcomes 7c
-> - [[IAA Risk Book - Materiality (Proportionality and Similar Terms - 2023)|IAA Risk Book: Materiality, Proportionality and Similar Terms, Insurance Regulation Committee, IAA, Apr 2023, pp. 2-10]]
+> - [[IAA Risk Book - Materiality (Proportionality and Similar Terms - 2023)|IAA Risk Book: Materiality, Proportionality and Similar Terms, Insurance Regulation Committee, International Actuarial Association, Apr 2023, pp. 2-10]]
 >      - Outcomes 7d

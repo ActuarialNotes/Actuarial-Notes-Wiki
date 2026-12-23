@@ -516,14 +516,14 @@ const EXAM_LEVEL_SOLUTION_LINKS: Record<string, ExamPdfLink> = {
 //     "Syllabus of Basic Education" extracts are no longer reissued.
 const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
   // ── SOA ───────────────────────────────────────────────────────────────────
-  // July 2026 sitting.
+  // March 2027 sitting.
   'p-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/syllabi/2026-07-p-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-03-exam-p-syllabus.pdf',
     label: 'Syllabus',
   },
-  // June 2026 sitting.
+  // February 2027 sitting.
   'fm-2': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/syllabi/2026-06-exam-fm-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-02-exam-fm-syllabus.pdf',
     label: 'Syllabus',
   },
 
@@ -541,17 +541,17 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: 'Syllabus',
   }, // January 2027
   'pa-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf',
     label: 'Syllabus',
-  }, // October 2026
+  }, // April 2027
   'altam-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf',
     label: 'Syllabus',
-  }, // OCTOBER 2026
+  }, // April 2027
   'astam-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf',
     label: 'Syllabus',
-  }, // OCTOBER 2026
+  }, // April 2027
   'atpa-1': {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2022/2022-01-atpa-learning-objectives.pdf',
     label: 'Syllabus',
@@ -639,9 +639,9 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: 'Syllabus',
   }, // Nov 2026/Mar 2027/Jul 2027
   'gi-201': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf',
     label: 'Syllabus',
-  }, // Nov 2026/Mar 2027
+  }, // Mar 2027
   'gi-301': {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf',
     label: 'Syllabus',
@@ -684,11 +684,14 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
   }, // Nov 2026/Jul 2027
 
   // ── CAS ───────────────────────────────────────────────────────────────────
+  // April/May 2027 administration — v.1 of 1 Dec 2026. CAS replaced the file at
+  // its Fall 2026 address, as it did for Exams 6C, 7, 8 and 9 below.
   '5-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration — CAS names the newer outlines
+  // Spring 2027 administration — v01 of 3 Dec 2026 (`Exam_6C_ CO_2027_S`), at
+  // the Fall 2026 address. CAS names the newer outlines
   // `Exam_<id>_CO_<year>_<season>.pdf` rather than the older
   // `Exam<id>_Content_Outline.pdf`, which is exactly why neither name may be
   // extrapolated to the exams below.
@@ -696,9 +699,7 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration (October 2026 window) — v04 of 16 Sep 2026, the
-  // "October 2026 Content Outline" the CAS Exam 7 page links. Replaces the
-  // 2023 `Exam7_Content_Outline.pdf`.
+  // April/May 2027 administration — v.1 of 1 Dec 2026.
   '7-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf',
     label: 'Content Outline',
@@ -715,20 +716,18 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf',
     label: 'Content Outline',
   },
-  // v.8, updated 9 Sep 2026 and effective September 2026 — the document the
+  // v.9, updated 28 Oct 2026 — the document the
   // CAS PCPA page links as its content outline, despite the `2025_F` filename.
   'pcpa-1': {
     url: 'https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration (October 2026 window) — v03 of 22 Jun 2026, the
-  // "October 2026 Content Outline" the CAS Exam 8 page links.
+  // Spring 2027 administration — v01 of 27 Oct 2026 (`Exam_8_CO_2027_S`).
   '8-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration (October 2026 window) — v01 of 18 Mar 2026, the
-  // "October 2026 Content Outline" the CAS Exam 9 page links.
+  // April/May 2027 administration — v.1 of 1 Dec 2026.
   '9-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf',
     label: 'Content Outline',
@@ -761,8 +760,12 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2021-11/Exam6T_Syllabus.pdf',
     label: 'Syllabus',
   },
-  // Exam 6U has no entry: its current document hasn't been located on
-  // casact.org. Adding a guess is the one thing this file forbids.
+  // Spring 2027 administration — v01 of 27 Oct 2026 (`Exam_6U_CO_2027_S`),
+  // which the CAS Exam 6U page links here despite the `2026_Spring` filename.
+  '6u-1': {
+    url: 'https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf',
+    label: 'Content Outline',
+  },
 
   // ── CIA ───────────────────────────────────────────────────────────────────
   // The CIA publishes one syllabus per FCIA track — the track's three exams and

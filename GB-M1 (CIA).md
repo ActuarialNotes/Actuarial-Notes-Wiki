@@ -2,14 +2,14 @@
 syllabus:
   source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015"
   sitting: ""
-  source_sha256: 9da8271fdd48491e46fcc1e9c4482e7e747a8c16ea2b8d4814ff0979968316de
-  extracted_at: 2026-10-19
+  source_sha256: bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634
+  extracted_at: 2026-12-23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1c676c31c7f0032141ae347e6db268e002eeb50f3d3b66bf06192ca28df7a325
+  content_hash: sha256:74fcef65f585d60166f9695873acd215de72dff6418158fbec54305a7b54464e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -159,5 +159,5 @@ verification:
 ## Source Material
 > [!answer]- Source Material
 >
-> - [[FCIA Syllabus – Group benefits track (CIA - 2024)]]
+> - [[FCIA Syllabus – Group benefits track (CIA - 2026)]]
 >      - GB Module 1 (pp. 15–18)

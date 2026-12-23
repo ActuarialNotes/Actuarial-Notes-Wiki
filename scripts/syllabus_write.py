@@ -659,7 +659,7 @@ def render(data: dict, vault: vl.Vault, chosen: Chosen | None = None) -> str:
     if cia:
         L.append(cia_lead(data, ident))
     elif ident["fellowship"]:
-        when = f" Its syllabus covers the {sittings} sittings." if sittings else ""
+        when = f" Its syllabus covers the {sittings} sitting{'s' if '/' in sittings else ''}." if sittings else ""
         L.append(f"**{ident['code']} – {ident['name']}** is an exam of the Society of Actuaries' "
                  f"Fellowship (FSA) pathway.{when}")
     else:

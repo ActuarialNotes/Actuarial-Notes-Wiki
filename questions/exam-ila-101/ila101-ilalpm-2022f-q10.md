@@ -19,11 +19,11 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:abc763516961adefb32ed922e18812f7b538504da366aab07f866d7ac1a57eb6
+  content_hash: sha256:a977c615961cc9329397c0e3aa650e97f0e980940d15f147139b31b7b29dd493
   sources:
     - "ILA101 Questions, Fall 2022 LPM Question 10, p.92-100, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
     - "ILA101 Solutions, Fall 2022 LPM Question 10, p.181-186, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022f-q10.md
 ---
@@ -142,6 +142,9 @@ Iii) Same approach as above.
 Variance = -4.2 %
 
 Total Dollar Duration is within the range. It is effective and should be implemented.
+
+> [!note] Editor's note
+> The SOA averages the dollar durations of the bonds, as does the -6.6% in the question. Dollar durations add. The portfolio's is 21,750 now, and 21,280, 24,582 and 22,993 under the three proposals. All are far above the liability's 8,000, so none of the proposals meets the objective, including (iii), which the SOA finds effective.
 
 ### Examiner Report
 

@@ -16,11 +16,11 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0ff023b8c788824476f48ef0ba59b32d4c491a2a92c174f4abc6ca9940514372
+  content_hash: sha256:f5ef6a135257d763a2478b526945ba1fb3ca60e8f3d0ad26140024af4bb90b58
   sources:
     - "ILA101 Questions, Spring 2021 LPM Question 9, p.40-42, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
     - "ILA101 Solutions, Spring 2021 LPM Question 9, p.74-79, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q9.md
 ---
@@ -158,6 +158,9 @@ t= 2.5, $\mathrm{TWR}_{2.5}$ = (1,400,950-24,000)/(951,773+400,000)-1 = 1.86%
 Some candidates did not complete this step. Partial credit was awarded to candidates who made reasonable conclusions based on incorrect calculated numbers above.
 
 MWR (-29.37%) is not a bad approximation to the true TWR (-29.26%). Annual frequency for MWR is a reasonable frequency and is a positive contributor to being a good approximation. However, the volatile swings in sub-period equity returns contributed to approximation differences.
+
+> [!note] Editor's note
+> The SOA's working has slips. Bond 2's coupon rate is 5%, as the question gives, not 4%, though its 10,000 is right. The first equation for $R_1$ repeats the third year's opening value and should start from 1,400,000. The return at time 0.5 is -37.50%, not -27.50%, and the TWR worked out in Step 3.2 is -29.60%, not -29.26%. The answer also counts each coupon as new money paid in, although the question says coupons are reinvested in the portfolio. If only the deposit is new money, both returns are the same: $\frac{1{,}568{,}254}{1{,}400{,}000} \times \frac{951{,}773}{1{,}351{,}773} - 1 = -21.1\%$.
 
 ### Examiner Report
 

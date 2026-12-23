@@ -17,11 +17,11 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c151ac944c35b281d18f93682594fba2c57a6c2e8f713b3d4f51a7440486efa1
+  content_hash: sha256:7c268fb09faa41066662deec66c8a07ed84d417e177169c54f9ce56d887f2338
   sources:
     - "ILA101 Questions, Spring 2022 LPM Question 1, p.58-61, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
     - "ILA101 Solutions, Spring 2022 LPM Question 1, p.112-117, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022s-q1.md
 ---
@@ -100,6 +100,9 @@ An actuarial student performed the study and calculated a relatively high mortal
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2022s-q1-1.png)
 
 (ii) The daily rate exposure method is more accurate than the annual rate exposure since there was a high mortality rate and very few exposures. The annual rate method will overstate the total exposure for policyholders who died, and therefore understate the mortality rate. We also expect mortality to decrease in future years as we exit the pandemic. If the study contained more lives or more years, then an annual rate exposure would be appropriate.
+
+> [!note] Editor's note
+> The exposure of 5.2567 should be $\frac{1{,}920.25}{365.25} = 5.2574$.
 
 ### Examiner Report
 

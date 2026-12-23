@@ -1986,7 +1986,8 @@ Other important `lib/` modules:
   that leaves the focus alone (`addressFocus`); reading an exam never requires adding it. Because
   the address wins, **choosing an exam in the sheet moves a page whose address names one**
   (`switchDestination`): an exam's study guide goes to the chosen exam's guide, and Practice
-  opened on `?topic=` drops the topic. An exam added from Practice lands on Practice, on its
+  opened on `?topic=` drops the topic. Resources, the Store and Quiz history drop
+  their Exam filter the same way (`EXAM_FILTER_PARAMS`), a named exam or All exams, and keep the rest. An exam added from Practice lands on Practice, on its
   quiz setup (`AddExamFlow`'s `to`); added anywhere else it lands on Today. The
   module is also what the sheet lists (`switcherRows`), what Add an exam lists
   (`addExamSections`: ready and beta exams by credential, in-development ones folded; it is the

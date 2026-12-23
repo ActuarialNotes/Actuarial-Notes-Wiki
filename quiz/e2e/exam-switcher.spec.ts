@@ -379,3 +379,22 @@ test('with Pro, adding an exam asks for its day, the ready date and the order, t
   await forming.getByRole('button', { name: 'Go to Today' }).click()
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
+
+// A page's Exam filter follows the switcher, whether it said All exams or
+// named the exam being left; the page's other filters stay.
+for (const from of ['exam=all', 'exam=Exam+P-1']) {
+  test(`choosing an exam moves the Resources filter off ?${from}`, async ({ page }) => {
+    await studying(page, [{ exam_id: 'P' }, { exam_id: 'FM' }])
+    await page.goto(`/wiki/resources?${from}&changes=dropped`)
+    const filters = page.getByTestId('resource-filters')
+    await expect(filters).toBeVisible({ timeout: 30_000 })
+    await page.getByRole('button', { name: /^Switch exam/ }).click()
+    await page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ }).click()
+    await expect(filters.getByRole('button', { name: 'Exam: Exam FM-2' })).toBeVisible()
+    await expect(page).toHaveURL(/\/wiki\/resources\?changes=dropped$/)
+    await expect(page.getByRole('button', { name: 'Switch exam, Exam FM' })).toBeVisible()
+    await expect(page.getByTestId('resource-shelf').getByRole('button').first()).toBeVisible()
+    // The same page: its way back is still in the top row.
+    await expect(page.getByRole('link', { name: 'Study Guides', exact: true })).toBeVisible()
+  })
+}

@@ -13,18 +13,18 @@ wiki_link:
   - Concepts/IFRS+17
   - Concepts/Financial+Statements
   - Concepts/Contractual+Service+Margin
-points: 8
+points: 5
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0ba99176c7ec08fa5508a855b0d365cc825888334adffabeef226aae51e0f197
+  content_hash: sha256:395d3be261a567f10ac05efc2b24fec5d97ab1d90fb6c1fe8f5302eaeaa9a579
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2021, Q5, p. 54, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2021, Q5, pp. 95-100, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH FVCC Fall 21 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 2
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021f-q5.md
 ---
@@ -32,25 +32,6 @@ verification:
 You are the actuary responsible for the implementation of the International Financial Reporting Standards (IFRS) 17 at XYZ Life Insurance Company (XYZ) in Canada.
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH FVCC Fall 21 #5*.
-
-## Part a (1 point)
-
-List the key differences in comparing a valuation under IFRS 17 to the current valuation practice under Canadian GAAP.
-
-### Explanation
-
-- IFRS 17 requires a base calculation of a present value of future cash flows, which is clearly an actuarial calculation that the actuary will perform but this calculation must use an unbiased estimate of future experience and a discount rate that is consistent with IFRS 17 requirements.
-- A separable risk adjustment must be added to the base present value, but the strength of that risk adjustment is intended to reflect the compensation that the entity requires for accepting the risk of uncertainty of the non-financial assumptions alone and thus is not solely determined by the actuary.
-- The explicit risk adjustment allowed is restricted to reflecting non-financial risk. The calculation of the present value of future cash flows is intended to reflect a market consistent provision for financial risk, without additional margins.
-- The derivation of the discount rate used in the base valuation as defined in the IFRS 17 standard reflects current yields in the market and is independent of both assets actually held and reinvestment strategies planned. Accordingly, the risk of asset and liability mismatch, including the assessment of the intention and ability of the entity to actually earn the assumed discount rate, is not addressed in the valuation.
-- Future expenses not directly attributable to the costs of administering the business in force and settling claims are not included in the projected future cash flows.
-- The valuation of policy liabilities is calculated without recognition of future deferred taxes.
-
-### Examiner Report
-
-In general, candidates performed better on parts a and c while part b, d and e needed more work.
-
-This question was designed to test the understanding of how IFRS 17 compares to Canadian GAAP. In general, this question was well answered by many candidates. Candidates were required to have 4 of the 6 items listed below to receive full credit.
 
 ## Part b (1 point)
 
@@ -164,51 +145,3 @@ State any assumptions and show your work.
 ### Examiner Report
 
 Most candidates had difficulties answering the question, either not understanding the question was asking for a reconciliation or not understanding how to apply knowledge of risk adjustment and contractual service margin.
-
-## Part e (2 points)
-
-Construct a mock-up of a Profit and Loss statement under IFRS 17 for XYZ without providing any numbers.
-
-### Explanation
-
-**Statement of Profit or Loss**
-
-**Insurance Service Revenue**
-
-Release of CSM
-
-Release of Risk Adjustment
-
-Expected Claims
-
-Expected Expenses
-
-Recovery of Acquisition Cash Flows
-
-**Total**
-
-**Insurance Service Expense**
-
-Claims Incurred
-
-Expenses Incurred
-
-Amortization of Acquisition Cash Flows
-
-**Total**
-
-**Other Expense**
-
-**Financial Gain/Loss**
-
-Investment Income
-
-Insurance Financial Expense
-
-**Total**
-
-**Profit or Loss**
-
-### Examiner Report
-
-Most candidates were not able to identify how a profit and loss statement will look under IFRS 17.

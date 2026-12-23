@@ -152,14 +152,26 @@ def read_document(path: str, workers: int = 2) -> list[L.Block]:
     code = Path(L.__file__).read_bytes() + FOOTER.pattern.encode()
     kept = Path(path).with_suffix(f".blocks-{hashlib.sha256(code).hexdigest()[:12]}.pickle")
     if kept.exists():
-        return L.reflow([b for p in pickle.loads(kept.read_bytes()) for b in p])
+        return unglued_headings(L.reflow([b for p in pickle.loads(kept.read_bytes()) for b in p]))
     n = len(pymupdf.open(path))
     step = max(8, n // (workers * 3) + 1)
     jobs = [(path, i, min(n, i + step)) for i in range(0, n, step)]
     with ProcessPoolExecutor(workers) as pool:
         pages = [p for chunk in pool.map(_pages, jobs) for p in chunk]
     kept.write_bytes(pickle.dumps(pages))
-    return L.reflow([b for p in pages for b in p])
+    return unglued_headings(L.reflow([b for p in pages for b in p]))
+
+
+def unglued_headings(blocks: list[L.Block]) -> list[L.Block]:
+    """A heading set in the text's own size runs on from the sentence above it."""
+    out = []
+    for b in blocks:
+        m = re.match(r"^(.{20,}?\.) ([A-Z][A-Za-z/&\- ]{1,16}? (?:Fall|Spring) \d{4} Question \d+ \(LOs? [^)]*\))$", b.md or "") if b.kind == "text" else None
+        if m and HEADINGS[0].match(m.group(2)):
+            out += [L.Block(**{**b.__dict__, "md": m.group(1)}), L.Block(**{**b.__dict__, "md": m.group(2), "marker": "", "bold": True})]
+        else:
+            out.append(b)
+    return out
 
 
 PAGE_NO = re.compile(r"^(?:Page \d{1,3}|.{0,90}\bPage \d{1,3})$")
@@ -755,10 +767,11 @@ def regions(blocks: list[L.Block], heads: list[Heading]) -> dict[tuple, list[tup
         body = blocks[h.index + 1:end]
         body = [b for b in body if not (b.kind == "text" and not b.marker and re.fullmatch(r"Page \d{1,3}", b.md))
                 and not (b.kind == "text" and CHAPTER.match(b.md))]
-        # "Question 3 pertains to the Case Study." stands above the next heading
+        # "Question 3 pertains to the Case Study." stands above the next heading; one that names
+        # this question ("Question 10b pertains …") stands above one of its own parts
         cut = next((j for j, b in enumerate(body) if b.kind == "text" and re.match(
             r"^(?:Questions? \d+.{0,40}pertains? to|Learning Objective \d ?:|[A-Z]{2,3} ?\d{3}[A-Z]?.{0,60}Learning Objective)", b.md)
-            and j > 2 and j >= len(body) - 7), None)
+            and j > 2 and j >= len(body) - 7 and not re.match(rf"^Questions? {h.num}(?!\d)", b.md)), None)
         if cut is not None:
             if k + 1 < len(heads) and "pertain" in body[cut].md:
                 heads[k + 1].preface = body[cut:]
@@ -984,7 +997,7 @@ def convert(course: str, out: Path) -> dict:
     for key, places in qreg.items():
         whole = max(places, key=lambda p: len(p[1]))
         a = plain_words(whole[1])
-        other = [p for p in places if p is not whole and len(p[1]) > 4 and len(plain_words(p[1]) & a) < 0.3 * len(plain_words(p[1]))]
+        other = [p for p in places if p is not whole and len(p[1]) > 4 and len(plain_words(p[1]) & a) < 0.45 * len(plain_words(p[1]))]
         asked_twice.append((key, [p for p in places if p not in other], bool(other), ""))
         if other:
             asked_twice.append((key, other, True, "-2"))

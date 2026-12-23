@@ -15,17 +15,17 @@ wiki_link:
   - Concepts/IFRS
 points: 11
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1488ba50d86005a35aa63fa7ae4eb3b2b3dbee57931e7ed83c459543ccd3f4b9
+  content_hash: sha256:ab0188865ca5ca201987c3a6af63d3127adb4a6c3013ae61d530821c94270a37
   sources:
     - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q8, pp. 78-79, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q8, pp. 146-150, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 24 #8, GH VRC Spring 24 #8 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
     - "OSFI, Life Insurance Capital Adequacy Test 2025, sections 1.1, 6.4 and 6.6, sha256:4953dacbdecc6e2b248447bfe65ebfef59788988c6cb02f905f12eabebd459f5 — https://www.osfi-bsif.gc.ca/sites/default/files/documents/2025-licat-guideline-ligne-directrice-tsav-en.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q8.md
 ---
@@ -162,7 +162,7 @@ Explain how the selected risk adjustment for non-financial risk will impact your
 - The Base Solvency Buffer is calculated using best estimate assumptions (no risk adjustment) so there is no impact on the denominator.
 
 > [!note] Editor's note
-> The risk adjustment has no effect on the Total Ratio only. The Core Ratio adds back 70% of the surplus allowance, so a larger risk adjustment lowers it.
+> This holds for the Total Ratio but not the Core Ratio. The Core Ratio adds back 70% of the surplus allowance, so a larger risk adjustment lowers it.
 
 ### Examiner Report
 

@@ -13,19 +13,20 @@ wiki_link:
   - Concepts/Group+Health+Insurance
   - Concepts/Pharmacy+Benefit
   - Concepts/Insurance+Regulation
-points: 9
+points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8d6df6a052db83be241392282449c2921e28e35a8d8134bea5f2e41e77ae1505
+  content_hash: sha256:4bc2842a215b265578db5798ea9f99eb4c62ba8f226a65ecd220138ccc8ecd81
   sources:
     - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q2, pp. 161-163, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q2, pp. 297-303, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH VRC Fall 23 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
     - "PMPRB, 2022-23 Departmental Results Report, p. 7, sha256:698ec00fb16e8c36064fd6cb09519e0a15dc0742cc0a670425390e79371d0115 — https://www.canada.ca/content/dam/pmprb-cepmb/documents/transparency/departmental-results-report/2023/PMPRB_2022-23%20DRR_EN_Final.pdf"
-  open_findings: 3
+    - "Canada Gazette, Part II, vol. 156, no. 14, SOR/2022-162 (Regulatory Impact Analysis Statement), sha256:adca40f445f9351d4729afbc686d6324e07d7d3e55b4a1a741549459cbaef421 as fetched 2026-12-23 — https://gazette.gc.ca/rp-pr/p2/2022/2022-07-06/html/sor-dors162-eng.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023f-q2.md
 ---
@@ -85,31 +86,11 @@ List and describe the proposed changes to the Patented Medicines Regulations to 
   - Consider GDP and GDP per capita: A medicine should not be priced at a level that patients and/or payer cannot afford.
 
 > [!note] Editor's note
-> These changes took effect on July 1, 2022, with a basket of eleven countries instead of the seven listed.
+> Only the first change took effect, on July 1, 2022, with a basket of eleven countries. The government dropped the other two, reporting of actual prices net of rebates and the new value and affordability factors, and repealed them before that date.
 
 ### Examiner Report
 
 Candidates had to list and briefly describe the proposed changes for full credit. A full description (similar to what is listed below) was not necessary for full credit. Partial credit was given where candidates only listed the proposed changes.
-
-## Part c (2 points)
-
-Summarize the challenges faced by the federal government in implementing its national dental-care plan.
-
-### Explanation
-
-- Timing: beginning in 2022, children under age 12 will become eligible for benefits, meaning they are behind in timelines.
-- Only 6.5 million people would benefit from the plan because of its stringent participation thresholds.
-- Costs of the program could be higher than estimated.
-- Complicated to establish a dedicated dental plan from scratch.
-- Lack of universality creates an incentive for premium-paying families to opt out of existing dental insurance plans.
-- Provinces, territories and employers that fund existing dental care plans could potentially discontinue their plans and refer patients to the federal dental-care plan.
-- In a matter of months, the vast network of public and private dental care plans across Canada could be disrupted as patients are shuffled from one plan to another.
-- A two-tiered oral health system could result in private sector dentists refusing to treat patients insured by the federal dental-care plan.
-- Means testing for access to dental plan insured services may open the door to means testing for certain health-care insured services like cataract surgery and hip and knee replacements.
-
-### Examiner Report
-
-Most candidates demonstrated a good understanding of the Canada Dental Benefit. For full credit, candidates needed to summarize the current federal government challenges and not only give a description of the proposed plan. Not all points listed below was required for full credit.
 
 ## Part d (2 points)
 
@@ -172,17 +153,11 @@ Recommend whether Company ABC should implement either of the below changes. Just
 
 (i) Participating in the insurer's biosimilar program
 
-(ii) Eliminating the employer dental program
-
 ### Explanation
 
 (i) Recommendation: The company should implement the biosimilar program.
 
 Justification: Since May 2019, public drug plans in four provinces have launched non-medical biosimilar switching policies, requiring patients to use biosimilars of approved indications. Such policies are widely discussed and expected to be introduced across Canada. It would make sense for the company to follow suit of provincial programs.
-
-(ii) Recommendation: The company should not remove their dental care program.
-
-Justification: Only uninsured households earning less than \$90,000 per year would be entitled to benefits provided through the government program. It is likely that many of their employees have household incomes higher than this and would not qualify for the program, leaving them uninsured. In fact, the employee on the biologic earns \$100,000, so there is at least one employee who will be uninsured.
 
 ### Examiner Report
 

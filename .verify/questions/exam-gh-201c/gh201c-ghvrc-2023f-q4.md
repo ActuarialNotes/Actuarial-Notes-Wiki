@@ -163,3 +163,32 @@ created: 2026-12-23
 - checks_run: question, tables, numbers, points, answer and commentary compared with the SOA's PDFs and workbook; every premium, the taxes, the $67,844.36 and $78,021.02 totals, the 10.6% raise and the payroll costs of each employee recomputed; concept tags, learning objective and current syllabus coverage
 - sources_checked: SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q4, pp. 120-122, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf; SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q4, pp. 220-225, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf; SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 23 #4, GH VRC Fall 23 #4 DATA, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx; Government of Canada, Quarterly Canada Pension Plan and Old Age Security benefit amounts, April to June 2023, read 2026-12-23 — https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2023-quarterly-april-june.html
 - note: The question and answer match the SOA's. 2 points in the SOA's own text are noted as open.
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- resolves: F-006
+- status: resolved
+- note: Part d stays. The SOA prints this question three times, and part d is crossed out only on page 180, under another learning objective. It is live on pages 121 and 165.
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- resolves: F-007
+- status: resolved
+- note: The note gives $1,538.67.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: the note's wording, place and figures checked against the SOA's answer, the source and a fresh calculation
+- sources_checked: SOA Exam GH 201-C curated past questions, GH VRC, Fall 2023, Q4, pp. 120-122, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf; SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2023, Q4, pp. 220-225, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf; SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 23 #4, GH VRC Fall 23 #4 DATA, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx; Government of Canada, Quarterly Canada Pension Plan and Old Age Security benefit amounts, April to June 2023, read 2026-12-23 — https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2023-quarterly-april-june.html
+- note: The note gives the right CPP maximum. Part d is still set.

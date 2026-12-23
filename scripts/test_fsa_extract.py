@@ -20,6 +20,21 @@ class Headings(unittest.TestCase):
         h = heads[0]
         return X.OLD_EXAMS[h.exam], h.year, h.season, h.num, h.codes
 
+    def test_a_heading_run_on_from_the_line_above(self):
+        got = X.unglued_headings([text("The candidate will know how to calculate ultimate values. GIRR Fall 2020 Question 2 (LOs 3e, 3f)"),
+                                  text("See the discussion of GIRR Fall 2020 Question 2 (LOs 3e, 3f)")])
+        self.assertEqual([(b.md, b.bold) for b in got][1], ("GIRR Fall 2020 Question 2 (LOs 3e, 3f)", True))
+        self.assertEqual(len(got), 3)
+
+    def test_a_case_study_line_above_one_of_its_own_parts(self):
+        blocks = [text("GIRR Fall 2020 Question 10 (LOs 1d)", bold=True), text("Compare the plans.", "(a)"), text("ANSWER:"), text("A list."),
+                  text("Question 10b pertains to the Case Study."), text("Propose a process.", "(b)")]
+        (h, body), = X.regions(blocks, X.find_headings(blocks, []))[("GIRR", 2020, "Fall", 10, "")]
+        self.assertEqual(body[-1].md, "Propose a process.")
+        blocks[4] = text("Question 11 pertains to the Case Study.")
+        (h, body), = X.regions(blocks, X.find_headings(blocks, []))[("GIRR", 2020, "Fall", 10, "")]
+        self.assertEqual(body[-1].md, "A list.")
+
     def test_every_courses_way_of_naming_a_question(self):
         self.assertEqual(self.one("GIRR Fall 2020 Question 15 (LOs 1d)"), ("GIRR", 2020, "Fall", 15, ["1d"]))
         self.assertEqual(self.one("QFI PM Fall 2020, Question 2")[:4], ("QFIPM", 2020, "Fall", 2))

@@ -10,20 +10,19 @@ year: 2022
 session: Fall
 wiki_link:
   - Concepts/Completion+Factor+Method
-  - Concepts/Data+Quality
   - Concepts/Claim+Reserve
-points: 9
+points: 6
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0463dc3d43e7e199208a1254a7fc6133db1f67bb15221d74b70f837a30a7c0a7
+  content_hash: sha256:70bf506faa41dcb0f85087122727873daf6065e322d5e019a7e9aae1270d1d53
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVC, Fall 2022, Q4, pp. 30-31, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q4, pp. 41-45, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tabs GH FVC Fall 22 #4, GH FVC Fall 22 #4 Data, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022f-q4.md
 ---
@@ -126,62 +125,3 @@ The PMPM and loss ratio is reasonably aligned with historical average.
 ### Examiner Report
 
 This part was looking for the candidate to do a comparison of both implied PMPMs and implied loss ratios based on the monthly incurred claims calculated in the prior question. Many candidates only performed one of the tests.
-
-## Part e (3 points)
-
-BigCo requests a memorandum outlining your findings, including any limitations. CACC uses the following table to assess compliance with ASOP 23.
-
-| Analysis of Issues and Recommended Practices | Level of Compliance | Recommendation for Improvement |
-|---|---|---|
-| Selection of Data | | |
-| Review of Data | | |
-| Use of Data | | |
-| Reliance on Data Supplied by Others | | |
-| Reliance on Other Information Relevant to the Use of Datۛa | | |
-| Confidentiality | | |
-
-(i) (2 points) Assess the level of compliance for each listed consideration. Justify your answer.
-
-(ii) (1 point) Recommend improvements to BigCo for each deficient consideration.
-
-### Explanation
-
-- Selection of Data
-
-i. Mostly compliant. Given that the data looks complete for the analysis it is the right data, but there is some concern for the lack of data during the closure.
-
-ii. Identify other sources that may help fill in the gap -- potentially historical data for the client or other industry data
-
-- Review of Data
-
-i. Deficient. The client explicitly indicates no review has been conducted. A review is necessary given the gaps in the data and further analysis will be required.
-
-ii. Review with the client if the lags after the office closure are expected to return to the lags experienced prior to the office closure.
-
-- Use of Data
-
-i. Mostly compliant. The data is appropriate for the calculation requested. However, there are issues within the data that must be understood, or it could limit the analysis.
-
-ii. Validate data to ensure a higher level of appropriateness to complete the reserve calculation.
-
-- Reliance on Data Supplied by Others
-
-i. Possibly deficient. Much is not known about the data source.
-
-ii. Review the data provided with the client to better understand how the information ties out with the general ledger and reconcile to other sources. Disclose any reliance of the claims data.
-
-- Reliance on Other Information Relevant to the Use of Data
-
-i. Possibly deficient. The client did not provide any contract or plan/benefit details, which may be relevant to the reserve calculation. The loss ratio appears to have improved since the pandemic, perhaps caused by a change in benefits.
-
-ii. Review with the client if the contract provisions and plan details changed once the pandemic began, or why the client believes the change in loss ratio occurred.
-
-- Confidentiality
-
-i. Compliant, to the extent CACC properly protects the information.
-
-ii. No improvement required
-
-### Examiner Report
-
-Part (e) (i) asked the candidate to apply ASOP 23 to the specific situations described. Most candidates scored some points on the question but few candidates received a full score. Part (e) (ii) asked the candidate to recommend improvements for deficient considerations. The primary improvements to be identified were performing a review of the data and looking for additional data to give some perspective on things such as possible seasonality and whether the slow payment patterns for January 2020 and February 2020 were related to processing issues resulting from Covid shutdowns.

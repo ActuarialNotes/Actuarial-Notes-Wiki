@@ -12,18 +12,18 @@ wiki_link:
   - Concepts/Completion+Factor+Method
   - Concepts/Claim+Reserve
   - Concepts/Trend
-points: 8
+points: 7
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ae0d5b065cb9039698b567d69d313dddfe48b73b65d60f9f5b9b553a1ed3d6d0
+  content_hash: sha256:c4fd5ee06806c7da6bf6c1193a79c9b647758a64492551a3d5b82d08b1e6a764
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVA, Fall 2021, Q5, p. 20, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVA, Fall 2021, Q5, pp. 25-27, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH FVA Fall 21 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 2
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfva-2021f-q5.md
 ---
@@ -113,26 +113,3 @@ Calculate the difference between the original reserve and the revised reserve fr
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghfva-2021f-q5-2.png)
 
 Difference = \$4,541,734 - \$3,293,949 = \$1,247,785
-
-## Part c (1 point)
-
-List considerations of Actuarial Standard of Practice #5 that can be used in estimating incurred claims.
-
-### Explanation
-
-Considerations include:
-
-- Health Benefit Plan Provisions and Business Practices
-- Economic and other External influences
-- Behavior of Claimants
-- Organizational Claims Administration
-- Claim Seasonality
-- Credibility
-- Risk Characteristics and Organizational Practices by Line of Business
-- Legislative Requirements
-- Carve-Outs
-- Special Considerations for Long-term Products (not applicable for health insurance)
-
-### Examiner Report
-
-There was some confusion on what ASOP 5 represents.

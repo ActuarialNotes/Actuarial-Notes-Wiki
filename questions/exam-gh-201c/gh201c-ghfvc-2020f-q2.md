@@ -12,17 +12,17 @@ wiki_link:
   - Concepts/IFRS
   - Concepts/IFRS+17
   - Concepts/Contractual+Service+Margin
-points: 13
+points: 11
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:36ed74ae4c8b6177c9ecad42ad8f44114bb6ef8827b3a6256ffda80c1dc069d5
+  content_hash: sha256:ab60a44dacb7bed12f66a28a84b36c2258dfb2bec7a384d16ae27c5a768e144c
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVCC, Fall 2020, Q2, pp. 44-46, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2020, Q2, pp. 74-80, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2020f-q2.md
 ---
@@ -104,36 +104,6 @@ List and describe the approaches to develop the discount rate curve under IFRS 1
 ### Examiner Report
 
 Candidates were typically able to identify the methods, but descriptions were unsatisfactory
-
-## Part e (2 points)
-
-Describe the decision process in determining the level of aggregation when valuing insurance contracts under IFRS 17.
-
-### Explanation
-
-- Begin with individual insurance contracts.
-- Determine if contracts are managed together, or if they are subject to similar risks.
-- Once determined, they will be grouped in separate portfolios.
-  - Contracts that fall into a group due to constraints on profitability due to law/regulation, these contracts may be grouped together.
-- Determine if the contract is subject to the premium allocation approach or general measurement/variable fee approach.
-  - Split contracts into the PAA or GMA/VFA.
-- For PAA grouping, we can assume that the contracts are not onerous.
-  - Assess likelihood of future changes in facts and circumstances.
-- One grouping for not onerous/possibly onerous.
-- One grouping for not onerous, no significant possibility to be onerous.
-  - Facts and circumstances indicate that the contracts are onerous.
-- Another grouping for onerous.
-- For GMA/VFA, we need to measure if the contracts are onerous.
-  - Assess likelihood of changes in assumptions resulting in onerous.
-- One grouping for not onerous/possibly onerous.
-- One grouping for not onerous, no significant possibility to be onerous.
-- Another grouping for onerous.
-- Groups should comprise contracts incepting no longer than 12 months apart.
-- Once identified, split contracts into final groupings.
-
-### Examiner Report
-
-Candidates were unable to outline the full set of considerations for aggregation
 
 ## Part f (4 points)
 

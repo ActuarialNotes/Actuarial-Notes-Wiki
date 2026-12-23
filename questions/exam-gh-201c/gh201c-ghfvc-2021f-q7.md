@@ -14,8 +14,8 @@ wiki_link:
   - Concepts/Coordination+of+Benefits
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:0040adbbd409c73ed85887d42ffe1db16556f69e6653e5d1a67f30c1e65f56da
@@ -24,7 +24,7 @@ verification:
     - "SOA Exam GH 201-C curated past solutions, GH FVCC, Fall 2021, Q7, pp. 183-187, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH FVCC Fall 21 #7, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
     - "Manitoba Finance, Retail Sales Tax Bulletin No. 061, Insurance (revised July 2020), sha256:5ab5fd0c23c9a9808783cda6609e05943ab7a9647559deff464fe5d5813b4b1a — https://www.gov.mb.ca/finance/taxation/pubs/bulletins/061.pdf"
-  open_findings: 3
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021f-q7.md
 ---

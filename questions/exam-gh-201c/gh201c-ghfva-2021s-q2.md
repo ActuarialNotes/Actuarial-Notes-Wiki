@@ -12,58 +12,24 @@ wiki_link:
   - Concepts/Claim+Reserve
   - Concepts/Reserve
   - Concepts/Disability+Income+Insurance
-points: 4
+  - Concepts/Experience+Rating
+points: 2
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4e1b5e181c16d00cdb7051f6d152b8268b0e019a42c57fe7aeae475a83ec571d
+  content_hash: sha256:78833faa88298a13de7aa96cbb183570c63603ba1b4b252ddd6ee5c2254a88b0
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVA, Spring 2021, Q2, pp. 11-12, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVA, Spring 2021, Q2, pp. 8-12, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH FVA Spring 21 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 2
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfva-2021s-q2.md
 ---
 
 You are the reserving actuary for Northern Insurance Company, a small Canadian insurance company offering long-term disability (LTD) group insurance.
-
-## Part a (2 points)
-
-Describe challenges you may face in the valuation of Northern Insurance Company's group and health business.
-
-### Explanation
-
-- Different lines of business
-- Group insurance encompasses employer group, association, creditor and special risk
-- Contract features, underwriting and claims experience, reporting systems, compensation and other expenses, benefit provisions and reinsurance will usually differ among these different lines.
-- Benefit Variety
-- There is a wide variety of benefits and financial arrangements.
-- There is a wide variety of benefit types, contract provisions and rating practices.
-- Customization
-- For groups beyond a certain size, contracts are usually the result of negotiation and thus involve customization to meet the client's specific needs.
-- This customization creates additional complexity in the valuation.
-- Third party administrators
-- TPAs are common and their record-keeping and administration practices do not always meet the actuary's needs.
-- Refund Accounting
-- Large groups are commonly subject to refund accounting, which adds an additional degree of complexity to the valuation work.
-- Because the actuary's valuation is prospective in nature, the liability for future experience rating refunds reflects the refund accounting rules or bases, and may not be simply equal to the group's surplus at the valuation date.
-- Data
-- Reliable and consistent experience data are often scarce. There are often data issues affecting the valuation of group life and health plans.
-- Liability Term Length Results in Individual (Seriatim) Reserving
-- While group contracts are traditionally of a short-term nature, the term of the liability for some of these coverages ("group business that behaves like individual business") would be determined on a seriatim basis and related to the ages or lifetimes of the individual participants, similar to individual insurance.
-- Group administration practices apply even to groups that, for valuation purposes, behave like individual business. As a result, policy data and valuation systems may not be readily available for the actuary's valuation purposes. Moreover, while the seriatim valuation basis of the future claims liability is well accepted for some coverage (e.g., paid-up life and creditor insurance), it is not common practice for others like association group business.
-- If refund accounting applies in such cases, the refund accounting rules may not include a future claim liability of this nature. This may complicate the actuary's valuation of the liability for future experience rating refunds.
-
-### Examiner Report
-
-The focus of the entire question was on the material from the CIA Educational Note – Valuation of Group Life and Health Policy Liabilities. Questions were based on different sections which tested the candidates understanding of valuation challenges, experience rating refunds, and reserve adequacy.
-
-Many candidates were able to recall many of the list items below and provide a one or two line description.
-
-The list below includes all of the acceptable points, however candidates only had to provide the text in bold and one of the subpoints to achieve full credit. Listing just the items in bold without any description was not sufficient.
 
 ## Part b (1 point)
 

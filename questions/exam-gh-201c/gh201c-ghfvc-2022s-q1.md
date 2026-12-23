@@ -10,20 +10,19 @@ year: 2022
 session: Spring
 wiki_link:
   - Concepts/Completion+Factor+Method
-  - Concepts/Data+Quality
   - Concepts/Claim+Reserve
-points: 8
+points: 7
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:36b2a5c129cee7e0c9cd92edab04bb9e3dc35f21ac074de5065eb437a0604fdb
+  content_hash: sha256:302548f47ad71c3504008818ee93c3f71a118be256e4e326775129ca3b0a6cf1
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVC, Spring 2022, Q1, p. 21, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVC, Spring 2022, Q1, pp. 28-31, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tabs GH FVC Spring 22 #1, GH FVC Spring 22 #1 Data, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022s-q1.md
 ---
@@ -31,23 +30,6 @@ verification:
 You are the consulting valuation actuary for Randolph Health Insurance (RHI).
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH FVC Spring 22 #1*, *GH FVC Spring 22 #1 Data*.
-
-## Part a (1 point)
-
-Describe the considerations regarding the quality of data to be used for reserving according to Actuarial Standard of Practice No. 23.
-
-### Explanation
-
-- Actuaries should use data that is appropriate to the work being performed.
-- The data should be reviewed for general reasonableness and consistency, but the review does not need to be an audit.
-- The actuary should disclose any reliance on others who reviewed the data.
-- For claims reserves, the review and documentation should address the reconciliation of paid claims against the general ledger. Proper reserve estimates should include some attempt to account for all paid claims related to a line of business.
-
-### Examiner Report
-
-Commentary listed underneath question component.
-
-To receive full credit, candidates needed to make at least one statement describing data quality related to reserving. Credit was awarded for descriptions not identified in the list below. Most candidates described several considerations relating generally to data quality but nothing specific to reserving, and therefore only received partial credit. No credit was given for responses that only listed key terms.
 
 ## Part b (1 point)
 

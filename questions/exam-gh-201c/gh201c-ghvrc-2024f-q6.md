@@ -15,8 +15,8 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 13
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:df607b9f657d8eae93e9b46c60da1d94142c2fee9a6024860fae95eb12d1ee82
@@ -24,7 +24,7 @@ verification:
     - "SOA Exam GH 201-C curated past questions, GH VRC, Fall 2024, Q6, pp. 82-84, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2024, Q6, pp. 156-160, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 24 #6, GH VRC Fall 24 #6 DATA, GH VRC Fall 24 #6 SOLUTION, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 3
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024f-q6.md
 ---

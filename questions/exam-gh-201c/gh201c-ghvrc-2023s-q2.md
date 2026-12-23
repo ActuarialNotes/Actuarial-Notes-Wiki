@@ -16,8 +16,8 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 11
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:31aad9cb31237189a24902841c83f5a852d3a6c1bc13fcb557aaccc7c3a03f48
@@ -26,7 +26,7 @@ verification:
     - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2023, Q2, pp. 285-290, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tabs GH VRC Spring 23 #2, GH VRC Spring 23 #2 DATA Case#1, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
     - "SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q11(b) and (e), pp. 281-284, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
-  open_findings: 4
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2023s-q2.md
 ---

@@ -82,3 +82,23 @@ created: 2026-12-23
 - proposed_action: Add a marked line saying the SOA has struck this part out.
 - applied: false
 - fingerprint: e4d4c1d5e49d
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- resolves: F-004
+- status: resolved
+- note: Removed part b, which the SOA has crossed out, and corrected the points.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: the parts kept compared with the SOA's curated question pages, the points added up, and the concept tags checked against the parts that remain
+- sources_checked: SOA Exam GH 201-C curated past questions, GH FVCC, Spring 2021, Q5, pp. 50-51, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf; SOA Exam GH 201-C curated past solutions, GH FVCC, Spring 2021, Q5, pp. 85-90, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf; SOA Exam GH 201-C curated workbook, tab GH FVCC Spring 21 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx
+- note: The page now holds only the parts the SOA still sets. 2 minor points in the SOA's text stay open.

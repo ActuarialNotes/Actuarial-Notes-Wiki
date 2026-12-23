@@ -13,16 +13,16 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 5
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1ece6770e76cc8f96a2c27966e3ecd64bbd6c9c840196c1bb300b67156caba96
+  content_hash: sha256:f8c32c339868be2f26dbfebd996d101b3dfcfa00c2bb62d57dfa804590093488
   sources:
     - "SOA Exam GH 201-C curated past questions, GH VRC, Spring 2024, Q2, pp. 75-76, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH VRC, Spring 2024, Q2, pp. 140-143, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH VRC Spring 24 #2, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 2
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024s-q2.md
 ---
@@ -166,7 +166,7 @@ Critique the accuracy of the intern's statements. Justify your answer.
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024s-q2-3.png)
 
 > [!note] Editor's note
-> The reason given for the first statement supports it. Profit margins on insured business are overstated in the sense the intern describes, because they leave out the more conservative statutory reserves.
+> The answer marks the first statement false, but the reason it gives supports the statement. Profit margins on insured business are overstated in the sense the intern describes, because they leave out the more conservative statutory reserves.
 
 ### Examiner Report
 

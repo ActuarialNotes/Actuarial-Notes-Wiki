@@ -12,18 +12,18 @@ wiki_link:
   - Concepts/Key+Financial+Measures
   - Concepts/Financial+Statements
   - Concepts/Long-Term+Insurance+Coverage
-points: 9
+points: 7
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e4e62ece7ebebafdb31f7156e7313c400c0618ac0eb0dc66949c90d24ad235f3
+  content_hash: sha256:ae48e35a9414482ec9cabe39aa8e1a92712aaf229eeb43ba8ee39a1d3eaa8ba7
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVCC, Spring 2021, Q5, pp. 50-51, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVCC, Spring 2021, Q5, pp. 85-90, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH FVCC Spring 21 #5, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 3
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2021s-q5.md
 ---
@@ -63,44 +63,6 @@ Refund (Retrospectively Rates):
 This question was pertaining to Source of Earnings. In general, candidates did not perform well on this question.
 
 The list of three basic types of group business was taken directly from Section 1.4 of the CIA SOE Study Note. No candidate correctly answered this part of the question, but most candidates were able to get partial credits.
-
-## Part b (2 points)
-
-List and describe the components of a SOE analysis to be included under the following categories:
-
-(i) (1 point) Management Actions
-
-(ii) (1 point) Basis Changes
-
-### Explanation
-
-Management Actions:
-
-- Changes in price of product
-- Changes in fees or fee structure
-- Changes in asset mix, whether in category of asset, quality of asset, duration, etc.
-  - This would include the impact of investment management changes that are material and either change the previous investment policy or are outside of the existing investment policy.
-  - This category would not include changes due to normal trading activity within an established investment policy, or changes in the asset mix due to the aging of the assets, new business, etc.
-- New or revised reinsurance deals on in-force business
-- Acquisition or sale of a block of business or company
-
-Basis Changes:
-
-- Changes in any best-estimate assumptions for in-force business.
-  - This includes changes in mortality, morbidity, lapse, policyholder dividends, expenses, ultimate interest rates, equity returns, real estate returns, default rates, etc.
-  - This also includes changes in PfADs where the MfADs are a function of the best-estimate actuarial liabilities.
-- Changes due to refinements in valuation calculation systems
-- Changes due to new actuarial or accounting standards
-- Correction of errors.
-  - This category is for any errors that are not material to the total, but could be regarded as material in a particular segment shown in the SOE analysis
-- Changes in MfAD levels, including changes in the conditional tail expectation (CTE) level.
-- Changes in non-formula bulk actuarial or other liabilities.
-  - This category does not include actuarial liabilities that are consistently calculated using an aggregate level methodology, as opposed to a policy-by-policy level calculation.
-- New economic scenario for Canadian Asset Liability Method
-
-### Examiner Report
-
-The lists of management actions and basis changes were taken directly from the Appendix of the OSFI SOE Study Note. To receive full credit, candidates needed to provide four items under each category. Many candidates provided one or two items and then received partial credit.
 
 ## Part c (2 points)
 

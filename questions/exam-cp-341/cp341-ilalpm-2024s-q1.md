@@ -18,15 +18,16 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:41bbc24cce79f08e77e6e1c5d2b4300e09b692ebb5015844b7f82dbc3fcc8273
+  content_hash: sha256:b81592094770b93600d702ee58c0c9fb6d9dad84f8dac66bff1fdce19e6e9a05
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.10-15, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
-  open_findings: 1
+    - "Exam CP 341 curated past exam questions, pp. 10-14, sha256:94be26207a669e8837c8899f7115605d0c9c9691a3a07ace1a73168381da3491 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-341-questions.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2024s-q1.md
 ---
 
-ABC Life Insurance is a small insurance company that specializes in individual fixed annuities (FA), whole life (WL), and universal life (UL) products. ABC Life is evaluating expanding into the pension risk transfer (PRT) market or structured settlement market. The market is now entering a rising interest rate environment after a period of sustained low interest rates.
+ABC Life Insurance is a small insurance company that specializes in individual fixed annuities (FA), whole life (WL), and universal life (UL) products. ABC Life is evaluating expanding into the pension risk transfer (PRT) market. The market is now entering a rising interest rate environment after a period of sustained low interest rates.
 
 ## Part a
 
@@ -88,7 +89,7 @@ Compare the impact of a sustained low interest rate environment against a rising
 
 2. ABC Life's inforce life insurance block
 
-3. Pricing of future PRT deals and structured settlements
+3. Pricing of future PRT deals
 
 ### Explanation
 
@@ -104,11 +105,11 @@ The sustained low interest rate environment in recent years followed by increase
 
 In contrast, products that are more interest rate sensitive, including UL products, tend to have lower sales as these products are more expensive for policyholders to keep in force when interest rates are low. In the current interest rate environment, insurers must participate in active management on non-guaranteed elements, including raising COI charges on UL products, to ensure profitability. Management also need to maintain a reasonable level of profitability and minimize market value loss on the sale of fixed income by adjusting crediting rate.
 
-- PRT and SS:
+- PRT:
 
-PRT and SS are both is a long duration products. The inability to match all the projected long duration cash flows with equally long duration assets creates "reinvestment risk" for both products.
+PRT is a long duration products. The inability to match all the projected long duration cash flows with equally long duration assets creates "reinvestment risk" for both products.
 
-As interest rates start to slowly rise, carriers in the long-duration insurance market may be prudent to react given past interest rate trends to be competitive in the annuity market. Leveraging lessons learned during prior periods of rising interest rates can better position carriers for long-term competitiveness and profitability, particularly for PRT cases.
+As interest rates start to slowly rise, carriers in the long-duration insurance market may be prudent to react given past interest rate trends to be competitive in the annuity market. Leveraging lessons learned during prior periods of rising interest rates can better position carriers for long-term competitiveness and profitability.
 
 ### Examiner Report
 
@@ -119,8 +120,6 @@ Many candidates were unable to cover all the aspects as presented in this model 
 Recommend one of the following business strategies for ABC Life. Justify your response.
 
 Strategy A: Enter the PRT market
-
-Strategy B: Enter the structured settlement market
 
 Strategy C: Focus on growing the WL business
 
@@ -133,16 +132,6 @@ Option 1 - Enter the PRT market:
 I recommend that the company enter the PRT market.
 
 The PRT market is a massive opportunity for expansion for ABC with PRT transactions often worth premiums of hundreds of millions or even billions of dollars. Additionally, ABC may be average to leverage some of its experience on fixed annuities to developed customized mortality assumptions for each PRT transaction.
-
-In contrast, the SS market is a niche market. Additionally, the complexities of setting unique mortality assumptions, factoring in level of impairment, may be a challenge for ABC since the mortality curve of structured settlements can differ than traditional annuities or retirement annuities.
-
-Option 2 - Enter the SS market:
-
-I recommend that the company enter the SS market.
-
-Of the two new markets proposed, SS is more appropriate for ABC due to the size of the company. PRTs are generally large deals which can be thought of as mini-M&As. ABC may not have the infrastructure to handle such a financially large block of business.
-
-In contrast, SS is a niche market with annuities used to fund tort settlements. ABC's experience with fixed annuities would be a benefit while entering the SS market.
 
 Option 3 - Focus on growth of WL business:
 

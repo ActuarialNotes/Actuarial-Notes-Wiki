@@ -11,18 +11,18 @@ session: Spring
 wiki_link:
   - Concepts/Financial+Statements
   - Concepts/Key+Financial+Measures
-points: 7
+points: 5
 verification:
   status: verified
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5c09e587efd4865de784d9fa3d3cdf9f063bb67df8c3781deb4fc49dd50b80f2
+  content_hash: sha256:b089f3d3b4ca70f9e5db008b39dec951befb8c97f822ed8e44dfb20314b8c26d
   sources:
     - "SOA Exam GH 201-C curated past questions, GH FVC, Spring 2022, Q7, pp. 55-57, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf"
     - "SOA Exam GH 201-C curated past solutions, GH FVC, Spring 2022, Q7, pp. 101-104, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tab GH FVC Spring 22 #7, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghfvc-2022s-q7.md
 ---
@@ -74,50 +74,6 @@ Your colleagues have shared with you the following financial results and pricing
 Your boss has asked for a report showing the annual financial results of the group insurance line of business as expected by the Office of the Superintendent of Financial Institution (OSFI) for the disclosure of a company's Source of Earnings (SOE).
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH FVC Spring 22 #7*.
-
-## Part a (2 points)
-
-Calculate the following by completing the table:
-
-**Year 2021**
-
-Expected Profit on In-Force Business
-
-Experience Gains & Losses
-
-Management Actions and Changes in Assumptions
-
-Earnings on Operations (pre-income tax)
-
-Earnings on Surplus
-
-Income before Income Tax
-
-Income Taxes
-
-Net Income
-
-State any assumptions and show your work.
-
-### Explanation
-
-- Expected profit on in-force business = Premium + Investment Income – total benefit and expenses (based on 2020 "Plan" income) = (\$333,250 - \$500) -
-
-\$321,750 = \$11,000
-
-- Experience Gain/Loss = (\$356,760- \$500 – \$343,510) –\$11,000 + \$650 = \$2,400
-- Management actions and changes in assumptions = - \$650
-- Earnings on operations (pre-income tax) = \$11,000 + \$2,400 - \$650 = \$12,750
-- Earnings on Surplus: \$500
-- Income before income tax = \$12,750 + \$500 = \$13,250
-- Income taxes = \$13,250 x 20% = \$2,650
-- Net Income = \$13,250 - \$2,650 = \$10,600
-
-### Examiner Report
-
-The purpose of this question was to test the candidates' understanding of the OSFI framework for disclosure of source of earnings for GL&H insurance carriers. All candidates did not perform very well with none getting more than half credits. More commentaries are provided below on each part.
-
-This part of the question tested the candidates' comprehension of the OSFI guideline and definitions for SOE Disclosure. No candidates were able to correctly calculate the first elements. The common mistakes were not taking out investment income from surplus' assets (i.e. the earnings on surplus which do not arise from in-force business experience) from expected profit and not taking out the impact of the new valuation system (i.e. the management actions and changes in assumptions which is a loss) from the increase in liabilities. Also, several candidates did not see that the change in contract liabilities was already included in total expenses and incorrectly accounted for change in liabilities. Most candidates got earnings on operation and income before taxes, which also equal actual total revenues minus total benefits and nearly all calculated taxes correctly.
 
 ## Part b (3 points)
 

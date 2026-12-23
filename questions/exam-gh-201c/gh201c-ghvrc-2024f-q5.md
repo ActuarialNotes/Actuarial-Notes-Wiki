@@ -14,8 +14,8 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 10
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:70746717210bb611ebd19fe758c1533897811ffbf143c75041d4d1733a392657
@@ -24,7 +24,7 @@ verification:
     - "SOA Exam GH 201-C curated past solutions, GH VRC, Fall 2024, Q5, pp. 244-246, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
     - "SOA Exam GH 201-C curated workbook, tabs GH VRC Fall 24 #5, GH VRC Fall 24 #5 DATA, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx"
     - "PMPRB, 2022-23 Departmental Results Report, p. 7, sha256:698ec00fb16e8c36064fd6cb09519e0a15dc0742cc0a670425390e79371d0115 — https://www.canada.ca/content/dam/pmprb-cepmb/documents/transparency/departmental-results-report/2023/PMPRB_2022-23%20DRR_EN_Final.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201c/gh201c-ghvrc-2024f-q5.md
 ---

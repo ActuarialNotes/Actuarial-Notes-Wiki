@@ -91,3 +91,32 @@ created: 2026-12-23
 - proposed_action: Add a marked line saying the SOA has struck these parts out.
 - applied: false
 - fingerprint: 796b06b74945
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- resolves: F-004
+- status: resolved
+- note: Removed parts b and c, which the SOA has crossed out, and corrected the points. Part d keeps the sentence that the merger went ahead.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- resolves: F-003
+- status: resolved
+- note: The note gives Assuris's current limits: $1,000,000, $5,000 a month and $250,000, each with 90%.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:59Z/c0ff
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: the parts kept compared with the SOA's curated question pages, the points added up, and the concept tags checked against the parts that remain
+- sources_checked: SOA Exam GH 201-C curated past questions, GH FVC, Fall 2022, Q10, pp. 113-115, sha256:617267835231680e059d70d4c538ce7186bcd806cea54f6429ae08bef429fb0a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf; SOA Exam GH 201-C curated past solutions, GH FVC, Fall 2022, Q10, pp. 207-209, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf; SOA Exam GH 201-C curated workbook, tab GH FVC Fall 22 #10, sha256:50e5127ddf8430ef4794b5cbc10939be3db7de1731fb7f9e56ea5f08c45314d1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx; Assuris, Group Life Insurance, read 2026-12-23, sha256:3a4978b919feaa87de049208b27ec03b8f795c11c040de4bb4110d828f319ace — https://assuris.ca/how-am-i-protected/assuris-protection/life-insurance/group-life-insurance/; Assuris, Group Health Expense, read 2026-12-23, sha256:5708f3f5cac77b8d2947ec1625a89c0409eb44cf6ed75d576f0b8132393f1dbf — https://assuris.ca/how-am-i-protected/assuris-protection/health-expense/group-health-expense/; Assuris, Group Disability Income, read 2026-12-23, sha256:b676dd7df5004f7c1ba571ffd2cc1bdb626ae9583a5f8ee269dba11172a7c533 — https://assuris.ca/how-am-i-protected/assuris-protection/disability-income/group-disability-income/
+- note: The page now holds only the parts the SOA still sets. The note gives Assuris's current limits.

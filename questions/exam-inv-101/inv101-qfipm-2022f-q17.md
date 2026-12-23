@@ -11,7 +11,7 @@ session: Fall
 wiki_link:
   - Concepts/Investment+Policy+Statement
   - Concepts/Institutional+Investor
-  - Concepts/Investment+Governance
+  - Concepts/Portfolio+Management+Process
   - Concepts/Portfolio+Construction
 points: 0
 verification:
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3e1f4a38670b8e88daae26d3c1418d255d6be7114270af1ac5ab88fdf86223f4
+  content_hash: sha256:1c2f93ad67ced1a39e7d4e94b5e58a7dee01ffe03a623987ac77376dfcffeb12
   sources: []
   open_findings: 0
   open_critical: 0

@@ -10,13 +10,14 @@ year: 2021
 session: Fall
 wiki_link:
   - Concepts/Funding
+  - Concepts/Single-Employer+Plan
 points: 4
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c6412427d7a9cdb9c1109f6cdaae0c4d72cf1ae1e15d928a24acd09512065b9c
+  content_hash: sha256:5c56ba48ae9a46e0ea561e833091caebf5daaefcdc809e2160eab448ded34dce
   sources: []
   open_findings: 0
   open_critical: 0

@@ -11,13 +11,14 @@ session: Fall
 wiki_link:
   - Concepts/Market+Risk
   - Concepts/Pension+Risk+Transfer
+  - Concepts/Plan+Sponsor+Risk
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:970f7a7819efc14ba4cabbe394fc413587e60a0ea981d5ba18f0f0548d6fdc28
+  content_hash: sha256:db7c6069d9959102c6c67cb1cd856b52cc1c2507532e79f8cb1ee801903a6806
   sources: []
   open_findings: 0
   open_critical: 0

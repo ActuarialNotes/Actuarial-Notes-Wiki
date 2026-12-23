@@ -11,7 +11,7 @@ session: Fall
 wiki_link:
   - Concepts/Performance+Measurement
   - Concepts/Performance+Attribution
-  - Concepts/Investment+Governance
+  - Concepts/Portfolio+Management+Process
   - Concepts/Investment+Policy+Statement
 points: 0
 verification:
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2f58fc63f881c0ce1a99c513bd5d53e6cdccdd5b5aa064552135eed2f33bb2fb
+  content_hash: sha256:d5be047f22cbf9535d6298832b75914bd56625d938e32b3f48f2b37c1e0c8f55
   sources: []
   open_findings: 0
   open_critical: 0

@@ -13,13 +13,14 @@ wiki_link:
   - Concepts/Investment+Strategy
   - Concepts/Pension+Risk+Transfer
   - Concepts/Market+Risk
+  - Concepts/Plan+Sponsor+Risk
 points: 9
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:52f8d4ea954b30100f756ac839ef7a23688ecae406cb0ffa935b8aac9c6b2db4
+  content_hash: sha256:3c838a6d8efbc12e28f643f34ef794e46ab16f58f06339847e4a039a8fb2f8d4
   sources: []
   open_findings: 0
   open_critical: 0

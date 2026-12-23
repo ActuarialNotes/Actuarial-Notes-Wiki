@@ -232,13 +232,13 @@ export const PRACTICE_EXAM_QUESTIONS: Readonly<Record<string, number>> = {
 
 /**
  * A practice exam's length on `exam` (a bank label): the paper's question
- * count where its pace is per question, else the table above, 30 where
- * nothing says. Read by the quiz builder's Practice Exam.
+ * count where its pace is per question, else the table above, else the count
+ * its pace names, 30 where nothing says. Read by the quiz builder's Practice Exam.
  */
 export function practiceExamQuestions(exam: string): number {
   const pace = paceForExam(exam)
   if (pace?.per === 'question') return pace.units
-  return PRACTICE_EXAM_QUESTIONS[exam] ?? 30
+  return PRACTICE_EXAM_QUESTIONS[exam] ?? pace?.questions ?? 30
 }
 
 export const PRACTICE_EXAM_LABEL = 'Practice Exam'

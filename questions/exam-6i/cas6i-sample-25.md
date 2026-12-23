@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Risk+Management
 points: 1.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:44c0b49ef8ba42da079d010d74ad37eb8183c42adb16fae87a55cbacf24c40a5
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 25, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "IAA Risk Book, Actuarial Function, p.4-5, https://actuaries.org/app/uploads/2025/08/IAARiskBook_ActuarialFunction_2023-03.pdf (sha256:04b54e707e2288aae219dba8d63893292518351e33108363a5204e8bedac09f4)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-25.md

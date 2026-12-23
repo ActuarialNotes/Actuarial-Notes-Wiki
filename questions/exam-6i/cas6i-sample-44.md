@@ -13,12 +13,17 @@ wiki_link:
   - Concepts/Reinsurance+Accounting
 points: 4.25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9ec640c4350f01cbeac40e68e104a01b90ca317ca174171a577b3241ad64a14f
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:eb14bb2cb3712d823a738ab5d2d0b1db68a92239338e6e02814a28ac3f39dd1e
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 18, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on discount rates and cash flows, October 17, 2025 edition, p.15-17, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628504&fid=628505 (sha256:ba5d55e4e3429fa74681b03719336d5e186a812856f0445a5c4f8438fec5c4dc)"
+    - "CIA educational note on the liability for remaining coverage, June 2022, p.16, 21, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Actuarial_Considerations_Related_to_Liability.pdf (sha256:a7e5ecea716dc20bffcc88045f20c950e71400ac3de3bfb1544736dac46a0333)"
+    - "CIA educational note on reinsurance contracts, June 17, 2025 edition, p.18-19, 27, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=610928&fid=610931 (sha256:ce688039c5e2007481b5c2a36788b7b3ff885423c8798ddd8f93e66ae1a08a19)"
+    - "EY, Applying IFRS 17, p.207, 220 of the PDF, https://www.casact.org/sites/default/files/2023-05/6I_EY_Applying_IFRS17.pdf (sha256:7725d88a25f15d8e90b50b89d30411c40953ff4ed57759552fbec7b9976bb54b)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-44.md
@@ -154,6 +159,9 @@ An important implication of the approach prescribed in IFRS 17 is that the estab
 Inversely, when an entity is "worse off" by purchasing reinsurance, the entity is still required to record a LRECC to offset the loss on the underlying direct contracts based on the percentage of claims expected to be recovered.
 
 The approach prescribed in IFRS 17 is generally consistent with the concept of proportionate reinsurance, where financial cash flows (e.g., premiums, claims, acquisition expenses) are proportional. Under these circumstances, it follows that the reinsurance effect on the LC would also be proportional to the claims recovered.
+
+> [!note] Editor's note
+> The reinsurance doesn't reduce the loss component of the direct contracts. That loss stays in the liability for the direct contracts. The loss-recovery component is recorded in the reinsurance asset, and its gain offsets part of the loss in profit or loss. It equals the loss times the percentage of claims expected to be recovered, so it is the same whether the reinsurance is bought at a net gain or a net loss.
 
 ## Part e (0.5 points)
 

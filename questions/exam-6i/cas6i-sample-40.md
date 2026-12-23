@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/General+Measurement+Model
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6689e79185c6338fe57a77191a498218bb4e1b57d05d0edd0b83562f997c5a60
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:edf3ed539e99cd8cd9b384b362f36ae6f95d79ed7cca2ba82538ff42c188b667
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 14, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on PAA eligibility, June 2022, p.7-9, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_Assessing_Eligibility_for_the_Premium_Allocation_Approach.pdf (sha256:9be65b3ac37f848e62a4a5df1359e2dfc4a33f0452ac43d226b0777cb1aa3f33)"
+    - "EY, Applying IFRS 17, p.191 of the PDF, https://www.casact.org/sites/default/files/2023-05/6I_EY_Applying_IFRS17.pdf (sha256:7725d88a25f15d8e90b50b89d30411c40953ff4ed57759552fbec7b9976bb54b)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-40.md
@@ -47,3 +50,6 @@ iii. GMA, as GMA and PAA will likely lead to very different results as this a ne
 iv. PAA, as GMA and PAA will likely lead to similar results for standard homeowner policies
 
 For part iv, the question is more open-ended, so many answers could be accepted.
+
+> [!note] Editor's note
+> In item iii, the question doesn't give the length of the policies. If they run for one year or less, they can use the PAA even if the GMA would give a different result. If they are longer, the insurer can use the PAA only if it expects a result close to the GMA's, so the CAS's answer holds only for longer policies.

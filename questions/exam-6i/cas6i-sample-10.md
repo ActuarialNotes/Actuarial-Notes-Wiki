@@ -11,14 +11,17 @@ wiki_link:
   - Concepts/Capital+Measures
   - Concepts/Capital+Available
   - Concepts/Risk+Diversification
+  - Concepts/Risk-Based+Capital
 points: 1.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a249fe3f6eba15021ddec892f78d4a174852e509949ebebbde0a7eeea40a9323
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f4e5ea8574448743291d34b47ecc094439ae070139add8eab2906c0b113612d2
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 10, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "IAA, A Global Framework for Insurer Solvency Assessment, p.41-42, 50-51, https://www.casact.org/sites/default/files/2021-05/6I_IAA_Solvency.pdf (sha256:8fa96eab138b3858cf7e9031e49478e241948df3ebc357e3a44bb4b449c83c3d)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-10.md
@@ -97,6 +100,9 @@ Solution 3: with detailed correlation matrix
 | 15,200,000,000 | 62,500,000,000 | 36,903,125,000 | 39,943,750,000 |  |  |
 | 8,974,840,000 | 36,903,125,000 | 87,157,800,625 | 94,339,148,750 |  |  |
 | 9,714,320,000 | 39,943,750,000 | 94,339,148,750 | 102,112,202,500 | Capital Required: | 815,854 |
+
+> [!note] Editor's note
+> The question refers to "the following formula", which was not printed. It is $\sqrt{\sum_i\sum_j \rho_{ij}C_iC_j}$, where $C_i$ is the capital required for line $i$ before diversification, $\rho_{ij}$ is 0.5 between the two lines, and $\rho_{ii}$ is 1.
 
 ## Part c (0.75 points)
 

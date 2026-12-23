@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Premium+Allocation+Approach
 points: 2.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0d55b528dfe2dc19e737722960f700559f6899b21632e02b857ce89188120ffe
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b5c556937f6a39b969a4ad7979bbedeb7d619ef88fc2093f0b8e444807562aab
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 17, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "CAS, IFRS Study Note, p.11, 17, https://www.casact.org/sites/default/files/2021-09/6I_IFRS_Study_Note.pdf (sha256:d8104bec2eb382f390ee944aed28ac02da57dc24469628c4826379d0095e127d)"
+    - "EY, Applying IFRS 17, p.189-196, https://www.casact.org/sites/default/files/2023-05/6I_EY_Applying_IFRS17.pdf (sha256:7725d88a25f15d8e90b50b89d30411c40953ff4ed57759552fbec7b9976bb54b)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-17.md
@@ -42,13 +45,13 @@ A risk adjustment for non-financial risk.
 
 Contractual service margin (CSM), which represents the unearned profit.
 
-EY IFRS 17
-
 ## Part b (1.5 points)
 
 Describe 3 possible simplifications allowed under the Premium Allocation Approach (PAA), as compared to the GMM.
 
 ### Explanation
+
+EY IFRS 17
 
 3 of the following:
 

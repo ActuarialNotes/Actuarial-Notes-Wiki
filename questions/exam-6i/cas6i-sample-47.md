@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Premium+Allocation+Approach
 points: 2.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d883efcec97128953636536acb1cc4359ec39e000b91e694ce2889437c2a8ea7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4f0dc3a6a2d29bbac598430498ef9a3ae06a34bc7a58c8a8b6e5daddb537c070
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 21, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on PAA eligibility, June 2022, p.19-22, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_Assessing_Eligibility_for_the_Premium_Allocation_Approach.pdf (sha256:9be65b3ac37f848e62a4a5df1359e2dfc4a33f0452ac43d226b0777cb1aa3f33)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-47.md
@@ -75,7 +77,7 @@ Determine the PAA eligibility for each group and briefly describe the rationale 
 
 ### Explanation
 
-2 Assessing Eligibility for the Premium Allocation Approach Under IFRS 17 for Property & Casualty and Life & Health Insurance Contracts pg 20
+Assessing Eligibility for the Premium Allocation Approach Under IFRS 17 for Property & Casualty and Life & Health Insurance Contracts pg 20
 
 | Portfolio & Group |  | Eligibility |  | Rationale |
 |---|---|---|---|---|

@@ -11,14 +11,19 @@ wiki_link:
   - Concepts/Liability+for+Incurred+Claims
   - Concepts/Duration
   - Concepts/Financial+Statement+Presentation
+  - Concepts/Financial+Statements
 points: 4.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:74eb2da2727a83637097a888d3f3b8a766a6192cb782788a8f1a1c40f91503b6
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7285ee11352eefc0e3368864314d59d50280a412a269fc7d9a05bdb3af951972
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 9, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the risk adjustment, June 2022, p.6, 22-24, 28, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Risk_Adjustment_for_NonFinancial_Risk.pdf (sha256:aa87e24eae02972e88e769255682279dab70f020076df1fecc05e1823efd6ac8)"
+    - "CIA educational note on discount rates and cash flows, October 17, 2025 edition, p.12-15, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628504&fid=628505 (sha256:ba5d55e4e3429fa74681b03719336d5e186a812856f0445a5c4f8438fec5c4dc)"
+    - "CIA educational note on duration, August 10, 2023, p.5, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=38858&fid=17251 (sha256:b8b49f0c35ec5af64b806fe4221ba32bf860035117b4fd36efd984eb36218f5a)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-35.md
@@ -224,7 +229,9 @@ CIA Discount Rates exhibit for incremental pattern and present value calculation
 
 CIA Discount Rates exhibit for Statement of Financial Position
 
-0.25 for comprehension of conversion to percentage margin/proportionnal application 0.25 for correct answer
+0.25 for comprehension of conversion to percentage margin/proportionnal application
+
+0.25 for correct answer
 
 | Convert margin to % | 3.20% |
 |---|---|
@@ -247,7 +254,9 @@ CIA Discount Rates exhibit for Statement of Financial Position
 | PV FCF | 355,756 | 216,819 | 168,812 | 122,563 | 863,950 |
 | PV RA | 11,383 | 6,937 | 5,401 | 3,921 | 27,643 |
 
-0.25 for BEL and effect of discounting split 0.25 for discounted RA
+0.25 for BEL and effect of discounting split
+
+0.25 for discounted RA
 
 | Future cash flows | 900,000 |
 |---|---|
@@ -294,3 +303,5 @@ No point for PV calculation based on original curve as can be recycled from d)
 0.25 for effective duration correct calculation
 
 Effective D = (PV(-) - PV(+))/(2\*Shock\*PV)
+
+Effective D: 1.53

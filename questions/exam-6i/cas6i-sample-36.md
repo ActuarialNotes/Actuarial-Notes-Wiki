@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Reinsurance+Credit+Risk
 points: 1.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:57e43cf74e6262799a975d3d4c574397ae77f85e1bfca259a1f662191abb6309
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:70dc0d998c30527e11674d0de5a17e40950718dc111851bad6e29c83caeb2e2c
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 10, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on reinsurance contracts, June 17, 2025 edition, p.10-12, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=610928&fid=610931 (sha256:ce688039c5e2007481b5c2a36788b7b3ff885423c8798ddd8f93e66ae1a08a19)"
+    - "EY, Applying IFRS 17, p.225 of the PDF, https://www.casact.org/sites/default/files/2023-05/6I_EY_Applying_IFRS17.pdf (sha256:7725d88a25f15d8e90b50b89d30411c40953ff4ed57759552fbec7b9976bb54b)"
+    - "CAS, IFRS Study Note, p.23-24, https://www.casact.org/sites/default/files/2021-09/6I_IFRS_Study_Note.pdf (sha256:d8104bec2eb382f390ee944aed28ac02da57dc24469628c4826379d0095e127d)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-36.md
@@ -78,6 +82,8 @@ ISR = Total insurance revenue + Net expenses from reinsurance contracts held - I
 Identify three elements when estimating the risk of non-performance of the reinsurer.
 
 ### Explanation
+
+CIA IFRS 1 chapter 3.2.1 page 11-12
 
 0.25 for each of the following (maximum 3)
 

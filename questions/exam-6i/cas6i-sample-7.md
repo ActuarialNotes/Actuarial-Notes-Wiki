@@ -9,12 +9,14 @@ wiki_link:
   - Concepts/Insurance+Industry
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:542ffaae79c150bcd4e55a42a96273ec873c33009a2c26629e7bc857f50ebe20
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 7, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "Dror and Piesse, p.30, 34, https://www.casact.org/sites/default/files/2023-05/6I_Dror_Piesse_What_is_Microinsurance.pdf (sha256:dcf12612c6f2bcf8e920ad24aab1781ec637250628462e5c931b604837e0d3fe)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-7.md

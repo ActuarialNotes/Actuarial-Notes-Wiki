@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Premium+Allocation+Approach
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:66a2896588a31de301d0f79d725b1fbc1e975fa1efe01b599a18bb7dbaef026f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cb5a716c5e9630c4fd78cfedc83c9b197c4ec35832792864b98924fd132e071c
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 7, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the liability for remaining coverage, June 2022, p.34-35, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Actuarial_Considerations_Related_to_Liability.pdf (sha256:a7e5ecea716dc20bffcc88045f20c950e71400ac3de3bfb1544736dac46a0333)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-33.md
@@ -68,9 +70,13 @@ CIA LRC p.34-35
 
 0.25 for initial LRC Balance
 
-0.25 for correct earning of premium over 3 year 0.25 per column (4) and column (5)
+0.25 for correct earning of premium over 3 year
 
-0.25 for Insurance revenue = Financing component + Earned premium 0.25 for LRC Balance = (1) + (4) + (7)
+0.25 per column (4) and column (5)
+
+0.25 for Insurance revenue = Financing component + Earned premium
+
+0.25 for LRC Balance = (1) + (4) + (7)
 
 ## Part b (0.5 points)
 

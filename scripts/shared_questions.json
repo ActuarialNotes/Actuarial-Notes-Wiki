@@ -2129,6 +2129,13 @@
      "GAAP"
     ]
    },
+   "cas6u-2017s-q27": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer Testing",
+     "Expected Reinsurer Deficit"
+    ]
+   },
    "cas6u-2018f-q19": {
     "objective": "Financial Reporting",
     "concepts": [
@@ -2139,7 +2146,9 @@
     "objective": "International Reinsurance",
     "concepts": [
      "Risk Transfer Testing",
-     "Risk Transfer"
+     "Risk Transfer",
+     "Expected Reinsurer Deficit",
+     "10-10 Rule"
     ]
    },
    "cas6u-2018f-q26": {
@@ -2148,11 +2157,20 @@
      "Commutations"
     ]
    },
+   "cas6u-2018s-q26": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer Testing",
+     "10-10 Rule"
+    ]
+   },
    "cas6u-2019f-q27": {
     "objective": "International Reinsurance",
     "concepts": [
      "Risk Transfer Testing",
-     "Risk Transfer"
+     "Risk Transfer",
+     "Expected Reinsurer Deficit",
+     "10-10 Rule"
     ]
    },
    "cas7-2015-q19": {

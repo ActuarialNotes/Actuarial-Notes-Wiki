@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Onerous+Contract
 points: 2.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:324daf6c9c0a93f8d21d96f002032be9613d3fcafc6f5ad43d2fb4fb071c704c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2fa2ad2d31097b97dcfacae672a3b4f4abeeb8bb2c4aded77f25e2a898e3addf
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 25, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the liability for remaining coverage, June 2022, p.28, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Actuarial_Considerations_Related_to_Liability.pdf (sha256:a7e5ecea716dc20bffcc88045f20c950e71400ac3de3bfb1544736dac46a0333)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-51.md
@@ -93,7 +95,7 @@ Without calculating the loss component, determine whether the policies are likel
 
 ### Explanation
 
-1 CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts
+CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts
 
 | written premium | \$130,670,000 |
 |---|---|

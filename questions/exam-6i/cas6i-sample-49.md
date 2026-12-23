@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Bootstrap
 points: 2.25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:90498cfd51063572071a8ea2c3db8bc2dd566602f74b69190a08f2055c9abf7b
-  sources: []
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 23, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the risk adjustment, June 2022, p.6, 19-24, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Risk_Adjustment_for_NonFinancial_Risk.pdf (sha256:aa87e24eae02972e88e769255682279dab70f020076df1fecc05e1823efd6ac8)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-49.md

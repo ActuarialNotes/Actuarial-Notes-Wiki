@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Onerous+Contract
 points: 2.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:259bb255a31007afb6016cff5c7fe7efff6d066fc74520356c7e66cfcd19b49e
-  sources: []
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 29, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the liability for remaining coverage, June 2022, p.10, 21, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Actuarial_Considerations_Related_to_Liability.pdf (sha256:a7e5ecea716dc20bffcc88045f20c950e71400ac3de3bfb1544736dac46a0333)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-55.md

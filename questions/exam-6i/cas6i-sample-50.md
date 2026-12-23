@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Reinsurance
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e29291d0ac29bc42b9025277bbb377a2237c8f09fd14979e9246a1a3e01778f6
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7ba5e773a32c979f545558b427386c1e2483c0f77f3d8dbdc6971d1051643495
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 24, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on reinsurance contracts, June 17, 2025 edition, p.8, 16, 21-22, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=610928&fid=610931 (sha256:ce688039c5e2007481b5c2a36788b7b3ff885423c8798ddd8f93e66ae1a08a19)"
+    - "CIA educational note on PAA eligibility, June 2022, p.7-22, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_Assessing_Eligibility_for_the_Premium_Allocation_Approach.pdf (sha256:9be65b3ac37f848e62a4a5df1359e2dfc4a33f0452ac43d226b0777cb1aa3f33)"
+    - "EY, Applying IFRS 17, p.191 of the PDF, https://www.casact.org/sites/default/files/2023-05/6I_EY_Applying_IFRS17.pdf (sha256:7725d88a25f15d8e90b50b89d30411c40953ff4ed57759552fbec7b9976bb54b)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-50.md
@@ -111,6 +115,9 @@ More PAA eligible
 
 Early cancelation of a contract generally increases the likelihood of the reinsurance contract being PAA eligible.
 
+> [!note] Editor's note
+> "No impact" is the right answer. The contract covers losses that occur in 12 months, and coverage of one year or less qualifies for the PAA without a test. Ending it early can't change that.
+
 ## Part d (0.5 points)
 
 A recent legislation change is removing all pain and suffering caps, effective next month. Describe the potential impact of this on the PAA eligibility for all in-force contracts and explain the rationale.
@@ -130,3 +137,6 @@ Potential impact on PAA eligibility depending on assessment
 Good to assess if the measurement of the Liability for Remaining Coverage (LRC) still does not differ materially between the General Measurement Approach (GMA) and PAA.
 
 If contract onerous, a GMA estimate is required in order to determine the loss component required for an onerous group
+
+> [!note] Editor's note
+> "No impact" is the right answer. All five contracts cover losses that occur in 12 months, so they qualify for the PAA without comparing it with the GMA. The change in law can still make a group onerous.

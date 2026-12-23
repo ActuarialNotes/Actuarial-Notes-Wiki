@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Onerous+Contract
 points: 5.25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3de459b489852456ae2a1e36a2c3f1ef6d2eff2f5351b1acbab771e79f58ae06
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 16, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "EY, Applying IFRS 17, p.189-196, https://www.casact.org/sites/default/files/2023-05/6I_EY_Applying_IFRS17.pdf (sha256:7725d88a25f15d8e90b50b89d30411c40953ff4ed57759552fbec7b9976bb54b)"
+    - "CAS, IFRS Study Note, p.8-18, https://www.casact.org/sites/default/files/2021-09/6I_IFRS_Study_Note.pdf (sha256:d8104bec2eb382f390ee944aed28ac02da57dc24469628c4826379d0095e127d)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-16.md

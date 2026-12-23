@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Liability+for+Incurred+Claims
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3761bc29225b1869578b3f56d3b015f49d1e321a9c72f8df624bccc69f69e3c2
-  sources: []
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 5, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on discount rates and cash flows, October 17, 2025 edition, p.12-15, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628504&fid=628505 (sha256:ba5d55e4e3429fa74681b03719336d5e186a812856f0445a5c4f8438fec5c4dc)"
+    - "CAS, IFRS Study Note, p.13-14, https://www.casact.org/sites/default/files/2021-09/6I_IFRS_Study_Note.pdf (sha256:d8104bec2eb382f390ee944aed28ac02da57dc24469628c4826379d0095e127d)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-31.md

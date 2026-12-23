@@ -11,12 +11,16 @@ wiki_link:
   - Concepts/Level+of+Aggregation
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d8581265b0145382ec088cf98097b1cc5a1fdf36114f560b432f481003e5e229
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:16e9909f2fd72e3961e2eb374944995e0624d6b6cee58281bccd6525831f7f15
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 26, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on PAA eligibility, June 2022, p.19-22, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_Assessing_Eligibility_for_the_Premium_Allocation_Approach.pdf (sha256:9be65b3ac37f848e62a4a5df1359e2dfc4a33f0452ac43d226b0777cb1aa3f33)"
+    - "CAS, IFRS Study Note, p.8-10, https://www.casact.org/sites/default/files/2021-09/6I_IFRS_Study_Note.pdf (sha256:d8104bec2eb382f390ee944aed28ac02da57dc24469628c4826379d0095e127d)"
+    - "CIA comparison of IFRS 17 with CIA standards, June 2022, p.13-14, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educatitional_Note_Comparision_of_IFRS_17_to_CurrentCIA.pdf (sha256:dad0c798ecf3320c7887ed8bdb2820811617951a5c94c1ede6b05da9706560db)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-52.md
@@ -79,3 +83,6 @@ Cannot combine group #3 as there is no other property groups that are non onerou
 Cannot combine group #4 with any other property groups since it's onerous
 
 Cannot combine Group #5 with other LOB since underlying risk is different
+
+> [!note] Editor's note
+> The one-year limit applies to issue dates, not to the length of coverage. Groups 1 and 2 can be combined if their contracts were issued within one year of each other.

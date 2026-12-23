@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Risk+Adjustment+for+Non-Financial+Risk
 points: 0.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:82e7b6107d47b82cf04923bdda6a623ee108abf4a32d43ac533d5656e0cf575b
-  sources: []
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 16, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the risk adjustment, June 2022, p.6, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Risk_Adjustment_for_NonFinancial_Risk.pdf (sha256:aa87e24eae02972e88e769255682279dab70f020076df1fecc05e1823efd6ac8)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-42.md

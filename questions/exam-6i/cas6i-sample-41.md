@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/IFRS+17+Discount+Rates
 points: 1.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1c607c3b32d05625e013ef0ec224f300893aabc780950bb12c193d688c6dc153
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d9c198834efce245d7115a266c22e25327b938abffb8753bbbfe8660adc59b5c
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 15, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on discount rates and cash flows, October 17, 2025 edition, p.13, 15-17, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628504&fid=628505 (sha256:ba5d55e4e3429fa74681b03719336d5e186a812856f0445a5c4f8438fec5c4dc)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-41.md
@@ -74,7 +76,9 @@ Briefly describe two adjustments other than credit risk and market risk that may
 
 (CIA Discount Rates pg.16-18)
 
-Any 2 of the followings, 0.25 for identification of the risk and 0.25 for brief explanation or example liquidity
+Any 2 of the followings, 0.25 for identification of the risk and 0.25 for brief explanation or example
+
+liquidity
 
 Liquidity premium can be expressed as a fixed percentage of asset reference portfolio spread over risk-free rates and an additional constant adjustment to reflect the difference between the liquidity characteristics of the insurance contract and the asset reference portfolio.
 

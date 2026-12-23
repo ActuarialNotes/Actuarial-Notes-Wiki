@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Level+of+Aggregation
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:33b231064a262efb98a88e4c8a112243b240b291fca3bd975b0b35fe213fec3b
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a5f5b8517ead0704e7cff5d87a5b1efadc6f679c1d543ed23661202c3444f568
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 19, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the liability for remaining coverage, June 2022, p.28, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Actuarial_Considerations_Related_to_Liability.pdf (sha256:a7e5ecea716dc20bffcc88045f20c950e71400ac3de3bfb1544736dac46a0333)"
+    - "CIA educational note on the appointed actuary under IFRS 17, December 2022, p.15-16 of the PDF, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_Role_of_the_Appointed_Actuary_Under_IFRS_17.pdf (sha256:cef090fa90c49605ee6cc51e4bfb05243e192524bab1769762accf68d13f5e13)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-45.md
@@ -62,7 +65,7 @@ iv. From last year financial results, the group of contracts generated a net los
 
 ### Explanation
 
-2 CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts page 28
+CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts page 28
 
 0.5 each (0.25 to say a clear 'no', 0.25 for explanation)
 

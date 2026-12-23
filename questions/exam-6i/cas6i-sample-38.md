@@ -13,12 +13,16 @@ wiki_link:
   - Concepts/Financial+Health
 points: 4.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ead80ab4f58d78dfd25a246ed96a0dece1cdd029a96db996229fc340fa558d24
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:088ca8fe09b91669079c02d5b769410ce9fb92b30581a15c7064cd664fdb8a84
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 12, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on PAA eligibility, June 2022, p.7, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_Assessing_Eligibility_for_the_Premium_Allocation_Approach.pdf (sha256:9be65b3ac37f848e62a4a5df1359e2dfc4a33f0452ac43d226b0777cb1aa3f33)"
+    - "CAS, IFRS Study Note, p.8-10, https://www.casact.org/sites/default/files/2021-09/6I_IFRS_Study_Note.pdf (sha256:d8104bec2eb382f390ee944aed28ac02da57dc24469628c4826379d0095e127d)"
+    - "CIA educational note on reinsurance contracts, June 17, 2025 edition, p.21, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=610928&fid=610931 (sha256:ce688039c5e2007481b5c2a36788b7b3ff885423c8798ddd8f93e66ae1a08a19)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-38.md
@@ -91,6 +95,9 @@ Group 3 : LOB D - Same coverage as B and C, but coverage period is 13 months lat
 
 Group 4 : LOB E - Residential coverage differs from personal auto and commercial. Effective period is 13 months after LOB A.
 
+> [!note] Editor's note
+> LOB E's policies are issued on January 1, 2025, 12 months after LOB A's, not 13. The groups don't change, because residential risks belong in a different portfolio.
+
 ## Part c (0.75 points)
 
 Due to recent growth in personal automobile lines, the entity's management is considering to purchase quota-share reinsurance with a 1-year coverage period to reduce its exposure to large losses.
@@ -105,7 +112,9 @@ CIA Reinsurance (IFRS 1) p.20
 
 Entities can opt to use the PAA for loss-occurring reinsurance contracts where the coverage period can be easily defined as one year or less based on the contract's effective date and expiry date
 
-0.25 for resulting coverage period spans over 2 years 0.25 for need to demonstrate PAA eligibility
+0.25 for resulting coverage period spans over 2 years
+
+0.25 for need to demonstrate PAA eligibility
 
 For 12-month risk-attaching reinsurance treaties covering underlying insurance contracts with terms of 12 months, the reinsurance coverage would usually span two loss occurrence years, assuming that underlying contracts are underwritten throughout the year.
 

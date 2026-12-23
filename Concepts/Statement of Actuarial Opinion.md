@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:121fba1a01a3ebc773251765c2202d3b999ade8831e5278584db350edd9e6760
+  content_hash: sha256:7ead5f95d496d0935ac4b500907c9207bf91ff6c98961b261cb243290aa7e839
   sources: []
   open_findings: 0
   open_critical: 0
@@ -12,7 +12,7 @@ verification:
 ---
 ![[Media/Figures/Statement_of_Actuarial_Opinion.svg|340]]
 
-The **Statement of Actuarial Opinion** is the [[Appointed Actuary|appointed actuary]]'s formal written opinion on the [[Insurance Contract Liabilities|insurance contract liabilities]] an insurer carries, filed with the [[Canadian Annual Return]] and included in the financial statements. It states whether the amount makes appropriate provision for all policy obligations and whether the financial statements fairly present the results of the valuation.
+The **Statement of Actuarial Opinion** is an actuary's formal written opinion on the [[Insurance Contract Liabilities|insurance contract liabilities]] an insurer carries. In Canada the [[Appointed Actuary|appointed actuary]] signs it, and it is filed with the [[Canadian Annual Return]] and included in the financial statements. It states whether the amount makes appropriate provision for all policy obligations and whether the financial statements fairly present the results of the valuation.
 
 The Canadian opinion has three parts:
 
@@ -64,3 +64,19 @@ If data are so deficient that the valuation cannot be relied upon, the actuary c
 > > - It is a subsequent event that provides evidence of conditions at the valuation date, so the liability must be adjusted before the opinion is given.
 > > - If the carried amount is restated to include the $\$30$ million and stays within the range, the opinion is unqualified.
 > > - If management refuses to restate, the carried amount is now below the range and the opinion becomes **adverse**.
+
+## Requirements outside Canada
+
+Each regulator decides whether it needs an opinion. Under the Insurance Core Principles, a supervisor that requires one should define:
+
+1. When an opinion must be submitted.
+2. Who is qualified to sign it.
+3. What it must contain at least.
+
+The conclusion is left to the actuary, who signs for the opinion only. The insurer remains responsible for the information in its financial statements, and an auditor gives assurance on them separately. Signing is part of the [[Actuarial Function|actuarial function]]'s oversight role.
+
+Under [[International Standards of Actuarial Practice|ISAP 1]], data are deficient enough to matter if the actuary expects the gap to affect an intended user's decisions significantly. If the gap cannot be resolved, the actuary considers whether to:
+
+- Decline or stop the work.
+- Change the assignment with the client, or obtain more data.
+- Do the work as well as possible and disclose the gap and its possible effect, if the code of conduct allows it.

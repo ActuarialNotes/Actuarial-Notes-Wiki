@@ -11,14 +11,17 @@ wiki_link:
   - Concepts/Insurance+Service+Result
   - Concepts/Loss+Component
   - Concepts/Fulfilment+Cash+Flows
+  - Concepts/Financial+Statements
 points: 4.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:899a1fb8165ac42739a76d9eb81aa5911e3adaf6269feabe94ad70be7e5dd0bb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:594bb343e24c5c586dfe2db802b03e8bbc462882396fbc7d4fb97b1da409106e
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 20, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "CAS, IFRS 17 Illustrative Example workbook, sheet Financial Statements, cell B8, https://www.casact.org/sites/default/files/2023-08/CAS_IFRS17_Illustrative_Example.xlsx (sha256:04e71abfef75bc4e843d9e55c88bc84ed8c5c61b2dbca25d3886527777e7557c)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-20.md
@@ -124,3 +127,6 @@ IFRS 17 Study Note
 | Profit before income tax | \$33,582 |
 | Income tax expenses | - \$8,395 |
 | Profit for the year | \$25,186 |
+
+> [!note] Editor's note
+> The 271,418 includes incurred claims of 222,057, which come from applying one average loss ratio (268,000 / 350,000) to the total revenue. With each portfolio's own ratio, claims are 95,000(0.90) + 195,000(0.70) = 222,000. Insurance service expenses are then 222,000 + 40,000 + 9,361 = 271,361, the insurance service result is -31,361, the net insurance and investment result is -16,361, profit before tax is 33,639, tax is 8,410 and the profit for the year is 25,229.

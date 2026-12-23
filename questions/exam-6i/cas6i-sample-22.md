@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Financial+Statements
 points: 4.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ee5a60013d8dd684181c0db16aac97ae9e3636e33610d3f28eea15a1ee84f9e6
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f7135d7ab50ff8ad409b733bbd0d634bad31af266703d1b28cea49e90d58a208
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 22, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "Blanchard and Klann, Basic Reinsurance Accounting, p.2 and the worked examples, https://www.casact.org/sites/default/files/2021-05/6I_Blanchard_and_Klann.pdf (sha256:bc9100944b2b3d88029260f049b846bb3d8c733385cfd85e085bf4ddac932474)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-22.md
@@ -144,10 +146,20 @@ Identify 2 principle functions of reinsurance and briefly explain how each funct
 
 ### Explanation
 
-Increase large line capacity - allow insurers to write higher capacity without exposing itself to risk that they do not want to write provide catastrophe protection - protect insurer's financials after a catastrophe happens stabilize loss experience - loss experience may fluctuate from year to year due to large losses.
+Increase large line capacity - allow insurers to write higher capacity without exposing itself to risk that they do not want to write
 
-Reinsurance can help stabilize the financials provide surplus relief - lower the leverage ratio.
+provide catastrophe protection - protect insurer's financials after a catastrophe happens
 
-Help to protect the solvency of the insurer facilitate withdrawal from a market segment - helps insurers to exit a market and no need to wait for the runoff of the existing obligations provide underwriting guidance - if insurer wants to enter a new market, but not feeling comfortable with its expertise in the new market.
+stabilize loss experience - loss experience may fluctuate from year to year due to large losses.
+
+Reinsurance can help stabilize the financials
+
+provide surplus relief - lower the leverage ratio.
+
+Help to protect the solvency of the insurer
+
+facilitate withdrawal from a market segment - helps insurers to exit a market and no need to wait for the runoff of the existing obligations
+
+provide underwriting guidance - if insurer wants to enter a new market, but not feeling comfortable with its expertise in the new market.
 
 It can rely on the reinsurers expertise in pricing and underwriting in that new market.

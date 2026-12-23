@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Adverse+Selection
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7acfd694506f3a81eacb6487f23e3066e27a7d16488bf4fdda2f57a4d3e13f82
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 8, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "Atreya et al., p.8-9, https://www.casact.org/sites/default/files/2023-05/6I_Atreya_Comparison_of_Residential_Flood_Insurance_Markets.pdf (sha256:db1503b5fcb39fc1c2bd9a2bd6ec5c58dd0c4cce9feb2e8647f88ed6d830f3a6)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-8.md

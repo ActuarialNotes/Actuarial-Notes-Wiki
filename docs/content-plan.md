@@ -806,7 +806,7 @@ there from what is published.
 | 1b | **PCPA** (in beta: C6) | Bank written 23 Dec: 59 questions borrowed from 9 banks and 14 of its own, so every concept has three. All 73 fact checked; `--check-beta PCPA` passes | ✅ 23 Dec |
 | 2 | **GI-101, GI-201, GI-301, GI-302** (in beta) | All four pass the bar: banks (144, 93, 139 and 147 questions) and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
 | 3 | **CP-311, CP-312, CP-321, CP-341, CP-351, CFE-101, CFE-201, GH-101, GH-201C, GH-201U, GH-301, ILA-101, ILA-201I, ILA-201U, INV-101, RET-101, RET-201, RET-301, INV-201** (in beta) | All nineteen pass the bar: banks and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
-| 5 | 6I | 15 missing pages; the CAS's 60 sample questions converted (23 Dec), 58 of them in its bank, unverified | |
+| 5 | **6I** (in beta) | The CAS's 58 sample questions, 54 of the vault's own and 35 borrowed, all fact checked; 16 pages written and 12 widened beyond the U.S. and Canada; `--check-beta 6I` passes | ✅ 23 Dec |
 | 6 | The 15 CIA exams with a solved paper (F1 to F3 of PC, ILA, GB and RET; F1FIE, F2FIE; the ACIA Capstone) | About 530 missing pages; one paper each | |
 
 **Staying in development (25):** the SOA's nine non-exam requirements, COP, 6T, the 12 CIA modules,

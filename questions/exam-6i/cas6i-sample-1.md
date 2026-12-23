@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Bonus-Malus+System
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1518c436c0144ad6ea72fc05303915e46eea082a4cb375f2e88194cd23c334a3
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 1, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "Klein, p.194-195, https://www.casact.org/sites/default/files/2021-05/6I_Klein.pdf (sha256:c24f8301afee4ddff880386791c751b1e267e2b1ff79e9059656d99e3fb46155)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-1.md

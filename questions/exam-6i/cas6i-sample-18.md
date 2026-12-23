@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/General+Measurement+Model
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d081f2117f4dc69b7f94ce223f1e9a820451943281d5530173ae287bc9cfdfec
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 18, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "EY, IFRS 17 PAA eligibility, p.5-8, https://www.casact.org/sites/default/files/2021-05/6I_EY_PAA_Eligibility.pdf (sha256:ca314428a83c8b7a1210b5c3ea6e9cf2a79ade9a4ed7e62d35cc3bdb9ddbcc67)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-18.md

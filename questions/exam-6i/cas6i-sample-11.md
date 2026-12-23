@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Principles-Based+Regulation
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:032678b88dac594bd3f59af99afd9c60ace2740c4be8fc8bf8b0dbca607360cc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c32386b1bff0e8f3377f5882a607ff08567985318ddda89553842744e2ef85d1
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 11, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "IAA, A Global Framework for Insurer Solvency Assessment, p.3-4, 19, https://www.casact.org/sites/default/files/2021-05/6I_IAA_Solvency.pdf (sha256:8fa96eab138b3858cf7e9031e49478e241948df3ebc357e3a44bb4b449c83c3d)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-11.md
@@ -46,13 +48,13 @@ Pillar III: measures to foster market discipline
 
 Public disclosure requirements.
 
-page 19
-
 ## Part b (1 point)
 
 Briefly describe 2 advantages and 2 challenges of having internationally consistent solvency requirements.
 
 ### Explanation
+
+page 19
 
 Advantages:
 

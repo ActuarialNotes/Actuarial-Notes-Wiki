@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:86d5587a59f6e2a674fcbce5d78fee8a3a63b31fd11a092c8c1b875e842e8e7a
+  content_hash: sha256:178d5be199d01478d54a14b37cc5dce5571a0cbf85a63072fef353c53d976213
   sources:
     - "NAIC Life and Health Insurance Policy Language Simplification Model Act (#575, 1995), s.5A-B, s.7, sha256:f35b42a1540ecf9afa159d13ff31e35c08ffd4be9b6ab75ba5c34edd5da70d10 — https://content.naic.org/sites/default/files/model-law-575.pdf"
     - "N.Y. Insurance Law s.3102, (a), (c)(1), read via WebFetch 2026-10-10 (host refuses scripted fetch, no hash) — https://www.nysenate.gov/legislation/laws/ISC/3102"
@@ -19,7 +19,7 @@ verification:
   log: .verify/Concepts/Policy Form Regulation.md
 ---
 
-**Policy Form Regulation** is the states' control over the wording of insurance contracts. It exists because an insurance policy is a contract the insurer drafts and the buyer accepts or rejects as a whole, so the buyer can't bargain over its terms.
+**Policy Form Regulation** is a government's control over the wording of insurance contracts. In the United States the states exercise it. It exists because an insurance policy is a contract the insurer drafts and the buyer accepts or rejects as a whole, so the buyer can't bargain over its terms.
 
 The control comes from four places:
 
@@ -92,3 +92,22 @@ A state's readability law sets a minimum score, $F_{\min}$: 40 under the NAIC Li
 > > - Its score is $206.835 - 1.015(20) - 84.6(1.5) = 59.6$, which is at least 45, so it passes.
 > > - The rewrite averages $6{,}000/200 = 30$ words a sentence and $9{,}900/6{,}000 = 1.65$ syllables a word.
 > > - Its score is $206.835 - 1.015(30) - 84.6(1.65) = 36.8$, which is below 45, so it fails. It would also fail the NAIC model's minimum of 40.
+
+## Product approval and principles
+
+The Insurance Core Principles describe two ways a supervisor can control what insurers sell:
+
+| Approach | How it works | Main weakness |
+| --- | --- | --- |
+| Product approval | The insurer submits the product, and the supervisor approves it before launch | Can slow new products and reduce choice |
+| Principles-based | The supervisor sets principles, and the insurer's board must meet them | Depends on the board's judgment |
+
+A supervisor can combine the two. Approval is more appropriate where:
+
+- Customers are vulnerable or less able to judge a financial product.
+- The product is new or complex.
+- The law requires people to buy the cover.
+
+A review of a form may check that it has the policy limits the law sets, covers the risks it must cover, contains no prohibited exclusion and uses any required wording. An exclusion in different words can have a prohibited effect, so the reviewer reads what the clause does.
+
+Form approval replaces part of the customer's judgment with the supervisor's. Public disclosure works differently, through [[Market Discipline|market discipline]].

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Consumer+Protection
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2f67052b3e2151a7773065dfa200cabcc02cb1fbde1e9e8cb411a5e643ca870e
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 6, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "Frees and Huang, p.9, 28-29, https://www.casact.org/sites/default/files/2021-05/6I_Frees.pdf (sha256:230e66a136a7179b3916e29035a1d93967a6e74daa60acfadd10e4d265d5dc83)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-6.md

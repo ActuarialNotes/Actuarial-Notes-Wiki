@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Financial+Health
 points: 1.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f66dd8efe90c54bcec153a2d5d0a75c378cf6d6a9c896b4a7e88a6cc23f0c5d6
-  sources: []
+  sources:
+    - "CAS, Exam 6I Sample Exam workbook, question 2, https://www.casact.org/sites/default/files/2025-10/6I_Sample_Exam.xlsx (sha256:ca8eb1161e57e57b3d0500c8f9d85448ee6fa182d662e44a2df376335bdde30b)"
+    - "Feldblum, Rating Agencies, p.3-4, https://www.casact.org/sites/default/files/2021-03/Feldblum_Rating_Agencies.pdf (sha256:e204140e711073078e51af372c5dc0d749deebf8dd52a9470983fd83efbf424d)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-2.md

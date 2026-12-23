@@ -15,14 +15,15 @@ import type { ItemStatus } from '@/data/tracks'
 //                   the quotes the answerability record leans on (G8).
 //   'beta'        — usable, still being filled out (the rest: Exams
 //                   6C and 8 — their banks converted from the released
-//                   papers — FAM and SRM, from the SOA's sample sets, ALTAM and
+//                   papers — 6I, from the CAS's sample workbooks and borrowed
+//                   questions, FAM and SRM, from the SOA's sample sets, ALTAM and
 //                   ASTAM from their sample sets and released papers,
 //                   PA, ATPA and PCPA, and twenty-one fellowship exams:
 //                   CFE 101, CFE 201, CP 311, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
 //                   GI 301, GI 302, ILA 101, ILA 201, INV 101, INV 201, RET 101, RET 201 and RET 301)
 //   'development' — syllabus scaffolding only: no question bank, concept
 //                   pages mostly unwritten. Not something a candidate can
-//                   study from yet (Exams 6U, 6I and 6T, the other fellowship
+//                   study from yet (Exams 6U and 6T, the other fellowship
 //                   exams, the CIA's ACIA and FCIA exams and modules, and the
 //                   non-exam requirements — VEE, the modules and the
 //                   professionalism courses).
@@ -89,13 +90,13 @@ const IN_DEVELOPMENT_EXAMS = new Set([
 /**
  * Variants of a shared progress key whose material lags the rest of the key.
  * Exam 6 is sat in regional variants that share `CAS-6`: 6C has its bank (the
- * Fall 2013–Fall 2019 Exam 6-Canada papers) and is beta; 6U, 6I
- * (International) and 6T (Taipei, credited from the AICT's own exams) have none
- * and are still a syllabus outline. Keyed by the page's own exam id — the ids
+ * Fall 2013–Fall 2019 Exam 6-Canada papers) and is beta, and so is 6I
+ * (International). 6U's bank isn't fact checked yet, and 6T (Taipei, credited
+ * from the AICT's own exams) is still a syllabus outline. Keyed by the page's own exam id — the ids
  * `bankLabelFor` in `lib/examIds.ts` and `LOCALIZED_EXAM_VARIANT_IDS` use.
  */
 const IN_DEVELOPMENT_VARIANTS: Record<string, ReadonlySet<string>> = {
-  'CAS-6': new Set(['6U', '6I', '6T']),
+  'CAS-6': new Set(['6U', '6T']),
 }
 
 /**
@@ -111,7 +112,7 @@ export function examStatus(progressKey: string | null | undefined, examId?: stri
   return 'beta'
 }
 
-/** True for the exams that are still scaffolding (Exams 6U/6I/6T, the SOA exams past FM, the non-exam requirements). */
+/** True for the exams that are still scaffolding (Exams 6U/6T, the SOA exams past FM, the non-exam requirements). */
 export function isExamInDevelopment(progressKey: string | null | undefined, examId?: string | null): boolean {
   return examStatus(progressKey, examId) === 'development'
 }

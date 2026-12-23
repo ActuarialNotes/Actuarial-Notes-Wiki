@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:63e64e95cc77b87cd34e400be6a887b316d1b5fdfe89adec99de8769edb3d13c
+  content_hash: sha256:9a12843c4cadfac373f85caeb8ebe2a4cd402623061b00c18cb03b4ba2d72141
   sources: []
   open_findings: 0
   open_critical: 0
@@ -13,7 +13,7 @@ verification:
 
 ![[Media/Figures/Market_Conduct_Regulation.svg|340]]
 
-**Market Conduct Regulation** is provincial supervision of how insurers behave toward customers. It is the counterpart to [[Solvency Regulation]], and it is what a provincial [[Superintendent of Insurance]] spends most of its time on.
+**Market Conduct Regulation** is supervision of how insurers and intermediaries behave toward customers. In Canada it is provincial. It is the counterpart to [[Solvency Regulation]], and it is what a provincial [[Superintendent of Insurance]] spends most of its time on.
 
 Its organising principle across Canada is the **fair treatment of customers**, set out in joint [[Canadian Council of Insurance Regulators|CCIR]]/CISRO guidance covering the whole product life cycle: design, distribution, disclosure, claims and complaints. It covers:
 
@@ -36,3 +36,23 @@ Market conduct increasingly reaches actuarial work. Whether a rating variable is
 
 > [!trap] Confusing the conduct statement with the prudential return
 > The Market Conduct Annual Statement goes to provincial regulators and reports how customers are treated. The [[Canadian Annual Return]] goes to OSFI and reports financial condition.
+
+## International principles
+
+The Insurance Core Principles ask insurers and intermediaries to treat customers fairly from before the sale until every obligation under the policy is met. They look for:
+
+- Products designed for the needs of the customers they are sold to.
+- Promotion that is clear, fair and not misleading, and is withdrawn if it misleads.
+- Advice that suits the customer, with conflicts of interest disclosed or avoided.
+- Client money kept apart from the intermediary's own.
+- Claims and complaints handled fairly and on time.
+
+Two common abuses are **mis-selling**, where the product does not fit the customer, and **churning**, where an agent replaces policies to earn new commission.
+
+A price rise that follows higher claim costs is not misconduct. Klein calls it a market problem, and keeps the term market failure for causes such as uneven information.
+
+## Where to spend the effort
+
+Klein criticises broad examinations that repeat one another and count small errors. He would have regulators rely on insurers' own compliance programs for routine matters and investigate patterns of serious abuse. Complaint and claims data show where to look.
+
+A regulator can also rely on a [[Industry Self-Regulation|self-regulatory organisation]]. The organisation should be independent of its members' interests, have enough power and staff, apply robust standards and act on breaches. The regulator still has overall responsibility.

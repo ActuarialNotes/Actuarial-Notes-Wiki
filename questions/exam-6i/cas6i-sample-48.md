@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Coverage+Units
 points: 3.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e198c982057faf445683320fc72a12eef8f72638ba8da7d9d97a9eb6b38f1b22
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cef8683ea8db9ee8f9e3ed7136ff40bc8091c85a647a72bfb0d90a37b2da7d28
+  sources:
+    - "CAS, IFRS 17 Sample Questions workbook, December 2024, question 22, https://www.casact.org/sites/default/files/2025-04/SampleQuestions_IFRS17_202412.xlsx (sha256:11063ad6d699aa53186969cd9e50a1e5c270b7a313c368a778c15e722288c934)"
+    - "CIA educational note on the liability for remaining coverage, June 2022, p.18, 22-26, https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educational_Note_IFRS_17_Actuarial_Considerations_Related_to_Liability.pdf (sha256:a7e5ecea716dc20bffcc88045f20c950e71400ac3de3bfb1544736dac46a0333)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6i/cas6i-sample-48.md
@@ -68,7 +70,7 @@ Calculate the Liability for Remaining Coverage (LRC) balance and the Contractual
 
 ### Explanation
 
-1 Excel illustration in the IFRS 17 Discount Rates and Cash Flow Considerations for Property and Casualty Insurance Contracts
+Excel illustration in the IFRS 17 Discount Rates and Cash Flow Considerations for Property and Casualty Insurance Contracts
 
 CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts page 22-23
 
@@ -80,13 +82,15 @@ CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Cove
 
 | LRC | 2,500 | .25 for LRC |
 |---|---|---|
-| CSM | 392 | .25 for CSM |
+| CSM | 393 | .25 for CSM |
 
 > [!warning] Errors in this answer
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CAS published it.*
 >
 > The question says the maintenance expenses are incurred in 2023, before the contracts are issued. The answer uses them in 2024.
+>
+> The liability at initial recognition is 2,250, not 2,500, because the acquisition costs of 250 are paid at once. It is made up of claims of 1,625, maintenance expenses of 70, the risk adjustment of 162.5 and the CSM of 392.5.
 
 ## Part b (1.25 points)
 
@@ -133,7 +137,7 @@ Describe two key principles in the determination of the coverage unit to use for
 
 ### Explanation
 
-1 CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts page 18
+CIA IFRS 17 – Actuarial Considerations Related to Liability for Remaining Coverage in P&C Insurance Contracts page 18
 
 .25 for each line
 

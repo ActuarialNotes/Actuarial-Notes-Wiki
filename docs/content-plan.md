@@ -606,12 +606,24 @@ targets aside for a person. Counting pages an exam at a time hides how unevenly 
 | Wave | New pages | Guides whose every link then opens a page | What is in it |
 |---|---:|---:|---|
 | **1** ✅ written 23 Dec | 38 | 15 | 6U, 6T, COP, APC, FAC, VEE-MS, GI-101, GI-201, GI-301, CP-312, CP-351, GH-201U, ILA-101, ILA-201I, ILA-201U |
-| **2** | 70 | 12 more (27) | GH-201C, GI-302, ASF, GH-101, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, GH-301, VEE-AF |
+| **2** ✅ written 23 Dec | 69 | 12 more (27) | GH-201C, GI-302, ASF, GH-101, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, GH-301, VEE-AF |
 | **3** | 229 | 15 more (42) | RET-101, RET-301, PAF, CFE-101, CP-311, FAP, 6I, DMAC, VEE-ECON, and the first CIA pages (F1ILA, F1PC, F2ILA, F2GB, F3GB, ACIA-M2) |
-| **4** | 671 | 23 more (65) | The CIA's modules, Capstone and FCIA exams, and INV-201 |
+| **4** | 670 | 23 more (65) | The CIA's modules, Capstone and FCIA exams, and INV-201 |
 
 Each page is written from a document opened that day, in the standard shape, and checked by a
 different agent. Wave 1's sizing is the guide for the rest.
+
+**Wave 2's record.** Seventy concepts, 69 new pages: *Asset-Liability Mismatch Risk* was already
+taught by `ALM Risk`, so CP-321 and F3RET link there, and the Capstone's *Corporate Income Tax*
+links the new `Corporate Taxation` (one page fewer for wave 4). The wave also settled Exam 6U's
+reading names (F-009: a reading's year is the one its document prints). Two things for wave 3:
+
+- `verified` is a sentence-by-sentence standard. The first passes kept some of the writer's own
+  reasoning (traps, "what this means" lines); every page was re-read and those lines sourced, cut
+  or made plainly an example. Give the checker that rule at the start.
+- The NAIC manual the Indiana insurance department posts is marked "Not for Distribution". Wave 2
+  doesn't cite it. The fact checks of 14 older concept pages and 22 DISC questions cite Part 1 of
+  the same posting (`INDAP25-Pt-1.pdf`); whether to keep them is the maintainer's call.
 
 **The banks** follow C22's order (§3.5): 6U first, whose 372 questions are converted and 244 still to
 check, and which has 32 concepts no question tests; then the SOA's curated sets for the FSA courses.

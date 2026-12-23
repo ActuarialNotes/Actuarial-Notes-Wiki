@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1a29d0567f4f430ec9a4a7741086cfb39948d4381cdbd8126b20993512232fbd
+  content_hash: sha256:a33c5fbcc96dec361e656a977e13839dce79fd985bcb5aa70f2ad9833dfd6f88
   sources: []
   open_findings: 0
   open_critical: 0
@@ -171,7 +171,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A3.1 Basic accounting and finance**
 >
-> 1. Describe the basic principles of personal and [[Corporate Income Tax|corporate taxation]] and the [[Taxation of Investments|taxation of investments held by institutions]].
+> 1. Describe the basic principles of personal and [[Corporate Taxation|corporate taxation]] and the [[Taxation of Investments|taxation of investments held by institutions]].
 > 2. Explain why companies are required to produce [[Annual Report|annual reports]] and accounts.
 > 3. Explain fundamental [[Accounting Standards|accounting concepts]] and terms and describe the main sources of [[Accounting Regulation|accounting regulation]].
 > 4. Explain the purpose and interactions between a [[Income Statement|statement of financial performance]], [[Financial Position|statement of financial position]], and [[Cash Flow Statement|cash-flow statements]].
@@ -246,7 +246,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Understand the two main forms of financing: [[Equity Capital|equity issues]] and [[Long-Term Debt|debt issues]].
 > 2. Describe the process by which a company raises capital, including [[Venture Capital|venture capital]], [[Initial Public Offering|IPOs]], additional issues, and [[Private Placement|private placement]].
 > 3. Calculate the effect from changes in [[Capital Structure|capital structure]] on a company’s overall value, equity beta, cost of debt, cost of equity, and [[Weighted Average Cost of Capital|weighted-average cost of capital]], assuming the two [[Modigliani-Miller Theorem|Modigliani–Miller propositions]] hold.
-> 4. Describe the effect of [[Corporate Income Tax|corporate tax]] and costs of [[Financial Distress|financial distress]], including the threat of bankruptcy, on the [[Capital Structure|capital structure]] of a company.
+> 4. Describe the effect of [[Corporate Taxation|corporate tax]] and costs of [[Financial Distress|financial distress]], including the threat of bankruptcy, on the [[Capital Structure|capital structure]] of a company.
 > 5. Explain the role of [[Agency Cost|agency costs]] and [[Asymmetric Information|asymmetric information]] in affecting a company’s [[Pecking Order Theory|pecking order]] of financing choices.
 > 6. Describe different possible structures for a [[Business Entity|business entity]] and their advantages and disadvantages.
 > 7. Explain the principles and objectives of [[Portfolio Management Process|investment management]] and analyze the investment needs of an institutional or individual investor.

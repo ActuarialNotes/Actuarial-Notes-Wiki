@@ -1,12 +1,10 @@
 ---
-aliases:
-  - ISO WC
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a69b813a7045980cc787c38bf2b8c7fa8cad30c71636146d433c15fcceecd91e
+  content_hash: sha256:9a808639b7e39a76d77453d52304f178c90612b31f66e0dc08bca9ba2add8345
   sources: []
   open_findings: 0
   open_critical: 0

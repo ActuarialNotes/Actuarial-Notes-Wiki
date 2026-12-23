@@ -1,12 +1,17 @@
 ---
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e6d1c987c53e44e7e9f0bd909810aaff76ad303c87488912164915b8acac1058
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:26f6c9c403a258a0b44873e15ba01f9a2acb8380e915be08c95ebf4ffda3f313
+  sources:
+    - "ACLI, Life Insurers Fact Book 2018, Chapter 6, Reinsurance, p. 58 (yearly renewable term), sha256:866df7dd32e3c0227ca9044234ec5cd4face0dab5f2b5be223aecfb0e34eacad — https://www.acli.com/-/media/acli/files/fact-books-public/6fb18chapter6reinsurance.pdf"
+    - "NAIC, Life and Health Reinsurance Agreements Model Regulation (Model 791), Section 4A(6), pp. 3-4 (risk categories by product), sha256:8f72f1423a345f7d5a3a5e935ffedd7552d8c7fc1295809c935ee4bb5a5f2e56 — https://content.naic.org/sites/default/files/model-law-791.pdf"
+    - "SOA, Exam CP-341 questions and solutions from earlier exams, PDF pp. 7-8 (Fall 2024 question 5), p. 58 (Fall 2020 question 6) and pp. 85-87 (Spring 2022 question 7, net amount at risk), sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
+    - "SOA, Exam CP-341 November 2025 solutions, question 8, p. 20, sha256:39e81c46185cb9c7b0721cb94a72f2f861b4f553a3c295e879ac134bbf0f7f89 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf"
+    - "SOA, Exam CP-341 March 2026 solutions, question 1, p. 2, sha256:c6a5ba25308bf6f2aa4c8a97b160998e32278603661a46d9b37d73dee63e6d57 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp341-solution.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Yearly Renewable Term Reinsurance.md
 ---
@@ -47,7 +52,7 @@ The cedant holds the reserve for the policy's other benefits and the assets behi
 | Premium | The reinsurer's own rate on the net amount at risk | A share of the policy's premium |
 | Assets transferred | None | The reinsurer's share |
 | Expense allowance | Small or none | Covers the reinsurer's share of the policy's expenses |
-| Relief from reserves and surplus strain | Small | Large |
+| Relief from reserves and capital | For mortality risk only, so small on whole life and larger on term insurance | For all the risks shared |
 
 ## When YRT is used
 

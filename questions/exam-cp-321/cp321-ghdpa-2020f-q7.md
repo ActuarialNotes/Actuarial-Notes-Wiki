@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:348028ee04e7b9143392e1f4fa7d61ad7b5357a7dec86f73d9cc667d441be510
+  content_hash: sha256:760d25cfd96b267d1d813191e68bb2edffd00cf7e9b82ce65784e441fea46783
   sources: []
   open_findings: 0
   open_critical: 0
@@ -129,9 +129,7 @@ Because healthy lives have a higher elasticity factor and therefore are more lik
 
 ### Examiner Report
 
-This question required the candidate to propose a new rate increase for both healthy and impaired
-
-lives and provide justification that the proposal minimizes lapses.
+This question required the candidate to propose a new rate increase for both healthy and impaired lives and provide justification that the proposal minimizes lapses.
 
 Most candidates who attempted this question received partial credit. Those who did well in part (c)
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:db96d9941aae095698493542ccd1bdd766eb6f52489ae71c6466b6dd3fb9f157
+  content_hash: sha256:30307132601f5212fc1a2e4b64443189837eb7cf6926f1106c72b6881eae98ec
   sources: []
   open_findings: 0
   open_critical: 0
@@ -272,21 +272,13 @@ Identify two shortcomings of the simulation model used by Big Ben.
 
 ### Explanation
 
-- The payment is not floored at zero which is unrealistic – there is no
+- The payment is not floored at zero which is unrealistic – there is no scenario where the bank would have to put additional funds toward the project as presently defined.
 
-scenario where the bank would have to put additional funds toward the project as presently defined.
+- The variables do not vary/correlate over time which is may not be realistic as underlying drivers (e.g., weather, energy markets, utilities willingness to participate, etc.) may have cyclical or autocorrelated features.
 
-- The variables do not vary/correlate over time which is may not be realistic
+- The variables are assumed to be independent which may not be realistic as it is likely that the retail price would influence the utilities' willingness to participate, for example.
 
-as underlying drivers (e.g., weather, energy markets, utilities willingness to participate, etc.) may have cyclical or autocorrelated features.
-
-- The variables are assumed to be independent which may not be realistic as
-
-it is likely that the retail price would influence the utilities' willingness to participate, for example.
-
-- The Bank does not reflect any potential salvage value of the solar panel
-
-after the 20-year period, which may be a factor.
+- The Bank does not reflect any potential salvage value of the solar panel after the 20-year period, which may be a factor.
 
 (i)
 
@@ -294,17 +286,11 @@ after the 20-year period, which may be a factor.
 
 (ii)
 
-- Should consider within an ERM / portfolio context; what is an appropriate
+- Should consider within an ERM / portfolio context; what is an appropriate rate of return / downside risk for this type of investment given the underlying risk drivers relative to other Bank investments?
 
-rate of return / downside risk for this type of investment given the underlying risk drivers relative to other Bank investments?
+- The deal model is based on \$1000 of solar panel financing but is not necessarily scalable to a larger portfolio. In reality, the underlying risk factors are highly correlated / systemic across all such loans (e.g., energy prices) so the law of large numbers doesn't necessarily apply here. The model does not provide any insight on how to diversify the book of loans.
 
-- The deal model is based on \$1000 of solar panel financing but is not
-
-necessarily scalable to a larger portfolio. In reality, the underlying risk factors are highly correlated / systemic across all such loans (e.g., energy prices) so the law of large numbers doesn't necessarily apply here. The model does not provide any insight on how to diversify the book of loans.
-
-- Potential synergies with other products (e.g., can solar panel financing be
-
-embedded in the bank's mortgage process).
+- Potential synergies with other products (e.g., can solar panel financing be embedded in the bank's mortgage process).
 
 ### Examiner Report
 

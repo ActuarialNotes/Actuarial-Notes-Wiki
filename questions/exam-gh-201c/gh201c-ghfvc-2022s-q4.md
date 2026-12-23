@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:89f3ba5171e463d14b394956ddab9659540d0962ca967c0b1c54ccfa2c25e42a
+  content_hash: sha256:708a293548736bdae150fc642d91ed7191b1eb2082523807bb39be90ae278004
   sources: []
   open_findings: 0
   open_critical: 0
@@ -128,9 +128,7 @@ Many candidates identified that a lice outbreak would not affect accident claims
 
 Compare and contrast how this outbreak affects the reserves held for the ACA and Accident blocks of business.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

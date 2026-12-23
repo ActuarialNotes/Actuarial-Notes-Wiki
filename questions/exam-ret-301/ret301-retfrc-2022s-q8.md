@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:91fac1e5e13a97cdc58da2701dca51661214b610e7d67e91ba84cd7d623b86f7
+  content_hash: sha256:67f8432f65b0a2423fc80704e17a2c94d964472f14d490da7a23fbe10932840d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -177,9 +177,7 @@ Benefit = 2.0% \* BAE3 \* Service = 2.0% \* BAE3 \* Service
 
 Grow- 55 points at termination so grow- 35 + 10.5 = 45.5 points &lt; 55
 
-in in applies points at termination so no grow-
-
-in
+in in applies points at termination so no grow-in
 
 Estimate AWI to determine the maximum pension at pension commencement:
 

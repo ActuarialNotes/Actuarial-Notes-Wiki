@@ -48,3 +48,14 @@ created: 2026-12-23
 - checks_run: editor's note: figures recomputed, compared with the SOA's solution, and its place on the page; the rest as in the earlier check
 - sources_checked: Exam CP 341 curated past exam questions and solutions, p.38-41, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf
 - note: Recomputed and agreed: 1% of 350,000,000 = 3,500,000.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:43Z/c8b2
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: each rejoined sentence compared with the SOA's PDF
+- sources_checked: Exam CP 341 curated past exam questions and solutions, p.38-41, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf
+- note: Only blank lines changed since the last check. Each rejoined sentence is one sentence in the SOA's PDF.

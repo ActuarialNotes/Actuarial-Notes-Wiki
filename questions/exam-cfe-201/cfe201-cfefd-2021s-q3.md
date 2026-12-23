@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7df32b8e293eebd23498677a5e45bdbc718c7df4ab501048636de195d70184ca
+  content_hash: sha256:710c95f33920b0cb86bf5ba22b60e04a88e11d83f7261c9ea3be1331783a0167
   sources: []
   open_findings: 0
   open_critical: 0
@@ -52,31 +52,21 @@ Snappy and Darwin enter into a partnership and are in the process of forming a n
 
 (ii) Regarding product cost, customers will look for cheaper prices especially with more competitors coming into the market. Several issues Darwin should consider as follows:
 
-- Darwin Life should work with Snappy Life develop underwriting
+- Darwin Life should work with Snappy Life develop underwriting standards for products to be sold through the internet (those can be accepted automatically and those need further review or be rejected). Darwin needs to realize the UW standard will be different from what they have traditionally been used for term life. Based on the UW standards, then assumptions for mortality and morbidity can be set.
 
-standards for products to be sold through the internet (those can be accepted automatically and those need further review or be rejected). Darwin needs to realize the UW standard will be different from what they have traditionally been used for term life. Based on the UW standards, then assumptions for mortality and morbidity can be set.
-
-- In addition, sales, lapse, expenses, and investment earned rates should
-
-be also determined based on the new product's feature, e.g., discussion of the effect of sales and lapse assumptions based on the sensitivity analysis provided in Exhibit C or investment discussion related to Darwin's thinking on expanding to more high yield bonds
+- In addition, sales, lapse, expenses, and investment earned rates should be also determined based on the new product's feature, e.g., discussion of the effect of sales and lapse assumptions based on the sensitivity analysis provided in Exhibit C or investment discussion related to Darwin's thinking on expanding to more high yield bonds
 
 - The cost of building the internet platform. How much Darwin can utilize
 
 Snappy's existing platform and experience?
 
-- Darwin and Snappy are very different in capital position. Snappy RBC
-
-ratio is likely to drop significantly with increasing sales, while Darwin is at a stronger capital position. How to determine the new company's capital requirement is also a key assumption for cost. Balances among profitability target (including risk appetite and capital requirements), sales volume, and competitive premium scale of products and channel conflict should be considered in the product cost components.
+- Darwin and Snappy are very different in capital position. Snappy RBC ratio is likely to drop significantly with increasing sales, while Darwin is at a stronger capital position. How to determine the new company's capital requirement is also a key assumption for cost. Balances among profitability target (including risk appetite and capital requirements), sales volume, and competitive premium scale of products and channel conflict should be considered in the product cost components.
 
 Regarding process flow time (or product response time), customers will expect immediate decision and fast turn-around time. New product to market time will also likely need to be much shorter
 
-- Darwin needs to consider the IT infrastructure efficiency and speed and
+- Darwin needs to consider the IT infrastructure efficiency and speed and the overall online process design to ensure a speedy customer experience. Possibly leverage Snappy's existing process with improvements.
 
-the overall online process design to ensure a speedy customer experience. Possibly leverage Snappy's existing process with improvements.
-
-- Darwin Life should have clear picture on the role and responsibility in
-
-ideal generation, product design, pricing, approval, underwriting, competitive analysis, and launch into the web and time needed to make products available to market.
+- Darwin Life should have clear picture on the role and responsibility in ideal generation, product design, pricing, approval, underwriting, competitive analysis, and launch into the web and time needed to make products available to market.
 
 - Darwin Life should also consider the process and timing of making
 
@@ -84,17 +74,11 @@ Term, Whole Life, and Wealth Management products available.
 
 Regarding process flexibility (or product variety), the range of products can be offered to customers with existing products in mind
 
-- Can Darwin Life provide a variety of the product selection suitable for
+- Can Darwin Life provide a variety of the product selection suitable for the consumers (including riders and benefits) using a certain algorithm that can be constructed by Snappy Life (with Darwin Life's review and input)?
 
-the consumers (including riders and benefits) using a certain algorithm that can be constructed by Snappy Life (with Darwin Life's review and input)?
+- Will products available based on consumer's life cycle e.g., the variety of Term, Whole Life, and Wealth Management products?
 
-- Will products available based on consumer's life cycle e.g., the variety
-
-of Term, Whole Life, and Wealth Management products?
-
-- Should Darwin offer all types of products online given its product
-
-lineup?
+- Should Darwin offer all types of products online given its product lineup?
 
 Regarding product quality,
 
@@ -104,13 +88,9 @@ Regarding product quality,
 
 competitors and Darwin's own products distributed through agency?
 
-- From customer service perspective, would Darwin be able to keep its
+- From customer service perspective, would Darwin be able to keep its current call center track record, or it needs to develop new service capacity
 
-current call center track record, or it needs to develop new service capacity
-
-- Survey should be collected from the customers on suitability, ease of
-
-using the system, customer experience of the sale process, after sale, and on-going services.
+- Survey should be collected from the customers on suitability, ease of using the system, customer experience of the sale process, after sale, and on-going services.
 
 ### Examiner Report
 
@@ -135,13 +115,9 @@ Within the strategy hierarchy, the third level deals with functional strategies.
 
 (ii) Marketing:
 
-- Market research: Since DEF is new, it should conduct market research
+- Market research: Since DEF is new, it should conduct market research of the size and competition of the target market and branding (through hiring outside consultants or using Snappy Life opinions).
 
-of the size and competition of the target market and branding (through hiring outside consultants or using Snappy Life opinions).
-
-- Role and responsibility: DEF should discuss the role of marketing
-
-department. Should marketing department have considerable influence with the actuarial and pricing per Snappy Life current situation?
+- Role and responsibility: DEF should discuss the role of marketing department. Should marketing department have considerable influence with the actuarial and pricing per Snappy Life current situation?
 
 Operations:
 
@@ -151,9 +127,7 @@ Operations:
 
 policyholders service, claim adjudication, and payment of claim.
 
-- Channel conflict and value-added: DEF should consider any potential
-
-of the channel conflicts with Darwin and Snappy. The sale of Term and Whole Life can be through Insurtech easily. When it comes to Wealth Management, can Darwin Life current sale force play a role.
+- Channel conflict and value-added: DEF should consider any potential of the channel conflicts with Darwin and Snappy. The sale of Term and Whole Life can be through Insurtech easily. When it comes to Wealth Management, can Darwin Life current sale force play a role.
 
 - Data security: Even though, Snappy Life is expert in web sales, but its
 
@@ -161,17 +135,11 @@ CFO is not sure if the company is sufficiently protected from cyber-risk. Darwin
 
 Finance:
 
-- Financial resources: DEF is to obtain financial resource to support the
+- Financial resources: DEF is to obtain financial resource to support the product, track product performance and report profitability and related capital requirements.
 
-product, track product performance and report profitability and related capital requirements.
+- Funding impact: Darwin Life should consider what is the impact to its funding need, capital requirements, investment policies, etc.
 
-- Funding impact: Darwin Life should consider what is the impact to its
-
-funding need, capital requirements, investment policies, etc.
-
-- Ownership structure and shareholder agreement: Snappy Life is in a
-
-weaker capital position, the agreement should be reached regarding DEF ownership, the financial well-being of DEF, performance standards (net income, risk adjusted return of capital), and capital required (RBC ratios) and risk management policies of the company. Darwin has its own set of explicit requirements on IRR requirement, capital requirement etc., Would DEF adopt Darwin's standard or a modified one?
+- Ownership structure and shareholder agreement: Snappy Life is in a weaker capital position, the agreement should be reached regarding DEF ownership, the financial well-being of DEF, performance standards (net income, risk adjusted return of capital), and capital required (RBC ratios) and risk management policies of the company. Darwin has its own set of explicit requirements on IRR requirement, capital requirement etc., Would DEF adopt Darwin's standard or a modified one?
 
 ## Part c (3 points)
 
@@ -207,15 +175,11 @@ to have underwriting procedure, application form, product options, premiums scal
 
 intelligence, etc.
 
-- Output items include final products available to the market, marketing
-
-materials, etc.
+- Output items include final products available to the market, marketing materials, etc.
 
 Regarding flow units,
 
-- It includes the required production from each critical path. Darwin Life
-
-can use it current process with the modification per Snappy life input.
+- It includes the required production from each critical path. Darwin Life can use it current process with the modification per Snappy life input.
 
 - Typical flow units from each critical path include, for example,
 
@@ -230,27 +194,19 @@ can use it current process with the modification per Snappy life input.
 
 Regarding network of activities and buffers,
 
-- It simply connects the unit flow described in the second element and
+- It simply connects the unit flow described in the second element and determine its sequent
 
-determine its sequent
-
-- It required Darwin and Snappy Life to work together to agree upon the
-
-process
+- It required Darwin and Snappy Life to work together to agree upon the process
 
 Regarding resource,
 
-- Darwin Life should consider the form of resources (initial investment,
-
-future capital and funding, shared service, independent staff, etc.) to put into the joint venture
+- Darwin Life should consider the form of resources (initial investment, future capital and funding, shared service, independent staff, etc.) to put into the joint venture
 
 - It includes manpower and capital
 
 Regarding information structure,
 
-- What information is needed and is available for whom in order to
-
-perform activities or make decisions. For example, customer information, market data, competitor experience, regulatory and technology relate information etc.
+- What information is needed and is available for whom in order to perform activities or make decisions. For example, customer information, market data, competitor experience, regulatory and technology relate information etc.
 
 ### Examiner Report
 
@@ -264,17 +220,13 @@ Propose two examples each of appropriate financial, internal, and external measu
 
 Financial measures include
 
-- Absolute performance (e.g., revenue, costs, P&L, B/S, etc.) and IRR as required
-
-by Darwin;
+- Absolute performance (e.g., revenue, costs, P&L, B/S, etc.) and IRR as required by Darwin;
 
 - Performance relative to asset utilization (e.g., ROE, ROI, etc.), for example,
 
 IRR RAROC as required by Darwin; and
 
-- Survival strength (Solvency ratio, liquidity, cash flow, etc.), for example, if the
-
-capital position will satisfy Darwin's requirement.
+- Survival strength (Solvency ratio, liquidity, cash flow, etc.), for example, if the capital position will satisfy Darwin's requirement.
 
 Internal measures include:
 
@@ -343,18 +295,10 @@ Management process on IT breakdown includes:
 
 (for example: data breaches cause loss of sensitive client and company information, platform failure so client can't access the website);
 
-- Risk assessment and evaluation: Evaluate the probability of the risk even
+- Risk assessment and evaluation: Evaluate the probability of the risk even happening. Consider both Darwin and Snappy have inadequate data security, the probability will be higher than peers. Darwin and Snappy needs to calculate the cost of the loss (including reputational loss) and the cost of implementing better IT security;
 
-happening. Consider both Darwin and Snappy have inadequate data security, the probability will be higher than peers. Darwin and Snappy needs to calculate the cost of the loss (including reputational loss) and the cost of implementing better IT security;
+- Selection of appropriate strategy: Darwin and Snappy needs to decide the significance of the risk and if they would spend money to mitigate the risks or accept of cost of incurring the risk. And if decide to mitigate, which strategy to go;
 
-- Selection of appropriate strategy: Darwin and Snappy needs to decide the
+- Implementation: If decide to mitigate, implement appropriate hardware and software, establish appropriate process and protocol; and
 
-significance of the risk and if they would spend money to mitigate the risks or accept of cost of incurring the risk. And if decide to mitigate, which strategy to go;
-
-- Implementation: If decide to mitigate, implement appropriate hardware and
-
-software, establish appropriate process and protocol; and
-
-- Risk monitoring: Establish process to perform ongoing monitoring of IT related
-
-failures and establish proper process and response plan.
+- Risk monitoring: Establish process to perform ongoing monitoring of IT related failures and establish proper process and response plan.

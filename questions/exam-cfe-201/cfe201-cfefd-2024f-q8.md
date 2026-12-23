@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d0229d57df861bd4723ea3df22445142f6168cb1f8b6748feb5ff8713fdaf3ea
+  content_hash: sha256:f8ba9fcff33f72195346c775f7182cc05dd04bdc0b3ea20e5b3ee7d00a8c21e2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,9 +39,7 @@ I. Improve the performance of the target company.
 
 II Create market access for SIT's products.
 
-III Acquire skills or technologies more quickly or at a lower cost than building in-house
-
-expertise at Darwin.
+III Acquire skills or technologies more quickly or at a lower cost than building in-house expertise at Darwin.
 
 ### Explanation
 

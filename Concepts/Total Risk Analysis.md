@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6aaee39bb43be55d767bf26eeab8cbb7cba86c8f1e463cdaa5e02a339f5dd64d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f2f3c6bad456cd0ad6c857aa49a2d045c07070ae81dedbbf3d24b4869f16d743
+  sources:
+    - "SOA Research Institute, Calculated Risk: Driving Decisions Using the 5/50 Research (Jan 2025), sections 1-4, pp.5-43, sha256:f06ba62a93a158f8962d1c1f5749b148a38944c88aa46ccc6f48c710340fde09 — https://www.soa.org/globalassets/assets/files/resources/research-report/2023/calculated-risk-driving.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Total Risk Analysis.md
@@ -15,7 +16,7 @@ A **Total Risk Analysis** (TRA) is a method of measuring the chance and the size
 
 1. **Projection risk.** The expected cost is itself wrong.
     - **Starting value risk.** The experience used is a sample, so its average differs from the true average.
-    - **Assumption risk.** Trend, enrolment, demographics or service mix turns out differently from what was assumed.
+    - **Assumption risk.** Trend, benefit changes, aging or service mix turns out differently from what was assumed.
     - **Model risk.** The model does not describe reality.
 2. **Random variation risk.** The expected cost is right, but actual claims differ from it by chance.
 
@@ -81,7 +82,7 @@ The added amount in the budget is a [[Margin for Adverse Deviations|provision fo
 | --- | --- |
 | Add a larger margin to the budget | The chance of exceeding the budget, at a higher price |
 | Use more years of experience, or credibility with a benchmark | Starting value risk |
-| Study trend and expected changes, or buy a trend guarantee | Assumption risk |
+| Study trend and expected changes, or ask the administrator for a trend guarantee | Assumption risk |
 | Buy stop-loss insurance | Random variation, since large claims are capped |
 | Cover more members | Random variation |
 

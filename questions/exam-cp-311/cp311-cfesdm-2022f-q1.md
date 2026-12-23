@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a735c6215109e8e4b573dd0fe55c87ddf30f6ff8461f3f844a82670c4c1be039
+  content_hash: sha256:175fadeb94ba0bb24be2c8da50bb7602be9266a80e11361b7732218342845c07
   sources: []
   open_findings: 0
   open_critical: 0
@@ -145,13 +145,9 @@ Part (ii) 1- The E\_new &lt;= 1.1 x E\_old: BJT cannot increase the salary to th
 
 the teamwork score is decreased and the overall net impact on the score is greater than 10%.
 
-2- Minimum $S_{1}$ to retain the employee: there will be a minimum salary amount
+2- Minimum $S_{1}$ to retain the employee: there will be a minimum salary amount that the employee would be willing to accept to stay with the company.
 
-that the employee would be willing to accept to stay with the company.
-
-3- Salary budget: BJT would typically have a company-wide budget for salaries
-
-or salary bands based on seniority levels and this would be a natural constraint.
+3- Salary budget: BJT would typically have a company-wide budget for salaries or salary bands based on seniority levels and this would be a natural constraint.
 
 ### Examiner Report
 

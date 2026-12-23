@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ecf5449664d95beda99022dd804e46b697e5402065ec0cbdcdac255fca2d8acc
+  content_hash: sha256:c0838e7966e2c36b49c796c16a578b1c8209171a831560b71b8d012a12ef0a10
   sources: []
   open_findings: 0
   open_critical: 0
@@ -58,9 +58,7 @@ A health plan operates a care management program that has the goal of reducing t
 
 ### Explanation
 
-Calculate the before and after claims and membermonths of the baseline cohort by summing up all
-
-baseline member data.
+Calculate the before and after claims and membermonths of the baseline cohort by summing up all baseline member data.
 
 | Pre Total Spend | Pre MM | Post Total Spend | Post MM |
 |---|---|---|---|
@@ -74,9 +72,7 @@ Post PMPM: \$4,433,881 / 1,671 = \$2,653
 
 Calculate the trend factor: \$2,653 / \$2,383 = 11.34%
 
-Calculate the before and after claims and membermonths of the cohorts with COPD and/or diabetes,
-
-assigning each member in the cohort they are in at the time, and allow for switching between periods.
+Calculate the before and after claims and membermonths of the cohorts with COPD and/or diabetes, assigning each member in the cohort they are in at the time, and allow for switching between periods.
 
 | Chronic Conditions | Pre Total Spend | Pre MM | Post Total Spend | Post MM |
 |---|---|---|---|---|
@@ -108,9 +104,7 @@ Calculate an ROI for the program.
 
 ROI = \$226.23 / \$50 = 4.52:1 ROI
 
-The program should be continued, as it is generating positive savings. Furthermore, the ROI exceeds
-
-the 2:1 target. This is only the first year of the program, so peformance may improve in future years.
+The program should be continued, as it is generating positive savings. Furthermore, the ROI exceeds the 2:1 target. This is only the first year of the program, so peformance may improve in future years.
 
 ### Examiner Report
 

@@ -5,14 +5,14 @@ syllabus:
   source_sha256: 7c62bff559da90773de77ad707816992f3d41dd083df0e96d78aa8b67d34e757
   extracted_at: 2026-10-09
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:118689c1b3c7b7ffaa59237e72267a0e11075a52e53b089688a7796a96c199ba
   sources:
-    - "SOA, Nov 2026/Mar 2027 syllabus PDF for CP-312, all pages, sha256:7c62bff559da90773de77ad707816992f3d41dd083df0e96d78aa8b67d34e757 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-312/2026-2027-cp-312-syllabus.pdf"
-  open_findings: 1
+    - "SOA, CP 312 syllabus, Nov 2026/Mar 2027, all pages, sha256:7c62bff559da90773de77ad707816992f3d41dd083df0e96d78aa8b67d34e757 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-312/2026-2027-cp-312-syllabus.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam CP-312 (SOA).md
 ---

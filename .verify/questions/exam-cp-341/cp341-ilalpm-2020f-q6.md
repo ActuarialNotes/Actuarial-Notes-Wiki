@@ -37,3 +37,14 @@ created: 2026-12-23
 - checks_run: text comparison with the publisher's question and solution documents both ways; part points; answer placement; tables and pictures against the page; figures recomputed; objective and concept tags read against the question
 - sources_checked: Exam CP 341 curated past exam questions and solutions, p.57-60, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf; Exam CP 341 curated questions, Excel workbook, tab for this question, sha256:8864b4071364677a75cad749a5a4a0ec54d3502edd6f00ee48acbd4f7be13209 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx
 - note: Recomputed and agreed: gains of -100 and 55, then 300 and -275.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:43Z/c8b2
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: each rejoined sentence compared with the SOA's PDF
+- sources_checked: Exam CP 341 curated past exam questions and solutions, p.57-60, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf; Exam CP 341 curated questions, Excel workbook, tab for this question, sha256:8864b4071364677a75cad749a5a4a0ec54d3502edd6f00ee48acbd4f7be13209 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx
+- note: Only blank lines changed since the last check. Each rejoined sentence is one sentence in the SOA's PDF.

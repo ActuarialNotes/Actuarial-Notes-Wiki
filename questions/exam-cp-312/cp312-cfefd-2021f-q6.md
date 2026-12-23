@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Model+Validation
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8af6fa3504e1cd53e785f142ca21b66c841a3779a79d94631ba7ae7db102775f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0cd6d7dc796cf81a49323c5eba3cff6168b8aad7306638628a039b10b3011294
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 59–61, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 103–105, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
+    - "SOA, CP 312 curated past exam workbook, tab CFEFD F21 Q6c and Sol Q6c, sha256:626ef294abd610819944d009b1a1307d96623ea0630f9b2523ff60d432760885 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2021f-q6.md
@@ -49,8 +52,6 @@ Describe the following parameters.
 (iii) y(s)
 
 (iv) $r_{N}$(s)
-
-6. Fall 2021 Continued
 
 ### Explanation
 
@@ -101,8 +102,6 @@ Where Age Function is:
 Using the data provided in the Excel spreadsheet:
 
 Calibrate the parameters of the proxy model using the unweighted Least Squares method. Show your work.
-
-6. Fall 2021 Continued
 
 ### Explanation
 

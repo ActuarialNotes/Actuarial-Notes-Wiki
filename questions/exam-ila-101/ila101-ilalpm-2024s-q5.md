@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:016b9a0859d3064bce53ce9e537745efbfc18d188972af1409b225cda4e31695
-  sources: []
+  sources:
+    - "ILA101 Questions, Spring 2024 LPM Question 5, p.142-144, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2024 LPM Question 5, p.264-268, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2024s-q5.md

@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1f61025ca488c1d842812190d52f532c4b99a47cbca329794e6b577e3f4f8581
+  content_hash: sha256:e8304ba198e5ff9d639de31db87872dcf29b28df3d7728231839100bab3cdc07
   sources: []
   open_findings: 0
   open_critical: 0
@@ -235,9 +235,7 @@ Only partial credit was awarded for calculating the A/E ratios. For full credit,
 
 Propose questions that XYZ should ask to ABC in order to get a deeper understanding of their 2022 experience study results.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

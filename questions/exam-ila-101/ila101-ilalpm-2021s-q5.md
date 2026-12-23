@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Reinsurance+Transaction
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e17a4da30ff8bc17268b0aa5fa90512a4f46f7160fba031fd6058327ef01d0de
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f775633e274dfe6ce3a9a68f20518d2ddfd1e5c807043f3a6f12699626b9266e
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 5, p.33-35, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 5, p.58-61, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-excel.xlsx, tab S21 5(b) Sol, sha256:96c2a613217a6f01451009891dbc616898ad5c3ea08ae869b35625dfcc36833c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q5.md
@@ -72,19 +75,6 @@ The following sensitivity tests on the MCEV of KXW's life and annuity block are 
 (iii) (2 points) Recommend two methods of risk transfer that KXW can use to manage the overall level of risk and amount of required capital. Justify your response using the sensitivity tests provided above.
 
 ### Explanation
-
-| Set # | Sensitivity | % change in MCEV |
-|---|---|---|
-| 1 | Risk-free rates decrease 100bps | -8.0% |
-| | Risk-free rates increase 100bps | +2.5% |
-| 2 | Mortality improvement of 5% for life business | +3.0% |
-| | Mortality improvement of 5% for annuity business | -1.2% |
-
-(i)
-
-(ii)
-
-(iii)
 
 (i) The purpose of MCEV sensitivity testing is to provide management and investors to with a means to better understand how changes to assumptions or the broader market environment impact the economic value of the company
 

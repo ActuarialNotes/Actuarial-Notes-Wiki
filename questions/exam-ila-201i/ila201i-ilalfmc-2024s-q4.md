@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7b7f85383477972a908fc953754a26681b22dd8bdb28bdb274d48c2ed25cf4aa
+  content_hash: sha256:bbc855034b02a84fb78abdf16a3d710c3dbc4b2072c664ae69fa8be0c3706017
   sources: []
   open_findings: 0
   open_critical: 0
@@ -97,9 +97,7 @@ You are given:
 
 Calculate the imputed cost for income tax reporting in 2023. Show all work.
 
-Explain how an insurance company would classify and treat
-
-each of the following for taxable income reporting:
+Explain how an insurance company would classify and treat each of the following for taxable income reporting:
 
 (i) A corporate bond with fixed semi-annual coupons that will be held to maturity.
 

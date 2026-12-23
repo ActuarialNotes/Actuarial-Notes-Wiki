@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:33b825a2b7d56011b1ef42ca3cc020794d060f25c4d11753b7ebff4ce9c59014
+  content_hash: sha256:520edc601cf7e7291059316bf8420a6f31ae7bae433e781811412bd1361c3d9b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -55,11 +55,7 @@ Exposure
 
 - Gross exposure
 
-In this agreement, there is bilateral exposure – either party could have exposure to the other
-
-from the perspective of SLR, the exposure is limited to the value of the future payments BYR is obligated to pay
-
-from the perspective of BYR, the exposure is limited to the value of future alterative flour deliveries SLR is obligated to make
+In this agreement, there is bilateral exposure – either party could have exposure to the other from the perspective of SLR, the exposure is limited to the value of the future payments BYR is obligated to pay from the perspective of BYR, the exposure is limited to the value of future alterative flour deliveries SLR is obligated to make
 
 - Net exposure
   - There is no collateral pledge here

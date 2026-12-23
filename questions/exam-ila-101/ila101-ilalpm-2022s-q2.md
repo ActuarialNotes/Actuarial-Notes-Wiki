@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Term+Conversion
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:877a2215e210c25984eff3b7a7cedb5a336898876ae8ecdb066f337e721a75cc
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:eaa52332c11077a5d1b15a25b89721e378f7e8651e6abb327f1d7ac5f1db6a0b
+  sources:
+    - "ILA101 Questions, Spring 2022 LPM Question 2, p.61-64, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2022 LPM Question 2, p.117-123, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022s-q2.md
 ---
@@ -67,8 +69,9 @@ The term product also allows the policyholders to convert to a whole life policy
 
 **Non-Converted Premium:**
 
-| Duration (t) 0 | Lapse | Mortality | $q_{x}$(total) | $p_{x}$ | Abar 1 | DB per \$1,000 | EOY PVFB |
+| Duration (t) | Lapse | Mortality | $q_{x}$(total) | $p_{x}$ | Abar | DB per \$1,000 | EOY PVFB |
 |---|---|---|---|---|---|---|---|
+| 0 | | | | | 1 | | |
 | 1 | 2.5% | 0.038 | 0.062 | 0.938 | 0.695 | 26.4 | 25.7 |
 | 2 | 2.5% | 0.044 | 0.068 | 0.932 | 0.639 | 28.1 | 26.5 |
 | 3 | 2.5% | 0.051 | 0.075 | 0.925 | 0.612 | 31.2 | 28.6 |
@@ -88,7 +91,7 @@ Mortality rate = provided
 
 $q_{x}$ = =1-(1-mortality rate)\*(1-lapse rate)
 
-$p_{x}$ = 1- $q_{x}$ (credit was also given for calcu$\mathrm{lating}_{t}$$p_{x}$)
+$p_{x}$ = 1- $q_{x}$ (credit was also given for calculating ${}_tp_{x}$)
 
 Abar = any reasonable attempt at calculating Abar was given full credit. A precise formula was not needed.
 
@@ -100,8 +103,9 @@ Non-Converted Premium = SUM(EOY PVFB) = 280.3
 
 **Converted Premium:**
 
-| Duration (t) 0 | Lapse | Mortality | $q_{x}$(total) | $p_{x}$ | Abar 1 | DB per \$1,000 | EOY PVFB |
+| Duration (t) | Lapse | Mortality | $q_{x}$(total) | $p_{x}$ | Abar | DB per \$1,000 | EOY PVFB |
 |---|---|---|---|---|---|---|---|
+| 0 | | | | | 1 | | |
 | 1 | 2.5% | 0.042 | 0.066 | 0.934 | 0.690 | 28.8 | 28.0 |
 | 2 | 2.5% | 0.048 | 0.072 | 0.928 | 0.668 | 32.3 | 30.5 |
 | 3 | 2.5% | 0.056 | 0.080 | 0.920 | 0.642 | 36.0 | 33.0 |
@@ -121,7 +125,7 @@ Mortality rate = provided \* 1.1
 
 $q_{x}$ = =1-(1-mortality rate)\*(1-lapse rate)
 
-$p_{x}$ = 1- $q_{x}$ (credit was also given for calcu$\mathrm{lating}_{t}$$p_{x}$)
+$p_{x}$ = 1- $q_{x}$ (credit was also given for calculating ${}_tp_{x}$)
 
 Abar = any reasonable attempt at calculating Abar was given full credit. A precise formula was not needed.
 
@@ -131,9 +135,7 @@ EOY PVFB = DB per \$1,000 / (1.03)^t
 
 Converted Premium = SUM(EOY PVFB) = 324.9
 
-Term Conversion Premium = Converted Premium – Non-Converted Premium =
-
-324.9 – 280.3 = 44.6
+Term Conversion Premium = Converted Premium – Non-Converted Premium = 324.9 – 280.3 = 44.6
 
 (ii)
 

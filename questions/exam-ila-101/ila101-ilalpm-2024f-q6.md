@@ -15,20 +15,22 @@ wiki_link:
   - Concepts/Lapse
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:12b2c86602cd7a5ae99ec600f0048b44f46e11e890774f1ee26aa6045a29f8a6
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9ae39fda1901da8993e1f9588801124928890400fc7381ea3570b4da8c95a86b
+  sources:
+    - "ILA101 Questions, Fall 2024 LPM Question 6, p.163-166, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2024 LPM Question 6, p.293-299, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "https://www.soa.org/globalassets/assets/files/edu/2024/fall/exams/2024-fall-ilalpm-exam.xlsx, tab Question 6 (b), sha256:9577260bd15578b6b49934eb9df1908c624e6e310bd55411d950f28f74fce2e1 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/exams/2024-fall-ilalpm-exam.xlsx"
+    - "https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/ilalpm.xlsx, tab Whole Life Product, sha256:d061f1e269d52663cac1e98c9e079b155cd195fe79462e98b2f8a9afa5738dfd — https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/ilalpm.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2024f-q6.md
 ---
 
 **Questions 6 and 7 pertain to the Case Study.**
-
-**Each question should be answered independently.**
 
 You have been asked to reprice TTPD's 20-pay whole life product with competitive premiums and a return of premium rider to be marketed in the qualified market using an assumption of 60% male and 40% female.
 
@@ -54,8 +56,7 @@ C. For a non-participating whole life product, cash values are fixed at issue, m
 B – First sentence is true but second is false for the following reasons since chief marketing officer would know:
 
 - What's the intended design objectives of the product
-- What's the intended market, anticipated sales, and the competitive alternatives to
-- the product
+- What's the intended market, anticipated sales, and the competitive alternatives to the product
 - How the product will be sold, for example, underwriting, distribution, and marketing
 
 C – First part is true but second part is false:
@@ -68,17 +69,54 @@ C – First part is true but second part is false:
 
 This question tested candidates' knowledge and understanding about "lapse-supported" insurance, the criteria of the actuary's principle and the relevant characteristics of product, and life insurance product feature and finance. The candidates are expected to demonstrate how to analyze the data and establish the appropriate assumptions commonly used in actuarial pricing and product development. The candidates are also expected to describe nonguaranteed elements (NGEs) and apply requirements of applicable ASOPs.
 
-In general, most candidates were able to articulate 20-pay limited pay may cause lapse-supportedness and adding the ROP can make the product more lapse-supported. However, most struggled with explaining why a product is lapse-supported (i.e. not paying the fair assets share or cash surrender value and competitive pricing are the drivers for lapse-supportedness). Most candidates did reasonably well in part (B) and articulate that the CMO is important in the designing and marketing of the products. Candidates did not do as well on part
-
-(C) as they did not articulate how interest rate change can impact the company's earnings and well non-forfeiture values but most able to articulate the disintermediation risk from lapse/surrender.
+In general, most candidates were able to articulate 20-pay limited pay may cause lapse-supportedness and adding the ROP can make the product more lapse-supported. However, most struggled with explaining why a product is lapse-supported (i.e. not paying the fair assets share or cash surrender value and competitive pricing are the drivers for lapse-supportedness). Most candidates did reasonably well in part (B) and articulate that the CMO is important in the designing and marketing of the products. Candidates did not do as well on part (C) as they did not articulate how interest rate change can impact the company's earnings and well non-forfeiture values but most able to articulate the disintermediation risk from lapse/surrender.
 
 ## Part b (3 points)
 
 Calculate the duration 20 mortality rate for issue age 45 using the mortality rates provided in the case study (see the Excel spreadsheet.) Show all work.
 
+Mortality assumptions from Case Study:
+
+| Age | Male | Female |
+|---|---|---|
+| 45 | 1.87 | 0.86 |
+| 46 | 1.99 | 0.96 |
+| 47 | 2.11 | 1.08 |
+| 48 | 2.25 | 1.21 |
+| 49 | 2.40 | 1.35 |
+| 50 | 2.56 | 1.50 |
+| 51 | 2.74 | 1.65 |
+| 52 | 2.95 | 1.81 |
+| 53 | 3.17 | 1.97 |
+| 54 | 3.42 | 2.14 |
+| 55 | 3.71 | 2.32 |
+| 56 | 4.02 | 2.50 |
+| 57 | 4.37 | 2.71 |
+| 58 | 4.76 | 2.93 |
+| 59 | 5.20 | 3.18 |
+| 60 | 5.71 | 3.46 |
+| 61 | 6.28 | 3.78 |
+| 62 | 6.92 | 4.14 |
+| 63 | 7.64 | 4.56 |
+| 64 | 8.46 | 5.04 |
+| 65 | 9.39 | 5.61 |
+| 66 | 10.44 | 6.25 |
+| 67 | 11.63 | 7.00 |
+| 68 | 12.97 | 7.87 |
+| 69 | 14.47 | 8.88 |
+| 70 | 16.17 | 10.03 |
+
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2024f-q6-1.png)
+$$\text{Male } L_{45} = \text{Female } L_{45} = 100{,}000$$
+
+$$\text{Blended } L_{45} = 60\% \times \text{Male } L_{45} + 40\% \times \text{Female } L_{45} = 100{,}000$$
+
+$$L_{x+1} = L_x \times (1 - Q_x/1000)$$
+
+$$\text{Blended } L_{x+1} = 60\% \times \text{Male } L_{x+1} + 40\% \times \text{Female } L_{x+1}$$
+
+$$\text{Blended } Q_x / 1{,}000 = \left(1 - \frac{\text{Blended } L_{x+1}}{\text{Blended } L_x}\right) \times 1{,}000$$
 
 | Age | Blended Qx | Male lx | Female lx | 60% Male lx | 40% Female lx | Blended lx | Qx / 1,000 |
 |---|---|---|---|---|---|---|---|

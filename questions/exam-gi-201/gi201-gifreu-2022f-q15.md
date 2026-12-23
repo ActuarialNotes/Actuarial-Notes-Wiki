@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Rating+Agency
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dcdedf3e18faa67dd556c9edeeccef3ee10b570b7f965d0ffa3c95a42dde1919
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5a8bf96a5476ada4e5f9b0b6f6908d943b5e1f9ecb76ece86d9de7804d6d9d5c
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2022f, Q15, p. 33, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2022f, Q15, pp. 55-56, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2022f-q15.md
@@ -77,6 +79,4 @@ Explain why financial ratings are particularly important for the following:
 
 ### Examiner Report
 
-The model solution is an example of a full credit response for each of (i) to (iv). It does not represent the only reason why financial ratings are particularly important for each of
-
-(i) to (iv). Note that to earn full credit, the reasons provided must specifically relate to the type of contract.
+The model solution is an example of a full credit response for each of (i) to (iv). It does not represent the only reason why financial ratings are particularly important for each of (i) to (iv). Note that to earn full credit, the reasons provided must specifically relate to the type of contract.

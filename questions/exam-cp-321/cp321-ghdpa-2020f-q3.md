@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:80d40e136e25158facf62165266ed102dabecee3bdf187c7605709d865cb9267
+  content_hash: sha256:e5b710f045b15eb81d486cf0e9a85393654196d08cfbf21e3cfc799a96447828
   sources: []
   open_findings: 0
   open_critical: 0
@@ -153,9 +153,7 @@ Show your work. Justify your response.
 
 Retention
 
-If we assign 100% credibility to the actual 2019 experience to inform the assumptions for 2021,
-
-then:
+If we assign 100% credibility to the actual 2019 experience to inform the assumptions for 2021, then:
 
 - Administration should be set at 11%
 - Premium taxes should be set at 2%
@@ -209,21 +207,13 @@ Calculate the adjusted area factor that is reflective of the actual loss ratio b
 
 ### Examiner Report
 
-Most candidates received full credit for part (i) retention. The candidate can assign partial or full
+Most candidates received full credit for part (i) retention. The candidate can assign partial or full credibility to the claim experience in 2019 to arrive at a recommendation for the retention factors in 2021.
 
-credibility to the claim experience in 2019 to arrive at a recommendation for the retention factors in 2021.
+Candidates did not perform well on the second part of the question and did not use the recommended retention factors from part (i) to arrive at the answer.
 
-Candidates did not perform well on the second part of the question and did not use the
+Candidates did not perform well on the third part of the question. The calculations for each age/gender category show that the desired loss ratio of 75% was achieved. Therefore, there is no need to change the age/gender factor. Candidates who showed work and noted that no change is required received full credit.
 
-recommended retention factors from part (i) to arrive at the answer.
-
-Candidates did not perform well on the third part of the question. The calculations for each
-
-age/gender category show that the desired loss ratio of 75% was achieved. Therefore, there is no need to change the age/gender factor. Candidates who showed work and noted that no change is required received full credit.
-
-Regarding area factors, many candidates derived the area factor as the ratio of claims and
-
-premiums for each region and then blended these area factors with the 2019 area factors.
+Regarding area factors, many candidates derived the area factor as the ratio of claims and premiums for each region and then blended these area factors with the 2019 area factors.
 
 Other answers are acceptable if candidates assigned partial credibility to the 2019 claim experience to arrive at higher retention factors.
 

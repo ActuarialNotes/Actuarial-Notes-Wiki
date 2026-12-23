@@ -20,7 +20,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0739987854b59f5d40b2c5fcfe671c00b35e896724cb68cc1d56e2341d694575
+  content_hash: sha256:3f9862ea7362f896638a00b9918fac20552a7229f8e001b6715d3e46792dd93f
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Fall 2023, Q1, pp. 147-148, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2023, Q1, pp. 190-191, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
@@ -69,21 +69,15 @@ Calculate the annual experience rating loss cost for each year in 2019-2022.
 
 ### Explanation
 
-Step 1: Apply trend to the individual ground-up losses to get the individual
+Step 1: Apply trend to the individual ground-up losses to get the individual trended ground-up losses.
 
-trended ground-up losses.
+Step 2: Apply the reinsurance terms to the individual trended ground-up losses to get the individual trended layer losses.
 
-Step 2: Apply the reinsurance terms to the individual trended ground-up losses to
+Step 3: Multiply the individual trended layer losses by the appropriate development factors to get the individual trended ultimate layer losses.
 
-get the individual trended layer losses.
+Step 4: Aggregate the individual trended ultimate layer losses by accident year.
 
-Step 3: Multiply the individual trended layer losses by the appropriate
-
-development factors to get the individual trended ultimate layer losses.
-
-Step 4: Aggregate the individual trended ultimate layer losses by accident year. Step 5: Divide the trended ultimate layer losses by the subject premium to get the
-
-loss cost for each year from 2019 to 2022.
+Step 5: Divide the trended ultimate layer losses by the subject premium to get the loss cost for each year from 2019 to 2022.
 
 ### Examiner Report
 
@@ -109,29 +103,17 @@ Calculate the revised expected loss cost for each year in 2019-2022.
 
 For each scenario (0% increase, 10% increase, 20% increase):
 
-Step 1: Multiply the individual trended ground-up losses (from part (a) Step 1) by
+Step 1: Multiply the individual trended ground-up losses (from part (a) Step 1) by the factor from each scenario (1, 1.1, 1.2) to get the individual trended ground-up losses by scenario.
 
-the factor from each scenario (1, 1.1, 1.2) to get the individual trended ground-up losses by scenario.
+Step 2: Apply the reinsurance terms to the individual trended ground-up losses to get the individual trended layer losses by scenario.
 
-Step 2: Apply the reinsurance terms to the individual trended ground-up losses to
+Step 3: Multiply the individual trended layer losses by the appropriate development factors to get the individual trended ultimate layer losses by scenario.
 
-get the individual trended layer losses by scenario.
+Step 4: Weight the individual trended ultimate layer losses by the scenario probabilities to get the revised individual trended ultimate layer losses.
 
-Step 3: Multiply the individual trended layer losses by the appropriate
+Step 5: Aggregate the revised individual trended ultimate layer losses by accident year.
 
-development factors to get the individual trended ultimate layer losses by scenario.
-
-Step 4: Weight the individual trended ultimate layer losses by the scenario
-
-probabilities to get the revised individual trended ultimate layer losses.
-
-Step 5: Aggregate the revised individual trended ultimate layer losses by accident
-
-year.
-
-Step 6: Divide the revised trended ultimate layer losses by the subject premium to
-
-get the loss cost for each year from 2019 to 2022.
+Step 6: Divide the revised trended ultimate layer losses by the subject premium to get the loss cost for each year from 2019 to 2022.
 
 ### Examiner Report
 

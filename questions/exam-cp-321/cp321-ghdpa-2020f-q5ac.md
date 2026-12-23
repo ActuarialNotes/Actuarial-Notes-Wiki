@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1de1de6c1af969807782738ce8f6d873c4ebb07ef9ac8f3ecc76e43c275e28fe
+  content_hash: sha256:6f1d513216bbf871047fb780e6a057c915240fe47e3228ab1936b4a58fb29e41
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,23 +74,15 @@ Commissions – unit expense measure is usually a percent of premium
 
 Premium collection – unit expense measure is usually per bill or per policy
 
-Anniversary activity/customer service calls – unit expenses measure is usually per policy Coverage renewal processing – may be included in acquisition expenses if renewal date is beyond
+Anniversary activity/customer service calls – unit expenses measure is usually per policy Coverage renewal processing – may be included in acquisition expenses if renewal date is beyond the term of liability, unit expense measure is usually per coverage
 
-the term of liability, unit expense measure is usually per coverage
-
-Expense studies – may be based on the same categories as the expense study, usually included in
-
-policy maintenance expense, per policy or a percent of premium.
+Expense studies – may be based on the same categories as the expense study, usually included in policy maintenance expense, per policy or a percent of premium.
 
 Customer tax monitoring – unit expense measure is usually per policy
 
-Reinsurance/stop loss administration – eligibility/benefits/dependents, unit expense measure is
+Reinsurance/stop loss administration – eligibility/benefits/dependents, unit expense measure is usually per certificate
 
-usually per certificate
-
-Policyholder changes – natural unit is per change but as a proxy unit expense measure is usually per
-
-policy in force
+Policyholder changes – natural unit is per change but as a proxy unit expense measure is usually per policy in force
 
 Direct management recruiting and staff development – usually a percentage of other admin
 
@@ -104,21 +96,13 @@ Describe the categories of corporate and overhead expenses that should be consid
 
 ### Explanation
 
-Financial Reporting – includes all financial reporting, accounting, tax compliance and corporate
+Financial Reporting – includes all financial reporting, accounting, tax compliance and corporate actuarial and audit functions
 
-actuarial and audit functions
+Human Resources – provide the human resource function for the business operations included in the scope wherever performed, including payroll, benefit accounting, and staff training
 
-Human Resources – provide the human resource function for the business operations included in the
+Information Technology – Expenses related to operating and maintaining current IT systems are usually allocated to their supporting function. The IT expenses allocated to corporate, overhead or investment functions are included in these functional expenses if allocated to line of business, jurisdiction and product line.
 
-scope wherever performed, including payroll, benefit accounting, and staff training
-
-Information Technology – Expenses related to operating and maintaining current IT systems are
-
-usually allocated to their supporting function. The IT expenses allocated to corporate, overhead or investment functions are included in these functional expenses if allocated to line of business, jurisdiction and product line.
-
-Legal – legal expenses (internal and external) except those related to direct expenses Other Corporate – other corporate expenses include all corporate expenses not described above or
-
-already allocated directly to line of business, product line or operating unit. This includes staff of senior executives, communication expenses, facility expenses, and many others.
+Legal – legal expenses (internal and external) except those related to direct expenses Other Corporate – other corporate expenses include all corporate expenses not described above or already allocated directly to line of business, product line or operating unit. This includes staff of senior executives, communication expenses, facility expenses, and many others.
 
 ### Examiner Report
 

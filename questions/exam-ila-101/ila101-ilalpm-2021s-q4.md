@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Underwriting
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:593821491ff9616298cf2d4e18f5f4a5f52744ef261f124e7857f5b797aa1e2c
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ed957e2e397fe8c9ca7fc7c94ee4bdb8b1d12483f461201b474e15316972f578
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 4, p.30-33, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 4, p.53-58, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q4.md
 ---
@@ -44,14 +46,9 @@ Program Assumptions
 | Acquisition Expense per premium | 30% |
 | Maintenance Expense per premium | 5% |
 
-**Sales Assumptions**
-
-**Current UW New UW**
-
-**(in units)**
-
-| Applications | 2 | 1.5 |
+| Sales Assumptions (in units) | Current UW | New UW |
 |---|---|---|
+| Applications | 2 | 1.5 |
 | Issued Policies | 1 | 1 |
 
 | Additional Assumptions | Rate |
@@ -108,13 +105,9 @@ Note: EOY = End of Year; BOY = Beginning of Year
 
 ### Explanation
 
-(i) Expense = Acquisition expense per App × Applications per policy + (Acquisition Expense per premium + Maintenance Expense per per premium) × average Premium per policy = (40 – 10) × 1.5 + (30% +5%) ×
+(i) Expense = Acquisition expense per App × Applications per policy + (Acquisition Expense per premium + Maintenance Expense per per premium) × average Premium per policy = (40 – 10) × 1.5 + (30% +5%) × 26 = 54.1
 
-26 = 54.1
-
-Pretax Net Income = Premium + investment income - claims - expenses -
-
-increases in reserve = 26 + (–1.29) – 0.17 – 54.1 – 48.73 = –78.29
+Pretax Net Income = Premium + investment income - claims - expenses - increases in reserve = 26 + (–1.29) – 0.17 – 54.1 – 48.73 = –78.29
 
 Tax on Income = Pretax Net Income × tax rate = –78.29 × 25% = –19.57
 
@@ -127,7 +120,7 @@ Using the IRR() formula to solve r, which can also be verified by checking the N
 | | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Net Income | –58.72 | 21.01 | 24.28 | 29.94 | 35.49 |
-| Discount Rate | (1+r) | (1+r$)^{2}$ | (1+r$)^{3}$ | (1+r$)^{4}$ | (1+r$)^{5}$ |
+| Discount Rate | $(1+r)$ | $(1+r)^{2}$ | $(1+r)^{3}$ | $(1+r)^{4}$ | $(1+r)^{5}$ |
 
 The proposed program's IRR is 28.01%
 
@@ -138,7 +131,7 @@ VNB = Present value of future profits after tax - time value of financial option
 | | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Net Income (new) | -58.72 | 21.01 | 24.28 | 29.94 | 35.49 |
-| Discount Rate | (1+3%) | (1+3%$)^{2}$ | (1+3%$)^{3}$ | (1+3%$)^{4}$ | (1+3%$)^{5}$ |
+| Discount Rate | $(1+3\%)$ | $(1+3\%)^{2}$ | $(1+3\%)^{3}$ | $(1+3\%)^{4}$ | $(1+3\%)^{5}$ |
 
 New VNB = NPV @ 3% = 42.23
 
@@ -147,7 +140,7 @@ New VNB = NPV @ 3% = 42.23
 | | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Net Income (current) | –100.83 | 21.05 | 24.34 | 30.01 | 35.35 |
-| Discount Rate | (1+3%) | (1+3%$)^{2}$ | (1+3%$)^{3}$ | (1+3%$)^{4}$ | (1+3%$)^{5}$ |
+| Discount Rate | $(1+3\%)$ | $(1+3\%)^{2}$ | $(1+3\%)^{3}$ | $(1+3\%)^{4}$ | $(1+3\%)^{5}$ |
 
 Original VNB = NPV @ 3% = 1.57
 

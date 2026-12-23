@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Mortality
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8cd8f806fade2154c00606e9fdcca75de5df9552615532132806d4a18151480c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:26c8e7d7d4a7033e0141315bf6c3f0dd7615d17457e448d387827ca0ce6c65bd
+  sources:
+    - "ILA101 Questions, Fall 2020 LPM Question 8, p.13-18, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2020 LPM Question 8, p.23-29, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2020f-q8.md
@@ -54,7 +56,7 @@ You are given:
 | 19 | 145 | 616 | 393 | 84 |
 | 20 | 1,900 | 587 | 372 | 77 |
 
-*Part (c) is no longer on this exam and left out.*
+*Parts (b)(iii) and (c) are no longer on this exam and left out. The SOA also marks CALM not relevant; part (a) compares it with US Statutory, so it stays there.*
 
 ## Part a (4 points)
 
@@ -64,9 +66,17 @@ Identify which of the following will have the higher expected change in earnings
 
 A. (LO 4a) US Statutory
 
+B. CALM
+
+Justify your answer.
+
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+Based on the given values, US Statutory earnings emerge slower in earlier years and faster in the latter half of the level term period. CALM earnings are based on the size and pattern of the PFAD, and assumptions are re-evaluated annually with any changes in assumptions immediately recognized in income.
+
+When the expected mortality changes starting in year 6, US statutory reserves are not recalculated, but CALM reserves are. US Statutory earnings in year 6 will be reduced due to the increased claims, offset by the additional reserve release. CALM earnings in year 6 will also be reduced due to increased claims, offset by additional reserve release, but also reflects the full impact of the assumption change leading to a higher recalculated reserve.
+
+Therefore, CALM has a higher expected change in earnings compared to US Statutory.
 
 ### Examiner Report
 
@@ -88,13 +98,13 @@ Identify which graph corresponds with each of the following methods:
 
 (ii) (LO 4a) US Statutory
 
+Justify your answers.
+
 ### Explanation
 
 (i) US GAAP corresponds to graph C. Under US GAAP for a term product, reserves are not recalculated due to an assumption change. Similarly to CALM, US GAAP will reflect a significant loss at the end of the level premium period, but there is no offset from an assumption change leading to a reserve release.
 
 (ii) US Statutory corresponds to graph B. At the end of the level premium period, US Statutory will experience a significant reserve release leading to the high ratio of earnings to premium in duration 10. US Statutory reserves are also not recalculated based on any assumption changes and are instead based on prescribed methodology.
-
-(iii) CALM corresponds to graph A. CALM earnings behave similarly to US GAAP; however, an assumption change in year 10 due to improved lapse experience results in a higher reserve release which is immediately recognized in income. Therefore, the negative earnings at the end of the level premium period are less severe than US GAAP in this scenario.
 
 ### Examiner Report
 

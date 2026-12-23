@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Key+Financial+Measures
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:554ad064648136172c88a05443d6b6722a66c9a204e41dbeaae655c5e8c7eb33
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5691ce7825acae89581919f8cc78d8fe97467ae144a35f43e278f272a75bae5c
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2021f, Q19, p. 21, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2021f, Q19, pp. 36-37, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2021f-q19.md
@@ -53,6 +55,9 @@ Provide a response to address each of the rating analyst's three concerns.
 (ii) The fact that the projected net premium to gross premium ratio for 2020 is the same as the actual ratio for 2019 was an error. It was assumed that reinsurance rates would remain constant, but they have not. TFI will revise the reinsurance rates and produce a new set of projections that reflect the true cost of reinsurance.
 
 (iii) TFI did increase its catastrophe net retention for 2019 as a means to control reinsurance costs. The company is confident that it has the financial capability to handle the increased retention. TFI will prepare a scenario analysis of the projections for catastrophic wildfire events using the actual reinsurance costs updated with the revised projections for the concentration of exposures.
+
+> [!note] Editor's note
+> The years in the SOA's answer are off. Read 2021 and 2020 for 2020 and 2019 in (ii), and 2021 for 2019 in (iii).
 
 ### Examiner Report
 

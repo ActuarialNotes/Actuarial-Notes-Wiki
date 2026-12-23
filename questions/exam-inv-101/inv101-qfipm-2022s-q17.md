@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1062d05021aba3a609f3e8121535da9a789e644e805462b403948857d73a74f4
+  content_hash: sha256:a59a83bdf2396c027ce6c0593a0be4d52c4bdc9fb3510b9b26e8805504ae65f7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -69,17 +69,11 @@ Explain three sources for the difference between the WAC and a pool's coupon rat
 
 ### Explanation
 
-- Base servicing – Loan's note rate that is required to be held by the servicer
+- Base servicing – Loan's note rate that is required to be held by the servicer of the loan. Entity collects payments from mortgagors, makes tax and insurance payments for the borrowers and remits payments to investors. The amount of base servicing fee differs based on the agency and program.
 
-of the loan. Entity collects payments from mortgagors, makes tax and insurance payments for the borrowers and remits payments to investors. The amount of base servicing fee differs based on the agency and program.
+- Guarantee fees (g-fees) – Paid to agencies to insure the loan. Represents the credit risk insurance. There is variation across loan types. Riskier loans require higher g-fees for securitization.
 
-- Guarantee fees (g-fees) – Paid to agencies to insure the loan. Represents
-
-the credit risk insurance. There is variation across loan types. Riskier loans require higher g-fees for securitization.
-
-- Excess servicing – Remaining amount of the note that reduces the
-
-interest rate to the desired coupon.
+- Excess servicing – Remaining amount of the note that reduces the interest rate to the desired coupon.
 
 ### Examiner Report
 

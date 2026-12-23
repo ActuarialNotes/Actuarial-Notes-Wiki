@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:38f88fd8d393a3ff30864c68e4daaca119db3d84bdd2107240acf176ec110857
+  content_hash: sha256:5ba350d92a7569cfe2786e701b0f1afa66edb4e8cc39ce1d6791ef75f17b06fb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -184,9 +184,7 @@ Case #3 – The Excel spreadsheet provides information on Kevin, a disabled empl
 
 (ii) Calculate the net monthly disability benefit that Kevin will receive from ABC if he is approved for CPP. State any assumptions and show your work.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

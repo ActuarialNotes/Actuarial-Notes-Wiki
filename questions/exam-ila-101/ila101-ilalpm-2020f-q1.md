@@ -13,14 +13,16 @@ wiki_link:
   - Concepts/Mortality
   - Concepts/Internal+Rate+of+Return
   - Concepts/GAAP
-points: 9
+points: 5.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a94b68cfae76f64eaabc44a7acacd9bff71471f1db389183ee74d10cebccf5e5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:896a018d6161765471bba78f7cec4ef05bfea68829c27d0e0378b87c8dc50ebf
+  sources:
+    - "ILA101 Questions, Fall 2020 LPM Question 1, p.3-6, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2020 LPM Question 1, p.4-9, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2020f-q1.md
@@ -33,6 +35,8 @@ You are given the following information about Term Co's 5 and 10-year level term
 - There is no maximum face amount
 - Premium rates per 1,000 do not vary by face amount
 - The mortality pricing assumption is based on Term Co experience and varies by gender and attained age
+
+*Parts (b)(ii) and (b)(iii) are no longer on this exam and left out.*
 
 ## Part a (1 point)
 
@@ -52,7 +56,7 @@ This question compares Term Insurance and UL product characteristics and the sel
 
 This question tests candidates' understanding of types of assumptions commonly used in actuarial pricing and product development. Candidates were asked to evaluate mortality assumption for a Term product. Many candidates did well on this question. Full credit was awarded to candidates who made two well explained points below.
 
-## Part b (4 points)
+## Part b (0.5 points)
 
 You are given Term Co's 10-year term GAAP results for the prior quarter:
 
@@ -78,73 +82,11 @@ You are given Term Co's 10-year term GAAP results for the prior quarter:
 
 ### Explanation
 
-| Aggregate Reserve Rollforward | |
-|---|---|
-| Beginning of Period Reserves | 675,000 |
-| Net Premium | 370,000 |
-| Reserve Released for Maintenance Expenses | (125,000) |
-| Interest Added to Reserves | X |
-| Reserve Released for Death Benefits | (220,000) |
-| Reserve Released for Surrenders | (18,000) |
-| End of Period Reserves | 695,500 |
-
-| Actual Experience | |
-|---|---|
-| Net Premium | 390,000 |
-| Investment Income | 9,500 |
-| Death Benefits Paid | 245,000 |
-| Surrender Benefits Paid | 0 |
-| Maintenance Expenses Paid | 128,000 |
-
-(i)
-
 (i) Interest Added to Reserves
 
 = End of Period Reserves - (Beginning of Period Reserves + Net Premium + Reserve Released for Maintenance Expenses + Reserve Released for Death Benefits + Reserve Released for Surrenders)
 
 = 695,500 – (675,000+370,000-125,000-220,000-18,000) = 13,500
-
-(ii) Source of Earnings Analysis Actual Results In Force Profit Margin
-
-| | Actual Gross Premium | 390,000 |
-|---|---|---|
-| | GAAP Reserve Premium | (370,000) |
-| Net | | 20,000 |
-
-**Experience - Investment Gains**
-
-| | Investment Income | 9,500 |
-|---|---|---|
-| | GAAP Reserve Interest | (13,500) |
-| Net | | (4,000) |
-
-**Experience - Mortality**
-
-| | Actual Death Benefits | (245,000) |
-|---|---|---|
-| | GAAP Reserve Released for Death Benefits | 220,000 |
-| Net | | (25,000) |
-
-**Experience - Lapse**
-
-| | Actual Surrender Benefits | - |
-|---|---|---|
-| | GAAP Reserve Released for Surrender Benefits | 18,000 |
-| Net | | 18,000 |
-
-**Experience - Expenses**
-
-| | Actual Expenses | (128,000) |
-|---|---|---|
-| | GAAP Reserve Released for Expenses | 125,000 |
-| Net | | (3,000) |
-| TOTAL | | 6,000 |
-
-(iii) On the Valuation basis, it will just be the inforce profit margin (or difference in actual gross premium and GAAP reserve premium that results in a profit margin), which is 20,000
-
-The net profit from actual results is 6,000 from part (ii)
-
-Therefore, the expected total variance between actual results and projected valuation results is 6,000 – 20,000 = 14,000
 
 ### Examiner Report
 

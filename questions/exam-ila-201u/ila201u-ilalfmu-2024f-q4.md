@@ -16,16 +16,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0c89e376dc196781e927a346fdca4a27523aa90b84c478fced06b9c7d4a9c6be
+  content_hash: sha256:e961e1cf6ad528d40376c528f0da4fa65c9599e72be24464a12f2ae75f98f381
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024f-q4.md
 ---
 
-Company A is performing margin analysis on their 20-year term life product
-
-under VM-20.
+Company A is performing margin analysis on their 20-year term life product under VM-20.
 
 ## Part a (2 points)
 

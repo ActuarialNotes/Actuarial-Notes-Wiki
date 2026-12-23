@@ -20,7 +20,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:835944306373b0ef03e1472970e23efc983d9681c2133876b65259e7a75c5b15
+  content_hash: sha256:9a08707ec528b4f0629eede56a97f67dfdd103b196fb78821cdf5e97d4bfd918
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Fall 2020, Q1, p. 125, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2020, Q1, pp. 163-164, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
@@ -60,9 +60,7 @@ Estimate the experience rating loss cost, including ALAE, as a percentage of the
 
 ### Explanation
 
-Step 1: Select the proper trend period for each loss, in years, as the difference
-
-between the treaty year being priced (2021) and the year of the loss because all losses occurred at the midyear point.
+Step 1: Select the proper trend period for each loss, in years, as the difference between the treaty year being priced (2021) and the year of the loss because all losses occurred at the midyear point.
 
 | Accident Date | Trend Period |
 |---|---|
@@ -99,9 +97,7 @@ Step 3: Calculate the covered ALAE as the ALAE increased by the trend rate
 | 7/1/2019 | 50,000 | 55,125 | 5,125 |
 | 7/1/2019 | 275,000 | 303,188 | 217,250 |
 
-Step 4: Calculate the developed trended loss and ALAE for the layer by applying
-
-the appropriate development factor based on the age of the loss to the combined trended claim and ALAE for the layer.
+Step 4: Calculate the developed trended loss and ALAE for the layer by applying the appropriate development factor based on the age of the loss to the combined trended claim and ALAE for the layer.
 
 | Accident Date | Losses + ALAE | Development Factor | Developed Trended Layer Loss and ALAE |
 |---|---|---|---|
@@ -113,9 +109,7 @@ the appropriate development factor based on the age of the loss to the combined 
 | 7/1/2019 | 849,250 | 2.40 | 2,038,200 |
 | | | | 4,137,137 |
 
-Step 5: Calculate the rate as the total developed trended layer loss and ALAE
-
-divided by the total on level subject premium for the period 2017 to 2019.
+Step 5: Calculate the rate as the total developed trended layer loss and ALAE divided by the total on level subject premium for the period 2017 to 2019.
 
 4,137,137 / (3 × 10,000,000) = 13.8%
 

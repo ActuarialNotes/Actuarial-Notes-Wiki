@@ -17,9 +17,9 @@ wiki_link:
 answer: "1D 2C 3A 4B"
 points: 4
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:24e2c9dd52cae7f1b01a2dbb1a7696ec046bd5f3b264f206de9cf349b68e4fbf
   sources:
@@ -29,7 +29,7 @@ verification:
     - "Siegrist, randomservices.org, ch.5 The Weibull Distribution, failure rate r(t) = k t^(k-1): decreasing for k < 1, increasing without bound for k > 1; ln(-ln S) linear in ln t, sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html"
     - "Frees et al., Loss Data Analytics (open text), ch.3 Modeling Loss Severity, 3.2.2 Pareto hazard function decreasing (heavy tail), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
     - "CAS Exam MAS-I Tables, A.3.2.3 Weibull F(x) = 1 - exp(-(x/theta)^tau), PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "CAS Exam MAS-I Content Outline 2026, Domain B tasks and readings (Tse 2.2-2.5), PDF pp.4, 6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "CAS Exam MAS-I Content Outline 2026, Domain B tasks and readings (Tse 2.2-2.5), PDF pp.4, 6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-mas-i/masi-an-072.md

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:90d518e4efe2fa4c839e97a9afd60eb783f2ad1d5251ecf4f6998b2cf1a77635
+  content_hash: sha256:7659ce52b610069e0186ceec86182bf0d740e70df8b707fc94784f2815d9ac11
   sources: []
   open_findings: 0
   open_critical: 0
@@ -125,15 +125,11 @@ The response assumes no trend and no change in membership or risk over the three
 
 All values are displayed in thousands.
 
-The original benchmark is derived by summing the products of the benchmark weights times the
-
-annual spending.
+The original benchmark is derived by summing the products of the benchmark weights times the annual spending.
 
 Original Benchmark = 0.05\*1,000 + 0.35\*1,050 + 0.60\*1,025 = 1,032.5
 
-The revised benchmark is derived by adding the cost of one additional hip surgery (\$35,000) to 2020
-
-and then recalculating the benchmark.
+The revised benchmark is derived by adding the cost of one additional hip surgery (\$35,000) to 2020 and then recalculating the benchmark.
 
 Revised Benchmark with one 35k additional hip surgery in 2020 = 0.05\*1,000 + 0.35\*1,050 +
 

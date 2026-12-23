@@ -17,7 +17,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:420aa2c581b4d618eb88a64d9bea76aaa12b3486c871dca4df49916bf7ad1247
+  content_hash: sha256:fde2091166a45f1f9b50f6efe2fe0f86e693ee8fc8f0bf004f41abba2c9fc990
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.74-78, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
@@ -25,9 +25,7 @@ verification:
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2021f-q9.md
 ---
 
-You are the Chief Actuary of XYZ Insurance Company, a US
-
-subsidiary of a European holding company. XYZ's liability in force business is exclusively comprised of fixed Universal Life.
+You are the Chief Actuary of XYZ Insurance Company, a US subsidiary of a European holding company. XYZ's liability in force business is exclusively comprised of fixed Universal Life.
 
 XYZ's current asset portfolio backing these policies has large segments of:
 

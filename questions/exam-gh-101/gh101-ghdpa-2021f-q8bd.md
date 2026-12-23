@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a593358c82b555bd41be6a978b2c3946df15ae50c45bdec2ab54217c1c33300b
+  content_hash: sha256:d307268c175e389e200ba2bf91ce164be76f61f56272e71d099e7b7a877d91b1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,9 +32,7 @@ Describe advantages and disadvantages of level funded arrangements for employer 
 
 Advantages:
 
-The group will avoid premium taxes, state health coverage mandates and certain ACA-related
-
-fees
+The group will avoid premium taxes, state health coverage mandates and certain ACA-related fees
 
 The group will directly benefit from its favorable claims experience
 
@@ -44,21 +42,13 @@ The group will pay fixed monthly payments that mimic a fully insured product
 
 Disadvantages:
 
-Level funded products are not necessarily easy for the group to understand or for the insurer to
+Level funded products are not necessarily easy for the group to understand or for the insurer to administer
 
-administer
+Competition and choice is limited. A significant number of insurers do not currently offer stop-loss coverage and/or have very little experience offering stop-loss coverage to smaller groups
 
-Competition and choice is limited. A significant number of insurers do not currently offer stop-
+Most of the small groups that would potentially benefit from a level funded product will not have much, if any, familiarity with self-funding or stop loss.
 
-loss coverage and/or have very little experience offering stop-loss coverage to smaller groups
-
-Most of the small groups that would potentially benefit from a level funded product will not have
-
-much, if any, familiarity with self-funding or stop loss.
-
-Level funded arrangements are relatively immature for smaller groups, and may be constrained
-
-or prohibited by regulators.
+Level funded arrangements are relatively immature for smaller groups, and may be constrained or prohibited by regulators.
 
 ### Examiner Report
 

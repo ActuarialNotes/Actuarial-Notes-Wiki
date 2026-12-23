@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a8f2aae2d2e8b26bd792bcad4ca9b76a09431308a1ce986a3efd5a9d0bd0ce51
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3ee308409ec69cc040223fcded7ab6b1c8a9f55e91f50639b33804790e6abc4a
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 8, p.38-40, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 8, p.67-74, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q8.md
@@ -70,35 +72,21 @@ Real Estate:
 
 - Advantages:
 
-- To the extent that the law allows mortgage interest, property taxes,
+- To the extent that the law allows mortgage interest, property taxes, and other expenses to be tax deductible, taxable owners of real estate may benefit from favorable tax treatment
 
-and other expenses to be tax deductible, taxable owners of real estate may benefit from favorable tax treatment
+- Mortgage loans permit most real estate borrowers to use more financial leverage than is available in most securities investing
 
-- Mortgage loans permit most real estate borrowers to use more
-
-financial leverage than is available in most securities investing
-
-- Real estate investors have direct control over their property and can
-
-increase the market value of the property
+- Real estate investors have direct control over their property and can increase the market value of the property
 
 - Disadvantages
 
-- Less flexibility, as most real estate parcels are not easy to divide into
+- Less flexibility, as most real estate parcels are not easy to divide into smaller pieces; cost of getting information is high as each piece of real estate is unique
 
-smaller pieces; cost of getting information is high as each piece of real estate is unique
+- Expenses – real estate brokers charge high commissions; real estate involves substantial operating and maintenance costs; risk of neighborhood deterioration
 
-- Expenses – real estate brokers charge high commissions; real estate
+- Income tax deductions can be discontinued and therefore subject to political risk
 
-involves substantial operating and maintenance costs; risk of neighborhood deterioration
-
-- Income tax deductions can be discontinued and therefore subject to
-
-political risk
-
-(ii) LTC products become financially stressed when interest rates are lower
-
-than anticipated. This leads to carriers with LTC products to become more cautious on their investment strategy.
+(ii) LTC products become financially stressed when interest rates are lower than anticipated. This leads to carriers with LTC products to become more cautious on their investment strategy.
 
 LTC products are typically guaranteed renewable (cannot cancel the business but can adjust premium rates for classes of business) and projections of claims and premiums extend for 50 years or more. Long term Investment strategy is critical to LTC.
 

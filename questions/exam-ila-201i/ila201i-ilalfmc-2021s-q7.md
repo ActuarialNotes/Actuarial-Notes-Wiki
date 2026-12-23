@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e746d21d8a5ca1fecf4cdf0b1824a8ad7468cee6058f1254202f2f26e87beaf3
+  content_hash: sha256:8068a96754a1ecc1e8284fd2a26375419861111d2d40e54d26526cf06856c846
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,9 +50,7 @@ The risk-free rate as at December 31, 2023 is 2.0%.
 - Separation between insurance contract reference portfolio and actual asset portfolios, easier to make adjustments to align liquidity.
 - Actual trading activity will not affect the discount rates.
 
-Disadvantages in using a reference portfolio to determine the IFRS 17 discount
-
-rates:
+Disadvantages in using a reference portfolio to determine the IFRS 17 discount rates:
 
 - Can increase earnings and/or balance sheet volatility if there are differences between underlying assets held and the custom reference portfolio.
 

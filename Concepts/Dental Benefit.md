@@ -1,11 +1,18 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:88a233e50b5b69296177153176af7ea6d614201e09bafdca7db02535b707bc73
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2db5f4e187d03a5b4844d4b7bda1b2d7e61103d25e4c7e1d9864fa4a6f5808c5
+  sources:
+    - "United Concordia Dental 2026 FEDVIP brochure (OPM), sections 3-5, sha256:760ba33109a9258b3d83e8c89204591611048a1b58c6ba9eeb9af92f4ec4fcf8 — https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2026/brochures/02AP-14.pdf"
+    - "Kurtz, 4 reasons to give your dental rate development process a checkup (Milliman, Dec 2025), reasons 1 and 3, sha256:765d0b55576ff25ed3bdb176d1a8af24e0330ea2befdec5d95746e24a055449e — https://www.milliman.com/en/insight/4-reasons-dental-rate-development-process"
+    - "SOA, GH 101 Curated Past Exam Solutions, PDF pp.14, 31-33, 45, 48, 76, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "SOA, GH 101 July 2026 Solutions, Q4(b), p.13, sha256:caa09a3c5f33b8bd8c5aa241d54a817477e8f8338539a745721a839555522f32 — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh101-solutions.pdf"
+    - "45 CFR 146.145(b)(3), limited excepted benefits, sha256:df064351c428a9ed846ebcc9b63c09dcce72e53d657626d6828bd873a3a832df — https://www.law.cornell.edu/cfr/text/45/146.145"
+    - "42 USC 18022(b)(1)(J), pediatric oral and vision care, sha256:4a322609875dfa988bf2364120059f8b82dc8c1e765a84131977a1b9d685b8ad — https://www.law.cornell.edu/uscode/text/42/18022"
+    - "SOA, The Role of the Actuary in Self-Insurance (2018), Appendix B; glossary, sha256 of the zip:adeb31907cf1f24ceba865ab5bde0f3049a6dd3df1ad1a89b2d81782df28a1bd — https://www.soa.org/globalassets/assets/files/communities/health/archived/2018/self-insurance-strategic-report.zip"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Dental Benefit.md
@@ -45,7 +52,7 @@ For one member in one year, the plan pays
 | --- | --- | --- | --- |
 | Choice of dentist | Any | Any, with better benefits in the network | Network only, except in emergencies |
 | Payment to dentist | Billed fee, up to a usual and customary limit | Discounted fee schedule | Fixed amount per member (capitation) |
-| Balance billing | Allowed | Not allowed in the network | Not allowed |
+| Billing above the plan's fee | Allowed | Not allowed in the network | Not allowed |
 | Main cost control | Limits on the fee | Discounts | Primary dentist and referrals |
 | Relative premium | Highest | Middle | Lowest |
 
@@ -64,7 +71,7 @@ A new plan may see a rush of claims in its first year, from work that members ha
 
 ## Pricing compared with medical
 
-- **Claims vary less.** A crown costs a few thousand dollars at most, and the maximum caps each member's claims. A group's dental experience therefore deserves more [[Credibility|credibility]] than its medical experience at the same size.
+- **Claims vary less.** A crown rarely costs more than a few thousand dollars, and the maximum caps each member's claims. A group's dental experience therefore deserves more [[Credibility|credibility]] than its medical experience at the same size.
 - **Claims settle faster.** Dental claims are paid sooner, so less of the experience has to be estimated.
 - **The maximum lowers the trend.** Members at the maximum cost the plan no more when fees rise, so the plan's trend is below the trend in fees. In medical plans, a fixed deductible [[Medical Cost Trend#Leveraging|leverages the trend]] upward.
 - **Law treats it apart.** Dental cover under a separate policy, or that members may decline, is an **excepted benefit**, free of many federal rules for medical plans. Children's dental care is among the essential health benefits for individual and small-group medical coverage.

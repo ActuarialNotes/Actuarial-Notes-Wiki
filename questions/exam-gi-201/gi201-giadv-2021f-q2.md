@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/Financial+Economics
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f86102e26abb76e8a8ba9009d82e077210bb29c79e1d547a8193f287a7acc25f
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2dd1eb80d1f723561e632e830dd908ac7d112e84a89e2f96ecb0edabf4f77c18
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIADV, 2021f, Q2, p. 45, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIADV, 2021f, Q2, p. 75, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-giadv-2021f-q2.md
 ---
@@ -40,6 +42,8 @@ Calculate the target total rate of return.
 
 ### Explanation
 
+Target total rate of return (TRR) = Risk-free rate + Insurer's beta × Market risk premium
+
 = 2% + 1.4 × 5% = 9.0%
 
 ### Examiner Report
@@ -52,9 +56,7 @@ Calculate the underwriting profit margin.
 
 ### Explanation
 
-Investable assets = IA, Owner's equity = S, Insurer's investment return = IR, Premium =
-
-P and Underwriting profit margin = UPM
+Investable assets = IA, Owner's equity = S, Insurer's investment return = IR, Premium = P and Underwriting profit margin = UPM
 
 TRR = (IA / S) × IR + (P / S) × UPM
 

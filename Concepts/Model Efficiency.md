@@ -1,11 +1,16 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3bab915ad3686540ef2dfcdb7142ef81ce4d4ec61dd11069fb798cab093db9ac
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b650afde6001d758fec73f8f7f8ec07263aabbd6a56133fcb51fc52848ae2ec2
+  sources:
+    - "SOA Research Institute, Predictive Analytics and Machine Learning: Practical Applications for Actuarial Modeling (Nested Stochastic), May 2023, pp. 44–49, sha256:d8896a39b78415cbcd94c211452487b30bb5271daead2905c6ba5a80d3c3cac1 — https://www.soa.org/globalassets/assets/files/resources/research-report/2023/predictive-analytics-and-machine-learning.pdf"
+    - "Institute and Faculty of Actuaries, Heavy Models, Light Models and Proxy Models, February 2014, pp. 7–11 and 31–34, sha256:6d76d4f5a90382b49a35135e49c65d9366f41958572734450c663a74465b0bdc — https://www.actuaries.org.uk/system/files/documents/pdf/proxy-models-working-party-paper-240214.pdf"
+    - "SOA, CP 312 solutions, November 2025, p. 14, sha256:21649ddbca50579bdde867bd8c678f18abf9bd2076609567fc1aa03f06c7f191 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp312-solutions.pdf"
+    - "SOA, CP 312 solutions, March 2026, pp. 15–19, sha256:273e884f22a8c7569969298a8f0a39154b224356224e2fc9940c7efc5ad5a772 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp312-solution.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 8–10 and 43–47, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Model Efficiency.md
@@ -106,7 +111,7 @@ A cluster set built for one purpose may not suit another. Clusters that reproduc
 > > - The block's reserve is about $\$4.2$ million.
 > > - The model has lost the reserve of any single policy other than the three it ran.
 
-A **random sample** of policies, different for each scenario, is a simpler way to cut the policy count. It estimates a total well when the block is large, and says little about individual policies.
+**Random sampling** cuts scenarios instead of policies. Each policy is run through its own random sample of the scenarios. It estimates a block's total well, and says little about individual policies.
 
 ## Control variates
 

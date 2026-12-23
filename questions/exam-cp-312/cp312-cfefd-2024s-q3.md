@@ -13,68 +13,41 @@ wiki_link:
   - Concepts/Market+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b262c64f1977c51ff57079d874ed7d5199a493ab4bb8abb0378ed81ff09a57a2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b45c959dc48acd471ee4024af8a7b2fee0acf1a3dab6f30ba86cbafa72f07c76
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 48–49, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 82–83, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
+    - "SOA, CP 312 curated past exam workbook, tab CFEFD S24 Q3b and Sol Q3b, sha256:626ef294abd610819944d009b1a1307d96623ea0630f9b2523ff60d432760885 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2024s-q3.md
 ---
 
-(8 6 points) Hibiscus Insurance Company is evaluating a newly issued stock to add to the equity portfolio. John, an ALM manager, is developing a risk prediction model for the stock. He has obtained two sets of data with a 1-year horizon of that stock, one from the accounting department and another from the investment department.
-
-Emily, an analyst, suggests that John should use the investment department data.
-
-Emily also observes that intraday movement will affect data accuracy.
+Hibiscus Insurance Company is evaluating a newly issued stock to add to the equity portfolio. John, an ALM manager, is developing a risk prediction model for the stock. He has obtained two sets of data with a 1-year horizon of that stock, one from the accounting department and another from the investment department.
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx), tab *CFEFD S24 Q3b*.
 
-## Part a (1 point)
+*Part (a) is no longer on this exam and left out.*
 
-(i) Assess Emily's suggestion to use the investment department data.
-
-(ii) Recommend two methods to address the issue with data accuracy.
-
-3. Spring 2024 Continued
+## Part b (1 point)
 
 The purpose of back testing is to validate the risk prediction model before the model is being used to predict return in the future. This involves applying a quantitative method to judge whether the actual investment P/L data are consistent with the proposed model assumption.
 
-(a) (LO 2b) (2 1 points)
-
-(i) Describe the purpose of back-testing in this context.
-
-(ii) Explain which CRISP-DM stage the back testing procedure belongs to.
+Describe the purpose of back-testing in this context.
 
 ### Explanation
 
-(i) Her suggestion is correct
-
-As this task is for risk management purpose, P/L data reflecting underlying volatility rather than accounting prudence is more important.
-
-(ii) Clean the P/L data to reflect end-of-day market positions. Use hypothetical P/L data obtained by revaluing trading position from one day to next.
-
-(a) (LO 2b)
-
-(i) Describe the purpose of back-testing in this context.
-
-(ii)
-
-(i)
-
-(ii) Modelling phase.
-
-It involves validating the model assumption and parameter of the predictive model.
+The risk prediction model must be validated before being used to predict return in the future. This involves applying a quantitative method to judge whether the actual investment P/L data are consistent with the proposed model assumption.
 
 ### Examiner Report
 
-The candidates mostly did well on part a and b; but many failed to complete part c, such as the normal PDF calculation and recognizing the hypothesis. The graders understood that part c had good amount of calculations; and awarded partial credit for many candidates.
+The candidates mostly did well on part b; but many failed to complete part c, such as the normal PDF calculation and recognizing the hypothesis. The graders understood that part c had good amount of calculations; and awarded partial credit for many candidates.
 
-For part a, some candidates did not understand the P/L calculation.
-
-## Part b (5 points)
+## Part c (5 points)
 
 John proposes a standard normal model with Rosenblatt Transformation for back testing.
 

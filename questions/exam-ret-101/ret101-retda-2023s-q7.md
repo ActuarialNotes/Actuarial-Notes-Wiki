@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:99e5d1299c9a4699f9bee3d14aa80f094c78a0dd5c376506f20299ef368806bd
+  content_hash: sha256:43ec3b6cb5f8fcb7a6618d56dc4cb5643ca0187d911e8aa5134a5aceae27c6ed
   sources: []
   open_findings: 0
   open_critical: 0
@@ -81,25 +81,17 @@ CONTRAST:
 
 **MEPP:**
 
-The members are entitled to a lifetime pension at retirement based on the MEPP
+The members are entitled to a lifetime pension at retirement based on the MEPP benefit formula and plan provisions.
 
-benefit formula and plan provisions.
-
-The benefit communicated to members at their normal retirement age is a target. The risks (investment, longevity, interest rate, credit, etc.) are pooled among the
-
-members and not assumed by each member.
+The benefit communicated to members at their normal retirement age is a target. The risks (investment, longevity, interest rate, credit, etc.) are pooled among the members and not assumed by each member.
 
 No flexibility in retirement income.
 
 **Single Employer Defined Contribution Plan:**
 
-The members are entitled to an accumulated account balance at retirement based on
+The members are entitled to an accumulated account balance at retirement based on the contributions remitted and the investment income earned over their career.
 
-the contributions remitted and the investment income earned over their career.
-
-The benefit or retirement income at the normal retirement age is unknown. The risks (investment, longevity, interest rate, credit, etc.) are not pooled among the
-
-members and are assumed by each member.
+The benefit or retirement income at the normal retirement age is unknown. The risks (investment, longevity, interest rate, credit, etc.) are not pooled among the members and are assumed by each member.
 
 Flexibility in retirement income.
 

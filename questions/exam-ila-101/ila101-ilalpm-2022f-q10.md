@@ -15,13 +15,15 @@ wiki_link:
   - Concepts/Asset-Liability+Management
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:30dd4917c5989833be231cde41ca67a3b8dbc3b526c1ef38ed3a3200846a8e55
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:abc763516961adefb32ed922e18812f7b538504da366aab07f866d7ac1a57eb6
+  sources:
+    - "ILA101 Questions, Fall 2022 LPM Question 10, p.92-100, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2022 LPM Question 10, p.181-186, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022f-q10.md
 ---
@@ -30,45 +32,31 @@ verification:
 
 Define the following dedication strategies:
 
-(i) Immunization
+(i) **Immunization**
 
-(ii) Cash Flow Matching
+- Aims to construct a portfolio that will earn a predetermined return regardless of interest rate changes
+- Popular for "locking in" a guaranteed rate of return over a particular time horizon
+- Requires management of duration to offset price risk and reinvestment risk
 
-### Explanation
+Three variations:
 
-For ii) Most candidates did discuss selecting securities to match the timing and amount of the liabilities. Very few candidates discussed that it provides a future funding of a liability stream from the coupon and matured principal payments of the portfolio. Even fewer discussed that it's an alternative to multiple liability immunization. Partial credit was given. Full credit required discussion of all three points. Click here to enter text
+- Classical Single-Period Immunization: Produces assured return for specific time horizon
+- Multiple Liability Immunization: Produces enough funds to pay all liabilities when due
+- Immunization for General Cash Flows: Given schedule of liabilities met by investment funds that are not fully available at the time portfolio is constructed
 
-i) Immunization
+ii) **Cash flow matching**
 
-Aims to construct a portfolio that will earn a predetermined return regardless of interest rate changes
-
-Popular for "locking in" a guaranteed rate of return over a particular time horizon Requires management of duration to offset price risk and reinvestment risk Three variations:
-
-Classical Single-Period Immunization
-
-Produces assured return for specific time horizon
-
-Multiple Liability Immunization
-
-Produces enough funds to pay all liabilities when due
-
-Immunization for General Cash Flows
-
-Given schedule of liabilities met by investment funds that are not fully available at the time portfolio is constructed
-
-ii) Cash flow matching
-
-Provides future funding of a liability stream from the coupon and matured principal payments of the portfolio
-
-Alternative to multiple liability immunization
-
-Select securities to match timing and amount of liabilities
+- Provides future funding of a liability stream from the coupon and matured principal payments of the portfolio
+- Alternative to multiple liability immunization
+- Select securities to match timing and amount of liabilities
 
 ### Examiner Report
 
 The question was wanting candidates to indicate an understanding of asset portfolios and matching strategies.
 
 Many candidates did discuss managing the duration of assets and liabilities or the management of the cash flows of the assets and liabilities. Many also discussed constructing a portfolio that would earn a predetermined return regardless of interest rate changes. A smaller number of candidates discussed the Classical Single Period Immunization that produces an assured return for a specified time horizon. Partial credit was given for each of the above. Full credit required discussion of all variations and what they involve.
+
+For ii) Most candidates did discuss selecting securities to match the timing and amount of the liabilities. Very few candidates discussed that it provides a future funding of a liability stream from the coupon and matured principal payments of the portfolio. Even fewer discussed that it's an alternative to multiple liability immunization. Partial credit was given. Full credit required discussion of all three points.
 
 ## Part b (6 points)
 
@@ -94,11 +82,9 @@ Assess the effectiveness of each of the following proposed changes to the asset 
 
 ### Explanation
 
-Most Candidates did calculate Dollar Duration correctly. However, a number of candidates just added the dollar durations for the portfolio dollar duration, where full credit for this part required candidates to weight average the dollar duration by book value in order to calculate the variance.
+**(i) Replace medium with 50/50 split of short/long**
 
-Many candidates did not provide an assessment of the effectiveness of the changes, as asked by the question, thereby not receiving credit for that portion of the question. Candidates that commented on whether their calculated value for portfolio duration was inside or outside the range received credit for that statement.
-
-| (i) Replace medium with 50/50 split of short/long Asset Class | Book Value | Market Value | Duration | Dollar Duration |
+| Asset Class | Book Value | Market Value | Duration | Dollar Duration |
 |---|---|---|---|---|
 | Short term bonds | 212,500 | 170,000 | 1.50 | 2,550 |
 | Medium term bonds | - | - | 5.25 | - |
@@ -106,15 +92,19 @@ Many candidates did not provide an assessment of the effectiveness of the change
 | Total Bonds | 395,000 | 362,105 | | 10,026 |
 | Liability dollar duration | | | | 8,000 |
 | Duration variance(%) | | | | 25.3% |
-| (ii) Replace 25% short term bonds with long term bonds | | | | |
+
+**(ii) Replace 25% short term bonds with long term bonds**
+
 | Asset Class | Book Value | Market Value | Duration | Dollar Duration |
+|---|---|---|---|---|
 | Short term bonds | 93,750 | 75,000 | 1.50 | 1,125 |
 | Medium term bonds | 175,000 | 200,000 | 5.25 | 10,500 |
 | Long term bonds | 126,250 | 132,895 | 9.75 | 12,957 |
 | Total Bonds | 395,000 | 407,895 | | 9,060 |
 | Liability dollar duration | | | | 8,000 |
 | Duration variance(%) | | | | 13.3% |
-| (iii) Shifting to 33/33/33 split | | | | |
+
+**(iii) Shifting to 33/33/33 split**
 
 | Asset Class | Book Value | Market Value | Duration | Dollar Duration |
 |---|---|---|---|---|
@@ -156,6 +146,10 @@ Total Dollar Duration is within the range. It is effective and should be impleme
 ### Examiner Report
 
 This question was not answered well overall. Even calculating the new Book Value and Market Value based on the split, were often not calculated correctly. Many candidates did calculate the new Book Value based on the split but did not update the Market Values based on the split.
+
+Most Candidates did calculate Dollar Duration correctly. However, a number of candidates just added the dollar durations for the portfolio dollar duration, where full credit for this part required candidates to weight average the dollar duration by book value in order to calculate the variance.
+
+Many candidates did not provide an assessment of the effectiveness of the changes, as asked by the question, thereby not receiving credit for that portion of the question. Candidates that commented on whether their calculated value for portfolio duration was inside or outside the range received credit for that statement.
 
 ## Part c (2 points)
 

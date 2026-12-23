@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Financial+Economics
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:08c5d65fea06a7326762aeacf40c49bdc2d85ae5b50ee3b9fccebb210aeefb2d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:da4db2ad124666ad8cc19f38fc782bcd649344e4a6e0d822e8480398f5675b36
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIADV, 2022s, Q2, p. 46, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIADV, 2022s, Q2, pp. 76-77, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-giadv-2022s-q2.md
@@ -63,14 +65,6 @@ L: risk-adjusted
 S: risk-free
 
 ## Part c (1.5 points)
-
-P:
-
-E:
-
-L:
-
-S:
 
 The equation for the premium is PV(P) = PV(L) + PV(E) + PV(TUW) + PV(TII).
 

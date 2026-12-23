@@ -15,9 +15,9 @@ wiki_link:
 answer: "1A 2C 3D 4B"
 points: 4
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:8310c3347f002ea0733198270d9e178af65d9263260bee8d9602e0de104977b7
   sources:

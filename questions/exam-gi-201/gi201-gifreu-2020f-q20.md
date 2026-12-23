@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Defenses+Against+Negligence
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e70ce390f68ba1f81dea9e5d0d6e801578463f1f5ccd4d06943addca589021df
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:70cdf8fcda002bfef3c25bd1a59eb15c647fd28a890ba08c6d872fffb855e5b9
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2020f, Q20, p. 7, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2020f, Q20, pp. 10-11, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2020f-q20.md
@@ -71,13 +73,9 @@ Explain how each of these two concepts were used by the courts in cases of negli
 
 ### Explanation
 
-Explain how each of these two concepts relate to the common-law principle of contributory negligence as a defense to negligence actions.
-
 I. Last clear chance doctrine was an effort to avoid harsh results of contributory negligence by assigning all blame to the party who had the last clear chance to avoid harm but failed to do so.
 
-II. Assumption of risk defense means that the plaintiff cannot make a claim
-
-against the defendant if they voluntarily assumed risk, even though the defendant was negligent. Used for hazardous activities. It is a form of contributory negligence, but bars claims for the assumption of risk.
+II. Assumption of risk defense means that the plaintiff cannot make a claim against the defendant if they voluntarily assumed risk, even though the defendant was negligent. Used for hazardous activities. It is a form of contributory negligence, but bars claims for the assumption of risk.
 
 ### Examiner Report
 

@@ -17,16 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e8ec997f2b6be359959d1b4865af00d2024be04bc7165b4b700c7d77321731a6
+  content_hash: sha256:5ea3d6cb83569178733296fe7c9bb6ebb5f5b685be8610d824f1fe964fbdb581
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2024s-q1.md
 ---
 
-XYZ Life sells a variable annuity (VA) with a guaranteed minimum death
-
-benefit (GMDB) rider and uses the non-option approach to value the market risk benefit (MRB) on the GMDB rider.
+XYZ Life sells a variable annuity (VA) with a guaranteed minimum death benefit (GMDB) rider and uses the non-option approach to value the market risk benefit (MRB) on the GMDB rider.
 
 You are given:
 

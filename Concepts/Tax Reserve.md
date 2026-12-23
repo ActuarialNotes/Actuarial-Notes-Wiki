@@ -1,11 +1,15 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:51c9d14aaa8c57ac10141149afaaa912cb594b114b17244450e84bd185070a56
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1fe4c82ff9dd2ed9fa5837df3af46c1125984c4eec58653b7567a5287a0e40bc
+  sources:
+    - "26 U.S.C. 807, subsections (c)–(f), sha256:892db7d04130f99d989cc4585743e28a8ff29b4ee3f6299ee1e28f38382a5831 — https://www.law.cornell.edu/uscode/text/26/807"
+    - "26 CFR 1.807-1, whole section, sha256:7bb84328112ad785eb6ba129a7d45259e2efad2ddaf0f2ca66a1adfe01e351e6 — https://www.law.cornell.edu/cfr/text/26/1.807-1"
+    - "26 CFR 1.807-4, whole section, sha256:8951e457735546725ff5163a9db8cb9f161a9d319dbad56afff278c82e143958 — https://www.law.cornell.edu/cfr/text/26/1.807-4"
+    - "American Academy of Actuaries, FAQ on Certain Insurance Reserves for U.S. Taxable Income, December 2021, questions 6–12, 18, 19 and 22, pp. 6–15, sha256:b99d42c656e22645d51b1c25209a4d816e6396fdfb1f249087fc758f0ae979c2 — https://actuary.org/wp-content/uploads/2021/12/Tax_WG_FAQ2%20.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Tax Reserve.md
@@ -63,7 +67,7 @@ Some reserves follow a different rule.
 | --- | --- |
 | Variable contract | The larger of the net surrender value and the separate account part, plus $92.81\%$ of the excess of the NAIC reserve over that amount; capped at the statutory reserve |
 | Supplemental benefit, such as waiver of premium or accidental death | Calculated separately from the main contract |
-| Obligation with no life contingency, such as a period-certain annuity | Present value at the NAIC's interest rate, at least the net surrender value; no $92.81\%$ factor |
+| Obligation with no life contingency, such as a period-certain annuity | Present value at the highest interest rate the NAIC permits, at least the net surrender value; no $92.81\%$ factor |
 | Dividend accumulations and other amounts held at interest | Usually the statutory amount; no $92.81\%$ factor |
 
 > [!example]- What is the tax reserve for this variable annuity? {Example}

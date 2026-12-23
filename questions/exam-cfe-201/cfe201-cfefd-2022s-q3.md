@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:67cfef788ebc5f7d92854552fa2d3eb48e912c509fdc4a379ac693ea65c515f1
+  content_hash: sha256:975f4cb2c7d804c69b87e2e83abc9c7603c8d15900c75b160984bffe410dd705
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,29 +74,19 @@ Steps:
 
 1. Calculate the free cash flow for leasing and buying.
 
-- The additional operation expenses and annual sales are same between the
+- The additional operation expenses and annual sales are same between the two
 
-two
-
-- The cash flow difference is between the capital expenditure, residual value
-
-and tax savings
+- The cash flow difference is between the capital expenditure, residual value and tax savings
 
 2. Calculate the after-tax borrowing rate.
 
-- The discount rate for free cash flow is after-tax borrowing interest rate
-
-since the risk of the lease is no greater than the risk of secured debt and because Frenz would lose depreciation tax shields
+- The discount rate for free cash flow is after-tax borrowing interest rate since the risk of the lease is no greater than the risk of secured debt and because Frenz would lose depreciation tax shields
 
 3. Discount the difference in leasing vs buying free cash flows at time zero using the after-tax borrowing interest rate.
 
-- If the present value of the difference of lease less buy free cash flows is
+- If the present value of the difference of lease less buy free cash flows is positive (i.e. the PV of lease free cash flows is higher), then leasing is preferrable.
 
-positive (i.e. the PV of lease free cash flows is higher), then leasing is preferrable.
-
-- If the present value of the difference of lease less buy free cash flows is
-
-negative (i.e. the PV of buy free cash flows is higher), then buying is preferrable.
+- If the present value of the difference of lease less buy free cash flows is negative (i.e. the PV of buy free cash flows is higher), then buying is preferrable.
 
 (ii) Since the present value of the difference between leasing less buying is positive, leasing is preferrable. Frenz should lease the store fronts.
 
@@ -212,6 +202,4 @@ Situation 2: Coffee sales seasonality. Because the seasonality can likely be pre
 
 ### Examiner Report
 
-Candidates generally did well at identifying short-term financing needs relevant to Frenz's risk profile and strategy. However, while many candidates were able to list financing methods, very few described them. When recommending an appropriate financing method, many candidates based their recommendations on
-
-general attributes of financing methods rather than tying their recommendation to Frenz specifically. Some candidates did not tie their recommendations in part (iii) to the needs identified in part (i).
+Candidates generally did well at identifying short-term financing needs relevant to Frenz's risk profile and strategy. However, while many candidates were able to list financing methods, very few described them. When recommending an appropriate financing method, many candidates based their recommendations on general attributes of financing methods rather than tying their recommendation to Frenz specifically. Some candidates did not tie their recommendations in part (iii) to the needs identified in part (i).

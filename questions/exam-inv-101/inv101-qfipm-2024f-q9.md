@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9932672f4d6f9651abdd593c2b0894ad79004fa8e95bbdf311329a4eee8e12ba
+  content_hash: sha256:cde6fe990dea1de604590eddc83e2a61086fc4a84a4ed381a761942e5d8ca22f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,9 +39,7 @@ Describe the following index weighting choices, including their respective biase
 
 In a price weighted index, each stock in the index is weighted according to its absolute share price.
 
-The index is the sum of the share prices divided by the number of shares in the
-
-index.
+The index is the sum of the share prices divided by the number of shares in the index.
 
 The price weighted index is biased towards companies with a high stock price, since the stocks with higher prices receive higher weighting regardless of market share.
 

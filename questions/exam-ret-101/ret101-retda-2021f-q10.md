@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:18651bf5c0bc29b62cd712809cfa3f3cb892084411ab01bf24bdedf04a0344d2
+  content_hash: sha256:2d7dd6298cea0819a67b6c5821e6b6b26bb75c0d6af2e17f59c3bd93a571c7de
   sources: []
   open_findings: 0
   open_critical: 0
@@ -107,13 +107,9 @@ No change to lifetime pension
 
 Member B
 
-Since all the member's income is less than \$50,000, member will have
+Since all the member's income is less than \$50,000, member will have an increase in pension with Option 2 due to the accrual rate increase from 1.40% to 1.80%
 
-an increase in pension with Option 2 due to the accrual rate increase from 1.40% to 1.80%
-
-This accrual rate is fairer to this member since member has the same
-
-accrual rate as everyone else for all their income
+This accrual rate is fairer to this member since member has the same accrual rate as everyone else for all their income
 
 (ii) Indexation
 
@@ -125,27 +121,17 @@ Option 1 provides some protection against high inflation Option 2 provides prote
 
 Member A
 
-Member is not expected to retire before age 60 so may not affect
+Member is not expected to retire before age 60 so may not affect behavior under Option 1
 
-behavior under Option 1
-
-Reasonably large reduction under option 2, therefore may delay
-
-retirement
+Reasonably large reduction under option 2, therefore may delay retirement
 
 Member B
 
-Member expecting to retire before age 60, therefore will get subsidized
+Member expecting to retire before age 60, therefore will get subsidized early retirement under Option 1
 
-early retirement under Option 1
+Very large reduction under Option 2, which may cause them to retire later
 
-Very large reduction under Option 2, which may cause them to retire
-
-later
-
-Increased early retirement reduction in Option 2 fairer to all
-
-employees, was subsidizing early retirement under Option 1
+Increased early retirement reduction in Option 2 fairer to all employees, was subsidizing early retirement under Option 1
 
 (iv) Normal Form of Pension
 
@@ -155,9 +141,7 @@ Member is single, so change to normal form has no effect on pension
 
 Member B
 
-Member is married so will now have to pay for joint and last survivor
-
-coverage if elect a joint survivor pension
+Member is married so will now have to pay for joint and last survivor coverage if elect a joint survivor pension
 
 Same pension option for all employees is fairer, was subsidizing married members under Option 1.
 
@@ -244,9 +228,7 @@ joint survivor pension without reduction if married
 | Service at retirement | 0.50% | per month prior to age | 65 |
 | Normal form of pension | Single life annuity for all members |  |  |
 
-Replacement Ratio: 22.14%
-
-of final average pensionable earnings for all earnings multiplied by years of pensionable service
+Replacement Ratio: 22.14% of final average pensionable earnings for all earnings multiplied by years of pensionable service
 
 Joint survivor pension available on an actuarially equivalent basis
 

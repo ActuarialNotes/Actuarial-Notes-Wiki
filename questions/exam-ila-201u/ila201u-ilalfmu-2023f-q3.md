@@ -19,16 +19,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6a56834220d149dc073054e25694625766c573e5fc07dba4b083d68515e36e4f
+  content_hash: sha256:877ce1c584d19fbdcda4ff4e719d599ba5547730e63ae73af489951e37059fbe
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2023f-q3.md
 ---
 
-ALY Life is preparing GAAP financial statements for a block of 1,000 10-
-
-year certain and life-contingent SPIA contracts issued on January 1, 2023.
+ALY Life is preparing GAAP financial statements for a block of 1,000 10-year certain and life-contingent SPIA contracts issued on January 1, 2023.
 
 You are given:
 
@@ -238,9 +236,7 @@ The solution for this part of the question is provided in an Excel spreadsheet.
 
 **Learning Objectives:**
 
-1. The candidate will understand and apply U.S. valuation principles and methods
-
-applicable to individual life insurance and annuity products issued by U.S. life insurance companies.
+1. The candidate will understand and apply U.S. valuation principles and methods applicable to individual life insurance and annuity products issued by U.S. life insurance companies.
 
 **Learning Outcomes:**
 
@@ -318,9 +314,7 @@ Some candidates did not recognize how a change in post-level premium-to-benefit 
 
 ## Part d (4 points)
 
-As part of its US Statutory valuation, XYZ Life performed the
-
-stochastic exclusion test.
+As part of its US Statutory valuation, XYZ Life performed the stochastic exclusion test.
 
 - Baseline scenario reserve = 300 million
 - Maximum reserve of 16 scenarios prescribed by VM-20 scenario generator = 350 million
@@ -336,9 +330,7 @@ stochastic exclusion test.
 
 **Learning Objectives:**
 
-1. The candidate will understand and apply U.S. valuation principles and methods
-
-applicable to individual life insurance and annuity products issued by U.S. life insurance companies.
+1. The candidate will understand and apply U.S. valuation principles and methods applicable to individual life insurance and annuity products issued by U.S. life insurance companies.
 
 **Learning Outcomes:**
 
@@ -577,9 +569,7 @@ Show all work.
 
 **Learning Outcomes:**
 
-(1b) Describe, apply and evaluate the appropriate valuation methods, requirements,
-
-and techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC)
+(1b) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC)
 
 **Relevant Sources:**
 
@@ -700,9 +690,7 @@ Show all work.
 
 **Learning Outcomes:**
 
-(1a) Describe, apply and evaluate the appropriate valuation methods, requirements,
-
-and techniques and related under the US statutory framework, including the calculation of principles-based reserves and formulaic reserves.
+(1a) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US statutory framework, including the calculation of principles-based reserves and formulaic reserves.
 
 **Relevant Sources:**
 
@@ -774,9 +762,7 @@ E. When determining the valuation interest rates for different benefits on the s
 
 **Learning Outcomes:**
 
-(1a) Describe, apply and evaluate the appropriate valuation methods, requirements,
-
-and techniques and related under the US statutory framework, including the calculation of principles-based reserves and formulaic reserves
+(1a) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US statutory framework, including the calculation of principles-based reserves and formulaic reserves
 
 **Relevant Sources:**
 
@@ -830,9 +816,7 @@ E. SYL Life's whole life lapse assumption is 100% credible, so even though lapse
 
 **Learning Outcomes:**
 
-(1a) Describe, apply and evaluate the appropriate valuation methods, requirements, and
-
-techniques and related under the US statutory framework, including the calculation of principles-based reserves and formulaic reserves.
+(1a) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US statutory framework, including the calculation of principles-based reserves and formulaic reserves.
 
 **Relevant Sources:**
 
@@ -902,9 +886,7 @@ The response for entire part (c) is to be provided in the Excel spreadsheet.
 
 **Learning Outcomes:**
 
-(4d) Describe and apply the methods and principles of embedded value for an insurance
-
-enterprise
+(4d) Describe and apply the methods and principles of embedded value for an insurance enterprise
 
 **Relevant Sources:**
 
@@ -994,9 +976,7 @@ Below is a numeric summary of a sample illustration for a male, age 35, non-smok
 
 **Learning Outcomes:**
 
-(1b) Describe, apply and evaluate the appropriate valuation methods, requirements,
-
-and techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC).
+(1b) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC).
 
 **Relevant Sources:**
 
@@ -1079,9 +1059,7 @@ Describe the calculation needed for each of the following at a future valuation 
 
 **Learning Outcomes:**
 
-(1b) Describe, apply and evaluate the appropriate valuation methods, requirements, and
-
-techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC).
+(1b) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC).
 
 **Relevant Sources:**
 
@@ -1127,9 +1105,7 @@ D. Market risk benefits are measured at fair value. The change in fair value is 
 
 **Learning Outcomes:**
 
-(2a) The Candidate will be able to explain and calculate required capital under a US
-
-regulatory framework
+(2a) The Candidate will be able to explain and calculate required capital under a US regulatory framework
 
 **Relevant Sources:**
 
@@ -1174,9 +1150,7 @@ E. The C-2 insurance risk capital for SPDA is typically a percentage of premium 
 
 **Learning Outcomes:**
 
-(1b) Describe, apply and evaluate the appropriate valuation methods, requirements, and
-
-techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC).
+(1b) Describe, apply and evaluate the appropriate valuation methods, requirements, and techniques and related under the US GAAP framework, including the calculation of reserves and related items (e.g., DAC).
 
 **Relevant Sources:**
 
@@ -1222,9 +1196,7 @@ d. Could also be a judgement call of the company/actuary, due to desire of bette
 
 **Learning Objectives:**
 
-1. The candidate will understand and apply U.S. valuation principles and methods
-
-applicable to individual life insurance and annuity products issued by U.S. life insurance companies.
+1. The candidate will understand and apply U.S. valuation principles and methods applicable to individual life insurance and annuity products issued by U.S. life insurance companies.
 
 **Learning Outcomes:**
 

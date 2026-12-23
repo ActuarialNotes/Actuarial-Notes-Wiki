@@ -13,20 +13,23 @@ wiki_link:
   - Concepts/Model+Validation
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:75495c7d5d1a89814b971c2aa84e6b97f659ff06ded57b63313a3748640bb8ab
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bff2f5bf4869a6df42c853470818d33ff24fe17262ed4298d30559bdf5d656de
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 52–54, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 88–92, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
+    - "SOA, CP 312 curated past exam workbook, tab CFEFD S23 Q5d and Q5e, sha256:626ef294abd610819944d009b1a1307d96623ea0630f9b2523ff60d432760885 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2023s-q5.md
 ---
 
-(12 10 points) You are an actuary working in the ERM department of a large insurance carrier, and you plan to develop a stochastic model to calculate the solvency capital requirements for the company for a term life insurance product.
+You are an actuary working in the ERM department of a large insurance carrier, and you plan to develop a stochastic model to calculate the solvency capital requirements for the company for a term life insurance product.
 
-The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx), tab *S2023 LAM Q5 (c) Question*, *CFEFD S23 Q5d*, *CFEFD S23 Q5e*.
+The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx), tab *CFEFD S23 Q5d*, *CFEFD S23 Q5e*.
 
 *Part (f) is no longer on this exam and left out.*
 
@@ -56,23 +59,13 @@ You have determined a proxy model will be used for the calculations. Management 
 
 I. Formula structure
 
-| | |
-|---|---|
-| II. | Regression versus interpolation |
-| III. | Optimization |
+II. Regression versus interpolation
+
+III. Optimization
 
 (ii) Recommend a proxy formula that will satisfy management's preference. Justify your recommendation.
 
-5. Spring 2023 Continued
-
 ### Explanation
-
-| | |
-|---|---|
-| II. | Regression versus interpolation |
-| III. | Optimization |
-
-(ii)
 
 (i) Replicating Polynomials:
 
@@ -138,8 +131,6 @@ Difference = -4.4754M – -4.4727MM = -0.0027MM
 
 Assess the appropriateness of the fit of the proxy model.
 
-5. Spring 2023 Continued
-
 ### Explanation
 
 The purpose of the proxy model is to calculate the solvency capital requirements, so the fit of the proxy model should be examined at the left tail when determining the appropriateness of the fit of the proxy model.
@@ -148,12 +139,10 @@ The right tail is not a good fit. The proxy model produces an error of over 20% 
 
 At the 99.5th percentile, the proxy model produces an error of only 0.04%, which is quite small, so it is a good fit for the purpose of mimicking a solvency capital model.
 
-| Calibration in \$MM | Proxy In \$MM | Error in \$MM | Error as a % | Scenario Selected | Percentile |
-|---|---|---|---|---|---|
-| VaR(99.5) | | 0.04% | 5 | | 99.5% |
-| (42.007) | (41.990) | 0.017 | | | |
-| VaR(10) | | 26.95% | 900 | | 10.0% |
-| 52.342 | 66.447 | 14.105 | | | |
+| | Calibration in \$MM | Proxy In \$MM | Error in \$MM | Error as a % | Scenario Selected | Percentile |
+|---|---|---|---|---|---|---|
+| VaR(99.5) | (42.007) | (41.990) | 0.017 | 0.04% | 5 | 99.5% |
+| VaR(10) | 52.342 | 66.447 | 14.105 | 26.95% | 900 | 10.0% |
 
 ### Examiner Report
 

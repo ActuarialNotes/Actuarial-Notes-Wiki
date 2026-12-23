@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9b52e9b54a00cddca7d3a848bee6c4652878fb7f79b60f3bba6459548b81ece7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d6a492e18db470f6fb026a84c4c70f9918a6ddfa9d6313b6a6d004be90cf8aa6
+  sources:
+    - "Captive Insurance (SOA study note GI-201, May 2025), sections 1-5, pp.1-15, sha256:bd24dc208d0d0005d9875453ed88aa7359cec785ee7a157b6e9006fe0c3e551c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-captive-ins.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Captive Insurance Company.md
@@ -26,7 +27,7 @@ A **Captive Insurance Company** is an insurer owned by the organization or organ
 > > - The captive's expected annual cost is $900{,}000 + 500{,}000 + 150{,}000 = \$1{,}550{,}000$.
 > > - That is $2{,}000{,}000 - 1{,}550{,}000 = \$450{,}000$ below the commercial premium.
 > > - The capital costs $0.10 \times 1{,}500{,}000 = \$150{,}000$ a year, before any investment income it earns.
-> > - The expected saving is **\$300,000** a year. The owner also now bears the chance that retained losses exceed $\$900{,}000$, and it cannot close the captive quickly while claims are unpaid.
+> > - The expected saving is **\$300,000** a year. The owner also now bears the chance that retained losses exceed $\$900{,}000$.
 
 ## Types of captive
 
@@ -36,7 +37,7 @@ A **Captive Insurance Company** is an insurer owned by the organization or organ
 | Group | Several unrelated organizations, often one industry or association | Costs and risks are shared, and so is control |
 | Diversified | As above, plus a limited amount of business from outsiders | Closer to a commercial insurer |
 | Agency-owned | Insurance agents, who write in it only the business they produce | The agents share the underwriting result |
-| Rental | An insurer or other sponsor, which rents its captive to users | Low start-up cost and no capital to raise, with high ongoing fees |
+| Rental | An insurer or other sponsor, which rents its captive to users | Lower start-up cost, with relatively high ongoing administration costs |
 | Special purpose | Varies | Fits none of the other types |
 
 In a pure captive the parent's own losses decide the result. In a group captive a member also pays for the losses of others, so members care about who may join and how each one controls its losses.
@@ -46,7 +47,7 @@ In a pure captive the parent's own losses decide the result. In a group captive 
 Reasons to form a captive:
 
 - Cover that the market does not sell, or sells only at a price the owner cannot afford.
-- Premiums based on the owner's own losses, without a commercial insurer's profit and acquisition costs.
+- Premiums based on the owner's own losses, without a commercial insurer's margin and with lower operating expenses.
 - Direct access to reinsurers.
 - Investment income on premiums held until claims are paid.
 - A reward for loss control, because the owner keeps the saving.

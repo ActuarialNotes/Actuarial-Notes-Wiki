@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/International+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f19fdd04c10a0bc529a7163da9b4910faa378883b3e27ac79981290606b7a52b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:498fc36b3261ba3f8d43c3ac3efc56973a95043714a340c09740ab79e4217d39
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2021s, Q14, p. 10, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2021s, Q14, pp. 16-17, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2021s-q14.md
@@ -52,9 +54,7 @@ The model solution is an example of a full credit solution.
 
 ## Part b (1.5 points)
 
-WXY is a successful and well-capitalized general insurance company domiciled in the United States. WXY's board of directors recently authorized the company's CEO to explore expanding operations internationally. The company is considering direct foreign investment by creating a wholly-owned foreign general insurance subsidiary in Country
-
-B. Country B has a civil law legal system.
+WXY is a successful and well-capitalized general insurance company domiciled in the United States. WXY's board of directors recently authorized the company's CEO to explore expanding operations internationally. The company is considering direct foreign investment by creating a wholly-owned foreign general insurance subsidiary in Country B. Country B has a civil law legal system.
 
 Describe three potential motivations for a company to operate internationally.
 

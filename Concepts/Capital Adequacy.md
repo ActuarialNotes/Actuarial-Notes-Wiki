@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7e6fc3046d933fc7bfe5691b5faa0d3486115c9c9fc83e25abc734b56d1e232d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ed4d0f19e89a32757e1fa67fa108c1d9b565eadbf0c0d269cebcb425f96b6519
+  sources:
+    - "Painter and Isaac, A Multi-Stakeholder Approach to Capital Adequacy, SOA, 2007, sections 5–8, pp. 12–31, and Appendix C, pp. 40–41, sha256:818a7df694672fafa14bb14abded7526b9172c33eb4442647b1da811928c1635 — https://www.soa.org/globalassets/assets/files/pubs/apf0702_01.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Capital Adequacy.md
@@ -79,7 +80,7 @@ Each objective gives its own answer. The capital the insurer could release today
 - $q_j$ is the ratio at the chosen percentile of its simulated distribution at time $T_j$.
 - $c_j$ is the threshold ratio.
 - $\bar M_j$ is the average required capital at that time.
-- $r$ is the discount rate.
+- $r$ is the discount rate, taken as the projected return on the assets.
 
 A negative amount is capital the insurer needs to raise. If all the objectives count equally, the smallest release is binding.
 

@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Risk-Neutral+Valuation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:83721a37af2dda26d7cb58c0bfaf16e18ec14e8581eed1b00b7b4a76f6a83d2c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:722ec8fb4acff3528a5f01c0f9745357ab533729b414c98fd8377852798422bf
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 43–45, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 74–77, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-ilalam-2024s-q5.md
@@ -42,21 +44,13 @@ D. Only risk-neutral scenarios are used for hedging variable annuities.
 
 ### Explanation
 
-A) Not correct - Interest rate modeling is more complex than stock price
+A) Not correct - Interest rate modeling is more complex than stock price modeling. The reason is that the term structure of interest rates requires modeling a curve rather than a single variable, and the no-arbitrage principle constrains the possible outcomes.
 
-modeling. The reason is that the term structure of interest rates requires modeling a curve rather than a single variable, and the no-arbitrage principle constrains the possible outcomes.
+B) Correct - The path-wise nature of interest rates and equity market returns are important considerations in hedging risks associated with underwriting investment guarantees.
 
-B) Correct - The path-wise nature of interest rates and equity market returns are
+C) Partially Correct - If ESG models are applied in real-world modeling contexts, then these models should be able to capture return behavior and market dynamics but do not necessarily have to be technically arbitrage-free. Arbitrage-free models are a necessary requirement when one wants to apply an ESG to risk-neutral pricing problems. If the scenarios are not arbitrage-free, then one cannot consistently price derivatives.
 
-important considerations in hedging risks associated with underwriting investment guarantees.
-
-C) Partially Correct - If ESG models are applied in real-world modeling contexts,
-
-then these models should be able to capture return behavior and market dynamics but do not necessarily have to be technically arbitrage-free. Arbitrage-free models are a necessary requirement when one wants to apply an ESG to risk-neutral pricing problems. If the scenarios are not arbitrage-free, then one cannot consistently price derivatives.
-
-D) Not correct - Hedging of variable annuities is a standard example in which
-
-real-world and risk-neutral scenarios are applied together. The real-world simulation is used to assess the overall risk of the variable annuity book and to measure the effectiveness of the hedging strategy. Since the liabilities associated with the variable annuity book are complicated, closed-form formulas are not available, and risk-neutral scenarios must be used to price the variable annuity book at each node of the real-world simulation.
+D) Not correct - Hedging of variable annuities is a standard example in which real-world and risk-neutral scenarios are applied together. The real-world simulation is used to assess the overall risk of the variable annuity book and to measure the effectiveness of the hedging strategy. Since the liabilities associated with the variable annuity book are complicated, closed-form formulas are not available, and risk-neutral scenarios must be used to price the variable annuity book at each node of the real-world simulation.
 
 ### Examiner Report
 

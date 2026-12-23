@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:235798d6858dc1920445adaa8ad1cada20d202d38706eec657483f5b3532fb28
+  content_hash: sha256:daeb968721d163e2e5a824cce922b7e3c877c9d63ec9044b6f4af263b6128d04
   sources: []
   open_findings: 0
   open_critical: 0
@@ -163,9 +163,7 @@ The name of the new combined entity is Royale Pine. In their integration process
 
 List and describe the standard policy provisions that Royale Pine would need to include in their group life insurance policy to ensure they are aligned with the Canadian market.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

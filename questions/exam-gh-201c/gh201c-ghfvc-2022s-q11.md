@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2eb2eb07ea7551f908db06fb365e92f0033d35466736f53aae7b8234022adb9c
+  content_hash: sha256:687b78b8c4f9fe7962fe94a11bdaadd22199ba5eb8b9ed427176e40ae8650354
   sources: []
   open_findings: 0
   open_critical: 0
@@ -247,9 +247,7 @@ Candidates had difficulty with this part of the question if they could not corre
 
 Explain how integration of provincial plan benefits differs from coordination of benefits between group insurance plans.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

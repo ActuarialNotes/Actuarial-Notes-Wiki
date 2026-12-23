@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Reinsurance+Transaction
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:474b7a64279a329f5557109e1922fe887507487cc613c2cfbe31af690a6b6677
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0a6415dee6bc507a1209380b0409a6d645d2024d5b62b74bbae83fb3cf82f00d
+  sources:
+    - "ILA101 Questions, Spring 2024 LPM Question 2, p.138-142, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2024 LPM Question 2, p.254-260, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2024s-q2.md
@@ -81,6 +83,8 @@ Calculate the following for each of the three quotes above:
 
 (iv) UWU Life's invested assets as of the reinsurance effective date
 
+Show all work.
+
 ### Explanation
 
 (i) The initial premium is based on a pro-rata share of the reserve backing the policies to be reinsured.
@@ -135,8 +139,6 @@ Candidates needed to be able to demonstrate their understanding of how reinsuran
 
 ## Part c (2 points)
 
-Show all work.
-
 XYZ is considering reinsurance to improve capital efficiency on their long term care block. XYZ is evaluating the use of the following reinsurance structure which combines modified coinsurance and coinsurance:
 
 | | Modified Coinsurance Component | Coinsurance Component |
@@ -153,27 +155,6 @@ Critique the following characteristics of the proposed reinsurance structure wit
 (iii) XYZ is looking to receive an experience refund at the end of every month, settled on a cash basis.
 
 (iv) XYZ will adjust the quota shares of modified coinsurance and coinsurance to minimize the size of periodic cash settlements.
-
-**.**
-
-**Relevant Sources:**
-
-- Experience Study Calculations, SOA, Oct 2016 (revised Mar 2024), sections 2-4, 11, 12, 15, 17 & 18 (excluding 18.2, 18.8 & 18.9)
-- Life Insurance for the Digital Age: An End-to-End View , Product Matters, Nov 2017
-
-(7 points)
-
-(a) (LO 2b, 2e) (2 points) DEF Life sells income payout annuities and term life insurance. DEF Life would like to leverage the mortality experience from their immediate annuity business to price structured settlements.
-
-Evaluate this approach.
-
-(b) (LO 2b, 2e, 3a) (5 points) Explain how each of the following components of an accelerated underwriting (AUW) program helps to achieve mortality at a level closer to a fully underwritten process versus nonmedical underwriting:
-
-- Smoker propensity model
-- Risk score model
-- Prescription (Rx) data
-- Medical records
-- Triage rules
 
 ### Explanation
 

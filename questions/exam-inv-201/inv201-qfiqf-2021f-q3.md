@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c0d63afa8c890efd2083937eeb54d2e43eede51c03a3abd67b4f881672e0e6e1
+  content_hash: sha256:af798a9fd43e56a9830504c5fea570cd165a531cda052c1846173334bb975cbd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,9 +45,7 @@ Candidates did well in part (i) and (iii). A common oversight was not using Ito 
 
 Prove that $C_{t}$ (K, T ) - $P_{t}$ ( K, T ) = $S_{t}$ - $\mathrm{Ke}^{-r(T-t)}$, t &lt; T.
 
-A European chooser option, V, with exercise time $T_{c}$ &lt; T is the option to choose, at time $T_{c}$ , between a put and a call with identical maturity T and strike price K. Its payoff at $T_{c}$ is
-
-max($P_{\mathrm{Tc}}$ , $C_{\mathrm{Tc}}$ ) .
+A European chooser option, V, with exercise time $T_{c}$ &lt; T is the option to choose, at time $T_{c}$ , between a put and a call with identical maturity T and strike price K. Its payoff at $T_{c}$ is max($P_{\mathrm{Tc}}$ , $C_{\mathrm{Tc}}$ ) .
 
 ### Explanation
 

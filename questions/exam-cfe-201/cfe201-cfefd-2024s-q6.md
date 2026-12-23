@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:503edc4de8ef7471f5e152ef116fafd2d6cb4ec4e20c525a7f91b593ab3a8afa
+  content_hash: sha256:f4425f04a84b018244fdfafd34e89f62c8e251d51b48bca6a05590463d4544e1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -49,9 +49,7 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 (ii) The computations are as follows:
 
-- Step 1: Calculated the net change of deferred tax assets and liabilities
-
-between 2023F and 2022A
+- Step 1: Calculated the net change of deferred tax assets and liabilities between 2023F and 2022A
 
 Deferred Income Tax = (deferred tax assets 2023F - deferred tax assets 2022A) - (deferred tax liabilities 2023F - deferred tax liabilities 2022A) Deferred Income Tax = (160 - 175) - (360 - 290) = -85 or (85)
 
@@ -120,9 +118,7 @@ Analyze the impact to the deferred taxes/liabilities for each of these items.
 
 difference. The carrying amount is smaller than tax-basis, deferred tax assets will be increased by 14 \* 21% = 2.94 million.
 
-- If the change is not going through P&L: There is a permanent
-
-difference, thus no impact to deferred tax impacts.
+- If the change is not going through P&L: There is a permanent difference, thus no impact to deferred tax impacts.
 
 (iv) Change of accounting policy only affect equity (net of tax). There is a permanent difference. Thus, there is no impact to deferred tax assets or liabilities.
 
@@ -154,9 +150,7 @@ From the SOA's solutions workbook, tab *S24 Sol Q6c_Activity*:
 
 Spring 2024 Question 6c_Activity Sampled solutions
 
-Note: in general, using inventory turnover or receivable turnover or numbers related to receivable/inventory is preferred choice. Other than
-
-that, review the justification for reasonableness.
+Note: in general, using inventory turnover or receivable turnover or numbers related to receivable/inventory is preferred choice. Other than that, review the justification for reasonableness.
 
 Answer:
 
@@ -191,17 +185,11 @@ Describe two potential follow-up items for the 2023 forecast that should be exam
 
 (i) Aircraft fuel turnover (AFT) increased significantly in 2023 requires further analysis into the following areas:
 
-- Sale increase resulted in significant increase on cost of aircraft fuel sold
+- Sale increase resulted in significant increase on cost of aircraft fuel sold increase.
 
-increase.
+- Company expects fuel price to drop in the future. Thus, holding the inventory at the low level.
 
-- Company expects fuel price to drop in the future. Thus, holding the
-
-inventory at the low level.
-
-- Company experienced larger than expected profit, thus, keep the ending
-
-inventory low to lower the profit
+- Company experienced larger than expected profit, thus, keep the ending inventory low to lower the profit
 
 Meanwhile, turnover ratio for other competitors for better comparison
 
@@ -211,9 +199,7 @@ Meanwhile, turnover ratio for other competitors for better comparison
 
 BJA can review the cash purchase of the property & equipment.
 
-- Account receivable also increased, BJA should look into the collection
-
-process if there are any potential delay.
+- Account receivable also increased, BJA should look into the collection process if there are any potential delay.
 
 Meanwhile, CR of competitors should be collected for better
 

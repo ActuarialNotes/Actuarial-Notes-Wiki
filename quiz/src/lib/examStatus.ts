@@ -17,8 +17,8 @@ import type { ItemStatus } from '@/data/tracks'
 //                   6C and 8 — their banks converted from the released
 //                   papers — FAM and SRM, from the SOA's sample sets, ALTAM and
 //                   ASTAM from their sample sets and released papers,
-//                   PA, ATPA and PCPA, and four fellowship exams: CP 341,
-//                   CP 351, GI 101 and GI 301)
+//                   PA, ATPA and PCPA, and six fellowship exams: CP 312,
+//                   CP 341, CP 351, GI 101, GI 201 and GI 301)
 //   'development' — syllabus scaffolding only: no question bank, concept
 //                   pages mostly unwritten. Not something a candidate can
 //                   study from yet (Exams 6U, 6I and 6T, the other fellowship
@@ -62,8 +62,8 @@ const READY_EXAMS = new Set<string>(['P'])
 // The FSA courses have pages transcribed from their syllabi by the syllabus
 // pipeline (docs/syllabus-pipeline.md) and banks of the SOA's curated questions
 // and released papers. Each leaves this set when it passes the beta bar
-// (`publication_readiness.py --check-beta`), as CP 341, CP 351, GI 101 and GI 301 have; most still lack
-// concept pages.
+// (`publication_readiness.py --check-beta`), as CP 312, CP 341,
+// CP 351, GI 101, GI 201 and GI 301 have.
 // The non-exam requirements — the three VEEs, the SOA's e-learning modules
 // (PAF, ASF, FAP, DMAC), and the professionalism courses (the SOA's APC and FAC,
 // the CAS's Course on Professionalism, keyed `CAS-APC`) — have pages transcribed
@@ -73,9 +73,9 @@ const IN_DEVELOPMENT_EXAMS = new Set([
   'VEE-MS', 'VEE-ECON', 'VEE-AF',
   'PAF', 'ASF', 'FAP', 'APC', 'FSA-DMAC', 'FSA-FAC', 'CAS-APC',
   'FSA-CFE101', 'FSA-CFE201',
-  'FSA-CP311', 'FSA-CP312', 'FSA-CP321',
+  'FSA-CP311', 'FSA-CP321',
   'FSA-GH101', 'FSA-GH201', 'FSA-GH301',
-  'FSA-GI201', 'FSA-GI302',
+  'FSA-GI302',
   'FSA-ILA101', 'FSA-ILA201',
   'FSA-INV101', 'FSA-INV201',
   'FSA-RET101', 'FSA-RET201', 'FSA-RET301',

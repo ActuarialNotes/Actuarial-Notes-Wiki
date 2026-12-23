@@ -14,18 +14,20 @@ wiki_link:
   - Concepts/Model+Efficiency
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6a61d07f8b46649626e675035f4e7772da759485b6f35af078fd37161927cf82
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6ab763409b8bebdc5ffedbd9c03e7a351a3b5d415687e3b7a1a3a79e9e406fe2
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 6–8, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 8–10, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-ilalam-2020f-q3.md
 ---
 
-*Part (b) is no longer on this exam and left out.*
+*Part (b) and statement D of part (a) are no longer on this exam and left out.*
 
 ## Part a (4 points)
 
@@ -48,8 +50,6 @@ A. Using a Normal Distribution should not be the default for uncertain distribut
 B. Stress testing is not always a good alternative to stochastic modeling. It is a good alternative if a model is sensitive to a particular assumption but stress testing does not address tail concerns adequately.
 
 C. Expected PV of cash flows is identical under real world or risk neutral valuations. Real world scenarios adjust the discount rate for risk while risk neutral scenarios adjust the cash flows.
-
-D. Real world scenarios can be used for market consistent valuation if they are calibrated on the valuation date for interest rates, volatility and the market price of risk.
 
 E. While this is not completely correct, it was important to note that significant judgment is required to determine the choice of the underlying stochastic process, volatility assumptions and the appropriate risk free rate.
 

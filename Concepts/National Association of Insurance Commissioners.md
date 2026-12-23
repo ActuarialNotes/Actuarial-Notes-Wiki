@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:eca17a0888efb8d519629ec48041ddec8ae72fb5f13f59a0b4bcf07cd3c504b2
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:57238473b7217e39dc944ae7397186b3538f689e108ba6e285139cb6f78a1c41
+  sources:
+    - "NAIC, The U.S. National State-Based System of Insurance Financial Regulation and the Solvency Modernization Initiative (Aug 2013), PDF pp.8-13, 21-39, sha256:77020d3a75a8043a1c773a26bb3b750c65274d68e764757c018e9e0099621e77 — https://www.casact.org/sites/default/files/2021-03/6U_NAIC_Solvency_Regulatory_Framework.pdf"
+    - "SOA, GI 302 Curated Past Exam Solutions, PDF pp.10, 25, 27, sha256:fda169f00d395be1646554f4e52bd040cc5d8bdf48c1987823d44281288d96fc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf"
+    - "SOA, GI 302 March 2026 Solutions, PDF p.4, sha256:a5befb2f68dae5b8c581f6f475c2f88c93c9a2c708792cce3a0d398b1cf7d74b — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi302-solution.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/National Association of Insurance Commissioners.md
@@ -68,6 +71,7 @@ Accreditation certifies that a state's insurance department meets baseline stand
 | A | Laws and regulations |
 | B | Regulatory practices and procedures, such as financial analysis and examinations |
 | C | Organizational and personnel practices |
+| D | Organization, licensing and change of control of insurers based in the state |
 
 A team reviews the department on site at least every five years, with an annual review between. It interviews staff, reads the laws, and checks examination reports, working papers and personnel policies. The result is pass or fail.
 

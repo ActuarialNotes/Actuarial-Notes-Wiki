@@ -17,16 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:50c99e021e8e32ea99e62553ab19e6aa15ad9477d3946701b7a5bd565dc63605
+  content_hash: sha256:2518d626e01f58a74f79000779cfc76cd9375de35c643b4a3b43a993312c66a2
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gh-201u/gh201u-ghfva-2020f-q1.md
 ---
 
-You are a consulting actuary specializing in calculating claim reserves for
-
-comprehensive medical benefit plans.
+You are a consulting actuary specializing in calculating claim reserves for comprehensive medical benefit plans.
 
 ## Part a (2 points)
 
@@ -84,13 +82,9 @@ Another client inquired about the use of stochastic reserve methods.
 
 (i) Monte Carlo Sampling and Simulation: Significant practical value when trying to combine results from any of the other stochastic models
 
-Parametric Distribution –Works best when the process being modeled is stationary over time Ordinary Least Squares Regression: Used when we want to investigate the effects of specific
+Parametric Distribution –Works best when the process being modeled is stationary over time Ordinary Least Squares Regression: Used when we want to investigate the effects of specific explanatory variables, such as time or seasonality.
 
-explanatory variables, such as time or seasonality.
-
-Generalized Linear Models: Best to use when a dependent variable is either bounded or not normally
-
-distributed
+Generalized Linear Models: Best to use when a dependent variable is either bounded or not normally distributed
 
 Stochastic Time Series: Useful for handling situation where values are correlated across time
 

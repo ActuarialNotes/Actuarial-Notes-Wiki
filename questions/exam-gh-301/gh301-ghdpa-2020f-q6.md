@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f1d9c8214dcaf289d9d8792ceed7bb77f1258485b3c67948d83b652117409803
+  content_hash: sha256:9a91331e6fff26157ce59344ab7198568704daa327a419b1e68d9293ce39713f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -157,9 +157,7 @@ Calculate the percentage fee schedule change required for Physicians First such 
 
 Step 1: calculate allowed cost per visit (paid + copay)
 
-Step 2: calculate 2021 visits by physician group, based on enrollment, trended utilization, and
-
-utilization splits between Physicians First and Dynamic Doctors
+Step 2: calculate 2021 visits by physician group, based on enrollment, trended utilization, and utilization splits between Physicians First and Dynamic Doctors
 
 Step 3: calculate 2021 total allowed cost by physician group before the 3% contract change to
 

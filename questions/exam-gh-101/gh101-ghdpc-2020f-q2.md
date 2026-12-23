@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e85e3cf1ee28ca131e07a3d26509409d6f0e2da841366af2057dcd872ecbf0a2
+  content_hash: sha256:c0751ec30c1a5dda39c52e3ef262258a29711d188521a3f65f2b99de4b7b8e18
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,17 +30,11 @@ Describe four factors that influence prescription drug costs and benefit offerin
 
 ### Explanation
 
-Prescription Drug Pipeline – Research and development (R&D) brings powerful new drugs to
+Prescription Drug Pipeline – Research and development (R&D) brings powerful new drugs to market, providing new solutions for patients.
 
-market, providing new solutions for patients.
+Brand Patent Protection – New drugs are covered by patents that protect the original manufacturer from competition for a period of time.
 
-Brand Patent Protection – New drugs are covered by patents that protect the original manufacturer
-
-from competition for a period of time.
-
-Direct-to-consumer advertising – Marketing to consumers has increased consumer awareness of
-
-new, high cost drugs.
+Direct-to-consumer advertising – Marketing to consumers has increased consumer awareness of new, high cost drugs.
 
 Aging population – Older people typically have more medical conditions.
 
@@ -54,15 +48,11 @@ Describe analytical pricing considerations in developing prescription drug plan 
 
 ### Explanation
 
-Timing of Rebates – Plans typically collect rebates from the PBM quarterly or semi-annually,
-
-which creates a lag between when rebates are earned and when the plan receives the rebate payment.
+Timing of Rebates – Plans typically collect rebates from the PBM quarterly or semi-annually, which creates a lag between when rebates are earned and when the plan receives the rebate payment.
 
 Credibility – Some plans may not have sufficient experience to use when projecting future claims. Integrated Plans – Many plans integrate the medical and drug benefit designs.
 
-Fixed Cost Leveraging – Trend in plan liability will be greater than the trend in allowed costs
-
-whenever deductibles or copays are part of the plan design.
+Fixed Cost Leveraging – Trend in plan liability will be greater than the trend in allowed costs whenever deductibles or copays are part of the plan design.
 
 ### Examiner Report
 

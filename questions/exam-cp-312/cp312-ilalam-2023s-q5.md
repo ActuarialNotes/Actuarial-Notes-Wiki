@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Economic+Capital
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9b3e2f9bb7cf33261b035c6394b03032c1d69a8dd1a76e4bdc1ec0945e2aba19
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:df08bf1d2ab3eb2cb3a2c5f5b7c7f641d3d9c36d29bb8cb7bf1796c4c4b28800
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 37–38, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 61–64, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
+    - "SOA, CP 312 curated past exam workbook, tab S2023 LAM Q5 (c) Question, sha256:626ef294abd610819944d009b1a1307d96623ea0630f9b2523ff60d432760885 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-ilalam-2023s-q5.md
@@ -94,6 +97,9 @@ As CTE(90) loss is greater than proposed capital amount, Senior Management is in
 VaR(90) is the worst 46th NPV death benefit when sorting the 50 simulations. VaR(90) = \$542.33M &lt; \$572.25M
 
 As VaR(90) loss is less than proposed capital amount, Senior Management is correct that they are sufficiently capitalized
+
+> [!note] Editor's note
+> The \$572.25M should be \$573.25M, as worked out in the same answer. The conclusion doesn't change.
 
 ### Examiner Report
 

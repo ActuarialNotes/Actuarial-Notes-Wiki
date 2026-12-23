@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c5a77aef3a7b44e9ff954fa59b1665603da41de0b82e409860dd7f0eceaf626b
+  content_hash: sha256:ee5084e155b8c96d14bf70eec4f264f5988fcae68ef2d64cf5ccda3b175d8b7a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -110,9 +110,7 @@ Compare defined benefit and defined contribution employee benefit strategies.
 
 ### Explanation
 
-Defined benefit strategies pay a percent of total premium for each employee. Defined contribution
-
-strategies pay a fixed amount of the total premium for each employee.
+Defined benefit strategies pay a percent of total premium for each employee. Defined contribution strategies pay a fixed amount of the total premium for each employee.
 
 - Both are used to determine contribution strategies for an employee benefit plan.
 - Both help reduce the employee's cost in the employee benefit plan. However, defined contribution may help predict future employer costs by providing an exact amount of subsidy.

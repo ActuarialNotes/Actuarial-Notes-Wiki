@@ -11,14 +11,16 @@ session: Fall
 wiki_link:
   - Concepts/Term+Conversion
   - Concepts/Lapse
-points: 11
+points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:79eb232c35dc743e48d13a7eaf62b2ce5a6fea5d8e58824b709d052dba0d5a48
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6064a4b986070548b2d0fa9b7892626e7e582cd9131ede75f1a9dab7f2c805f1
+  sources:
+    - "ILA101 Questions, Fall 2020 LPM Question 2, p.6-8, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2020 LPM Question 2, p.9-15, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2020f-q2.md
@@ -27,6 +29,8 @@ verification:
 ABC Life Insurance Company has been selling term products in the U.S. since 1970.
 
 Its products have kept pace with the evolution of term products in the market over the years, other than the lack of a conversion option.
+
+*Part (c)(ii) is no longer on this exam and left out.*
 
 ## Part a (2 points)
 
@@ -94,7 +98,7 @@ Candidates did well on part (ii). Credit was awarded if a candidate mentioned pe
 
 Most candidates did well on part (iii), but only few candidates discussed the disadvantage from the profitability tracking / experience study perspective.
 
-## Part c (5 points)
+## Part c (3 points)
 
 ABC's Pricing Actuary has proposed the following assumptions to price the conversion option of its 10-year term product. ABC uses the same mortality rates for term and permanent life business.
 
@@ -113,78 +117,53 @@ Converted face amount = initial face amount = 500,000
 |---|---|
 | $q_{[50]+1}$ | 0.0014 |
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-1.png)
+$$\sum_{t=0}^{\infty} {}_tp'_{[50]+1} \cdot q_{[50]+1+t} = 0.81$$
 
-t$p_{[x]+s}$, $q_{[x]+s}$ denote survivorship and mortality for ABC's base mortality assumptions (prior to the conversion offering) tpʹ${}_{[x]+s}$ denotes survivorship of a converted policy
+$$\sum_{t=0}^{\infty} {}_tp'_{[50]+2} \cdot q_{[50]+2+t} = 0.79$$
+
+${}_tp_{[x]+s}$, $q_{[x]+s}$ denote survivorship and mortality for ABC's base mortality assumptions (prior to the conversion offering)
+
+${}_tp'_{[x]+s}$ denotes survivorship of a converted policy
 
 (i) (LO 2b) (3 points) Calculate the expected conversion cost of this policy for conversions in the first 2 durations using ABC's proposed conversion assumptions. Show all work, including writing out relevant formulas used in any calculations.
 
 ### Explanation
 
-| | |
-|---|---|
-| Conversion Rate: | 6% at the end of each year in years 1 to 10 |
-| Post - Conversion Mortality: | 120% of ABC's current point-in-scale mortality rates for all conversions in durations 1-10 |
-| Lapse rate: | 0% in all years |
-| Interest rate: | 0% in all years |
-
-Additionally, you are given the following for a policy issued at age 50:
-
-Converted face amount = initial face amount = 500,000
-
-| $q_{[50]}$ | 0.0011 |
-|---|---|
-| $q_{[50]+1}$ | 0.0014 |
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-2.png)
-
-t$p_{[x]+s}$, $q_{[x]+s}$ denote survivorship and mortality for ABC's base mortality assumptions (prior to the conversion offering) tpʹ${}_{[x]+s}$ denotes survivorship of a converted policy
-
-(i)
-
 (i) where:
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-3.png)
+$K_{(50,r)}$ = PV of extra mortality cost for age $(50 + r)$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-4.png)
+$q'_{[50]+t}$ = mortality of converted policy $= 1.2 \cdot q_{[50]+t}$
 
 AR = Amount at risk = 500,000
 
-∞
+$$K_{(50,r)} = \sum_{t=0}^{\infty} \{ {}_tp'_{[50]+r} \cdot (q'_{[50]+r+t} - q_{[50]+r+t}) \cdot AR \cdot v \}$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-5.png)
+$$K_{(50,1)} = \sum_{t=0}^{\infty} \{ {}_tp'_{[50]+1} \cdot (1.2 \cdot q_{[50]+1+t} - q_{[50]+1+t}) \cdot AR \cdot v \}$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-6.png)
+$$K_{(50,1)} = \sum_{t=0}^{\infty} \{ {}_tp'_{[50]+1} \cdot (0.2 \cdot q_{[50]+1+t}) \cdot AR \cdot v \}$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-7.png)
+$$K_{(50,1)} = \sum_{t=0}^{\infty} \{ 0.2 \cdot {}_tp'_{[50]+1} \cdot q_{[50]+1+t} \cdot AR \cdot v \}$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-8.png)
+$$K_{(50,1)} = (0.2 \cdot 0.81 \cdot 500{,}000 \cdot 1) = 81{,}000$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-9.png)
+$$K_{(50,2)} = (0.2 \cdot 0.79 \cdot 500{,}000 \cdot 1) = 79{,}000$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-10.png)
+$A_{(50,r)}$ = PV at age 50 of the extra mortality cost due to conversion effected at the end of policy year $r$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-11.png)
+$$A_{(50,1)} = {}_1p_{[50]} \cdot e \cdot K_{(50,1)} \cdot v$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-12.png)
+${}_1p_{[50]} = 1 - q_{[50]} = 0.9989$ and $e = 6\%$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-13.png)
+$$A_{(50,1)} = 0.9989 \cdot 6\% \cdot 81{,}000 \cdot 1 = 4{,}855$$
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-14.png)
+$$A_{(50,2)} = {}_2p_{[50]} \cdot e \cdot K_{(50,2)} \cdot 1$$
+
+$${}_2p_{[50]} = {}_1p_{[50]} \cdot (1 - e) \cdot (1 - q_{[50]+1}) = 0.9377$$
+
+$$A_{(50,2)} = 0.9377 \cdot 6\% \cdot 79{,}000 \cdot 1 = 4{,}444$$
 
 Conversion cost in the first 2 durations = 4,855 + 4,444 = 9,299
-
-(ii) 1. Conversion rate:
-
-- 6% is high for conversion rate. SOA study showed \~1% for duration 1-9. ABC should lower the conversion rate in duration 1-
-
-9.
-
-- Conversion rate should vary by duration. Usually highest in the last year of conversion period due to premiums are generally less expensive than permanent product. ABC should revise the conversion rate assumption to have a spike in duration 10.
-
-2. Post conversion mortality assumption:
-
-- According to SOA study, mortality deterioration multiplier should vary by duration at conversion due to anti-selection at the end of the level term period. ABC should use a higher mortality multiple for late converters. Also based on the study, the mortality rate should slowly reduce following the spike at conversion.
 
 ### Examiner Report
 

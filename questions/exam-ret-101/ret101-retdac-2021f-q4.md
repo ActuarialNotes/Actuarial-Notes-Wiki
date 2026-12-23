@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3161f3cc6bc5773dd8aa140794b8230ee8f92d01dd7616befa4020fc055dfa89
+  content_hash: sha256:187f772273f1447062ad1a4b40abfb71d3eceb398b77f478341de0359c695c2f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -170,9 +170,7 @@ Service Cost as Percentage of Base Pay for Average Participant =
 
 18.97%
 
-Lump Sum Value of DC Plan at Age 60: 255,000
-
-can use goal seek to set value in Cell AG46 to value in cell AE29 by changing AG31
+Lump Sum Value of DC Plan at Age 60: 255,000 can use goal seek to set value in Cell AG46 to value in cell AE29 by changing AG31
 
 The Required level DC Contribution Per Year to Make Participants Whole in the DB Plan is 18.25% Per Year.
 

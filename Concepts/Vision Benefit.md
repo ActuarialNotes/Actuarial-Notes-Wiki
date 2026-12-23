@@ -1,11 +1,15 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6a64ebe494254c34b83df014cecd6ea9d15a1f29b1a5e0a4936f45af0fd09262
-  sources: []
+  sources:
+    - "MetLife Federal Vision Plan 2027 FEDVIP brochure (OPM), sections 3-7, sha256:ea00fe45d5a28d2a8e485aa74bca99bb91c5afda808472f7629e68d29a7a33ae — https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-12.pdf"
+    - "SOA, GH 101 Curated Past Exam Solutions, PDF p.134, sha256:93bceb9a7eb1200c5237bcffeb38e279af049d1f48f2c31d6557cb861815edbc — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf"
+    - "45 CFR 146.145(b)(3), limited excepted benefits, sha256:df064351c428a9ed846ebcc9b63c09dcce72e53d657626d6828bd873a3a832df — https://www.law.cornell.edu/cfr/text/45/146.145"
+    - "42 USC 18022(b)(1)(J), pediatric oral and vision care, sha256:4a322609875dfa988bf2364120059f8b82dc8c1e765a84131977a1b9d685b8ad — https://www.law.cornell.edu/uscode/text/42/18022"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Vision Benefit.md

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d4ff64119176ebe9ec51153d7f2d17450a174e5642981d36f3642a410f7c3df1
+  content_hash: sha256:215326d822b91c01892e97e47752dc84229cd2edd09cb2556240a173fffa3f9b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,9 +46,7 @@ Show that the Gamma of the European call is:
 
 ## Part b
 
-Prove that the Gamma of a European call is equal to the Gamma of an otherwise
-
-equivalent European put.
+Prove that the Gamma of a European call is equal to the Gamma of an otherwise equivalent European put.
 
 ### Explanation
 

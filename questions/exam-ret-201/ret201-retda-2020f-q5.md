@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f5df93d7e41dd4648e55269efac7d80f243fd3aa61b0e7437ecaa79aef114084
+  content_hash: sha256:9c9788cefdf76c64dfb87d5765dc2c968ac4b7e3483b0ae4110a9e330fc9bf60
   sources: []
   open_findings: 0
   open_critical: 0
@@ -81,9 +81,7 @@ Market Value Equity = Market Value Fixed Income = 50% x Total Assets
 
 \$850,000
 
-A 0.65% decrease in interest rates implies both fixed income portion of assets
-
-and liabilities will increase in value.
+A 0.65% decrease in interest rates implies both fixed income portion of assets and liabilities will increase in value.
 
 Increase in fixed income assets = (1 + Asset Duration) ^ change in interest rate
 

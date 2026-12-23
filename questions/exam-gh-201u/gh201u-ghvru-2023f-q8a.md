@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e2e2fff3d8b4320ee0aa30f9fb999965d8e6c40d2d416541820abe42f4f3f5e2
+  content_hash: sha256:61890afdd7e655388892e3bc7cdd92daeb2eddb4fd90d8c64689d975f6218f47
   sources: []
   open_findings: 0
   open_critical: 0
@@ -72,9 +72,7 @@ Assessment: Likely – could be too similar to an EPO
 
 If Provider Protection – This may violate any-willing-provider laws
 
-If Consumer Protection – This could limit availability & accessibility. Additionally, quality is
-
-difficult to measure and there may be laws about this.
+If Consumer Protection – This could limit availability & accessibility. Additionally, quality is difficult to measure and there may be laws about this.
 
 Our benefit differentials shouldn't be TOO large, maybe 20% at most, between in and out of network benefits.
 

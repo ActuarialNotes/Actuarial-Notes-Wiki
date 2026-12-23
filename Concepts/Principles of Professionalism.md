@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c12c7fd04eba6d2258c845212a0d38cf43ad795643fc107b1169bc4fafd67dce
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:614debce52c61b6d029d9bcb3f5ed16072fac720310da327348b577225165f14
+  sources:
+    - "IAA, PG1 Principles of Professionalism (Oct 2017), sections 2-4, sha256:61c58c4795df9040077e98d4c43f7e9b674ccde793c4668a11b039c0a4df0897 — https://actuaries.org/app/uploads/2025/04/PG1_Principles_Professionalism.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Principles of Professionalism.md
@@ -26,9 +27,9 @@ A **Principle of Professionalism** is a high-level statement of how an actuary s
 > 4. An actuary learns of a complaint about her work and refuses to answer her association's questions.
 >
 > > [!answer]-
-> > - Actuary 1: knowledge and expertise. The actuary lacks the specialist knowledge, and must decline, gain it or work with someone who has it.
+> > - Actuary 1: knowledge and expertise. The actuary is not competent or experienced in this work.
 > > - Actuary 2: values and behaviour. The advice is not independent, because someone else's interest set the assumption.
-> > - Actuary 3: knowledge and expertise. Professional communication includes the assumptions and the limits of the result, not only the number.
+> > - Actuary 3: knowledge and expertise. Professional communication states the assumptions and what the result means, as well as the number.
 > > - Actuary 4: professional accountability. A member must submit to the association's disciplinary process.
 
 ## Knowledge and expertise
@@ -40,7 +41,7 @@ A **Principle of Professionalism** is a high-level statement of how an actuary s
 
 ## Values and behaviour
 
-- **Integrity** is the foundation of good behaviour. It covers honesty with clients, employers and the public.
+- **Integrity** is the foundation of good behaviour. Many associations give it a prominent place in their codes.
 - **Independent advice** is free of undue influence. It applies to an actuary employed by the user of the work as much as to a consultant.
 - **Trust and reputation** take years to build and can be lost quickly, and one actuary's conduct affects the whole profession.
 - **Responsibility to the public** sets a profession apart from a trade. The actuary considers the people affected by the work, even where this conflicts with earning a living.
@@ -51,7 +52,7 @@ Each full member association of the IAA sets entry and qualification standards, 
 
 - Integrity, the public interest and confidentiality.
 - Qualification and competence, and compliance with standards of practice.
-- Taking responsibility for the work, and disclosing the actuary's role.
+- Taking responsibility for the work, and disclosure.
 - Conflicts of interest, and remuneration related to the work.
 - Consulting the previous actuary when taking over an assignment.
 - Submission to the association's discipline.

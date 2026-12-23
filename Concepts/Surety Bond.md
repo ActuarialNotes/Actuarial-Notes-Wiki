@@ -1,11 +1,17 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:00968e8949a70302e37545511e36a22fe6f050bee92710e4486730dfc45b5f0d
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:01a89565b27b7304f306d645bb06a0128a2eee4e64d059c0498aca4127fdca2d
+  sources:
+    - "13 CFR 115.10, Definitions, sha256:80465965b251eba8640fe4732c66dd5569221762b458819b8196e7ea8194fb2f — https://www.law.cornell.edu/cfr/text/13/115.10"
+    - "13 CFR 115.16, Determination of Surety's Loss, sha256:488ad02fd8be797400c74e707f07985cb670d82bd56946fde3860d26feeb844f — https://www.law.cornell.edu/cfr/text/13/115.16"
+    - "40 USC 3131(b), sha256:d615bfc0307c9d1d1d62db289474756511430df229845a8b805dbbc8aa8d69d1 — https://www.law.cornell.edu/uscode/text/40/3131"
+    - "FAR 28.102-1, sha256:1d1432ff9a627c878d25b7b37931ff345ddb470ad78eaf76a120d255f63144eb — https://www.acquisition.gov/far/28.102-1"
+    - "SBA, Surety bonds, sha256:3592549975354a0ae77000ad133e1758591438f1951e824620afc231eafce8bc — https://www.sba.gov/funding-programs/surety-bonds"
+    - "IRMI Insurance Glossary, 'surety bond' (read 2026-12-23), sha256:6471f9f8625f6ae6efe795cd9e0b55fc6302712bcf9fac8beb29e09a05ebf249 — https://www.irmi.com/term/insurance-definitions/surety-bond"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Surety Bond.md
@@ -31,11 +37,9 @@ A **Surety Bond** is a three-party contract in which a surety guarantees to an o
 | --- | --- | --- |
 | Parties | Three | Two |
 | Who is protected | The obligee, not the buyer | The buyer, or people the buyer injures |
-| Expected losses | Few, since the surety accepts only principals it expects to perform | Expected, and priced for |
 | Recovery | From the principal, under an indemnity agreement | None from the insured |
-| What the premium pays for | Mainly the use of the surety's credit and its review of the principal | Mainly expected losses |
 
-The surety underwrites like a lender. It examines the principal's capital or credit, its capacity to do the work and its character.
+Before it issues a bond, the surety examines the principal's capital or credit, its capacity to do the work and its character.
 
 ## Contract bonds
 

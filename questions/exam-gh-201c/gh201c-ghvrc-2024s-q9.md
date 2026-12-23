@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:166314c99881f321ad98e56dd4467431cb10aec92108bf66e56bcce792bbf402
+  content_hash: sha256:70ffb8c482844502708d8238cb0e183349ad2a730371f5b53c440ab421af2fb8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -101,9 +101,7 @@ LEARNING OBJECTIVE 3 AND 4 (4 points) Describe how the costs of the services in 
 
 State any assumptions made.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question
+The Excel spreadsheet has additional data and information applicable to this question
 
 ### Explanation
 

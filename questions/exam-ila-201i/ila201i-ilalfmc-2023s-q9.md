@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e878f4bef3b141e009e9d7c14c811bb1397bfaa8b37aaf8728c338afd677e0f5
+  content_hash: sha256:2b4509184ede75ef74bf88d6f33c95f7c42b46c51f059fa1765b11114b03d82c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -95,9 +95,7 @@ This part of the question tested candidates' understanding of fair value of insu
 
 ## Part c (4 points)
 
-You are provided with the following cash flow information for a group of
-
-contracts at the transition date (time period 0):
+You are provided with the following cash flow information for a group of contracts at the transition date (time period 0):
 
 | Time period | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|

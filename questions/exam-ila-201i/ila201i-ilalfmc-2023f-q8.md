@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19781d1e8b481091b16be195f9a40b7ee27b1987690604c9f5062e70ede3e317
+  content_hash: sha256:46d1af0c05048886e84fbe79bf24ea7eb4c6116907cd0074abef695f06c8da00
   sources: []
   open_findings: 0
   open_critical: 0
@@ -152,9 +152,7 @@ ABC will have to adjust their available capital to account for ceded liabilities
 
 This question tested the candidates' knowledge of the methods, approaches and tools of financial management.
 
-Candidates generally did well on this part of the question and were able to
-
-critique each approach while providing rationale. Most candidates were able to critique whether the approach is correct/incorrect and provide rationale of supporting such. To receive full credit, candidates must provide rationale to support their assessment of whether an approach is correct or incorrect.
+Candidates generally did well on this part of the question and were able to critique each approach while providing rationale. Most candidates were able to critique whether the approach is correct/incorrect and provide rationale of supporting such. To receive full credit, candidates must provide rationale to support their assessment of whether an approach is correct or incorrect.
 
 Most candidates were able to demonstrate their understanding of the LICAT mortality capital calculation by determining the mortality capital for the life block and annuity block separately; and received partial credit. However, many candidates were not able to determine and calculate the aggregate capital, diversification credit and final mortality buffer for the combined block.
 

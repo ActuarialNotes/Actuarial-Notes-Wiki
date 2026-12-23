@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:01fa8d31657715317add2c3dd42412f76bbccca80e303b812b22676ff1d7ed4e
+  content_hash: sha256:33d2ad43cc7a87ee35dbce0dba94593f318393290fae2bd19d273508b980854e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -123,9 +123,7 @@ List and describe considerations of short term and long term reserves not identi
 Short Term Considerations
 
 - Controls and Reconciliation – Ensure the data being used by the actuary reconciles and is consistent with the data and reporting practices used by the accounting department.
-- External Influences – Environmental influences like epidemics,
-
-governmental mandates, new laws.
+- External Influences – Environmental influences like epidemics, governmental mandates, new laws.
 
 Long Term Considerations
 

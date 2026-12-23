@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7742f0c9ef556cd6ce12beef5b37287ead3c0323c241200c350b03a5ed70e7f5
+  content_hash: sha256:46be787be86e9884bd7055a38871ca3f01180caced2d88a69d4c85517fc51a4a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -86,9 +86,7 @@ liability gain associated with curtailment = ABO – PBO =
 
 -\$100,000,000
 
-determine curtailment gain: to extent gain from curtailment exceeds the unrecog (g)/l,
-
-recognize as a gain.  0 if there is still unrecognized loss after freeze
+determine curtailment gain: to extent gain from curtailment exceeds the unrecog (g)/l, recognize as a gain.  0 if there is still unrecognized loss after freeze
 
 \$0
 

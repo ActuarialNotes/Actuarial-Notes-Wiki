@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:43d9e7f6aa7d3ff7eeeafd7fbc9e8256812a0c4b0dda59f4bec4a90e8b348ea6
+  content_hash: sha256:da426604e2967df8068ab883e89a8a19858cc7d721ab34f287a397feea5d0d36
   sources: []
   open_findings: 0
   open_critical: 0
@@ -51,9 +51,7 @@ higher than implied and sell if lower)
 
 Cons of hedging with implied volatility:
 
-- You don't know how much money you will make, only that it is positive. The present
-
-value of the total profit at expiration is path dependent
+- You don't know how much money you will make, only that it is positive. The present value of the total profit at expiration is path dependent
 
 Pros of hedging with actual/realized volatility:
 
@@ -61,13 +59,9 @@ Pros of hedging with actual/realized volatility:
 
 Cons of hedging with actual/realized volatility:
 
-- Subject to profit and loss fluctuations during the life of the option, which can be less
+- Subject to profit and loss fluctuations during the life of the option, which can be less appealing from a local risk management perspective
 
-appealing from a local risk management perspective
-
-- Unlikely to be totally confident in your volatility forecast (the number put into the
-
-delta formula)
+- Unlikely to be totally confident in your volatility forecast (the number put into the delta formula)
 
 ### Examiner Report
 

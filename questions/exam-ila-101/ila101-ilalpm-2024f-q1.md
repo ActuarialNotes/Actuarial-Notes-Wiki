@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Non-Guaranteed+Element
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:36ab84280812aac082fdbcd95d62fc016f78cafb1d48017b38804fa9e6a7f718
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:032bbd6fbec1e6bd474cd49f2398817c8196c651245d49f43503622e3a64416a
+  sources:
+    - "ILA101 Questions, Fall 2024 LPM Question 1, p.149-153, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2024 LPM Question 1, p.274-278, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2024f-q1.md
@@ -28,8 +30,10 @@ You are an actuary at JET Life, a Canadian life insurance company. You have prep
 
 **Policy Information:**
 
-| Product Prepared for Policy Number | ExcelLife 2021 Jane Doe 12345EX |
+| Product | ExcelLife 2021 |
 |---|---|
+| Prepared for | Jane Doe |
+| Policy Number | 12345EX |
 | Issue Age | 40 |
 | Class | Female, Standard Non-Smoker |
 | Issue Date | 1/1/2022 |
@@ -53,7 +57,7 @@ You are an actuary at JET Life, a Canadian life insurance company. You have prep
 
 **Illustration Scenarios (in thousands):**
 
-| Policy Year | Age | Primary Scenario Cash Surrender Value | Annual Dividend | Second Scenario Cash Surrender Value | Annual Dividend |
+| Policy Year | Age | Primary Scenario: Cash Surrender Value | Primary Scenario: Annual Dividend | Second Scenario: Cash Surrender Value | Second Scenario: Annual Dividend |
 |---|---|---|---|---|---|
 | 1 | 40 | 0.10 | 0.10 | 0.20 | 0.20 |
 | 2 | 41 | 0.25 | 0.15 | 0.51 | 0.30 |
@@ -61,8 +65,7 @@ You are an actuary at JET Life, a Canadian life insurance company. You have prep
 | ... | | | | | |
 | 25 | 64 | 22.95 | 1.50 | 45.89 | 3.00 |
 | 26 | 65 | 25.33 | 1.70 | 50.67 | 3.40 |
-
-27 66 28.01 2.00 56.19 4.00
+| 27 | 66 | 28.01 | 2.00 | 56.19 | 4.00 |
 
 ## Part a (3 points)
 
@@ -76,18 +79,18 @@ Identify two missing or incomplete elements of each of the following sections of
 
 ### Explanation
 
-(i) .
+(i)
 
 - The product name should avoid company-specific or product-specific terminology that does not clearly indicate the nature of the product. A consumer-friendly description should accompany the terminology. The product appears to be paid up at age 65 but is not stated in the description.
 - Since the illustration states that the policy has a loan balance, the current policy loan value should be disclosed.
 
-(ii) .
+(ii)
 
 - The illustration does not specify which values are guaranteed vs non-guaranteed which is required in an illustration.
 - CSV should be written out as cash surrender value. All terminology should be evaluated carefully to determine whether it is understandable by a reasonable consumer. If the terminology could be misinterpreted or is not likely to be understood by a reasonable consumer, it should be avoided.
 - An in-force illustration should reflect the current status of the policy. This illustration shows scenario values since inception of the policy instead of actual current cash value and dividend accumulations.
 
-(iii) .
+(iii)
 
 - An illustration should include at least two scenarios. One of these scenarios, the primary scenario, should be drawn from an identified range of scenarios that the insurer judges as reasonable. The second scenario should be less favorable than that primary scenario.
 - The illustration does not outline the key assumptions used within the scenarios as required.
@@ -112,13 +115,15 @@ D. The scenarios shown in this illustration are consistent with those developed 
 
 ### Explanation
 
-(A).
+(A)
 
 - Illustrations are not meant to be predictive. The assessment that actual values of non-guaranteed elements may be higher than illustrated is not appropriate in an illustration.
 
-(B).
+(B)
 
-- The statement accurately states that dividends are a non-guaranteed element. (C).
+- The statement accurately states that dividends are a non-guaranteed element.
+
+(C)
 - The illustration should indicate whether there is a minimum guaranteed rate and, if there is, what that minimum is or if a formula exists for determining the rate.
 
 (D)
@@ -141,14 +146,16 @@ Contrast how the following elements of an illustration differ between Canada and
 
 ### Explanation
 
-(i) .
+(i)
 
 - In the US, an illustration actuary must be appointed in writing, and the actuary must meet the qualifications described in the Qualification Standards for Actuaries Issuing Statements of Actuarial Opinion in the US.
-- Canada does not require appointment of an illustration actuary. (ii).
+- Canada does not require appointment of an illustration actuary.
+
+(ii)
 - In the US, the illustrated scale must be no more favorable than the currently payable scale or the disciplined current scale at any duration.
 - In Canada, at least two scenarios of non-guaranteed amounts should be displayed. One of these scenarios, the primary scenario, should be drawn from an identified range of scenarios that the insurer judges as reasonable. The second scenario should be less favorable than that primary scenario. Other scenarios are optional.
 
-(iii) .
+(iii)
 
 - In the US, assumptions should be based on actual experience when available or other reasonable and appropriate experience from similar business. ASOP 24 specifies that no improvement in assumptions may be assumed beyond the effective date of the illustration.
 - In Canada, the assumptions may be set as the insurer judges reasonable and should be disclosed in the illustration.

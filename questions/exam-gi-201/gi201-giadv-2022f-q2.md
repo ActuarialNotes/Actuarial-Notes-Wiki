@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Financial+Economics
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e2c2306e1cde9a667768d5b3e337def2b16728fe2d00d603f8acbbccdac1caf7
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:59c58955029c5b7846f02d0317b9548ef980a3b396f92cbd2ad7411c8dccdfb7
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIADV, 2022f, Q2, p. 47, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIADV, 2022f, Q2, p. 78, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-giadv-2022f-q2.md
@@ -84,16 +86,8 @@ UPM = -k × risk-free rate + UW beta × (expected return on the market portfolio
 
 Calculate the UPM accounting for taxes.
 
-**Old GFREU to New GI 201**
-
-**Spring 2025 Exam Mapping to new LOs**
-
-**GI 201**
-
 ### Explanation
 
 Average tax rate on investment income (TA) equals 16% which is the sum, over the asset types, percentage of assets in the asset type times the tax rate for the asset type.
 
-UPM = -k × risk-free rate × (1 - TA) / (1 - tax rate on underwriting income) + underwriting beta ×
-
-(expected return on the market portfolio - risk-free rate) + (1 / ratio of premium to owner's equity) × risk-free rate × TA / (1 - tax rate on underwriting income) = -0.89%.
+UPM = -k × risk-free rate × (1 - TA) / (1 - tax rate on underwriting income) + underwriting beta × (expected return on the market portfolio - risk-free rate) + (1 / ratio of premium to owner's equity) × risk-free rate × TA / (1 - tax rate on underwriting income) = -0.89%.

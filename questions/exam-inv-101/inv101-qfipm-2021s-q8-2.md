@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f750223e9cb401db8ace2e7da01c1b1b66310038e375e685a45de51e1349ee1c
+  content_hash: sha256:d7741324d15a9108b45cb13f76aab25f2864468463cff54b2d3711439be5e8fb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -110,9 +110,7 @@ Describe stress testing for credit risk and how it can complement quantitative r
 
 Stress-testing:
 
--evaluating economic consequences of unexpected but plausible
-
-events
+-evaluating economic consequences of unexpected but plausible events
 
 -allow for looking at extreme and hypothetical events
 
@@ -126,9 +124,7 @@ Value-At-Risk:
 
 -capture data across economic cycles
 
--may fail to account and evaluate event in the tail of the distribution,
-
-which stress testing can
+-may fail to account and evaluate event in the tail of the distribution, which stress testing can
 
 -VAR adds a probability dimension to the mark to market concept
 
@@ -148,13 +144,9 @@ Level 1: Basic CPM
 
 -Aggregation : measuring accumulation of risk for each counterparty
 
--Reporting : frequent and regular update on the content of the
+-Reporting : frequent and regular update on the content of the portfolio
 
-portfolio
-
--Credit limit : Define and implement the absolute amount of exposure
-
-the firm wants to take.
+-Credit limit : Define and implement the absolute amount of exposure the firm wants to take.
 
 -Surveillance : monitoring the performance
 
@@ -164,17 +156,11 @@ Level 2 : intermediate CPM
 
 -Capital: quantification of the required capital at the firm's level -Allocation of capital and profitability at transaction level
 
--Stress testing : evaluation economic consequences of unexpected
+-Stress testing : evaluation economic consequences of unexpected events
 
-events
+-hedging strategy: managing the risk of unwelcomed risk by buying protection or any other transaction that reduced consequences from those risk (definition of hedging)
 
--hedging strategy: managing the risk of unwelcomed risk by buying
-
-protection or any other transaction that reduced consequences from those risk (definition of hedging)
-
--rebalancing :optimize the allocation of capital by updating the
-
-composition of the portfolio.
+-rebalancing :optimize the allocation of capital by updating the composition of the portfolio.
 
 ### Examiner Report
 

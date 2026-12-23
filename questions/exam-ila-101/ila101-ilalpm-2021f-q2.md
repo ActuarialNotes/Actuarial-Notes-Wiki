@@ -11,14 +11,16 @@ session: Fall
 wiki_link:
   - Concepts/Premium+Persistency
   - Concepts/Underwriting
-points: 6
+points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3cb1863cc783dc73182799684f91c52eb5a5e668d57e9f34aa536f3f877c509a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6bf852a79e29fbed48f2802baacb07f4fbf7ae3c860df78c436f5b96022cc6f2
+  sources:
+    - "ILA101 Questions, Fall 2021 LPM Question 2, p.46-49, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2021 LPM Question 2, p.89-94, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021f-q2.md
@@ -36,7 +38,7 @@ Your company sells Universal Life insurance with the following features:
 - Current credited interest rate of 3%
 - No riders are available
 
-*Part (c) is no longer on this exam and left out.*
+*Parts (a)B and (c)(i) are no longer on this exam and left out.*
 
 ## Part a (4 points)
 
@@ -46,15 +48,9 @@ A. (LO 3a) Accelerated underwriting will make it easier to sell our product beca
 
 C. (LO 3a) Premium financing is a low risk way to expand availability of insurance to older individuals, provided that adequate medical underwriting is performed.
 
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
-
 ### Explanation
 
-C. (LO 3a) Premium financing is a low risk way to expand availability of insurance to older individuals, provided that adequate medical underwriting is performed.
-
 A. This is not entirely true/partially correct/partially true. Accelerated underwriting will introduce a simplified sales process. However, accelerated underwriting may misclassify risks compared to full medical underwriting at various steps such as predicting smokers, or the risk scoring model which could lead to "mortality slippage" which could result in a somewhat more expensive product. Additionally, there is usually a step in the triage process for accelerated underwriting which will result in some applicants getting redirected to traditional medical underwriting.
-
-B. This is not true/incorrect. It is beneficial for policyholders as they would get higher cash value than life settlement. However, it is not beneficial for issuers/companies. While persistency is likely to be higher, it may be concentrated in business more exposed to mispricing (e.g. older issue age cells) where an aggregate % of industry table might understate old age mortality, or simply because for life settlements, higher persistency directly drives older mortality because of anti-selection (life settlement companies may carefully select policies to make offers on depending on the health of the insured). In addition, minimum premium would be paid to maintain the policy in-force.
 
 C. This is not true/incorrect. If the financial/economic underwriting is inadequate, even if the medical risk is satisfactory, the company could be exposed to risk if the financial goal being sought does not align with what would otherwise be expected based on other information available at the time of underwriting. If the policy is ultimately expected to become stranger-owned life insurance (STOLI), it could lead to a higher prevalence of minimum funding combined with higher than expected persistency; if the product is lapse supported this could become a problem for the insurer.
 
@@ -65,8 +61,6 @@ Candidates generally did well in part a) and part b) but not in part c). Some ca
 Most candidates performed better on parts A and B. For part C, the majority missed economic/financial underwriting. Some candidates failed to critique each statement. Additional credit was given to candidates who managed to correctly critique all parts. No credit was given if candidates did not explicitly conclude "false/incorrect" for part B and C.
 
 ## Part b (2 points)
-
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
 
 The proposed pricing assumption for premium persistency is to use weighted average factors across two assumed funding patterns:
 
@@ -86,3 +80,24 @@ The proposed pricing assumption for premium persistency is to use weighted avera
 ### Examiner Report
 
 Candidates generally did well in part i) but some candidates suggested sensitivity tests on interest rate or mortality assumption instead of the mix of funding pattern. No credit was given in this case.
+
+## Part c (4 points)
+
+The portfolio investment returns are expected to decrease; consequently a commensurate reduction in the credited interest rate is being considered.
+
+(ii) (LO 2b) Recommend two ways to incorporate dynamic assumptions into a pricing model to more accurately capture the impact of the interest rate environment.
+
+### Explanation
+
+(ii) Two of the following examples of dynamic assumptions earned full credit:
+
+- Dynamic lapse assumption: as interest rates are expected to rise and fall, the lapse rate of policies might move up or down depending on the company's general account performance in relation to what current and guaranteed rates other companies might offer
+- Partial withdraw/surrender: premium withdraw behavior is also lined to external interest rate environment. Policyholder behavior would vary in relation to a raising/dropping interest rate environment.
+- Premium adjustment/funding: In a declining interest rate environment, depending on how well informed the insurer or agent keeps their policyholders (e.g. inforce illustrations), policyholders may increase their premiums to achieve the original financial objective illustrated at issue.
+- Dump-in activities: portfolio crediting may encourage dump ins, and accelerate the erosion of the portfolio rate in a declining/stagnant interest rate environment - take into consideration increased weighing of "new money"
+- No lapse guaranteed cliff: depending on interest rates at the time the NLG expires at year 10, there might be a spike in lapses or an increase in funding to the extent the guarantee was keeping policies in force or depending on how favorable the inforce illustration looks at the time in relation to other options the policyholder has
+- Policy loan utilization: a dynamic policy loan utilization assumption would capture the impact of interest rate more accurately by incorporating interest rate movement into the policy loan assumption .
+
+### Examiner Report
+
+Some candidates failed to identify the key difference between raising COIs and reducing the crediting rate in part i). Most candidates were able to recommend dynamic lapse assumptions in part ii) but some struggled to successfully identify a second dynamic assumption. Some candidates suggested stochastic modelling or scenario testing instead of specific assumptions. No credit was given in this case.

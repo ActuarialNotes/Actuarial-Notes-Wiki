@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Internal+Rate+of+Return
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8f0f4104b4f89e9af3fb2cfbc958603a8c193e43916626f5340fb19062634188
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6c0812482ec28194fa857dceaea4cdba05489e5e2f5c5ba25fa0853c05dfff28
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIADV, 2021s, Q2, p. 44, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIADV, 2021s, Q2, pp. 73-74, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-giadv-2021s-q2.md
@@ -59,6 +61,8 @@ Calculate the premium for this policy.
 
 ### Explanation
 
+In this solution, the following abbreviations are used:
+
 - PV = present value
 - L = losses
 - E = expenses
@@ -81,10 +85,6 @@ PV(TII) = (C + P – E – (0.4)L / 4)(0.034)(0.25) / 1.034 = 0.0082P + 0.4439
 P = 108.3174 + 0.25P
 
 → P = 144.42
-
-### Examiner Report
-
-In this solution, the following abbreviations are used:
 
 ## Part c (0.5 points)
 

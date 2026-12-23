@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:650d7ee396f3442d8b00e93ddc3667acd803f741badbb59b8f74a1abb87e6750
+  content_hash: sha256:da054eacfb7c59d522dce2497c36a64c29a31b60f808a1a7efc6fc9cb5b542a7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,21 +74,13 @@ List and describe four challenges in applying credibility in LTD.
 
 ### Explanation
 
-Regulations – states may have prescribed credibility rules that conflict with industry standards and
+Regulations – states may have prescribed credibility rules that conflict with industry standards and may be more challenging to calculate or achieve full credibility
 
-may be more challenging to calculate or achieve full credibility
+Non-Independence of claims – Since claims are somewhat dependent, it increases the threshold needed for full credibility and makes it more challenging to estimate the parameters
 
-Non-Independence of claims – Since claims are somewhat dependent, it increases the threshold
+Outlier claims – outliers can be challenging to identify if not fully materialized and lower the credibility
 
-needed for full credibility and makes it more challenging to estimate the parameters
-
-Outlier claims – outliers can be challenging to identify if not fully materialized and lower the
-
-credibility
-
-Competitive pricing pressures – insurers in competitive markets sometimes have to choose between
-
-relying on the credibility formula or producing a more competitive rate to get the business.
+Competitive pricing pressures – insurers in competitive markets sometimes have to choose between relying on the credibility formula or producing a more competitive rate to get the business.
 
 ### Examiner Report
 

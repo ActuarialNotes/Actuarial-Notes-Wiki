@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ce4adce0bce4a41882bfabd4113d6c8be747b6cfb7f8d8f25ccb6660a41580d9
+  content_hash: sha256:d552f0b6864b08e66d12fb02edaad163d454e861d31d8ab6ddefabe150a49fac
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,9 +30,7 @@ verification:
 
 **Each question should be answered independently.**
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 You are a consulting actuary. Your client, Another Day, has asked you to review its benefit and retirement programs. Another Day is interested in learning more about government programs and how private insurance plans work within the framework of social programs in Canada.
 
@@ -153,9 +151,7 @@ Candidates did either very well or very poor on this part. Candidates either kne
 
 Explain two possible reasons for Ella's rejection for CPP disability benefits. Justify your answer.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

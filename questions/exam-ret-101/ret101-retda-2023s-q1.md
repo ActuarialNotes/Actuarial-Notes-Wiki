@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b738433a7902b82b96b7f4617876fc0c073a93e83b5443fc537a78ee367d5e79
+  content_hash: sha256:9c9723412a736093b15fd7af688eff5d0aa8a3e5ee9cf5ae240ab27a747073a5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,45 +46,27 @@ Compare and contrast three risks faced by both participants.
 
 **Investment risk**
 
-- Since employer is responsible for making investment decisions, no investment risk for either
+- Since employer is responsible for making investment decisions, no investment risk for either participant for the DB plan. For the DC plan, employer provides participants with a range of investment options. Participants are responsible for allocating their funds and individually bear investment risks; they will have less money to provide income in retirement if make poor investment decisions or if investments do not perform as well as expected.
 
-participant for the DB plan. For the DC plan, employer provides participants with a range of investment options. Participants are responsible for allocating their funds and individually bear investment risks; they will have less money to provide income in retirement if make poor investment decisions or if investments do not perform as well as expected.
+- Participant A might not be investment savvy given their age and may make poor investment such as high stock allocation. Unfavorable event (e.g., sharp drop in stock market) is particular concern for Participant A because he lacks enough years before retirement to recoup losses.
 
-- Participant A might not be investment savvy given their age and may make poor investment
-
-such as high stock allocation. Unfavorable event (e.g., sharp drop in stock market) is particular concern for Participant A because he lacks enough years before retirement to recoup losses.
-
-- Participant B bears the investment risk for a longer time and may gain greater investment
-
-knowledge over time. If he used target-date funds as an investment option, they would automatically shift investments from riskier assets (stocks) to more stable assets (bonds) as he progresses towards retirement and help mitigate his investment risk.
+- Participant B bears the investment risk for a longer time and may gain greater investment knowledge over time. If he used target-date funds as an investment option, they would automatically shift investments from riskier assets (stocks) to more stable assets (bonds) as he progresses towards retirement and help mitigate his investment risk.
 
 **Longevity risk**
 
-- Although lump sum distributions may be allowed, DB plan retirement benefits are
+- Although lump sum distributions may be allowed, DB plan retirement benefits are typically distributed as an annuity. DC plan benefits are typically distributed as a lump sum, and DC plans generally do not offer an annuity payout option. Both participants face longevity risk if DC benefits are taken as a lump sum.
 
-typically distributed as an annuity. DC plan benefits are typically distributed as a lump sum, and DC plans generally do not offer an annuity payout option. Both participants face longevity risk if DC benefits are taken as a lump sum.
+- Longevity risk is contained for Participant A if DB plan benefits are distributed as annuity. However, if DB plan allows lump sum distribution, study shows that there is a higher chance that Participant A might opt to take lump sum from the DB plan and face longevity risk for both retirement benefits.
 
-- Longevity risk is contained for Participant A if DB plan benefits are distributed as
-
-annuity. However, if DB plan allows lump sum distribution, study shows that there is a higher chance that Participant A might opt to take lump sum from the DB plan and face longevity risk for both retirement benefits.
-
-- After taking lump sum from the DC plan, Participant B must decide how to draw down
-
-the account to finance retirement. They may outlive their assets if draw down the benefits too quickly. Conversely, they may unnecessarily reduce consumption and leave more wealth than intended at death if draw down benefits too slowly.
+- After taking lump sum from the DC plan, Participant B must decide how to draw down the account to finance retirement. They may outlive their assets if draw down the benefits too quickly. Conversely, they may unnecessarily reduce consumption and leave more wealth than intended at death if draw down benefits too slowly.
 
 **Inflation risk**
 
-- Risk is minimal for the final pay DB plan (pension may be adjusted to reflect increase in
+- Risk is minimal for the final pay DB plan (pension may be adjusted to reflect increase in cost of living). Participants of the DC plan are subject to inflation risk at both accumulation (career average scheme) and drawdown phase (the extent depends on how benefits are distributed in retirement).
 
-cost of living). Participants of the DC plan are subject to inflation risk at both accumulation (career average scheme) and drawdown phase (the extent depends on how benefits are distributed in retirement).
+- Given DB plan is frozen, Participant A is subject to some inflation risk, as the final average earnings will not reflect his final year of earnings (if work past 60). Less inflation risk at the accumulation phase of the DC plan for Participant A as he is fairly close to retirement.
 
-- Given DB plan is frozen, Participant A is subject to some inflation risk, as the final
-
-average earnings will not reflect his final year of earnings (if work past 60). Less inflation risk at the accumulation phase of the DC plan for Participant A as he is fairly close to retirement.
-
-- In contrast, Participant B's DC plan benefits will be based on average salary over
-
-virtually his entire period of service with Company XYZ (if he works until retirement).
+- In contrast, Participant B's DC plan benefits will be based on average salary over virtually his entire period of service with Company XYZ (if he works until retirement).
 
 ### Examiner Report
 

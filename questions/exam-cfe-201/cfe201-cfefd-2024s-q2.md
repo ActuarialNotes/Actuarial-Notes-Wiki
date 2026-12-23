@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bb2f02e7d7a9a1ecd7f0e2e078e8ce341fdffd77cdde7f1c00df69119b8e11ac
+  content_hash: sha256:d4af4f960af84797e39f363773cd9e8ef4bb31fb3d2938f173d06f5c8429119e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,9 +27,7 @@ Company XYZ has a team of sales professionals who travel to various customers. X
 
 I. Purchase cars for \$35,000 each
 
-II. Reimburse the sales professionals \$0.85 per mile for use of their personal
-
-vehicles
+II. Reimburse the sales professionals \$0.85 per mile for use of their personal vehicles
 
 The company has made the following assumptions:
 

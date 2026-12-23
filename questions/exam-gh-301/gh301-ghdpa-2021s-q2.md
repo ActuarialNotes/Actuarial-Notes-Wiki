@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4a7a1287ae64eb8ea304395b8d6e1827eff2c870aa8b260098f903583d30af73
+  content_hash: sha256:1f4ba86c854a5f03b77b3a3825dd5873a10041961d332fb43af9b5b780c88a20
   sources: []
   open_findings: 0
   open_critical: 0
@@ -165,9 +165,7 @@ B.
 
 ### Explanation
 
-What types of unintended behaviors may occur due to incentives created by the payment model, and
-
-how may they jeopardize anticipated savings?
+What types of unintended behaviors may occur due to incentives created by the payment model, and how may they jeopardize anticipated savings?
 
 What other factors would jeopardize achievement of the forecasted results?
 
@@ -177,9 +175,7 @@ Will the structure and the dimensions of the payment model change over time?
 
 Will there be a phased-in approach?
 
-How will the payment model promote continuous improvement of the service delivery model and
-
-adapt accordingly?
+How will the payment model promote continuous improvement of the service delivery model and adapt accordingly?
 
 How will the proposal impact GHI's utilization, technical, insurance, and performance risks? Does the proposal make financial sense for both parties?
 

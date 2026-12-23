@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e57881370ab25cfb7848e24fcb30c338569fcb97db9d6e961ce96c335855e181
+  content_hash: sha256:78740cf787b46e7e7cde51cc4936c25d5b170e8e4b3cddbc3259da28b2207057
   sources: []
   open_findings: 0
   open_critical: 0
@@ -240,6 +240,4 @@ Explain four alternatives that Royale Health can use to reduce its large group e
 
 ### Examiner Report
 
-Candidates generally did well on this section but more than a few candidates focused on changing
-
-the floor and ceiling loss ratios instead of identifying true alternatives.
+Candidates generally did well on this section but more than a few candidates focused on changing the floor and ceiling loss ratios instead of identifying true alternatives.

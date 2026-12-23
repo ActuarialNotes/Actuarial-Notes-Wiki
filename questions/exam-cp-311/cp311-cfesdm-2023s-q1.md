@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ddb7b0da6104bcc186eee3cfd3a3a804db85d54a904505a3a60f89d5b541b47c
+  content_hash: sha256:65d6154bca319891bd8650cd5e82166d1db3e512e866f5cb05d5ab4166ce42b2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -99,13 +99,9 @@ Candidates in general did well on this question. To receive full marks, candidat
 
 BJA uses Incremental Budgeting. Susan Feather wants to switch to Zero Based Budgeting (ZBB). The following new initiatives are recommended by the department managers.
 
-A – Expand the current IT team and acquire employees with mobile app
+A – Expand the current IT team and acquire employees with mobile app development expertise
 
-development expertise
-
-B – Update employee training courses and increase the frequency of employee
-
-training
+B – Update employee training courses and increase the frequency of employee training
 
 C – Renovate and improve amenities in business lounges in major hubs D – Reduce staff working hours and staffing for short domestic flights
 
@@ -155,23 +151,15 @@ Recommend a relevant decision unit to use during the ZBB Ranking process for eac
 
 Decision units are meaningful elements of each organization must be defined that can be isolated for analysis and decision making. For those organizations with a detailed cost center structure, the decision unit may correspond to the cost center. In some case the cost center manager may wish to identify separately different functions or operations within the cost center if they are significant in size and require separate analysis.
 
-A – Expand the current IT team and acquire employees with mobile app
+A – Expand the current IT team and acquire employees with mobile app development expertise
 
-development expertise
+Relevant decision unit: The IT team at BJA. Cost required to acquire mobile app development expertise (e.g. salary range of an app developer) should be analyzed by the IT department
 
-Relevant decision unit: The IT team at BJA. Cost required to
-
-acquire mobile app development expertise (e.g. salary range of an app developer) should be analyzed by the IT department
-
-B – Update employee training courses and increase the frequency of
-
-employee training
+B – Update employee training courses and increase the frequency of employee training
 
 Relevant decision unit: The human resources department at BJA. The HR team's operational expenses include expenses to develop new training.
 
-C – Renovate and improve amenities in business lounges in major hubs Relevant decision unit: Lounge renovation project team. Since this is a
-
-niche initiative and it's outside of BJA's core operations, there should be a project team dedicated to this objective. They will be responsible to analyze required costs and expected outcomes of lounge improvement for management's decision making
+C – Renovate and improve amenities in business lounges in major hubs Relevant decision unit: Lounge renovation project team. Since this is a niche initiative and it's outside of BJA's core operations, there should be a project team dedicated to this objective. They will be responsible to analyze required costs and expected outcomes of lounge improvement for management's decision making
 
 D – Reduce staff working hours and staffing for short domestic flights
 

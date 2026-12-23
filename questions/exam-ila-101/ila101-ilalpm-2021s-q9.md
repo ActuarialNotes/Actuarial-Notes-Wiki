@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Internal+Rate+of+Return
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f881bd82403e4299ea65f4e2ce82a6c370a6aadc85822fdad55c90f3cc1cfff8
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0ff023b8c788824476f48ef0ba59b32d4c491a2a92c174f4abc6ca9940514372
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 9, p.40-42, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 9, p.74-79, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q9.md
 ---
@@ -57,7 +59,9 @@ Step1. CFs = Semi-Coupon payment = Par Value \*Coupon Rate/2, projecting till ma
 
 Bond 1: 14,000= 700,000\*4%/2, projection from Q2 2021 to Q4 2024
 
-Bond 2: 10,000 = 400,000\*4%/2, projection from Q2 2023 to Q4 2024 Deposit: Deposit made at BOY, immediately invested into a Bond 2
+Bond 2: 10,000 = 400,000\*4%/2, projection from Q2 2023 to Q4 2024
+
+Deposit: Deposit made at BOY, immediately invested into a Bond 2
 
 | Q/Y | t | $\mathrm{CF}_{t}$ | Deposit | $\mathrm{MV}_{t}$ |
 |---|---|---|---|---|
@@ -81,7 +85,7 @@ Additional credit was awarded for properly reflecting the deposit of 400,000.
 
 Step 2.1 – Find MWR ® for each (annual) time period.
 
-$\mathrm{MV}_{t}$ = ($\mathrm{MV}_{t-1}$ +D$\mathrm{eposit}_{t}$)\*(1+R)^2 + $\mathrm{CF}_{t-0.5}$(1+R)+ $\mathrm{CF}_{t}$
+$\mathrm{MV}_{t}$ = ($\mathrm{MV}_{t-1}$ +$\mathrm{Deposit}_{t}$)\*(1+R)^2 + $\mathrm{CF}_{t-0.5}$(1+R)+ $\mathrm{CF}_{t}$
 
 Where t increments semi-annually;
 
@@ -125,11 +129,11 @@ $\mathrm{MV}_{3}$ = 1,455,045= $\mathrm{MV}_{2}$ \*(1+$R_{3}$)^2 + $\mathrm{CF}_
 
 Additional credit was awarded for properly reflecting the deposit at time 2.5
 
-Step 3.1 – determine the return at each period $R_{t}$ = ($\mathrm{MV}_{t}$- $\mathrm{CF}_{t}$)/($\mathrm{MV}_{t-0.5}$ + Deposit
+Step 3.1 – determine the return at each period $R_{t}$ = ($\mathrm{MV}_{t}$- $\mathrm{CF}_{t}$)/($\mathrm{MV}_{t-0.5}$ + $\mathrm{Deposit}_{t-0.5}$) -1, where t increments semi-annually
 
-t-0.5) -1, where t increments semi-annually
+t=0.5, $\mathrm{TWR}_{0.5}$= (889,000-14,000)/1,400,000-1 = -27.50%
 
-t=0.5, $\mathrm{TWR}_{0.5}$= (889,000-14,000)/1,400,000-1 = -27.50% t= 2.5 $\mathrm{TWR}_{2.5}$ = (1,400,950-24,000)/(951,773+400,000)-1 = 1.86%
+t= 2.5, $\mathrm{TWR}_{2.5}$ = (1,400,950-24,000)/(951,773+400,000)-1 = 1.86%
 
 | Q/Y | t | CFs | Deposit | $\mathrm{MV}_{t}$ | $R_{t}$ (semi-annual) |
 |---|---|---|---|---|---|
@@ -153,9 +157,7 @@ t=0.5, $\mathrm{TWR}_{0.5}$= (889,000-14,000)/1,400,000-1 = -27.50% t= 2.5 $\mat
 
 Some candidates did not complete this step. Partial credit was awarded to candidates who made reasonable conclusions based on incorrect calculated numbers above.
 
-MWR (-29.37%) is not a bad approximation to the true TWR (-29.26%). Annual
-
-frequency for MWR is a reasonable frequency and is a positive contributor to being a good approximation. However, the volatile swings in sub-period equity returns contributed to approximation differences.
+MWR (-29.37%) is not a bad approximation to the true TWR (-29.26%). Annual frequency for MWR is a reasonable frequency and is a positive contributor to being a good approximation. However, the volatile swings in sub-period equity returns contributed to approximation differences.
 
 ### Examiner Report
 

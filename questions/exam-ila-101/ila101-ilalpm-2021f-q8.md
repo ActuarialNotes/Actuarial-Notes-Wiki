@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Spot+Rates+and+Forward+Rates
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b607a69d6ba43c91022cc50756d02f7697190e3cbf63f6b0dff5241877782e92
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a4fe427d93acd9037066af62fc6a7636300be5f0a57139017cdc1f286b66cf73
+  sources:
+    - "ILA101 Questions, Fall 2021 LPM Question 8, p.54-56, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2021 LPM Question 8, p.102-107, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021f-q8.md
 ---
@@ -69,8 +71,6 @@ Most candidates did well in this question.
 
 ## Part d (6 points)
 
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
-
 You are given the following information:
 
 | Days to Maturity | Zero Coupon Bond Price |
@@ -80,26 +80,19 @@ You are given the following information:
 | 270 | 0.96525 |
 | 360 | 0.95328 |
 
-(i) (2 points) Calculate the difference between the implied forward rate of a 270-day loan commencing on day 90 and the implied forward rate of a 90- day loan commencing on day 90.
+(i) (2 points) Calculate the difference between the implied forward rate of a 270-day loan commencing on day 90 and the implied forward rate of a 90-day loan commencing on day 90.
 
 (ii) (4 points) Identify a strategy to replicate the cash flows of a 10 million 90-day loan commencing on day 180 using zero coupon bonds.
 
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
-
 ### Explanation
 
-| Days to Maturity | Zero Coupon Bond Price |
-|---|---|
-| 90 | 0.99009 |
-| 180 | 0.97943 |
-| 270 | 0.96525 |
-| 360 | 0.95328 |
+(i) Implied forward rate of 270-day loan commencing on day 90
 
-(i)
+Starting day t=90
 
-(ii)
+Maturity length s=270
 
-(i) Implied forward rate of 270-day loan commencing on day 90 Starting day t=90 Maturity length s=270 Zero Coupon Bond Price
+Zero Coupon Bond Price
 
 P(0, t) = P(0,90) =0.99009
 
@@ -109,7 +102,11 @@ Implied forward rate: $r_{0}$ (t, t+s) = P(0,t)/P(0, t+s) -1
 
 $r_{0}$ (90, 90+270) = P(0,90)/P(0, 360) -1 =0.99009/0.95328-1 = 3.86%
 
-Implied forward rate of 90-day loan commencing on day 90 Starting day t=90 Maturity length s=90
+Implied forward rate of 90-day loan commencing on day 90
+
+Starting day t=90
+
+Maturity length s=90
 
 Zero Coupon Bond Price
 
@@ -123,7 +120,11 @@ $r_{0}$ (90, 90+90) = P(0,90)/P(0, 180) -1 =0.99009/0.97943-1 = 1.088%
 
 Difference = $r_{0}$ (90, 90+270) - $r_{0}$ (90, 90+90) = 3.86% -1.088%=2.77%
 
-(ii) Implied forward rate of 90-day loan commencing on day 180 Starting day t=180 Maturity length s=90
+(ii) Implied forward rate of 90-day loan commencing on day 180
+
+Starting day t=180
+
+Maturity length s=90
 
 Zero Coupon Bond Price
 
@@ -150,7 +151,9 @@ To accomplish this, on day 0,
 
 Price of bond = face amount \* P (0, 180) = \$10M \* 0.97943 =\$9.7943M
 
-- we short sell a \$10.469M zero coupon with maturity at day 270 Price of bond = face amount \* P (0, 270) = \$10.1469M \* 0.96525 =\$9.7943M
+- we short sell a \$10.469M zero coupon with maturity at day 270
+
+Price of bond = face amount \* P (0, 270) = \$10.1469M \* 0.96525 =\$9.7943M
 
 | | Day 0 | Day 180 | Day 270 |
 |---|---|---|---|

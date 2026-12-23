@@ -36,3 +36,14 @@ created: 2026-12-23
 - checks_run: question, tables, numbers, points, answer and commentary compared with the SOA's PDFs and workbook; tables, formulas and pictures compared with the page; printed figures recomputed; concept tags and learning objective
 - sources_checked: SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q8, pp. 64-65, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf; SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q8, pp. 77-78, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf
 - note: The question, tables, points and answer match the SOA's. Any figure the SOA prints was worked again.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:43Z/c8b2
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: each rejoined sentence compared with the SOA's PDF
+- sources_checked: SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q8, pp. 64-65, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf; SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q8, pp. 77-78, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf
+- note: Only blank lines changed since the last check. Each rejoined sentence is one sentence in the SOA's PDF.

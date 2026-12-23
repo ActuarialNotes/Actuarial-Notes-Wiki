@@ -17,7 +17,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6fc4b48a6a9dcbcc8e17c6a3ad6ce85d734988c98b19fe47029cf8c00a50c666
+  content_hash: sha256:7a4b12474e4e860781e2d3e0e65b5eb3dd144e1bdeaef05a05460281ec1aba50
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Spring 2024, Q5, p. 175, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2024, Q5, pp. 234-235, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
@@ -55,9 +55,7 @@ For each account j, the variance is equal to the sum over the events of
 
 $\mathrm{Loss}_{j}$(i$)^{2}$ × p(i) × [1 - p(i)].
 
-For the three accounts combined, the variance is calculated in a similar manner. For each account, the marginal variance is the variance for the three accounts
-
-combined minus the sum of the variance for the other two accounts.
+For the three accounts combined, the variance is calculated in a similar manner. For each account, the marginal variance is the variance for the three accounts combined minus the sum of the variance for the other two accounts.
 
 For each account, the risk load is the marginal variance for the account times λ.
 
@@ -67,9 +65,7 @@ Create a variance-covariance matrix for the three accounts as follows:
 
 For each cell (j, k) in the 3×3 matrix representing account j and account k the value is the sum over events i of $\mathrm{Loss}_{j}$(i) × $\mathrm{Loss}_{k}$(i$)^{2}$ × p(i) × [1 - p(i)].
 
-For each account, the Shapley value is the sum of its variance and the covariances
-
-with the other two accounts (i.e., sum of the account column)
+For each account, the Shapley value is the sum of its variance and the covariances with the other two accounts (i.e., sum of the account column)
 
 For each account, the risk load is the Shapley value for the account times λ.
 
@@ -92,16 +88,10 @@ Demonstrate that the Shapley method is renewal additive.
 
 Calculate the variance for the three accounts combined as follows:
 
-For each event i, the loss, L(i) is the sum of the losses for each account. The variance for the three accounts combined is equal to the sum over the
+For each event i, the loss, L(i) is the sum of the losses for each account. The variance for the three accounts combined is equal to the sum over the events i of Loss(i$)^{2}$ × p(i) × [1 - p(i)].
 
-events i of Loss(i$)^{2}$ × p(i) × [1 - p(i)].
-
-The risk load for the three accounts combined is the variance for the three
-
-accounts combined times λ.
+The risk load for the three accounts combined is the variance for the three accounts combined times λ.
 
 Add the risk load for the three accounts from the Shapley method.
 
-These two risk load amounts should be equal which demonstrates that the Shapley
-
-method is renewal additive.
+These two risk load amounts should be equal which demonstrates that the Shapley method is renewal additive.

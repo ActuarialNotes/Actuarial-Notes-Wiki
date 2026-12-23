@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Experience+Study
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8c9a3bd213239d3f75d11afbfa5673fe463b47f063f8e0701e217f1c4fb338e4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3ed6af6e64a6a05f3cc481fb8ce92952a9e937ce42e36d5f0924c179a19962c8
+  sources:
+    - "ILA101 Questions, Fall 2024 LPM Question 7, p.166-170, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2024 LPM Question 7, p.299-301, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2024f-q7.md
@@ -116,10 +118,6 @@ Candidates had a more difficult time with this section. The main issue was that 
 Sales under the new program have been 20% less than expected. This is mainly due to fewer preferred risk class placements than expected. Early A/E studies reveal preferred classes overall are 110% of A/E mortality whereas the standard and substandard classes are exhibiting 99% A/E. A higher percentage of accidental deaths, anti-selective cancer claims and cardiovascular deaths has occurred than was experienced with the fully underwritten process.
 
 Recommend changes to the accelerated underwriting process to improve preferred risk class placements and improve the mortality A/Es. Justify your answer.
-
-**\*\*END OF EXAMINATION\*\***
-
-**Spring 2025 Exam**
 
 ### Explanation
 

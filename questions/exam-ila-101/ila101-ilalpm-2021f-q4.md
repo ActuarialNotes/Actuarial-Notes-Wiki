@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Term+Life+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1e5e8c55c7b078b7e61be30190cfa94af7269822f3a1d991659d56007efa630e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f1450cbed5f23acea7d32c76b597439331999c92d531fb9c8c45adb9ffaada70
+  sources:
+    - "ILA101 Questions, Fall 2021 LPM Question 4, p.49-52, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2021 LPM Question 4, p.94-99, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021f-q4.md
@@ -27,11 +29,9 @@ verification:
 
 ABC Life has historically sold a variety of Universal Life (UL) products in the US and is currently working on the development of a new Term insurance product.
 
-*Parts (a), (b), (d) are no longer on this exam and left out.*
+*Parts (a), (b), (c)A and (d) are no longer on this exam and left out.*
 
 ## Part c (6 points)
-
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
 
 You received an email from a member of your pricing team regarding the new Term product. Note each comment below is a part of the same email.
 
@@ -43,15 +43,11 @@ C. (LOs 1a, 1b, 2b) The marketing department assured me that the agents selling 
 
 D. (LOs 1a, 1b, 2b) Since we expect high persistency, we should offer a return of premium rider. The return of premium rider makes the product look cheaper, as well.
 
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
-
 E. (LOs 1a, 1b, 2b) We will not need to include the reduction in the lapse assumption within the reserve calculation.
 
 F. (LOs 1a, 1b, 2b) Since the product is not lapse supported, the path of the reserves does not matter and I have therefore excluded it from my analysis.
 
 ### Explanation
-
-A. The statement is not accurate. Actuarial Standard of Practice 24 defines lapse support as one that is not self supporting given defined persistency assumptions in the first 5 years, and assuming 100% persistency thereafter. If the product is still profitable under those conditions, it is not considered lapse supported. In this case the product would be considered lapse supported and non-guaranteed values could NOT be used in the illustration.
 
 B. True – the lower the price of the product the greater the perceived value is likely to be, and thus the lower the probable lapse rate. However, the lower lapse rate will decrease the profitability of the product. The fundamental problem with lapse support is that the higher the assumed lapse rate, the lower the premium, the better the perceived bargain, and the lower the resultant lapse rate.
 

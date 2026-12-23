@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4f56b686809e50fbc6958afe31a8e058343a1abe89f1fbafd19a892c7f900f02
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:18e05c9bfe147a2ac729d4b7ee94e60d69c05d08a89a6f96684f7d5e7c7d7669
+  sources:
+    - "ILA101 Questions, Spring 2022 LPM Question 5, p.69-72, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2022 LPM Question 5, p.131-136, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022s-q5.md
@@ -96,9 +98,7 @@ Present Value of Liabilities = Σ(Cashflow/(1+Spot Rate)^Year)
 
 = 2059.81
 
-Macaulay duration = Σ(Present Value of Liabilities\*Year)/
-
-Σ(Present Value of Liabilities)
+Macaulay duration = Σ(Present Value of Liabilities\*Year)/Σ(Present Value of Liabilities)
 
 = 4167.20/2059.81
 
@@ -106,7 +106,7 @@ Macaulay duration = Σ(Present Value of Liabilities\*Year)/
 
 - Calculate the duration of the asset
 
-| Asset | Maturit y | Yiel d | Present Value of Bond | Present Value of Bond\* Maturity | Durati on |
+| Asset | Maturity | Yield | Present Value of Bond | Present Value of Bond\* Maturity | Duration |
 |---|---|---|---|---|---|
 | 2-yr zero coupon bond with a yield of 7% | 2 | 7% | .873 | 1.746 | 2 |
 | 4-yr zero coupon bond with a yield of 10% | 4 | 10% | .683 | 2.732 | 4 |
@@ -136,8 +136,6 @@ Equation #2: 2.023= A\*2/2059.81 + B\*4/2059.81
 A=2036.02
 
 B=23.79
-
-One year later on 12/31/2022, there was no change to the expected liabilities and the yield curve had a level shift down.
 
 ### Examiner Report
 

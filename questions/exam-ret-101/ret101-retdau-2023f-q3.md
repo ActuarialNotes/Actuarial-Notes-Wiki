@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:38e9acb02e5cfb17b42d4c131fe119cbe5965bf50219d05a00ebcf965f0c152d
+  content_hash: sha256:c2eae04bac59af4cac728f572c90eb54471abd96eda342ff9805c218038de73b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,29 +46,21 @@ Internal Equity
 - Objective is to provide the same level of benefit for all executives
 - Consider designing a supplemental umbrella plan where the qualified plan benefits serve as offsets for the SERP benefit. The total benefit earned by all executives will be based on same formula but the piece from the SERP could be lower for the longer-service executives.
 
-- To appease and retain longer service executives, could provide additional
-
-accruals at a lower rate for service that exceeds some threshold (ex. 25 years). For example, if the target total benefit were achieved at 25 years of service and a 25 year cap were applied in the formula, then executives who have worked longer may not consider this plan equitable or fair
+- To appease and retain longer service executives, could provide additional accruals at a lower rate for service that exceeds some threshold (ex. 25 years). For example, if the target total benefit were achieved at 25 years of service and a 25 year cap were applied in the formula, then executives who have worked longer may not consider this plan equitable or fair
 
 Minimize impact on company financials
 
-- Consider the benefit payment options which will be provided by SERP: for
-
-example, lump sum payouts could lead to volatility and settlement accounting (if in a DB plan)
+- Consider the benefit payment options which will be provided by SERP: for example, lump sum payouts could lead to volatility and settlement accounting (if in a DB plan)
 
 - Consider what pay elements (ex. bonus) will be included in benefit formula:
 
 including bonuses (which could vary widely from year to year) could lead to more volatility
 
-- Consider whether SERP will be a DB, DC, or hybrid plan. A DB design will
-
-create much more volatility in P&L than a DC plan
+- Consider whether SERP will be a DB, DC, or hybrid plan. A DB design will create much more volatility in P&L than a DC plan
 
 75% Income replacement target
 
-- Consider which pay elements will be used to determine "income" and if pay
-
-used for the SERP formula should be the same
+- Consider which pay elements will be used to determine "income" and if pay used for the SERP formula should be the same
 
 - Determine accrual rate/period
 

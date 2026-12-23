@@ -20,7 +20,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fece84cf0ecc37467a21043f3138e5f8ddc2d0e9546f6583ac7f07acafe8e0b7
+  content_hash: sha256:ec3b3ece5fd38a937c9bacba5acd2466d798e98f52df0a1206233e3401cfb365
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.61-68, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
@@ -28,9 +28,7 @@ verification:
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2021s-q6.md
 ---
 
-ABC Life is pursuing a coinsurance agreement with XYZ Re which
-
-includes the following terms:
+ABC Life is pursuing a coinsurance agreement with XYZ Re which includes the following terms:
 
 | Policy Assumptions | |
 |---|---|

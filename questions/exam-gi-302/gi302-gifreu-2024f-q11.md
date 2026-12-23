@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8f182e782f8868e496c8de291f6f6af587d34f232deaeb5a691bbf6bedf858c5
+  content_hash: sha256:ac17d554d27000a9e9a0900d79af3477f254002323ec57e5297cc26d2855cbee
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,13 +46,9 @@ I. Consumers
 
 I. Consumers indirectly influence insurance regulation through filing complaints against insurers with the regulator. Regulators may see a need to change regulations to address complaints.
 
-II. News media indirectly influence insurance regulation through their access to a
+II. News media indirectly influence insurance regulation through their access to a large audience by bringing attention to an insurance industry issue. Negative publicity in the media can put pressure on insurers or regulators to make changes.
 
-large audience by bringing attention to an insurance industry issue. Negative publicity in the media can put pressure on insurers or regulators to make changes.
-
-III. IRES is a regulatory professional association in the United States for market
-
-conduct regulatory personnel. One of its functions is to improve the professionalism of insurance regulators, which, in turn, improves state insurance regulation.
+III. IRES is a regulatory professional association in the United States for market conduct regulatory personnel. One of its functions is to improve the professionalism of insurance regulators, which, in turn, improves state insurance regulation.
 
 IV. Insurance industry trade associations perform services for their members
 

@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:fc0c8e8e9a180377ff8cb29878d4fc7c31dc55f34e944403abdb7a709442e6f6
-  sources: []
+  sources:
+    - "Actuarial Standards Board, ASOP No. 2, sections 1.2, 2.3, 2.4, 3.2 and 3.4, sha256:f478693b0762522003a4e60abe3cade703c28387c7a9b9da6dd042ec72b0560c — https://www.actuarialstandardsboard.org/asops/asop-no-2-nonguaranteed-elements-for-life-insurance-and-annuity-products/"
+    - "SOA Research Institute, Overview of Nonguaranteed Elements, November 2022, pp. 5–15, sha256:dc0ffed493365b83444eca4c642f5db7ccf2a58b664f474f66b0a52b7311be75 — https://www.soa.org/globalassets/assets/files/resources/research-report/2022/overview-nges.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Non-Guaranteed Element.md

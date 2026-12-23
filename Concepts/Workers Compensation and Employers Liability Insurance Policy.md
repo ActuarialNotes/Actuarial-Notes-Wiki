@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a30622fd05348bf8d3caa50e9e461d54d46a07d9465239e3dbca18b2e7b8f2b4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5b311c44344097efd4224b8d76c48cb1dc65711ba27929d09e5e48cbabe2506a
+  sources:
+    - "General Insurance: U.S. Policies and Coverages (SOA study note GI-302, May 2025), section 9, sha256:e710307fdd99bb5b8d1f534597eae47a161787c3052c94806455c5b81a1db61d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-302-study-note-us-policies.pdf"
+    - "WC 00 00 00 C (Ed. 1-15), Workers Compensation and Employers Liability Insurance Policy (North Carolina Rate Bureau copy), sha256:859f3b76b855df640165823d0b23014c8393b22c8fe86c943e81718110794050 — https://webha.ncrb.org/Portals/0/ncrb/workers%20comp%20services/WC%20Endorsements/WC_00_00_00_C.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Workers Compensation and Employers Liability Insurance Policy.md
@@ -100,4 +102,4 @@ The employer must tell the insurer as soon as possible, and must also:
 Endorsements fit the countrywide form to one state's law or one employer's needs. Each is numbered WC xx xx xx. The first pair is where it applies, with 00 for countrywide and a number for each state. The second pair is its type, such as 03 for other coverages and exclusions, 04 for premium and 05 for retrospective premium. The third pair identifies the form.
 
 > [!trap] Looking for a Part One limit on the information page
-> The limits in Item 3.B belong to Part Two alone. Part One pays whatever the compensation law requires, and a serious injury can cost millions.
+> The limits in Item 3.B belong to Part Two alone. Part One has no dollar limit. It pays whatever the compensation law requires.

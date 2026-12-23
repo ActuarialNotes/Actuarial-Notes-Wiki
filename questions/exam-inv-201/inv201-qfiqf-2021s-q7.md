@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d8076f0955950fe5b52fa23c7cef6f67e1abb458c80782329c6ad384170a8305
+  content_hash: sha256:059d0e2d81ea73169dc02f768b1e8a19266f40d4ae56ecdc47c3faf968ecb0fa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,9 +54,7 @@ where $X_{t}$ is a standard Brownian motion and v, a , and σ are positive const
 
 ## Part c
 
-Demonstrate that the interest rate, $r_{t+m}$, follows the same distribution. Hint: Use time
-
-frame (m, t + m) from solution of part (a).
+Demonstrate that the interest rate, $r_{t+m}$, follows the same distribution. Hint: Use time frame (m, t + m) from solution of part (a).
 
 ### Explanation
 

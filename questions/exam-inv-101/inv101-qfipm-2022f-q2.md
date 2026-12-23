@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f402eecfe50a44f3bebf0bc2254e44e9e17598a5546bc4d93a25e7d9ee182137
+  content_hash: sha256:094afbf696c77e003a14c3d8c7e4006619bd708ba4d71329a07363361197f497
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,9 +74,7 @@ Average Index Return = 0.62%
 
 ### Examiner Report
 
-The candidates performed as expected on this section. This question aims to test candidates' knowledge of assessing and interpreting performance attribution metrics for a given asset or portfolio. Many candidates did the correct calculation but got the decimal place wrong. For example, some
-
-candidates calculated Pure Sector Allocation as 0.0818% instead of the correct 8.18%.
+The candidates performed as expected on this section. This question aims to test candidates' knowledge of assessing and interpreting performance attribution metrics for a given asset or portfolio. Many candidates did the correct calculation but got the decimal place wrong. For example, some candidates calculated Pure Sector Allocation as 0.0818% instead of the correct 8.18%.
 
 ## Part c
 

@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f96a4f99e85bd874df8bfade383112a05c1f127b508ad15880690da087b4c762
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:17781c67382ad07a5cd8c4f7e0d7ade48c1c0fca3f115aab9fd75960ea9cf02c
+  sources:
+    - "ILA101 Questions, Fall 2020 LPM Question 9, p.18-20, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2020 LPM Question 9, p.29-34, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2020f-q9.md
@@ -88,13 +90,9 @@ Mortgage-backed security valuation does requires sophisticated modeling. Models 
 
 Statement C)
 
-- Real Estate is an important diversifier as it responds differently than stocks or
+- Real Estate is an important diversifier as it responds differently than stocks or bonds to various market conditions.
 
-bonds to various market conditions.
-
-- Real estate is an illiquid asset, so adding real estate to FAC's strategic
-
-allocation would reduce the overall liquidity of the portfolio.
+- Real estate is an illiquid asset, so adding real estate to FAC's strategic allocation would reduce the overall liquidity of the portfolio.
 
 Sharpe ratio is affected by both the expected return and risk. Since adding real estate improves diversification, the denominator will be smaller, and the Sharpe ratio should increase.
 

@@ -19,7 +19,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f2cd471738b3fd10d7f689a63ac08ddd94e1985743b64e7bf72157274a5d1384
+  content_hash: sha256:2981b800be002fe49052288e6bee7313b31ada29937cf06a77c7f60e97009d3d
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q1, p. 155, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q1, pp. 203-204, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
@@ -93,9 +93,7 @@ Calculate the loss cost rate for the treaty.
 
 ### Explanation
 
-Step 1: Calculate the ELFs for amounts 100,000 and 400,000 for each of J and K
-
-as a × $\mathrm{amount}^{-b}$. We get
+Step 1: Calculate the ELFs for amounts 100,000 and 400,000 for each of J and K as a × $\mathrm{amount}^{-b}$. We get
 
 | Loss Size | J | K |
 |---|---|---|

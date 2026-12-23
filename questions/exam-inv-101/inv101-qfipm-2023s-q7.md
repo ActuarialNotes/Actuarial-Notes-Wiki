@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0be89a81e5215276921dfbb6b41b91734151ee624b72b8f836a3699116eb0e9c
+  content_hash: sha256:d1a1349c1ecca6392baa65560a3f952a9483e212ae3bf8ab7437609b8609760c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,13 +46,9 @@ At the macro level, valuation difference exists with REIT because share prices r
 
 REIT price over NAV varies over time;
 
-REIT share price reflects existing in-place asset and entity-level capital
+REIT share price reflects existing in-place asset and entity-level capital structure;
 
-structure;
-
-REIT price also reflects the future growth opportunities and ability to make positive NPV with acquisitions, development and
-
-dispositions.
+REIT price also reflects the future growth opportunities and ability to make positive NPV with acquisitions, development and dispositions.
 
 ### Examiner Report
 

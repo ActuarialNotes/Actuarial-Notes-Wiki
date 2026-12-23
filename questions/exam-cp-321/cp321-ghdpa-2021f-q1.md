@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:406c4cc95f04a1d05673a9c4c484d3b2fe46be0e94060f3fd0ebd2ded6abd237
+  content_hash: sha256:f6a3f9f2d796cbe58d5115ebda09491d044eac521d79cf8f91556653f291072b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -69,41 +69,25 @@ Describe considerations when allocating expenses for underwriting activities.
 
 Part (i)
 
-Acquisition – expenses related to marketing and selling policies (to both new and existing
+Acquisition – expenses related to marketing and selling policies (to both new and existing customers)
 
-customers)
-
-Administration – expenses related to the insurer's operations; can include billing, collections,
-
-general management, monitoring and reporting
+Administration – expenses related to the insurer's operations; can include billing, collections, general management, monitoring and reporting
 
 Benefits – expenses related to validating eligibility for and paying benefits/claims
 
-Asset/Investment – expenses related to managing the insurer's investment portfolio Overhead – general expenses not included elsewhere; can include executive management, actuarial,
-
-legal, HR, IT, etc.
+Asset/Investment – expenses related to managing the insurer's investment portfolio Overhead – general expenses not included elsewhere; can include executive management, actuarial, legal, HR, IT, etc.
 
 Part (ii)
 
-Acquisition unit measurements can include number of policies issued, number of policy applications,
+Acquisition unit measurements can include number of policies issued, number of policy applications, sales commission, certificates issued, benefit amount, payment amount, or issue premium
 
-sales commission, certificates issued, benefit amount, payment amount, or issue premium
+Administration unit measurements can include number of in-force policies, certificates in force, service commission, premium income, number of billings, number of terminations, number of riders, deposits, and face amounts
 
-Administration unit measurements can include number of in-force policies, certificates in force,
+Benefits unit measurements can include number of claims, benefit amount, number of termination claims paid, policy liability, fund value
 
-service commission, premium income, number of billings, number of terminations, number of riders, deposits, and face amounts
+Asset unit measurements for asset expenses can include market value, acquired value, disposal value, number of policy loans, mortgage payment, and bond interest
 
-Benefits unit measurements can include number of claims, benefit amount, number of termination
-
-claims paid, policy liability, fund value
-
-Asset unit measurements for asset expenses can include market value, acquired value, disposal
-
-value, number of policy loans, mortgage payment, and bond interest
-
-Overhead unit measurements can include number of policies in force, certificates in force, premium
-
-income, fund value, surplus, required capital, employees, percentage of non-overhead expenses
+Overhead unit measurements can include number of policies in force, certificates in force, premium income, fund value, surplus, required capital, employees, percentage of non-overhead expenses
 
 ### Examiner Report
 
@@ -153,19 +137,13 @@ Calculate the required adjustment to premium. Show your work. State your assumpt
 
 Individual disability may be unitized per \$100 of coverage, or per claim paid
 
-Disability expenses are often much higher in the beginning durations, when management of the
+Disability expenses are often much higher in the beginning durations, when management of the claim is intense. Durational adjustments may be considered in unit expense development.
 
-claim is intense. Durational adjustments may be considered in unit expense development.
-
-Disability claims may have additional expense-incurring activities such as rehabilitation,
-
-evidence review, termination/ death, termination review, subrogation, litigation
+Disability claims may have additional expense-incurring activities such as rehabilitation, evidence review, termination/ death, termination review, subrogation, litigation
 
 Disability claims may have re-checks
 
-Disability claim unit expenses could be the sum of expense per initial claims, expense per
-
-payment, expense per adjudication re-check, expense per \$100 of claim, expense per litigated case
+Disability claim unit expenses could be the sum of expense per initial claims, expense per payment, expense per adjudication re-check, expense per \$100 of claim, expense per litigated case
 
 Group health expenses and claims may be priced separately by province or state Group health may have unit expense measured per policy
 
@@ -177,13 +155,9 @@ Group health may have expenses combined to avoid collecting data that is too det
 
 For both, some expenses are incurred at the organizational level, such as corporate overhead For both, expenses can include HR, IT, Legal, and other corporate expenses
 
-For both, allocation of expense methodologies may include transaction-based, activity-based,
+For both, allocation of expense methodologies may include transaction-based, activity-based, time study based, in force based, staff based, or allocated across product lines
 
-time study based, in force based, staff based, or allocated across product lines
-
-For both, the expense study steps for collecting, reviewing, and categorizing data remain the
-
-same
+For both, the expense study steps for collecting, reviewing, and categorizing data remain the same
 
 **Part e:**
 
@@ -195,13 +169,9 @@ Target loss ratio: 70%
 
 Actual loss ratio: 75%
 
-Current expense load: 30% (sum of the administration, claim adjudication, commissions, premium
+Current expense load: 30% (sum of the administration, claim adjudication, commissions, premium taxes, risk and profit)
 
-taxes, risk and profit)
-
-Proposed expense load: 30.8% (sum of the administration, claim adjudication, commissions,
-
-premium taxes, risk and profit)
+Proposed expense load: 30.8% (sum of the administration, claim adjudication, commissions, premium taxes, risk and profit)
 
 Restated target loss ratio assuming the increase in expense load: 1- 30.8% = 69.2%
 

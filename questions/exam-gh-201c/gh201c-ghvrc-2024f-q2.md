@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:20ddffa6fcbe878ff7604c8c7dd195d3244372e1c84c173672fd61a5abaf2498
+  content_hash: sha256:9b7828e03fc8082c3f915403aeef593370b4f95a90511eefe48d154c7ddf0bab
   sources: []
   open_findings: 0
   open_critical: 0
@@ -82,9 +82,7 @@ In the Excel spreadsheet, you are provided with the following information:
 
 Calculate the total STD and LTD benefit costs for each employee at January 1, 2024. State any assumptions and show your work.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question
+The Excel spreadsheet has additional data and information applicable to this question
 
 ### Explanation
 
@@ -124,13 +122,7 @@ Months 6 to 360 · \$1,120,325.24 · this is LTD benefit amount times number of 
 
 Months 25 to 360: \$422,795.52
 
-this is the CPP offset durign the LTD benefit period
-
-while the typical assumption is 24 months (when CPP
-
-disability benefit begins), points are given to any resonable
-
-assumption (with proper justification)
+this is the CPP offset durign the LTD benefit period while the typical assumption is 24 months (when CPP disability benefit begins), points are given to any resonable assumption (with proper justification)
 
 Total amount paid by plan: \$697,529.72
 

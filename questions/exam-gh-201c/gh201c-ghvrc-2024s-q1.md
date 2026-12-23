@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a67bd8a3e820811843a1c6c1cf908054cd4517cdad83f7f6074e278074d09d91
+  content_hash: sha256:8f769266b84760a7256bbf993370b6a8f3327253afa9283242c6e2c1dcbfeb2f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -135,9 +135,7 @@ Candidates generally were able to do well in this question, however, there are c
 
 Recommend which completion ratios to use in your final estimate. Justify your answer.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question
+The Excel spreadsheet has additional data and information applicable to this question
 
 ### Explanation
 

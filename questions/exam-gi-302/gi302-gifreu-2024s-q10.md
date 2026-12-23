@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:daabe68d638351c86bd14f2ca9802d0e4161ad6ae73fb477800158c43f6f279b
+  content_hash: sha256:2b04292791c8d457e7b7927ad3d51fb99fa3f0c8c0d75662605a703ac7a10d58
   sources: []
   open_findings: 0
   open_critical: 0
@@ -106,17 +106,11 @@ Determine which of risks I through IV should be included in the RMAD disclosure.
 
 I. This only applies to companies that are currently subject to a bad faith conduct lawsuit. As such, this risk should be included in the RMAD disclosure only if R-Dan has any open cases against it alleging bad faith conduct.
 
-II. R-Dan's adjustment expenses are material. This risk should be included in
+II. R-Dan's adjustment expenses are material. This risk should be included in the RMAD disclosure only if there is a reasonable possibility that the shift will change the level of expenses relative to claims.
 
-the RMAD disclosure only if there is a reasonable possibility that the shift will change the level of expenses relative to claims.
+III. This risk should not be included in the RMAD disclosure because it is a general condition affecting all insurers.
 
-III. This risk should not be included in the RMAD disclosure because it is a
-
-general condition affecting all insurers.
-
-IV. This risk should be included in the RMAD disclosure. R-Dan's expansion
-
-into the Michigan automobile market will be affected by this more than insurers that are not writing this business. This is due to their intention to grow in this market despite lacking experience writing Michigan automobile.
+IV. This risk should be included in the RMAD disclosure. R-Dan's expansion into the Michigan automobile market will be affected by this more than insurers that are not writing this business. This is due to their intention to grow in this market despite lacking experience writing Michigan automobile.
 
 ### Examiner Report
 

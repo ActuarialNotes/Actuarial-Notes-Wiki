@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:17df006a91bc7a8a122692ff5e69f9c076da197022e12938956844c9ee4cf03e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:135bff8499b31eec69f7f242e9d1e7f0ebf7d8160233d1f8fd90cf9ff117d52c
+  sources:
+    - "Cappelletti, Usage-Based Insurance and Telematics (SOA study note, May 2025), pp.1-12, sha256:db60198cae953a706ebc7ec772ead8ee4119cef8d1a524c45bed6ecc67c39613 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-ubi-telematics.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Telematics.md
@@ -13,8 +14,8 @@ verification:
 
 **Telematics** is the use of a device in or on a vehicle to record how, when and where it is driven and to send that data to an insurer. The insurer uses the data for [[Usage-Based Insurance|usage-based insurance]] (UBI), an auto policy whose premium depends on the vehicle's actual use. The data are of two kinds:
 
-1. **Driving conditions:** distance, time of day, location, road type, weather and traffic.
-2. **Driver behaviour:** speed, hard braking, fast acceleration, sharp cornering and phone use.
+1. **Driving conditions:** time of day, day of the week, location, type of road and road conditions.
+2. **Driver behaviour:** distance, speed, hard braking, rapid acceleration and sharp cornering.
 
 Traditional variables, such as age, sex and territory, stand in for these. Telematics measures the driving itself.
 
@@ -22,7 +23,7 @@ Traditional variables, such as age, sex and territory, stand in for these. Telem
 
 | Design | What sets the price | What the insurer must collect |
 | --- | --- | --- |
-| **Pay as you drive** (PAYD) | Distance driven | Mileage alone, which an odometer can supply |
+| **Pay as you drive** (PAYD) | Distance driven | Distance alone |
 | **Pay how you drive** (PHYD) | Distance and the driver's behaviour and conditions | Speed, braking, cornering, time of day and location |
 
 A simple pay-as-you-drive premium is
@@ -44,23 +45,23 @@ A simple pay-as-you-drive premium is
 | --- | --- | --- |
 | Professionally installed box | Most reliable data, hardest to tamper with | Most expensive |
 | Plug-in dongle | Low cost, the driver installs it | Can be unplugged |
-| Smartphone app | Cheapest, records phone use | Easiest to manipulate, cannot read the car's own systems unless linked to them |
-| Built in by the manufacturer | Nothing to install | The insurer needs the manufacturer's agreement to get the data |
+| Smartphone app | Cheapest, and can be used as a trial before a costlier device | Easiest to manipulate, drains the battery, cannot read the car's own systems unless linked to them |
+| Built in by the manufacturer | Nothing to install | Many cars lack it, and makers record and calibrate the data differently |
 
 ## Benefits
 
-- **Insurer:** premiums closer to each driver's cost, better drivers attracted and kept, and data that help settle claims, such as the speed and place of a crash.
+- **Insurer:** premiums closer to each driver's cost, better drivers attracted and kept, and data that help settle claims, such as the speed and force of a crash.
 - **Policyholder:** a premium the driver can lower by driving less or better, feedback on habits, and help after a crash or a theft.
-- **Society:** fewer kilometres driven and fewer crashes, so less congestion, fuel use and injury.
+- **Society:** fewer kilometres driven and fewer crashes, so less congestion and lower emissions.
 
 A driver cannot change a rating variable such as sex or age. Telematics can replace some of the weight on those variables with one the driver controls, which is a common argument for it where sex is restricted or criticized as a rating variable.
 
 ## Issues for regulators and insurers
 
 - **Privacy.** Location and time-of-day data show where a person lives, works and goes. Regulators ask for consent, a stated purpose and limits on how long data are kept and who may see them.
-- **[[Unfair Discrimination|Unfair discrimination]].** Data can be wrong, or a passenger's phone use can be recorded as the driver's. A surcharge for night driving also falls on shift workers, who may have no other choice and may have lower incomes.
+- **[[Unfair Discrimination|Unfair discrimination]].** A scoring model may contain a rating factor the state prohibits. A surcharge for night driving also falls on shift workers, who may have no other choice and may have lower incomes.
 - **Transparency.** Scoring models are often proprietary, so neither the driver nor the regulator can easily check how a score became a premium.
-- **Data ownership.** The driver, insurer, device vendor and car maker may each claim the data. A driver who cannot take the data to another insurer is less able to shop around.
+- **Data ownership.** The insurer has usually owned the data, while consumer groups say the driver should. A driver who cannot take the data to another insurer is less able to shop around.
 - **[[Adverse Selection|Anti-selection]].** Low-risk drivers join first because they expect a discount. The drivers left in the traditional program are then worse than average, and its rates must rise.
 
 A regulator may treat the two designs differently. PAYD rewards driving less and needs only distance, so it raises few privacy concerns, and a regulator may encourage it. PHYD needs behaviour and location data, and that same regulator may refuse it. California has taken this position. Others allow PHYD with conditions. Ontario has required a program to be voluntary and to give discounts only.

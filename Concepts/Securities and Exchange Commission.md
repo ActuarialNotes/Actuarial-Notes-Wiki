@@ -1,11 +1,18 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d101e4f65da5cf96fa1dd60fa7abb56b9294a3d79053627d88d1de540cdf5484
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5c5e25fd91fd4403153f9faa1ed8b57f839663caccbf6257e5a250d4d6241fef
+  sources:
+    - "Investor.gov, The Laws That Govern the Securities Industry, sha256:9d305b906b3a65efc9547e5c916560093b68178d241af3ba7c81984f2b3314e9 — https://www.investor.gov/introduction-investing/investing-basics/role-sec/laws-govern-securities-industry"
+    - "Investor.gov, The Role of the SEC, sha256:f59e6e9bdf16b0aebb1a3a33c6fe4f75184a4ea21d955781a39cec161f20b85f — https://www.investor.gov/introduction-investing/investing-basics/role-sec"
+    - "15 USC 77c(a)(8) and note (Dodd-Frank s.989J), sha256:cec9db33e2801d1cd2c7f91dd2029368f1afa6857642b9aee8ed79e7e5418402 — https://www.law.cornell.edu/uscode/text/15/77c"
+    - "15 USC 78l(g)(2)(G), sha256:a677b7bc420f968133616d5f1c82e4ef6abc13d3796d87b82269ef5d798f3741 — https://www.law.cornell.edu/uscode/text/15/78l"
+    - "CRS Report R41372, sha256:bdda344a12e31b729304f1a74fa316a0bf31e19707cb71e81aed1d2efc22e332 — https://www.everycrsreport.com/reports/R41372.html"
+    - "17 CFR 210.4-01(a)(1), sha256:34645c5f3575645909224fc797fef25813cc32a0a791986d89a076f6b82c3f99 — https://www.law.cornell.edu/cfr/text/17/210.4-01"
+    - "NAIC, The U.S. National State-Based System of Insurance Financial Regulation and the Solvency Modernization Initiative (Aug 2013), PDF pp.13, 17, sha256:77020d3a75a8043a1c773a26bb3b750c65274d68e764757c018e9e0099621e77 — https://www.casact.org/sites/default/files/2021-03/6U_NAIC_Solvency_Regulatory_Framework.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Securities and Exchange Commission.md
@@ -46,14 +53,14 @@ Registration is about disclosure. The SEC requires the information to be accurat
 
 ## Publicly traded insurers
 
-A public company files annual and quarterly reports, with annual statements audited by independent accountants. The SEC presumes financial statements misleading if they do not follow [[GAAP]]. A public U.S. insurer therefore reports twice:
+A public company files annual and other periodic reports. The SEC presumes financial statements misleading if they do not follow [[GAAP]]. A public U.S. insurer therefore reports twice:
 
 | | To the SEC | To state regulators |
 | --- | --- | --- |
 | Accounting | GAAP | [[Statutory Accounting Principles]] |
 | Main users | Investors | Regulators, for policyholders |
 | Main question | How profitable is the company? | Can it pay its claims? |
-| Document | Annual and quarterly reports | [[NAIC Annual Statement]] |
+| Document | Annual and other periodic reports | [[NAIC Annual Statement]] |
 
 State regulators read the SEC filings too, as part of their financial analysis. The SEC also oversees shareholder votes, disclosure by anyone acquiring more than 5% of a company, and insider trading.
 

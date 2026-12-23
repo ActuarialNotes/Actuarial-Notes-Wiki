@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d563f31c651f31a92bff8a3349c750f7b9fce9ecd4e4a53d315f532dfc5f0953
+  content_hash: sha256:4ada5e99c6672d7471633c28ee7b5bbc348c74c4e8c34eabd74f64067dc9e49d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -197,21 +197,13 @@ Propose one way Darwin's acquisition of Snappy could increase the value of the c
 
 - Economies of scope / Combination of different functional strengths (transfer of corporate level core competencies)
 
-○ Snappy's digital distribution platform and modernized systems will help
+○ Snappy's digital distribution platform and modernized systems will help implement Darwin's digital distribution plan and improve underdeveloped manual admin system
 
-implement Darwin's digital distribution plan and improve underdeveloped manual admin system
+○ Snappy's combination of AI and Simplified Underwriting is a competitive advantage that can enhance overall sales
 
-○ Snappy's combination of AI and Simplified Underwriting is a competitive
+○ Lack of capital is a limiting factor for Snappy. The combined entity would allow for higher sales capacity
 
-advantage that can enhance overall sales
-
-○ Lack of capital is a limiting factor for Snappy. The combined entity would
-
-allow for higher sales capacity
-
-○ Darwin's well established and experienced actuarial team will
-
-complement Snappy's lack of expertise in modeling and financial projections
+○ Darwin's well established and experienced actuarial team will complement Snappy's lack of expertise in modeling and financial projections
 
 ○ Darwin has a formal risk management function and will help improve
 

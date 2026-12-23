@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Statutory+Accounting+Principles
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1b7d60bdc452ac67ffe4f7eca112f923a952d4dcb5047970e2db7298d61f1780
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4e199e6ddcf8af13bda99c5209abf2784acd41e1517d90bca6d419219149241e
+  sources:
+    - "ILA101 Questions, Fall 2023 LPM Question 4, p.124-129, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2023 LPM Question 4, p.230-235, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2023f-q4.md
@@ -59,7 +61,13 @@ ProdCashFlow = Prem – Ben – Exp
 
 BenResInc(t) = BenRes(t) – BenRes(t – 1)
 
-Year 2023: (400 – 100 – 175) – (250 – 0) – -150 + 15 + 10 = 50.00 Year 2024: (390 – 125 – 0.5) – (500 – 250) – 25 + 68 + 25 = 82.50 Year 2025: (380 – 200 – 0.5) – (700 – 500) – 25 + 86 + 20 = 60.50 Year 2026: (350 – 995 – 0.5) – (0 – 700) – 100 + 85 + 35 = 74.50
+Year 2023: (400 – 100 – 175) – (250 – 0) – -150 + 15 + 10 = 50.00
+
+Year 2024: (390 – 125 – 0.5) – (500 – 250) – 25 + 68 + 25 = 82.50
+
+Year 2025: (380 – 200 – 0.5) – (700 – 500) – 25 + 86 + 20 = 60.50
+
+Year 2026: (350 – 995 – 0.5) – (0 – 700) – 100 + 85 + 35 = 74.50
 
 ### Examiner Report
 
@@ -81,7 +89,7 @@ TaxResIncr = TaxRes(t) – TaxRes(t – 1)
 
 TaxOnEarn = TaxableEarn × EarnTaxRate
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2023f-q4-1.png)
+† PermDiff was given in the question as 0 in all years.
 
 Year 2023: [125 + 15 – (325 – 0) + 0] × 21% = -38.85
 

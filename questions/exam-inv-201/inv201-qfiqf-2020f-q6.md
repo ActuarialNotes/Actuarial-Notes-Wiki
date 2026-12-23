@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:64b8d37ff83458251c5a4e0783a3edc2d81d140932d4742b7a86478ea51ef4ce
+  content_hash: sha256:1376ee03fa7d4c67d1a7170cca25a31c3695027a053f639d3830423f697c39d1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -31,9 +31,7 @@ Consider an exotic option A with the following payoff:
 
 - K + S , if S > 2K
 - 2S - K , if K &lt; S ≤ 2K
-- 2(K - S) + S , if S ≤ K
-
-where S is the underlying asset paying no dividend and K is a constant.
+- 2(K - S) + S , if S ≤ K where S is the underlying asset paying no dividend and K is a constant.
 
 Let B denote the portfolio consisting of one long position in option A and one short position in the underlying asset S , i.e. B = A - S .
 

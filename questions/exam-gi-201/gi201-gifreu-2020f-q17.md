@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Data+Validation
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d9f51c4d98503c53e7dbeb420636e1b60794960e94da8dd88fe6d35358481313
-  sources: []
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2020f, Q17, p. 6, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2020f, Q17, pp. 8-9, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
+    - "IAA, ISAP 1 General Actuarial Practice (1 December 2018), paragraphs 2.4, 2.5.2, 2.10.2, 2.10.4 and 2.14, sha256:f845c45e744f6b4263387c4b13c90b7ea1ae5821c6d77f983b3a3e22c23327da — https://actuaries.org/app/uploads/2025/04/ISAP1_Review_adopted_1Dec2018_V2_16April2019-1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2020f-q17.md

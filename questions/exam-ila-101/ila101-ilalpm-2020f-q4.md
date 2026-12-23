@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Embedded+Option
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cb020bed81cb412407cf49f94adabb7947dd3fd5001e8c7921104afe7e0231e5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2150b13c61d7f430e8b76e04290f664c5c6b201815281d0bbfc9c3d8d34c18aa
+  sources:
+    - "ILA101 Questions, Fall 2020 LPM Question 4, p.8-12, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2020 LPM Question 4, p.15-20, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2020f-q4.md
@@ -45,13 +47,13 @@ D. Because XYZ does not have a clearly defined hedging strategy, it must use the
 
 ### Explanation
 
-(A) False. Cost is usually higher on a Variable Annuity since Indexed Annuity
-
-usually has a floor of zero
+(A) False. Cost is usually higher on a Variable Annuity since Indexed Annuity usually has a floor of zero
 
 (B) Not necessarily true as some companies do not hedge the GMWB on a Fixed Indexed Annuity
 
-(C) True. XYZ does need to follow AG 33, but AG 35 also applies since the method of crediting interest to the annuity is nontraditional (D) False. With no clearly defined hedging strategy, XYZ must use fair market value of hedging instruments.
+(C) True. XYZ does need to follow AG 33, but AG 35 also applies since the method of crediting interest to the annuity is nontraditional
+
+(D) False. With no clearly defined hedging strategy, XYZ must use fair market value of hedging instruments.
 
 ### Examiner Report
 

@@ -13,14 +13,16 @@ wiki_link:
   - Concepts/Life+Insurance
   - Concepts/Universal+Life+Insurance
   - Concepts/Interest+Rate+Risk
-points: 8
+points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:06b54d88bd322c33279ca263b27969eb0330ed3e6d1c02b73f875d2479f21f8f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:eccdea2cb8f0cb753dcb6245cb76da3267eb43a82ea5e67a16c474151643e792
+  sources:
+    - "ILA101 Questions, Spring 2022 LPM Question 10, p.80-83, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2022 LPM Question 10, p.148-153, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022s-q10.md
@@ -30,11 +32,13 @@ You are the lead pricing actuary at your company.
 
 The existing Universal Life (UL) product utilizes a new money interest crediting method. Management is considering a new UL product that will utilize a portfolio crediting method instead.
 
-*Part (c) is no longer on this exam and left out.*
+*Parts (b)(ii) and (c) are no longer on this exam and left out.*
 
 ## Part a (4 points)
 
 a. Compare and contrast the new money crediting method versus the portfolio crediting method.
+
+b. Analyze the impact of interest rate anti-selection on UL product pricing and profitability.
 
 ### Explanation
 
@@ -59,19 +63,11 @@ Overall, the candidates did well for this question. For parts (b) and (c), maxim
 
 Most of the candidates answered this section appropriately.
 
-## Part b (4 points)
-
-b. Analyze the impact of interest rate anti-selection on UL product pricing and profitability.
+## Part b (1 point)
 
 You are reviewing and proposing changes to the non-guaranteed elements (NGEs) of the existing UL product.
 
 (i) (LO 3c) (1 point) List four considerations when recommending a revision to NGE scales.
-
-A. NGE scales on in-force policies should be reviewed no less frequently than every 3 years.
-
-B. Policy class assignments for in-force policies should be redetermined during each NGE review cycle.
-
-C. Any changes to the defined profitability metrics for the purpose of evaluating NGEs are discouraged.
 
 ### Explanation
 
@@ -87,14 +83,6 @@ C. Any changes to the defined profitability metrics for the purpose of evaluatin
 - Whether other analyses, such as sensitivity analysis, are needed
 - Costs, practical implementation difficulties, and materiality of making revisions to the NGE scale
 - Potential impacts on the policyholder or insurer of revising or not revising NGE scales to reflect changes in anticipated experience factors
-
-(ii)
-
-A. No edits needed - per ASOP No. 2, the NGE determination policy should consider periodic review of NGEs on in-force policies, such as the maximum time period between successive insurer reviews of NGEs. It should not exceed five years.
-
-B. Edits are needed - per ASOP No. 2, the actuary should recommend that in-force policies remain assigned to their policy classes, unless there is new information that is material to the anticipated experience factors and supports reassigning the policies to different policy classes.
-
-C. Edits are needed - per ASOP No. 2, when considering whether to recommend a revision to NGE scales, the actuary should also consider the appropriateness of the profitability metrics and objectives at that point in time.
 
 ### Examiner Report
 

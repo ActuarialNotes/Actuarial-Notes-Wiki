@@ -18,7 +18,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6674f381768198be66db8b4b80a0f2471ca5f0bc9b88c0fe54333073a216fe8c
+  content_hash: sha256:aed2e68455a17cc62b156951fcaca96a173f5245b0cc00ea607c3d9806dbcda7
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.26-29, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
@@ -26,9 +26,7 @@ verification:
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2024s-q7.md
 ---
 
-You are given the following information about your company's inforce
-
-block of individual life insurance:
+You are given the following information about your company's inforce block of individual life insurance:
 
 | | Whole Life | Term Life | Universal Life |
 |---|---|---|---|

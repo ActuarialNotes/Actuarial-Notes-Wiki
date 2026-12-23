@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:16a00308e5f76b693d1a11379084d41bfac1f17bee32d981412b16d69f036e8b
+  content_hash: sha256:23887ad1d18786e220ce5892f8d892586d38cbbf08d10283a36aa3ace560a9ae
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,9 +36,7 @@ Includes some sort of gain share component
 
 May also include elements such as bonuses or withholds
 
-Technical risk – significant technical risk for developing appropriate contract terms Performance risk – associated with meeting quality targets and reducing spend below specified
-
-threshold
+Technical risk – significant technical risk for developing appropriate contract terms Performance risk – associated with meeting quality targets and reducing spend below specified threshold
 
 ### Examiner Report
 
@@ -50,9 +48,7 @@ Describe key features when evaluating pay-for-performance programs, including th
 
 ### Explanation
 
-Population Target: Should the program focus on chronic diseases, acute care or preventive services
-
-or some combination thereof?
+Population Target: Should the program focus on chronic diseases, acute care or preventive services or some combination thereof?
 
 Payment Specifics: magnitude, frequency, and duration of incentives
 

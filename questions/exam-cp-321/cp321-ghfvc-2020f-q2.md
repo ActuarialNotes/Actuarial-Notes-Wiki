@@ -20,16 +20,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d58543af073250638e76dd444801965bc5c28349c44e670d214479b0e5a421b7
+  content_hash: sha256:f44264961635dd9cb1370cf2414b008ec18b284b9818574fc8f28d2d0b021dda
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghfvc-2020f-q2.md
 ---
 
-You are a consulting actuary for Company X, tasked with the review of its
-
-retiree plan accounting.
+You are a consulting actuary for Company X, tasked with the review of its retiree plan accounting.
 
 ## Part a (2 points)
 

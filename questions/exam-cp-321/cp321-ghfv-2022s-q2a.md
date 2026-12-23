@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:68cdf08743ddd854b0d16eaff1395a5cbaeb5c689e627f438b6c2aebc465c293
+  content_hash: sha256:f80a7c5f16910c67483f4d602c38f2f5904240ebb99ad581b4fc94f83ce9a198
   sources: []
   open_findings: 0
   open_critical: 0
@@ -58,17 +58,11 @@ Hi, it turns out I had it backwards on when we were informed of the claim. Rathe
 
 See the accompanying Excel file for a full solution.
 
-For pending claims that have completed the elimination period, the claim reserve may be computed
+For pending claims that have completed the elimination period, the claim reserve may be computed as the product of the pending factor and the sum of (a) the tabular reserve at the current claim distribution, and (b) the accumulated value of past claim payments that have not yet been made since the claim is not yet approved.
 
-as the product of the pending factor and the sum of (a) the tabular reserve at the current claim distribution, and (b) the accumulated value of past claim payments that have not yet been made since the claim is not yet approved.
+For pending claims that are still in the elimination period, the claim reserve may be computed as the product of the pending factor and the tabular claim reserve at the end of the elimination period.
 
-For pending claims that are still in the elimination period, the claim reserve may be computed as the
-
-product of the pending factor and the tabular claim reserve at the end of the elimination period.
-
-The correction means that the pending reserve comes down, as there are not yet any accumulated
-
-claims to pay out.
+The correction means that the pending reserve comes down, as there are not yet any accumulated claims to pay out.
 
 ### Examiner Report
 

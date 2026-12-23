@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ca85e6ba397dbb7ee6a5f67137f9c8c9d52dde8a23980cf4c07adfcbfd2ce1d6
+  content_hash: sha256:356854c80211535d9af8018d2ddcb4285af55639e15ae6e341c2dfbb583cdaa2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -93,9 +93,7 @@ Candidates did well on this part of the question if they correctly identified th
 
 You are given:
 
-additional assets needed over reserves to maintain
-
-solvency
+additional assets needed over reserves to maintain solvency
 
 600
 

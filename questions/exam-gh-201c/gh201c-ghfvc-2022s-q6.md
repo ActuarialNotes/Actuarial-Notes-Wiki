@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:feaedeb583eb2b2d58679ab4e7db7709526ad27dc9f77297994550f064e610f5
+  content_hash: sha256:c1e75c5610a33ab597dbe4c252e4b5cb630ab023d91216dfbef3365fbdc796a2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -172,9 +172,7 @@ Another employee, Margaret, plans to take time off work for 26 weeks after givin
 
 Calculate the total amount Margaret will receive from her employer supplemental plan and from EI during her time off work. State any assumptions and show your work.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

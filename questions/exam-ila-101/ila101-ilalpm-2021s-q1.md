@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Profit+Testing
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c2c1e7ebeed5e87924e64e37e8ed101a421855aebcb4ed04c6bc8ecde5a70bb0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:897808e67cf47463cca8b42c3f60bf33d56bc5a8afd1246a17b9d5b791f317ca
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 1, p.23-25, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 1, p.41-45, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q1.md
@@ -43,15 +45,11 @@ You are given the following for BXP Life:
 
 a. Disintermediation Risk:
 
-- BXP may face disintermediation risk as interest rate rises significantly,
-
-where policyholders surrender the policies for better yield elsewhere.
+- BXP may face disintermediation risk as interest rate rises significantly, where policyholders surrender the policies for better yield elsewhere.
 
 b. Liquidity Risk:
 
-- Since BXP is primarily invested in 30-year fixed income securities,
-
-they will need to sell their long-duration assets at a discount, which causes BXP to realize capital losses. Since the market value of assets is lower than anticipated when the policies were first established, additional funds may be required to fund the liabilities.
+- Since BXP is primarily invested in 30-year fixed income securities, they will need to sell their long-duration assets at a discount, which causes BXP to realize capital losses. Since the market value of assets is lower than anticipated when the policies were first established, additional funds may be required to fund the liabilities.
 
 (ii) Strategies
 

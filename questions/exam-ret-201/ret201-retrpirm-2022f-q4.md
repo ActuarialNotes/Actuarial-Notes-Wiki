@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0134cf8ed3048a8097d0dda05d25f7c9f0e296bbf4483e29ef127d3799ed2aca
+  content_hash: sha256:45380ee66ebd75734a11e6d0b6161c4d98a6adbb10a62d75b0c0e9e0a4fd05dc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,9 +40,7 @@ You are given:
 - Company B has announced a pension buy out deal, priced in accordance with the buy-out index pricing, that will conclude before the potential acquisition.
 - Company D utilizes a dynamic asset liability matching strategy to hedge its pension liability on a PBO basis with a strategy that hedges out 80% of the interest rate risk.
 
-(4 points) Calculate the debt to equity ratios, long-term debt to equity ratios and asset to
-
-equity ratios for each Company by filling out the table in Excel.
+(4 points) Calculate the debt to equity ratios, long-term debt to equity ratios and asset to equity ratios for each Company by filling out the table in Excel.
 
 | (\$ millions) | Total Asset | Total Liability | Equity | Long-term debt | Pension asset | PBO |
 |---|---|---|---|---|---|---|
@@ -52,9 +50,7 @@ equity ratios for each Company by filling out the table in Excel.
 | Company D | 800.80 | 600.90 | 199.90 | 150.90 | 240.24 | 210.32 |
 | Company E | 100.70 | 90.20 | 10.50 | 10.70 | 5.04 | 5.61 |
 
-(1 point) Recommend the acquisition of either Company B or Company E, taking into
-
-account the risk involved for Company MNO.
+(1 point) Recommend the acquisition of either Company B or Company E, taking into account the risk involved for Company MNO.
 
 Justify your recommendation.
 

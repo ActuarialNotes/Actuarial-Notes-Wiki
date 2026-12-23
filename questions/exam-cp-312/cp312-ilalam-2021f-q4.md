@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Market+Risk
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b3eceba9e37b5df33629a95fdd8cb8a038c480b66f1d5ef18d94366443125124
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7c882dd884d00a9ceae45b258b64e9e80d87eaaca5f173c778b49d43523a69b5
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 18–22, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 26–31, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
+    - "SOA, CP 312 curated past exam workbook, tab F2021 ILA LAM 4b Question, sha256:626ef294abd610819944d009b1a1307d96623ea0630f9b2523ff60d432760885 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-ilalam-2021f-q4.md
@@ -101,9 +104,7 @@ The closed form solution is 32.1 for the cost of guarantee
 | 9 | 300 | 250 | 50 |
 | 10 | 350 | 300 | 50 |
 
-(ii) Market consistent cost of the guarantee = average over 10 scenarios of the
-
-expected cost of the guarantee = 32.5
+(ii) Market consistent cost of the guarantee = average over 10 scenarios of the expected cost of the guarantee = 32.5
 
 The technique is appropriate is appropriate if the standard deviation of the expected cost is relatively small. Standard deviation = 18.0. As a percentage of the market consistent cost, this is 55% which is fairly large
 
@@ -119,44 +120,15 @@ The majority of candidates correctly calculated the market consistent cost of th
 
 You provided your actuarial student the following charts to analyze impacts on the ESG parameters.
 
-**Corporate Default Rates by Year**
-
-16.00%
-
-12.00%
-
-8.00%
-
-4.00%
-
-0.00%
-
-2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021
+![Bar chart of corporate default rates by year, 2008 to 2021](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp312-ilalam-2021f-q4-4.png)
 
 Corporate defaults are expected to decline in 2021 after a sharp rise in 2020. Forecasts project that the default rate will peak at 7.3% in March 2021, and then decline to 4.7% by December.
 
-**Yield Spreads between Corporate and US Treasury Bonds**
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp312-ilalam-2021f-q4-1.png)
-
-| Yield | Spread between Aaa Corporate and Treasury |
-|---|---|
-| Yield | Spread between Baa Corporate and Treasury |
-| Yield | Spread between Mortgages and Treasury |
-
-4.0
-
-3.0
-
-2.0
-
-1.0
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp312-ilalam-2021f-q4-2.png)
+![Line chart of yield spreads between corporate and US Treasury bonds, 2008 to 2021](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp312-ilalam-2021f-q4-5.png)
 
 The COVID-19 outbreak has led to significant financial market disruption that has resulted in a marked increase in corporate bond spreads. By March 2021 Corporate spreads have completely recovered and are back to pre-pandemic levels.
 
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp312-ilalam-2021f-q4-3.png)
+![US Treasury yield curve spot rates at December 2018, 2019 and 2020 and March 2021](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp312-ilalam-2021f-q4-3.png)
 
 Your student complied the following list of observations and considerations. Assess each of the findings.
 
@@ -176,33 +148,19 @@ G. Choosing a 10 year look back period for the study is reasonable as it would c
 
 ### Explanation
 
-A: TRUE. Probabilities of default will rise as economic conditions worsen, as
+A: TRUE. Probabilities of default will rise as economic conditions worsen, as evidenced by the financial tsunami in 2009 and COVID-19 in 2020
 
-evidenced by the financial tsunami in 2009 and COVID-19 in 2020
+B: FALSE, as widening corporate spreads do not always track to realized default rates
 
-B: FALSE, as widening corporate spreads do not always track to realized
+C: TRUE, defaults during stressed economic environment can be volatile, which impacts spread.
 
-default rates
+D: TRUE, lower rated bonds are more exposed to change in economic conditions.
 
-C: TRUE, defaults during stressed economic environment can be volatile, which
+E: FALSE, since interest rates can be negative and should be considered in the ESG
 
-impacts spread.
+F: FALSE. An inverted yield curve is when short-maturity yields are higher than longer-maturity yields. There is a period of inverted yield curve between time 0 and 1 only.
 
-D: TRUE, lower rated bonds are more exposed to change in economic
-
-conditions.
-
-E: FALSE, since interest rates can be negative and should be considered in the
-
-ESG
-
-F: FALSE. An inverted yield curve is when short-maturity yields are higher
-
-than longer-maturity yields. There is a period of inverted yield curve between time 0 and 1 only.
-
-G: This is FALSE. A 10-year look back period is too short since it captures a
-
-period of very low rates. Should include a longer look back period. Also make use of expert judgement in determining the look back period. COVID-19 is a one-off event that could skew results.
+G: This is FALSE. A 10-year look back period is too short since it captures a period of very low rates. Should include a longer look back period. Also make use of expert judgement in determining the look back period. COVID-19 is a one-off event that could skew results.
 
 ### Examiner Report
 

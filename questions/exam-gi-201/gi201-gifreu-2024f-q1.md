@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:edbc81b432d0d3fd7e02257afe04ba7b64fe60a8118483cc2a05a83227bfb959
-  sources: []
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2024f, Q1, p. 40, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2024f, Q1, p. 66, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
+    - "IFRS 9 Financial Instruments (IFRS Foundation, 2026 issued standards), paragraphs 4.1.2, 4.1.2A and 5.7.10, sha256:1aaf5624ca96600cae73089bafe3c6b26d734b2416d746289a4c5061fd20c47c — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs9.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2024f-q1.md

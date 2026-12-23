@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fddcb4d85442edc04a5e09df8cc2de1de68ebe81675da795f14a89baa34888ff
+  content_hash: sha256:60bbd630c9d32956e5bb561f3594ec694fdb6fd49840eaae42bee89f9f92171b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,23 +54,15 @@ Accounting Cost:
 |---|---|
 | - | DC expense for Plan A is straight forward and simply equal to contributions |
 
-- DB expense for Plan X will continue to be based on annual valuations (or
-
-extrapolations) at year end measurement dates under accounting statement
+- DB expense for Plan X will continue to be based on annual valuations (or extrapolations) at year end measurement dates under accounting statement
 
 Administrative Cost:
 
-- minimal additional cost (compared to before the merger) since no changes
+- minimal additional cost (compared to before the merger) since no changes required to plans (plan changes are expensive and time consuming).
 
-required to plans (plan changes are expensive and time consuming).
+- Only thing likely required is communication related to new entity (name changes, etc.).
 
-- Only thing likely required is communication related to new entity (name changes,
-
-etc.).
-
-- Ongoing, company will need to have two plan government filings, different
-
-retirement packages and other required communications, so more time consuming.
+- Ongoing, company will need to have two plan government filings, different retirement packages and other required communications, so more time consuming.
 
 Disruption:
 
@@ -84,9 +76,7 @@ of fairness (one may be perceived as superior than the other based on an employe
 
 Accounting Cost:
 
-- Curtailment accounting for Plan X due to the freezing of benefits. If X is a final
-
-average earnings (FAE) plan, likely to be a gain due to the decrease in PBO to ABO
+- Curtailment accounting for Plan X due to the freezing of benefits. If X is a final average earnings (FAE) plan, likely to be a gain due to the decrease in PBO to ABO
 
 | - | No future service costs going forward in Plan X since no future accruals |
 |---|---|
@@ -96,31 +86,19 @@ covering both member populations
 
 Administrative Cost:
 
-- can be expensive - costs are required to freeze plan X benefits and enroll all those
+- can be expensive - costs are required to freeze plan X benefits and enroll all those members into plan A (plan amendments, participant communication, etc).
 
-members into plan A (plan amendments, participant communication, etc).
+- However, going forward, plan A is less costly to maintain overall, being a DC plan.
 
-- However, going forward, plan A is less costly to maintain overall, being a DC
-
-plan.
-
-- Also, Plan X will likely be less costly to maintain than before, now being a closed
-
-plan.
+- Also, Plan X will likely be less costly to maintain than before, now being a closed plan.
 
 Disruption:
 
-- Plan X members may not be happy to lose benefit security of DB plan and forced
+- Plan X members may not be happy to lose benefit security of DB plan and forced change.
 
-change.
+- DB plan accruals usually more valuable at end of career near retirement so Plan X members will lose out on this.
 
-- DB plan accruals usually more valuable at end of career near retirement so Plan X
-
-members will lose out on this.
-
-- Also, employees currently in Plan X will receive benefits from two separate
-
-sources, and total benefit is likely reduced.
+- Also, employees currently in Plan X will receive benefits from two separate sources, and total benefit is likely reduced.
 
 **Option 3 – employee choice & if move to A, convert past service**
 
@@ -133,13 +111,9 @@ Plan A:
   - There will likely be a curtailment/settlement gain (assuming an FAE plan) for Plan X as they will no longer have future accruals under Plan X, and will be transferring liability (settling the liability on a specific measurement date) to Plan A
   - Future service costs would be zero for these members (total service cost for Plan X will decrease going forward)
 
-- Some members in Plan X will elect to stay in Plan X, so there will continue to be
+- Some members in Plan X will elect to stay in Plan X, so there will continue to be service cost and interest cost in this plan, but at reduced levels
 
-service cost and interest cost in this plan, but at reduced levels
-
-- Expect anti-selection to increase total costs since employees will pick option most
-
-beneficial to themselves
+- Expect anti-selection to increase total costs since employees will pick option most beneficial to themselves
 
 Administrative Cost:
 
@@ -153,9 +127,7 @@ DB).
 
 Disruption:
 
-- XYZ members will be happy to have the option to pick the plan best for their
-
-circumstance.
+- XYZ members will be happy to have the option to pick the plan best for their circumstance.
 
 | - | No changes for ABC members. |
 |---|---|
@@ -187,17 +159,13 @@ No calculations required. Justify your response.
 
 - fairly new in Plan X where benefits are likely not material yet
 
-- DC is better for portability for a more mobile work force (this employee is fairly
-
-new at this company and may not become a career employee, especially considering the merger may change company culture)
+- DC is better for portability for a more mobile work force (this employee is fairly new at this company and may not become a career employee, especially considering the merger may change company culture)
 
 - potential investment choice in the DC plan
 
 (ii) Older employee – recommend staying in Plan X
 
-- not too far from retirement age, likely not changing jobs until retirement - even if company culture changes for the worse due to acquisition, can consider
-
-retiring early with a more secure benefit in Plan X (DB benefit has better security for employee)
+- not too far from retirement age, likely not changing jobs until retirement - even if company culture changes for the worse due to acquisition, can consider retiring early with a more secure benefit in Plan X (DB benefit has better security for employee)
 
 - Want to maximize any early retirement subsidies which may be available from DB plan, which are dependent on age and service
 

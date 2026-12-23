@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Model+Governance
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:24a28434acc548d0ee49a57ef5763c4abf2e06f44567f5fc43ce98d261f14977
-  sources: []
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 35–36, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 56–60, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-ilalam-2023s-q1.md

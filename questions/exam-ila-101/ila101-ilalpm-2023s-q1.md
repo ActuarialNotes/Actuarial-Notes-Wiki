@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Experience+Study
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:719970e3794f1f4218ef947c835be88027cf03d5a6fa1796a5bef94540872e37
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bc6a4378bbf1dd64f1556e163e0c806f59b4ea31ece1db97f9b4e0df36911a5f
+  sources:
+    - "ILA101 Questions, Spring 2023 LPM Question 1, p.101-104, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2023 LPM Question 1, p.189-195, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2023s-q1.md
 ---
@@ -48,20 +50,9 @@ You are given the following information for a group of policies with attained ag
 
 ### Explanation
 
-| Situation | Number of policies |
-|---|---|
-| Active at beginning and end of study period | 1250 |
-| Active at beginning of study period, death occurs after 6 months | 10 |
-| Active at beginning of study period, withdrawal occurs after 9 months | 150 |
-| Entered study 3 months after beginning of study period, active at end of study period | 200 |
-| Entered study 3 months after beginning of study period, death occurs 3 months later | 5 |
-| Entered study 3 months after beginning of study period, withdrawal occurs 3 months later | 75 |
+(i) To begin, calculate the exposures as shown in the table below:
 
-(i)
-
-(ii)
-
-(i) To begin, calculate the exposures as shown in the table below: Total Exposures = Number of Policies \* Exposure Period
+Total Exposures = Number of Policies \* Exposure Period
 
 Note that the exposure period of the deaths is as follows:
 

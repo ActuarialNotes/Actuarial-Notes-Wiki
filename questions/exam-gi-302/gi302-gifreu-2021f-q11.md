@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:17fa5f1b3fc452ba03bddc727feb77c6c55459633abbfc983b36f38037f4f163
+  content_hash: sha256:7d3fa087dd86ed889e85c3b34b649fa559fe442545048698461ef98fe8d1a37a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,13 +40,9 @@ R-Dan management's assumptions for the calculation are:
 
 I. Acquisition costs do not need to be included because they have already been expensed.
 
-II. It is appropriate to estimate maintenance expenses using general expenses
+II. It is appropriate to estimate maintenance expenses using general expenses from the Insurance Expense Exhibit.
 
-from the Insurance Expense Exhibit.
-
-III. It is appropriate to ignore anticipated investment income on the funds as it is
-
-not material for this book of business in the current low interest rate environment.
+III. It is appropriate to ignore anticipated investment income on the funds as it is not material for this book of business in the current low interest rate environment.
 
 R-Dan's auditors agree with the three assumptions in R-Dan management's PDR calculation. However, R-Dan's auditors note that the PDR calculation provided does not follow all of the principles of U.S. statutory accounting.
 

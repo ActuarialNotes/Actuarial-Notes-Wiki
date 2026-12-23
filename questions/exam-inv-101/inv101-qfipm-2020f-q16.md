@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fab297956049715fdbfa9ce6aa8ae9838d096c84c94746e3e3588b72e5592f3e
+  content_hash: sha256:694b1d205779259b9544b56475c811066ec128d32709cb147de812e828713404
   sources: []
   open_findings: 0
   open_critical: 0
@@ -166,9 +166,7 @@ Critique the above alternative approaches for portfolio optimization.
 
 **Black-Litterman Approach**
 
-This approach reverse-engineers the expected returns implicit in the diversified market portfolio (or reverse optimization) and combines them with the investor's own views on expected returns
-
-in a systematic way that takes into account the investor's confidence in his or her views.
+This approach reverse-engineers the expected returns implicit in the diversified market portfolio (or reverse optimization) and combines them with the investor's own views on expected returns in a systematic way that takes into account the investor's confidence in his or her views.
 
 Black-Litterman Approach is more stable and diversified than Mean Variance Optimization, incorporates investor's view, and reduces estimation errors.
 

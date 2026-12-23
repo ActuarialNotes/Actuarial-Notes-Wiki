@@ -18,7 +18,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:861afc86f98a2047b7d94bac8abad1fa678d390909fcf8586da589bf849d4ec9
+  content_hash: sha256:edb99b73fa9aba4110321d1b2de6231fd2f2714d87ac09ace9083671e6bb1a42
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.38-41, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
@@ -76,9 +76,7 @@ Candidates generally did well on part (i). Candidates received partial credit if
 
 ## Part b
 
-GHI Life is evaluating a reinsurance treaty at 80% quota share with BBB Re on
-
-its new business at issue. You are given the following information about the reinsured business, before reinsurance:
+GHI Life is evaluating a reinsurance treaty at 80% quota share with BBB Re on its new business at issue. You are given the following information about the reinsured business, before reinsurance:
 
 | Policy Year | Gross premium | Investment income (5%) | Total Claims | End of year Reserves |
 |---|---|---|---|---|

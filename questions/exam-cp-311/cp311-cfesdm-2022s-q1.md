@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:57938075b0618e3e985059f20a86bc1f0d76d369fbf339eba788e2ae976ad7a7
+  content_hash: sha256:36593f88cf1d1edaf38a5e59a619337c393eaf2cd7e343f0db560fd847a74970
   sources: []
   open_findings: 0
   open_critical: 0
@@ -139,25 +139,17 @@ For Crypto, Big Ben can:
 
 **Evaluation of alternative funding levels**
 
-Both Digital and Crypto are new initiatives that did not exist before. Big Ben must
-
-evaluate their cost-benefit relationships to identify the appropriate funding levels. Big Ben can leverage existing initiatives that have a similar nature to these 2 and assess if they should: 1) not funding, 2) fund at reduced, current, or increased level, 3) fund one or both.
+Both Digital and Crypto are new initiatives that did not exist before. Big Ben must evaluate their cost-benefit relationships to identify the appropriate funding levels. Big Ben can leverage existing initiatives that have a similar nature to these 2 and assess if they should: 1) not funding, 2) fund at reduced, current, or increased level, 3) fund one or both.
 
 **Evaluation of workload and performance measures**
 
-Once the funding level is determined, Big Ben needs to determine the resources needed
+Once the funding level is determined, Big Ben needs to determine the resources needed to support the initiatives. Big Ben should also determine the appropriate performance measures to evaluate the efficiency and effectiveness of the initiatives.
 
-to support the initiatives. Big Ben should also determine the appropriate performance measures to evaluate the efficiency and effectiveness of the initiatives.
-
-For example, for both Digital and Crypto, Big Ben will likely need to invest in relevant
-
-technology and acquire experienced IT personnel to support in-house building.
+For example, for both Digital and Crypto, Big Ben will likely need to invest in relevant technology and acquire experienced IT personnel to support in-house building.
 
 **Establish priorities**
 
-Given the limited resources and conflicting demands, Big Ben needs to prioritize the
-
-initiatives based on their strategic importance to Big Ben's success. Big Ben should also set up a short term, interim, long-term plan for budgeting.
+Given the limited resources and conflicting demands, Big Ben needs to prioritize the initiatives based on their strategic importance to Big Ben's success. Big Ben should also set up a short term, interim, long-term plan for budgeting.
 
 ### Examiner Report
 

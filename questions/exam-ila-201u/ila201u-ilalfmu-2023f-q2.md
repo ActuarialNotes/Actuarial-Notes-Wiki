@@ -17,16 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:12f99ff20251803d1c510e236e016518f649e84ed3eec8f3df47a80ec3b20782
+  content_hash: sha256:fb769b258785855c1427019f72df186bde1c4167003f3a5007d20aa34e937844
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201u/ila201u-ilalfmu-2023f-q2.md
 ---
 
-MSF Life sells a fixed indexed annuity without a fixed account and without
-
-any optional riders.
+MSF Life sells a fixed indexed annuity without a fixed account and without any optional riders.
 
 ## Part a (1 point)
 

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0de533871cb81a631eacee26ee0e1b91bf3d16e73f2138962d11fd6814ea406e
+  content_hash: sha256:93f5117fc2bcbe4ffdeb6498b74cbbfe585d01909d8a391695aa7dab955a5046
   sources: []
   open_findings: 0
   open_critical: 0
@@ -60,43 +60,31 @@ Describe the considerations in setting the following assumptions for a solvency 
 
 (ii) Portion electing a commuted value
 
-- Upon plan wind-up, members are given options for the method of settling their
-
-benefit entitlements. The options vary by eligibility and by province of employment, but in general, involve either a lump sum transfer or an immediate or deferred pension, the actuary must consider the specifics of the plan, member demographics and legislative requirements when making an assumption regard the portion of members electing a commuted value.
+- Upon plan wind-up, members are given options for the method of settling their benefit entitlements. The options vary by eligibility and by province of employment, but in general, involve either a lump sum transfer or an immediate or deferred pension, the actuary must consider the specifics of the plan, member demographics and legislative requirements when making an assumption regard the portion of members electing a commuted value.
 
 - The actuary should ensure alignment with settlement assumptions used for Going
 
 Concern valuations, unless specific reason not to.
 
-- Plan experience should be considered while taking into account the credibility of
+- Plan experience should be considered while taking into account the credibility of the data when determining any adjustments.
 
-the data when determining any adjustments.
-
-- The actuary must consider the relevant plan terms and provisions around
-
-commuted values and their various circumstances.
+- The actuary must consider the relevant plan terms and provisions around commuted values and their various circumstances.
 
 (iii) Wind-up expenses
 
-- When considering the level of wind-up expenses to hold in the solvency balance
-
-sheet the actuary would assume that the pension plan has neither a surplus nor a deficit.
+- When considering the level of wind-up expenses to hold in the solvency balance sheet the actuary would assume that the pension plan has neither a surplus nor a deficit.
 
 - The expected length of the wind-up process (typical range of 18 to 24 months)
 
 should be considered.
 
-- Wind-up expenses related to the resolution of surplus or deficit issues, including
-
-if the terms of a wind-up are contested, need not be considered.
+- Wind-up expenses related to the resolution of surplus or deficit issues, including if the terms of a wind-up are contested, need not be considered.
 
 - The actuary should consider and make an assumption as to the solvency of the
 
 Plan Sponsor and ensure the assumption with respect to the payment of expenses and the assumption with respect to the solvency of the employer would be consistent.
 
-- An actuary would consider expenses payable from the Plan's assets in respect of
-
-actuarial and administration expenses that may reasonably be expected to be incurred in terminating the Plan and to be charged to the Plan when setting the wind-up expenses
+- An actuary would consider expenses payable from the Plan's assets in respect of actuarial and administration expenses that may reasonably be expected to be incurred in terminating the Plan and to be charged to the Plan when setting the wind-up expenses
 
 - Additional consideration should be given on whether to include provisions for:
 
@@ -105,17 +93,11 @@ actuarial and administration expenses that may reasonably be expected to be incu
 
 (iv) Increase in average wage index
 
-- The actuary should consider whether an assumption regarding the average wage
+- The actuary should consider whether an assumption regarding the average wage index is required for the valuation. It is often used to project YMPE or ITA maximum pension limits beyond the valuation date.
 
-index is required for the valuation. It is often used to project YMPE or ITA maximum pension limits beyond the valuation date.
+- If the plan terms require YMPE projections or the ITA maximum pension limits to be determined at the date of commencement, then using an average wage index assumption for the solvency assumption should be included.
 
-- If the plan terms require YMPE projections or the ITA maximum pension limits
-
-to be determined at the date of commencement, then using an average wage index assumption for the solvency assumption should be included.
-
-- The increase in the average wage index is prescribed to increase at rates that are
-
-one percentage point higher than the rates of increase in the Consumer Price Index, which is also a prescribed rate on a solvency basis.
+- The increase in the average wage index is prescribed to increase at rates that are one percentage point higher than the rates of increase in the Consumer Price Index, which is also a prescribed rate on a solvency basis.
 
 ### Examiner Report
 

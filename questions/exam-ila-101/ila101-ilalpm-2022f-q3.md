@@ -11,14 +11,16 @@ session: Fall
 wiki_link:
   - Concepts/Lapse
   - Concepts/Profit+Testing
-points: 4
+points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dc5b52240493962225d31d9ce1898387b10f482d1f77ec097805706f33dbb5f5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5f94c93368b6a7bd8d4c2c58420f156533f500d0eec16b2ae5684e283f5bd4af
+  sources:
+    - "ILA101 Questions, Fall 2022 LPM Question 3, p.88-90, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2022 LPM Question 3, p.163-167, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022f-q3.md
@@ -26,9 +28,21 @@ verification:
 
 Your company has sold an Indexed Universal Life (IUL) product for several years. Lapses have been significantly lower than expected and profitability has not met projections. You are tasked with a review of the lapse-supportedness of this product.
 
-7. (LO 2b) (1 point) Describe a method for determining if the IUL product is lapse-supported.
-
 *Part (c) is no longer on this exam and left out.*
+
+## Part a (1 point)
+
+(LO 2b) Describe a method for determining if the IUL product is lapse-supported.
+
+### Explanation
+
+One possible method of determining whether a product is lapse supported is the NAIC Illustration Model Regulation lapse-support test. This test involves determining whether the product is self-supporting given defined persistency assumptions during the first 5 years, and 100% persistency thereafter.
+
+### Examiner Report
+
+Overall, candidates typically performed well on this question by being able to express their understanding of lapse supported products, nonguaranteed elements, and implications of pricing assumptions and lapse experience.
+
+Most candidates were able to describe the profitability run to test if the IUL product is lapse-supported. The alternative answer of assuming zero lapses in all years received full credit too.
 
 ## Part b (1 point)
 
@@ -39,10 +53,6 @@ Explain why lapse-supported products have caused profitability issues for some c
 Assuming higher lapses in pricing can result in lower premium rates being justified, which improves the marketability of the product. However, lower premium rates result in the product being more desirable to maintain, so lapse rates end up being lower than expected.
 
 ### Examiner Report
-
-Overall, candidates typically performed well on this question by being able to express their understanding of lapse supported products, nonguaranteed elements, and implications of pricing assumptions and lapse experience.
-
-Most candidates were able to describe the profitability run to test if the IUL product is lapse-supported. The alternative answer of assuming zero lapses in all years received full credit too.
 
 Candidates who described the 'moving target' nature of the implications of original pricing assumptions on premium rates and lapse experience received full credit. Partial credit was given to candidates who explained how lapse supported products with lower lapses can lead to high benefits in the future, with the potential of insufficient reserves, reducing profitability for the company.
 

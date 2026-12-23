@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e6a9888864be726ed57b5c435bab1f76c07847226aa1570620c8d67718311688
+  content_hash: sha256:1caaa4c1cc454727115dc8a3d89d685b46335e717b7995e13043758d1e469518
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,13 +41,9 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 
 This question was not answered well in general.
 
-- For part (i), most candidates got 1 point for stating the GCGM formula, but failed to describe it as a
+- For part (i), most candidates got 1 point for stating the GCGM formula, but failed to describe it as a simplified discounted future cash flow model that assumes that dividends grow in perpetuity at a constant rate.
 
-simplified discounted future cash flow model that assumes that dividends grow in perpetuity at a constant rate.
-
-- For part (ii), what the question intended to test is why P/E drops faster for high G (the growth rate
-
-of dividends) company when k (the required rate of return) increases in comparison to a company with a lower G, and candidates that demonstrated this generally received credit. While the question was not straightforward, simply explaining why increase in interest rate would decrease P/E ratio was insufficient to receive credit.
+- For part (ii), what the question intended to test is why P/E drops faster for high G (the growth rate of dividends) company when k (the required rate of return) increases in comparison to a company with a lower G, and candidates that demonstrated this generally received credit. While the question was not straightforward, simply explaining why increase in interest rate would decrease P/E ratio was insufficient to receive credit.
 
 ## Part b (1 point)
 

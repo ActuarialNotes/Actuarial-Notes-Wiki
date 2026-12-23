@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Deposit+Accounting
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:10ecb35a8ef73aa0bea0c2457df06b6e93c2a257cf3159f36a10d50ff0ca6f22
-  sources: []
+  sources:
+    - "SOA GI 201 curated questions, October 7, 2026, GIFREU, 2022s, Q13, p. 27, sha256:ca11d2cf229ed4fb18b45a69f2e565374f02b6ef4290c2c5ea6863c4243f9254 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf"
+    - "SOA GI 201 curated solutions, GIFREU, 2022s, Q13, p. 45, sha256:7fb890ecb893518499afbbbebc9906413df9e812704f416680b03f37fb07944f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-gi-201/gi201-gifreu-2022s-q13.md

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e846876599e0cdf4e57cf1ac0cd57c995bd4f966969e5fc6ea2e07f752c50df7
+  content_hash: sha256:13a4681e09f478c9b90e459d0758fcb791ca47e33a776140e0149cef6815ea8b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -77,7 +77,7 @@ The RBC ratio is TAC divided by the authorized control level (ACL), which is hal
 
 ## Canada
 
-OSFI's LICAT compares available capital, plus a surplus allowance and eligible deposits, with a base solvency buffer of risk charges, credits and a 1.05 scalar. It sets supervisory target ratios for total and core capital. The P&C test is the [[MCT]], whose [[Base Solvency Buffer|base solvency buffer]] is 1.5 times [[Capital Required|capital required]], against a [[Supervisory Target Capital Ratio|supervisory target]] of 150%.
+OSFI's LICAT compares available capital, plus a surplus allowance and eligible deposits, with a base solvency buffer of risk charges, credits and a scalar of 1.0. It sets supervisory target ratios for total and core capital. The P&C test is the [[MCT]], whose [[Base Solvency Buffer|base solvency buffer]] is 1.5 times [[Capital Required|capital required]], against a [[Supervisory Target Capital Ratio|supervisory target]] of 150%.
 
 ## Solvency II and the ICS
 

@@ -18,22 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:570a58f824284bf74b6b787d5945fda3a5913e403eb859b5d346f253771c2fa5
+  content_hash: sha256:76942fb5137f6f29a572b46b010b76af6107b20cd055561da0c29388cbead92b
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-inv-101/inv101-qfipm-2022f-q4.md
 ---
 
-You have recently been hired by a pension plan to assist with designing and
-
-implementing a de-risking strategy for the plan. The plan is currently overfunded
-
-and uses an asset-only approach for managing the investment portfolio. A
-
-colleague has proposed moving to an asset liability management (ALM) approach to
-
-better manage the pension plan's overall risk.
+You have recently been hired by a pension plan to assist with designing and implementing a de-risking strategy for the plan. The plan is currently overfunded and uses an asset-only approach for managing the investment portfolio. A colleague has proposed moving to an asset liability management (ALM) approach to better manage the pension plan's overall risk.
 
 ## Part a (0.5 points)
 

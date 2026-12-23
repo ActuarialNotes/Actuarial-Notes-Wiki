@@ -19,7 +19,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:13ee9a3d0a1e4832efe0b7966191f3c721706cbe5ce1a412de0e21b151f784fb
+  content_hash: sha256:61296319dc0d626b3ed46173a6bda56b1d7a3a0e191140ee780aed1ea671bd4d
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Spring 2023, Q1, pp. 141-142, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Spring 2023, Q1, pp. 184-185, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
@@ -58,21 +58,13 @@ Calculate the expected losses in the layer using an exposure rating approach.
 
 For each of the five rows in the table:
 
-Step 1: The coverage starts at the underlying limit and ends at the underlying
+Step 1: The coverage starts at the underlying limit and ends at the underlying limit plus the policy limit.
 
-limit plus the policy limit.
+Step 2: The reinsured layer starts at 1 million plus the underlying limit and ends at the minimum of 4 million plus the underlying limit and the policy limit plus the underlying limit.
 
-Step 2: The reinsured layer starts at 1 million plus the underlying limit and
+Step 3: The reinsurance exposure factor is [ILF at reinsurance end point – ILF at reinsurance start point] divided by [ILF at policy end point – ILF at policy start point].
 
-ends at the minimum of 4 million plus the underlying limit and the policy limit plus the underlying limit.
-
-Step 3: The reinsurance exposure factor is [ILF at reinsurance end point – ILF
-
-at reinsurance start point] divided by [ILF at policy end point – ILF at policy start point].
-
-Step 4: Expected loss in layer is the expected loss ratio times the subject
-
-premium times the reinsurance exposure factor.
+Step 4: Expected loss in layer is the expected loss ratio times the subject premium times the reinsurance exposure factor.
 
 The sum of the expected loss in layer over the five rows is the total expected loss in layer.
 

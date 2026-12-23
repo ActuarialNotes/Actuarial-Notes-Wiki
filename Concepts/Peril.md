@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a259dc10a5b8b323fe16a12f2687fb8ce507c82aaece76ad42c7dd26cdb913d4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c1ca31b6b10f552cbaf3b8f44bd3a552583805ae3a2026e03c37b84adb7d3fcc
+  sources:
+    - "IAA Risk Book, Non-Life Perils and Coverages (May 2023), sections 2-4, 7, sha256:222ab3dd99fbba4018ea3a10316a487f748b45772ce1a893e9cae77578350734 — https://actuaries.org/app/uploads/2025/08/IAARiskBook_NonLifePerilsAndCoverages_2023-05.pdf"
+    - "General Insurance: U.S. Policies and Coverages (SOA study note GI-302, May 2025), sections 3 and 6.2, Table 19, sha256:e710307fdd99bb5b8d1f534597eae47a161787c3052c94806455c5b81a1db61d — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-302-study-note-us-policies.pdf"
+    - "Texas Department of Insurance, Commercial property insurance guide (cb021), sha256:c485b948ac74f8b10b2315cb31d450b4ff069780e204472c38a52a005a7b72d4 — https://www.tdi.texas.gov/pubs/consumer/cb021.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Peril.md
@@ -62,7 +65,7 @@ A peril is left out when losses from it fail the tests of an [[Insurable Risk|in
 - **Certainty.** Wear and tear is not accidental. It is a cost of ownership.
 - **Another policy.** A peril may be left to the policy designed for it, as a homeowners policy leaves car accidents to auto insurance.
 
-An exclusion may have an exception that gives back part of the cover. The HO-3 homeowners policy excludes earth movement, for example, but still pays for a fire that an earthquake causes. The exception has to be read with the exclusion.
+An exclusion may have an exception that gives back part of the cover. The commercial special form excludes earth movement, for example, but still pays for fire damage that an earthquake causes. The exception has to be read with the exclusion.
 
 > [!trap] Calling a hazard a peril
 > Oily rags stored by a furnace are a hazard, because they make a fire more likely. The peril is the fire. A policy lists or excludes perils, and the underwriter prices or corrects hazards.

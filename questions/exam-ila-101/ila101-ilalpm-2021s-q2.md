@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Principles-Based+Reserving
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7a9fd545e0d25ea2dd2a6cea76a9df20147f98077ccac074db2926846c13148f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e7cd33fdada44b5578561c5ed88fdb8de1c6e20f88afe14a05eba84ea1db779a
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 2, p.25-27, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 2, p.45-49, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-excel.xlsx, tab S21 2(a) Sol, sha256:96c2a613217a6f01451009891dbc616898ad5c3ea08ae869b35625dfcc36833c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-excel.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q2.md
@@ -46,7 +49,7 @@ Assume:
 - All cashflows are in the middle of the year.
 - 100% Shock lapse at year 5
 
-*Part (c) is no longer on this exam and left out.*
+*Parts (b)(ii) and (c) are no longer on this exam and left out.*
 
 ## Part a (3 points)
 
@@ -93,17 +96,10 @@ Evaluate term insurance pricing considerations under VM-20 with respect to:
 
 ### Explanation
 
-(iii)
-
 (i)
 
 - Level term premiums will still be followed by some sort of annual renewable term (ART) scale. The importance of having very high guaranteed ultimate rates to achieve the desired segmentation may subside somewhat.
 - Product design will evolve around encouraging favourable product cash flows and managing risks, rather than focusing on formulaic reserve requirements.
-
-(ii)
-
-- Profitability will increase when moving to VM20 if the AG48 business was not financed. This is driven by lower reserves under VM20.
-- Profitability will decrease when moving to VM20 if the AG48 business was financed due to the loss of tax advantages.
 
 (iii)
 

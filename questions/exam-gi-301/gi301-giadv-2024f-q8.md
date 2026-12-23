@@ -19,7 +19,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:81bdf55a839b3437e1bed5ca09ee7758ff86e6dfe6012c82ffb4ef6383659ae3
+  content_hash: sha256:9cebbbd28c193e9e270f91568eb8607107985bd7e65007ecbf01b2c9e59f2ca9
   sources:
     - "SOA Exam GI 301 curated past questions, GIADV, Fall 2024, Q8, pp. 64-65, sha256:7521c2de8acd53b0c7ef3ef96ac84cccd96f31346cb4cd7cde1cda5d3879bb92 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf"
     - "SOA Exam GI 301 curated past solutions, GIADV, Fall 2024, Q8, pp. 77-78, sha256:c3a06025a5ee806bf771799880a7439b32ef843931e745f01f641f58bb6eb09e — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf"
@@ -32,17 +32,11 @@ You are calculating a risk margin for claim liabilities using the approach as se
 
 I. A new AI-powered claims assessment system has been implemented to improve the claim management process.
 
-II. Stochastic modeling techniques are used to analyze independent sources
+II. Stochastic modeling techniques are used to analyze independent sources of risk.
 
-of risk.
+III. A statistical method is used to determine the best predictors for the valuation model.
 
-III. A statistical method is used to determine the best predictors for the
-
-valuation model.
-
-IV. The valuation model assumptions and results are being monitored and
-
-reviewed periodically.
+IV. The valuation model assumptions and results are being monitored and reviewed periodically.
 
 V. The valuation actuaries receive consistent and reliable information in a timely manner.
 

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8aec2f1e1b6bb05acb76524d2c4cb45d3eea687d99ffaf123c9caceccafb59e1
+  content_hash: sha256:201ac8559ac2739031bbe71556b56e31fb8ea41f6d1a57846245a4bf7de3ca10
   sources: []
   open_findings: 0
   open_critical: 0
@@ -132,9 +132,7 @@ On part (iii), successful candidate demonstrated their understanding of the cons
 
 Explain how the selected risk adjustment for non-financial risk will impact your LICAT ratio.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question
+The Excel spreadsheet has additional data and information applicable to this question
 
 ### Explanation
 

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:46a55b68d8822efd53024008a32b9d165508ceb12f5bad90ac79db2ace4c64d9
+  content_hash: sha256:ce00afed1929617a4a8a678ecb89883d15d6aa20b77e3e9297fc1f95b9342e17
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,17 +29,11 @@ Describe the three fundamental principles when establishing a premium deficiency
 
 ### Explanation
 
-1.) You want to record a premium deficiency reserve when it's expected that there will be a loss in
+1.) You want to record a premium deficiency reserve when it's expected that there will be a loss in the near-term, or when it's expected that there will be a pattern of profits followed by losses, or if there's internal replacement.
 
-the near-term, or when it's expected that there will be a pattern of profits followed by losses, or if there's internal replacement.
+2.) You want to minimize false positives, meaning do not establish a premium deficiency reserve unless there is a meaningful potential for a loss, because even profitable companies will have some downfall years, but the profitable years could offset the downfall years.
 
-2.) You want to minimize false positives, meaning do not establish a premium deficiency reserve
-
-unless there is a meaningful potential for a loss, because even profitable companies will have some downfall years, but the profitable years could offset the downfall years.
-
-3.) You want to minimize false negatives because there needs to be a premium deficiency reserve if
-
-there is an expectation of a loss
+3.) You want to minimize false negatives because there needs to be a premium deficiency reserve if there is an expectation of a loss
 
 ### Examiner Report
 

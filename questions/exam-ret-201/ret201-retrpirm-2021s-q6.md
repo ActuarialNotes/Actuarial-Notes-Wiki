@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d23caf9d81b0c3a2b12d8ad9db95cf2f51baa2d838b880dc208e423608c5b267
+  content_hash: sha256:dd1c0bfe6cbecd1a232c9731c8e2b3d9f365f8dd56001d4b641f1052904a5c18
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,9 +26,7 @@ verification:
 
 ## Part a (3 points)
 
-Describe the objectives of the following stakeholders with respect to a public
-
-defined benefit pension plan:
+Describe the objectives of the following stakeholders with respect to a public defined benefit pension plan:
 
 (i) Taxpayers;
 
@@ -70,9 +68,7 @@ Most candidates did well on this question. Full credit was given to candidates w
 
 The pension department of a government that sponsors a defined benefit pension plan has decided to implement an asset liability management framework.
 
-Explain how an asset liability management framework would affect the
-
-stakeholders from part (a) in terms of their objectives.
+Explain how an asset liability management framework would affect the stakeholders from part (a) in terms of their objectives.
 
 ### Explanation
 

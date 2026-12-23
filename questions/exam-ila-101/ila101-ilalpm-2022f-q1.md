@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Profit+Testing
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2bc09893de38a68905bec165f30855e84fcd7a548e75a069450236c76581120b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:650e79417f2cd6ea71a041b3f9d7028cd3e003be933d229bae19398493234ede
+  sources:
+    - "ILA101 Questions, Fall 2022 LPM Question 1, p.83-85, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2022 LPM Question 1, p.153-159, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022f-q1.md
@@ -27,10 +29,6 @@ verification:
 *Part (a) is no longer on this exam and left out.*
 
 ## Part b (1 point)
-
-B The appropriate assumption for a matter, other than a model or data
-
-assumption, should be a continuation of the status quo.
 
 Describe two considerations when determining premium persistency assumptions for a flexible premium Universal Life (UL) product.
 
@@ -65,6 +63,8 @@ You are given the following three options for premium persistency assumptions fo
 ### Explanation
 
 (i)
+
+100% premium persistency at all durations
 
 An advantage of this method is its simplicity. It is an easy assumption to model and explain. A disadvantage is that it will likely be inaccurate and does not account for things that can vary policyholder behavior. It is very unlikely that 100% premium persistency will hold so this assumption will be wrong the majority of the time.
 
@@ -157,7 +157,14 @@ In t=1, the reserve increases from 0 to 85. In all subsequent years, the reserve
 
 Take Present Value at 3%
 
-![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2022f-q1-1.png)
+| Duration | Pre Tax Solvency Earnings (\$mm) | Present Value |
+|---|---|---|
+| 1 | (45.4) | (44.1) |
+| 2 | 41.4 | 39.0 |
+| 3 | 31.3 | 28.6 |
+| 4 | 31.5 | 28.0 |
+| 5 | 30.3 | 26.2 |
+| | | 77.7 |
 
 ### Examiner Report
 

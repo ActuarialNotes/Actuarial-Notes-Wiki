@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Stress+Testing
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:cbd8ad8b8f03945e67e135e73f793ebd05d834183c0847a84c27ee1cb2cadf97
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7444ac96b9d0334a9abc1cfcd2a28350bbf40c9d3afd6c4e8e9bab50f8e9ca34
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 62–64, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 106–111, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2020f-q4.md
@@ -37,8 +39,6 @@ Mr. Patel has hired you to review Big Ben's model risk (Case Study Section 6). H
 ## Part a (2 points)
 
 Recommend two improvements to RPPC's Model Risk Management Framework to strengthen the model validation process. Justify your recommendation.
-
-4. Fall 2020 Continued
 
 ### Explanation
 
@@ -124,8 +124,6 @@ You then turn your attention to Big Ben's backtesting results. You are concerned
 
 (ii) Explain how the missing information described in (i) can be a concern to Big Ben.
 
-4. Fall 2020 Continued
-
 ### Explanation
 
 The backtest result statement does not indicate the frequency of exceedences.
@@ -173,6 +171,9 @@ Under the null hypothesis that the model is adequate, the Rosenblatt transformed
 | 5 | 2977 | 1922 | 1252 | 0.800288382 |
 
 (ii) Since all the P/L data are mapped to one point under the transformation, it appears that there is a problem with the model that needs to be further investigated. The application of the Rosenblatt transformation allows us to apply distribution-equality tests to assess model adequacy. Under the null hypothesis that the model is adequate, we would expect the lowest 10% of transformed observations to fall in the region between 0 and 0.10, the next lowest 10% of observations to fall between 0.10 and 0.20, and so on.
+
+> [!note] Editor's note
+> The SOA's table uses forecast means of 2,925 and 2,958 for T+1 and T+3, but the question gives 5,665 and 4,051. With the question's figures those two values are 0.20, so the five are 0.80, 0.20, 0.80, 0.20 and 0.80. Only two values occur, so the conclusion that the model needs investigating still holds.
 
 ### Examiner Report
 

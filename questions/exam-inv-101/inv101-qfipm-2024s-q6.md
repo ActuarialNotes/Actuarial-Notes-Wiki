@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:65ef2a7a4938fcbb6da5e37e2261ea441f4bbd19316fb4b6e4a1b60659c12187
+  content_hash: sha256:ee7e23f191427e8e3f7c4b3cd9f6cc276c832e04b444aef31eee9933439829f2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -67,11 +67,7 @@ Although prices yield less direct information about prospective return for other
 
 Public common stock asset class has three components to return: income
 
-(dividend yield), growth in income (growth in real dividend), and
-
-changing in valuation levels (changes in the values that the market assigns to each dollar of
-
-income).
+(dividend yield), growth in income (growth in real dividend), and changing in valuation levels (changes in the values that the market assigns to each dollar of income).
 
 ### Examiner Report
 

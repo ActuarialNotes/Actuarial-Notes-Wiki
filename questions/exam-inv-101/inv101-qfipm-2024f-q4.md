@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:22d907acbab3a9e8d8e3ff2b310bb8a08225807f91079ff53dee0aa4f3e1dc97
+  content_hash: sha256:560ad4410d2b349e257c2f7e3a12b65e0313c1b3bea84251924895d58e73accf
   sources: []
   open_findings: 0
   open_critical: 0
@@ -101,9 +101,7 @@ This indicates that the needed increase in surplus expected return is
 
 7.84 – 4 = 3.84% for A.
 
-In order to prefer Alternative Portfolio B, we again need to have a value
-
-of $U_{B}^{\mathrm{ALM}}$ that is greater than 0. Thus our calculation is
+In order to prefer Alternative Portfolio B, we again need to have a value of $U_{B}^{\mathrm{ALM}}$ that is greater than 0. Thus our calculation is
 
 $U_{B}^{\mathrm{ALM}}$ = 2 – 0.005(8)$\sigma ^{2}$($\mathrm{SR}_{B}$) > 0, σ($\mathrm{SR}_{B}$) &lt; 7.07
 

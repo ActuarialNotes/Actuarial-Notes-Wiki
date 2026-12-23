@@ -15,13 +15,15 @@ wiki_link:
   - Concepts/Lapse
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3f02c2b36498c02daa668cf5cecc5a7354367cd8a9aba1ff910544079815549a
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:247df210dabee15d683961779a62969937675e2f59ffbfa115aac3a1750339ae
+  sources:
+    - "ILA101 Questions, Fall 2023 LPM Question 6, p.131-133, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2023 LPM Question 6, p.240-245, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2023f-q6.md
 ---
@@ -113,7 +115,7 @@ All other things being equal, IRR using distributable profits is lower than when
 
 Profit margin is commonly used for life product. It is not an appropriate profit metric for comparing Life and Annuity business mainly because Profit Margin does not reflect the timing of profits or losses, cost of capital and the relative riskiness of the business are not considered.
 
-**PVof Distributable Earnings**
+**PV of Distributable Earnings**
 
 It is not appropriate to use the PV of Distributable Earnings discounted at the hurdle rate of 8% developed using the CAPM model, mainly due to two reasons:
 
@@ -124,4 +126,4 @@ It is not appropriate to use the PV of Distributable Earnings discounted at the 
 
 ### Examiner Report
 
-Thequestion asked candidates to evaluate common profit metrics and their appropriateness in measuring profitability for different insurance products. Candidates generally did not perform well on this question. Some candidates only described what each profit metric is in general without providing specific comparison between different insurance products. Most candidates failed to identify that only IRR is an appropriate profit metric for comparing life and annuity business. For the Present value of distributable earnings (PVDE), most candidates did not comment on the appropriateness of the discount rate obtained through CAPM.
+The question asked candidates to evaluate common profit metrics and their appropriateness in measuring profitability for different insurance products. Candidates generally did not perform well on this question. Some candidates only described what each profit metric is in general without providing specific comparison between different insurance products. Most candidates failed to identify that only IRR is an appropriate profit metric for comparing life and annuity business. For the Present value of distributable earnings (PVDE), most candidates did not comment on the appropriateness of the discount rate obtained through CAPM.

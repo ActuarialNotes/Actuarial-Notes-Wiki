@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:724f58c04b573dc55348a21b0e2dd984cfb42ad3975065c4eb3fafcefe050c12
+  content_hash: sha256:9283188a6d88ad5a14a9863a11c938c839882968a82461c0ed3015202e444996
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,13 +29,9 @@ Describe advantages and disadvantages of episode-based physician profiling.
 
 ### Explanation
 
-Advantages: Data is easy to collect making the calculations administratively feasible. Provides a
+Advantages: Data is easy to collect making the calculations administratively feasible. Provides a standard of quality to compare across physicians.
 
-standard of quality to compare across physicians.
-
-Disadvantages: Including hospital costs may cause issues since physicians have little control over
-
-these costs. Providers may start to selectively see easy or low cost patients to increase their scores
+Disadvantages: Including hospital costs may cause issues since physicians have little control over these costs. Providers may start to selectively see easy or low cost patients to increase their scores
 
 ### Examiner Report
 
@@ -147,17 +143,11 @@ I recommend assuming 50% of the population using Physician C and other physician
 
 Physician A and B (i.e. 6 members).
 
-With 20% coinsurance structure, insured members will have to pay around double the cost for a visit
+With 20% coinsurance structure, insured members will have to pay around double the cost for a visit to Physician C and other physicians, and this reduces their likelihood to continue with the less preferred tier.
 
-to Physician C and other physicians, and this reduces their likelihood to continue with the less preferred tier.
+However, due to geographic reasons, insured members may find it difficult to access Physician A and B and may still stick with the physician in the less preferred tier.
 
-However, due to geographic reasons, insured members may find it difficult to access Physician A
-
-and B and may still stick with the physician in the less preferred tier.
-
-Physician C charges are a lot greater than physicians A & B and he/she may have higher quality of
-
-services. Insured members may still stick with the service in less preferred tier to maintain this quality of service.
+Physician C charges are a lot greater than physicians A & B and he/she may have higher quality of services. Insured members may still stick with the service in less preferred tier to maintain this quality of service.
 
 ### Examiner Report
 

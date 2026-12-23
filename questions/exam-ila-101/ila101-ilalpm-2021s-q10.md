@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Lapse
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:551ac853eafb58daf34f44e7436f490b6c3a95a0bd2fe1aeab0627e64fed7101
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2bd71c4285621ee5f0d2b15c01f15c0af4f94b050faa5d7c7bc4f4d878977dd1
+  sources:
+    - "ILA101 Questions, Spring 2021 LPM Question 10, p.42-43, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2021 LPM Question 10, p.79-82, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2021s-q10.md
@@ -57,8 +59,6 @@ Candidates that answered the question by referring to the change in cashflows fo
 ## Part b (2.5 points)
 
 Describe the expected impact on the discount rate for the VM-20 DR calculation if lapses decrease. Justify your answer.
-
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
 
 ### Explanation
 

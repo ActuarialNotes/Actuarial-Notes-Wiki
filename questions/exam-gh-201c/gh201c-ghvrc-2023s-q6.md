@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c0697ab801aef6218f462bde010c84dc92bf32c1a2395df4c896a6046464874d
+  content_hash: sha256:d067e8c3910457df0d854d082b779136a15a65eee969d865e729cc52aa415783
   sources: []
   open_findings: 0
   open_critical: 0
@@ -118,9 +118,7 @@ Pertaining to this specific situation:
 
 (iii) Calculate the amount reimbursed by each plan. State any assumptions and show your work.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

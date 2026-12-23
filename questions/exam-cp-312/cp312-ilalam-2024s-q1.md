@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Market+Risk
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:488db752d830ed667336684a79608217de5b8bd4e1e09445c0a817c8779123d2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9192b4552b23879e31d28cfc6154aaa41217a3b246b667a3e6e290f2f838adb4
+  sources:
+    - "SOA, CP 312 curated past exam questions, PDF pp. 41–42, sha256:5af15c0e1198fa330fe314bc5c669e54b30dce5aeed74e2e8e138beb7ff139dc — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf"
+    - "SOA, CP 312 curated past exam solutions, PDF pp. 68–73, sha256:dd6974f1322d3433c20d48deaae9d8aaa57ff926c2c6b727ee7aba707db9fa7c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-ilalam-2024s-q1.md
@@ -27,7 +29,7 @@ verification:
 
 Your company is reviewing and updating various models used across the organization.
 
-*Part (b) is no longer on this exam and left out.*
+*Part (b) and statement (iv) of part (a) are no longer on this exam and left out.*
 
 ## Part a (2 points)
 
@@ -41,17 +43,13 @@ Critique the following statements regarding stochastic modeling:
 
 ### Explanation
 
-(iv) When using a random number generator, a true random number generator
-
-is more efficient than a pseudo random number generator.
-
 (i) False
 
 a. Stochastic models can also be used to perform tail risk analysis, calculation of diversification effects, risk adjusted strategies.
 
 (ii) False
 
-a. Risk-adjusted cash flows are adjusted in such a way as to ensure that the expected PV of CF's between two are consistent, Two scenarios can be connected via the use of deflators.(This part of the answer is no longer relevant.)
+a. Risk-adjusted cash flows are adjusted in such a way as to ensure that the expected PV of CF's between two are consistent.
 
 (iii) False
 
@@ -78,10 +76,6 @@ Your company uses a normal distribution with constant volatility to project equi
 (ii) Stochastic Volatility
 
 The Normal distribution is still used, but the volatility parameter is made to follow its own mean-reverting stochastic process over time. When the volatility is lower than average in the scenario, values clump toward the center of the distribution. When the volatility is higher than average, relatively more tail values are generated. Overall, the ultimate distribution has longer tails and a stronger central peak.
-
-Regime Switching
-
-The Normal distribution is still used but the model switches between two regimes, which are characterized by different sets of parameter values for both the volatility and the mean. There is a high-volatility regime and a low-volatility regime, typically with different mean values. Switching between regimes results in an ultimate blended distribution that can have longer tails and a stronger central peak.
 
 Different Underlying Distribution
 

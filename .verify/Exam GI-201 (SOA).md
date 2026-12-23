@@ -93,3 +93,23 @@ created: 2026-10-09
 - checks_run: Delta re-check after a link-only re-render (syllabus_write.py: reading links kept as the page chose them, cut-short phrases grown to the page they name, noise links dropped; content plan Phase 3, C17). The verified version is the one at 3a78434d. 5 line(s) changed; with links reduced to their text and *Key concepts:* lines set aside, the page is byte-identical to the verified version. Syllabus PDF re-fetched today: sha256 identical to the page's syllabus block. syllabus_lint fidelity (every topic, weight, objective, outcome and sub-item word for word vs .syllabus JSON): 0 errors; syllabus_write --all --check clean.
 - sources_checked: SOA, Nov 2026/Mar 2027 syllabus PDF for GI-201, all pages, sha256:4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:30Z/654f
+- date: 2026-12-23
+- resolves: F-001
+- status: resolved
+- note: The reading now matches the syllabus PDF: IAA Risk Book: Reinsurance, section 9, outcomes 6a, c-d, f.
+
+## [C-008] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:30Z/654f
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: syllabus PDF fetched again on 2026-12-23, same sha256; every objective, outcome and reading line found in its text; the seven topic weights compared; the one line added since the last check read against the readings
+- sources_checked: SOA, Nov 2026/Mar 2027 syllabus PDF for GI-201, all pages, sha256:4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf
+- note: Every line and weight matches the syllabus. The added key concept, Punitive Damages, is what BMW v. Gore and State Farm v. Campbell are about. The syllabus names both cases for outcome 3i.

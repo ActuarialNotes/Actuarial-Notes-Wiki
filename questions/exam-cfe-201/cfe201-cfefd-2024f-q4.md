@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b128231b23b65e8f9963e6aa04c59109e9fd3b6eec6615552636c10c3217fb91
+  content_hash: sha256:877f3f1208957cdb7d312fe87865635018ddb24a155c2d6f41d0588e45b1bdee
   sources: []
   open_findings: 0
   open_critical: 0
@@ -189,13 +189,9 @@ Describe how this foreign currency transaction will be reflected on the quarterl
 
 income statement as of December 31, 2023.
 
-- Analyze the effects of the exchange rate on January 15, 2024, when the
+- Analyze the effects of the exchange rate on January 15, 2024, when the transaction is settled, and identify the affected accounting items on the balance sheet and income statement for the quarter end reporting.
 
-transaction is settled, and identify the affected accounting items on the balance sheet and income statement for the quarter end reporting.
-
-Note: The sale of coffee beans is not discussed. Therefore, candidates should provide a straightforward explanation of the transaction without analyzing what
-
-might happened to Cost of Good Sold. At November 15, 2023, a debit of Inventory with a credit of Account Payable should be recorded.
+Note: The sale of coffee beans is not discussed. Therefore, candidates should provide a straightforward explanation of the transaction without analyzing what might happened to Cost of Good Sold. At November 15, 2023, a debit of Inventory with a credit of Account Payable should be recorded.
 
 At December 31, 2023, the financial statement impact is as follows: For foreign currency transactions whose settlement dates fall in a different accounting period than the transaction itself, both GAAP and IFRS accounting require adjustments to reflect intervening changes in currency exchange rates. Thus, Frenz needs to calculate the value of the coffee beans in euros using the exchange rate at the time of purchase less the value of the coffee beans in euros using the exchange rate at December 31, 2023. This difference is than booked as a (unrealized) foreign currency transaction gain/loss on the income statement.
 

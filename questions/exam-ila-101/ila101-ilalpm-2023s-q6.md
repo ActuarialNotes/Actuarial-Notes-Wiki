@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Reinsurance+Transaction
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c0f87d48933565b5fd133c4ba519b083562dfde4f0bb7ec8dccdeb79e6a64e4b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3d86602ac93fdb3f96ab7f19fc6c11d5c5e2241c86b6968689b06fc198816788
+  sources:
+    - "ILA101 Questions, Spring 2023 LPM Question 6, p.113-116, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2023 LPM Question 6, p.211-216, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2023s-q6.md
@@ -71,14 +73,15 @@ The following information is provided for the transaction:
 | Gross death benefits | 10 |
 | Increase in reserve | 30 |
 | Risk charge | 3 |
-
-Experience refund 6
+| Experience refund | 6 |
 
 (i) (2 points) Calculate the total amount due to XYZ Re at the end of Year 2 under coinsurance
 
 (ii) (1 point) Calculate the total amount due to XYZ Re at the end of Year 2 under funds withheld coinsurance
 
 (iii) (1 point) Calculate the funds withheld balance at the end of Year 2 under funds withheld coinsurance
+
+Show all work.
 
 ### Explanation
 
@@ -90,16 +93,14 @@ Experience refund 6
 
 **Coinsurance - Year 2**
 
-Ceded premiums = Direct premiums \* Coinsurance % 64.00
-
-| Allowances = Ceded premiums \* Allowance % | 12.80 |
+| | |
 |---|---|
+| Ceded premiums = Direct premiums \* Coinsurance % | 64.00 |
+| Allowances = Ceded premiums \* Allowance % | 12.80 |
 | Benefits = Gross Death Benefits \* Coinsurance % | 8.00 |
 | Experience refund | 6.00 |
 
-Total due to XYZ Re = Ceded Premiums – Allowances – Benefits – Experience
-
-refund = 37.2
+Total due to XYZ Re = Ceded Premiums – Allowances – Benefits – Experience refund = 37.2
 
 (ii) and (iii) Funds withheld coinsurance
 
@@ -109,21 +110,16 @@ refund = 37.2
 
 **Funds withheld coinsurance - Year 1**
 
-Funds withheld beginning balance 0
-
-Ceded premiums = Direct premiums \* Coinsurance % 80
-
-| Allowances = Ceded premiums \* Allowance % | 16 |
+| | |
 |---|---|
+| Funds withheld beginning balance | 0 |
+| Ceded premiums = Direct premiums \* Coinsurance % | 80 |
+| Allowances = Ceded premiums \* Allowance % | 16 |
 | Benefits | 0 |
 | Experience refund | 0 |
 | Risk charge | 0 |
-
-Total due to XYZ Re = Ceded Premiums – Allowances –
-
-Benefit – Experience 64
-
-Funds withheld ending balance 64
+| Total due to XYZ Re = Ceded Premiums – Allowances – Benefit – Experience | 64 |
+| Funds withheld ending balance | 64 |
 
 **TPL Life**
 
@@ -131,16 +127,12 @@ Funds withheld ending balance 64
 
 **Funds withheld coinsurance - Year 2**
 
-Funds withheld beginning balance 64.00
-
-Ceded premiums = Direct premiums \* Coinsurance % 64.00
-
-5.12
-
-FWH investment income = Funds withheld beginning balance \* Invested asset earned rate
-
-| Allowances = Ceded premiums x allowance % | 12.80 |
+| | |
 |---|---|
+| Funds withheld beginning balance | 64.00 |
+| Ceded premiums = Direct premiums \* Coinsurance % | 64.00 |
+| FWH investment income = Funds withheld beginning balance \* Invested asset earned rate | 5.12 |
+| Allowances = Ceded premiums x allowance % | 12.80 |
 | Benefits = Gross Death Benefits \* Coinsurance % | 8.00 |
 | Experience refund | 6.00 |
 | Risk charge | 3.00 |
@@ -174,8 +166,6 @@ FWH investment income = Funds withheld beginning balance \* Invested asset earne
 Most candidates received more points on part (i) than on parts (ii) or (iii). Very few candidates received full points on this section.
 
 ## Part c (3 points)
-
-Show all work.
 
 Critique each of the following statements with respect to reinsurance in general, and not related to the TPL company information above:
 

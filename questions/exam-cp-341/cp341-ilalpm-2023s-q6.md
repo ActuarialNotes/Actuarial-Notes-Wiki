@@ -20,7 +20,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:403a5ae2a93211474f3312f85c1198710461273d25497e9d4bb306caeb7138db
+  content_hash: sha256:efc7a29a277aee886b96ee049b8b3146ff7e98fd461cacb660eba44fb694eb7b
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.52-56, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
   open_findings: 0
@@ -136,9 +136,7 @@ Most candidates received more points on part (i) than on parts (ii) or (iii). Ve
 
 ## Part c
 
-Critique each of the following statements with respect to reinsurance in general,
-
-and not related to the TPL company information above:
+Critique each of the following statements with respect to reinsurance in general, and not related to the TPL company information above:
 
 A. While yearly renewable term reinsurance can be a cost-effective solution to transfer mortality risk, it provides little surplus benefit to the ceding company.
 

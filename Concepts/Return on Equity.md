@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f27a100cf5460a3cb78441bca9bb67ba62e52860d4d1437f58e95902e1528be8
-  sources: []
+  sources:
+    - "SOA, ILA 101 curated past exam solutions, PDF pp. 209–210, 231–232 and 287–288, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Return on Equity.md

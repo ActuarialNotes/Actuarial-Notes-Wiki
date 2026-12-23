@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6f03c419d58d994f160e88b73a8a13d98f4f682ef141dd84d8ed53555f5d5d5f
+  content_hash: sha256:da8d801095006eb4570196a3aa6a42bc3cfafb10b5444332b512726a07602f1d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -72,9 +72,7 @@ Candidates generally did well on this part of the question.
 
 ## Part b (5 points)
 
-You are given the following about DJS, a Canadian life
-
-insurance company:
+You are given the following about DJS, a Canadian life insurance company:
 
 - DJS uses the cost-of-capital approach to determine its risk adjustment
 - There are two product lines: life insurance and life annuities.
@@ -85,9 +83,7 @@ insurance company:
 | Target rate of return on capital for annuity business | 10% |
 | Discount rate | 5% |
 
-- Required capital for both life insurance and annuities is given on a quarterly basis
-
-over four years in the Excel spreadsheet.
+- Required capital for both life insurance and annuities is given on a quarterly basis over four years in the Excel spreadsheet.
 
 (i) (3 points) Calculate the risk adjustment for DJS.
 

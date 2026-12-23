@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8574a61b911013d3ece269f5ce398bc4b178a15d21a88158dc9ebe7e06edd671
+  content_hash: sha256:6b70ac3240048517d07a46d48f08f72bc166a18adc491b15e38a0f48b6890369
   sources: []
   open_findings: 0
   open_critical: 0
@@ -142,9 +142,7 @@ BigCo requests a memorandum outlining your findings, including any limitations. 
 
 (ii) (1 point) Recommend improvements to BigCo for each deficient consideration.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

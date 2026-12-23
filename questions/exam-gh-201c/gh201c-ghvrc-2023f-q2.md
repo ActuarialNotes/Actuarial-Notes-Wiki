@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6dda3fe991be0ad2d6c6dc232d76784ad5299ff05c2a57e2d71aa22dd521e1cc
+  content_hash: sha256:a3cf07a87c9bec9b5d530520a298e03133518092bd5669d16cdf5ea583837b61
   sources: []
   open_findings: 0
   open_critical: 0
@@ -164,9 +164,7 @@ Recommend whether Company ABC should implement either of the below changes. Just
 
 (ii) Eliminating the employer dental program
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

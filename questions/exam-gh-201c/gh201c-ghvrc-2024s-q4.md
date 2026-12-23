@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:819bf6e904a9c1091aac210497f0f8d9167eabaf11ef3c453bd769b8ee6a3032
+  content_hash: sha256:067a34c9a1a3072742bf0b4813a334a83042adb9f37a516053cc3160826cd40e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -123,21 +123,15 @@ STD Insurance Volume per Employee= min(salary/12*75%, \$1,000)
 
 STD Monthly Premium per Employee = STD Insurance Volume per Employee * \$0.660 / \$10
 
-The saving on EI premium due to the implmentation of a STD plan is the reduction
-
-in the EI contribution from ABC, or
+The saving on EI premium due to the implmentation of a STD plan is the reduction in the EI contribution from ABC, or
 
 \$367,944.08 - \$305,656.40 = \$62,287.68
 
-And the employer must share 5/12 of the saving with the employees. Therefore, the
-
-actual savings (on EI premium) for the employer is 7/12 of \$62,287.68, or
+And the employer must share 5/12 of the saving with the employees. Therefore, the actual savings (on EI premium) for the employer is 7/12 of \$62,287.68, or
 
 7/12 * \$62,287.68 = \$36,334.48
 
-Finally, the additional cost to ABC to provide the proposed STD plan is the STD premium
-
-less the employer portion of the EI premium reduction, or
+Finally, the additional cost to ABC to provide the proposed STD plan is the STD premium less the employer portion of the EI premium reduction, or
 
 \$193,120.80 - \$36,334.48 = \$156,786.32
 

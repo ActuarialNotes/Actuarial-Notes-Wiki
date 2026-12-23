@@ -19,7 +19,7 @@ verification:
   confidence: high
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b48e7ae91ebaf73a80e81b8927576ab5ac171ea1f36e2b5a4286d4928958ec3c
+  content_hash: sha256:b4f8246f08cf4da40c5389120a18cf76c10dfaa519f2a8349b951a015cd5c391
   sources:
     - "Exam CP 341 curated past exam questions and solutions, p.57-60, sha256:63142c2f1fd6b6a54b0e0220dc587de5f0cd284dfbf58fadc123b1d8e13bbbde — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf"
     - "Exam CP 341 curated questions, Excel workbook, tab for this question, sha256:8864b4071364677a75cad749a5a4a0ec54d3502edd6f00ee48acbd4f7be13209 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-excel.xlsx"
@@ -28,9 +28,7 @@ verification:
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2020f-q6.md
 ---
 
-Life Co is a life insurance company exploring various reinsurance
-
-options for its life insurance business. Life Co's management has the following company objectives for the current year:
+Life Co is a life insurance company exploring various reinsurance options for its life insurance business. Life Co's management has the following company objectives for the current year:
 
 1. Reduce capital,
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3ddc9b73c33c1dc7cab9460a2ee27bb7977f2b2acfe03921a7e43502d5198f03
+  content_hash: sha256:94a0ab906e0882b3dc3b2b8d79ef54a1fdc1473e8ad17d9f76cd221a2abe229d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -137,9 +137,7 @@ is 10,608 (= 10,965 - 356).
 
 NC items is -7418 (= 20,109 - 27,527).
 
-- Since operating earnings for the NC items is negative and significantly
-
-lower when the allocation base is 'Cost of Sales', Jeff's bonus will be much lower if the allocation base is 'Cost of Sales' than if the allocation base is 'Sales'.
+- Since operating earnings for the NC items is negative and significantly lower when the allocation base is 'Cost of Sales', Jeff's bonus will be much lower if the allocation base is 'Cost of Sales' than if the allocation base is 'Sales'.
 
 (ii) Jeff says that the allocation method for corporate overhead penalizes the non-coffee products and disguises the true profitability of this part of the operation. Kitty states that accumulated corporate overhead is spread over all sales.
 
@@ -147,23 +145,15 @@ lower when the allocation base is 'Cost of Sales', Jeff's bonus will be much low
 
 Operating Earnings when the overhead cost allocation is based on Sales
 
-- When the cost allocation is based on Cost of Sales, Operating Earnings
+- When the cost allocation is based on Cost of Sales, Operating Earnings by 7,418 (20,109-27,527)
 
-by 7,418 (20,109-27,527)
-
-- Current allocation method does not seem to be penalizing the non-coffee
-
-products because the non-coffee products seem to have a high Cost of Sales amount relative to their Sales amount.
+- Current allocation method does not seem to be penalizing the non-coffee products because the non-coffee products seem to have a high Cost of Sales amount relative to their Sales amount.
 
 (iii) Knowing the cost of different products can be useful for making judgements about their relative profitability and performance, which may lead to decisions about resource allocation, shifting money away from unrewarding activities to those which offer the greatest benefit, or to moves to improve a product's cost performance. Also, for motivating and controlling managers, incentive schemes, pricing decisions.
 
-- When the cost allocation base is 'Cost of Sales', Operating Income for
+- When the cost allocation base is 'Cost of Sales', Operating Income for the products sold in non-Frenz stores (COTS and NCOTS) is negative.
 
-the products sold in non-Frenz stores (COTS and NCOTS) is negative.
-
-- Given this unfavorable result, Frenz may want to consider discontinuing
-
-sales of their products in other than Frenz stores and just focus on selling in Frenz stores. The Cost of Sales for these products are much higher for these products.
+- Given this unfavorable result, Frenz may want to consider discontinuing sales of their products in other than Frenz stores and just focus on selling in Frenz stores. The Cost of Sales for these products are much higher for these products.
 
 ### Examiner Report
 
@@ -187,41 +177,25 @@ which it is often difficult to trace costs,
 
 (i) ABC and VCA are complementary because their cost drivers are different. - ABC focuses on resource consumption to reflect the economics underlying the production function and trace the cost of resources consumed to products. ABC focuses on what is driving overhead cost. ABC systems collect costs to functional activity pools and then allocate to products using individual ABC drivers.
 
-- VCA looks at the costs of the core activities that make up the value
-
-chain. The value chain is how the firm adds value in each of the core activities through the processes of designing, producing, and delivering a service that customers will pay for. Differences in the way competitors perform these activities are sources of competitive success or failure, so the study of costs in each of the activities is of vital importance.
+- VCA looks at the costs of the core activities that make up the value chain. The value chain is how the firm adds value in each of the core activities through the processes of designing, producing, and delivering a service that customers will pay for. Differences in the way competitors perform these activities are sources of competitive success or failure, so the study of costs in each of the activities is of vital importance.
 
 (ii) Frenz strategy is product/service differentiation. Frenz's competitive advantage is its brand/product awareness.
 
-- Frenz is dominant in the high-end specialty coffee market. Frenz's
+- Frenz is dominant in the high-end specialty coffee market. Frenz's mission statement focuses on the objective to be the most recognizable coffee brand in the world.
 
-mission statement focuses on the objective to be the most recognizable coffee brand in the world.
+- Product costing issues are compounded in service organizations by the difficulty in defining the service 'product' because of the intangible aspects of many services. A closer alignment of Frenz's responsibility centers with its value chain might be a source of competitive advantage.
 
-- Product costing issues are compounded in service organizations by the
-
-difficulty in defining the service 'product' because of the intangible aspects of many services. A closer alignment of Frenz's responsibility centers with its value chain might be a source of competitive advantage.
-
-- Companies using a differentiation strategy concentrate on the costs of
-
-differentiating themselves in the marketplace: transaction costs with suppliers and customers, linkages with other Strategic Business Units, and inter-relationships of costs among the value activities.
+- Companies using a differentiation strategy concentrate on the costs of differentiating themselves in the marketplace: transaction costs with suppliers and customers, linkages with other Strategic Business Units, and inter-relationships of costs among the value activities.
 
 Frenz would benefit from VCA by focusing on the costs that differentiate its products:
 
-- Frenz has to manage relationships with the coffee/tea producers,
+- Frenz has to manage relationships with the coffee/tea producers, outside trading companies, suppliers and exporters to manage delivery risks and the quality of ingredients. Frenz may want to negotiate trade credit agreements with its suppliers for a value-add to its products.
 
-outside trading companies, suppliers and exporters to manage delivery risks and the quality of ingredients. Frenz may want to negotiate trade credit agreements with its suppliers for a value-add to its products.
+- Customer loyalty is pertinent to Frenz's business. Frenz continues to expand its popular loyalty card program, which has been effective in preventing other companies from stealing its customers.
 
-- Customer loyalty is pertinent to Frenz's business. Frenz continues to
+- Economic conditions impact the value chain, so Frenz needs to consider.
 
-expand its popular loyalty card program, which has been effective in preventing other companies from stealing its customers.
-
-- Economic conditions impact the value chain, so Frenz needs to
-
-consider.
-
-- Health effects of consuming product is another areas in the value chain
-
-that Frenz needs to consider.
+- Health effects of consuming product is another areas in the value chain that Frenz needs to consider.
 
 ### Examiner Report
 

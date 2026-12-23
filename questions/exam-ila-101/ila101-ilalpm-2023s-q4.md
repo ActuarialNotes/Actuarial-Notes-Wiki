@@ -16,12 +16,14 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:75c6b24f70b7b0d72016e069062e02ea807f28f574d12badd337ec40ca2a219a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d3888342c37183cf3fdbfbbd8ba82b82dfe161b867a3debe0d03b7d6cba014d6
+  sources:
+    - "ILA101 Questions, Spring 2023 LPM Question 4, p.109-111, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Spring 2023 LPM Question 4, p.203-207, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2023s-q4.md
@@ -103,6 +105,4 @@ You are analyzing the risks for the structured settlement product.
 
 ### Examiner Report
 
-Candidates generally did well on this question. For part i), candidates needed to comment on both mortality risk and interest rate risk to earn full credit. For part
-
-ii) candidates needed to provide an example of a way to manage the risk related to pricing the quote (as opposed to managing the assets). For part iii) candidates earned full credit for any two reasonable strategies that were appropriately explained. Some examples are listed below.
+Candidates generally did well on this question. For part i), candidates needed to comment on both mortality risk and interest rate risk to earn full credit. For part ii) candidates needed to provide an example of a way to manage the risk related to pricing the quote (as opposed to managing the assets). For part iii) candidates earned full credit for any two reasonable strategies that were appropriately explained. Some examples are listed below.

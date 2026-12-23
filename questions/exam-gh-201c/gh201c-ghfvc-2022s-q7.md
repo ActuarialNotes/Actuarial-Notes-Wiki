@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7c68d56bcca121010145773bfeabbe965d70d8580bbfe9d28e7bcbf81c55ffec
+  content_hash: sha256:47b8dcebb2e1e0e3c8d6102f1b778c83e731b355a854d4381df54869bba4058b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -174,9 +174,7 @@ Your boss is new to the group insurance line of business and would like to under
 
 Describe the reasons for these differences assuming the simplified approximation to the Canadian Asset Liability Method (CALM) methodology is used for group insurance.
 
-The Excel spreadsheet has
-
-additional data and information applicable to this question.
+The Excel spreadsheet has additional data and information applicable to this question.
 
 ### Explanation
 

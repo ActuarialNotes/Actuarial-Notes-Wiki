@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b31e55e567349ee6aa88e07f3ae61948823e3fe663ea64945eb8c763dc98eb24
+  content_hash: sha256:f17f7b9064e97b5ee96a1fe70de706b8d638aa5a87cabc098f28c6301aa690c1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -85,9 +85,7 @@ From the WAM perspective, CMBS-I is preferred given XYZ's substantial liability 
 
 ### Examiner Report
 
-The candidates performed above average on this section. Most candidates
-
-correctly calculated LTV ratio and Weighted Average Maturity and then made correct recommendation based on the results. However, many candidates failed to explain that the CMBS-I's WAM better fits the XYZ's liability profile.
+The candidates performed above average on this section. Most candidates correctly calculated LTV ratio and Weighted Average Maturity and then made correct recommendation based on the results. However, many candidates failed to explain that the CMBS-I's WAM better fits the XYZ's liability profile.
 
 ## Part c
 

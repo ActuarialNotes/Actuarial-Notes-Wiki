@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:34321184d7ae7807104ec81a38f8cf29c04c8526b21f452c898f4e5f0bfbb0e8
+  content_hash: sha256:6ecef2b9f7816cfb629d6c794276ea12d41ecfbbe3b2570a0053b5f7ac19b6f7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,15 +37,11 @@ ii. Factors impacting how the contract grouping is accomplished
 
 (i) .
 
-Similarities - Both grouping levels are a way to group a company's business to
-
-determine whether a PDR is necessary.
+Similarities - Both grouping levels are a way to group a company's business to determine whether a PDR is necessary.
 
 - Both grouping levels may have regulatory requirements but also require actuarial judgment.
 
-Differences - The testing level is the initial level and its purpose is to achieve a
-
-contract grouping so that the projections will provide meaningful results based on reasonable and credible assumptions.
+Differences - The testing level is the initial level and its purpose is to achieve a contract grouping so that the projections will provide meaningful results based on reasonable and credible assumptions.
 
 - The reporting level is an aggregation of the testing level results to align with external reporting in the appropriate statutory financial format. For GAAP reporting, groupings are generally at a corporate consolidated level and statutory reporting is generally at a legal entity level.
 

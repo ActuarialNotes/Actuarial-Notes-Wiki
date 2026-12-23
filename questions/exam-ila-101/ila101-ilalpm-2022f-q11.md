@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8778416fefb953698af3175f729fbb006099db7705540f6066d171ccdc64639a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a9a7934d99c5a50a4e7ea1044770ef4a2883c1015ed908e5fd2f713333ff005b
+  sources:
+    - "ILA101 Questions, Fall 2022 LPM Question 11, p.100-101, sha256:a4cbb482ac8977402fee93e814bf956be9ae1fff399f2c84907eceae761c9f1b — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf"
+    - "ILA101 Solutions, Fall 2022 LPM Question 11, p.186-189, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-101/ila101-ilalpm-2022f-q11.md
@@ -42,8 +44,6 @@ A. If prevailing mortgage rates are 50bps lower, investing in the 30-year corpor
 B. If TPL Life wishes to minimize exposure to reinvestment risk, investing in the 30-year MBS is a better choice.
 
 C. The MBS is more likely to produce more volatile investment performance since it has been heavily refinanced in the past and it carries a higher risk for default.
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

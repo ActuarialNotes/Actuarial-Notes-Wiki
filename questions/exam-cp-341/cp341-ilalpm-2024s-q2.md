@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6e6b7a99043e6bb82076b8df41be08d2bb90539ef3159553e0ad25dc047ea8cd
+  content_hash: sha256:ea74a6070f030a274fbceaddcb54126c073cf5a6d1fddd89cb23d4d9485ea8c9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -55,13 +55,25 @@ Recommend a method of reinsurance for each of the following. Justify your answer
 
 ### Examiner Report
 
-The question tested the candidate's understanding of a variety of types of reinsurance
-
-transactions, how to prepare financial statement entries, and the NAIC's model regulations on acceptable risk transfer. Overall, candidates did reasonably well on this question. Candidates performed the best on part a.
+The question tested the candidate's understanding of a variety of types of reinsurance transactions, how to prepare financial statement entries, and the NAIC's model regulations on acceptable risk transfer. Overall, candidates did reasonably well on this question. Candidates performed the best on part a.
 
 Candidates performed well on this question. Candidates who selected the appropriate method of reinsurance and described why the method was the best choice received full credit. Credit was also given for other methods of reinsurance that were appropriately justified. Many candidates did not recognize that part (iv) was a non-proportional reinsurance structure.
 
 ## Part b
+
+UWU Life is looking to reinsure a block of business with the following information as of reinsurance effective date:
+
+| Reserve inforce | 2,200,000,000 |
+|---|---|
+| Total invested asset | 2,400,000,000 |
+
+You are given the following reinsurance quotes:
+
+| | Quota share | Structure | Initial allowance |
+|---|---|---|---|
+| Quote 1 | 80% | Modified Coinsurance | 9% of reinsurance premium |
+| Quote 2 | 75% | Coinsurance | 10% of reinsurance premium |
+| Quote 3 | 75% | Funds Withheld Coinsurance | 10% of reinsurance premium |
 
 Calculate the following for each of the three quotes above:
 
@@ -87,7 +99,9 @@ Initial Premium = quota share \* reserve inforce
 
 (ii) For Quote 1, the initial amount is equal to the ceded premium less allowance less the modco reserve adjustment. Thus,
 
-initial amount due = initial premium - initial allowance – modco reserve adjustment initial amount due = 1,760,000,000 – 1,760,000,000 \* 9% – 1,760,000,000
+initial amount due = initial premium - initial allowance – modco reserve adjustment
+
+initial amount due = 1,760,000,000 – 1,760,000,000 \* 9% – 1,760,000,000
 
 = -158,400,000
 
@@ -99,9 +113,7 @@ initial amount due = initial premium - initial allowance
 
 = 1,485,000,000
 
-For Quote 3, the initial amount due is 0 because it is a funds withheld basis where the
-
-new position is reflected via payable / receivable. Thus,
+For Quote 3, the initial amount due is 0 because it is a funds withheld basis where the new position is reflected via payable / receivable. Thus,
 
 initial amount due = 0
 
@@ -125,9 +137,7 @@ First, the surplus = total invested asset – reserve inforce = 200,000,000
 
 ### Examiner Report
 
-Candidates needed to be able to demonstrate their understanding of how reinsurance of
-
-in-force business is calculated. Full credit was awarded for a correct response to each part, including work shown. Candidates received partial credit for each result they correctly calculated for a particular quote.
+Candidates needed to be able to demonstrate their understanding of how reinsurance of in-force business is calculated. Full credit was awarded for a correct response to each part, including work shown. Candidates received partial credit for each result they correctly calculated for a particular quote.
 
 ## Part c
 

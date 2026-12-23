@@ -12,13 +12,13 @@ wiki_link:
   - Concepts/Annuity+Contract
   - Concepts/Profit+Testing
   - Concepts/Embedded+Option
-points: 10
+points: 6
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:525f7f03859efd6d345903cc724daae9df1ce951f58fad5442503132b28dbc4f
+  content_hash: sha256:1e719feb9b289144b1f1ff87b11bb7e53c2fe689808bfad5e6b91665ec2a9a4b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,7 +39,9 @@ RILA Rate sheet:
 
 You are given:
 
-| S&P 500 Annual Index Returns Year | Return |
+S&P 500 Annual Index Returns
+
+| Year | Return |
 |---|---|
 | 1 | -15% |
 | 2 | 35% |
@@ -148,24 +150,3 @@ Many students also tried to connect this question to part (a). Hedge costs for a
 Many students also missed that the FIA in part (b) does not have a cap. It only has a participation rate. While participations rates and caps are not necessarily mutually exclusive, the stem to the question was explicit that there was no cap on the FIA.
 
 Candidates were given some credit when they correctly calculated the costs of the RILA hedge alone. They also earned some credit when they calculated a participation rate for the FIA based on the appropriate cost of the ATM call option and an inaccurate RILA hedge cost.
-
-## Part c (4 points)
-
-For each of the two ways for calculating the interim value of a RILA contract:
-
-(i) Assess whether the interim value would increase, decrease, or remain unchanged due to an increase in equity index volatility.
-
-(ii) Explain which way each of the following would prefer:
-
-- Shareholders
-- Advisors
-
-Justify your response.
-
-### Explanation
-
-Not applicable
-
-### Examiner Report
-
-This part of the question was deemed defective, the source material used to write this question changed between the time the question was created and the time the syllabus was published to candidates.

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4bc5e5650b26fe833462fe2dc5a14157649570f90780afb65a51ae67b0b499ac
+  content_hash: sha256:05b910fd2c31e2a67d980ab0d534fa43072b1b4a70a0a4af21455ffa8dded457
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,9 +54,7 @@ Describe how care management vendors can impact medical costs.
 - Some types of medical treatment are coded by severity levels, with higher payment made for greater severity
 - A vendor might identify and verse inappropriate upcoding or "code creep," leading to a utilization shift from severe/expensive procedures to those that are less so
 
-**Descriptions of the following from Duncan Chapter 3 - Care Management**
-
-**Programs and Interventions were also acceptable responses**
+**Descriptions of the following from Duncan Chapter 3 - Care Management Programs and Interventions were also acceptable responses**
 
 - pre-authorization
 - concurrent review
@@ -93,16 +91,6 @@ Describe how to measure the effect of a medical savings initiative.
 ## Part c (4 points)
 
 Describe the methods of various complexity to measure medical savings.
-
-**4 Spring 2021 SPC #4a-b**
-
-Duncan 11 (DM) – Propensity Scoring
-
-(2 points)
-
-(a) (1 point) Describe advantages and disadvantages of propensity score matching.
-
-(b) (1 point) Compare and contrast propensity score and risk adjustment.
 
 ### Explanation
 

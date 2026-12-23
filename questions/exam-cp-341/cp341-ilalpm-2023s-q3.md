@@ -17,16 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:70ced7a49185c7124be57b435f827f4b8e24b9597aa03e090115b34a9a89ccae
+  content_hash: sha256:9e8382c764190a7a2b318e4a59e12101f8a0bdc92e19c1b155e3fe97e0c3b8bb
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-341/cp341-ilalpm-2023s-q3.md
 ---
 
-You are a group annuity pricing actuary for ABC Life, a large life
-
-insurance and annuity company with a large operations department and whose risk appetite favors non-financial over financial risk. Your company wants to bid on a new pension risk transfer (PRT) deal.
+You are a group annuity pricing actuary for ABC Life, a large life insurance and annuity company with a large operations department and whose risk appetite favors non-financial over financial risk. Your company wants to bid on a new pension risk transfer (PRT) deal.
 
 ## Part a
 
@@ -66,6 +64,14 @@ Overall, candidates were able to demonstrate a general understanding of risk con
 Most candidates were able receive full credit by identifying two main risks and explaining how to mitigate them. Partial credit was given for identifying the risks without providing any mitigation. Full credit was awarded for identifying two of the below risks and providing an acceptable mitigation per identified risk for which the bullets provide examples.
 
 ## Part b
+
+You are considering the following cases:
+
+Case 1: A nationwide telecommunications company is looking for a buy-out deal for their defined benefit pension plan that covers over 5,000 current employees and 25,000 retirees.
+
+Case 2: A small, local natural gas company is looking for a buy-in deal of their defined benefit pension plan that was closed 10 years ago, and all participants have retired.
+
+Case 3: A large, regional manufacturing company is looking for a buy-out deal for their defined benefit pension plan that covers only retired participants. Plan benefits are linked to CPI (Consumer Price Index).
 
 (i) Describe the risk characteristics of each of the three cases.
 

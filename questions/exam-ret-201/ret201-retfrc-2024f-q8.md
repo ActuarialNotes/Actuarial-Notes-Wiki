@@ -18,26 +18,12 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:372224eb4cc58758b1b668426619d6b20f9d9239f8387bba00963fe5d3275a71
+  content_hash: sha256:62135202c63be32b2fd4e25d331c9121430e636603268fa947baa5bd5cbccd4e
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2024f-q8.md
 ---
-
-**Question 10b pertains to the Case Study.**
-
-(b) (6 points) Propose a process for assessing and potentially updating the following assumptions for the National Oil Pension Plan:
-
-(i) Retirement
-
-(ii) Mortality
-
-(iii) Turnover
-
-(iv) Salary scale
-
-ANSWER:
 
 ## Part a (3 points)
 
@@ -91,14 +77,8 @@ This portion was not well answered. Most candidates did not provide the 3 items 
 
 You are performing the January 1, 2024 going concern valuation for a defined benefit pension plan for high earning professionals. The mortality assumption used for the prior valuation was 100% of the CPM2024Priv table. You have been provided with mortality experience study results for the plan. A summary of the experience study results, as well as the expected deaths based on the CPM2014Priv table, is provided below:
 
-| | | | | Actual | | Expected |
+| Age groups | Number of lives | Benefit amount (\$) | Actual deaths (lives) | Actual deaths (\$ benefit amount) | Expected Deaths (lives) | Expected Deaths (\$ benefit amount) |
 |---|---|---|---|---|---|---|
-| | | | Actual | | Expected | |
-| Age | Number | Benefit amount | | deaths | | Deaths |
-| | | | deaths | | Deaths | |
-| groups | of lives | (\$) | | (\$ benefit | | (\$ benefit |
-| | | | (lives) | | (lives) | |
-| | | | | amount) | | amount) |
 | &lt;50 | 525 | 69,483,834 | - | 0 | 1 | 173,779 |
 | 50-59 | 5,374 | 583,586,749 | 20 | 2,231,949 | 26 | 2,840,836 |
 | 60-69 | 3,278 | 372,712,744 | 20 | 2,187,214 | 47 | 5,171,926 |

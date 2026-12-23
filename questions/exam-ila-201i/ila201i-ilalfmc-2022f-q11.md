@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3bf080a3abb91b4f374e879fb214b9b04944721aac06bb0778bf4dfb62b4584b
+  content_hash: sha256:71549b96647c9ce06dd618015908721249b01d0be20398b575e70622ef002a1d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,7 +45,7 @@ PV: Present Value; BE: Best Estimate; BEL: Best Estimate Liability; CF: Cashflow
 | BE CF | 1,070 | -210 |
 | Padded CF | 1,075 | -205 |
 
-| Shock to BE mortality assumption in all policy years | BEL Business A | Business B |
+| Shock to BE mortality assumption in all policy years | BEL Business A | BEL Business B |
 |---|---|---|
 | +25% | 980 | -160 |
 | +19.6% | 1,000 | -175 |
@@ -55,14 +55,12 @@ PV: Present Value; BE: Best Estimate; BEL: Best Estimate Liability; CF: Cashflow
 | -8.7% | 1,130 | -240 |
 | 0% + 1 additional death per thousand | 1,069 | -200 |
 
-**BEL**
-
-| Shock to BE mortality improvement assumption | Business A | Business B |
+| Shock to BE mortality improvement assumption | BEL Business A | BEL Business B |
 |---|---|---|
 | - 75% for 25 years, followed by -100% (i.e. no mortality improvement) thereafter. | 1,050 | -196 |
 | +75% at all policy years | 1095 | -220 |
 
-| Shock to BE lapse assumption | BEL Business A | Business B |
+| Shock to BE lapse assumption | BEL Business A | BEL Business B |
 |---|---|---|
 | ±30% in all policy years | 1,085 | 15 |
 | ±60% in the first year | 1,072 | -160 |
@@ -85,12 +83,17 @@ PV: Present Value; BE: Best Estimate; BEL: Best Estimate Liability; CF: Cashflow
 (iii) (3 points) For the company:
 
 - Calculate the lapse risk solvency buffer
+- Calculate the expense risk solvency buffer
 
 ### Explanation
 
-| | | |
+(i)
+
+| | Business A | Business B |
 |---|---|---|
-| (i) Mortality risk Calculate the individual volatility component for Business A & B: | Business A Death-supported Required capital for volatility risk (RC\_vol) = 2.7 \* Standard deviation of the upcoming year's projected net death claims \* NAAR/net face amount =2.7\*1.5\*(1100-1500)/1100 = -1.4727 | Business B Life-supported =2.7\*1.2\*(10,600-(-90))/10,600 = 3.2675 |
+| Mortality risk | Death-supported | Life-supported |
+| Calculate the individual volatility component for Business A & B: | Required capital for volatility risk (RC\_vol) = 2.7 \* Standard deviation of the upcoming year's projected net death claims \* NAAR/net face amount | |
+| | =2.7\*1.5\*(1100-1500)/1100 = -1.4727 | =2.7\*1.2\*(10,600-(-90))/10,600 = 3.2675 |
 | Shock on base mortality for level risk | -15% | Min (25%, 11%+20% x RC\_vol /The following year's net expected claims) |
 | | | =Min (25%, 11%+20%\*3.2675/17)=14.84% |
 | Required capital for level risk | = 1115-1070 = 45 | = -184 - (-210) = 26 |
@@ -101,7 +104,9 @@ PV: Present Value; BE: Best Estimate; BEL: Best Estimate Liability; CF: Cashflow
 | Mortality risk solvency buffer for A & B | Mortality risk RC = sqrt(RCcat^2+RCvol^2)+RClevel+RCtrend | |
 | | =sqrt((-1+10)^2+(-1.4727+3.2675)^2)+(45+26)+(25+14) = 119 | |
 
-| (ii) | Business A | Business B |
+(ii)
+
+| | Business A | Business B |
 |---|---|---|
 | Calculate the Required Capital | Required capital for level risk + Required Capital for trend risk | |
 | | = 45+25 = 70 | = 26+14 = 40 |
@@ -136,8 +141,6 @@ This question tested the candidates' knowledge and application of LICAT.
 Candidates generally did well on this part of the question. Candidates generally demonstrated understanding of the concepts of required capital and were able to apply the appropriate shocks to calculate the solvency buffer. However, many candidates were not able to calculate the individual volatility component correctly and determine the correct the level risk shock for Business B as it was a Life-supported business.
 
 ## Part b (4 points)
-
-- Calculate the expense risk solvency buffer
 
 Assume that:
 

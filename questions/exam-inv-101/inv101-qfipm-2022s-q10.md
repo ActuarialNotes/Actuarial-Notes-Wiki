@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:98282140429db5abd4bc77d00fc1663f8b57feb22852207faa77f0af866932ad
+  content_hash: sha256:a5ee50106bbe1f382ab8736c51406510db4c0fa7e45bc430c6f2334f71b5b978
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,35 +42,17 @@ For sufficiently large portfolios, all idiosyncratic risk can be diversified awa
 
 The most important advantage for the mixture model is they capture the inherent interaction between the default outcomes of multiple counterparties.
 
-(b) Calculate the following:
-
-(i) Expected number of defaults for the portfolio
-
-(ii) Covariance of the default indicators for any two issuers
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022s-q10-1.png)
-
-E[$D_{n}$] =Np=100\*0.15=15
-
-Cov($I_{\mathrm{Dn}}$ $I_{\mathrm{Dm}}$ ) = Var(p(Z)) ] = (exp($\sigma ^{2}$)– 1) ×exp(2μ+$\sigma ^{2}$)=($e^{ln(9)}$-1)×$e^{2ln(1/20)}$$e^{ln(9)}$=(9-
-
-1)×(1/400)×9 = 0.18
-
 ### Examiner Report
 
 Overall, the candidates performed as expected for this question. Most candidates were able to get at least partial marks for parts (a) and (b).
 
 The candidates performed above average in this section. Most of the candidates were able to mention the interaction of counterparties. Only a few candidates explained that assuming default independence across the portfolio may not be appropriate, and were able to obtain full marks.
 
-The candidates performed above average in this section. Partial marks were given for providing the correct formula.
-
 ## Part b (1 point)
 
 You first decide to model defaults using a binomial-mixture model where the default probability
 
-p(Z) = exp (Z), where Z is normally distributed with mean μ = ln(1/20) and variance $\sigma ^{2}$
-
-= ln(9), so that E[p(Z)] = exp(μ+$\sigma ^{2}$/2). Var(p(Z)) = (exp($\sigma ^{2}$)– 1) ×exp(2μ+$\sigma ^{2}$).
+$p(Z) = \exp(Z)$, where Z is normally distributed with mean $\mu = \ln(1/20)$ and variance $\sigma^2 = \ln(9)$, so that $E[p(Z)] = \exp(\mu+\sigma^2/2)$. $Var(p(Z)) = (\exp(\sigma^2) - 1) \times \exp(2\mu+\sigma^2)$.
 
 Calculate the following:
 
@@ -80,15 +62,23 @@ Calculate the following:
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+(i)
+
+$E[I_{Dn}] = p = \exp(\mu+\sigma^2/2) = e^{\ln(1/20)}\, e^{\ln(9)/2} = (1/20) \times \sqrt{9} = 0.15$
+
+$E[D_n] = Np = 100 * 0.15 = 15$
+
+(ii)
+
+$Cov(I_{Dn}\ I_{Dm}) = Var(p(Z)) = (\exp(\sigma^2) - 1) \times \exp(2\mu+\sigma^2) = (e^{\ln(9)} - 1) \times e^{2\ln(1/20)}\, e^{\ln(9)} = (9-1) \times (1/400) \times 9 = 0.18$
+
+### Examiner Report
+
+The candidates performed above average in this section. Partial marks were given for providing the correct formula.
 
 ## Part c (1 point)
 
-After further research, you decide to model defaults using the Poisson-Gamma approach. The key idea of the Poisson-mixture approach is to randomize the arrival intensity and, indirectly, the default probability. You assume that $\lambda _{n}$ ≡ λ(S), where S
-
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2022s-q10-2.png)
-
-so that E(p(S)) = E(S).
+After further research, you decide to model defaults using the Poisson-Gamma approach. The key idea of the Poisson-mixture approach is to randomize the arrival intensity and, indirectly, the default probability. You assume that $\lambda_n \equiv \lambda(S)$, where S follows a gamma distribution $S \sim \Gamma(2,4)$, with mean $\mu = 0.5$ and variance $\sigma^2 = 0.125$, so that E(p(S)) = E(S).
 
 Explain one advantage of mixing the Poisson model with another distribution, such as the Gamma distribution.
 
@@ -100,36 +90,28 @@ The base Poisson methodology fails to capture default dependence.
 
 The loss volatility and the expected loss are both equal to a single default in the independent-default Poisson setting.
 
-(d)
-
-(i) Calculate the probability that there are exactly 2 defaults for the portfolio.
-
-(ii) Calculate the default correlation $\rho _{D}$ for any two issuers using the quick and dirty calibration method described in the Bolder reading (assuming p(S)=S$)_{.}$
-
-$q_{1}$ = b/(b+1)=4/5 = 0.8
-
-p($D_{n}$ =k) = (Γ (a+2)/( Γ (k+1)× Γ (a))×$q_{1}^{a}$ ×(1-$q_{1}$$)^{k}$=(Γ (2+2)/( Γ (2+1)× Γ (2))×$0.8^{2}$ ×(1-0.8$)^{2}$ = 0.0768
-
-$\rho _{D}$ = var(S)/(E(S)(1-E(S)) = (a/$b^{2}$)/((a/b)\*(1-a/b))=1/(b-a)=1/(4-2)=0.5
-
 ### Examiner Report
 
 The candidates performed below average in this section. Most of the candidates failed to mention how the mixing can improve the properties of the distribution, compare with the standard Poisson model.
 
-The candidates performed as expected in this section. Some candidates interpreted the parameters as pertaining to the portfolio; therefore, they divided b by 100 for section i. In those cases, equivalent credit was still given. Partial marks were given for providing the correct formula.
-
 ## Part d (2 points)
 
-### Explanation
+(i) Calculate the probability that there are exactly 2 defaults for the portfolio.
 
-The SOA's published set has no model solution for this part.
-
-## Part e
-
-Calculate the probability that there are exactly 2 defaults for the portfolio.
-
-(ii) Calculate the default correlation $\rho _{D}$ for any two issuers using the quick and dirty calibration method described in the Bolder reading (assuming p(S)=S$)_{.}$
+(ii) Calculate the default correlation $\rho_D$ for any two issuers using the quick and dirty calibration method described in the Bolder reading (assuming p(S)=S).
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+(i)
+
+$q_1 = b/(b+1) = 4/5 = 0.8$
+
+$p(D_n = k) = (\Gamma(a+2)/(\Gamma(k+1) \times \Gamma(a)) \times q_1^a \times (1-q_1)^k = (\Gamma(2+2)/(\Gamma(2+1) \times \Gamma(2)) \times 0.8^2 \times (1-0.8)^2 = 0.0768$
+
+(ii)
+
+$\rho_D = var(S)/(E(S)(1-E(S)) = (a/b^2)/((a/b)*(1-a/b)) = 1/(b-a) = 1/(4-2) = 0.5$
+
+### Examiner Report
+
+The candidates performed as expected in this section. Some candidates interpreted the parameters as pertaining to the portfolio; therefore, they divided b by 100 for section i. In those cases, equivalent credit was still given. Partial marks were given for providing the correct formula.

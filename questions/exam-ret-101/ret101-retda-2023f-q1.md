@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1100e20a1421e1c147be95a7342b49f86cf7af2ddf01ce04d39320a14bdc9448
+  content_hash: sha256:45c72881a8f367929da4b36cfd5e8612af779685d31c8648973172e83eaa2918
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,28 +45,7 @@ Describe the differences in risks faced by the plan participants of a traditiona
 
 (a) In a DC plan, participants bear the investment risk both before and after retirement (vs the sponsor bearing that risk under a defined benefit (DB) plan). Participants bear the investment risk on their individual accounts and are responsible for directing their investment decisions.
 
-### Examiner Report
-
-Commentary listed underneath question component.
-
-To obtain full credit, candidates had to appropriately identify risks applicable before and after retirement for the 4 plans listed in the question vs DB plans from a participant's perspective (not plan sponsor). Candidates did very well when describing risks associated with DC plans as it is one of the most common arrangements offered in the industry, but not as well for other plans, in particular for the flexible pension plans.
-
-The model solution below is an example of an answer that would receive full credit; it does not include all possible answers. Other reasonable answers also received credit.
-
-## Part b (3 points)
-
-Company ABC sponsors a traditional defined benefit pension plan with the following design features:
-
-| Benefit accrual | \$50 per month per year of service |
-|---|---|
-| Indexing | None |
-| Early retirement reduction | Actuarial equivalence from normal retirement age based on market interest rates |
-
-Recommend three risk sharing plan design features that can help mitigate economic risks faced by Company ABC's plan participants.
-
-### Explanation
-
-As DC plans result in an accumulation of a balance at retirement which a participant must carefully invest and drawdown on their own during the decumulation phase, they are exposed to the risk of outliving their assets (longevity risk) and inflation risk (which can be eliminated if an annuity is purchased at retirement or diminished if their decumulation investments are selected to keep pace with inflation).
+(b) As DC plans result in an accumulation of a balance at retirement which a participant must carefully invest and drawdown on their own during the decumulation phase, they are exposed to the risk of outliving their assets (longevity risk) and inflation risk (which can be eliminated if an annuity is purchased at retirement or diminished if their decumulation investments are selected to keep pace with inflation).
 
 (ii) Flexible pension plans:
 
@@ -88,7 +67,26 @@ As DC plans result in an accumulation of a balance at retirement which a partici
 
 (c) Participants also bear inflation risk if no post-retirement indexation is provided.
 
-(b) Recommend three risk sharing plan design features that can help mitigate economic risks faced by Company ABC's plan participants.
+### Examiner Report
+
+Commentary listed underneath question component.
+
+To obtain full credit, candidates had to appropriately identify risks applicable before and after retirement for the 4 plans listed in the question vs DB plans from a participant's perspective (not plan sponsor). Candidates did very well when describing risks associated with DC plans as it is one of the most common arrangements offered in the industry, but not as well for other plans, in particular for the flexible pension plans.
+
+The model solution below is an example of an answer that would receive full credit; it does not include all possible answers. Other reasonable answers also received credit.
+
+## Part b (3 points)
+
+Company ABC sponsors a traditional defined benefit pension plan with the following design features:
+
+| Benefit accrual | \$50 per month per year of service |
+|---|---|
+| Indexing | None |
+| Early retirement reduction | Actuarial equivalence from normal retirement age based on market interest rates |
+
+Recommend three risk sharing plan design features that can help mitigate economic risks faced by Company ABC's plan participants.
+
+### Explanation
 
 Option 1: With a fixed benefit accrual of \$50 per month per year of service, participants are subject to pre-retirement inflation risk. A proposed design change that could help mitigate this risk is changing to a benefit formula based on final average earnings so that the benefit accrual can keep pace with pre-retirement inflation.
 

@@ -46,12 +46,14 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   'Exam DISC-IA': 'CAS-IA',
   'Exam 5': 'CAS-5',
   // Exam 6 is sat in regional variants that share the `CAS-6` progress key,
-  // and two of them have banks: the U.S. one (the CAS's 2012–2019 Exam 6-US
+  // and three of them have banks: the international one (the CAS's
+  // sample questions, `cas6i-sample-*`), the U.S. one (the CAS's 2012–2019 Exam 6-US
   // papers, `cas6u-*`, converted from Spring 2017 on) and the Canadian one
-  // (the 2013–2019 Exam 6-Canada papers). Either label's answers level the
+  // (the 2013–2019 Exam 6-Canada papers). Any label's answers level the
   // shared key. `bankLabelFor` binds each syllabus to its own bank. Exam 6C
   // comes last: `EXAM_ID_TO_LABEL` keeps the last label for a key, and every
   // reader of it that predates 6U's bank expects `CAS-6` → `Exam 6C`.
+  'Exam 6I': 'CAS-6',
   'Exam 6U': 'CAS-6',
   'Exam 6C': 'CAS-6',
   'Exam 7': 'CAS-7',
@@ -143,10 +145,10 @@ export function questionExamLabel(syllabus: { examId: string; examTopic: string 
 
 // A bank belongs to one syllabus, and a progress key can be shared by several:
 // Exam 6's regional variants are all `CAS-6`, and each bank was sat on one of
-// them. Keyed by progress key, then wiki exam id; a variant not listed (6I,
-// 6T) has no bank, whatever its key maps to.
+// them. Keyed by progress key, then wiki exam id; a variant not listed (6T)
+// has no bank, whatever its key maps to.
 const VARIANT_BANK_LABELS: Record<string, Record<string, string>> = {
-  'CAS-6': { '6C': 'Exam 6C', '6U': 'Exam 6U' },
+  'CAS-6': { '6C': 'Exam 6C', '6U': 'Exam 6U', '6I': 'Exam 6I' },
   'FSA-GH201': { 'GH-201C': 'Exam GH-201C', 'GH-201U': 'Exam GH-201U' },
   'FSA-ILA201': { 'ILA-201I': 'Exam ILA-201I', 'ILA-201U': 'Exam ILA-201U' },
 }

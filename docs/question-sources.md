@@ -26,6 +26,12 @@ Sixty-six exams and requirements have no bank. Published questions exist for 42 
 | **FAP** | One example Final Assessment with a model solution (2020) | 1 project | A project, not questions |
 | **CIA modules, F3BNK** | Nothing | 0 | |
 
+**Exam 6I's samples are converted (2026-12-23): 60 questions**, `cas6i-sample-1` to `-60`, all
+`unverified`: the Sample Exam's 26, the IFRS 17 set's 29 (which holds the 5 samples again) and the 5
+launch samples. `scripts/cas_xlsx.py` reads the workbooks, and the tags and notes are in
+`scripts/cas_xlsx_tags.json`. Questions 37 and 46 can only be answered from Canadian rules, so they
+are in `exam-6c`. Eight answers carry a note about an error in the CAS's workbook.
+
 Three finds for exams that already have a bank:
 
 - **The CAS now posts retired questions from its computer-based sittings**: workbooks of

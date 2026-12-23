@@ -1,0 +1,688 @@
+{
+ "cas6i-sample-1": {
+  "topic": "Rate Regulation",
+  "concepts": [
+   "Rate Regulation",
+   "Residual Market",
+   "Bonus-Malus System"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-2": {
+  "topic": "Market Discipline",
+  "concepts": [
+   "Market Discipline",
+   "Rating Agency",
+   "Financial Health"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-3": {
+  "topic": "Insurance Supervision",
+  "concepts": [
+   "Insurance Supervision",
+   "Insurance Law"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-4": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Guaranty Funds",
+   "Consumer Protection"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-5": {
+  "topic": "Solvency Regulation",
+  "concepts": [
+   "Solvency Regulation",
+   "Guaranty Funds",
+   "Moral Hazard"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-6": {
+  "topic": "Rate Regulation",
+  "concepts": [
+   "Rate Regulation",
+   "Proxy Discrimination",
+   "Unfair Discrimination",
+   "Consumer Protection"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-7": {
+  "topic": "Insurance Industry",
+  "concepts": [
+   "Insurance Industry"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-8": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Flood Insurance",
+   "Voluntary Private Insurance Market",
+   "Adverse Selection"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-9": {
+  "topic": "Solvency",
+  "concepts": [
+   "Solvency",
+   "Runoff"
+  ],
+  "objective": "Solvency",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-10": {
+  "topic": "Capital Required",
+  "concepts": [
+   "Capital Required",
+   "Capital Adequacy",
+   "Capital Measures",
+   "Capital Available",
+   "Risk Diversification"
+  ],
+  "objective": "Solvency",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-11": {
+  "topic": "Solvency Regulation",
+  "concepts": [
+   "Solvency Regulation",
+   "Solvency Assessment",
+   "Market Discipline",
+   "Rules-Based Regulation",
+   "Principles-Based Regulation"
+  ],
+  "objective": "Solvency",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-12": {
+  "topic": "Solvency Standard",
+  "concepts": [
+   "Solvency Standard",
+   "Insurance Supervision",
+   "Solvency Regulation",
+   "Capital Required"
+  ],
+  "objective": "Solvency",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-13": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA",
+   "Enterprise Risk Management",
+   "Economic Capital",
+   "Capital Adequacy"
+  ],
+  "objective": "Solvency",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-14": {
+  "topic": "Capital Measures",
+  "concepts": [
+   "Capital Measures",
+   "Capital Available",
+   "Capital Required",
+   "Capital Adequacy"
+  ],
+  "objective": "Solvency",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-15": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Fulfilment Cash Flows"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-16": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "General Measurement Model",
+   "Premium Allocation Approach",
+   "Contractual Service Margin",
+   "Onerous Contract"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard",
+  "notes": {
+   "e": "The labels are swapped: CSM = 0 answers ii and FCF = 4,603 answers i. The earned profit or loss answers iii."
+  }
+ },
+ "cas6i-sample-17": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "General Measurement Model",
+   "Premium Allocation Approach"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-18": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "Liability for Remaining Coverage",
+   "General Measurement Model"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard"
+ },
+ "cas6i-sample-19": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-20": {
+  "topic": "Financial Statement Presentation",
+  "concepts": [
+   "Financial Statement Presentation",
+   "IFRS 17",
+   "Insurance Service Result",
+   "Loss Component",
+   "Fulfilment Cash Flows"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard"
+ },
+ "cas6i-sample-21": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Level of Aggregation",
+   "Onerous Contract"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-22": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance",
+   "Reinsurance Accounting",
+   "Financial Health",
+   "Capital and Surplus",
+   "Financial Statements"
+  ],
+  "objective": "International Reinsurance",
+  "difficulty": "hard",
+  "lines": true,
+  "notes": {
+   "c": "The answer says $10M was paid in the first year. The question says $5M was paid by December 31."
+  }
+ },
+ "cas6i-sample-23": {
+  "topic": "Actuarial Professional Standards",
+  "concepts": [
+   "Actuarial Professional Standards",
+   "Actuary's Professional Conduct",
+   "Professional Responsibilities of the Actuary"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-24": {
+  "topic": "Principles of Professionalism",
+  "concepts": [
+   "Principles of Professionalism",
+   "Actuary's Professional Conduct"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6i-sample-25": {
+  "topic": "Three Lines of Defense",
+  "concepts": [
+   "Three Lines of Defense",
+   "Actuarial Function",
+   "Risk Management"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-26": {
+  "topic": "International Standards of Actuarial Practice",
+  "concepts": [
+   "International Standards of Actuarial Practice",
+   "Peer Review",
+   "Data Quality",
+   "Materiality"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6i-sample-27": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Liability for Incurred Claims",
+   "Risk Adjustment for Non-Financial Risk",
+   "Fulfilment Cash Flows"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-28": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Liability for Incurred Claims"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-29": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "Contractual Service Margin",
+   "Reinsurance Contracts Held"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-30": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk",
+   "Liability for Incurred Claims"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-31": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Liability for Incurred Claims"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6i-sample-32": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Liability for Incurred Claims",
+   "Liability for Remaining Coverage"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-33": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Liability for Remaining Coverage",
+   "Insurance Revenue",
+   "Insurance Finance Income or Expenses",
+   "Premium Allocation Approach"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-34": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "Level of Aggregation",
+   "Onerous Contract"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "notes": {
+   "b": "The answer combines groups #3 and #5 as \"both non-onerous\", but the question says #5 is onerous and #4 isn't. By the question's own data, #3 and #4 can be combined, and #5 stands alone."
+  }
+ },
+ "cas6i-sample-35": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk",
+   "Liability for Incurred Claims",
+   "Duration",
+   "Financial Statement Presentation"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard",
+  "until": "Effective D",
+  "notes": {
+   "c": "The answer says LOB B would have the higher risk adjustment because LOB A has the longer duration. The longer duration is LOB A's, so the higher risk adjustment is too."
+  },
+  "replace": [
+   [
+    "| LOB A - Risk Adjustment at Selected Percentile | LOB B - Risk Adjustment at Selected Percentile | Entity - Risk Adjustment at Selected Percentile |\n|---|---|---|\n| Undiversified | Undiversified | Diversified |\n\n",
+    "LOB A - Risk Adjustment at Selected Percentile, Undiversified:\n\n"
+   ],
+   [
+    "| 95 | 39,800 | 45,900 | 17,100 | 219,190 |\n\n",
+    "| 95 | 39,800 | 45,900 | 17,100 | 219,190 |\n\nLOB B - Risk Adjustment at Selected Percentile, Undiversified:\n\n"
+   ],
+   [
+    "| 95 | 17,900 | 18,200 | 78,800 | 91,500 |\n\n",
+    "| 95 | 17,900 | 18,200 | 78,800 | 91,500 |\n\nEntity - Risk Adjustment at Selected Percentile, Diversified:\n\n"
+   ]
+  ]
+ },
+ "cas6i-sample-36": {
+  "topic": "Financial Statement Presentation",
+  "concepts": [
+   "Financial Statement Presentation",
+   "IFRS 17",
+   "Insurance Service Result",
+   "Reinsurance Accounting",
+   "Reinsurance Credit Risk"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "drop": [
+   "^CIA IFRS 1 chapter 3.2.1",
+   "^0.25 for a similarity"
+  ]
+ },
+ "cas6i-sample-37": {
+  "topic": "Liability for Incurred Claims",
+  "concepts": [
+   "Liability for Incurred Claims",
+   "Excess (Deficiency) Ratio",
+   "IFRS 17 Discount Rates",
+   "Risk Adjustment for Non-Financial Risk"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "medium",
+  "exam": "6C"
+ },
+ "cas6i-sample-38": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Level of Aggregation",
+   "Premium Allocation Approach",
+   "Reinsurance Contracts Held",
+   "Financial Health"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard"
+ },
+ "cas6i-sample-39": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Liability for Incurred Claims",
+   "Liability for Remaining Coverage",
+   "Insurance Finance Income or Expenses"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard"
+ },
+ "cas6i-sample-40": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "General Measurement Model"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-41": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "notes": {
+   "a": "The formulas are dated 01-July-22. The question's date is July 1, 2023."
+  }
+ },
+ "cas6i-sample-42": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6i-sample-43": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Loss Component",
+   "Onerous Contract",
+   "Liability for Remaining Coverage",
+   "Fulfilment Cash Flows"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard",
+  "notes": {
+   "": "The answer uses discount factors with more places than the question prints: 0.9594 and 0.9544 for losses, 0.9936 and 0.9887 for premiums."
+  }
+ },
+ "cas6i-sample-44": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Loss Component",
+   "IFRS 17 Discount Rates",
+   "Reinsurance Contracts Held",
+   "Reinsurance Accounting"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard"
+ },
+ "cas6i-sample-45": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Onerous Contract",
+   "Level of Aggregation"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-46": {
+  "topic": "Risk Adjustment for Non-Financial Risk",
+  "concepts": [
+   "Risk Adjustment for Non-Financial Risk",
+   "Cost of Capital",
+   "MCT",
+   "Earthquake Reserves",
+   "Reinsurance Contracts Held"
+  ],
+  "objective": "Canadian Financial Reporting, Solvency, and Professional Responsibility",
+  "difficulty": "hard",
+  "exam": "6C",
+  "lines": true
+ },
+ "cas6i-sample-47": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-48": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Contractual Service Margin",
+   "Liability for Remaining Coverage",
+   "Insurance Service Result",
+   "Coverage Units"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "hard",
+  "lines": true,
+  "notes": {
+   "a": "The question says the maintenance expenses are incurred in 2023, before the contracts are issued. The answer uses them in 2024."
+  }
+ },
+ "cas6i-sample-49": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk",
+   "Bootstrap"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6i-sample-50": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "Level of Aggregation",
+   "Insurance Revenue",
+   "Reinsurance"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "lines": true
+ },
+ "cas6i-sample-51": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Liability for Incurred Claims",
+   "Onerous Contract"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-52": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Premium Allocation Approach",
+   "Level of Aggregation"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-53": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "IFRS 17 Discount Rates",
+   "Liability for Incurred Claims"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-54": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Risk Adjustment for Non-Financial Risk",
+   "Cost of Capital"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-55": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Loss Component",
+   "Insurance Service Result",
+   "Onerous Contract"
+  ],
+  "objective": "Financial Reporting",
+  "difficulty": "medium",
+  "notes": {
+   "c": "The loss component's sign is reversed. Recognizing it lowers the insurance service result in 2022: 3,500 - 2,950 - 60 = 490. Its amortization raises the result in 2023: 6,700 - 5,810 + 60 = 950."
+  }
+ },
+ "cas6i-sample-56": {
+  "topic": "Insurance Supervision",
+  "concepts": [
+   "Insurance Supervision",
+   "Solvency",
+   "Adverse Selection",
+   "Moral Hazard"
+  ],
+  "objective": "Regulation of Insurance",
+  "difficulty": "medium"
+ },
+ "cas6i-sample-57": {
+  "topic": "Risk Transfer Testing",
+  "concepts": [
+   "Risk Transfer Testing",
+   "Risk Transfer",
+   "Reinsurance Accounting"
+  ],
+  "objective": "International Reinsurance",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-58": {
+  "topic": "International Standards of Actuarial Practice",
+  "concepts": [
+   "International Standards of Actuarial Practice",
+   "Materiality"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-59": {
+  "topic": "International Standards of Actuarial Practice",
+  "concepts": [
+   "International Standards of Actuarial Practice",
+   "Data Quality"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "easy"
+ },
+ "cas6i-sample-60": {
+  "topic": "Principles of Professionalism",
+  "concepts": [
+   "Principles of Professionalism",
+   "Actuary's Professional Conduct"
+  ],
+  "objective": "Professional Responsibilities of the Actuary in Financial Reporting",
+  "difficulty": "easy"
+ }
+}

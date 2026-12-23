@@ -53,6 +53,9 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   // 1,076.5 points and 376 questions in all (their covers, transcribed in
   // docs/question-sources.md, Appendix A §1) — about 77 points in 27 questions.
   'Exam 6U': { minutes: 240, per: 'point', units: 77, questions: 27 },
+  // The CAS has released no 6I paper. Its 4 hours are the content outline's,
+  // and the points and questions are the CAS's own 6I Sample Exam's.
+  'Exam 6I': { minutes: 240, per: 'point', units: 58, questions: 26 },
   // The DISCs have no format guide; CAS's DISC page (transcribed in
   // `data/examSittingDetails.ts`): "100 minutes to complete 75
   // application-based multiple-choice questions" — each of the three alike.

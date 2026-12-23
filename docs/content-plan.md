@@ -806,7 +806,7 @@ there from what is published.
 | 2 | **GI-101, GI-301, GI-302, GI-201** | 11 missing pages; about 396 published question placements to convert (the SOA's curated sets); 172 concepts short, 37 at best with borrowing | |
 | 3 | ILA-101, ILA-201I, ILA-201U, CP-351, CP-341, CP-312, GH-101, GH-201C, GH-201U, GH-301, CP-321, INV-101, RET-201, CFE-201 | 8 or fewer missing pages each, 61 in all; 827 placements | After D55 |
 | 4 | RET-301, RET-101, CFE-101, CP-311, INV-201 | 11 to 39 missing pages each; 211 placements | |
-| 5 | 6I | 17 missing pages; up to 65 published questions | |
+| 5 | 6I | 17 missing pages; the CAS's 60 sample questions converted (23 Dec), 58 of them in its bank, unverified | |
 | 6 | The 15 CIA exams with a solved paper (F1 to F3 of PC, ILA, GB and RET; F1FIE, F2FIE; the ACIA Capstone) | About 530 missing pages; one paper each | |
 
 **Staying in development (25):** the SOA's nine non-exam requirements, COP, 6T, the 12 CIA modules,

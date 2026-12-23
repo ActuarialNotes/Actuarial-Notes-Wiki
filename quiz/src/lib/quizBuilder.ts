@@ -64,6 +64,7 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   // variant's, so `examId` says which syllabus it answers to.
   { value: 'Exam 6C', label: 'Exam 6C', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6C' },
   { value: 'Exam 6U', label: 'Exam 6U', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6U' },
+  { value: 'Exam 6I', label: 'Exam 6I', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6I' },
   { value: 'Exam 7', label: 'Exam 7', tracks: ['FCAS'], progressKey: 'CAS-7' },
   { value: 'Exam 8', label: 'Exam 8', tracks: ['FCAS'], progressKey: 'CAS-8' },
   { value: 'Exam 9', label: 'Exam 9', tracks: ['FCAS'], progressKey: 'CAS-9' },

@@ -82,7 +82,7 @@ def prose(v: str) -> bool:
     return len(v) > 34 and len(re.findall(r"[A-Za-z]", v)) > 0.55 * len(v)
 
 
-BULLET = re.compile(r"^(?:[•▪·o]|[-–]) *(?=\S)")
+BULLET = re.compile(r"^(?:-> ?|[•▪·]|o(?=\s)|[-–](?!\s*\d)) *(?=\S)")
 
 
 OPEN_END = re.compile(r"(?:,|\b(?:a|an|the|of|to|and|or|for|with|in|on|at|by|be|is|are|that|which|from|as|has|have|will|would|its|their))$")
@@ -122,14 +122,41 @@ def table_md(run: dict[int, dict[int, str]]) -> str:
         if len(vals) <= 3:
             return vals[0] + "".join((" " if re.search(r"[:=]$", x) else ": " if i == 0 and not C.FIGURE_CELL_RE.fullmatch(x) else " ") + y
                                      for i, (x, y) in enumerate(zip(vals, vals[1:])))
+    for i, r in enumerate(run):
+        numbers = [re.fullmatch(r"- ?(\d+)", v) for v in run[r].values()]
+        if len(numbers) > 1 and all(numbers) and all(int(b[1]) == int(a[1]) + 1 for a, b in zip(numbers, numbers[1:])):
+            run = {**run, r: {c: f"({m[1]})" for c, m in zip(run[r], numbers)}}      # the columns' numbers, (1) read as -1
+        if i == 0:
+            run = {**run, r: {c: re.sub(r"^(20)?2,0([12]\d)$", r"20\2", v) for c, v in run[r].items()}}      # a year read as a figure
     cols = sorted({c for row in run.values() for c in row})
     lines = ["| " + " | ".join(text_of(row.get(c, "")).replace("|", "\\|") for c in cols) + " |" for row in run.values()]
     return "\n".join([lines[0], "|" + "---|" * len(cols)] + lines[1:])
 
 
-def render(cells: Cells) -> str:
+def heads(head: dict[int, str], row: dict[int, str]) -> bool:
+    return len(head) > 2 and set(row) <= set(head) and not any(C.FIGURE_CELL_RE.fullmatch(v) for v in head.values()) \
+        and any(C.FIGURE_CELL_RE.fullmatch(v) for v in row.values())
+
+
+MARK = re.compile(r"[0-3]?\.(?:25|50?|75)0?|[123](?:\.0)?")
+
+
+def without_marks(cells: Cells) -> Cells:
+    """Without the marker's quarter-points, which stand in the leftmost column."""
+    if not cells:
+        return cells
+    first = min(c for _, c in cells)
+    mine = {k: v for k, v in cells.items() if k[1] == first and MARK.fullmatch(v)}
+    rest = [v for k, v in cells.items() if k[1] == first and k not in mine]
+    if mine and any("." in v for v in mine.values()) and not any(C.FIGURE_CELL_RE.fullmatch(v) for v in rest):
+        return {k: v for k, v in cells.items() if k not in mine}
+    return cells
+
+
+def render(cells: Cells, lines: bool = False) -> str:
     """Lines of words as paragraphs, a sentence that runs over several rows joined;
-    rows of several cells as the tables they stand in."""
+    rows of several cells as the tables they stand in. `lines` keeps every cell of
+    words a line of its own unless it plainly breaks off (a list with no marks)."""
     out: list[str] = []
     last = (0, 0, "")
 
@@ -137,7 +164,8 @@ def render(cells: Cells) -> str:
         nonlocal last
         text = text_of(v)
         runs_on = last[0] == r - 1 and last[1] == c and len(last[2]) > 40 and not re.search(r"[.:;?!]\W*$", last[2]) \
-            and not text.startswith("- ") and not re.match(r"^\(?[ivx]+[.)]", text) and (OPEN_END.search(last[2]) or re.match(r"[a-z(\d]", text))
+            and not text.startswith("- ") and not re.match(r"^\(?[ivx]+[.)]", text) and not re.match(r"\d+[.)] ", text) \
+            and (OPEN_END.search(last[2]) or not lines and re.match(r"[a-z(\d]", text))
         if runs_on:
             out[-1] += " " + text
         elif out and text.startswith("- ") and last[0] == r - 1 and out[-1].split("\n")[-1].startswith("- "):
@@ -151,6 +179,8 @@ def render(cells: Cells) -> str:
     for r, row in rows.items():
         if runs and r - 1 in runs[-1]:
             runs[-1][r] = row
+        elif runs and r - 2 in runs[-1] and len(runs[-1]) == 1 and len(row) > 2 and heads(runs[-1][r - 2], row):
+            runs[-1][r] = row          # a table's head, a blank row under it
         else:
             runs.append({r: row})
     for run in runs:
@@ -291,23 +321,48 @@ def read_book(prefix: str) -> list[dict]:
     return out
 
 
-def body_of(rec: dict) -> tuple[str, float | None]:
+FOUND_BY = "Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CAS published it."
+
+
+def body_of(rec: dict, tag: dict | None = None) -> tuple[str, float | None]:
+    """A question's file less its frontmatter. The tag may say how its workbook has to be read:
+    `lines` (each cell its own line), `drop` (cells left over from another question),
+    `until` (the last cell of the answer), `notes` (what is wrong in the CAS's answer, by part)
+    and `replace` (words of the page as built, and what they should be)."""
+    tag = tag or {}
+    drop = [re.compile(x) for x in tag.get("drop", [])]
+
+    def answered(cells: Cells) -> str:
+        cells = without_marks({k: v for k, v in cells.items() if not any(d.search(v) for d in drop)})
+        if stop := next((r for (r, _), v in sorted(cells.items()) if tag.get("until") and tag["until"] in v), None):
+            cells = cut(cells, 0, stop + 1)
+        return render(cells, bool(tag.get("lines")))
+
+    if lost := set(tag.get("notes", {})) - {p["label"] for p in rec["parts"] or [{"label": ""}]}:
+        raise SystemExit(f"{rec['id']}: a note on a part it doesn't have: {sorted(lost)}")
     given = {p["label"]: p for p in rec["answers"]}
-    lead, note = render(rec["lead"]), render(rec["note"])
+    lead, note = answered(rec["lead"]), render(rec["note"])
     out = [render(rec["stem"])]
     parts = rec["parts"] or [{"label": "", "points": rec["points"], "cells": {}}]
     for i, p in enumerate(parts):
         if p["label"]:
             pt = W.points(p["points"])
             out += [f"## Part {p['label']}" + (f" ({pt} point{'' if pt == '1' else 's'})" if pt else ""), render(p["cells"])]
-        answer = render(given[p["label"]]["cells"]) if p["label"] in given else ""
+        answer = answered(given[p["label"]]["cells"]) if p["label"] in given else ""
         if i == 0 and lead:
             answer = f"{lead}\n\n{answer}".strip()
-        out += ["### Explanation", answer or "The CAS's workbook gives no answer to this part on its own."]
+        wrong = tag.get("notes", {}).get(p["label"])
+        out += ["### Explanation", answer or "The CAS's workbook gives no answer to this part on its own.",
+                f"> [!warning] Errors in this answer\n>\n> *{FOUND_BY}*\n>\n> {wrong}" if wrong else ""]
         about = [f"{k}: {text_of(v)}" for k, v in rec.get("meta", {}).items() if v and v != "n/a" and k.startswith(("Reference", "Selection"))]
         if (note or about) and i == len(parts) - 1:
             out += ["### Examiner Report"] + about + [note]
-    return "\n\n".join(x for x in out if x) + "\n", rec["points"] or sum(p["points"] or 0 for p in parts) or None
+    text = "\n\n".join(x for x in out if x) + "\n"
+    for old, new in tag.get("replace", []):
+        if old not in text:
+            raise SystemExit(f"{rec['id']}: not on the page: {old[:60]!r}")
+        text = text.replace(old, new, 1)
+    return text, rec["points"] or sum(p["points"] or 0 for p in parts) or None
 
 
 def main(argv=None) -> int:
@@ -322,19 +377,19 @@ def main(argv=None) -> int:
         for rec in read_book(prefix):
             if args.id and rec["id"] != args.id:
                 continue
-            body, pts = body_of(rec)
+            tag = tags.get(rec["id"], {})
+            body, pts = body_of(rec, tag)
             body = mdmath.join_split_tables(mdmath.normalize_markdown(body))
             if args.command == "show":
                 print(f"@@ {rec['id']} | {rec['source']} {rec['sheet']} | {pts} points\n\n{body}")
                 continue
-            tag = tags.get(rec["id"])
             if not tag or tag.get("skip"):
                 print(f"{rec['id']}: {'not tagged' if not tag else tag['skip']}")
                 continue
-            head = ["---", f"id: {W.q(rec['id'])}", f"exam: {W.q(info['exam'])}", f"topic: {W.q(tag['topic'])}",
+            head = ["---", f"id: {W.q(rec['id'])}", f"exam: {W.q('Exam ' + tag['exam'] if tag.get('exam') else info['exam'])}", f"topic: {W.q(tag['topic'])}",
                     f"learning_objective: {W.q(tag['objective'])}", f"difficulty: {tag['difficulty']}", "type: multi-part",
-                    "wiki_link:"] + [f"  - Concepts/{c.replace(' ', '+')}" for c in tag["concepts"]] + [f"points: {W.points(pts)}", "---"]
-            folder = ROOT / "questions" / info["bank"]
+                    "wiki_link:"] + [f"  - Concepts/{c.replace(' ', '+')}" for c in tag["concepts"]] + [f"points: {W.points(pts) or 0}", "---"]
+            folder = ROOT / "questions" / (f"exam-{tag['exam'].lower()}" if tag.get("exam") else info["bank"])
             folder.mkdir(exist_ok=True)
             (folder / f"{rec['id']}.md").write_text("\n".join(head) + "\n\n" + body)
     return 0

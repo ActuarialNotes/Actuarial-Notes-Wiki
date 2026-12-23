@@ -1262,10 +1262,10 @@ Other important `lib/` modules:
   `lib/quizBuilder.ts`, a practice exam's shape — length or points, formats, section weights — in `lib/practiceExam.ts`) and would show an
   in-development one dimmed, under the same dashed *In Development* tag. Exam 6's regional variants share the
   `CAS-6` progress key and two have banks, so `bankLabelFor` in `lib/examIds.ts` binds
-  the 6C syllabus to `Exam 6C` and the 6U one to `Exam 6U` (6I and 6T stay unbound) — read a
+  the 6C syllabus to `Exam 6C`, the 6U one to `Exam 6U` and the 6I one to `Exam 6I` (6T stays unbound) — read a
   syllabus's bank label through it (or `questionExamLabel`), never through
   `EXAM_ID_TO_LABEL[progressKey]`, which names only Exam 6C; `labelsForExamId('CAS-6')` is
-  both, for a store filed by label (`quiz_sessions.exam`). The credential tracks in
+  all three, for a store filed by label (`quiz_sessions.exam`). The credential tracks in
   `data/tracks.ts` list ~50 requirements and the vault has a page for every one of them
   (a syllabus page, `isSyllabusPage`), but most are still in development, so
   an exam can be tracked on a credential path without being studiable — `data/tracks.test.ts` pins the
@@ -2556,7 +2556,9 @@ compile — don't "clean up" the flagged code as dead.
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
   thirteen Fall 2013–Fall 2019 Exam 6-Canada papers, 394 questions — `exam-6u` (the CAS's
   Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
-  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), the 23 FSA courses' banks
+  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
+  workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, two of them Canadian and so in `exam-6c`;
+  unverified, 6I still `development`), the 23 FSA courses' banks
   (`exam-gi-101` … `exam-inv-201`: the SOA's curated sets of the old written-answer exams' questions,
   `<course>-<old exam>-<year><s|f>-q<n>`, `originally_exam` the old exam, written by `scripts/fsa_extract.py` and
   `fsa_write.py`, and the courses' own sittings since November 2025, `<course>-<year><mar|jul|nov>-q<n>`, written by `scripts/fsa_sitting.py`; all unverified — Step 3 there; all still `development`), `exam-f1pc`

@@ -27,6 +27,7 @@ EXAMS = [
     ("Exam 5 (CAS).md", "exam-5"),
     ("Exam 6C (CAS).md", "exam-6c"),
     ("Exam 6U (CAS).md", "exam-6u"),
+    ("Exam 6I (CAS).md", "exam-6i"),
     ("Exam 7 (CAS).md", "exam-7"),
     ("Exam 8 (CAS).md", "exam-8"),
     ("Exam 9 (CAS).md", "exam-9"),

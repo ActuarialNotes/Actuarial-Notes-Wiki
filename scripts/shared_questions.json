@@ -1,0 +1,4 @@
+{
+  "_comment": "Questions one exam's bank lends to another (docs/content-plan.md §1.1a, D54), by the second exam's bank label. Each entry was read against that exam's objective. `concepts` are the syllabus concepts it tests there, the main one first. Read by quiz/src/lib/sharedQuestions.ts and scripts/publication_readiness.py.",
+  "exams": {}
+}

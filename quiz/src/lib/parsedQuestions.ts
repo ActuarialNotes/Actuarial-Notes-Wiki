@@ -13,8 +13,8 @@ let bank: Promise<Question[]> | null = null
 export function loadParsedQuestions(): Promise<Question[]> {
   // The parser comes with the bank: it carries the YAML reader, which nothing
   // before the first question needs.
-  bank ??= Promise.all([fetchAllQuestions(), import('@/lib/questionParser')])
-    .then(([files, { parseAllQuestions }]) => parseAllQuestions(files))
+  bank ??= Promise.all([fetchAllQuestions(), import('@/lib/questionParser'), import('../../../scripts/shared_questions.json')])
+    .then(([files, { parseAllQuestions }, shared]) => parseAllQuestions(files, shared.default.exams))
     .catch(err => {
       // A failed load is tried again by the next surface that asks.
       bank = null

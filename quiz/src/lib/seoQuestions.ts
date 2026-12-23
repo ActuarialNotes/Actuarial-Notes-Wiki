@@ -44,7 +44,8 @@ export function conceptQuizUrl(concept: string): string {
 
 /** Whether a question may have a page — what may be served in a quiz may be shown. */
 export function hasQuestionPage(q: Question): boolean {
-  return Boolean(q.id) && !hasCriticalFinding(q.verification)
+  // A copy served to a second exam is read on the page of the question it copies.
+  return Boolean(q.id) && !q.shared_from && !hasCriticalFinding(q.verification)
 }
 
 /** `Exam P` for the bank's `Probability`; a CAS label is already an exam name. */

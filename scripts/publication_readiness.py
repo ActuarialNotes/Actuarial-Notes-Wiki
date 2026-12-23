@@ -298,6 +298,29 @@ def served_bank(bank: str | None) -> tuple[Counter, list[str]]:
     return counts, paths
 
 
+def bank_label(exam: dict) -> str:
+    """The label an exam's questions carry in `exam:`; an exam with no bank yet goes by its id."""
+    for path in sorted((REPO_ROOT / "questions" / exam["bank"]).glob("*.md")) if exam.get("bank") else []:
+        if m := re.search(r'^exam:\s*"?([^"\n]+)', path.read_text(encoding="utf-8"), re.M):
+            return m.group(1).strip()
+    return f"Exam {exam['exam_id']}"
+
+
+def shared_bank(exam: dict) -> tuple[Counter, list[str]]:
+    """What other exams' questions add to this one (scripts/shared_questions.json, D54):
+    concept counts, and the paths of the questions served."""
+    entries = json.loads((REPO_ROOT / "scripts/shared_questions.json").read_text(encoding="utf-8"))["exams"].get(bank_label(exam), {})
+    counts: Counter = Counter()
+    paths: list[str] = []
+    for qid, entry in entries.items():
+        found = sorted((REPO_ROOT / "questions").glob(f"*/{qid}.md"))
+        if not found or COV.question_concepts(found[0]) is None:
+            continue
+        counts.update({c.lower() for c in entry["concepts"]})
+        paths.append(str(found[0].relative_to(REPO_ROOT)))
+    return counts, paths
+
+
 def assess(exam: dict, vault: VL.Vault, tables: dict) -> dict:
     page = REPO_ROOT / exam["page"]
     wiki_id = exam["wiki_id"]
@@ -390,6 +413,8 @@ def assess_beta(exam: dict, vault: VL.Vault, tables: dict, record: dict) -> dict
     catch_alls = {c: ts for c, ts in renamed_on.items() if len(ts) > MAX_ITEMS}
 
     counts, bank_paths = served_bank(exam.get("bank"))
+    lent, lent_paths = shared_bank(exam)
+    counts, bank_paths = counts + lent, bank_paths + lent_paths
     # A concept with no page yet has no questions either; it is B1's until it is written.
     short = {c: counts[c.lower()] for c in concepts if counts[c.lower()] < BETA_QUESTIONS}
     bank_status = Counter(status_of(p) for p in bank_paths)

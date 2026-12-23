@@ -173,10 +173,11 @@ alone is a table of every in-development exam.
   as Phase B and Phase R reach them. One sent back to development meets the bar to return.
 - **No exam is exempt from B3 and B5.** PCPA was for a day, by mistake: its first part is a 2-hour,
   40-question exam. The CAS releases nothing to convert, so its bank is written or borrowed (Phase B).
-- **Borrowing (D54), not built.** A question belongs to one exam, so a concept two exams share is
-  short on one of them. An exam may count another exam's questions on the same concept once a
-  reviewed list says which, since the same concept can be tested at another level. It needs an app
-  change (a question served to a second exam); until then B3 counts the exam's own bank.
+- **Borrowing (D54), built 2026-12-23.** A question belongs to one exam, so a concept two exams
+  share is short on one of them. `scripts/shared_questions.json` is the reviewed list of questions a
+  second exam may use, each read against that exam's objective, since the same concept can be tested
+  at another level or under another country's rules. The app serves each as a copy in the second
+  exam's bank (`quiz/src/lib/sharedQuestions.ts`), and B3 and B5 count it there.
 - Fact checking every concept page and reading (G4, G5) and answerability (G8) stay requirements
   for leaving beta, not for reaching it.
 

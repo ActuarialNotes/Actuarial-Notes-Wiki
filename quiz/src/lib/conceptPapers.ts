@@ -89,7 +89,7 @@ function isAbout(q: Pick<Question, 'wiki_link'>, concept: string): boolean {
 
 /** A question the concept's figures may rest on: served, on a current syllabus, and in the exam's bank. */
 function counts(q: Question, exam?: string | null): boolean {
-  if (exam && q.exam !== exam) return false
+  if (q.shared_from || (exam && q.exam !== exam)) return false
   return !q.off_syllabus && !hasCriticalFinding(q.verification)
 }
 

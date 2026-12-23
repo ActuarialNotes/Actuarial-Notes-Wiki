@@ -1150,6 +1150,13 @@ Other important `lib/` modules:
   `loadParsedQuestions()`** (`lib/parsedQuestions.ts`): it fetches the bank and the parser together
   and parses once per session; never `fetchAllQuestions().then(parseAllQuestions)` again in a new
   surface — each copy is another parse of four thousand questions on the reader's phone.
+- `sharedQuestions.ts` — **a question served to a second exam** (content plan D54):
+  `scripts/shared_questions.json` is the reviewed list (bank label → question id → objective and
+  concepts there), and `loadParsedQuestions` adds each as a copy in that exam's bank under its own
+  id (`cas5-2019s-q3@exam-6u`, `shared_from` naming its exam). Anything filtered to an exam sees the
+  copy; anything across exams leaves it out (`filterQuestions` with no exam, `matchesFacets`,
+  `hasQuestionPage`), so a new surface that walks the whole bank must too. The readiness check
+  counts it (`shared_bank`). Pure and tested.
 - `verification.ts` — the app-side read half of **VERIFY** (`docs/verification.md`): parses the
   `verification:` block off any content file (`parseVerification`, and `Question.verification`
   via `questionParser.ts`), parses a sidecar log (both readers of raw text, which need the YAML

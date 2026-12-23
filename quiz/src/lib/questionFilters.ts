@@ -190,6 +190,9 @@ export function matchesFacets(
   attempts?: AttemptLookup,
 ): boolean {
   const examNarrowed = selection.exam.size > 0 || except === 'exam'
+  // A question shared with a second exam is listed for that exam alone, and
+  // not beside the question it is a copy of.
+  if (q.shared_from && (!examNarrowed || selection.exam.has(q.shared_from))) return false
   return QUESTION_FACETS.every(facet => {
     if (facet === except) return true
     const chosen = selection[facet]

@@ -200,8 +200,10 @@ fallback for Obsidian and GitHub.
 - Focus ring is standardized: `focus-visible:ring-2 focus-visible:ring-ring
   focus-visible:ring-offset-2`. Never remove focus outlines without an equivalent replacement.
 - The "active/selected" signal across wiki links, highlights, and rings is `--primary`
-  (e.g. `.wiki-link--active`, `.tts-tok--active`, onboarding spotlight). Keep new
+  (e.g. `.wiki-link--active`, onboarding spotlight). Keep new
   selection states in the primary family so they read consistently.
+- The word being read aloud (`.tts-tok--active`: Listen, the podcast's read-along, a class's board)
+  is the exception: solid `--foreground` with `--background` text, so it can be followed at a glance.
 
 ### 2.7 Concept Craft's board
 

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:baf18f708de4493e136ef92f53e105c25757e01739c4d386c24329609b080a6e
+  content_hash: sha256:2d93ae17b9a25d01c9bb4ed97c2bc59d6f3d9bbeb657f8429e52eedda6ff54f4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,6 +43,8 @@ Calculate the position in each of the three assets at time 0.
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2020f-q10-3.png)
 
 ### Examiner Report
+
+This question is to test candidates' understanding on the features of guaranteed riders of a VA contract and hedging strategies against equity, interest rate and volatility risk.
 
 A few candidates answered this question and very few of them successfully identify the position. Most candidates left this part as blank.
 

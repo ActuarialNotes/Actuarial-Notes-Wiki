@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:67821e0a0c04149db0fef056efab7195c200c7a3ef670d727e73f51fa82c7f5d
+  content_hash: sha256:ddb2effd73f43ac3691233b40878af6054da42b1dd5a647f1fd18897d2ccd356
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,8 +44,6 @@ You are given the following information about a bond:
 Show all work.
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-ilalam-2024f-q6-1.png)
-
-CP 351
 
 ### Explanation
 

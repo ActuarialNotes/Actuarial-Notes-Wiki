@@ -17,14 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:50ca43c390cda6a23a3c17aacc490905e40958fb7f460c1d0a1acdce8d7cd0b2
+  content_hash: sha256:d086e82e590bfba996b942c033d7605083c3cdae7d89dc4afd4d71ea8b621d2a
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ila-201i/ila201i-ilalfmc-2024f-q2.md
 ---
 
-*Part (a) is no longer on this exam and left out.*
+*Part (a) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part b (6 points)
 

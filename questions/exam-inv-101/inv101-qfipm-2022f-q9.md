@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:224b4fe696b2745910b199beaba5b8968b9b111bec7003cf87b341ec9b38fab0
+  content_hash: sha256:cd117b51c08e161ee3037ae28416276021748c63ca73219728feeb36ccc391c4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,6 +48,8 @@ Back-end ratio – similar to front-end but includes other debt payments and obl
 Documentation – require potential borrowers to provide data on financial status with documentation. Typically, borrowers are required to report and document income, employment status, and financial resources.
 
 ### Examiner Report
+
+This question tests the candidates' understanding of the mortgage market and structures of non-agency Residential Backed Mortgage Securities. Overall, the candidates performed below average on this question. While some candidates demonstrated a basic understanding of the mortgage market, many struggled to analyze features of non-agency residential mortgage backed securities.
 
 The candidates performed as expected on this section. Some candidates only identified factors and did not explain them, which earned only partial points.
 

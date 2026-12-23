@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:09c7d3d5d9002e6493a880299c5ee4c7bc39c7dd51cfcb831fcfa5cf250d8874
+  content_hash: sha256:cb8804c4207e36119616ce52da416d3fff59665a3ce52d35195bbe05711cf31d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,7 +40,7 @@ block of individual life insurance:
 
 Lapse experience has been adverse for all products.
 
-*Parts (a), (b) are no longer on this exam and left out.*
+*Parts (a), (b) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part c
 

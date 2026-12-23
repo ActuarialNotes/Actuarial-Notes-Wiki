@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:42844bdea49415aad17ef2d04e1783a54a8fd76ce515412f5cac95de48ecb137
+  content_hash: sha256:a83efb13f54c9a4108e9715acd38598269347ee943fe4deede62f5f0b0451a5e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -114,6 +114,22 @@ Life Co is entering a Mod-Co reinsurance arrangement with Reinsurance Inc.
 (ii) (3 points) Construct Reinsurance Inc's Balance Sheet for years 1 and 2 under the reinsurance agreement.
 
 ### Explanation
+
+| Life Co | Year 1 | Year 2 |
+|---|---|---|
+| Premiums | 2,000 | 0 |
+| Expenses | 50 | 10 |
+| Commissions | 250 | 0 |
+| Reserves | 1,500 | 1,800 |
+| Benefits Paid | 0 | 50 |
+| Investment Income | 10% | 10% |
+| Reinsurance Co. | Year 1 | Year 2 |
+| Allowance | 10% | 10% |
+| Mod-Co Interest Rate | 5% | 5% |
+
+(i)
+
+(ii)
 
 The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-excel.xlsx), tab *F20 Question 6 (b) Sol*.
 

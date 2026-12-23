@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5f984f4536991cc6d6d0ea1659cbb50cf81b052162f29ee69de1ac57f6bba31a
+  content_hash: sha256:324919387a41c760a4cdc9d2afecdb4964de2dbb5ba5f1252a10a91b5fc9ec1a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -70,10 +70,6 @@ The SOA's workbook for this question is [here](https://www.soa.org/globalassets/
 Calculate the funded status of the plan on a going concern basis. (MORE LIKELY PART OF A RET 201 QUESTION)
 
 ### Explanation
-
-Calculate the funded status of the plan on a going concern basis. Commentary on Question:
-
-Most candidates were able to calculate the liabilities for the deferred pensioners and pensioners correctly, with candidates struggling with calculating the liability for the active members correctly. Some candidates did not calculate the PfAD with non-indexed liabilities.
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ret301-retfrc-2022f-q3-6.png)
 
@@ -142,6 +138,8 @@ tPxV calculation:
 ### Examiner Report
 
 Candidates were asked to calculate the funded status of the plan on a going concern, solvency, and hypothetical wind-up basis, and calculate contributions and perform a gain and loss analysis. While candidates were able to successfully complete some portions of the question, candidates struggled with other portions. Minor calculation errors were tracked through and resulted in minimal deductions if the rest of the calculations were done correctly.
+
+Most candidates were able to calculate the liabilities for the deferred pensioners and pensioners correctly, with candidates struggling with calculating the liability for the active members correctly. Some candidates did not calculate the PfAD with non-indexed liabilities.
 
 ## Part b (6 points)
 

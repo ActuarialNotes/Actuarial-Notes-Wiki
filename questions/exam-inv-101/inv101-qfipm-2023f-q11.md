@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9eae203b8b228b2d87c7efdb7e9a241797f7f04a3dd9064a2155a6fa40816216
+  content_hash: sha256:90cc2330bc02f863c380abeb596ef38e3be6e0d80936b79a1ce9c72917e5a103
   sources: []
   open_findings: 0
   open_critical: 0
@@ -35,8 +35,6 @@ Identify the differences in characteristics between commercial and residential r
 
 Loan diversification: Commercial mortgage tends to be more diverse in the type of the properties. Residential properties are more homogenous.
 
-73
-
 Credit worthiness: For CMBS, risk management might involve focusing on the property's cash flow, tenant mix, and occupancy rates, as well as monitoring the overall commercial real estate market. For RMBS, risk management could include assessing the borrower's credit history, debt-to-income ratios, and loan-to-value ratios, as well as keeping an eye on the residential housing market.
 
 Prepayment risk: CMBS usually have prepayment restrictions such as penalties and lockout periods. RMBS generally have fewer restrictions.
@@ -44,6 +42,8 @@ Prepayment risk: CMBS usually have prepayment restrictions such as penalties and
 CMBS and RMBS are affected by different economic factors. CMBS are more sensitive to changes in the business cycle, interest rates, and commercial real estate market conditions. On the other hand, RMBS are more influenced by changes in consumer credit, employment, and residential housing market conditions.
 
 ### Examiner Report
+
+Candidates performed below average on this question. Most candidates exhibited limited knowledge of CMBS and RMBS. Many candidates responded with keywords without analyzing the specific situation presented in the question.
 
 Candidates performed as expected on this part. Many candidates recalled the categories of differences but did not identify the actual difference.
 
@@ -68,8 +68,6 @@ Tranche A does not suffer any loss unless the total loss of the loan portfolio e
 Therefore, Tranche A does not suffer any loss unless more than 40 out of the 100 loans defaults.
 
 Given the PD is 1% and loans are considered independent, the probably of more than 40 out of 100 default is virtually zero.
-
-74
 
 Tranche A is much safer than the underlying commercial mortgage portfolio, i.e. much less probability to suffer any loss.
 
@@ -108,8 +106,6 @@ Candidates performed poorly on this part. Many candidates did not identify the r
 Recommend changes in future CMBS issues to mitigate the risks.
 
 ### Explanation
-
-75
 
 Mitigation strategies:
 

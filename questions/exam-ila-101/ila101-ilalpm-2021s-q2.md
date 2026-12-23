@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7a9fd545e0d25ea2dd2a6cea76a9df20147f98077ccac074db2926846c13148f
+  content_hash: sha256:02c3914d43937d3c995c846737ed5f13a5788b9c9324141b4db6950eefe4bc30
   sources: []
   open_findings: 0
   open_critical: 0
@@ -93,17 +93,10 @@ Evaluate term insurance pricing considerations under VM-20 with respect to:
 
 ### Explanation
 
-(iii)
-
 (i)
 
 - Level term premiums will still be followed by some sort of annual renewable term (ART) scale. The importance of having very high guaranteed ultimate rates to achieve the desired segmentation may subside somewhat.
 - Product design will evolve around encouraging favourable product cash flows and managing risks, rather than focusing on formulaic reserve requirements.
-
-(ii)
-
-- Profitability will increase when moving to VM20 if the AG48 business was not financed. This is driven by lower reserves under VM20.
-- Profitability will decrease when moving to VM20 if the AG48 business was financed due to the loss of tax advantages.
 
 (iii)
 

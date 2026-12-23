@@ -394,5 +394,22 @@
   ],
   "code": "2a",
   "difficulty": "medium"
+ },
+ "cp351-qfiirm-2023f-q1-2": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification"
+  ],
+  "code": "1c",
+  "difficulty": "easy"
+ },
+ "cp351-qfiirm-2023f-q7-2": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Risk Identification"
+  ],
+  "code": "1c",
+  "difficulty": "easy"
  }
 }

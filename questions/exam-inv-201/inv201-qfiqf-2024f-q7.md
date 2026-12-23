@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:92556bf8b084842b78135d0535811266d934e84aafcb72bc2da87b9ca852c5d3
+  content_hash: sha256:a6b7be50cc11194d161a5b9e631bd2717528effc9ac09b77be2baedef9a5b7ad
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,6 +44,8 @@ Euler discretiztion involves discretizing the CIR SDE
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q7-3.png)
 
 ### Examiner Report
+
+This question tests candidates' knowledge on the model calibration techniques.
 
 Candidates performed below expectation on this part. Partial credits were awarded to candidates who have identified each component in the model solution.
 

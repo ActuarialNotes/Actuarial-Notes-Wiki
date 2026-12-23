@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6a56834220d149dc073054e25694625766c573e5fc07dba4b083d68515e36e4f
+  content_hash: sha256:86bebe4bb36215c2d79d24a2d885f1224272b594b005e8b22e2eb43eb04f12f7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -925,8 +925,6 @@ Embedded Value: Practice and Theory, SOA, Actuarial Practice Forum, March 2009
 (iii) Describe how each approach affects the calculation of EV
 
 (iv) Describe the circumstances under which each approach would be more appropriate for PDX Life.
-
-**\*\*END OF EXAMINATION\*\***
 
 3. Fall 2022 ILA-LFMU (LO 1a)
 

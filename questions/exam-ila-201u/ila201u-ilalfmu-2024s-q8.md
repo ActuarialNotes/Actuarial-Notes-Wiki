@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5d2a8ade31c6ca2d02decd137da5e3c0359f20c5477ca50fb4099b28dfb22530
+  content_hash: sha256:389b9ef5de44cac82093611ff9b48e1caa0b28220fc3fef1dad9d38d7e9b72b7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,11 +45,6 @@ You are given:
 - Select companies with the same or similar regulatory, accounting and tax rules.
 - The peer group should sell in the company's core or dominant segments
 - Analyze companies that are similar performers in the same LOB
-
-(ii) Range of appraisal value
-
-- Lower end of range 1000 X 1.1 X (1 + 0.15) = 1,265
-- Upper end of range 1000 X 1.8 X (1 + 0.15) = 2,070
 
 ### Examiner Report
 

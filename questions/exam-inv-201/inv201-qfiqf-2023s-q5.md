@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f30149e2acae96887e100a2f94ea1ec323df3f87fdd00b1affc35c074da89fd7
+  content_hash: sha256:71c96d5246ae05d897803f292b3fb604a0177ef919b02f300fd7d720691370df
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,6 +43,8 @@ It is very unlikely the fit will be perfect as least square fit just minimizes t
 Also gamma and sigma are obtained by fitting five cap prices so those estimates with the 3 degree polynomial would be unlikely to produce a perfect fit to yield curve and cap prices, so the calibrated model is not truly arbitrage free.
 
 ### Examiner Report
+
+The question tested candidates on quantitative tools and techniques for modeling the term structure of interest rates with the Hull-White model. Candidates performed well on part (e) which tested their ability to calculate the price of an option. Candidates performed poorly on parts (a)-(d).
 
 Most candidates answered this question incorrectly and stated that the Hull-White model is an arbitrage-free model.
 

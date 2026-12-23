@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2e14572f5f4fde3ebbe122b218847cb3936ff05c11f8bcb36693dc619f8e789e
+  content_hash: sha256:5c997215d80086a196ea7cad89123004083c55e3ff63f5a3d7aab1f1a317daff
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,9 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
-*Parts (a), (b), (c), (d), (e), (f) are no longer on this exam and left out.*
+Big Ben is exploring the Solar Energy Financing Business opportunity (Case Study Section 6.4, Section 6.5 Exhibit B, C and D) in three different cities. Big Ben will allocate at least 20% of its planned loan amount of \$10M to each city. Big Ben is building a model to maximize projected total cash payments received from the investment over the loan period based on different allocations to each city.
+
+*Parts (a), (b), (c), (d), (e), (f) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part g (2 points)
 

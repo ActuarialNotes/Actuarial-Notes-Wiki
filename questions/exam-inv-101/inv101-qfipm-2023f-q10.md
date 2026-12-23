@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1f12ae4b967d5e74a3796308539757a9b3390b67c4f56865e25f659d85e0d7e7
+  content_hash: sha256:3b63b1b6e3ed67a7b972dedbff7ce2d76b9e030d54dddc6a17996208ca660a19
   sources: []
   open_findings: 0
   open_critical: 0
@@ -86,6 +86,8 @@ The candidates performed below average on this section. For (i), candidates did 
 (iii) This is false. Strictly speaking, the modified duration of a bond traditionally is calculated as the price sensitivity with respect to a change in yield-to-maturity. However, the yield to maturity is bond-specific and depends on the coupon rate, which may differ between bonds. Furthermore, the yield-to-maturity may not be well-defined for bonds that have floating coupon rates or embedded options.
 
 ### Examiner Report
+
+This question tests the candidate's understanding of duration and contingent immunization techniques and practical considerations for optimization of portfolios that support liabilities.
 
 The candidates performed below average on this section. For (i), candidates did not recognize that high-risk portfolios on the surplus efficient frontier are driven by the risk-return tradeoff of assets only. For (ii), candidates that recognized asset duration could exceed maturity referenced inverse floaters or derivative instruments with leveraged cashflows as counterexamples. Partial credit was awarded to candidates who recognized this statement as true for plain-vanilla fixed-coupon or zero-coupon bonds. For (iii), most candidates failed to recognize that modified duration is relative to the asset's yield-to-maturity. Partial credit was awarded for candidates that noted this was true for fixed- or zero-coupon bonds where small changes in the yield curve approximated the change in yield-to-maturity.
 

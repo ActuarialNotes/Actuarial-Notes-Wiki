@@ -57,6 +57,8 @@ HEADINGS = [
     re.compile(r"^\d+\. ?" + SITTING + r" (?P<exam>[A-Z][A-Z\-]{1,5}),? #(?P<num>\d+)(?P<parts>[a-z](?:[-,]? ?[a-z])*)?(?P<rest>.*)$"),
     # 2. Fall 2024 ERM Exam (LOs 2.1a, 3.2c)
     re.compile(r"^(?P<num>\d+)\.? *" + SITTING + r" (?P<exam>[A-Z][A-Za-z\- ]{1,14}?) Exam\b(?P<rest>.*)$"),
+    # 1. Fall 2022 Exam ERM (LOs 2.2b, 2.2c)
+    re.compile(r"^(?P<num>\d+)\.? *" + SITTING + r" Exam (?P<exam>[A-Z]{2,5})\b(?P<rest>.*)$"),
 ]
 CHAPTER = re.compile(r"^" + SITTING + r" (?P<exam>[A-Z][A-Z\- ]+?) Exam$")
 
@@ -78,7 +80,8 @@ PREAMBLE = re.compile(
     r"|Relevant Sources?|References?|Syllabus References?|Key (?:Topics?|Concepts?))\b ?(?:\(s\))? ?:?", re.I)
 COMMENTARY = re.compile(r"^(?:SOA )?Commentary (?:on|for) (?:the )?Questions?\b ?(?:\([a-z]+\))? ?:? ?", re.I)
 SOLUTION = re.compile(r"^(?:Model )?Solutions? ?:? ?$|^SOA Answer ?:? ?", re.I)
-POINTS = re.compile(r"^\(?(\d+(?:\.\d+)?) ?points?\)? ?", re.I)
+# "(8 4 points)": the paper's total, struck through, and what is left of it
+POINTS = re.compile(r"^\(?(?:\d+(?:\.\d+)? )?(\d+(?:\.\d+)?) ?points?\)? ?", re.I)
 LO_TAG = re.compile(r"^\((?:LOs?|LOS)\.? ?([^)]*)\) ?", re.I)
 ANSWER_LINE = re.compile(
     r"^(?:(?:ANS)?WER ?:|ANSWER|The responses? (?:for|to) (?:this|these|parts?|sub|question|both|\().{0,60}(?:Excel|spreadsheet|Word|document|paper).{0,30}"
@@ -89,7 +92,7 @@ NOT_ON = re.compile(r"\bParts? (\([a-h]\)(?:(?:, ?| ?and |, and | to | through |
 # "Not in GI 201", inside the part it is about
 NOT_HERE = re.compile(r"(?:^|(?<=[.?!:] ))\W{0,3}Not (?:in|on) G[HI] ?\d{3}(?:-?[CU]\b)?\W*$", re.I)
 # What follows the last question of a file: the next one's contents, or the SOA's map of old papers to new courses.
-TAIL = re.compile(r"^(?:Exam Q\b|Source New|Comment on Source|Applicable SOA Questions|(?:Learning Objective #?\d ?: .{4,60})$|.{0,60}Curated Past Exam (?:Questions|Model Solutions)$|Table of Contents$)|\.{14,}|^Course [A-Z]{2,3} \d{3}\b", re.I)
+TAIL = re.compile(r"^(?:Exam Q\b|Source New|Comment on Source|Applicable SOA Questions|(?:Learning Objective #?\d ?: .{4,60})$|.{0,60}Curated Past Exam (?:Questions|(?:Model )?Solutions)$|(?:Group and Health (?:Course )?\d{3}(?:-?[CU])?)$|Table of Contents$)|\.{14,}|^Course [A-Z]{2,3} \d{3}\b", re.I)
 IRRELEVANT = re.compile(r"^\W{0,3}\(?(?:NOT|NO LONGER) RELEVANT\b\)?", re.I)
 ALONE = re.compile(r"^\W*(?:NOT|NO LONGER) RELEVANT\W*$", re.I)
 # The next section's title page, printed at the foot of a question's last page.
@@ -140,6 +143,42 @@ def lost_words(page, blocks: list[L.Block]) -> list[str]:
     return list((printed - kept).elements())
 
 
+# The course's name or the file's own, at the head of a page.
+RUNNING = re.compile(r"^(?:Exam [A-Z]+: (?:Fall|Spring) \d{4} .{0,20}Curated Past Exam (?:Questions|(?:Model )?Solutions)\.docx|(?:INV|CP) ?\d{3}|[\\*_ ]*END OF EXAMINATION[\\*_ ]*)$")
+
+
+def running(b: L.Block) -> bool:
+    """A page's number, or the line at its head, that the page's margins didn't give away."""
+    if b.kind != "text" or b.marker:
+        return False
+    text = " ".join(b.md.split()).strip("* ")
+    if re.fullmatch(r"\d{1,3}", text):
+        return b.x0 > 480 and abs(int(text) - (b.page + 1)) <= 4
+    return bool(RUNNING.match(text))
+
+
+def whole_document(pages: list[list[L.Block]]) -> list[L.Block]:
+    # looked for twice: a line at a page's head can be two pieces until they are joined
+    return unfused([b for b in L.reflow([b for p in pages for b in p if not running(b)]) if not running(b)])
+
+
+def unfused(blocks: list[L.Block]) -> list[L.Block]:
+    """Two things the reader joined on one line, apart again: a question's heading
+    after the objective above it, and "Commentary on Question:" after the question."""
+    out: list[L.Block] = []
+    for b in blocks:
+        m = b.kind == "text" and "...." not in b.md and re.match(
+            r"^(.{12,}?[.?:)]) ((?:GIRR|GIADV|GIFREU) (?:Fall|Spring) \d{4} Question \d+ \(LOs? .{1,60}\))$", b.md)
+        n = b.kind == "text" and re.match(r"^(.{12,}?[.?:)]) (Commentary on Question ?:)$", b.md, re.S)
+        if m or n:
+            first, second = (m or n).groups()
+            out.append(L.Block(**{**b.__dict__, "md": first}))
+            out.append(L.Block(**{**b.__dict__, "marker": "", "md": second, "bold": True, "y0": b.y1 - 1}))
+        else:
+            out.append(b)
+    return out
+
+
 def read_document(path: str, workers: int = 2) -> list[L.Block]:
     """The document's blocks. Finding tables is slow, so the pages are kept
     beside the source, under the hash of the reader that read them."""
@@ -150,14 +189,14 @@ def read_document(path: str, workers: int = 2) -> list[L.Block]:
     code = Path(L.__file__).read_bytes() + FOOTER.pattern.encode()
     kept = Path(path).with_suffix(f".blocks-{hashlib.sha256(code).hexdigest()[:12]}.pickle")
     if kept.exists():
-        return L.reflow([b for p in pickle.loads(kept.read_bytes()) for b in p])
+        return whole_document(pickle.loads(kept.read_bytes()))
     n = len(pymupdf.open(path))
     step = max(8, n // (workers * 3) + 1)
     jobs = [(path, i, min(n, i + step)) for i in range(0, n, step)]
     with ProcessPoolExecutor(workers) as pool:
         pages = [p for chunk in pool.map(_pages, jobs) for p in chunk]
     kept.write_bytes(pickle.dumps(pages))
-    return L.reflow([b for p in pages for b in p])
+    return whole_document(pages)
 
 
 PAGE_NO = re.compile(r"^(?:Page \d{1,3}|.{0,90}\bPage \d{1,3})$")
@@ -388,6 +427,12 @@ def unglued(b: L.Block) -> L.Block:
     return L.Block(**{**b.__dict__, "marker": f"({m.group(1)})", "md": b.md[m.end():]}) if m else b
 
 
+def first_of_two(blocks: list[L.Block], i: int) -> bool:
+    """Whether "(i)" opens (i), (ii)… under a part, where a part (i) could stand too."""
+    after = (x.marker for x in blocks[i + 1:] if re.fullmatch(r"\((?:[a-h]|[ivx]+)\)", x.marker or ""))
+    return blocks[i].marker == "(i)" and next(after, "") == "(ii)"
+
+
 def split_question(blocks: list[L.Block], first: str = "a") -> tuple[list[L.Block], list[Part], float | None]:
     stem: list[L.Block] = []
     parts: list[Part] = []
@@ -402,6 +447,7 @@ def split_question(blocks: list[L.Block], first: str = "a") -> tuple[list[L.Bloc
         if lettered and not any(b.marker == f"{want})" for b in blocks):
             want = lettered[0]
     top = next((b.x0 for b in blocks if b.marker == f"({want})"), None)
+    bare_letters = None              # where "a)" stands, in a set that letters its parts so
     for i, b in enumerate(blocks):
         here = re.fullmatch(r"\(([a-h])\)", b.marker or "")
         if parts and here and here.group(1) > want and top is not None and abs(b.x0 - top) < 14 and \
@@ -425,7 +471,11 @@ def split_question(blocks: list[L.Block], first: str = "a") -> tuple[list[L.Bloc
                 continue
             if re.fullmatch(r"(?:\d+\. ?)?Continued ?(?:on next page)?|\*+ ?END.*", bare, re.I):
                 continue
-        if b.marker == f"({want})" or (b.marker == f"{want})" and not parts):
+        if want == "i" and first_of_two(blocks, i):
+            pass                     # the first of (h)'s sub-parts, not a part (i)
+        elif b.marker == f"({want})" or (b.marker == f"{want})" and (not parts or bare_letters is not None and abs(b.x0 - bare_letters) < 6)):
+            if not parts and b.marker == f"{want})":
+                bare_letters = b.x0
             p = Part(want)
             nb = L.Block(**{**b.__dict__, "marker": ""})
             take_head(nb, p)
@@ -477,6 +527,10 @@ def split_question(blocks: list[L.Block], first: str = "a") -> tuple[list[L.Bloc
         if any(NOT_HERE.search(b.md) for b in p.blocks if b.kind == "text"):
             p.dropped = True
         text = " ".join(b.md for b in p.blocks[:2])
+        if p.blocks and re.fullmatch(r"\([ivx]+\)", p.blocks[0].marker or "") and not p.dropped:
+            # "(i) (NOT RELEVANT) …": that sub-part goes, and the part only when nothing else is left
+            p.dropped = not any(b.md or b.kind != "text" for b in without_irrelevant(p.blocks))
+            continue
         p.dropped = p.dropped or bool(re.match(r"^\W*(?:NOT RELEVANT|NO LONGER RELEVANT|DELETED|NOT APPLICABLE)", text, re.I)) or \
             bool(re.search(r"^\W*\((?:NOT|NO LONGER) RELEVANT\)", text, re.I))
     return [b for b in stem if b.md or b.kind == "image" or b.marker], parts, total
@@ -520,26 +574,85 @@ def repeats(b: L.Block, asked: str) -> bool:
 def only_asked(blocks: list[L.Block], asked: str) -> bool:
     """Whether what stands between a part's label and the commentary on it is the
     question printed again: nearly every word of it is the question's."""
-    text = [b for b in blocks if b.kind == "text" and norm(b.md)]
+    def words(b):                    # "Question: | Calculate the …" ruled into a table
+        return L.Block(**{**b.__dict__, "kind": "text", "md": re.sub(r"[|\n]|-{3,}", " ", b.md).strip()})
+    text = [words(b) if b.kind == "table" and re.match(r"^[|\s-]*Question ?:", b.md) else b for b in blocks]
+    text = [b for b in text if b.kind == "text" and norm(b.md)]
     size = sum(len(norm(b.md)) for b in text)
     return bool(size) and sum(len(norm(b.md)) for b in text if repeats(b, asked)) > 0.7 * size
 
 
-def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, str], stem: str) -> tuple[Answer, dict[str, Answer]]:
+ABOUT = re.compile(r"\b[Cc]andidates?\b(?! will be able)|\b[Tt]his question\b")
+
+
+def past_prompt(md: str, asked: str) -> str:
+    """What follows a part's own prompt when its answer runs on from it on one line."""
+    text = POINTS.sub("", LO_TAG.sub("", md)).strip()
+    for line in sorted(asked.split("|"), key=len, reverse=True):
+        if len(line) < 25:
+            break
+        seen = 0
+        for i, ch in enumerate(text):
+            if not re.match(r"[a-z0-9]", ch.lower()):
+                continue
+            if seen >= len(line) or ch.lower() != line[seen]:
+                break
+            seen += 1
+            if seen == len(line):
+                m = re.match(r"[^\w\s(\[]*\s+(?=[(\[\w])", text[i + 1:])
+                rest = text[i + 1 + m.end():] if m and re.search(r"[.?:]", m.group(0)) else ""
+                return past_prompt(rest, asked) or rest if rest and norm(rest) not in line else rest and ""
+    return ""
+
+
+def subparts_off(blocks: list[L.Block]) -> set[str]:
+    """(i), (ii) … a part's set marks NOT RELEVANT."""
+    return {b.marker for b in blocks if b.kind == "text" and re.fullmatch(r"\([ivx]+\)", b.marker or "") and IRRELEVANT.match(b.md)}
+
+
+def without_subparts(blocks: list[L.Block], off: set[str]) -> list[L.Block]:
+    """An answer less what it says to the sub-parts left out of the question."""
+    out, skip = [], False
+    for b in blocks:
+        if re.fullmatch(r"\([ivx]+\)", b.marker or ""):
+            skip = b.marker in off
+        if not skip:
+            out.append(b)
+    return out if any(b.md or b.kind != "text" for b in out) else blocks
+
+
+def part_heads(blocks: list[L.Block], labels: list[str]) -> dict[int, str]:
+    """The lettered lines of a solution, in order, where a set letters its parts
+    otherwise than its questions do: from (a) again, "a)" for "(a)", or one
+    letter wrong. Only when there are as many of them as the question has parts."""
+    start = next((i for i, b in enumerate(blocks) if b.kind == "text" and SOLUTION.match(b.md)), -1)
+    at = [i for i, b in enumerate(blocks) if i > start and re.fullmatch(r"\(?[a-h]\)", b.marker or "")]
+    letters_ = [blocks[i].marker.strip("()") for i in at]
+    if len(at) != len(labels) or len(at) < 2 or letters_ == labels and all(blocks[i].marker[0] == "(" for i in at):
+        return {}
+    if sum(a < b for a, b in zip(letters_, letters_[1:])) < len(at) - 2:
+        return {}
+    return dict(zip(at, labels))
+
+
+def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, str], stem: str, bare: bool = False) -> tuple[Answer, dict[str, Answer]]:
     """A solution region → the overall commentary, and each part's."""
     overall = Answer()
     answers: dict[str, Answer] = {}
     cur = overall
     asked_now = stem
     mode = "pre"          # pre | commentary | answer
-    solving = False
+    solving = bare        # past "Solution:", or in a solution with no such line
     opened = False        # an answer has started: from here nothing is a repeat
     want = labels[0] if labels else None
     seen_italic = False
+    heads = part_heads(blocks, labels)       # which part each lettered line is, where its letter isn't the question's
     skipped = None        # the last line passed over as the question's own
     passed: dict[int, list[str]] = {}
+    tables = 0            # tables seen since "Question:"
     chosen: set[int] = set()         # parts answered in words picked out of the question
     whole = "".join(asked.values()) + stem
+    starts = [i for i, b in enumerate(blocks) if b.kind == "text" and SOLUTION.match(b.md) and (b.bold or b.md.endswith(":"))]
     for place, b in enumerate(blocks):
         b = unglued(L.Block(**b.__dict__))
         if b.kind == "image" and want and b.marker == f"({want})":
@@ -559,6 +672,9 @@ def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, st
             # GH: "Part a:"
             m = re.match(r"^Parts? \(?([a-h])\)?(?: ?(?:and|&|,|-) ?\(?[a-h]\)?)* ?(?:\([^)]*\))? ?:? ?(.*)$", bare)
             head = m.group(1) if m and b.bold and (m.group(1) in labels) else None
+            head = head or heads.get(place)
+            if heads and not head and re.fullmatch(r"\(?[a-i]\)", b.marker):
+                want = None
             if not head and solving and re.fullmatch(r"\([a-h]\)", b.marker) and len(norm(b.md)) > 25:
                 # the set re-letters what it keeps: the words say which part it is
                 same = [x for x in labels if x not in answers and repeats(b, asked.get(x, ""))]
@@ -566,7 +682,13 @@ def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, st
                 exact = [x for x in same if said in asked[x].replace("|", "")]
                 if same:
                     head = (exact or same)[0]
-            if not head and want and b.marker in (f"({want})", f"{want})") and (solving or b.marker.startswith("(")):
+            # an outcome lettered (a), among the sources: "Solution:" and the part itself are still to come
+            early = mode == "pre" and not solving and any(i > place and any(
+                x.marker == f"({want})" for x in blocks[i + 1:]) for i in starts)
+            if not head and solving and want and re.fullmatch(r"\([b-h]\)", b.marker) and not b.md and want < b.marker[1] and b.marker[1] in labels \
+                    and not any(x.marker == f"({want})" for x in blocks[place + 1:]):
+                head = b.marker[1]   # the part before it was printed with no letter
+            if not head and want and not (want == "i" and first_of_two(blocks, place)) and b.marker in (f"({want})", f"{want})") and (solving or b.marker.startswith("(")) and not early:
                 head = want
             if head:
                 solving = True
@@ -574,7 +696,7 @@ def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, st
                 asked_now = asked.get(head, "") + stem
                 mode, opened, seen_italic = "answer", False, False
                 later = [x for x in labels if x > head]
-                want = later[0] if later else None
+                want = later[0] if later and not heads else None
                 if m and b.marker == "":
                     b.md = m.group(2)
                 b.marker = ""
@@ -587,6 +709,7 @@ def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, st
                 if repeats(b, asked_now):
                     skipped = b
                     continue
+                b.md = past_prompt(b.md, asked.get(head, "")) or b.md
             elif COMMENTARY.match(bare):
                 rest = bare[COMMENTARY.match(bare).end():]
                 mode, seen_italic = "commentary", False
@@ -611,10 +734,24 @@ def split_solution(blocks: list[L.Block], labels: list[str], asked: dict[str, st
                 mode = "pre"
                 continue
             elif re.match(r"^Question ?:", bare) and not opened:
-                mode = "pre"
+                mode, tables = "pre", 0
+                continue
+        if mode == "pre" and b.kind == "table" and cur is not overall:
+            # "completing the table below": the blank table, then the same one filled in, with no "SOA Answer:"
+            tables += 1
+            rest = [x.md.strip() for x in blocks[place + 1:] if x.kind == "text" and x.bold]
+            if tables > 1 and not (rest and SOLUTION.match(rest[0])) and len(norm(b.md)) > 200:
+                cur.blocks.append(b)
+                mode, opened = "answer", True
                 continue
         if mode == "pre":
+            # INV-101 prints its comment on the question under the sources, in italics, with no heading
+            if cur is overall and b.kind == "text" and b.italic and not solving and ABOUT.search(b.md):
+                overall.commentary.append(b)
             continue
+        if not opened and b.kind == "text" and re.fullmatch(r"[A-H]\.|\([ivx]+\)", b.marker or "") and IRRELEVANT.match(b.md):
+            passed.setdefault(id(cur), []).append(b.marker)
+            continue                 # a statement off the course, among the ones repeated
         if mode == "commentary":
             if b.italic or b.kind == "table" and not seen_italic or not seen_italic:
                 seen_italic = True
@@ -736,14 +873,27 @@ def letters(text: str) -> set[str]:
 
 def without_irrelevant(blocks: list[L.Block]) -> list[L.Block]:
     """Sub-parts the set marks NOT RELEVANT, left out whole."""
-    out, skip = [], False
+    out, skip, edge = [], False, 0.0
     for b in blocks:
         head = re.fullmatch(r"\([ivx]+\)|[A-H]\.", b.marker or "")
         if head:
             skip = b.kind == "text" and bool(IRRELEVANT.match(b.md))
+            edge = b.x0
+        elif skip and b.x0 < edge - 20 and b.kind == "text":
+            skip = False             # back at the part's own margin: "Justify your answer."
         if not skip:
             out.append(b)
     return out
+
+
+def asks_more(blocks: list[L.Block], whole: list[L.Block]) -> bool:
+    """Whether a second printing of a question opens on what the fuller one never asks:
+    CP-351 files a question's parts under two outcomes, each with its own."""
+    have = norm(" ".join(b.md for b in whole))
+    text = [b for b in blocks if b.kind == "text" and not LO_TAG.search(b.md)]
+    said = [norm(POINTS.sub("", b.md)) for b in text if POINTS.match(b.md)]
+    lettered_ = [n for b in text if re.fullmatch(r"\((?:[a-h]|[ivx]+)\)", b.marker or "") and len(n := norm(POINTS.sub("", b.md))) > 30]
+    return any(len(t) > 30 and t not in have for t in said) or len(lettered_) > 1 and not any(t in have for t in lettered_)
 
 
 def regions(blocks: list[L.Block], heads: list[Heading]) -> dict[tuple, list[tuple[Heading, list[L.Block]]]]:
@@ -756,7 +906,7 @@ def regions(blocks: list[L.Block], heads: list[Heading]) -> dict[tuple, list[tup
         # "Question 3 pertains to the Case Study." stands above the next heading
         cut = next((j for j, b in enumerate(body) if b.kind == "text" and re.match(
             r"^(?:Questions? \d+.{0,40}pertains? to|Learning Objective \d ?:|[A-Z]{2,3} ?\d{3}[A-Z]?.{0,60}Learning Objective)", b.md)
-            and j > 2 and j >= len(body) - 7), None)
+            and j > 2 and j >= len(body) - 7 and not any(is_part(x) for x in body[j:])), None)
         if cut is not None:
             if k + 1 < len(heads) and "pertain" in body[cut].md:
                 heads[k + 1].preface = body[cut:]
@@ -816,10 +966,15 @@ def asked_of(body: list[L.Block]) -> list[L.Block]:
         return body
     if first < marks[0] and sum(is_part(b) for b in body[marks[0]:]) and body[first].marker in [b.marker for b in body[marks[0]:] if is_part(b)]:
         return body[:marks[0]]
-    out, keep = [], True
-    for b in body:
+    out, keep, bare = [], True, False
+    for j, b in enumerate(body):
         if is_part(b):
+            # a part with no comment on it: its answer starts right under its own words
+            ends = next((k for k in range(j + 1, len(body)) if is_part(body[k])), len(body))
+            bare = j > marks[0] and not any(k in marks for k in range(j, ends))
             keep = True
+        elif bare and not re.fullmatch(r"\([ivx]+\)", b.marker or ""):
+            keep = False
         elif b.kind == "text" and b.bold and COMMENTARY.match(b.md):
             keep = False
         elif b.kind == "text" and b.bold and SOLUTION.match(b.md):
@@ -837,7 +992,7 @@ def asked_of(body: list[L.Block]) -> list[L.Block]:
 # one can stand inside what the reader took for an equation.
 
 
-def margin_labels(doc, blocks: list[L.Block], known: list[str] | None = None) -> list[tuple[str, int, float]]:
+def margin_labels(doc, blocks: list[L.Block], known: list[str] | None = None, loose: bool = False) -> list[tuple[str, int, float]]:
     """(a), (b)… at the margin between a region's first and last block: label, page, y."""
     first, last = blocks[0], blocks[-1]
     found: list[tuple[str, int, float]] = []
@@ -850,7 +1005,7 @@ def margin_labels(doc, blocks: list[L.Block], known: list[str] | None = None) ->
                 continue
             if any(v[0] < w[0] - 1 and abs((v[1] + v[3]) / 2 - (w[1] + w[3]) / 2) < 5 and v[4].strip() for v in words):
                 continue
-            if (known and m.group(1) not in known) or (found and m.group(1) <= found[-1][0]) or (x is not None and abs(w[0] - x) > 14):
+            if (known and m.group(1) not in known) or (not loose and found and m.group(1) <= found[-1][0]) or (x is not None and abs(w[0] - x) > (40 if loose else 14)):
                 continue
             x = w[0] if x is None else x
             found.append((m.group(1), page, w[1]))
@@ -916,10 +1071,12 @@ def piece(doc, blocks: list[L.Block], start: tuple[int, float], end: tuple[int, 
     return "\n\n".join([text] * bool(text) + slots)
 
 
-def as_printed(doc, body: list[L.Block], known: list[str] | None = None) -> tuple[str, dict[str, str], str, dict[str, str]]:
+def as_printed(doc, body: list[L.Block], known: list[str] | None = None, asked: dict[str, str] | None = None) -> tuple[str, dict[str, str], str, dict[str, str]]:
     """A region's stem and parts, and the commentary on each."""
     labels = margin_labels(doc, body)
     if known and [n for n, _, _ in labels] != known:
+        loose = margin_labels(doc, body, loose=True)       # one letter wrong, out of order
+        labels = loose if len(loose) == len(known) else labels
         if len(labels) == len(known):      # lettered one way in the questions, another in the solutions
             labels = [(k, pg, y) for k, (_, pg, y) in zip(known, labels)]
         else:
@@ -940,6 +1097,12 @@ def as_printed(doc, body: list[L.Block], known: list[str] | None = None) -> tupl
                 notes[name] = join([L.Block(**{**b.__dict__, "md": b.md[COMMENTARY.match(b.md).end():]})] * bool(b.md[COMMENTARY.match(b.md).end():].strip()) + inside[j + 1:k])
                 start = (inside[k - 1].page, between_lines(doc[inside[k - 1].page], inside[k - 1].y1 + 1))
                 break
+        if asked and name and name not in notes:
+            k = 0                    # the question again, above its answer
+            while k < len(inside) and inside[k].kind == "text" and repeats(inside[k], asked.get(name, "")):
+                k += 1
+            if 0 < k < len(inside):
+                start = (inside[k].page, between_lines(doc[inside[k].page], inside[k].y0 - 1))
         if name in notes and start >= end:
             texts[name] = ""
             continue
@@ -982,7 +1145,7 @@ def convert(course: str, out: Path) -> dict:
     for key, places in qreg.items():
         whole = max(places, key=lambda p: len(p[1]))
         a = plain_words(whole[1])
-        other = [p for p in places if p is not whole and len(p[1]) > 4 and len(plain_words(p[1]) & a) < 0.3 * len(plain_words(p[1]))]
+        other = [p for p in places if p is not whole and len(p[1]) > 4 and (len(plain_words(p[1]) & a) < 0.3 * len(plain_words(p[1])) or asks_more(p[1], whole[1]))]
         asked_twice.append((key, [p for p in places if p not in other], bool(other), ""))
         if other:
             asked_twice.append((key, other, True, "-2"))
@@ -1005,9 +1168,16 @@ def convert(course: str, out: Path) -> dict:
             stem = stem[1:]          # the question's own number
         if stem and re.fullmatch(r"\d{1,2}\.", stem[0].marker or ""):
             stem[0].marker = ""
+        stem = [b for b in stem if not (b.kind == "text" and not b.marker and IRRELEVANT.match(b.md))]     # a part that lost its letter
+        off: dict[str, set[str]] = {}
         for p in parts:
             p.dropped = p.dropped or p.label in gone
             if not p.dropped:
+                off[p.label] = subparts_off(p.blocks)
+                worth = {b.marker: float(m.group(1)) for b in p.blocks if re.fullmatch(r"\([ivx]+\)", b.marker or "")
+                         and (m := POINTS.match(LO_TAG.sub("", IRRELEVANT.sub("", b.md)).strip()))}
+                if off[p.label] and p.points and abs(sum(worth.values()) - p.points) < 0.01:
+                    p.points -= sum(worth.get(x, 0) for x in off[p.label])
                 p.blocks = without_irrelevant(p.blocks)
         codes: list[str] = []
         for h, bb in places:
@@ -1058,17 +1228,35 @@ def convert(course: str, out: Path) -> dict:
             p.dropped = p.dropped or p.label in gone
         asked = {p.label: asked_text(p.lead + p.blocks) for p in parts}
         overall, answers = split_solution(sbody, labels, asked, asked_text(stem))
+        if parts and overall.blocks and not answers and not any(SOLUTION.match(b.md) for b in sbody):
+            begun = next((i for i, b in enumerate(sbody) if b.kind == "text" and COMMENTARY.match(b.md)), None)
+            if begun is None:
+                begun = max((i + 1 for i, b in enumerate(sbody) if PREAMBLE.match(b.md)), default=0)
+            overall, answers = split_solution(sbody[begun:], labels, asked, asked_text(stem), bare=True)
         for p in parts:
             a = answers.get(p.label)
             if a:
-                a.blocks = [b for b in a.blocks if not ALONE.match(b.md)]
+                a.blocks = without_subparts([b for b in a.blocks if not ALONE.match(b.md)], off.get(p.label, set()))
         rec["commentary"] = join(overall.commentary)
+        if labels[:1] == ["a"] and not parts[0].dropped and not answers.get(parts[0].label, Answer()).blocks and any(a.blocks for a in answers.values()):
+            # the first part's answer, printed with no letter before the lettered ones
+            said = [b for b in overall.blocks if not repeats(b, asked_text(stem) + asked[parts[0].label])]
+            if sum(len(norm(b.md)) for b in said) > 60 or any(b.kind == "image" for b in said):
+                answers.setdefault(parts[0].label, Answer()).blocks = said
         if parts:
             for p in parts:
                 a = answers.get(p.label, Answer())
                 rec["parts"].append({
                     "label": p.label, "points": p.points, "codes": p.codes, "stem": join(p.lead + p.blocks),
                     "dropped": p.dropped, "answer": join(without_irrelevant(a.blocks)), "commentary": join(a.commentary)})
+            away = [b for b in sbody if b.kind == "text" and IN_WORKBOOK.search(b.md)]
+            if away and len(join(overall.blocks)) < 260 and not any(x["answer"] for x in rec["parts"]):
+                overall.blocks = []
+                for x in rec["parts"]:
+                    x["answer"] = join(away[:1])
+            live = [x for x in rec["parts"] if not x["dropped"]]
+            if overall.blocks and len(live) == 1 and not live[0]["answer"]:
+                live[0]["answer"], overall.blocks = join(overall.blocks), []      # the one part there is
             if overall.blocks and not any(x["answer"] for x in rec["parts"]):
                 rec["warnings"].append("the solution isn't split into parts")
                 rec["answer"] = join(overall.blocks)
@@ -1078,9 +1266,12 @@ def convert(course: str, out: Path) -> dict:
         reply = rec.get("answer", "") + "".join(p["answer"] for p in rec["parts"])
         if course.startswith("INV") and rest and (text.count('"equation"') >= 3 or reply.count('"equation"') >= 4):
             stem_md, asked_md, _, _ = as_printed(qdoc, rest)
-            _, sol_rest = split_preamble(sbody)
-            overall_md, reply_md, note, notes_md = as_printed(sdoc, sol_rest or sbody, list(asked_md) or None)
-            rec.update(stem=join(head.preface) + ("\n\n" if head.preface else "") + stem_md, commentary=note, warnings=[], parts=[
+            pre, sol_rest = split_preamble(sbody)
+            at = next((i for i, b in enumerate(pre) if b.kind == "text" and SOLUTION.match(b.md)), None)
+            if at is not None and any(re.fullmatch(r"\(?a\)", b.marker or "") for b in pre[at:]):
+                sol_rest = sbody[at + 1:]        # "a)" was taken for an outcome
+            overall_md, reply_md, note, notes_md = as_printed(sdoc, sol_rest or sbody, list(asked_md) or None, asked)
+            rec.update(stem=join(head.preface) + ("\n\n" if head.preface else "") + stem_md, commentary=note or rec["commentary"], warnings=[], parts=[
                 {"label": n, "points": next((p.points for p in parts if p.label == n), None), "codes": [], "stem": t, "dropped": n in gone,
                  "answer": reply_md.get(n, ""), "commentary": notes_md.get(n, "")} for n, t in asked_md.items()])
             rec.pop("answer", None)

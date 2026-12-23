@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:46536d6afef80e41b3673f581e0bfc3771b32137d37992b0dda29969eccd9e08
+  content_hash: sha256:26a2700056a1fa14667e74b3fd0adfbc2fd6d6a7082e83f66747b714ee5480b4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,6 +38,8 @@ The market price of risk is defined as
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q1-2.png)
 
 ### Examiner Report
+
+The focus of this question is understanding the differences and implications of real-world versus risk-neutral probability measures by applying Ito's lemma, Girsanov's theorem, and the Radon-Nikodym ("R-N") derivative. Candidates struggled to show this understanding, especially for parts (c) and (d). Detailed commentaries are listed underneath each part.
 
 There is a typo in the question, where the "S" is missing in the process of $\mathrm{dS}_{t}$ when 0 ≤ t ≤ 0.5. The correct process should be $\mathrm{dS}_{t}$ = 0.05$S_{t}$dt + 0.2$S_{t}$$\mathrm{dW}_{t}$. But most candidates identified the typo. Overall, most candidates were able to calculate the correct market price of risk. Credits were also given to the answers using the wrong process as stated in the question.
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:551ac853eafb58daf34f44e7436f490b6c3a95a0bd2fe1aeab0627e64fed7101
+  content_hash: sha256:2bd71c4285621ee5f0d2b15c01f15c0af4f94b050faa5d7c7bc4f4d878977dd1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,8 +57,6 @@ Candidates that answered the question by referring to the change in cashflows fo
 ## Part b (2.5 points)
 
 Describe the expected impact on the discount rate for the VM-20 DR calculation if lapses decrease. Justify your answer.
-
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
 
 ### Explanation
 

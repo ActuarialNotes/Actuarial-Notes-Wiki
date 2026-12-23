@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a1834ba262e422051337aa1a1921c4ddaf253130a3840ccf9a30b6de12f39483
+  content_hash: sha256:83c31285274a52ada51bad3cc4d97a95f0974819995a5eb8661a6a9aecf3a200
   sources: []
   open_findings: 0
   open_critical: 0
@@ -66,6 +66,14 @@ All components of Sunshine Sprockets' assets and liabilities at year-end 2022 ar
 (ii) Prepare the 2022 balance sheet under US GAAP according to the method described in (i). Show your work.
 
 ### Explanation
+
+Part i:
+
+1. US GAAP prescribes temporal method for translation when foreign
+
+subsidiary operates in a hyperinflationary economy
+
+2. Translation gain/loss will be reported through income statement
 
 The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F23 Sol Q6a(ii) & Q6c*.
 

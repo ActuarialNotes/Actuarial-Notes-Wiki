@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:da3578acda7ef7f4d0f60bb5db02b52259ab1d499b33e1e082acd33d3b009b55
+  content_hash: sha256:071226a557526da1c402c946159a3cb6cb54f4204ae4976331253cb50a252367
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,6 +37,8 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022f-q4-4.png)
 
 ### Examiner Report
+
+Most candidates were able to show that $Z_{t}$ was normal; a full credit response required the use of the mean square limit as justification.
 
 Most candidates were able to show that $Z_{t}$ was normal; a full credit response required the use of the mean square limit as justification.
 

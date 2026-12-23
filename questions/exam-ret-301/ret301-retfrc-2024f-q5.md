@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e96c9ba3a51303d76409c908c1ebc7f63b1a6004e0d24451d03e5c8f0f513a7f
+  content_hash: sha256:1bf3eae1b95c58679a159bd66f3c30b997b1ba2d3c05627403cf50cbff2958b1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -79,7 +79,15 @@ Calculate the wind-up funded status of the plan as at December 31, 2024 and the 
 
 ### Explanation
 
-The model solution answers the parts together, under part (b).
+From the SOA's solutions workbook, tab *FRC-Fall24-Q5Ans*:
+
+(a): (4 points)
+
+Calculate the wind-up funded status of the plan as at December 31, 2024 and contribution requirements for 2025.
+
+Solution is highlighted in yellow
+
+Show all work, including each step of the calculation separately, in the workspace provided to the right (in Excel).
 
 ### Examiner Report
 

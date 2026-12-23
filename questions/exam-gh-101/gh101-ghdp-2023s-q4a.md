@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3ea0a306686e6df27b46a02a74e897107010a9ba33117826697ffb72933fc4b1
+  content_hash: sha256:96c9ac84775de874a516a45b9dadec376ccef639525d92851549b6850c5c8d15
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,10 +47,6 @@ Third-Party Payers are insurance companies, employers, or government programs th
 Beneficiaries are consumers of prescription drugs.
 
 Prescribing Health Care Providers diagnose and prescribe drugs for beneficiaries.
-
-**Group and Health 101**
-
-**Curated Past Exam Solutions**
 
 ### Examiner Report
 

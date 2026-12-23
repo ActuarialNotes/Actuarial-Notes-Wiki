@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:da6bb24b39e26810982883bcf14eac851e400c7d8423cf9b6280166d8741cd26
+  content_hash: sha256:5b409f69ddc690649b3e788dacd53d7e87f0fed9716426ffd06750a4ea0b5853
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,12 +47,6 @@ Assess the risks of these plan provisions from the employer's perspective.
 and part (b). The answers in Part (c) were adequate but relative to part (a) and part (b), part (c) answers were weaker.
 
 The model solution below is an example of an answer that would receive full credit; it does not include all possible answers. Other reasonable answers also received credit.
-
-(a) Assess the risks of these plan provisions from the employer's perspective. Commentary on Question:
-
-In part (a), a lot of candidates were able to grasp that the plan provisions were generous and thus costly to the employer. Candidates also recognized that there was volatility in that cost from the employer perspective.
-
-The majority of candidates did very well on part (a)
 
 Normal Retirement Benefit
 
@@ -85,6 +79,10 @@ CPI Indexation
 This question requires candidates to demonstrate their ability to evaluate the risks of each plan design feature from the employer's perspective. Successful candidates were able to recognize that the plan features were generous. These candidates were also able to articulate their rationale and tie it back to the plan terms.
 
 Generally, part (a) and part (b) were done well. Most candidates did attempt both part
+
+In part (a), a lot of candidates were able to grasp that the plan provisions were generous and thus costly to the employer. Candidates also recognized that there was volatility in that cost from the employer perspective.
+
+The majority of candidates did very well on part (a)
 
 ## Part b (2 points)
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8e2e97ba738de00f97653a63b6a4130b0a49fecfaa911d992255574c09bde77a
+  content_hash: sha256:54bcfbf63ccb35d8450fc6082516f907c24bd3268fd1d056cfb1b1d5d3bebd2e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,7 +74,19 @@ Correlation between Bonds and Equities: 25%
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+(i) An efficient portfolio is one that makes efficient use of risk; that is, for any given level of risk (standard deviation), the portfolio that maximizes the return (mean)
+
+(ii) Out of all the available efficient portfolios, it is the portfolio that minimizes risk (standard deviation)
+
+(iii) A Tangency Portfolio is an efficient portfolio with the highest Sharpe Ratio
+
+(iv) The Capital Allocation Line connects the Risk-Free rate on y-axis to the Tangency Portfolio. It represents combinations of Standard Deviations and Returns available to an investor when they combine their optimal portfolio with a Risk-Free asset.
+
+### Examiner Report
+
+This question tested candidate understanding of Mean Variance Theory and its application in the Efficient Frontier. Candidates were also tested on how to calculate risk in a portfolio and how to construct portfolios on the Capital Allocation Line.
+
+The candidates performed above average on this section. Many candidates accurately defined Efficient Portfolio and Global Minimum Variance Portfolio. A common mistake was mixing up the definitions of Tangency Portfolio and Capital Allocation Line.
 
 ## Part b
 
@@ -86,7 +98,11 @@ During the review meeting with your manager and the client, your manager states:
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q12-2.png)
+
+### Examiner Report
+
+The candidates performed brilliantly on this section. Most candidates earned full credit for their answers. Candidates received partial credit for providing the correct formulas, even though the standard deviation was not calculated correctly.
 
 ## Part c
 
@@ -96,25 +112,13 @@ The SOA's published set has no model solution for this part.
 
 ### Explanation
 
-(i) An efficient portfolio is one that makes efficient use of risk; that is, for any given level of risk (standard deviation), the portfolio that maximizes the return (mean)
+(i) As the portfolio is a Minimum Variance Portfolio, which is an efficient portfolio, which is part of the minimum variance frontier; any portfolio on this frontier, has the lowest level of risk for the given level of return. By definition, using the assets available, there is no portfolio that can reduce the variance. Any change to the portfolio will only increase the risk.
 
-(ii) Out of all the available efficient portfolios, it is the portfolio that minimizes risk (standard deviation)
-
-(iii) A Tangency Portfolio is an efficient portfolio with the highest Sharpe Ratio
-
-(iv) The Capital Allocation Line connects the Risk-Free rate on y-axis to the Tangency Portfolio. It represents combinations of Standard Deviations and Returns available to an investor when they combine their optimal portfolio with a Risk-Free asset.
-
-(b) Calculate the standard deviation of the client's current portfolio. (Solve for X)
-
-**Commentary on Question:**
-
-The candidates performed brilliantly on this section. Most candidates earned full credit for their answers. Candidates received partial credit for providing the correct formulas, even though the standard deviation was not calculated correctly.
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q12-2.png)
+(ii) As bonds and equities already provide sufficient diversification, the risk is already minimized, while maximizing returns. As the MVP portfolio already represents the lowest risk, adding more bonds will only increase the standard deviation, while reducing the overall return. This is opposite of what the client wants.
 
 ### Examiner Report
 
-The candidates performed above average on this section. Many candidates accurately defined Efficient Portfolio and Global Minimum Variance Portfolio. A common mistake was mixing up the definitions of Tangency Portfolio and Capital Allocation Line.
+The candidates performed as expected on this section. Candidates who performed well recognized that the portfolio was already on the minimum variance frontier, so no portfolio using the available assets could reduce the variance. A common mistake was to state that risk could be further reduced by introducing risk-free assets, even though the question was focused on changing bond and equity allocations in the current portfolio.
 
 ## Part d
 

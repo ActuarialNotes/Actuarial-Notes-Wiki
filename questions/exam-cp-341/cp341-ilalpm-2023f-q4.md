@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7011a00dae9afb8123a68ef3bc945c3a98fb2c4dc1b55535730672089692136f
+  content_hash: sha256:e12b38150ac2b17d4e091632b2fddccf6a7b210629b05f17bd5625ca17bcfd60
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,7 +46,7 @@ XYZ Insurance is developing a new term life product. You are given the following
 
 \* Permanent difference between solvency earnings and taxable earnings
 
-*Parts (a), (b), (c) are no longer on this exam and left out.*
+*Parts (a), (b), (c) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part d (3 points)
 

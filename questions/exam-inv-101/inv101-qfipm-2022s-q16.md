@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9ff5f4a55661d0ef999dfbeca38bc7a25b15ab60e011879644cfe817345a962d
+  content_hash: sha256:47f8d4ef352b656954dd5848625fc90fc795f1da78850616a467373e83dce546
   sources: []
   open_findings: 0
   open_critical: 0
@@ -72,11 +72,11 @@ Evaluate if cashflow matching is an appropriate method for these liabilities.
 
 ### Explanation
 
-Evaluate if cashflow matching is an appropriate method for these liabilities. Commentary on Question:
+Cashflow matching works well in this case since the liabilities are known in advance. Available assets can be found to match the fixed stream of cashflows.
+
+### Examiner Report
 
 Candidates performed below average on this section. Most candidates made the wrong recommendation that cash flow matching was inappropriate.
-
-Cashflow matching works well in this case since the liabilities are known in advance. Available assets can be found to match the fixed stream of cashflows.
 
 ## Part d
 

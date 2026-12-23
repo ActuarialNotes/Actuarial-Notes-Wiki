@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ca53b05884ba345b58906b64c0a7555b8b8e6aac13c668cd4e0499e98ca2e45c
+  content_hash: sha256:257758f262ac799dbb58eb680fb351b5586d8809d81599f7866e647ee46b8545
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,6 +46,15 @@ Using Ito's Lemma:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q8-5.png)
 
 ### Examiner Report
+
+This question generally tests candidates' understanding of the following concepts:
+
+- Ito's Lemma
+- Bond pricing
+- Yield curve
+- Implications of a zero floor for interest rate under different scenarios
+
+Most candidates attempted the question and performed as expected.
 
 Most candidates were able to list out the key points in this question:
 

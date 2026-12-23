@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:af43b183f78f651c50e017540165cd4a1a19a6c8d02b88764bb6865e9bf580ef
+  content_hash: sha256:bbff5ac2a9b87192492186acf41bcb412239b1f749b2d8ce56eebaeab8571c1f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,6 +27,8 @@ verification:
 **Question 10 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+
+You are an analyst at Blue Jay Tire (BJT) assessing the possible product expansion. (Case Study Section 3.4). BJT management has asked about the Growth and Cost Synergies that might be realized if BJT acquires True North Tire Company (TNT).
 
 ## Part a (4 points)
 

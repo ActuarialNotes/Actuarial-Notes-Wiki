@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ae98506fcdb46920067796b7a3738bad9f78a11154df9f1fba980589394ad18a
+  content_hash: sha256:f343708878572f8344bc1cc7083553b35639a2450d306db6bc3071d0657f4c79
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,6 +42,8 @@ Describe how you would construct a repurchase agreement.
 - At the repurchase date (3 days later), you buy back the US Treasury Note from manager Y at the repurchase price (which includes interest).
 
 ### Examiner Report
+
+This question tests the candidates' understanding of repurchase agreements, securities lending agreements, and TIPS.
 
 The candidates performed below average on this section. Many candidates correctly identified the borrower and lender. Many candidates correctly noted the need to buy back the collateral at a specified repurchase price. Very few candidates discussed the investment of the borrowed funds or the fact that manager Y pays you the interest income from the security issuer. No candidates mentioned that the amount earned from the repo is uncertain or can be negative.
 

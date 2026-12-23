@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:aa35bb8b338dcd7e1b5949f963f3c2bde751d1e9c577f5d16fec5ffd5c97b707
+  content_hash: sha256:7c72493e9b76c8d8bc5611720a8c3332b8f706e4ebb642be3d02a524c34b00c2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -53,6 +53,8 @@ The proposed benchmark has a number of flaws that do not meet the criteria for a
 - The benchmark suffers from survivorship bias because only the funds that perform well will still be around at the end. Poor performing funds will be shut down.
 
 ### Examiner Report
+
+This question tested the knowledge of benchmark portfolios and the returns of different investment styles when compared to those benchmark portfolios.
 
 The candidates performed below average on this section. Some candidates received full credit for the answers they provided. Many candidates, while receiving partial credit for providing the qualities of an ideal benchmark did not provide sufficient explanations of why the proposed benchmark is not ideal.
 
@@ -135,10 +137,10 @@ Explain the shortcomings of your colleague's recommendation.
 
 ### Explanation
 
-Explain the shortcomings of your colleague's recommendation. Commentary on Question:
-
-The candidates performed poorly on this section. Many candidates did not mention either Qualitative criteria or costs of manager turnover.
-
 My colleague is only considering the additional return DEF offers, but is not considering the additional risk, or the change that each fund actually outperforms the benchmark (in other words, actually provides active management value). Thus, while DEF has a higher average value added return, this return comes with significantly more risk. Also, as determined in part (d), DEF actually has a lower chance of outperforming the benchmark at each year
 
 In summary, average annual value added return is a single metric and no single metric can perfectly tell you what the right investment is. Thus, we should also take into account variability of returns, information ratio, and probability of outperforming benchmark, all of which favors ABC
+
+### Examiner Report
+
+The candidates performed poorly on this section. Many candidates did not mention either Qualitative criteria or costs of manager turnover.

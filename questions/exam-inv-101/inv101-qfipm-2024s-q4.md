@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:abe53b34306e3a2c493ee1f5b66b86403ba46de774562130a170e9e3f820d724
+  content_hash: sha256:ef6dd4eee0478cfa7b3d5868b88754af489b5f14194d168b768c89bb1c01e74d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -24,8 +24,6 @@ verification:
 ---
 
 You are working for ABC Investment Company, a firm that has historically been a prominent market participant in Leveraged Buyouts (LBO) and providing financing for venture capital deals. ABC Investment Company's senior management team is considering exiting the venture capital market due to concerns it is riskier than LBOs.
-
-49
 
 ## Part a
 
@@ -38,14 +36,13 @@ LBOs are generally less risky because:
 - They typically occur on mature companies with products/services developed, whereas with venture capital, products/services are just starting to be developed
 - Firms targeted for LBOs typically have proven management teams, so it is easier to assess the key employees
 - LBO targets generally have a track record of profitability
-
-84
-
 - The exit strategy of an IPO in several years is more viable for a buyout firm compared to a startup venture
 - LBO targets are generally firms that have undervalued assets
 - They are generally more focused on operating efficiencies than developing innovative technologies
 
 ### Examiner Report
+
+This question tests candidates' understanding of Leveraged Buyouts (LBOs).
 
 The candidates performed above average on this section. Partial credit was awarded for each acceptable explanation, and most candidates provided two or more acceptable explanations.
 
@@ -92,13 +89,9 @@ The candidates performed brilliantly on this section. Nearly all candidates made
 
 ABC just closed on the LBO of another company, TUV, for a purchase price of \$500 million, of which \$300 million is financed with five-year debt. ABC plans to sell TUV immediately after paying off the debt in five years and targets a 30% annual compound return on its initial equity investment over the five-year investment period.
 
-50
-
 Calculate the minimum amount from a sale of TUV that ABC needs to receive at the end of the investment period in order to meet its annual compound return target.
 
 ### Explanation
-
-85
 
 - Equity investment = \$500 million - \$300 million = \$200 million
 - (Sale price/Equity investment)^(1/Investment Period) – 1 = Target Annual Compound Return
@@ -119,8 +112,6 @@ Describe the risks with this transaction that may cause ABC not to achieve the a
 - Management's strategy to unlock the intrinsic value from TUV may not be optimal
 - The incentive and monitoring schemes put in place by ABC Investment Company to monitor TUV's performance may not be adequate
 - ABC may not be able to fulfill its exit strategy on time or may have to sell at a lower price than the minimum price required
-
-86
 
 ### Examiner Report
 

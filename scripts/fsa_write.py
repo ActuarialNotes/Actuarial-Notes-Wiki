@@ -163,6 +163,11 @@ def tab_answer(sol: dict, asked: dict | None, part: str | None) -> str | None:
     if part:
         starts = sorted((r, m.group(1)) for (r, c), v in cells.items()
                         if c <= 3 and (m := re.match(r"^(?:Part )?\(?([a-h])\)?(?:[ .:)]|$)", str(v).strip())))
+        if not starts:
+            # a tab for two parts, each under its own prompt, wherever the columns start
+            found = sorted((c, r, m.group(1)) for (r, c), v in cells.items() if (m := re.match(r"^\(?([a-h])\) (?=[A-Z].{20})", str(v).strip())))
+            if len({p for _, _, p in found}) > 1 and len({c for c, _, _ in found}) == 1:
+                starts = [(r, p) for _, r, p in found]
         if any(p == part for _, p in starts):
             lo = min(r for r, p in starts if p == part)
             hi = min([r for r, p in starts if r > lo and p != part], default=10**9)
@@ -235,6 +240,15 @@ def answer_of(part: dict, rec: dict, books: "Workbooks | None", used: set) -> tu
     points_away = bool(X.IN_WORKBOOK.search(text)) and len(bare) < 260
     if bare and not points_away:
         return text, "pdf"
+    # "Part i: … Part ii: See excel": what is said beside the pointer stays
+    said = "\n\n".join(p for p in text.split("\n\n") if not X.IN_WORKBOOK.search(p)) if points_away else ""
+    if len(re.sub(r"\W+", "", said)) < 60:
+        said = ""
+    answer, how = _in_workbook(part, rec, books, used, points_away)
+    return (f"{said}\n\n{answer}" if said else answer), how
+
+
+def _in_workbook(part: dict, rec: dict, books: "Workbooks | None", used: set, points_away: bool) -> tuple[str, str]:
     asked, sols = books.find(rec) if books else ([], [])
     label = part["label"] or None
     for f in sols:
@@ -242,6 +256,8 @@ def answer_of(part: dict, rec: dict, books: "Workbooks | None", used: set) -> tu
             continue
         base = next((a for a in asked if a.get("parts") == f.get("parts") and not a["data"]), None)
         table = tab_answer(f, base, label)
+        if table and not re.search(r"[A-Za-z]{3}", table):
+            break                    # figures with no word beside them: the workbook itself reads better
         if table and (f["title"], table) not in used:
             used.add((f["title"], table))
             return f"From the SOA's solutions workbook, tab *{f['title']}*:\n\n{table}", "tab"
@@ -250,6 +266,8 @@ def answer_of(part: dict, rec: dict, books: "Workbooks | None", used: set) -> tu
         return f"The SOA's model solution is in [its workbook]({f['url']}), tab *{f['title']}*.", "link"
     if asked and points_away:
         return f"The SOA's model solution is in [its workbook]({asked[0]['url']}), tab *{asked[0]['title']}*.", "link"
+    if points_away:
+        return "The SOA's model solution for this part is in an Excel file it doesn't publish with the set.", "none"
     return "The SOA's published set has no model solution for this part.", "none"
 
 
@@ -303,10 +321,12 @@ def body_of(rec: dict, books, pics: Pictures, stats: Counter) -> tuple[str, floa
         names = ", ".join(f"*{a['title']}*" for a in asked[:4])
         stem += f"\n\nThe SOA's workbook for this question is [here]({asked[0]['url']}), tab {names}."
         stats["workbook linked"] += 1
-    gone = [p["label"] for p in rec["parts"] if p["dropped"]]
-    if gone and live:
-        many = len(gone) > 1
-        stem += f"\n\n*Part{'s' if many else ''} {', '.join(f'({g})' for g in gone)} {'are' if many else 'is'} no longer on this exam and left out.*"
+    for ours, one, more in ((False, "is no longer on this exam and left out", "are no longer on this exam and left out"),
+                            (True, "is left out: we didn't find it in this exam's learning outcomes",
+                             "are left out: we didn't find them in this exam's learning outcomes")):
+        gone = [f"({p['label']})" for p in rec["parts"] if p["dropped"] and bool(p.get("ours")) == ours]
+        if gone and live:            # the first is the SOA's word, the second the tagger's
+            stem += f"\n\n*Part{'s' if len(gone) > 1 else ''} {', '.join(gone)} {more if len(gone) > 1 else one}.*"
     out.append(pics.place(stem.strip(), "questions", qid))
     used: set = set()
     total = 0.0
@@ -370,8 +390,8 @@ def write_course(course: str, records: Path, tags: dict, write: bool) -> Counter
             for i, p in enumerate(rec["parts"]):
                 p["label"] = chr(97 + i)
         for p in rec["parts"]:
-            if p["label"] in tag.get("drop", []):
-                p["dropped"] = True
+            if p["label"] in tag.get("drop", []) and not p["dropped"]:
+                p["dropped"] = p["ours"] = True
         if not rec.get("case"):
             rec["case"] = cases.get((rec["year"], rec["session"], rec["originally"]))
         if rec["case"] and tag.get("case") and "case study" not in rec["stem"].lower():

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6940dc83fae8e876d9efc3da8fa33942f6dc83ef283328a99c19b8b7cbeb313e
+  content_hash: sha256:e917bd528800fce275ed86b541b0a5e41cceaa1a8b336b2354196762e1d02c80
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,8 @@ The illusion of control is a cognitive bias—the tendency to overestimate one's
 Anchoring is the tendency for experts to have a belief and then apply it as a reference point for making future judgments. Because finance practitioners often base their decisions on the first piece of information they receive such as a stock's initial purchase price, they have difficulty modifying their assessment to new information.The advisor referred back to his purchase for another client five years ago. Back then he may have done good analysis but it'd be hard to believe that nothing has changed since then. The advisor is anchoring to the first piece of information he had on the company.
 
 ### Examiner Report
+
+This question tests the understanding of behavior biases displayed by finance professionals in portfolio management decisions. Overall, the candidates performed as expected on this question.
 
 The candidates performed as expected. Answers that correctly identified the biases, provided correct descriptions, and related the biases to the context presented received full credit. Candidates received credit for all well-structured reasonable answers based off the syllabus content. Unsuccessful candidates named the biases without any supporting description, while others mixed up concepts between different biases.
 

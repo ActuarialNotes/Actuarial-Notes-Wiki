@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:42098e77b24311522ba38bb183fc7ad35c4f5f8f75bdfbd1d20694b7647038ae
+  content_hash: sha256:a5515daf8cb59f9b9fb4f8ac5198f8cc02ce26965b0f3c1cbb30e4c516142345
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,8 +42,6 @@ The assets backing this product are 10-year bonds whose yield provides a target 
 (ii) Assess how changes in the interest rate environment can trigger policyholders to exercise the options described in (i).
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cp351-ilalam-2024s-q3-1.png)
-
-CP 351
 
 ### Explanation
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19781d1e8b481091b16be195f9a40b7ee27b1987690604c9f5062e70ede3e317
+  content_hash: sha256:f0457adae13026a5c1c47e44858b0cd665078ca0af10beaa1711b0fb0f123f4c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -60,27 +60,6 @@ b) (LO 2a, 3c) (3 points) ABC Life is considering reinsuring a block of business
 (ii) Identify the available options to limit any adverse capital impacts from using unregistered reinsurance.
 
 ### Explanation
-
-The candidate will understand international capital requirements, the approaches and tools of financial capital management for international life insurance companies.
-
-(c) The candidate will understand various approaches to manage and evaluate life insurance risks.
-
-**Learning Outcomes:**
-
-| | |
-|---|---|
-| (2a) | Explain and calculate regulatory capital using various international frameworks |
-| (3c) | Explain and understand the use and application of the Own Risk Solvency |
-
-Assessment (ORSA) report
-
-**Sources:**
-
-OSFI: Own Risk and Solvency Assessment (E-19), December 2017 (3c)
-
-ILA201-604-25: OSFI Guideline – Life Insurance Capital Adequacy Test (LICAT), November 2024, Ch. 1-6 (excluding Sections 4.2-4.4) (2a)
-
-OSFI Guideline A-4 Internal Target Capital Ratio for Insurance Companies, December 2017 (2a)
 
 A. Internal Targets should be based on an insurer's assessment of its own capital needs. For example, Internal Targets should normally not be determined by simply adding a margin on the Supervisory Targets.
 

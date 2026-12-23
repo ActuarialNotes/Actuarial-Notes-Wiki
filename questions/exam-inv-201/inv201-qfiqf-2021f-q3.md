@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c0d63afa8c890efd2083937eeb54d2e43eede51c03a3abd67b4f881672e0e6e1
+  content_hash: sha256:47f9431cdcba0efd16c9a50073a5a8588747b3a082b20c7a1950db1cb67868db
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,6 +38,8 @@ Part (i)
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q3-3.png)
 
 ### Examiner Report
+
+This question tests candidates' understanding of Ito Lemma and martingales. Candidates did well overall in this question. Several candidates were able to come up with alternative solutions in some parts.
 
 Candidates did well in part (i) and (iii). A common oversight was not using Ito Lemma in part (ii).
 

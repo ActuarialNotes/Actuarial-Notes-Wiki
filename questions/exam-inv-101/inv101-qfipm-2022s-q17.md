@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1062d05021aba3a609f3e8121535da9a789e644e805462b403948857d73a74f4
+  content_hash: sha256:67c761c0bb271db5f9acce0fedcb45f277bcfafa6bc506594780bba89947c0d6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,6 +37,8 @@ Critique his comment.
 The Statement is flawed. Unlike conventional Fixed-Maturity Bond, MBS has a unique risk associated with prepayment. The borrower of a mortgage has the ability to prepay their loan before it matures. The duration of MBS with a 15-year fixed-term mortgage is smaller than 15 years. This creates a duration mismatch. Prepayments occur for several reasons: sale of property, destruction of property, default on the part of borrower, curtailments (partial prepayments), and refinancing. While some prepayments are rate-insensitive, refinancing is highly sensitive to current interest rates. In addition, duration matching only protects against parallel yield curve movement. Therefore, fixed-rate MBS still has exposure to interest rate risk.
 
 ### Examiner Report
+
+This question tests the candidate's understanding of mortgage underwriting and prepayment risk
 
 The candidates performed as expected on this section. Most candidates were able to identify prepayment risk but omitted the duration mismatch or failed to provide comment on interest rate risk.
 

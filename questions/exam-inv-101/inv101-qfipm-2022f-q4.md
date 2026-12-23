@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:570a58f824284bf74b6b787d5945fda3a5913e403eb859b5d346f253771c2fa5
+  content_hash: sha256:27814285669be508fc57bc15fb7744c8e87dae85aa7cda0faf5a55abff5ecc37
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,6 +47,8 @@ The following items would be considered acceptable reasons for why it is more ap
 - There are high penalties for not meeting obligations
 
 ### Examiner Report
+
+This question tests candidates' ability to evaluate alternate investment assets from both a performance and risk characteristic perspective.
 
 The candidates performed above average on this section. Most candidates were able to list that the liabilities are interest rate sensitive. Candidates often missed that the penalties for not meeting liability obligations are high.
 

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5f30843dd398ff189a4403e598b14599ba6b54a485d69baf32dab533f91a6549
+  content_hash: sha256:c3a8a6f75c62a52323c60e038a928912a0549d5266d3eebb31f1d69d7895b972
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,6 +36,8 @@ Describe two characteristics that differentiate the real estate market from the 
 - There are two levels of asset markets relevant for real estate investment (private RE asset market and publicly traded REIT shares in the stock exchange)
 
 ### Examiner Report
+
+This question tests the student's understanding of Real Estate as an alternative investment, including but not limited to the differences between the RE market and typical securities; differences between two levels of asset markets relevant for RE investments; and special characteristics of RE and how investors make decisions on RE investments.
 
 Most candidates performed worse than expected on this question. Many candidates earned credit for mentioning market and information inefficiency. However, many seemed to misunderstand the question, and forgot about the two levels of asset markets relevant to the RE market and gave characteristics of physical assets only.
 
@@ -72,8 +74,6 @@ Analyst B recommends REITs, based on favorable NAVs, share prices, and cost of c
 
 Contrast the quantification of REIT NAVs and REIT share prices.
 
-55
-
 ### Explanation
 
 - NAVs are based on existing property values
@@ -85,8 +85,6 @@ Contrast the quantification of REIT NAVs and REIT share prices.
 - REIT share prices consider future growth opportunities
 
 ### Examiner Report
-
-94
 
 Candidates performed much worse than expected on this question. Many earned partial credit for mentioning REIT share prices and future growth. However, many students confused the definition of REIT NAVs and REIT share prices.
 
@@ -107,8 +105,6 @@ The OCC for evaluating a given property should reflect the risk in the property,
 
 - The cost of capital of a company is an average based on the company's current holding, and is different from the marginal cost of capital of the new property.
 - A higher P/E ratio means that a stock's price is higher relative to earnings and possibly overvalued. Investors may use this metric to determine a stock's market value and future earnings growth of a company
-
-95
 
 However, REIT Company C may be able to afford to pay a higher amount due to other metrics, for example, it may have a higher Investment Value to the company (e.g. tax benefits, synergies with the existing property holdings and etc.).
 

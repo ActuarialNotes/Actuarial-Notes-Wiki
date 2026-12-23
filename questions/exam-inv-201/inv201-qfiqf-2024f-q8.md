@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:880e0b9c0f4ad73bff3f138bbce49825fa7b2fdb0abb2430647b02211ce8ff6e
+  content_hash: sha256:505399372c4f74682f53dccd59136814be90376e45711a4a5c30ac8a313f0061
   sources: []
   open_findings: 0
   open_critical: 0
@@ -35,6 +35,10 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q8-3.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q8-4.png)
+
+### Examiner Report
+
+This question tests the candidates' understanding of the various kinds of volatilities and the interplay between the hedging assumptions vs. outcomes under a theoretical delta hedge construct. To do well on this question, the candidates need to demonstrate understanding of both the mathematical derivations of the hedging results with realized and implied volatilities, as well as the conclusions and implications under different paths of the underlying asset that could materialize.
 
 ## Part b
 

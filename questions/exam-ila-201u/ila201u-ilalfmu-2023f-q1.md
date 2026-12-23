@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c205abe3be69319096078e7f9ada5ba0074614eee08749afe1d589f85ee26f8d
+  content_hash: sha256:a321cb7dac2816a7d9a4ddc1668db0b7183957ce0ab087c892d28ad3546fe94c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,12 +37,6 @@ B. As long as there are no changes in a firm's underlying gross assets, changes 
 
 ### Explanation
 
-Critique the following statements regarding a risk capital framework: Commentary on Question:
-
-Candidates generally did well on this part of the question. For statement A, candidates that answered 'partially true' received full credit if they provided appropriate justification (e.g., if some specific fixed income asset may have higher risk).
-
-A. All else being equal, a firm that invests predominantly in equities will require more risk capital than a firm that invests predominantly in fixed income securities.
-
 True
 
 Risk capital depends on the riskiness of the assets. The riskier the assets, the more risk capital.
@@ -56,6 +50,10 @@ Risk capital depends on the amount of net assets (gross assets less liabilities)
 ### Examiner Report
 
 This question tested the candidates' understanding of risk capital frameworks. Candidates demonstrated an understanding of the basic concepts but did not demonstrate an in depth understanding.
+
+Candidates generally did well on this part of the question. For statement A, candidates that answered 'partially true' received full credit if they provided appropriate justification (e.g., if some specific fixed income asset may have higher risk).
+
+A. All else being equal, a firm that invests predominantly in equities will require more risk capital than a firm that invests predominantly in fixed income securities.
 
 ## Part b (6 points)
 

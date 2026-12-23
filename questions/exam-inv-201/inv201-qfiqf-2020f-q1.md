@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:aa3a3930d5b3def99eb14330201a97c3f5c3bd58a377c24abe4eb1907e6719fd
+  content_hash: sha256:641c56255d2cad2bfc0d459d38f2cfc12093dfbc6e7993cdc8e1ed32713dd7ef
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,6 +39,8 @@ $\mathrm{dX}_{t}$ =θf (t ) $X_{t}$ $\mathrm{dW}_{t}$
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2020f-q1-2.png)
 
 ### Examiner Report
+
+Overall, parts (a), (b), and (d) were answered well by most candidates. Part (c) presented some challenge, as did correctly justifying the normal distribution in part (e).
 
 Most candidates answered this part well. The statement of the question included an
 

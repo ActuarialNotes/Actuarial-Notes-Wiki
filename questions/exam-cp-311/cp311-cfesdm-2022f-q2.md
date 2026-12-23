@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cf70a2c93ba0ca1ae77a2c94b34670aee2ece29f0a1f00f9376e82cb6ed489d6
+  content_hash: sha256:b70204a406ba5a70993d287a4af85f842a5ecf4206d58e4f9ef89127aa07ede2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -33,7 +33,7 @@ Information on Darwin Life (Darwin) can be found in section 6 of the case study.
 
 Gabriela Martinez, Darwin's CEO, is considering acquiring Snappy as way to improve Darwin's financial performance. You have been asked to complete an analysis of the potential purchase.
 
-*Part (d) is no longer on this exam and left out.*
+*Part (d) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a (2.5 points)
 

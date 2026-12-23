@@ -17,16 +17,16 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e258e9267eafdec80aa266bc4a27f446dd5ed74822eb1d3f2a5dd9b090675ff5
+  content_hash: sha256:a67f884a1465d6e6c8935720832ad45773d6bcd20a99befef7f075f376c28b9e
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2023s-q8.md
 ---
 
-(8 3 points) Your company is interested in purchasing a competitor's existing block of fixed deferred annuities. with minimum interest rate guarantees ranging from 1% to 4%. When interest rates increase rapidly, the product experiences higher than normal lapses because the product's portfolio crediting rate cannot keep up with new money crediting rates.
+Your company is interested in purchasing a competitor's existing block of fixed deferred annuities. with minimum interest rate guarantees ranging from 1% to 4%. When interest rates increase rapidly, the product experiences higher than normal lapses because the product's portfolio crediting rate cannot keep up with new money crediting rates.
 
-*Parts (a), (b), (c), (e) are no longer on this exam and left out.*
+*Parts (a), (b), (c), (e) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part d (3 points)
 

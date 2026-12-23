@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a81e7878a06188fbe7cd6a1ee8aea9c7eefac594b22304c210558372e202b583
+  content_hash: sha256:d34cf9cbf3e4c6d7e6fa8c9a744d83c555f247f4d758add34132f984229ba52c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -173,8 +173,6 @@ You have the following information for an index-linked UL policy:
 | standard deviation of return on policyholder funds for past 52 weeks | 3.8 | 3.4 | 3.1 | 3.7 | 3.9 |
 
 Calculate the required capital for market risk for this product for Q3 2021.
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

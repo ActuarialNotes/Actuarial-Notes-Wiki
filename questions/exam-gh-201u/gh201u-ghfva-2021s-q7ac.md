@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3801dbddb5cf8e98f1c71568bc5f7f12ba667b7d3e4fe8c609a35af7afa39645
+  content_hash: sha256:dca53f37657e1b89cdf5762e2f879781e7bc64ca3ee651e956d75b24449a034e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -87,10 +87,6 @@ Recommend how to address issues you face as the signing actuary, referring to th
 - The liabilities should be "based on appropriate actuarial assumptions". You should determine whether you agree the assumptions set by management are appropriate, and qualify your statement if needed.
 - The liabilities should "make good and sufficient provision" for claims. In this case, the liabilities are clearly too low. You could ask management to change the reserves, or refuse to sign the statement. It does not make much sense to qualify the statement, as the reserves being too low is a critical problem.
 - The liabilities must "make provision for all items which ought to be established". If you do not have enough information to evaluate the reserve for experience-rated refunds, you could issue a qualified opinion stating that. Alternatively, you could get a reliance letter from management stating that the actuary has been informed of all relevant items.
-
-**Group and Health Course 201-U**
-
-**Curated Past Exam Solutions**
 
 ### Examiner Report
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:12d9ae761d22043df48940515c9a3c7198b419c3330a9e129b1a69a302751de1
+  content_hash: sha256:01a0af46704361158babe79d7ca14159d90c4927c33fa0d8d668915dc3395da3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,8 @@ The following items would be considered acceptable criteria for a good benchmark
 Note that candidates were only required to list four of the above items to get full marks.
 
 ### Examiner Report
+
+This question tests the candidate's understanding of performance evaluation, as well as the fundamentals underlying benchmarks.
 
 Candidates performed brilliantly on this section. Most candidates were able to successfully recall four criteria for establishing a good benchmark. Several candidates confused the criteria for a good benchmark with the tests used to assess the quality of the benchmark in part (b).
 

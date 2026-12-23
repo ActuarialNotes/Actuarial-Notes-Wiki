@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:080b502148077999e33035a3ad2bb349e31b61418602432adff66d80a8ce0dfe
+  content_hash: sha256:c035efb04458f101e5ba3a8744349bd0d5ca1ed46dbc4e7aff434a2f5fd6eacd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,6 +43,8 @@ Assumptions:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q6-2.png)
 
 ### Examiner Report
+
+Overall, candidates either left the question blank or attempted only part of it. For those that attempted this question, candidates performed better where there were formulas involved. However, when it came to the qualitative aspects of the question, there were fewer candidates that were able to provide appropriate explanations.
 
 Full marks were given if each of the following assumptions were provided. Many candidates recognized the need for using the maximum likelihood function and regression. Many candidates failed to identify that a major assumption is that the rates follow a normal distribution.
 

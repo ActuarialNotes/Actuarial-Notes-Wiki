@@ -17,14 +17,12 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9a922d5b28764a54501c7bab44de72cc547f354e2cc30012dd7ba093af1eca42
+  content_hash: sha256:7453ed2e8516372d95646fa1597ca6f77f5fdda30c5c7fc55739dc0c4450d454
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retdau-2022s-q5.md
 ---
-
-(NO LONGER RELEVANT) (1 point) Describe the considerations when selecting an asset valuation method under Actuarial Standard of Practice No. 44, Selection and Use of Asset Valuation Methods for Pension Valuations.
 
 Company ABC is reviewing its asset valuation method for accounting purposes for its defined benefit pension plan. You are given the following:
 

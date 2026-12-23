@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9d126825348a7ea8cff0ffd83cf482859862ec81ae760f8547534e84ed1ce6db
+  content_hash: sha256:8c91132a373d4914c9eacc6c20e2fdc3e9dfa238c19b45fb6b9322311ec09bfe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,6 +32,8 @@ Define leveraged buyouts (LBOs).
 Leveraged buyouts are a way to take a company with publicly traded stock private, or a way to put a company in the hands of the current management.
 
 ### Examiner Report
+
+This question tests the concept of Leveraged Buyout and its difference from Venture Capital.
 
 Candidates did above average on this section. Most were able to describe buying a company's stock. Some came up short by not explicitly mentioning taking the company private.
 

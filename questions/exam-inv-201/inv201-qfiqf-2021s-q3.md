@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0b6e860fd1eb16d29d8011335df66194173ac1f9d9baad0483ed728d820fed9f
+  content_hash: sha256:b9bdda124489010531ac7aaea12e7f4159f7c0435dd03edc16e0a9b428db3651
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,6 +36,8 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q3-3.png)
 
 ### Examiner Report
+
+This question tests candidates' knowledge of Ito's lemma, Ito's isometry, martingales, and basic properties of Brownian Motion. Most candidates did well on this question. Some candidates did not state what rules and formulas they were applying to from step to step.
 
 Most candidates did well on this part. The few candidates who did badly tried to
 

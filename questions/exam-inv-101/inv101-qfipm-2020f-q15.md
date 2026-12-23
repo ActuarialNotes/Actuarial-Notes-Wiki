@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:000ab05e5501246cfc0b17e6aef8a2b9eee66d2586458228db1d3f5dc2bb9b22
+  content_hash: sha256:6d894d6087e5ea04b966ae1818c3df6417254a84062b5690466f8c6336da7502
   sources: []
   open_findings: 0
   open_critical: 0
@@ -67,6 +67,8 @@ Portfolio tracking risk
 = 1.35%
 
 ### Examiner Report
+
+This question tests candidates' understanding of the theory and techniques of equity portfolio management. Candidates performed as expected on this question.
 
 Candidates performed as expected on this part. Many candidates were able to evaluate the performance of each individual manager. A few candidates evaluated the overall portfolio and/or calculated the overall portfolio's active return and tracking risk, and only those candidates were awarded full credit for this part.
 

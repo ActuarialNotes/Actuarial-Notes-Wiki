@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d3615e9d1b714ccd67a4c4e990fb391164ec85b5a17bad7b52ebde34de510b7a
+  content_hash: sha256:5a5c212b93d65e885a5dfb1d48e9976c0a578aca701a2a194068e7df714f0f17
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,6 +29,10 @@ verification:
 **Each question should be answered independently.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+
+Snappy Life (Case Study Section 8) wants to increase market share by offering more complex products. However, Snappy is aware that it does not have sufficient capital and lacks underwriting expertise on complex products.
+
+Darwin Life (Case Study Section 7) wants to create an online distribution channel for life insurance products but it lacks expertise.
 
 Snappy and Darwin enter into a partnership and are in the process of forming a new Insurtech company, DEF. Snappy and Darwin plan to start with simple, low premium products, such as Term, before adding Whole Life and, ultimately, Universal Life in the future.
 

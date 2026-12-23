@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:59435dc7b8883968d67758cefda4b3a9c969026d7463f5a1025239b9ed3c0600
+  content_hash: sha256:6383822e339c9b4f1b43d86a344fd0c9385d1873ee74098571a3a217b00f71f4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -71,11 +71,19 @@ Amounts acknowledged as payments, but for which no check has been cut as at the 
 
 May include deferred maternity benefits where claim payments after the valuation date are known but not yet due.
 
-(b)
+### Examiner Report
 
-(iii) List and describe basic techniques to estimate claim reserves.
+Generally, candidates performed well on this question, especially the first three sections.
 
-(iv) Recommend reserve methods for each of XYZ's products. Justify your answer.
+Candidates generally performed very well on this question. Some candidates listed other types of reserves, but were generally able to get part marks if these reserves contained concepts related to claim reserves or liabilities.
+
+## Part c (3 points)
+
+(i) List and describe basic techniques to estimate claim reserves.
+
+(ii) Recommend reserve methods for each of XYZ's products. Justify your answer.
+
+### Explanation
 
 **Factor method**
 
@@ -116,21 +124,7 @@ Generally, these estimates are based on doctors' statements and past history for
 
 ### Examiner Report
 
-Generally, candidates performed well on this question, especially the first three sections.
-
-Candidates generally performed very well on this question. Some candidates listed other types of reserves, but were generally able to get part marks if these reserves contained concepts related to claim reserves or liabilities.
-
 Generally candidates performed well on this part.
-
-## Part c (3 points)
-
-(i) List and describe basic techniques to estimate claim reserves.
-
-(ii) Recommend reserve methods for each of XYZ's products. Justify your answer.
-
-### Explanation
-
-The SOA's published set has no model solution for this part.
 
 ## Part d (4 points)
 

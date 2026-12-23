@@ -509,5 +509,29 @@
   ],
   "code": "3.2a",
   "difficulty": "medium"
+ },
+ "cfe101-erm-2022f-q1": {
+  "topic": "Economic Capital",
+  "concepts": [
+   "Economic Capital",
+   "Risk Diversification",
+   "Credit Risk Modeling",
+   "Value at Risk",
+   "Copula"
+  ],
+  "code": "3.3b",
+  "difficulty": "hard"
+ },
+ "cfe101-erm-2022f-q2": {
+  "topic": "Economic Capital Model",
+  "concepts": [
+   "Economic Capital Model",
+   "Tail Value at Risk",
+   "Hedging",
+   "Derivative Instrument",
+   "Risk Identification"
+  ],
+  "code": "3.3c",
+  "difficulty": "hard"
  }
 }

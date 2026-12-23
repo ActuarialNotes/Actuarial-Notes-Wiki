@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c7cd696c887eaedb4322b1f86ba40c435288faf10328042c1f5975ba09f95dc1
+  content_hash: sha256:b42844366ffdd11127712d550faae460f719a6c8ee18e96b33b62f3c3c576deb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,10 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-4.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023s-q2-5.png)
+
+### Examiner Report
+
+In general, this part of the question was the one found most accessible for candidates. Most candidates derived part i) correctly. A handful found part ii) difficult. Many used their results in i) to justify ii), despite being asked explicitly to show "using the definition" which means the martingale property must be shown explicitly. Others did not adequately demonstrate the martingale property and mixed up when you could remove arguments outside of the expectation. Many failed to show that E(abs(M(t)) could be simplified to M(0)
 
 ## Part b
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f378e19b49ca4577db72588aa966a21969ed4052f171641310919aabb69f33ac
+  content_hash: sha256:8cf6f8b9e54470a036aaea45a53c73ac074a8df6d97f3006b51546dbfdc98244
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,7 +37,7 @@ Compare and contrast the following pension risk transfer solutions
 
 ### Explanation
 
-The model solution answers the parts together, under part (c).
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *RPIRM-Fall24-Q1Ans*.
 
 ### Examiner Report
 
@@ -63,7 +63,7 @@ Calculate the plan's effective duration.
 
 ### Explanation
 
-The model solution answers the parts together, under part (c).
+The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *RPIRM-Fall24-Q1Ans*.
 
 ## Part c (2 points)
 

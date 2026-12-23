@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b6f14c33af8fa1f09228b0d4948022d0347de9b0827eb0ba475d67d833d8fab9
+  content_hash: sha256:cc60eec7df84038e0265f48fafb83ed944ea163cb5573d6e6fa609f50c368747
   sources: []
   open_findings: 0
   open_critical: 0
@@ -98,7 +98,7 @@ Calculate both the time-weighted rate of return (TWR) and the money-weighted rat
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+The SOA's model solution for this part is in an Excel file it doesn't publish with the set.
 
 ### Examiner Report
 

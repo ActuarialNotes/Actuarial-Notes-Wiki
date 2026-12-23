@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:781f529245009f53695b9b7fd314755bc9e3db9bd2821f7bbf9a0e0eabb65062
+  content_hash: sha256:a61a2bb36a336e8171dcdfa058ca1161384fd761027ffa761e730192787ec61c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,7 +38,7 @@ Caldwell, A Framework for Board Oversight of Enterprise Risk, CPA Canada
 
 Case Study – Blue Jay Air (BJA)
 
-(12 8 points) You work in the CFO's department of Blue Jay Air (BJA). You talk to Jane Doe, an outside director of BJA, about the possible acquisition of Seaplane Expeditions and Aviation Company (SEA).
+You work in the CFO's department of Blue Jay Air (BJA). You talk to Jane Doe, an outside director of BJA, about the possible acquisition of Seaplane Expeditions and Aviation Company (SEA).
 
 Refer to Case Study Sections 2 and 9.
 

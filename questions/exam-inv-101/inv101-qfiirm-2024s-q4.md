@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:87b7f8b0015f5efb5e4999dbc2c3e352398db4159c47b8e3fe685f8e16d72f17
+  content_hash: sha256:fa804f0caaddb03de11f64a8495eedef43cfa7ee45136521865dd41387d49dc6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,6 +46,10 @@ Candidates performed well on identifying systematic risk as a reason but did not
 There may exist important industry interlinkages between specific credit obligors. Consider, for example, supply-chain relationships or competition. Poor performance could, therefore, lead to a deterioration or an improvement of other possible credit counterparts.
 
 We should also expect shared regional or country risk exposures and, in the most general sense, common exposure to global economic conditions. If a particular region, country, or the entire planet faces difficult macroeconomic conditions, we should expect to observe correlation in degradation of creditworthiness and, ultimately default.
+
+### Examiner Report
+
+This question tests candidates' knowledge on evaluating and applying credit risks model. To receive full credit, candidates needed to provide support for their analysis.
 
 ## Part b
 

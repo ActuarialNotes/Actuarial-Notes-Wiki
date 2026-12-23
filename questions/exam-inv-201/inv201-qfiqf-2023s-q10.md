@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cabc39c20d8bbd8f7bf07e46a637af58f159efd1e7191ca5a37e1597b2bb3884
+  content_hash: sha256:1bbc8f503691ec56938e5757a9ea01937429be9516d2b36a346e03aeb15563ee
   sources: []
   open_findings: 0
   open_critical: 0
@@ -72,6 +72,8 @@ Can our risk management and hedge program effectively mirror the changing fund p
 Do the volatility management strategies reduce Statutory reserve requirement (and volatility of reserve)?
 
 ### Examiner Report
+
+The question is mainly trying to test the candidates understanding of the principles of volatility management strategies and ability to apply them when designing and managing a product with equity guarantee.
 
 Most candidates could list out the principal objectives for an insurer in designing an equity-based guarantee, but failed to demonstrate their understanding of these objectives with descriptions, especially for stabilizing ALM and hedging performance.
 

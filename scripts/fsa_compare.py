@@ -256,11 +256,12 @@ def workbook_tokens(path: str) -> set[str]:
 
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 PART = re.compile(r"^## Part ([a-z])\b.*$", re.M)
-LEFT_OUT = re.compile(r"^\*Parts? (.+?) (?:is|are) no longer on this exam and left out\.\*$", re.M)
+LEFT_OUT = re.compile(r"^\*Parts? (.+?) (?:(?:is|are) no longer on this exam and left out"
+                      r"|(?:is|are) left out: (we) didn't find (?:it|them) in this exam's learning outcomes)\.\*$", re.M)
 
 
 # What the vault says itself: its headings, and where a solution is.
-OURS = re.compile(r"(?m)^#{2,3} (?:Part [a-z]\b.*|Explanation|Examiner Report|Answer)\s*$|^\*?\(?The model solution answers .*$|^.{0,3}The SOA's published set has no .*$"
+OURS = re.compile(r"(?m)^#{2,3} (?:Part [a-z]\b.*|Explanation|Examiner Report|Answer)\s*$|^\*?\(?The model solution answers .*$|^.{0,3}The SOA's published set has no .*$|^The SOA's model solution for this part is in an Excel file .*$"
                   r"|^.*From the SOA's solutions? workbook.*$|^.*[Mm]odel solution is in its workbook.*$|^\[The SOA's case study.*$|^The SOA's (?:workbook for|model solution) .*$|^.*in the SOA's (?:solutions? )?workbook.*$")
 
 
@@ -288,8 +289,9 @@ def read_question(path: Path) -> dict:
     out = {"id": get("id"), "path": str(path.relative_to(ROOT)), "sha": hashlib.sha256(raw.encode()).hexdigest()[:16]}
     m = re.match(r"^[a-z0-9]+-([a-z]+)-(\d{4}[sf])-q(\d+)", out["id"])
     out["exam"], out["sit"], out["num"] = m.group(1), m.group(2), int(m.group(3))
-    lo = LEFT_OUT.search(body)
-    out["left_out"] = re.findall(r"\(([a-z])\)", lo.group(1)) if lo else []
+    notes = list(LEFT_OUT.finditer(body))
+    out["left_out"] = [x for m in notes for x in re.findall(r"\(([a-z])\)", m.group(1))]
+    out["our_choice"] = [x for m in notes if m.group(2) for x in re.findall(r"\(([a-z])\)", m.group(1))]
     body = LEFT_OUT.sub("", body)
     cuts = [(m.group(1), m.start(), m.end()) for m in PART.finditer(body)]
     stem_end = cuts[0][1] if cuts else len(body)
@@ -507,6 +509,8 @@ def compare(q: dict, qreg: list[dict], sreg: list[dict], extra: set[str], everyt
             if head and told and sum(g in asked for g in head) >= 0.75 * len(head):
                 add("repeat", p["label"], clip(ans, 0, 25))
     for g in gone:
+        if g in q.get("our_choice", ()):
+            continue                 # said to be ours, not the SOA's
         if not re.search(r"not (?:on|in|relevant|covered)|no longer|removed|excluded|omitted", left_text, re.I):
             add("left-out", g, "the PDF doesn't say this part is off the exam")
             break

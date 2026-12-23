@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f48b413f4edb664e7b20f18d8d649234ee5d772e7adaba66292fc7b1eb0bd7fc
+  content_hash: sha256:041785af192df6811d8423c2a09c8a2f9a32f2726b280839512799c4afb78481
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,6 +42,8 @@ Residential and commercial mortgages have several differences, which include:
 3. Residential mortgages borrowers are not typically financial or business professionals and have a wide spectrum of financial knowledge. Commercial mortgages borrowers are usually much more sophisticated and have more expertise with financial products.
 
 ### Examiner Report
+
+This question tested candidates' understanding of mortgages and commercial mortgage-backed securities.
 
 Candidates performed above average on this question. Many candidates received full credit for identifying and briefly describing three differences between residential and commercial mortgages. Candidates that provided one or two differences received partial credit.
 

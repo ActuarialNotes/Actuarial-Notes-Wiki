@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b04ed15bce6d389ee0ef62b2942f36e53eade450417888878c815f7f964e7ef5
+  content_hash: sha256:59c91857f4c7884c06316a7ce0adb48c25eeab114c1d6154ba68a606be5393ca
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,10 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q2-3.png)
 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q2-4.png)
+
+### Examiner Report
+
+Candidates did relatively well on this problem. Part (a)(ii) was the one which was missed by the majority of candidates.
 
 ## Part b
 

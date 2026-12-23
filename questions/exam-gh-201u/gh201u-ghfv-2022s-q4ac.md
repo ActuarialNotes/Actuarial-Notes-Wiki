@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d99305ee5899eff0a40cee188d6962e37322b8cde56b096bcbf82931aa53196b
+  content_hash: sha256:825ac5691db0a0309b47b163ec5a2266a43bc0fdc2dc3adc3cac91970ee5ca2d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -98,10 +98,6 @@ PDR = \$513\*215,000\*12 + \$52\* 215,000\*12 + \$26\* 215,000\*12 + \$67,080,00
 A PDR less than 0 means no PDR is needed.
 
 Recorded PDR at 12/31/2021 = \$0
-
-**Group and Health Course 201-U**
-
-**Curated Past Exam Solutions**
 
 ### Examiner Report
 

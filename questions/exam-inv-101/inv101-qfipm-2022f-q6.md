@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:45315272a683a3c47655bab6c0e5941f401de110831926c8dee813ef80895d0a
+  content_hash: sha256:8443b9ad6485a07067fb157410e34342e93fb3fc1d746cd0b3ee45cf335ed9b0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,6 +46,8 @@ Disadvantages:
 - Non-standard convenants.
 
 ### Examiner Report
+
+The question tests the candidates' knowledge of risk factors of a bond fund and immunization strategies. The candidates performed below average on this question.
 
 The candidates performed as expected on this section. Most candidates identified two advantages of emerging market debt. Many candidates also identified some disadvantages. Points were not awarded for generic answers that are not specific to emerging market debt (e.g. legal risk).
 

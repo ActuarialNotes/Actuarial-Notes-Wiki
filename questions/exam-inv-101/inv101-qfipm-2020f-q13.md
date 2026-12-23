@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:da63ad7a1d3606c5802f76ead2d8f38644ee377119e8b3c98a78cd3dc79d58a5
+  content_hash: sha256:08f5a66a2394664a001f841766500cd1a3b07467771dca820e90ed4ce80973a5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,6 +43,8 @@ Identify desired characteristics of the credit risk model that make the choice o
 Fat-tailed and strongly dependent are desired characteristic of the credit risk model.
 
 ### Examiner Report
+
+This question tested modeling approaches for correlated mortgage defaults, including characteristics of the credit risk model and how the models are applied.
 
 In order to receive full points, candidates must identify both fat-tailed and strongly dependent. Partial points were given if candidates identified other reasonable characteristics, for example, p(Z)∈[0,1].
 

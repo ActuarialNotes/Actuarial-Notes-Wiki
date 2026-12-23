@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:afb38985f8d91773cd65eec80e356d6f4cf91160376c551361f29e618c2abab5
+  content_hash: sha256:4d65c5bb149bfebb77d16189fba3035e00c49e5fde72042ff68e139a5d1eae47
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,6 +37,8 @@ By Ito's lemma or Ito's product rule we have
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021f-q1-2.png)
 
 ### Examiner Report
+
+Candidates performed fairly on this question.
 
 Candidates performed fairly well on this part. To receive full credit, candidates needed to note that we have a Riemann sum and the linear combinations of normal variables are normal and normality is preserved in the limit.
 

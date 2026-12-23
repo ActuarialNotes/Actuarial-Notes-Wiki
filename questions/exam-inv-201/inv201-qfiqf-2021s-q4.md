@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fc3f90e353c61d3133c97300b806d5d7b294b460493bb085ec1463f71832c2d4
+  content_hash: sha256:663d2d6ab8cdc423daa54c4b705b89c9b9550c955db80e8ae66f778f65e516da
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,8 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q4-5.png)
 
 ### Examiner Report
+
+The objective in this question was to test Ito's Lemma as applied to the valuation of derivatives on a security that is driven by a Weiner Process. Most candidates performed above average and partial credit was given for answers with calculation errors or missing steps.
 
 Candidates performed well on this question. An alternative solution was also accepted.
 

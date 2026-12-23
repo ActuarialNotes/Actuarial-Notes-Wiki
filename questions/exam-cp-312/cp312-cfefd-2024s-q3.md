@@ -17,14 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b262c64f1977c51ff57079d874ed7d5199a493ab4bb8abb0378ed81ff09a57a2
+  content_hash: sha256:d5138842ed138ba6be6d90a2d67c41835091279324187980e8af5676f11803df
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2024s-q3.md
 ---
 
-(8 6 points) Hibiscus Insurance Company is evaluating a newly issued stock to add to the equity portfolio. John, an ALM manager, is developing a risk prediction model for the stock. He has obtained two sets of data with a 1-year horizon of that stock, one from the accounting department and another from the investment department.
+Hibiscus Insurance Company is evaluating a newly issued stock to add to the equity portfolio. John, an ALM manager, is developing a risk prediction model for the stock. He has obtained two sets of data with a 1-year horizon of that stock, one from the accounting department and another from the investment department.
 
 Emily, an analyst, suggests that John should use the investment department data.
 

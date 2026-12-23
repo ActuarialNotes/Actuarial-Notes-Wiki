@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ebfb7c39fceca2ff6d104ec9ecb3dac4716e72deed9b6d83f0cc9155c4561b4d
+  content_hash: sha256:391774c08044fda628a92f188262ca4c56557770d03c9dffd2ec69e47267389e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ For a variable annuity (VA) contract with a GMDB rider, the following are define
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023f-q10-5.png)
 
 ### Examiner Report
+
+This question is testing the candidates' ability to recognize embedded option in a variable annuity contract with a GMDB rider and derive a delta-rho hedge for it. In addition, it tests the candidates' knowledge of how the difference between the model and actual outcomes affect the hedging results for this product. Overall, the attempt rate for this question was low, especially for parts a) and b) which involve calculations.
 
 Most candidates did not attempt this part of the question. To earn points for this question, candidates needed to manipulate the given equation for $L_{t}$ and derive the equation for the expected value. Partial points were awarded to the candidates who successfully took the calculation further than copying down the given equation,
 

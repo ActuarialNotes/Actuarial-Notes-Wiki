@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1f0ceed774e9396c3e379e1d6633831bd46d586ec16ba33a4e8840acfb0d876b
+  content_hash: sha256:1209ab9248fe2a4978ef28120d0c0cbc4646e0b5ff1240694b5cdcc8463cf1e0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,6 +47,8 @@ From Ito's lemma it's straightfoward to have
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2020f-q12-5.png)
 
 ### Examiner Report
+
+This question is to test candidates on how to apply Ito's Lemma and the concept of Martingale.
 
 Overall, candidates did well on this part. Alternative approaches such as using product rule, quotient rule, etc. were also awarded full marks provided derivation was done correctly.
 

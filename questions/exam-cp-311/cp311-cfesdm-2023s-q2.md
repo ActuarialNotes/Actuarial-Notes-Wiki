@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d563f31c651f31a92bff8a3349c750f7b9fce9ecd4e4a53d315f532dfc5f0953
+  content_hash: sha256:b1dfc8852901c4d96f0641b075896adb1e6c239382e37bc1991a501e753a49fb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -172,16 +172,16 @@ Propose one way Darwin's acquisition of Snappy could increase the value of the c
 
 ### Explanation
 
-Propose one way Darwin's acquisition of Snappy could increase the value of the combined firm through value of control. Justify your answer. Commentary on Question:
-
-Candidates did well on this part. There are many ways to change Snappy's operation and thereby add value. Below are some examples that received full marks.
-
 Value of control - change the way Snappy is operated
 
 - Make the executive team more balanced by adding more technical staff as the current team only has sales and marketing background
 - De-risk the pricing process by lessening influence from marketing
 - De-risk the underwriting process by giving more control the automated underwriting (depending on regulatory impacts)
 - Redeploy investment from bonds (majority of Snappy's assets) into higher yield assets
+
+### Examiner Report
+
+Candidates did well on this part. There are many ways to change Snappy's operation and thereby add value. Below are some examples that received full marks.
 
 ## Part f (1 point)
 

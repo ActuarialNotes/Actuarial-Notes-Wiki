@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2f4e568b99700116346c0c3d7c99551f69dc11f48e0501e9fa352f225ca29b74
+  content_hash: sha256:799bc818be8807d07e3f6a8b049aa6d4d24557e8827a6627f323cfb4e92ae2d6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,13 +42,6 @@ With regard to solvency regulation:
 - U.S. regulators might be interested in international developments to identify potential improvements in U.S. regulation that they believe have merit.
 - U.S. regulators may feel pressure to adopt certain methods to meet international standards or to prevent conflicts over "regulatory equivalency".
 - U.S. regulators may wish to avoid federal intrusions into state regulation by adopting reforms that are reasonably consistent with international standards and address any perceived deficiencies in the current regulations.
-
-(ii)
-
-- The RBC approach is a one-size-fits-all approach, whereas a model-based approach can be tailored towards individual company characteristics.
-- The RBC formula omits some risks, such as catastrophe and operational, that could be better quantified using a model.
-- A model-based approach compels insurers to take a more forward-looking and comprehensive view of their risk and they can determine a regulatory capital amount that is more suited to their circumstances.
-- The vast majority of U.S. insurance companies have regulatory capital significantly greater than the minimum amount that would require RBC action levels to be triggered; this calls into question how accurately the RBC formulas are actually measuring companies' financial risks.
 
 ### Examiner Report
 

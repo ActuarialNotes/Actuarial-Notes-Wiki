@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6ceec36a6ddc194f258949356351e3875a1e1ddefd796942107be5888fc9abc7
+  content_hash: sha256:e5e16c8f1cc1a0dba17fe3699a40b7268f1a9ae6d3662e2ef010e233a84dbe19
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ Show that the guarantee rate is 1.25%.
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q12-3.png)
 
 ### Examiner Report
+
+This question tests the candidates' ability to apply theories in quantitative finance to the valuation and risk management of a variable annuity with GMAB option. Specifically, a candidate needs to apply the properties of an equity return process following a Geometric Brownian Motion to derive the guarantee and cap rate under given contexts, price a GMAB option with cliquet feature, and critique on probabilistic statements based on differences in the risk neutral and real-world measures. Many candidates did not make an attempt for this question.
 
 The candidates performed below average on this section. While many candidates were able to derive the return process under the participation feature, few candidates correctly derived the expression of the price expectation.
 

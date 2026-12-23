@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:43dbdbebcc95b3f994f30aa6eb0d6bcf514f20288a1ff7aa3564b2bff185f555
+  content_hash: sha256:abb7588dde5ac9f78ecfa565343d033c5921751b1f12a7725e2d8224e9f0ebd0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,7 +32,9 @@ verification:
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q2-3.png)
+
+![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q2-4.png)
 
 ### Examiner Report
 
@@ -44,7 +46,7 @@ Determine integer k that makes $W_{t}^{k}$ a martingale.
 
 ### Explanation
 
-![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q2-3.png)
+![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q2-5.png)
 
 We need drift term to be zero to make the process a martingale.
 

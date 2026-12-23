@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e800979091acdab083b00c30650df6826b142df17dfe586eccf0547a4db6d3eb
+  content_hash: sha256:d15d3e12e774461338e31cd8eaaec1b646cc1a8656882c2e013566cea7f12baf
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,6 +30,8 @@ verification:
 **Each question should be answered independently.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+
+You have been assigned to assist Blue Ocean with its expansion project to grow its pet and travel insurance divisions (Case Study Section 5.3).
 
 ## Part a (1 point)
 

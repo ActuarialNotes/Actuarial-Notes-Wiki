@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bbb8ddac51375492b0b2964245acfada79e25452440594b8ed0a15d98bc2a9dc
+  content_hash: sha256:7bf8fe9737f831017526ae61e23869ed2a862362556a0ad2a203ceee9e8741d4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,6 +36,10 @@ You are modelling defaults for a bond portfolio consisting of 100 obligors. You 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2020f-q14-3.png)
 
 ### Examiner Report
+
+Overall candidates performed below average on the question. Several candidates did not answer the question or answered only one or two parts of the question. Candidates that answered all parts of the question performed above average.
+
+Candidates who answered this part of the question performed as expected. Candidates who performed poorly stated the answer for the covariance matrix without providing a derivation. Candidates who did well provided a derivation.
 
 Candidates who answered this part of the question performed as expected. Candidates who performed poorly stated the answer for the covariance matrix without providing a derivation. Candidates who did well provided a derivation.
 

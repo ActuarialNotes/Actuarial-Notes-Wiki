@@ -11,13 +11,13 @@ session: Spring
 wiki_link:
   - Concepts/Economic+Scenario+Generator
   - Concepts/Risk-Neutral+Valuation
-points: 7
+points: 5
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ab76882055aa6c512a0f5e7e3804beb6042e83d3e52f7cc6dd181587003e3a32
+  content_hash: sha256:9900a98e571c6ff494218e3dd4189f26c145adae4b645014e019288ded5a34c5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 *Part (a) is no longer on this exam and left out.*
 
-## Part b (3 points)
+## Part b (1 point)
 
 Due to the impact of the COVID-19 pandemic on insurance and economic experience, ABC Life has decided to develop stochastic mortality and interest rates models.
 

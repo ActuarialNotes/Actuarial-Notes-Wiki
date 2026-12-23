@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:30d3552271f3e0ad491c88169a7da7e6f171074a0bbd5b8e978de4314b4f7754
+  content_hash: sha256:650e4ddd5e5d4354627b770214e6b57d41e6b09c701fe6f21cc256c0a5b87029
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,6 +37,8 @@ By Ito's isometry, we have
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024f-q1-3.png)
 
 ### Examiner Report
+
+This question tests candidates' knowledge of Ito's isometry, martingales, and Jensen's inequality. Most candidates were able to answer part of the question. However, few candidates scored high.
 
 Most candidates did well on this part.
 

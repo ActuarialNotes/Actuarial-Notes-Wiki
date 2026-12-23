@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4da4fc6c68635c7c0eaa7e153b1b3975d1452b2744c0bcf19aa7b9f28f67d089
+  content_hash: sha256:1d291d2edb234fc3138c9b5f95de608c1cbddc70b4749c739e366a49c94f7642
   sources: []
   open_findings: 0
   open_critical: 0
@@ -96,7 +96,7 @@ Calculate the future ERR liability for Employer A. Show your work.
 
 ### Explanation
 
-Calculate the future ERR liability for Employer A. Show your work. Describe potential concerns regarding your use of this data.
+Describe potential concerns regarding your use of this data.
 
 The future experience rating refund (ERR) liability is calculated by summing the present value of the following:
 

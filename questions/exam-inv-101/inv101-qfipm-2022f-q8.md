@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0a2c8a2afb3a750d03c89c35613d78e66f2f39ca5b7029c9770bc169a3e8e7fd
+  content_hash: sha256:2f41c178c15554e944f0fb65e26b9d9511854dc8ea25285d695ea60290e89d7e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,6 +43,8 @@ XYZ issued a 10-year bond with a make whole call provision until year 7.5 as fol
 - Make whole call provision requires less compensation up front as call price increases when interest rates fall, thus investor has some level of protection against falling rates.
 
 ### Examiner Report
+
+This question tests the concept of fixed price, make whole call provision, tender offers, deferred coupon structures, extendible reset bonds, medium term notes, high yield bonds, credit spread risk.
 
 The candidates performed above average for this part of the question. Most candidates did well listing the "fixed" vs "interest rate dependent" pieces, but almost no candidate brought up the fact that make whole call provisions are used on investment grade.
 

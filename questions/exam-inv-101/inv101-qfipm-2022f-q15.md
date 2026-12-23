@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4a00eedaf9629c3afa98bc641345159a393deae32dd4f44bbd1f93a1de960930
+  content_hash: sha256:03b891cd82ff29c01ff3e8a958331ac2e4d7a97e3a6441af8bfe634f94408988
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,8 @@ Describe one advantage and one disadvantage of one-factor credit risk modeling.
 - Disadvantage: May be too simple to describe more complex credit portfolios
 
 ### Examiner Report
+
+This question tested candidates understanding of credit risk analysis and models.
 
 The candidates performed brilliantly on this section. A few candidates only listed one advantage or one disadvantage and thus received partial credit.
 

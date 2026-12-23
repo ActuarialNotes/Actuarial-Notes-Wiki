@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a7e2af25676cfcf236ed148b30eabe01123e721eb5166353b7d8a762cf1f7ecb
+  content_hash: sha256:1f97b66c73b3ef53974d55424d98b9f085855199d778e87eb111f24e539a770f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,6 +50,8 @@ The portfolio's tracking risk is [(5/10$)^{2}$(2%$)^{2}$ + (3/10$)^{2}$ (3%$)^{2
 The portfolio's information ratio = 2.4/1.68 = 1.43 which is higher than the required ratio of 1, and the portfolio's tracking risk is lower than 2%. Both investment objectives are met.
 
 ### Examiner Report
+
+This question tests candidates' understanding of equity selection strategies, investment styles of asset managers, and issues related to ESG.
 
 The candidates performed above average on this section. Many candidates received full credit on this section. Some candidates assessed each portfolio manager separately against the stated investment objectives rather than the aggregation of all 3 portfolio managers and thus received partial credit.
 

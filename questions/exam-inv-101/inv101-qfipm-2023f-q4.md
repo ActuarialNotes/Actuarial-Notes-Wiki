@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2b0cdc1008d29040ac22a7e378c8adcae6bfca845f368c1e882cb54b44c790b4
+  content_hash: sha256:568dbd3368cb68db202751fedcf6e0a77932832895e344c2a787e416df318130
   sources: []
   open_findings: 0
   open_critical: 0
@@ -67,7 +67,7 @@ ANSWER IN EXCEL
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+The SOA's model solution for this part is in an Excel file it doesn't publish with the set.
 
 ## Part b
 
@@ -77,7 +77,7 @@ ANSWER IN EXCEL
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+The SOA's model solution for this part is in an Excel file it doesn't publish with the set.
 
 ## Part c
 
@@ -87,4 +87,4 @@ ANSWER IN EXCEL
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+The SOA's model solution for this part is in an Excel file it doesn't publish with the set.

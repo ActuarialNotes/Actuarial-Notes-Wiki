@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d0dd44cef64f2d6aa12f33d9a607f95e39b0258e96b8ccd945e9ce84418f37bc
+  content_hash: sha256:2a9fcfabcd08b5830aed25b3928444933ab26684ef43258cef450d7ec0e3c857
   sources: []
   open_findings: 0
   open_critical: 0
@@ -135,6 +135,8 @@ Total RBC = $R_{0}$ + [$R_{1}^{2}$ + $R_{2}^{2}$ + $R_{3}^{2}$ + $R_{4}^{2}$ + $
 RBC Ratio = 209,400 / (0.5 × 68,393) = 612%
 
 ### Examiner Report
+
+Note: This question has been modified to use the R3 formula from the fifth edition of the textbook.
 
 This question tests a candidate's knowledge of the RBC calculation. This question uses information from the GI FREU Case Study. This question required the candidate to use
 

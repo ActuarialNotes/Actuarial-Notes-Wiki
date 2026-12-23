@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:505220c34689dab4c6e99313b0e74b8c7c1a3039816c6a1f520fef9feb550392
+  content_hash: sha256:e17bfc2f07b12366cca0f8bac86d873af76d75253274e2911c035181d7bd5bd6
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-321/cp321-ghdp-2022s-q3ace.md
 ---
 
-*Parts (c), (e) are no longer on this exam and left out.*
+*Parts (c), (e) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part a (1 point)
 

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:edf34786b4b4cafd5a2868ce3b4f5eb5db0f1ff727b76f88dae6c21d76bfdc4a
+  content_hash: sha256:ae7dc2a78297853f87b609533dc71b07042f1bff29edf4dd577fdbfbfb7b48fa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -132,8 +132,6 @@ Describe key impacts of reinsurance to each of the following components of the L
 (iii) Eligible Deposit
 
 (iv) Base Solvency Buffer
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

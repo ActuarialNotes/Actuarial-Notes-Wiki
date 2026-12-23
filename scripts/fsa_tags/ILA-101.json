@@ -592,5 +592,24 @@
   ],
   "code": "3a",
   "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021f-q9": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Capital Management",
+   "Derivative Instrument"
+  ],
+  "code": "5e",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2021f-q6": {
+  "topic": "Non-Guaranteed Element",
+  "concepts": [
+   "Non-Guaranteed Element",
+   "Policyholder Dividend"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
  }
 }

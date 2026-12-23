@@ -17,16 +17,16 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:42a257f62cd6e3dc1ed3ac6a8fe00fa64dfa9b46e32aee31dee3df55e60caa87
+  content_hash: sha256:411c84423422870fd141caa71bb8ffbee5d6fc451760974d71109feec3508584
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2020f-q10.md
 ---
 
-(9 8 points) ABC Credit Card Company (ABC) wants to speed up its credit limit review by introducing a predictive model. Current practice is to manually review each customer's credit, which takes one business day. ABC's goals are to reduce average review time by 50% and to achieve 90% average class accuracy.
+ABC Credit Card Company (ABC) wants to speed up its credit limit review by introducing a predictive model. Current practice is to manually review each customer's credit, which takes one business day. ABC's goals are to reduce average review time by 50% and to achieve 90% average class accuracy.
 
-*Part (a) is no longer on this exam and left out.*
+*Part (a) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part b (3 points)
 

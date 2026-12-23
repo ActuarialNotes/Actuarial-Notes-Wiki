@@ -18,14 +18,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:da9bd670b9fd92842d33e19d6bd9376697188262f03ff76e60a521adab4d732d
+  content_hash: sha256:95b2e86588018558923f1ebf6c7a61b0c7c8bc44231e546a8220ae4fb750d91f
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2023f-q1.md
 ---
 
-(8 6 points) CBA Insurance's Chief Risk Officer (CRO) is interested in understanding CBA's risk exposure, the company's financial breaking point, and the impact of a worst-case scenario. You have been tasked with using stress testing on CBA's financial model to address the CRO's concerns.
+CBA Insurance's Chief Risk Officer (CRO) is interested in understanding CBA's risk exposure, the company's financial breaking point, and the impact of a worst-case scenario. You have been tasked with using stress testing on CBA's financial model to address the CRO's concerns.
 
 ## Part a (2 points)
 

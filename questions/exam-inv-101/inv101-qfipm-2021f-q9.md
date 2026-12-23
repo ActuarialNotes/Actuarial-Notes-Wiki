@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2166334d986442d33b9940966212aa769513282bc525060f14c435e495001afc
+  content_hash: sha256:964f3da22c5f40dc368c28d490cefbc3371f7f282436b35ba03ce07e448897fb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -58,6 +58,8 @@ If foreclosure occurs, the costs paid to third parties will be 150,000.
 If the borrower decided to pursue a strategic default situation, it is expected the borrower and lender would agree to equally share the difference between the amount owed and what the lender would receive in the event of a default.
 
 ### Examiner Report
+
+This question tests the candidate's knowledge on commercial mortgage-backed securities prepayment and default options.
 
 The candidates performed below average on this part. Many candidates received partial credit for providing one non-litigious option and for answering to sue the borrower in part ii). Those candidates that fully described the steps of litigious actions received full credit.
 

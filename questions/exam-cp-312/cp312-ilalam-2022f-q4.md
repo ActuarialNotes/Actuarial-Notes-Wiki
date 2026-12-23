@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6e4030a0577aa71ddc27727c1adbd2b210f445a982573cfcc52e45eb38eef7e6
+  content_hash: sha256:1a19d816ce212da37562ba4a73ae277d9c465fc22b6afd8d9beee2ab3ccd5c63
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,9 @@ The risk team at your company is looking to build an Economic Scenario Generator
 
 Instead of designing new software, your manager has proposed using the risk-neutral, market consistent ESG used by your pricing area. In your manager's report they provide the following rationale for their proposal.
 
-*Parts (b), (c) are no longer on this exam and left out.*
+*Part (b) is no longer on this exam and left out.*
+
+*Part (c) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a (4 points)
 

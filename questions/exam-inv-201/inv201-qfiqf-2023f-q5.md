@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b5a6fc9f766afed78d0e710833fb366edfc2d1cdca7b3bd6f19f153206aa0374
+  content_hash: sha256:70879146302c6da970bd5c236a600bd2753d4726512cd019b728483bbc5ca4da
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ You generated a random number -1.96 from the standard normal distribution.
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023f-q5-3.png)
 
 ### Examiner Report
+
+This question tests candidates' understanding of interest rate calibrations. Most of the candidates earned full or partial credits from part (a) and (b), but only a few candidates earned partial credits from part (c).
 
 Most of the candidates were able to use the correct formula for this question. Candidates earned partial credits if they used the correct formula but failed to calculate the final numbers. Full credit will be given to candidates who calculated the correct value.
 

@@ -11,13 +11,13 @@ session: Fall
 wiki_link:
   - Concepts/Cost+Allocation
   - Concepts/Managerial+Accounting
-points: 12
+points: 13
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3ddc9b73c33c1dc7cab9460a2ee27bb7977f2b2acfe03921a7e43502d5198f03
+  content_hash: sha256:f64cd637ddd0681e585dc87c4a730a7cd0f0602bbddb147726652f8a974068c5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,11 +28,11 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/spring/exams/fall-2022-exam-cfefd-case-study.pdf)
 
+Kitty Dunn is reviewing her recent email correspondence with Jeff Bemoski (Case Study section 4.5, Exhibit B).
+
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *F22 Q4c(i)*, *F22 Q4c(ii)*.
 
-## Part a
-
-(2 1 points)
+## Part a (1 point)
 
 (i) Describe the agency problem at Frenz, as observed in the email exchange.
 

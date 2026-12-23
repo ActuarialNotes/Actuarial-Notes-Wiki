@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3854557b6bf7ac09b697f8db9d21e94ab6df10c501cd192bea8c325244138194
+  content_hash: sha256:40992f589b1d857074d7ae1d6757011f97276d70c374f145e7b4322b3d8ad677
   sources: []
   open_findings: 0
   open_critical: 0
@@ -75,7 +75,7 @@ Calculate the premium for each account using the Shapley method.
 
 ### Explanation
 
-Calculate the premium for each account using the Shapley method. For each account K we have mean and variance as follows:
+For each account K we have mean and variance as follows:
 
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gi301-giadv-2024f-q5-2.png)
 

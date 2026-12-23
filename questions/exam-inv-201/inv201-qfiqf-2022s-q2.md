@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6cbad7626b831ff33e187ba0936b255d51b11cba3132ba34d67fdfa82724fec0
+  content_hash: sha256:4e61ee1f7ea1ac21f9a6ef354312a8a70910304fd4fccfd7e299436d8e85a757
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,6 +38,8 @@ Show that:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022s-q2-3.png)
 
 ### Examiner Report
+
+This question attempts to test candidates' understanding of martingales and the valuation of non-standard options. Candidates' performance was uneven.
 
 Most candidates did not receive full credit for part (i). Many simply re-stated the premise of the problem. Some mistakenly stated the indicator function was equivalent to a probability. To receive full credit, the indicator function needed to be explicitly incorporated within the proof.
 

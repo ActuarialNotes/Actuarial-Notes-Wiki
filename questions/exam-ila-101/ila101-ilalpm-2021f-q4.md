@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1e5e8c55c7b078b7e61be30190cfa94af7269822f3a1d991659d56007efa630e
+  content_hash: sha256:e8a2de667859af041174981f64ab91a41c0e8e9d4a03f0f4711e66d8e71757bc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -31,8 +31,6 @@ ABC Life has historically sold a variety of Universal Life (UL) products in the 
 
 ## Part c (6 points)
 
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
-
 You received an email from a member of your pricing team regarding the new Term product. Note each comment below is a part of the same email.
 
 Critique each of the following comments from the email:
@@ -42,8 +40,6 @@ B. (LOs 1a, 1b, 2b) The marketing department head has requested we reduce the pr
 C. (LOs 1a, 1b, 2b) The marketing department assured me that the agents selling the product have high persistency. Given this, we can reduce the lapse rate in all years.
 
 D. (LOs 1a, 1b, 2b) Since we expect high persistency, we should offer a return of premium rider. The return of premium rider makes the product look cheaper, as well.
-
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
 
 E. (LOs 1a, 1b, 2b) We will not need to include the reduction in the lapse assumption within the reserve calculation.
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d8076f0955950fe5b52fa23c7cef6f67e1abb458c80782329c6ad384170a8305
+  content_hash: sha256:ac8bc79cc2e8567def9d78f57a9cb6c82c39ee90ce67dde9c5e94d96ba0594f4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,19 +38,19 @@ where $X_{t}$ is a standard Brownian motion and v, a , and σ are positive const
 
 ### Explanation
 
-(i) Solve the stochastic differential equation.
-
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-1.png)
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-2.png)
+### Examiner Report
+
+The purpose of this question is to test candidates' understanding of the Vasicek model and calibration used in practice. Most of candidates understood the Vasicek model well but almost all candidates did not perform well in the calibration problem.
 
 ## Part b
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-3.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-2.png)
 
 ### Explanation
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-4.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-3.png)
 
 ## Part c
 
@@ -60,9 +60,9 @@ frame (m, t + m) from solution of part (a).
 
 ### Explanation
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-5.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-4.png)
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-6.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-5.png)
 
 ## Part d
 
@@ -70,18 +70,14 @@ frame (m, t + m) from solution of part (a).
 
 (ii) Describe for the estimation of arbitrage free parameters using the table below observed in the market.
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-7.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-6.png)
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-8.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-7.png)
 
 ### Explanation
 
-(i) Estimate the parameters for interest rate process above.
-
-(ii) Describe for the estimation of arbitrage free parameters using the table below observed in the market.
-
 From
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-9.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-8.png)
 
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-10.png)
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2021s-q7-9.png)

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f6f20e9d45d2ad6c71547b912d4d8f2f299bd0facca9f1a04a8089f0376b5769
+  content_hash: sha256:a39b909a2792add3ff7ee731b9567fe4a926730015d6d79ea7254013dcfda34d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,7 +32,21 @@ verification:
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Spring 24 #7 SOLUTION*.
+- Assuris is a Non-Profit organization under Canadian federal regulation
+- Its goal is to minimizes the loss of benefits should a life insurer become insolvent.
+- Every life insurance company authorized to sell insurance policies in Canada must be a member.
+- Assuris guarantees apply to life insurance, critical illness, health expense, disability income, LTC, annuities, and segregated funds.
+- Assuris works closely with OFSI to perform financial analysis of member companies and monitor at risk companies.
+- Assuris reviews regulatory filings (annual regulatory filling, financial statements, AA's report, DCAT).
+- As companies progress through regulatory concern stages, Assuris takes a more active role in review of business plans and auditor reports and developing preliminary restructuring plan.
+- Assuris develops a detailed restructuring plan for a "troubled member", estimate its coverage exposure, and formulate a detailed contingency plan for managing liquidation and funding coverage commitments.
+
+(ii)
+
+- Assuris receives funding through member companies via a risk assessment based on required capital.
+- Assuris maintains a liquidity fund of at least \$100 million to provide immediate cash to meet obligations before assessing members
+- If an event occurs beyond the existing liquidity fund, the structure allows additional member assessments.
+- It is industry funded.
 
 ### Examiner Report
 

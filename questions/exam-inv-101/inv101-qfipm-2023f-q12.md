@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7b89585faa509867bb4cd1eca8cc3c961ce56672e2a2e321dc972ea21bfc01ec
+  content_hash: sha256:7bf476b43d00af3a2f50873f197b518373dc2792e54515d11928a362ab0e84fe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -32,10 +32,6 @@ Describe two additional reasons for this increase in popularity.
 
 ### Explanation
 
-76
-
-the perception of risk reduction for liquidity, diversification and research of higher return for investors.
-
 2 reasons other than yield-seeking institutional investors the increase in popularity for HY bonds and CLO are:
 
 Liquidity risk in the short term affects the reluctance of banks to lend to corporates and motivate alternatives financing as High-Yield Bond and Collateralize Loan Obligations.
@@ -44,7 +40,11 @@ As banks retrenched after the Global Financial Crisis due to increased bank regu
 
 ### Examiner Report
 
+This question tests how an institution must deal with specific risks associated with the cash flow of high-yield bonds and Collateralized Loan Obligation (CLO).
+
 The candidates performed poorly on this section. Only a minority of candidates were able to describe the reasons associated with the reluctance of traditional lenders such as banks to lend due to more strict regulations and an increase in liquidity risk with the Global Financial Crisis. Almost all candidates focused only on
+
+the perception of risk reduction for liquidity, diversification and research of higher return for investors.
 
 ## Part b
 
@@ -60,17 +60,7 @@ Describe the cash flow structures of the following instruments and how they impa
 
 ### Explanation
 
-77
-
-Most candidates were able to provide relevant explanation for the cash flow structures. Almost all candidates failed to mention the favorable impact on liquidity for the issuer and the risk on liquidity for the pension plan. Some candidates successfully described the credit risk and liquidity risk associated with the increase in bond value of the issuer.
-
-The candidates performed as expected on part (iv) of this section.
-
-Successful candidates identified a complete description of the cash flow from the pool of loans and the distribution that take account of the seniority.
-
-However, all missed the fact that the CLO can call for funding.
-
-(i)
+(i) Deferred interest bonds
 
 Issuers:
 
@@ -84,7 +74,7 @@ Less cash needed at issue since discount.
 
 No cash flow coupons for 3-7 years and higher coupons cash flow later.
 
-(ii)
+(ii) Step-up bonds
 
 Issuer:
 
@@ -95,8 +85,6 @@ Investor:
 Lower cash flow from coupons for an initial period and higher after.
 
 Need more cash than deferred interest bonds since no discount.
-
-78
 
 (iii) Payment-in-kind (PIK)
 
@@ -132,13 +120,19 @@ The debt holder received cash flow, according to seniority.
 
 CLO can call for funding within some specified time period.
 
-79
-
 ### Examiner Report
 
 The candidates performed above average on part (i) and part (ii) of this section. Most candidates were able to provide relevant explanations for the cash flow structures. However almost all candidates did not mention the impact on cash flow at issue. Partial credit was given to some candidates as they showed an understanding of the cash flow structures without correctly identifying the issuer or the pension plan.
 
 The candidates performed above average on part (iii) of this section.
+
+Most candidates were able to provide relevant explanation for the cash flow structures. Almost all candidates failed to mention the favorable impact on liquidity for the issuer and the risk on liquidity for the pension plan. Some candidates successfully described the credit risk and liquidity risk associated with the increase in bond value of the issuer.
+
+The candidates performed as expected on part (iv) of this section.
+
+Successful candidates identified a complete description of the cash flow from the pool of loans and the distribution that take account of the seniority.
+
+However, all missed the fact that the CLO can call for funding.
 
 ## Part c
 
@@ -159,8 +153,6 @@ The CLO structure allows inve.stors to purchase an interest in a diversified por
 Risk appetite:
 
 The CLO provide a division and distribution of the risk of the CLO's assets to parties that have
-
-80
 
 different risk appetites.
 
@@ -191,8 +183,6 @@ Critique this statement.
 CLO cannot go into bankruptcy, either voluntarily or through the action of an aggrieved creditor.
 
 CLO will not be caught up in the bankruptcy of any other entity.
-
-81
 
 CLO Cannot have any legal liability for sins of the past.
 

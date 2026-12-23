@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3b02f1592631455c64f47f13d78e8e3ca5ac176d8b71c9be48f2111534c765ac
+  content_hash: sha256:322530f7e52dc6186ba63b9792e29c47c7e0a0cbddef288784122dc6b5f08762
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,6 +37,8 @@ verification:
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q1-3.png)
 
 ### Examiner Report
+
+This question tests candidates' understanding of arbitrage with a simple one-period model.
 
 Most candidates were able to derive an accurate range of the risk-free rate. A few candidates treated the rate as an annual rate and obtained incorrect ranges.
 

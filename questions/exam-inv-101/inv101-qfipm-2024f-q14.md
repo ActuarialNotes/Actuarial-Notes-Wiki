@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7fa22ed6908f817f7cd9a138a918fcb8b65deb7fdcce6fe74c3552e48a7b9976
+  content_hash: sha256:cb98f812ee153081304cd7abed61dc702c9a5ebaee971dddab982cb22603ce7a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -33,11 +33,7 @@ Your boss has scheduled a meeting to discuss ABC's investment portfolio, which i
 
 Identify four differences between residential and commercial mortgages.
 
-56
-
 ### Explanation
-
-96
 
 - Individual residential loans are much smaller on average, but much more numerous than commercial loans.
 - Residential owner-occupied properties generate no income, so the lender depends on the individual borrower's income to service the loan, while commercial loans can be serviced from the income produced by the property securing the debt.
@@ -46,6 +42,8 @@ Identify four differences between residential and commercial mortgages.
 - Social and political concerns, and the resulting government involvement, are much greater regarding residential loans than commercial loans, including different statutory and common laws governing foreclosure and bankruptcy for residential versus commercial loans.
 
 ### Examiner Report
+
+This question is intended to test the candidate's understanding of the concepts underpinning the underlying loans backing the CMBS, the hierarchy of CMBS payments, the risk characteristics of each tranche within the hierarchy structure, and the challenges faced by the CMBS industry. To earn full credit, candidates needed to demonstrate an understanding of residential versus commercial mortgages, the CMBS securitization process, the risk-return profile of CMBS tranches, and how moral hazard and adverse selection impact CMBS. The most successful candidates were able to provide a comprehensive list with proper explanation for parts (a) and (b), identify the key characteristics of each tranche and how they affect the risk-return profile of the enterprise for part (c), and clearly define moral hazard and adverse selection in general and in the context of CMBS.
 
 Candidates performed above average for this part. Most candidates were able to list at least two differences with proper explanation to receive partial credits. Full credit was given if four differences are identified.
 
@@ -63,8 +61,6 @@ Describe key players in the CMBS securitization process.
 - The Trust issues and sells classes of bonds, also known as tranches, to Investors.
 - Investors receive cash flows from the mortgage loans depending on the claim assigned by the tranche.
 - Servicers collect cash flows from the mortgage borrowers, deal with defaults, and receive a portion of the mortgage cash flow for their servicing.
-
-97
 
 ### Examiner Report
 
@@ -95,14 +91,9 @@ Candidates performed below average for this part. Most candidates were able to i
 
 Describe moral hazard and adverse selection and how they create challenges for the CMBS industry.
 
-57
-
 ### Explanation
 
 - Moral hazard exists when one party has control over an action or decision that affects the risk of well-being of another party.
-
-98
-
 - Adverse selection occurs when a relevant sample or selection tends to have unfavorable characteristics compared to the average characteristics in a population.
 - An example of moral hazard could be if loan issuers determine the amount of risk in the loans, they issue by underwriting standards they employ, but then immediately pass that risk on to other parties.
 - An example of adverse selection could be if CMBS are viewed by the bond market as being riskier and require higher yields, which in turn requires borrowers of CMBS loans to pay higher interest rates, and so the best borrowers and loans go to competing non-CMBS types of lenders.

@@ -25,6 +25,7 @@ class Headings(unittest.TestCase):
         self.assertEqual(self.one("QFI PM Fall 2020, Question 2")[:4], ("QFIPM", 2020, "Fall", 2))
         self.assertEqual(self.one("GH FVA Fall 2020 #1.")[:4], ("GHFVA", 2020, "Fall", 1))
         self.assertEqual(self.one("2. Fall 2024 ERM Exam (LOs 2.1a, 3.2c)"), ("ERM", 2024, "Fall", 2, ["2.1a", "3.2c"]))
+        self.assertEqual(self.one("1. Fall 2022 Exam ERM")[:4], ("ERM", 2022, "Fall", 1))
 
     def test_a_set_filed_by_sitting(self):
         toc = [[2, "Fall 2020 LPM Exam", 1]]
@@ -83,6 +84,58 @@ class Parts(unittest.TestCase):
         body = [text("Exam Question:", bold=True), text("Explain A.", "(a)"), text("Explain B.", "(b)"), text("Solution:", bold=True),
                 text("Explain A.", "(a)"), text("The answer.")]
         self.assertEqual([b.md for b in X.asked_of(body)], ["Explain A.", "Explain B."])
+
+
+    def test_a_total_struck_through_beside_what_is_left_of_it(self):
+        stem, parts, total = X.split_question([text("(8 4 points) You are an analyst."), text("(2 1 points) Describe X.", "(a)")])
+        self.assertEqual((total, stem[0].md, parts[0].points), (4, "You are an analyst.", 1))
+
+    def test_the_first_sub_part_of_h_is_not_a_part_i(self):
+        def labels(*marks):
+            return [p.label for p in X.split_question([text("You are given the following.")] + [text("Say what this is.", m) for m in marks])[1]]
+        first = [f"({c})" for c in "abcdefgh"]
+        self.assertEqual(labels(*first, "(i)", "(ii)"), list("abcdefgh"))
+        self.assertEqual(labels(*first, "(i)", "(ii)", "(i)", "(i)", "(ii)"), list("abcdefghi"))
+
+    def test_a_solution_lettered_otherwise_than_its_question(self):
+        def heads(labels, *marks):
+            return X.part_heads([text("Solution:", bold=True)] + [text("", m) for m in marks], labels)
+        self.assertEqual(heads(["f", "g", "h", "i"], "(a)", "(b)", "(c)", "(d)"), {1: "f", 2: "g", 3: "h", 4: "i"})
+        self.assertEqual(heads(["a", "b", "c", "d"], "(c)", "(b)", "(c)", "(d)"), {1: "a", 2: "b", 3: "c", 4: "d"})
+        self.assertEqual(heads(["a", "b"], "(a)", "(b)"), {})          # nothing to put right
+        self.assertEqual(heads(["b", "c"], "(a)", "(b)", "(c)"), {})   # not as many: the words say which
+
+    def test_a_first_answer_printed_with_no_letter(self):
+        overall, answers = X.split_solution(
+            [text("Solution:", bold=True), text("Capital comprises two tiers."), text("", "(b)"), text("Mortality risk is required.")],
+            ["a", "b"], {"a": "|", "b": "|"}, "")
+        self.assertEqual([b.md for b in overall.blocks], ["Capital comprises two tiers."])
+        self.assertEqual([b.md for b in answers["b"].blocks], ["Mortality risk is required."])
+
+    def test_a_part_goes_only_when_nothing_is_left_of_it(self):
+        def dropped(*subs):
+            blocks = [text("An insurer writes auto."), text("", "(a)")] + [text(md, m) for m, md in subs]
+            return X.split_question(blocks)[1][0].dropped
+        self.assertFalse(dropped(("(i)", "(NOT RELEVANT) Evaluate the program."), ("(ii)", "Recommend a change.")))
+        self.assertTrue(dropped(("(i)", "(NOT RELEVANT) Evaluate the program."), ("(ii)", "(NOT RELEVANT) Recommend a change.")))
+
+    def test_page_furniture_is_not_the_question(self):
+        self.assertTrue(X.RUNNING.match("INV 101"))
+        self.assertTrue(X.RUNNING.match("END OF EXAMINATION"))
+        self.assertFalse(X.RUNNING.match("INV 101 covers asset allocation"))
+
+    def test_a_second_printing_with_a_part_of_its_own(self):
+        whole = [text("You work for a car dealer."), text("(1 point) Determine the minimum bid price your company should accept.", "(c)")]
+        self.assertTrue(X.asks_more([text("(0.5 point) Identify the risks the company is facing after losing the lawsuit.")], whole))
+        self.assertFalse(X.asks_more([text("(1 point) Determine the minimum bid price your company should accept.", "(c)")], whole))
+        self.assertFalse(X.asks_more([text("LEARNING OBJECTIVE 3 (1 point) Determine the minimum bid price.", "(c)")], whole))
+
+
+class LeftOut(unittest.TestCase):
+    def test_a_part_is_called_off_the_exam_only_when_the_soa_says_so(self):
+        import fsa_compare as C
+        self.assertIsNone(C.LEFT_OUT.search("*Part (a) is no longer on this exam and left out.*").group(2))
+        self.assertEqual(C.LEFT_OUT.search("*Part (a) is left out: we didn't find it in this exam's learning outcomes.*").group(2), "we")
 
 
 class Tabs(unittest.TestCase):

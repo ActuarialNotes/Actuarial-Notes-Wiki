@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:87199cd7a6a5d9a36d38da1c8c149feaa0f42adedccc512b6fe27af7946f80fd
+  content_hash: sha256:aa6ebf977928467b4eb82904b39ff68ae7554a6bf6c8ccf4b6f8c6e3f251b3f5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,6 +57,8 @@ RB = 1,000,000\*(1- exp(-0.03)) = 29,554.4664515
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023f-q9-4.png)
 
 ### Examiner Report
+
+The majority of candidates performed poorly on this question. Particularly for parts (b) and (c), many candidates either performed poorly on or entirely skipped those questions. For those that did attempt the question, the most common mistakes were not being able to derive the Greeks for the Asian call option.
 
 Candidates performed adequately for this part. Most were able to identify that a geometric mean Asian option needed to be purchased.
 

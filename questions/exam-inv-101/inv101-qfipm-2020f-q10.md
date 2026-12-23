@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2f58fc63f881c0ce1a99c513bd5d53e6cdccdd5b5aa064552135eed2f33bb2fb
+  content_hash: sha256:6a614c9303db8df82051324af880f729a993c14ecc16192cad77f06cb584365b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,8 @@ Explain how you would approximate a time-weighted rate of return for the entire 
 Use a linked internal rate of return (LIRR) approach to approximate a time-weighted rate of return for the entire year of 2019. This approach takes the money-weighted rate of return values and then chain-links the returns over the entire evaluation period.
 
 ### Examiner Report
+
+This question tests the concept of performance measurement and attribution.
 
 The candidates performed brilliantly on this section. Most candidates successfully identified the LIRR approach and chain-link method. A few candidates did not receive credit for providing answers to why you would approximate a time-weighted rate of return.
 

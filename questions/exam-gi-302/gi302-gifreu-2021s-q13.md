@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:43a75c005281c389ec7b88abd12dda27daa1c116ef266dc05ab997c7ecea1150
+  content_hash: sha256:da5cdbc352c99bf499cd0a6895031a974658c1ef6769f4b8f6a6c36f5d015196
   sources: []
   open_findings: 0
   open_critical: 0
@@ -85,14 +85,14 @@ Identify four activities that are part of the NAIC DOI accreditation review.
 
 ### Explanation
 
-Identify four activities that are part of the NAIC DOI accreditation review. Commentary on Question:
-
-There are a number of activities that are part of the NAIC DOI accreditation review. Only four were required for full credit. The model solution is an example of a full credit solution.
-
 - Interviewing department personnel
 - Reviewing laws and regulations
 - Reviewing prior examination reports and supporting work papers and analytical reviews
 - Reviewing organizational and personnel policies
+
+### Examiner Report
+
+There are a number of activities that are part of the NAIC DOI accreditation review. Only four were required for full credit. The model solution is an example of a full credit solution.
 
 ## Part e (0.5 points)
 

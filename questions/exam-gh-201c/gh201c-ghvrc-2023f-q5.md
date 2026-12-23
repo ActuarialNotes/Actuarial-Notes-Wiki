@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:dc5e0c5052636ccc72eef8d4ade58c68b961f19aedbb695e51575b3e1e5c8cbd
+  content_hash: sha256:37145dfe805d6ec14f64a4b3a5764518f6fe608c205d57435d6005d5aa6462eb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -143,13 +143,13 @@ Describe the primary factors affecting directly attributable expense projections
 
 ### Explanation
 
-Describe the primary factors affecting directly attributable expense projections. Commentary on Question:
-
-Some candidates were able to identify expected policy growth strategy as a primary factor affecting directly attributable expense projections, but many candidates did not provide information to earn full marks on this question.
-
 - The entity's expected overall expense growth: expense growth would be influenced by general inflation and by the entity's cost management strategy. It may be reasonable to assume that the entity's fixed cost base would increase over time at the expected rate of general inflation, unless the entity has a credible cost containment (or expansion) strategy.
 - The entity's expected policy growth strategy: a growing aggregate policy base over time could result in lower fixed expense allocations to the group, as the entity's fixed costs would be spread over a broader base of contracts. Variable costs would grow proportionally to the growth in the policy base, perhaps adjusted for general inflation.
 - In a growing entity, it may be possible that unit cost allocations would decrease over time if the entity's policy growth exceeds its fixed expense growth. Conversely, in an entity that is not growing (runoff of inforce exceeds new business), unit cost allocations would likely increase at a faster rate than the entity's expense growth. For these reasons, reasonable new business and inforce run off projections, and an understanding of the fixed/variable nature of the entity's expenses, are likely to be fundamental inputs into the projection of expenses in the FCF.
+
+### Examiner Report
+
+Some candidates were able to identify expected policy growth strategy as a primary factor affecting directly attributable expense projections, but many candidates did not provide information to earn full marks on this question.
 
 ## Part e (3 points)
 

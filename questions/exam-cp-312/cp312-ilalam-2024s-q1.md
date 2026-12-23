@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:488db752d830ed667336684a79608217de5b8bd4e1e09445c0a817c8779123d2
+  content_hash: sha256:aee4d197e4230b45c3de109a2334c82ceb7ad36681bccae4de210191a3c4a720
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,10 +40,6 @@ Critique the following statements regarding stochastic modeling:
 (iii) For nested stochastic modeling, real-world scenarios and risk-neutral scenarios should be used for inner-loop and outer-loop, respectively.
 
 ### Explanation
-
-(iv) When using a random number generator, a true random number generator
-
-is more efficient than a pseudo random number generator.
 
 (i) False
 

@@ -851,5 +851,13 @@
   ],
   "code": "3a",
   "difficulty": "medium"
+ },
+ "inv101-ilalam-2023f-q4-2": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
  }
 }

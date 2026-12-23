@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:420aa2c581b4d618eb88a64d9bea76aaa12b3486c871dca4df49916bf7ad1247
+  content_hash: sha256:f49554eb77c0ea109f7f75e34b39334abbe6e3f80a691d540ef42abde57506df
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,7 +44,7 @@ XYZ wishes to avoid selling or transferring such assets during this calendar yea
 
 Assume 90 days in all quarters.
 
-*Parts (a), (b), (c) are no longer on this exam and left out.*
+*Parts (a), (b), (c) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part d
 

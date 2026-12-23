@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6589ccfb0cae911442ef7e3a010e604c596495a27a8ea927e3b4dbe656bd8c6c
+  content_hash: sha256:b3367585a1988cc74da0198a0811ddbe835c999cc284b5e50cae478f4bd20979
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,11 +27,15 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
 
+You are an actuary on Darwin's risk management team (Case Study section
+
+6) and are responsible for reviewing the economic capital model developed by Consultants-R-Us.
+
 Anne Kofsky, Vice President of the Life Insurance Division, would like to understand how the sub-portfolios of the newly proposed IUL product may impact the company's profitability during a 1-in-20 year risk scenario. For this analysis she has specifically requested that you analyze the economic capital model's output at the VaR(95) loss level and use the Shapley method as your capital allocation method.
 
 1. Spring 2022 Continued
 
-*Parts (a), (b), (c) are no longer on this exam and left out.*
+*Parts (a), (b), (c) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part d (3 points)
 

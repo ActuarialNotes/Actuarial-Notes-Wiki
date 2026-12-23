@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6bda0b52352a5192890bad1f927737d62d48c26298927b1dcacea1eadd19b064
+  content_hash: sha256:d16a078b3fe10c107cb0ec9f85554232325f55e30b724cc4320f6f89cb3e1210
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ An IPS provides:
 - Guidance for other issues such as reporting, performance measurement and investment strategy.
 
 ### Examiner Report
+
+This question tests understanding of considerations and constraints to consider in an IPS with a new pension plan for a P&C insurer.
 
 Candidates performed above average in this section. Candidates were successful at identifying the importance of IPS for setting the return objectives, the management of risks and constraints. Most candidates did not identify the IPS as a formal document but described general components in the IPS.
 

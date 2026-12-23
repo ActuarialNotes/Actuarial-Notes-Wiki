@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e8d3894ecb09df795d8d0a6e9fe1d2cc44e6787916b6e2136a5d7169b92bccd2
+  content_hash: sha256:32eabb7a2088f9caf3eb1206cef8d3fc0c1beaabbd9cbfdf1cd315bbc24c94cd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -55,6 +55,8 @@ Disadvantages to a full replication strategy include:
 (ii) Enhanced indexing would be a viable alternative to full replication for this portfolio. Enhanced indexing involves selecting a sample of assets within the benchmark such that the duration, sector, credit quality, etc. are not materially different from the benchmark. It reduces construction and maintenance cost of the portfolio, and enables managers to enhance portfolio's return by using bonds that are perceived undervalued.
 
 ### Examiner Report
+
+This question tested the candidate's knowledge of fixed income portfolio strategies. Overall, candidates performed as expected.
 
 Candidates performed brilliantly on this section. For part (i) many candidates identified low tracking risk and high transaction costs as the advantage and disadvantage of the strategy, respectively. One common mistake in part (i) is that candidates suggested that a fully-replicated portfolio is easy to implement – this may not be the case as certain investments within a benchmark may be illiquid.
 

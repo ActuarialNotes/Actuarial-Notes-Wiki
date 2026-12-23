@@ -11,13 +11,13 @@ session: Spring
 wiki_link:
   - Concepts/Operational+Excellence
   - Concepts/Business+Risk
-points: 5
+points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:07bb16c9ce36bf8254fbd30ccbd190fc09d1d0e5d674c8635ff68b58d4bf5bdf
+  content_hash: sha256:db89a14da0a05ab2992c022280353199fad9d096be79da23ddf34a8e4f5c5bb4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
-(9 7 points) A global pandemic has caused many countries to declare a temporary state of emergency, forcing employees to work from home, some businesses to shut down while people practice physical distancing, and major delays of global imports at borders. No country is considered safe from the impacts of the pandemic.
+A global pandemic has caused many countries to declare a temporary state of emergency, forcing employees to work from home, some businesses to shut down while people practice physical distancing, and major delays of global imports at borders. No country is considered safe from the impacts of the pandemic.
 
 ## Part a (1 point)
 
@@ -70,9 +70,7 @@ Describe two disruptions that the global pandemic may cause to BJT's supply chai
 
 To get full credit the answers needed to be specific to BJT and classifying supply chain based on the type of disruptions by adopting the flow and process method, examining each of nodes/arcs. A supply chain likely encounters disruptions caused by change in quantity, lead time, quality and technology as illustrated below. Any two of these would be fine as the question required. Many candidates did well in this question with answer involving general reasoning, however, couldn't use the theoretical concept well as below.
 
-## Part c
-
-(4 2 points)
+## Part c (2 points)
 
 (i) Recommend two risk management strategies that could help BJT mitigate future global pandemic supply chain disruptions. Justify your answer.
 

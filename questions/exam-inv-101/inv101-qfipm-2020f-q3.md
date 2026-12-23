@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4bed785abacf8fd10322a770bd58f9a6486d10484f77b113858f4063a701ab48
+  content_hash: sha256:014e8acb25dd0eeee8e60cc88480dec03b5915af83565ad46efdea9fa63fde7b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,10 @@ Participation – Selling a loan through participation does not transfer the own
 Recommend selling via assignment because both company ABC and the prospective buyers are on good terms with the borrowers. Borrower would give consent to the transfer of the ownership and ABC can achieve best pricing.
 
 ### Examiner Report
+
+This question tests the candidate's understanding of the characteristics of leveraged loans, CLOs, and high yield bonds.
+
+The candidates performed as expected on this question.
 
 The candidates performed as expected on this question. Successful candidates described the characteristics of Assignment and Participation, how they affect the borrower and buyer, and provided a recommendation that was supported with solid arguments.
 

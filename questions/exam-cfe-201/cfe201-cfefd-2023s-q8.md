@@ -17,18 +17,18 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d5c96f3e820ef74d5b0b61c0f49361169cc5d9463738a34788cbfb6bfd9d91da
+  content_hash: sha256:decf889c33fa9f3958849910e2a60af620f0401ad1fc78d60105a97a4b6dbcec
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2023s-q8.md
 ---
 
-(8 2 points) Your company is interested in purchasing a competitor's existing block of fixed deferred annuities. with minimum interest rate guarantees ranging from 1% to 4%. When interest rates increase rapidly, the product experiences higher than normal lapses because the product's portfolio crediting rate cannot keep up with new money crediting rates.
+Your company is interested in purchasing a competitor's existing block of fixed deferred annuities. with minimum interest rate guarantees ranging from 1% to 4%. When interest rates increase rapidly, the product experiences higher than normal lapses because the product's portfolio crediting rate cannot keep up with new money crediting rates.
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-excel.xlsx), tab *S23 Q8b*.
 
-*Parts (a), (c), (d) are no longer on this exam and left out.*
+*Parts (a), (c), (d) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part b (1 point)
 

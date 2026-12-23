@@ -11,13 +11,13 @@ session: Spring
 wiki_link:
   - Concepts/Reinsurance+Transaction
   - Concepts/Capital+Management
-points: 2
+points: 9
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a5c4082c2dd4600ebf0a9fe82aab155d8a790ca82a306f05c9116ee290ee997c
+  content_hash: sha256:3e527155a121f4d753d2fdbd13bc4bfdb8c42418df0454b38d46b38cbbd109ac
   sources: []
   open_findings: 0
   open_critical: 0
@@ -67,19 +67,11 @@ You are given:
 |---|---|
 | Maintenance costs | 10 |
 
+*Part (c) is no longer on this exam and left out.*
+
 ## Part a (2 points)
 
 Propose an appropriate type of reinsurance for AWL Life. Justify your answer.
-
-b) (LO 5e) (7 points) For the proposed reinsurance transaction.
-
-i. (3 points) Calculate the premium per thousand on a Yearly Renewable Term basis, if AWL Life expects to increase total capital by at least 20%. Show all work, using the financial statements in Excel.
-
-ii. (4 points) Calculate the ceding percentage on a Modified Coinsurance basis if ONA Re is unwilling to accept a reduction in capital of more than 20%. Show all work, using the financial statements in Excel.
-
-c) (NOT RELEVANT) (2 points) Critique the following statement:
-
-The block of business contains flexible premium universal life products. After examining the significant risks of the business, ONA Re agreed to provide surplus relief to AWL Life for the next year. Under the surplus relief treaty, all underlying assets backing the liabilities will be transferred from AWL Life to ONA Re, and the appropriate amount of reserve credit will be provided to AWL Life.
 
 ### Explanation
 
@@ -89,11 +81,19 @@ Indemnity reinsurance is an appropriate option for AWL Life.
 - Since AWL Life has an existing agency force selling similar products, indemnity reinsurance is preferred; it allows AWL Life to continue utilizing existing agency forces to sell similar products.
 - Indemnity reinsurance is a quicker process and allows recapture with relative ease; if AWL Life is looking to recapture the block of business at a future date, indemnity reinsurance is preferred.
 
-(b) (LO 5e) For the proposed reinsurance transaction.
+### Examiner Report
 
-(i)
+Commentary listed underneath question component.
 
-(ii)
+## Part b (7 points)
+
+For the proposed reinsurance transaction.
+
+i. (3 points) Calculate the premium per thousand on a Yearly Renewable Term basis, if AWL Life expects to increase total capital by at least 20%. Show all work, using the financial statements in Excel.
+
+ii. (4 points) Calculate the ceding percentage on a Modified Coinsurance basis if ONA Re is unwilling to accept a reduction in capital of more than 20%. Show all work, using the financial statements in Excel.
+
+### Explanation
 
 (i) AWL Life
 
@@ -183,18 +183,7 @@ To allow ONA Re life to meet its post-transaction capital requirement: maximum o
 
 Use goal seeker to solve for Mod-Co Ceding% to be 97.8%
 
-(c) (NOT RELEVANT) Critique the following statement:
-
-The block of business contains flexible premium universal life products. After examining the significant risks of the business, ONA Re agreed to provide surplus relief to AWL Life for the next year. Under the surplus relief treaty, all underlying assets backing the liabilities will be transferred from AWL Life to ONA Re, and the appropriate amount of reserve credit will be provided to AWL Life.
-
-- Under the Life & Health Reinsurance Agreement Model Regulation, the treaty does not appear to transfer adequate amount of risk, and is short-term in nature, hence reserve credit may be denied.
-- It is appropriate for ONA Re to examine all significant risks of the subject block of business, however, flexible premium universal life products possess more than asset risk, mortality and lapse are also significant risks that need to be considered.
-- Transferring the assets backing the liabilities only partially legitimates the treaty, in order for AWL Life to receive the desired amount of reserve credit, mortality and lapse risks must also be transferred.
-- Surplus relief treaties that are short-term in nature may be viewed as illegitimate under Life & Health Reinsurance Agreement Model Regulation.
-
 ### Examiner Report
-
-Commentary listed underneath question component.
 
 The question asked candidates to construct financial statements to evaluate and analyze two basic reinsurance methods – YRT and Mod-co. Candidates generally did not perform well on this question. Many candidates could not demonstrate how YRT or Mod-co work. Some of the common mistakes included the following:
 
@@ -206,5 +195,3 @@ The question asked candidates to construct financial statements to evaluate and 
 Candidates that got incorrect value for early steps were still given full credit for later steps as long as the methodology in later steps was correct. Candidates also received full credit for the correct calculation whether they assumed the face amount was denominated in units or thousands of units.
 
 Full Income Statement and Balance Sheet are shown in the Excel. Only major steps are listed below. All numbers are in thousands
-
-This question tests candidates' understanding of the Life & Health Reinsurance Agreement Model Regulation and identify all risks that are significant for flexible premium universal life products. Most candidates understood that in order to receive reserve credit, all significant risks have to be transferred, but they failed to identify that the treaty cannot be on temporary basis just for next year.

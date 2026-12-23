@@ -18,26 +18,12 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:372224eb4cc58758b1b668426619d6b20f9d9239f8387bba00963fe5d3275a71
+  content_hash: sha256:82a2b22aef0b238380638b5567264e10961a06139f81d9739a7ee5bdb5dd5879
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-201/ret201-retfrc-2024f-q8.md
 ---
-
-**Question 10b pertains to the Case Study.**
-
-(b) (6 points) Propose a process for assessing and potentially updating the following assumptions for the National Oil Pension Plan:
-
-(i) Retirement
-
-(ii) Mortality
-
-(iii) Turnover
-
-(iv) Salary scale
-
-ANSWER:
 
 ## Part a (3 points)
 

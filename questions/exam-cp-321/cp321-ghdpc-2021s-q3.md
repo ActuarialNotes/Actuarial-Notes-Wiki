@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d3667f89591f4e74f1d12becf02d8961016fa2ee94beefe027a043152d57343f
+  content_hash: sha256:54ea990a1396a9e4d407653e3eb2616e36180b2025ead867dcef00418019349e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,7 +57,7 @@ You are given:
 | 105-109 | 0.391 | 0.400 |
 | 110+ | 1.000 | 1.000 |
 
-*Part (a) is no longer on this exam and left out.*
+*Part (a) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part b (1 point)
 

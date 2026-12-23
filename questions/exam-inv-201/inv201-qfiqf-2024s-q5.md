@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4482a869e317747745b9105ebe41b116c7a3ee9d1bdcbda6b5eb1dbd52e420bd
+  content_hash: sha256:acd299523048090468124f935cd469398a60f33d686519844a5ec3da06940e51
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,6 +42,8 @@ Show that
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2024s-q5-4.png)
 
 ### Examiner Report
+
+This question tests candidates' understanding of the fundamentals of stochastic differential and model calibration under both risk-neutral and real-world measures. Most candidates performed very well in part (a) and (b), but not many candidates earned points in part (c) and (d).
 
 Most Candidates successfully derived the formulas of the expectation and variance.
 

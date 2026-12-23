@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:106049365cc78a140e9f7d20e5580fc00766a859956460e16eb47acd40e90664
+  content_hash: sha256:ab92d7639d241967bcd80f438ffa3977a376ad18f63c585e141a9babb7da8742
   sources: []
   open_findings: 0
   open_critical: 0
@@ -65,15 +65,15 @@ Describe the most salient characteristics of the equity volatility smile.
 
 ### Explanation
 
-Describe the most salient characteristics of the equity volatility smile. Commentary on Question:
-
-Candidates demonstrated modest understanding in part (b).
-
 - Its most notable character is the negative slope as a function of the strike.
 - The negative slope is generally steeper for short expiration.
 - Implied volatility and index returns are negatively correlated.
 - Equity smile is often a smirk than a smile – increase and decrease in implied volatility are often asymmetric. skew is partially due to an asymmetry in the way equity index movement: large negative returns are much more frequent than large positive returns.
 - There is also a demand component that contributes to smile, people are willing to pay additional premium for hedge of large movement.
+
+### Examiner Report
+
+Candidates demonstrated modest understanding in part (b).
 
 ## Part c
 

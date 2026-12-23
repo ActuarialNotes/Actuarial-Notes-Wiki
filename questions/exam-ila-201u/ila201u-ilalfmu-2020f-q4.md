@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3bc8b795f9f4d5e7ccffee95a575b6eeb9b333f82833ae0d6b9429483823ebeb
+  content_hash: sha256:827a0bb0ed38dabff306e448e9e6655f1304901c39602a93f49745613ba4b5b5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,36 +40,6 @@ Credibility of experience mortality will determine the mortality margin - Higher
 Credibility of experience mortality will determine the schedule for grading into the industry table
 
 - Higher credibility will result in grading starting at a later duration
-
-(ii) Limited Fluctuation
-
-Advantages:
-
-- only requires data from the company
-
-- relatively easy to understand, implement and interpret
-
-Disadvantages:
-
-- does not specify procedures to estimate certain parameters (overcome in VM-20 by prescribed values)
-
-- only considers the accuracy of the company's experience and does not consider any relationship to industry experience
-
-- no quantities can be optimized in the calculation due to an a priori assumption that the data is normally distributed
-
-**Buhlmann Empirical Bayesian**
-
-Advantages:
-
-- systematic approach with assumptions and optimizations defined, with no need to arbitrarily select parameters
-
-- reflects the accuracy in both company and industry data through two variance calculations
-
-Disadvantages:
-
-- hard to interpret and explain
-
-- requires the company to rely on statistical agents for industry data (overcome in VM-20 by a formulaic approximation)
 
 ### Examiner Report
 
@@ -135,24 +105,6 @@ Show all work, including writing out relevant formulas used in any calculations.
 
 ### Explanation
 
-| Policy Level | |
-|---|---|
-| Net premium reserve (NPR) | 245 |
-| Product Group Level | |
-| Deterministic reserve (DR) | 4,100 |
-| Sum of policy NPRs | 3,280 |
-
-Assume:
-
-- The product group passes the stochastic exclusion test
-- There is no reinsurance
-
-Calculate the VM-20 reserve for the policy.
-
-Show all work, including writing out relevant formulas used in any calculations. Commentary on Question:
-
-Candidates generally did well on this part of the question.
-
 Step 1: calculate excess of DR over NPR at product group level 820 = 4100 – 3280
 
 Step 2: divide Step 1 by NPR at product group level 0.25 = 820 / 3280
@@ -160,3 +112,7 @@ Step 2: divide Step 1 by NPR at product group level 0.25 = 820 / 3280
 Step 3: multiply the policy's NPR by Step 2 61.25 = 245 x 0.25
 
 Step 4: calculate the policy's VM-20 reserve by adding Step 3 to the policy's NPR 306.25 = 61.25 + 245
+
+### Examiner Report
+
+Candidates generally did well on this part of the question.

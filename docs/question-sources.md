@@ -289,9 +289,12 @@ Two things the pilot has to settle before the other 22 start:
 - Whether the four case-study courses (CFE 101, CFE 201, CP 311, GI 302) can be served a
   question at a time, or only with the case study open beside it in the PDF reader.
 
-**Pass 1 is done for all 23 courses (2026-12-22): 1,315 questions**, all `unverified`. The Exam 6U
+**Pass 1 is done for all 23 courses (2026-12-22): 1,325 questions**, all `unverified`. The Exam 6U
 fact check is paused behind it at the maintainer's request (87 questions and the second check left).
 Concept counts are the concepts each exam page's outcomes link, against questions in its own bank:
+
+The table is Pass 1 as first converted. Ten more questions were added on 2026-12-23 (CFE-101, GI-101,
+ILA-101 and CP-351 two each, RET-201 and INV-101 one each) and are not counted in it.
 
 | Course | Questions | Concepts | With 3 or more | With 1 or 2 | With none |
 |---|---:|---:|---:|---:|---:|

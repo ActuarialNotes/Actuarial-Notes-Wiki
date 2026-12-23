@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:23f801440f35523ab528912d68e8a293ffdd0061b8b155beecb34cb40dc2b3bc
+  content_hash: sha256:246782b0c9919d115da17f36f70510b7798bb869c5317b719fcb333e42a30dc7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,6 +27,10 @@ verification:
 **Question 4 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+
+You are an analyst at Blue Jay Air (Case Study Section 2). Management has asked you for support in evaluating BJA's financial statements.
+
+4. Spring 2022 Continued
 
 ## Part a (2 points)
 

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ed33adc12d0ee2b81051ef8f24a87e474a2a9831f754ecb18983eb86f8c479cd
+  content_hash: sha256:5dec9462dcc5b09c7eec9df60251e3d463dd1d0204e113baf27442ea0d0f9d0f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -65,6 +65,11 @@ C. Candidates generally did not do well critiquing this statement.
 | One-Year Treasury Rate (%) | | 1.34 | 0.65 | 0.14 | 1.03 | 1.08 | 0.74 | 0.59 | 1.05 | 0.57 | 0.48 |
 
 ### Explanation
+
+| Projection period | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Statement Value of Assets (000s) | 20 | 11 | 2 | (7) | (3) | 1 | 5 | 9 | 13 | 17 | 21 |
+| One-Year Treasury Rate (%) | | 1.34 | 0.65 | 0.14 | 1.03 | 1.08 | 0.74 | 0.59 | 1.05 | 0.57 | 0.48 |
 
 From the SOA's solutions workbook, tab *S24 Q4 Solution*:
 

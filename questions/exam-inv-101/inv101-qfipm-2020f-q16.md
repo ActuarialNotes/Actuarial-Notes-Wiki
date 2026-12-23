@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fab297956049715fdbfa9ce6aa8ae9838d096c84c94746e3e3588b72e5592f3e
+  content_hash: sha256:9c9a974a6303d5d64722656a9698448b87fb3b1972e729873c0b6919b433a0d7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,6 +48,8 @@ ABC Life's liability portfolio consists of traditional life products, universal 
 2. Dynamic approach. The risks embedded in the ABC Life's liability products are too complex and significant in volume, dynamic rebalancing strategy is more appropriate for ABC Life.
 
 ### Examiner Report
+
+This question tests the concepts and applications of asset liability management for long tail insurance liabilities.
 
 The candidates performed average on this section. Most students gave adequate answers for one dimension: cashflow matching versus duration matching (or immunization), but many missed the second dimension of static versus dynamic.
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b31e55e567349ee6aa88e07f3ae61948823e3fe663ea64945eb8c763dc98eb24
+  content_hash: sha256:ec168a11f8a21e45b723b38ca40fa555bb25d70820e84498238a110bb6f3eb15
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ Permanent loans and construction loans are the two main types of commercial mort
 - Construction loans are short-term loans, while permanent loans are long-term loans.
 
 ### Examiner Report
+
+This question tests the concept of commercial mortgages and the understanding of cash flow patterns of commercial mortgage-backed securities.
 
 The candidates performed as expected on this section. A few candidates identified permanent and construction loans and correctly listed out the differences in terms of duration, default risk, and interest rate risk. Some candidates received the partial credits, as they were able to describe the loan types and compared the differences without correctly identifying the loan types.
 

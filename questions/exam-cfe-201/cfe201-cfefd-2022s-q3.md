@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:67cfef788ebc5f7d92854552fa2d3eb48e912c509fdc4a379ac693ea65c515f1
+  content_hash: sha256:ec1687c20e8e4f1ac8207b70107db2e9d3af18f7b7818d791b5df896caf51e71
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,6 +27,10 @@ verification:
 **Question 3 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2022/fall/exams/spring-2022-exam-cfefd-case-study.pdf)
+
+Frenz is planning to expand into the fast-growing Asian market (Case Study Section 4.4). It is considering the options of leasing vs. buying storefronts to reach new customers.
+
+3. Spring 2022 Continued
 
 Financial information for the two options is given below. Assume that all costs and expenses are paid at the beginning of the year and all tax-related items are paid at the end of the year. All numbers are in Euros.
 

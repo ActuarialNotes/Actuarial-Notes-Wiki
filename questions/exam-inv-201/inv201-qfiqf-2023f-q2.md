@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d371fed18a1c980d279960c98760c790b5184cf45cea550a0eeaf7d6b8ad5735
+  content_hash: sha256:5de9e35b9fd289f89be1174854110be1c329f6d4a8381d4d96a3725af1eb3b91
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ Part (i)
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2023f-q2-4.png)
 
 ### Examiner Report
+
+This question tests candidates' understanding of the properties of Brownian motions, Ito's lemma, and martingales.
 
 Many candidates did well on this part by applying the independence properties of increments of Brownian motions.
 

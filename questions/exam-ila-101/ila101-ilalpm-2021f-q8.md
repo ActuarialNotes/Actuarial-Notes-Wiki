@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b607a69d6ba43c91022cc50756d02f7697190e3cbf63f6b0dff5241877782e92
+  content_hash: sha256:bfb3d801687e317f4da62f20cbecc80eb4dfae0f29ea12e97dbbef231e874157
   sources: []
   open_findings: 0
   open_critical: 0
@@ -69,8 +69,6 @@ Most candidates did well in this question.
 
 ## Part d (6 points)
 
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
-
 You are given the following information:
 
 | Days to Maturity | Zero Coupon Bond Price |
@@ -83,8 +81,6 @@ You are given the following information:
 (i) (2 points) Calculate the difference between the implied forward rate of a 270-day loan commencing on day 90 and the implied forward rate of a 90- day loan commencing on day 90.
 
 (ii) (4 points) Identify a strategy to replicate the cash flows of a 10 million 90-day loan commencing on day 180 using zero coupon bonds.
-
-Exam ILALPM: Fall 2021 ILA101 Curated Past Exam Questions.docx
 
 ### Explanation
 

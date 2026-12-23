@@ -11,13 +11,13 @@ session: Fall
 wiki_link:
   - Concepts/Term+Conversion
   - Concepts/Lapse
-points: 11
+points: 9
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:79eb232c35dc743e48d13a7eaf62b2ce5a6fea5d8e58824b709d052dba0d5a48
+  content_hash: sha256:c9db61302eed8b96462f3d0880bdfd42615e718eff03c7f21c929bf824b2ee3e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -94,7 +94,7 @@ Candidates did well on part (ii). Credit was awarded if a candidate mentioned pe
 
 Most candidates did well on part (iii), but only few candidates discussed the disadvantage from the profitability tracking / experience study perspective.
 
-## Part c (5 points)
+## Part c (3 points)
 
 ABC's Pricing Actuary has proposed the following assumptions to price the conversion option of its 10-year term product. ABC uses the same mortality rates for term and permanent life business.
 
@@ -173,18 +173,6 @@ AR = Amount at risk = 500,000
 ![Equation, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/ila101-ilalpm-2020f-q2-14.png)
 
 Conversion cost in the first 2 durations = 4,855 + 4,444 = 9,299
-
-(ii) 1. Conversion rate:
-
-- 6% is high for conversion rate. SOA study showed \~1% for duration 1-9. ABC should lower the conversion rate in duration 1-
-
-9.
-
-- Conversion rate should vary by duration. Usually highest in the last year of conversion period due to premiums are generally less expensive than permanent product. ABC should revise the conversion rate assumption to have a spike in duration 10.
-
-2. Post conversion mortality assumption:
-
-- According to SOA study, mortality deterioration multiplier should vary by duration at conversion due to anti-selection at the end of the level term period. ABC should use a higher mortality multiple for late converters. Also based on the study, the mortality rate should slowly reduce following the spike at conversion.
 
 ### Examiner Report
 

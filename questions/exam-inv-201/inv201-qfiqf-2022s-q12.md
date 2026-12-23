@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d4ff64119176ebe9ec51153d7f2d17450a174e5642981d36f3642a410f7c3df1
+  content_hash: sha256:d3103d75defd509ffc4446a0c2e7552809f096e46baa509a9ea9aace891382b9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,9 +40,11 @@ Show that the Gamma of the European call is:
 
 ### Explanation
 
-Show that the Gamma of the European call is:
-
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv201-qfiqf-2022s-q12-4.png)
+
+### Examiner Report
+
+Overall, candidates performed well on this question. For part a, to receive full credit, candidates must also show the derivation of the first derivative. For part e, to receive full credit, candidates must provide appropriate critique that is consistent with the source material.
 
 ## Part b
 
@@ -51,8 +53,6 @@ Prove that the Gamma of a European call is equal to the Gamma of an otherwise
 equivalent European put.
 
 ### Explanation
-
-Prove that the Gamma of a European call is equal to the Gamma of an otherwise equivalent European put.
 
 Apply the put-call parity equation:
 
@@ -71,16 +71,6 @@ Identify whether each of the following statements is true or false. Briefly just
 (iv) For an option that happens to be right at-the-money very near to the expiry date, a stable Gamma is likely to be observed.
 
 ### Explanation
-
-Identify whether each of the following statements is true or false. Briefly justify your answer.
-
-(i) Gamma approaches 0 for deep-in-the money calls.
-
-(ii) Gamma approaches 1 for deep-out-of-the-money puts.
-
-(iii) For an out-of-the-money option with an underlying asset price that is exhibiting low volatility, Gamma is expected to be relatively low.
-
-(iv) For an option that happens to be right at-the-money very near to the expiry date, a stable Gamma is likely to be observed.
 
 (i) True. For deep-in-the-money calls, the delta has to stay close to +1. The delta will not change much irrespective of the change in the price of the underlying, and thus the rate of change (i.e., gamma) must be close to 0.
 

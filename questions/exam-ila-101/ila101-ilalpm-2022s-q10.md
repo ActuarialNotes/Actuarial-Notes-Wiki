@@ -13,13 +13,13 @@ wiki_link:
   - Concepts/Life+Insurance
   - Concepts/Universal+Life+Insurance
   - Concepts/Interest+Rate+Risk
-points: 8
+points: 5
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:06b54d88bd322c33279ca263b27969eb0330ed3e6d1c02b73f875d2479f21f8f
+  content_hash: sha256:7006994c2c45dd4fdb1412e0dccc3039ae6db69578be3a8729712eb97a6d4289
   sources: []
   open_findings: 0
   open_critical: 0
@@ -59,7 +59,7 @@ Overall, the candidates did well for this question. For parts (b) and (c), maxim
 
 Most of the candidates answered this section appropriately.
 
-## Part b (4 points)
+## Part b (1 point)
 
 b. Analyze the impact of interest rate anti-selection on UL product pricing and profitability.
 
@@ -87,14 +87,6 @@ C. Any changes to the defined profitability metrics for the purpose of evaluatin
 - Whether other analyses, such as sensitivity analysis, are needed
 - Costs, practical implementation difficulties, and materiality of making revisions to the NGE scale
 - Potential impacts on the policyholder or insurer of revising or not revising NGE scales to reflect changes in anticipated experience factors
-
-(ii)
-
-A. No edits needed - per ASOP No. 2, the NGE determination policy should consider periodic review of NGEs on in-force policies, such as the maximum time period between successive insurer reviews of NGEs. It should not exceed five years.
-
-B. Edits are needed - per ASOP No. 2, the actuary should recommend that in-force policies remain assigned to their policy classes, unless there is new information that is material to the anticipated experience factors and supports reassigning the policies to different policy classes.
-
-C. Edits are needed - per ASOP No. 2, when considering whether to recommend a revision to NGE scales, the actuary should also consider the appropriateness of the profitability metrics and objectives at that point in time.
 
 ### Examiner Report
 

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:62f299794349e77aa4dc229e7ef6ead72b521773173d94a0cb9bd3f20a260460
+  content_hash: sha256:36db09a3a67594f6139830f60ce06c47e43c1232b4fd9054da8f92a909a6f1fd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -164,6 +164,8 @@ Solvency excess (shortfall): 212,444.29
 Hypothetical wind up excess (shortfall): -193,401.61
 
 ### Examiner Report
+
+This question was meant to test the candidate's knowledge of valuation of liabilities, funding requirements in Ontario and measurement of gains/losses. Overall, candidates were well prepared for this question.
 
 Candidates performed relatively well on this question. One common mistake was the incorrect use of the appropriate annuity factor (wrong age or wrong rate). Some candidates calculated only the non-indexed liabilities.
 

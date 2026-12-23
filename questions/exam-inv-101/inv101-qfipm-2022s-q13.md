@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6a815152ad6cecd1c6cb669d5e2e748b42c720ab9e79a80d168c0f7d409629a9
+  content_hash: sha256:18982b16777485bda156636bddbd25f4ab9016e27187995b4a9a6e5c5f40cbb6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,6 +41,8 @@ Private Debt offers several advantages over high yield:
 - Targets higher returns
 
 ### Examiner Report
+
+This question tests candidates' understanding of corporate bond cash flows, comparisons with other fixed income investments, and risks associated with corporate bond investments. Overall, the candidates performed below average on this question.
 
 The candidates performed as expected on this section. The most common problem observed was a lack of familiarity with private debt. Candidates who did well were familiar with the characteristics of private debt and high yield bonds.
 

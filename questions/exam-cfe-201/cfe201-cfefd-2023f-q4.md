@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c73a982d537fd2231e9d835f0cb674564628928df15c4c6975f9b95d47b913fe
+  content_hash: sha256:04eadb2f221221ed6d1ff2b6a327b646ae0f62eee733ec0964896a7149ebccec
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,11 +30,13 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2023/fall/exams/fall-2023-cfefd-exam-case-study.pdf)
 
+Star InsurTech (SIT) is reviewing the interaction and risks of its Life and P&C business units. (Case Study section 9.3)
+
 Karen Stat, the actuary for SIT, has put together an ERM dashboard to monitor the risk exposures.
 
 4. Fall 2023 Continued
 
-*Part (a) is no longer on this exam and left out.*
+*Part (a) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part b (3 points)
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1587e8164bbd21f807a4608d215d4831c367b40259e2f24b7e9d39f111bd62a7
+  content_hash: sha256:c93d99957889bdd3fab5a823058d78cf296cb2f76f1a1fdba832212a033cb5f4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,9 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
 
-*Part (e) is no longer on this exam and left out.*
+RPPC (Case Study Section 1) is considering a potential acquisition of Seaplane Expeditions and Aviation Company (SEA) (Case Study Section 9).
+
+*Part (e) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a (2 points)
 

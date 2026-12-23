@@ -16,16 +16,16 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b5a3888b71992b57cbaba7e62ce5c33c21f96e03958dcc7fe79cf44d454f4103
+  content_hash: sha256:eb8107ebe822b9338c6d9b2529280a2a0b5461d2f03e7220468eaceb1b5d26f5
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2022f-q8.md
 ---
 
-(12 2.5 points) You recently joined ABC Bank as a risk analyst, and your first project is to assist your manager with stress testing.
+You recently joined ABC Bank as a risk analyst, and your first project is to assist your manager with stress testing.
 
-*Parts (a), (b), (c), (d), (e), (f) are no longer on this exam and left out.*
+*Parts (a), (b), (c), (d), (e), (f) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part g (2.5 points)
 

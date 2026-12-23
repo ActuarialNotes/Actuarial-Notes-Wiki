@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:724f58c04b573dc55348a21b0e2dd984cfb42ad3975065c4eb3fafcefe050c12
+  content_hash: sha256:6fbb7535644867ba1d8a81762c980e18633a3c68042539b2fc2b08f976a50c5e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -184,6 +184,10 @@ Most candidates were able to utilize the formula from the source material to cal
 
 Physician C agrees to a 10% reduction in allowed charges following implementation of the TNHP.
 
+(i) Recalculate the cost profiles and TNHP impact. Show your work.
+
+(ii) Explain how this impacts your proposed tiering and shift assumptions.
+
 ### Explanation
 
 | New Cost Profiles | | Physician A | Physician B | Physician C |
@@ -207,13 +211,3 @@ The shift assumption would need to change, as members using Physician C would re
 ### Examiner Report
 
 This part required repeating calculations from prior sections. Most candidates were able to adjust Physician C claims and recalculate the amounts. Some candidates failed to reproduce both the cost profiles and the Tiered Network savings.
-
-## Part i
-
-Recalculate the cost profiles and TNHP impact. Show your work.
-
-(ii) Explain how this impacts your proposed tiering and shift assumptions.
-
-### Explanation
-
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-excel.xlsx), tab *LO1 A7*.

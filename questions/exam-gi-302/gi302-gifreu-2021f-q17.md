@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19d90968f7a1ae7d162cacbf21080cc28d3713690cef20c1c97d37339bb36460
+  content_hash: sha256:ca1c7acd4dd383f482a8c1b31990f0471f1a1a846818d46d85f848b7d2425bb7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,9 @@ The Dodd-Frank Wall Street Reform and Consumer Protection Act of 2010 (Dodd-Fran
 
 The Dodd-Frank Act attempted to create national uniformity in two areas of insurance regulation.
 
-*Parts (c), (e), (f) are no longer on this exam and left out.*
+*Parts (c), (e) are no longer on this exam and left out.*
+
+*Part (f) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a (0.5 points)
 

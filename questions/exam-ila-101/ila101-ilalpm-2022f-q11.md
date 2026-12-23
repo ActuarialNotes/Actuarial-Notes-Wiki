@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8778416fefb953698af3175f729fbb006099db7705540f6066d171ccdc64639a
+  content_hash: sha256:a9a7934d99c5a50a4e7ea1044770ef4a2883c1015ed908e5fd2f713333ff005b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,8 +42,6 @@ A. If prevailing mortgage rates are 50bps lower, investing in the 30-year corpor
 B. If TPL Life wishes to minimize exposure to reinvestment risk, investing in the 30-year MBS is a better choice.
 
 C. The MBS is more likely to produce more volatile investment performance since it has been heavily refinanced in the past and it carries a higher risk for default.
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

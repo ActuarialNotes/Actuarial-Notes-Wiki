@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7134e9d85fabaf57867fba9cc3a649cc4fede8a0df17e13ad6fcd02abfb9186a
+  content_hash: sha256:56d5dbbc153fc305805a09cab782101a4ad02123d089f9f1f9335d63d9e5858e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -109,8 +109,8 @@ Critique the accuracy of the intern's statements. Justify your answer.
 
 ### Explanation
 
-Critique the accuracy of the intern's statements. Justify your answer. Commentary on Question:
+![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024s-q2-3.png)
+
+### Examiner Report
 
 The question asks to critique the intern's statements and then justify. Many candidates who correctly restates the intern's statements failed to explicitly state if the intern's statements were true or false.
-
-![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/gh201c-ghvrc-2024s-q2-3.png)

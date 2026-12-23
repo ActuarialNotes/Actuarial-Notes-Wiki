@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3225ccb6b5224728b158e43cc1fac8fed9c32d4fb9ce272c5edb0540976f24c6
+  content_hash: sha256:af5012f70530dbd4cbc4bb3d7fd6c903e1a2c95ba29bb3314935f9f49fb4c403
   sources: []
   open_findings: 0
   open_critical: 0
@@ -66,8 +66,6 @@ Describe the shortcomings of the Sharpe ratio in measuring the trade-off between
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q5-3.png)
 
-INV 101
-
 ### Explanation
 
 The Sharpe Ratio considers only the risk and return of assets and ignores the presence of any liability stream. In other words, it ignores the ability of the portfolio hedge against changes in the value of liabilities.
@@ -85,8 +83,6 @@ A pension fund will care about funding characteristics in intermediate periods.
 180
 
 ![Exhibit, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2023s-q5-4.png)
-
-INV 101
 
 ### Examiner Report
 

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f077885c224f186796b51d36de103c48ac11d439895eac0456d21123eeef91eb
+  content_hash: sha256:04bf0953852731dfc6e96a78a161c9c5b947440080a6adf562228b4f86ac9b7e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,8 @@ The focus on rapid IPO of a new venture capital might be due to the large inflow
 Usually, a start-up company needs time to grow after huge losses in the first few years. A rapid IPO may not encourage a good development of the real potential of the company. This may result in undervaluation and causes real wealth losses in the form of underpriced IPO and lower equity value.
 
 ### Examiner Report
+
+This question tests the candidates' understanding of venture capital investments and their role in an institutional portfolio.
 
 The candidates performed below average on this section. The candidates were successful at identifying the negative impact on the return of a rapid IPO and its consequence for the investor. Almost none of the candidates considered the market condition as a contributor to the value of the company at the time of an IPO.
 

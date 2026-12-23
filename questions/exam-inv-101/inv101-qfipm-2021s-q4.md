@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1bdc722042561973798b09721d783237eda939d1347a97d65bcc4312a11268d1
+  content_hash: sha256:06c2a1fc0f7cb39d0a4a8bf6476b99a6942b701c591770f912fe7971d80aeba3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,6 +48,8 @@ The plan has a relatively longer time horizon as the plan is open to new entrant
 Therefore, private equity is suitable for XYZ pension plan.
 
 ### Examiner Report
+
+This question tests the candidate's understanding of the suitability and structure of private equity investments.
 
 Candidates performed above average on this section.
 

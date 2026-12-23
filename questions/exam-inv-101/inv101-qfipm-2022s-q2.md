@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c7cefcb272744b0ae8beb6a8ac37ecc99916184c22cc2cc6d5c0390639fb3634
+  content_hash: sha256:3f4b60746cfd0f521eec366f61fcfec1826cd03247171d253ed66a1a06bc8213
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,8 @@ Explain how increased economic activity drives rent in the short term.
 - This increased demand for the relatively fixed space causes rent prices to increase.
 
 ### Examiner Report
+
+This question tests candidates' understanding of the four-quadrant model of the real estate market, the distinction between the market value and investment value of a property, and how they relate.
 
 The candidates performed as expected on this section. Most candidates received partial credit for correctly noting that there would be an increase in demand for rent. Those candidates that commented that this would shift the demand curve upward and also that rent prices would go up in the short term since the supply of space is largely fixed in the short term received full credit. Some candidates incorrectly concluded that the supply of rental space would increase significantly in the short term, therefore causing rental prices to decrease in the short term.
 

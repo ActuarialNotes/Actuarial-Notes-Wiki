@@ -12,13 +12,13 @@ wiki_link:
   - Concepts/Simulation+Modeling
   - Concepts/Stakeholder
   - Concepts/Decision+Analysis
-points: 20
+points: 23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:db96d9941aae095698493542ccd1bdd766eb6f52489ae71c6466b6dd3fb9f157
+  content_hash: sha256:fff77b95b95b23d8738034aa9005633d0976e05e0dc961d6590a67215686d964
   sources: []
   open_findings: 0
   open_critical: 0
@@ -254,21 +254,9 @@ Most candidates received partial points for reasonable answers. However, full po
 
 Assume no relevant factors have been omitted from the model.
 
-### Explanation
-
-The SOA's published set has no model solution for this part.
-
-## Part i
-
-Identify two shortcomings of the simulation model used by Big Ben.
+(i) Identify two shortcomings of the simulation model used by Big Ben.
 
 (ii) Recommend two enhancements to the model that address your findings in part (i). Justify your recommendation.
-
-(i) (3 points) Assume the model does not capture all relevant factors:
-
-(i) Identify two additional factors Big Ben should consider in its analysis. Justify your answer.
-
-(ii) Describe how each additional factor identified in part (i) could affect Big Bank's investment decision. Justify your answer.
 
 ### Explanation
 
@@ -288,11 +276,19 @@ it is likely that the retail price would influence the utilities' willingness to
 
 after the 20-year period, which may be a factor.
 
-(i)
+### Examiner Report
 
-(i)
+Most candidates were able to identify the shortcomings of the simulation model. Full points were awarded only when justifications were provided.
 
-(ii)
+## Part i (3 points)
+
+Assume the model does not capture all relevant factors:
+
+(i) Identify two additional factors Big Ben should consider in its analysis. Justify your answer.
+
+(ii) Describe how each additional factor identified in part (i) could affect Big Bank's investment decision. Justify your answer.
+
+### Explanation
 
 - Should consider within an ERM / portfolio context; what is an appropriate
 
@@ -307,7 +303,5 @@ necessarily scalable to a larger portfolio. In reality, the underlying risk fact
 embedded in the bank's mortgage process).
 
 ### Examiner Report
-
-Most candidates were able to identify the shortcomings of the simulation model. Full points were awarded only when justifications were provided.
 
 Most candidates were able to identify additional factors and did well on this question.

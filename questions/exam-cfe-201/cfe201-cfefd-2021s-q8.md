@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ef43f26abf78af1c5de3aa027b524814aff00463d3bd690222408de44c308e59
+  content_hash: sha256:25284c00677b40feb19a214026b69a43328b7836497f19324650c29df30f0f0b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -100,8 +100,6 @@ There are many innovative financial activities on Happy Tax Island. The investme
 Construct the 2021-2024 income statement for Darwin if all lines of business are ceded to the subsidiary in Happy Tax Island.
 
 ### Explanation
-
-Construct the 2021-2024 income statement for Darwin if all lines of business are ceded to the subsidiary in Happy Tax Island. (3 points) Construct the 2021-2024 income statement for Darwin if all lines of business are ceded to the subsidiary in Happy Tax Island.
 
 ![Table, as the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cfe201-cfefd-2021s-q8-2.png)
 

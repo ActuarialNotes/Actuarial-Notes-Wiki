@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9db2b57532d9a0cb020846cd1f6a5bd37e9bf4c4b1c2229f50073ed1ce3115fc
+  content_hash: sha256:a05f8a8a99d50c5af7df94ed936af84175c8e676762f8fd978cc84f631bc7229
   sources: []
   open_findings: 0
   open_critical: 0
@@ -31,7 +31,13 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfefd-exam-case-study.pdf)
 
-*Part (a) is no longer on this exam and left out.*
+You are performing due diligence for a potential investment opportunity of Blue Jay Tire (BJT) (Case Study Section 3.4). You have questions about the quality of the financial reports. You are aware of the following actions that BJT has taken:
+
+- BJT encouraged customers to order more goods through discount offers with extensive rights to return their purchases.
+- BJT classified some payments due to suppliers for the next 6 months as non-current liabilities.
+- BJT reclassified interest paid as operating cashflows in 2018 as opposed to financing cashflows.
+
+*Part (a) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part b (2 points)
 

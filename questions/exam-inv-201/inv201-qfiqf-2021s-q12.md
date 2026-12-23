@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c88d3ff9b4d498a7dacf1a0e94e02bf8a917d41f326b2a441962a44207bff638
+  content_hash: sha256:adf88ba365f674e3ccb0e620a96b69a9899104093ca40e024e37fbc1bc69c86a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,6 +47,8 @@ iii. Theta is negative;
 Since none of the above pattern fits Exhibit I, it is Rho.
 
 ### Examiner Report
+
+This question tests candidates' understanding of option Greeks.
 
 Candidates performed as expected.
 

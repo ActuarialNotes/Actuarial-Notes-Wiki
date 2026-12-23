@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:03d3e52742b161c956f4baf9570d651b6eab30e11d12388604187ceed3a0e1cd
+  content_hash: sha256:d9f9a3fe85408bc106a5212026db4916262b4af5f1f5bedc4246ab0175f0a124
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,8 @@ Define each of the above super asset classes, including an asset example for eac
   - Art, gold and precious metals not used in the production of other goods
 
 ### Examiner Report
+
+This question tests the candidate's understanding of private equity and its role in formulating an optimal portfolio allocation in a risk-return framework.
 
 The candidates performed as expected on this section. Some candidates provided correct examples for each asset class but did not provide the correct definition.
 
@@ -100,8 +102,6 @@ Recommend which portfolio to use.
 - Distressed debt investors seek to invest in debt securities of distressed companies, with the objective of converting the cheap debt holdings to equity, turn the company around, and benefit from stock appreciation.
 - Given the potential exposure to equity through distressed debt conversion, portfolio B is does not achieve the second objective.
 - Since only portfolio A achieves both objectives, it is recommended despite a lower Sharpe ratio overall.
-
-72
 
 ### Examiner Report
 

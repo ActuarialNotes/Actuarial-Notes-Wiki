@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8c9a3bd213239d3f75d11afbfa5673fe463b47f063f8e0701e217f1c4fb338e4
+  content_hash: sha256:f05b3387fd0d1521c6db6644335d820da198a80e86d8366f7e3e8bdc45afdbe2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -116,8 +116,6 @@ Candidates had a more difficult time with this section. The main issue was that 
 Sales under the new program have been 20% less than expected. This is mainly due to fewer preferred risk class placements than expected. Early A/E studies reveal preferred classes overall are 110% of A/E mortality whereas the standard and substandard classes are exhibiting 99% A/E. A higher percentage of accidental deaths, anti-selective cancer claims and cardiovascular deaths has occurred than was experienced with the fully underwritten process.
 
 Recommend changes to the accelerated underwriting process to improve preferred risk class placements and improve the mortality A/Es. Justify your answer.
-
-**\*\*END OF EXAMINATION\*\***
 
 **Spring 2025 Exam**
 

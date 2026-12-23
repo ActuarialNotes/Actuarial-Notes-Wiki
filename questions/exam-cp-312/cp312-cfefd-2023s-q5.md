@@ -17,18 +17,18 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:75495c7d5d1a89814b971c2aa84e6b97f659ff06ded57b63313a3748640bb8ab
+  content_hash: sha256:414ca4862f287c4cb50f1f29918e84bb27fcaa8fae8e6db95f1b4e8072029a27
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-312/cp312-cfefd-2023s-q5.md
 ---
 
-(12 10 points) You are an actuary working in the ERM department of a large insurance carrier, and you plan to develop a stochastic model to calculate the solvency capital requirements for the company for a term life insurance product.
+You are an actuary working in the ERM department of a large insurance carrier, and you plan to develop a stochastic model to calculate the solvency capital requirements for the company for a term life insurance product.
 
 The SOA's workbook for this question is [here](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-excel.xlsx), tab *S2023 LAM Q5 (c) Question*, *CFEFD S23 Q5d*, *CFEFD S23 Q5e*.
 
-*Part (f) is no longer on this exam and left out.*
+*Part (f) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a (1 point)
 

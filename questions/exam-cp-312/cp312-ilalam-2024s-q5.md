@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:83721a37af2dda26d7cb58c0bfaf16e18ec14e8581eed1b00b7b4a76f6a83d2c
+  content_hash: sha256:91f70fbf3210fc88951a60cbeaccca978a5ef8be46b51c7aad1336741e6296b8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,9 @@ verification:
 
 You are developing an economic scenario generator (ESG) to be used to model interest rates for hedging a block of variable annuities.
 
-*Parts (d), (e) are no longer on this exam and left out.*
+*Part (d) is no longer on this exam and left out.*
+
+*Part (e) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a (4 points)
 

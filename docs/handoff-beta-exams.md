@@ -15,7 +15,7 @@ last session's scratch files are gone; everything needed is in the repo or rebui
 
 ## Where it stands
 
-- **The SOA's curated sets are converted for all 23 FSA courses: 1,315 questions.** Counts per
+- **The SOA's curated sets are converted for all 23 FSA courses: 1,325 questions.** Counts per
   course, the concepts still short of three questions, and what was left out are in
   `docs/question-sources.md`, Step 3. All are `unverified`; all 23 courses are still `development`.
   None can go to beta yet: the banks need a fact check, the exam pages are stale, and most courses
@@ -46,68 +46,73 @@ last session's scratch files are gone; everything needed is in the repo or rebui
    compressed, because the app loads all banks together. First paint is unaffected (402 kB of a
    900 kB budget). Loading one exam's bank at a time would fix it; the maintainer hasn't been asked.
 
-## The conversion check (run 2026-12-22 on all 23 banks)
+## The conversion check (fixed and rerun 2026-12-23 on all 23 banks)
 
 `python3 scripts/fsa_compare.py [--course GI-101] [--id <question>]` compares each FSA question and
 solution with the SOA's PDFs, both ways, through a reader of its own (`pdftotext -layout`, Tesseract
 for the pictures the vault shows, the workbook's cells), so the converter isn't checked against
 itself. It writes leads, not findings, and touches no question file and no `verification:` block. It
-needs the PDFs in the source cache and takes about 50 seconds. Tests: `scripts/test_fsa_compare.py`.
+needs the PDFs in the source cache and takes a few minutes for all courses. Tests: `scripts/test_fsa_compare.py`.
 
-**It is not proof.** With faults put into 14 questions a bank, it reported 249 of 322 deleted
-paragraphs (77%), 154 of 175 changed numbers (88%) and 184 of 225 swapped answers (82%). What it
+**It is not proof.** With faults put into 14 questions a bank, it reported 252 of 322 deleted
+paragraphs (78%), 150 of 177 changed numbers (85%) and 181 of 223 swapped answers (81%). What it
 can't settle is formulas and pictures.
 
-900 of 1315 questions have nothing to look at. "Pictures only" means the PDF has words that are
-probably inside a picture the vault shows, which OCR couldn't confirm.
+997 of 1325 questions have nothing to look at (900 of 1315 before the fixes). "Pictures only" means the
+PDF has words that are probably inside a picture the vault shows, which OCR couldn't confirm.
 
 | Course | Questions | Nothing to look at | Pictures only | To look at |
 |---|---|---|---|---|
-| CFE-101 | 47 | 37 | 4 | 6 |
-| CFE-201 | 54 | 34 | 1 | 19 |
-| CP-311 | 25 | 19 | 2 | 4 |
+| CFE-101 | 49 | 41 | 4 | 4 |
+| CFE-201 | 54 | 38 | 2 | 14 |
+| CP-311 | 25 | 21 | 1 | 3 |
 | CP-312 | 25 | 11 | 1 | 13 |
 | CP-321 | 57 | 34 | 2 | 21 |
-| CP-341 | 18 | 12 | 0 | 6 |
-| CP-351 | 41 | 33 | 4 | 4 |
+| CP-341 | 18 | 16 | 0 | 2 |
+| CP-351 | 43 | 36 | 2 | 5 |
 | GH-101 | 55 | 40 | 4 | 11 |
-| GH-201C | 61 | 42 | 6 | 13 |
+| GH-201C | 61 | 46 | 4 | 11 |
 | GH-201U | 67 | 60 | 2 | 5 |
-| GH-301 | 57 | 43 | 3 | 11 |
-| GI-101 | 105 | 79 | 4 | 22 |
+| GH-301 | 57 | 45 | 3 | 9 |
+| GI-101 | 107 | 83 | 4 | 20 |
 | GI-201 | 42 | 36 | 0 | 6 |
-| GI-301 | 106 | 78 | 6 | 22 |
-| GI-302 | 88 | 70 | 1 | 17 |
-| ILA-101 | 61 | 35 | 2 | 24 |
-| ILA-201I | 57 | 34 | 1 | 22 |
+| GI-301 | 106 | 80 | 6 | 20 |
+| GI-302 | 88 | 71 | 1 | 16 |
+| ILA-101 | 63 | 33 | 2 | 28 |
+| ILA-201I | 57 | 35 | 1 | 21 |
 | ILA-201U | 46 | 21 | 3 | 22 |
-| INV-101 | 94 | 40 | 19 | 35 |
-| INV-201 | 50 | 17 | 29 | 4 |
+| INV-101 | 95 | 83 | 4 | 8 |
+| INV-201 | 50 | 39 | 10 | 1 |
 | RET-101 | 44 | 40 | 0 | 4 |
-| RET-201 | 70 | 53 | 1 | 16 |
-| RET-301 | 45 | 32 | 7 | 6 |
+| RET-201 | 71 | 55 | 1 | 15 |
+| RET-301 | 45 | 33 | 7 | 5 |
 
-Confirmed by reading the file beside the PDF (nothing is fixed yet):
+Fixed in `scripts/fsa_extract.py` and `scripts/fsa_write.py`, with regression tests in
+`scripts/test_fsa_extract.py`:
 
-- **Questions never converted, printed with solutions**: CFE-101 ERM Fall 2022 Q1 and Q2 (the heading
-  reads "Fall 2022 Exam ERM", which the converter doesn't match), GI-101 GIRR Fall 2020 Q2, ILA-101 LPM Fall
-  2021 Q6 and Q9, RET-201 RETDAC/U Fall 2024 Q10. The other unwritten ones were left out on purpose.
-- **INV-101's opening comment lost**: where the SOA prints its comment on a question with no
-  "Commentary on Question:" heading, the converter dropped it as part of the sources. 28 questions
-  are flagged; `inv101-qfipm-2023s-q12` was read.
-- **Another part's answer included**: `ret201-retrpirm-2024f-q3` (c holds e's),
-  `ila201i-ilalfmc-2020f-q9` (b holds a's). Eight more are flagged `part`, unread.
-- **An answer that opens by printing the question again**: about 15 of the 58 flagged `repeat`, such as
-  `inv201-qfiqf-2022s-q12` b and `gh101-ghdp-2022s-q4` b to d. The rest are tables an answer rightly gives back.
-- **Page furniture inside a question**: a table of contents in `gh101-ghdp-2024f-q4` and
-  `gh301-ghrm-2024f-q9`, page numbers in 13 INV-101 files, the course's name or the
-  booklet's footer in about 15.
-- **"No longer on this exam and left out" where the SOA's PDF doesn't say so**: 18 questions (flagged
-  `left-out`). Those parts were dropped on the tagger's judgment, so the sentence claims too much.
+- **Ten questions added**: CFE-101 ERM Fall 2022 Q1 and Q2, GI-101 GIRR Fall 2020 Q2 and Fall 2021 Q6, ILA-101
+  LPM Fall 2021 Q6 and Q9, RET-201 RETDAC/U Fall 2024 Q10, and three the SOA files under a second outcome with
+  parts of their own: `cp351-qfiirm-2023f-q1-2`, `cp351-qfiirm-2023f-q7-2`, `inv101-ilalam-2023f-q4-2`.
+- **Answers that were missing or under the wrong part**: a solution lettered otherwise than its question, a
+  first answer printed with no letter, a filled-in table under "Question:", a lone "(i)" taken for a part.
+  Several files had said the SOA published no model solution when it had.
+- **Lost text**: INV-101's opening comments, and the first sentence of about 20 questions whose point total
+  is struck through and reprinted ("(8 4 points)").
+- **Text that didn't belong**: the question printed again at the start of an answer, page numbers, footers,
+  tables of contents.
+- **"No longer on this exam"** is now said only where the SOA's PDF says so. The 18 questions with a part
+  dropped on the tagger's judgment say "we didn't find it in this exam's learning outcomes".
 
-No changed number was found: every suspicious one looked up was right in the file. In the ten questions flagged
-`region`, the nine read hold a question and its own answer; the SOA's booklet numbers them differently.
-`gh201c-ghfvc-2020f-q4` is unread.
+Left:
+
+- 264 questions still have leads. All eight flagged `part` were read and are right in the files. Most of
+  the `missing` ones were read and are source lines or table text. Most of `number`, `dropped?`, `repeat` and
+  the solutions' `picture?` are unread.
+- `gi101-girr-2021f-q6`'s leads are false: the SOA prints Spring 2021 Q14 under its title too, and that is in the
+  bank as `gi101-girr-2021s-q14`.
+- `inv101-qfipm-2023f-q4` and `inv101-qfipm-2024f-q8` (c) are answered in an Excel file the SOA doesn't publish
+  with the set, and `inv101-qfipm-2024f-q5` (c) has no answer in the PDF.
+- `cfe101-erm-2022f-q2` (a)(ii) refers to Excel, and only the question's tabs are linked.
 
 ## Checks at the last commit
 

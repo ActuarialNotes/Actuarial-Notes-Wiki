@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8be9e0c9790a6d51df1f98b777c3c9884ce766fe35d64460c99f9df10d929d22
+  content_hash: sha256:60257b0d7597c2063df8cf5d7e2fab122ccd90022c3c1e2dcaac6d8abffa9fda
   sources: []
   open_findings: 0
   open_critical: 0
@@ -33,11 +33,23 @@ You have been asked to build a credit risk model for a portfolio of n obligors. 
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+$\omega _{0}$+ $\omega _{1}$ = 1
+
+(ii) Explain ω0, ω1 and S using the general ideas of the CAPM framework.
+
+**Commentary on Question:**
+
+Candidates performed above average on this question. Candidates didn't mention all three factors received partial credit.
+
+w0 is the idiosyncratic risk factor loading, w1 is the systematic risk factor loading, and we can think of S as common economic factor, a large outcome scales up the default probability for all obligors.
 
 ### Examiner Report
 
-Candidates performed above average on this question. Candidates didn't mention all three factors received partial credit.
+This question tests the concept of credit risk mixture models and its significance in risk calculation.
+
+Overall, candidates performed as expected on this question. Some left parts of this question blank.
+
+The candidates performed brilliantly on this section. Candidates that identified the sum of ω0 and ω1 equals to 1 received full credit.
 
 ## Part b (1 point)
 
@@ -55,18 +67,6 @@ The correlation of defaults between groups A and B is 50%
 
 - One major shortcoming of all of binomial- and Poisson- mixture models is, all obligors are forced to share a common default probability and thus information on individual creditworthiness is lost.
 - With the CreditRisk+ mentioned in (a), instead of a common, portfolio wide unconditional default probability of p, this approach allows each obligor to, in principle, have its own characterization of its creditworthiness.
-
-c) Calculate each of the following:
-
-**Commentary on Question:**
-
-Overall, the candidates performed as expected on this section. Many candidates left the first part blank. Among the candidates that answered the part, some candidates applied the correct formulas but did the calculation wrong. A few candidates correctly calculated the ω1, but did not realize ω0 is the final answer. The candidates performed as expected on the second part. Many candidates answered third part correctly.
-
-(i) The percentage of default probability that can be explained by this classification
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q11-3.png)
-
-![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q11-4.png)
 
 ### Examiner Report
 
@@ -86,7 +86,15 @@ After some analysis, you decide to use a multi-factor version of the CreditRisk+
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+(i) The percentage of default probability that can be explained by this classification
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q11-3.png)
+
+![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q11-4.png)
+
+### Examiner Report
+
+Overall, the candidates performed as expected on this section. Many candidates left the first part blank. Among the candidates that answered the part, some candidates applied the correct formulas but did the calculation wrong. A few candidates correctly calculated the ω1, but did not realize ω0 is the final answer. The candidates performed as expected on the second part. Many candidates answered third part correctly.
 
 ## Part d
 
@@ -94,4 +102,9 @@ Describe critical assumptions that are needed for the multi-factor version of th
 
 ### Explanation
 
-The SOA's published set has no model solution for this part.
+- The first step is to add additional systematic factors S=[S1I...Sk]
+- A critical assumption is that each Sk is independent, and given S, each default event is also independent.
+
+### Examiner Report
+
+Candidates performed below average on this section. Most candidates were able to provide some assumptions that are needed but not all of the critical ones.

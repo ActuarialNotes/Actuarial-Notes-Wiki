@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:04c7986ec4f3d601dcbd8fb9522c0b349592e9a545e5535168d2bfed950972fd
+  content_hash: sha256:57198f6dd72f79bb1e1aacdf35a427b701c225d0e21090f35b1b96d953930a43
   sources: []
   open_findings: 0
   open_critical: 0
@@ -84,8 +84,6 @@ Discuss why the level of the following required capital components may change if
 (ii) Interest rate risk component
 
 (iii) Credit risk component
-
-**\*\*END OF EXAMINATION\*\***
 
 ### Explanation
 

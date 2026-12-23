@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d0229d57df861bd4723ea3df22445142f6168cb1f8b6748feb5ff8713fdaf3ea
+  content_hash: sha256:edf090dcdd6cc0af68222faae0a9d725ace2ff2f428d042f964544f14c5fd42f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,6 +30,8 @@ verification:
 **Each question should be answered independently.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+
+Darwin Life Insurance Company (Case Study section 6) is evaluating the acquisition of Star InsurTech (SIT) (Case Study section 9).
 
 ## Part a (3 points)
 

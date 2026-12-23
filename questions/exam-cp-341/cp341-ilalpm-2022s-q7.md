@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2fe639cb19fd736290af489081953d10289297967f6f2cbd10883225a2e420b2
+  content_hash: sha256:5ea0ae2a1defdba091635bf6a5e175f742c149f8b0e65927eecac3fa82a78457
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,15 +74,13 @@ You are given:
 
 Propose an appropriate type of reinsurance for AWL Life. Justify your answer.
 
+### Explanation
+
 Indemnity reinsurance is an appropriate option for AWL Life.
 
 - If the subject business generates gains over the long term and incurs little upfront costs, under indemnity reinsurance, gains can be amortized over future years while losses can be recognized immediately, this type of reinsurance can lock in some level of future profits and may therefore be more favorable for AWL Life.
 - Since AWL Life has an existing agency force selling similar products, indemnity reinsurance is preferred; it allows AWL Life to continue utilizing existing agency forces to sell similar products.
 - Indemnity reinsurance is a quicker process and allows recapture with relative ease; if AWL Life is looking to recapture the block of business at a future date, indemnity reinsurance is preferred.
-
-### Explanation
-
-The SOA's published set has no model solution for this part.
 
 ## Part b
 

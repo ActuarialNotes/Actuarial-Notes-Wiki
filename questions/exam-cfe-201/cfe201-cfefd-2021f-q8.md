@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a6fcf2a07a842379204de8f098ffe4d610129371f7b96684fe834969b8b1db46
+  content_hash: sha256:b376949a5330e66f238ebd24884895d20f3e2a9ce234a08772ab500d044f37fe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,6 +28,8 @@ verification:
 **Question 8 pertains to the Case Study.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfefd-case-study.pdf)
+
+You are reviewing Blue Jay Tire's (BJT)financials for 2020 (Case Study Section 3.5, Exhibit A).
 
 ## Part a (2 points)
 

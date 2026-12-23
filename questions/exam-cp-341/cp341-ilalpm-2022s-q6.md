@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:26b01f757ae49817a7dd456b125b3d69b9d81ec6299ced298e7567f07ac3ada3
+  content_hash: sha256:c2efa3ea37328a533bd0d8804fda9062d4ffd2e41e5a51f71eef5aab490db940
   sources: []
   open_findings: 0
   open_critical: 0
@@ -31,7 +31,7 @@ XYZ Life is a life and annuity insurer that has never reinsured any business. Th
 - Switch from selling universal life with a lifetime secondary guarantee to participating whole life
 - Increase available capital for future growth
 
-*Parts (b), (c) are no longer on this exam and left out.*
+*Parts (b), (c) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part a (3 points)
 
@@ -39,4 +39,24 @@ Describe three types of strategic or customized reinsurance solutions which coul
 
 ### Explanation
 
-ANSWER:
+Monetization of inforce business can be used. As XYZ plans to stop new sales of fixed annuities and it might want to obtain the capital or profits of the inforce fixed annuities. Reinsurance can be used to monetization profits with reinsurer paying ceding commission in exchange for rights to future cashflows under the contract.
+
+Reinsurance solutions for developing a new product which enables strategy and growth can be used to help XYZ switch from selling universal life with lifetime secondary guarantee to participating whole life. XYZ could gain experience in developing and launching participating whole life products. or might gain information about the market, reinsurers can provide capital as a funding for the new product, as well as the underwriting expertise to help developing the product.
+
+Reinsurance solutions of surplus relief and risk transfer can reduce the required capital can help to increase available capital for future growth. Reinsurance can be used to transfer risks to reinsurers and reduce the required capital so that the capital that is freed up can be invested in other more profitable areas and in other projects for future growth.
+
+Alternative solution:
+
+100% Coinsurance of the fixed annuities: Under such agreement, the risk embedded in the fixed annuities is shared proportionally with reinsurer, which minimize the related risks. Also, XYZ could gain reserve credit and available capital released for further growth.
+
+Assumption reinsurance. This reinsurance agreement is like the sale of whole block of business to the reinsurer. Given the low interest rate environment, the sales of the ULSG business could help XYZ gain capital for its business development.
+
+Modified coinsurance for Participating Whole Life product. With the Mod-co, the Par whole life product's risk is split proportionally with the reinsurer. This agreement allows XYZ gain reserve credit and release of capital for its business plan.
+
+### Examiner Report
+
+This question tests the candidate's knowledge of reinsurance and participating business. The backdrop is a simple business plan with the objective of entering the par business, and all the considerations required such as governance related to nonguaranteed elements (such as dividends), and dividend best practices. The candidate will understand the various forms of traditional reinsurance, will be able to assess how and when they are effectively used.
+
+Most candidates performed well on this part.
+
+Full credit was given to candidates who described 3 strategic solutions and explained how each solution applied to one or more of XYS business objectives. Partial credit was given if a correct reinsurance solution was provided but did not describe how the solution applied to one of XYZs business objectives.

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3292657c62e9bd79fd0f7d68760cb9e3fa5508492f8605e0f897c21f6779c7bb
+  content_hash: sha256:ea362afe1ae09e9ea57f21f9eb6edd0437d6191bbd85dec989adf1f025cfc016
   sources: []
   open_findings: 0
   open_critical: 0
@@ -86,8 +86,6 @@ Calculate the Weight Adjusted Cost of Capital (WACC) using:
 
 From the SOA's solutions workbook, tab *RPIRM-Fall24-Q3Ans*:
 
-Rubric solution for Excel portion items (c) and (e)
-
 (c) Calculate the Weight Adjusted Cost of Capital (WACC) using:
 
 i. The accounting balance sheet and
@@ -128,26 +126,6 @@ WACC = Risk free rate + β (Assets) x (Market return - Risk free rate)
 
 4.90%
 
-e) Calculate how much equity capital is needed by XYZ Company to maintain the same equity beta if the plan no longer invests in equities.
-
-Equity = (β(Pension Assets) x Pension Assets + β(Corporate Assets) x Corporate Assets – β(Debt) x Debt – β(Pension Liability) x Pension Liability) / β(Equity)
-
-If Pension Assets, Assets, Debt, Pension Liability, β(Corporate Assets), β(Equity and β(Debt) stay fixed:
-
-ΔEquity = Pension Assets x (Δβ(Pension Assets) / β(Equity) – Δβ(Pension liab.) / β(Equity) x (Pension Liab./Pension Assets))
-
-ΔEquity = Pension Assets x Δβ(Pension Assets) / β(Equity)
-
-=1,800 x (0%-60%) / 1.5
-
--720
-
-Equity needed = Equity initial + ΔEquity
-
-= 2,200 - 720
-
-1480
-
 ### Examiner Report
 
 In general, candidates did not perform well on this question. Several candidates knew how to calculate the WACC, but not the asset beta under the accounting and holistic balance sheets. The most common mistake for part i) was to use the equity beta given in the question instead of calculating an asset beta.
@@ -180,7 +158,27 @@ Calculate how much equity capital is needed by XYZ Company to maintain the same 
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-excel.xlsx), tab *RPIRM-Fall24-Q3Ans*.
+From the SOA's solutions workbook, tab *RPIRM-Fall24-Q3Ans*:
+
+e) Calculate how much equity capital is needed by XYZ Company to maintain the same equity beta if the plan no longer invests in equities.
+
+Equity = (β(Pension Assets) x Pension Assets + β(Corporate Assets) x Corporate Assets – β(Debt) x Debt – β(Pension Liability) x Pension Liability) / β(Equity)
+
+If Pension Assets, Assets, Debt, Pension Liability, β(Corporate Assets), β(Equity and β(Debt) stay fixed:
+
+ΔEquity = Pension Assets x (Δβ(Pension Assets) / β(Equity) – Δβ(Pension liab.) / β(Equity) x (Pension Liab./Pension Assets))
+
+ΔEquity = Pension Assets x Δβ(Pension Assets) / β(Equity)
+
+=1,800 x (0%-60%) / 1.5
+
+-720
+
+Equity needed = Equity initial + ΔEquity
+
+= 2,200 - 720
+
+1480
 
 ### Examiner Report
 

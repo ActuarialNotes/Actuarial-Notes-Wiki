@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9a0556356872955e3e1f5fa2e8eab8ab154b59af8e9657a3f9d6197d44814dd5
+  content_hash: sha256:807368743185f37a946d5d3b094e267885feac931a794ba7a8ec0d629c91625f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,7 +40,19 @@ iii. Describe how each "building block" under the GMA compares to the Canadian A
 
 ### Explanation
 
-The SOA's model solution is in [its workbook](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-excel.xlsx), tab *GH VRC Fall 24 #6 SOLUTION*.
+(i) The CSM represents the unearned profit from a group of insurance contracts. At contract inception, if the FCF including all cash flows of the contract (i.e., including acquisition expenses and all premiums) is less than zero, the CSM is established to offset that negative amount so there is no front-ending of profit. The CSM is then released into income as insurance contract services are provided.
+
+(ii) Three building blocks:
+
+- The estimated future cash flows laying within the boundary of the contract, based on the "expected value (i.e., the probability-weighted mean) of the full range of possible outcomes" and reflecting "conditions existing at the measurement date" (that is, there is no lock-in of assumptions).
+- The impact of discounting for the time value of money.
+- Risk adjustment to reflect "the compensation that the entity requires for bearing the uncertainty about the amount and timing of the cash flows".
+
+(iii) General Measurement Approach (GMA) vs CALM:
+
+- Present value of future cash flows: Conceptually, this is similar to the current CIA liability PfADs. Projected cashflows may be different under IFRS17 due to level of aggregation, contract boundary, and the concept of probability weighted cashflows.
+- Risk adjustment for non-financial risk: Conceptually, this is similar to current CIA PfADs for non-economic risk. Under IFRS17 there are no asset related MfADs, such as asset default, investment expenses, or reinvestment risk (C3). Diversification of risks may be viewed differently.
+- Contractual service margin (CSM): CSM is a new concept versus current CIA standards, which allow front-ending of profit at issue.
 
 ### Examiner Report
 

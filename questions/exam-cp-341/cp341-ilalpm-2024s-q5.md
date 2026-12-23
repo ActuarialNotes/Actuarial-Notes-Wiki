@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d7a0b491fc640ce93b0454854f8612024fc7c335a95bdc0d6f3c702b91451855
+  content_hash: sha256:2e3858db658ebb6ba3896577fe9fa3797195b755ccfc17bb4261a1ae13455bc8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ ONA Life specializes in long term care insurance, individual annuities, and the 
 
 The partners at DNS, a small legal firm, wish to continue offering a pension benefit but would like to know more about converting it to a group annuity. They have asked ONA Life to develop a proposal to understand the process.
 
-*Part (c) is no longer on this exam and left out.*
+*Part (c) is left out: we didn't find it in this exam's learning outcomes.*
 
 ## Part a
 

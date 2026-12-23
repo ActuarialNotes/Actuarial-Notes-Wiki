@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3f9409cc67a8fd42ac595f406b7bc3181260e8409a0490cabb217edb5b936bb8
+  content_hash: sha256:c7daa40e60e1cf6badc84c7544c2347dc78c2e7848f5889d1c2668ab45782e66
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,6 +43,8 @@ You decide to use your analytic approximation with an assumption that the probab
 - The target variable, number of defaults in the portfolio, is redefined from Dn to Dn\*=Dn/N , which is the proportion of defaults in the portfolio.
 
 ### Examiner Report
+
+This question tests the candidates understanding of one-factor Guassian Vasicek limit loss models.
 
 Candidates performed below average on this part. Candidates that identified and briefly described each of the points mentioned below received full credit. Most candidates received some credit for describing only the first and second bullets.
 

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d5d9de86eca69c73bd6ab72c978a31eb0a6fd1d635dfe5a72e8ab0bf7a4c95f7
+  content_hash: sha256:79592a8f0ecbabf5c2afecb26c4ac7f97ca6602c136dc64055143893f6fdba77
   sources: []
   open_findings: 0
   open_critical: 0
@@ -51,6 +51,8 @@ Using implied volatilities relates to the fact that two models that are well cal
 (iii) Historical volatility yields stable estimates over time. However would not reflect any forward-looking market expectations.
 
 ### Examiner Report
+
+The majority of candidates performed poorly on this question. Many candidates either did not attempt the question, or only attempted a limited part of the question.
 
 Most candidates answered this part adequately. Candidates were generally able to explain the differences and considerations between the three different approaches for calibrating the instantaneous variance process. No credit was awarded for only providing definitions.
 

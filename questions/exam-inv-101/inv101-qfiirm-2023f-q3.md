@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a2e5ce212bf5cab631b93950afec26aeef2c1fda42d5c0b735bdd957bdd96d76
+  content_hash: sha256:6d2312ccab87665fc6c1654165b6898054da4f132af80acc8e1d22c1866e23f5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -52,5 +52,7 @@ The loss distribution of the portfolio can be computed via
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfiirm-2023f-q3-8.png)
 
 ### Examiner Report
+
+Commentary is listed underneath each question component.
 
 This question tests candidates' understanding of computing the loss distribution for an independent credit portfolio and the resulting VaR. Overall, candidates performed well in this question. Some candidates applied the normal approximation to compute the VaR, and no credits were given to such an approach.

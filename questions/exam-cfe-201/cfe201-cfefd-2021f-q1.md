@@ -17,14 +17,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1f46f080a714ce23fed625e763136e2a1c326cb4eb71c8746e1188c7db826fa0
+  content_hash: sha256:314a4b81b41e80d238869d81f248c2edaab9078384b57980d54c42f112734404
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cfe-201/cfe201-cfefd-2021f-q1.md
 ---
 
-(9 5 points) You work for Company X, a major U.S. medical device manufacturing company. Company X is considering entering a new market in Country Y, a developing country with a large population. Country Y has had fast but unstable economic growth and overall costs have been increasing in recent years. Country Y's local currency is Tatl. There are two possibilities you have been asked to consider:
+You work for Company X, a major U.S. medical device manufacturing company. Company X is considering entering a new market in Country Y, a developing country with a large population. Country Y has had fast but unstable economic growth and overall costs have been increasing in recent years. Country Y's local currency is Tatl. There are two possibilities you have been asked to consider:
 
 1. Fall 2021 Continued
 
@@ -58,7 +58,7 @@ Company X Current Financials:
 | Cash | \$100,000 | Debt | \$300,000 | Debt | 5% |
 | Other Assets | \$500,000 | Equity | \$300,000 | Equity | 12% |
 
-*Parts (c), (d), (e) are no longer on this exam and left out.*
+*Parts (c), (d), (e) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part a (3 points)
 

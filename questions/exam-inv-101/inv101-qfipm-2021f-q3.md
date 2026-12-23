@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:be6900aeae0fc98e559e3c35a0024dfe4411cb1b5d6d8f8d7a5dbe2ba13dac8d
+  content_hash: sha256:64b04b4874e643a2723ccb1f4cff59aaa54aa2ef40b12db455996792e82ce1ed
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,8 @@ You have been tasked with modelling the defaults for two bonds in an investment 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q3-5.png)
 
 ### Examiner Report
+
+This question tests the candidate's understanding of performance evaluation, as well as the fundamentals underlying benchmarks.
 
 Candidates performed as expected on this section. A handful of candidates confused covariance matrix with a correlation matrix and did not derive the variances of $y_{1}$ and $y_{2}$.
 

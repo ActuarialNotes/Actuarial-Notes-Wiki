@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:46002850b08d07b87633a7d82414792ecd9043baf17975f8db38e5ce0ad82e88
+  content_hash: sha256:fb60d6e022391c7c943bfd533a2a008045d829e4f5048e133e63f529f47cd9b8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -129,6 +129,8 @@ Step 4: For the amount capitalized in 2023, calculate the amount amortized in 20
 Step 5: The total amount of DAC Tax amortization in 2023 is the sum of Steps 2 and 4: 92 + 45.08 = 137.08.
 
 ### Examiner Report
+
+This question tested the candidates' knowledge of U.S. GAAP and Tax issues.
 
 Candidates generally did not demonstrate knowledge that part (i) is about GAAP DAC and part (ii) is about Tax DAC. These are two separate concepts and are governed by different principles.
 

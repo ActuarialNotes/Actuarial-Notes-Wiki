@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3da5ac3cf592663e89726a771e3d334d6dfe67b21c87d6697614fcd8d4cb6932
+  content_hash: sha256:a4d6095318ab7fd5c1623e8d9ab559594669d9006b8ba945a15493832c58c3c4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -31,6 +31,8 @@ verification:
 **Each question should be answered independently.**
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2024/fall/case-study/cfefd.pdf)
+
+You are assisting Karen Stat, an actuary at Star InsurTech (SIT), with risk and performance analyses (Case Study section 9).
 
 ## Part a (2 points)
 

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:32e894f8a277cad14475086f4d29bd594a0a72157b055a84928aecd2c0e12ef2
+  content_hash: sha256:5bee2ca6016ced89c0e01eba9590b9b21a560346dd82df3420437fa4b32fb26a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,8 @@ Describe:
 Fund of funds is a fund that invests in a number of underlying hedge funds. Typically invest in 10-30 hedge funds thus more diversified, but also more expensive because it has to pay two layers of fees.
 
 ### Examiner Report
+
+This question tests candidate's understanding on different hedge fund types, the potential concern for survivorship bias, and Sharpe ratio calculation and limitations. Overall, candidates performed below average on this question.
 
 The candidates performed below average on this part. Some candidates were able to describe the key features of the two hedge fund types. Many candidates were able to explain what survivorship bias is, but only a few candidates were able to identify the potential concern of survivorship bias in these two hedge fund types.
 

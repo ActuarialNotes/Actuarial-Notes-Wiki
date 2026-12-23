@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6cea7ba90ba662c361cbfb07ed361de789e97a44a2f376fb9afcf867cfbd2a91
+  content_hash: sha256:45f53a47bc7295d6d1d6fdd9af1208225e503309d84451a01f47fecb99ccb606
   sources: []
   open_findings: 0
   open_critical: 0
@@ -70,6 +70,8 @@ Beta-HF = -2.33
 Note Excel goal-seek may have been used to solve for the final value as well for full credit.
 
 ### Examiner Report
+
+This question tested candidates' understanding of hedge fund characteristics and strategies. Generally, candidates performed below average for this question, primarily due to not attempting the question and not providing sufficient details to earn full credit.
 
 Candidates performed poorly on this section. Some candidates were able to correctly calculate the beta and earn full credit. Several candidates either left the question blank or provided the total return instead of the beta of the fund.
 

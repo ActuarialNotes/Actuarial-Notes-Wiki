@@ -283,8 +283,7 @@
    "IBNR"
   ],
   "code": "3g",
-  "difficulty": "hard",
-  "skip": "conversion fault: the solutions under parts (a)-(c) are those of Spring 2021 question 14 (on-level factors, expected method, Cape Cod), not of this question; only (d) matches. Tags are for the question as asked; keep them if (a)-(c) are repaired"
+  "difficulty": "hard"
  },
  "gi101-girr-2021f-q11": {
   "topic": "Frequency-Severity Method",
@@ -1129,5 +1128,21 @@
   ],
   "code": "3g",
   "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q2": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Benktander Method"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021f-q6-2": {
+  "topic": "Expected Claims Method",
+  "concepts": [],
+  "code": "3g",
+  "difficulty": "medium",
+  "skip": "Spring 2021 question 14 printed again under this title; it is in the bank as gi101-girr-2021s-q14"
  }
 }

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:66328d0a50c025aa561653edd9db295664effb7e8b5fd6ed9b5db09879c4091c
+  content_hash: sha256:961bb6f7c14bdc46e614476f80bcec19ca0ecc5b9629a31f292965eaebabd681
   sources: []
   open_findings: 0
   open_critical: 0
@@ -110,10 +110,6 @@ Calculate the investment income tax on these three blocks of policies as of Dece
 
 ### Explanation
 
-Calculate the investment income tax on these three blocks of policies as of December 31, 2020. State any assumptions and show your work. Commentary on Question:
-
-Successful candidates were able to use the information from above to calculate the components of the Investment Income Tax correctly. Marks were given for successfully calculating Life Investment Income, Experience Rating Refund, Canadian life investment losses carried forward if applicable, and the final investment income tax.
-
 - The model solution has been broken down into 3 distinct steps: Life investment income, experience rating refund, and Canadian life investment losses carried forward which must be applied to all three lines of business (UL Policy, Group Life Policy, and 10-year Term). Once all 3 steps are calculated the Tax of the three lines of business are summed:
 - Step 1: Calculation of the Life Investment Income
 
@@ -197,3 +193,7 @@ Experience rating refund reserve adjustment: Calculated in Step 2 Amounts report
 **Total Investment Tax**
 
 = Sum of the Investment Income Tax of UL Policy, Group Life Policy, and 10-year term
+
+### Examiner Report
+
+Successful candidates were able to use the information from above to calculate the components of the Investment Income Tax correctly. Marks were given for successfully calculating Life Investment Income, Experience Rating Refund, Canadian life investment losses carried forward if applicable, and the final investment income tax.

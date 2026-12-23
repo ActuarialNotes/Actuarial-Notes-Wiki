@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bd76ee5699f014e285f95b77fe84b2f9200d86f11be1e3892619078cfc5265cf
+  content_hash: sha256:1be47b859221e336de7028dee372b4c18a8d1dc235b324f546632570f852f908
   sources: []
   open_findings: 0
   open_critical: 0
@@ -49,16 +49,6 @@ Explain whether the variable fee approach (VFA) can be used as the measurement a
 
 ### Explanation
 
-(iii)
-
-(i) No
-
-There is no direct participation in underlying investments for this product
-
-(ii) Yes, if the payment is based on underlying pool of investments participated by the policyholders with DPF involved.
-
-Candidates answered No with validated explanation (ex. no clear information if the payment is fixed or varied with market movement with DPF involved) also received full credits.
-
 (iii) Yes
 
 The product meets all three VFA criteria
@@ -66,10 +56,6 @@ The product meets all three VFA criteria
 1. The contractual terms specify that the policyholder participates in a share of a clearly identified pool of underlying items
 
 2. The entity expects to pay to the policyholder an amount equal to a substantial share of the fair value returns from the underlying items 3 The entity expects a substantial proportion of any change in the amounts to be paid to the policyholder to vary with the change in fair value of the underlying item
-
-(iv) No
-
-Reinsurance contracts never use VFA under IFRS 17. The general measurement model or Premium Allocation Approach are used for reinsurance contracts.
 
 ### Examiner Report
 

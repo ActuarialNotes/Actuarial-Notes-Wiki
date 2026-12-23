@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4759724e7ee93092f48380cd83fff9d0e6435fa2c0ce8e82aad8a34082ddeb59
+  content_hash: sha256:ccfd144024013231c5e408847a0b286faf4a543213c38b88e2bde4826ec32714
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,10 +36,6 @@ Describe how capital for insurance risk should be addressed in the following:
 ### Explanation
 
 (i) Insurance risk is calculated under the U.S. RBC framework within the C-2 component. It is a formulaic approach, where different formulas are utilized for P&C, health, and life insurance companies. For insurance risk, a factor is multiplied by the net amount at risk and summed, with a covariance adjustment, across different RBC components.
-
-(ii) Capital for insurance risk in Canada is part of both available capital and the Surplus Allowance. Within the Surplus Allowance, provisions for adverse deviations also account for insurance risk within the total liability. Components related to insurance risk can also be approximated with shocks in assumptions like mortality and lapse for one year.
-
-(iii) In the European Union, insurance risk is addressed via a stress approach. The stresses follow a dynamic approach using the IAIG's current balance sheet pre-stress and the IAIG's balance sheet post-stress; changes in net asset value under the stresses are then used as a proxy for changes in capital resources.
 
 ### Examiner Report
 

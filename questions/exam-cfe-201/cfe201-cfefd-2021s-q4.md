@@ -11,13 +11,13 @@ session: Spring
 wiki_link:
   - Concepts/Capital+Budgeting
   - Concepts/Mergers+and+Acquisitions
-points: 4
+points: 5
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3898bd0bcc6a45798ecfe08623f41ded845c366e161155b5bd078ac57d661997
+  content_hash: sha256:4d066d63042f9f872cb52ff4900d080b003b6e8f7b8295754c4c6589c894cfc8
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,9 @@ verification:
 
 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
 
-*Parts (c), (d), (f) are no longer on this exam and left out.*
+Blue Jay Tire (BJT) is considering the two options for its product expansion project (Case Study Section 3.4). You are an analyst at BJT.
+
+*Parts (c), (d), (f) are left out: we didn't find them in this exam's learning outcomes.*
 
 ## Part a (2 points)
 
@@ -138,11 +140,11 @@ Option value = -2.97 - -8.76 = \$5.79M
 
 So the option to scale back the plant has value but not enough to make the NPV of buying the TNT plant positive
 
-## Part e
+## Part e (1 point)
 
 "This is all too complicated," states BJT's Head of Sales. "There are so many factors and assumptions that we are just fooling ourselves. We should use a simple rule-of-thumb to compare our alternatives," he suggests.
 
-(2 1points) Using your information from part (a)
+Using your information from part (a)
 
 (i) Calculate the highest hurdle rate that would allow BJT to accept the expansion project under the alternative to buy TNT. Show your work.
 
@@ -151,14 +153,6 @@ So the option to scale back the plant has value but not enough to make the NPV o
 (iii) Recommend which alternative Blue Jay Tire should select based on the above rules of thumb. Justify your recommendation.
 
 ### Explanation
-
-Using your information from part (a)
-
-(i)
-
-(ii)
-
-(iii)
 
 (i)
 

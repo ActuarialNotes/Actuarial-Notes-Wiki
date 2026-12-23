@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0b1ca4f25c645a41e3a65ff93a3811b25712f6aacf13cceccb50f459e3b48999
+  content_hash: sha256:fc5411995d60a287c80ae74911f33409528cc587dc0f98e5a82dd8829487b556
   sources: []
   open_findings: 0
   open_critical: 0
@@ -62,6 +62,8 @@ At that time, he would like to maintain the US dollar duration of the portfolio 
 ![As the SOA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/inv101-qfipm-2021f-q2-2.png)
 
 ### Examiner Report
+
+This question tests the understanding of constructing a bond portfolio along with its associated risks. Candidates are reminded to always show their working, especially when asked to calculate, in order to receive partial credit. Overall, candidates performed below average on this question.
 
 Candidates performed as expected on this question. Some candidates did not use the correct direction for the currency conversion to USD, and many candidates did not consider the foreign country betas. Another common mistake was not dividing duration by 100, which showed a fundamental misunderstanding of the dollar duration measure.
 

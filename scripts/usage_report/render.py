@@ -395,6 +395,8 @@ def rolling_kpis(F: dict) -> str:
             delta = f'<em class="down">▼ {before - now}</em>'
         else:
             delta = '<em class="flat">same</em>'
+        if now == 1:  # "1 account practised", "1 new account", "1 person engaged"
+            label = label.replace("accounts", "account").replace("people", "person")
         cells.append(f'<div class="kpi"><b>{n(now)}</b><span>{label}</span>'
                      f'<span class="delta">{delta} <i>from {n(before)}</i></span></div>')
     span = ""

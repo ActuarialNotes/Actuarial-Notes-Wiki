@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:caecea83aa6ec824c71bda9c15d2758b5f96dc5226f66e272f02e20077b11885
+  content_hash: sha256:f415f973e2c73a11a57c0904c6184099bd45fdde04f00e6591b98d4daf5357b3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 5 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-ghfv-case-study.pdf)
+The SOA has taken this sitting's case study off its site.
 
 You are an actuarial consultant hired by Living Daylights to prepare the sources of earnings (SOE) analysis.
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:600027240555380c88b96d80c3343d949c462d8dd9f4d94ffe497da86a897cc6
+  content_hash: sha256:8af6fa3504e1cd53e785f142ca21b66c841a3779a79d94631ba7ae7db102775f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 6 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfefd-case-study.pdf)
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
 Snappy (Case Study Section 7) has a block of simple non-participating whole life policies that contains significant mortality and interest rate risks. As the valuation actuary at Snappy, you use an old spreadsheet-based software for the insurance liability valuation, which runs slowly for large quantities of data. The model assumptions contain multiple dimensions and interdependencies.
 

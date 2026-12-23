@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2e14572f5f4fde3ebbe122b218847cb3936ff05c11f8bcb36693dc619f8e789e
+  content_hash: sha256:645d5144c9cbd3f5c6af902954bb1cf56ab2181aeae92e9625842ce87e2e484c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
 *Parts (a), (b), (c), (d), (e), (f) are no longer on this exam and left out.*
 

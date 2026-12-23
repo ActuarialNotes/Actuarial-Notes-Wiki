@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a39bd5443f752ca2b61796a343fb7b9a4a00f7500386af1049a2dbb6dffaab3d
+  content_hash: sha256:ce9934dd7e414660ceb17fadd268c463fa9c1e1b155c0dabef802ea2c3150b2e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 You are a long-term disability (LTD) reserving actuary for Thunderball Corporation.
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-ghfv-case-study.pdf)
+The SOA has taken this sitting's case study off its site.
 
 ## Part a (2 points)
 

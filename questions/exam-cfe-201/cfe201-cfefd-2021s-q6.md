@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:07bb16c9ce36bf8254fbd30ccbd190fc09d1d0e5d674c8635ff68b58d4bf5bdf
+  content_hash: sha256:051a3f8a247ef1994183a192525979f83e294721b72f53dd93e05239c9444cca
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ verification:
 
 **Each question should be answered independently.**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfefd-case-study.pdf)
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
 (9 7 points) A global pandemic has caused many countries to declare a temporary state of emergency, forcing employees to work from home, some businesses to shut down while people practice physical distancing, and major delays of global imports at borders. No country is considered safe from the impacts of the pandemic.
 

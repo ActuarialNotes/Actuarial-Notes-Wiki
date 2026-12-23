@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3b1dc9cda0c31ed7bdde6089849dffae3702e39a6dbf47f42482e6dc9f82dc99
+  content_hash: sha256:b599eede7559d5e6f4b77cb30cafb235c643fa12a4f9688b62adae5e079efe67
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 4 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfefd-case-study.pdf)
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
 You are an analyst working for Kitty Dunn, Chief Accounting Officer at Frenz (Case Study section 4). Frenz created a subsidiary called Ishmael Roasters at the end of 2019, a coffee house chain in the country of Mobia, with the plan to allow local operations to develop without interference. You have been tasked with incorporating and translating Ishmael's financials into the Frenz financial statements.
 

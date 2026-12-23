@@ -17,14 +17,16 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:236330045f8c716153f248f74662da00c1ca513aad43d9b15deeb167a5b90558
+  content_hash: sha256:5afe6f9cac409b15932d41781ea4ad21a43fa85e3413a39cefd24807acd8ba06
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2021s-q1.md
 ---
 
-Case Study Spring 2021 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/spring/exams/spring-2021-exam-cfesdm-case-study.pdf)
+Case Study Spring 2021
+
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-fall-cp-311-case-study.pdf) covers the same companies, but its figures may differ.
 
 Information on Blue Jay Air can be found in Section 2 of the case study.
 

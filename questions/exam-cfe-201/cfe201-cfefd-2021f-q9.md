@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9dfb109b3f869877533cd4ef13d3aeb4037737a9f2922876427cc8ac76a7f6f6
+  content_hash: sha256:61277aa95623b116c28334a2d0da9df9c9955eb589664b0f3eaf1903e45a0e2f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 **Question 9 pertains to the Case Study.**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfefd-case-study.pdf)
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-fall-cfe-201-case-study.pdf) covers the same companies, but its figures may differ.
 
 Information on Frenz Corporation can be found in Section 4 of the Case Study.
 

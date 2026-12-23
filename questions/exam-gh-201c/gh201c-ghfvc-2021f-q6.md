@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:678e08aa1dc3358745aa0b7ad5e843a92404a293fd1265de20debd32632cbfdd
+  content_hash: sha256:fbfa16a648fcae35d1da82e9b63ba855171cbfb742acfad4b888414c81fe3e7c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ verification:
 
 **Question 6 pertains to the Case Study**
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-ghfvcc-case-study.pdf)
+The SOA has taken this sitting's case study off its site.
 
 ABC is a company located in British Columbia (BC) and offers a supplemental medical plan for its employees on a self-insured basis. Its plan is administered by Living Daylights.
 

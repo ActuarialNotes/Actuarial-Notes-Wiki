@@ -18,14 +18,16 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2df33e5c459ef16dc33c8679dc9727044528d63f3f2b16d79e3bb7ef4c7aeabe
+  content_hash: sha256:9fd268ec4489e5a9653f023a3d72708e600271a616c6427df222b2906593e0a4
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-cp-311/cp311-cfesdm-2020f-q6.md
 ---
 
-Case Study Fall 2020 [The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2020/fall/exams/edu-2020-fall-cfesdm-exam-case-study.pdf)
+Case Study Fall 2020
+
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-fall-cp-311-case-study.pdf) covers the same companies, but its figures may differ.
 
 ## Part a (1 point)
 

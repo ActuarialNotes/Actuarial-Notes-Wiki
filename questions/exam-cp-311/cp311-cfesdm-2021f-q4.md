@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e271d6a5623e280138bd60491df4888f7fda955c1aa1663f1874afaaab930c3a
+  content_hash: sha256:b36af616e4284ae8ed8d1ee035b9277cfd3e2778029eb1a4524f32a064b1993e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ verification:
 
 Case Study Fall 2021:
 
-[The SOA's case study for this sitting](https://www.soa.org/globalassets/assets/files/edu/2021/fall/exams/fall-2021-exam-cfesdm-case-study.pdf)
+The SOA has taken this sitting's case study off its site. Its [current one](https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-fall-cp-311-case-study.pdf) covers the same companies, but its figures may differ.
 
 Information on Darwin Life Insurance Company (Darwin) can be found in Section 7 of the Case Study.
 

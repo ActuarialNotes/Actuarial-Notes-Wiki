@@ -74,6 +74,7 @@ EXAM_PAGE_BY_BANK = {
     "exam-6c": "Exam 6C (CAS).md",
     "exam-6u": "Exam 6U (CAS).md",
     "exam-6i": "Exam 6I (CAS).md",
+    "exam-pcpa": "Exam PCPA (CAS).md",
     "exam-7": "Exam 7 (CAS).md",
     "exam-8": "Exam 8 (CAS).md",
     "exam-9": "Exam 9 (CAS).md",

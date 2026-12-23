@@ -78,6 +78,8 @@ export const PRACTICE_EXAM_TYPES: Readonly<Record<string, readonly QuestionType[
   'Exam DISC-IA': MULTIPLE_CHOICE,
   'Exam MAS-I': CAS_MAS_ITEMS,
   'Exam MAS-II': CAS_MAS_ITEMS,
+  // "Multiple choice, multiple select, fill in the blank, enhanced matching".
+  'Exam PCPA': CAS_MAS_ITEMS,
   'Exam 5': CAS_UPPER_ITEMS,
   'Exam 6C': CAS_UPPER_ITEMS,
   'Exam 6U': CAS_UPPER_ITEMS,

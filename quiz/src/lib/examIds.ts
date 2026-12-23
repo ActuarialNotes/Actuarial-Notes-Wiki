@@ -45,6 +45,9 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   'Exam DISC-RM': 'CAS-RM',
   'Exam DISC-IA': 'CAS-IA',
   'Exam 5': 'CAS-5',
+  // The CAS publishes no PCPA questions: its bank is other exams' questions on
+  // its concepts (lib/sharedQuestions.ts) and the vault's own (`pcpa-an-001`, …).
+  'Exam PCPA': 'CAS-PCPA',
   // Exam 6 is sat in regional variants that share the `CAS-6` progress key,
   // and three of them have banks: the international one (the CAS's
   // sample questions, `cas6i-sample-*`), the U.S. one (the CAS's 2012–2019 Exam 6-US

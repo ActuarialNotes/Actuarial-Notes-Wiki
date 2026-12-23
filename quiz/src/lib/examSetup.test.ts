@@ -26,8 +26,7 @@ const NO_PAPER = new Set(['PA', 'ATPA'])
 /** No time per question or point on file: a quiz on these has no timer rather than an invented one. */
 const NO_PACE = new Set(['Exam 6C', 'Exam 7', 'Exam 8', 'Exam 9'])
 
-/** Every exam past development with a bank. One with none has nothing to serve yet, and the beta bar fails it
- * (B3, B5): PCPA, in beta since before the bar, until its bank is written. */
+/** Every exam past development with a bank. One with none has nothing to serve yet, and the beta bar fails it (B3, B5). */
 const served = exams
   .filter(e => e.status !== 'development' && e.bank !== null)
   .map(e => ({ ...e, label: bankLabelFor({ examId: e.exam_id }) ?? EXAM_ID_TO_LABEL[e.progress_key] ?? '' }))

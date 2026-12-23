@@ -85,6 +85,7 @@ EXAM_LABEL_BY_DIR = {
     "exam-6c": "Exam 6C",
     "exam-6u": "Exam 6U",
     "exam-6i": "Exam 6I",
+    "exam-pcpa": "Exam PCPA",
     "exam-7": "Exam 7",
     "exam-8": "Exam 8",
     "exam-9": "Exam 9",

@@ -186,7 +186,7 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
     expect(mirror.EMAIL_BANK_LABELS).toEqual(EMAIL_BANK_LABELS)
     expect(mirror.MAX_QUIZ_LINK_CONCEPTS).toBe(MAX_QUIZ_LINK_CONCEPTS)
     const lists = [['Bayes Theorem', 'bayes theorem', 'A, B', ''], [], ['Price']]
-    for (const key of [...Object.keys(EMAIL_BANK_LABELS), 'CAS-PCPA']) {
+    for (const key of [...Object.keys(EMAIL_BANK_LABELS), 'PAF']) {
       for (const list of lists) expect(mirror.planQuizPath(key, list)).toBe(planQuizPath(key, list))
     }
   })

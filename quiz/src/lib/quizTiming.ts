@@ -56,6 +56,9 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   // The CAS has released no 6I paper. Its 4 hours are the content outline's,
   // and the points and questions are the CAS's own 6I Sample Exam's.
   'Exam 6I': { minutes: 240, per: 'point', units: 58, questions: 26 },
+  // PCPA's exam, the first of its two parts: 2 hours, 40 questions (its outline,
+  // transcribed in `data/examSittingDetails.ts`).
+  'Exam PCPA': { minutes: 120, per: 'question', units: 40 },
   // The DISCs have no format guide; CAS's DISC page (transcribed in
   // `data/examSittingDetails.ts`): "100 minutes to complete 75
   // application-based multiple-choice questions" — each of the three alike.

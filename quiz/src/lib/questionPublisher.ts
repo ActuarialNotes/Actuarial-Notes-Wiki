@@ -55,6 +55,7 @@ export const EXAM_BODIES: Readonly<Record<string, PaperBody>> = {
   'CAS-RM': 'CAS',
   'CAS-IA': 'CAS',
   'CAS-5': 'CAS',
+  'CAS-PCPA': 'CAS',
   'CAS-6': 'CAS',
   'CAS-7': 'CAS',
   'CAS-8': 'CAS',

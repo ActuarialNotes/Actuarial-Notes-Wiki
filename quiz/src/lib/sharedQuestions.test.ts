@@ -6,8 +6,8 @@ import { filterQuestions } from './parser'
 import { parseAllQuestions } from './questionParser'
 import { emptyFacets, matchesFacets } from './questionFilters'
 import { hasQuestionPage } from './seoQuestions'
-import { bankLabelFor } from './examIds'
-import { isSyllabusPage, parseExamSyllabus } from './wikiParser'
+import { isSyllabusPage } from './wikiParser'
+import bundled from 'virtual:questions-content'
 import { objectiveKey } from './parser'
 import { sharedCopies, sharedId, sourceQuestionId, type SharedList } from './sharedQuestions'
 
@@ -79,24 +79,23 @@ describe('a question shared with a second exam', () => {
 
 describe('the reviewed list', () => {
   const list = shared.exams as SharedList
-  const ids = new Map<string, string>()
-  for (const dir of readdirSync(path.join(ROOT, 'questions'))) {
-    for (const name of readdirSync(path.join(ROOT, 'questions', dir))) if (name.endsWith('.md')) ids.set(name.slice(0, -3), path.join(ROOT, 'questions', dir, name))
-  }
-  const syllabi = readdirSync(ROOT).filter(isSyllabusPage)
-    .map(name => parseExamSyllabus(readFileSync(path.join(ROOT, name), 'utf8'), name))
+  const bank = new Map(parseAllQuestions(bundled).map(q => [q.id, q]))
+  const pages = new Set(readdirSync(path.join(ROOT, 'Concepts')))
+  const files = readdirSync(ROOT).filter(isSyllabusPage)
 
   it.each(Object.keys(list))('%s: every question exists and lands on the exam\'s syllabus', exam => {
-    const syllabus = syllabi.find(s => bankLabelFor(s) === exam)
-    expect(syllabus, `no syllabus page for ${exam}`).toBeDefined()
-    const text = readFileSync(path.join(ROOT, `${syllabus!.fileName}`.replace(/(\.md)?$/, '.md')), 'utf8').toLowerCase()
+    const file = files.find(name => name.startsWith(`${exam} (`))
+    expect(file, `no syllabus page for ${exam}`).toBeDefined()
+    const text = readFileSync(path.join(ROOT, file!), 'utf8')
     const objectives = new Set([...text.matchAll(/^> \[!example\][-+]? *(.+)$/gm)].map(m => objectiveKey(m[1]!.replace(/\{.*?\}/g, ''))))
     for (const [id, entry] of Object.entries(list[exam]!)) {
-      expect(ids.has(id), id).toBe(true)
-      expect(readFileSync(ids.get(id)!, 'utf8'), id).not.toMatch(new RegExp(`^exam: "?${exam}"?$`, 'm'))
+      const q = bank.get(id)
+      expect(q, id).toBeDefined()
+      expect(q!.exam, id).not.toBe(exam)
+      expect(q!.off_syllabus, id).toBeFalsy()
       expect(entry.concepts.length, id).toBeGreaterThan(0)
       expect([...objectives], id).toContain(objectiveKey(entry.objective))
-      for (const c of entry.concepts) expect(ids.size && readdirSync(path.join(ROOT, 'Concepts')).includes(`${c}.md`), `${id}: ${c}`).toBe(true)
+      for (const c of entry.concepts) expect(pages.has(`${c}.md`) && text.includes(`[[${c}`), `${id}: ${c} is no concept of the page`).toBe(true)
     }
   })
 

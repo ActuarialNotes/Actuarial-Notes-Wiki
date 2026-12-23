@@ -150,6 +150,7 @@ const EMAIL_BANK_LABELS: Record<string, string> = {
   'CAS-RM': 'Exam DISC-RM',
   'CAS-IA': 'Exam DISC-IA',
   'CAS-5': 'Exam 5',
+  'CAS-PCPA': 'Exam PCPA',
   'CAS-6': 'Exam 6C',
   'CAS-7': 'Exam 7',
   'CAS-8': 'Exam 8',

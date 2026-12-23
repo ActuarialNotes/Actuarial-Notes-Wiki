@@ -88,6 +88,7 @@ counted in one line, never failed.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -306,6 +307,18 @@ def bank_label(exam: dict) -> str:
     return f"Exam {exam['exam_id']}"
 
 
+@functools.cache
+def question_paths() -> dict[str, Path]:
+    """Every question's file by its `id:`, which an older file's name doesn't always repeat."""
+    out: dict[str, Path] = {}
+    for path in sorted((REPO_ROOT / "questions").glob("*/*.md")):
+        with path.open(encoding="utf-8") as f:
+            head = f.read(400)
+        if m := re.search(r'^id:\s*"?([^"\n]+)', head, re.M):
+            out[m.group(1).strip()] = path
+    return out
+
+
 def shared_bank(exam: dict) -> tuple[Counter, list[str]]:
     """What other exams' questions add to this one (scripts/shared_questions.json, D54):
     concept counts, and the paths of the questions served."""
@@ -313,11 +326,11 @@ def shared_bank(exam: dict) -> tuple[Counter, list[str]]:
     counts: Counter = Counter()
     paths: list[str] = []
     for qid, entry in entries.items():
-        found = sorted((REPO_ROOT / "questions").glob(f"*/{qid}.md"))
-        if not found or COV.question_concepts(found[0]) is None:
+        path = question_paths().get(qid)
+        if path is None or COV.question_concepts(path) is None:
             continue
         counts.update({c.lower() for c in entry["concepts"]})
-        paths.append(str(found[0].relative_to(REPO_ROOT)))
+        paths.append(str(path.relative_to(REPO_ROOT)))
     return counts, paths
 
 

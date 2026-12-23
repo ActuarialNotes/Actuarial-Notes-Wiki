@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import unittest
+from collections import Counter
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -188,7 +189,8 @@ class AssessBetaTest(unittest.TestCase):
         return pr.assess_beta(dict(vl.exam_for_id(key, self.catalog), **over), self.vault, self.tables, self.record)
 
     def test_an_exam_with_no_bank_fails_depth_and_bank(self):
-        r = self.assess("gi-101", bank=None)
+        with mock.patch.object(pr, "shared_bank", return_value=(Counter(), [])):
+            r = self.assess("gi-101", bank=None)
         self.assertTrue(r["failing"]["depth"] and r["failing"]["bank"])
         self.assertEqual(r["questions_needed"], pr.BETA_QUESTIONS * r["concepts"])
 

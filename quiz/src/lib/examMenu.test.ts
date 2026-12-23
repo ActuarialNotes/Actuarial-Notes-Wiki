@@ -40,7 +40,7 @@ describe('examQuizTopic', () => {
 
   it('has none for an exam with no bank', () => {
     expect(examQuizTopic('Exam 6T (CAS)')).toBeUndefined()
-    expect(examQuizTopic('Exam PCPA (CAS)')).toBeUndefined()
+    expect(examQuizTopic('Exam PCPA (CAS)')).toBe('Exam PCPA')
   })
 })
 

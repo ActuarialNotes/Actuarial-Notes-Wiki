@@ -86,7 +86,7 @@ describe('questionExamLabel', () => {
     expect(examPages.length).toBeGreaterThan(0)
   })
 
-  // PCPA and Exam 6T have a syllabus page and no questions yet, so
+  // Exam 6T has a syllabus page and no questions, so
   // only the mapped ones can be checked against the bank.
   const bankedPages = examPages.filter(e => bankLabelFor(e.meta))
 

@@ -1,0 +1,16 @@
+{
+ "q1e": {
+  "source_sha256": "1bbcce3947f4071c6beec010f191d61630b150c172a3567adb2ce00952d3a18a",
+  "reviewed": false,
+  "errors": [
+   "The covariance and the variance are not on the same basis: 0.7248% is the sum of the products of deviations, while 0.0098 is 1.5 times the sum of squared deviations. On one basis, beta is 0.7248 / 0.6530 = 1.11, not 0.74, and the required return is 3.85% + 1.11 × 5.15% = 9.57%, not 7.66%."
+  ]
+ },
+ "q4d": {
+  "source_sha256": "725449f84326fd032a71c9988e025f2978c0e45e1c967c7465c9b0cba949c141",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71%, in part e) is above the 1% used for the EPV."
+  ]
+ }
+}

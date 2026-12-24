@@ -9,6 +9,9 @@
 import { slugForLink } from './conceptMatch'
 import { objectiveKey, type Question } from './parser'
 
+/** How many topics each player draws, so the fewest an exam can be battled on. */
+export const HAND_SIZE = 4
+
 /** How long the players have to draw their hands. */
 export const TOPIC_PICK_MS = 30_000
 

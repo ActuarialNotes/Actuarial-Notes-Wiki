@@ -1,0 +1,1388 @@
+{
+ "gi101-girr-2020f-q15": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE",
+   "Allocated Loss Adjustment Expense",
+   "Reserve"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q1": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Data Quality",
+   "Case Reserves",
+   "Calendar Year"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q5": {
+  "topic": "Expenses",
+  "concepts": [
+   "Expenses",
+   "Expense Provisions",
+   "Trend"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q7": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Cape Cod Method",
+   "Generalized Cape Cod Method",
+   "Berquist-Sherman Method",
+   "Chain Ladder Method"
+  ],
+  "code": "3m",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q9": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "On-Leveling",
+   "Bornhuetter-Ferguson Method",
+   "Generalized Cape Cod Method",
+   "Large Loss"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2020f-q13": {
+  "topic": "Large Loss",
+  "concepts": [
+   "Large Loss",
+   "Severity",
+   "Credibility",
+   "Homogeneity"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2020f-q16": {
+  "topic": "Loss Ratio Method",
+  "concepts": [
+   "Loss Ratio Method",
+   "On-Leveling",
+   "Overall Rate Level Indication",
+   "Trend",
+   "Rate Change"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2020f-q17": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Chain Ladder Method",
+   "Bornhuetter-Ferguson Method"
+  ],
+  "code": "3k",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q19": {
+  "topic": "Berquist-Sherman Method",
+  "concepts": [
+   "Berquist-Sherman Method",
+   "Settlement Rate",
+   "Chain Ladder Method",
+   "Large Loss",
+   "Loss Reserving"
+  ],
+  "code": "3j",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2020f-q20": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend",
+   "Increased Limits"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021s-q1": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Earned Premium",
+   "In-Force",
+   "Parallelogram Method"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021s-q2": {
+  "topic": "Data Diagnostic Analysis",
+  "concepts": [
+   "Data Diagnostic Analysis",
+   "Development Triangle",
+   "Settlement Rate",
+   "Large Loss"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021s-q3": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Frequency",
+   "Unallocated Loss Adjustment Expenses ULAE",
+   "Severity"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021s-q4": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Unallocated Loss Adjustment Expenses ULAE",
+   "Chain Ladder Method",
+   "Loss Reserving"
+  ],
+  "code": "3l",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021s-q9": {
+  "topic": "Berquist-Sherman Method",
+  "concepts": [
+   "Berquist-Sherman Method",
+   "Case Reserves",
+   "Data Diagnostic Analysis",
+   "Chain Ladder Method",
+   "Development Triangle"
+  ],
+  "code": "3i",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021s-q12": {
+  "topic": "Loss Ratio Method",
+  "concepts": [
+   "Loss Ratio Method",
+   "Premium Trend",
+   "Credibility",
+   "Overall Rate Level Indication",
+   "Complement of Credibility"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021s-q14": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Cape Cod Method",
+   "On-Leveling"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021s-q15": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Frequency-Severity Method",
+   "Chain Ladder Method",
+   "Cape Cod Method",
+   "Large Loss"
+  ],
+  "code": "3k",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021s-q16": {
+  "topic": "Large Loss",
+  "concepts": [
+   "Large Loss",
+   "Credibility",
+   "Catastrophe Loss"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021s-q18": {
+  "topic": "Expense Provisions",
+  "concepts": [
+   "Expense Provisions",
+   "Expenses",
+   "Ratemaking"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021s-q19": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Chain Ladder Method",
+   "Range of Indications",
+   "Ultimate Loss",
+   "Loss Reserving"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q1": {
+  "topic": "Written Premium",
+  "concepts": [
+   "Written Premium",
+   "Earned Premium",
+   "Unearned Premium",
+   "On-Leveling"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021f-q2": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Bornhuetter-Ferguson Method",
+   "Pure Premium",
+   "Exposure Base"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q4": {
+  "topic": "Catastrophe Loss",
+  "concepts": [
+   "Catastrophe Loss",
+   "Pure Premium",
+   "Loss Ratio Method",
+   "Expense Provisions",
+   "Rate Change"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q5": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend",
+   "Exposure Trend"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021f-q6": {
+  "topic": "Ultimate Loss",
+  "concepts": [
+   "Ultimate Loss",
+   "Credibility",
+   "Chain Ladder Method",
+   "Bornhuetter-Ferguson Method",
+   "IBNR"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q11": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Frequency",
+   "Severity",
+   "Chain Ladder Method",
+   "IBNR"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021f-q12": {
+  "topic": "Range of Indications",
+  "concepts": [
+   "Range of Indications",
+   "Ultimate Loss",
+   "Berquist-Sherman Method",
+   "Professional Judgment",
+   "Development Triangle"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q15": {
+  "topic": "Pure Premium Method",
+  "concepts": [
+   "Pure Premium Method",
+   "Underwriting Profit",
+   "Profit and Contingency Provision",
+   "Overall Rate Level Indication",
+   "Rate Change"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q16": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Data Diagnostic Analysis",
+   "Pure Premium"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021f-q18": {
+  "topic": "Chain Ladder Method",
+  "concepts": [
+   "Chain Ladder Method",
+   "Tail Factor",
+   "Unallocated Loss Adjustment Expenses ULAE",
+   "Large Loss"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2021f-q20": {
+  "topic": "Expense Provisions",
+  "concepts": [
+   "Expense Provisions",
+   "Expenses",
+   "Ratemaking"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022s-q1": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Written Premium",
+   "Earned Premium",
+   "Parallelogram Method",
+   "Extension of Exposures"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022s-q2": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Data Diagnostic Analysis",
+   "Case Reserves",
+   "Data Quality"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022s-q8": {
+  "topic": "Settlement Rate",
+  "concepts": [
+   "Settlement Rate",
+   "Case Reserves",
+   "Berquist-Sherman Method",
+   "Data Diagnostic Analysis"
+  ],
+  "code": "3i",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022s-q10": {
+  "topic": "Expenses",
+  "concepts": [
+   "Expenses",
+   "Residual Market",
+   "Ratemaking"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022s-q12": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE",
+   "Large Loss"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022s-q15": {
+  "topic": "Generalized Cape Cod Method",
+  "concepts": [
+   "Generalized Cape Cod Method",
+   "Cape Cod Method",
+   "On-Leveling",
+   "Large Loss"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022s-q16": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend",
+   "Earned Premium"
+  ],
+  "code": "5c",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022s-q17": {
+  "topic": "Catastrophe Loss",
+  "concepts": [
+   "Catastrophe Loss",
+   "Pure Premium Method",
+   "Credibility",
+   "Expense Provisions",
+   "Pure Premium"
+  ],
+  "code": "6e",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022s-q18": {
+  "topic": "Reserving Data Organization",
+  "concepts": [
+   "Reserving Data Organization",
+   "Homogeneity",
+   "Frequency-Severity Method",
+   "Development Triangle"
+  ],
+  "code": "3k",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q2": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Earned Premium",
+   "Rate Change",
+   "Parallelogram Method"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q5": {
+  "topic": "Expenses",
+  "concepts": [
+   "Expenses",
+   "Expense Provisions",
+   "Trend"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q6": {
+  "topic": "Berquist-Sherman Method",
+  "concepts": [
+   "Berquist-Sherman Method",
+   "Case Reserves",
+   "Frequency-Severity Method",
+   "Severity",
+   "Bornhuetter-Ferguson Method"
+  ],
+  "code": "3j",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022f-q7": {
+  "topic": "Data Diagnostic Analysis",
+  "concepts": [
+   "Data Diagnostic Analysis",
+   "Frequency",
+   "Settlement Rate",
+   "Case Reserves"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q10": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Chain Ladder Method",
+   "Generalized Cape Cod Method"
+  ],
+  "code": "3m",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q11": {
+  "topic": "Unearned Premium",
+  "concepts": [
+   "Unearned Premium",
+   "Earned Premium",
+   "Written Premium",
+   "Exposure Base"
+  ],
+  "code": "2c",
+  "difficulty": "easy"
+ },
+ "gi101-girr-2022f-q12": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022f-q13": {
+  "topic": "Homogeneity",
+  "concepts": [
+   "Homogeneity",
+   "Chain Ladder Method",
+   "Bornhuetter-Ferguson Method"
+  ],
+  "code": "3k",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022f-q14": {
+  "topic": "Catastrophe Loss",
+  "concepts": [
+   "Catastrophe Loss",
+   "Loss Ratio Method",
+   "Credibility",
+   "Pure Premium",
+   "Large Loss"
+  ],
+  "code": "6e",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022f-q15": {
+  "topic": "Chain Ladder Method",
+  "concepts": [
+   "Chain Ladder Method",
+   "Settlement Rate",
+   "Data Diagnostic Analysis"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q16": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend",
+   "Written Premium"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2022f-q17": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Allocated Loss Adjustment Expense",
+   "Generalized Cape Cod Method",
+   "Pure Premium"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2022f-q18": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Reserving Data Organization",
+   "Report Year",
+   "IBNR",
+   "Reserve"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q1": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Exposure Base",
+   "In-Force",
+   "Earned Premium",
+   "Parallelogram Method"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023s-q2": {
+  "topic": "Reserving Data Organization",
+  "concepts": [
+   "Reserving Data Organization",
+   "Development Triangle",
+   "Data Quality",
+   "Policy Year",
+   "Report Year"
+  ],
+  "code": "1i",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q3": {
+  "topic": "Chain Ladder Method",
+  "concepts": [
+   "Chain Ladder Method",
+   "Large Loss",
+   "Credibility",
+   "Tail Factor"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q4": {
+  "topic": "Expense Provisions",
+  "concepts": [
+   "Expense Provisions",
+   "Expenses",
+   "Ratemaking"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q5": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend",
+   "Loss Ratio Method",
+   "Profit and Contingency Provision",
+   "Overall Rate Level Indication",
+   "Underwriting Profit"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023s-q6": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Case Reserves"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023s-q7": {
+  "topic": "Berquist-Sherman Method",
+  "concepts": [
+   "Berquist-Sherman Method",
+   "Bornhuetter-Ferguson Method",
+   "Expected Loss Method",
+   "Large Loss"
+  ],
+  "code": "3l",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023s-q8": {
+  "topic": "Catastrophe Loss",
+  "concepts": [
+   "Catastrophe Loss",
+   "Exposure Trend",
+   "Trend"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q9": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q11": {
+  "topic": "Settlement Rate",
+  "concepts": [
+   "Settlement Rate",
+   "Berquist-Sherman Method",
+   "Development Triangle"
+  ],
+  "code": "3i",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q13": {
+  "topic": "Data Diagnostic Analysis",
+  "concepts": [
+   "Data Diagnostic Analysis",
+   "Case Reserves",
+   "Settlement Rate",
+   "Development Triangle"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023s-q14": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Frequency",
+   "Severity",
+   "Expected Loss Method"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023f-q1": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Case Reserves",
+   "IBNR",
+   "Reserve",
+   "Data Diagnostic Analysis"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q2": {
+  "topic": "Range of Indications",
+  "concepts": [
+   "Range of Indications",
+   "Ultimate Loss",
+   "Professional Judgment",
+   "Chain Ladder Method",
+   "Bornhuetter-Ferguson Method"
+  ],
+  "code": "3m",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q3": {
+  "topic": "Large Loss",
+  "concepts": [
+   "Large Loss",
+   "Severity",
+   "Credibility"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q4": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023f-q5": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Generalized Cape Cod Method",
+   "IBNR",
+   "Loss Reserving"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023f-q6": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend",
+   "Exposure Trend",
+   "On-Leveling",
+   "Written Premium"
+  ],
+  "code": "5c",
+  "difficulty": "easy"
+ },
+ "gi101-girr-2023f-q7": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Bornhuetter-Ferguson Method",
+   "Berquist-Sherman Method",
+   "Development Triangle"
+  ],
+  "code": "3k",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q8": {
+  "topic": "Frequency",
+  "concepts": [
+   "Frequency",
+   "Frequency-Severity Method",
+   "Linear Trend",
+   "Trend"
+  ],
+  "code": "5d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q9": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Premium Audit",
+   "Earned Premium",
+   "Parallelogram Method"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q10": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Bornhuetter-Ferguson Method",
+   "Pure Premium"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q11": {
+  "topic": "Expense Provisions",
+  "concepts": [
+   "Expense Provisions",
+   "Expenses",
+   "Trend"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q12": {
+  "topic": "Pure Premium Method",
+  "concepts": [
+   "Pure Premium Method",
+   "Pure Premium",
+   "Credibility",
+   "Complement of Credibility",
+   "Overall Rate Level Indication"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2023f-q13": {
+  "topic": "Large Loss",
+  "concepts": [
+   "Large Loss",
+   "Chain Ladder Method"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q14": {
+  "topic": "Case Reserves",
+  "concepts": [
+   "Case Reserves",
+   "Berquist-Sherman Method",
+   "Data Diagnostic Analysis",
+   "Development Triangle"
+  ],
+  "code": "3i",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2023f-q15": {
+  "topic": "Unearned Premium",
+  "concepts": [
+   "Unearned Premium",
+   "Written Premium",
+   "Earned Premium",
+   "On-Leveling"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q1": {
+  "topic": "Earned Premium",
+  "concepts": [
+   "Earned Premium",
+   "Unearned Premium",
+   "On-Leveling",
+   "Extension of Exposures"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q2": {
+  "topic": "Chain Ladder Method",
+  "concepts": [
+   "Chain Ladder Method",
+   "Tail Factor",
+   "Seasonality"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q3": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q4": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Salvage and Subrogation"
+  ],
+  "code": "3e",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q5": {
+  "topic": "Catastrophe Loss",
+  "concepts": [
+   "Catastrophe Loss",
+   "Loss Ratio Method",
+   "Credibility",
+   "Professional Judgment",
+   "Overall Rate Level Indication"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2024s-q6": {
+  "topic": "Expenses",
+  "concepts": [
+   "Expenses",
+   "Expense Provisions",
+   "Residual Market"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q7": {
+  "topic": "Benktander Method",
+  "concepts": [
+   "Benktander Method",
+   "Bornhuetter-Ferguson Method",
+   "Chain Ladder Method",
+   "IBNR"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q8": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q9": {
+  "topic": "Generalized Cape Cod Method",
+  "concepts": [
+   "Generalized Cape Cod Method",
+   "Cape Cod Method",
+   "Bornhuetter-Ferguson Method",
+   "Professional Judgment"
+  ],
+  "code": "3e",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q10": {
+  "topic": "Settlement Rate",
+  "concepts": [
+   "Settlement Rate",
+   "Berquist-Sherman Method",
+   "Data Diagnostic Analysis",
+   "Case Reserves"
+  ],
+  "code": "3i",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2024s-q11": {
+  "topic": "Berquist-Sherman Method",
+  "concepts": [
+   "Berquist-Sherman Method",
+   "Expected Loss Method",
+   "Development Triangle"
+  ],
+  "code": "3k",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024s-q12": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Credibility",
+   "Frequency",
+   "Severity"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2024s-q13": {
+  "topic": "Data Quality",
+  "concepts": [
+   "Data Quality",
+   "Development Triangle",
+   "Case Reserves"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q2": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Pure Premium"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q3": {
+  "topic": "Large Loss",
+  "concepts": [
+   "Large Loss",
+   "Credibility",
+   "Severity"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q4": {
+  "topic": "In-Force",
+  "concepts": [
+   "In-Force",
+   "Unearned Premium",
+   "Earned Premium",
+   "IBNR",
+   "Written Premium"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q5": {
+  "topic": "Pure Premium Method",
+  "concepts": [
+   "Pure Premium Method",
+   "Loss Ratio Method",
+   "Profit and Contingency Provision",
+   "Rate Change",
+   "Underwriting Profit"
+  ],
+  "code": "6g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q6": {
+  "topic": "Expense Provisions",
+  "concepts": [
+   "Expense Provisions",
+   "Expenses"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q7": {
+  "topic": "Professional Judgment",
+  "concepts": [
+   "Professional Judgment",
+   "Range of Indications",
+   "Chain Ladder Method",
+   "Expected Loss Method",
+   "Bornhuetter-Ferguson Method"
+  ],
+  "code": "3k",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q8": {
+  "topic": "Trend",
+  "concepts": [
+   "Trend",
+   "Frequency",
+   "Severity",
+   "Pure Premium",
+   "Exponential Trend"
+  ],
+  "code": "5e",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q9": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2024f-q10": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Frequency-Severity Method",
+   "Long Tail Lines"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q11": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Premium Trend"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2024f-q12": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Chain Ladder Method",
+   "Bornhuetter-Ferguson Method",
+   "Large Loss"
+  ],
+  "code": "3l",
+  "difficulty": "hard"
+ },
+ "gi101-girr-2024f-q13": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Frequency",
+   "Settlement Rate",
+   "Berquist-Sherman Method"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-2026mar-q1": {
+  "topic": "Pure Premium Method",
+  "concepts": [
+   "Pure Premium Method",
+   "Expense Provisions",
+   "Profit and Contingency Provision",
+   "Credibility",
+   "Rate Change"
+  ],
+  "code": "6g",
+  "difficulty": "medium"
+ },
+ "gi101-2026mar-q2": {
+  "topic": "Chain Ladder Method",
+  "concepts": [
+   "Chain Ladder Method",
+   "Large Loss",
+   "IBNR"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-2026mar-q3": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE",
+   "IBNR"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi101-2026mar-q4": {
+  "topic": "Catastrophe Loss",
+  "concepts": [
+   "Catastrophe Loss",
+   "Large Loss"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gi101-2026mar-q5": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Earned Premium",
+   "Written Premium"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gi101-2026mar-q6": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Severity",
+   "Trend"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-2026mar-q7": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Cape Cod Method",
+   "Generalized Cape Cod Method",
+   "Expected Loss Method",
+   "IBNR"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-2026mar-q8": {
+  "topic": "Data Diagnostic Analysis",
+  "concepts": [
+   "Data Diagnostic Analysis",
+   "Development Triangle",
+   "Case Reserves",
+   "Berquist-Sherman Method"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi101-2026mar-q9": {
+  "topic": "Premium Trend",
+  "concepts": [
+   "Premium Trend"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gi101-2026mar-q10": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Cape Cod Method",
+   "Settlement Rate",
+   "IBNR",
+   "Severity"
+  ],
+  "code": "3l",
+  "difficulty": "medium"
+ },
+ "gi101-2026mar-q11": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Pure Premium",
+   "Trend"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-2026jul-q1": {
+  "topic": "On-Leveling",
+  "concepts": [
+   "On-Leveling",
+   "Parallelogram Method"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi101-2026jul-q2": {
+  "topic": "Overall Rate Level Indication",
+  "concepts": [
+   "Overall Rate Level Indication",
+   "Loss Ratio Method",
+   "Credibility",
+   "Rate Change",
+   "Catastrophe Loss"
+  ],
+  "code": "6g",
+  "difficulty": "hard"
+ },
+ "gi101-2026jul-q3": {
+  "topic": "Data Diagnostic Analysis",
+  "concepts": [
+   "Data Diagnostic Analysis",
+   "Development Triangle",
+   "Case Reserves",
+   "Settlement Rate"
+  ],
+  "code": "3c",
+  "difficulty": "medium",
+  "under": {
+   "c": "b"
+  }
+ },
+ "gi101-2026jul-q4": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Chain Ladder Method",
+   "Bornhuetter-Ferguson Method",
+   "Expected Loss Method"
+  ],
+  "code": "3l",
+  "difficulty": "hard"
+ },
+ "gi101-2026jul-q5": {
+  "topic": "Frequency-Severity Method",
+  "concepts": [
+   "Frequency-Severity Method",
+   "Severity",
+   "Trend",
+   "Bornhuetter-Ferguson Method",
+   "Expected Loss Method"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-2026jul-q6": {
+  "topic": "Chain Ladder Method",
+  "concepts": [
+   "Chain Ladder Method",
+   "Benktander Method",
+   "Bornhuetter-Ferguson Method",
+   "Large Loss",
+   "Expected Loss Method"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-2026jul-q7": {
+  "topic": "Unallocated Loss Adjustment Expenses ULAE",
+  "concepts": [
+   "Unallocated Loss Adjustment Expenses ULAE"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gi101-2026jul-q8": {
+  "topic": "Expense Provisions",
+  "concepts": [
+   "Expense Provisions",
+   "Expenses",
+   "Trend",
+   "Credibility"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi101-2026jul-q9": {
+  "topic": "Cape Cod Method",
+  "concepts": [
+   "Cape Cod Method",
+   "Expected Loss Method",
+   "Professional Judgment",
+   "Trend"
+  ],
+  "code": "3g",
+  "difficulty": "hard"
+ },
+ "gi101-2026jul-q10": {
+  "topic": "Berquist-Sherman Method",
+  "concepts": [
+   "Berquist-Sherman Method",
+   "Large Loss",
+   "Settlement Rate",
+   "Case Reserves"
+  ],
+  "code": "3j",
+  "difficulty": "hard"
+ },
+ "gi101-2026jul-q11": {
+  "topic": "Development Triangle",
+  "concepts": [
+   "Development Triangle",
+   "Earned Premium",
+   "Case Reserves",
+   "Calendar Year",
+   "Policy Year"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2020f-q2": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "concepts": [
+   "Bornhuetter-Ferguson Method",
+   "Benktander Method"
+  ],
+  "code": "3g",
+  "difficulty": "medium"
+ },
+ "gi101-girr-2021f-q6-2": {
+  "topic": "Expected Loss Method",
+  "concepts": [
+   "Expected Loss Method",
+   "Cape Cod Method",
+   "On-Leveling"
+  ],
+  "code": "3g",
+  "difficulty": "hard",
+  "skip": "the set prints Spring 2021 question 14 a second time under this question's heading; it is in the bank as gi101-girr-2021s-q14"
+ }
+}

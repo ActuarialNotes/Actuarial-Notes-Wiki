@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a33c5fbcc96dec361e656a977e13839dce79fd985bcb5aa70f2ad9833dfd6f88
+  content_hash: sha256:84a1bb6b2f3a1d9457dd2bcf7582ef064341b67943f5a438f655bb742286593c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -156,7 +156,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A2.7 Interest rate swaps**
 >
-> 1. Recognize and define the following terms: [[Swap Rate|swap rate]], [[Swap Tenor|swap term]], or [[Swap Tenor|swap tenor]]; [[Notional Amount|notional amount]]; [[Market Value|market value]] of a swap; settlement dates; settlement period; counterparties; [[Deferred Swap|deferred swap]]; [[Amortizing Swap|amortizing swap]]; [[Accreting Swap|accreting swap]]; and [[Interest Rate Swap|interest rate swap]] net payments.
+> 1. Recognize and define the following terms: [[Swap Rate|swap rate]], [[Swap Tenor|swap term]], or [[Swap Tenor|swap tenor]]; [[Notional Amount|notional amount]]; [[Market Value|market value]] of a [[Swap|swap]]; settlement dates; settlement period; counterparties; [[Deferred Swap|deferred swap]]; [[Amortizing Swap|amortizing swap]]; [[Accreting Swap|accreting swap]]; and [[Interest Rate Swap|interest rate swap]] net payments.
 > 2. Calculate the [[Swap Rate|swap rate]] and the [[Market Value|market value]] of an [[Interest Rate Swap|interest rate swap]], [[Deferred Swap|deferred]] or otherwise, and with either constant or varying [[Notional Amount|notional amount]].
 > 3. Explain how [[Asset-Liability Management|asset/liability modelling]] can be used to develop an appropriate [[Asset Allocation|investment strategy]]; explain methods of quantifying the risk of investing in different classes and subclasses of investment.
 >

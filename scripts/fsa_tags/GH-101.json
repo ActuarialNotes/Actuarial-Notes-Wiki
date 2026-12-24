@@ -1,0 +1,752 @@
+{
+ "gh101-ghdpc-2020f-q4": {
+  "topic": "Short-Term Insurance Coverage",
+  "concepts": [
+   "Short-Term Insurance Coverage",
+   "Product Development Process",
+   "Medical Cost Trend"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh101-ghdpc-2021f-q1": {
+  "topic": "Short-Term Insurance Coverage",
+  "concepts": [
+   "Short-Term Insurance Coverage",
+   "Health Insurance Plans",
+   "Moral Hazard"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2023s-q1ab": {
+  "topic": "Product Development Process",
+  "concepts": [
+   "Product Development Process",
+   "Adverse Selection"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2023s-q4a": {
+  "topic": "Short-Term Insurance Coverage",
+  "concepts": [
+   "Short-Term Insurance Coverage",
+   "Pharmacy Benefit"
+  ],
+  "code": "1a",
+  "difficulty": "easy"
+ },
+ "gh101-ghdpc-2020f-q2": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpc-2020f-q5": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Manual Rate",
+   "Adverse Selection"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh101-ghdpc-2021s-q1": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpc-2021s-q2": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Underwriting",
+   "Data Quality",
+   "Experience Rating",
+   "Credibility"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpc-2021f-q2": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Actual vs Expected Analysis"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2022s-q6": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Credibility",
+   "Medical Cost Trend"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2022s-q7": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Short-Term Insurance Coverage"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2022s-q9": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Moral Hazard"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2022f-q8": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit",
+   "Medical Cost Trend"
+  ],
+  "code": "2c",
+  "difficulty": "hard",
+  "skip": "Parts c and d need case-study Exhibit 8 (drug prices and discounts); it is not printed and no case-study link is given"
+ },
+ "gh101-ghdp-2022f-q10": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Medical Cost Trend",
+   "Actuarial Assumptions"
+  ],
+  "code": "2c",
+  "difficulty": "hard",
+  "skip": "Parts c to e need case-study Exhibit 7 (Quantum small group PPO and HMO experience); it is not printed and no case-study link is given"
+ },
+ "gh101-ghdp-2022f-q12": {
+  "topic": "Short-Term Insurance Coverage",
+  "concepts": [
+   "Short-Term Insurance Coverage",
+   "Adverse Selection",
+   "Actuarial Assumptions"
+  ],
+  "code": "2c",
+  "difficulty": "hard",
+  "skip": "Parts b and d need case-study Exhibits 1 to 4 (Your Eyes and Smiles claims, discounts and benefits); they are not printed and no case-study link is given"
+ },
+ "gh101-ghdp-2023s-q5": {
+  "topic": "Data Quality",
+  "concepts": [
+   "Data Quality",
+   "Manual Rate"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023s-q7": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Product Development Process",
+   "Moral Hazard",
+   "Group Life Insurance"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023s-q8": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit",
+   "Medical Cost Trend"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023f-q5bc": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Pharmacy Benefit"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2023f-q8": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Actuarial Assumptions"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2024s-q7": {
+  "topic": "Product Development Process",
+  "concepts": [
+   "Product Development Process",
+   "Pharmacy Benefit"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2024s-q9": {
+  "topic": "Data Quality",
+  "concepts": [
+   "Data Quality",
+   "Actuarial Assumptions",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2024f-q1": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit",
+   "Medical Cost Trend"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2024f-q3": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Data Quality",
+   "Actuarial Assumptions",
+   "Medical Cost Trend"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2024f-q4": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Adverse Selection"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpa-2020f-q1": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gh101-ghdpa-2021s-q3": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Health Risk Adjustment",
+   "Adverse Selection"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpa-2021s-q5": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Underwriting"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpa-2021f-q7": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Underwriting",
+   "Actual vs Expected Analysis"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpa-2021f-q8bd": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2022s-q4": {
+  "topic": "Claim Pooling",
+  "concepts": [
+   "Claim Pooling",
+   "Experience Rating",
+   "Funding",
+   "Credibility"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2022s-q13": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Manual Rate"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2022f-q5": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Adverse Selection"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2022f-q9cf": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Underwriting",
+   "Claim Pooling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023s-q3": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Claim Pooling",
+   "Funding",
+   "Credibility"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023s-q9": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling",
+   "Medical Cost Trend"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023f-q3ade": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Manual Rate",
+   "Credibility",
+   "Claim Pooling"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023f-q6": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling",
+   "Actual vs Expected Analysis"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2023f-q7bc": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2024s-q3": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Adverse Selection"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2024s-q6": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Claim Pooling",
+   "Funding"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpa-2020f-q5de": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Claim Pooling",
+   "Funding",
+   "Medical Cost Trend"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2024f-q2": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Adverse Selection",
+   "Product Development Process"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-ghdp-2024f-q6": {
+  "topic": "Total Risk Analysis",
+  "concepts": [
+   "Total Risk Analysis"
+  ],
+  "code": "3e",
+  "difficulty": "medium"
+ },
+ "gh101-ghdpc-2020f-q3": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Health Insurance Plans",
+   "Moral Hazard"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpc-2020f-q6": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Moral Hazard"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-ghdpc-2021s-q4": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh101-ghdpc-2021s-q5a": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4a",
+  "difficulty": "easy"
+ },
+ "gh101-ghdp-2022s-q2": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Health Insurance Plans",
+   "Moral Hazard"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2022f-q1ab": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-ghdp-2022f-q4": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh101-ghrm-2023s-q8d": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4a",
+  "difficulty": "easy"
+ },
+ "gh101-ghrm-2023f-q3": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Legal Risk"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh101-ghrm-2023f-q6": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Health Insurance Plans"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-ghrm-2024s-q3": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Health Insurance Plans",
+   "Pharmacy Benefit"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gh101-ghrm-2024s-q8": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-ghrm-2024f-q1": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-ghrm-2024f-q4": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q1": {
+  "topic": "Product Development Process",
+  "concepts": [
+   "Product Development Process"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q2": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Expense Provisions"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q3": {
+  "topic": "Actual vs Expected Analysis",
+  "concepts": [
+   "Actual vs Expected Analysis",
+   "Adverse Selection",
+   "Employee Benefit Plan"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q4": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q5": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pharmacy Benefit"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh101-2025nov-q6": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Claim Pooling",
+   "Funding"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "gh101-2025nov-q7": {
+  "topic": "Total Risk Analysis",
+  "concepts": [
+   "Total Risk Analysis"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q1": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q2": {
+  "topic": "Short-Term Insurance Coverage",
+  "concepts": [
+   "Short-Term Insurance Coverage",
+   "Health Insurance Plans",
+   "Moral Hazard"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh101-2026mar-q3": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Medical Cost Trend"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q4": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Adverse Selection",
+   "Funding"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q5": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q6": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Actuarial Assumptions"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh101-2026mar-q7": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan",
+   "Health Insurance Plans"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q1": {
+  "topic": "Moral Hazard",
+  "concepts": [
+   "Moral Hazard",
+   "Pharmacy Benefit"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q2": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding",
+   "Claim Pooling"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q3": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q4": {
+  "topic": "Manual Rate",
+  "concepts": [
+   "Manual Rate",
+   "Data Quality",
+   "Medical Cost Trend",
+   "Provider Reimbursement"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh101-2026jul-q5": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Adverse Selection"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh101-2026jul-q6": {
+  "topic": "Medical Cost Trend",
+  "concepts": [
+   "Medical Cost Trend",
+   "Manual Rate"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh101-2026jul-q7": {
+  "topic": "Employee Benefit Plan",
+  "concepts": [
+   "Employee Benefit Plan"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh101-2026jul-q8": {
+  "topic": "Experience Rating",
+  "concepts": [
+   "Experience Rating",
+   "Funding",
+   "Claim Pooling",
+   "Adverse Selection"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ }
+}

@@ -5,13 +5,13 @@ syllabus:
   source_sha256: fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ef05d17b30b29eff05dad3c343f62216dae1341b536b4d4df4b2f1deda74b075
+  content_hash: sha256:2e44e78ca38706a87412547f56e02d0092027c9ba68bf171bf61cfe722ed4a91
   sources:
-    - "SOA, Nov 2026/Jul 2027 syllabus PDF for RET-301, all pages, sha256:fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-301/2026-2027-ret-301-syllabus.pdf"
+    - "SOA, RET 301 syllabus for November 2026 and July 2027, all pages, sha256:fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-301/2026-2027-ret-301-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam RET-301 (SOA).md
@@ -27,7 +27,7 @@ verification:
 ## Learning Objectives
 
 > [!example]- Assumptions {20–30%}
-> The candidate will understand how to analyze/synthesize the factors that go into selection of [[Actuarial Assumptions|actuarial assumptions]] for [[Funding|funding]] purposes of [[Retirement Plan|retirement plans]] under [[Canadian Pension Legislation|Canadian pension legislation]], [[Pension Regulatory Policy|regulatory policies]], [[Income Tax Act|tax legislation]], and [[Standards of Practice|actuarial standards of practice]].
+> The candidate will understand how to analyze/synthesize the factors that go into selection of [[Actuarial Assumptions|actuarial assumptions]] for [[Funding|funding]] purposes of [[Retirement Plan|retirement plans]] under [[Canadian Pension Legislation|Canadian pension legislation]], [[Canadian Pension Legislation|regulatory policies]], [[Income Tax Act|tax legislation]], and [[Standards of Practice|actuarial standards of practice]].
 >
 > 1. Describe and apply appropriate techniques used in the development of assumptions for [[Funding|funding]] purposes
 > 2. Evaluate and recommend appropriate assumptions for [[Funding|funding]] purposes
@@ -47,7 +47,7 @@ verification:
 > - RET301-100-25: Financial Services Commission of Ontario: Actuarial Guidance Note: Determination of the Solvency Liability Adjustment (1a)
 
 > [!example]- Methods {20–30%}
-> The candidate will understand how to prepare valuation results, including required contributions, for various purposes under [[Canadian Pension Legislation|Canadian pension legislation]], [[Pension Regulatory Policy|regulatory policies]], [[Income Tax Act|tax legislation]], and [[Standards of Practice|actuarial standards of practice]].
+> The candidate will understand how to prepare valuation results, including required contributions, for various purposes under [[Canadian Pension Legislation|Canadian pension legislation]], [[Canadian Pension Legislation|regulatory policies]], [[Income Tax Act|tax legislation]], and [[Standards of Practice|actuarial standards of practice]].
 >
 > 1. Differentiate between various purposes for valuing [[Pension Plan|pension plans]], including:
 >    - [[Going-Concern Valuation|Going concern funding]]
@@ -67,12 +67,12 @@ verification:
 > - Calculation of Incremental Cost on a Hypothetical Wind-Up or Solvency Basis, CIA Educational Note, Apr 2023 (2a, 2c)
 
 > [!example]- Regulations: Evaluation and Application {20–30%}
-> The candidate will understand how to evaluate and apply [[Canadian Pension Legislation|Canadian pension legislation]], [[Pension Regulatory Policy|regulatory policies]], and [[Income Tax Act|tax legislation]] for [[Registered Pension Plan|registered retirement plans]].
+> The candidate will understand how to evaluate and apply [[Canadian Pension Legislation|Canadian pension legislation]], [[Canadian Pension Legislation|regulatory policies]], and [[Income Tax Act|tax legislation]] for [[Registered Pension Plan|registered retirement plans]].
 >
 > 1. Describe sources and framework of [[Canadian Pension Legislation|government regulation]]
-> 2. Describe and apply [[Canadian Pension Legislation|Canadian pension legislation]], [[Pension Regulatory Policy|regulatory policies]] and [[Income Tax Act|tax regulation]] pertaining to:
+> 2. Describe and apply [[Canadian Pension Legislation|Canadian pension legislation]], [[Canadian Pension Legislation|regulatory policies]] and [[Income Tax Act|tax regulation]] pertaining to:
 >    - [[Plan Design|Plan design]]
->    - [[Pension Plan Registration|Plan establishment]]
+>    - [[Registered Pension Plan|Plan establishment]]
 >    - [[Plan Member Rights|Members’ rights]]
 >    - Contributions and benefits
 >    - [[Plan Amendment|Plan amendment]]
@@ -121,7 +121,7 @@ verification:
 > - RET301-115-26: Q&A: Answering Your Tax Questions on RRSPs, TFSAs, and the New First-Home Savings Account (FHSA) (3b)
 
 > [!example]- Regulations: Plan Funding {20–30%}
-> The candidate will understand how to apply the [[Canadian Pension Legislation|Canadian pension legislation]], [[Pension Regulatory Policy|regulatory policies]], and [[Income Tax Act|tax legislation]] in the context of [[Funding|pension plan funding]].
+> The candidate will understand how to apply the [[Canadian Pension Legislation|Canadian pension legislation]], [[Canadian Pension Legislation|regulatory policies]], and [[Income Tax Act|tax legislation]] in the context of [[Funding|pension plan funding]].
 >
 > 1. Evaluate retirement [[Funding|funding]] alternatives for the plan sponsor, shareholders and participants
 > 2. Evaluate [[Funding Rule|funding restrictions]] imposed by regulations

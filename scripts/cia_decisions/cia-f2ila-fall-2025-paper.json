@@ -1,0 +1,104 @@
+{
+ "1": {
+  "topic": "Guaranteed Minimum Maturity Benefit",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Maturity Benefit",
+   "Concepts/Hedging",
+   "Concepts/Stochastic Model"
+  ]
+ },
+ "2": {
+  "topic": "Credibility",
+  "learning_objective": "Data",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Credibility",
+   "Concepts/Mortality"
+  ]
+ },
+ "3": {
+  "topic": "Experience Study",
+  "learning_objective": "Actuarial requirements of product implementation and monitoring",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Experience Study",
+   "Concepts/Mortality",
+   "Concepts/Underwriting"
+  ]
+ },
+ "4": {
+  "topic": "Lapse",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Lapse",
+   "Concepts/Mortality",
+   "Concepts/Experience Study",
+   "Concepts/Underwriting"
+  ]
+ },
+ "5": {
+  "topic": "Internal Rate of Return",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Internal Rate of Return",
+   "Concepts/Embedded Value",
+   "Concepts/Return on Assets",
+   "Concepts/Risk-Adjusted Performance",
+   "Concepts/Reinsurance"
+  ]
+ },
+ "6": {
+  "topic": "Policyholder Dividend",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Policyholder Dividend",
+   "Concepts/Crediting Methodology",
+   "Concepts/Premium Persistency",
+   "Concepts/Standards of Practice"
+  ]
+ },
+ "7": {
+  "topic": "Underwriting",
+  "learning_objective": "Drivers of product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Underwriting",
+   "Concepts/Fluid-Tested Underwriting"
+  ]
+ },
+ "8": {
+  "topic": "Distribution Channel",
+  "learning_objective": "Drivers of product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Distribution Channel",
+   "Concepts/Insurance Marketing"
+  ]
+ },
+ "9": {
+  "topic": "Expenses",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Expenses",
+   "Concepts/Distribution Channel",
+   "Concepts/Premium Persistency",
+   "Concepts/Pricing"
+  ]
+ },
+ "10": {
+  "topic": "Reinsurance",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Reinsurance",
+   "Concepts/Regulatory Capital",
+   "Concepts/Credibility"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "q5a": {
+  "source_sha256": "f7812f0dd327c4cc177a74ef71bee0afea75d2656fd06c79ce68dbfffc9772e0",
+  "reviewed": false,
+  "errors": [
+   "The 501,393 is the 95th percentile of past losses in dollars, held flat for all three years. The book has grown, so the scenario gets milder each year (63%, 61% and 59% of premium). Fitted to the past loss ratios instead, the 95th percentile is 74.1%, or losses of about 592,498, 611,014 and 633,233."
+  ]
+ },
+ "q8b": {
+  "source_sha256": "bf342f935f682a1964d3c05209144eca18ea6f7dbb59b5bd09f84559fac5d4ef",
+  "reviewed": false,
+  "errors": [
+   "Part (i) has no factor or capital for commercial property. OSFI's Minimum Capital Test guideline has a factor of 10% for it, which gives 1,250 × 10% = 125. The capital required is 1,018.75, or 1,120.6 with the multiplier of 1.10, not 893.75 and 983.125."
+  ]
+ },
+ "q8d": {
+  "source_sha256": "79fdd758e9af927a15b528dade0905c8bca5e91a5c166911d48186cb16110788",
+  "reviewed": false,
+  "errors": [
+   "The answer carries the 983 from part (b). With 1,120.6 instead, insurance risk is 2,166, the diversification credit 111 and the total capital required 2,869. The minimum capital is 1,913, the excess 1,387 and the MCT ratio 172.5%, not 181%. It is still above the supervisory target of 150%."
+  ]
+ },
+ "q8e": {
+  "source_sha256": "5e634be7cf129920e4cef97ff9abdfc3dee4e8232b52ddc46b914950c8e11c1d",
+  "reviewed": false,
+  "errors": [
+   "The answer starts from a ratio of 176%. From the corrected 172.5% of part (d), the ratio falls to 127.9%. The conclusion doesn't change."
+  ]
+ },
+ "q9b": {
+  "source_sha256": "f91fbe97d135672a1ad79f7b283b73d3e0dcebdf4ff416214e39af262d4d0f45",
+  "reviewed": false,
+  "errors": [
+   "With the capital for commercial property corrected in question 8, the MCT ratio is 172.5%, not 174.93%. It is below the internal target of 185% either way."
+  ]
+ }
+}

@@ -1,0 +1,4010 @@
+{
+ "_comment": "Questions one exam's bank lends to another (docs/content-plan.md §1.1a, D54), by the second exam's bank label. Each entry was read against that exam's objective. `concepts` are the syllabus concepts it tests there, the main one first. Read by quiz/src/lib/sharedQuestions.ts and scripts/publication_readiness.py.",
+ "exams": {
+  "Exam GI-101": {
+   "atpa-an-053": {
+    "objective": "Introduction and Key Considerations",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "cas5-2013f-q17": {
+    "objective": "Projecting Ultimate Claims",
+    "concepts": [
+     "Benktander Method",
+     "Bornhuetter-Ferguson Method"
+    ]
+   },
+   "cas5-2014f-q2": {
+    "objective": "Preparing Claims and Exposure Data for Actuarial Work",
+    "concepts": [
+     "Premium Audit",
+     "Earned Premium",
+     "Written Premium"
+    ]
+   },
+   "cas5-2019f-q16": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Unpaid Claims",
+     "Case Reserves",
+     "Loss Reserving"
+    ]
+   },
+   "cas7-2012-q1": {
+    "objective": "Projecting Ultimate Claims",
+    "concepts": [
+     "Benktander Method",
+     "Bornhuetter-Ferguson Method",
+     "Chain Ladder Method"
+    ]
+   },
+   "discrm-an-229": {
+    "objective": "Preparing Claims and Exposure Data for Actuarial Work",
+    "concepts": [
+     "Premium Audit",
+     "Exposure Base"
+    ]
+   },
+   "discrm-an-236": {
+    "objective": "Preparing Claims and Exposure Data for Actuarial Work",
+    "concepts": [
+     "Premium Audit",
+     "Exposure Base"
+    ]
+   },
+   "fams-093": {
+    "objective": "Projecting Ultimate Claims",
+    "concepts": [
+     "Unpaid Claims",
+     "Expected Loss Method"
+    ]
+   },
+   "gi201-2026mar-q8": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Unpaid Claims"
+    ]
+   }
+  },
+  "Exam GI-201": {
+   "cas5-2018f-q1": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Ratemaking"
+    ]
+   },
+   "cas5-2019f-q16": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Unpaid Claims"
+    ]
+   },
+   "cas6c-2014f-q4": {
+    "objective": "Regulatory Environment",
+    "concepts": [
+     "Credit-Based Insurance Scoring"
+    ]
+   },
+   "cas6c-2014s-q4": {
+    "objective": "Legal Environment",
+    "concepts": [
+     "Mass Tort",
+     "Tort Reform",
+     "Class Action"
+    ]
+   },
+   "cas6c-2015s-q6": {
+    "objective": "Regulatory Environment",
+    "concepts": [
+     "Credit-Based Insurance Scoring",
+     "Unfair Discrimination"
+    ]
+   },
+   "cas6c-2016f-q23": {
+    "objective": "Financial Health Measurement",
+    "concepts": [
+     "Rating Agency",
+     "Financial Health"
+    ]
+   },
+   "cas6c-2017f-q30": {
+    "objective": "Responsibilities of the Actuary",
+    "concepts": [
+     "Materiality"
+    ]
+   },
+   "cas6c-2018s-q7": {
+    "objective": "Legal Environment",
+    "concepts": [
+     "Tort Reform",
+     "Class Action",
+     "Mass Tort"
+    ]
+   },
+   "cas6c-2019s-q7": {
+    "objective": "Legal Environment",
+    "concepts": [
+     "Tort Reform"
+    ]
+   },
+   "cas6u-2017s-q3": {
+    "objective": "Financial Health Measurement",
+    "concepts": [
+     "Solvency Monitoring",
+     "Solvency Regulation"
+    ]
+   },
+   "cas6u-2018f-q1": {
+    "objective": "Regulatory Environment",
+    "concepts": [
+     "Price Optimization"
+    ]
+   },
+   "cas6u-2018f-q20": {
+    "objective": "Financial Health Measurement",
+    "concepts": [
+     "Solvency II",
+     "ORSA"
+    ]
+   },
+   "cas6u-2018s-q1": {
+    "objective": "Regulatory Environment",
+    "concepts": [
+     "Price Optimization"
+    ]
+   },
+   "cas6u-2019s-q3": {
+    "objective": "Regulatory Environment",
+    "concepts": [
+     "Solvency Regulation"
+    ]
+   },
+   "cas7-an-008": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Types of Reinsurance"
+    ]
+   },
+   "cas9-2018-q11": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurance-Linked Securities"
+    ]
+   },
+   "cp351-2025nov-q1": {
+    "objective": "Financial Economics",
+    "concepts": [
+     "Asset-Liability Management"
+    ]
+   },
+   "discia-an-051": {
+    "objective": "Legal Environment",
+    "concepts": [
+     "Social Inflation"
+    ]
+   },
+   "discia-an-218": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "International Insurance"
+    ]
+   },
+   "discia-an-236": {
+    "objective": "Financial Health Measurement",
+    "concepts": [
+     "Solvency Monitoring"
+    ]
+   },
+   "discia-an-238": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurer"
+    ]
+   },
+   "discia-an-239": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurer"
+    ]
+   },
+   "discia-an-243": {
+    "objective": "Financial Health Measurement",
+    "concepts": [
+     "Solvency Monitoring"
+    ]
+   },
+   "discrm-an-048": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurance Distribution Systems"
+    ]
+   },
+   "discrm-an-049": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurance Distribution Systems"
+    ]
+   },
+   "discrm-an-200": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Underwriting"
+    ]
+   },
+   "discrm-an-229": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Premium Audit"
+    ]
+   },
+   "discrm-an-233": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Risk Control"
+    ]
+   },
+   "discrm-an-234": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurer",
+     "Risk Control",
+     "Underwriting"
+    ]
+   },
+   "discrm-an-235": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Risk Control",
+     "Premium Audit"
+    ]
+   },
+   "discrm-an-236": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Premium Audit"
+    ]
+   },
+   "discrm-an-239": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Claims Handling"
+    ]
+   },
+   "discrm-an-244": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Claims Handling"
+    ]
+   },
+   "discrm-an-248": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Reinsurance",
+     "Types of Reinsurance"
+    ]
+   },
+   "discrm-an-249": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Reinsurance"
+    ]
+   },
+   "discrm-an-250": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Types of Reinsurance"
+    ]
+   },
+   "discrm-an-255": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Insurance-Linked Securities",
+     "Reinsurance"
+    ]
+   },
+   "fams-069": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Ratemaking"
+    ]
+   },
+   "gi101-girr-2022s-q10": {
+    "objective": "General Insurance Company Operations",
+    "concepts": [
+     "Ratemaking"
+    ]
+   }
+  },
+  "Exam GI-301": {
+   "cas7-2014-q13": {
+    "objective": "Reinsurance",
+    "concepts": [
+     "Reinsurance Reserving",
+     "Reinsurance"
+    ]
+   },
+   "cas7-2014-q14": {
+    "objective": "Reinsurance",
+    "concepts": [
+     "Reinsurance Reserving"
+    ]
+   },
+   "cas7-2015-q12": {
+    "objective": "Reinsurance",
+    "concepts": [
+     "Reinsurance Reserving"
+    ]
+   },
+   "cas7-2017-q13": {
+    "objective": "Stochastic Reserving",
+    "concepts": [
+     "Unpaid Claim Distribution"
+    ]
+   },
+   "cas7-an-003": {
+    "objective": "Stochastic Reserving",
+    "concepts": [
+     "Unpaid Claim Distribution",
+     "Chain Ladder Method"
+    ]
+   },
+   "cas7-an-004": {
+    "objective": "Stochastic Reserving",
+    "concepts": [
+     "Unpaid Claim Distribution"
+    ]
+   },
+   "cas8-2013-q21": {
+    "objective": "Reinsurance",
+    "concepts": [
+     "Reinstatements"
+    ]
+   },
+   "cas8-2014-q24": {
+    "objective": "Reinsurance",
+    "concepts": [
+     "Reinstatements",
+     "Reinsurance Pricing"
+    ]
+   },
+   "cas8-2016-q20": {
+    "objective": "Reinsurance",
+    "concepts": [
+     "Reinstatements",
+     "Reinsurance Pricing"
+    ]
+   },
+   "cas9-an-002": {
+    "objective": "Specialized Ratemaking Topics",
+    "concepts": [
+     "Ratemaking",
+     "Catastrophe Modelling"
+    ]
+   },
+   "fams-069": {
+    "objective": "Specialized Ratemaking Topics",
+    "concepts": [
+     "Ratemaking"
+    ]
+   },
+   "fams-107": {
+    "objective": "Specialized Ratemaking Topics",
+    "concepts": [
+     "Ratemaking"
+    ]
+   }
+  },
+  "Exam GI-302": {
+   "cas6u-2015f-q12": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Workers Compensation Insurance"
+    ]
+   },
+   "cas6u-2016f-q7": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Workers Compensation Insurance"
+    ]
+   },
+   "cas6u-2016s-q7": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Terrorism Insurance"
+    ]
+   },
+   "cas6u-2019f-q10": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Workers Compensation Insurance"
+    ]
+   },
+   "discia-an-036": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Insurable Interest",
+     "Homeowners Policy"
+    ]
+   },
+   "discia-an-037": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Homeowners Policy",
+     "Insurance to Value"
+    ]
+   },
+   "discia-an-039": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Loss Settlement Provisions"
+    ]
+   },
+   "discia-an-041": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Insurance to Value"
+    ]
+   },
+   "discia-an-046": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Loss Settlement Provisions",
+     "Homeowners Policy"
+    ]
+   },
+   "discia-an-209": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Umbrella Liability Insurance"
+    ]
+   },
+   "discia-an-210": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Umbrella Liability Insurance",
+     "Commercial General Liability"
+    ]
+   },
+   "discia-an-211": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Professional Liability Insurance"
+    ]
+   },
+   "discia-an-217": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Cyber Insurance"
+    ]
+   },
+   "discia-an-241": {
+    "objective": "U.S. General Insurance Regulation",
+    "concepts": [
+     "Insurance Licensing",
+     "Insurance Producer"
+    ]
+   },
+   "discia-an-242": {
+    "objective": "U.S. General Insurance Regulation",
+    "concepts": [
+     "Insurance Producer",
+     "Insurance Licensing"
+    ]
+   },
+   "discia-an-404": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Personal Auto Policy"
+    ]
+   },
+   "discia-an-407": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Personal Auto Policy"
+    ]
+   },
+   "discia-an-415": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Personal Auto Policy"
+    ]
+   },
+   "discia-an-416": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Homeowners Policy"
+    ]
+   },
+   "discia-an-437": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Homeowners Policy"
+    ]
+   },
+   "discia-an-831": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Commercial General Liability"
+    ]
+   },
+   "discrm-an-051": {
+    "objective": "U.S. General Insurance Regulation",
+    "concepts": [
+     "Insurance Producer"
+    ]
+   },
+   "discrm-an-211": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Commercial Property Insurance"
+    ]
+   },
+   "discrm-an-215": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Commercial Property Insurance",
+     "Insurance to Value"
+    ]
+   },
+   "discrm-an-216": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Insurance to Value",
+     "Commercial Property Insurance"
+    ]
+   },
+   "discrm-an-221": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Commercial General Liability"
+    ]
+   },
+   "discrm-an-226": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Business Auto Coverage"
+    ]
+   },
+   "discrm-an-227": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Business Auto Coverage"
+    ]
+   },
+   "discrm-an-230": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Umbrella Liability Insurance",
+     "Business Auto Coverage"
+    ]
+   },
+   "discrm-an-400": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Workers Compensation Classification"
+    ]
+   },
+   "fam-an-003": {
+    "objective": "U.S. General Insurance Products and Coverages",
+    "concepts": [
+     "Insurable Interest"
+    ]
+   }
+  },
+  "Exam 6U": {
+   "cas6c-2015s-q27": {
+    "objective": "Reinsurance Accounting Principles",
+    "concepts": [
+     "Insurance Accounting",
+     "Risk Transfer",
+     "Reinsurance Accounting"
+    ]
+   },
+   "cas6c-2015s-q31": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Accounting Standards"
+    ]
+   },
+   "cas6c-2016f-q7": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Reform",
+     "Tort Litigation",
+     "Class Action"
+    ]
+   },
+   "cas6c-2017f-q10": {
+    "objective": "Government Programs",
+    "concepts": [
+     "Government and Industry Insurance Programs",
+     "Voluntary Private Insurance Market"
+    ]
+   },
+   "cas6c-2018f-q11": {
+    "objective": "Government Programs",
+    "concepts": [
+     "Flood Insurance",
+     "Voluntary Private Insurance Market"
+    ]
+   },
+   "cas6c-2018f-q9": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Reform",
+     "Tort Litigation",
+     "Class Action"
+    ]
+   },
+   "cas6c-2018s-q7": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Reform",
+     "Class Action",
+     "Mass Tort"
+    ]
+   },
+   "cas6c-2019s-q7": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Reform",
+     "Tort Litigation"
+    ]
+   },
+   "cas6i-sample-8": {
+    "objective": "Government Programs",
+    "concepts": [
+     "Voluntary Private Insurance Market",
+     "Flood Insurance"
+    ]
+   },
+   "discia-an-017": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Accounting Standards",
+     "Statutory Accounting Principles",
+     "GAAP"
+    ]
+   },
+   "discia-an-018": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Financial Statements",
+     "Statutory Accounting Principles",
+     "Capital and Surplus"
+    ]
+   },
+   "discia-an-026": {
+    "objective": "Reinsurance Accounting Principles",
+    "concepts": [
+     "Deposit Accounting",
+     "Reinsurance Accounting",
+     "Risk Transfer"
+    ]
+   },
+   "discia-an-051": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Nuclear Verdicts"
+    ]
+   },
+   "discia-an-233": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Law"
+    ]
+   },
+   "discia-an-234": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Law"
+    ]
+   },
+   "discia-an-235": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Law"
+    ]
+   },
+   "discia-an-236": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Solvency Monitoring",
+     "Insurance Regulator"
+    ]
+   },
+   "discia-an-237": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Insurance Regulator",
+     "Solvency Monitoring"
+    ]
+   },
+   "discia-an-238": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Insurer",
+     "Excess and Surplus Lines"
+    ]
+   },
+   "discia-an-239": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Insurer"
+    ]
+   },
+   "discia-an-243": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Solvency Monitoring",
+     "Risk-Based Capital",
+     "Insurance Regulator"
+    ]
+   },
+   "gi201-2025nov-q3": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Price Optimization"
+    ]
+   },
+   "gi201-2026mar-q12": {
+    "objective": "Reinsurance Accounting Principles",
+    "concepts": [
+     "Key Financial Measures",
+     "Financial Health"
+    ]
+   },
+   "gi201-2026mar-q5": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Mass Tort",
+     "Asbestos"
+    ]
+   },
+   "gi201-gifreu-2021f-q18": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Class Action"
+    ]
+   },
+   "gi201-gifreu-2021f-q3": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Tort Reform",
+     "Tort Law"
+    ]
+   },
+   "gi201-gifreu-2021s-q20": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Mass Tort",
+     "Asbestos"
+    ]
+   },
+   "gi302-2026jul-q1": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "State and Federal Insurance Regulation"
+    ]
+   },
+   "gi302-2026jul-q2": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Financial Health",
+     "IRIS Ratios"
+    ]
+   },
+   "gi302-2026mar-q1": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "State and Federal Insurance Regulation"
+    ]
+   },
+   "gi302-gifreu-2020f-q4": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Actuarial Report",
+     "Statement of Actuarial Opinion",
+     "Actuarial Opinion Summary",
+     "Actuarial Standards of Practice"
+    ]
+   },
+   "gi302-gifreu-2021f-q17": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "State and Federal Insurance Regulation",
+     "Dodd-Frank"
+    ]
+   },
+   "gi302-gifreu-2021s-q6": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Appointed Actuary Responsibilities"
+    ]
+   },
+   "gi302-gifreu-2022f-q1": {
+    "objective": "Reinsurance Accounting Principles",
+    "concepts": [
+     "Deposit Accounting",
+     "Reinsurance Accounting",
+     "Risk-Based Capital"
+    ]
+   },
+   "gi302-gifreu-2022s-q16": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Annual Statement Schedules",
+     "Schedule P"
+    ]
+   },
+   "gi302-gifreu-2023f-q13": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Annual Statement Schedules",
+     "Schedule P"
+    ]
+   },
+   "gi302-gifreu-2023f-q4": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Appointed Actuary Responsibilities"
+    ]
+   },
+   "gi302-gifreu-2023f-q5": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Annual Statement Schedules",
+     "Schedule F"
+    ]
+   },
+   "gi302-gifreu-2023s-q14": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Appointed Actuary Responsibilities",
+     "Statement of Actuarial Opinion",
+     "Actuarial Opinion Summary"
+    ]
+   },
+   "gi302-gifreu-2023s-q4": {
+    "objective": "Reinsurance Accounting Principles",
+    "concepts": [
+     "Deposit Accounting",
+     "Reinsurance Accounting"
+    ]
+   },
+   "gi302-gifreu-2024f-q13": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Appointed Actuary Responsibilities",
+     "Actuarial Report",
+     "Statement of Actuarial Opinion"
+    ]
+   }
+  },
+  "Exam PCPA": {
+   "atpa-an-009": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Data Quality",
+     "Missing Data"
+    ]
+   },
+   "atpa-an-012": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Tidy Data"
+    ]
+   },
+   "atpa-an-016": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Outlier",
+     "Data Quality"
+    ]
+   },
+   "atpa-an-017": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Missing Data"
+    ]
+   },
+   "atpa-an-020": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Quantile Plot",
+     "Gini Index"
+    ]
+   },
+   "atpa-an-052": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Actuarial Communication",
+     "Link Function"
+    ]
+   },
+   "atpa-an-053": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "cas5-an-002": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Data Quality"
+    ]
+   },
+   "cas8-2015-q2": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Generalized Linear Model",
+     "Multicollinearity"
+    ]
+   },
+   "cas8-2016-q5": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Gini Index",
+     "Generalized Linear Model"
+    ]
+   },
+   "cas8-2016-q7": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "AIC",
+     "BIC",
+     "Deviance"
+    ]
+   },
+   "cas8-2017-q4": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Holdout Sample",
+     "Cross-Validation"
+    ]
+   },
+   "cas8-2018-q5": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Residual Plot",
+     "Generalized Linear Model"
+    ]
+   },
+   "cas8-2019-q2": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Quantile Plot",
+     "Double Lift Chart"
+    ]
+   },
+   "cas8-2019-q6": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Variable Transformation",
+     "Generalized Linear Model"
+    ]
+   },
+   "discda-an-002": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Data Quality",
+     "Missing Data"
+    ]
+   },
+   "discda-an-026": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Exploratory Data Analysis"
+    ]
+   },
+   "discda-an-027": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Exploratory Data Analysis"
+    ]
+   },
+   "discda-an-223": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Summary Statistics"
+    ]
+   },
+   "discda-an-235": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Predictive Analytics",
+     "Holdout Sample"
+    ]
+   },
+   "discda-an-236": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Predictive Analytics"
+    ]
+   },
+   "masi-2018s-q24": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Parameter Estimate Tables",
+     "Generalized Linear Model",
+     "Link Function"
+    ]
+   },
+   "masi-2018s-q29": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Deviance",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-2019f-q30": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Residual Plot"
+    ]
+   },
+   "masi-2019f-q31": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Outlier"
+    ]
+   },
+   "masi-2019f-q32": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "AIC",
+     "BIC",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-2019s-q34": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Cross-Validation"
+    ]
+   },
+   "masi-an-096": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Parameter Estimate Tables"
+    ]
+   },
+   "masi-an-097": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Statistical Software",
+     "Parameter Estimate Tables",
+     "Link Function"
+    ]
+   },
+   "masi-an-098": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Statistical Software",
+     "Parameter Estimate Tables"
+    ]
+   },
+   "masi-an-101": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Offset Variable",
+     "Link Function"
+    ]
+   },
+   "masi-an-105": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Multicollinearity",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-106": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Variable Transformation",
+     "Link Function"
+    ]
+   },
+   "masi-an-127": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Holdout Sample"
+    ]
+   },
+   "masi-an-130": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Exploratory Data Analysis",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-131": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Outlier"
+    ]
+   },
+   "masi-an-136": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Tweedie Distribution",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-177": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Link Function",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-178": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Deviance",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-sample-q3": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Cross-Validation",
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "masii-2019f-q32": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Multicollinearity",
+     "Variable Selection"
+    ]
+   },
+   "masii-an-006": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "BIC",
+     "AIC"
+    ]
+   },
+   "masii-an-019": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Quantile Plot"
+    ]
+   },
+   "masii-an-020": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Double Lift Chart"
+    ]
+   },
+   "masii-an-021": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Gini Index"
+    ]
+   },
+   "pa-an-002": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Predictive Analytics"
+    ]
+   },
+   "pa-an-004": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "pa-an-011": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Data Visualization"
+    ]
+   },
+   "pa-an-012": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Data Visualization",
+     "Double Lift Chart",
+     "Holdout Sample"
+    ]
+   },
+   "pa-an-020": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Tweedie Distribution",
+     "Generalized Linear Model",
+     "Link Function"
+    ]
+   },
+   "pa-an-022": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Offset Variable"
+    ]
+   },
+   "pa-an-023": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Offset Variable",
+     "Generalized Linear Model"
+    ]
+   },
+   "srm-007": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Link Function",
+     "Generalized Linear Model"
+    ]
+   },
+   "srm-008": {
+    "objective": "C. Model Interpretation and Presentation",
+    "concepts": [
+     "Variable Selection"
+    ]
+   },
+   "srm-014": {
+    "objective": "A. Dealing with Data",
+    "concepts": [
+     "Variable Transformation"
+    ]
+   },
+   "srm-020": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Generalized Linear Model",
+     "Link Function"
+    ]
+   },
+   "srm-061": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "AIC",
+     "BIC",
+     "Variable Selection"
+    ]
+   },
+   "srm-075": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Tweedie Distribution"
+    ]
+   },
+   "srm-an-001": {
+    "objective": "B. Model Diagnostics and Selection",
+    "concepts": [
+     "Cross-Validation",
+     "Bias-Variance Tradeoff"
+    ]
+   }
+  },
+  "Exam CFE-101": {
+   "cas6c-2014f-q26": {
+    "objective": "Enterprise Risk Management Foundations",
+    "concepts": [
+     "Corporate Governance",
+     "Stress Testing"
+    ]
+   },
+   "cas6c-2015s-q4": {
+    "objective": "Enterprise Risk Management Foundations",
+    "concepts": [
+     "Corporate Governance",
+     "Risk Appetite",
+     "Enterprise Risk Management"
+    ]
+   },
+   "cas6c-2017s-q22": {
+    "objective": "Risk Analysis and Evaluation",
+    "concepts": [
+     "Concentration Risk",
+     "Stress Testing"
+    ]
+   },
+   "cas7-2015-q29": {
+    "objective": "Risk Analysis and Evaluation",
+    "concepts": [
+     "Concentration Risk"
+    ]
+   },
+   "cas7-2016-q21": {
+    "objective": "Enterprise Risk Management Foundations",
+    "concepts": [
+     "Enterprise Risk Management"
+    ]
+   },
+   "cas9-2016-q22": {
+    "objective": "Embedding ERM into Decision-Making",
+    "concepts": [
+     "Business Unit",
+     "Risk Capital",
+     "Risk-Adjusted Performance"
+    ]
+   },
+   "cp351-qfiirm-2020f-q5": {
+    "objective": "Risk Analysis and Evaluation",
+    "concepts": [
+     "Risk Taxonomies",
+     "Risk Identification"
+    ]
+   },
+   "cp351-qfiirm-2022s-q2": {
+    "objective": "Risk Analysis and Evaluation",
+    "concepts": [
+     "Risk Taxonomies",
+     "Risk Identification"
+    ]
+   },
+   "cp351-qfiirm-2024s-q1": {
+    "objective": "Risk Analysis and Evaluation",
+    "concepts": [
+     "Risk Taxonomies",
+     "Risk Identification"
+    ]
+   }
+  },
+  "Exam CP-311": {
+   "discrm-an-260": {
+    "objective": "Introduction to Strategic Management",
+    "concepts": [
+     "Porter's Five Forces"
+    ]
+   }
+  },
+  "Exam CP-312": {
+   "altam-001": {
+    "objective": "Cash Flow Models for Long-Term Insurance Business",
+    "concepts": [
+     "Long-Term Insurance Coverage"
+    ]
+   },
+   "altam-009": {
+    "objective": "Cash Flow Models for Long-Term Insurance Business",
+    "concepts": [
+     "Long-Term Insurance Coverage"
+    ]
+   },
+   "altam-010": {
+    "objective": "Cash Flow Models for Long-Term Insurance Business",
+    "concepts": [
+     "Long-Term Insurance Coverage"
+    ]
+   }
+  },
+  "Exam CP-321": {
+   "cas5-2017-q14": {
+    "objective": "Reserving",
+    "concepts": [
+     "IBNR"
+    ]
+   },
+   "cas6u-2015f-q9": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Guaranty Funds"
+    ]
+   },
+   "cas6u-2017s-q5": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Guaranty Funds"
+    ]
+   },
+   "discrm-an-016": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Investment Income"
+    ]
+   },
+   "discrm-an-200": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Underwriting"
+    ]
+   },
+   "faml-1-01": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Underwriting"
+    ]
+   },
+   "fams-073": {
+    "objective": "Reserving",
+    "concepts": [
+     "IBNR"
+    ]
+   },
+   "gh101-ghdp-2022s-q9": {
+    "objective": "Plan and Product Provisions",
+    "concepts": [
+     "Moral Hazard"
+    ]
+   },
+   "gh101-ghdpa-2021s-q5": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Funding",
+     "Underwriting"
+    ]
+   },
+   "gh201c-ghfvc-2022s-q2": {
+    "objective": "Reserving",
+    "concepts": [
+     "Seasonality",
+     "Claim Reserve",
+     "Disability Income Insurance"
+    ]
+   },
+   "gh201u-ghfva-2020f-q1": {
+    "objective": "Reserving",
+    "concepts": [
+     "Seasonality",
+     "Claim Reserve"
+    ]
+   },
+   "gh201u-ghfva-2021s-q5": {
+    "objective": "Reserving",
+    "concepts": [
+     "Claims Processing Changes",
+     "Claim Reserve"
+    ]
+   },
+   "gh201u-ghfvc-2021s-q3": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Regulatory Capital"
+    ]
+   },
+   "gh201u-ghvru-2023f-q6": {
+    "objective": "Insurer Financial Statements",
+    "concepts": [
+     "Financial Statements",
+     "GAAP",
+     "Statutory Accounting Principles"
+    ]
+   },
+   "gh201u-ghvru-2024f-q1": {
+    "objective": "Reserving",
+    "concepts": [
+     "Claims Processing Changes",
+     "Seasonality",
+     "Claim Reserve"
+    ]
+   },
+   "gh201u-ghvru-2024f-q3": {
+    "objective": "Insurer Financial Statements",
+    "concepts": [
+     "Financial Statements",
+     "GAAP"
+    ]
+   },
+   "ila201i-ilalfmc-2021s-q10": {
+    "objective": "Insurer Financial Statements",
+    "concepts": [
+     "IFRS 17"
+    ]
+   },
+   "ila201i-ilalfmc-2021s-q6": {
+    "objective": "Insurer Financial Statements",
+    "concepts": [
+     "IFRS 17"
+    ]
+   },
+   "ila201u-ilalfmu-2021f-q7": {
+    "objective": "Manual Rates",
+    "concepts": [
+     "Regulatory Capital"
+    ]
+   }
+  },
+  "Exam CP-341": {
+   "cas6u-2016s-q19": {
+    "objective": "Key Accounting and Regulatory Considerations",
+    "concepts": [
+     "GAAP"
+    ]
+   },
+   "cas7-an-008": {
+    "objective": "Transferring Risk",
+    "concepts": [
+     "Treaty Reinsurance"
+    ]
+   },
+   "discrm-an-250": {
+    "objective": "Types of Reinsurance Arrangements and Methods",
+    "concepts": [
+     "Facultative Reinsurance",
+     "Treaty Reinsurance"
+    ]
+   },
+   "faml-1-02": {
+    "objective": "Types of Reinsurance Arrangements and Methods",
+    "concepts": [
+     "Life Insurance"
+    ]
+   },
+   "gh201c-2026jul-q4": {
+    "objective": "Key Accounting and Regulatory Considerations",
+    "concepts": [
+     "IFRS"
+    ]
+   },
+   "gi201-2026mar-q1": {
+    "objective": "Types of Reinsurance Arrangements and Methods",
+    "concepts": [
+     "Facultative Reinsurance"
+    ]
+   },
+   "gi302-gifreu-2022s-q14": {
+    "objective": "Key Accounting and Regulatory Considerations",
+    "concepts": [
+     "State and Federal Insurance Regulation"
+    ]
+   },
+   "ila201u-ilalfmu-2021f-q6": {
+    "objective": "Key Accounting and Regulatory Considerations",
+    "concepts": [
+     "GAAP"
+    ]
+   }
+  },
+  "Exam CP-351": {
+   "cas7-2017-q22": {
+    "objective": "Tools and Strategies to Manage ALM Risks",
+    "concepts": [
+     "Parameter Risk",
+     "Model Risk"
+    ]
+   },
+   "cfe101-erm-2023f-q5": {
+    "objective": "Tools and Strategies to Manage ALM Risks",
+    "concepts": [
+     "Risk Transfer"
+    ]
+   },
+   "cia-f3ret-2025s-q4": {
+    "objective": "Measuring Risks from Assets and Liabilities",
+    "concepts": [
+     "Longevity Risk"
+    ]
+   },
+   "cp341-2026jul-q6": {
+    "objective": "Tools and Strategies to Manage ALM Risks",
+    "concepts": [
+     "Risk Transfer"
+    ]
+   },
+   "cp341-2026mar-q2": {
+    "objective": "Tools and Strategies to Manage ALM Risks",
+    "concepts": [
+     "Risk Transfer"
+    ]
+   },
+   "cp341-2026mar-q5": {
+    "objective": "Measuring Risks from Assets and Liabilities",
+    "concepts": [
+     "Longevity Risk"
+    ]
+   },
+   "ila201i-ilalfmc-2020f-q1": {
+    "objective": "Measuring Risks from Assets and Liabilities",
+    "concepts": [
+     "Longevity Risk",
+     "Regulatory Capital"
+    ]
+   }
+  },
+  "Exam GH-101": {
+   "cia-f2gb-2025f-q6": {
+    "objective": "Underwriting and Funding",
+    "concepts": [
+     "Group Life Insurance",
+     "Manual Rate"
+    ]
+   }
+  },
+  "Exam GH-201U": {
+   "cas6c-2017f-q11": {
+    "objective": "Flow of Funds",
+    "concepts": [
+     "Health Care Insurance"
+    ]
+   },
+   "gh201c-ghfvc-2022s-q4": {
+    "objective": "Reserving",
+    "concepts": [
+     "Claims Processing Changes",
+     "Reserve",
+     "Claim Reserve"
+    ]
+   }
+  },
+  "Exam GH-301": {
+   "atpa-an-001": {
+    "objective": "Predictive Analytics",
+    "concepts": [
+     "Data Ethics"
+    ]
+   },
+   "atpa-an-003": {
+    "objective": "Predictive Analytics",
+    "concepts": [
+     "Data Ethics"
+    ]
+   },
+   "cp321-ghdp-2022f-q2": {
+    "objective": "Healthcare Risk Adjustment",
+    "concepts": [
+     "Underwriting"
+    ]
+   },
+   "discda-an-229": {
+    "objective": "Predictive Analytics",
+    "concepts": [
+     "Data Ethics"
+    ]
+   },
+   "gh101-ghdp-2022f-q5": {
+    "objective": "Healthcare Risk Adjustment",
+    "concepts": [
+     "Underwriting"
+    ]
+   },
+   "gh101-ghdpa-2021s-q3": {
+    "objective": "Healthcare Risk Adjustment",
+    "concepts": [
+     "Underwriting",
+     "Health Risk Adjustment"
+    ]
+   }
+  },
+  "Exam ILA-101": {
+   "fm-432": {
+    "objective": "Introduction to Assets and Risk Management",
+    "concepts": [
+     "Redington Immunization"
+    ]
+   },
+   "ila201i-ilalfmc-2021s-q10": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "IFRS 17"
+    ]
+   },
+   "ila201i-ilalfmc-2021s-q6": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "IFRS 17"
+    ]
+   },
+   "ila201i-ilalfmc-2023s-q7": {
+    "objective": "Product Management",
+    "concepts": [
+     "Policyholder Taxation"
+    ]
+   },
+   "ila201u-2025nov-q3": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Commissioners Reserve Valuation Method",
+     "Nonforfeiture Benefit",
+     "Principles-Based Reserving",
+     "Statutory Accounting Principles"
+    ]
+   },
+   "ila201u-2026jul-q3": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Deferred Acquisition Cost",
+     "GAAP"
+    ]
+   },
+   "ila201u-2026mar-q2": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Deferred Acquisition Cost",
+     "Reserve",
+     "GAAP"
+    ]
+   },
+   "ila201u-ilalfmu-2021f-q9": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Valuation",
+     "Commissioners Reserve Valuation Method",
+     "Principles-Based Reserving"
+    ]
+   },
+   "ila201u-ilalfmu-2021s-q7": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Valuation",
+     "Statutory Accounting Principles",
+     "Principles-Based Reserving"
+    ]
+   },
+   "ila201u-ilalfmu-2022s-q7": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Commissioners Reserve Valuation Method"
+    ]
+   },
+   "ila201u-ilalfmu-2024s-q5": {
+    "objective": "Introduction to Life and Annuity Valuation Concepts",
+    "concepts": [
+     "Valuation",
+     "Principles-Based Reserving",
+     "Statutory Accounting Principles",
+     "GAAP"
+    ]
+   }
+  },
+  "Exam ILA-201I": {
+   "ila201u-2026jul-q6": {
+    "objective": "Advanced Product Management",
+    "concepts": [
+     "In-Force Management",
+     "Embedded Value"
+    ]
+   }
+  },
+  "Exam ILA-201U": {
+   "cas7-2012-q22": {
+    "objective": "Management and Evaluation of Life Insurance Risks",
+    "concepts": [
+     "Risk Management"
+    ]
+   },
+   "cas7-2015-q28": {
+    "objective": "Management and Evaluation of Life Insurance Risks",
+    "concepts": [
+     "Risk Management"
+    ]
+   },
+   "cas7-2017-q21": {
+    "objective": "Management and Evaluation of Life Insurance Risks",
+    "concepts": [
+     "Risk Management"
+    ]
+   },
+   "cp341-2026mar-q5": {
+    "objective": "Management and Evaluation of Life Insurance Risks",
+    "concepts": [
+     "Longevity Risk"
+    ]
+   },
+   "faml-1-02": {
+    "objective": "U.S. Financial Reporting Requirements",
+    "concepts": [
+     "Life Insurance",
+     "Risk Management"
+    ]
+   },
+   "ila101-2025nov-q3": {
+    "objective": "U.S. Financial Reporting Requirements",
+    "concepts": [
+     "Annuity Contract"
+    ]
+   },
+   "ila101-2026jul-q2": {
+    "objective": "U.S. Financial Reporting Requirements",
+    "concepts": [
+     "Annuity Contract",
+     "Reserve"
+    ]
+   },
+   "ila101-ilalpm-2022f-q9": {
+    "objective": "U.S. Financial Reporting Requirements",
+    "concepts": [
+     "Life Insurance"
+    ]
+   },
+   "ila101-ilalpm-2023s-q4": {
+    "objective": "U.S. Financial Reporting Requirements",
+    "concepts": [
+     "Annuity Contract",
+     "Statutory Accounting Principles"
+    ]
+   },
+   "ila201i-2025nov-q1": {
+    "objective": "U.S. Financial Reporting Requirements",
+    "concepts": [
+     "Life Insurance Company",
+     "Risk Diversification",
+     "Rating Agency"
+    ]
+   },
+   "ila201i-2026mar-q1": {
+    "objective": "Advanced Product Management",
+    "concepts": [
+     "Economic Value",
+     "Regulatory Capital",
+     "ORSA"
+    ]
+   },
+   "ila201i-ilalfmc-2023s-q1": {
+    "objective": "Management and Evaluation of Life Insurance Risks",
+    "concepts": [
+     "ORSA",
+     "Economic Capital"
+    ]
+   }
+  },
+  "Exam INV-201": {
+   "cfe101-erm-2020f-q1": {
+    "objective": "Applications and Risks of Derivatives",
+    "concepts": [
+     "Operational Risk"
+    ]
+   },
+   "cfe101-erm-2020f-q2": {
+    "objective": "Key Types of Derivatives",
+    "concepts": [
+     "Derivative Instrument",
+     "Hedging"
+    ]
+   },
+   "cfe101-erm-2024f-q2": {
+    "objective": "Key Types of Derivatives",
+    "concepts": [
+     "Derivative Instrument",
+     "Hedging"
+    ]
+   },
+   "cp312-2025nov-q5": {
+    "objective": "Applications and Risks of Derivatives",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "cp312-2026mar-q2": {
+    "objective": "Applications and Risks of Derivatives",
+    "concepts": [
+     "Dynamic Policyholder Behavior",
+     "Equity-Linked Insurance"
+    ]
+   },
+   "cp312-ilalam-2022s-q2": {
+    "objective": "Applications and Risks of Derivatives",
+    "concepts": [
+     "Dynamic Policyholder Behavior",
+     "Interest Rate Risk"
+    ]
+   },
+   "cp351-ilalam-2024f-q4": {
+    "objective": "Applications and Risks of Derivatives",
+    "concepts": [
+     "Interest Rate Risk",
+     "Embedded Option"
+    ]
+   },
+   "fam-an-001": {
+    "objective": "Key Types of Derivatives",
+    "concepts": [
+     "Option Trading Strategy",
+     "Payoff",
+     "European Option"
+    ]
+   },
+   "fams-078": {
+    "objective": "Valuation of Derivatives",
+    "concepts": [
+     "Put-Call Parity"
+    ]
+   },
+   "fams-108": {
+    "objective": "Key Types of Derivatives",
+    "concepts": [
+     "Payoff",
+     "European Option",
+     "Risk-Neutral Valuation"
+    ]
+   }
+  },
+  "Exam RET-101": {
+   "fam-an-004": {
+    "objective": "Benefit Plan Structure, Features and Investments",
+    "concepts": [
+     "Retirement Plan",
+     "Defined Benefit Plan"
+    ]
+   },
+   "fam-an-005": {
+    "objective": "Benefit Plan Structure, Features and Investments",
+    "concepts": [
+     "Retirement Plan",
+     "Defined Contribution Plan"
+    ]
+   },
+   "inv101-qfipm-2021f-q13": {
+    "objective": "Benefit Plan Design Recommendation",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "inv101-qfipm-2023s-q4": {
+    "objective": "Benefit Plan Design Recommendation",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "ret201-retdau-2022f-q11": {
+    "objective": "Sponsor Risks",
+    "concepts": [
+     "Embedded Option"
+    ]
+   }
+  },
+  "Exam RET-201": {
+   "altam-2024s-q5": {
+    "objective": "Methods",
+    "concepts": [
+     "Pension Plan",
+     "Normal Cost",
+     "Actuarial Accrued Liability"
+    ]
+   },
+   "altam-2025f-q6": {
+    "objective": "Methods",
+    "concepts": [
+     "Pension Plan",
+     "Normal Cost",
+     "Actuarial Accrued Liability"
+    ]
+   },
+   "fam-an-004": {
+    "objective": "Accounting Standards",
+    "concepts": [
+     "Retirement Plan"
+    ]
+   },
+   "fam-an-005": {
+    "objective": "Accounting Standards",
+    "concepts": [
+     "Retirement Plan"
+    ]
+   },
+   "ret101-2025nov-q2": {
+    "objective": "Valuations for the Purpose of Funding",
+    "concepts": [
+     "Multi-Employer Plan",
+     "Plan Merger and Spin-Off"
+    ]
+   },
+   "ret101-2026mar-q5": {
+    "objective": "Accounting Standards",
+    "concepts": [
+     "Plan Merger and Spin-Off"
+    ]
+   },
+   "ret101-retda-2023s-q7": {
+    "objective": "Valuations for the Purpose of Funding",
+    "concepts": [
+     "Multi-Employer Plan"
+    ]
+   }
+  },
+  "Exam RET-301": {
+   "altam-037": {
+    "objective": "Methods",
+    "concepts": [
+     "Pension Plan"
+    ]
+   },
+   "altam-2024s-q5": {
+    "objective": "Methods",
+    "concepts": [
+     "Pension Plan"
+    ]
+   },
+   "altam-2025f-q6": {
+    "objective": "Methods",
+    "concepts": [
+     "Pension Plan"
+    ]
+   },
+   "fam-an-004": {
+    "objective": "Assumptions",
+    "concepts": [
+     "Retirement Plan"
+    ]
+   },
+   "fam-an-005": {
+    "objective": "Assumptions",
+    "concepts": [
+     "Retirement Plan"
+    ]
+   },
+   "ret101-2026mar-q5": {
+    "objective": "Methods",
+    "concepts": [
+     "Plan Merger and Spin-Off"
+    ]
+   },
+   "ret201-retfrc-2023f-q4": {
+    "objective": "Methods",
+    "concepts": [
+     "Asset Valuation Method"
+    ]
+   }
+  },
+  "Exam 6I": {
+   "cas6c-2013f-q12": {
+    "objective": "Solvency",
+    "concepts": [
+     "Solvency",
+     "Financial Health"
+    ]
+   },
+   "cas6c-2014f-q24": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer",
+     "Commutations",
+     "Reinsurance Accounting"
+    ]
+   },
+   "cas6c-2015f-q11": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Commutations"
+    ]
+   },
+   "cas6c-2015f-q19": {
+    "objective": "Solvency",
+    "concepts": [
+     "Capital Available"
+    ]
+   },
+   "cas6c-2016s-q16": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer",
+     "Commutations",
+     "Reinsurance Accounting"
+    ]
+   },
+   "cas6c-2017f-q10": {
+    "objective": "Regulation of Insurance",
+    "concepts": [
+     "Government and Industry Insurance Programs",
+     "Voluntary Private Insurance Market"
+    ]
+   },
+   "cas6c-2017s-q18": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Commutations",
+     "Reinsurance Accounting"
+    ]
+   },
+   "cas6c-2018f-q11": {
+    "objective": "Regulation of Insurance",
+    "concepts": [
+     "Voluntary Private Insurance Market"
+    ]
+   },
+   "cas6c-2018s-q23": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Financial Reporting"
+    ]
+   },
+   "cas6c-2019f-q11": {
+    "objective": "Regulation of Insurance",
+    "concepts": [
+     "Voluntary Private Insurance Market",
+     "Government and Industry Insurance Programs"
+    ]
+   },
+   "cas6u-2015s-q1": {
+    "objective": "Regulation of Insurance",
+    "concepts": [
+     "Rate Regulation"
+    ]
+   },
+   "cas6u-2016f-q6": {
+    "objective": "Regulation of Insurance",
+    "concepts": [
+     "Terrorism Insurance"
+    ]
+   },
+   "cas6u-2016s-q19": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "GAAP"
+    ]
+   },
+   "cas6u-2016s-q7": {
+    "objective": "Regulation of Insurance",
+    "concepts": [
+     "Terrorism Insurance"
+    ]
+   },
+   "cas6u-2017f-q19": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "GAAP"
+    ]
+   },
+   "cas6u-2017s-q27": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer Testing",
+     "Expected Reinsurer Deficit"
+    ]
+   },
+   "cas6u-2018f-q19": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "GAAP"
+    ]
+   },
+   "cas6u-2018f-q25": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer Testing",
+     "Risk Transfer",
+     "Expected Reinsurer Deficit",
+     "10-10 Rule"
+    ]
+   },
+   "cas6u-2018f-q26": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Commutations"
+    ]
+   },
+   "cas6u-2018s-q26": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer Testing",
+     "10-10 Rule"
+    ]
+   },
+   "cas6u-2019f-q27": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Risk Transfer Testing",
+     "Risk Transfer",
+     "Expected Reinsurer Deficit",
+     "10-10 Rule"
+    ]
+   },
+   "cas7-2015-q19": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Reinsurance Credit Risk",
+     "Reinsurance"
+    ]
+   },
+   "cas7-2015-q20": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Reinsurance Credit Risk",
+     "Reinsurance"
+    ]
+   },
+   "cas7-2016-q21": {
+    "objective": "Solvency",
+    "concepts": [
+     "Enterprise Risk Management",
+     "Risk Management"
+    ]
+   },
+   "cas7-2017-q21": {
+    "objective": "Solvency",
+    "concepts": [
+     "Risk Management"
+    ]
+   },
+   "cas7-2018-q22": {
+    "objective": "International Reinsurance",
+    "concepts": [
+     "Reinsurance"
+    ]
+   },
+   "discia-an-006": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Accounting Frameworks",
+     "GAAP"
+    ]
+   },
+   "discrm-an-004": {
+    "objective": "Solvency",
+    "concepts": [
+     "Enterprise Risk Management"
+    ]
+   },
+   "gi201-2025nov-q12": {
+    "objective": "Solvency",
+    "concepts": [
+     "ORSA"
+    ]
+   },
+   "gi201-2025nov-q9": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Financial Reporting",
+     "Reinsurance Accounting"
+    ]
+   },
+   "gi201-2026mar-q10": {
+    "objective": "Solvency",
+    "concepts": [
+     "ORSA"
+    ]
+   },
+   "gi201-2026mar-q9": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Financial Reporting"
+    ]
+   },
+   "gi201-gifreu-2024f-q1": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Financial Reporting"
+    ]
+   },
+   "ila201i-ilalfmc-2020f-q1": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Economic Capital"
+    ]
+   },
+   "ila201i-ilalfmc-2022s-q1": {
+    "objective": "Financial Reporting",
+    "concepts": [
+     "Economic Capital"
+    ]
+   }
+  },
+  "Exam F1PC": {
+   "cas6c-2016s-q17": {
+    "objective": "Catastrophe modelling",
+    "concepts": [
+     "Catastrophe Exposure Management",
+     "Catastrophe Modelling"
+    ]
+   },
+   "cas8-2012-q9": {
+    "objective": "Catastrophe modelling",
+    "concepts": [
+     "Catastrophe Model Output",
+     "Catastrophe Exposure Management"
+    ]
+   },
+   "gi301-girr-2020f-q12": {
+    "objective": "Catastrophe modelling",
+    "concepts": [
+     "Catastrophe Model Output",
+     "Catastrophe Modelling"
+    ]
+   },
+   "cas8-2017-q20": {
+    "objective": "Catastrophe modelling",
+    "concepts": [
+     "Catastrophe Model Output",
+     "Catastrophe Modelling"
+    ]
+   },
+   "cas8-2018-q16": {
+    "objective": "Catastrophe modelling",
+    "concepts": [
+     "Catastrophe Exposure Management",
+     "Peril",
+     "Excess of Loss"
+    ]
+   },
+   "cas5-2016s-q5": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Claims Made Coverage",
+     "Occurrence Coverage",
+     "Investment Income"
+    ]
+   },
+   "cas5-2018f-q4": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Claims Made Coverage",
+     "Occurrence Coverage",
+     "Investment Income"
+    ]
+   },
+   "cas5-2019f-q4": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Claims Made Coverage",
+     "Occurrence Coverage"
+    ]
+   },
+   "cas5-an-005": {
+    "objective": "Data",
+    "concepts": [
+     "Long Tail Lines",
+     "Short Tail Insurance"
+    ]
+   },
+   "cas5-2015s-q6": {
+    "objective": "Data",
+    "concepts": [
+     "Short Tail Insurance",
+     "Long Tail Lines"
+    ]
+   },
+   "discda-an-022": {
+    "objective": "Data",
+    "concepts": [
+     "Data Validation"
+    ]
+   },
+   "discda-an-025": {
+    "objective": "Data",
+    "concepts": [
+     "Data Issues",
+     "Data Validation"
+    ]
+   },
+   "cas5-an-002": {
+    "objective": "Data",
+    "concepts": [
+     "Data Quality",
+     "Data Issues",
+     "Data Validation"
+    ]
+   },
+   "cas6i-sample-26": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Professional Responsibilities of the Actuary",
+     "Data Quality"
+    ]
+   },
+   "cas6i-sample-59": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Professional Responsibilities of the Actuary",
+     "Data Quality"
+    ]
+   },
+   "cas6i-an-015": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Professional Responsibilities of the Actuary"
+    ]
+   },
+   "cas5-2013s-q13": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Deductible Rating",
+     "Expense Provisions"
+    ]
+   },
+   "cas5-2015s-q14": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Deductible Rating"
+    ]
+   },
+   "cas5-2019-q11": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Deductible Rating",
+     "Profit and Contingency Provision"
+    ]
+   },
+   "cas8-2015-q13": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Loss Sensitive Rating",
+     "Self-Insured Retention",
+     "Individual Risk Rating"
+    ]
+   },
+   "cas8-2017-q15": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Loss Sensitive Rating",
+     "Large Deductible Policy"
+    ]
+   },
+   "cas8-2016-q15": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Self-Insured Retention"
+    ]
+   },
+   "cas8-2013-q16": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Severity Distribution",
+     "Loss Sensitive Rating"
+    ]
+   },
+   "cas8-2013-q18": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Severity Distribution"
+    ]
+   },
+   "masi-2018s-q25": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Link Function",
+     "Exponential Family",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-177": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Link Function",
+     "Exponential Family"
+    ]
+   },
+   "cas8-2014-q3": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Exponential Family",
+     "Generalized Linear Model"
+    ]
+   },
+   "cas8-2018-q5": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Residual Plot",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-2019f-q30": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Residual Plot"
+    ]
+   },
+   "masii-2019f-q2": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Residual Plot"
+    ]
+   },
+   "cas5-2016s-q3": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Exposure Base"
+    ]
+   },
+   "cas5-2017f-q9": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Exposure Base",
+     "Risk Classification Restrictions",
+     "Classification Ratemaking",
+     "Considerations for Implementing Rates"
+    ]
+   },
+   "cas5-2018f-q1": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Exposure Base"
+    ]
+   },
+   "masi-an-072": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Severity Distribution"
+    ]
+   },
+   "fams-016": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Frequency Distribution"
+    ]
+   },
+   "fams-022": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Frequency Distribution"
+    ]
+   },
+   "fams-003": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Frequency Distribution"
+    ]
+   },
+   "cas8-2018-q13": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Frequency-Severity Models"
+    ]
+   },
+   "cas5-2015f-q7": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Frequency-Severity Models",
+     "Pure Premium Method",
+     "Overall Rate Level Indication",
+     "Catastrophe Loss"
+    ]
+   },
+   "cas5-2019-q5": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Large Loss"
+    ]
+   },
+   "cas5-2018s-q5": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Large Loss",
+     "Catastrophe Loss",
+     "Peril"
+    ]
+   },
+   "cas5-2016s-q8": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Overall Rate Level Indication",
+     "Catastrophe Loss",
+     "Loss Ratio Method",
+     "Loss and Loss Adjustment Expense"
+    ]
+   },
+   "cas5-2014f-q5": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Loss and Loss Adjustment Expense",
+     "Catastrophe Loss",
+     "Pure Premium Method"
+    ]
+   },
+   "cas5-2013f-q4": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Overall Rate Level Indication",
+     "Loss Ratio Method",
+     "Loss and Loss Adjustment Expense"
+    ]
+   },
+   "cas5-2017-q4": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Investment Income",
+     "Profit and Contingency Provision",
+     "Expense Provisions"
+    ]
+   },
+   "fams-107": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Ratemaking",
+     "Overall Rate Level Indication",
+     "Loss Ratio Method",
+     "Profit and Contingency Provision"
+    ]
+   },
+   "fams-069": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Ratemaking",
+     "Loss Ratio Method"
+    ]
+   },
+   "cas5-2015f-q3": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Ratemaking",
+     "Credibility"
+    ]
+   },
+   "cas5-an-006": {
+    "objective": "Data",
+    "concepts": [
+     "External Environment"
+    ]
+   },
+   "cas5-2015f-q5": {
+    "objective": "Data",
+    "concepts": [
+     "External Environment"
+    ]
+   },
+   "cas5-2013s-q7": {
+    "objective": "Data",
+    "concepts": [
+     "External Environment"
+    ]
+   },
+   "cas5-2015s-q10": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Ratemaking Constraints",
+     "Loss Ratio Method",
+     "Territorial Rating"
+    ]
+   },
+   "cas5-2018f-q8": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Ratemaking Constraints",
+     "Mix of Business",
+     "Considerations for Implementing Rates"
+    ]
+   },
+   "cas5-2016f-q13": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Territorial Rating",
+     "Ratemaking Constraints",
+     "Credibility",
+     "Balancing Back"
+    ]
+   },
+   "cas6c-2013f-q8": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Rate Regulation",
+     "Risk Classification Restrictions",
+     "Territorial Rating"
+    ]
+   },
+   "cas6c-2014s-q9": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Residual Market",
+     "Rate Regulation"
+    ]
+   },
+   "cas6c-2017f-q13": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Residual Market"
+    ]
+   },
+   "cas6c-2013f-q7": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Return on Capital",
+     "Rate Regulation",
+     "Profit and Contingency Provision"
+    ]
+   },
+   "cas9-an-003": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Return on Capital",
+     "Regulatory Capital"
+    ]
+   },
+   "cas9-an-004": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Return on Capital"
+    ]
+   },
+   "cas8-2016-q3": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Rating Variable",
+     "Homogeneity",
+     "Classification Ratemaking"
+    ]
+   },
+   "srm-039": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Machine Learning",
+     "Generalized Linear Model"
+    ]
+   },
+   "masii-2019f-q38": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Machine Learning"
+    ]
+   },
+   "masii-an-013": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Neural Network",
+     "Machine Learning"
+    ]
+   },
+   "masii-an-014": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Neural Network"
+    ]
+   },
+   "cas5-2014f-q16": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Seasonality"
+    ]
+   },
+   "cas5-2017f-q18": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Seasonality"
+    ]
+   },
+   "masii-an-005": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Seasonality"
+    ]
+   },
+   "cas8-2013-q23": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Types of Reinsurance",
+     "Pro Rata Reinsurance",
+     "Excess of Loss"
+    ]
+   },
+   "gi201-2026mar-q1": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Types of Reinsurance",
+     "Pro Rata Reinsurance",
+     "Excess of Loss",
+     "Stop-Loss Reinsurance"
+    ]
+   },
+   "astam-007": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Excess of Loss",
+     "Pro Rata Reinsurance"
+    ]
+   },
+   "cas7-an-008": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Types of Reinsurance"
+    ]
+   },
+   "cas8-2015-q23": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Reinsurance Pricing",
+     "Excess of Loss",
+     "Exposure Curves"
+    ]
+   },
+   "cas8-2018-q1": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Reinsurance Pricing"
+    ]
+   },
+   "fams-029": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Stop-Loss Reinsurance"
+    ]
+   },
+   "astam-2023s-q1": {
+    "objective": "Pricing – reinsurance",
+    "concepts": [
+     "Stop-Loss Reinsurance"
+    ]
+   },
+   "gi201-an-021": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Peril"
+    ]
+   },
+   "cas5-2014f-q13": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Unpaid Claims"
+    ]
+   },
+   "cas5-2015f-q14": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Unpaid Claims",
+     "Mix of Business",
+     "Homogeneity"
+    ]
+   },
+   "cas5-2015f-q15": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Unpaid Claims",
+     "Large Loss"
+    ]
+   },
+   "astam-2025s-q3": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Balancing Back"
+    ]
+   },
+   "cas5-2013f-q9": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Balancing Back"
+    ]
+   },
+   "cas5-2013s-q8": {
+    "objective": "Data",
+    "concepts": [
+     "Changing Conditions"
+    ]
+   },
+   "cas5-2019f-q17": {
+    "objective": "Data",
+    "concepts": [
+     "Changing Conditions"
+    ]
+   },
+   "cas5-2015f-q22": {
+    "objective": "Data",
+    "concepts": [
+     "Changing Conditions"
+    ]
+   },
+   "gi101-an-013": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Monitoring Results"
+    ]
+   },
+   "gi101-an-014": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Monitoring Results"
+    ]
+   },
+   "cas5-2018s-q11": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Considerations for Implementing Rates"
+    ]
+   },
+   "cas8-2017-q18": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Exposure Curves"
+    ]
+   },
+   "cas8-2012-q10": {
+    "objective": "Pricing – overall rate level indication",
+    "concepts": [
+     "Exposure Curves"
+    ]
+   },
+   "gi301-2025nov-q8": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Individual Risk Rating"
+    ]
+   },
+   "cas8-2017-q11": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Individual Risk Rating"
+    ]
+   },
+   "cas8-2015-q18": {
+    "objective": "Pricing – large account pricing",
+    "concepts": [
+     "Large Deductible Policy"
+    ]
+   },
+   "cas5-2015s-q3": {
+    "objective": "Portfolio analytics",
+    "concepts": [
+     "Basic Insurance Ratios"
+    ]
+   },
+   "cas5-2014f-q10": {
+    "objective": "Pricing – segmentation",
+    "concepts": [
+     "Data Mining"
+    ]
+   },
+   "cas5-2019-q12": {
+    "objective": "Portfolio analytics",
+    "concepts": [
+     "Elasticity"
+    ]
+   }
+  },
+  "Exam F2PC": {
+   "cas5-2018f-q20": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Berquist-Sherman Method",
+     "Case Reserves",
+     "Data Diagnostic Analysis"
+    ]
+   },
+   "cas5-2015s-q16": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Claims Processing Changes",
+     "Data Diagnostic Analysis",
+     "Berquist-Sherman Method",
+     "Changing Conditions"
+    ]
+   },
+   "cas5-2015s-q23": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Berquist-Sherman Method",
+     "Claims Processing Changes",
+     "Changing Conditions"
+    ]
+   },
+   "cas5-2014s-q21": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Allocated Loss Adjustment Expense",
+     "Claims Processing Changes",
+     "Changing Conditions"
+    ]
+   },
+   "cas5-2018f-q18": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Cape Cod Method",
+     "Mix of Business",
+     "Earned Premium"
+    ]
+   },
+   "cas5-2016f-q21": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Bornhuetter-Ferguson Method",
+     "Cape Cod Method",
+     "Reasonableness Testing",
+     "IBNR"
+    ]
+   },
+   "cas7-2016-q16": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinsurance Reserving",
+     "Cape Cod Method",
+     "Credibility"
+    ]
+   },
+   "cas7-2012-q10": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinsurance Reserving",
+     "Losses-Occurring-During and Risks-Attaching",
+     "Cape Cod Method",
+     "Treaty Reinsurance"
+    ]
+   },
+   "cas5-2016s-q23": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Allocated Loss Adjustment Expense",
+     "Mix of Business"
+    ]
+   },
+   "cas5-2015f-q24": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Allocated Loss Adjustment Expense"
+    ]
+   },
+   "cas5-2017f-q26": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Unallocated Loss Adjustment Expenses ULAE",
+     "Case Reserves",
+     "Reasonableness Testing"
+    ]
+   },
+   "cas5-2017-q24": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Unallocated Loss Adjustment Expenses ULAE",
+     "Long Tail Lines"
+    ]
+   },
+   "cas5-2019f-q25": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Net of Reinsurance",
+     "Reasonableness Testing"
+    ]
+   },
+   "cas5-2015f-q23": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Net of Reinsurance",
+     "Policy Year",
+     "IBNR",
+     "Unpaid Claims"
+    ]
+   },
+   "cas5-2014f-q21": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Net of Reinsurance"
+    ]
+   },
+   "cas5-2014s-q20": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Salvage and Subrogation"
+    ]
+   },
+   "cas5-2018f-q21": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Salvage and Subrogation"
+    ]
+   },
+   "cas5-2019f-q22": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Salvage and Subrogation",
+     "Unpaid Claims"
+    ]
+   },
+   "cas5-2015f-q16": {
+    "objective": "Data",
+    "concepts": [
+     "Development Triangle",
+     "Accident Year",
+     "Report Year",
+     "Case Reserves"
+    ]
+   },
+   "cas5-2017-q14": {
+    "objective": "Data",
+    "concepts": [
+     "IBNR",
+     "Report Year",
+     "Accident Year"
+    ]
+   },
+   "cas5-2015s-q6": {
+    "objective": "Data",
+    "concepts": [
+     "Report Year",
+     "Calendar Year",
+     "Policy Year",
+     "Short Tail Insurance",
+     "Long Tail Lines"
+    ]
+   },
+   "cas5-an-004": {
+    "objective": "Data",
+    "concepts": [
+     "Underwriting Year",
+     "Accident Year"
+    ]
+   },
+   "cas5-2017f-q3": {
+    "objective": "Data",
+    "concepts": [
+     "Earned Premium",
+     "Calendar Year",
+     "Policy Year"
+    ]
+   },
+   "cas5-2019s-q1": {
+    "objective": "Data",
+    "concepts": [
+     "Exposure Base",
+     "Calendar Year",
+     "Policy Year"
+    ]
+   },
+   "cas5-2018s-q1": {
+    "objective": "Data",
+    "concepts": [
+     "Exposure Base",
+     "Calendar Year",
+     "Policy Year"
+    ]
+   },
+   "cas5-2016s-q3": {
+    "objective": "Data",
+    "concepts": [
+     "Exposure Base"
+    ]
+   },
+   "cas5-an-005": {
+    "objective": "Data",
+    "concepts": [
+     "Short Tail Insurance",
+     "Long Tail Lines"
+    ]
+   },
+   "cas5-2014f-q15": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Expected Loss Method",
+     "Earned Premium"
+    ]
+   },
+   "cas5-2015f-q14": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Homogeneity",
+     "Mix of Business",
+     "Unpaid Claims"
+    ]
+   },
+   "discda-an-022": {
+    "objective": "Data",
+    "concepts": [
+     "Data Validation"
+    ]
+   },
+   "discda-an-025": {
+    "objective": "Data",
+    "concepts": [
+     "Data Issues",
+     "Data Validation"
+    ]
+   },
+   "cas5-an-002": {
+    "objective": "Data",
+    "concepts": [
+     "Data Quality",
+     "Data Issues",
+     "Data Validation"
+    ]
+   },
+   "cas6i-sample-26": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Professional Responsibilities of the Actuary",
+     "Data Quality"
+    ]
+   },
+   "cas6i-sample-59": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Professional Responsibilities of the Actuary",
+     "Data Quality"
+    ]
+   },
+   "cas8-2017-q8": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Inflation",
+     "Layer of Insurance"
+    ]
+   },
+   "cas8-2014-q6": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Inflation",
+     "Layer of Insurance"
+    ]
+   },
+   "cas8-2012-q15": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Layer of Insurance",
+     "Inflation"
+    ]
+   },
+   "cas8-2012-q7": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinsurance Contract Provisions"
+    ]
+   },
+   "cas8-2014-q23": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinsurance Contract Provisions"
+    ]
+   },
+   "cas8-2018-q15": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinsurance Contract Provisions"
+    ]
+   },
+   "cas7-2017-q6": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Mack Chain Ladder Model",
+     "Unpaid Claim Distribution"
+    ]
+   },
+   "cas7-2016-q15": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Mack Chain Ladder Model",
+     "Unpaid Claim Distribution",
+     "Stochastic Reserving"
+    ]
+   },
+   "cas7-2018-q7": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Mack Chain Ladder Model"
+    ]
+   },
+   "cas7-2016-q12": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "ODP Bootstrap Model",
+     "Data Issues"
+    ]
+   },
+   "cas7-2014-q10": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Stochastic Reserving"
+    ]
+   },
+   "cas7-an-005": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Range of Indications",
+     "Unpaid Claim Distribution",
+     "ODP Bootstrap Model"
+    ]
+   },
+   "gi101-girr-2023f-q2": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Range of Indications"
+    ]
+   },
+   "gi101-girr-2021f-q12": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Range of Indications",
+     "Reasonableness Testing",
+     "Development Triangle"
+    ]
+   },
+   "cas7-2013-q8": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Correlation",
+     "Risk Diversification"
+    ]
+   },
+   "cas7-2015-q8": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Correlation"
+    ]
+   },
+   "cas7-2016-q25": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Correlation"
+    ]
+   },
+   "cas6i-sample-35": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Risk Adjustment for Non-Financial Risk",
+     "Liability for Incurred Claims",
+     "Risk Diversification",
+     "Loss Reserve Discounting"
+    ]
+   },
+   "cas7-2014-q11": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Latent Liability"
+    ]
+   },
+   "cas7-2013-q13": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Latent Liability"
+    ]
+   },
+   "cas8-2013-q21": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinstatements"
+    ]
+   },
+   "cas8-2014-q24": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinstatements",
+     "Treaty Reinsurance"
+    ]
+   },
+   "cas8-2016-q20": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Reinstatements"
+    ]
+   },
+   "cas8-2014-q22": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Losses-Occurring-During and Risks-Attaching",
+     "Treaty Reinsurance"
+    ]
+   },
+   "cas6i-sample-40": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Premium Allocation Approach",
+     "General Measurement Model",
+     "Losses-Occurring-During and Risks-Attaching"
+    ]
+   },
+   "cas6c-2019f-q3": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Statutory Accident Benefits"
+    ]
+   },
+   "cas6c-2018f-q5": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Statutory Accident Benefits"
+    ]
+   },
+   "cas6c-2016f-q5": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Statutory Accident Benefits"
+    ]
+   },
+   "cas5-an-006": {
+    "objective": "Data",
+    "concepts": [
+     "External Environment",
+     "Expected Loss Method"
+    ]
+   },
+   "cas5-an-007": {
+    "objective": "Data",
+    "concepts": [
+     "External Environment"
+    ]
+   },
+   "cas5-2014f-q18": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Benktander Method",
+     "Credibility",
+     "IBNR"
+    ]
+   },
+   "cas7-2018-q5": {
+    "objective": "Estimation of unpaid claims – advanced topics",
+    "concepts": [
+     "Benktander Method",
+     "Bornhuetter-Ferguson Method"
+    ]
+   },
+   "cas5-2017f-q18": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Frequency-Severity Method",
+     "Seasonality"
+    ]
+   },
+   "cas5-2016f-q20": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Frequency-Severity Method",
+     "Long Tail Lines"
+    ]
+   },
+   "cas5-2014f-q16": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Seasonality"
+    ]
+   },
+   "cas5-2014f-q13": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Unpaid Claims",
+     "Stakeholder"
+    ]
+   },
+   "cas5-2019f-q16": {
+    "objective": "Estimating unpaid claims – basic topics",
+    "concepts": [
+     "Unpaid Claims",
+     "Stakeholder",
+     "Case Reserves"
+    ]
+   },
+   "cas6i-sample-16": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "IFRS 17",
+     "General Measurement Model",
+     "Premium Allocation Approach",
+     "Contractual Service Margin",
+     "Onerous Contract"
+    ]
+   },
+   "cas6i-sample-20": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Financial Statements",
+     "Loss Component"
+    ]
+   },
+   "cas6i-sample-21": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Level of Aggregation",
+     "Onerous Contract",
+     "IFRS 17"
+    ]
+   },
+   "cas6i-sample-27": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Liability for Incurred Claims",
+     "Risk Adjustment for Non-Financial Risk",
+     "Fulfilment Cash Flows",
+     "Loss Reserve Discounting"
+    ]
+   },
+   "cas6i-sample-30": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Risk Adjustment for Non-Financial Risk",
+     "Cost of Capital",
+     "Liability for Incurred Claims"
+    ]
+   },
+   "cas6i-sample-54": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Risk Adjustment for Non-Financial Risk",
+     "Cost of Capital"
+    ]
+   },
+   "cas6i-sample-32": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "IFRS 17 Discount Rates",
+     "Liability for Incurred Claims",
+     "Liability for Remaining Coverage"
+    ]
+   },
+   "cas6i-sample-39": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "IFRS 17 Discount Rates",
+     "Liability for Incurred Claims",
+     "Loss Reserve Discounting"
+    ]
+   },
+   "cas6i-sample-38": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Reinsurance Contracts Held",
+     "Level of Aggregation"
+    ]
+   },
+   "cas6i-sample-43": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Loss Component",
+     "Onerous Contract",
+     "Liability for Remaining Coverage",
+     "Fulfilment Cash Flows"
+    ]
+   },
+   "cas6c-an-008": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Contractual Service Margin",
+     "Fulfilment Cash Flows",
+     "Risk Adjustment for Non-Financial Risk",
+     "General Measurement Model"
+    ]
+   },
+   "cas6c-an-009": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Contract Boundary",
+     "Liability for Remaining Coverage"
+    ]
+   },
+   "cas6c-an-011": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Loss Component",
+     "Onerous Contract",
+     "Contractual Service Margin"
+    ]
+   },
+   "cas6c-an-014": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Reinsurance Contracts Held",
+     "Financial Statements"
+    ]
+   },
+   "cas6c-an-015": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "Reinsurance Contracts Held",
+     "Financial Statements"
+    ]
+   },
+   "cas6c-an-018": {
+    "objective": "IFRS17 financial reporting",
+    "concepts": [
+     "IFRS 17"
+    ]
+   },
+   "cas6c-2014f-q23": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Key Financial Measures"
+    ]
+   },
+   "cas6c-2016s-q23": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Key Financial Measures"
+    ]
+   },
+   "cas6c-2019s-q21": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Key Financial Measures"
+    ]
+   },
+   "cas6c-2013f-q34": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Appointed Actuary",
+     "Insurance Companies Act",
+     "OSFI"
+    ]
+   },
+   "cas6c-2014f-q33": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Appointed Actuary",
+     "Professional Responsibilities of the Actuary",
+     "OSFI"
+    ]
+   },
+   "cas6c-2015s-q34": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "OSFI"
+    ]
+   },
+   "cas6c-2018f-q30": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Appointed Actuary",
+     "Insurance Companies Act"
+    ]
+   }
+  },
+  "Exam F3PC": {
+   "cas6c-2014f-q26": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Reverse Stress Testing",
+     "Corporate Governance"
+    ]
+   },
+   "cas6c-2014s-q27": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Reverse Stress Testing"
+    ]
+   },
+   "gi201-2026mar-q10": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Reverse Stress Testing",
+     "ORSA",
+     "Climate Risk"
+    ]
+   },
+   "cas6c-2015s-q4": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Appetite",
+     "Corporate Governance"
+    ]
+   },
+   "cas6c-2016f-q20": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Corporate Governance"
+    ]
+   },
+   "cas6c-2016s-q24": {
+    "objective": "Capital management",
+    "concepts": [
+     "ORSA",
+     "Appointed Actuary"
+    ]
+   },
+   "cas6c-2018f-q30": {
+    "objective": "Capital management",
+    "concepts": [
+     "Appointed Actuary"
+    ]
+   },
+   "cas6c-2014f-q33": {
+    "objective": "Capital management",
+    "concepts": [
+     "Appointed Actuary"
+    ]
+   },
+   "cas6c-2018s-q20": {
+    "objective": "Capital management",
+    "concepts": [
+     "ORSA",
+     "Operational Risk",
+     "Regulatory Capital"
+    ]
+   },
+   "cas6c-2013f-q30": {
+    "objective": "Capital management",
+    "concepts": [
+     "MCT",
+     "Regulatory Capital"
+    ]
+   },
+   "cas6c-an-021": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Climate Risk"
+    ]
+   },
+   "cas6c-2016s-q22": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Rating Agency",
+     "Economic Capital"
+    ]
+   },
+   "cas6c-2016f-q23": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Rating Agency"
+    ]
+   },
+   "cas5-an-002": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Data Issues"
+    ]
+   },
+   "cfe101-erm-2021f-q4": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Internal Control",
+     "Risk Appetite"
+    ]
+   },
+   "cfe101-erm-2021s-q1": {
+    "objective": "Capital management",
+    "concepts": [
+     "Internal Control",
+     "Operational Risk"
+    ]
+   },
+   "cfe101-2025nov-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Environmental Risk",
+     "Internal Control"
+    ]
+   },
+   "discrm-an-034": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Limit",
+     "Correlation",
+     "Enterprise Risk Management"
+    ]
+   },
+   "cp351-qfiirm-2022s-q2": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Identification"
+    ]
+   },
+   "cp351-qfiirm-2024s-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Environmental Risk",
+     "Market Risk"
+    ]
+   },
+   "cfe101-2026mar-q1": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Emerging Risk",
+     "Business Strategy"
+    ]
+   },
+   "cas7-2016-q21": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Enterprise Risk Management"
+    ]
+   },
+   "discrm-an-056": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Enterprise Risk Management",
+     "Risk",
+     "Risk Management"
+    ]
+   },
+   "discrm-an-023": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies",
+     "Risk"
+    ]
+   },
+   "discrm-an-464": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies"
+    ]
+   },
+   "cas7-2014-q18": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Market Risk",
+     "Credit Risk",
+     "Risk Taxonomies",
+     "Concentration Risk"
+    ]
+   },
+   "cas7-2015-q29": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Concentration Risk",
+     "Risk Mitigation",
+     "Risk Profile"
+    ]
+   },
+   "cas6c-2014s-q32": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Concentration Risk"
+    ]
+   },
+   "cas9-2013-q12": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Credit Risk",
+     "Correlation"
+    ]
+   },
+   "cfe101-erm-2020f-q4": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Credit Risk",
+     "Risk Appetite"
+    ]
+   },
+   "cas7-2012-q22": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Operational Risk",
+     "Risk Mitigation"
+    ]
+   },
+   "cas7-2016-q26": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Insurance Risk",
+     "Operational Risk"
+    ]
+   },
+   "cas7-2017-q22": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Parameter Risk",
+     "Insurance Risk"
+    ]
+   },
+   "cas8-2016-q18": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Parameter Risk"
+    ]
+   },
+   "cas7-2015-q22": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Parameter Risk",
+     "Model Risk"
+    ]
+   },
+   "discrm-an-001": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives"
+    ]
+   },
+   "discrm-an-002": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives",
+     "Risk Management"
+    ]
+   },
+   "discrm-an-003": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives"
+    ]
+   },
+   "discrm-an-004": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process"
+    ]
+   },
+   "discrm-an-005": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process",
+     "Risk Assessment"
+    ]
+   },
+   "discrm-an-006": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process"
+    ]
+   },
+   "discrm-an-028": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Risk Assessment"
+    ]
+   },
+   "gi201-2026mar-q11": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Model Validation"
+    ]
+   },
+   "cfe101-erm-2022s-q1": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Economic Capital Model",
+     "Economic Capital"
+    ]
+   },
+   "cfe101-erm-2022f-q4": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Economic Capital Model",
+     "Risk Diversification"
+    ]
+   },
+   "ila201i-an-008": {
+    "objective": "Capital management",
+    "concepts": [
+     "Economic Value",
+     "Economic Capital"
+    ]
+   },
+   "cfe101-erm-2023f-q1": {
+    "objective": "Capital management",
+    "concepts": [
+     "Economic Value",
+     "Risk Limit"
+    ]
+   },
+   "cas9-2017-q12": {
+    "objective": "Capital management",
+    "concepts": [
+     "Economic Value"
+    ]
+   },
+   "cas7-2015-q21": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Copula",
+     "Correlation"
+    ]
+   },
+   "cas7-2019-q20": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Copula",
+     "Correlation"
+    ]
+   },
+   "cas7-2016-q24": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Risk Measure",
+     "Risk Capital"
+    ]
+   },
+   "cas7-2019-q19": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Risk Measure"
+    ]
+   },
+   "cas7-2018-q21": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Risk Measure",
+     "Risk Capital"
+    ]
+   },
+   "cas9-an-010": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Risk Capital",
+     "Correlation",
+     "Risk",
+     "Risk Diversification"
+    ]
+   },
+   "cas7-2015-q28": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Business Risk"
+    ]
+   },
+   "cas7-2018-q24": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Business Risk"
+    ]
+   },
+   "cas7-2019-q21": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Business Risk"
+    ]
+   },
+   "cas7-2017-q24": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Business Strategy"
+    ]
+   },
+   "cas7-2016-q22": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Business Strategy"
+    ]
+   },
+   "cfe101-erm-2022s-q2": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Scenario Analysis"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,198 @@
+---
+id: "cia-f2ret-2025f-q10"
+exam: "Exam F2RET"
+topic: "IAS 19"
+learning_objective: "Accounting standards"
+difficulty: hard
+type: multi-part
+year: 2025
+session: Fall
+wiki_link:
+  - Concepts/IAS+19
+  - Concepts/Actuarial+Assumptions
+  - Concepts/Educational+Note
+  - Concepts/Yield+Curve
+  - Concepts/Defined+Benefit+Obligation
+points: 10
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1983e89621f43796b73476268bcf6d47501f275ab6d24101604dc6f76434f1ae
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q10.md
+---
+
+You are advising a pension fund on the CIA's December 2020 second revision to educational note Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (CIA approach).
+
+## Part a (3 points)
+
+Please use the textbox in Brightspace to provide your answers to the following questions:
+
+**(i)** (1 point) Outline and explain two challenges in sourcing long-dated, AA-rated corporate bond data.
+
+**(ii)** (1 point) Outline and explain two rationales for using provincial bond yields as a base for extrapolation.
+
+**(iii)** (1 point) Outline and explain two practical consequences of the second revision note on Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (Dec 2020).
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+**(i)** No solutions deemed sufficient were available.
+
+**(ii)** No solutions deemed sufficient were available.
+
+**(iii)** No solutions deemed sufficient were available.
+
+## Part b (3 points)
+
+You have obtained the following information from this Canadian defined benefit pension plan.
+
+| Long-dated liabilities extending to Last liquid point (LLP) Extrapolation horizon | 30 years 20 years 10 years (from years 20 to 30) |
+|---|---|
+| Yield at the LLP (AA corporate curve) | 3.00% |
+| Ultimate forward rate (UFR) | 4% |
+
+The projected pension liabilities are as follows:
+
+| Years (t) | Cash flows (\$000) |
+|---|---|
+| 21 | 220 |
+| 22 | 280 |
+| 23 | 350 |
+| 24 | 450 |
+| 25 | 560 |
+| 26 | 610 |
+| 27 | 667 |
+| 28 | 718 |
+| 29 | 782 |
+| 30 | 1,125 |
+
+The sponsors would like you to compare the pension liabilities (total present value of the extending cash flows) under two different methods:
+
+- Method 1: For all the extending cash flows, use the LLP discount rate (the yield at LLP (AA corporate curve)).
+- Method 2: For all the extending cash flows, extrapolate the discount rates by linearly interpolating between the rate at the LLP and the UFR per the formula below:
+
+![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2ret-2025f-q10-1.png)
+
+Where:
+
+![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2ret-2025f-q10-2.png)
+
+and
+
+![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2ret-2025f-q10-3.png)
+
+**(i)** (0.5 points) Calculate the pension liabilities under Method 1. Please use the "F2RET Q10bi" tab in the Excel answer sheet to provide your answer.
+
+**(ii)** (1.5 points) Calculate the pension liabilities under Method 2. Please use the "F2RET Q10bii" tab in the Excel answer sheet to provide your answer.
+
+**(iii)** (1 point) Discuss the implications of the difference between these two calculations in parts (i) and (ii) in the financial statements/risk management. Please use the textbox in Brightspace to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+**(i)**
+
+| Year | CF | PV |
+|---|---|---|
+| 21 | 220 | 118.2608407 |
+| 22 | 280 | 146.1299002 |
+| 23 | 350 | 177.342112 |
+| 24 | 450 | 221.3701814 |
+| 25 | 560 | 267.4591188 |
+| 26 | 610 | 282.8537837 |
+| 27 | 667 | 300.2761002 |
+| 28 | 718 | 313.8211088 |
+| 29 | 782 | 331.8388553 |
+| 30 | 1125 | 463.4851045 |
+
+Liabilities: \$2,622.84
+
+**(ii)**
+
+| Year | CF | r(t) | PV |
+|---|---|---|---|
+| 21 | 220 | 3.100% | 115.8752569 |
+| 22 | 280 | 3.200% | 140.0247129 |
+| 23 | 350 | 3.300% | 165.8672519 |
+| 24 | 450 | 3.400% | 201.706356 |
+| 25 | 560 | 3.500% | 236.962314 |
+| 26 | 610 | 3.600% | 243.2070693 |
+| 27 | 667 | 3.700% | 250.0917764 |
+| 28 | 718 | 3.800% | 252.6961039 |
+| 29 | 782 | 3.900% | 257.8433137 |
+| 30 | 1125 | 4.000% | 346.8585015 |
+
+Liabilities: \$2,211.13
+
+**(iii)** The implications of using method 2 over method 1 is that cashflows at longer maturities are discounted at higher rates. Because of this, the present value will be lower and the single rate that would be equivalent to get to this present value would be higher. This would cause the DBO to be discounted further and the funding status could be improved.
+
+## Part c (2 points)
+
+Outline and explain two disadvantages of the linear extrapolation (under Method 2). Please use the textbox in Brightspace to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+Two disadvantages
+
+Sensitivity of the liability to the UFR and to the slope imposed. Also, this method can over- or underestimate the liability if the long-term equilibrium differs from the UFR.
+
+> [!quote]- Original answer (French)
+>
+> Deux inconvénients
+>
+> Sensibilité du passif à l'UFR et à la pente imposée. Aussi, cette méthode peut sur ou sous-évaluer le passif si l'équilibre de long terme diffère de l'UFR.
+
+## Part d (2 points)
+
+Compare and/or contrast the IAS 19 and the CIA approach with respect to the following aspects. Please use the textbox in Brightspace to provide your answers.
+
+**(i)** (0.5 points) Using high-quality corporate bonds as the basis for setting the discount rate assumption.
+
+**(ii)** (0.5 points) Using the UFR when extrapolating the longer-term rates.
+
+**(iii)** (0.5 points) Prescription for an extrapolation method.
+
+**(iv)** (0.5 points) High level of consistency across practitioners.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+**(i)** IAS 19: rates derived from AA corporate yields in a deep market, if there is a lack of depth, we extrapolate.
+
+CIA: like IAS 19 with the AA market, but LLP + extrapolation if it lacks depth
+
+**(ii)** IAS 19: no UFR
+
+CIA: UFR
+
+**(iii)** No solutions deemed sufficient were available.
+
+**(iv)** No solutions deemed sufficient were available.
+
+> [!quote]- Original answer (French)
+>
+> **(i)** IAS 19: taux dérivés des rendements de sociétés AA sur un marché profond, si manque de profondeur, on extrapole.
+>
+> ICA: comme IAS 19 avec le marché AA, mais LLP + extrapolation s'il manque de profondeur
+>
+> **(ii)** IAS 19: pas d'UFR
+>
+> ICA: UFR
+>
+> **(iii)** No solutions deemed sufficient were available.
+>
+> **(iv)** No solutions deemed sufficient were available.

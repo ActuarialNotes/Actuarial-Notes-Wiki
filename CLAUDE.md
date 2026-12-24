@@ -321,7 +321,12 @@ before touching that area**:
   study guides by the fewest pages left to write), the content decisions, and the campaign records (the DISC redesign — one page per
   lettered section, written from the primary documents the course teaches — and Exam 7).
   `publication_readiness.py --hold` (CI, `content-validation.yml`) fails a PR that costs a
-  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. Run
+  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. **Leaving development takes
+  the beta bar** (its §1.1a, `--beta <exam>` / `--check-beta <exam>`): concepts covered, three
+  different questions a concept, page and bank fact checked, no open critical, the app set up
+  (`lib/examSetup.test.ts`); CI holds a promotion to it (`--hold --base`), and
+  `scripts/beta_requirements.json` is its record (exams promoted before it, objective lines that
+  need no concept). Run
   `publication_readiness.py --check <exam>` before promoting an exam in `examStatus.ts`. Read
   before starting any content campaign.
 - `docs/question-sources.md` — **where questions can come from** for the exams with no bank
@@ -1161,6 +1166,13 @@ Other important `lib/` modules:
   `loadParsedQuestions()`** (`lib/parsedQuestions.ts`): it fetches the bank and the parser together
   and parses once per session; never `fetchAllQuestions().then(parseAllQuestions)` again in a new
   surface — each copy is another parse of four thousand questions on the reader's phone.
+- `sharedQuestions.ts` — **a question served to a second exam** (content plan D54):
+  `scripts/shared_questions.json` is the reviewed list (bank label → question id → objective and
+  concepts there), and `loadParsedQuestions` adds each as a copy in that exam's bank under its own
+  id (`cas5-2019s-q3@exam-6u`, `shared_from` naming its exam). Anything filtered to an exam sees the
+  copy; anything across exams leaves it out (`filterQuestions` with no exam, `matchesFacets`,
+  `hasQuestionPage`), so a new surface that walks the whole bank must too. The readiness check
+  counts it (`shared_bank`). Pure and tested.
 - `verification.ts` — the app-side read half of **VERIFY** (`docs/verification.md`): parses the
   `verification:` block off any content file (`parseVerification`, and `Question.verification`
   via `questionParser.ts`), parses a sidecar log (both readers of raw text, which need the YAML
@@ -1248,9 +1260,9 @@ Other important `lib/` modules:
   under it — a syllabus outline with no question bank yet). Exam 6T is the CAS's credit for
   the Actuarial Institute of Chinese Taipei's Exams 6GA3 and 6GB3, not a CAS sitting. The DISCs publish no papers — The Institutes sells their sample questions —
   so their banks (`exam-disc-da` / `-rm` / `-ia`) are the vault's own, written for
-  the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA is beta with no bank — CAS releases no PCPA paper or sample
-  questions to convert — because its page and the Projects tab's simulator are material
-  to study from. The CIA's own requirements are all `development` and keyed under the body —
+  the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA's first part is a
+  40-question exam the CAS publishes nothing for, so its bank (`exam-pcpa`) is questions shared from
+  other banks (`sharedQuestions.ts`) and the vault's own (`pcpa-an-001` …). No exam is exempt from having questions. The CIA's own requirements are all `development` and keyed under the body —
   `CIA-F1PC`, `CIA-PC-M1`, `CIA-ACIA-CAPSTONE` (`wikiExamIdToProgressKey`) — with their own
   ACIA and FCIA tracks in `data/tracks.ts` (the FCIA's five specialty tracks as pathways,
   `electiveSlots: 5`). Exam 6's variants share `CAS-6` but not a status, so a surface that knows
@@ -1273,10 +1285,10 @@ Other important `lib/` modules:
   `lib/quizBuilder.ts`, a practice exam's shape — length or points, formats, section weights — in `lib/practiceExam.ts`) and would show an
   in-development one dimmed, under the same dashed *In Development* tag. Exam 6's regional variants share the
   `CAS-6` progress key and two have banks, so `bankLabelFor` in `lib/examIds.ts` binds
-  the 6C syllabus to `Exam 6C` and the 6U one to `Exam 6U` (6I and 6T stay unbound) — read a
+  the 6C syllabus to `Exam 6C`, the 6U one to `Exam 6U` and the 6I one to `Exam 6I` (6T stays unbound) — read a
   syllabus's bank label through it (or `questionExamLabel`), never through
   `EXAM_ID_TO_LABEL[progressKey]`, which names only Exam 6C; `labelsForExamId('CAS-6')` is
-  both, for a store filed by label (`quiz_sessions.exam`). The credential tracks in
+  all three, for a store filed by label (`quiz_sessions.exam`). The credential tracks in
   `data/tracks.ts` list ~50 requirements and the vault has a page for every one of them
   (a syllabus page, `isSyllabusPage`), but most are still in development, so
   an exam can be tracked on a credential path without being studiable — `data/tracks.test.ts` pins the
@@ -2567,13 +2579,21 @@ compile — don't "clean up" the flagged code as dead.
   projects, so the SOA publishes nothing to convert into a bank),
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
-  thirteen Fall 2013–Fall 2019 Exam 6-Canada papers, 394 questions — `exam-6u` (the CAS's
-  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; Spring 2017 converted as the pilot, the other
-  thirteen to follow — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-f1pc`
+  fourteen Fall 2012–Fall 2019 Exam 6-Canada papers, 431 questions (Fall 2012's 37 unverified) — `exam-6u` (the CAS's
+  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
+  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
+  workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, which also wrote the CAS's retired items, `cas5-practice-<n>` and
+  6C, 7, 8 and 9's; two of them Canadian and so in `exam-6c`;
+  unverified, 6I still `development`), the 23 FSA courses' banks
+  (`exam-gi-101` … `exam-inv-201`: the SOA's curated sets of the old written-answer exams' questions,
+  `<course>-<old exam>-<year><s|f>-q<n>`, `originally_exam` the old exam, written by `scripts/fsa_extract.py` and
+  `fsa_write.py`, and the courses' own sittings since November 2025, `<course>-<year><mar|jul|nov>-q<n>`, written by `scripts/fsa_sitting.py`; all unverified — Step 3 there; all still `development`), `exam-f1pc`
   (the CIA's June 2025 FCIA Exam 1-PC paper with its participants' sample solutions, `cia-f1pc-2025s-q<n>`,
   converted by `scripts/cia_extract.py` — Step 4 there; a French answer is shown in English first with the
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
-  sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; F1PC is still `development`) and `exam-7` /
+  sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; F1PC is still `development`), the CIA's
+  fourteen other solved 2025 papers (`exam-f1fie` … `exam-f3ret` and `exam-acia-capstone`, 136 questions, the same
+  converter and sidecars, unverified, all `development`) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's
@@ -2758,7 +2778,7 @@ modules that read directly from the repo root:
 
 The `ai-connector-assets` plugin also **emits** three files into the build (not virtual modules —
 the app never imports them): `ai/knowledge-base.json` (the whole vault for the MCP endpoint,
-~10 MB), `ai/actuarial-notes-skill.zip` (`quiz/skills/actuarial-notes/`, zipped with
+~45 MB), `ai/actuarial-notes-skill.zip` (`quiz/skills/actuarial-notes/`, zipped with
 `lib/xlsx.ts`'s `buildZip`) and `llms.txt`; the dev server serves all three, rebuilt per request.
 
 If you add new top-level exam files or content directories, make sure the relevant collector

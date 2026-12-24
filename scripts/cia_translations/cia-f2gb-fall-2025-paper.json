@@ -1,0 +1,47 @@
+{
+ "q2b": {
+  "source_sha256": "c60bf67b749a9cbee61c555de679d6b89c2baf9ff68637bd3b6dba0cf54ca88b",
+  "reviewed": false,
+  "en": "The capital reduction corresponds to min(amount on deposit; marginal required capital for the policy's morbidity risk)\n\nThe amount on deposit is 10 % \\* 30 M = 3 M\n\nThe marginal required capital is 4 M\n\nThe maximum capital credit that Gamma can apply is therefore 3 M \\$."
+ },
+ "q2e": {
+  "source_sha256": "e9cb53fca6ef1a3c0e73083299bc2c91adb43557f6d08f9d976bc47e7cdc5960",
+  "reviewed": false,
+  "en": "After adding the hold-harmless provision\n\n| Total available capital | \\$105,000,000 |\n|---|---|\n| Base solvency buffer | \\$92,000,000 |\n| Surplus allowance and eligible deposits | \\$0 |\n|  | \\$3,400,000 |\n\nAdjustment for hold-harmless provision\n\nThe total LICAT ratio is therefore:: 118.51%\n\nI assume that the effects of the claims fluctuation reserve must still be considered here.\n\nI also assume that E.T. is not a government policyholder, so the scalar factor that must be applied is 85 %."
+ },
+ "q3d": {
+  "source_sha256": "6dd9994e56b91c4a079fff054201d2e5a177496605d58ad2ec97945e936de4cb",
+  "reviewed": false,
+  "en": "Our recommendation to the board of directors is to go with proposal B. For the employer, this proposal meets its objective of reducing the budget for 2026 by about 14 % (compared with the projected costs for 2026 under the current plan), which is very good. Proposal A allows costs to be reduced even more, but the impact on employees is greater, since they will now have to pay for their LTD at 100 % (vs. 0 % before). This could be poorly received by employees.\n\nThe proposal consists of having employees pay for the LTD, which would help make the plan non-taxable for employees (the benefits). The benefit would be reduced slightly (from 70 % to 60 %), but since it will be non-taxable, the benefit will be reduced by only 4-5 % in reality (could be in the key messages). Also, the employer will now pay 100 % of the costs for dental care and health care, which will also be an important key message to communicate to employees."
+ },
+ "q7a": {
+  "source_sha256": "a1f5e3d592a281ad3dd8466a733cfa66027dd3a518d4eb4a35d968f0e6268309",
+  "reviewed": false,
+  "en": "The life insurance waiver liability levels are calculated per 1 000 \\$ of face amount. The liability levels are calculated using a discount rate of 2 %. Data from 16 Canadian insurers.\n\nThe liability was calculated according to the following assumptions:\n\nLife insurance coverage to age 65;\n\nThe majority, i.e., more than 99 %, of life insurance policies providing for waiver of premium follow a definition of disability under the LTD and offer protection for a similar period (age 65) The formula used is as follows:\n\n![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2gb-2025f-q7-3.png)\n\n- The interest discount rate is 2 % (v = 1/1,02).\n- x = age at the onset of disability.\n- n = time between the date of onset of disability and the end of the benefit.\n- k = duration since the date of onset of disability, with a maximum value of duration k at the time of valuation.\n- p(T) = probability of survival to both decrements (withdrawals and deaths) between x+k and x+n.\n- q(d) = probability of death between age x+n and x+n+1."
+ },
+ "q7d": {
+  "source_sha256": "35ab56e7d94e73bbbd0631017fc795f55e3b4cb472848a486dbcfc82995a823a",
+  "reviewed": false,
+  "en": "Quebec stands apart from the experience of the rest of Canada. In QC, incidence rates are higher. Recovery rates are much higher, especially in the early durations (recovery 250 % higher). Mortality rates are lower at the start of disability in QC and higher afterwards (beyond 24 months). The reasons that may explain the differences are as follows: different contract provisions (for example, regarding the elimination period), different disability management practices, demographic differences (for example, regarding the prevalence of certain illnesses such as mental disorders), presence of an STD plan (69 % in QC vs 51 % in the rest of Canada), taxable or non-taxable benefits, state of the economy and employment status."
+ },
+ "q8a": {
+  "source_sha256": "042f3d939c04d44efe9cd09639a4f956234a87ab352f9e485f1d95d4ed1c5bc5",
+  "reviewed": false,
+  "en": "LFCT is based on confidence intervals. Full credibility is granted if there is enough experience for the error in the estimate to be within an acceptable limit with a sufficiently high probability. If the variance of the estimate is too high because of a lack of data, partial credibility can be granted.\n\nMany companies use this method because CIA guidelines are available, it is a simple method, and there is a perception that it is the preferred approach in the industry. It requires only the data of the company under study."
+ },
+ "q8b": {
+  "source_sha256": "1a1e7d71c03d0fdaa9b557e9bd5fc88c112bcf0d5b6ed987a8a7242c2c605545",
+  "reviewed": false,
+  "en": "**(i)** The criterion of 3007 deaths for full credibility assumes the existence of homogeneous, independent and statistically ideal policies, which could underestimate the actual full credibility given that this is not the case in practice.\n\n**(ii)** By adding a confidence level and a margin of error to the LFCT credibility assessment, it is possible to obtain an estimate within a reasonable range with a fairly high probability that the actual credibility falls within that range. It is also possible to combine several sets of data (the insurer's actual past experience, industry data, a combination of the two, etc.)"
+ },
+ "q10a": {
+  "source_sha256": "33200228ff7f3d3e19a92c9dbdac90f7c6073da5d90a8902855ea2f0d605123b",
+  "reviewed": false,
+  "en": "Premium income and investment income are to be included in net income. Premium income includes net premiums (thus including assumed reinsurance premiums, but excluding ceded reinsurance premiums).\n\nThe investment income tax can be deducted from net income, unless Phi is in QC.\n\nClaims paid (and not incurred) can be deducted from net income. Claims paid correspond to claims incurred + change in life and health reserves, so these two amounts can be deducted from net income.\n\nRefunds paid to policyholders are deductible from net income if they will be paid to policyholders in the following 12 months or will be used to reduce premiums. If they are not eligible, it might be possible to deduct an experience rating refund reserve.\n\nPolicy acquisition expenses, expenses for interest paid to policyholders and prepaid expenses for reinsurance (so not necessarily total expenses) can be deducted from net income."
+ },
+ "q10c": {
+  "source_sha256": "ffd884699ac72854b9478fb3917db6db784886f8c7c93d912353002475a8a0af",
+  "reviewed": false,
+  "en": "| Income statement |  |  |  |\n|---|---|---|---|\n|  | In '000s |  |  |\n| Line item | Life | Health | Total |\n| Premium income | 5,000 | 8,000 | 13,000 |\n| Investment income | 400 | 600 | 1,000 |\n| Total revenues | 5,400 | 8,600 | 14,000 |\n\n| Investment income tax | -40 | -60 | -100 |\n|---|---|---|---|\n| Claims incurred | -3,000 | -6,000 | -9,000 |\n| Change in life and health reserves | -700 | -900 | -1,600 |\n| Refunds paid (to policyholders) | -300 | -500 | -800 |\n| Total expenses | -4,040 | -7,460 | -11,500 |\n| Net income (loss) | 1,360 | 1,140 | 2,500 |\n\n| 650 | Minimum of a reasonable amount, 25% of annual premiums and the reported reserve |\n|---|---|\n| Therefore | \\$650,000.00 |\n\n| Balance sheet |  |  |  |\n|---|---|---|---|\n|  | In '000s |  |  |\n| Asset line item | Life | Health | Total |\n| Cash and investments | 4,200 | 6,800 | 11,000 |\n| Premium receivable reserves | 200 | 300 | 500 |\n| Total assets | 4,400 | 7,100 | 11,500 |\n\n|  | In '000s |  |  |\n|---|---|---|---|\n| Liability line item | Life | Health | Total |\n| Actuarial reserves | 3,000 | 4,500 | 7,500 |\n| Reserves for pending claims | 300 | 175 | 475 |\n| Reserve for refunds | 250 | 400 | 650 |\n| Total liabilities | 3,550 | 5,075 | 8,625 |"
+ }
+}

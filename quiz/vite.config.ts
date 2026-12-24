@@ -33,6 +33,7 @@ import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
 import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
 import { filterQuestions, type Question } from './src/lib/parser'
 import { parseAllQuestions } from './src/lib/questionParser'
+import type { SharedList } from './src/lib/sharedQuestions'
 import { contentPathFromVerification } from './src/lib/verification'
 import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
@@ -618,7 +619,10 @@ async function collectQuestions(): Promise<string[]> {
 // The bank parsed once per build, for the modules below that read it.
 let parsedBank: Promise<Question[]> | null = null
 function parseBankOnce(): Promise<Question[]> {
-  parsedBank ??= collectQuestions().then(parseAllQuestions)
+  parsedBank ??= Promise.all([
+    collectQuestions(),
+    readFile(path.join(REPO_ROOT, 'scripts/shared_questions.json'), 'utf8'),
+  ]).then(([raw, shared]) => parseAllQuestions(raw, (JSON.parse(shared) as { exams: SharedList }).exams))
   return parsedBank
 }
 

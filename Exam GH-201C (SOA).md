@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 60999330e3666841b42b153f750e2200e44e15b790f18c356f68e5b709330b4b
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d13aff1b0fb686e6e990c8a54c1fe1fdd51f7086898823ffb82783f778c86bef
+  content_hash: sha256:d1f6ee9951cacd0e1c923fdf1aa4273c9d4d6408cf9efe1f81a118a08b1d0cc8
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-201C, all pages, sha256:60999330e3666841b42b153f750e2200e44e15b790f18c356f68e5b709330b4b — https://www.soa.org/globalassets/assets/files/edu/2026/gh-201c/2026-2027-gh-201c-syllabus.pdf"
   open_findings: 0
@@ -52,6 +52,7 @@ verification:
 > 1. Interpret insurer [[Financial Statements|financial statements]] from the viewpoint of various [[Stakeholder|stakeholders]]
 > 2. Evaluate [[Key Financial Measures|key financial performance measures]] used by life and health insurers for both short and [[Long-Term Insurance Coverage|long-duration contracts]]
 > 3. Project financial outcomes and recommend a strategy to senior management to achieve financial goals
+>    - *Key concepts:* [[Scenario Analysis]] · [[Key Financial Measures]]
 > 4. Describe how to compute the [[Life Insurance Company Taxation|taxable income]] of a life and health insurance company
 > 5. Explain [[Fair Value|fair value]] accounting principles and describe [[IFRS|International Financial Reporting Standards]] ([[IFRS]])
 > 6. Construct basic [[Financial Statements|financial statements]] and associated actuarial entries for a life and health insurance company
@@ -155,6 +156,7 @@ verification:
 >
 > 1. Establish a framework of how funds flow through the [[Health Care System|health care system]]
 > 2. Describe the role physicians play and their influence on the flow of funds
+>    - *Key concepts:* [[Health Care System]]
 > 3. Describe the [[Health Care System|market power]] of hospitals and how provider systems compete for patients, physicians, and contracts
 > 4. Compare the flow of funds in the US and [[Health Care Insurance|Canadian health care systems]] and evaluate the value of different systems
 >

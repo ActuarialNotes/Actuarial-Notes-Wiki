@@ -53,16 +53,64 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   // 1,076.5 points and 376 questions in all (their covers, transcribed in
   // docs/question-sources.md, Appendix A §1) — about 77 points in 27 questions.
   'Exam 6U': { minutes: 240, per: 'point', units: 77, questions: 27 },
+  // The CAS has released no 6I paper. Its 4 hours are the content outline's,
+  // and the points and questions are the CAS's own 6I Sample Exam's.
+  'Exam 6I': { minutes: 240, per: 'point', units: 58, questions: 26 },
+  // PCPA's exam, the first of its two parts: 2 hours, 40 questions (its outline,
+  // transcribed in `data/examSittingDetails.ts`).
+  'Exam PCPA': { minutes: 120, per: 'question', units: 40 },
   // The DISCs have no format guide; CAS's DISC page (transcribed in
   // `data/examSittingDetails.ts`): "100 minutes to complete 75
   // application-based multiple-choice questions" — each of the three alike.
   'Exam DISC-DA': { minutes: 100, per: 'question', units: 75 },
   'Exam DISC-RM': { minutes: 100, per: 'question', units: 75 },
   'Exam DISC-IA': { minutes: 100, per: 'question', units: 75 },
-  // The CIA's syllabus (`Exam F1PC (CIA).md`): "an open-book, four-hour exam".
-  // It gives no point total; the one released paper with sample solutions,
-  // June 2025, is 10 questions and 80 points (its question headings).
+  // The CIA's syllabi (`Exam F1PC (CIA).md`, …): "an open-book, four-hour exam".
+  // They give no point total; each exam's one released paper with sample solutions,
+  // from 2025, is 80 points (its question headings, as are the question counts).
   'Exam F1PC': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F2PC': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3PC': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F1FIE': { minutes: 240, per: 'point', units: 80, questions: 12 },
+  'Exam F2FIE': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F1GB': { minutes: 240, per: 'point', units: 80, questions: 12 },
+  'Exam F2GB': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3GB': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F1ILA': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F2ILA': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3ILA': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F1RET': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F2RET': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  'Exam F3RET': { minutes: 240, per: 'point', units: 80, questions: 10 },
+  // "An open-book, six-hour exam": four hours on the common section and two on the
+  // specialized one. May 2025 set 25 points a question, four common and two specialized.
+  'Exam ACIA-CAPSTONE': { minutes: 360, per: 'point', units: 150, questions: 6 },
+  // The FSA courses. Each one's introductory study note (2026–27): "three hours of
+  // written-answer questions worth 50 points". The question counts are the averages
+  // of the papers sat since November 2025, off their covers.
+  'Exam CFE-101': { minutes: 180, per: 'point', units: 50, questions: 4 },
+  'Exam CFE-201': { minutes: 180, per: 'point', units: 50, questions: 5 },
+  'Exam CP-311': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam CP-312': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam CP-321': { minutes: 180, per: 'point', units: 50, questions: 8 },
+  'Exam CP-341': { minutes: 180, per: 'point', units: 50, questions: 8 },
+  'Exam CP-351': { minutes: 180, per: 'point', units: 50, questions: 8 },
+  'Exam GH-101': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam GH-201C': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam GH-201U': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam GH-301': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam GI-101': { minutes: 180, per: 'point', units: 50, questions: 11 },
+  'Exam GI-201': { minutes: 180, per: 'point', units: 50, questions: 12 },
+  'Exam GI-301': { minutes: 180, per: 'point', units: 50, questions: 11 },
+  'Exam GI-302': { minutes: 180, per: 'point', units: 50, questions: 10 },
+  'Exam ILA-101': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam ILA-201I': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam ILA-201U': { minutes: 180, per: 'point', units: 50, questions: 6 },
+  'Exam INV-101': { minutes: 180, per: 'point', units: 50, questions: 9 },
+  'Exam INV-201': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam RET-101': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam RET-201': { minutes: 180, per: 'point', units: 50, questions: 7 },
+  'Exam RET-301': { minutes: 180, per: 'point', units: 50, questions: 7 },
 }
 
 /** Seconds a pace allows per question (or per point). */

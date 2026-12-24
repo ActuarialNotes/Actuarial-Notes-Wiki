@@ -1,0 +1,14 @@
+---
+target: Concepts/Foreign Exchange Risk.md
+created: 2026-12-23
+---
+
+## [C-001] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-pc-new3
+- run_id: 2026-12-23T23:36Z/e228
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every definition, attribution and figure read against the source; worked examples (invented inputs) recomputed in code.
+- sources_checked: OSFI, Minimum Capital Test guideline (2026), section 5.2, sha256:c9e2f9936a1a923ae85542d3be934bef36fa8f2aa45e80d11f70893d45596093 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2026

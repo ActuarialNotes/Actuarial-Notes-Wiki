@@ -17,13 +17,15 @@ points: 10
 verification:
   status: in_review
   confidence: null
-  last_checked: 2026-12-13
-  last_checked_by: agent:validate
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
   content_hash: sha256:8a4e53709278a7887c4a6b7a7d9ba3ef091131c7e2b47b695764795a491b8324
   sources:
-    - "CIA Exam F1PC Spring 2025 paper, Q4, pp. 7-8, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
-    - "CIA Exam F1PC Spring 2025 sample solutions, Q4, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
-  open_findings: 0
+    - "CIA Exam F1PC June 2025 paper, Q4, pp. 7-8, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions, Q4, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions workbook, Q4 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
+    - "CIA, Standards of Practice (effective April 1, 2026), sections 1500-1700, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q4.md
 ---

@@ -58,6 +58,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs" / "question-sources.md"
 MANIFEST = ROOT / "scripts" / "question_sources.json"
 READ = "2026-11-28"  # the doc's own date: "Read 2026-11-28"
+BOOKS_READ = "2026-12-22"  # the FSA sittings' workbooks and case studies, added since
 
 CAS = "https://www.casact.org"
 SOA = "https://www.soa.org"
@@ -276,7 +277,14 @@ def appendix_b(md: str, skipped: list[str]) -> list[dict]:
                 for label in ("exam", "solution"):
                     path = clean(r[label])
                     out.append(entry("SOA", course, sitting, label.capitalize(), SOA + path, page, "B §3.1", label))
-    skipped.append("B §3.1: the new sittings' Excel, case-study and Solution-Excel links (in the research's inv.json, not the doc)")
+    # The same sittings' workbooks and case studies, one table for all three.
+    anchors = {SITTING_HEADS[m.group(1)]: m.group(2) for m in re.finditer(r"\*\*(\w+ \d{4} Exams)\*\* \(anchor `(#[^`]+)`\)", released)}
+    books = re.search(r"\*\*The sittings' workbooks and case studies\*\*.*?\n\n(\|.*?)(?:\n\n|\Z)", released, re.S)
+    for rows in tables(books.group(1)) if books else ():
+        for r in rows:
+            doc, sitting = clean(r["document"]), clean(r["sitting"])
+            out.append({**entry("SOA", clean(r["course"]), sitting, doc, SOA + clean(r["file"]), SOA_PAST + anchors[sitting],
+                                "B §3.1", doc.lower()), "read": BOOKS_READ})
 
     # §7, FAP's one example assessment.
     for u in urls_in(section(md, "Appendix B", "7. Non-exam requirements")):

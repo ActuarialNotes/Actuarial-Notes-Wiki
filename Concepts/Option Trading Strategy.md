@@ -1,17 +1,12 @@
 ---
 aliases:
   - Derivatives Strategy
-  - Call Spread
-  - Put Spread
-  - Butterfly Spread
-  - Collar
-  - Strangle
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3bbf8feed7b75542eeaab2bd8f8e56747a1f808864c012d4ad9b54752606b539
+  content_hash: sha256:d651a45b47d2345ad3dabae2e11a12fc23fcdafe44450909788dba6ba7d00802
   sources: []
   open_findings: 0
   open_critical: 0

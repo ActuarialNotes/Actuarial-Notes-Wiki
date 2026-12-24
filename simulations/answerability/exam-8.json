@@ -3127,7 +3127,15 @@
        "page": "Frequency-Severity Models",
        "quote": "With log links on both, relativities multiply and coefficients add."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Frequency-Severity Models",
+      "quote": "A log link makes each model multiplicative, the structure most insurance rating plans use, where an identity link would make the effects additive.",
+      "note": "Sentence added from Goldburd et al. sec. 2.1; it teaches the contrast with the identity link",
+      "date": "2026-12-23",
+      "run": "chk-pc-new2"
+     }
     }
    ]
   },
@@ -9245,7 +9253,15 @@
        "page": "Frequency-Severity Models",
        "quote": "Fourth, the Tweedie *implicitly assumes frequency and severity move in the same direction*."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Frequency-Severity Models",
+      "quote": "The Tweedie model implicitly assumes that frequency and severity move in the same direction. A higher deductible breaks that assumption, because it lowers frequency and raises average severity.",
+      "note": "Now covers the deductible half of the requirement",
+      "date": "2026-12-23",
+      "run": "chk-pc-new2"
+     }
     },
     {
      "id": "r6",

@@ -5,11 +5,11 @@ syllabus:
   source_sha256: fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab
   extracted_at: 2026-12-23
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:115bb83d22c6db34ed4e209d77641850487d4d814fbb9d945122e284c2061d9b
+  content_hash: sha256:edcf7465347805e9170b969ad83a9ed298d6e609068500d6112eab8eaaf5629f
   sources:
     - "SOA, GI 201 syllabus, March 2027, PDF pp.1-9, sha256:fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf"
   open_findings: 2
@@ -87,6 +87,7 @@ verification:
 > 7. Discuss the influence of the U.S. [[Tort Law|tort law]] environment in other countries.
 > 8. Discuss the issue of [[Social Inflation|social inflation]] and its effect on general insurance.
 > 9. Describe and interpret legal cases/issues included in the syllabus resources.
+>    - *Key concepts:* [[Punitive Damages]]
 >
 > **Readings:**
 > - IAA Risk Book: Non-Life Perils and Coverages, Insurance Regulation Committee, International Actuarial Association, May 2023, section 8.10 (3a)

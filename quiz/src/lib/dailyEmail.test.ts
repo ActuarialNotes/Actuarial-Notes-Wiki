@@ -122,7 +122,7 @@ describe('planQuizPath', () => {
   })
 
   it('is null with no bank or nothing to quiz', () => {
-    expect(planQuizPath('CAS-PCPA', ['Anything'])).toBeNull()
+    expect(planQuizPath('PAF', ['Anything'])).toBeNull()
     expect(planQuizPath('P', [])).toBeNull()
   })
 })

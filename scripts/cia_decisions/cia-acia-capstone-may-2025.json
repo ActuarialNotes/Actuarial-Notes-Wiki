@@ -1,0 +1,18 @@
+{
+ "1": {"topic": "Equivalence Principle", "learning_objective": "A4. Actuarial mathematics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Equivalence Principle", "Concepts/Life Insurance", "Concepts/Inflation"]},
+ "2": {"topic": "Delta Hedging", "learning_objective": "A3. Business, economics, and finance", "difficulty": "hard",
+       "wiki_link": ["Concepts/Delta Hedging", "Concepts/Black-Scholes Model", "Concepts/Option Greeks", "Concepts/Volatility"]},
+ "3": {"topic": "Random Forest", "learning_objective": "A5. Predictive analytics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Random Forest", "Concepts/Variable Importance", "Concepts/Bias-Variance Tradeoff", "Concepts/Poisson Regression", "Concepts/Offset Variable"]},
+ "4": {"topic": "Linear Regression", "learning_objective": "A5. Predictive analytics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Linear Regression", "Concepts/Variable Selection", "Concepts/AIC", "Concepts/Hypothesis Testing", "Concepts/Prediction Interval"]},
+ "5": {"topic": "Multiple Decrement Model", "learning_objective": "A4. Actuarial mathematics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Multiple Decrement Model", "Concepts/Pension Plan", "Concepts/Actuarial Accrued Liability", "Concepts/Service Table", "Concepts/Actuarial Assumptions"]},
+ "6": {"topic": "Joint Life", "learning_objective": "A4. Actuarial mathematics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Joint Life", "Concepts/Equivalence Principle", "Concepts/Term Life Insurance", "Concepts/Policy Value"]},
+ "7": {"topic": "Bayesian Credibility", "learning_objective": "A4. Actuarial mathematics", "difficulty": "medium",
+       "wiki_link": ["Concepts/Bayesian Credibility", "Concepts/Poisson Distribution"]},
+ "8": {"topic": "Risk Measure", "learning_objective": "A4. Actuarial mathematics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Risk Measure", "Concepts/Aggregate Loss Model", "Concepts/Tail Weight", "Concepts/Negative Binomial Distribution", "Concepts/Panjer Recursion"]}
+}

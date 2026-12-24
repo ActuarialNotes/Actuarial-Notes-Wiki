@@ -1,0 +1,9 @@
+{
+ "q2a": {
+  "source_sha256": "c59bc4bdccd56dcaa3fc69a38c912978f6e1a23f296972883c4543639e9c300c",
+  "reviewed": false,
+  "errors": [
+   "The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting."
+  ]
+ }
+}

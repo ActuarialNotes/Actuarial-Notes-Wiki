@@ -274,6 +274,9 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    in that doc.
 
 **Lane 3, content and Fact Check** (ordered by `content-plan.md`'s phases since 2026-10-18):
+0000. **Exams out of development (decided 2026-12-22, D53 to D55).** Content plan Phase B: the beta
+   bar is built and held in CI (step 0), then Exam 6U, then PCPA's bank (it has a
+   40-question exam and no questions), then GI-101, 301, 302 and 201, ahead of the recovery below. The order is decided again after that.
 000. **Every ready exam back to beta (2026-12-07).** `publication_readiness.py` found all twelve
    ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9) failing G4 and
    G8: the concept pages rewritten in the short shape since 2026-11-06 were edited, so their fact
@@ -680,7 +683,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   decisions (D32 to D37). **Step 0 built and the 6U pilot converted (28 Nov)**: the source
   manifest (`scripts/question_sources.json`, 354 documents hashed), the `exam-6u` bank wired
   through, and Spring 2017's 27 questions (1 `off_syllabus`), awaiting review before the other
-  thirteen papers.
+  thirteen papers. **Since:** all fourteen 6U papers, and (22 Dec) the curated sets of all 23 FSA
+  courses, 1,315 questions, their 62 sittings since November 2025 (451) and the CIA's fourteen other
+  solved papers (136), unverified. Next: the CAS's sample and practice workbooks.
 
 - **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
   job is to build an audience of actuaries. The product to build a business on is **Workflows**:
@@ -1334,11 +1339,13 @@ gates through `--hold` in CI.
 | C3 | Exam 5 → ready | ✅ 2026-10-31, 8 / 8 | — | Phase 2, step 4 (content plan §4). 61 concepts and Friedland, ASOP 13 and 43 and CAS's ratemaking principles verified; G8 357 / 357 answerable (314 items closed: passages written onto 42 pages from Werner & Modlin and Friedland, each fact checked by a different agent). |
 | C4 | MAS-II → ready | ✅ 2026-10-31, 8 / 8 | Done | Phase 2, step 1. D24 applied to Fall 2018 (17 questions `off_syllabus`); *Backward Shift Operator* and *Correlogram* restated off Cowpertwait; G8: 124 of 124 served questions answerable, its items sorted, written onto 19 pages and fact checked by different agents (content plan §4). |
 | C5 | Exam 6C → ready | 🟡 4 of 8 (2026-10-25) | **Now** | Phase 2, step 9. G6 and G7 ✅ (all 394 questions verified, wave Q2). Left: the page's F-008–F-012 (G1), 137 concepts and 67 readings. Six of the readings are in the study kit only (D28). |
-| C6 | A PCPA bank, then PCPA → ready | ⬜ (5 of 8) | **Now** | Phase 2, step 8. A vault-written bank for its 29 concepts (D5), each question checked by a different agent from its writer, plus 5 concepts and 12 readings (mostly commercial, D7/D27). |
+| C6 | A PCPA bank, then PCPA → ready | 🔶 (bank written 23 Dec: 59 borrowed, 14 of the vault's own, three or more on every concept, all fact checked; `--check-beta PCPA` passes. Left: the ready gates) | **Now** | Phase 2, step 8. Content plan Phase B, step 1b: three questions on each of its 30 concepts, borrowed where a reviewed list allows (C24), else vault-written (D5), each question checked by a different agent from its writer, plus 5 concepts and 12 readings (mostly commercial, D7/D27). |
 | C7 | Exam 6U | 🟡 development | Later | Phase 4. The study guide is re-transcribed from the Spring 2027 outline and fact checked (23 Dec). All 45 reading pages exist, none verified; 244 of its bank's 372 questions are to check. |
 | C8 | Close P and FM's own gaps | ✅ 2026-10-18 | — | Content plan Phase 1. FM: the *Term of Annuity* catch-all unlinked, page re-verified (run `7679`). P: 9 vault-written questions `p-an-001`–`009` for the six untested concepts, checked by other agents (`7432`, `488d`); *Insurer* verified (`66d2`). Both 7 / 7 on the gates of the day (G8 came later, C20). |
 | C9 | **An SOA ASA-prelim publication plan** | ✅ 2026-10-18 | — | Content plan §3.1a: for FAM, SRM, ALTAM, ASTAM, PA and ATPA, what the SOA publishes (found on its own pages: sample sets for all, written-answer papers for ALTAM/ASTAM, project sittings for PA, one ATPA sample; no FAM or SRM papers will be released), the readings (mostly commercial, D7), the gates and the order. Phase 3's linker step lifted all six to G2 (G3 all but ALTAM). SRM's bank converted and SRM promoted to beta, 18 Oct; FAM's two sets converted and FAM promoted to beta, 19 Oct; ASTAM's and ALTAM's sample sets and seven papers each converted and both promoted to beta, 19 Oct. Next: PA and ATPA. |
-| C10 | The 23 FSA modules | ⬜ | Later | They have syllabus pages and concept pages, but no banks. |
+| C10 | The 23 FSA modules → beta | ⬜ | **Now** (the four GI courses), then Later | Content plan Phase B, steps 2 to 4. They have syllabus pages and concept pages, but no banks. |
+| C23 | The beta bar and its CI gate | ✅ 2026-12-22 | Done | Content plan §1.1a: `publication_readiness.py --beta` / `--check-beta` / `--hold --base`. |
+| C24 | One question served to a second exam, from a reviewed list | ✅ 23 Dec (`scripts/shared_questions.json`: 334 placements in 23 exams) | Done | D54. Unblocks B3 for 6U and the GI courses without writing what another bank already holds. |
 | C11 | Concept-gap leftovers | 🟡 | Next | *Total Risk* (GH-101); 9 ambiguous targets (D15); 21 stubs; 11 link-variant aliases; linker noise (D3 in that plan). |
 | C12 | Syllabus pipeline packages 4–6 and 8 | 🟡 | Later | Provenance `syllabus:` blocks for the 14 hand-made pages; a concept-page lint. `syllabus-pipeline-review.md` §5. |
 | C13 | The converter drops the opening paragraph of each examiner's report | ✅ 2026-10-18 | — | The drop was `question_write.py`'s (it wrote the paragraph only when no part had commentary of its own); it now opens the first part's report. `report_gaps.py` re-read 47 of the 50 written-answer CAS papers and restored it verbatim on 83 unverified Exam 6C and 9 questions. Left for their papers' delta packets: 49 verified Exam 7 and 8 questions. Exam 5's bank paraphrased its reports, so it waits for its own packets. Three papers the extractor can't segment (Exam 5 2013 Spring and Fall, 6C 2014 Fall) weren't surveyed. |
@@ -1522,6 +1529,9 @@ Where a default is given, sessions build with it until the decision is made.
 | D50 | ~~Who moderates Community besides the maintainer~~ **Settled 2026-12-15: the maintainer alone** | `community-content-policy.md` §2 | X18 | Maintainer only |
 | D51 | Whether Community gets free-text posts (Phase 3) or stays structured | `community-makeover.md` §4 | X18 | Phases 1–2 only |
 | D52 | How long a paused profile's posts are kept before deletion | `community-makeover.md` §4 | X18 | 30 days |
+| D53 | The **beta bar**: what an exam needs to leave development, and whether exams already in beta are held to it | content plan §6 | C23 | ✅ settled 2026-12-22 by the maintainer: content plan §1.1a, for new promotions only |
+| D54 | May an exam count another exam's questions on the same concept | content plan §6 | C24 | ✅ settled 2026-12-22 by the maintainer: **yes**, from a reviewed list per exam |
+| D55 | Moving exams to beta ahead of Phase R | content plan §6 | C7, C10 | ✅ settled 2026-12-22 by the maintainer: Phase B's steps 0 to 2 first, then decide again |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1710,6 +1720,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-22, the beta bar (C23).** The maintainer set what an exam needs to leave development:
+  its concepts covered, three questions a concept, its page and bank fact checked, no open critical
+  finding, and the app set up for it. `publication_readiness.py --beta` measures it and CI fails a
+  promotion that doesn't pass; the exams already in beta keep their status. Content plan Phase B
+  orders 40 exams by it. GI-101's three catch-all links fixed as its first test. D53 to D55 settled.
 
 - **2026-12-19, Exam P ready again (Phase R).** `publication_readiness.py --check P-1`: 8 / 8.
   G4: all 72 concept pages re-checked in full by six agents, their findings fixed in the pages and

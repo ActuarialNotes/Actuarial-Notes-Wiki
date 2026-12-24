@@ -105,7 +105,7 @@ const inlineComponents: Components = {
   p: ({ children }) => <span>{children}</span>,
   br: () => <span> </span>,
   img: ZoomableImage,
-  a: ({ node: _node, ...props }) => <ProseLink {...props} />,
+  a: ({ node: _node, ...props }) => <ProseLink className="underline underline-offset-4" {...props} />,
 }
 
 // A block's formula boxes (`$$…$$` on a line of its own) are typeset at display
@@ -121,7 +121,7 @@ const blockComponents: Components = {
   ...calloutComponents,
   table: scrollableTable,
   img: ZoomableImage,
-  a: ({ node: _node, ...props }) => <ProseLink {...props} />,
+  a: ({ node: _node, ...props }) => <ProseLink className="underline underline-offset-4" {...props} />,
 }
 
 // A blank's renderer arrives through context, so the component drawn for a

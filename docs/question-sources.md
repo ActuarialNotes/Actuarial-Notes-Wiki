@@ -26,6 +26,17 @@ Sixty-six exams and requirements have no bank. Published questions exist for 42 
 | **FAP** | One example Final Assessment with a model solution (2020) | 1 project | A project, not questions |
 | **CIA modules, F3BNK** | Nothing | 0 | |
 
+**Exam 6I's samples are converted (2026-12-23): 60 questions**, `cas6i-sample-1` to `-60`, all
+`unverified`: the Sample Exam's 26, the IFRS 17 set's 29 (which holds the 5 samples again) and the 5
+launch samples. `scripts/cas_xlsx.py` reads the workbooks, and the tags and notes are in
+`scripts/cas_xlsx_tags.json`. Questions 37 and 46 can only be answered from Canadian rules, so they
+are in `exam-6c`. Eight answers carry a note about an error in the CAS's workbook.
+
+**The CAS's 33 practice items are converted too (2026-12-23), as 31 questions**: `cas5-practice-<n>`
+(8), `cas6c-` (9), `cas7-` (3), `cas8-` (5) and `cas9-` (6), each in its exam's bank and `unverified`.
+Exam 5's items 3 and 8 are part b of 2 and 7. Exam 6C's item 5 part e needs its 85.5% checked against
+MSA's own definition of the ratio.
+
 Three finds for exams that already have a bank:
 
 - **The CAS now posts retired questions from its computer-based sittings**: workbooks of
@@ -78,9 +89,9 @@ outlived the syllabus is `off_syllabus`, and one that moved carries `originally_
 `python3 scripts/question_sources.py build` reads Appendices A to D into the manifest (354
 documents: CAS 37, SOA 227, CIA 36, AICT 48, IAI 6) and `hash` fetched every one of them; all
 354 answered, and each of the 28 file sizes the appendices print matched. It lists what it leaves out:
-the Fall 2011 paper (no link), the addresses the research elided (`…/Exam8-IQ.pdf`, the
-*Answering & Grading Insights* workbooks) and the new FSA sittings' Excel, case-study and
-Solution-Excel files, which are in the research's `inv.json` and not in this doc.
+the Fall 2011 paper (no link) and the addresses the research elided (`…/Exam8-IQ.pdf`, the
+*Answering & Grading Insights* workbooks). The new FSA sittings' workbooks and case studies were
+added to Appendix B on 2026-12-22 (129 files), which makes 483 documents.
 `pdf_extract.py --source <id>` and `verify_sources.py fetch <id>` take a manifest id, and both
 hold the file to its sha256. Exam 6U's content outline at the address the exam page cites now
 hashes `ced4223b…`, not the page's `11d626dc…`: the CAS re-saved it on 2026-11-19 under the same
@@ -263,7 +274,7 @@ One batch, since they share the reader:
 - **Exams 5, 6C, 7, 8, 9**: the practice-item workbooks into the existing banks, as undated
   questions (the CAS names a range of sittings, not one), ids `cas5-practice-<n>`. The 6C set's
   IFRS 17 questions fill the gap its 73 off-syllabus questions left.
-- **Fall 2012 Exam 6-Canada** into `exam-6c` with the PDF converter.
+- **Fall 2012 Exam 6-Canada** into `exam-6c` with the PDF converter: done 2026-12-23, 37 questions, `unverified`, four of them `off_syllabus`.
 
 ### Step 3. The FSA courses (SOA)
 
@@ -288,6 +299,63 @@ Two things the pilot has to settle before the other 22 start:
   grade reads its final figure.
 - Whether the four case-study courses (CFE 101, CFE 201, CP 311, GI 302) can be served a
   question at a time, or only with the case study open beside it in the PDF reader.
+
+**Pass 2 is done (2026-12-22): 451 questions, 62 sittings**, all `unverified`: November 2025, and
+March and July 2026, every sitting the SOA has put up with its model solutions.
+`scripts/fsa_sitting.py` reads a paper, its solutions and its two workbooks (`extract`, `sheet`,
+`write`); the tags are in `scripts/fsa_tags/`. A question's session is the month it was sat
+(`session: March`), which `lib/examSession.ts` puts in order. A part answered in the solutions
+workbook prints the tab's cells for that part. About 60 parts link the workbook instead, where the tab
+is too big or doesn't say which part is which. Two parts of RET-101 March 2026 Q2 are left out
+(no data and no solution was published), and one of ILA-201I March 2026 Q1 (the SOA threw it out).
+
+**Pass 1 is done for all 23 courses (2026-12-22): 1,315 questions**, all `unverified`. The Exam 6U
+fact check is paused behind it at the maintainer's request (87 questions and the second check left).
+Concept counts are the concepts each exam page's outcomes link, against questions in its own bank:
+
+| Course | Questions | Concepts | With 3 or more | With 1 or 2 | With none |
+|---|---:|---:|---:|---:|---:|
+| CFE-101 | 47 | 45 | 24 | 14 | 7 |
+| CFE-201 | 54 | 19 | 18 | 0 | 1 |
+| CP-311 | 25 | 27 | 13 | 9 | 5 |
+| CP-312 | 25 | 13 | 7 | 2 | 4 |
+| CP-321 | 57 | 48 | 23 | 10 | 15 |
+| CP-341 | 18 | 29 | 13 | 2 | 14 |
+| CP-351 | 41 | 19 | 10 | 6 | 3 |
+| GH-101 | 55 | 23 | 16 | 3 | 4 |
+| GH-201C | 61 | 25 | 21 | 0 | 4 |
+| GH-201U | 67 | 27 | 17 | 5 | 5 |
+| GH-301 | 57 | 24 | 14 | 2 | 8 |
+| GI-101 | 105 | 52 | 44 | 2 | 6 |
+| GI-201 | 42 | 53 | 10 | 23 | 20 |
+| GI-301 | 106 | 35 | 31 | 1 | 3 |
+| GI-302 | 88 | 43 | 18 | 0 | 25 |
+| ILA-101 | 61 | 39 | 22 | 8 | 9 |
+| ILA-201I | 57 | 22 | 15 | 2 | 5 |
+| ILA-201U | 46 | 30 | 13 | 6 | 11 |
+| INV-101 | 94 | 30 | 24 | 5 | 1 |
+| INV-201 | 50 | 74 | 23 | 22 | 29 |
+| RET-101 | 44 | 40 | 24 | 10 | 6 |
+| RET-201 | 70 | 27 | 17 | 7 | 3 |
+| RET-301 | 45 | 24 | 13 | 6 | 5 |
+
+How it was done, and what the pilot settled:
+
+- `scripts/fsa_layout.py` reads the pages, `scripts/fsa_extract.py` pairs each question with its
+  solution, `scripts/fsa_write.py` writes the files. No printed word is retyped. A model gave each
+  question only its topic, concepts, outcome and difficulty. Where the text layer can't be rebuilt
+  (typeset mathematics, some tables) the page itself is shown as a picture.
+- `scripts/fsa_struck.py` lists the question parts the SOA has crossed out of a set as no longer on the
+  course. The line is a drawing, so the extraction can't see it. Run it after converting a set, and take
+  those parts out (23 December 2026: GH-201C, CFE-201 and INV-101 had most of them).
+- **Ids** are `<course>-<old exam>-<year><s|f>-q<n>` (`gi101-girr-2021f-q2`).
+- **Workbook answers.** Most solutions print their working. One that says only "see Excel" shows the
+  workbook's tab as tables where it is small enough, and otherwise links the SOA's workbook.
+- **Case studies** (CFE 101, CFE 201, CP 311, GI 302 and some GH and ILA questions) are served one
+  question at a time, with a link to the SOA's case study for that sitting.
+- **Parts the SOA marks as off the course** are left out, and the question says which.
+- **Left out:** 15 questions with no published solution or no printed question (GI 302 has ten),
+  10 whose question and solution don't match in the SOA's files, and those wholly off the course.
 
 A bank does not make a course beta. Most FSA readings are commercial and unread, and the pages
 sit at 3 to 4 of 8 gates. The banks can still be served to a reader who opens the course, as
@@ -345,9 +413,9 @@ them. Each error is reworked from the paper's own figures. `--answer-hashes` pri
 every part's answer, to key a new note. The app reads neither callout as part of the answer: the
 suggested grade reads where the answer ends above them (`numericCheck.ts`), and the essay
 checklist never makes a callout or the italic notes a point (`essayChecklist.ts`).
-F1PC June 2025 has notes on seven parts: 2(c), 4(b), 5(c), 5(d), 8(c), 9(c) and 10(b). Q5(c)'s
-trend factor is the largest: 2.617 where 1.025^11 = 1.312, which turns an indication of about
-+16% into +103.86%.
+F1PC June 2025 has notes on seven parts: 2(c), 4(b), 5(c), 5(d), 8(c), 9(c) and 10(b). Q5(c)'s is
+the largest: the 2024 loss and LAE of 20,000,000 is counted twice, which turns an indication of
+about +16% into +103.86%. F2PC Fall 2025 has notes on ten parts and F3PC April 2025 on five.
 
 **Solutions to the parts with none.** Where the CIA prints "No solutions deemed sufficient were
 available.", the maintainer asked (13 Dec 2026) for Actuarial Notes to write one. They are a third
@@ -381,8 +449,46 @@ person has read those.
 eight parts have no published solution, each answered by Actuarial Notes). The bank is wired into the app as `Exam F1PC`
 (`CIA-F1PC`, the FCIA track in the quiz builder, the CIA as a Source, D36), and the exam stays in
 development. Its sixteen French answers are translated and no translation or error note has been
-checked by a person yet. Next: the fourteen other solved papers, PC's first (F2PC Fall 2025, F3PC
-April 2025).
+checked by a person yet.
+
+**Converted, 22 Dec 2026: the other fourteen solved papers**, 136 questions, all `unverified`, every
+exam still in development. Ids `cia-<exam>-2025<s|f>-q<n>`; the F2 papers are Fall, the rest Spring.
+
+| Bank | Questions | Left out, no solution to any part (D34) |
+|---|---|---|
+| `exam-f1fie` | 7 | Q4, Q5, Q6, Q8, Q9 |
+| `exam-f1gb` | 12 | |
+| `exam-f1ila` | 11 | |
+| `exam-f1ret` | 10 | |
+| `exam-f2fie` | 8 | Q5, Q9, Q10 |
+| `exam-f2gb` | 10 | |
+| `exam-f2ila` | 10 | |
+| `exam-f2pc` | 10 | |
+| `exam-f2ret` | 10 | |
+| `exam-f3gb` | 9 | Q6 |
+| `exam-f3ila` | 10 | |
+| `exam-f3pc` | 11 | |
+| `exam-f3ret` | 10 | |
+| `exam-acia-capstone` | 8 | |
+
+They are read by position on the page (`--reader layout`, the default; F1PC keeps
+`--reader pages`): the CIA sets a part's own words in from the margin and what several parts
+share at it, which is how a set-up is given to the part it belongs to. F2ILA has no blank
+workbook, and three of its tabs were worked above the answer marker, so those whole tabs are
+the answer (`WORKED_ABOVE`). F1FIE's blank workbook was published with the answers on it.
+The French answers are translated, and where only some paragraphs are French, only those are.
+Six answers carried an error note at first, each reworked from the paper's figures; the converters
+listed about forty more that look wrong, for the fact check. Those of F2PC and F3PC are checked and
+noted (23 Dec 2026). No person has read a translation or a note
+yet, and no part without a solution has one from Actuarial Notes yet. Five F3PC
+questions were corrected by hand after converting, and a re-run would undo it: the header row of the
+reserving table in Q7, Q8 and Q9 (the paper's two-row header had run together) and the meeting notes
+in Q10 and Q11 (printed in two columns, read as broken tables). The Capstone's Q2 prints
+part points that its sub-parts don't add to (8 against 6, 17 against 9), as does F3RET Q8(a)
+(2.25 against 3.25): the CIA's own figures, kept.
+
+One paper gives most of its concepts one question, so none of these exams is near the beta bar
+(three a concept) on published questions alone.
 
 ### Step 5. What stays vault-written
 
@@ -777,7 +883,139 @@ Exam and Solution PDF addresses, as the page gives them (prefix `https://www.soa
 | RET 101 | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ret-101-exam.pdf` | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ret101-solutions.pdf` |
 | RET 201 | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ret-201-exam.pdf` | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ret201-solutions.pdf` |
 
-The Excel, case-study and Solution-Excel addresses are in `inv.json` beside this report (section → course → [label, href]).
+**The sittings' workbooks and case studies** (transcribed from the same page, 22 Dec 2026)
+
+| Sitting | Course | Document | File |
+|---|---|---|---|
+| July 2026 | CFE 101 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-cfe-101-exam.xlsx` |
+| July 2026 | CFE 101 | Case study | `/globalassets/assets/files/edu/2026/cfe-101/july-2026-cfe-101-exam-case-study.pdf` |
+| July 2026 | CFE 101 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-cfe101-solutions.xlsx` |
+| July 2026 | CFE 201 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-cfe-201-exam.xlsx` |
+| July 2026 | CFE 201 | Case study | `/globalassets/assets/files/edu/2026/cfe-201/july-2026-cfe-201-exam-case-study.pdf` |
+| July 2026 | CFE 201 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-cfe201-solutions.xlsx` |
+| July 2026 | CP 341 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-cp-341-exam.xlsx` |
+| July 2026 | CP 351 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-cp-351-exam.xlsx` |
+| July 2026 | CP 351 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp351-solutions.xlsx` |
+| July 2026 | GH 101 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gh-101-exam.xlsx` |
+| July 2026 | GH 101 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh101-solutions.xlsx` |
+| July 2026 | GH 201-C | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gh-201-c-exam.xlsx` |
+| July 2026 | GH 201-C | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh201c-solutions.xlsx` |
+| July 2026 | GH 201-U | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gh-201-u-exam.xlsx` |
+| July 2026 | GH 201-U | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh201u-solutions.xlsx` |
+| July 2026 | GH 301 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gh-301-exam.xlsx` |
+| July 2026 | GH 301 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh301-solutions.xlsx` |
+| July 2026 | GI 101 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gi-101-exam.xlsx` |
+| July 2026 | GI 101 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gi101-solutions.xlsx` |
+| July 2026 | GI 301 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gi-301-exam.xlsx` |
+| July 2026 | GI 301 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gi301-solutions.xlsx` |
+| July 2026 | GI 302 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-gi-302-exam.xlsx` |
+| July 2026 | GI 302 | Case study | `/globalassets/assets/files/edu/2026/gi-302/july-2026-gi-302-exam-case-study.pdf` |
+| July 2026 | GI 302 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-gi302-solutions.xlsx` |
+| July 2026 | ILA 101 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ila-101-exam.xlsx` |
+| July 2026 | ILA 101 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ila101-solutions.xlsx` |
+| July 2026 | ILA 201-I | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ila-201-i-exam.xlsx` |
+| July 2026 | ILA 201-I | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ila201i-solutions.xlsx` |
+| July 2026 | ILA 201-U | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ila-201-u-exam.xlsx` |
+| July 2026 | ILA 201-U | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ila201u-solutions.xlsx` |
+| July 2026 | INV 101 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-inv-101-exam.xlsx` |
+| July 2026 | INV 101 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-inv101-solutions.xlsx` |
+| July 2026 | INV 201 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-inv-201-exam.xlsx` |
+| July 2026 | RET 101 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ret-101-exam.xlsx` |
+| July 2026 | RET 101 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ret101-solutions.xlsx` |
+| July 2026 | RET 201 | Exam workbook | `/globalassets/assets/files/edu/2026/july/exams/july-2026-ret-201-exam.xlsx` |
+| July 2026 | RET 201 | Solution workbook | `/globalassets/assets/files/edu/2026/july/solutions/2026-07-ret201-solutions.xlsx` |
+| March 2026 | CFE 101 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cfe101.xlsx` |
+| March 2026 | CFE 101 | Case study | `/globalassets/assets/files/edu/2026/spring/case-study/2026-04-cfe101-case-study.pdf` |
+| March 2026 | CFE 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cfe101-solution.xlsx` |
+| March 2026 | CFE 201 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cfe201.xlsx` |
+| March 2026 | CFE 201 | Case study | `/globalassets/assets/files/edu/2026/spring/case-study/2026-03-cfe201-case-study.pdf` |
+| March 2026 | CFE 201 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cfe201-solution.xlsx` |
+| March 2026 | CP 311 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cp311.xlsx` |
+| March 2026 | CP 311 | Case study | `/globalassets/assets/files/edu/2026/spring/case-study/2026-03-cp311-case-study.pdf` |
+| March 2026 | CP 311 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp311-solutions.xlsx` |
+| March 2026 | CP 312 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cp312.xlsx` |
+| March 2026 | CP 312 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp312-solution.xlsx` |
+| March 2026 | CP 321 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cp321.xlsx` |
+| March 2026 | CP 321 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp321-solution.xlsx` |
+| March 2026 | CP 341 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cp341.xlsx` |
+| March 2026 | CP 351 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-cp351.xlsx` |
+| March 2026 | CP 351 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp351-solution.xlsx` |
+| March 2026 | GH 101 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gh101.xlsx` |
+| March 2026 | GH 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh101-solution.xlsx` |
+| March 2026 | GH 201-C | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gh201c.xlsx` |
+| March 2026 | GH 201-C | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh201c-solution.xlsx` |
+| March 2026 | GH 201-U | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gh201u.xlsx` |
+| March 2026 | GH 201-U | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh201u-solution.xlsx` |
+| March 2026 | GH 301 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gh301.xlsx` |
+| March 2026 | GH 301 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh301-solution.xlsx` |
+| March 2026 | GI 101 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gi101.xlsx` |
+| March 2026 | GI 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi101-solution.xlsx` |
+| March 2026 | GI 201 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gi201.xlsx` |
+| March 2026 | GI 301 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gi301.xlsx` |
+| March 2026 | GI 301 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi301-solution.xlsx` |
+| March 2026 | GI 302 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-gi302.xlsx` |
+| March 2026 | GI 302 | Case study | `/globalassets/assets/files/edu/2026/spring/case-study/2026-03-gi302-case-study.pdf` |
+| March 2026 | GI 302 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi302-solution.xlsx` |
+| March 2026 | ILA 101 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-ila101.xlsx` |
+| March 2026 | ILA 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ila101-solution.xlsx` |
+| March 2026 | ILA 201-I | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-ila201i.xlsx` |
+| March 2026 | ILA 201-U | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-ila201u.xlsx` |
+| March 2026 | ILA 201-U | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ila201u-solution.xlsx` |
+| March 2026 | INV 101 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-inv101.xlsx` |
+| March 2026 | INV 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-inv101-solutions.xlsx` |
+| March 2026 | INV 201 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-inv201.xlsx` |
+| March 2026 | INV 201 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-inv201-solution.xlsx` |
+| March 2026 | RET 101 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-ret101.xlsx` |
+| March 2026 | RET 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ret101-solutions.xlsx` |
+| March 2026 | RET 201 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-ret201.xlsx` |
+| March 2026 | RET 201 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ret201-solutions.xlsx` |
+| March 2026 | RET 301 | Exam workbook | `/globalassets/assets/files/edu/2026/spring/exams/2026-03-ret301.xlsx` |
+| March 2026 | RET 301 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ret301-solutions.xlsx` |
+| November 2025 | CFE 101 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-cfe101-exam.xlsx` |
+| November 2025 | CFE 101 | Case study | `/globalassets/assets/files/edu/2025/fall/case-study/2025-fall-cfe101-case-study.pdf` |
+| November 2025 | CFE 101 | Case study workbook | `/globalassets/assets/files/edu/2025/fall/2025-fall-26-spring-cfe-101-tables.xlsx` |
+| November 2025 | CFE 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cfe101-solutions.xlsx` |
+| November 2025 | CFE 201 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-cfe201-exam.xlsx` |
+| November 2025 | CFE 201 | Case study | `/globalassets/assets/files/edu/2025/fall/case-study/2025-fall-cfe201-case-study.pdf` |
+| November 2025 | CFE 201 | Case study workbook | `/globalassets/assets/files/edu/2025/fall/2025-fall-cfe-201-case-study.xlsx` |
+| November 2025 | CP 311 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/2025-fall-cp311-exam.xlsx` |
+| November 2025 | CP 311 | Case study | `/globalassets/assets/files/edu/2025/fall/case-study/2025-fall-cp311-case-study.pdf` |
+| November 2025 | CP 311 | Case study workbook | `/globalassets/assets/files/edu/2025/fall/2025-fall-cp-311-exam-case-study.xlsx` |
+| November 2025 | CP 311 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp311-solutions.xlsx` |
+| November 2025 | CP 312 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-cp312-exam.xlsx` |
+| November 2025 | CP 312 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp312-solutions.xlsx` |
+| November 2025 | CP 321 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-cp321-exam.xlsx` |
+| November 2025 | CP 321 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp321-solutions.xlsx` |
+| November 2025 | CP 341 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-cp341-exam.xlsx` |
+| November 2025 | CP 351 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-cp351-exam.xlsx` |
+| November 2025 | CP 351 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp351-solutions.xlsx` |
+| November 2025 | GH 101 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gh101-exam.xlsx` |
+| November 2025 | GH 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh101-solutions.xlsx` |
+| November 2025 | GH 201-C | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gh201c-exam.xlsx` |
+| November 2025 | GH 201-C | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh201c-solutions.xlsx` |
+| November 2025 | GH 201-U | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gh201u-exam.xlsx` |
+| November 2025 | GH 201-U | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh201u-solutions.xlsx` |
+| November 2025 | GH 301 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gh301-exam.xlsx` |
+| November 2025 | GH 301 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh301-solutions.xlsx` |
+| November 2025 | GI 101 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gi101-exam.xlsx` |
+| November 2025 | GI 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gi101-solutions.xlsx` |
+| November 2025 | GI 201 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gi201-exam.xlsx` |
+| November 2025 | GI 301 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-gi301-exam.xlsx` |
+| November 2025 | GI 301 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gi301-solutions.xlsx` |
+| November 2025 | ILA 101 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-ila101-exam.xlsx` |
+| November 2025 | ILA 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ila101-solutions.xlsx` |
+| November 2025 | ILA 201-I | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-ila201-exam.xlsx` |
+| November 2025 | ILA 201-U | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-ila201u-exam.xlsx` |
+| November 2025 | ILA 201-U | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ila201u-solutions.xlsx` |
+| November 2025 | INV 101 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-inv101-exam.xlsx` |
+| November 2025 | INV 101 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-inv101-solutions.xlsx` |
+| November 2025 | INV 201 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-inv201-exam.xlsx` |
+| November 2025 | INV 201 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-inv201-solutions.xlsx` |
+| November 2025 | RET 101 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-ret101-exam.xlsx` |
+| November 2025 | RET 201 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-ret201-exam.xlsx` |
+| November 2025 | RET 201 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret201-solutions.xlsx` |
+| November 2025 | RET 301 | Exam workbook | `/globalassets/assets/files/edu/2025/fall/exams/2025-fall-ret301-exam.xlsx` |
+| November 2025 | RET 301 | Solution workbook | `/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret301-solutions.xlsx` |
 
 #### 3.2 Curated Past Exam Items (per-course sample sets)
 

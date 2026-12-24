@@ -5,13 +5,14 @@ syllabus:
   source_sha256: 1064f311cfb7c1ae88c5fd045edb5c776c9ccbf8b7538da0d64d63b0df4755d5
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a889d94269840b23112657782619c753c1b9dea47623550c4b65d52b746613fc
+  content_hash: sha256:a89f48aedc4440fba6f8bc5d44907f457c1a19676d6535395d5ff095bf1dc6b3
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for CP-351, all pages, sha256:1064f311cfb7c1ae88c5fd045edb5c776c9ccbf8b7538da0d64d63b0df4755d5 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-351/2026-2027-cp-351-syllabus.pdf"
+    - "SOA course page for CP-351, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/cp-351/"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam CP-351 (SOA).md
@@ -56,7 +57,9 @@ verification:
 > The candidate will understand how to measure risks from assets and liabilities.
 >
 > 1. Demonstrate an understanding of various [[Risk Identification|risk identification]] tools
+>    - *Key concepts:* [[Duration]], [[Convexity]]
 > 2. Evaluate a company’s or a portfolio’s exposures to various risks
+>    - *Key concepts:* [[Interest Rate Risk]], [[Market Risk]]
 > 3. Understand measures of [[Regulatory Capital|regulatory capital]] adequacy for life insurance companies in various jurisdictions
 > 4. Evaluate the difficulties of investing for [[Long-Tail Liability|long-tail liabilities]] (i.e. beyond 30 years) such as [[Inflation|inflation]] and [[Longevity Risk|longevity]]
 >

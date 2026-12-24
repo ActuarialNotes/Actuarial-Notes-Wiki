@@ -13,7 +13,8 @@
  * with no workspace open (Apply's Projects card) uses `recordTally`.
  */
 
-import { APPENDIX_LIMIT } from '@/data/pcpaProjects'
+import { APPENDIX_LIMIT, type FigureUnit } from '@/data/pcpaProjects'
+import { parseFigure } from './figureGrade'
 import type { AttemptView } from './attemptViews'
 import type { AttemptPhase, ProjectAttempt } from './pcpaAttempt'
 import { appendixWords, tallyWords, type WordTally } from './pcpaReport'
@@ -21,12 +22,12 @@ import { appendixWords, tallyWords, type WordTally } from './pcpaReport'
 /** The steps of a project, in the order they are worked. */
 export const OVERVIEW_STEPS = ['brief', 'workspace', 'report', 'submit'] as const
 export type OverviewStep = (typeof OVERVIEW_STEPS)[number]
-/** A figures brief's steps: its note is written at Submit, so there is no Report. */
+/** A figures brief's steps, on its card: Brief, Code, Deliver. Its note is written at Deliver, so there is no Report. */
 export const FIGURES_STEPS: readonly OverviewStep[] = ['brief', 'workspace', 'submit']
 
 /** What the overview needs of a brief: its questions and what it asks for. */
 export interface OverviewCase {
-  questions: readonly { id: string; figure?: unknown }[]
+  questions: readonly { id: string; figure?: { unit: FigureUnit } }[]
   kind?: 'model' | 'figures'
 }
 
@@ -51,6 +52,8 @@ export interface ChecklistRow {
 }
 
 export interface AttemptOverview {
+  /** What the brief asks for: how the steps are named (`attemptViewLabel`). */
+  kind: 'model' | 'figures'
   steps: StepState[]
   /** The first step not yet done; Submit when the rest are. */
   current: OverviewStep
@@ -141,18 +144,18 @@ export function attemptOverview(
   const done: Record<OverviewStep, boolean> = { brief: read, workspace: clean, report: reportDone, submit: false }
   const current = OVERVIEW_STEPS.find(s => !done[s]) ?? 'submit'
   const steps = OVERVIEW_STEPS.map(id => ({ id, state: id === current ? 'current' as const : done[id] ? 'done' as const : 'todo' as const }))
-  return { steps, current, checklist }
+  return { kind: 'model', steps, current, checklist }
 }
 
 /**
- * A figures brief's overview: Brief, Workspace, Submit. The workspace counts
+ * A figures brief's steps: Brief, Code, Deliver. Code counts
  * as done once a figure is in (the figures are what the work is for); the
  * checklist is the brief, the figures and the note.
  */
 function figuresOverview(attempt: OverviewAttempt, brief: OverviewCase): AttemptOverview {
   const read = briefRead(attempt)
   const figures = brief.questions.filter(q => q.figure)
-  const filled = figures.filter(q => (attempt.answers[q.id] ?? '').trim() !== '').length
+  const filled = figures.filter(q => parseFigure(attempt.answers[q.id] ?? '', q.figure!.unit) !== null).length
   const note = (attempt.answers.note ?? '').trim() !== ''
   const checklist: ChecklistRow[] = [
     { id: 'brief', label: 'Brief read', done: read, value: read ? '' : 'Not yet', view: 'brief' },
@@ -169,7 +172,7 @@ function figuresOverview(attempt: OverviewAttempt, brief: OverviewCase): Attempt
   const done: Partial<Record<OverviewStep, boolean>> = { brief: read, workspace: filled > 0, submit: false }
   const current = FIGURES_STEPS.find(s => !done[s]) ?? 'submit'
   const steps = FIGURES_STEPS.map(id => ({ id, state: id === current ? 'current' as const : done[id] ? 'done' as const : 'todo' as const }))
-  return { steps, current, checklist }
+  return { kind: 'figures', steps, current, checklist }
 }
 
 /** "Step 2 of 4: Workspace", what the bar says to a screen reader. */

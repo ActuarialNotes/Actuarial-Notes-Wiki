@@ -17,6 +17,7 @@ import { PROJECT_WINDOWS, WINDOW_DAYS, type ProjectCase } from '@/data/pcpaProje
 import { CASE_IDS, type CaseId } from './pcpaData'
 import type { Appendix } from './pcpaReport'
 import type { AssessmentScore, Rating } from './pcpaAssessment'
+import { savedGrade, type FiguresGrade } from './figureGrade'
 
 /**
  * How an attempt is worked. `rehearsal` runs the real project's window and
@@ -49,6 +50,12 @@ export interface ProjectAttempt {
   briefReadAt?: number
   /** The last clean run of the code (the Submit view's check): when, and whether every script ran to the end. */
   cleanRun?: { at: number; ok: boolean }
+  /** The version of the brief's data it was started on (`caseDataVersion`). Absent on one from before versions, which is 1. */
+  dataVersion?: number
+  /** A figures brief's grade, worked out once when it was delivered and never again. */
+  grade?: FiguresGrade
+  /** The points of a strong answer the reader ticked against their own note, as they are worded. Never scored. */
+  noteChecks?: string[]
   /**
    * When the record last changed. Two devices editing one attempt settle on
    * the later of their two records (`lib/project/projectSync.ts`).
@@ -100,6 +107,9 @@ export function normalizeAttempt(raw: unknown): ProjectAttempt | null {
     updatedAt: typeof a.updatedAt === 'number' ? a.updatedAt : submittedAt ?? startedAt,
     briefReadAt: typeof a.briefReadAt === 'number' ? a.briefReadAt : undefined,
     cleanRun: a.cleanRun && typeof a.cleanRun.at === 'number' && typeof a.cleanRun.ok === 'boolean' ? { at: a.cleanRun.at, ok: a.cleanRun.ok } : undefined,
+    dataVersion: typeof a.dataVersion === 'number' ? a.dataVersion : undefined,
+    grade: savedGrade(a.grade),
+    noteChecks: Array.isArray(a.noteChecks) ? a.noteChecks.filter((p): p is string => typeof p === 'string') : undefined,
     owner: typeof a.owner === 'string' ? a.owner : undefined,
   }
 }
@@ -118,6 +128,31 @@ export function visibleTo(attempt: Pick<ProjectAttempt, 'owner'>, userId: string
 // Where an attempt lives. Defined beside the attempt's views, which Apply's
 // home reads without bringing this module (and the briefs) with it.
 export { attemptRoute } from './attemptViews'
+
+/**
+ * Each brief's data version, raised when a change to its generator changes the
+ * files a seed draws. An open attempt on an older one has its data drawn again
+ * and says so; a delivered one keeps the grade it was given.
+ */
+const DATA_VERSIONS: Partial<Record<CaseId, number>> = {
+  // 2026-12-24: a pool of staff and spouses, under new column names.
+  'p-dental-fund': 2,
+  // 2026-12-24: a loan taken out in 2023, with fewer payments made.
+  'fm-refinance': 2,
+  // 2026-12-24: the callable bond priced to its call.
+  'fm-settlement': 2,
+  // 2026-12-24: a minimum yield no lower than the market's.
+  'fm-serial-bonds': 2,
+}
+
+export function caseDataVersion(caseId: CaseId): number {
+  return DATA_VERSIONS[caseId] ?? 1
+}
+
+/** Whether an open attempt was started on data the brief no longer draws. */
+export function dataMoved(attempt: Pick<ProjectAttempt, 'caseId' | 'dataVersion' | 'submittedAt'>): boolean {
+  return attempt.submittedAt === null && (attempt.dataVersion ?? 1) !== caseDataVersion(attempt.caseId)
+}
 
 export type AttemptPhase = 'open' | 'closed' | 'submitted'
 
@@ -186,6 +221,7 @@ export function newAttempt(opts: {
     ratings: {},
     assessment: null,
     activeMs: 0,
+    dataVersion: caseDataVersion(opts.caseId),
     updatedAt: opts.now,
     ...(opts.owner ? { owner: opts.owner } : {}),
   }

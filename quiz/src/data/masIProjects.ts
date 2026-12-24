@@ -82,9 +82,9 @@ export const MAS_I_CASES: ProjectCase[] = [
       },
     ],
     questions: [
-      { id: 'rel-young', kind: 'number', prompt: 'Relativity for a driver under 25', figure: { unit: 'number', tolerance: 0.01 } },
-      { id: 'rel-urban', kind: 'number', prompt: 'Relativity for urban territory', figure: { unit: 'number', tolerance: 0.01 } },
-      { id: 'rel-sport', kind: 'number', prompt: 'Relativity for a sports car', figure: { unit: 'number', tolerance: 0.01 } },
+      { id: 'rel-young', kind: 'number', prompt: 'Relativity for a driver under 25', figure: { unit: 'number', tolerance: 0.01 }, concepts: ['Generalized Linear Model', 'Poisson Regression', 'Offset Variable', 'Link Function'] },
+      { id: 'rel-urban', kind: 'number', prompt: 'Relativity for urban territory', figure: { unit: 'number', tolerance: 0.01 }, concepts: ['Poisson Regression', 'Categorical Predictor'] },
+      { id: 'rel-sport', kind: 'number', prompt: 'Relativity for a sports car', figure: { unit: 'number', tolerance: 0.01 }, concepts: ['Poisson Regression', 'Categorical Predictor'] },
       { id: 'note', kind: 'text', prompt: NOTE_PROMPT('Priya') },
     ],
     strongReport: [
@@ -141,9 +141,9 @@ export const MAS_I_CASES: ProjectCase[] = [
       },
     ],
     questions: [
-      { id: 'peak-mean', kind: 'number', prompt: 'Expected property claims in a week of the busiest month', figure: { unit: 'number', tolerance: 0.01 } },
-      { id: 'peak-p95', kind: 'number', prompt: '95th percentile of property claims in such a week', figure: { unit: 'number', tolerance: 0.02 } },
-      { id: 'adjusters', kind: 'number', prompt: 'Property adjusters needed for that week', figure: { unit: 'number', tolerance: 0 } },
+      { id: 'peak-mean', kind: 'number', prompt: 'Expected property claims in a week of the busiest month', figure: { unit: 'number', tolerance: 0.01 }, concepts: ['Nonhomogeneous Poisson Process', 'Intensity Function', 'Poisson Thinning'] },
+      { id: 'peak-p95', kind: 'number', prompt: '95th percentile of property claims in such a week', figure: { unit: 'number', tolerance: 0.02 }, concepts: ['Poisson Process', 'Percentile'] },
+      { id: 'adjusters', kind: 'number', prompt: 'Property adjusters needed for that week', figure: { unit: 'number', tolerance: 0 }, concepts: ['Percentile'] },
       { id: 'note', kind: 'text', prompt: NOTE_PROMPT('Dana') },
     ],
     strongReport: [
@@ -202,9 +202,9 @@ export const MAS_I_CASES: ProjectCase[] = [
       },
     ],
     questions: [
-      { id: 'alpha', kind: 'number', prompt: 'The fitted Pareto α', figure: { unit: 'number', tolerance: 0.01 } },
-      { id: 'reach-chance', kind: 'number', prompt: 'P(a loss over $50,000 exceeds $1,000,000)', figure: { unit: 'probability', tolerance: 0.01 } },
-      { id: 'layer-cost', kind: 'number', prompt: 'Expected cost in the layer per loss over $50,000', figure: { unit: 'dollars', tolerance: 0.01 } },
+      { id: 'alpha', kind: 'number', prompt: 'The fitted Pareto α', figure: { unit: 'number', tolerance: 0.01 }, concepts: ['Maximum Likelihood Estimation', 'Truncation', 'Censoring'] },
+      { id: 'reach-chance', kind: 'number', prompt: 'P(a loss over $50,000 exceeds $1,000,000)', figure: { unit: 'probability', tolerance: 0.01 }, concepts: ['Single-Parameter Pareto Distribution', 'Tail Weight'] },
+      { id: 'layer-cost', kind: 'number', prompt: 'Expected cost in the layer per loss over $50,000', figure: { unit: 'dollars', tolerance: 0.01 }, concepts: ['Single-Parameter Pareto Distribution', 'Deductible', 'Policy Limit'] },
       { id: 'note', kind: 'text', prompt: NOTE_PROMPT('Sam') },
     ],
     strongReport: [

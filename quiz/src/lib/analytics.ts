@@ -100,6 +100,8 @@ export interface AnalyticsEventMap {
   search_query: { query: string; exam: string; difficulty: string }
   battle_started: { format: string; matched: boolean; exam?: string; rounds?: number }
   project_started: { project: string; mode: string; language: string }
+  /** A project submitted or delivered. `right` of `total` figures for a figures brief; a model brief has no score. */
+  project_submitted: { project: string; mode: string; language: string; right?: number; close?: number; total?: number }
   /**
    * Two concepts dropped together on a Concept Craft board (docs/concept-craft.md).
    * `outcome` is what the drop did — `new` (a connection found), `known` (one
@@ -579,6 +581,11 @@ export function trackCraftMedalWon(params: AnalyticsEventMap['craft_medal_won'])
 /** A project attempt is created on the Projects tab (the PCPA simulator). */
 export function trackProjectStarted(params: AnalyticsEventMap['project_started']) {
   track('project_started', params)
+}
+
+/** A project attempt is submitted, or a figures brief delivered with its grade. */
+export function trackProjectSubmitted(params: AnalyticsEventMap['project_submitted']) {
+  track('project_submitted', params)
 }
 
 export function trackUpgradeClicked() {

@@ -47,7 +47,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
 import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
-import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useProjectsAccess, useProjectsPreview } from '@/hooks/useProjectsAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
@@ -581,10 +581,10 @@ function WorkflowRoute() {
   )
 }
 
-// Community Projects share the Projects rule (lib/projectsAccess.ts): anyone
-// else, cohort member or not, is sent back to Apply.
+// Community Projects need the Projects Preview (lib/projectsAccess.ts), whichever
+// exams' projects are open: anyone else, cohort member or not, goes back to Apply.
 function TeamRoute() {
-  const allowed = useProjectsAccess()
+  const allowed = useProjectsPreview()
   if (!allowed) return <Navigate to="/apply" replace />
   return <ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>
 }

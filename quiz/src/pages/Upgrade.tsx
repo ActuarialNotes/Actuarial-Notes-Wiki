@@ -11,14 +11,14 @@ import { benefitApplies, benefitOpen, defaultFocus, upgradeExam, upgradeHeadline
 import { GIFT_BANNER_ID } from '@/lib/banners'
 import { requestBannerUnlock } from '@/lib/bannerUnlock'
 import { requestProCelebration } from '@/lib/proCelebration'
-import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useProjectProgrammes } from '@/hooks/useProjectsAccess'
 import { supabase } from '@/lib/supabase'
 import { openBillingPage } from '@/lib/billing'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
-import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
+import { AnalyticsArt, DebriefArt, FiguresProjectArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
 import { trackUpgradeClicked } from '@/lib/analytics'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { orderBenefits, type UpgradeBenefit } from '@/lib/upgradeBenefits'
@@ -44,7 +44,7 @@ import { cn } from '@/lib/utils'
 // The page is told for the exam in focus (lib/upgradeExam.ts): the pictures
 // draw its own concepts and sections, the colour is its colour, and a benefit
 // that does nothing for it (the CAS grade on an SOA exam) moves under "On
-// other exams". Off PCPA, the project benefit is named for research projects.
+// other exams". Off PCPA, the project benefit is a brief answered with figures.
 interface Benefit {
   id: UpgradeBenefit
   title: string
@@ -103,8 +103,16 @@ const BENEFITS: Benefit[] = [
   },
 ]
 
-/** A benefit as told for this exam: off PCPA the project is a research project. */
-function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
+/** A benefit as told for this exam: off PCPA the project is a brief answered with figures. */
+function forExam(benefit: Benefit, exam: UpgradeExam | null, pcpaOpen: boolean): Benefit {
+  if (benefit.id === 'project' && !(pcpaOpen && exam?.isPcpa)) {
+    return {
+      ...benefit,
+      title: 'Work a Project',
+      body: 'Pick a brief and work its data in R, Python or a spreadsheet in the browser. Deliver three figures and a short note, and see each figure checked, with the mistake behind a wrong one named where it is a common one.',
+      Art: () => <FiguresProjectArt />,
+    }
+  }
   if (!exam) return benefit
   if (benefit.id === 'spreadsheet' && exam.spreadsheet) {
     const pearson = exam.spreadsheet === 'Pearson VUE'
@@ -119,12 +127,7 @@ function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
   if (benefit.id === 'analytics' && !exam.writtenFeedback) {
     return { ...benefit, body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you.' }
   }
-  if (benefit.id !== 'project' || exam.isPcpa) return benefit
-  return {
-    ...benefit,
-    title: 'Rehearse Research Projects',
-    body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under a word limit, then see how your model does on data it hasn’t seen.',
-  }
+  return benefit
 }
 
 // The text colour: the exam's hue belongs on its logo only (style guide §13.1).
@@ -171,10 +174,12 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const { targetDates } = useExamProgress()
   const targetDate = activeKey ? targetDates[activeKey] : null
   const exam = useMemo(() => upgradeExam(active, targetDate, new Date()), [active, targetDate])
-  const projectsOpen = useProjectsAccess()
-  const asked = params.get('for') ?? defaultFocus(exam)
+  const programmes = useProjectProgrammes()
+  const projectsOpen = programmes.length > 0
+  const pcpaOpen = programmes.includes('pcpa')
+  const asked = params.get('for') ?? (pcpaOpen ? defaultFocus(exam) : null)
   const focus = benefitOpen(asked, projectsOpen) ? asked : null
-  const ordered = orderBenefits(BENEFITS.filter(b => benefitOpen(b.id, projectsOpen)).map(b => forExam(b, exam)), focus)
+  const ordered = orderBenefits(BENEFITS.filter(b => benefitOpen(b.id, projectsOpen)).map(b => forExam(b, exam, pcpaOpen)), focus)
   const headline = upgradeHeadline(focus, exam)
   const benefits = ordered.filter(b => benefitApplies(b.id, exam))
   const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))

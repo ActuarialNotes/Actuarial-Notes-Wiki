@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PILOT_EXAM, PROJECT_LOOP, projectPreview } from './projectPreview'
+import { PROJECT_LOOP, projectPreview } from './projectPreview'
 
 describe('projectPreview', () => {
   it('fits each exam to the kind of project the plan gives it', () => {
@@ -13,12 +13,6 @@ describe('projectPreview', () => {
     expect(projectPreview('FSA-GH101').kind).toBe('audit')
   })
 
-  it('marks Exam 5 as the pilot, and only Exam 5', () => {
-    expect(PILOT_EXAM).toBe('CAS-5')
-    expect(projectPreview('CAS-5').pilot).toBe(true)
-    expect(projectPreview('CAS-7').pilot).toBe(false)
-  })
-
   it('puts the triangle workbench first on the reserving exams', () => {
     expect(projectPreview('CAS-5').workspaces[0]).toBe('Triangle workbench')
     expect(projectPreview('CAS-7').workspaces[0]).toBe('Triangle workbench')
@@ -26,6 +20,6 @@ describe('projectPreview', () => {
   })
 
   it('lists the four steps every project is played in', () => {
-    expect(PROJECT_LOOP.map(s => s.title)).toEqual(['Brief', 'Work', 'Submit', 'Results'])
+    expect(PROJECT_LOOP.map(s => s.title)).toEqual(['Brief', 'Work', 'Deliver', 'Results'])
   })
 })

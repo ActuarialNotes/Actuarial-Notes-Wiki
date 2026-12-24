@@ -1,7 +1,7 @@
 /**
  * The **Projects** card's preview for an exam with no project yet
  * (`components/practice/ProjectPreview.tsx`). Projects for every exam are
- * planned, not built (roadmap X13, `docs/exam-projects.md`): until an exam
+ * planned, not built (roadmap X13, `docs/projects-launch-plan.md`): until an exam
  * has briefs, Practice's home draws a Projects card marked Coming soon, and
  * this is what its popup says about the project planned for that exam.
  *
@@ -21,12 +21,7 @@ export interface ProjectPreview {
   graded: string
   /** The workspaces it is planned to be worked in, first the main one. */
   workspaces: string[]
-  /** Whether this exam is the one the new projects start with (decision P3). */
-  pilot: boolean
 }
-
-/** The exam the new projects start with. */
-export const PILOT_EXAM = 'CAS-5'
 
 const KIND_BY_EXAM: Record<string, PreviewKind> = {
   P: 'simulation',
@@ -50,7 +45,7 @@ const KIND_BY_EXAM: Record<string, PreviewKind> = {
   'CAS-APC': 'memo',
 }
 
-const KINDS: Record<PreviewKind, Omit<ProjectPreview, 'kind' | 'pilot'>> = {
+const KINDS: Record<PreviewKind, Omit<ProjectPreview, 'kind'>> = {
   engagement: {
     task: 'Work a case from the data to the figures someone asked for, and show the exhibits behind them.',
     graded: 'Each figure is checked against the true value the data was drawn from, and against your own selections run through the same calculators the app uses.',
@@ -86,13 +81,13 @@ export function projectPreview(examKey: string): ProjectPreview {
   const kind = KIND_BY_EXAM[examKey] ?? 'audit'
   const base = KINDS[kind]
   const workspaces = TRIANGLE_EXAMS.has(examKey) ? ['Triangle workbench', ...base.workspaces] : base.workspaces
-  return { kind, ...base, workspaces, pilot: examKey === PILOT_EXAM }
+  return { kind, ...base, workspaces }
 }
 
 /** The steps every project is played in, as the preview lists them. */
 export const PROJECT_LOOP: { title: string; body: string }[] = [
   { title: 'Brief', body: 'A memo from someone who needs an answer, and the data.' },
   { title: 'Work', body: 'In the workspace the case is built for.' },
-  { title: 'Submit', body: 'Your figures, selections and a short report.' },
+  { title: 'Deliver', body: 'Your figures, selections and a short report.' },
   { title: 'Results', body: 'A check for each deliverable, and the examiner’s notes on what was planted.' },
 ]

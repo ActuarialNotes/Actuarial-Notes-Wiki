@@ -59,7 +59,7 @@ export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
     examPage: 'Exam P-1 (SOA)',
     facts: ['3 figures and a note', 'About 2 hours', 'R, Python or a spreadsheet'],
     rules: [
-      { label: 'Hand back', value: '3 figures and a short note' },
+      { label: 'Deliver', value: '3 figures and a short note' },
       { label: 'Time', value: 'About 2 hours' },
       { label: 'Work in', value: 'R, Python or a spreadsheet' },
       { label: 'Graded', value: 'Each figure against what the data gives' },
@@ -75,7 +75,7 @@ export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
     examPage: 'Exam FM-2 (SOA)',
     facts: ['3 figures and a note', 'About 2 hours', 'R, Python or a spreadsheet'],
     rules: [
-      { label: 'Hand back', value: '3 figures and a short note' },
+      { label: 'Deliver', value: '3 figures and a short note' },
       { label: 'Time', value: 'About 2 hours' },
       { label: 'Work in', value: 'R, Python or a spreadsheet' },
       { label: 'Graded', value: 'Each figure against what the files give' },
@@ -91,7 +91,7 @@ export const PROJECT_PROGRAMMES: ProjectProgramme[] = [
     examPage: 'Exam MAS-I (CAS)',
     facts: ['3 figures and a note', 'About 4 hours', 'R, Python or a spreadsheet'],
     rules: [
-      { label: 'Hand back', value: '3 figures and a short note' },
+      { label: 'Deliver', value: '3 figures and a short note' },
       { label: 'Time', value: 'About 4 hours' },
       { label: 'Work in', value: 'R, Python or a spreadsheet' },
       { label: 'Graded', value: 'Each figure against what the data gives' },

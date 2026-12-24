@@ -75,12 +75,12 @@ const URGENCY_CLASS = {
 const PILL = 'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium'
 
 /** The attempt's state in a pill: time left in the window, practice, closed or submitted. */
-export function WindowPill({ attempt, now, compact = false }: { attempt: ProjectAttempt; now: number; compact?: boolean }) {
+export function WindowPill({ attempt, now, compact = false, submitted = 'Submitted' }: { attempt: ProjectAttempt; now: number; compact?: boolean; /** What a finished attempt says: a figures brief is Delivered. */ submitted?: string }) {
   const phase = attemptPhase(attempt, now)
   if (phase === 'submitted') {
     return (
       <span className={cn(PILL, 'border-[1.5px] border-foreground')}>
-        <CheckMark className="h-3.5 w-3.5 text-foreground" /> Submitted
+        <CheckMark className="h-3.5 w-3.5 text-foreground" /> {submitted}
       </span>
     )
   }

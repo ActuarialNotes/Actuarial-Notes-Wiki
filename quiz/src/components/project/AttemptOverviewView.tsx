@@ -7,7 +7,7 @@ import { GROUND } from '@/components/ui/OutlineCard'
 import type { ProjectCase } from '@/data/pcpaProjects'
 import { programmeOf } from '@/data/projects'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
-import { ATTEMPT_VIEW_LABEL, type AttemptView } from '@/lib/attemptViews'
+import { attemptViewLabel, type AttemptView } from '@/lib/attemptViews'
 import { attemptOverview, overviewAction, type ChecklistRow, type OverviewStep } from '@/lib/attemptOverview'
 import { timeLeft, type AttemptPhase, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
@@ -25,7 +25,7 @@ import { useWordTally } from './useWordTally'
  * one replaces the history entry and the browser's Back leaves the attempt.
  */
 
-const stepLabel = (step: OverviewStep) => ATTEMPT_VIEW_LABEL[step]
+const stepLabel = (step: OverviewStep) => attemptViewLabel(step)
 
 function Tick({ done }: { done: boolean }) {
   return done ? (

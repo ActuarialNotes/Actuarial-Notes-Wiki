@@ -11,13 +11,15 @@ import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { BriefTile } from '@/components/project/BriefTile'
 import { NewProjectDialog } from '@/components/project/NewProjectDialog'
 import { ProjectDialog } from '@/components/project/shared'
-import { projectCase as findCase, type ProjectCase } from '@/data/pcpaProjects'
-import { PROJECT_PROGRAMMES, type ProjectProgramme } from '@/data/projects'
+import { projectCase as findCase, projectKind, type ProjectCase } from '@/data/pcpaProjects'
+import type { ProjectProgramme } from '@/data/projects'
 import { useAuth } from '@/hooks/useAuth'
+import { useOpenProgrammes } from '@/hooks/useOpenProgrammes'
 import { backLabel, useBack } from '@/hooks/useBack'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
-import { ATTEMPT_VIEW_LABEL, briefRoute } from '@/lib/attemptViews'
+import { attemptViewLabel, briefRoute } from '@/lib/attemptViews'
+import { scoreLine } from '@/lib/figureGrade'
 import { attemptPhase, attemptRoute, timeLeft, visibleTo, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
@@ -72,9 +74,9 @@ function PageHeader({ children }: { children?: ReactNode }) {
  * The exam the page is narrowed to (`?exam=`, from Apply's Exams menu), or
  * null for every exam's briefs.
  */
-function useProjectExam(): ProjectProgramme | null {
+function useProjectExam(programmes: ProjectProgramme[]): ProjectProgramme | null {
   const [params] = useSearchParams()
-  return resolveProjectExam(PROJECT_PROGRAMMES, params.get('exam'))
+  return resolveProjectExam(programmes, params.get('exam'))
 }
 
 /** Says which exam the page shows, with the way back to all of them. */
@@ -211,14 +213,15 @@ const MAIN = cn('mx-auto flex h-[58px] w-full max-w-xl items-center justify-cent
 
 /** The page for a reader without Pro: the briefs, each to be read. */
 function BriefsCatalogue() {
-  const exam = useProjectExam()
+  const programmes = useOpenProgrammes()
+  const exam = useProjectExam(programmes)
   return (
     <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="briefs-catalogue">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-8 pt-6 sm:px-6 lg:pt-10">
         <PageHeader />
         <p className="text-base leading-normal">Work a business problem on real-sized data, with the methods your exam teaches.</p>
         {exam && <ExamScope programme={exam} />}
-        {(exam ? [exam] : PROJECT_PROGRAMMES).map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
+        {(exam ? [exam] : programmes).map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
       </div>
       <Foot>
         <Link to={upgradePath('project')} className={MAIN} data-testid="projects-upgrade">Upgrade to Pro</Link>
@@ -254,7 +257,7 @@ function OpenAttemptCard({ attempt, now, onDelete }: { attempt: ProjectAttempt; 
       <span className="flex items-center gap-3">
         <span className="min-w-0 flex-1 text-sm">
           {rehearsal ? 'Rehearsal' : 'Practice'}
-          {overview && <> · <Link to={attemptRoute(attempt.id, overview.current)} className="font-semibold underline-offset-4 hover:underline">Continue in {ATTEMPT_VIEW_LABEL[overview.current]}</Link></>}
+          {overview && <> · <Link to={attemptRoute(attempt.id, overview.current, overview.kind)} className="font-semibold underline-offset-4 hover:underline">Continue in {attemptViewLabel(overview.current, overview.kind)}</Link></>}
         </span>
         <DeleteButton onDelete={onDelete} />
       </span>
@@ -262,16 +265,17 @@ function OpenAttemptCard({ attempt, now, onDelete }: { attempt: ProjectAttempt; 
   )
 }
 
-/** A submitted attempt: a row leading to its results. */
+/** A finished attempt: a row leading to its results, with a figures brief's score. */
 function SubmittedRow({ attempt, onDelete }: { attempt: ProjectAttempt; onDelete: () => void }) {
   const c = findCase(attempt.caseId)
+  const figures = !!c && projectKind(c) === 'figures'
   return (
     <div className={cn(OUTLINE_ROW_RULE, 'flex items-center gap-2 py-3')}>
       <Link to={attemptRoute(attempt.id, 'results')} className={cn('flex min-w-0 flex-1 items-center gap-3 rounded-lg', FOCUS)}>
         {c && <BriefTile caseId={c.id} size="sm" />}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold">{c?.title ?? attempt.caseId}</span>
-          <span className="block text-[13px]">Submitted {new Date(attempt.submittedAt!).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · See results</span>
+          <span className="block text-[13px]">{figures ? 'Delivered' : 'Submitted'} {new Date(attempt.submittedAt!).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · {attempt.grade ? scoreLine(attempt.grade.figures) : 'See results'}</span>
         </span>
       </Link>
       <DeleteButton onDelete={onDelete} />
@@ -288,7 +292,8 @@ function AttemptsHome() {
   const userId = user?.id ?? null
   const allAttempts = usePcpaAttempts(s => s.attempts)
   const remove = usePcpaAttempts(s => s.remove)
-  const exam = useProjectExam()
+  const programmes = useOpenProgrammes()
+  const exam = useProjectExam(programmes)
   const [creating, setCreating] = useState(false)
   const [deleting, setDeleting] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -298,7 +303,7 @@ function AttemptsHome() {
     return () => window.clearInterval(id)
   }, [])
 
-  const attempts = useMemo(() => allAttempts.filter(a => visibleTo(a, userId)), [allAttempts, userId])
+  const attempts = useMemo(() => allAttempts.filter(a => visibleTo(a, userId) && programmes.some(p => p.briefs.some(b => b.id === a.caseId))), [allAttempts, userId, programmes])
   const open = useMemo(() => attempts.filter(a => a.submittedAt === null), [attempts])
   const submitted = useMemo(
     () => attempts.filter(a => a.submittedAt !== null).sort((a, b) => (b.submittedAt ?? 0) - (a.submittedAt ?? 0)),
@@ -318,7 +323,7 @@ function AttemptsHome() {
 
         {submitted.length > 0 && (
           <section>
-            <SectionHeading>Submitted</SectionHeading>
+            <SectionHeading>Finished</SectionHeading>
             <div className={cn(OUTLINE_TILE, 'flex flex-col px-4')}>
               {submitted.map(a => <SubmittedRow key={a.id} attempt={a} onDelete={() => setDeleting(a.id)} />)}
             </div>
@@ -333,10 +338,10 @@ function AttemptsHome() {
         ) : attempts.length === 0 ? (
           <>
             <p className="text-base leading-normal">Pick a brief, then work it in R, Python or a spreadsheet.</p>
-            {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
+            {programmes.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
           </>
         ) : (
-          PROJECT_PROGRAMMES.map(p => <ProgrammeRow key={p.id} programme={p} />)
+          programmes.map(p => <ProgrammeRow key={p.id} programme={p} />)
         )}
 
         {/* Where the attempts are kept and, signed out, how to keep them for good. */}
@@ -358,7 +363,7 @@ function AttemptsHome() {
         </button>
       </Foot>
 
-      {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} programmes={exam ? [exam] : undefined} onClose={() => setCreating(false)} />}
+      {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} programmes={exam ? [exam] : programmes} onClose={() => setCreating(false)} />}
 
       {deleting && (
         <ProjectDialog

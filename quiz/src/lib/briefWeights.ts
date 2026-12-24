@@ -58,3 +58,13 @@ export function saveWeights(key: string, weights: Weights) {
     // Storage full or blocked: the slips stay sorted for this visit only.
   }
 }
+
+/** "Priya Natarajan, Manager, Special Investigations" → name, first name and role. */
+export function senderParts(from: string): { name: string; first: string; role: string } {
+  const at = from.indexOf(', ')
+  const name = at < 0 ? from : from.slice(0, at)
+  return { name, first: name.split(' ')[0], role: at < 0 ? '' : from.slice(at + 2) }
+}
+
+/** The key a brief's sorted notes are kept under: the attempt's id, or the brief's when it is only being read. */
+export const weightsKey = (caseId: string, attemptId?: string) => attemptId ?? `brief:${caseId}`

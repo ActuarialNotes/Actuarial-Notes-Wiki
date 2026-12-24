@@ -36,7 +36,7 @@ import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useAuth } from '@/hooks/useAuth'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
-import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useProjectProgrammes } from '@/hooks/useProjectsAccess'
 import { EXAM_GROUPS_PATH } from '@/lib/community/hub'
 import { daysBetween, todayISO } from '@/lib/studyPlan'
 import CreditWays from '@/components/credits/CreditWays'
@@ -154,7 +154,7 @@ function WikiExamPage() {
   const showPath = useYourPath(s => s.show)
   const { user } = useAuth()
   const community = useCommunityAccess()
-  const projects = useProjectsAccess()
+  const projects = useProjectProgrammes().includes('pcpa')
   const { progress, targetDates, focusId, setFocusId } = useExamProgress()
   // The page's own id (`P-1`, `6C`). An address that names one of the reader's
   // exams puts it in focus; any other exam is a visit, and the focus stays

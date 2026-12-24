@@ -26,7 +26,7 @@ import { GROUND } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { ExamLogo } from '@/components/ExamLogo'
-import { PROJECT_PROGRAMMES, programmeOf } from '@/data/projects'
+import { programmeOf } from '@/data/projects'
 import { projectCase } from '@/data/pcpaProjects'
 import { useAuth } from '@/hooks/useAuth'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
@@ -36,7 +36,8 @@ import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useWorkflows } from '@/hooks/useWorkflows'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
-import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useOpenProgrammes } from '@/hooks/useOpenProgrammes'
+import { useProjectsPreview } from '@/hooks/useProjectsAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { openAttempts, projectExamRoute, projectExamsCount, projectsCount, recentTools, stepsLabel, toolsCount, workflowsCount } from '@/lib/apply'
 import { attemptOverview, recordTally } from '@/lib/attemptOverview'
@@ -142,6 +143,7 @@ function ProjectsBody({ team, exams, children }: { team: HomeTeam | null; exams:
 
 /** The Exams row and its menu: every exam with projects, each opening its briefs. */
 function ProjectExamsRow() {
+  const programmes = useOpenProgrammes()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   return (
@@ -150,7 +152,7 @@ function ProjectExamsRow() {
         onClick={() => setOpen(true)}
         leading={<GraduationCap className="h-5 w-5 shrink-0" aria-hidden />}
         label="Exams"
-        value={projectExamsCount(PROJECT_PROGRAMMES.length)}
+        value={projectExamsCount(programmes.length)}
         className="min-h-0 font-semibold"
         testId="apply-project-exams"
       />
@@ -159,7 +161,7 @@ function ProjectExamsRow() {
           <PopupTitle className="mb-1">Choose an exam</PopupTitle>
           <p className="mb-4 text-[15px]">Pick the exam you want to do a project for.</p>
           <ListPanel>
-            {PROJECT_PROGRAMMES.map(p => (
+            {programmes.map(p => (
               <ListRow
                 key={p.id}
                 onClick={() => { setOpen(false); navigate(projectExamRoute(p.id)) }}
@@ -186,7 +188,8 @@ function ProjectsCard({ examKey, team }: { examKey: string; team: HomeTeam | nul
   const attempts = usePcpaAttempts(s => s.attempts)
   // Attempts are Pro's: a reader without it has briefs to read, and nothing in progress.
   const open = useMemo(() => (isPro ? openAttempts(attempts.filter(a => visibleTo(a, userId) && programmeOf(a.caseId)?.examKey === examKey)) : []), [attempts, userId, isPro, examKey])
-  const briefs = PROJECT_PROGRAMMES.filter(p => p.examKey === examKey).reduce((n, p) => n + p.briefs.length, 0)
+  const programmes = useOpenProgrammes()
+  const briefs = programmes.filter(p => p.examKey === examKey).reduce((n, p) => n + p.briefs.length, 0)
   const latest = open[0]
   const brief = latest ? projectCase(latest.caseId) : undefined
 
@@ -281,12 +284,13 @@ function TeamAware({ children }: { children: (team: HomeTeam | null) => ReactNod
 }
 
 /** The Projects card: the exam in focus's briefs, or Coming soon; the cohort's row inside either. */
-function Projects({ projects, team }: { projects: boolean; team: HomeTeam | null }) {
+function Projects({ team }: { team: HomeTeam | null }) {
+  const programmes = useOpenProgrammes()
   const { active, activeKey } = useExamInFocus()
-  const hasProject = !!activeKey && PROJECT_PROGRAMMES.some(p => p.examKey === activeKey)
-  return projects && activeKey && hasProject
+  const hasProject = !!activeKey && programmes.some(p => p.examKey === activeKey)
+  return activeKey && hasProject
     ? <ProjectsCard examKey={activeKey} team={team} />
-    : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} team={team} exams={projects} />
+    : <ProjectsComingSoon examKey={activeKey ?? null} examLabel={activeKey ? (active?.examLabel ?? 'this exam') : null} team={team} exams={programmes.length > 0} />
 }
 
 /** Jobs: how many postings there are, once they are in. */
@@ -298,17 +302,17 @@ function JobsCard() {
 
 export default function Apply() {
   const workflows = useWorkflowsAccess()
-  const projects = useProjectsAccess()
+  const preview = useProjectsPreview()
   const tools = useToolsAccess()
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10" data-arrive="cascade">
         <h1 className="px-2 pb-3 text-[28px] font-bold tracking-tight">Apply</h1>
-        {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card.
-            A cohort's team project is a project too, so it is a row inside the card. */}
-        {TEAM_PROJECTS_ENABLED && projects
-          ? <TeamAware>{team => <Projects projects={projects} team={team} />}</TeamAware>
-          : <Projects projects={projects} team={null} />}
+        {/* Which exams' projects are open is lib/projectsAccess.ts; an exam whose aren't keeps the Coming soon card.
+            A cohort's team project is a project too, so it is a row inside the card, in the Preview alone. */}
+        {TEAM_PROJECTS_ENABLED && preview
+          ? <TeamAware>{team => <Projects team={team} />}</TeamAware>
+          : <Projects team={null} />}
         {workflows && <WorkflowsCard />}
         {tools && <ToolsCard />}
         {JOBS_ENABLED && <JobsCard />}

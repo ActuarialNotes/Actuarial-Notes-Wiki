@@ -176,7 +176,9 @@ export function upgradeHeadline(focus: string | null | undefined, exam: UpgradeE
         ...(exam?.isPcpa
           ? { before: 'Rehearse the ', exam: exam.label, after: ' project.' }
           : named('Use ', ' on a work project.', 'Use your exam on a work project.')),
-        lead: 'Pro gives you a case and a data set, R and Python in the browser, and a report written under a word limit.',
+        lead: exam?.isPcpa
+          ? 'Pro gives you a case and a data set, R and Python in the browser, and a report written under a word limit.'
+          : 'Pro gives you a brief and its data, R, Python and a spreadsheet in the browser, and a check of each figure you deliver.',
       }
     default:
       return {

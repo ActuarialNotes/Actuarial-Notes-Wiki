@@ -7,7 +7,7 @@ import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCar
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { WINDOW_DAYS, projectKind, type ProjectCase } from '@/data/pcpaProjects'
-import { PROJECT_PROGRAMMES, type ProjectProgramme } from '@/data/projects'
+import type { ProjectProgramme } from '@/data/projects'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { examAccentStyle } from '@/lib/examColors'
 import { attemptRoute, type AttemptMode, type Language, type ProjectAttempt } from '@/lib/pcpaAttempt'
@@ -62,7 +62,7 @@ function BriefOption({ brief, attempts, onSelect }: { brief: ProjectCase; attemp
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">{brief.title}</span>
-          {submitted && <CheckMark className="h-4 w-4 shrink-0 text-foreground" label="Submitted" />}
+          {submitted && <CheckMark className="h-4 w-4 shrink-0 text-foreground" label={projectKind(brief) === 'figures' ? 'Delivered' : 'Submitted'} />}
         </span>
         <span className="mt-0.5 block text-[15px]">{brief.company}</span>
         <span className="mt-2 flex flex-wrap gap-1.5">
@@ -167,7 +167,7 @@ function StartFields({
       </div>
 
       {projectKind(projectCase) === 'figures' ? (
-        <p className="text-[15px]">No deadline. Work the figures out in the workspace, hand them back with a short note, and see each one checked against your data.</p>
+        <p className="text-[15px]">No deadline. Work the figures out in Code, deliver them with a short note, and see each one checked against your data.</p>
       ) : (
         <ChoiceCards<AttemptMode>
           label="How to work it"
@@ -217,11 +217,11 @@ export function NewProjectDialog({
   attempts,
   owner,
   initialBrief = null,
-  programmes = PROJECT_PROGRAMMES,
+  programmes,
   onClose,
 }: {
-  /** The exams whose briefs it offers: one, when the Projects page is narrowed to an exam. */
-  programmes?: readonly ProjectProgramme[]
+  /** The exams whose briefs it offers: those open to this reader, or one, when the Projects page is narrowed to an exam. */
+  programmes: readonly ProjectProgramme[]
   /** Open on this brief's second step: the brief's own page starts a project from here. */
   initialBrief?: ProjectCase | null
   /** The reader's attempts, newest first — which briefs are under way, and whose data can be drawn again. */

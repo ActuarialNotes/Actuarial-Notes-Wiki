@@ -3,17 +3,19 @@
 // the PCPA study guide's Project row. Pure, like `canUseWorkflows`: Apply's
 // home, the route guard, the exam page and the search all read this one rule.
 //
-// While in Preview Projects is open only to the accounts below. To everyone
-// else Apply shows only the Coming soon card (its popup without the way into
-// `/project`), the PCPA page has no Project row, the search has no Projects
-// result, and `/project…` redirects to Apply.
+// Two rules. The **Preview** (`canUseProjects`): the accounts below see every
+// programme. And the **launch switch** (`OPEN_PROGRAMMES`): a programme named
+// there is open to everyone, one exam at a time. A reader who sees no
+// programme gets only Apply's Coming soon card, no Projects result in the
+// search, no benefit on Upgrade, and is sent from `/project…` to Apply; one who
+// sees some gets Projects with those programmes alone.
 //
 // This is a UI gate, not a security boundary: the briefs are bundled data and
 // an attempt's rows are the account's own (RLS), so there is nothing shared
 // behind it to guard.
 //
-// Community Projects (`/apply/team`, docs/team-projects.md) are behind the same
-// rule, on top of their own (cohort membership): anyone else has no team card
+// Community Projects (`/apply/team`, docs/team-projects.md) are behind the
+// Preview rule, never the switch, on top of their own (cohort membership): anyone else has no team card
 // on Apply, and `/apply/team…`, the invite link included, redirects to Apply.
 
 /** The accounts Projects is open to while in Preview, by sign-in email, compared case-insensitively. */
@@ -37,7 +39,7 @@ export function isProjectsApproved(
 }
 
 /**
- * Whether this viewer may use Projects. `openToAll` is the e2e build's
+ * Whether this viewer is in the Projects Preview, which has every programme. `openToAll` is the e2e build's
  * override (`PROJECTS_OPEN_TO_ALL`); a deployed build never sets it.
  */
 export function canUseProjects(
@@ -47,4 +49,30 @@ export function canUseProjects(
 ): boolean {
   if (openToAll) return true
   return viewer.signedIn && isProjectsApproved(viewer.email, approved)
+}
+
+/**
+ * Every programme, as `data/projects.ts` ids them (held together by
+ * `projectsAccess.test.ts`). Kept here so a surface can ask what is open
+ * without loading the briefs.
+ */
+export const PROJECT_PROGRAMME_IDS = ['exam-p', 'exam-fm', 'mas-i', 'pcpa'] as const
+export type ProjectProgrammeId = (typeof PROJECT_PROGRAMME_IDS)[number]
+
+/**
+ * **The launch switch.** The programmes open to every reader. Empty while all
+ * of Projects is in Preview; adding `'exam-p'` and `'exam-fm'` opens those two
+ * and leaves MAS-I, PCPA and Community Projects as they are
+ * (docs/projects-launch-plan.md, Phase 4). Taking one out closes it again, and
+ * attempts already made stay saved.
+ */
+export const OPEN_PROGRAMMES: readonly ProjectProgrammeId[] = []
+
+/** The programmes this viewer sees: all of them in the Preview, else the ones open to everyone. */
+export function visibleProgrammes(
+  viewer: ProjectsViewer,
+  openToAll = false,
+  open: readonly ProjectProgrammeId[] = OPEN_PROGRAMMES,
+): readonly ProjectProgrammeId[] {
+  return canUseProjects(viewer, openToAll) ? PROJECT_PROGRAMME_IDS : PROJECT_PROGRAMME_IDS.filter(id => open.includes(id))
 }

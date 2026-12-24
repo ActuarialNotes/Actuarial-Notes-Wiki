@@ -15,7 +15,7 @@
  * what is on screen does the arithmetic it shows.
  */
 
-import { PROJECT_LOOP, PILOT_EXAM } from './projectPreview'
+import { PROJECT_LOOP } from './projectPreview'
 
 /** How long each step plays before the next. */
 export const PROJECT_DEMO_STEP_MS = 3000
@@ -851,7 +851,7 @@ export const DEMO_EXAMS = Object.keys(CASE_BY_EXAM)
 
 /** The demo case for an exam: its own, the audit for any other, Exam 5's with no exam. */
 export function demoCase(examKey: string | null): DemoCase {
-  return (CASE_BY_EXAM[examKey ?? PILOT_EXAM] ?? auditCase)()
+  return (CASE_BY_EXAM[examKey ?? 'CAS-5'] ?? auditCase)()
 }
 
 /** What each step's picture shows, for a screen reader. */

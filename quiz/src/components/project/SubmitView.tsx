@@ -1,3 +1,4 @@
+import { trackProjectSubmitted } from '@/lib/analytics'
 import { useMemo, useRef, useState } from 'react'
 import { AlertTriangle, Download, Loader2, PlayCircle, Send, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -134,6 +135,7 @@ export function SubmitView({
     for (const p of chosen) write(`submission/${p}`, fileBytes(files[p]), { readOnly: true })
     update(attempt.id, { submittedAt: now, submittedCode: chosen })
     void usePcpaWorkspace.getState().flush()
+    trackProjectSubmitted({ project: attempt.caseId, mode: attempt.mode, language: attempt.language })
     setConfirming(false)
     onSubmitted()
   }

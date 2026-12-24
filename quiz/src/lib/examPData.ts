@@ -36,6 +36,8 @@ export interface FigureTruth {
   value: number
   /** What the model the data was drawn from gives: the population's answer, for the notes. */
   model: number
+  /** Other answers the scope allows, reached by another sound method. */
+  accepted?: number[]
   /** The figure with a planted problem missed, keyed by the issue's id. */
   traps: { issue: string; value: number }[]
 }
@@ -214,7 +216,7 @@ function fraudCase(seed: number): GeneratedCase {
     effects: [],
     facts: [
       { label: 'Fraud rate in the closed claims', value: `${(100 * closedFraud).toFixed(2)}%` },
-      { label: 'Fraud rate the data was drawn with', value: `${(100 * prev).toFixed(2)}%` },
+      { label: 'Fraud rate in every claim (drawn with). The closed claims show less, since most claims still open were flagged', value: `${(100 * prev).toFixed(2)}%` },
       { label: 'The model catches (drawn with)', value: `${(100 * sens).toFixed(1)}% of fraud, ${(100 * fpr).toFixed(1)}% of honest claims flagged` },
       { label: 'The checklist catches (drawn with)', value: `${(100 * checkSens).toFixed(1)}% of fraud, ${(100 * checkFpr).toFixed(1)}% of honest claims flagged` },
     ],
@@ -341,8 +343,8 @@ function petCase(seed: number): GeneratedCase {
 // ── Will the pool hold? (multivariate: sums, covariance, CLT, the maximum) ──
 
 export const POOL = {
-  staff: 400,
-  rehired: 12,
+  people: 400,
+  rejoined: 12,
   /** The model's mean and standard deviation of one person's dental cost for a year. */
   mean: 600,
   sd: 450,
@@ -386,15 +388,15 @@ function poolCase(seed: number): GeneratedCase {
   // The normal correlation that gives the lognormals correlation rho.
   const rn = Math.log(1 + rho * (Math.exp(s2) - 1)) / s2
 
-  // Staff in a random order; the first 2 × couples, paired, are the couples.
-  const order = Array.from({ length: POOL.staff }, (_, i) => i)
+  // Members in a random order; the first 2 × couples, paired, are the couples.
+  const order = Array.from({ length: POOL.people }, (_, i) => i)
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1))
     ;[order[i], order[j]] = [order[j], order[i]]
   }
-  const id = (i: number) => `E${pad(1001 + i, 4)}`
+  const id = (i: number) => `M${pad(1001 + i, 4)}`
   const spouse = new Map<number, number>()
-  const cost = new Array<number>(POOL.staff)
+  const cost = new Array<number>(POOL.people)
   for (let c = 0; c < couples; c++) {
     const a = order[2 * c]
     const b = order[2 * c + 1]
@@ -405,44 +407,46 @@ function poolCase(seed: number): GeneratedCase {
     cost[a] = round(Math.exp(mu + sigma * z1), 2)
     cost[b] = round(Math.exp(mu + sigma * z2), 2)
   }
-  for (let k = 2 * couples; k < POOL.staff; k++) cost[order[k]] = round(Math.exp(mu + sigma * sampleStandardNormal(rng)), 2)
+  for (let k = 2 * couples; k < POOL.people; k++) cost[order[k]] = round(Math.exp(mu + sigma * sampleStandardNormal(rng)), 2)
 
-  const hireDate = () => {
+  const joinedOn = () => {
     const year = 1998 + Math.floor(rng() * 27)
     return `${year}-${pad(1 + Math.floor(rng() * 12), 2)}-${pad(1 + Math.floor(rng() * 28), 2)}`
   }
   const enrol: CsvValue[][] = []
-  for (let i = 0; i < POOL.staff; i++) enrol.push([id(i), hireDate(), spouse.has(i) ? id(spouse.get(i)!) : null])
-  // Rehired staff: listed again under the same id with the date they came back.
-  const rehired = new Set<number>()
-  while (rehired.size < POOL.rehired) rehired.add(Math.floor(rng() * POOL.staff))
-  for (const i of rehired) enrol.push([id(i), `2025-${pad(1 + Math.floor(rng() * 12), 2)}-${pad(1 + Math.floor(rng() * 28), 2)}`, spouse.has(i) ? id(spouse.get(i)!) : null])
+  for (let i = 0; i < POOL.people; i++) enrol.push([id(i), joinedOn(), spouse.has(i) ? id(spouse.get(i)!) : null])
+  // Members who left and rejoined: listed again under the same id with the date they came back.
+  const rejoined = new Set<number>()
+  while (rejoined.size < POOL.rejoined) rejoined.add(Math.floor(rng() * POOL.people))
+  for (const i of rejoined) enrol.push([id(i), `2025-${pad(1 + Math.floor(rng() * 12), 2)}-${pad(1 + Math.floor(rng() * 28), 2)}`, spouse.has(i) ? id(spouse.get(i)!) : null])
   enrol.sort((x, y) => String(x[0]).localeCompare(String(y[0])) || String(x[1]).localeCompare(String(y[1])))
 
-  const dental: CsvValue[][] = Array.from({ length: POOL.staff }, (_, i) => [id(i), cost[i]])
+  const dental: CsvValue[][] = Array.from({ length: POOL.people }, (_, i) => [id(i), cost[i]])
 
   const xs = cost
   const m = mean(xs)
   const s = sd(xs)
   const pairs = [...spouse.entries()].filter(([a, b]) => a < b)
   const r = correlation(pairs.map(([a]) => cost[a]), pairs.map(([, b]) => cost[b]))
-  const n = POOL.staff
-  const listed = n + POOL.rehired
+  // Each couple entered both ways round, which needs no rule for who comes first.
+  const rBoth = correlation(pairs.flatMap(([a, b]) => [cost[a], cost[b]]), pairs.flatMap(([a, b]) => [cost[b], cost[a]]))
+  const n = POOL.people
+  const listed = n + POOL.rejoined
 
   return {
     caseId: 'p-dental-fund',
     seed,
     tables: [
-      { file: 'enrolment.csv', columns: ['employee_id', 'hire_date', 'spouse_id'], rows: enrol },
-      { file: 'dental_2026.csv', columns: ['employee_id', 'dental_cost'], rows: dental },
+      { file: 'enrolment.csv', columns: ['member_id', 'joined_on', 'spouse_id'], rows: enrol },
+      { file: 'dental_2026.csv', columns: ['member_id', 'dental_cost'], rows: dental },
     ],
     issues: [
       {
-        id: 'rehired',
+        id: 'rejoined',
         file: 'enrolment.csv',
-        title: `${POOL.rehired} rehired staff are listed twice`,
-        handling: 'Their employee_id appears with two hire dates. Each person is on the plan once, so the plan covers 400 people, not 412.',
-        count: POOL.rehired,
+        title: `${POOL.rejoined} people who rejoined the plan are listed twice`,
+        handling: 'Their member_id appears with two dates. Each person is on the plan once, so the plan covers 400 people, not 412.',
+        count: POOL.rejoined,
       },
       {
         id: 'couples-twice',
@@ -461,7 +465,7 @@ function poolCase(seed: number): GeneratedCase {
     ],
     effects: [],
     facts: [
-      { label: 'Couples both on staff', value: String(couples) },
+      { label: 'Couples on the plan', value: String(couples) },
       { label: 'Correlation within a couple (drawn with)', value: rho.toFixed(2) },
       { label: 'Correlation within a couple (this data)', value: r.toFixed(3) },
       { label: 'Mean and SD of one person\'s cost (this data)', value: `$${m.toFixed(2)}, $${s.toFixed(2)}` },
@@ -471,12 +475,13 @@ function poolCase(seed: number): GeneratedCase {
         value: poolFund(n, m, s, 0, 0),
         model: poolFund(n, POOL.mean, POOL.sd, 0, 0),
         traps: [
-          { issue: 'rehired', value: poolFund(listed, m, s, 0, 0) },
+          { issue: 'rejoined', value: poolFund(listed, m, s, 0, 0) },
           { issue: 'one-sided', value: poolFund(n, m, s, 0, 0, 1.96) },
         ],
       },
       'couples-added': {
         value: poolFund(n, m, s, couples, r) - poolFund(n, m, s, 0, 0),
+        accepted: [poolFund(n, m, s, couples, rBoth) - poolFund(n, m, s, 0, 0)],
         model: poolFund(n, POOL.mean, POOL.sd, couples, rho) - poolFund(n, POOL.mean, POOL.sd, 0, 0),
         traps: [
           { issue: 'couples-twice', value: poolFund(n, m, s, 2 * couples, r) - poolFund(n, m, s, 0, 0) },
@@ -487,7 +492,7 @@ function poolCase(seed: number): GeneratedCase {
       'max-over-stop-loss': {
         value: poolMaxChance(n, m, s),
         model: poolMaxChance(n, POOL.mean, POOL.sd),
-        traps: [{ issue: 'rehired', value: poolMaxChance(listed, m, s) }],
+        traps: [{ issue: 'rejoined', value: poolMaxChance(listed, m, s) }],
       },
     },
   }

@@ -1,5 +1,5 @@
 // The Projects card's popup for an exam with no project yet (roadmap X13,
-// docs/exam-projects.md): what a project is, shown as a demo case played
+// docs/projects-launch-plan.md): what a project is, shown as a demo case played
 // through the four steps (ProjectDemo, each step a button),
 // the kind planned for this exam and where it will be worked, and the way to
 // Pro, which working a project is part of. What it says is lib/projectPreview.ts.
@@ -10,7 +10,7 @@ import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { upgradePath } from '@/lib/upgradeBenefits'
 import { projectPreview } from '@/lib/projectPreview'
-import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useProjectProgrammes } from '@/hooks/useProjectsAccess'
 import { ProjectDemo } from '@/components/practice/ProjectDemo'
 import { cn } from '@/lib/utils'
 
@@ -35,7 +35,8 @@ export function ProjectPreview({
   onClose: () => void
 }) {
   const titleId = useId()
-  const canOpenProjects = useProjectsAccess()
+  const programmes = useProjectProgrammes()
+  const canOpenProjects = programmes.length > 0
   const preview = examKey ? projectPreview(examKey) : null
 
   return (
@@ -59,9 +60,9 @@ export function ProjectPreview({
       </section>}
 
       <p className="text-[15px] leading-snug" data-testid="project-preview-status">
-        {preview?.pilot
-          ? 'We are building these now, and Exam 5 is first: a reserve review and a rate indication.'
-          : 'We are building these now. Exam 5 is first, and the other exams follow.'}
+        {examKey === 'P' || examKey === 'FM'
+          ? 'We are testing these now.'
+          : canOpenProjects ? 'We are building these now.' : 'We are building these now. Exam P and Exam FM are first.'}
         {' '}Every case is invented and says so, and the time limit and marking are ours, not the examining body’s.
       </p>
 
@@ -92,9 +93,9 @@ export function ProjectPreview({
           <Link
             to="/project"
             className={cn(buttonVariants({ variant: 'edge' }), 'w-full')}
-            data-testid="project-preview-pcpa"
+            data-testid="project-preview-open"
           >
-            See the PCPA project
+            {programmes.includes('pcpa') ? 'See the PCPA project' : 'See the projects that are open'}
           </Link>
         )}
       </PopupFoot>

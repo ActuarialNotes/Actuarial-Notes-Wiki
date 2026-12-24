@@ -136,15 +136,18 @@ export const FM_TOLERANCE = {
 
 export const REFI = {
   termMonths: 360,
-  start: { year: 2019, month: 2 },
+  start: { year: 2023, month: 2 },
+  /** Payments made so far: 36 to 44, so the latest is dated 2026. */
+  fewestMade: 36,
+  mostMade: 44,
 }
 
 function refinanceCase(seed: number): GeneratedCase {
   const rng = createRng(seed)
   const principal = 1000 * Math.round(uniform(rng, 260, 380))
   const nominal = round(step(rng, 0.06, 0.0005, 25), 4)
-  const made = 72 + Math.floor(rng() * 25)
-  const extraAt = 24 + Math.floor(rng() * (made - 36))
+  const made = REFI.fewestMade + Math.floor(rng() * (REFI.mostMade - REFI.fewestMade + 1))
+  const extraAt = 12 + Math.floor(rng() * (made - 18))
   const extra = 1000 * (3 + Math.floor(rng() * 6))
   const newNominal = round(nominal - step(rng, 0.01, 0.0005, 11), 4)
   const points = [1, 1.5, 2][Math.floor(rng() * 3)]
@@ -161,6 +164,14 @@ function refinanceCase(seed: number): GeneratedCase {
   const balanceAfter = (withExtra: boolean) =>
     principal * (1 + i) ** made - payment * accumulatedAnnuity(i, made) - (withExtra ? extra * (1 + i) ** (made - extraAt) : 0)
   const balance = balanceAfter(true)
+
+  /** What is still to pay on the old loan, at the same payment until it is gone. */
+  let leftToPay = 0
+  for (let owed = balance; owed > 0.005;) {
+    const due = Math.min(payment, owed * (1 + i))
+    leftToPay += due
+    owed = owed * (1 + i) - due
+  }
 
   const j = newNominal / 12
   /** The new loan's figures from a balance: payment on balance plus fees, APR and effective cost with points paid in cash. */
@@ -238,6 +249,8 @@ function refinanceCase(seed: number): GeneratedCase {
       { label: 'New loan amount', value: money(truth.loan) },
       { label: 'Points paid in cash', value: money(truth.pointsCash) },
       { label: 'Monthly saving', value: money(payment - truth.pay) },
+      { label: 'Left to pay in all on the old loan', value: money(leftToPay) },
+      { label: 'To pay in all on the new loan, points included', value: money(REFI.termMonths * truth.pay + truth.pointsCash) },
       { label: 'Months for the saving to repay the points', value: String(Math.ceil(truth.pointsCash / (payment - truth.pay))) },
     ],
     figures: {
@@ -299,7 +312,8 @@ function settlementCase(seed: number): GeneratedCase {
       ['Z' + pad(a, 2), a, 0, 'no', price(0, a)],
       ['N05', 5, 0.06, 'no', price(0.06, 5)],
       ['Z' + pad(b, 2), b, 0, 'no', price(0, b)],
-      ['C15', 15, 0.07, 'at par from year 5', price(0.07, 15)],
+      // Its coupon is over the rate, so a buyer reckons on the first call.
+      ['C15', 15, 0.07, 'at par from year 5', price(0.07, 5)],
     ],
   }
   const valuation: DataTable = {
@@ -378,8 +392,9 @@ function serialCase(seed: number): GeneratedCase {
   const par: number[] = [round(step(rng, 0.03, 0.001, 8), 4)]
   for (const s of steps) par.push(round(par[par.length - 1] + s * uniform(rng, 0.8, 1.2), 4))
   const face = 1_000_000 * (1 + Math.floor(rng() * 4))
-  const coupon = round(Math.ceil(par[4] * 400) / 400 + 0.0025, 4)
-  const minYield = round(coupon - step(rng, 0.005, 0.0025, 3), 4)
+  // The buyer wants at least the market's five-year yield, and the coupon is above it, so the bond sells over par.
+  const minYield = round(Math.ceil(par[4] * 400) / 400, 4)
+  const coupon = round(minYield + step(rng, 0.005, 0.0025, 3), 4)
 
   const v = bootstrapDiscounts(par)
   const spot = v.map((d, k) => d ** (-1 / (k + 1)) - 1)

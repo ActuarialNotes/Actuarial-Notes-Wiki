@@ -25,6 +25,7 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { LogoTile } from '@/components/LogoTile'
 import { ANSWER_FILL } from '@/lib/answerState'
 import { examAccentStyle } from '@/lib/examColors'
+import { gradeFigure, readAs, type FigureMark } from '@/lib/figureGrade'
 import { casGrade, gradeLabel } from '@/lib/practiceExamEstimate'
 import {
   accuracy, analyticsColumns, cellName, clock, episodeAt, evaluateFormula, historyAccuracy, historyDemo,
@@ -300,6 +301,42 @@ export function ProjectArt({ inExam = false, limit = 1250 }: { inExam?: boolean;
           <button type="button" onClick={() => setWords(w => w + PARAGRAPH_WORDS)} className={CHIP}>Write a paragraph</button>
         )}
       </div>
+    </ArtFrame>
+  )
+}
+
+/**
+ * A figures project (Exams P, FM and MAS-I): one figure to deliver, read back
+ * as it is typed and checked against the data, as Deliver and Results do.
+ */
+export function FiguresProjectArt() {
+  const [typed, setTyped] = useState('0.85')
+  const [mark, setMark] = useState<FigureMark | null>(null)
+  const read = readAs(typed, 'probability')
+  return (
+    <ArtFrame label="Deliver a project's figure" className="flex flex-col gap-3">
+      <p className="text-[15px] font-bold">The Fraud Flag</p>
+      <p className="text-[15px]">A model flagged 60 claims, and 15 of them were fraud. What share of flagged claims are fraud?</p>
+      <div className="flex items-center gap-2">
+        <input
+          value={typed}
+          onChange={e => { setTyped(e.target.value); setMark(null) }}
+          inputMode="decimal"
+          aria-label="Share of flagged claims that are fraud"
+          className={cn('h-10 w-28 min-w-0 select-text rounded-[10px] border-[1.5px] border-foreground bg-ground px-3 text-[15px] tabular-nums', FOCUS)}
+        />
+        <button
+          type="button"
+          disabled={!read?.ok}
+          onClick={() => setMark(gradeFigure(typed, { value: 0.25, model: 0.25, traps: [] }, { unit: 'probability', tolerance: 0.01 }).mark)}
+          className={cn(CHIP, 'disabled:opacity-50')}
+        >
+          Deliver
+        </button>
+      </div>
+      <p className="text-[15px]" aria-live="polite">
+        {mark === 'correct' ? 'Right: 15 of 60 is 25.0%.' : mark ? 'Not right. The data give 0.250.' : read?.text ?? 'Type a figure.'}
+      </p>
     </ArtFrame>
   )
 }

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECT_CASES, WORD_LIMIT } from '@/data/pcpaProjects'
 import { EXAM_P_CASES } from '@/data/examPProjects'
-import { ATTEMPT_VIEW_LABEL } from './attemptViews'
+import { attemptViewLabel } from './attemptViews'
 import { attemptOverview, briefRead, overviewAction, recordTally, requiredQuestions, stepSummary, type OverviewStep } from './attemptOverview'
 import { newAttempt, type ProjectAttempt } from './pcpaAttempt'
 import { tallyWords } from './pcpaReport'
 
-const label = (s: OverviewStep) => ATTEMPT_VIEW_LABEL[s]
+const label = (s: OverviewStep) => attemptViewLabel(s)
 const water = PROJECT_CASES.find(c => c.id === 'ho-water')!
 const auto = PROJECT_CASES.find(c => c.id === 'auto-severity')!
 
@@ -91,12 +91,17 @@ describe('a figures brief', () => {
 
   it('has three steps and no report', () => {
     const o = p()
+    expect(o.kind).toBe('figures')
     expect(o.steps.map(s => s.id)).toEqual(['brief', 'workspace', 'submit'])
     expect(o.checklist.map(r => r.id)).toEqual(['brief', 'figures', 'note'])
     expect(o.checklist.find(r => r.id === 'figures')!.value).toBe('0 / 3')
   })
 
-  it('moves to Submit once a figure is filled in', () => {
+  it('counts only a figure that reads as one', () => {
+    expect(p({ briefReadAt: 1, answers: { 'ppv-model': 'about half' } }).checklist.find(r => r.id === 'figures')!.value).toBe('0 / 3')
+  })
+
+  it('moves to Deliver once a figure is filled in', () => {
     const o = p({ briefReadAt: 1, answers: { 'ppv-model': '0.3' } })
     expect(o.current).toBe('submit')
     expect(o.checklist.find(r => r.id === 'figures')!.value).toBe('1 / 3')

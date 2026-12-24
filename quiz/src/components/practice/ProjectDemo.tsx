@@ -238,7 +238,7 @@ function SubmitScene({ submit }: { submit: DemoCase['submit'] }) {
         <Lines widths={['100%', '86%', '70%']} className="bg-background/25" />
       </div>
       <div className="absolute bottom-[26px] left-1/2 flex h-[46px] w-[200px] -translate-x-1/2 items-center justify-center rounded-b-xl border-[1.5px] border-t-0 border-foreground">
-        <span className="project-demo-pop text-sm font-extrabold tracking-wide" style={at(2.1)}>Submitted</span>
+        <span className="project-demo-pop text-sm font-extrabold tracking-wide" style={at(2.1)}>Delivered</span>
       </div>
     </div>
   )

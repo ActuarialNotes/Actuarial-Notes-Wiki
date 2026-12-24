@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { BriefView } from '@/components/project/BriefView'
+import { FiguresBrief } from '@/components/project/FiguresBrief'
 import { NewProjectDialog } from '@/components/project/NewProjectDialog'
 import { ChevronLeft } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { programmeOf } from '@/data/projects'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
-import { projectCase as findCase } from '@/data/pcpaProjects'
+import { projectCase as findCase, projectKind } from '@/data/pcpaProjects'
 import { useAuth } from '@/hooks/useAuth'
+import { useOpenProgrammes } from '@/hooks/useOpenProgrammes'
 import { usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { useSubscription } from '@/hooks/useSubscription'
 import { visibleTo } from '@/lib/pcpaAttempt'
@@ -34,10 +35,12 @@ export default function BriefPage() {
   const allAttempts = usePcpaAttempts(s => s.attempts)
   const [starting, setStarting] = useState(false)
   const brief = caseId ? findCase(caseId) : undefined
+  const programmes = useOpenProgrammes()
+  const programme = programmes.find(p => p.briefs.some(b => b.id === caseId))
   const back = useBack({ to: '/project', label: 'Projects' })
   usePageLabel(brief?.title)
-  if (!brief) return <Navigate to="/project" replace />
-  const programme = programmeOf(brief.id)
+  // A brief of an exam whose projects aren't open yet reads as no brief.
+  if (!brief || !programme) return <Navigate to="/project" replace />
 
   return (
     <div className={cn(GROUND, 'flex h-[100dvh] flex-col')} data-testid="brief-page">
@@ -52,12 +55,12 @@ export default function BriefPage() {
         >
           <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
         </Link>
-        {programme && <ExamLogo examKey={programme.examKey} size="md" />}
-        <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{programme ? `${programme.label} project` : 'Project'}</span>
+        <ExamLogo examKey={programme.examKey} size="md" />
+        <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{programme.label} project</span>
         {!isPro && <span className="shrink-0 rounded-full border-[1.5px] border-foreground px-2.5 py-0.5 text-[13px] font-bold">Pro</span>}
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <BriefView projectCase={brief} />
+        {projectKind(brief) === 'figures' ? <FiguresBrief projectCase={brief} /> : <BriefView projectCase={brief} />}
       </div>
       <div className="shrink-0 border-t border-border bg-ground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
         {isPro ? (
@@ -74,6 +77,7 @@ export default function BriefPage() {
         <NewProjectDialog
           attempts={allAttempts.filter(a => visibleTo(a, userId))}
           owner={userId ?? undefined}
+          programmes={programmes}
           initialBrief={brief}
           onClose={() => setStarting(false)}
         />

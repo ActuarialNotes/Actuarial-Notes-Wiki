@@ -148,6 +148,8 @@ export interface SubmissionQuestion {
    * data gives (`GeneratedCase.figures`), within `tolerance` of it, relative.
    */
   figure?: { unit: FigureUnit; tolerance: number }
+  /** The brief's concepts this figure draws on, from the case's own `concepts`. Its task lists them. */
+  concepts?: string[]
 }
 
 /**
@@ -176,7 +178,7 @@ export interface ProjectCase {
   /** The line of business, short, for the card's chip. */
   lineShort: string
   /** The business problem, as the stakeholder's memo puts it. Markdown. */
-  memo: { from: string; to: string; subject: string; body: string }
+  memo: { from: string; to: string; subject: string; body: string; /** What the sheet is, under the letterhead. "Internal memo" when absent. */ heading?: string }
   stakeholders: StakeholderNote[]
   scope: string[]
   dictionary: { file: string; description: string; rows: string; entries: DictionaryEntry[] }[]

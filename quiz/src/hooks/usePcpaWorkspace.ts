@@ -41,7 +41,8 @@ interface WorkspaceState {
   status: 'idle' | 'loading' | 'ready'
   /** False when IndexedDB is unavailable and files last only for this tab. */
   persistent: boolean
-  open: (attemptId: string, seedFiles?: () => SeedFile[]) => Promise<void>
+  /** `redraw` puts back any read-only seed file whose stored copy differs from what the seed draws now. */
+  open: (attemptId: string, seedFiles?: () => SeedFile[], opts?: { redraw?: boolean }) => Promise<void>
   close: () => void
   write: (path: string, content: string | Uint8Array, opts?: { readOnly?: boolean }) => WorkspaceFile | null
   remove: (path: string) => void
@@ -117,7 +118,7 @@ export const usePcpaWorkspace = create<WorkspaceState>((set, get) => ({
   status: 'idle',
   persistent: true,
 
-  open: async (attemptId, seedFiles) => {
+  open: async (attemptId, seedFiles, opts) => {
     if (get().attemptId === attemptId && get().status !== 'idle') return
     await flushPending()
     set({ attemptId, files: {}, status: 'loading' })
@@ -146,10 +147,15 @@ export const usePcpaWorkspace = create<WorkspaceState>((set, get) => ({
     // The data sets are drawn whenever they are missing — on a new device they
     // come from the seed again rather than the account. The starter script only
     // goes into a workspace that has never held a file, here or in the account.
+    // An open attempt's data sets are always the ones it will be graded on, so a
+    // copy drawn before a brief's data changed is drawn again (`redraw`).
     if (seedFiles) {
-      const have = new Set(stored.map(f => f.path))
+      const have = new Map(stored.map(f => [f.path, f]))
       const untouched = !stored.some(f => f.path !== READ_ONLY_MARKER) && !(remote && remote.length > 0)
-      const seeds = seedFiles().filter(f => !have.has(f.path) && (f.readOnly || untouched))
+      const seeds = seedFiles().filter(f => {
+        const kept = have.get(f.path)
+        return kept ? f.readOnly && !!opts?.redraw && kept.text !== f.text : f.readOnly || untouched
+      })
       if (seeds.length > 0) {
         const records: StoredFile[] = seeds.map(f => ({ attemptId, path: f.path, text: f.text, size: f.text.length, updatedAt: f.updatedAt }))
         await putFiles(records)

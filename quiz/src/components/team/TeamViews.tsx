@@ -8,9 +8,8 @@
 // this week's update each open their popup (a task's is here, the rest in
 // TeamEdits.tsx); without one the view is read only.
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { BookOpenText, Building2, Mail, Phone, ChevronDown, ChevronsDownUp, ChevronsUpDown, Crosshair, Database, ExternalLink, FileText, Flag, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
-import { CheckMark } from '@/components/CheckMark'
+import { useEffect, useId, useState, type ReactNode } from 'react'
+import { BookOpenText, Building2, Mail, Phone, Crosshair, Database, ExternalLink, FileText, Globe, Handshake, HelpCircle, Landmark, Send, ShieldAlert, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Notice } from '@/components/ui/Notice'
@@ -21,20 +20,21 @@ import {
   DATA_TIER_LABEL, DELIVERABLE_STATUS_LABEL, DELIVERABLE_TONE, TASK_STATUSES, TASK_STATUS_LABEL,
   blockedLine, canEditUpdate, draftUpdate, dataSourceTone, deliverablesTally, dueLine, projectProgress, taskBlockers, taskDueState, milestonePill, dataRequest, dataSourceStatus, deliverableState, memberRole, milestoneDate, milestoneState, nextMilestone,
   askParts, briefGroups, briefLead, briefSections, initials, nextTaskStatus, objectivePips, overviewRows, taskMatchesFilter, taskName, upNextTask, relativeDays, taskAssignees, taskStatus, thisWeeksUpdate, updatesNewestFirst, hasContact, mailtoHref, teamEmails,
-  type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type BriefSectionSpec, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
+  type BriefGroup, type BriefPart as BriefPartData, type BriefSectionId, type DataTier, type StatusTone, type TaskStatus, type TeamDataSource, type TeamDeliverable, type TeamMembership, type TeamMilestone,
   type TaskFilter, type TeamProject, type TeamSection, type TeamState, type TeamTask, type TeamView,
 } from '@/lib/teamProjects'
 import { cn } from '@/lib/utils'
-import { openConceptOverlay, openPagesOverlay } from '@/hooks/useConceptPopup'
+import { openPagesOverlay } from '@/hooks/useConceptPopup'
 import { pathToEntryRef } from '@/lib/wikiRoutes'
-import { activeSectionIndex } from '@/lib/scrollSpy'
 import { DataRequestSheet, DeliverableSheet, MilestoneSheet, UpdateSheet } from './TeamEdits'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { inkChip } from '@/components/ui/ink'
 import { ConceptChips, SectionLabel } from './TeamParts'
 import { deliverableIcon, projectFigure, type TeamIcon } from '@/lib/teamMedia'
 import { IconTile, PersonDisc, ProjectPhotoReel, VaultPicture } from './TeamMedia'
-import { coverUrl, figureUrl, sourcePage, useTeamFigures } from './teamPictures'
+import { coverUrl, sourcePage, useTeamFigures } from './teamPictures'
+import { FoldedBrief } from '@/components/project/FoldedBrief'
+import { ConceptFigures, LeadCard, PROJECT_PAGE, RuleNote, StandingRow, StatusDot, TONE_PILL, TONE_TEXT, UpNextRow } from '@/components/project/ProjectParts'
 import { teamWrites } from '@/hooks/useTeamProjects'
 
 /**
@@ -53,17 +53,6 @@ export interface TeamEditor {
 
 const ROW_BUTTON = cn('w-full text-left hover:border-foreground', FOCUS)
 
-const PAGE = 'mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-16 pt-5 sm:px-6'
-
-/** A rule that holds for the whole view, as a fixed note in ink. */
-function RuleNote({ title, children, testId }: { title: string; children: ReactNode; testId?: string }) {
-  return (
-    <div className="rounded-[16px] border-[1.5px] border-foreground px-4 py-3 text-[15px] leading-snug" data-testid={testId}>
-      <b>{title}</b> {children}
-    </div>
-  )
-}
-
 /** A section's heading with its count at the end, e.g. TASKS … 1 of 3 done. */
 function CountedLabel({ label, count }: { label: string; count?: string }) {
   return (
@@ -74,58 +63,13 @@ function CountedLabel({ label, count }: { label: string; count?: string }) {
   )
 }
 
-/** Each tone's ink: the text, and a pill's outline and soft fill (`StatusTone`). */
-const TONE_TEXT: Record<StatusTone, string> = {
-  todo: 'text-foreground',
-  active: 'text-status-active',
-  review: 'text-status-review',
-  done: 'text-status-done',
-  late: 'text-status-late',
-}
-const TONE_PILL: Record<StatusTone, string> = {
-  todo: 'border-foreground',
-  active: 'border-status-active bg-status-active/10 text-status-active',
-  review: 'border-status-review bg-status-review/10 text-status-review',
-  done: 'border-status-done bg-status-done text-ground',
-  late: 'border-status-late bg-status-late/10 text-status-late',
-}
-
-function StatusDot({ status, blocked }: { status: TaskStatus; blocked?: boolean }) {
-  if (status === 'done') return <CheckMark className={cn('mt-0.5 h-[18px] w-[18px] shrink-0', TONE_TEXT.done)} />
-  return (
-    <span
-      role="img"
-      aria-label={blocked ? `${TASK_STATUS_LABEL[status]}, blocked` : TASK_STATUS_LABEL[status]}
-      className={cn(
-        'mt-0.5 box-border h-[18px] w-[18px] shrink-0 rounded-full border-2',
-        blocked ? 'border-dashed border-status-review'
-          : status === 'in-progress' ? 'border-status-active bg-[linear-gradient(90deg,hsl(var(--status-active))_50%,transparent_50%)]' : 'border-foreground',
-        status === 'dropped' && 'opacity-50',
-        status === 'dropped' && 'border-dashed',
-      )}
-    />
-  )
-}
-
 // ── Brief ────────────────────────────────────────────────────────────────
 
 /** A task the Brief's card asked the Tasks view to open, once it shows. */
 let pendingTask: string | null = null
 
-/** Open sections per project, for the session: switching views keeps the brief as it was. */
-const openByProject = new Map<string, Set<BriefSectionId>>()
-
-/** The nearest ancestor that scrolls: the project page's view pane. */
-function scrollParent(el: HTMLElement | null): HTMLElement | null {
-  for (let node = el?.parentElement ?? null; node; node = node.parentElement) {
-    const { overflowY } = getComputedStyle(node)
-    if (overflowY === 'auto' || overflowY === 'scroll') return node
-  }
-  return null
-}
-
 /**
- * The Brief, laid out as PCPA's project materials are (`components/project/BriefView.tsx`):
+ * The Brief, laid out as an exam project's is (`FoldedBrief`, which both draw):
  * an outline of chips held at the top, the project's picture and the question
  * it asks (`BriefLead`), where the
  * project stands in two lines, then every other part of the
@@ -155,88 +99,9 @@ export function BriefView({
   const rows = overviewRows(project, state)
   const sections = briefSections(project, state, milestones)
   const [openMilestone, setOpenMilestone] = useState<TeamMilestone | null>(null)
-  const [open, setOpen] = useState<Set<BriefSectionId>>(() => new Set(openByProject.get(project.id) ?? []))
-  const [active, setActive] = useState<BriefSectionId | null>(sections[0]?.id ?? null)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const chipsRef = useRef<HTMLElement>(null)
-  const sectionEls = useRef(new Map<BriefSectionId, HTMLElement>())
-  const pendingScroll = useRef<BriefSectionId | null>(null)
-  const holdUntil = useRef(0)
-
-  useEffect(() => { openByProject.set(project.id, open) }, [project.id, open])
-
-  // Follow the scroll: the outline marks the section being read.
-  useEffect(() => {
-    const scroller = scrollParent(rootRef.current)
-    if (!scroller) return
-    let frame = 0
-    const measure = () => {
-      frame = 0
-      if (Date.now() < holdUntil.current) return
-      const top = scroller.getBoundingClientRect().top
-      const ids = sections.map(x => x.id)
-      const tops = ids.map(id => (sectionEls.current.get(id)?.getBoundingClientRect().top ?? Infinity) - top)
-      const index = activeSectionIndex({ tops, anchor: Math.min(140, scroller.clientHeight * 0.25), scrollTop: scroller.scrollTop, clientHeight: scroller.clientHeight, scrollHeight: scroller.scrollHeight })
-      if (index >= 0) setActive(ids[index])
-    }
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure) }
-    scroller.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      scroller.removeEventListener('scroll', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-    }
-    // The sections are fixed for a project.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project.id])
-
-  // Bring what was chosen into view once it has opened.
-  useLayoutEffect(() => {
-    const target = pendingScroll.current
-    if (!target) return
-    pendingScroll.current = null
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    sectionEls.current.get(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-  }, [open, active])
-
-  // Keep the current chip in view.
-  useEffect(() => {
-    const row = chipsRef.current
-    const chip = row?.querySelector<HTMLElement>(`[data-chip="${active}"]`)
-    if (!row || !chip) return
-    row.scrollTo?.({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
-  }, [active])
-
-  const goTo = (id: BriefSectionId) => {
-    holdUntil.current = Date.now() + 700
-    pendingScroll.current = id
-    setActive(id)
-    setOpen(prev => (prev.has(id) ? new Set(prev) : new Set(prev).add(id)))
-  }
-
-  // A link to a part opens the brief on it.
-  useEffect(() => {
-    if (section && sections.some(x => x.id === section)) goTo(section)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [section])
-
-  const toggle = (id: BriefSectionId) => {
-    setOpen(prev => {
-      const nextSet = new Set(prev)
-      if (nextSet.has(id)) nextSet.delete(id)
-      else nextSet.add(id)
-      return nextSet
-    })
-    setActive(id)
-  }
   const showTask = (taskId: string) => {
     pendingTask = taskId
     onOpen('tasks')
-  }
-  const allOpen = sections.length > 0 && sections.every(x => open.has(x.id))
-  const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(x => x.id)))
-  const setRef = (id: BriefSectionId) => (el: HTMLElement | null) => {
-    if (el) sectionEls.current.set(id, el)
-    else sectionEls.current.delete(id)
   }
   const groups = briefGroups(project.brief)
   const parts = (id: BriefGroup['id']) => groups.find(g => g.id === id)?.parts ?? []
@@ -275,110 +140,51 @@ export function BriefView({
 
   return (
     <>
-    <div ref={rootRef} className={PAGE} data-testid="team-brief-view">
-      {sections.length > 1 && (
-        <nav
-          ref={chipsRef}
-          aria-label="Brief outline"
-          className="sticky top-0 z-10 -mx-4 -mb-2 -mt-5 flex gap-2 overflow-x-auto bg-ground px-4 pb-2 pt-3 [scrollbar-width:none] sm:-mx-6 sm:px-6"
-          data-testid="team-brief-outline"
-        >
-          {sections.map(x => (
-            <button
-              key={x.id}
-              type="button"
-              data-chip={x.id}
-              onClick={() => goTo(x.id)}
-              aria-current={x.id === active ? 'location' : undefined}
-              className={cn(
-                'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
-                x.id === active ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
-                FOCUS,
-              )}
-              data-testid={`team-brief-chip-${x.id}`}
-            >
-              {x.title}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={toggleAll}
-            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
-            className={cn('ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full', FOCUS)}
-          >
-            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
-          </button>
-        </nav>
-      )}
-
-      <BriefLead project={project} />
-      {(upNext || next || rows.length > 0) && (
-        <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
-          {upNext ? (
-            <button
-              type="button"
-              onClick={() => showTask(upNext.id)}
-              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
-              aria-label={`Up next: ${taskName(upNext)}${upNextDue ? `. ${upNextDue}` : ''}. Open it in Tasks`}
-              data-testid="team-next-action"
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
-                <Flag className="h-4 w-4" strokeWidth={2} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-[15px] font-bold leading-snug">{taskName(upNext)}</span>
-                <span className="truncate text-[13px]">{upNextDue ?? 'Up next'}</span>
-              </span>
-              <Chevron />
-            </button>
-          ) : next && (
-            <button
-              type="button"
-              onClick={() => goTo('deliverables')}
-              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
-              aria-label={`Next milestone: ${next.milestone.title}, ${milestoneDate(next.milestone)}. Show every milestone`}
-              data-testid="team-next-milestone"
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-background" aria-hidden>
-                <Flag className="h-4 w-4" strokeWidth={2} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-[15px] font-bold leading-snug">{next.milestone.title}</span>
-                <span className="text-[13px]">{milestoneDate(next.milestone)} · {relativeDays(next.days)}</span>
-              </span>
-              <Chevron />
-            </button>
-          )}
-          {rows.map(row => (
-            <button
-              key={row.title}
-              type="button"
-              onClick={() => onOpen(row.view)}
-              className={cn(OUTLINE_ROW_RULE, 'flex min-h-14 w-full items-center gap-3 py-2.5 text-left', FOCUS)}
-              data-testid={`team-row-${row.title.toLowerCase()}`}
-            >
-              <IconTile icon={OVERVIEW_ICON[row.title] ?? 'objective'} size="sm" />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-[15px] font-bold">{row.title}</span>
-                  <span className="text-[13px] font-semibold tabular-nums">{row.value}</span>
-                </span>
-                <span className="truncate text-[13px]">{row.body}</span>
-              </span>
-              <Chevron />
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="flex flex-col gap-3">
-        {sections.map(x => (
-          <BriefFold key={x.id} spec={x} open={open.has(x.id)} onToggle={() => toggle(x.id)} sectionRef={setRef(x.id)}>
-            {body(x.id)}
-          </BriefFold>
-        ))}
-      </div>
-
+      <FoldedBrief
+        id={`team:${project.id}`}
+        sections={sections}
+        icons={SECTION_ICON}
+        testId="team-brief"
+        openOn={section}
+        body={body}
+        lead={goTo => (
+          <>
+            <BriefLead project={project} />
+            {(upNext || next || rows.length > 0) && (
+              <div className={cn(OUTLINE_CARD, 'px-4')} data-testid="team-standing">
+                {upNext ? (
+                  <UpNextRow
+                    title={taskName(upNext)}
+                    detail={upNextDue ?? 'Up next'}
+                    label={`Up next: ${taskName(upNext)}${upNextDue ? `. ${upNextDue}` : ''}. Open it in Tasks`}
+                    onClick={() => showTask(upNext.id)}
+                    testId="team-next-action"
+                  />
+                ) : next && (
+                  <UpNextRow
+                    title={next.milestone.title}
+                    detail={`${milestoneDate(next.milestone)} · ${relativeDays(next.days)}`}
+                    label={`Next milestone: ${next.milestone.title}, ${milestoneDate(next.milestone)}. Show every milestone`}
+                    onClick={() => goTo('deliverables')}
+                    testId="team-next-milestone"
+                  />
+                )}
+                {rows.map(row => (
+                  <StandingRow
+                    key={row.title}
+                    icon={<IconTile icon={OVERVIEW_ICON[row.title] ?? 'objective'} size="sm" />}
+                    title={row.title}
+                    value={row.value}
+                    body={row.body}
+                    onClick={() => onOpen(row.view)}
+                    testId={`team-row-${row.title.toLowerCase()}`}
+                  />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      />
       {openMilestone && editor && (
         <MilestoneSheet
           projectId={project.id}
@@ -391,7 +197,6 @@ export function BriefView({
           onClose={() => setOpenMilestone(null)}
         />
       )}
-    </div>
     </>
   )
 }
@@ -403,45 +208,6 @@ const SECTION_ICON: Record<BriefSectionId, LucideIcon> = {
   data: Database,
   deliverables: Send,
   risks: ShieldAlert,
-}
-
-/** One part of the brief as PCPA draws it: a card naming it and saying in a line what is inside, opened in place. */
-function BriefFold({ spec, open, onToggle, sectionRef, children }: {
-  spec: BriefSectionSpec
-  open: boolean
-  onToggle: () => void
-  sectionRef: (el: HTMLElement | null) => void
-  children: ReactNode
-}) {
-  const Icon = SECTION_ICON[spec.id]
-  const bodyId = `team-brief-${spec.id}-body`
-  return (
-    <section ref={sectionRef} className="scroll-mt-14" data-section={spec.id} data-testid={`team-brief-${spec.id}`} data-open={open || undefined}>
-      <div className={cn(OUTLINE_TILE, 'overflow-hidden')}>
-        <h2>
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={open}
-            aria-controls={bodyId}
-            className="flex min-h-14 w-full items-center gap-3.5 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          >
-            <Icon className="h-[22px] w-[22px] shrink-0" strokeWidth={2} aria-hidden />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[17px] font-semibold">{spec.title}</span>
-              {!open && spec.summary && <span className="mt-0.5 block truncate text-sm font-normal">{spec.summary}</span>}
-            </span>
-            <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform duration-200', open && 'rotate-180')} strokeWidth={2.5} aria-hidden />
-          </button>
-        </h2>
-        {open && (
-          <div id={bodyId} className="flex flex-col gap-4 border-t border-border p-4 text-[15px] leading-relaxed sm:p-5">
-            {children}
-          </div>
-        )}
-      </div>
-    </section>
-  )
 }
 
 /** One part of the partner's brief, under its own small heading. */
@@ -555,26 +321,14 @@ function BriefLead({ project }: { project: TeamProject }) {
   const showPhoto = photos.length > 0 && !photoFailed
   if (!lead && !showPhoto && !fig) return null
   return (
-    <section className={cn(OUTLINE_CARD, 'flex flex-col overflow-hidden')} data-testid="team-hero">
-      {showPhoto ? (
-        <ProjectPhotoReel photos={photos} className="h-44 border-b border-border sm:h-60" onFail={() => setPhotoFailed(true)} />
-      ) : fig && (
-        <button
-          type="button"
-          onClick={() => openConceptOverlay(concepts, concepts.indexOf(fig.concept))}
-          className={cn('flex items-center justify-center border-b border-border bg-ground p-4', FOCUS)}
-          aria-label={`Read ${fig.concept}`}
-        >
-          <VaultPicture src={figureUrl(fig.concept) ?? ''} alt={fig.concept} className="h-36 w-full sm:h-44" />
-        </button>
-      )}
-      {lead && (
-        <div className="flex flex-col gap-2 px-4 py-4 sm:px-5">
-          <SectionLabel>{lead.label}</SectionLabel>
-          {lead.lines.map(line => <p key={line} className="text-[19px] font-semibold leading-snug sm:text-[21px]">{line}</p>)}
-        </div>
-      )}
-    </section>
+    <LeadCard
+      label={lead?.label ?? ''}
+      lines={lead?.lines ?? []}
+      picture={showPhoto ? <ProjectPhotoReel photos={photos} className="h-44 border-b border-border sm:h-60" onFail={() => setPhotoFailed(true)} /> : undefined}
+      concept={fig?.concept}
+      concepts={concepts}
+      testId="team-hero"
+    />
   )
 }
 
@@ -634,10 +388,10 @@ export function TasksView({ project, state, milestones, now, editor, names }: {
   const opened = openTask ? project.brief.objectives.flatMap(o => o.tasks).find(t => t.id === openTask) : undefined
 
   if (project.brief.objectives.length === 0) {
-    return <div className={PAGE} data-testid="team-tasks-view"><p className="text-[15px]">This brief lists no tasks yet.</p></div>
+    return <div className={PROJECT_PAGE} data-testid="team-tasks-view"><p className="text-[15px]">This brief lists no tasks yet.</p></div>
   }
   return (
-    <div className={PAGE} data-testid="team-tasks-view">
+    <div className={PROJECT_PAGE} data-testid="team-tasks-view">
       <div className="flex items-center justify-between gap-3">
         <div role="radiogroup" aria-label="Show" className="flex flex-wrap gap-1.5" data-testid="team-task-filters">
           {filters.map(f => (
@@ -864,35 +618,6 @@ function TaskPopup({ project, task, status, due, blockers, assignees, names, edi
   )
 }
 
-/**
- * The figures of a task's concepts, as a strip of small cards: what the task
- * draws on, as the concept pages draw it. A tap opens the page. Concepts the
- * vault has no figure for are left to their chips.
- */
-function ConceptFigures({ names }: { names: string[] }) {
-  const pics = names.flatMap((name, i) => {
-    const src = figureUrl(name)
-    return src ? [{ name, i, src }] : []
-  })
-  if (pics.length === 0) return null
-  return (
-    <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Figures" data-testid="team-task-figures">
-      {pics.map(p => (
-        <li key={p.name} className="shrink-0">
-          <button
-            type="button"
-            onClick={() => openConceptOverlay(names, p.i)}
-            className={cn(OUTLINE_TILE, 'flex w-32 flex-col gap-1.5 p-2 text-left hover:border-foreground', FOCUS)}
-          >
-            <span className="grid h-20 place-items-center"><VaultPicture src={p.src} alt="" className="h-20 w-full" /></span>
-            <span className="line-clamp-2 text-[12px] font-semibold leading-tight">{p.name}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 // ── Data ────────────────────────────────────────────────────────────────────
 
 /**
@@ -940,7 +665,7 @@ export function DataView({ project, state, editor, now }: { project: TeamProject
   const sources = project.brief.dataSources
   const [open, setOpen] = useState<TeamDataSource | null>(null)
   return (
-    <div className={PAGE} data-testid="team-data">
+    <div className={PROJECT_PAGE} data-testid="team-data">
       <RuleNote title="No partner data here." testId="team-data-rule">
         Code repositories hold code and summary outputs only. Working copies of shared data are deleted at handover.
       </RuleNote>
@@ -1150,7 +875,7 @@ export function TeamMembersView({ project, state, members, mentors, steering, ed
   const [writing, setWriting] = useState(false)
   const orgs = [...new Set(project.brief.contacts.map(c => c.org))]
   return (
-    <div className={PAGE} data-testid="team-team">
+    <div className={PROJECT_PAGE} data-testid="team-team">
       {(teamTo.length > 0 || everyoneTo.length > teamTo.length) && (
         <div className="grid grid-cols-2 gap-2" data-testid="team-email-all">
           {teamTo.length > 0 && (

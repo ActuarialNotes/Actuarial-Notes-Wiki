@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore, type RefObject } from 'react'
+import { ARTICLE_SECTION_CLASS } from '@/lib/articleSections'
 import {
   companions,
   DEFAULT_STRENGTH,
@@ -72,13 +73,17 @@ type Kind = 'block' | 'heading' | 'picture'
 
 const HEADING = /^H[1-6]$/
 
-/** An article's blocks in reading order: its children, and a section's. */
+/**
+ * An article's blocks in reading order: its children, and those of each `##`
+ * section. Only the article's own section wrappers are opened: a trap or idea
+ * card is a <section> too, and it is one block.
+ */
 function collectBlocks(article: HTMLElement): HTMLElement[] {
   const out: HTMLElement[] = []
   const walk = (parent: Element) => {
     for (const child of Array.from(parent.children)) {
       if (!(child instanceof HTMLElement)) continue
-      if (child.tagName === 'SECTION') walk(child)
+      if (child.classList.contains(ARTICLE_SECTION_CLASS)) walk(child)
       else out.push(child)
     }
   }

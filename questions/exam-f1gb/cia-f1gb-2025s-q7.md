@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:01ee0eef5a81fe7ab65077df05f91b065fff0872b772b470538e100248942959
+  content_hash: sha256:1e25f957f7f61e270e67cb7bdc9923569bd1d13e2bfddb8139fc134eaa9c6b06
   sources: []
   open_findings: 0
   open_critical: 0
@@ -204,6 +204,12 @@ The provinces still receive federal transfers, but must fund the balance themsel
 (d) Sales tax on group insurance plans
 
 The administration and delivery of health care are the responsibility of the provinces. The plan must be administered on a non-profit basis by a public authority accountable to the provincial government.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - RCMP members, First Nations and Inuit are not excluded from provincial plans. The *Canada Health Act* (section 2) excludes members of the Canadian Forces, federal inmates and new residents still in a waiting period.
 
 > [!quote]- Original answer (French)
 >

@@ -15,16 +15,21 @@ wiki_link:
   - Concepts/Credit+for+Reinsurance
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk2-f1ila
   content_hash: sha256:634e232c33eb2936cc8928167f73a62ac7067d996d98dc4dfce8e7fc36bba6be
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q10, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
     - "CIA, Standards of Practice (April 1, 2026), subsection 2470, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), section 1.2, sha256:55fb9c560cdc2013e3b61733db0203d2853bd97f8126362b175bfc7edcf9d837 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
+    - "OSFI, Regulatory Capital and Internal Capital Targets, Guideline A-4 (2025), parts II and III, sha256:06a67b6ca4afc364b79a4b38777cb3926fb7b5ad3849d7cd937c37de18581c8c — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-capital-internal-capital-targets-2025"
+    - "Insurance Companies Act, S.C. 1991, c. 47, sections 365 to 369, sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://laws-lois.justice.gc.ca/eng/acts/I-11.8/"
+    - "CIA, Standards of Practice (April 1, 2026), subsections 1430, 2440, 2520 and 2540, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraph 63 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q10.md

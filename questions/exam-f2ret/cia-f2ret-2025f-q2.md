@@ -79,7 +79,13 @@ Please use the textbox in Brightspace to provide your answers to the following q
 
 **(i)** No solutions deemed sufficient were available.
 
-**(ii)** *The CIA's answer is on a worksheet tab, "Q2bii", that the workbook it published doesn't have.*
+**(ii)**
+
+| assume risk free of | 3% |  |  |
+|---|---|---|---|
+|  |  | expected return portfolio 1 | 0.050 |
+| Sharpe ratio of corporate bonds | 0.21 | expected return portfolio 2 | 0.051 |
+| Sharpe ratio of green infrastructure | 0.28 |  |  |
 
 **(iii)** Data quality and Consistency (inconsistent ESG metrics, limited coverage for private firms and differing rating methodologies and Regulatory Fragmentation (Different disclosure standards complicate comparability)
 

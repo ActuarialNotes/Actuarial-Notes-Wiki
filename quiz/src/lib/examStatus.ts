@@ -82,7 +82,7 @@ const IN_DEVELOPMENT_EXAMS = new Set([
   // it, with a solved paper, the vault's own questions and shared ones.
   'CIA-ACIA-M1', 'CIA-ACIA-M2', 'CIA-ACIA-CAPSTONE',
   'CIA-PC-M1', 'CIA-PC-M2',
-  'CIA-ILA-M1', 'CIA-ILA-M2', 'CIA-F1ILA', 'CIA-F2ILA', 'CIA-F3ILA',
+  'CIA-ILA-M1', 'CIA-ILA-M2', 'CIA-F1ILA',
   'CIA-GB-M1', 'CIA-GB-M2', 'CIA-F1GB', 'CIA-F2GB', 'CIA-F3GB',
   'CIA-RET-M1', 'CIA-RET-M2', 'CIA-F1RET', 'CIA-F2RET', 'CIA-F3RET',
   'CIA-FIE-M1', 'CIA-FIE-M2', 'CIA-F1FIE', 'CIA-F2FIE', 'CIA-F3FIE', 'CIA-F3BNK',

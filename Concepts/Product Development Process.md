@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7f4a4dc36e340cc13987bcf7c4fb1d412113b57d0b68e877a0b7c2db4dec9b67
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:5156758ff7dfe47ee8ffe908e57d49d979985df0bda0098ba747d54c030e3c71
+  sources:
+    - "SOA Exam GH 101 solutions, November 2025, Q1, pp. 1-4, sha256:a6801ed5e85a728e053c8dc719403b2387641e1ccda9f054a50812f3c3db8b03 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh101-solutions.pdf"
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 85-86, 95-96, 142, 294-295, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Product Development Process.md
 ---
@@ -71,7 +73,7 @@ A new product has no experience of its own, so its claim cost is built from rela
 
 ## Stakeholders in the process
 
-Actuaries, underwriters, marketing, legal and compliance, claims, systems and distribution all take part. A product that is priced well can still fail when the administration can't pay its claims correctly or the brokers won't sell it. The operational stages, such as filing, systems, distribution and monitoring, are where most new products fail, so they carry as much weight as the pricing.
+Actuaries, underwriters, marketing, legal and compliance, claims, systems and distribution all take part. A product that is priced well can still fail when the administration can't pay its claims correctly or the brokers won't sell it.
 
 ## Monitoring after launch
 
@@ -113,4 +115,4 @@ The design stage then looks for designs that meet the needs within the constrain
 > > - Idea B meets both constraints and goes to the design stage. The insurer should first check with advisors that a small policy would pay them enough to sell it.
 
 > [!trap] Answering with the pricing alone
-> An answer that only prices the product misses the stages where most new products fail, such as filing, systems, distribution and monitoring. A full answer names the risk at each stage and how to control it.
+> An answer that only prices the product misses stages such as filing, systems, distribution and monitoring. A full answer names the risk at each stage and how to control it.

@@ -21,3 +21,13 @@ created: 2026-10-10
 - date: 2026-12-23
 - locus: definition and the new section
 - note: Checked the text added for Exam 6I and found no error. The older text was read only for contradictions, and none was found, so the page status is left as it was. Sources: IAIS, Insurance Core Principles and ComFrame (December 2024), 19.5.1 to 19.5.4, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f2ila
+- run_id: 2026-12-24T03:50Z/ea40
+- date: 2026-12-24
+- status_set: verified
+- confidence: medium
+- checks_run: Added section on Canada read against the Ontario Act section by section; example recomputed (375,000). The section on product approval read against ICP 19.5. The older text was compared with the version last verified: it was rearranged, and what changed was read against the sources listed.
+- sources_checked: Ontario Insurance Act, ss. 110, 117, 174, 175, 183, 184, 186, 189, 203, 300, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc; IAIS Insurance Core Principles (December 2024), 19.5.1-19.5.5, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf; NAIC Model Act 575, s. 5, sha256:f35b42a1540ecf9afa159d13ff31e35c08ffd4be9b6ab75ba5c34edd5da70d10 — https://content.naic.org/sites/default/files/model-law-575.pdf; NAIC Model Law 777, s. 3, sha256:811c7c1579aaf33f16ab03f1ac27d474e93744e1aed89e452ee847938a385f84 — https://content.naic.org/sites/default/files/model-law-777.pdf

@@ -15,10 +15,10 @@ wiki_link:
   - Concepts/Appointed+Actuary
 points: 9
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk2-f1ila
   content_hash: sha256:be5aeca71ef9b21a78e01b5b53feabd365d21ef6029e263d826ff2952e64e7c2
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q5, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"

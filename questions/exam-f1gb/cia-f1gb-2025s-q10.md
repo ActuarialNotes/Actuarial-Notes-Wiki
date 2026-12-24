@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e8382a1c15da5db9db711920663f94aae7ebc2c2d859c4c8738893bff85f55ba
+  content_hash: sha256:0257ef8b1aa178d940a2ae9c490b794f40baeb4c5596644541bb803112e18d84
   sources: []
   open_findings: 0
   open_critical: 0
@@ -82,3 +82,10 @@ Calculate the impact of the stop-loss coverage on ABC Company for these two empl
 the stop loss for employee 1 in china is 10k, which is the exact same amout of its elligble expenses. so no stop loss payment needed employee 2 in canada has 20 000 expenses, since the plan pays 70% of those , plan pays 14k, which is greater than the stop loss threshold of 10k. So the amount will be 4k.
 
 stop loss are important to limit votality from non-predictable claims from large expenses (high cost drog, cancer treatment etc). Which helps the substainability of health plans.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Employee 1's plan cost is \$5,000 (part a), not \$10,000. It is below the stop-loss threshold, so the conclusion that nothing is recovered still holds.
+> - Employee 2's plan cost is \$15,000 once the \$5,000 out-of-pocket limit is applied (part a), not \$14,000. The stop-loss coverage pays \$5,000, not \$4,000.

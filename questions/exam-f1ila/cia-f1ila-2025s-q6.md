@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Risk+Adjustment+for+Non-Financial+Risk
 points: 8
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk2-f1ila
   content_hash: sha256:bb3697286922f0227d2c1d9de749ae7815bf60b79297368b82aafcda3366b732
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q6, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"

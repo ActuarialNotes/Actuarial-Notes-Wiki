@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f6da89ca41d231a9df1ae601ab853c42dce2042a2bc55310d8dc8e373a7cdd9d
+  content_hash: sha256:4a4ada54f12bc2aa1640c24c282f9b017af9bd4bc8f9b696cd570a6e3e2adb68
   sources: []
   open_findings: 0
   open_critical: 0
@@ -93,6 +93,14 @@ Please use the textbox in Brightspace to provide your answer to the following qu
 |  |  | 15999.84 | Annual |
 
 575994.24: Total amount from 29 to 65
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The fixed amount for 2025 is \$598.49 a month, not \$583.32 (Government of Canada, Canada Pension Plan amounts, January to March 2025).
+> - The retirement pension is multiplied by 75%, not 0.75%. The figures shown do use 75%.
+> - With the 2025 amount, the benefit is \$1,348.49 a month, \$16,181.88 a year and \$582,547.68 over 36 years, before increases for inflation.
 
 ## Part d (1 point)
 

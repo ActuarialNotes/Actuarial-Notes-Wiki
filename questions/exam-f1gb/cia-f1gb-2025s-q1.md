@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:efa366bb3abe44e65e2e41140cc6661e9a52b8ebeeb5431d96a167560b8c32b8
+  content_hash: sha256:3cd45f33588510245b193cc16902355af37cd6f084894bc6cc5326c2cfffe4df
   sources: []
   open_findings: 0
   open_critical: 0
@@ -111,6 +111,12 @@ The employer will therefore pay the remainder to make up the salary continuance
 500
 
 In summary, the employee pays nothing. The employer pays 500 and the public plan pays the rest (28 200)
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer assumes that workers' compensation pays 90% of salary but uses \$1,500, which is 75% of the \$2,000 lost. At 90% it pays \$1,800, the employer pays \$200 and the public total is \$28,500.
 
 > [!quote]- Original answer (French)
 >

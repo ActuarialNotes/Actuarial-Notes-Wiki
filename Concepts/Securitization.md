@@ -1,19 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:validate-v1
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:eb97a5dced8fc787ddb40824ce2929a103ce265ec07248e7cc1e5bc5e4b665d2
   sources:
-    - "Coval, Jurek & Stafford, The Economics of Structured Finance, HBS Working Paper 09-060, printed pp.1-3 (amplification of errors; diversifiable for systematic risk), pp.5-6 (pass-through inherits the average rating, no credit enhancement; prioritized tranches; SPV), pp.14-15 (CDO2 sensitivity; senior tranche impaired only short of an economic catastrophe), pp.16-17 (GSEs Fannie Mae, Freddie Mac, Ginnie Mae chartered 'to ensure a continuous supply of credit to home buyers' to purchase mortgages originated by local banks meeting size and credit-quality requirements; repackaged into MBS with the implicit U.S. guarantee; non-conforming jumbo and subprime ineligible, held or sold directly; private-label MBS originated among others by Wall Street banks), pp.18-21 (credit ratings reflect only expected payoffs; yield spread over a Treasury of the same duration; catastrophe bond earns a spread for expected losses; senior tranches resemble a digital call and should earn more than single-name bonds of similar rating), sha256:887b5c53aeb5367b127322c6972a1c41176e96dc613bc52eee296002b971c551 — https://www.hbs.edu/ris/Publication%20Files/09-060.pdf"
-    - "Board of Governors of the Federal Reserve System, Report to the Congress on Risk Retention (October 2010), PDF pp.14-18 (bankruptcy-remote entity and SPV; pass-through vs senior-subordinate; 'the same underlying assets, which will generate the same cash flows'; adverse selection), sha256:da618c157b7cc5129c05bee978d0fb6b376adb221d006155226ff093af3b238b — https://www.federalreserve.gov/boarddocs/rptcongress/securitization/riskretention.pdf"
-    - "U.S. GAO, Catastrophe Insurance Risks: The Role of Risk-Linked Securities (GAO-02-941, 2002), PDF pp.8, 10 (fn.10: U.S. capital markets about $31 trillion), 21 (CBOT catastrophe options from 1995, trading ceased 1999 for lower-than-expected demand; nonindemnity triggers limit moral hazard and expose the sponsor to basis risk; multiyear pricing; Rule 144A placements), 23 (SPRV holds proceeds in a trust in Treasuries; sponsor has minimal credit risk because the bond is fully collateralized; basis risk), 39 (App. II), sha256:14de86f282f00ef14b4382979e503f0a202138d57bc482017228da5d9a200d24 — https://www.gao.gov/assets/gao-02-941.pdf (read this session through WebFetch's saved copy; same sha256)"
-    - "Blanchet, Lam, Tang & Yuan, Mitigating Extreme Risks Through Securitization (SOA research report, Mar 2017), PDF pp.6, 8 (indemnity triggers: moral hazard, disclosure, slow settlement; Lehman as total return swap counterparty in four of ten principal losses; §1.4 ILWs: dual triggers, standardized, low transaction costs, indemnity-triggered ILW treated as reinsurance by regulators), sha256:674f956d74f5f5bae9ad9f92126ebf0a8c47693af78dfbf2bd12454f5d9b3d66 — https://www.soa.org/globalassets/assets/files/research/projects/2017-03-mitigating-risks-through-securitization.pdf"
-    - "15 U.S.C. § 78o-11(c)(1)(B)(i) (Dodd-Frank §941: not less than 5 percent of the credit risk), LII copy, sha256:0dc5dee11cfd1db3d2a71c99c5d8f082997761cc7856a0784daa945778b86fac — https://www.law.cornell.edu/uscode/text/15/78o-11"
-    - "Patel, The Drivers of Catastrophe Bond Pricing, PartnerReviews (PartnerRe, Oct 2015), pp.3-5 (collateral, total return swap, Lehman), sha256:9a516152899ad4ec9709961e15f1417bfe74c8e0a259d5268e597c7635f6456a — https://www.partnerre.com/wp-content/uploads/2017/08/Catastrophe-Bond-Pricing.pdf"
-    - "Cummins (2008), CAT Bonds and Other Risk-Linked Securities, RMIR 11(1) pp.23-47 — abstract as IDEAS/RePEc prints it (read via WebFetch this session: not expected to replace reinsurance but to complement it; spreading to automobile insurance, life insurance and annuities) — https://ideas.repec.org/a/bla/rmgtin/v11y2008i1p23-47.html"
-  open_findings: 0
+    - "IAIS, Issues paper on life insurance securitisation (2003), pp. 4-12, sha256:c124eaa00ecaa9c1fc5909cd15b68007b797e414ebe92e7b122d8c806ba11248 — https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf"
+    - "OSFI, LICAT 2025, chapter 6 page (carries sections 1.1.5 and 10.4.1), sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
+    - "OSFI, LICAT 2025, chapter 10, section 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance"
+    - "15 U.S.C. 78o-11(c)(1)(B), sha256:0dc5dee11cfd1db3d2a71c99c5d8f082997761cc7856a0784daa945778b86fac — https://www.law.cornell.edu/uscode/text/15/78o-11"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Securitization.md
 ---

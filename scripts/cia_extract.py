@@ -866,9 +866,20 @@ MISSING_TAB_RE = re.compile(r"\*The CIA's answer is on a worksheet tab, “[^”
 
 
 def fill_tabs(text: str, solution_tabs: dict, answer_tabs: dict, warnings: list[str],
-              escape: bool = False, above: frozenset | set = frozenset()) -> str:
+              escape: bool = False, above: frozenset | set = frozenset(), asked: str = "") -> str:
+    """`asked` is the part's own prompt: the solutions PDF sometimes names a tab the workbook
+    doesn't have, where the answer is on the tab the question named (F1ILA Q2(c): "Q2b" for
+    Q2c), or on its part's one tab (F2RET Q2(b)(ii): "Q2bii" for Q2b)."""
+    named = [k for t in TAB_RE.findall(asked) if (k := tab_key(t))]
+
     def swap(m: re.Match[str]) -> str:
         key = tab_key(m.group(1))
+        if key not in solution_tabs:
+            whole_part = re.sub(r"(?<=\d[a-h])(?:i{1,3}|iv|v)$", "", key or "")
+            found = next((k for k in [*named, whole_part] if k in solution_tabs), None)
+            if found:
+                warnings.append(f"no tab {m.group(1)!r}; read {found!r}, the tab the question names")
+                key = found
         sol = solution_tabs.get(key)
         if sol is None:
             warnings.append(f"no tab {m.group(1)!r} in the solutions workbook")
@@ -1063,7 +1074,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
             warnings.append(f"Q{q.num}({p.label}): no sample solution printed")
             answer = NO_SOLUTION
         answer = fill_tabs(answer, solution_tabs, answer_tabs, warnings, args.reader == "layout",
-                           FILLED_ABOVE.get(args.source, set()))
+                           FILLED_ABOVE.get(args.source, set()), p.prompt)
         key = f"q{q.num + offset}{p.label}"
         if has_french(answer) and untranslated is not None and key not in translations:
             untranslated[key] = {"source_sha256": text_hash(answer), "fr": answer.strip()}

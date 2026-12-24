@@ -396,6 +396,24 @@ class FilledAboveTest(unittest.TestCase):
         self.assertEqual(ce.filled_above(blank, blank), {})
 
 
+class MisnamedTabTest(unittest.TestCase):
+    def fill(self, text, tab, asked=""):
+        import openpyxl
+        ws = openpyxl.Workbook().active
+        ws.cell(1, 1, "Provide your answer in this yellow section")
+        ws.cell(2, 1, "Answer")
+        ws.cell(2, 2, "42")
+        return ce.fill_tabs(text, {tab: ws}, {}, [], asked=asked)
+
+    def test_the_tab_the_question_names_stands_in_for_one_that_is_missing(self):
+        text = 'Please see the "F1AIR Q2b" tab in the Excel answer sheet.'
+        self.assertIn("42", self.fill(text, "Q2c", 'Use the "F1ILA Q2c" tab in the worksheet.'))
+        self.assertIn("doesn't have", self.fill(text, "Q2c"))
+
+    def test_a_sub_part_is_on_its_parts_tab(self):
+        self.assertIn("42", self.fill('Please see the "F2RET Q2bii" tab in the Excel answer sheet.', "Q2b"))
+
+
 class PartBoundaryTest(unittest.TestCase):
     """The CIA sets a part's words in from the margin (72) and shared set-up at it."""
 

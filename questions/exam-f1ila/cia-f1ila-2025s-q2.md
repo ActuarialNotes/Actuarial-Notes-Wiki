@@ -14,15 +14,15 @@ wiki_link:
   - Concepts/Hedging
 points: 8
 verification:
-  status: stale
+  status: in_review
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk2-f1ila
   content_hash: sha256:c932668f142437fca96de1fbe1a60a500ee719b233835ee39d73bee342d77673
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
-  open_findings: 1
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q2.md
 ---

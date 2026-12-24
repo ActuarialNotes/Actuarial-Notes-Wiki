@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Financial+Arrangement
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a13a495546c0a04cb187c143a7918ead24c98d0c239dc1762a074649409afa50
+  content_hash: sha256:64cd4582fca2e53f08698ff1543dc9e8dc622550e8accc87efaca4005a22e496
   sources:
     - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
     - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
@@ -133,6 +133,12 @@ Dental
 |---|---|
 | EHC : | 24.6% |
 | Dental | 13.9% |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the 24.6% and 12.2% are what the second year alone needs. One rate held for both years would need about 20.2% for health and 9.6% for dental. Either way, the final increases of 7% and 3% are too low, which the answer doesn't say.
 
 ## Part b (3 points)
 

@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Investment+Income+Tax
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:67f4348bd3c091a73b68a56c8ef0e2620034d9e698f5e9d47f5708e79070b914
+  content_hash: sha256:dbb78184eed74e9a0d00289fcc4ce65a695956ab745761d2e75d94ce8b919a8d
   sources:
     - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
     - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
@@ -87,6 +87,7 @@ Policy acquisition expenses, expenses for interest paid to policyholders and pre
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - Claims paid are claims incurred *less* the increase in claim reserves, not plus it. The conclusion that both amounts reduce income still holds: claims paid are deductible, and the increase in reserves is deductible up to the tax reserve.
+> - The federal *Income Tax Act* lets a life insurer deduct its investment income tax with no exception for Québec (paragraph 138(3)(c)).
 
 > [!quote]- Original answer (French)
 >
@@ -119,6 +120,12 @@ With respect to the following balance sheet items, explain whether the item is d
 **(ii)** ERR reserve: A deduction for experience rating refunds is not permitted in respect of amounts credited under participating life insurance policies.
 
 **(iii)** Reserve for pending claims: Reserve for unpaid claims (including IBNR) is deductible. To my knowledge, this includes both reported but unpaid (pending) claims and IBNR, so this would be deductible.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the answer gives only the exception for participating policies. A refund is deductible if it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1) and subparagraph 138(3)(a)(v)). An amount held against future claims doesn't meet that test.
 
 ## Part c (2 points)
 
@@ -165,6 +172,13 @@ Calculate the potential deductible amount for tax purposes of the ERR reserve. P
 | Reserves for pending claims | 300 | 175 | 475 |
 | Reserve for refunds | 250 | 400 | 650 |
 | Total liabilities | 3,550 | 5,075 | 8,625 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The limit used here, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1), which covers group life insurance only. For life it gives the least of a reasonable amount, 1,250 and 250, which is 250 ('000s).
+> - The rule doesn't support deducting the 400 for health. A health refund is deductible when it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1)), which the question doesn't say.
 
 > [!quote]- Original answer (French)
 >

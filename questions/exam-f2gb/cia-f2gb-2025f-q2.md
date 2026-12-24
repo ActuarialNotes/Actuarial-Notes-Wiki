@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Supervisory+Target+Capital+Ratio
 points: 11
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5221f9df1538bac7d7dfb2d91381719d306c2b6a52dc2616816cdf5eb3cf5279
+  content_hash: sha256:7864046da66088a0e66c4d0f94c5ee87cbab1ecce6a62a15ea956bd7e62d39d5
   sources:
     - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
     - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
@@ -213,3 +213,9 @@ Please use the textbox in Brightspace to provide your answers to the following:
 **(i)** A total LICAT ratio of 99.3% is below the supervisory target of 100% but still above the minimum threshold of 90%. Falling below the supervisory target triggers Stage 1 early warning and increased OSFI supervision. If Gamma was to fall below the minimum threshold of 90%, this raises concerns about solvency and policyholder protection, prompting OSFI intervention.
 
 **(ii)** Gamma could increase their RA's, CSM, and other profit margins to improve their amount of capital. Or they could further reduce the amount of required capital by adding stop-loss reinsurance or large amount pooling provisions.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), raising the risk adjustment or the CSM doesn't raise the Total Ratio, before tax. Both are liabilities, so a larger one leaves less in retained earnings. LICAT adds the CSM back to retained earnings (section 2.1.1) and counts the risk adjustment as Surplus Allowance (section 1.1.3), so the total stays the same. Higher profit margins in the premiums would help over time, as the profits are retained.

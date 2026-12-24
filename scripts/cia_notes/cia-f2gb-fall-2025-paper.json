@@ -14,6 +14,13 @@
    "The credits for the CFR (\\$3 million) and for the hold-harmless provision (\\$3.4 million) add to \\$6.4 million, more than the \\$4 million marginal requirement of the policy. Together they can't remove more than \\$4 million, so the ratio is at most \\$105 million / \\$91 million = 115.4%."
   ]
  },
+ "q2f": {
+  "source_sha256": "7249c641d2d6ef243e83a615cd7c911b45dbf5fbc0cbbd6b8c583405a6490a9f",
+  "reviewed": false,
+  "errors": [
+   "In (ii), raising the risk adjustment or the CSM doesn't raise the Total Ratio, before tax. Both are liabilities, so a larger one leaves less in retained earnings. LICAT adds the CSM back to retained earnings (section 2.1.1) and counts the risk adjustment as Surplus Allowance (section 1.1.3), so the total stays the same. Higher profit margins in the premiums would help over time, as the profits are retained."
+  ]
+ },
  "q3c": {
   "source_sha256": "1b0788a2b29d8b5374c5e986608a9811951df7c1727a583809e87207e3d054c9",
   "reviewed": false,
@@ -35,11 +42,34 @@
    "The CIA's study puts U.S. mortality of disabled lives at about 350% *of* Canadian rates, which is 250% higher, not 350% higher."
   ]
  },
+ "q9a": {
+  "source_sha256": "c317c756d490b60f2261f2c51860b1932db1dbb96ac39d19896aca2c18fdca67",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the 24.6% and 12.2% are what the second year alone needs. One rate held for both years would need about 20.2% for health and 9.6% for dental. Either way, the final increases of 7% and 3% are too low, which the answer doesn't say."
+  ]
+ },
  "q10a": {
   "source_sha256": "33200228ff7f3d3e19a92c9dbdac90f7c6073da5d90a8902855ea2f0d605123b",
   "reviewed": false,
   "errors": [
-   "Claims paid are claims incurred *less* the increase in claim reserves, not plus it. The conclusion that both amounts reduce income still holds: claims paid are deductible, and the increase in reserves is deductible up to the tax reserve."
+   "Claims paid are claims incurred *less* the increase in claim reserves, not plus it. The conclusion that both amounts reduce income still holds: claims paid are deductible, and the increase in reserves is deductible up to the tax reserve.",
+   "The federal *Income Tax Act* lets a life insurer deduct its investment income tax with no exception for Québec (paragraph 138(3)(c))."
+  ]
+ },
+ "q10b": {
+  "source_sha256": "ef98810ac9a4d130721b21dace1e1bcb22a7b6b032979f0f766f7665ea4e0c76",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the answer gives only the exception for participating policies. A refund is deductible if it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1) and subparagraph 138(3)(a)(v)). An amount held against future claims doesn't meet that test."
+  ]
+ },
+ "q10c": {
+  "source_sha256": "ffd884699ac72854b9478fb3917db6db784886f8c7c93d912353002475a8a0af",
+  "reviewed": false,
+  "errors": [
+   "The limit used here, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1), which covers group life insurance only. For life it gives the least of a reasonable amount, 1,250 and 250, which is 250 ('000s).",
+   "The rule doesn't support deducting the 400 for health. A health refund is deductible when it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1)), which the question doesn't say."
   ]
  }
 }

@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:9c1199346fef2b6b95eff094d62783611e4b877e15b5cdf9bc52356b44382846
-  sources: []
+  sources:
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 7, 196, 244, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Return on Assets.md

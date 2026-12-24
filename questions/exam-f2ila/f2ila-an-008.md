@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Product+Design
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:7b95b0912221e1ed9696309556ac82b619fb9dcec59a8e69636c2014e8f80b29
-  sources: []
+  sources:
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 294-295, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "Munich Re, Accelerated underwriting: Mortality slippage study and monitoring best practices, sha256:14c9b6112ab5afa9c2b2fb649ce9e05ac90b5699ce875f610dca61618839fd69 — https://www.munichre.com/us-life/en/insights/future-of-risk/mortality-slippage-study-and-monitoring-best-practices.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-008.md

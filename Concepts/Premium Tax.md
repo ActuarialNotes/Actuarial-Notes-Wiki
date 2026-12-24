@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:836e74697596ae085c56402d5a47c16c75282b82318576d648bf0fa25b07a203
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:a5363b70fe77efe67599f46f410e4e8eef22117ee998b05f1bc3dee27c179248
+  sources:
+    - "PwC Canada, Insurance industry: Key tax rates and updates 2026, p. 13, sha256:e4d4c60d5d1f3d2442144418619170b7bd2b44819d74aad0bf75024bacb91450 — https://www.pwc.com/ca/en/insurance/publications/insurance-key-tax-rates-2026-en.pdf"
+    - "Ontario, Corporations Tax Act, R.S.O. 1990, c. C.40, s. 74, sha256:380c3c0c154a9e8dd82ff3c1703f76d083a63027e97c48d73e916517dcd26826 — https://www.ontario.ca/laws/docs/90c40_e.doc"
+    - "SOA ILA 201-I curated past exam solutions, PDF pp. 157-159, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Premium Tax.md

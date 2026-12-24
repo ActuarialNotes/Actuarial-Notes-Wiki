@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:23f85eaea45458cf361d8552e017247d574731d04d98f2dcf6a5316497aba090
-  sources: []
+  sources:
+    - "Munich Re, Accelerated underwriting: Mortality slippage study and monitoring best practices, sha256:14c9b6112ab5afa9c2b2fb649ce9e05ac90b5699ce875f610dca61618839fd69 — https://www.munichre.com/us-life/en/insights/future-of-risk/mortality-slippage-study-and-monitoring-best-practices.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fluid-Tested Underwriting.md

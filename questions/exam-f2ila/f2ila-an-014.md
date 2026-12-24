@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Stochastic+Model
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:ba1f295bad382e2fe21e2945ecf87adbbaf3c606a6057bfc07bff7780b8a2df3
-  sources: []
+  sources:
+    - "SOA, Report on Pricing Using Market Consistent Embedded Value (June 2012), pp. 5-9, sha256:2158d0f77bac13dd5ec95ce5f3227a5762d0d9689fe77ecc22a94e25cfe5b90a — https://www.soa.org/globalassets/assets/files/research/projects/research-report-pricing-report.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-014.md

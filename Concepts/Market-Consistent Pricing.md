@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:7a34e7a4140c480176f59b4246f28262b420aab3a5b75aa22c2e976113094550
-  sources: []
+  sources:
+    - "SOA, Report on Pricing Using Market Consistent Embedded Value (June 2012), pp. 5-9, sha256:2158d0f77bac13dd5ec95ce5f3227a5762d0d9689fe77ecc22a94e25cfe5b90a — https://www.soa.org/globalassets/assets/files/research/projects/research-report-pricing-report.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Market-Consistent Pricing.md

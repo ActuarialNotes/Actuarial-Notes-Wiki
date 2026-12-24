@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:eb51fefd62cb0887b2b9967c819ec8edebc6e2225cbb203c04c51381fae7b85b
-  sources: []
+  sources:
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 103, 147-149, 247, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "CIA educational note Dividend Determination for Participating Policies, pp. 3, 9, 14 and 15, sha256:3bee131c8acccc19a62ed118b5ce48bfa906ba3e06044ad041b68d722cef8a34 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37827&fid=33961"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Crediting Methodology.md

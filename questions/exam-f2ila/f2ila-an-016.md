@@ -12,12 +12,13 @@ wiki_link:
 answer: "A, C, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:a23eaef4c91447867d41619e0c7f8384f0c7bcb51443a1342f6c00c5eb32c617
-  sources: []
+  sources:
+    - "SOA, Report on Pricing Using Market Consistent Embedded Value (June 2012), pp. 5-9, sha256:2158d0f77bac13dd5ec95ce5f3227a5762d0d9689fe77ecc22a94e25cfe5b90a — https://www.soa.org/globalassets/assets/files/research/projects/research-report-pricing-report.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-016.md

@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Stochastic+Model
 points: 9
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:503739e4db2314587d1248ecb8f9a8a8ca9dd7ddbb9feff8a84b91068f120ecd
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:b92440b3a6217e9c5cf1993836d16d5c5fe4b095ade7b0556ef2bc0fac321b07
+  sources:
+    - "CIA Exam F2ILA Fall 2025 paper, Q1, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions, Q1, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions workbook, Q1 tabs, sha256:fe8d47be4a752ab97abfeb4f7e7c441effd0dfe956fa7013845b43c08ed8787c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2ILA%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2025f-q1.md

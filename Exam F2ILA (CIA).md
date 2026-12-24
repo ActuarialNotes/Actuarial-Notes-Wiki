@@ -5,13 +5,14 @@ syllabus:
   source_sha256: ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097
   extracted_at: 2026-10-19
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:37b7048ac996b984771652606eea9af2c36824dbcaef9c7d9ccac510e68f1c34
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, FCIA Syllabus: Individual Life and Annuities Track, pp. 10-12, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+  open_findings: 5
   open_critical: 0
   log: .verify/Exam F2ILA (CIA).md
 ---

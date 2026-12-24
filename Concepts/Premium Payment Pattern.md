@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:2c12df7727f4c6669d2559ea253b345ce0b982af06d655f63a1baa2940f22db3
-  sources: []
+  sources:
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 4, 7, 91, 294, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Premium Payment Pattern.md

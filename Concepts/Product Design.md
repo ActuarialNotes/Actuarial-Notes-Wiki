@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:ae267a6588bba4140d021ada174d2e8a50a8f1c3a565aaefbda93622f12d1ec9
-  sources: []
-  open_findings: 0
+  sources:
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 4, 57, 294-295, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "Munich Re, Accelerated underwriting: Mortality slippage study and monitoring best practices, sha256:14c9b6112ab5afa9c2b2fb649ce9e05ac90b5699ce875f610dca61618839fd69 — https://www.munichre.com/us-life/en/insights/future-of-risk/mortality-slippage-study-and-monitoring-best-practices.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Product Design.md
 ---

@@ -1,0 +1,40 @@
+{
+ "q1a": {
+  "source_sha256": "3bc17d1a02bf7dcc6e981bd8900cee6c589f40840c1e655a074ec33283c2fa1b",
+  "reviewed": false,
+  "errors": [
+   "The question asks for a Sharpe (beta) figure for each asset class. The answer doesn't give that column."
+  ]
+ },
+ "q1b": {
+  "source_sha256": "07dd3c85bd6e7c9bc2fcea1419e7447c6e07c91e455d9a404ed4b48747dc0ddd",
+  "reviewed": false,
+  "errors": [
+   "The expected return is 4.95%, as the answer's own table says, not 4.5%. It meets the target of 4.50%.",
+   "The asset class behind 29% of the VaR is high-yield Canadian corporate bonds (29.26%). Investment-grade Canadian corporate bonds contribute 20.47%, which is under the 25% limit."
+  ]
+ },
+ "q4c": {
+  "source_sha256": "dbb4f3a8852b0ee5fdd542910c06fccc85b968852650bc95014d072de72d77cc",
+  "reviewed": false,
+  "errors": [
+   "The answer allocates each product its stand-alone CTE. The three amounts add up to 5,307,621, more than the total of 4,792,016. The manager proposed the co-CTE method, which averages each product's loss over the 100 simulations with the largest total loss.",
+   "The co-CTE amounts are 1,956,964 for A, 2,126,316 for B and 708,736 for C. The returns on them are 11.11%, 15.60% and 13.49%. With a cost of capital of 12%, the economic value is -17,424 for A, 76,604 for B and 10,573 for C, so B and C both add value."
+  ]
+ },
+ "q5a": {
+  "source_sha256": "09328077d9166f44f9289faa5f91473be050ff0898c6c8184e80c597666a1fc9",
+  "reviewed": false,
+  "errors": [
+   "The -0.60 is the shape parameter, not the scale parameter.",
+   "The answer accepts a threshold of 19 million. Only 5 of the 1,000 losses are above it, which is too few to estimate two parameters well."
+  ]
+ },
+ "q6b": {
+  "source_sha256": "bba6178bcf99c467d7c9fb41b0251ef6ed3205aa99ae3ca51bc81c80b2c5856d",
+  "reviewed": false,
+  "errors": [
+   "The numerator is in millions of dollars, but the variance is of rates of return and leaves out the sizes of the assets (180) and the liability (150). With both in millions, the standard deviations of the surplus are 18.97, 25.50 and 13.64, and the ratios are 0.11, 0.19 and 0.22. Portfolio B is still the best of the three."
+  ]
+ }
+}

@@ -12,12 +12,13 @@ wiki_link:
 answer: "A, C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:ae01781bda40f6aba0e14e4ecdf4de9e99e69a02977cffb3e4ebe9b2a345d65b
-  sources: []
+  sources:
+    - "CIA Standards of Practice, April 2026, subsection 1440, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-002.md

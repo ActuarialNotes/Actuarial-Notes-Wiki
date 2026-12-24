@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Insurance+Market+Stakeholder
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:fe5b19ad5eb0f3c6cdbb4728f9f689a58ae8ce308465ec1c70911146e542cc71
-  sources: []
+  sources:
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 294-295, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-009.md

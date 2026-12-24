@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:9f62a52d99695cc6a971efd7d252b7d2c61a1bbd3c901bdd2bca6397a3dfb0d7
-  sources: []
+  sources:
+    - "Chalke, Macro Pricing: A Comprehensive Product Development Process, sha256:53426cad8090294ecc7ba18b6f8c7d678340c4cc5b92bec9e12ea938329f5319 — https://www.soa.org/globalassets/assets/files/edu/edu-2012-c16-1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Macro Pricing.md

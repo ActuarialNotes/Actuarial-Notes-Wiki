@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:b8bd9cea1e9f3179f5149c8db5ac7a3b7c4a4441520f724eee1255c09eed2818
-  sources: []
+  sources:
+    - "CLHIA, Guideline G6: Illustrations, web page, sha256:cc89eebedc75ece555a1e60267c0930d38a9fbe9c6ddf9c38895615cd2e2c8c9 — https://www.clhia.ca/en-CA/Industry/clhia-guidelines/g06-illustrations"
+    - "Investment Executive, The illustration standard we promised in 1996 — https://www.investmentexecutive.com/inside-track_/the-illustration-standard-we-promised-in-1996/"
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 274-278, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Policy Illustration.md

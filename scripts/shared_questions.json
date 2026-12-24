@@ -4703,12 +4703,6 @@
      "Policy Form Regulation"
     ]
    },
-   "cas9-2014-q13": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Securitization"
-    ]
-   },
    "cfe101-erm-2021f-q6": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
@@ -4830,18 +4824,6 @@
      "Rate of Return"
     ]
    },
-   "gh301-2025nov-q5": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Return on Investment"
-    ]
-   },
-   "gh301-ghspc-2021f-q6": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Return on Investment"
-    ]
-   },
    "ila101-2025nov-q2": {
     "objective": "Design and purpose of various product types, benefits, and features",
     "concepts": [
@@ -4911,7 +4893,8 @@
     "objective": "Drivers of product design",
     "concepts": [
      "Fluid-Tested Underwriting",
-     "Internal Rate of Return"
+     "Internal Rate of Return",
+     "Return on Investment"
     ]
    },
    "ila101-ilalpm-2022f-q9": {
@@ -4949,7 +4932,8 @@
     "concepts": [
      "Internal Rate of Return",
      "Embedded Value",
-     "Lapse"
+     "Lapse",
+     "Return on Investment"
     ]
    },
    "ila101-ilalpm-2023s-q5": {
@@ -5004,6 +4988,13 @@
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
      "Return on Equity"
+    ]
+   },
+   "ila201i-ilalfmc-2020f-q1": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Securitization",
+     "Regulatory Capital"
     ]
    },
    "ila201i-ilalfmc-2020f-q10": {

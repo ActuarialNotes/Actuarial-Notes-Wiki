@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ef432da5fcfa524e900dbf865af189579c6b1c767c44b7e0593b4dc9382de988
-  sources: []
+  sources:
+    - "Hardy, Long-Term Actuarial Mathematics Study Note (SOA, ALTAM-21-23), section 3.3, sha256:995033045fafcbfbeb02cd375a7b8548ad9e87089bfee4e37af6bf3493b127e6 — https://www.soa.org/globalassets/assets/files/edu/2023/2023-07-altam-21-23.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Guaranteed Minimum Accumulation Benefit.md

@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Securitization
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:c4763da5f59fe5be94182614db252b376379a6cb3824914d7cfebbee782c8789
-  sources: []
+  sources:
+    - "SOA ILA 201-I curated past exam solutions, Fall 2020 LFMC, question 1(c), PDF pp. 3-7, sha256:87ff63d6c625116f400c5723d46c42ae0665fbd91af73b7d2131a631fd184cc4 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-028.md

@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6006fda729305274fae71fdb021ab71b80256b88b8d7d0d960b2440c901b1de9
-  sources: []
+  sources:
+    - "Howard, CIA2014 mortality tables (CIA, 2022), p. 6 and sections 4.3 and 6, sha256:31208251761d2a9499fd7f4dc83795b61a9177febd6f1747f61757b36862d72a — https://www.cia-ica.ca/publications/rp222040e/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Select and Ultimate Mortality.md

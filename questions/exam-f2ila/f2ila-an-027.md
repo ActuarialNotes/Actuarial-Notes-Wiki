@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Homogeneity
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:9ecb67c5d8d726a521f339040a1cb3e32a3cf696ab3f81f292fdb9455dc09918
-  sources: []
+  sources:
+    - "CIA Standards of Practice, April 2026, subsection 1440, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-027.md

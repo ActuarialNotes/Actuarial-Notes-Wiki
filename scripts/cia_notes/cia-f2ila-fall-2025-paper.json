@@ -26,7 +26,7 @@
   "source_sha256": "2cbdf6d7848564c6a44e9d4b40f02e23da61dc8686b43a17562275811c8a75bc",
   "reviewed": false,
   "errors": [
-   "The answer compares the two methods and leaves out the main result: actual mortality is well below expected at every age. The ratios in part (a) run from 72% to 81% by number of lives and from 66% to 72% by amount.",
+   "The answer is right as far as it goes. It compares the two methods and leaves out the main result: actual mortality is well below expected at every age. The ratios in part (a) run from 72% to 81% by number of lives and from 66% to 72% by amount.",
    "It also leaves out the pattern by age. The ratio by number of lives rises from 72.0% at age 55 to 81.3% at age 65, while the ratio by amount falls after age 60, as the average benefit on death gets smaller."
   ]
  },
@@ -41,7 +41,7 @@
   "source_sha256": "d90e27f50ff21f005d4e71245b322ca9d341d4bcbc594b3899aabc6e4b4343a9",
   "reviewed": false,
   "errors": [
-   "Part (ii) asks for a recommendation, and the answer doesn't choose a method.",
+   "The answer leaves out the recommendation that part (ii) asks for. It doesn't choose a method.",
    "It says that investment experience is the only factor to update under the experience premium method. Its own part (i) also names the experience premium for mortality and expenses, which has to be updated when either of them changes."
   ]
  }

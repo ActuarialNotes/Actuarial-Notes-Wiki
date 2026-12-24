@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Standards+of+Practice
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a766363b846bfec0342a96ef88bf2f471af8568780d86e3fe4a23d204b7de9cb
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:6fd77cfe90a02e7ae36d366a73cefd814bfd83d1bfcada87d8aa6228c601c38e
+  sources:
+    - "CIA Exam F2ILA Fall 2025 paper, Q6, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions, Q6, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2025f-q6.md
@@ -103,7 +105,7 @@ Under the experience premium method, updating the dividend scale can also be sim
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - Part (ii) asks for a recommendation, and the answer doesn't choose a method.
+> - The answer leaves out the recommendation that part (ii) asks for. It doesn't choose a method.
 > - It says that investment experience is the only factor to update under the experience premium method. Its own part (i) also names the experience premium for mortality and expenses, which has to be updated when either of them changes.
 
 ## Part e (1 point)

@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:95e91f6e015cd8368d60661a79c0388e40ea576c0e882fe3297bb06ed00b9ca3
-  sources: []
+  sources:
+    - "OSFI, Life Insurance Return (2026), filing instructions and the detailed instructions for the pages named — https://www.osfi-bsif.gc.ca/en/data-forms/reporting-returns/filing-financial-returns/financial-reporting-instructions/life-insurance-return-2026"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Canadian Regulatory Return.md

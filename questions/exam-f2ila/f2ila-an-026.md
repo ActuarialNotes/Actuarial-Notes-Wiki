@@ -13,12 +13,13 @@ wiki_link:
 answer: "A, C, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:8600a960c5d891a6a9dffc00a1a7c451be8c04e42d8db0bf840a7227bfb791a5
-  sources: []
+  sources:
+    - "CIA Standards of Practice, April 2026, section 2720, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-026.md

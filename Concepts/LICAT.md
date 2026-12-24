@@ -2,12 +2,13 @@
 aliases:
   - Life Insurance Capital Adequacy Test
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c2829dbdc0cc82aa4cbf15ff8f398919ea16c3ed6caca2b0f589ceabaa80141f
-  sources: []
+  sources:
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/LICAT.md

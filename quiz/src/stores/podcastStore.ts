@@ -73,6 +73,8 @@ interface PodcastState {
   duration: number
   status: Status
   playing: boolean
+  /** The daily episode has run out and nothing has been played or sought since: the player offers the quiz. */
+  ended: boolean
   time: number
   rate: number
   panelOpen: boolean
@@ -202,7 +204,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
         }
       }
     })
-    audio.addEventListener('play', () => { set({ playing: true }); updatePosition() })
+    audio.addEventListener('play', () => { set({ playing: true, ended: false }); updatePosition() })
     audio.addEventListener('pause', () => {
       set({ playing: false })
       const show = get().show
@@ -248,6 +250,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
         forgetShowPosition(show.id)
         return
       }
+      set({ ended: true })
       // The last clip run out: a tape reel spinning down. Nothing is speaking now.
       playSound('reelDown')
       const ep = get().episode
@@ -312,6 +315,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
     duration: 0,
     status: 'idle',
     playing: false,
+    ended: false,
     time: 0,
     rate: 1,
     panelOpen: false,
@@ -335,7 +339,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       audio?.pause()
       if (get().show) saveShowPosition(get().show!.id, audio?.currentTime ?? 0)
       claimAudio('podcast', () => get().stop())
-      set({ episode: ep, show: null, status: 'loading', playing: false, time: 0, duration: ep.seconds, panelOpen: true, gems: null })
+      set({ episode: ep, show: null, status: 'loading', playing: false, ended: false, time: 0, duration: ep.seconds, panelOpen: true, gems: null })
       void load(ep).then(ok => {
         if (!ok) return
         set({ status: 'ready' })
@@ -368,7 +372,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       const resume = resumePoint(readShowPosition(show.id), show.seconds)
       pendingResume = resume
       lastSaved = resume
-      set({ episode: null, show, status: 'loading', playing: false, time: resume, duration: show.seconds ?? 0, panelOpen: true, gems: null })
+      set({ episode: null, show, status: 'loading', playing: false, ended: false, time: resume, duration: show.seconds ?? 0, panelOpen: true, gems: null })
       const el = element()
       el.preload = 'metadata'
       el.src = show.audioUrl
@@ -390,7 +394,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       audio.currentTime = Math.max(0, Math.min(time, Number.isFinite(audio.duration) ? audio.duration : end))
       // A jump hears nothing: the next reading starts from where it landed.
       lastTime = audio.currentTime
-      set({ time: audio.currentTime })
+      set({ time: audio.currentTime, ended: false })
       updatePosition()
     },
 
@@ -421,7 +425,7 @@ export const usePodcast = create<PodcastState>((set, get) => {
       if (audio) audio.removeAttribute('src')
       if (objectUrl) URL.revokeObjectURL(objectUrl)
       objectUrl = null
-      set({ episode: null, show: null, duration: 0, status: 'idle', playing: false, time: 0, panelOpen: false, gems: null })
+      set({ episode: null, show: null, duration: 0, status: 'idle', playing: false, ended: false, time: 0, panelOpen: false, gems: null })
       if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) navigator.mediaSession.metadata = null
     },
   }

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c222c89ff5c03bd80491e4e927272c19946e5fcf36da39e0b0e17822b27a3d61
+  content_hash: sha256:71a4261ac2e63573a6240e973221e8c8a3033ca93e787eba65896b7dc7de1779
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,7 +88,7 @@ verification:
 >
 > 1. Describe, calculate, and evaluate approaches to allow for various other items in an actuary’s estimation of [[Reserve|reserves]], including: (C5)
 >    - a. Claims-management expenses (including [[Allocated Loss Adjustment Expense|allocated]] and [[Unallocated Loss Adjustment Expenses ULAE|unallocated loss-adjustment expenses]]) and other costs.
->    - b. [[Latent Claim|Latent claims]] and potential claims features that have not manifested in the reported claims data.
+>    - b. [[Latent Liability|Latent claims]] and potential claims features that have not manifested in the reported claims data.
 >    - c. [[IBNR|Late reported claims]] and potential claims features that have not manifested in the reported claims data.
 > 2. Critique [[Margin for Adverse Deviations|margins for adverse deviations]], including their purpose, how they are set, and the financial consequences of setting them inappropriately. (B5)
 > 3. Calculate estimates of [[Reserve|reserves]] for [[Reinsurance|reinsurance]].
@@ -112,14 +112,14 @@ verification:
 > 6. Generate alternative estimates of [[Reserve|reserves]] and highlight some of the professional issues in resolving them. (D6)
 > 7. Describe the factors an actuary should consider and the typical diagnostics used in assessing the reasonableness of the results of estimates of [[Unpaid Claims|unpaid claims]]. (D2)
 > 8. Critique the reasonableness of changes in the results of [[Reserve|reserves]] over time by describing the factors an actuary should consider. (D5)
-> 9. Analyze current experience to monitor performance and recommend [[Reserve|reserves]] for [[Interim Valuation|interim valuations]]. (D4)
+> 9. Analyze current experience to monitor performance and recommend [[Reserve|reserves]] for interim valuations. (D4)
 > 10. Communicate an estimate of [[Unpaid Claims|unpaid claims]]:
 >     - a. Describe what is meant by a [[Best-Estimate Reserve|best-estimate reserve]]. (B2)
->     - b. Describe the uses, advantages, and disadvantages of estimating [[Reserve Range|ranges]] of [[Reserve|reserves]] using the following approaches: (B2)
+>     - b. Describe the uses, advantages, and disadvantages of estimating [[Range of Indications|ranges]] of [[Reserve|reserves]] using the following approaches: (B2)
 >        - i. Stochastic models.
->        - ii. [[Scenario Testing|Scenario tests]]; and
+>        - ii. [[Scenario Analysis|Scenario tests]]; and
 >        - iii. Use of alternative sets of assumptions.
->     - c. Understand the issues to be considered when communicating [[Reserve Range|ranges]] in estimates of [[Reserve|reserves]] and uncertainties. (D2)
+>     - c. Understand the issues to be considered when communicating [[Range of Indications|ranges]] in estimates of [[Reserve|reserves]] and uncertainties. (D2)
 > 11. Compare and analyze [[Valuation|valuation]] methods in Canada and the United States. (B4)
 
 > [!example]- IFRS 17 financial reporting {25%}
@@ -157,6 +157,7 @@ verification:
 >
 > 1. Describe and calculate [[Key Financial Measures|financial performance]] measures. (C3)
 > 2. Perform financial analysis by product line and total company. (C4)
+>    - *Key concepts:* [[Key Financial Measures]]
 > 3. Apply methods of [[Business Valuation|valuation]] to business and asset [[Mergers and Acquisitions|acquisitions]] and divestitures, including [[Embedded Value|embedded-value]] methodologies. (C3)
 > 4. Explain and apply methods of [[Capital Management|surplus management]] and financial management. (C3)
 > 5. Describe and apply the principle of creation of value from a [[Financial Economics|financial economics]] perspective. (C3)

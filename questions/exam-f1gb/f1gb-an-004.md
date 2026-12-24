@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Beneficiary+Designation
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:171906a7bc15caf119fa526e6eee84999e74ffe464752e22db631cb49c3db026
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-004.md
 ---
 
 A plan member in Ontario dies with \$250,000 of group life insurance. She had named her daughter as beneficiary. Her estate has \$40,000 of other assets and \$90,000 of debts. No one else has agreed to pay the debts.

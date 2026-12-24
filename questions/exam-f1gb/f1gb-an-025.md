@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Workers+Compensation+Insurance
   - Concepts/Claims+Handling
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:fbef201e3395996c510adfc8f2e00b4ada75a5e0d26de3787bee5165da3655fc
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-025.md
 ---
 
 Priya, 40, has worked for three years at a manufacturer in Ontario that employs 35 people. She injured her shoulder at work on 1 March 2026. She earns \$9,000 a month. The group plan's long-term disability benefit is 70% of earnings, reduced by workers' compensation. Suppose that the board pays her \$5,800 a month.

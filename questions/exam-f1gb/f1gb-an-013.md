@@ -9,6 +9,16 @@ bloom: analyze
 wiki_link:
   - Concepts/Life+Insurance+Distribution
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b1f2e8a890cef022b87d30496b1deec74b0d6ff21f6e1a85678e1ce0cf1ae125
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-013.md
 ---
 
 An insurer sells an individual critical illness policy with a level annual premium of \$1,500. It pays agents 80% of the first premium and 5% of each of the next four. In the pricing, 12% of policies lapse in the first year and 6% a year after that. Ignore claims and deaths, and discount at 5%.

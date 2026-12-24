@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ce48f02f944940baf60be39db9fad8083f976802b8de1634625f07792168c777
+  content_hash: sha256:57c75ef7f232417994eaffff963ad8b8b35e13f9a2527170c5eae2402367600a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,14 +40,14 @@ Articles 2389 to 2504 cover insurance. The rules on insurance of persons, which 
 
 A policyholder or participant names a beneficiary in the policy or another writing, which may be a will. The rule most different from the rest of Canada is article 2449. A married or civil-union spouse named in a writing other than a will is an **irrevocable** beneficiary, unless the designation says otherwise. Anyone else is revocable unless the designation says otherwise.
 
-Divorce, or the dissolution of a civil union, ends the designation of the spouse (2459). The full comparison is in [[Beneficiary Designation]].
+Divorce, or the dissolution of a civil union, ends the designation of the spouse (2459). A separation does not, although the court may end the designation or make it revocable when it grants one. The full comparison is in [[Beneficiary Designation]].
 
 > [!example]- Can this participant change her beneficiary? {Example}
 > A participant in Québec named her husband as beneficiary on a group life form, with no other words. They are separated but not divorced. She wants to name her daughter.
 >
 > > [!answer]-
 > > - The form is a writing other than a will, and the beneficiary is a married spouse, so the designation is irrevocable (article 2449).
-> > - Separation is not divorce, so the designation has not lapsed.
+> > - Separation is not divorce, so the designation has not lapsed unless a court said so.
 > > - She needs her husband's consent. After a divorce the designation would fall by itself, and she could name her daughter.
 
 ## Conversion and replacement

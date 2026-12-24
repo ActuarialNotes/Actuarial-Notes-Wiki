@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Beneficiary+Designation
 answer: "1C 2B 3B 4C 5C 6B"
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:556b411c5fe1a4e8db6dc38724c1eca7e8783fbddcde990916d45c0115da021a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-005.md
 ---
 
 Compare Ontario's *Insurance Act*, which follows the uniform life insurance text, with the *Civil Code of Québec*.
@@ -35,7 +45,7 @@ Match each rule on group life insurance to where it applies. An answer may be us
 
 ## Explanation
 
-- **Item 1** is C. Ontario's section 184 and Québec's article 2424 both use two years. Neither rule protects a disability that began within them.
+- **Item 1** is C. Ontario's section 184 and Québec's article 2424 both use two years. Québec's rule doesn't protect a disability that began within them, and Ontario's doesn't apply to disability benefits in a life contract.
 - **Item 2** is B. Article 2449 makes a married or civil-union spouse irrevocable unless the document says otherwise.
 - **Item 3** is B, under article 2459. Ontario's Act has no such rule.
 - **Item 4** is C. In both places, a beneficiary other than a spouse is revocable unless named irrevocably.

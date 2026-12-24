@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Uniform+Life+Insurance+Act
   - Concepts/Beneficiary+Designation
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:0a9f252b3bc8a990099e11f3f11eecb037d0d32de2b9f660823ec1a9f2b4a5a9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-006.md
 ---
 
 You review two disputed death claims under a group life contract in Ontario. Nothing suggests fraud unless stated.

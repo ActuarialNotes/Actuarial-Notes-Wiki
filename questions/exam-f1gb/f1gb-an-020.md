@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Adverse+Selection
   - Concepts/Human+Rights+Legislation
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:607e5595ff255c03cbbe44afdf4dcceca0db03e3d6fd958d8ef137b04d14713b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-020.md
 ---
 
 An insurer plans an individual critical illness product in Ontario. It expects 700 non-smokers with expected claims of \$400 a year each and 300 smokers with expected claims of \$1,200 each. A manager wants a single premium for everyone, "to be fair and keep it simple". Ignore expenses.

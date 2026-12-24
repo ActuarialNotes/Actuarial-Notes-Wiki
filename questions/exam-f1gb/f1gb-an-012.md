@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/CLHIA+Guidelines
 answer: "A, C, E"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:00f0d0ed73881182ec76d0c205c016402537a3d3832c1f6edcfaddea92129a3e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-012.md
 ---
 
 A lender ends its contract of creditor's group insurance with Insurer X and moves to Insurer Y. Both insurers follow the CLHIA's Guideline G7.

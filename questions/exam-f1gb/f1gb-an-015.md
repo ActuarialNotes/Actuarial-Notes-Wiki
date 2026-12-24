@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Dental+Fee+Guide
 answer: "562"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:6d8548317765da73c37b1321a7d295fddc3252d7a833b8f8d44117dfa1760342
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-015.md
 ---
 
 A dentist charges \$1,150 for a crown. The fee guide named in the group contract shows \$980. The plan pays 60% of major services, based on the lesser of the charge and the guide. There is no deductible, and the member is far from the annual maximum. The member has no other plan.

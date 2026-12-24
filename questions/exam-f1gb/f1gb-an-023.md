@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Association+of+Workers'+Compensation+Boards+of+Canada
   - Concepts/Workers+Compensation+Insurance
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:0c012a8c4b2eaced6daf933bec1a3a41616dd92fadd186d6bf5cf46d906ecd3f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-023.md
 ---
 
 An employer has four workers, who earn \$52,000, \$98,000, \$125,000 and \$180,000. It is comparing workers' compensation premiums in Ontario and Manitoba for 2026. The Association of Workers' Compensation Boards of Canada (AWCBC) publishes each board's maximum earnings, which are \$121,700 in Ontario and \$171,500 in Manitoba. Suppose that the employer's rate is \$1.50 per \$100 in both provinces.

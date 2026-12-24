@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Group+Creditor+Insurance
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:50d870d8df0b625872b820dc7e5c35e10d5a96980366c127b27a0b31c8699a0e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-011.md
 ---
 
 A farmer has a line of credit with a limit of \$100,000, which is within the farm's reasonable credit needs. She owes \$62,000. The lender's insurer follows the CLHIA's Guideline G7 on creditor's group insurance.

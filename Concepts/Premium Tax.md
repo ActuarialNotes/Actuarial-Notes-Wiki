@@ -19,7 +19,7 @@ For premiums $G_j$ written in province $j$, the tax is
 
 - $\tau_j$ is the rate in province $j$ for the class of insurance.
 
-For life insurance, the taxable premium is generally net of premiums refunded and of cash dividends paid to policyholders, with no deduction for premiums ceded to reinsurers. Annuity premiums are not taxed. Each province has its own definition of premium.
+For life insurance, the taxable premium is generally net of premiums refunded and of the cash value of dividends credited to policyholders, with no deduction for premiums ceded to reinsurers. Annuity premiums are not taxed. Each province has its own definition of premium.
 
 The Canadian rates for 2026 are:
 

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Long-Term+Care+Insurance
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:53c68380dfed8021482676397d56ab95d99113773f0ab7abf9f87cf3d9c1d712
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-037.md
 ---
 
 A long-term care policy pays the actual cost of care up to \$180 a day, from a pool of \$180 times 1,460 days (four years). The insured has met the benefit trigger and the waiting period. Care at home costs \$120 a day, and the policy has no inflation protection.

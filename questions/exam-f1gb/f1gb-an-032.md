@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/National+Pharmacare
   - Concepts/Provincial+Drug+Plan
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2bbbda2eae1d8a1f8860ba23028fa091761841afc492df05219035140e7990b9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-032.md
 ---
 
 An employer has a group drug plan with members in British Columbia and Ontario. British Columbia has an agreement under the federal *Pharmacare Act*. Suppose that Ontario has none, and that British Columbia's public program now pays in full for the drugs on its list.

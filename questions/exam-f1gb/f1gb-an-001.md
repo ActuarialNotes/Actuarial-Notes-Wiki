@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Group+Insurance
   - Concepts/CLHIA+Guidelines
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:6069d442d76ff7a95e342d1ad9bfaa1d03de502e302f5d36ca4207843714c4cd
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-001.md
 ---
 
 An employer outside Québec moves its group plan from Insurer A to Insurer B. Insurer A's contract ends on 31 March and Insurer B's starts on 1 April. Insurer A's life waiver of premium has a 120-day waiting period and covers disabilities that begin before age 60. Both insurers follow the CLHIA's Guideline G3.

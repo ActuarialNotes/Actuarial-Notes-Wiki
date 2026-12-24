@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Québec+Parental+Insurance+Plan
   - Concepts/Employment+Insurance
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7940340e65d1fd936bc33328c1ac62688097273f51abfe4adf4640a303294509
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-030.md
 ---
 
 An employer tops up maternity benefits to 85% of pay for the first 15 weeks of a leave. Three employees each earn \$1,200 a week, which is below the maximum of every plan:

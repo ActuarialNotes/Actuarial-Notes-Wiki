@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Group+Insurance
 answer: "B"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1703bcdbcc62129f94e4e82cd6ccd57730432c758a2340b92d9f48c25aea988b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-022.md
 ---
 
 An insurer underwrites a new group life and disability plan for an employer with 400 employees. The employer pays the whole premium, and every eligible employee is covered.

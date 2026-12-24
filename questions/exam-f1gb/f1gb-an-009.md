@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Uniform+Health+Insurance+Act
 answer: "B, D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:01f086404d7a41b7ff7cd72e18612c7019365fc83060d2493532231cce81b210
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-009.md
 ---
 
 An insurer is drafting a new group accident and sickness contract for an employer in Ontario.

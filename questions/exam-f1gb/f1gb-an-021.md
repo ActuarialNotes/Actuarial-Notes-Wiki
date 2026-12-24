@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Underwriting+Risk+Classification
 answer: "1C 2A 3B 4E"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9fd8a842ac705b5a79c9808f3e38477759a22332b639d1132332859b8106ae4a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-021.md
 ---
 
 Match each factor used to underwrite individual disability insurance to the main reason for using it. One reason is not used.

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Self-Insurance
 answer: "B, E"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:99e99995767043a4b68f9fda9862967eff28915b3cae6d481663cc8a21ae734e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-029.md
 ---
 
 An employer with 60 employees insures its own drug plan. An outside administrator pays the claims. Privacy law based on the principles in Schedule 1 of the federal *Personal Information Protection and Electronic Documents Act* applies to both.

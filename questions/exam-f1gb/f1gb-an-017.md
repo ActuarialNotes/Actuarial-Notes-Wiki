@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Preferred+Provider+Network
   - Concepts/Pharmacy+Benefit
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b43f03b6a9b5ff770191a09ca23c07bb1bf366a06a063404828fcf8680397178
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-017.md
 ---
 
 A group drug plan reimburses 80% of \$3,000,000 of prescriptions a year. A pharmacy network offers 10% off the cost of drugs. The plan would reimburse 85% for prescriptions filled in the network and still 80% elsewhere. The sponsor expects 40% of prescriptions, by cost, to move to the network.

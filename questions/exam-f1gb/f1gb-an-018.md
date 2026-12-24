@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Health+Insurance+Plans
 answer: "E"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b327f4cd66f9fb028b26abd04066223da3849df6403426bfb9e045e06621a26d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-018.md
 ---
 
 A U.S. employer compares two networks for its PPO plan. For the same services in its area, each network's list prices are measured against an average price of 1.00.

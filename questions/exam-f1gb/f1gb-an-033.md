@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/National+Pharmacare
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:fee0c27dcbb20881483c875a0436f0611e961c75940d19a50158a9caa5f83d2c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-033.md
 ---
 
 Which statement describes the federal *Pharmacare Act* of 2024?

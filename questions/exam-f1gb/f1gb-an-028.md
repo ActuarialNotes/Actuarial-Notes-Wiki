@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Privacy+Law
   - Concepts/Disability+Management
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ddcb5c68f014012ac3e1e8e1e46afe58aec9b0137ccbcd19249e8fa6c303a2b8
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-028.md
 ---
 
 Marc, an accountant, claims long-term disability benefits after four months away with depression. His doctor's form says "unable to work" and gives no more detail. He signed a consent for the insurer to collect the medical information it needs to decide the claim. In the same week:

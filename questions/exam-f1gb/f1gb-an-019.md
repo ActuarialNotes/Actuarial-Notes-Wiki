@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Stakeholder
   - Concepts/Preferred+Provider+Network
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3f772c303ba3b1a6bdace41d9ad5e01b447dfc0e28b446d93915bf1c87435768
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-019.md
 ---
 
 Three countries pay for hospital care in different ways:

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Court+Case
   - Concepts/Human+Rights+Legislation
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f34996ecbd7514078abfc6017b49a2b68b87d31a6a10e5126a3a7ab02378e792
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-034.md
 ---
 
 In *Brooks v. Canada Safeway Ltd.* (1989), an employer's accident and sickness plan paid weekly benefits for up to 26 weeks. It excluded pregnant employees for 17 weeks around the birth, whatever the reason they could not work.

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Exclusion
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:02f284676bc33993aec4a92313e8ab3349f0c364f98e241fe654e2fbcad74db7
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-035.md
 ---
 
 A long-term disability plan doesn't pay for a disability that begins in the first 12 months of a member's cover, if it comes from a condition treated in the 3 months before cover began.

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Dental+Fee+Guide
   - Concepts/Dental+Benefit
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2f3bf5a928b80780b36af241144a2703a49ae82d9df87c2cff094fb5ac8f2c13
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-014.md
 ---
 
 An employer's dental plan pays 80% of the fees in the current guide and has claims of \$520,000 a year. The guide rose 4% this year and is expected to rise 3.5% next year. Assume that every dentist charges the current guide and that members' use of services doesn't change. The employer is considering a move to a guide that lags by one year.

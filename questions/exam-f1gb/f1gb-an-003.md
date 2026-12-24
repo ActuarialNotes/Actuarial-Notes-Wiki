@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Beneficiary+Designation
   - Concepts/Civil+Code+of+Québec
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7cc92de6c91a04fb999738a670613844918979fefa4e2f36df94f3839c081283
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-003.md
 ---
 
 A company has employees in Ontario and Québec under one group life contract. In 2018, two members each completed the plan's form by writing only the name of a spouse as beneficiary:
@@ -27,7 +37,7 @@ Each man is now separated but not divorced, and wants to name his brother instea
 
 **Omar can.** Ontario's *Insurance Act* lets an insured change a designation by a declaration at any time. The exception is a beneficiary who was named irrevocably, and Omar's form does not say so.
 
-**Luc can't.** Under article 2449 of the *Civil Code of Québec*, a married or civil-union spouse named in a writing other than a will is an irrevocable beneficiary unless the document says otherwise. The form is silent, so he needs his wife's consent. Separation doesn't end the marriage.
+**Luc can't.** Under article 2449 of the *Civil Code of Québec*, a married or civil-union spouse named in a writing other than a will is an irrevocable beneficiary unless the document says otherwise. The form is silent, so he needs his wife's consent. Separation doesn't end the marriage or the designation, although a court that grants a separation from bed and board may do so.
 
 ## Part b (2 points)
 

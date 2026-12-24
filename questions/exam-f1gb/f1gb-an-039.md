@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Group+Insurance
   - Concepts/CLHIA+Guidelines
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:fd0f5593ced89afe15c44825d746c7685387e7819249ce328b3969a9b659fcaa
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-039.md
 ---
 
 Three members, all aged 50, leave their employers' group life plans on the same day. Each loses \$320,000 of insurance and applies within two weeks for an individual policy.

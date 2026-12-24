@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Group+Creditor+Insurance
   - Concepts/Life+Insurance+Distribution
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:62faf50ae67994faa31c3a782738e2089577ab4a503dcca2f41735f4b62c10d3
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-010.md
 ---
 
 A bank offers creditor's group life insurance with its mortgages. Branch staff enrol borrowers, who pay the premium. The premium is \$0.35 a month for each \$1,000 of the first balance and stays level.

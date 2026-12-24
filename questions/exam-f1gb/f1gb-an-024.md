@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Association+of+Workers'+Compensation+Boards+of+Canada
 answer: "A, C"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:c4131ee49c08ab612b762ce297fd7257e64521b7245e3c8eaf304328b3d56a37
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-024.md
 ---
 
 Which of the following does the Association of Workers' Compensation Boards of Canada (AWCBC) do?

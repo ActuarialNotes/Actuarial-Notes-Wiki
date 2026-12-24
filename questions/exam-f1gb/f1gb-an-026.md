@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Association+of+Workers'+Compensation+Boards+of+Canada
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:912bc8a79868a37a61e3ffb6a2dfc18e4cbb76d13eba0e8cc172242eb6ff6216
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-026.md
 ---
 
 A worker who lives in Manitoba and works for an Ontario employer is injured while driving a truck through Saskatchewan. More than one workers' compensation board could be involved.

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Uniform+Health+Insurance+Act
   - Concepts/Disability+Income+Insurance
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4a83d26f64e046f94bb5f58ca2a6da21e1ac8864ce6927ab85273357b739b46a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-007.md
 ---
 
 An Ontario employer's group accident and sickness contract ends on 30 September. It is replaced by another insurer's contract on 1 October. The old contract pays long-term disability benefits for at most 24 months. Neither contract changes the rules of Ontario's *Insurance Act*.

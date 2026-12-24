@@ -9,6 +9,16 @@ bloom: evaluate
 wiki_link:
   - Concepts/Disability+Management
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ff5542474ea701f397decb78048265d6d330f5b7f002f835055201ef1487e98f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-027.md
 ---
 
 A self-insured short-term disability plan has 140 claims a year. The average claim lasts 3 months and pays \$2,800 a month. A provider offers a disability management program for \$90,000 a year and says that it will shorten the average claim by 12%.

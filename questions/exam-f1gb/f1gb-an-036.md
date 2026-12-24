@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Health+Care+Spending+Account
 answer: "B"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:545bf4e8585e82afe4c37b99d422b0d490b942c3c42909b4256cb3493bd2db1e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-036.md
 ---
 
 An employer credits each member's health care spending account with \$600 on 1 January. Credits not used in a year are carried forward for one more year and are then lost. The oldest credits are used first. A new member claims \$150 in year 1, \$700 in year 2 and \$200 in year 3.

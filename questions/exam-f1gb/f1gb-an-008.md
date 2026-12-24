@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Claims+Handling
 answer: "1C 2A 3B 4D 5E"
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:94ad002ff6b1a8a61903a76bc332fe36ef46666aa3d4f657039f6fbc92920bd0
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-008.md
 ---
 
 Match each step in a health or disability claim to the time that applies.

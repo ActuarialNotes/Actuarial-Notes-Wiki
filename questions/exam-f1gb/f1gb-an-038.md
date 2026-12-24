@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Insurance+Companies+Act
   - Concepts/Appointed+Actuary
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:22878571420fa9bb93bbc9f0c4c09da4fe176feeb65129c6a7e87d39271717a8
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-038.md
 ---
 
 The Appointed Actuary of a federally regulated life insurer reports in writing to the chief executive officer (CEO) that group disability reserves are far too low, and that this could seriously harm the company's finances. The CEO files the report and takes no action. A month later, the CEO tells the actuary that she is dismissed and offers the position to a colleague, Tom, who accepts the same day.

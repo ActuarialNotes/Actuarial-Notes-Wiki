@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Québec+Parental+Insurance+Plan
 answer: "61.1"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e2c6cdb09dd811d0902f134ee2f35764297ef1893f9cecb0ed5fcf01e42e2771
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1gb/f1gb-an-031.md
 ---
 
 A father in Québec earns \$118,000 a year. In 2026 he receives a paternity benefit under the basic plan of the Québec Parental Insurance Plan, at 70% of insurable earnings. The maximum insurable earnings for 2026 are \$103,000.

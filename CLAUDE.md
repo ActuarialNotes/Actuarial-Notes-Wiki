@@ -1829,7 +1829,7 @@ Other important `lib/` modules:
   (`data-press="none"` for a board), and a sheet let go keeps its speed (`settleMs`,
   `coastHeight`, `rubberBand` in `sheetDrag.ts`). Use these before writing a new animation.
 - `spotlight.ts` — **Spotlight** (2026-12-19): on a concept's page and in the reader, one block
-  at full contrast and the rest dimmed (Gentle, Medium or Strong — `--spotlight-dim`), from the
+  at full contrast and the rest dimmed (Gentle, Medium or Strong, the default — `--spotlight-dim`), from the
   rows under Listen in the concept's More menu (`components/learn/SpotlightRows.tsx`); off by
   default, kept in the browser. The block in focus is the first whose top shows under the page's
   top edge (the header, or a pinned section heading), with 12px of grace; a clicked or tapped

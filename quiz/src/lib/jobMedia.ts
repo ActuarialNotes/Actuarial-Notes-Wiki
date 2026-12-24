@@ -9,11 +9,12 @@
 //   the city's Wikipedia article, freely licensed on Wikimedia Commons, credited
 //   with its author and licence. A city with no photo there shows none.
 // - Logos: `public/job-logos/`, each the employer's own site icon (its
-//   apple-touch-icon or favicon), keyed by the board the posting was read from
-//   (api/_jobs/sources.js). A recruiter's posting names no employer, so it
-//   carries the recruiter's logo.
+//   apple-touch-icon or favicon), written by `scripts/job_logos.py` and keyed by
+//   the source the posting was read from, or its board (api/_jobs/sources.js).
+//   A recruiter's posting names no employer, so it carries the recruiter's logo.
 
 import data from '@/data/jobCityPhotos.json'
+import logoKeys from '@/data/jobLogos.json'
 import type { JobPosting } from './jobs'
 
 export interface JobCityPhoto {
@@ -40,33 +41,12 @@ export function photoCredit(photo: Pick<JobCityPhoto, 'artist' | 'license'>): st
   return `Photo${photo.artist ? `: ${photo.artist}` : ''}, ${photo.license}`
 }
 
-const LOGO = '/job-logos'
-
-/** Each board's logo, by the board's id in api/_jobs/sources.js (`gh:<board>:`, `ashby:<board>:`). */
-export const BOARD_LOGOS: Readonly<Record<string, string>> = {
-  oscar: `${LOGO}/oscar.png`,
-  ethoslife: `${LOGO}/ethos.png`,
-  pieinsurance: `${LOGO}/pie.png`,
-  cloverhealth: `${LOGO}/clover.png`,
-  coalition: `${LOGO}/coalition.png`,
-  lemonade: `${LOGO}/lemonade.png`,
-  akur8: `${LOGO}/akur8.png`,
-  kin: `${LOGO}/kin.png`,
-  steadily: `${LOGO}/steadily.png`,
-  openly: `${LOGO}/openly.png`,
-  ladder: `${LOGO}/ladder.png`,
-  bestow: `${LOGO}/bestow.png`,
-  shepherd: `${LOGO}/shepherd.png`,
-}
-
-/** A recruiter's logo, by its source id: its postings name no employer. */
-export const SOURCE_LOGOS: Readonly<Record<string, string>> = {
-  dwsimpson: `${LOGO}/dwsimpson.png`,
-}
+/** The sources and boards with a logo in `public/job-logos/`, by the id each has in api/_jobs/sources.js. */
+export const LOGO_KEYS: ReadonlySet<string> = new Set(logoKeys)
 
 /** The board a posting was read from, out of its id ("gh:oscar:123" → "oscar"), or null. */
 export function postingBoard(id: string): string | null {
-  const m = id.match(/^(?:gh|ashby):([^:]+):/)
+  const m = id.match(/^(?:gh|ashby|lever):([^:]+):/)
   return m ? m[1] : null
 }
 
@@ -78,7 +58,6 @@ export function monogram(name: string): string {
 
 /** The mark beside a posting: its employer's logo, or its recruiter's, with a monogram to fall back on. */
 export function postingLogo(job: Pick<JobPosting, 'id' | 'source'>, from: string): { name: string; short: string; logo?: string } {
-  const board = postingBoard(job.id)
-  const logo = (board && BOARD_LOGOS[board]) || SOURCE_LOGOS[job.source]
-  return { name: from, short: monogram(from), logo }
+  const key = postingBoard(job.id) ?? job.source
+  return { name: from, short: monogram(from), logo: LOGO_KEYS.has(key) ? `/job-logos/${key}.png` : undefined }
 }

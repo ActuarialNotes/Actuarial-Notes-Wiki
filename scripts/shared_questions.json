@@ -5068,12 +5068,6 @@
      "Guaranteed Minimum Death Benefit"
     ]
    },
-   "atpa-an-009": {
-    "objective": "Data",
-    "concepts": [
-     "Data Quality"
-    ]
-   },
    "cas6c-2013f-q34": {
     "objective": "Regulations and applicable standards",
     "concepts": [
@@ -5081,16 +5075,11 @@
      "OSFI"
     ]
    },
-   "cas6c-2015s-q32": {
-    "objective": "Regulations and applicable standards",
-    "concepts": [
-     "Insurance Companies Act"
-    ]
-   },
-   "cfe101-erm-2022s-q2": {
+   "cfe101-erm-2022f-q4": {
     "objective": "Principles of valuation – advanced topics",
     "concepts": [
-     "Scenario Analysis"
+     "Scenario Analysis",
+     "Correlation"
     ]
    },
    "cfe201-2026mar-q2": {
@@ -5121,16 +5110,10 @@
      "Credit for Reinsurance"
     ]
    },
-   "discda-an-022": {
-    "objective": "Data",
+   "f1gb-an-038": {
+    "objective": "Regulations and applicable standards",
     "concepts": [
-     "Data Validation"
-    ]
-   },
-   "f2pc-an-001": {
-    "objective": "Principles of valuation – advanced topics",
-    "concepts": [
-     "Best-Estimate Reserve"
+     "Insurance Companies Act"
     ]
    },
    "gh201c-an-005": {
@@ -5198,7 +5181,8 @@
    "ila201i-an-008": {
     "objective": "Financial management",
     "concepts": [
-     "Financial Economics"
+     "Financial Economics",
+     "Correlation"
     ]
    },
    "ila201i-an-009": {
@@ -5294,18 +5278,6 @@
      "Hedging",
      "Guaranteed Minimum Death Benefit"
     ]
-   },
-   "masi-an-139": {
-    "objective": "Principles of valuation – advanced topics",
-    "concepts": [
-     "Correlation"
-    ]
-   },
-   "masi-an-140": {
-    "objective": "Principles of valuation – advanced topics",
-    "concepts": [
-     "Correlation"
-    ]
    }
   },
   "Exam F1GB": {
@@ -5321,12 +5293,6 @@
      "Insurance Legislation"
     ]
    },
-   "cas6c-2015s-q16": {
-    "objective": "Public and other benefit programs",
-    "concepts": [
-     "Public Auto Insurance"
-    ]
-   },
    "cas6c-2016f-q11": {
     "objective": "Public and other benefit programs",
     "concepts": [
@@ -5334,17 +5300,16 @@
      "Social Insurance"
     ]
    },
-   "cas6c-2016s-q1": {
-    "objective": "Insurance company law and regulation",
-    "concepts": [
-     "Insurance Legislation",
-     "Insurance Companies Act"
-    ]
-   },
    "cas6c-2016s-q4": {
     "objective": "Insurance company law and regulation",
     "concepts": [
      "OSFI"
+    ]
+   },
+   "cas6c-2017f-q1": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Insurance Legislation"
     ]
    },
    "cas6c-2017f-q11": {
@@ -5360,23 +5325,11 @@
      "Canada Pension Plan"
     ]
    },
-   "cas6c-2018f-q1": {
-    "objective": "Public and other benefit programs",
+   "cas6c-2018f-q2": {
+    "objective": "Insurance company law and regulation",
     "concepts": [
      "Insurance Legislation",
-     "Public Auto Insurance"
-    ]
-   },
-   "cas6c-2019f-q4": {
-    "objective": "Public and other benefit programs",
-    "concepts": [
-     "Public Auto Insurance"
-    ]
-   },
-   "cp321-2025nov-q1": {
-    "objective": "Product design",
-    "concepts": [
-     "Critical Illness Insurance"
+     "Insurance Companies Act"
     ]
    },
    "cp321-an-025": {
@@ -5384,6 +5337,12 @@
     "concepts": [
      "Critical Illness Insurance",
      "Adverse Selection"
+    ]
+   },
+   "cp321-ghdp-2024s-q2ab": {
+    "objective": "Product design",
+    "concepts": [
+     "Critical Illness Insurance"
     ]
    },
    "cp341-2026mar-q3": {
@@ -5419,15 +5378,14 @@
      "Adverse Selection"
     ]
    },
-   "gh101-ghdpc-2020f-q3": {
-    "objective": "Principal terms",
+   "gh101-ghdpc-2021s-q5a": {
+    "objective": "Product design",
     "concepts": [
-     "Employee Benefit Plan",
-     "Health Insurance Plans"
+     "Employee Benefit Plan"
     ]
    },
    "gh101-ghrm-2024f-q4": {
-    "objective": "Principal terms",
+    "objective": "Product design",
     "concepts": [
      "Employee Benefit Plan"
     ]
@@ -5476,18 +5434,6 @@
     "objective": "Product design",
     "concepts": [
      "Drug Substitution"
-    ]
-   },
-   "gh201c-an-005": {
-    "objective": "Principal terms",
-    "concepts": [
-     "Stakeholder"
-    ]
-   },
-   "gh201c-an-006": {
-    "objective": "Principal terms",
-    "concepts": [
-     "Stakeholder"
     ]
    },
    "gh201c-an-009": {
@@ -5626,7 +5572,7 @@
      "Medicare"
     ]
    },
-   "gh201u-2026mar-q6": {
+   "gh201u-ghfvc-2021f-q1": {
     "objective": "The U.S. healthcare model",
     "concepts": [
      "Medicare"
@@ -5637,12 +5583,6 @@
     "concepts": [
      "Medicaid",
      "Affordable Care Act"
-    ]
-   },
-   "ila101-ilalpm-2022s-q4": {
-    "objective": "Insurance company law and regulation",
-    "concepts": [
-     "Life Insurance Distribution"
     ]
    }
   }

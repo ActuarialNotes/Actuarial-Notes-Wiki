@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/LICAT
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:95fc31d1f339b07c594ab4244348f6e3546f1b657711bda20b67415433a79a11
-  sources: []
-  open_findings: 0
+  sources:
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 2, section 2.1.1 (contractual service margins added to Tier 1), sha256:df03bcf3ac581595dce86499ca26d62ebb68b9527aeeae915d1eedff72658c41 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-2-available-capital"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 10, sections 10.1.2 and 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-035.md
 ---

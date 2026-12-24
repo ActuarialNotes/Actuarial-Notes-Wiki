@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/LICAT
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:ef2cd882145619fd609da5fb57b84f37ef9b42e417132f9a50df42b0a7f681bb
-  sources: []
+  sources:
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 3, sections 3.1.2-3.1.4, sha256:4f678048d67f50eb46a8772182e23b6319c072a583fc15da55667f904d9e34f8 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-3-credit-risk-balance-sheet-items"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 5, sections 5.1 and 5.2.1, sha256:cd285f2447a0334247b364bb2b17ef305fb4967535017ef63369f5988b7d691e — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-5-market-risk"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-036.md

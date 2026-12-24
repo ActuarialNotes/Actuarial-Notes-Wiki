@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Policy+Illustration
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:0f72fe164f7aba0b35a12441ffef81fbe570ff0f40dbecb0d473c9bb12cd8de4
-  sources: []
+  sources:
+    - "CLHIA, Guideline G6: Illustrations, sections 3, 7-9, 11, 13, 14, 16 and 17 (whole document read), sha256:78722ba7f5e72173feb5045df939eb5a9b0497e379619d93018f167122a35a94 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G6.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-034.md

@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Contractual+Service+Margin
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:87096518c347d5a07fa1e9ed59759fa6aac5637dfd2868f2b6c4960f5cf2946b
-  sources: []
-  open_findings: 0
+  sources:
+    - "IFRS 17 Insurance Contracts as adopted by Commission Regulation (EU) 2021/2036, paragraphs 44, 80, 82, 101 and 104, sha256:c3fd00c0bff726d1886fffc0404815217cba23a84d155d681cfbf9fa631ec315 — https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R2036"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 2, section 2.1.1 (contractual service margins added to Tier 1), sha256:df03bcf3ac581595dce86499ca26d62ebb68b9527aeeae915d1eedff72658c41 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-2-available-capital"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-039.md
 ---

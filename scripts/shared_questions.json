@@ -4672,12 +4672,6 @@
      "No-Lapse Guarantee"
     ]
    },
-   "cas6i-an-002": {
-    "objective": "Actuarial requirements of product implementation and monitoring",
-    "concepts": [
-     "Policy Form Regulation"
-    ]
-   },
    "cfe101-erm-2021f-q6": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
@@ -4736,12 +4730,6 @@
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
      "Dynamic Policyholder Behavior"
-    ]
-   },
-   "f1gb-an-006": {
-    "objective": "Actuarial requirements of product implementation and monitoring",
-    "concepts": [
-     "Policy Form Regulation"
     ]
    },
    "f1ila-an-008": {
@@ -4836,12 +4824,6 @@
      "Annuity Contract",
      "Hedging",
      "Embedded Option"
-    ]
-   },
-   "ila101-2025nov-q6": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Investment Strategy"
     ]
    },
    "ila101-2026jul-q4": {
@@ -5080,13 +5062,6 @@
     "concepts": [
      "Scenario Analysis",
      "Correlation"
-    ]
-   },
-   "cfe201-2026mar-q2": {
-    "objective": "Financial management",
-    "concepts": [
-     "Key Financial Measures",
-     "Financial Statements"
     ]
    },
    "cfe201-cfefd-2024f-q6": {

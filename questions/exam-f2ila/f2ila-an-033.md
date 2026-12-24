@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Policy+Form+Regulation
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
   content_hash: sha256:c0aaaae95c3179969d2980e41e25e8ffa041bec0bf932b4bbb31e61c960e4f8b
-  sources: []
+  sources:
+    - "Ontario Insurance Act, R.S.O. 1990, c. I.8, ss. 117, 172 and 186, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/f2ila-an-033.md

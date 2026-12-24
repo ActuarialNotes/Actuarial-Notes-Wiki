@@ -30,8 +30,7 @@ import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { INK_MENU_VALUE, inkChevron, inkChip, inkMenuItem } from '@/components/ui/ink'
-import { CheckMark, CompletionCornerBadge } from '@/components/CheckMark'
-import { ExamLogo } from '@/components/ExamLogo'
+import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { SellerLogo } from '@/components/store/SellerLogo'
@@ -48,7 +47,6 @@ import { useCopyCountry } from '@/hooks/useCopyCountry'
 import { useSavedJobs, useSavedJobsSync } from '@/hooks/useSavedJobs'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { copyCountry, countryFlag } from '@/lib/copyPlaces'
-import { compareExams } from '@/lib/examColors'
 import { examPageIdFromFile } from '@/lib/examMenu'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -798,27 +796,6 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
   )
 }
 
-/** Where the filter came from: the reader's exams as their logos, the passed ones ticked. */
-function SetFromExams({ exams }: { exams: ReaderExams }) {
-  // A posting's exam id is the progress key, less the CAS- of a numbered exam.
-  const keys = (ids: ReadonlySet<string>) => [...ids].map(id => (/^\d$/.test(id) ? `CAS-${id}` : id)).sort(compareExams)
-  return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-1" data-testid="jobs-auto">
-      <span className="sr-only">{suggestionLine(exams)}</span>
-      <span className="text-sm font-medium" aria-hidden>Set from your exams</span>
-      <span className="flex flex-wrap items-center gap-x-3 gap-y-3" aria-hidden>
-        {keys(exams.passed).map(k => (
-          <span key={k} className="relative inline-flex" data-passed>
-            <ExamLogo examKey={k} size="sm" />
-            <CompletionCornerBadge size="sm" label="Passed" className="-right-2 -top-2.5" />
-          </span>
-        ))}
-        {keys(exams.studying).map(k => <ExamLogo key={k} examKey={k} size="sm" />)}
-      </span>
-    </div>
-  )
-}
-
 const TAB_LABEL: Readonly<Record<JobTab, string>> = { all: 'All', saved: 'Saved', applied: 'Applied' }
 
 export default function Jobs() {
@@ -1131,7 +1108,6 @@ export default function Jobs() {
                 </button>
               </div>
             )}
-            {auto && filtered && !hqTab && <SetFromExams exams={exams} />}
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Which list">
                 {(['all', 'saved', 'applied'] as const).map(tab => (

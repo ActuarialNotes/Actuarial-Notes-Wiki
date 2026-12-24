@@ -2,15 +2,17 @@
 syllabus:
   source_url: "https://www.soa.org/globalassets/assets/files/edu/2023/fap-intro-objectives.pdf"
   sitting: ""
-  source_sha256: 306c2b0bc1883a2c225fc26ab84a3e3db40c18a92e4b763c15e0b5087dcd1224
-  extracted_at: 2026-10-17
+  source_sha256: 6f3f0072d6591e64044f885ffe6a670b62ff4f1b1749b4e85e22ef3eef5422a7
+  extracted_at: 2026-12-23
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f8ac812f981406f3fa9aef018d13ed5ef420c189dcc0c2c3ba5c3ba9001dea59
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f279d640c228e5cfed3eabc6d41ed701349baac10989286640ed072185a6bfab
+  sources:
+    - "SOA, Fundamentals of Actuarial Practice Module Introduction and Objectives, PDF pp.1-13, sha256:6f3f0072d6591e64044f885ffe6a670b62ff4f1b1749b4e85e22ef3eef5422a7 — https://www.soa.org/globalassets/assets/files/edu/2023/fap-intro-objectives.pdf"
+    - "SOA, FAP Books (registrants as of 11/3/2026 or after), sha256:b39d7f960ce2aced4b042b704a7bbf262f8fd9d61c8ba33375d2ada86724aa30 — https://www.soa.org/globalassets/assets/files/edu/edu-fap-booklist.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/FAP (SOA).md
@@ -27,15 +29,15 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 >
 > **FAP Objectives**
 >
-> - Introducing you to financial security systems, common actuarial techniques, and practical experiences.
+> - Introducing financial security systems, common actuarial techniques, and practical experiences
 > - Describing actuarial practices, principles, approaches, methods, commonalities, problems, and solutions.
-> - Explaining actuarial practices across the traditional areas of practice:
+> - Explaining actuarial practices across traditional, non-traditional, and emerging areas of practice:
 >     - Life insurance
 >     - Property and casualty insurance
 >     - Health insurance
 >     - Retirement benefits
-> - Explaining actuarial practices as applied directly on behalf of financial security system providers or as a consultant to those providers.
-> - Preparing you to apply actuarial skills in nontraditional and emerging areas of practice.
+>     - Finance and investments
+> - Giving illustrations of actuarial practices that are applicable to financial security system providers or as a consultant to those providers
 > - Providing context for the specific mathematical and technical skills tested in the Preliminary Education examinations, some of which you may have already taken, others of which you might be studying for now:
 >     - Probability
 >     - Financial Mathematics
@@ -45,22 +47,22 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 >     - Short-Term Actuarial Mathematics
 >     - Statistics for Risk Modeling
 >     - Predictive Analytics
-> - Helping you prepare for your professional role as an Associate of the Society of Actuaries (ASA).
+> - Helping you prepare for your professional role as an Associate of the Society of Actuaries (ASA) with understanding professionalism and Actuarial Standards of Practice.
 >
 > Each of these modules contains an End-of-Module Test and an Interactive Scenario. There are also four End-of-Module Assessments and one comprehensive Final Assessment.
 
 ## Learning Objectives
 
-> [!example]- FAP Risk in Actuarial Problems
+> [!example]- Risk in Actuarial Problems
 > During your [[Risk]] in Actuarial Problems study, you will be exposed to typical actuarial problems and the processes used by actuaries to fully define problems. You will learn that problems revolve around [[Risk|risk]] and that [[Risk Identification|identifying risks]] to be managed—i.e., looking below the surface—will help you to better define the real problem. You will learn how effective identification, analysis, and prioritization of various [[Risk|risks]] leads to a clearer definition of the problem and, ultimately, better solutions.
 >
 > **Section 1: Module Overview**
 >
-> 1. Explain [[Problem Definition|Define the Problem]] within the context of the [[Actuarial Control Cycle|Control Cycle]].
-> 2. Explain the significance of identifying and defining the real problem and its associated [[Risk|risks]].
-> 3. Describe [[Risk|risks]] that actuaries manage within a [[Financial Security System|financial security system]].
-> 4. Describe [[Risk Management|risk management]] for [[Financial Security System|financial security systems]] from a global perspective.
-> 5. Identify commonalities among problems in existing [[Actuarial Practice Areas|areas of actuarial practice]].
+> 1. Explain [[Problem Definition|Define the Problem]] within the context of the [[Actuarial Control Cycle|Control Cycle]]
+> 2. Explain the significance of identifying and defining the real problem and its associated [[Risk|risks]]
+> 3. Describe [[Risk|risks]] that actuaries manage within a [[Financial Security System|financial security system]]
+> 4. Describe [[Risk Management|risk management]] for [[Financial Security System|financial security systems]] from a global perspective
+> 5. Identify commonalities among problems in existing [[Actuarial Practice Areas|areas of actuarial practice]]
 >
 > **Section 2: Why Define the Problem**
 >
@@ -180,7 +182,7 @@ FAP encompasses real-world applications and uses examples to demonstrate actuari
 > 23. Go back and forth between the Define the Model and Build the Model stages.
 
 > [!example]- Selection of Initial Assumptions
-> From your studies, you have learned quite a bit about [[Actuarial Assumptions|assumptions]]. The definition of an assumption is “any non-factual, non-verifiable item that the actuary relies on in a model.” Assumptions may involve filling in a missing piece of data, projecting a future expectation, or hypothesizing about the relationship between two variables. The major types of assumptions are economic, demographic, and experience-based. Assumptions are important to actuaries and their [[Stakeholder|stakeholders]]. How does an actuary select assumptions? What is the set of assumptions that are material to the business problem, solution, and model? What constraints or other determinants should be considered when selecting them? What methods and tools are available to actuaries when they need to quantify assumptions? These are the questions that will be answered in this module.
+> From your studies, you have learned quite a bit about [[Actuarial Assumptions|assumptions]]. The definition of an assumption is “any nonfactual, non-verifiable item that the actuary relies on in a model.” Assumptions may involve filling in a missing piece of data, projecting a future expectation, or hypothesizing about the relationship between two variables. The major types of assumptions are economic, demographic, and experience-based. Assumptions are important to actuaries and their [[Stakeholder|stakeholders]]. How does an actuary select assumptions? What is the set of assumptions that are material to the business problem, solution, and model? What constraints or other determinants should be considered when selecting them? What methods and tools are available to actuaries when they need to quantify assumptions? These are the questions that will be answered in this module.
 >
 > **Section 1: Module Overview**
 >

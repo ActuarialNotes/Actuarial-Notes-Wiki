@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3a8530d6ecdf6da318fab0475e7891e4b45ddf944d96db87820c82735b2ee818
+  content_hash: sha256:e4cf1ddd87640e19b4225f47bd7c1f19d6578f5a8a4c2b3c91b87fbc5afa3331
   sources: []
   open_findings: 0
   open_critical: 0
@@ -53,7 +53,7 @@ verification:
 > [!example]- Perils and hazards
 >
 > 1. Define “[[Peril|peril]].”
-> 2. Explain the scope of [[Property Insurance|property insurance]] including key concepts such as [[Fortuitous Event|fortuitous event]] and perils and risk.
+> 2. Explain the scope of [[Property Insurance|property insurance]] including key concepts such as [[Fortuitous Event|fortuitous event]] and [[Peril|perils]] and risk.
 > 3. Identify and describe the [[Named Peril|named perils]] in [[IBC Habitational Forms|Insurance Bureau of Canada Habitational Forms]]: discussion.
 > 4. Identify and describe [[Non-Standard Peril|non-standard perils]].
 > 5. Describe and provide examples of [[Hazard|hazards]].

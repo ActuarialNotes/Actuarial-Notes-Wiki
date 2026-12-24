@@ -1,17 +1,17 @@
 ---
 syllabus:
-  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
-  sitting: "OCTOBER 2026"
-  source_sha256: 6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba
-  extracted_at: 2026-10-05
+  source_url: "https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf"
+  sitting: "APRIL 2027"
+  source_sha256: 6bf19972c707a7496deb95c5beaf5f1aa45c1f3eff506c511ac948bcdd50adba
+  extracted_at: 2026-12-23
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ac5f0b9adca62e1880259eb0fd0c0d700d4df2fd775769c39a0ea99964338eb8
+  content_hash: sha256:30783ed873b16f2e471ecba914a97ef5317b37e43178ca9b3d38f682a211bde8
   sources:
-    - "SOA, OCTOBER 2026 syllabus PDF for ASTAM, all pages, sha256:6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba — https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
+    - "SOA, Exam ASTAM syllabus, Spring 2027, PDF pp.1-6, sha256:6bf19972c707a7496deb95c5beaf5f1aa45c1f3eff506c511ac948bcdd50adba — https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam ASTAM (SOA).md

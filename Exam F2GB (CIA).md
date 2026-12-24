@@ -2,14 +2,14 @@
 syllabus:
   source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015"
   sitting: ""
-  source_sha256: 9da8271fdd48491e46fcc1e9c4482e7e747a8c16ea2b8d4814ff0979968316de
-  extracted_at: 2026-10-19
+  source_sha256: bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634
+  extracted_at: 2026-12-23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8bcdb3c0c5aaa6abb1a84dda94d865627483137a85e8d350356aadefd7c4af65
+  content_hash: sha256:73b5f8e2cd3c5ffc8b834a236fd5c470c2d85df8189fb7f0923845077a6225d3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -127,5 +127,5 @@ verification:
 ## Source Material
 > [!answer]- Source Material
 >
-> - [[FCIA Syllabus – Group benefits track (CIA - 2024)]]
+> - [[FCIA Syllabus – Group benefits track (CIA - 2026)]]
 >      - Exam F2GB (pp. 8–10)

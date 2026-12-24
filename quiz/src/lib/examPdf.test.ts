@@ -252,7 +252,7 @@ describe('the syllabus catalogue', () => {
   it('has nothing for an exam whose syllabus hasn’t been located', () => {
     // Absent beats guessed: the page then shows no button at all, where an
     // extrapolated URL is a 404 the candidate finds for themselves.
-    expect(getSyllabusPdfLink('6u-1')).toBeNull()
+    expect(getSyllabusPdfLink('exam-6z')).toBeNull()
     expect(getSyllabusPdfLink('not-an-exam')).toBeNull()
   })
 

@@ -589,6 +589,45 @@ re-found, before another page changes shape. Then, when asked, the other exams' 
 rule 13. The 14 broken pages each need a full write and a first full fact check, the most expensive
 per page. Exams 7 and 9's pages are long and carry the most quotes (*Retrospective Rating* 33
 distinct sentences, *Expense Provisions* 32), so they are converted last.
+### 3.3b Writing the missing concept pages (C23)
+
+Asked for by the maintainer on 23 Dec 2026: content for every exam that lacks it, the study guides
+fact checked first.
+
+**The study guides.** All 84 were compared with the documents the SOA, CAS and CIA post on 23 Dec
+(`syllabus_watch.py`, `docs/syllabus-pipeline.md`). Thirteen had changed or were wrong and are
+updated; 6U was re-transcribed in full from its Spring 2027 outline. The rest already matched.
+
+**The gap.** 1,008 concepts linked by the 84 guides had no page, by the gate's own rule (G2: the link
+opens nothing). `find_concept_gaps.py`'s ranking says 932 because it sets one-word and ambiguous
+targets aside for a person. Counting pages an exam at a time hides how unevenly they fall:
+`--finish`, which counts every one, orders the guides so that each step needs the fewest new pages.
+
+| Wave | New pages | Guides whose every link then opens a page | What is in it |
+|---|---:|---:|---|
+| **1** ✅ written 23 Dec | 38 | 15 | 6U, 6T, COP, APC, FAC, VEE-MS, GI-101, GI-201, GI-301, CP-312, CP-351, GH-201U, ILA-101, ILA-201I, ILA-201U |
+| **2** ✅ written 23 Dec | 69 | 12 more (27) | GH-201C, GI-302, ASF, GH-101, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, GH-301, VEE-AF |
+| **3** | 229 | 15 more (42) | RET-101, RET-301, PAF, CFE-101, CP-311, FAP, 6I, DMAC, VEE-ECON, and the first CIA pages (F1ILA, F1PC, F2ILA, F2GB, F3GB, ACIA-M2) |
+| **4** | 670 | 23 more (65) | The CIA's modules, Capstone and FCIA exams, and INV-201 |
+
+Each page is written from a document opened that day, in the standard shape, and checked by a
+different agent. Wave 1's sizing is the guide for the rest.
+
+**Wave 2's record.** Seventy concepts, 69 new pages: *Asset-Liability Mismatch Risk* was already
+taught by `ALM Risk`, so CP-321 and F3RET link there, and the Capstone's *Corporate Income Tax*
+links the new `Corporate Taxation` (one page fewer for wave 4). The wave also settled Exam 6U's
+reading names (F-009: a reading's year is the one its document prints). Two things for wave 3:
+
+- `verified` is a sentence-by-sentence standard. The first passes kept some of the writer's own
+  reasoning (traps, "what this means" lines); every page was re-read and those lines sourced, cut
+  or made plainly an example. Give the checker that rule at the start.
+- The NAIC manual the Indiana insurance department posts is marked "Not for Distribution". Wave 2
+  doesn't cite it. The fact checks of 14 older concept pages and 22 DISC questions cite Part 1 of
+  the same posting (`INDAP25-Pt-1.pdf`); whether to keep them is the maintainer's call.
+
+**The banks** follow C22's order (§3.5): 6U first, whose 372 questions are converted and 244 still to
+check, and which has 32 concepts no question tests; then the SOA's curated sets for the FSA courses.
+
 ### 3.4 The syllabus pipeline
 
 From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and V3's findings:

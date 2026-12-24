@@ -6,12 +6,14 @@ Year: "2025"
 date: "2025"
 Type: "Instructions"
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3f3e0646a4f8153d8255f5717ee92bde46aec6cae5821bdce13047de74cfe3f7
-  sources: []
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:586158c421e18f963de609f74e54c199f9d7f4ff1080a68c8dd89980231f6457
+  sources:
+    - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.7-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
+    - "NAIC, Property/Casualty Annual Statement Instructions, 2026 edition, title pages only, sha256:89c17012b36d516837c11538214c91302d13a9b25b2e22e41cd7961bc7fa2a08 — https://content.naic.org/sites/default/files/publication-asi-pua-25.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Resources/Books/2025 Annual Statement Instructions Insurance Expense Exhibit (NAIC - 2025).md
@@ -21,7 +23,7 @@ verification:
 The instructions in the NAIC's Property/Casualty Annual Statement Instructions for the Insurance Expense Exhibit (IEE), which all property/casualty insurers prepare and file each year. The exhibit allocates expenses (Part I), allocates elements of total profit or loss to lines of business net of reinsurance (Part II) and allocates elements of profit or loss to lines of business on a direct basis (Part III), to help users evaluate the profitability of a reporting entity's operations by line of business.
 
 > [!info] On the syllabus
-> - [[Exam 6U (CAS)|Exam 6U]] — objective C3; NAIC 2025 Annual Statement Instructions, Insurance Expense Exhibit, pp. 730-736 (as the content outline states it)
+> - [[Exam 6U (CAS)|Exam 6U]] — objective C2; NAIC 2025 Annual Statement Instructions, Insurance Expense Exhibit, pp. 730-736 (as the content outline states it)
 
 ## Insurance Expense Exhibit
 - The exhibit is prepared by all property/casualty insurers and filed no later than April 1 of each year; the regulators use aggregate data to develop elements of profitability of the industry by line of business and by state.
@@ -47,4 +49,4 @@ The instructions in the NAIC's Property/Casualty Annual Statement Instructions f
 
 ## Sources
 - [2026 Property/Casualty Annual Statement Instructions (NAIC), Insurance Expense Exhibit](https://content.naic.org/sites/default/files/publication-asi-pua-25.pdf) — the document: the Insurance Expense Exhibit section's introduction, general instructions, interrogatories and Parts I to III (printed pp. 753-759 of the file the NAIC serves at this address, 936 pages, sha256 89c17012b36d516837c11538214c91302d13a9b25b2e22e41cd7961bc7fa2a08); that file is the 2026 edition (marked © 1984-2026), not the 2025 edition the syllabus prescribes, which could not be reached, so wording and page numbers in the 2025 edition may differ from what is listed here
-- [CAS Exam 6U Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf) — the citation (2025 Annual Statement Instructions, Insurance Expense Exhibit, pp. 730-736) and the objective it serves
+- [CAS Exam 6U Content Outline, Spring 2027](https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf) — the citation (2025 Annual Statement Instructions, Insurance Expense Exhibit, pp. 730-736) and the objective it serves

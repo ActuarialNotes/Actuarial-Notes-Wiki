@@ -2,14 +2,14 @@
 syllabus:
   source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
   sitting: ""
-  source_sha256: 2a0fb1facb47c97a76ac956d86f0514bcb9e5459ecdc0a973bd3f6f155e3d291
-  extracted_at: 2026-10-19
+  source_sha256: e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559
+  extracted_at: 2026-12-23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8787e38e977451fc74fca8eea2a9a8594d8ad602ac65969a66d3f5eb0dd935d5
+  content_hash: sha256:a33c5fbcc96dec361e656a977e13839dce79fd985bcb5aa70f2ad9833dfd6f88
   sources: []
   open_findings: 0
   open_critical: 0
@@ -171,7 +171,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A3.1 Basic accounting and finance**
 >
-> 1. Describe the basic principles of personal and [[Corporate Income Tax|corporate taxation]] and the [[Taxation of Investments|taxation of investments held by institutions]].
+> 1. Describe the basic principles of personal and [[Corporate Taxation|corporate taxation]] and the [[Taxation of Investments|taxation of investments held by institutions]].
 > 2. Explain why companies are required to produce [[Annual Report|annual reports]] and accounts.
 > 3. Explain fundamental [[Accounting Standards|accounting concepts]] and terms and describe the main sources of [[Accounting Regulation|accounting regulation]].
 > 4. Explain the purpose and interactions between a [[Income Statement|statement of financial performance]], [[Financial Position|statement of financial position]], and [[Cash Flow Statement|cash-flow statements]].
@@ -246,7 +246,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Understand the two main forms of financing: [[Equity Capital|equity issues]] and [[Long-Term Debt|debt issues]].
 > 2. Describe the process by which a company raises capital, including [[Venture Capital|venture capital]], [[Initial Public Offering|IPOs]], additional issues, and [[Private Placement|private placement]].
 > 3. Calculate the effect from changes in [[Capital Structure|capital structure]] on a company’s overall value, equity beta, cost of debt, cost of equity, and [[Weighted Average Cost of Capital|weighted-average cost of capital]], assuming the two [[Modigliani-Miller Theorem|Modigliani–Miller propositions]] hold.
-> 4. Describe the effect of [[Corporate Income Tax|corporate tax]] and costs of [[Financial Distress|financial distress]], including the threat of bankruptcy, on the [[Capital Structure|capital structure]] of a company.
+> 4. Describe the effect of [[Corporate Taxation|corporate tax]] and costs of [[Financial Distress|financial distress]], including the threat of bankruptcy, on the [[Capital Structure|capital structure]] of a company.
 > 5. Explain the role of [[Agency Cost|agency costs]] and [[Asymmetric Information|asymmetric information]] in affecting a company’s [[Pecking Order Theory|pecking order]] of financing choices.
 > 6. Describe different possible structures for a [[Business Entity|business entity]] and their advantages and disadvantages.
 > 7. Explain the principles and objectives of [[Portfolio Management Process|investment management]] and analyze the investment needs of an institutional or individual investor.

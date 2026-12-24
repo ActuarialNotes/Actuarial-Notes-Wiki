@@ -12,6 +12,7 @@ import { buildStoreBooks, type BookPageSource } from './src/lib/storeBooks'
 import { buildReadingRoutes, type ConceptPageInput, type ResourcePageInput } from './src/lib/readingRoutes'
 import { examPillLabel } from './src/lib/resourceExams'
 import { syllabusEditions } from './src/data/syllabusVintages'
+import { retiredReadings } from './src/lib/resourceVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
 import { parseAssumptionSet, type AssumptionSet } from './src/lib/assumptionBank'
@@ -297,7 +298,7 @@ async function collectReadingRoutes() {
   const examFiles = await collectExamPages()
   const exams = Object.entries(examFiles).map(([file, markdown]) => {
     const name = file.replace(/\.md$/i, '')
-    return { name, markdown, dropped: syllabusEditions(examPillLabel(name))[0]?.dropped ?? [] }
+    return { name, markdown, dropped: Array.from(retiredReadings(syllabusEditions(examPillLabel(name)))) }
   })
   const resources: ResourcePageInput[] = []
   const resourceFiles = await readdir(path.join(REPO_ROOT, 'Resources'), { recursive: true }).catch(() => [] as string[])

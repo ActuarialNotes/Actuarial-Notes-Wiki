@@ -59,7 +59,7 @@ export interface ExamPageInput {
   /** File name without `.md`. */
   name: string
   markdown: string
-  /** Readings the newest syllabus edition dropped, which the page keeps for the record. */
+  /** Readings the syllabus has retired (`retiredReadings`), which the page keeps for the record. */
   dropped?: readonly string[]
 }
 

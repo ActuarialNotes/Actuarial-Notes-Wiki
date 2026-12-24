@@ -164,7 +164,7 @@ describe('objectiveGroups on the vault', () => {
     const all = new Set(a.flatMap(g => g.concepts))
     for (const c of syl.topics[0].concepts) expect(all).toContain(c.name)
     expect(a[0].code).toBe('A1')
-    const trends = a.find(g => g.code === 'A6')!
+    const trends = a.find(g => g.code === 'A7')!
     expect(trends.concepts).toEqual(expect.arrayContaining(['Loss Trend', 'Pure Premium']))
     // A concept named again by a later objective belongs to it too.
     expect(a.find(g => g.code === 'A2')!.concepts).toContain('Exposure Base')

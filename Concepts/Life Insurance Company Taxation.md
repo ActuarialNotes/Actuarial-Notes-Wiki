@@ -1,6 +1,5 @@
 ---
 aliases:
-  - Corporate Taxation
   - Taxable Income
   - US Company Tax Rule
 verification:
@@ -8,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:532e5d28123877a16bfeac31583a47d7615a26fca10536cfcd44f09bebfc332f
+  content_hash: sha256:df5f63d72650f2303c474c67d7ce758795c90f5b4b13553fc35d8169fe74f80d
   sources: []
   open_findings: 0
   open_critical: 0

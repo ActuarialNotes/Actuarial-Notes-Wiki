@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:54abf5160897740f2a63a8d19eb5d3a2b2b7845db653664ced1dcd51498d9372
+  content_hash: sha256:00b06e93d7196a9eab702ec4217afa911f981dbeba3d7480a7ddad8975680910
   sources: []
   open_findings: 0
   open_critical: 0
@@ -83,7 +83,7 @@ verification:
 >    - j. [[Political Risk|Political risk]].
 >    - k. [[Demographic Risk|Demographic risk]].
 >    - l. [[Strategic Risk|Strategic risk]].
->    - m. [[Asset-Liability Mismatch Risk|Asset/liability duration mismatch risk]].
+>    - m. [[ALM Risk|Asset/liability duration mismatch risk]].
 > 4. Analyze the relationship between [[Systemic Risk|systemic risk]] vs. non-systemic and [[Specific Risk|specific risk]] vs. [[Concentration Risk|concentration of risk]].
 
 > [!example]- Investment risk management {25%}

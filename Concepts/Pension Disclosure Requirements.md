@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:afa351e8558c849f60c2effcbb6d99ddd49c68ff8972477f9c79a9d200ab15c4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Disclosure Requirements.md
+---
+
 **Pension Disclosure Requirements** are the rules that say what a pension plan's administrator must tell members, when, and which records members may inspect. They let members check their own benefits, judge how well the plan is funded and choose in time when they leave or retire.
 
 The deadlines below come from the Ontario *Pension Benefits Act* with its Regulation 909, and the federal *Pension Benefits Standards Act, 1985* (PBSA). Other provinces have rules of the same kind with their own dates.

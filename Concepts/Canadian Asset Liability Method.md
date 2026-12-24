@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:54f0419229aafc087c9c62355463d0c07dcbfe73c89d94c2753ba982eae9bc5a
+  content_hash: sha256:fc6442325a9e09432d34747fd7dc5dacc848f5effe595b7235e7aedbf76ec4bf
   sources:
     - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 210034, June 2010, archived September 2026), sections 6 and 7, sha256:4edcf03acef786ead0fb3fdff69842f9e17b26ff31411a673196bec7c4ad075a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37443&fid=33156"
     - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs 32 to 38 and B74, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
@@ -30,7 +30,7 @@ The insurer projects the liability cash flows and the supporting assets together
 > > [!answer]-
 > > - At 4% throughout, $A_0 = 100{,}000/1.04 + 80{,}000/1.04^2 + 50{,}000/1.04^3 = \$214{,}568$.
 > > - If rates fall, $A_0 = 100{,}000/1.04 + 80{,}000/(1.04 \times 1.02) + 50{,}000/(1.04 \times 1.02^2) = \$217{,}779$.
-> > - Check the second: 217{,}779 grows to 226{,}490 and leaves 126{,}490 after the first payment. That grows to 129{,}020 and leaves 49{,}020, which grows at 2% to 50,000.
+> > - Check the second: 217,779 grows to 226,490 and leaves 126,490 after the first payment. That grows to 129,020 and leaves 49,020, which grows at 2% to 50,000.
 > > - Holding $\$217{,}779$ provides $\$3{,}211$ for the risk that interest rates fall.
 
 ## Assets drive the answer

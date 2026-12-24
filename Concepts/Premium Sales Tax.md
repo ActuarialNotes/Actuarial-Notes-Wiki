@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:e15a1b930271bbd4b90d102b379407621988228d8bec806ec044ea1289eddd39
+  content_hash: sha256:620aab3a2fe09810ff92cfdf4b7a06f7338a38caeaa06a508e978059e1690570
   sources:
     - "Ontario, Retail Sales Tax: Insurance and Benefits Plans, group insurance and benefits plans, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
     - "Québec, Bill 99 (2025, chapter 27), section 178, sha256:5e4af60198827a6ed25a2d9ff57897ea33ddd3ad8c8bc9a17b80087cd13e66a8 — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2025/2025C27A.PDF"
@@ -33,7 +33,7 @@ The taxable amount depends on how the plan is funded, where the employees work a
 | Québec | 9%, rising to 9.975% for premiums paid after December 31, 2026 | Taxed |
 | Manitoba | 7% | Exempt |
 
-Saskatchewan charges 6% on certain premiums. The other provinces have no sales tax on group insurance premiums.
+Saskatchewan taxes some other types of insurance at 6%, but has exempted individual and group life and health premiums since February 2018. The other provinces have no sales tax on group insurance premiums.
 
 > [!example]- What does this employer pay on its insured premiums each month? {Example}
 > Monthly premiums for life and disability insurance are $\$20{,}000$ for employees who work in Ontario and $\$5{,}000$ for those in Manitoba. Health and dental premiums are $\$30{,}000$ in Ontario and $\$8{,}000$ in Manitoba. The employer pays everything.
@@ -52,12 +52,12 @@ Saskatchewan charges 6% on certain premiums. The other provinces have no sales t
 | Unfunded plan, such as an [[Self-Insurance#Administrative services only\|ASO]] plan that pays claims as they arise | Benefits, when they are paid |
 | Qualifying trust, such as an [[Employee Life and Health Trust\|employee life and health trust]] | Benefits, when they are paid |
 
-A plan is **funded** when the money paid in is more than is needed for benefits foreseeable and payable within 30 days. The employer states in writing which type its plan is. Any part of a fee that bears Harmonized Sales Tax (HST) is free of the 8%, so the two don't apply to the same dollar.
+A plan is **funded** when the money paid in is more than is needed for benefits foreseeable and payable within 30 days. The employer states in writing which type its plan is. Any part of a fee that bears Harmonized Sales Tax (HST) is free of the 8%, so the two don't apply to the same dollar. An administrator's fee usually bears HST. It is exempt, and so the 8% applies to it, if the same insurer also covers part of the plan with [[Claim Pooling|stop-loss insurance]].
 
-For insured group plans, the employer's premium is taxed if the employee works in Ontario. The employee's own premium is taxed only if they both live and work there.
+For insured group plans, the employer's premium is taxed if the employee works in Ontario or is paid from there. The employee's own premium is taxed only if they both live and work there.
 
 > [!example]- What are the taxes on this Ontario ASO plan? {Example}
-> An employer's drug and dental plan is unfunded and pays $\$500{,}000$ of claims in a year. The administrator's fee is $\$30{,}000$ plus HST at 13%. Ontario's Corporations Tax Act also charges 2% on the benefits and administration fees of an unfunded plan. Every employee lives and works in Ontario, and none of the amounts is exempt.
+> An employer's drug and dental plan is unfunded and pays $\$500{,}000$ of claims in a year. The administrator provides no stop-loss insurance, and its fee is $\$30{,}000$ plus HST at 13%. Ontario's Corporations Tax Act also charges 2% on the benefits and administration fees of an unfunded plan. Every employee lives and works in Ontario, and none of the amounts is exempt.
 >
 > > [!answer]-
 > > - Retail sales tax is $0.08 \times 500{,}000 = \$40{,}000$. The fee bears HST instead.
@@ -72,4 +72,4 @@ For insured group plans, the employer's premium is taxed if the employee works i
 - Benefits of an unfunded disability plan that count as remuneration for Ontario's Employer Health Tax are not subject to the 8%.
 
 > [!trap] Taxing the plan by the employer's address
-> The province where each employee works decides the tax. A plan sold in Toronto owes no Ontario sales tax on the premiums of its employees in Halifax.
+> The tax follows where each employee works and is paid from, not where the plan was sold. A plan sold in Toronto owes no Ontario sales tax on the premiums of employees who live, work and are paid in Halifax.

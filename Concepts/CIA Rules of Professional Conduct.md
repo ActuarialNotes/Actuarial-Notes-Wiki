@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:21eeae237e5b571a5d73ef3d7b4d138d5dacb91cd7f998e1acf7793283f63cc4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/CIA Rules of Professional Conduct.md
+---
+
 The **CIA Rules of Professional Conduct** are the ethical rules that every member of the Canadian Institute of Actuaries must follow, whether a Fellow, an Associate, a candidate or a student. They cover how an actuary behaves. The [[Standards of Practice]] cover how the work is done, and Rule 3 makes following them a duty.
 
 | Rule | What it asks |

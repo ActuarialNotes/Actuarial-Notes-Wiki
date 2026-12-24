@@ -12,11 +12,11 @@ wiki_link:
 answer: "21.93"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:257f73733b3e86c07d7bbd48f0f243261593c544acb50a1565d2d21a97b6b78f
+  content_hash: sha256:e4ce6ad769561a11b42de295f22ff39042c745dd096a1067ff7aa6b42bbd623e
   sources:
     - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs 45, B104, B111 to B113 and B119, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 1
@@ -53,7 +53,7 @@ The closing CSM is **\$21.93 million**.
 **Common wrong entries**
 
 - **21.01** accretes 3% interest on the opening CSM and leaves out the market changes. That is the general measurement model.
-- **24.20** or **22.20** releases 15% of the opening CSM, before the year's adjustments.
+- **22.20** releases 15% of the opening CSM, before the year's adjustments.
 - **23.97** adds the rise in the guarantee cost, which reduces the insurer's fee.
 
 Source: IFRS 17, paragraphs 45, B104, B111 to B113 and B119, as adopted in [Commission Regulation (EU) 2021/2036](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036). The figures are the solution's own.

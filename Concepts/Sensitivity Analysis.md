@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:240b29a343b483c24ebaf663d85c2a2f3e9754c7ee181675a29139ba03f265b5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Sensitivity Analysis.md
+---
+
 **Sensitivity Analysis** is a test of how much a calculated result changes when one input is changed and everything else stays the same. It shows which assumptions matter most and how far the result can be trusted.
 
 A common summary is the percentage change in the result per unit of change in the input

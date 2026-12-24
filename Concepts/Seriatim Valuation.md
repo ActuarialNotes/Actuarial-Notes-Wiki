@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:a20954e0a46097581733d427e4ecd12114619779838eb42d6c1bf6d0141e745a
+  content_hash: sha256:c612dc4101ca39f13ca1eabe1f3648afdca7f8c0c5c2d42463101d5627270d94
   sources:
     - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 210034, June 2010, archived September 2026), section 7.1, sha256:4edcf03acef786ead0fb3fdff69842f9e17b26ff31411a673196bec7c4ad075a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37443&fid=33156"
     - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 3.9, 7.1.2, 7.3.2 and 7.4.3, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
@@ -40,7 +40,7 @@ The two calculations are
 
 ## When group cover behaves like individual insurance
 
-Most employer group contracts are valued in aggregate for claims not yet incurred, because the insurer can change the rates at the next renewal. The CIA's note on group valuation points to a seriatim valuation when a group policy is, in effect, a collection of individual policies. Optional life insurance, association plans and creditor insurance can be like this, when rates are guaranteed beyond the next renewal or the cover is paid up.
+Most employer group contracts are valued in aggregate for claims not yet incurred, because the insurer can change the rates at the next renewal. The CIA's 2010 note on group valuation, since replaced, pointed to a seriatim valuation when a group policy was, in effect, a collection of individual policies. The 2026 note says only that optional life can be closer to individual insurance than to group. Optional life insurance, association plans and creditor insurance can be like this, when rates are guaranteed beyond the next renewal or the cover is paid up.
 
 Three features weaken the need for it:
 

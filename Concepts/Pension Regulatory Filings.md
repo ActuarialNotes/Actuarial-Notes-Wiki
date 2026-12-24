@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7d85c109c4ef86c03f8812f4d77f131be14611ee0026ae17547acf7de8531be4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Regulatory Filings.md
+---
+
 **Pension Regulatory Filings** are the documents a pension plan's administrator must send to the [[Pension Regulator|pension regulator]] to show that the plan is registered, funded, invested and run as the law requires. A late or missing filing is itself a breach, and regulators can charge penalties for it.
 
 These are the main filings for an Ontario [[Defined Benefit Plan|defined benefit plan]], with the federal deadline beside each. The section numbers are Regulation 909's.

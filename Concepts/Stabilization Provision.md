@@ -1,4 +1,17 @@
-A **Stabilization Provision** is an extra reserve, on top of a pension plan's [[Going-Concern Valuation|going-concern]] liabilities, that Québec law requires a [[Defined Benefit Plan|defined benefit plan]] to build. It replaced solvency funding in Québec in 2016. The plan funds for a margin that depends on its investment risk, and no longer has to fund the [[Solvency Valuation|solvency]] shortfall.
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a5efc2b17f88bf1d34cb886f6dda488b8fa4ba90887df7b716e39d57b8ae7760
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Stabilization Provision.md
+---
+
+A **Stabilization Provision** is an extra reserve, on top of a pension plan's [[Going-Concern Valuation|going-concern]] liabilities, that Québec law requires a [[Defined Benefit Plan|defined benefit plan]] to build. It replaced solvency funding in Québec under a law passed in 2015. The plan funds for a margin that depends on its investment risk, and no longer has to fund the [[Solvency Valuation|solvency]] shortfall.
 
 With a stabilization provision, the funding goal is
 

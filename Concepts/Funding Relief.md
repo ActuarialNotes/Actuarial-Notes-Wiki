@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:cdcabd40bf1fc4d55a980c58f13e51ce451e96c36cf6ad95fc261e174172be3d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Funding Relief.md
+---
+
 **Funding Relief** is a temporary easing of the contributions that pension law would otherwise require from an employer. Governments have offered it when low interest rates or falling markets raised [[Solvency Valuation|solvency]] deficiencies across many plans at the same time.
 
 Relief changes when the money is paid. The deficiency itself stays, and members bear the added risk that the employer fails before paying it off. For that reason it usually comes with conditions.

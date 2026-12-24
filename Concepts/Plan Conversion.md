@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:11d8c1fe3c2b53b6189721860bc78e4b0cbde56b284f666ec23d2ece6c962b27
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Plan Conversion.md
+---
+
 A **Plan Conversion** is an amendment that changes the type of benefit a pension plan provides, most often from [[Defined Benefit Plan|defined benefit]] (DB) to [[Defined Contribution Plan|defined contribution]] (DC). Sponsors convert to fix their future cost and to pass investment and longevity risk to members.
 
 The main choice is how much of a member's service the change covers.
@@ -21,7 +34,7 @@ Pension already earned is protected. In Ontario an amendment that would reduce a
 ## What the actuary measures
 
 - **Funding.** The going-concern liability changes, because salary growth and future [[Ancillary Benefit|ancillary benefits]] may no longer apply to past service. An amendment that changes the unfunded liability or the solvency deficiency needs a report to the regulator (Regulation 909, section 3).
-- **Deficits.** A plan that isn't fully funded on a [[Solvency Valuation|solvency basis]] must top up the amounts exchanged, or the remaining members' security falls.
+- **Deficits.** A plan that isn't fully funded on a [[Solvency Valuation|solvency basis]] can't pay the exchanged amounts in full without lowering the security of the members who stay, unless the employer pays in the difference.
 - **Fairness.** Older members lose most, since DB accruals are worth more near retirement while DC contributions are usually level. Sponsors often protect them or give extra contributions for a time.
 
 ## Conversion to a jointly sponsored plan

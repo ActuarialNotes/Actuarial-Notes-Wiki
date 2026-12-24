@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:c996fea9e6f93cc33c7af1b3b9bd32cab535cf73ee100a5f494612dc4f43ab5a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Letter of Credit.md
+---
+
 A **Letter of Credit** is a bank's promise to pay a stated sum on demand if a named event happens. In pension funding, an employer gives one to the plan's trustee in place of cash for a [[Solvency Valuation|solvency]] deficiency. The employer keeps its money and pays the bank a fee, while the plan can call on the bank if the employer fails.
 
 An employer may prefer it to cash because solvency deficiencies can disappear when interest rates rise. Cash paid in is hard to get back, and becomes part of a [[Surplus Ownership|surplus]] that may belong to the members. A letter of credit can be reduced or left to expire.

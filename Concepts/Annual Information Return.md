@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:495b0361c15a0b25e64351f64c33d0ccc8ce68e56bca9fa9dcbdc0347dfa7341
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Annual Information Return.md
+---
+
 An **Annual Information Return** (AIR) is a yearly form in which a pension plan's administrator reports the plan's membership, contributions and basic facts to its [[Pension Regulator|pension regulator]]. Every registered plan files one, whether or not it had a valuation that year.
 
 | Jurisdiction | Deadline |

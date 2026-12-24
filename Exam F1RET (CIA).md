@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:afd8dc644e548f1cf8e13bc6d3ec58cd9a39dc37bac5cf6dc076c4e3a2c45ce4
+  content_hash: sha256:4722c20bd778c6091aa85551fb3af6524a1baa29b2b0c7375c75e35320541f82
   sources: []
   open_findings: 0
   open_critical: 0
@@ -68,7 +68,7 @@ verification:
 > 3. Describe and apply applicable [[Agreement Respecting Multi-Jurisdictional Pension Plans|agreements respecting multi-jurisdictional pension plans]] between [[Pension Regulator|provincial regulators]]. (C5)
 > 4. Recognize, define, interpret, apply, calculate, and evaluate [[Pension Minimum Standards|minimum standards]] in respect of the following provisions of [[Registered Pension Plan|registered pension plans]]: (C5)
 >    - a. [[Plan Eligibility|Eligibility requirements]].
->    - b. [[Retirement Benefit Formula|Retirement benefit formula]] ([[Uniform Accrual|uniform accrual]] and [[Integration with Government Benefits|integration with government benefits]]).
+>    - b. [[Retirement Benefit Formula|Retirement benefit formula]] ([[Uniform Accrual|uniform accrual]] and [[Integration with Social Insurance|integration with government benefits]]).
 >    - c. Employer cost ([[Fifty Percent Rule|50 percent cost rule]]).
 >    - d. Interest credited on [[Employee Contribution|member contributions]].
 >    - e. [[Termination Benefit|Termination benefits]] such as [[Commuted Value|commuted values]].
@@ -79,13 +79,13 @@ verification:
 >    - j. Pension credit splitting upon [[Marriage Breakdown|marriage breakdown]].
 >    - k. [[Retirement Age|Retirement age]].
 >    - l. [[Pension Disclosure Requirements|Disclosure requirements]]/privacy/rights to information.
->    - m. [[Annual Benefit Statement|Statement for members]] (annual or at retirement/termination).
->    - n. [[Indexation]] of pensions.
+>    - m. [[Pension Disclosure Requirements#Statements for members|Statement for members]] (annual or at retirement/termination).
+>    - n. [[Pension Indexation|Indexation]] of pensions.
 >    - o. [[Decumulation]].
 >    - p. [[Pension Investment Rules|Pension fund investment requirements]].
 >    - q. Remittance of contributions.
->    - r. Statutory required benefits (such as [[Grow-In Benefit|grow-in benefits]] in Ontario).
-> 5. Produce [[Funding|funding requirements]] under applicable [[Canadian Pension Legislation|provincial and federal minimum standard legislation]] considering: (C6)
+>    - r. Statutory required benefits (such as [[Plan Member Rights#Grow-in|grow-in benefits]] in Ontario).
+> 5. Produce [[Funding|funding requirements]] under applicable [[Pension Minimum Standards|provincial and federal minimum standard legislation]] considering: (C6)
 >    - a. [[Going-Concern Valuation|Going-concern basis]].
 >    - b. [[Solvency Valuation|Solvency/hypothetical wind-up]].
 >    - c. [[Plan Termination|Plan termination]].
@@ -110,11 +110,11 @@ verification:
 >    - i. Use of [[Solvency Reserve Account|solvency reserves account]].
 > 7. Outline the following different [[Pension Regulatory Filings|filing requirements]] and reports, including: (B2)
 >    - a. [[Annual Information Return]] (AIR).
->    - b. [[Actuarial Valuation Report]] and [[Actuarial Information Summary]] (AIS).
+>    - b. [[Actuarial Valuation Report]] and [[Actuarial Valuation Report#Actuarial information summary|Actuarial Information Summary]] (AIS).
 >    - c. [[Pension Benefits Guarantee Fund]] (PBGF) Assessment.
 >    - d. Other provincially legislated forms (e.g., Financial Statement and Form 8 – Investment Information Summary/Form 7 – Summary or Revised Summary of Contributions).
 >    - e. Relevant policies and guidance from [[Pension Regulator|pension regulators]].
->    - f. Member communications, including [[Annual Benefit Statement|annual benefit statements]], termination, and retirement election forms.
+>    - f. Member communications, including [[Pension Disclosure Requirements#Statements for members|annual benefit statements]], termination, and retirement election forms.
 
 > [!example]- Income tax legislation and regulation {30%}
 >

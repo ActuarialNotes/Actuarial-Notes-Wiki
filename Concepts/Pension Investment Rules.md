@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e21dd54292c3bacb9cb41f01981e3c17ad8a0942a24c2bc81f6f6b6d4d7e3910
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Investment Rules.md
+---
+
 **Pension Investment Rules** are the legal limits and duties that govern how a pension fund's assets are invested. Canadian law sets a general duty of prudence, a written policy and a short list of numerical limits.
 
 Most of the numbers are federal. Schedule III of the *Pension Benefits Standards Regulations, 1985* sets them for federal plans, and provinces such as Ontario adopt the federal rules by reference with some changes (Regulation 909, sections 66 and 79).

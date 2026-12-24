@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9de04ce7ca05df3064945f95f09694a2a99d37f678a48528c7a367d62680b48a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Actuarial Valuation Report.md
+---
+
 An **Actuarial Valuation Report** is the document in which an actuary sets out a pension plan's financial position at a date and the contributions required until the next valuation. In Canada it is filed with the [[Pension Regulator|pension regulator]] and the [[Canada Revenue Agency]], and it is the legal basis for the employer's contributions.
 
 A funding report normally contains these parts:

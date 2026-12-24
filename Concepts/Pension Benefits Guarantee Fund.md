@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:91dab7a5283b6b163268c69c2446dcc76ad30b42bfee9a7c68583690b72870f5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Benefits Guarantee Fund.md
+---
+
 The **Pension Benefits Guarantee Fund** (PBGF) is an Ontario fund that pays part of the benefits of an underfunded [[Defined Benefit Plan|defined benefit plan]] when the plan is wound up and its employer can't make up the shortfall. Employers pay for it through yearly assessments. Ontario is the only Canadian province with such a fund.
 
 The rules are in sections 82 to 86 of the *Pension Benefits Act* and section 37 of Regulation 909. The regulator must declare that the Fund applies, which it does when the plan is wound up and its funding requirements can't be met.

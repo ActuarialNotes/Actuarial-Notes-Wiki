@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Asset-Liability+Management
 points: 10
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:2664ba39ac8fb4ac233add639a7e0bb2f8a485788a13aab0c0f834f0a38abaf3
+  content_hash: sha256:ee67ec29bcc625e8f5da3db1dcad34fa9180f953aad58807e9aeeed29ef76a29
   sources:
     - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
   open_findings: 1
@@ -181,6 +181,13 @@ This is the present value of the cash flows calculated in b.i. for the two incur
 The present value factors are found in the previous sheet.
 
 \$83,250.25
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (ii), the liability for incurred claims includes two payments of claim 1, on February 14 and March 14, 2025, that were already made by March 31, 2025. Without them, and on the answer's other assumptions, it is about \$79,400.
+> - One line of the paper needs care. The English version gives the variable expense as 5% of "Medical Information Bureau", and the French version as 5% of the minimum insurance benefits. The answer adds 5% to each monthly benefit.
 
 > [!quote]- Original answer (French)
 >

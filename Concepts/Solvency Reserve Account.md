@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:46b7f74913e857820e25eeecd53c1a4fc183779ed917bc7d21abc5adb3fb3c18
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Solvency Reserve Account.md
+---
+
 A **Solvency Reserve Account** (SRA) is a separate account in a pension fund that holds only the contributions an employer makes to pay off a [[Solvency Valuation|solvency]] deficiency. If the plan later has more than it needs, the employer can take some of that money back. Alberta and British Columbia allow them.
 
 The account answers a problem of **asymmetry**. The employer pays for a deficiency, but in an ordinary fund it may have no right to the [[Surplus Ownership|surplus]] that appears if interest rates rise and the deficiency vanishes. An employer that expects this pays no more than the minimum. With an SRA it can fund faster and still recover an excess.

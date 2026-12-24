@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/IFRS+17+Discount+Rates
 points: 7.5
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:2b4ad87ed0c4dbe2a3b96a31f12e48e99a3a5f373538299bbc14e1abf6507f2b
+  content_hash: sha256:928d7f6dc07fb856501898b5260f4ecd5ecdbd30ed07af69a96156c585fa1464
   sources:
     - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
     - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs B81 to B85, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
@@ -172,3 +172,10 @@ Assuming that Gamma uses its own asset portfolio as its reference portfolio, com
 The top-down approach consists of determining the appropriate discount rates for insurance contracts based on a yield curve that reflects the current market rates of return implicit in a fair value measure-ment of a reference portfolio of assets adjusted for factors not relevant to the insurance con-tract. Therefore, If using the top-down approach via a replicating corporate bond portfolio, widening spreads increase the yield, thereby raising the discount rate.
 
 The bottom-up approach consists of determining discount rates by adjusting a liquid risk-free yield curve to reflect the difference between the liquidity characteristics of the financial instruments that un-derlie the rates observed in the market and the liquidity characteristics of the insurance contracts. The effect will not be affected because the risk-free yield curve reflect the change.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Under the top-down approach, the part of a bond's spread that pays for credit risk is taken out of the reference portfolio's yield (IFRS 17, paragraphs B81, B83 and B85). Taking on more credit risk raises the discount rate only by the part of the added spread that is not for credit risk, such as illiquidity.
+> - The bottom-up curve is a liquid risk-free curve adjusted for the liquidity of the insurance contracts (paragraph B80). It does not change because it does not depend on the assets Gamma holds.

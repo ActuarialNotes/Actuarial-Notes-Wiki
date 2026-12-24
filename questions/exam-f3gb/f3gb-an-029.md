@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:9c7ecc1a628507b58d032f820414f9105765ac76baee98c12b8ac2e1ac09af69
+  content_hash: sha256:a8704c64fab2f05d8d275f1b011797c6ae2c18e4364a9ed767194e653079631f
   sources:
     - "OSFI, Life Insurance Capital Adequacy Test (2025), chapters 1, 2 and 8, sha256:11597ebae21deddfa0742f81b1bd3cc50176b4417f446713b86da0f1a7f82773 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 1
@@ -57,7 +57,7 @@ The proposal should be rejected as it stands. The regulator's requirement is a f
 
 The gap also needs explaining. The model leaves out operational risk, default of bonds and reinsurers, and the loss of large groups. The formula covers some of these. It also depends on correlations that may be higher in a bad year. With a correlation of 0.75 between the first two risks the total would be \$100.4 million.
 
-A dividend may still be possible. It depends on the \$40 million the insurer holds above the formula, its internal target and the results of its stress tests.
+A dividend may still be possible. It depends on the capital the insurer holds above the formula, counted as the regulator counts it, on its internal target and on the results of its stress tests.
 
 ## Part c (3 points)
 

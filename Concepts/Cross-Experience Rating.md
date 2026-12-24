@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:a5f2bb4f311d98f6eda9e051a38d4a14bd7ff816899d7c6ff7f0ce08899a1739
+  content_hash: sha256:e87f56856af9e32492e9494f268019e68f665b97ba4bedeb75dc60e5edd57fb1
   sources:
     - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 4.3, 7.5, 7.5.2.1 and 8, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
     - "Justice Canada, Income Tax Act, paragraph 6(1)(f), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
@@ -47,7 +47,7 @@ Without cross-rating, each surplus is refunded and each deficit is carried forwa
 | Advantage | Fewer renewal increases caused by one bad benefit, and a lower risk charge | Recovers deficits sooner and loses less when a group leaves |
 | Disadvantage | Smaller refunds, and a good result on one benefit hides a problem on another | Must track the combined balance and still price each benefit |
 
-The CIA's 2010 note on valuing group liabilities adds a point for the actuary: the liability for future refunds has to follow the same rules as the agreement. A surplus on one benefit can't be reserved as a refund if a deficit on another will absorb it.
+The CIA's 2026 note on valuing group liabilities adds a point for the actuary: the liability for future refunds has to follow the same rules as the agreement. A surplus on one benefit can't be reserved as a refund if a deficit on another will absorb it.
 
 ## Taxes and who paid the premium
 

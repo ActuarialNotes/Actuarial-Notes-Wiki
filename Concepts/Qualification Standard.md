@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a9cb591babbaca801ca200a67d068e673e8137d4934fe208fb0630c2495dd5b4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Qualification Standard.md
+---
+
 A **Qualification Standard** is a professional body's rule on the education, experience and continuing learning an actuary needs before doing a kind of work. It protects the public from advice given by someone whose knowledge is missing or out of date.
 
 At the Canadian Institute of Actuaries (CIA), Rule 2 of the [[CIA Rules of Professional Conduct]] says that a member performs professional services only when qualified, and must meet the Institute's **professional continuing qualification standards**. A member working in another country also follows the standards of the recognized body there.

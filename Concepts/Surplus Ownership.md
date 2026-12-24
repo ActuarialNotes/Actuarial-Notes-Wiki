@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f6ddbebeb6ceb0db27ed011adb0f10ed5c3d5db2588f184db67acabf610c680b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Surplus Ownership.md
+---
+
 **Surplus Ownership** is the question of who is entitled to the assets a pension plan holds beyond what its benefits need. The answer depends on the plan's documents and trust history first, and then on the law of the [[Pension Regulator|jurisdiction]].
 
 The question arises because the two sides carry different risks. The employer of a [[Defined Benefit Plan|defined benefit plan]] pays for deficits, so it says that a surplus is its own past overpayment. Members answer that the contributions were part of their pay and went into a trust for them.

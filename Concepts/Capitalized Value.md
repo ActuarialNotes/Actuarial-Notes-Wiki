@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:643d52d6246f7052ca80457b8b7f907933ecce8d495ad1f37fc595be5b5e4003
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Capitalized Value.md
+---
+
 A **Capitalized Value** is the present value of a member's pension benefits, calculated to divide family property when a marriage or common-law relationship ends. In Canada its method and assumptions are set by section 4500 of the CIA's Standards of Practice, unless provincial law prescribes another basis.
 
 It is

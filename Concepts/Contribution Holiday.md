@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:0c01203ff80e34e285b955e306c013af6489f3fc954cf937340258a47da645d9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Contribution Holiday.md
+---
+
 A **Contribution Holiday** is a period in which a pension plan's employer, and sometimes its members, pay less than the [[Normal Cost|normal cost]] and let the plan's surplus cover the rest. No money leaves the plan, so the rules are looser than for withdrawing a surplus, but the law still asks for a cushion.
 
 ## How much surplus can be used

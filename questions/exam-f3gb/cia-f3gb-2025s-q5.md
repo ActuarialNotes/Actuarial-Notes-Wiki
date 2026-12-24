@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Standards+of+Practice
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3gb
-  content_hash: sha256:8452c0b38b631ccd27f35612d01f838299d99a6f01a50342041caa21b7929c64
+  content_hash: sha256:8abd755f0a3d0370619aeba2cce53a44ed7041c448de62a6a1f0df56959d378f
   sources:
     - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
     - "Commission Regulation (EU) 2023/1803, IAS 19, paragraphs 68 to 73, sha256:262cc31ac894ae7813cd1102bce8ec8b852307be358b8c64fb461c33cdfabb07 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
@@ -162,6 +162,14 @@ réponse
 | valeur retraite (voir onglet F3COL Q5.b.i au besoin) | réponse |
 |---|---|
 | \$38,474.46 | \$3,288.81 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (i), each year's value is multiplied by that year's survival rate as well as the cumulative one, so survival is counted twice. Counted once, the value at age 65 is \$40,109.81, as in the answer to part c.
+> - Part (i) counts the whole benefit, although the employee has not yet given all the service that earns it. Part (ii) spreads the benefit over ten years of service, and nine of them are complete at December 31, 2024. On that basis the obligation is \$32,091.72.
+> - Part (ii) uses the same value at age 65 and discounts it to the start of 2024. At December 31, 2024, one year of service is worth \$3,565.75.
 
 ## Part c (1.5 points)
 

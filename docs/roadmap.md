@@ -116,7 +116,7 @@ An item is ✅ only when all of the following are true:
 | **Actuaria Online** (game layer) | Candidates | 🗑 removed 2026-11-11, from the app and the database (`20261111_drop_actuaria.sql`) | — | — |
 | **Tutor** (a guided walk through the exam; purely algorithmic) | Exam 5 candidates | 🟡 Phase 1 built, Preview: one approved account | `TUTOR_ENABLED` + `TUTOR_STAGE` / `TUTOR_APPROVED_EMAILS` | `tutor.md` |
 | **Community** (events, groups and posts) | Candidates and practitioners | 🟡 built, Preview: one approved account | `COMMUNITY_ENABLED` + `COMMUNITY_APPROVED_EMAILS` | §4.7 X9; `community.md` |
-| **Listen recordings** | Candidates | 🟡 2 recordings built locally, none uploaded | — | `listen-recordings.md` |
+| **Listen recordings** | Candidates (Pro) | 🟡 nightly recorder built 2026-12-24, first run pending | — | `listen-recordings.md` |
 | **Simulated learner** | Us, for content QA | 🟡 first live run (MAS-II, 2026-10-25); the answerability check beside it | — | `simulated-learner.md` |
 | **Research tab** (Canadian P&C corpus + AI Ask) | Upper-exam candidates | 🅿️ parked | `RESEARCH_TAB_ENABLED` / `RESEARCH_AI_ENABLED` = false | `research-ai-disabled.md`, `research-corpus-plan.md` |
 | **Actuarial Agent** (an in-app agent) | Practitioners | 🅿️ Phase A shipped *as the connector*; the in-app part waits on decision D2 | — | `actuarial-agent-product-plan.md` |
@@ -197,7 +197,7 @@ not because anything regressed.
 - **The daily study-plan email may not be sending.** It was found undeployed on 2026-09-28
   and then wired into `deploy-functions.yml`, but no record shows the Resend setup or a
   successful smoke test.
-- **Listen recordings play nowhere.** Two have been built; none has been uploaded.
+- **Listen recordings play nowhere yet.** The nightly recorder is built (2026-12-24); its first run is pending.
 - **Errors aren't collected.** `VITE_ERROR_ENDPOINT` is unset, so production errors reach
   only GA4 `exception` events.
 
@@ -1439,7 +1439,7 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 | X1 | Quiz Battle | ✅ | — | `quiz-battle.md` "Next": its ideas (more players, written papers, a rating) are deliberately out. |
 | X2 | Concept Craft: review the relation labels | ⬜ | Next | 5,598 AI-written labels in `data/craftRelations.json`. The doc's "two analytics events" should say three. Server-synced saves are Later. |
 | X3 | Actuaria Online | 🗑 | — | Removed 2026-11-11, from the app and the database (`20261111_drop_actuaria.sql`), along with Quiz Battle's Monte Carlo Station skin and its abilities. |
-| X4 | Listen recordings at scale | 🟡 | Later | Upload the first two; split long scripts; fix the numbers stall; choose the voice and the access tier (D12). |
+| X4 | Listen recordings at scale | 🟡 built 2026-12-24 | Now | Whole pages in the podcast's voices, for Pro, recorded nightly (`listen-recordings.yml`), upcoming plan concepts first, up to a storage limit. Next: storage for the whole vault (about 2.3 GB). |
 | X5 | Simulated learner: a first live run | ✅ 2026-10-25, MAS-II | Later | 86% over 21 questions, against 90% for the control learner with no pages: the model knew the material, so studying added nothing measurable. Its real finding came from comparing solutions with pages, which C20 now does for every question. Next: run it only on questions the control learner misses, as a before-and-after for a fixed page. |
 | X6 | Projects: more briefs and exams | ✅ 3 PCPA briefs | Later | Another exam's project is one entry in `data/projects.ts`. |
 | X7 | Store: Amazon prices | 🟢 | Later | Needs the `AMAZON_CREATORS_*` environment variables, or stays `price: null`. |
@@ -1497,7 +1497,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D9 | The **46 orphan concepts** | content plan §6 | V5 | Leave them unverified |
 | D10 | Exam 7 leftovers: questions on dropped readings (Patrik, Brehm/Goldfarb, England & Verrall); 2012 q20 filed under Exam 9 | content plan Appendix A.3 | — | ✅ settled 2026-10-25: `off_syllabus` where most of a question's points rest on a dropped reading (2012 Q9 only); the rest served; 2012 q20 stays. Re-applied 2026-10-31 by the maintainer: 2017 Q15 off-syllabus, the other ten served, the Patrik facts they use taught from Patrik and labelled as the earlier reading |
 | D11 | **Delete** the retired comprehension checks (the folder, the parser, the skill), or keep them parked | `flashcard-collection.md` | R2 | Keep them parked |
-| D12 | Listen: the voice; whether it is Pro-only | `listen-recordings.md` | X4 | The test voice; free |
+| D12 | Listen: the voice; whether it is Pro-only. **Decided 2026-12-24: the podcast's voices, Pro** | `listen-recordings.md` | X4 | Done |
 | D13 | **The free / Pro boundary** (Cowork after Preview, Tools saved runs, practice packs) | old P4.3, `cowork.md` | G4, A4 | No change. Decided 2026-11-28 for one feature: Open in Spreadsheet is Pro. Decided 2026-11-29 (A14): the plans will be Study, Workflows and Workflows for Teams; Tools and Data Sources stay free; no price set |
 | D14 | **Make CI a required check on `main`** | the 2026-08-31 assessment | E2 | — (a repo setting) |
 | D15 | The 9 ambiguous concept-gap targets, and the 21 stubs | CONCEPT_GAPS §13 | C11 | Link the existing pages, as proposed |

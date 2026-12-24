@@ -973,8 +973,9 @@ before touching that area**:
   `initialize`-handshake ones before it), and the mirrors kept in step with the app by tests. Read
   before touching anything under `quiz/api/_mcp/`, `quiz/api/mcp.js`, `lib/knowledgeBase.ts` or
   `quiz/skills/`.
-- `docs/listen-recordings.md` — **Listen recordings**: a pre-made ElevenLabs voice-over for a
-  concept page that the Listen view plays instead of the browser voice, with the same
+- `docs/listen-recordings.md` — **Listen recordings** (Pro): a whole concept page read in the daily
+  podcast's voices, recorded nightly (`listen-recording.mjs sync`, `.github/workflows/listen-recordings.yml`:
+  Pro plans' next 7 days first, up to a storage limit), which Listen plays instead of the browser voice, with the same
   word-by-word highlight (read off the audio clock from per-token start times). One script —
   `lib/listenTokens.ts` → `lib/mathSpeech.ts` (equations in spoken English) →
   `lib/listenNarration.ts` — feeds every voice; `scripts/listen-recording.mjs` makes

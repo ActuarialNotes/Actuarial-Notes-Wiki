@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Dental+Benefit
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2f3bf5a928b80780b36af241144a2703a49ae82d9df87c2cff094fb5ac8f2c13
-  sources: []
+  sources:
+    - "Ontario Dental Association, Dental costs explained — https://www.oda.ca/visiting-the-dentist/dental-costs-explained/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-014.md

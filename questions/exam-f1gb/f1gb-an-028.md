@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Disability+Management
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ddcb5c68f014012ac3e1e8e1e46afe58aec9b0137ccbcd19249e8fa6c303a2b8
-  sources: []
+  sources:
+    - "Justice Canada, Personal Information Protection and Electronic Documents Act, s. 4 and Schedule 1, principles 4.1 to 4.10, sha256:4ffd5d846583ed3322b4de5819d97bd2e2f0c28fe50832e005946cb79c0f3ca3 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-8.6.xml"
+    - "Ontario Human Rights Commission, Policy on ableism and discrimination based on disability, section 8, Duty to accommodate — https://www.ohrc.on.ca/en/policy-ableism-and-discrimination-based-disability/8-duty-accommodate"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-028.md

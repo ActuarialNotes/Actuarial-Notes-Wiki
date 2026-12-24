@@ -12,13 +12,14 @@ wiki_link:
   - Concepts/Human+Rights+Legislation
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f34996ecbd7514078abfc6017b49a2b68b87d31a6a10e5126a3a7ab02378e792
-  sources: []
-  open_findings: 0
+  sources:
+    - "Ontario Human Rights Commission, Human rights issues in insurance, case summaries: Brooks v. Canada Safeway Ltd., sha256:bc3c78307fab44f58335e5594ac5d3471b352f2967dc5de0c6414571d03c499e — https://www.ohrc.on.ca/en/discussion-paper-human-rights-issues-insurance/case-summaries"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-034.md
 ---

@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:02f284676bc33993aec4a92313e8ab3349f0c364f98e241fe654e2fbcad74db7
-  sources: []
+  sources:
+    - "Halifax Regional Municipality, group benefits booklet, long-term disability exclusions and pre-existing conditions, sha256:a1f2fd23858cb669119872e16a0b0de880ac170d1eb615d84cdebcf401c9d452 — https://cdn.halifax.ca/media/77146"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-035.md

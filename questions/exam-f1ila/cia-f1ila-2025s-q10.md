@@ -15,8 +15,8 @@ wiki_link:
   - Concepts/Credit+for+Reinsurance
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk2-f1ila
   content_hash: sha256:d38979e66956a16a8516ad5fccae11d8226c3b8fb1ec8c7bb8ee09a1b478fe63
@@ -30,7 +30,7 @@ verification:
     - "Insurance Companies Act, S.C. 1991, c. 47, sections 365 to 369, sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://laws-lois.justice.gc.ca/eng/acts/I-11.8/"
     - "CIA, Standards of Practice (April 1, 2026), subsections 1430, 2440, 2520 and 2540, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
     - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraph 63 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q10.md
 ---

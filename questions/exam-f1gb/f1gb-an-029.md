@@ -12,12 +12,13 @@ wiki_link:
 answer: "B, E"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:99e99995767043a4b68f9fda9862967eff28915b3cae6d481663cc8a21ae734e
-  sources: []
+  sources:
+    - "Justice Canada, Personal Information Protection and Electronic Documents Act, s. 4 and Schedule 1, principles 4.1 to 4.10, sha256:4ffd5d846583ed3322b4de5819d97bd2e2f0c28fe50832e005946cb79c0f3ca3 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-8.6.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-029.md

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:8a9d581cf824de7d885754a7f73a76a6427ee37bbaf21b59355667a915a28929
+  content_hash: sha256:5b570e3e41144b58666a35969cdf57e57d0ff547b35584205afb53c15be85ed3
   sources:
     - "Ontario Regulation 347/04 (Agents), ss. 3, 4, 12-16, sha256:7f5e0a8635a5836901cbe0d820de9060c99756d2e9d3fce5a39580c93c49a58d — https://www.ontario.ca/laws/docs/040347_e.doc"
     - "CCIR and CISRO, Conduct of Insurance Business and Fair Treatment of Customers (Sept 2018), section 6, sha256:c159de11ed745b075d549149c109df4c0402ca854a4eb30ec621019b4778c2ea — https://www.ccir-ccrra.org/Documents/View/3450"
@@ -73,7 +73,7 @@ In Canada, provinces license the people who sell life insurance and regulate how
 | Subject | Rule |
 | --- | --- |
 | Licence | An individual has to complete a Life Licence Qualification Program course, pass its examination and be sponsored by an insurer |
-| Keeping the licence | At least 30 hours of continuing education every two years, and errors and omissions insurance of at least $\$1{,}000{,}000$ an occurrence |
+| Keeping the licence | At least 30 hours of continuing education every two years, and errors and omissions insurance of at least $\$1{,}000{,}000$ an occurrence, or another form of financial guarantee of at least that amount that the regulator approves |
 | Disclosure | The agent tells the customer in writing which insurers they represent, and any conflict of interest in a transaction or recommendation |
 | The insurer's duty | It needs a system that screens its agents and checks that they follow the rules |
 | Promotional material | It has to be accurate, clear and not misleading, and be reviewed by an independent function before it is used. If an intermediary writes it, the same rules apply |

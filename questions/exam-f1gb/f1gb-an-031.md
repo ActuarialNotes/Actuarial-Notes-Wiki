@@ -11,12 +11,15 @@ wiki_link:
 answer: "61.1"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e2c6cdb09dd811d0902f134ee2f35764297ef1893f9cecb0ed5fcf01e42e2771
-  sources: []
+  sources:
+    - "Gouvernement du Québec, Québec Parental Insurance Plan, benefit amount — https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/quebec-parental-insurance-plan/pregnancy-childbirth/benefit-amount"
+    - "Gouvernement du Québec, Québec Parental Insurance Plan, eligibility conditions — https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/quebec-parental-insurance-plan/pregnancy-childbirth/eligibility-conditions"
+    - "Gouvernement du Québec, Québec Parental Insurance Plan, choice of plan — https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/quebec-parental-insurance-plan/pregnancy-childbirth/choice-plan"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-031.md

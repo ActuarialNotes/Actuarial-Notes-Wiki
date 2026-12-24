@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:fee0c27dcbb20881483c875a0436f0611e961c75940d19a50158a9caa5f83d2c
-  sources: []
+  sources:
+    - "Pharmacare Act, S.C. 2024, c. 24, royal assent text of Bill C-64 — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-64/royal-assent"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-033.md

@@ -8,7 +8,7 @@ verification:
   sources:
     - "Québec, Civil Code of Québec, articles 2389 to 2628, consolidated to 15 October 2026, sha256:3d1afcc100686b41fcab8b65de82099cad8e0235e5c6ce1283c89521b5a2a895 — https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991"
     - "Québec, Regulation under the Insurers Act (CQLR, c. A-32.1, r. 1), sections 59 to 85, consolidated to 1 September 2026, sha256:260414b8993d7094cae878b78d68d8124f1db7d4a55ea4f2a671416a1be385d1 — https://www.legisquebec.gouv.qc.ca/en/document/cr/A-32.1,%20r.%201"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Civil Code of Québec.md"
 ---

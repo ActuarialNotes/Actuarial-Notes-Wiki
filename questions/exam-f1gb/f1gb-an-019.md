@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Preferred+Provider+Network
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3f772c303ba3b1a6bdace41d9ad5e01b447dfc0e28b446d93915bf1c87435768
-  sources: []
+  sources:
+    - "World Health Organization, Private medical insurance in the United Kingdom, sections on the corporate market and hospital networks, sha256:f47242b682a8f1c3fef426e9dd9afde7f313b74a27de656b5f30e0ce92c570a5 — https://iris.who.int/server/api/core/bitstreams/f4968fff-2246-471f-9117-1f0a9d01321b/content"
+    - "NITI Aayog, Health Insurance for India's Missing Middle (2021), on out-of-pocket spending and public cover for the poor, sha256:e9aa3407fe96bb60402cf08623b664aed08daa482c485543f23cce86cb276dc1 — https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-019.md

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:eb97a5dced8fc787ddb40824ce2929a103ce265ec07248e7cc1e5bc5e4b665d2
+  content_hash: sha256:6dcd48c41159b20c5b145b2c68cebfd2e5ec61d938ca59036344a5fcb6b803f7
   sources:
     - "IAIS, Issues paper on life insurance securitisation (2003), pp. 4-12, sha256:c124eaa00ecaa9c1fc5909cd15b68007b797e414ebe92e7b122d8c806ba11248 — https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf"
     - "OSFI, LICAT 2025, chapter 6 page (carries sections 1.1.5 and 10.4.1), sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
@@ -60,13 +60,14 @@ The costs are higher fixed set-up costs (legal, modelling, rating, the SPV) and 
 
 ## Life insurance securitization
 
-A life insurer can securitize the future profits of a block of policies, or the risk in it. The [International Association of Insurance Supervisors](https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf) (2003) describes three forms:
+A life insurer can securitize the future profits of a block of policies, or the risk in it. The [International Association of Insurance Supervisors](https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf) (2003) lists four forms:
 
 | Form | How it works | What the insurer gains |
 | --- | --- | --- |
 | Future profits of a book of business | The SPV lends the insurer part of the value of the policies in force and sells bonds. The loan is repaid only as the block's surplus emerges | Cash now for profits that would take years to appear. A closed block of participating policies can be used the same way |
 | Reserve funding | Investors' money backs statutory reserves that are higher than the insurer expects to need, such as those on long-term level premium insurance | It doesn't tie up its own capital, or a letter of credit, in the excess reserves |
 | Risk transfer | Investors lose principal if a stated event happens, such as very high deaths in one year or annuitants living longer than expected | Protection against catastrophic mortality or [[Longevity Risk|longevity risk]] |
+| Funding agreement backed notes | Investors buy notes backed by funding agreements that the insurer has issued | A new group of investors, and liabilities of a different structure to manage against its assets |
 
 Writing new life business uses up capital, because the first year's expenses are large and are earned back over the life of the policy. Selling the future profits gives that money back sooner and lets the insurer write more business.
 

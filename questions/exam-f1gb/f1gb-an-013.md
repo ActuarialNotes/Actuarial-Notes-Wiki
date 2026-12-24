@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Life+Insurance+Distribution
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b1f2e8a890cef022b87d30496b1deec74b0d6ff21f6e1a85678e1ce0cf1ae125
-  sources: []
+  sources:
+    - "Insurance Council of British Columbia, Guidelines for Life Insurance Agencies, on twisting and churning, sha256:318b5e4b18163318c928d2fec9ac39c3dfc705916c904e3e82d6f9e0076f58a8 — https://www.insurancecouncilofbc.com/Website/media/Shared/Licensee%20Resources/Guidelines/Guidelines-for-Life-Insurance-Agencies.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-013.md

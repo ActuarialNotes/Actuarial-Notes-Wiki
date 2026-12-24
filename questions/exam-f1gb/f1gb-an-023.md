@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Workers+Compensation+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0c012a8c4b2eaced6daf933bec1a3a41616dd92fadd186d6bf5cf46d906ecd3f
-  sources: []
+  sources:
+    - "AWCBC, Maximum assessable/insurable earnings, 2026 — https://awcbc.org/data-and-statistics/assessments-and-premiums/maximum-assessable-insurable-earnings"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-023.md

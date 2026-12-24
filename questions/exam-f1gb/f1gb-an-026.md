@@ -11,12 +11,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:912bc8a79868a37a61e3ffb6a2dfc18e4cbb76d13eba0e8cc172242eb6ff6216
-  sources: []
+  sources:
+    - "AWCBC, Interjurisdictional Agreement — https://awcbc.org/knowledge-center/interjurisdictional-agreement"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-026.md

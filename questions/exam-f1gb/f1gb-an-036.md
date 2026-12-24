@@ -11,12 +11,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:545bf4e8585e82afe4c37b99d422b0d490b942c3c42909b4256cb3493bd2db1e
-  sources: []
+  sources:
+    - "Canada Revenue Agency, IT-529, Flexible Employee Benefit Programs, paragraphs 14 to 17 (archived) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it529/archived-flexible-employee-benefit-programs.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-036.md

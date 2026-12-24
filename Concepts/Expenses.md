@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:bac83d539cba3cbbf7580d839f2049af6daa07110ef7cb1a5b72192a7e8b5ba7
+  content_hash: sha256:5941b3f4958a969e1499f155a2b15a5f90a1309848d64431bdb1b6d7901b826f
   sources:
     - "Chalke, Macro Pricing: A Comprehensive Product Development Process, marginal expense and overhead sections, sha256:53426cad8090294ecc7ba18b6f8c7d678340c4cc5b92bec9e12ea938329f5319 — https://www.soa.org/globalassets/assets/files/edu/edu-2012-c16-1.pdf"
     - "SOA ILA 201U curated past exam questions, Q3 (Spring 2023), pp. 60-61, table of expenses, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
@@ -115,7 +115,7 @@ The **marginal expense** of a decision is the change in the insurer's total expe
 
 Allocated overhead isn't in the formula, because turning the product down wouldn't save it. An expense can be overhead in one decision and marginal in another. The head office rent is overhead for one new rider, and it is marginal when the choice is whether to close the whole company.
 
-This is the treatment used in [[Macro Pricing|macro pricing]]. A fully allocated unit expense answers a different question, which is whether all the products together cover all the insurer's costs. They still have to, since the margins of all the products are the only money that pays the overhead.
+This is the treatment in Shane Chalke's paper [*Macro Pricing: A Comprehensive Product Development Process*](https://www.soa.org/globalassets/assets/files/edu/edu-2012-c16-1.pdf), which the [[Macro Pricing]] page covers. A fully allocated unit expense answers a different question, which is whether all the products together cover all the insurer's costs. They still have to, since the margins of all the products are the only money that pays the overhead.
 
 > [!example]- Should the insurer launch this term product? {Example}
 > The insurer expects to sell 10,000 policies. All amounts are present values.

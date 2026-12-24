@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Pharmacy+Benefit
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b43f03b6a9b5ff770191a09ca23c07bb1bf366a06a063404828fcf8680397178
-  sources: []
+  sources:
+    - "C.D. Howe Institute, Commentary 690, Friend or Foe? Preferred Pharmacy Networks and the Future of Drug Benefits in Canada (2025), sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
+    - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, Part V (ss. 171-223) and Part VII (ss. 290-329), consolidation from 30 November 2026, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-017.md

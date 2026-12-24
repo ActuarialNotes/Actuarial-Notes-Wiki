@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Provincial+Drug+Plan
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2bbbda2eae1d8a1f8860ba23028fa091761841afc492df05219035140e7990b9
-  sources: []
+  sources:
+    - "Pharmacare Act, S.C. 2024, c. 24, royal assent text of Bill C-64 — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-64/royal-assent"
+    - "Health Canada, National pharmacare bilateral agreements, page dated 26 January 2026 — https://www.canada.ca/en/health-canada/corporate/transparency/health-agreements/national-pharmacare-bilateral-agreements.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-032.md

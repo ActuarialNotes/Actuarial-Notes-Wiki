@@ -12,12 +12,13 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b327f4cd66f9fb028b26abd04066223da3849df6403426bfb9e045e06621a26d
-  sources: []
+  sources:
+    - "HealthCare.gov glossary, Preferred Provider Organization (PPO) — https://www.healthcare.gov/glossary/preferred-provider-organization-ppo/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-018.md

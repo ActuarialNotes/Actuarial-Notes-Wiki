@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Claims+Handling
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:fbef201e3395996c510adfc8f2e00b4ada75a5e0d26de3787bee5165da3655fc
-  sources: []
+  sources:
+    - "Ontario, Workplace Safety and Insurance Act, 1997, ss. 40, 41, sha256:46db98f82ba75a06eaf77b55776463fe4742b894b6a41bd10c1d120ee93144d1 — https://www.ontario.ca/laws/docs/97w16_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-025.md

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Appointed+Actuary
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:22878571420fa9bb93bbc9f0c4c09da4fe176feeb65129c6a7e87d39271717a8
-  sources: []
+  sources:
+    - "Justice Canada, Insurance Companies Act, S.C. 1991, c. 47, ss. 360 to 364, 369 and 370, amended to 1 September 2026, sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-11.8.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-038.md

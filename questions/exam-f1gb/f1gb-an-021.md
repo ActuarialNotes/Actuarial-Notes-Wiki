@@ -11,12 +11,13 @@ wiki_link:
 answer: "1C 2A 3B 4E"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9fd8a842ac705b5a79c9808f3e38477759a22332b639d1132332859b8106ae4a
-  sources: []
+  sources:
+    - "RBC Life Insurance Company, Underwriting Guidelines for Individual Disability, pp. C-13, C-18, E-1 and the replacement rules on overinsurance, sha256:0f76ebe80be56b88fbd69f4a116ec554f395216ad07a040759f245daed9d0be0 — https://www.rbcinsurance.com/files/00105/file-105810.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-021.md

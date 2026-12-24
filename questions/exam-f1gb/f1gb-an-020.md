@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Human+Rights+Legislation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:607e5595ff255c03cbbe44afdf4dcceca0db03e3d6fd958d8ef137b04d14713b
-  sources: []
+  sources:
+    - "Ontario, Human Rights Code, R.S.O. 1990, c. H.19, ss. 5, 10, 22, 25, sha256:01fcac0bc6651c6f6105b89d6613e440fa278c78e3f66675ddcece62982a4f9c — https://www.ontario.ca/laws/docs/90h19_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-020.md

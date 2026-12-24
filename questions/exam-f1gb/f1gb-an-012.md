@@ -12,12 +12,13 @@ wiki_link:
 answer: "A, C, E"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:00f0d0ed73881182ec76d0c205c016402537a3d3832c1f6edcfaddea92129a3e
-  sources: []
+  sources:
+    - "CLHIA, Guideline G7, Creditor's Group Insurance, sections 3 to 9, sha256:6a604058d42f8aaad34a28fb01f9a2385d9511004b9a21049e86681ad90c374c — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G7.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-012.md

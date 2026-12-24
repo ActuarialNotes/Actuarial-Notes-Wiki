@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/CLHIA+Guidelines
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:fd0f5593ced89afe15c44825d746c7685387e7819249ce328b3969a9b659fcaa
-  sources: []
+  sources:
+    - "CLHIA, Guideline G3, Group Life and Group Health Insurance (2026), sections 2 to 9, sha256:b46dd5b40d8563d3714f1d67fc08ea058cae69056d8670a2e8d6eda440f1cd43 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/2026-G3-Guideline-EN-Public.pdf"
+    - "Québec, Regulation under the Insurers Act (CQLR, c. A-32.1, r. 1), sections 59 to 85, consolidated to 1 September 2026, sha256:260414b8993d7094cae878b78d68d8124f1db7d4a55ea4f2a671416a1be385d1 — https://www.legisquebec.gouv.qc.ca/en/document/cr/A-32.1,%20r.%201"
+    - "Québec, Regulation under the Act respecting insurance, Gazette officielle du Québec, 26 August 2009, section 62, sha256:b5d0e772e2674300f33c267f7fbe8c0e8be444e515b38ddc063e08abab702bed — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2009A/9429.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-039.md

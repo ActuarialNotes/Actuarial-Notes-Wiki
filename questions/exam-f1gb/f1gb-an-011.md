@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:50d870d8df0b625872b820dc7e5c35e10d5a96980366c127b27a0b31c8699a0e
-  sources: []
+  sources:
+    - "CLHIA, Guideline G7, Creditor's Group Insurance, sections 3 to 9, sha256:6a604058d42f8aaad34a28fb01f9a2385d9511004b9a21049e86681ad90c374c — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G7.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-011.md

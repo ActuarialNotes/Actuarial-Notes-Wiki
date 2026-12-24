@@ -11,12 +11,13 @@ wiki_link:
 answer: "562"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6d8548317765da73c37b1321a7d295fddc3252d7a833b8f8d44117dfa1760342
-  sources: []
+  sources:
+    - "Ontario Dental Association, Dental costs explained — https://www.oda.ca/visiting-the-dentist/dental-costs-explained/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-015.md

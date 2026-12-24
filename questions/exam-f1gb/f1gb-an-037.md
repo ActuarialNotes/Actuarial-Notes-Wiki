@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:53c68380dfed8021482676397d56ab95d99113773f0ab7abf9f87cf3d9c1d712
-  sources: []
+  sources:
+    - "California Department of Insurance, Guide to Long Term Care Insurance (2014), p. 14, lifetime maximum benefit, sha256:9ffc10e8a47493c0fdb7359d4c149256bdd2806e20a52ef48b5d18b1bc70f231 — https://www.insurance.ca.gov/01-consumers/105-type/95-guides/05-health/01-ltc/upload/2014ltcconsumerguide.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-037.md

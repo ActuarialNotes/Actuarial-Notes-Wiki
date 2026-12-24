@@ -253,7 +253,8 @@ foot, the search is a button at the top right, and the reader's city is chosen a
 - **Set for you**: until the reader picks a filter themselves, the list opens on the one their
   exams suggest (`suggestedFilter`: the first of `readerLevels`, and the area when `readerAreas`
   names one), letting go of the area, then the level, rather than leave the list empty. A line under
-  the chips and the Filter popup say so ("Set from your exams: 2 passed, studying MAS-I"); once the
+  the chips says so with the exams' logos, the passed ones ticked (`SetFromExams`), and the Filter popup
+  in words ("Set from your exams: 2 passed, studying MAS-I"); once the
   reader changes it, their choice is kept (`actuarial_jobs_filter_v1`, an empty one included) and
   opens next time, the suggestion offered as *Use it*. A filter in the address always wins.
 - **Filter** picks one level and one practice area, each choice showing how many postings it would
@@ -353,9 +354,13 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
   never hand-edit the JSON. The map's cities change with the postings, so the script covers the
   cities actuaries work in most plus, with `--feed <url>`, every city the feed names: re-run it now
   and then. A city with no photo shows none.
-- **Logos** (`public/job-logos/`): each employer's own site icon, keyed by the board it is read from
-  (`BOARD_LOGOS`, held to `SOURCES` by `jobMedia.test.ts`), and the recruiter's for a recruiter's
-  posting, which names no employer. A new board needs its logo, or it gets a monogram.
+- **Logos** (`public/job-logos/`): each employer's own site icon, and the recruiter's for a recruiter's
+  posting, which names no employer. Written by `scripts/job_logos.py` from its table of employers'
+  sites (`SITES`), keyed by the source's id or, for Greenhouse, Ashby and Lever, the board's;
+  `data/jobLogos.json` is the keys that have one and `scripts/job_logos.json` where each was read
+  (never hand-edit either). **A new source needs a line in `SITES`**: `jobMedia.test.ts` fails until it
+  has a logo or is listed there as having none, and its postings show the employer's initials. Look at
+  a new logo before committing it: Protective's site answers with the icon of the software it runs on.
 
 ## Rules
 

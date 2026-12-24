@@ -280,13 +280,22 @@ what to fix next, am I fast enough. It says nothing the span's answers can't sup
 threshold, `ENOUGH_ANSWERS` (20), gates the percentage, the change on the span before, the
 sections' percentages and Start here, and the pace.
 
+**One question at a time (2026-12-24).** Wherever Analytics offers questions to do it offers
+**one**: "Practice 6" and "Practice the weakest 10" put readers off. The overlay leads with it,
+above the figures (`focusQuestion` in `lib/analyticsInsights.ts`,
+`components/today/FocusQuestion.tsx`): the concept, the reader's tries as dots, a clock with the
+time, what the question asks, **Start** and a book icon that opens the concept. It is on the
+concept costing the most marks over the past 30 days: a question still missed first, the one
+covering the most lost marks. With no such concept yet it is the latest miss. A section's foot, a
+day, the slowest, repeat misses and written answers each start one question too. Today's wide
+layout draws the same question, with an outlined button. Text gives way to marks: the change is an
+arrow, a section's figure sits at the end of its dots, and the pace is two figures on the line.
+
 - **7 days / 30 days / 90 days**, a full-width switch under the title.
 - **The headline:** "2 of 4 right" below the threshold, "62% right" at it, and every answer
   as a green or red dot, oldest first (one bar past `DOT_LIMIT`, 40).
 - **The meter**, below the threshold: "Answer 16 more to see how you're doing by section and
   whether you're on pace." One meter replaces each section's own "N more answers".
-- **Fix next:** the Biggest win's concept (`biggestWin`), "You missed 3 of 4 on it", Practice N
-  (the one filled button) and Read it.
 - **By section**, in syllabus order: the exam's weight as the syllabus prints it, the section's
   answers as dots, "7 of 12 right", the percentage at 8 answers of its own, and **Start here**
   on the weaker section once every section is judged. A row opens its learning objectives.
@@ -706,7 +715,7 @@ building it:
   under Start behind **This week** (remembered in the browser, unfolded by itself while today's
   tick lands); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
   tapped, then one objective at a time opens to its squares, with the key and the study guide
-  link; Analytics is **Biggest win**, one sentence with Practice and Read it, the accuracy and
+  link; Analytics is **one question to do next** (§4.5) with Start and the concept's page, the accuracy and
   the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,
   drawn underlined (style guide §7.0a).
 - **The week row scrolls** (`weeksAround`), a week at a time, from the first day studied to the

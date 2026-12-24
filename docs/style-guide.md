@@ -603,6 +603,11 @@ The exam lists on the Quiz and Study Guides tabs are the main use — `component
 is **the** exam row, shared by both. The exam's colour is on its logo and nowhere else on the
 row; its Beta and In Development tags are outlined words, as the exam switcher draws them.
 
+**A series is joined.** On Add an exam and Browse all exams, a fellowship's practice area (GH 101,
+201, 301) has its name over it and a 2px line in the text colour from each logo to the next
+(`components/switcher/SeriesList.tsx`); the hairlines between its rows start under the text, clear
+of the line. The line says the exams belong together, not that one must be passed before the next.
+
 ### 7.2b Note cards — the Examiner's report shape
 
 A **note card** is a tinted aside read in place: no side rule, `rounded-xl`, `p-4`, a small

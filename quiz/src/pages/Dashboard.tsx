@@ -298,10 +298,18 @@ export default function Dashboard() {
 
   // A link that asks the Dashboard for an exam's plan ("Today's Study Plan" on
   // an exam's menu) shows that exam; the session card is the plan now.
+  // The podcast's "Take today's quiz" (`startSession`) starts it as well.
+  const [startFor, setStartFor] = useState<string | null>(null)
   useEffect(() => {
     const st = location.state as Record<string, unknown> | null
-    const key = (st?.openConceptsFor ?? st?.autoStartQuiz) as string | undefined
+    const start = st?.startSession as string | undefined
+    const key = start ?? ((st?.openConceptsFor ?? st?.autoStartQuiz) as string | undefined)
     if (!key) return
+    if (start) {
+      setStartFor(start)
+      setOverlay(null)
+      setPickedDay(null)
+    }
     selectByKey(key)
     navigate(location.pathname, { state: null, replace: true })
   }, [location.state, location.pathname, navigate, selectByKey])
@@ -496,6 +504,25 @@ export default function Dashboard() {
       .map(([key]) => EXAM_ID_TO_TRACK_NAME[key] ?? key)
   }, [exam.syllabi, examProgress])
 
+  // Start: the intro grows out of the card, so note where the card is.
+  const startSession = () => {
+    startOrigin.current = document.querySelector('[data-testid="today-start"]')?.closest('section')?.getBoundingClientRect() ?? null
+    session.start()
+  }
+
+  // Started from the podcast: once this exam's session is on the card. The
+  // timer lets a switch of exam settle, as each render on the way clears it. A
+  // session already finished is left on its card.
+  useEffect(() => {
+    if (!startFor || activeKey !== startFor || !session.ready || !(session.view || session.empty)) return
+    const id = window.setTimeout(() => {
+      setStartFor(null)
+      if (session.view && !session.view.finished) startSession()
+    }, 0)
+    return () => window.clearTimeout(id)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startFor, activeKey, session.ready, session.view, session.empty])
+
   if (authLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -509,12 +536,6 @@ export default function Dashboard() {
   // The reader is open on one of the session's concepts: the rest of Today steps back.
   const reading = popupConcept !== null
   const dim = cn('transition-opacity', reading && 'opacity-30')
-
-  // Start: the intro grows out of the card, so note where the card is.
-  const startSession = () => {
-    startOrigin.current = document.querySelector('[data-testid="today-start"]')?.closest('section')?.getBoundingClientRect() ?? null
-    session.start()
-  }
 
   // A reader without Pro whose exam is close sees the plan they would follow,
   // in place of the "Pace my plan" row (lib/planPreview.ts).
@@ -755,7 +776,7 @@ export default function Dashboard() {
                   ) : trends && answerRows && accuracyPct !== null && examLabel ? (
                     <div className="flex flex-col gap-3" data-testid="today-analytics-panel">
                       <div className="flex items-center justify-between gap-4">
-                        <h2 className="text-xl font-bold">Biggest win</h2>
+                        <h2 className="text-xl font-bold">Your next question</h2>
                         <button
                           type="button"
                           onClick={() => setOverlay('analytics')}

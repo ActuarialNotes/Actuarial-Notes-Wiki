@@ -89,6 +89,40 @@ test.describe('question spreadsheet', () => {
     await expect(sheet.locator('footer')).toContainText('G1 uses FORECAST.LINEAR, which Pearson VUE doesn’t have', { timeout: 10_000 })
   })
 
+  test('copies a formula across the highlighted cells, and one undo takes it back', async ({ page }) => {
+    const grid = await openQuestion(page, 'cas5-2013f-q21')
+    const sheet = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
+    const footer = sheet.locator('footer')
+    // B21 is below the tables: B3 × 2, then highlight B21:D21.
+    await goTo(page, grid, 1, 20)
+    await page.keyboard.type('=B3*2', { delay: 30 })
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('ArrowUp')
+    await expect(footer).toContainText('B21 ·')
+    await expect(sheet.getByRole('button', { name: /^Copy formula/ })).toHaveCount(0)
+    await page.keyboard.press('Shift+ArrowRight')
+    await page.keyboard.press('Shift+ArrowRight')
+    const copy = sheet.getByRole('button', { name: 'Copy formula across' })
+    await copy.click()
+    await expect(copy).toHaveCount(0)
+    await expect(footer).toContainText('Count 3')
+    // One undo empties both cells, and the copy is offered again.
+    await page.keyboard.press('Control+z')
+    await expect(footer).toContainText('Count 1')
+    await copy.click()
+    await expect(footer).toContainText('Count 3')
+
+    // Each copy reads its own column, and follows it when it changes.
+    await goTo(page, grid, 3, 20)
+    const bar = sheet.locator('.fortune-fx-input')
+    await expect(bar).toHaveText('=D3*2')
+    await goTo(page, grid, 3, 2)
+    await page.keyboard.type('7', { delay: 30 })
+    await page.keyboard.press('Enter')
+    await goTo(page, grid, 3, 20)
+    await expect(footer).toContainText('D21 · 14')
+  })
+
   test('opens docked, pops out into a window and docks again', async ({ page }) => {
     await openQuestion(page, 'cas5-2013f-q21')
     const sheet = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
@@ -310,5 +344,53 @@ test.describe('question spreadsheet on a phone', () => {
     await expect(keypad.getByRole('button', { name: 'Two decimals' })).toHaveAttribute('aria-pressed', 'true')
     await keypad.getByRole('button', { name: 'Undo' }).click()
     await expect(keypad.getByRole('button', { name: 'Two decimals' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('dragging the handle over empty cells offers to copy the formula down', async ({ page }) => {
+    await openQuestion(page, 'cas5-2019f-q13')
+    const sheet = page.getByRole('dialog', { name: 'Spreadsheet for this question' })
+    await sheet.getByRole('button', { name: 'Full screen' }).click()
+    const area = (await sheet.locator('.fortune-cell-area').boundingBox())!
+    const nameBox = sheet.locator('.fortune-name-box')
+    // B5, the first empty cell under the claims: =B2+1.
+    await page.touchscreen.tap(area.x + 130, area.y + 110)
+    await expect(nameBox).toHaveText('B5')
+    await sheet.getByRole('button', { name: 'Keypad' }).click()
+    const keypad = sheet.getByRole('group', { name: 'Keypad' })
+    const key = (name: string) => keypad.getByRole('button', { name, exact: true }).click()
+    await key('Equals')
+    const cells = (await sheet.locator('.fortune-cell-area').boundingBox())!
+    await page.touchscreen.tap(cells.x + 130, cells.y + 50)
+    await expect(keypad.getByRole('textbox')).toHaveValue('=B2')
+    await key('Plus')
+    await key('1')
+    // Formats travel with the formula.
+    await keypad.getByRole('button', { name: 'Two decimals' }).click()
+    await keypad.getByRole('button', { name: 'Hide keypad' }).click()
+
+    const h = (await sheet.getByTestId('selection-handle').boundingBox())!
+    const at = { x: h.x + h.width / 2, y: h.y + h.height / 2 }
+    const copy = sheet.getByRole('button', { name: 'Copy formula down' })
+    await page.mouse.move(at.x, at.y)
+    await page.mouse.down()
+    await page.mouse.move(at.x - 12, at.y + 30, { steps: 6 })
+    // It waits for the highlight to be finished.
+    await expect(copy).toBeHidden()
+    await page.mouse.up()
+    await expect(copy).toBeVisible()
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/before.png` })
+    await copy.tap()
+    await expect(copy).toHaveCount(0)
+    await expect(sheet.locator('footer')).toContainText('Sum 1,573')
+    await expect(sheet.locator('footer')).toContainText('Count 3')
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/after.png` })
+    // B7 reads its own row, shown in the first cell's format; one undo empties it.
+    const inserted = page.getByRole('button', { name: /^Insert cell / }).first()
+    await page.touchscreen.tap(area.x + 130, area.y + 150)
+    await expect(inserted).toHaveAttribute('aria-label', /B7, 876\.00,/)
+    await sheet.getByRole('button', { name: 'Undo' }).click()
+    await page.touchscreen.tap(area.x + 130, area.y + 130)
+    await expect(nameBox).toHaveText('B6')
+    await expect(sheet.locator('.fortune-fx-input')).toHaveText('')
   })
 })

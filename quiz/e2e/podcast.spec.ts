@@ -216,3 +216,49 @@ test('focus mode lays the read-along alone over the screen, and Esc comes back',
   await expect(focus).toBeHidden()
   await expect(panel).toBeVisible()
 })
+
+// The last chapter, played out: the episode ends on its own.
+async function playToEnd(page: Page) {
+  const panel = page.getByRole('dialog', { name: /^Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('podcast-take-quiz')).toHaveCount(0)
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').last().getByRole('button').first().click()
+  await expect(panel.getByTestId('podcast-take-quiz')).toBeVisible({ timeout: 15_000 })
+  return panel
+}
+
+test('at the end of the episode, Take today\'s quiz starts the session', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = await playToEnd(page)
+  await page.screenshot({ path: 'test-results/podcast-end.png' })
+  // Scrubbed back, the episode isn't over: the button goes.
+  await panel.getByRole('button', { name: 'Back 15 seconds' }).click()
+  await expect(panel.getByTestId('podcast-take-quiz')).toHaveCount(0)
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').last().getByRole('button').first().click()
+  await expect(panel.getByTestId('podcast-take-quiz')).toBeVisible({ timeout: 15_000 })
+  // In focus mode it is under the words, and starts the same quiz.
+  await panel.getByRole('button', { name: 'Focus mode' }).click()
+  const focus = page.getByTestId('podcast-focus')
+  await expect(focus.getByTestId('podcast-take-quiz')).toBeVisible()
+  await page.screenshot({ path: 'test-results/podcast-end-focus.png' })
+  await focus.getByTestId('podcast-take-quiz').click()
+  await expect(page.getByTestId('podcast-player')).toHaveCount(0)
+  await expect(page).toHaveURL(/\/quiz\?/, { timeout: 30_000 })
+})
+
+test('Take today\'s quiz starts the session from another page', async ({ page }) => {
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  await expect(page.getByRole('dialog', { name: /^Today's episode/ })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' }).first().click()
+  await expect(page).toHaveURL(/\/wiki/)
+  await page.getByTestId('podcast-player').getByRole('button', { name: 'Open the player' }).click()
+  await playToEnd(page)
+  await page.getByTestId('podcast-take-quiz').click()
+  await expect(page).toHaveURL(/\/quiz\?/, { timeout: 30_000 })
+})

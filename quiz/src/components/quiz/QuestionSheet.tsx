@@ -33,6 +33,8 @@ import {
 import SheetKeypad from './SheetKeypad'
 import FormulaRefBoxes from './FormulaRefBoxes'
 import SelectionHandle from './SelectionHandle'
+import CopyFormulaButton from './CopyFormulaButton'
+import { MAX_FILL_CELLS, fillDirection, filledFormulas, type FormulaFill } from '@/lib/formulaFill'
 import type { SheetRange } from '@/lib/sheetSelection'
 import { formulaRefs } from '@/lib/formulaRefs'
 
@@ -214,6 +216,8 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   const [stats, setStats] = useState<SelectionStats | null>(null)
   const [rangeFormat, setRangeFormat] = useState<string | null>(null)
   const [shownRange, setShownRange] = useState<SheetRange | null>(null)
+  // The formula copy the range offers (CopyFormulaButton).
+  const [fill, setFill] = useState<FormulaFill | null>(null)
 
   // ── Geometry ──────────────────────────────────────────────────────────────
   const [dockWidth, setDockWidth] = useState(() => clampDockWidth(readNumber(DOCK_WIDTH_KEY) ?? defaultDockWidth(viewport()), viewport()))
@@ -300,10 +304,17 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   // sets state only when something changed: a new object every time would
   // render, call onChange, and never let the save timer below run out.
   const measured = useRef('')
+  const contentOf = useCallback((row: number, column: number) => {
+    const a = api.current
+    return a ? cellContent(a.getCellValue(row, column, { type: 'f' }), a.getCellValue(row, column, { type: 'v' })) : ''
+  }, [])
+  /** What each cell of a range holds, row by row. */
+  const contentsOf = useCallback((r: SheetRange) => Array.from({ length: r.row[1] - r.row[0] + 1 }, (_, i) =>
+    Array.from({ length: r.column[1] - r.column[0] + 1 }, (_, j) => contentOf(r.row[0] + i, r.column[0] + j))), [contentOf])
   const measure = useCallback(() => {
     const a = api.current
     const r = range.current
-    let next: { range: SheetRange | null; stats: SelectionStats | null; format: string | null } = { range: null, stats: null, format: null }
+    let next: { range: SheetRange | null; stats: SelectionStats | null; format: string | null; fill: FormulaFill | null } = { range: null, stats: null, format: null, fill: null }
     // A whole column or row selected is a lot of cells; stop at a sheet's worth.
     if (a && r && (r.row[1] - r.row[0] + 1) * (r.column[1] - r.column[0] + 1) <= 20000) {
       const values: unknown[] = []
@@ -315,9 +326,15 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
           formats.add(ct?.fa ?? 'General')
         }
       }
-      next = { range: { row: r.row, column: r.column }, stats: selectionStats(values), format: formats.size === 1 ? [...formats][0] : null }
+      const direction = values.length > 1 && values.length <= MAX_FILL_CELLS ? fillDirection(contentsOf(r)) : null
+      next = {
+        range: { row: r.row, column: r.column },
+        stats: selectionStats(values),
+        format: formats.size === 1 ? [...formats][0] : null,
+        fill: direction && { direction, range: { row: r.row, column: r.column } },
+      }
     } else if (r) {
-      next = { range: { row: r.row, column: r.column }, stats: null, format: null }
+      next = { range: { row: r.row, column: r.column }, stats: null, format: null, fill: null }
     }
     const key = JSON.stringify(next)
     if (key === measured.current) return
@@ -325,7 +342,8 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     setShownRange(next.range)
     setStats(next.stats)
     setRangeFormat(next.format)
-  }, [])
+    setFill(next.fill)
+  }, [contentsOf])
   const measureRef = useRef(measure)
   measureRef.current = measure
 
@@ -378,11 +396,6 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
   const setEntry = useCallback((next: Entry) => {
     entryRef.current = next
     setEntryState(next)
-  }, [])
-
-  const contentOf = useCallback((row: number, column: number) => {
-    const a = api.current
-    return a ? cellContent(a.getCellValue(row, column, { type: 'f' }), a.getCellValue(row, column, { type: 'v' })) : ''
   }, [])
 
   /** Put what the entry line holds into its cell. */
@@ -504,6 +517,34 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     measure()
   }
 
+  /**
+   * Copy the highlighted formulas over the rest of the range. The number
+   * formats go on first, because Fortune-sheet writes a figure in the format its
+   * cell already has; then every formula in one call, so one Undo empties the cells.
+   */
+  function copyFormula({ direction, range: r }: FormulaFill) {
+    const a = api.current
+    if (!a) return
+    const formulas = filledFormulas(contentsOf(r), direction)
+    const formatOf = (row: number, column: number) => a.getCellValue(row, column, { type: 'ct' }) as { fa?: string; t?: string } | null | undefined
+    const carry = (row: number, column: number, to: SheetRange) => {
+      const ct = formatOf(row, column)
+      const fa = ct?.fa ?? 'General'
+      for (let i = to.row[0]; i <= to.row[1]; i++) {
+        for (let j = to.column[0]; j <= to.column[1]; j++) {
+          if ((formatOf(i, j)?.fa ?? 'General') === fa) continue
+          a.setCellFormatByRange('ct', { fa, t: fa === 'General' ? 'g' : ct?.t ?? 'n' }, { row: [...to.row], column: [...to.column] })
+          return
+        }
+      }
+    }
+    if (direction === 'all') carry(r.row[0], r.column[0], r)
+    else if (direction === 'down') for (let c = r.column[0]; c <= r.column[1]; c++) carry(r.row[0], c, { row: r.row, column: [c, c] })
+    else for (let i = r.row[0]; i <= r.row[1]; i++) carry(i, r.column[0], { row: [i, i], column: r.column })
+    a.setCellValuesByRange(formulas, { row: [...r.row], column: [...r.column] })
+    setTimeout(measure)
+  }
+
   const undo = () => { api.current?.handleUndo(); setTimeout(measure) }
   const redo = () => { api.current?.handleRedo(); setTimeout(measure) }
 
@@ -550,6 +591,7 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
     measured.current = ''
     setStats(null)
     setShownRange(null)
+    setFill(null)
     editCell.current = null
     setEntry(readyEntry(''))
   }, [question.id, resetCount, setSelected, setEntry])
@@ -874,6 +916,9 @@ export default function QuestionSheet({ question, mode, profile, workbook, onWor
         )}
         {narrow && shownRange && !(keypadOn && entry.mode === 'edit' && entry.text.startsWith('=')) && (
           <SelectionHandle range={shownRange} grid={gridRef} api={api} />
+        )}
+        {fill && !(keypadOn && entry.mode === 'edit') && (
+          <CopyFormulaButton fill={fill} grid={gridRef} api={api} onCopy={copyFormula} />
         )}
       </div>
 

@@ -235,7 +235,8 @@ before touching that area**:
 - `docs/study-plan-generation.md` — how daily study plans are scheduled/paced/cached,
   implemented in `quiz/src/lib/studyPlan.ts`. The *order* concepts are introduced in lives
   next door in `lib/studyPlanOrder.ts` — syllabus order, or heaviest topic first when the
-  strategy is *Heaviest topics first*. Never alphabetical: on a fresh account every concept is
+  strategy is *Heaviest topics first*, or the knowledge graph's
+  learning order when it is *Recommended path* (`lib/learningPath.ts`, `virtual:learning-paths`). Never alphabetical: on a fresh account every concept is
   New, so that tiebreak *is* the plan. Today's **Edit plan** opens *Your plan*
   (`components/today/PlanSheet.tsx`): the setup's steps as rows, **Refresh plan**, and **Study
   vacation**: weekdays and dates the plan books nothing on (`lib/studyVacation.ts`, read by
@@ -2015,7 +2016,7 @@ Other important `lib/` modules:
   `data/examSittings.ts`, never made up; a sitting held over a window then asks which day,
   `windowWeeks` in `lib/planSetup.ts`). With Pro the flow goes on to the plan's own questions —
   **When do you want to be ready?** (the day before, 1 week or 2 weeks before, or another date)
-  and **How do you want to study?** (syllabus order or heaviest topics first) — saves them as the
+  and **How do you want to study?** (Recommended path, syllabus order or heaviest topics first) — saves them as the
   exam's study-plan config, builds the plan Today will show and plays it forming, from the ready
   date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A free
   reader's flow ends at the date: there is no plan to pace. A **visitor's exams live in the browser**
@@ -2176,7 +2177,9 @@ Other important `lib/` modules:
   (`pacing`); a quiz's score **by difficulty** (`scoreByDifficulty`, `difficultyHeadline`), which
   no screen draws since the results were rebuilt (its one caller, `ConceptCoverageSection`, is
   unused; Today's Analytics screen reads only the module's `DIFFICULTY_LABEL`); and the
-  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **Biggest win**
+  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **one question** the
+  overlay leads with, above the figures (`focusQuestion`, `components/today/FocusQuestion.tsx`;
+  every Practice button in Analytics starts one question, never a set), the **Biggest win** it is drawn from
   (`biggestWin`: a section's marks lost shared among the concepts its misses were on; its misses
   also go first in Today's Fix mistakes, `winConcept` → `focusFirst` in `useTodaySession`), the
   questions *Missed more than once*, the slowest answers, and a section's **Learning Objectives**
@@ -2771,6 +2774,8 @@ modules that read directly from the repo root:
   config runs the Listen pipeline to make it, which is why `listenTokens.ts` and what it imports
   use relative imports and read no Vite env (`stripFrontmatter` / `BREADCRUMB_RE` live in
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
+- `virtual:learning-paths` — what each exam's Recommended path is worked out from (concepts, torque
+  ranks, links; `lib/learningPathBuild.ts`), for the study plan; fetched lazily
 - `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
   each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
 - `virtual:team-media` — the concept figures' file names, each resource page's first picture and

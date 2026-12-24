@@ -101,3 +101,30 @@ test('a study vacation day says so, and Study anyway opens the session', async (
   await expect(page.getByTestId('today-vacation')).toHaveCount(0)
   await expect(page.getByRole('region', { name: "Today's session" })).toBeVisible()
 })
+
+test('Recommended path shows its first concepts, and the plan is built on it', async ({ page }) => {
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('today-edit-plan').click({ timeout: 30_000 })
+  await page.getByRole('dialog', { name: 'Your plan' }).getByTestId('plan-order').click()
+  const order = page.getByTestId('plan-strategy')
+  await order.getByRole('radio', { name: /^Recommended path/ }).click()
+  const stops = order.getByRole('list', { name: 'First concepts in your plan' }).getByRole('listitem')
+  await expect(stops).toHaveCount(6)
+  const first = (await stops.first().innerText()).split('\n').pop()!.trim()
+  await page.waitForTimeout(1200)
+  await page.screenshot({ path: 'test-results/plan-path.png' })
+  await order.getByRole('button', { name: 'Save' }).click()
+
+  const formed = page.getByRole('dialog', { name: 'Your study plan' })
+  await formed.getByRole('button', { name: 'Skip' }).click()
+  await formed.getByRole('button', { name: 'Done' }).click()
+  await page.getByTestId('today-edit-plan').click()
+  await expect(page.getByRole('dialog', { name: 'Your plan' }).getByTestId('plan-order')).toContainText('Recommended path')
+  // The plan kept as today's opens on the concept the picture put first.
+  const plan = await page.evaluate(() =>
+    Object.entries(localStorage).map(([, v]) => { try { return JSON.parse(v) } catch { return null } })
+      .find(v => v?.todaysConcepts && v.examId === 'P'))
+  expect(plan.config.targetStrengthLevel).toBe('strong_path')
+  expect(plan.todaysConcepts[0]).toBe(first)
+})

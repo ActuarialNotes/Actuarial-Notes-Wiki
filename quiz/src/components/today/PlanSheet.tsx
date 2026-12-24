@@ -16,6 +16,7 @@ import { PlanForming } from '@/components/switcher/PlanForming'
 import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
 import { RestAdvice } from '@/components/today/RestAdvice'
 import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
+import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
 import { cn } from '@/lib/utils'
 
@@ -92,7 +93,7 @@ export function PlanSheet({
         <Row
           leading={<RowTile><ListOrdered strokeWidth={2.25} /></RowTile>}
           label="Order"
-          value={config.targetStrengthLevel === 'strong_key' ? 'Heaviest topics first' : 'Syllabus order'}
+          value={STRATEGY_LABEL[config.targetStrengthLevel] ?? STRATEGY_LABEL.strong_all}
           onClick={onOrder}
           testId="plan-order"
         />

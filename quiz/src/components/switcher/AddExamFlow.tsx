@@ -6,7 +6,7 @@
 import { BetaMark } from '@/components/BetaMark'
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react'
+import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Route, Sparkles, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -14,6 +14,7 @@ import { PopupFoot } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
+import { useLearningPath } from '@/hooks/useLearningPath'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
@@ -34,6 +35,8 @@ import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { useYourPath } from '@/stores/yourPath'
 import { cn } from '@/lib/utils'
 import unaskable from 'virtual:unaskable-concepts'
+import { ORDER_ABOUT } from '@/lib/learningOrder'
+import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
 import { askableSyllabus } from '@/lib/bankConcepts'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { requirementDisplayName, wikiRoute } from '@/lib/wikiRoutes'
@@ -451,8 +454,9 @@ function addDayISO(iso: string, n: number): string {
 // ── How do you want to study? ────────────────────────────────────────────────
 
 const STRATEGIES = [
-  { value: 'strong_all', label: 'Syllabus order', desc: 'The concepts in the order the syllabus lists them.', icon: BookOpen },
-  { value: 'strong_key', label: 'Heaviest topics first', desc: 'The topics worth the most on the exam first.', icon: Sparkles },
+  { value: 'strong_path', label: STRATEGY_LABEL.strong_path, desc: ORDER_ABOUT.torque.what, icon: Route },
+  { value: 'strong_all', label: STRATEGY_LABEL.strong_all, desc: 'The concepts in the order the syllabus lists them.', icon: BookOpen },
+  { value: 'strong_key', label: STRATEGY_LABEL.strong_key, desc: 'The topics worth the most on the exam first.', icon: Sparkles },
 ] as const
 
 export function StrategyStep({
@@ -472,6 +476,10 @@ export function StrategyStep({
   const titleId = useId()
   const [strategy, setStrategy] = useState<TargetStrengthLevel>(initial)
   const [saving, setSaving] = useState(false)
+  // An exam whose concepts have no pages, or no links between them, has no path to offer.
+  const { path, loading, failed } = useLearningPath(exam.examId, true)
+  const noPath = !path && !loading && !failed
+  const choices = noPath ? STRATEGIES.filter(o => o.value !== 'strong_path') : STRATEGIES
 
   async function confirm() {
     if (saving) return
@@ -483,9 +491,9 @@ export function StrategyStep({
     <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="plan-strategy">
       <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
       <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">How do you want to study?</h2>
-      <StrategyPicture strategy={strategy} examId={exam.examId} />
+      <StrategyPicture strategy={strategy} examId={exam.examId} path={path} />
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
-        {STRATEGIES.map(o => {
+        {choices.map(o => {
           const on = strategy === o.value
           const Icon = o.icon
           return (
@@ -536,6 +544,8 @@ function PlanFormingStep({
   const [plan, setPlan] = useState<StudyPlan | null>(null)
   const built = useRef(false)
   const syllabus = syllabi.find(s => s.examId === exam.examId) ?? null
+  const [onPath] = useState(() => loadStudyPlanConfig(exam.key).targetStrengthLevel === 'strong_path')
+  const learning = useLearningPath(exam.examId, onPath)
 
   // Study vacation, offered once the plan is drawn: saving it builds the plan
   // again and plays it forming once more.
@@ -543,7 +553,7 @@ function PlanFormingStep({
   const [build, setBuild] = useState(0)
 
   useEffect(() => {
-    if (built.current || loading || !syllabus) return
+    if (built.current || loading || learning.loading || !syllabus) return
     built.current = true
     // The plan as set up just now (a new date, or days kept free) starts its line today.
     const saved = loadStudyPlanConfig(exam.key)
@@ -559,13 +569,17 @@ function PlanFormingStep({
       masteryRecords: records,
       config,
       examDate,
+      path: learning.path,
       todaysLevelUps: readTodayLevelUps().map(lu => lu.conceptSlug),
     })
     // Today reads this plan as today's, so what the reader watched forming is what it shows.
-    saveCachedStudyPlan(fresh)
-    updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
+    // (Not when its path couldn't be fetched: Today tries again.)
+    if (!learning.failed) {
+      saveCachedStudyPlan(fresh)
+      updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
+    }
     setPlan(fresh)
-  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache, updateStudyPlanConfig, build])
+  }, [loading, learning.loading, learning.path, learning.failed, syllabus, records, exam.key, examDate, updateStudyPlanCache, updateStudyPlanConfig, build])
 
   // With nothing to build from (no syllabus bundled), the flow simply ends.
   useEffect(() => {

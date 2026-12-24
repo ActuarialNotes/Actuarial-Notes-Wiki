@@ -165,6 +165,10 @@ drawn a concept at a time as its row arrives in the card, on the desk's cues (`l
 `tick` per row, `loaded`). It plays when the card opens and, shorter, when the set or the measure
 changes. A reader who asked for less motion gets the result at once, silently.
 
+**In the study plan:** *Recommended path* is also one of the plan's three orders
+(`docs/study-plan-generation.md`, Step 2). It runs the same `learningOrder`, so changing the
+measure or the rule here changes the plan too.
+
 ## 3. The foot and the card
 
 With nothing picked, the foot is the learning objectives' chips (§2a), and a map with fewer than two

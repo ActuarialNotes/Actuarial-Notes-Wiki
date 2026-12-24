@@ -766,10 +766,29 @@ WORKED_ABOVE = {("cia-f2ila-fall-2025-paper", k) for k in ("Q2bii", "Q3ai", "Q3a
 SCRATCH = {("cia-f2ila-fall-2025-paper", "Q4a"): {(8, 6), (8, 7), (8, 8)}}
 
 
+def _past_marker(cells: dict, above: dict, mark: int) -> dict:
+    """The rest of a data table the answer marker sits beside: a thousand scenarios in
+    their columns, with the marker in another column partway down. Only a table that goes on
+    for a long way (past what a page shows) is the paper's own data rather than an answer."""
+    last = {c for r, c in above if r == mark - 1}
+    out: dict = {}
+    for col in last:
+        r = mark
+        run = {}
+        while (r, col) in cells:
+            run[(r, col)] = cells[(r, col)]
+            r += 1
+        if len(run) >= LONG_TABLE:
+            out |= run
+    return out
+
+
 def exhibit_blocks(ws, paper_text: str) -> list[str]:
     """Tables on the answer sheet, above its marker, whose figures the paper does not print."""
     cells, mark = sheet_split(ws)
     above = {k: v for k, v in cells.items() if mark is None or k[0] < mark}
+    if mark is not None:
+        above |= _past_marker(cells, above, mark)
     printed = _numbers(paper_text)
     paper_words = _words(paper_text)
     blocks = _components(above)
@@ -785,6 +804,10 @@ def exhibit_blocks(ws, paper_text: str) -> list[str]:
         # A lone line just above the table is its title, as on the sheet.
         top = min(rows)
         title = next((b for b in blocks if len(b) == 1 and min(r for r, _ in b) == top - 1), None)
+        # The question's own heading, or a sentence the paper prints, is no title.
+        if title and (LAYOUT_QUESTION_RE.match(t := next(iter(title.values())).strip())
+                      or len(_words(t)) > 6 and _words(t) <= paper_words):
+            title = None
         md = cut_long(_table(block))
         out.append(f"{next(iter(title.values()))}\n\n{md}" if title else md)
     return out

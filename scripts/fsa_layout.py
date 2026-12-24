@@ -498,7 +498,7 @@ def picture_regions(page, tables: list) -> list[tuple[float, float, float, float
         if x1 - x0 > 90 and y1 - y0 > 35 and y0 > 40 and y1 < H - 40:
             out.append((x0, y0, x1, y1))
     paths = page.get_drawings()
-    if len(paths) < 6000:
+    if len(paths) < 20000:  # a scatter plot draws one path a point (CIA F1ILA June 2025 Q4 has 10,000)
         odd = []
         for d in paths:
             r = d["rect"]

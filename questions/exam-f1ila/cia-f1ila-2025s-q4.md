@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Layer+of+Insurance
 points: 6
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f46617e5320d43707dd4d269ce70189d504c48aeb78805115f66e147a0b69c4e
+  content_hash: sha256:b27a1e35136ba215027e0db2b3d26f193f209e6626fe6e22366cc936fd0afd7f
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q4, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), section 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
@@ -45,27 +45,7 @@ Proposal #2: GHI Life enters into a stop-loss reinsurance treaty with TUV Re, st
 
 The modelling team used its internal simulation model to project mortality claims. The following figure presents the distribution of mortality claims, with the x-axis representing dollar amounts in millions and the y-axis indicating frequency.
 
-Distribution of mortality claims
-
-0.009
-
-0.008
-
-0.007
-
-0.006
-
-0.005
-
-0.004
-
-0.003
-
-0.002
-
-0.001
-
-![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1ila-2025s-q4-1.png)
+![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1ila-2025s-q4-1.png)
 
 This table summarizes the conditional tail expectations (CTE) derived from this distribution.
 

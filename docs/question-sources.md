@@ -385,7 +385,9 @@ takes each part's printed solution. A solution that says "Please see the … tab
 that tab's cells as Excel shows them (number formats kept, nothing computed), only the cells
 below the yellow answer marker that differ from the blank sheet. A table the paper leaves to the
 answer workbook (F1PC Q7's claims, Q8's industry loss distribution) is placed where the paper
-names its tab. Each explanation opens with the CIA's own caveat that participants' answers are
+names its tab. A table that goes on past the answer
+marker for 150 rows or more (F1ILA Q7(c)'s 1,000 scenarios) is given data: the question shows its
+first ten rows and says how many there are. Each explanation opens with the CIA's own caveat that participants' answers are
 unedited, in their original language (many are in French), and may be wrong; a part with none
 says "No solutions deemed sufficient were available.", the CIA's words. Only the topic, the
 learning objective, the difficulty and the concepts are judged, in a decisions file per paper

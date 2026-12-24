@@ -345,6 +345,34 @@ class TestLayoutReader(unittest.TestCase):
         self.assertLess(len(ce.cut_long(md).split("\n")), 20)
 
 
+class LongTableTest(unittest.TestCase):
+    """F1ILA June 2025 Q7(c), F3ILA April 2025 Q4: the answer marker sits beside row 22 of the data."""
+
+    def sheet(self, rows, title):
+        import openpyxl
+        ws = openpyxl.Workbook().active
+        ws.cell(1, 5, title)
+        ws.cell(2, 1, "Scenario")
+        ws.cell(2, 2, "Present value")
+        for i in range(rows):
+            ws.cell(3 + i, 1, i + 1)
+            ws.cell(3 + i, 2, 1000 + i)
+        ws.cell(24, 6, "Provide your answer in this yellow section")
+        return ws
+
+    def test_a_long_table_says_it_is_an_extract(self):
+        ws = self.sheet(1000, "Question 7 (3 points)")
+        self.assertIsNotNone(ce.sheet_split(ws)[1])
+        block = ce.exhibit_blocks(ws, "Scenario")[0]
+        self.assertIn("*The first 10 of the 1,000 rows on the CIA's worksheet.*", block)
+        self.assertNotIn("Question 7", block)
+
+    def test_a_short_run_past_the_marker_is_an_answer(self):
+        block = ce.exhibit_blocks(self.sheet(40, "Data"), "Scenario")[0]
+        self.assertTrue(block.startswith("Data"))
+        self.assertNotIn("| 22 |", block)
+
+
 class PartBoundaryTest(unittest.TestCase):
     """The CIA sets a part's words in from the margin (72) and shared set-up at it."""
 

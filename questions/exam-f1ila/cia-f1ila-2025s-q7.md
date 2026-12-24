@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/IFRS+17
 points: 6
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cdc8003c7aab3ed6e0177d7e4276a8f2aaeb46b5c0c707e61bea2e4bbda27fbd
+  content_hash: sha256:315dc30e50cde7feac355cf45cb671809b40b5c3f4cd759b7eb8d0394757a9f6
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q7, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, IFRS 17 Risk Adjustment for Non-Financial Risk for Life and Health Insurance Contracts (2024), sections 6.1, 6.3.2 and 6.4, sha256:ff7eca10050da6f740f7f06b29aa2e25513d41004ebd51d069c8d23b6ff98950 — https://www.cia-ica.ca/publications/224118e/"
@@ -110,8 +110,6 @@ Your manager plans to use the quantile approach to calculate the risk adjustment
 
 Calculate the risk adjustment at conditional tail expectation at the 99% level (CTE(99%)) by using the quantile approach. Compare the result to the result in part (b). Please use the "F1ILA Q7c" tab in the Excel sheet to provide your answer.
 
-EFG Life is currently preparing its IFRS 17 reports and disclosures for the fiscal year 2024. EFG Life is required to disclose its risk adjustment for non-financial risk and its corresponding confidence level. The confidence level for disclosure should be directly available from the risk adjustment calculation. Your manager proposes using the cost of capital approach and the quantile approach to calculate the risk adjustment and the confidence level.  You are given the following data and the projection of capital for the calculation: -	The weighted average cost of capital is 11%. -	The rate earned on surplus is 5%. -	The discount rate is 4%.
-
 | Scenario | PV(Future cash flows for non-financial risk) |
 |---|---|
 | 1 | 107.11 |
@@ -124,18 +122,8 @@ EFG Life is currently preparing its IFRS 17 reports and disclosures for the fisc
 | 8 | 108.38 |
 | 9 | 85 |
 | 10 | 91.19 |
-| 11 | 66.62 |
-| 12 | 95.49 |
-| 13 | 50.25 |
-| 14 | 42.61 |
-| 15 | 68.38 |
-| 16 | 117.04 |
-| 17 | 87.08 |
-| 18 | 110.07 |
-| 19 | 125.02 |
-| 20 | 61.1 |
-| 21 | 93.99 |
-| 22 | 57.35 |
+
+*The first 10 of the 1,000 rows on the CIA's worksheet.*
 
 ### Explanation
 

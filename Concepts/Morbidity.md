@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:5fefe074dd2dc70b0eb725a16b2c2b66f2f74a694fe26694815665bf20dfa9d9
+  content_hash: sha256:a909b104f92389a87d3db9e5953f66bbfc1eeeb97dc03768444b33f55a618465
   sources:
     - "OSFI, Life Insurance Capital Adequacy Test 2025, Chapter 6, section 6.4, sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
     - "CIA educational note IFRS 17 Estimates of Future Cash Flows for Life and Health Insurance Contracts, section 3.3, sha256:9af25558fd2726ad60a7bb8b974296bab1e5b00e2eb7c2e878e167b189ee949b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36059&fid=16611"
@@ -42,13 +42,15 @@ For a disability income benefit, the expected claim cost for a year of cover is
 | Factor | Effect |
 |---|---|
 | Age and sex | Incidence of disability and critical illness rises with age, and differs by sex and cause |
-| Occupation | Manual work has more injuries and a harder return to work |
+| Occupation | Long-term disability claims start more often in blue-collar and gray-collar industries than in white-collar ones |
 | [[Underwriting]] | Lower claims in the first years after selection |
-| Economy | Disability claims tend to rise in number and length when jobs are scarce |
+| Economy | When unemployment rises, more disability claims start and fewer claimants recover |
 | Benefit design | A short waiting period or a high replacement of income raises incidence and slows recovery |
 | Policy definitions | A wider definition of disability or of an illness lets in more claims |
 | Medical progress | Earlier detection raises the incidence of diagnosed illness, and better treatment changes how long claims last |
-| Claims management | Early contact and rehabilitation shorten claims |
+| Claims management | More active management of claims is one of the ways an insurer can respond to poor morbidity experience |
+
+The occupation row is from the [SOA and LIMRA study of group long-term disability incidence, 2015 to 2022](https://www.limra.com/siteassets/research/dashboards/2015-2022-group-long-term-disability-incidence-study-report.pdf). The economy row is from a [study of United Kingdom disability income policies](https://doi.org/10.1017/S1748499524000307), whose authors note that some earlier studies found claims rising in good times instead.
 
 ## Setting a morbidity assumption
 

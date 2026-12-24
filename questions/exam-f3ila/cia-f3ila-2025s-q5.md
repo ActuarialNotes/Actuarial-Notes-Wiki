@@ -17,11 +17,11 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ila
+  last_checked_by: agent:validate-chk-f3ila2
   content_hash: sha256:e87850f1c91c436d3189ef2c5ef782f4173002d6a009d32986e03d7241bd0264
   sources:
-    - "CIA, F3ILA Exam (April 2025), question 5, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
-    - "CIA, April 2025 F3ILA Sample Solutions, question 5, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA Exam F3ILA April 2025 paper, Q5, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
+    - "CIA April 2025 F3ILA sample solutions, Q5, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q5.md

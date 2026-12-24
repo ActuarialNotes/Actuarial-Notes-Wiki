@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:6f323c4976aa69f8268a2c55297f9c85bceaff2033d917a5269d8fc295cb7769
+  content_hash: sha256:f6b3de6b2f5399c06361cde397838639bfc74ddf3cd9932a74059579293edd61
   sources:
     - "PRA, The impact of climate change on the UK insurance sector (Sept 2015), chapter 5, pp. 59-66, sha256:c9f7286c3fcdd1e3fa50d12c8feba8b596a9813a26c7443ffc821ddf7069e777 — https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/publication/impact-of-climate-change-on-the-uk-insurance-sector.pdf?la=en"
     - "OSFI, Guideline B-15, Climate Risk Management, definitions, sha256:b9be656f0dcb6e56d0be49d31b1dce0ef1941950fdb8db99e37018f33142c838 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
@@ -42,6 +42,25 @@ The Prudential Regulation Authority (PRA) in the United Kingdom set out three gr
 > > - 2: failure to adapt, under the engineer's professional indemnity policy.
 > > - 3: failure to disclose, under the utility's D&O policy.
 > > - Claims 2 and 3 have the better chance of success. Whether any policy pays depends on its wording and exclusions.
+
+## At a life insurer
+
+A life insurer doesn't usually sell the liability policies in the first route. It can still meet this risk in two ways:
+
+- **As a defendant.** It is sued over its own conduct. B-15 gives the example of a board that is seen as failing in its legal obligations to manage climate risk, with legal action against the board and harm to the institution's name.
+- **As an investor.** A company whose bonds or shares it holds loses a climate case, and the holding loses value. The insurer pays nothing to the claimant.
+
+The product most open to a claim is one sold on its climate features, such as a segregated fund described as low in carbon. A description that overstates what the fund does is **greenwashing**.
+
+> [!example]- How does each event reach this life insurer? {Example}
+> 1. A court orders an oil producer to pay for flood defences, and the bonds that the insurer holds fall by 20%.
+> 2. Policyholders sue because a "fossil-free" segregated fund held shares in a gas pipeline.
+> 3. Shareholders sue the directors for leaving a known climate exposure out of the annual report.
+>
+> > [!answer]-
+> > - 1: as an investor. The loss shows up as [[Credit Risk|credit]] and [[Market Risk|market]] risk.
+> > - 2: as a defendant, on the failure-to-disclose ground.
+> > - 3: as a defendant, on the same ground. The insurer's own directors and officers insurance may pay part of the cost.
 
 ## Why it is hard to price and reserve
 

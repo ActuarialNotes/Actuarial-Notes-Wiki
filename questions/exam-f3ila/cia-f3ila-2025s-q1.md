@@ -15,15 +15,16 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 10.5
 verification:
-  status: verified
-  confidence: high
+  status: in_review
+  confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ila
-  content_hash: sha256:5add6a14a26d5a780002922701ced4b326c92f291c8a022a3297a69bfda5d351
+  last_checked_by: agent:validate-chk-f3ila2
+  content_hash: sha256:de61b3469eb7b826180f4b24a702406fa9857936a796a1191d5c28c6a53cb43b
   sources:
-    - "CIA, F3ILA Exam (April 2025), question 1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
-    - "CIA, April 2025 F3ILA Sample Solutions, question 1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
-  open_findings: 0
+    - "CIA Exam F3ILA April 2025 paper, Q1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
+    - "CIA April 2025 F3ILA sample solutions, Q1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
+    - "CIA F3ILA sample solutions workbook, tabs for Q1, sha256:708e69259ea179bbb7eae8b35af22b8367f71d26564ec9bfc13b8d39d0e5cf9f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Sample%20Solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q1.md
 ---
@@ -165,7 +166,7 @@ IF we want for 1 trading day (multiply by root 1/h)
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The question asks for a Sharpe (beta) figure for each asset class. The answer doesn't give that column.
+> - The participant also filled in the question's table on the CIA's worksheet, and that copy is not shown here. Its Sharpe (beta) column divides each return over the risk-free rate by the asset class's volatility, which gives the ordinary Sharpe ratio: 0.328, 0.428, 0.294, 0.376, 0.460, 0.468, 0.396 and 0.367 for A to H. Dividing by beta, as the column's heading suggests, gives 0.055, 0.022, 0.015, 0.031, 0.025, 0.033, 0.031 and 0.028.
 
 > [!quote]- Original answer (French)
 >

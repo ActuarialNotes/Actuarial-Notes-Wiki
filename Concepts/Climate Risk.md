@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:59cc25e09241b013598b87194cec737cbeb107274fdb637675041d8224a43e6b
+  content_hash: sha256:e6529041ca4711a47620fc8351a7a235b764a2e38dcd129bfcd4f813edf92963
   sources: []
   open_findings: 0
   open_critical: 0
@@ -53,6 +53,34 @@ OSFI's Guideline B-15 expects:
 4. Disclosure aligned with international frameworks.
 
 OSFI has also run standardised climate scenario exercises across the industry. The IAA and the CIA have both published on the actuary's role. Climate belongs in pricing, reserving, catastrophe modelling, capital, investment and disclosure, and within the [[Appointed Actuary]]'s remit.
+
+## Climate risk at a life insurer
+
+A life insurer's largest exposure may be on its assets, since it holds long bonds and mortgages against long liabilities. The risks take three forms:
+
+| Form | How it reaches a life insurer |
+| --- | --- |
+| [[Physical Risk]] | Higher mortality and morbidity, damaged property behind mortgages, damaged offices |
+| [[Transition Risk]] | Bonds and shares of carbon-intensive companies lose value, or their issuers default |
+| [[Climate Liability Risk]] | The insurer or its directors are sued over how they managed or described climate risk |
+
+### The actuary's role
+
+The CIA's guidance on [[FCT|financial condition testing]] says that climate can be a risk category of its own or the theme of an integrated scenario. The actuary:
+
+1. decides which effects are plausible for this insurer, such as higher mortality, more lapses, lower sales, credit losses and damage to operations
+2. judges when physical and transition effects would arrive, and how large they would be
+3. chooses a forecast period long enough to include most of the scenario's effect
+4. considers actions, such as a change of asset mix, of regions or of products
+5. explains the uncertainty to the board.
+
+> [!example]- Is a five-year forecast long enough for these two scenarios? {Example}
+> 1. A carbon price is announced, and the bonds of energy producers lose 15% of their value within a year.
+> 2. Average summer temperatures rise, and deaths increase slowly over 30 years.
+>
+> > [!answer]-
+> > - 1: yes. Most of the loss arrives in the first year.
+> > - 2: no. Five years would show a small part of the effect. The actuary could extend the forecast, or test the change in the liabilities if the mortality assumption were revised at once for the whole trend.
 
 ## Insurability
 

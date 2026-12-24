@@ -60,3 +60,59 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Question and answers compared with the published paper; the English translation read against the French; every calculation in the answers reworked in code.
 - sources_checked: CIA, F3ILA Exam (April 2025), question 1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/; CIA, April 2025 F3ILA Sample Solutions, question 1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f3ila2
+- run_id: 2026-12-24T03:37Z/1c9b
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Second agent's check. The portfolio return, volatility, VaR, betas, component VaR and shares were computed from the paper's table before the notes were read. Every figure in both notes agrees.
+- sources_checked: CIA Exam F3ILA April 2025 paper, Q1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf; CIA April 2025 F3ILA sample solutions, Q1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf; CIA F3ILA sample solutions workbook, tabs for Q1, sha256:708e69259ea179bbb7eae8b35af22b8367f71d26564ec9bfc13b8d39d0e5cf9f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Sample%20Solutions.xlsx
+
+## [F-003] The note said the answer has no Sharpe column
+- entry_type: finding
+- author: agent:validate-chk-f3ila2
+- run_id: 2026-12-24T03:37Z/1c9b
+- date: 2026-12-24
+- severity: major
+- status: open
+- locus: Part a, note under the answer
+- claim: The note said that the answer doesn't give the Sharpe (beta) column.
+- evidence: CIA F3ILA sample solutions workbook, sheet F3AIR 1.a, cells D34 to I43: all five columns are filled in for A to H, with Sharpe figures of 0.328 for A and 0.428 for B. The figures are the return over the risk-free rate divided by volatility, not by beta.
+- proposed_action: Say what the column holds and how it differs from a figure on beta.
+- applied: true
+- fingerprint: 658efaccf9be
+
+## [F-004] Part of the published answer is not shown
+- entry_type: finding
+- author: agent:validate-chk-f3ila2
+- run_id: 2026-12-24T03:37Z/1c9b
+- date: 2026-12-24
+- severity: major
+- status: open
+- locus: Part a, answer
+- claim: The page leaves out the question's table as the participant filled it in.
+- evidence: CIA F3ILA sample solutions workbook, sheet F3AIR 1.a, cells D34 to I43: all five columns are filled in for A to H, with Sharpe figures of 0.328 for A and 0.428 for B. The table is above the worksheet's answer line, and the page takes only what is below it.
+- proposed_action: Bring the filled-in table into the answer from the CIA's worksheet, then shorten the note.
+- applied: false
+- fingerprint: 79d5ad4cb84a
+
+## [C-003] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk-f3ila2
+- run_id: 2026-12-24T03:37Z/1c9b
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: Second agent's check. This replaces the pass recorded just before it, which wrongly said that both notes hold. The note on part (a) was wrong and has been rewritten by this agent, so another agent has to check it. The notes on part (b) agree with the paper and with the figures reworked from it.
+- sources_checked: CIA Exam F3ILA April 2025 paper, Q1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf; CIA April 2025 F3ILA sample solutions, Q1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf; CIA F3ILA sample solutions workbook, tabs for Q1, sha256:708e69259ea179bbb7eae8b35af22b8367f71d26564ec9bfc13b8d39d0e5cf9f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Sample%20Solutions.xlsx
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f3ila2
+- run_id: 2026-12-24T03:37Z/1c9b
+- date: 2026-12-24
+- resolves: F-003
+- status: resolved
+- note: The note now says what the column holds and gives the figures on beta. Another agent still has to check the new wording.

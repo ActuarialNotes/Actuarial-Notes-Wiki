@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:07ee6b530ce87a219bcaf5361b8ff9e0dbb5107b5841edac68e97847f54cc5cc
+  content_hash: sha256:d0d0097f3047e23a81d8ea18eea24be7666f08a4041c45c5396df61d8e6c433d
   sources:
     - "GSIA, Global Sustainable Investment Review 2024, pp. 15, 23-24, sha256:fb6337fa195bb32334b8a2a2c379e89066f52c0b24585aff3bc8425b0f032307 — https://www.gsi-alliance.org/wp-content/uploads/2025/11/GSIR-2024-Main-Report.pdf"
     - "GSIA, Global Sustainable Investment Review 2024, Data Annex, pp. 3, 8, 10-13, sha256:6f2ed28654d5764d0b933ca73d644911179050fa8c30d07d2f02ce5868404204 — https://www.gsi-alliance.org/wp-content/uploads/2025/11/GSIR-2024-Data-Annex.pdf"
@@ -68,3 +68,28 @@ In Canada the review names climate risk and demand for impact as drivers of grow
 A P&C insurer's assets back its claims first, so a strategy has to fit its [[Asset-Liability Management|asset-liability management]] and capital. Leaving out sectors narrows the choice of assets and can raise [[Concentration Risk|concentration]]. ESG integration has no such effect by design.
 
 The CSA sorts funds by how large a part ESG plays, from funds with ESG in their stated objective, through funds that use it significantly or only to a limited extent, to funds that do not use it. The larger the part, the more the fund is expected to disclose. A fund that overstates the part is **greenwashing**, whether it means to or not.
+
+## At a life insurer
+
+A life insurer holds two kinds of assets, and the choice belongs to someone different in each:
+
+| Assets | Who bears the result | What decides the ESG approach |
+| --- | --- | --- |
+| **General account**, mostly bonds and mortgages that back policy liabilities | The insurer, and participating policyholders through their dividends | The insurer's [[Investment Policy Statement|investment policy]], within its asset-liability limits |
+| **Segregated funds** | The policyholder, apart from any guarantee | The fund's stated objective and the choice of the policyholder |
+
+Its liabilities run for decades, so it holds long bonds through changes in climate policy that a short-term investor could avoid. The International Association of Insurance Supervisors (IAIS) asks insurers to consider three things in their investment policy:
+
+- the longer horizon, including reinvestment
+- the effect of climate risks on the investments, and of the investments on the climate
+- what customers are known to prefer.
+
+OSFI's Guideline B-15 also expects an insurer to disclose the greenhouse gas emissions of the companies it invests in, called **financed emissions**.
+
+> [!example]- What does excluding a sector do to the match behind these annuities? {Example}
+> A life insurer backs annuities worth $\$1{,}000$ million, with a duration of 13, with $\$1{,}000$ million of bonds of the same duration. It sells its oil and gas bonds, which are 12% of the portfolio and have a duration of 16. The other bonds it can buy have a duration of 10.
+>
+> > [!answer]-
+> > - The duration of the assets falls by $0.12(16 - 10) = 0.72$, to 12.28.
+> > - If interest rates fall by 1 percentage point, the liabilities rise by about $0.72\%$ of $\$1{,}000$ million, or $\$7.2$ million, more than the assets.
+> > - The exclusion is still possible. The insurer has to restore the duration, for example with longer government bonds or interest rate swaps, and count that cost.

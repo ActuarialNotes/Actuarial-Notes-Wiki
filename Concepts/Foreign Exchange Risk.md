@@ -3,11 +3,11 @@ aliases:
   - Foreign Currency Risk
   - Currency Risk
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:4a700c4fbbaf7d420453e366c2a6ebfd64edecb5be6e5118d71f5f556f9be7b1
+  content_hash: sha256:4e3d9b6637b2139425d0a95be695c8861259f7f8d11c5797cc1b3c3ba17b56d7
   sources:
     - "OSFI, Minimum Capital Test guideline (2026), section 5.2, sha256:c9e2f9936a1a923ae85542d3be934bef36fa8f2aa45e80d11f70893d45596093 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2026"
   open_findings: 0
@@ -61,6 +61,37 @@ Long and short positions in different currencies are not netted against each oth
 > > - Euro: short 6. The reduction applies only to long positions.
 > > - Pound: long 8, less $25\%(4) = 1$, leaves 7.
 > > - The long positions total 32 and the short positions 6, so the margin is $10\%(32) = \$3.2$ million.
+
+## Foreign exchange in the LICAT
+
+A life insurer often meets this risk through foreign subsidiaries, policies sold in U.S. dollars and foreign bonds that back Canadian liabilities. OSFI's [[LICAT]] guideline (2025, section 5.6) also starts from the net open position in each currency. Apart from gold and options, the requirement is
+
+> $$\text{Required capital} = 30\% \times \max\left(\sum \text{long positions},\ \left|\sum \text{short positions}\right|\right)$$
+
+An insurer may first reduce a long position, to no less than zero, by up to 120% of the [[Base Solvency Buffer]] for its business in that currency. It needs capital in that currency to support the business, so holding some is not treated as a risk.
+
+| | LICAT (life) | MCT (P&C) |
+| --- | --- | --- |
+| Factor | 30% | 10% |
+| Reduction of a long position | Up to 120% of the buffer for that currency | Up to 25% of the liabilities in that currency |
+
+Options count in the LICAT. The insurer tests the position and the options together in scenarios that move the currency by up to 30% each way, and may need extra capital for volatility.
+
+> [!example]- What is the LICAT currency requirement for this life insurer? {Example}
+> Amounts are in millions of Canadian dollars at the spot rate.
+>
+> | Currency | Assets | Liabilities | Buffer for the currency |
+> | :--- | ---: | ---: | ---: |
+> | U.S. dollar | 900 | 700 | 100 |
+> | Euro | 60 | 45 | 10 |
+> | Pound | 80 | 110 | 15 |
+>
+> > [!answer]-
+> > - U.S. dollar: long 200, less $1.2(100) = 120$, leaves 80.
+> > - Euro: long 15, less $1.2(10) = 12$, leaves 3.
+> > - Pound: short 30. The reduction applies only to long positions.
+> > - The long positions total 83 and the short position is 30, so the requirement is $30\%(83) = \$24.9$ million.
+> > - Without the reduction it would be $30\%(215) = \$64.5$ million.
 
 ## Managing it
 

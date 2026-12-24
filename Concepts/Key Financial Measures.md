@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:31ec4a0e5c46024ff424a0280c7c298e91c19de2ce9d73b95e7a6b684397df62
+  content_hash: sha256:fa2a4be9ce0f10e0d02de2cedca2588349fd8a9a2a8a3717f4c87a959af30a66
   sources: []
   open_findings: 0
   open_critical: 0
@@ -61,3 +61,35 @@ The capital measures are the [[MCT]] ratio in Canada, the [[Risk-Based Capital|R
 ## Key measures in Canada under IFRS 17
 
 The [[MSA Ratios]] and the Canadian industry's key performance indicators were rebuilt around [[Insurance Revenue]] and the [[Insurance Service Result]] from 2023. A ratio spanning the transition has a break in the series at 2023, so its movement across the transition is not a trend.
+
+## Key measures for a life insurer
+
+Life insurance contracts last for decades, so the ratios of a year's claims and expenses to its premium say little about them. The measures look at the profit earned this year, the profit still to come and the capital behind it. For a Canadian life insurer they are:
+
+| Measure | What it shows |
+| :--- | :--- |
+| [[Insurance Service Result]] | Profit from insurance in the year, before investment results |
+| [[Contractual Service Margin]] (CSM) | Profit on existing contracts that has not been earned yet |
+| New business CSM | Unearned profit added by the year's sales |
+| [[LICAT]] ratios | Capital against the regulator's requirement |
+| [[Embedded Value]] | Value to shareholders of the capital held and the policies in force |
+| Value of new business | Embedded value added by the year's sales |
+
+The first three come from the [[IFRS 17]] accounts. LICAT comes from the regulator's guideline. Embedded value is the insurer's own calculation, and depends on the discount rate it chooses.
+
+A useful ratio compares the CSM added by new contracts with the CSM released to profit:
+
+> $$\text{CSM replacement} = \frac{\text{New business CSM}}{\text{CSM released in the year}}$$
+
+Above 100%, sales are adding more future profit than the year used up. Below it, the store of profit is shrinking unless interest or better estimates make up the difference. IFRS 17 requires both amounts to be disclosed, but doesn't define the ratio.
+
+> [!example]- Is this life insurer's store of future profit growing? {Example}
+> In $\$$ millions, the CSM is 900 at the start of the year. New contracts add 70, interest adds 25, changes in estimates take away 15, and 95 is released to profit.
+>
+> > [!answer]-
+> > - The closing CSM is $900 + 70 + 25 - 15 - 95 = 885$.
+> > - CSM replacement is $70/95 = 74\%$.
+> > - The insurer earned more than its sales replaced. The insurance service result looks good this year, but there is less profit left to release in later years.
+
+> [!trap] Reading profit without the CSM
+> A cut in the expected cost of future claims raises the CSM and barely moves this year's profit. A large insurance service result can come from contracts sold many years ago while new sales add little.

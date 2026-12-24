@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:00c7d2ef8da948050a0d92af7421b6f76fe5dc1ee09fe740a0010d70014c1d3f
+  content_hash: sha256:22f8895c6106e204a29a4ec4dad834126445c246016c14b481d2ae95abcc3c0d
   sources:
     - "Herget and Sandberg, Regulatory Risk and North American Insurance Organizations (CAS/CIA/SOA, Aug 2014), pp. 3, 34, 43-44, sha256:66d55125fa655be635c35ff2cdd3202cc25609a3abfd1801c0a1515e0f92774d — https://www.soa.org/globalassets/assets/files/research/research-2014-reg-risk.pdf"
     - "CIA, Financial Condition Testing educational note (Aug 2025), Appendix B, p. 56, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
@@ -44,6 +44,26 @@ Most changes come slowly, which gives an insurer time to respond. The CIA's guid
 > > - After it, the requirement is $200(1.12) = \$224$ million and the ratio is $370/224 = 165\%$.
 > > - That is above the supervisory target and below the insurer's own.
 > > - Returning to 185% takes $1.85(224) - 370 = \$44.4$ million of new capital, or a cut in required capital back to $\$200$ million.
+
+## Sources for a life insurer
+
+- **Capital.** The [[LICAT]], or an insurer's target under it, changes.
+- **Tax.** Premium tax, or the tax treatment of a policyholder's savings, changes. New limits on registered retirement savings plans would reduce sales directly.
+- **Competition.** A change to the Bank Act lets others into the market.
+- **Investments.** The use of derivatives is restricted, which weakens the insurer's hedges.
+- **Underwriting.** The information that may be used to select applicants is restricted.
+- **Public plans.** A public drug plan replaces cover that group plans sell.
+- **Distribution.** A law restricts a sales channel.
+
+These come from the list in the CIA's guidance on financial condition testing. A change can apply to policies already sold. When their premiums are guaranteed, the insurer can't pass the cost on.
+
+> [!example]- What does an 8% rise in the LICAT requirement do to this insurer? {Example}
+> A life insurer has $\$1{,}300$ million of capital resources in the Total Ratio and a [[Base Solvency Buffer]] of $\$1{,}000$ million. Its internal target is 125%, and OSFI's supervisory target is 100%.
+>
+> > [!answer]-
+> > - Before the change, the ratio is $1{,}300/1{,}000 = 130\%$.
+> > - After it, the ratio is $1{,}300/1{,}080 = 120.4\%$, below the insurer's own target and above OSFI's.
+> > - Returning to 125% takes $1.25(1{,}080) - 1{,}300 = \$50$ million of capital, or a smaller buffer through [[Reinsurance|reinsurance]] or a change of assets.
 
 ## Managing it
 

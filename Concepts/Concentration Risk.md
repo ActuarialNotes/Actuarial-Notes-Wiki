@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7aa51832f52a56cc49a63e2ce81b223667adb87d57f2febb0c98a3c6a62c0f8c
+  content_hash: sha256:996dbca3d5cdb9ff47dfd3db3920ffc23e7131db51f358d998a472ab2c330927
   sources: []
   open_findings: 0
   open_critical: 0
@@ -51,6 +51,44 @@ Concentration risk is largely invisible to the standardised [[MCT]] formula, whi
 > > - Geographic property is $0.40 \times 25\% = 10\%$ of the book in one metropolitan area, a single-event exposure that compounds the first if the area is in the same province.
 > > - A major earthquake there would damage property, disrupt auto claims handling, stress the reinsurer and prompt political intervention in rates, while the [[Diversification Credit]] assumes these are independent.
 > > - The board should be shown net [[Probable Maximum Loss|PML]] by zone as a percentage of capital, recoverables by reinsurer, premium by jurisdiction, and a [[Reverse Stress Testing|reverse stress test]] naming the combination that would be fatal.
+
+## Concentration at a life insurer
+
+A life insurer's exposures can turn out to be one in these ways:
+
+1. **Large policies.** A few lives with very large benefits.
+2. **One place.** A group policy whose employees work in one building.
+3. **Assets.** Bonds and mortgages of one issuer, sector or region.
+4. **Reinsurer.** Most of the mortality risk passed to one company.
+5. **Behaviour.** Many savings policies with the same guarantee, whose holders would all surrender for the same reason.
+6. **Distribution.** One agency or one group client behind much of the sales.
+
+### Concentration and the LICAT
+
+OSFI's [[LICAT]] guideline (2025) sees some of these and misses others:
+
+- **Large policies raise the requirement.** The capital for mortality volatility depends on the square of each net benefit:
+
+> $$RC = 2.7 \times A \times \left(1 - \frac{V}{F}\right), \qquad A = \sqrt{\sum q(1-q)\,b^2}$$
+
+- $q$ is the probability of death in the next year for a policy, and $b$ is its death benefit net of registered reinsurance.
+- $V$ is the total best estimate liability and $F$ the total face amount, both net of registered reinsurance.
+
+The level shock for life-supported business, such as term insurance, also rises with this figure. It is 11% plus 20% of the ratio of the volatility component to the next year's expected claims, up to 25%.
+
+- **One place isn't seen.** The catastrophe shock is a number of extra deaths per 1,000 lives in the region, however closely the insured people live or work together.
+- **One issuer isn't seen.** The factors for bonds depend on rating and term, and are the same for one issuer as for fifty.
+
+What the formula misses belongs in the [[ORSA]] and in the insurer's own limits.
+
+> [!example]- How much capital for volatility do a few large policies add? {Example}
+> Two blocks of term insurance each cover $\$1$ billion, and every policy has $q = 0.002$. Block 1 has 10,000 policies of $\$100{,}000$. Block 2 has 9,000 policies of $\$50{,}000$ and 110 of $\$5$ million. Take $V$ as zero.
+>
+> > [!answer]-
+> > - Both blocks expect claims of $\$2$ million a year.
+> > - Block 1: $A = \sqrt{10{,}000(0.001996)(100{,}000)^2} = \$0.45$ million, and $RC = \$1.2$ million.
+> > - Block 2: $A = \$2.35$ million, and $RC = \$6.4$ million, over five times as much.
+> > - If the insurer reinsures the large policies down to $\$500{,}000$ each, $A$ falls to $\$0.32$ million and $RC$ to $\$0.9$ million. It now depends on the reinsurer.
 
 ## Managing concentration
 

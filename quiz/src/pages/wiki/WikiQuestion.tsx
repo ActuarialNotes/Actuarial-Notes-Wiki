@@ -2,7 +2,7 @@ import { SolutionSteps } from '@/components/SolutionSteps'
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
-import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { anyBlankFilled, blankKeys, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
@@ -430,7 +430,7 @@ function SolutionPanel({ question }: { question: Question }) {
     <section aria-label="Solution" className="min-w-0 space-y-4 overflow-x-auto rounded-lg bg-muted/40 p-4">
       {parts.length === 0 ? (
         <>
-          {question.answer && <AnswerKey answer={question.answer} />}
+          {question.answer && <AnswerKey answer={question.type === 'fill-in' ? blankKeys(question.answer).map((key, i) => `(${i + 1}) ${key}`).join(', ') : question.answer} />}
           {question.explanation && <div data-math-scope><SolutionSteps markdown={question.explanation} className={READING_MD_CLASS} /></div>}
           {question.examiner_report && <ExaminerReportCard markdown={question.examiner_report} />}
         </>

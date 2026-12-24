@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-11
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8de1ccebce75f9de6cf1d5121b811181d45ae6fd32f0a1bc12a13750e740df49
+  content_hash: sha256:8a9d581cf824de7d885754a7f73a76a6427ee37bbaf21b59355667a915a28929
   sources:
     - "Baranoff, Brockett & Kahane, Risk Management for Enterprises and Individuals v1.0 (Saylor Academy 2012, CC BY-NC-SA), §7.1 Insurance Operations: Marketing, Underwriting, and Administration (Marketing intro; Life/Health; General Agency; Managerial; Group and Supplemental; Property/Casualty; Independent Agency; Direct Writers and Exclusive Agents; Brokers; Internet; Mass Merchandising; Service), sha256:9abf601a8c7e62c112667b15df20471c0a07e5e32ff1dea40448eec0afdccf7e — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s11-01-insurance-operations-marketing.html"
     - "NAIC Producer Licensing Model Act (MO-218, January 2005), §3, §5A, §12A(5),(7), §13A-D, §18A-D, sha256:5b1eafdc7b1a841a97440f0e1e7c98e30c935855de4add58838c0f76aee37a34 — https://content.naic.org/sites/default/files/model-law-218.pdf"
@@ -64,6 +64,35 @@ The model act's compensation disclosure section requires a producer who is paid 
 ## Advertising and sales limits
 
 The NAIC Unfair Trade Practices Act prohibits any illustration, sales presentation, omission or comparison that misrepresents a policy's benefits or terms or an insurer's financial condition. It prohibits any advertisement or statement about insurance that is untrue, deceptive or misleading, and rebates or other inducements not specified in the policy unless the law expressly allows them ([[State Market Conduct Regulation]]).
+
+## Life insurance marketing in Canada
+
+In Canada, provinces license the people who sell life insurance and regulate how it is sold. The licensing rules here are Ontario's, from its [regulation on agents](https://www.ontario.ca/laws/regulation/040347). The conduct rules are from the [guidance of the Canadian insurance regulators](https://www.ccir-ccrra.org/Documents/View/3450) (CCIR and CISRO, 2018).
+
+| Subject | Rule |
+| --- | --- |
+| Licence | An individual has to complete a Life Licence Qualification Program course, pass its examination and be sponsored by an insurer |
+| Keeping the licence | At least 30 hours of continuing education every two years, and errors and omissions insurance of at least $\$1{,}000{,}000$ an occurrence |
+| Disclosure | The agent tells the customer in writing which insurers they represent, and any conflict of interest in a transaction or recommendation |
+| The insurer's duty | It needs a system that screens its agents and checks that they follow the rules |
+| Promotional material | It has to be accurate, clear and not misleading, and be reviewed by an independent function before it is used. If an intermediary writes it, the same rules apply |
+| Target market | The insurer aims a product at the customers it is likely to suit, trains its intermediaries on that market, and checks after the launch that it still suits them |
+
+[[Life Insurance Distribution]] compares the channels and how each is paid, and [[Policy Illustration]] covers what an illustration may show.
+
+Marketing is also one of the [[Insurance Market Stakeholder|stakeholders]] in the design of a product. It helps to choose the target customer and the channel before the design is fixed, because both affect the underwriting that customers will accept, the mortality of those who buy, and how long they keep the policy.
+
+> [!example]- What does the insurer have to correct before this Ontario campaign starts? {Example}
+> An insurer plans a campaign for a 10-year renewable term policy, whose premium rises at each renewal.
+>
+> - A firm of agents has written a brochure that says "your premium never changes".
+> - One of the new agents has finished the course and hasn't written the examination yet.
+> - An experienced agent who represents two insurers will ask customers to replace their old policies.
+>
+> > [!answer]-
+> > - The brochure is misleading, because the premium changes at renewal. The insurer is responsible for it even though the agents wrote it, so it has to be withdrawn, corrected and reviewed.
+> > - The new agent can't sell until she has passed the examination and has her licence.
+> > - The experienced agent has to tell each customer in writing which insurers he represents, and disclose any conflict of interest in recommending the replacement.
 
 > [!trap] Agent or broker
 > An agent legally represents the insurer and a broker the insured, even though the insurer pays both and many states call both producers.

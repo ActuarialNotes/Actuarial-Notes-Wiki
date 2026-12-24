@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3088613a1b335f3f90710880b44631fbb28cf403a794806b3fcace74dd45f3b9
+  content_hash: sha256:5e23059e80d45d9608f5db2793ecad35a9688fed492490cd44b090269d190e8a
   sources:
     - "Thompson, Insurance Operations – Claim Procedures and the Claim Adjustment Process (University of Northern Iowa course handout), pp.1–6: two goals of the claim function, users of claim information, regulators and market conduct, centralized/decentralized structure, settlement authority, staff/independent/public adjusters, producers, sha256:5ed85a349071117ddd86bbc495947689c0893f562bc2ada8c6e3db160fd42663 — https://sites.uni.edu/thompsona/Claims%20Settlement.pdf"
     - "Baranoff, Brockett & Kahane, Risk Management for Enterprises and Individuals (Saylor, CC BY-NC-SA), §7.3 'Claims Adjusting', sha256:85078f2f0eb5eeae7a77d336f6f5ff14be25519272bfc27d528e037c21424877 — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s11-03-insurance-operations-reinsuran.html"
@@ -84,6 +84,34 @@ The closure rate and LAE ratio are two of the measures used to judge a claims de
 ## Regulatory compliance
 
 Most U.S. states have unfair claims settlement practices laws, based on an NAIC model act, that prohibit acts such as misrepresenting policy provisions, failing to acknowledge and act promptly on claim communications, refusing to pay without a reasonable investigation, and failing to settle in good faith once liability is reasonably clear ([[Unfair Claims Settlement Practices]]). Claims departments track timeliness, documentation and complaints against these standards, and regulators review files in market conduct examinations ([[State Market Conduct Regulation|market conduct regulation]]). Conduct that breaches the duty of good faith can also expose the insurer to bad faith damages beyond the policy limits.
+
+## Life and disability claims
+
+A death claim has a known amount, so there is usually no loss to measure. The work is to confirm that the death happened while the policy was in force, that the application was truthful, and who should be paid. A disability claim has to be proved again as it goes on, because the benefit stops when the insured recovers.
+
+Ontario's *[Insurance Act](https://www.ontario.ca/laws/statute/90i08)* sets these rules for policies that aren't group insurance:
+
+| | Death claim on a life policy | Claim on a disability policy |
+| --- | --- | --- |
+| What has to be shown | The death, the age of the life insured, the claimant's right to the money, and the beneficiary's name and age (section 203) | The start of the sickness or disability, the loss it caused, the claimant's right to payment and age (section 300) |
+| Time limits for the claimant | Not set by section 203 | Written notice within 30 days and proof within 90 days, or as soon as reasonably possible up to one year |
+| Time to pay | Within 30 days of receiving sufficient evidence | First income benefit within 30 days of proof, then at least every 60 days while the disability lasts |
+| Checks by the insurer | The application, if the death is in the first two years ([[Policy Form Regulation#Life policies in Canada|contestable period]]) | Medical examinations as often as reasonably needed, and proof that the disability continues |
+
+[Canadian regulators](https://www.ccir-ccrra.org/Documents/View/3450) also expect an insurer to have written claims procedures, tell claimants how long each step usually takes and how their claim stands, and explain a denial in plain language.
+
+The claims department's experience goes back into pricing. A faster or slower approval of claims, or a change in how often disability claims are reviewed, changes the data that the next price is based on.
+
+> [!example]- How should the insurer handle these two claims? {Example}
+> 1. A life insured in Ontario dies of a heart attack 14 months after a $\$400{,}000$ policy was issued. The application asked about heart disease and the answer was no. The medical records show treatment for it two years before the application.
+> 2. An insured on an individual disability policy stops work on March 1 and sends written notice on March 20. The insurer has the proof of claim on May 10.
+>
+> > [!answer]-
+> > - **Claim 1.** The policy hadn't been in effect for two years during the insured's lifetime, so the insurer can still contest it. If the undisclosed treatment was material to its decision to insure, it can void the contract.
+> > - Had the insured died after 30 months, the insurer would have had to prove fraud.
+> > - The insurer should tell the beneficiary what it is investigating, and explain any denial in writing.
+> > - **Claim 2.** The notice came within 30 days, and the proof within 90 days. If the claim is approved, the first benefit is due within 30 days of May 10, which is by June 9.
+> > - The insurer can then ask for proof that the disability continues before each payment.
 
 > [!trap] Confusing public and independent adjusters
 > Independent adjusters and third-party administrators work for the insurer or self-insurer, while a public adjuster is hired by the insured. Confusing them reverses whose interest the adjuster represents.

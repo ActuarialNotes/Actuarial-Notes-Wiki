@@ -218,3 +218,13 @@ describe('partResponses', () => {
     expect(partResponses('{"a":3}')).toEqual({})
   })
 })
+
+describe('an answer that opens with its own "Sample answer" label', () => {
+  it('drops the label, which the card already prints', () => {
+    expect(splitSampleAnswers('**Sample answer**\n\nThe reserve is too low.').samples).toEqual(['The reserve is too low.'])
+  })
+  it('keeps a label that follows what the answer needs', () => {
+    const md = 'A full answer gives a reason.\n\n**Sample answer**\n\nIt is too low.'
+    expect(splitSampleAnswers(md).samples).toEqual([md])
+  })
+})

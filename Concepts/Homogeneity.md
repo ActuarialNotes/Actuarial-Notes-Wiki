@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:98fd42bbe62f143e8c19c00fe99059a024f7dafb65734a23f5897ebf13ba8d20
+  content_hash: sha256:f88477800d9a271894b61b500ce45fb50cce467a9b37e29717a32c34fe6ffd04
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.155-158 (PDF pp.167-170), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.29-30 (PDF pp.35-36), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -70,6 +70,28 @@ Development techniques assume the historical pattern applies to the immature yea
 > > - At a 55% liability share, the true combined factor is $0.45 \times 1.05 + 0.55 \times 1.60 = 1.35$.
 > > - The historical triangle still shows 1.28, so it understates the development on the latest years.
 > > - Separate property and liability triangles are each homogeneous, and the combined estimate is their sum.
+
+## Homogeneity in life insurance data
+
+Life pricing data is grouped by whatever changes the rate being studied. For [[Mortality|mortality]] that is age, sex, smoking status, risk class and the time since [[Underwriting|underwriting]]. For [[Lapse|lapse]] it is the product, the policy year and the channel.
+
+The [CIA's Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (section 1440) say that splitting a data set can improve its predictive value when parts of it aren't representative of the whole, and that the actuary weighs homogeneity against the size of the data.
+
+> [!example]- Can one mortality rate be used for this block's new sales? {Example}
+> A block of term insurance has this experience at ages 45 to 49:
+>
+> | Group | Policy-years | Deaths |
+> | :--- | ---: | ---: |
+> | Non-smokers | 40,000 | 60 |
+> | Smokers | 10,000 | 45 |
+>
+> New sales are expected to be 10% smokers.
+>
+> > [!answer]-
+> > - The rates per 1,000 are $60/40 = 1.50$ for non-smokers and $45/10 = 4.50$ for smokers, so the block isn't homogeneous.
+> > - The combined rate is $105/50 = 2.10$, which reflects the 20% of the block who smoke.
+> > - For new sales, the rate is $0.90 \times 1.50 + 0.10 \times 4.50 = 1.80$. Using 2.10 would overstate mortality by 16.7%.
+> > - Each group should have its own rate. With 60 and 45 deaths, neither is fully [[Credibility|credible]], so each rate is blended with an industry table for that group.
 
 > [!trap] Combining segments because their frequencies match
 > Two segments with the same claim frequency can still report and settle at different speeds. Homogeneity for reserving is about development and settlement patterns, so compare the segments' development factors and diagnostics, not their frequencies.

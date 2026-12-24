@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:04064a431054af5a2a67d26996ca1ef5669db476f861b7113ede7e8b30a47e51
+  content_hash: sha256:47af4a199e0e0225eaec97cd3177a084c290985c2775261a6dc032927643ceb2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,3 +50,31 @@ SSAP No. 55 requires the reserving methodology and the amounts paid and reserved
 
 > [!trap] Reading the survival ratio before cleaning the payments
 > A buyback or commutation inflates the recent payments and shrinks the ratio. Remove one-off payments that also removed future liability before comparing the ratio with a benchmark.
+
+## Latent claims in life and health insurance
+
+A life or health insurer isn't held liable for causing the injury. It pays when its own policyholder dies, falls ill or becomes disabled, whatever the cause. A latent cause matters because it raises the number of future claims long before any of them appears, among people who were insured and priced as ordinary risks.
+
+Under [[IFRS 17]], the date of the insured event decides where the obligation sits:
+
+| Policyholder at the reporting date | Liability |
+| :--- | :--- |
+| Has died, or been diagnosed with a covered illness, and has not claimed | [[Liability for Incurred Claims]] |
+| Was exposed, and the insured event has not happened | [[Liability for Remaining Coverage]] |
+
+A higher estimate for the second group is a change for future service. It reduces the [[Contractual Service Margin|contractual service margin]] first, and any excess is a loss at once. A higher estimate for the first group goes straight to profit or loss. With guaranteed premiums, the insurer can't recover either cost from the policyholders already insured.
+
+The expected number of claims is built up from the people exposed, since past claims show only the start of the wave:
+
+> $$\text{Expected claims} = \sum_{s} N_s\,r_s$$
+
+- $N_s$ is the number of insureds who are $s$ years past their exposure.
+- $r_s$ is the rate of death or diagnosis from the cause at that point.
+
+> [!example]- How many diagnoses should this critical illness insurer expect next year from a workplace exposure, and where do they belong? {Example}
+> An insurer covers 2,000 people who were exposed 10 years ago and 1,000 who were exposed 25 years ago. A study gives yearly rates of diagnosis of 0.1 per 1,000 at 10 years and 8 per 1,000 at 25 years. Each contract pays $\$50{,}000$. Three people have been diagnosed and have not yet claimed.
+>
+> > [!answer]-
+> > - Next year's expected diagnoses are $2{,}000(0.0001) + 1{,}000(0.008) = 0.2 + 8.0 = 8.2$.
+> > - They cost $8.2 \times 50{,}000 = \$410{,}000$. The diagnoses haven't happened, so this is in the liability for remaining coverage.
+> > - The three people already diagnosed are owed $3 \times 50{,}000 = \$150{,}000$. This is in the liability for incurred claims.

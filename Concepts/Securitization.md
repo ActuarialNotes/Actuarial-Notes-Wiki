@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3ded93ce3f598b989f9b9fa98edeb81b6fc58333be2e57f3160c52bd73af7f1e
+  content_hash: sha256:eb97a5dced8fc787ddb40824ce2929a103ce265ec07248e7cc1e5bc5e4b665d2
   sources:
     - "Coval, Jurek & Stafford, The Economics of Structured Finance, HBS Working Paper 09-060, printed pp.1-3 (amplification of errors; diversifiable for systematic risk), pp.5-6 (pass-through inherits the average rating, no credit enhancement; prioritized tranches; SPV), pp.14-15 (CDO2 sensitivity; senior tranche impaired only short of an economic catastrophe), pp.16-17 (GSEs Fannie Mae, Freddie Mac, Ginnie Mae chartered 'to ensure a continuous supply of credit to home buyers' to purchase mortgages originated by local banks meeting size and credit-quality requirements; repackaged into MBS with the implicit U.S. guarantee; non-conforming jumbo and subprime ineligible, held or sold directly; private-label MBS originated among others by Wall Street banks), pp.18-21 (credit ratings reflect only expected payoffs; yield spread over a Treasury of the same duration; catastrophe bond earns a spread for expected losses; senior tranches resemble a digital call and should earn more than single-name bonds of similar rating), sha256:887b5c53aeb5367b127322c6972a1c41176e96dc613bc52eee296002b971c551 — https://www.hbs.edu/ris/Publication%20Files/09-060.pdf"
     - "Board of Governors of the Federal Reserve System, Report to the Congress on Risk Retention (October 2010), PDF pp.14-18 (bankruptcy-remote entity and SPV; pass-through vs senior-subordinate; 'the same underlying assets, which will generate the same cash flows'; adverse selection), sha256:da618c157b7cc5129c05bee978d0fb6b376adb221d006155226ff093af3b238b — https://www.federalreserve.gov/boarddocs/rptcongress/securitization/riskretention.pdf"
@@ -60,6 +60,36 @@ The costs are higher fixed set-up costs (legal, modelling, rating, the SPV) and 
 > > - The reinsurer pays only if it survives the catastrophe, so $E[\text{Recovery}_A] = 0.01 \times 100 \times (1 - 0.08) = \$0.92$ million.
 > > - Option A's credit shortfall is $1.00 - 0.92 = \$0.08$ million.
 > > - The cat bond's principal sits in a collateral trust, so Option B recovers the full $\$1.00$ million, provided the collateral itself is safe. Lehman Brothers' failure as swap counterparty in 2008 impaired several cat bonds.
+
+## Life insurance securitization
+
+A life insurer can securitize the future profits of a block of policies, or the risk in it. The [International Association of Insurance Supervisors](https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf) (2003) describes three forms:
+
+| Form | How it works | What the insurer gains |
+| --- | --- | --- |
+| Future profits of a book of business | The SPV lends the insurer part of the value of the policies in force and sells bonds. The loan is repaid only as the block's surplus emerges | Cash now for profits that would take years to appear. A closed block of participating policies can be used the same way |
+| Reserve funding | Investors' money backs statutory reserves that are higher than the insurer expects to need, such as those on long-term level premium insurance | It doesn't tie up its own capital, or a letter of credit, in the excess reserves |
+| Risk transfer | Investors lose principal if a stated event happens, such as very high deaths in one year or annuitants living longer than expected | Protection against catastrophic mortality or [[Longevity Risk|longevity risk]] |
+
+Writing new life business uses up capital, because the first year's expenses are large and are earned back over the life of the policy. Selling the future profits gives that money back sooner and lets the insurer write more business.
+
+**Effect on capital**
+
+The effect depends on how much risk leaves the insurer. A loan against future profits mostly brings in cash, and it adds to capital only where the supervisor lets the insurer count those profits. A transfer of insurance risk can lower the [[Regulatory Capital|required capital]].
+
+In Canada, OSFI's [LICAT guideline](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk) treats any arrangement in which a third party takes on losses from insurance risk as reinsurance, and it names securitization as one (section 1.1.5). To get credit, the insurer has to show that the risk transfer is effective. There is no credit when the arrangement has material [[Basis Risk|basis risk]], for example because it pays on an outside index instead of the insurer's own losses (section 10.4.1).
+
+> [!example]- Which mortality bond helps this Canadian insurer's capital ratio, and by how much? {Example}
+> An insurer has available capital of $\$480$ million and required capital of $\$400$ million, a ratio of 120%. It is offered two fully collateralised mortality bonds, each of which would cover $\$100$ million of losses.
+>
+> - Bond A pays when the insurer's own death claims pass a stated level. The actuary finds that it would cut required capital by $\$50$ million.
+> - Bond B pays when a national mortality index passes a stated level. The insurer's policyholders are older and wealthier than the population.
+>
+> > [!answer]-
+> > - Bond A transfers the insurer's own losses. If the transfer is effective, the ratio rises to $480/(400 - 50) = 137.1\%$.
+> > - Bond B has material basis risk, because the insurer's deaths could rise without the index moving. It gets no reduction in required capital, so the ratio stays at 120%.
+> > - Bond B may still be worth buying as protection, but not as a way to raise the capital ratio.
+> > - Bond A's yearly cost should be compared with the cost of reinsurance and of holding another $\$50$ million of capital.
 
 > [!trap] Using the reinsurer's ordinary-year default rate
 > A reinsurer is most likely to fail in the catastrophe that triggers the claim. At the ordinary-year rate of 0.5%, the shortfall in the example above would be estimated at $0.01 \times 100 \times 0.005 = \$0.005$ million, 16 times too small. Use the default probability given the catastrophe.

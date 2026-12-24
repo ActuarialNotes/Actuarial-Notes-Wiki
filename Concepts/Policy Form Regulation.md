@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:178d5be199d01478d54a14b37cc5dce5571a0cbf85a63072fef353c53d976213
+  content_hash: sha256:080a76c4aa6b6f8e3a6bc495d99a2b49b57e46e9288f0007f3ff882ae27d18d4
   sources:
     - "NAIC Life and Health Insurance Policy Language Simplification Model Act (#575, 1995), s.5A-B, s.7, sha256:f35b42a1540ecf9afa159d13ff31e35c08ffd4be9b6ab75ba5c34edd5da70d10 — https://content.naic.org/sites/default/files/model-law-575.pdf"
     - "N.Y. Insurance Law s.3102, (a), (c)(1), read via WebFetch 2026-10-10 (host refuses scripted fetch, no hash) — https://www.nysenate.gov/legislation/laws/ISC/3102"
@@ -111,3 +111,47 @@ A supervisor can combine the two. Approval is more appropriate where:
 A review of a form may check that it has the policy limits the law sets, covers the risks it must cover, contains no prohibited exclusion and uses any required wording. An exclusion in different words can have a prohibited effect, so the reviewer reads what the clause does.
 
 Form approval replaces part of the customer's judgment with the supervisor's. Public disclosure works differently, through [[Market Discipline|market discipline]].
+
+## Life policies in Canada
+
+In Canada, a province's insurance act sets what a life policy has to say and what an insurer has to do before using a form. In Ontario the rules are in the *[Insurance Act](https://www.ontario.ca/laws/statute/90i08)*, and the supervisor is the Chief Executive Officer of the Financial Services Regulatory Authority of Ontario (FSRA).
+
+**Before a form is used**
+
+- For any policy or application form, the Chief Executive Officer may require the insurer to file a copy. If the form is unfair, fraudulent or not in the public interest in the Chief Executive Officer's opinion, its use can be prohibited (section 117).
+- A variable insurance contract, such as a segregated fund contract, can't be sold until the insurer has filed a specimen of the contract and an information folder, and has a receipt for them (section 110). The folder has to disclose all the material facts in plain language, and the customer gets it before the application is accepted.
+
+**What the policy has to say**
+
+An individual life policy has to state (section 175):
+
+- the names of the insured and of the person whose life is insured
+- the insurance money, or how it is worked out, and when it is payable
+- the premium, or how it is worked out, and any grace period
+- whether the policy shares in the insurer's surplus or profits
+- the conditions for reinstating the policy after it lapses
+- any options to surrender it for cash, take a loan, or convert it to paid-up or extended insurance.
+
+The policy, the application, any document attached at issue and any later amendment agreed in writing are the entire contract (section 174).
+
+**Rules that limit what the insurer can do**
+
+| Situation | Rule |
+| --- | --- |
+| A material fact wasn't disclosed (sections 183 and 184) | The insurer can void the contract. After two years in effect during the life insured's lifetime, it can do so only for fraud |
+| Age was misstated (section 186) | The insurance money becomes the amount that the same premium would have bought at the correct age |
+| The policy lapsed (section 189) | The insured can pay an overdue premium in the 30 days after the grace period. For two years, the insurer has to reinstate the policy if the insured applies, pays the overdue premiums with interest and proves insurability, unless the cash value was paid out |
+
+The two-year limit doesn't apply to disability benefits in a life policy.
+
+The form is one of several rules that a new product has to meet. [[Policy Illustration]] covers the illustrations shown at the sale.
+
+> [!example]- What does the insurer owe on the misstated age, and which of its new forms needs a filing first? {Example}
+> An Ontario insurer pays a claim on a $\$500{,}000$ term policy with an annual premium of $\$600$. The application gave the age as 40, and the claim shows that it was 45. The insurer's annual rates per $\$1{,}000$ were $\$1.20$ at age 40 and $\$1.60$ at age 45.
+>
+> It is also about to launch two products, a new 20-year term policy and a segregated fund contract. The draft term policy says nothing about reinstatement.
+>
+> > [!answer]-
+> > - The $\$600$ premium would have bought $\frac{600}{1.60} \times 1{,}000 = \$375{,}000$ at age 45, so the insurer pays $\$375{,}000$. A misstated age changes the amount and isn't a reason to void the policy here.
+> > - The segregated fund contract needs its specimen and information folder filed, and a receipt, before any sale.
+> > - The term policy needs a copy filed only if the Chief Executive Officer asks for one, but the draft has to be corrected to state the conditions for reinstatement.

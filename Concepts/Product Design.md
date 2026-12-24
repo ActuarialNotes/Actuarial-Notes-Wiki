@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:ae267a6588bba4140d021ada174d2e8a50a8f1c3a565aaefbda93622f12d1ec9
+  content_hash: sha256:1be0ccb3dd9e927124b9889cc401d9b3344642306ddeea99b273052e1414b8e7
   sources:
     - "SOA ILA 101 curated past exam solutions, PDF pp. 4, 57, 294-295, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
     - "Munich Re, Accelerated underwriting: Mortality slippage study and monitoring best practices, sha256:14c9b6112ab5afa9c2b2fb649ce9e05ac90b5699ce875f610dca61618839fd69 — https://www.munichre.com/us-life/en/insights/future-of-risk/mortality-slippage-study-and-monitoring-best-practices.html"
@@ -21,13 +21,15 @@ The drivers of a life insurance or annuity design are:
 |---|---|
 | Company strengths and weaknesses | An insurer with strong underwriting can offer preferred classes, and one with old systems has to keep the features simple |
 | Economic conditions | Low interest rates make long guarantees dear, and rising rates bring lapses from products with low credited rates |
-| Demographics | An aging population wants retirement income and estate products, and young families want large amounts of term cover |
-| Consumer behaviour | Buyers who compare prices online want simple products, and options are used most by those who gain from them |
+| Demographics | Younger buyers, a growing share of the market, value a quick and convenient purchase. Many older buyers are held back by price, underwriting and complexity, which calls for simpler benefits |
+| Consumer behaviour | Some customers do their own research online and others want an agent's advice. A product sold online needs few options and plain language |
 | [[Life Insurance Distribution|Distribution channel]] | Advisors can sell complex products, and direct channels need a short application |
 | Data and technology | Electronic health data and predictive models allow faster [[Underwriting|underwriting]] |
-| Market shocks | COVID-19 stopped in-person tests, and insurers had to replace [[Fluid-Tested Underwriting|fluid-tested underwriting]] |
+| Market shocks | In April 2020, when COVID-19 made medical tests hard to get, two-thirds of the insurers in a survey had changed their underwriting, many by using doctors' statements in place of [[Fluid-Tested Underwriting|fluid tests]] |
 | Competition | A feature that every competitor has becomes a requirement |
 | Regulation | Capital, tax and disclosure rules make some features expensive or impossible |
+
+The demographics row draws on articles from the [SOA](https://www.soa.org/sections/marketing-distribution/marketing-distribution-newsletter/2023/may/nd-2023-05-dochney/) on younger buyers and from the reinsurer [RGA](https://www.rgare.com/knowledge-center/article/rethinking-protection-for-a-longevity-society) on buyers aged 55 to 80 in Asia. The survey is the [SOA, LIMRA and Oliver Wyman survey](https://www.soa.org/globalassets/assets/files/resources/research-report/2020/soa-covid-19-business-product-survey.pdf) of April 2020.
 
 ## Matching features to a need
 

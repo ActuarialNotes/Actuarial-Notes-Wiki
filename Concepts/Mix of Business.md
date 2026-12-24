@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:68939e27ff4d9f200ed899e127985946a166834e16b363af7fcb1ffdb5887fb1
+  content_hash: sha256:a7625cd55b684998f9363a045b2fb22aa2cf99179ff06345759f67b128f3464d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 pp. 44, 47 (classes of business; mix questions); Ch. 6 p. 75 (type of claims changing); Ch. 7 pp. 103-105 (changing product mix); Chs. 8-10 product-mix sections; Ch. 13 p. 283 (homogeneous groups); Ch. 15 p. 349, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 p. 82 (distributional changes -> premium trend); Ch. 6 p. 110 (distributional changes affect frequency and severity), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -52,3 +52,18 @@ Analyzing segments separately lets a change in frequency, severity, settlement r
 ## Mix of business in ratemaking
 
 Premium at current rate level excludes rate changes, so a change in average premium then comes from the characteristics of the business: a shift toward lower-premium classes or territories, or insureds choosing higher deductibles or lower limits. That is premium trend. A comparison of average premiums across companies is distorted by their differences in mix, such as risk profiles, limits, deductibles and underwriting guidelines. A competitor's trend reflects its own mix, underwriting, policy forms and claims handling, so it may not apply to the company's book. A large rate increase relative to competitors lowers the retention ratio and the close ratio, shrinking volume, while improving the loss ratio on the business retained.
+
+## Mix of business in life insurance
+
+For a life product, the mix is the spread of sales by age, sex, smoking status, risk class, face amount and [[Life Insurance Distribution|distribution channel]]. Pricing assumes a mix, because the premiums, the expenses for each policy and the margins aren't the same in every cell. The product's average profit margin is the average of the cells' margins, weighted by premium.
+
+The mix changes when the insurer adds a channel, changes its [[Underwriting|underwriting]] classes, or finds that its prices are attractive in some cells and not in others. Past experience then has to be reweighted to the new mix before it is used for pricing, and an [[Experience Study|experience study]] compares actual and expected results cell by cell.
+
+> [!example]- How much of the margin did this term product lose to its mix? {Example}
+> A term product was priced to earn 8% of premium on policies sold through its own agents and 3% on policies sold through brokers. Pricing assumed 40% of the premium from agents. In the first year, 20% came from agents. Mortality, lapses and expenses in each channel were as expected.
+>
+> > [!answer]-
+> > - The priced margin was $0.40 \times 8\% + 0.60 \times 3\% = 5.0\%$.
+> > - The actual margin is $0.20 \times 8\% + 0.80 \times 3\% = 4.0\%$.
+> > - The whole point of margin was lost to the mix, since neither channel missed its own assumptions.
+> > - Changing the mortality or lapse assumption wouldn't fix it. The insurer can reprice the broker version, change what it pays each channel, or accept the new mix and set 4.0% as the expected margin.

@@ -117,6 +117,9 @@ const OR = /^\s*(\*\*|__)?or(?:\s*:\s*\1?\s*$|,\s+(?<lead>\S.*:(?:\*\*|__)?)\s*$
 const NUMBERED_SAMPLE =
   /^\s*(?:#{1,6}\s+)?(?:\*\*|__)?\s*(?:Sample|Accepted|Acceptable)\s+(?:(?:Answer|Response)\s*)?#?\s*\d+\s*(?:[:.]\s*)?(?:\*\*|__)?\s*(?:[—–:-]\s*(?<title>\S.*?))?\s*:?\s*$/i
 
+// "**Sample answer**" opening an answer: the card it is drawn in says so already.
+const OPENING_LABEL = /^\s*(?:#{1,6}\s+)?(?:\*\*|__)?\s*Sample answer\s*[:.]?\s*(?:\*\*|__)?\s*:?[ \t]*\n/i
+
 const FENCE = /^\s*(?:```|~~~)/
 // A line that heads a section: "**Advantages**", "**i. Return on Equity:**",
 // "### Disadvantages".
@@ -146,7 +149,7 @@ function capitalised(text: string): string {
 }
 
 export function splitSampleAnswers(markdown: string): SampleAnswers {
-  const whole = markdown.trim()
+  const whole = markdown.trim().replace(OPENING_LABEL, '').trim()
   const lines = whole.split('\n')
 
   interface Chunk { lines: string[]; numbered: boolean }

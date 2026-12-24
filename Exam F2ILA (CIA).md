@@ -5,11 +5,11 @@ syllabus:
   source_sha256: ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097
   extracted_at: 2026-10-19
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:37b7048ac996b984771652606eea9af2c36824dbcaef9c7d9ccac510e68f1c34
+  content_hash: sha256:88662e9aee5f19e9abe388e6a121aa85e4964258e858999f1306e4683c66b6f1
   sources:
     - "CIA, FCIA Syllabus: Individual Life and Annuities Track, pp. 10-12, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   open_findings: 5
@@ -49,7 +49,7 @@ verification:
 >
 > 1. Differentiate the types of data and information required for pricing, their sources, and main uses. (A4)
 >    - *Key concepts:* [[Pricing]]
-> 2. Apply the concepts of [[Homogeneity|homogeneity]] and [[Credibility|credibility]] in selecting data for pricing analyses. (B3)
+> 2. Apply the concepts of [[Homogeneity#Homogeneity in life insurance data|homogeneity]] and [[Credibility|credibility]] in selecting data for pricing analyses. (B3)
 > 3. Analyze the implications to data requirements of different characteristics of insurance. (B4)
 >    - *Key concepts:* [[Mortality]] · [[Morbidity]]
 > 4. Evaluate the influence of the insurer’s internal environment (such as changes in operations or IT) on data used for pricing analyses. (B5)
@@ -64,7 +64,7 @@ verification:
 > 1. Describe and explain the [[Insurance Market Stakeholder|insurance market stakeholders]], how they interact, and their needs: (B2)
 >    - a. Customers;
 >    - b. [[Life Insurance Distribution|Distributors]];
->    - c. Internal stakeholders ([[Claims Handling|claims]], [[Underwriting|underwriting]], [[Insurance Marketing|marketing]], admin/operations, etc.)
+>    - c. Internal stakeholders ([[Claims Handling#Life and disability claims|claims]], [[Underwriting|underwriting]], [[Insurance Marketing#Life insurance marketing in Canada|marketing]], admin/operations, etc.)
 > 2. Describe, explain, and evaluate drivers of [[Product Design|product design]] (B5):
 >    - a. Company strengths and weaknesses;
 >    - b. Economic conditions;
@@ -79,7 +79,7 @@ verification:
 > [!example]- Design and purpose of various product types, benefits, and features {25%}
 >
 > 1. Describe, in detail, product types, benefits, and features of [[Life Insurance|life]] and [[Annuity Contract|annuity products]]. (B2)
-> 2. Construct and recommend designs consistent with the market needs and constraints identified in the [[Product Development Process|idea-generation step]]. (C6)
+> 2. Construct and recommend designs consistent with the market needs and constraints identified in the [[Product Development Process#The idea stage for a life insurance product|idea-generation step]]. (C6)
 > 3. Evaluate feasibility of designs with respect to: (D5)
 >    - a. Profitability;
 >    - b. [[Product Risk Profile|Product risk profile]];
@@ -107,9 +107,9 @@ verification:
 >    - c. The marketplace.
 >    - d. [[Underwriting]].
 >    - e. [[Life Insurance Distribution|Distribution channel]] characteristics.
->    - f. [[Mix of Business|Business mix]].
+>    - f. [[Mix of Business#Mix of business in life insurance|Business mix]].
 >    - g. [[Reinsurance]].
->    - h. [[Expenses]] (fixed, variable, marginal).
+>    - h. [[Expenses#Expenses in life insurance pricing|Expenses]] (fixed, variable, marginal).
 >    - i. [[Life Insurance Company Taxation|Taxes]] (income and [[Premium Tax|premium]]); and
 >    - j. [[Investment Strategy|Investment strategy]].
 > 3. Analyze results and recommend actions with respect to risk and profit measures, like: (D5)
@@ -119,7 +119,7 @@ verification:
 >       - ii. [[Risk-Adjusted Performance|Risk-adjusted versions]] of i. above;
 >    - c. [[Market-Consistent Pricing|Market-consistent pricing]]; and
 >    - d. [[Embedded Value|Embedded value]].
-> 4. Analyze the [[Regulatory Capital|capital requirements]] for a product and solutions such as [[Reinsurance|reinsurance]] and [[Securitization|securitization]]. (C4)
+> 4. Analyze the [[Regulatory Capital|capital requirements]] for a product and solutions such as [[Reinsurance|reinsurance]] and [[Securitization#Life insurance securitization|securitization]]. (C4)
 > 5. Describe the use of [[Generalized Linear Model|generalized linear]], [[Stochastic Model|stochastic]], and [[Multi-State Model|multi-state models]], the advantages and disadvantages of each, and the methods for their construction (C2).
 > 6. Interpret and analyze model results described in 5. (B4)
 >    - *Key concepts:* [[Generalized Linear Model]] · [[Stochastic Model]] · [[Multi-State Model]]
@@ -133,8 +133,8 @@ verification:
 
 > [!example]- Actuarial requirements of product implementation and monitoring {15%}
 >
-> 1. Describe and evaluate compliance with [[Policy Illustration|illustration regulations]] and other [[Policy Form Regulation|policy-form regulations]] (C5).
-> 2. Evaluate variation in the actual experience from expected in assumptions – including (but not limited to) [[Mix of Business|business mix]], [[Mortality|mortality]], [[Rate of Return|investment returns]], [[Expenses|expenses]], and [[Dynamic Policyholder Behavior|policyholder behavior]] such as policy and [[Premium Persistency|premium persistency]] – through the use of [[Experience Study|experience studies]]. (C5)
+> 1. Describe and evaluate compliance with [[Policy Illustration|illustration regulations]] and other [[Policy Form Regulation#Life policies in Canada|policy-form regulations]] (C5).
+> 2. Evaluate variation in the actual experience from expected in assumptions – including (but not limited to) [[Mix of Business#Mix of business in life insurance|business mix]], [[Mortality|mortality]], [[Rate of Return|investment returns]], [[Expenses#Expenses in life insurance pricing|expenses]], and [[Dynamic Policyholder Behavior|policyholder behavior]] such as policy and [[Premium Persistency|premium persistency]] – through the use of [[Experience Study|experience studies]]. (C5)
 > 3. Evaluate and explain the impact of the variation in the actual experience from expected to other actuaries, insurance professionals, and a [[Actuarial Communication|non-technical audience]]. (D5)
 > 4. Recommend changes to [[Non-Guaranteed Element|non-guaranteed elements]] for deviations from expected. (C6)
 

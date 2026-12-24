@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:465d057e76a5440fd96078b515b275e783c79fc34794a16a3634ea091d5c4a62
+  content_hash: sha256:764a190c147b0b3d97109f1035b5460c1cfe8e200199389dbb84b7a51a755558
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.3, printed p.37 (PDF p.43): paid claims cumulative/incremental, with or without expenses, net or gross of recoveries; claim counting per claimant/occurrence, reopened claims; verification of the data (four components, no formal audit); default values, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, May 2016), Ch.3 Data Aggregation, printed pp.42-43 (PDF pp.54-55): calendar year paid = all payments in the year, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -64,6 +64,32 @@ ASOP No. 23 permits the use of data with defects after appropriate adjustment, w
 > > - The corrected value is $11{,}780 - 5{,}220 = \$6{,}560$k, a factor of $6{,}560/4{,}000 = 1.640$.
 > > - The average factor falls from $9.525/5 = 1.905$ to $8.220/5 = 1.644$.
 > > - Correcting the record is better than excluding the cell, which would lose a genuine observation.
+
+## Life insurance data in risk models
+
+An [[Enterprise Risk Management|ERM]] model draws on policy, claim and asset files from across the insurer. For a life insurer's policy file, the CIA's educational note *Use of Models* suggests that the actuary:
+
+1. check that the data meet the model's specification and keep the same format each time
+2. reconcile totals, such as benefits, premiums and number of records, to the financial records
+3. compare the file with earlier periods, including its size
+4. investigate outliers, such as an age of 115, a zero benefit or a zero premium
+5. find out how missing values are filled, and whether they are flagged.
+
+Risk models bring further problems of their own:
+
+- **Few extreme events.** The capital depends on the tail, and the insurer's own data may hold no pandemic or mass lapse. Industry data, scenarios and judgment fill the gap.
+- **Data that doesn't line up.** Correlations between risks need data for the same dates and the same business, and departments often store them differently.
+- **New risks.** Little data exists on cyber or climate risk. OSFI's Guideline B-15 allows other sources or reasonable proxies where climate data has gaps.
+- **Old experience.** Lapses recorded while interest rates were steady say little about lapses after a sharp rise.
+
+> [!example]- How much does one missing field change this capital figure? {Example}
+> A term insurance block has 100,000 policies of $\$200{,}000$ and 500 policies of $\$2$ million. The insurer keeps $\$500{,}000$ of each large policy and reinsures the rest, but the reinsurance field is blank in the file. Every policy has a probability of death of 0.003. The capital for random fluctuation is 2.7 times the standard deviation of a year's net claims, $\sqrt{\sum q(1-q)b^2}$, where $b$ is the net benefit.
+>
+> > [!answer]-
+> > - With the blank field, the large policies count at $\$2$ million. The standard deviation is $\$4.24$ million and the capital is $\$11.4$ million.
+> > - With the correct $\$500{,}000$, they are $\$3.51$ million and $\$9.5$ million.
+> > - The capital was overstated by 21%, because of 0.5% of the records.
+> > - A comparison of net benefits with the reinsurance records would have found it.
 
 ## Data issues in a bootstrap model
 

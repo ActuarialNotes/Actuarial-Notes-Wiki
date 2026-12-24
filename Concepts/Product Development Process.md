@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:af44b03e325716ed28bdbfd97083c32d0d3761e165218159225907f6b8e19664
+  content_hash: sha256:7f4a4dc36e340cc13987bcf7c4fb1d412113b57d0b68e877a0b7c2db4dec9b67
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,6 +88,29 @@ Early claims may run low because of waiting periods, or high because of pent-up 
 > > - If the actual claim cost persists, the premium that restores the target is $34.50/0.75 = \$46.00$, a 15% increase.
 > > - Groups buying dental cover for the first time often have pent-up needs for major work, so the first-year excess may partly wear off.
 > > - The insurer can also act on the design, through a waiting period for major services or a lower first-year maximum for groups without prior coverage.
+
+## The idea stage for a life insurance product
+
+For individual life insurance, the idea stage ends with two lists, the needs that the product should meet and the constraints on its design. Finding the constraints first saves time, because no one then prices a feature that can't be offered.
+
+- **Needs** come from the target customers, the distributors and competitors' products.
+- **Constraints** come from the administration system, the law, the insurer's capital and appetite for risk, and what the channel can sell.
+
+The design stage then looks for designs that meet the needs within the constraints ([[Product Design]]).
+
+> [!example]- Which of these ideas should a life insurer take to the design stage? {Example}
+> An insurer sells through independent advisors. Its administration system can't handle policy loans, and its board won't accept more long-term interest guarantees.
+>
+> | Idea | Need it meets |
+> | :--- | :--- |
+> | A. Universal life with loans at no cost | Customers who want access to their savings |
+> | B. Term insurance whose amount falls with a mortgage | Families who want cheap cover for a debt |
+> | C. Whole life with a premium guaranteed for life | Customers who want cover that can't end |
+>
+> > [!answer]-
+> > - Idea A fails on the system, unless the expected profit would pay for a new one.
+> > - Idea C fails on the board's limit on guarantees. The need could be met with a participating design, or premiums that can be adjusted, so that is worth keeping as a variation.
+> > - Idea B meets both constraints and goes to the design stage. The insurer should first check with advisors that a small policy would pay them enough to sell it.
 
 > [!trap] Answering with the pricing alone
 > An answer that only prices the product misses the stages where most new products fail, such as filing, systems, distribution and monitoring. A full answer names the risk at each stage and how to control it.

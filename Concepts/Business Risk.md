@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1d3314d033eec17f317013e763bd1c42e2f428acbf2e6490fcd402013583ac80
+  content_hash: sha256:714e1751f4738824c4aff44b332e65ad909dfbfcaa4b3cbe1908d6cff45c54d8
   sources:
     - "CAS Exam 9 Content Outline, Fall 2026 (v01, 2026-03-18), PDF pp.3-7: Domains B, C and D tasks and readings; complete text references (Brehm et al.: D1-D6, Chapters 1, 2 excl. 2.6, 3 excl. 3.4, 4, 5.4; source SK), sha256:be1980d41470fed30dec1b9af9412f4e936d666e65d01237684acde11f3e7fc8 — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
     - "Teall, Chapter 8 Leverage (Cornell course notes), PDF pp.1-2 (business risk from operating, independent of financing; financial risk from borrowing; leverage magnifies ROE variability), sha256:4aed4d4d3f23e66f1d14076055f2976f33d33dafd79d6ac9a715163688a2df96 — https://courses.cit.cornell.edu/jteall/000308.pdf"
@@ -58,6 +58,29 @@ The multiplier $A/E$ is **financial (leverage) risk**, which converts business r
 ## Strategic risk
 
 Broadly, business risk is the total risk to the plan from every source in the [[Risk Taxonomies|taxonomy]]. Narrowly, it is the *strategic* category: competition, shifts in demand, the underwriting cycle, regulatory and political change, reputation, technology, and simply choosing the wrong plan. Strategic risk is the risk of choosing the wrong strategy, whereas [[Operational Risk|operational risk]] is the risk of failing to carry out the chosen one. For a P&C insurer the underwriting cycle is the classic case: rates soften under competition until business written in the soft market proves inadequate.
+
+## Strategic risk at a life insurer
+
+A life insurer has no underwriting cycle to manage, and its strategic risk is mostly about how much it sells, what it sells and through whom. The CIA's guidance on [[FCT|financial condition testing]] names these causes:
+
+| Cause | What it does |
+| --- | --- |
+| A distributor or a large group client leaves | Sales fall, and fixed costs aren't covered |
+| A strong competitor enters | Sales and margins fall |
+| The insurer's rating is cut | Sales fall and existing clients lapse |
+| A product sells far better than planned | Capital is strained, and service and [[Underwriting|underwriting]] may slip |
+| The mix moves, for example from life insurance to annuities | [[Longevity Risk|Longevity risk]] replaces [[Mortality Risk|mortality risk]] |
+
+A poor choice also lasts longer than at a P&C insurer. Many life policies have premiums guaranteed for decades, so the insurer can't reprice them at the next renewal.
+
+> [!example]- What does the loss of a distributor cost this life insurer? {Example}
+> The insurer plans to sell $\$40$ million of first-year premium, and prices it so that 45% of the premium covers $\$18$ million of fixed sales and issue costs. A distributor that brings in 45% of the sales leaves. The insurer replaces a third of that volume.
+>
+> > [!answer]-
+> > - The distributor brought in $0.45(40) = \$18$ million, and $\$6$ million is replaced.
+> > - Sales fall to $40 - 18 + 6 = \$28$ million.
+> > - They cover $0.45(28) = \$12.6$ million of fixed cost, a shortfall of $\$5.4$ million.
+> > - Mortality and investments did as expected. The loss comes from depending on one channel.
 
 ## ERM tools and business strategy
 

@@ -46,7 +46,7 @@ function questionMeta(q: Question): string {
   return [firstConcept(q), DIFFICULTY_LABEL[q.difficulty]].filter(Boolean).join(' · ')
 }
 
-export function BackHeader({ title, onBack, trailing, backLabel = 'Back to Analytics' }: { title: string; onBack: () => void; trailing?: ReactNode; backLabel?: string }) {
+export function BackHeader({ title, onBack, trailing, backLabel = 'Back to How you\'re doing' }: { title: string; onBack: () => void; trailing?: ReactNode; backLabel?: string }) {
   return (
     <div className="flex items-center gap-2">
       <button type="button" onClick={onBack} aria-label={backLabel} className="-ml-2 rounded-full p-2 hover:bg-muted">

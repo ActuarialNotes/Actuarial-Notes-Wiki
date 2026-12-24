@@ -1,23 +1,22 @@
-// **Analytics** (docs/redesign-spec.md §4.5), an overlay on Today: how one
-// exam's practice is going over a span of 7, 30 or 90 days. The main view
-// answers three questions in order: how am I doing (the answers as a fraction,
-// or a percentage once there are `ENOUGH_ANSWERS`, and a dot each), what to
-// fix next (the Biggest win's concept, with Practice), and am I fast enough
-// (the pace against the exam's). Below the threshold one meter stands in for
-// the figures the answers can't support yet. Every figure opens what is behind
-// it: a section its learning objectives, the pace its
-// slowest questions (`AnalyticsViews.tsx`); repeat misses and written answers
-// are rows at the foot. Presentational: the rows and trends come in from
-// `useAccuracyTrend`, and every figure is one the libs compute
-// (`accuracyTrend.ts`, `performanceAnalytics.ts`, `analyticsInsights.ts`,
-// `todayAnalytics.ts`).
+// **Analytics** (docs/redesign-spec.md §4.5), an overlay on Today. It opens on
+// one question to do next (`focusQuestion`), and one row, **How you're doing**,
+// that opens the figures over 7, 30 or 90 days: the answers as a fraction, or
+// a percentage once there are `ENOUGH_ANSWERS`, and a dot each; the sections;
+// the pace against the exam's. Below the threshold one meter stands in for the
+// figures the answers can't support yet. With no question to name, it opens on
+// the figures. Every figure opens what is behind it: a section its learning
+// objectives, the pace its slowest questions (`AnalyticsViews.tsx`); repeat
+// misses and written answers are rows at the foot. Presentational: the rows
+// and trends come in from `useAccuracyTrend`, and every figure is one the libs
+// compute (`accuracyTrend.ts`, `performanceAnalytics.ts`,
+// `analyticsInsights.ts`, `todayAnalytics.ts`).
 
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 import { ChevronRight } from 'lucide-react'
 import examPages from 'virtual:exam-pages'
 import { ACCURACY_SPANS, accuracyPercent, spanChange, type AccuracySpan, type AnswerRow } from '@/lib/accuracyTrend'
 import { clock, pacing, rowsInSpan, sectionLeaks } from '@/lib/performanceAnalytics'
-import { biggestWin, conceptCosts, repeatMisses, slowestAnswers } from '@/lib/analyticsInsights'
+import { focusQuestion, repeatMisses, slowestAnswers } from '@/lib/analyticsInsights'
 import { paceForExam } from '@/lib/quizTiming'
 import { parseExamPage } from '@/lib/examPage'
 import {
@@ -34,6 +33,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { LoadingMark } from '@/components/LoadingMark'
 import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { CloseButton } from './SyllabusPanel'
+import { FocusQuestionCard } from './FocusQuestion'
 import { useNavigate } from 'react-router-dom'
 import { WrittenAnswersSection, WrittenGroupView, type WrittenGroup } from './WrittenAnswers'
 import { BackHeader, QuestionRow, SectionView, SlowView, TryDots } from './AnalyticsViews'
@@ -132,6 +132,7 @@ export function AnalyticsOverlay({ trends, rows, onClose, accent, ...rest }: Ana
 /** What Analytics shows in place of its main view. */
 type View =
   | { kind: 'main' }
+  | { kind: 'figures' }
   | { kind: 'section'; name: string }
   | { kind: 'slowest' }
   | { kind: 'written'; group: WrittenGroup }
@@ -183,7 +184,7 @@ function AnalyticsBody({
   const [span, setSpanState] = useState<AccuracySpan>(loadSpan)
   const setSpan = (s: AccuracySpan) => { setSpanState(s); saveSpan(s) }
   const [view, setView] = useState<View>({ kind: 'main' })
-  const back = () => setView({ kind: 'main' })
+  const back = () => setView({ kind: 'figures' })
   const navigate = useNavigate()
   const quizSettings = useQuizBuilderSettings('quiz')
   const showWritten = hasWrittenFeedback(examLabel) && writtenRows !== null
@@ -197,8 +198,12 @@ function AnalyticsBody({
     [rows, today, span, examQuestions],
   )
   const leaks = useMemo(() => sectionLeaks(spanRows, examQuestions, syllabus), [spanRows, examQuestions, syllabus])
-  const costs = useMemo(() => conceptCosts(spanRows, examQuestions, syllabus, leaks), [spanRows, examQuestions, syllabus, leaks])
-  const win = useMemo(() => biggestWin(spanRows, bank, syllabus, costs), [spanRows, bank, syllabus, costs])
+  // The question doesn't move with the figures' span: the past month, else all that was read.
+  const focus = useMemo(() => {
+    const over = (s: AccuracySpan) =>
+      focusQuestion(rowsInSpan(rows, today, { span: s }).filter(r => examQuestions.has(r.question_id)), bank, syllabus)
+    return over(30) ?? over(90)
+  }, [rows, today, examQuestions, bank, syllabus])
   const repeats = useMemo(() => repeatMisses(spanRows, examQuestions), [spanRows, examQuestions])
   const pace = useMemo(() => paceReadout(pacing(spanRows, examQuestions, examLabel)), [spanRows, examQuestions, examLabel])
   const slowest = useMemo(
@@ -323,16 +328,49 @@ function AnalyticsBody({
     )
   }
 
+  if (view.kind === 'main' && focus) {
+    return (
+      <div data-testid="analytics-overlay" className="flex flex-col gap-7">
+        <div className="flex items-center gap-3">
+          <ExamLogo examKey={examKey} size="sm" />
+          <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Your next question</h2>
+          <CloseButton onClose={onClose} />
+        </div>
+        <FocusQuestionCard
+          focus={focus}
+          question={examQuestions.get(focus.questionId)!}
+          onConcept={onConcept}
+          onStart={onClose}
+        />
+        <ul className="flex flex-col">
+          <FootRow label="How you're doing" onOpen={() => setView({ kind: 'figures' })} />
+        </ul>
+      </div>
+    )
+  }
+
   const paceShown = gate.enough && pace
 
   return (
       <div data-testid="analytics-overlay" className="flex flex-col gap-7">
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <ExamLogo examKey={examKey} size="sm" />
-            <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Analytics</h2>
-            <CloseButton onClose={onClose} />
-          </div>
+          {focus ? (
+            <>
+              <h2 id={titleId} className="sr-only">Analytics</h2>
+              <BackHeader
+                title="How you're doing"
+                onBack={() => setView({ kind: 'main' })}
+                backLabel="Back to your next question"
+                trailing={<CloseButton onClose={onClose} />}
+              />
+            </>
+          ) : (
+            <div className="flex items-center gap-3">
+              <ExamLogo examKey={examKey} size="sm" />
+              <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Analytics</h2>
+              <CloseButton onClose={onClose} />
+            </div>
+          )}
           <div role="group" aria-label="Days" className="grid grid-cols-3 rounded-full border-[1.5px] border-border p-[3px]">
             {ACCURACY_SPANS.map(s => (
               <button
@@ -389,28 +427,6 @@ function AnalyticsBody({
                   <span className="block h-full bg-foreground" style={{ width: `${gate.percent}%` }} />
                 </span>
               </div>
-            )}
-
-            {win && (
-              <section
-                aria-labelledby="analytics-fix"
-                data-testid="analytics-fix-next"
-                className="flex flex-col gap-2 rounded-[18px] border-[1.5px] border-foreground p-[18px]"
-              >
-                <span className="text-[13px] font-semibold">Fix next</span>
-                <h3 id="analytics-fix" className="text-[22px] font-bold leading-tight">{win.name}</h3>
-                <p className="text-[15px] leading-normal">
-                  You missed {win.answered - win.correct} of {win.answered} on it in the past {span} days.
-                </p>
-                <div className="mt-2 flex items-center gap-2.5">
-                  <Button size="main" className="flex-1" onClick={() => practice(win.practice)}>
-                    Practice {win.practice.length}
-                  </Button>
-                  {onConcept && (
-                    <Button variant="edge" size="main" onClick={() => onConcept(win.name)}>Read it</Button>
-                  )}
-                </div>
-              </section>
             )}
 
             {sections.length > 0 && (

@@ -215,3 +215,19 @@ export function questionPreview(
   }
   return ''
 }
+
+/** A stem that only hands over data: "Given the following information: …". */
+const ONLY_DATA = /\bfollowing\b[^.:]*\b(information|data|tables?)\b/i
+
+/**
+ * What a question asks, for a card showing one question on its own: its
+ * preview, or its first part's words when the stem only introduces a table.
+ */
+export function askPreview(
+  question: { stem: string; parts?: { label: string; stem: string }[] },
+  maxChars: number = STEM_PREVIEW_CHARS,
+): string {
+  const first = question.parts?.[0]
+  const ask = first && ONLY_DATA.test(stemPreview(question.stem, maxChars)) ? stemPreview(first.stem, maxChars) : ''
+  return ask || questionPreview(question, '', maxChars)
+}

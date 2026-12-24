@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  focusReason,
   accuracyColumns, bucketTallies, marksBars, paceLine, paceReadout, scaleColumns, spanFromStored,
   tileColumns, totalMarksLost,
   chartDayLabel,
-  winHeadline,
 } from './todayAnalytics'
 import type { AccuracyDay, Tally } from './accuracyTrend'
 import type { PacingResult, SectionLeak } from './performanceAnalytics'
@@ -151,10 +151,12 @@ describe('chartDayLabel', () => {
   })
 })
 
-describe('winHeadline', () => {
-  it('rounds the marks, and says less than a mark under one', () => {
-    expect(winHeadline('Loss Trend', 6.3)).toBe('Loss Trend is costing you about 6 marks out of 100.')
-    expect(winHeadline('Loss Trend', 1.2)).toBe('Loss Trend is costing you about 1 mark out of 100.')
-    expect(winHeadline('Loss Trend', 0.4)).toBe('Loss Trend is costing you less than a mark out of 100.')
+describe('focusReason', () => {
+  it('claims the most marks only for the costliest concept', () => {
+    expect(focusReason({ costliest: true, missed: true }))
+      .toBe('This topic is costing you the most marks right now. You missed this question last time.')
+    expect(focusReason({ costliest: true, missed: false }))
+      .toBe('This topic is costing you the most marks right now.')
+    expect(focusReason({ costliest: false, missed: true })).toBe('You missed this one last time.')
   })
 })

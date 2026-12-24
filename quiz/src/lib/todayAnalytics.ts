@@ -6,6 +6,7 @@
 
 import { ACCURACY_SPANS, type AccuracySpan, type AccuracyTrend, type AnswerRow, type Tally } from './accuracyTrend'
 import { dailyColumns } from './analyticsSummary'
+import type { FocusQuestion } from './analyticsInsights'
 import { linkConceptKey, type PacingResult, type SectionLeak } from './performanceAnalytics'
 import { parseSectionWeight } from './readiness'
 import type { Question } from './parser'
@@ -162,11 +163,11 @@ export function marksBars(leaks: readonly SectionLeak[]): MarksBar[] {
   }))
 }
 
-/** The Biggest win's headline: "Loss Trend is costing you about 6 marks out of 100." */
-export function winHeadline(name: string, marks: number): string {
-  if (marks < 1) return `${name} is costing you less than a mark out of 100.`
-  const n = Math.round(marks)
-  return `${name} is costing you about ${n} ${n === 1 ? 'mark' : 'marks'} out of 100.`
+/** Why the focus question was picked, in a sentence or two. */
+export function focusReason(f: Pick<FocusQuestion, 'costliest' | 'missed'>): string {
+  if (!f.costliest) return 'You missed this one last time.'
+  const why = 'This topic is costing you the most marks right now.'
+  return f.missed ? `${why} You missed this question last time.` : why
 }
 
 /** Marks in a hundred lost over every judged section; null when none is judged yet. */

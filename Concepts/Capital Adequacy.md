@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:88c8b138ed1d3982eef4d3ad1b647b158daf10a4c20f3ab88a7cef22c3224ae4
+  content_hash: sha256:5a130982464d85b4630e8e39b754434869b723791b71eade05cd982c7fbf2a1d
   sources:
     - "Conning, multistakeholder approach to capital adequacy, pp. 3-20 — https://www.soa.org/globalassets/assets/files/pubs/apf0702_01.pdf (sha256 818a7df694672fafa14bb14abded7526b9172c33eb4442647b1da811928c1635)"
     - "SOA, ERM191 study note (2025), pp. 6-9 — https://www.soa.org/globalassets/assets/files/resources/research-report/2025/erm191.pdf (sha256 3681add9e951267517e21b74d1d97df89dbc0ff1913b0f38d76c15ee78c02993)"
@@ -14,7 +14,7 @@ verification:
   log: .verify/Concepts/Capital Adequacy.md
 ---
 
-**Capital Adequacy** is the extent to which an insurer's capital is enough to meet the objectives of those with a stake in the insurer, given the risks it runs. Capital is assets less liabilities. The idea is broader than [[Solvency|solvency]], because an insurer able to pay its claims may still hold too little to keep its credit rating or fund its growth.
+**Capital Adequacy** is the extent to which an insurer's [[Capital|capital]] is enough to meet the objectives of those with a stake in the insurer, given the risks it runs. Capital is assets less liabilities. The idea is broader than [[Solvency|solvency]], because an insurer able to pay its claims may still hold too little to keep its credit rating or fund its growth.
 
 Each stakeholder judges adequacy differently:
 
@@ -43,7 +43,7 @@ Shareholders are pulled both ways. Extra capital lowers the return on each dolla
 Measures have moved from simple ratios to models of the insurer's own risk:
 
 1. **Leverage ratios**, such as [[Insurance Leverage|premium to surplus]], compare volume with capital. A ratio above 2.0 has been read as high. They ignore differences in risk between lines and in assets.
-2. **Risk-based ratios** compare available capital with a formula amount built from charges for each risk. The [[Risk-Based Capital|RBC]] ratio, [[Best's Capital Adequacy Ratio|BCAR]] and Canada's [[MCT]] and LICAT ratios are of this kind. Standard factors make insurers comparable, but they may not fit one insurer's risks. Raising rates can also raise required capital, although it makes the insurer safer.
+2. **Risk-based ratios** compare [[Capital Available|available capital]] with a formula amount built from charges for each risk. The [[Risk-Based Capital|RBC]] ratio, [[Best's Capital Adequacy Ratio|BCAR]] and Canada's [[MCT]] and LICAT ratios are of this kind. Standard factors make insurers comparable, but they may not fit one insurer's risks. Raising rates can also raise required capital, although it makes the insurer safer.
 3. **[[Economic Capital|Economic capital]]** is the amount the insurer's own model says it needs over a chosen horizon at a chosen probability. It fits the insurer's risks, but falling below it has no outside consequence.
 
 ## Setting a level

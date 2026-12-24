@@ -12,14 +12,14 @@ wiki_link:
   - Concepts/Risk+Mitigation
   - Concepts/Passive+Management
   - Concepts/Active+Management
-  - Concepts/Asset-Liability+Mismatch+Risk
+  - Concepts/ALM+Risk
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:76475985ee09c9acc225a93dba61891d820137c63b95fc874988adaf50c04988
+  content_hash: sha256:d89501ff0611010747df2396a9814bdabc24c3aaeb5f5cb13cf75e32a240ec53
   sources: []
   open_findings: 0
   open_critical: 0

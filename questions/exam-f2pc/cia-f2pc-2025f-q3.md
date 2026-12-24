@@ -15,10 +15,10 @@ wiki_link:
   - Concepts/Data+Issues
 points: 5
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:b4a2a7e90122e3d292897a88e74d1058d1339c0364e2a5b36768d46abd46d739
   sources:
     - "CIA Exam F2PC Fall 2025 paper, Q3, pp. 3-5, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"

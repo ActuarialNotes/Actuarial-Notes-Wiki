@@ -9,7 +9,7 @@ import { sanitizeMasteryState } from '@/lib/mastery'
 import type { MasteryState, ConceptMasteryRecord } from '@/lib/mastery'
 import { conceptLevelHistory, levelAtTime, mergeLoggedEvents } from '@/lib/learningHistory'
 import type { LevelEvent, MasteryTrack } from '@/lib/learningHistory'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import { GUEST_MASTERY_ID, preferNewer, readLocalMastery } from '@/lib/localMasteryStore'
 import { readLocalHistory } from '@/lib/localHistory'
 
@@ -119,7 +119,7 @@ export function useConceptLearningHistory(conceptName: string): ConceptLearningH
       // from the linked questions keeps the read self-consistent with the write
       // path; querying by the display name alone misses aliased concepts and
       // returns a blank graph.
-      const allQuestions = await loadParsedQuestions()
+      const allQuestions = await loadQuestions({ concept: conceptName })
       if (cancelled) return
 
       const matchingQuestions = allQuestions.filter(q =>

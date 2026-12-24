@@ -78,9 +78,10 @@ const IN_DEVELOPMENT_EXAMS = new Set([
 
   // The CIA's own pathway: the ACIA modules and Capstone Exam, and each FCIA track's two modules
   // and three exams (F3BNK the banking option for F3FIE) — pages transcribed
-  // from the CIA's syllabi by the same pipeline, and nothing else yet.
+  // from the CIA's syllabi by the same pipeline. F1PC, F2PC and F3PC have left
+  // it, with a solved paper, the vault's own questions and shared ones.
   'CIA-ACIA-M1', 'CIA-ACIA-M2', 'CIA-ACIA-CAPSTONE',
-  'CIA-PC-M1', 'CIA-PC-M2', 'CIA-F1PC', 'CIA-F2PC', 'CIA-F3PC',
+  'CIA-PC-M1', 'CIA-PC-M2',
   'CIA-ILA-M1', 'CIA-ILA-M2', 'CIA-F1ILA', 'CIA-F2ILA', 'CIA-F3ILA',
   'CIA-GB-M1', 'CIA-GB-M2', 'CIA-F1GB', 'CIA-F2GB', 'CIA-F3GB',
   'CIA-RET-M1', 'CIA-RET-M2', 'CIA-F1RET', 'CIA-F2RET', 'CIA-F3RET',

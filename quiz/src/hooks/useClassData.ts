@@ -6,7 +6,7 @@ import { examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { checkBank, classObjectives, pickCheck, planExamClass, type ClassObjective, type ClassPlan, type PathItem } from '@/lib/classes'
 import { isCurrentClip, podcastSlug, type PodcastClip } from '@/lib/podcast'
 import { entryRefToRepoPath, examDisplayName } from '@/lib/wikiRoutes'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import type { Question } from '@/lib/parser'
 import { todayISO } from '@/lib/studyPlan'
 import { loadPodcastSources } from '@/hooks/usePodcastEpisode'
@@ -64,9 +64,9 @@ export function useClassData(examFileName: string, enabled: boolean): ClassData 
     // link, a reload) is outside Learn, which installs it, so it installs it here.
     wikiReady().then(() => fetchWikiFile(`${examFileName}.md`)).then(md => { if (live) setPage(md) }).catch(() => { if (live) setPage('error') })
     loadPodcastSources().then(s => { if (live) setSources(s ?? 'error') }).catch(() => { if (live) setSources('error') })
-    loadParsedQuestions().then(q => { if (live) setBank(q) }).catch(() => { if (live) setBank([]) })
+    ;(bankLabel ? loadQuestions({ exam: bankLabel }) : Promise.resolve([])).then(q => { if (live) setBank(q) }).catch(() => { if (live) setBank([]) })
     return () => { live = false }
-  }, [examFileName, enabled])
+  }, [examFileName, bankLabel, enabled])
 
   const built = useMemo(() => {
     if (typeof page !== 'string' || !sources || sources === 'error' || !bank) return null

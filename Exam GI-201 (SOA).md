@@ -5,13 +5,14 @@ syllabus:
   source_sha256: fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab
   extracted_at: 2026-12-23
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:edcf7465347805e9170b969ad83a9ed298d6e609068500d6112eab8eaaf5629f
   sources:
     - "SOA, GI 201 syllabus, March 2027, PDF pp.1-9, sha256:fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf"
+    - "Geneva Association, Social Inflation: Navigating the evolving claims environment, December 2020, PDF pp. 11, 17 and 29 (punitive damages), sha256:f975a794417da3b1b39de8321264231219cfd9ac8baa3e56f287df935f63572e — https://www.genevaassociation.org/sites/default/files/research-topics-document-type/pdf_public/social_inflation_web_171220.pdf"
   open_findings: 2
   open_critical: 0
   log: .verify/Exam GI-201 (SOA).md

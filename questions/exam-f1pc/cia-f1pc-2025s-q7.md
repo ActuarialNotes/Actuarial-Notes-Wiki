@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Expense+Provisions
 points: 7
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:35cb334e95362d554f971ce852e23218f0a3f02b043787c201ee4aa30b481539
   sources:
     - "CIA Exam F1PC June 2025 paper, Q7, pp. 11-13, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"

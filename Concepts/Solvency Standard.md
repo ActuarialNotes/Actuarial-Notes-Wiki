@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5d9e04f47cb4528adc24fd668c4d3d022072412e8384fe8c7c3550ff33c8b3b1
+  content_hash: sha256:b04786f91ae883b5116fc5025a813813b45994ee33dd619de470c65c05a30630
   sources:
     - "Reserve Bank of New Zealand, Review of Insurance Solvency Standards: Structure and IFRS 17 (Nov 2020), pp.6, 18-21, 27-30, 35-36, 51, 54, sha256:94acf3ee44c616100050740303237d1500528053a99729ca93ae16e8a10145c2 — https://www.casact.org/sites/default/files/2021-05/6I_New_Zealand.pdf"
     - "Directive 2009/138/EC (Solvency II), Arts 138, 139, 144, sha256:d02a8ea2edffabb850f38f4b33900ef02c2c97b03103f069136ad8d1ee615e7f — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009L0138"
@@ -16,7 +16,7 @@ verification:
   log: .verify/Concepts/Solvency Standard.md
 ---
 
-A **Solvency Standard** is a rule set by an insurance supervisor that prescribes how an insurer's required capital and actual capital are calculated, and how far one must exceed the other. New Zealand uses the name for the standards its Reserve Bank issues, and [[Solvency II]] and China's C-ROSS do the same job. The calculations it prescribes are [[Capital Measures|capital measures]].
+A **Solvency Standard** is a rule set by an insurance supervisor that prescribes how an insurer's [[Capital Required|required capital]] and [[Capital Available|actual capital]] are calculated, and how far one must exceed the other. New Zealand uses the name for the standards its Reserve Bank issues, and [[Solvency II]] and China's C-ROSS do the same job. The calculations it prescribes are [[Capital Measures|capital measures]].
 
 New Zealand's standards as they stood in 2020 compare **actual solvency capital (ASC)** with **minimum solvency capital (MSC)** in two ways:
 

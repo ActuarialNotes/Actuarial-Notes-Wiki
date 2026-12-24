@@ -22,7 +22,7 @@ import { SheetHandle } from '@/components/ui/SheetHandle'
 import { PopupTitle } from '@/components/ui/Popup'
 import { TickBox } from '@/components/ui/TickBox'
 import { Button } from '@/components/ui/button'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 
 // Matches a raw wiki_link value against a concept name. Handles two formats:
 //   "Concepts/Fund+Accumulation"  (hrefToEntryRef resolves the name directly)
@@ -58,7 +58,7 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
     let cancelled = false
     setLoading(true)
     setError(null)
-    loadParsedQuestions()
+    loadQuestions({ concept: conceptName })
       .then(all => {
         if (cancelled) return
         const filtered = all.filter(q =>

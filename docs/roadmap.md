@@ -161,11 +161,14 @@ are in Appendix A.
 | Exam 9 | 280 (179 off-syllabus) | 56 / 66 | **ready** (since 2026-10-31, 8 / 8) |
 | SRM | 77 | 41 / 41 | **ready** (since 2026-10-31, 8 / 8) |
 | FAM | 274 | 80 / 80 | **ready** (since 2026-10-31, 8 / 8) |
-| PCPA, 6U | none | 0 / 30, 0 / 80 | beta, development |
-| SOA past FM (29 exams) | none | — | development |
-| Exam 6I, Exam 6T | none | — | development |
+| PCPA | 14 of our own, 59 borrowed | all, 3 or more | beta |
+| Exam 6U | 372 | 275 fact checked | development |
+| The 23 SOA fellowship courses | banked and fact checked | all, 3 or more | beta |
+| Exam 6I | 58 of the CAS's, 54 of our own, 35 borrowed | all, 3 or more | beta |
+| Exam 6T | none | — | development |
 | Non-exam requirements (VEE ×3, PAF, ASF, FAP, APC, DMAC, FAC, COP) | none | — | development |
-| CIA: ACIA Modules 1–2 and Capstone, the FCIA tracks' 10 modules and 16 exams | none | — | development |
+| CIA: F1PC, F2PC, F3PC | 30, 30 and 62, with 96, 94 and 60 borrowed | all, 3 or more | beta |
+| CIA: the rest of the ACIA and FCIA | 12 solved papers, not fact checked | — | development |
 
 Fact Check status by file type:
 
@@ -1255,7 +1258,7 @@ capture (`lib/errorMonitoring.ts`), typed analytics (`lib/analytics.ts`, 31 even
 |---|---|---|---|---|
 | E1 | CI green on `main` | ✅ green on `main` 2026-11-01 (after #1733, #1734) | **Now** until E2 | Fixed: `tour.spec.ts` skips while `TOUR_ENABLED` is off; `exam-pdf` (zoom is keys and gestures now; Read PDF stacks in the popup), `wiki` (the exam strip replaced the Exam dropdown), `flashcard-focus` (cards got shorter) and `store` (a race on the measured column width). The cowork and reveal failures no longer reproduce. Left: a green CI run on `main`. Was P0.1 / P0.5. |
 | E2 | Required status checks on `main` | ⬜ | **Now** | Maintainer action (D14). Without it, E1 decays again. |
-| E3 | Question bank out of the entry chunk; CI size budget | ✅ 2026-10-17 | — | `fetchAllQuestions` dynamic-imports `virtual:questions-content` (one lazy chunk; per-exam chunks would only pay once a surface asks for one exam's questions). Entry 3,667 → 730 kB gzip. `npm run size` in `ci.yml`, budget 900 kB. Was P3.3. |
+| E3 | Question bank out of the entry chunk; CI size budget | ✅ 2026-10-17 | — | A chunk per exam since 2026-12-24 (`virtual:question-banks`, `lib/questionBanks.ts`): a surface downloads the exams it asks for, and only one that looks across them all downloads every bank. Entry 3,667 → 730 kB gzip. `npm run size` in `ci.yml`, budget 900 kB. Was P3.3. |
 | E4 | Dependency vulnerabilities and Dependabot | 🟡 | **Now** | Done: `npm audit fix` (15 → 14, 2 high → 0); `.github/dependabot.yml`, npm and Actions weekly. Left: `react-router` 6 → 7 and `katex` (majors, moderate advisories); `uuid` via `@fortune-sheet` has no fix; lift the Supabase pin (2.39 → 2.1xx) in its own PR, tested against a real project — Dependabot ignores it until then. |
 | E5 | Split the god components | 🟡 | Next | `Landing` split to 697 (2026-10-17: the builder's logic in `lib/quizBuilder.ts`, its parts in `components/landing/`, checked against the Quiz-tab e2e specs locally); `Flashcards` 3,181, `ReadinessCard` 1,722, `Settings` 1,131, `Search` 1,079. Rule: split whatever file you touch. Was P3.1. |
 | E6 | Golden vectors for the duplication contracts | ✅ 2026-10-17 | — | `lib/duplicationContracts.test.ts`: the edge function's helpers are cut from its source and run on the same vectors as `dailyEmail.ts`; the newest `league_rollover_if_due()`'s constants are read and its CASE checked against `zoneForRank`. Proved by breaking each copy. |

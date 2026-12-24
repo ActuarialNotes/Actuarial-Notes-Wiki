@@ -43,3 +43,14 @@ created: 2026-12-13
 - resolves: F-001
 - status: resolved
 - note: The bullet is out of the notes file and the question was regenerated; nothing else in it changed.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-pc-cia2
+- run_id: 2026-12-24T00:19Z/602c
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: second agent's check of the text Actuarial Notes wrote: each English translation read against the French sentence by sentence, every figure compared; each error note recomputed or read against the answer and its source. The CIA's own text, figures and tags were checked in the pass before this one.
+- sources_checked: CIA Exam F1PC June 2025 paper, Q2, pp. 4, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC June 2025 sample solutions, Q2, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC June 2025 sample solutions workbook, Q2 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx
+- note: A second agent, which did not write this text, has checked it, which is enough to verify it (maintainer's decision, 24 Dec 2026). No person has read it yet, so its label stays.

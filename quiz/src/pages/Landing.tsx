@@ -7,7 +7,7 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useConcepts } from '@/hooks/useConcepts'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useScopedQuestions } from '@/hooks/useAllQuestions'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useDashboardAutostart } from '@/hooks/useDashboardAutostart'
@@ -132,8 +132,6 @@ export default function Landing() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { progress: examProgress, targetDates } = useExamProgress()
-  const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts()
-  const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
   const { isPro, loading: subLoading } = useSubscription()
@@ -165,6 +163,12 @@ export default function Landing() {
   const { topic, visiting, focusWithoutBank, hasExams, focusLoading } = useQuizExamScreen()
 
   const [selectedConcept, setSelectedConcept] = useState(initialConcept)
+  const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts(topic)
+  // The exam's bank, and those of a concept a link opened the quiz on: a
+  // concept's quiz draws from every exam that tests it.
+  const { questions: allQuestions, loading: questionsLoading } = useScopedQuestions(
+    topic || selectedConcept ? { exam: topic, concept: selectedConcept } : null,
+  )
   // Empty is every topic; `null` is none, after the reader unticks them all.
   const [selectedConcepts, setSelectedConcepts] = useState<string[] | null>([])
   const noTopics = selectedConcepts === null && !selectedConcept

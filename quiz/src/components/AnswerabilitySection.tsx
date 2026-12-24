@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, ListChecks } from 'lucide-react'
-import { fetchAllQuestions, fetchWikiFile } from '@/lib/github'
+import { fetchWikiFile } from '@/lib/github'
+import { fetchBankFiles, loadQuestionIndex } from '@/lib/questionBanks'
+import { banksFor } from '@/lib/questionIndex'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import examPages from 'virtual:exam-pages'
 import { formatCheckedDate } from '@/lib/verification'
@@ -71,10 +73,11 @@ function loadRecord(path: string): Promise<AnswerabilityRecord | null> {
   return pending
 }
 
-/** A question's tags as they are now, read off its file in the bundled bank. */
+/** A question's tags as they are now, read off its file in its exam's bank. */
 async function loadTags(id: string): Promise<string[]> {
   const idLine = new RegExp(`^id:\\s*["']?${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']?\\s*$`, 'm')
-  const raw = (await fetchAllQuestions()).find((q) => idLine.test(q))
+  const [bank] = banksFor(await loadQuestionIndex(), { ids: [id] })
+  const raw = bank === undefined ? undefined : (await fetchBankFiles(bank)).find((q) => idLine.test(q))
   return raw ? questionTagTitles(raw) : []
 }
 

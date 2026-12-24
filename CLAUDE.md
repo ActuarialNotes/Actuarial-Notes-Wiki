@@ -1163,7 +1163,11 @@ Other important `lib/` modules:
   question markdown (frontmatter + body) into `Question` objects (`parseQuestion`,
   `parseAllQuestions`). They are split because the second carries the YAML reader (front-matter →
   js-yaml), which the first paint has no use for. **Read the bank through
-  `loadParsedQuestions()`** (`lib/parsedQuestions.ts`): it fetches the bank and the parser together
+  `lib/parsedQuestions.ts`**, asking for what the surface needs: `loadQuestions({ exam })`, `{ ids }` or
+  `{ concept }` (hooks: `useExamQuestions`, `useScopedQuestions`, `useQuestionBank`) downloads only
+  those exams' banks, and gives whole banks to filter; `loadConceptQuestionCount` downloads none.
+  `loadParsedQuestions()` is every exam's, 9 MB, only for a surface that looks across them all (the
+  one search, Craft, Battle): it fetches the bank and the parser together
   and parses once per session; never `fetchAllQuestions().then(parseAllQuestions)` again in a new
   surface — each copy is another parse of four thousand questions on the reader's phone.
 - `sharedQuestions.ts` — **a question served to a second exam** (content plan D54):
@@ -1249,11 +1253,11 @@ Other important `lib/` modules:
   Exams 5, 7 and 9 — went back to beta on 2026-12-07, when the concept pages rewritten since
   2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
   each is promoted again once `--check` passes),
-  `beta` (those twelve, Exams 6C and 8,
+  `beta` (those twelve, Exams 6C, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
+  the CIA's F1PC, F2PC and F3PC,
   ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as
-  projects — and PCPA) or `development` (Exams 6U, 6I and 6T, the FSA pathway's exams, keyed
-  `FSA-GH101` etc. — and the **non-exam
+  projects — and PCPA) or `development` (Exams 6U and 6T, the CIA's other requirements — and the **non-exam
   requirements**: the three VEEs (`VEE-MS`, `VEE-ECON`, `VEE-AF`), the SOA's e-learning modules
   PAF, ASF, FAP and DMAC (`FSA-DMAC`), its APC and FAC (`FSA-FAC`), and the CAS's Course on
   Professionalism, page id `COP`, still keyed `CAS-APC` because readers' progress is stored
@@ -1262,7 +1266,7 @@ Other important `lib/` modules:
   so their banks (`exam-disc-da` / `-rm` / `-ia`) are the vault's own, written for
   the DISC campaign (`docs/content-plan.md`, Appendix A.2). PCPA's first part is a
   40-question exam the CAS publishes nothing for, so its bank (`exam-pcpa`) is questions shared from
-  other banks (`sharedQuestions.ts`) and the vault's own (`pcpa-an-001` …). No exam is exempt from having questions. The CIA's own requirements are all `development` and keyed under the body —
+  other banks (`sharedQuestions.ts`) and the vault's own (`pcpa-an-001` …). No exam is exempt from having questions. The CIA's own requirements are keyed under the body —
   `CIA-F1PC`, `CIA-PC-M1`, `CIA-ACIA-CAPSTONE` (`wikiExamIdToProgressKey`) — with their own
   ACIA and FCIA tracks in `data/tracks.ts` (the FCIA's five specialty tracks as pathways,
   `electiveSlots: 5`). Exam 6's variants share `CAS-6` but not a status, so a surface that knows
@@ -2584,16 +2588,16 @@ compile — don't "clean up" the flagged code as dead.
   fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
   workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, which also wrote the CAS's retired items, `cas5-practice-<n>` and
   6C, 7, 8 and 9's; two of them Canadian and so in `exam-6c`;
-  unverified, 6I still `development`), the 23 FSA courses' banks
+  fact checked, with the vault's own `cas6i-an-<n>`), the 23 FSA courses' banks
   (`exam-gi-101` … `exam-inv-201`: the SOA's curated sets of the old written-answer exams' questions,
   `<course>-<old exam>-<year><s|f>-q<n>`, `originally_exam` the old exam, written by `scripts/fsa_extract.py` and
-  `fsa_write.py`, and the courses' own sittings since November 2025, `<course>-<year><mar|jul|nov>-q<n>`, written by `scripts/fsa_sitting.py`; all unverified — Step 3 there; all still `development`), `exam-f1pc`
+  `fsa_write.py`, and the courses' own sittings since November 2025, `<course>-<year><mar|jul|nov>-q<n>`, written by `scripts/fsa_sitting.py`; Step 3 there), `exam-f1pc`
   (the CIA's June 2025 FCIA Exam 1-PC paper with its participants' sample solutions, `cia-f1pc-2025s-q<n>`,
   converted by `scripts/cia_extract.py` — Step 4 there; a French answer is shown in English first with the
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
-  sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; F1PC is still `development`), the CIA's
+  sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; a second agent's check verifies a question carrying them; F1PC, F2PC and F3PC are beta, each with the vault's own questions beside the paper's, `f1pc-an-<n>` …), the CIA's
   fourteen other solved 2025 papers (`exam-f1fie` … `exam-f3ret` and `exam-acia-capstone`, 136 questions, the same
-  converter and sidecars, unverified, all `development`) and `exam-7` /
+  converter and sidecars; all but F2PC and F3PC unverified and `development`) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's
@@ -2746,10 +2750,12 @@ modules that read directly from the repo root:
   (`lib/coworkVault.ts`): title, publisher, type, year, link, the lead's first sentence
 - `virtual:assumption-bank` — every `Assumptions/*.md` set, parsed by `lib/assumptionBank.ts`
   (small; Cowork's chunk reads it). A set the parser can't read fails the build
-- `virtual:questions-content` — `questions/`, as a chunk of its own: `fetchAllQuestions`
-  (`lib/github.ts`) dynamic-imports it the first time anything asks for a question. It is
-  ~11 MB, and it used to be imported eagerly in `main.tsx`, which put it in the entry chunk
-  every reader downloads before first paint. **Never import it statically** —
+- `virtual:question-banks` — `questions/`, **a chunk per exam** (`lib/questionBanks.ts`): the manifest
+  is an index (`lib/questionIndex.ts`: which bank holds an id, tags a concept or sat a paper, and how
+  many questions a quiz on each concept draws) and a loader per bank for `virtual:question-bank/<folder>`,
+  its own files, and `virtual:question-borrowed/<folder>`, the ones it borrows from other exams, so
+  opening an exam never downloads another's bank. A folder holds one exam's questions (the build
+  fails otherwise). It was one chunk of every exam until 2026-12-24. **Never import it statically** —
   `npm run size` (`scripts/bundle-budget.mjs`, a CI step) fails a build whose first paint
   (the entry script, what it preloads and its CSS, gzipped) is over budget
 - `virtual:comprehension-checks` — `comprehension-checks/<exam-id>/`

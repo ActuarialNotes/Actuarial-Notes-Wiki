@@ -27,7 +27,7 @@
   "reviewed": false,
   "errors": [
    "The case estimates of 98,229,068 are 40% of the direct outstanding claims, which are 245,572,669. The answer leaves reinsurance out of its ratio, so it should use the direct amount. With the same ratio and IBNR, the unpaid ULAE is 12.78% × (50% × 245,572,669 + 197,591,140) = 40,948,301, not 31,532,112.",
-   "The IBNR of 197,591,140 also includes assumed business, which the ratio leaves out. With the direct IBNR of 77,334,004 from question 2, the unpaid ULAE is 25,577,915."
+   "The IBNR of 197,591,140 also includes assumed business, which the ratio leaves out. With the direct IBNR selected in question 2, 81,089,071 when its rows are added correctly, the unpaid ULAE is 26,057,860."
   ]
  },
  "q6g": {
@@ -42,8 +42,7 @@
   "source_sha256": "61d3cc70776d22405983cc14a2323d99e2b89370521876a9d00e899adee8f3bd",
   "reviewed": false,
   "errors": [
-   "Part (iii): the risk adjustment should be 5.8% × 3,800,000 = 220,400, not 199,909. The liability is then 4,167,112 and the difference from the premium allocation approach -1,832,888. These figures are for premiums already received, not premiums still to come as the answer says.",
-   "Part (iv): that difference is about 31% of the 6,000,000 under the premium allocation approach, and the answer gives no reason for its threshold of 2 million. The coverage period is 24 months, so IFRS 17 (paragraph 53) allows the approach only if the company reasonably expects a liability that isn't materially different from the general measurement approach's. A 31% difference doesn't support that."
+   "Part (iii): the risk adjustment should be 5.8% × 3,800,000 = 220,400, not 199,909. The liability is then 4,167,112 and the difference from the premium allocation approach -1,832,888. That is still under the 2,000,000 materiality from part (a), so the conclusion in part (iv) doesn't change. These figures are for premiums already received, not premiums still to come as the answer says."
   ]
  },
  "q8a": {

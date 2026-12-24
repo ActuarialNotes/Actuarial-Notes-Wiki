@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Peer+Review
 points: 6
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:91c653afeb16f4d24fb2087bd99b33d388ce39b0e590440fa8cd70514e2450b0
   sources:
     - "CIA Exam F3PC April 2025 paper, Q5, pp. 8-9, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"

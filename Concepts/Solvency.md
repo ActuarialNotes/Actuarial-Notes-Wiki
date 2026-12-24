@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aebd36993d28087f08f3d16c567e04e37fc56585eb9d4a42ce8fa3b0a3f7f67a
+  content_hash: sha256:c3a28f1260eb7c8d7afbaf1ebd535d194a952962645a6e39b7b9b4dfa02ea14e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -13,7 +13,7 @@ verification:
 
 ![[Media/Figures/Solvency.svg|340]]
 
-**Solvency** is an insurer's ability to meet its obligations to policyholders as they fall due. An insurer is solvent when its assets exceed its liabilities by at least the capital its risk profile requires, so solvency is positive equity with a **sufficient margin**, which [[Solvency Regulation|solvency regulation]] enforces.
+**Solvency** is an insurer's ability to meet its obligations to policyholders as they fall due. An insurer is solvent when its assets exceed its liabilities by at least the [[Capital Required|capital its risk profile requires]], so solvency is positive equity with a **sufficient margin**, which [[Solvency Regulation|solvency regulation]] enforces.
 
 In Canada the margin is measured by the [[MCT]], whose ratio is
 

@@ -4,14 +4,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:140c2328c74bc29d02bba6f5464675378b102c47171c8cbfa46a4f7280ec5706
+  content_hash: sha256:84ddbd83d026ed77faceb6baa8f443130b31a943445c0a48f45d904243c0f389
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Insurance Industry.md
 ---
 
-The **Insurance Industry** is the set of firms that accept the transfer of risk from households and businesses for a premium and pay claims when insured events occur. It includes [[Insurer|insurers]] and [[Reinsurance|reinsurers]], and the brokers, agents and adjusters around them.
+The **Insurance Industry** is the set of firms that accept the [[Risk Transfer|transfer of risk]] from households and businesses for a premium and pay claims when insured events occur. It includes [[Insurer|insurers]] and [[Reinsurance|reinsurers]], and the brokers, agents and adjusters around them.
 
 An insurer's underwriting result is its [[Earned Premium|earned premium]] less its losses and loss adjustment expenses (LAE) and its other expenses:
 

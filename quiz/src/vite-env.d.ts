@@ -135,9 +135,14 @@ declare module 'virtual:seo-pages' {
   export default pages
 }
 
-declare module 'virtual:questions-content' {
-  const questions: string[]
-  export default questions
+declare module 'virtual:question-banks' {
+  import type { QuestionIndex } from '@/lib/questionIndex'
+  /** The question files, a chunk per exam — read through lib/questionBanks.ts. */
+  export const index: QuestionIndex
+  export const loaders: {
+    own: () => Promise<{ default: string[] }>
+    borrowed: (() => Promise<{ default: string[] }>) | null
+  }[]
 }
 
 declare module 'virtual:exam-guides' {

@@ -36,7 +36,7 @@ import { recordReviewAnswers, type QuizResponse } from '@/stores/quizStore'
 import { useAuth } from '@/hooks/useAuth'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import { trackQuestionPageAnswered } from '@/lib/analytics'
 import type { ExamPage } from '@/lib/examFocus'
 
@@ -69,11 +69,12 @@ export default function WikiQuestion() {
 
   useEffect(() => {
     let cancelled = false
-    loadParsedQuestions()
+    // The bank it is in, which holds the rest of its paper too.
+    loadQuestions({ ids: [id], papers: true })
       .then(all => { if (!cancelled) setQuestions(all) })
       .catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true }
-  }, [])
+  }, [id])
 
   // The study guide of the exam whose bank a question is in.
   const guideByBank = useMemo(() => {

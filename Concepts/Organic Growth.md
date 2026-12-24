@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0b5e80ef32be71571922f06d30ac701d116cc4c79d1cc1c42e83353b23d49ebe
+  content_hash: sha256:f92600119f00de2588ca354ef3cba72e705dd9e40b8bccf30270fb78cf3ffb1a
   sources:
     - "OpenStax, Principles of Management, section 18.3, sha256:3830f180895a30f50b2a180d7d597422eea10763352881472849d7dcdb502bbf — https://openstax.org/books/principles-management/pages/18-3-external-sources-of-technology-and-innovation"
     - "OpenStax, Principles of Management, section 18.4, sha256:4bcc3ac4430e75a480062e843a502d62f41e866fc95331ae3330989ff03a0f32 — https://openstax.org/books/principles-management/pages/18-4-internal-sources-of-technology-and-innovation"
@@ -23,7 +23,7 @@ verification:
 | Speed | Slowest | Faster | Fastest |
 | Ownership of the result | Full | Shared by contract | Full |
 | Know-how | Built inside the firm | Stays partly with the partner | Bought with the target |
-| Main risk | Delay, cost overruns, loss of key people | A partner that doesn't share what it promised | A [[Business Valuation#Relative valuation|premium]] that is too high, cultures that don't blend |
+| Main risk | Delay, cost overruns, loss of key people | A partner that doesn't share what it promised | A [[Mergers and Acquisitions|premium]] that is too high, cultures that don't blend |
 
 > [!idea] The idea
 > The comparison is between the delay of building and the premium for buying.

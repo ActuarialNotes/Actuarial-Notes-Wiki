@@ -7,9 +7,9 @@ syllabus:
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4240e63e0cb01c0159d45b7eceb61d1952f8494769d8d0e86c4e4f3c825494fa
+  content_hash: sha256:d8ef6b9abfb5b2babfe536aaedace4244540f2e3716dd4bf9f9a0cec4d0c22dc
   sources:
     - "SOA, Course CP 321 Syllabus 2026-2027, all pages, sha256:36804e53afb3a76a5987d8be2aaa263a3da3b595c7ec0b07960c335ab4cf5048 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-321/2026-2027-cp-321-syllabus.pdf"
   open_findings: 0
@@ -119,7 +119,7 @@ verification:
 > The candidate will understand how to evaluate [[Asset-Liability Management|asset matching]] and [[Asset Adequacy Analysis|asset adequacy standards]] for [[Long-Term Insurance Coverage|long duration contracts]].
 >
 > 1. Understand the principles of [[Asset-Liability Management]] ([[Asset-Liability Management|ALM]])
-> 2. Evaluate techniques for addressing [[Asset-Liability Mismatch Risk|mismatched assets and liabilities]]
+> 2. Evaluate techniques for addressing [[ALM Risk|mismatched assets and liabilities]]
 > 3. Describe [[Asset Adequacy Analysis|asset adequacy]] approaches commonly applied to long-duration health contracts
 > 4. Describe [[Cash Flow Testing|cash flow projections]] and interactions between asset and liability cash flows
 >

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { type Question } from '@/lib/parser'
 import { pickSimilarQuestion } from '@/lib/similarQuestion'
 import { useShowFlaggedQuestions } from '@/hooks/useShowFlaggedQuestions'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 
 /**
  * The question **Try a similar one** would queue after a miss on `missed`
@@ -18,7 +18,7 @@ export function useSimilarQuestion(missed: Question | null, inQuiz: readonly str
     setSimilar(null)
     if (!missed) return
     let cancelled = false
-    loadParsedQuestions()
+    loadQuestions({ exam: missed.exam })
       .then(pool => {
         if (cancelled) return
         setSimilar(pickSimilarQuestion(missed, pool, { excludeIds: inQuizKey.split(','), includeFlagged: showFlagged }))

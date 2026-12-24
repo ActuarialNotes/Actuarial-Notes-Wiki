@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:423ca648ab83b43afcc79df2e1a6a14c9e2f0bdf508a81e647ce756bce6b6454
+  content_hash: sha256:f5c03186c32c995b687de42f2fc27767652dd38e93e50a541fb95b0bb2c5e9ca
   sources:
     - "Geneva Association, Modernising Insurance Solvency Regimes: Key Features of Selected Markets (2016), p.21 (PDF 27), tiers of capital, sha256:c51dcf571b8c608a6cbf08f8c04e188192f3bfd59d88a83c2caa0a1d32ad3e51 — https://www.casact.org/sites/default/files/2021-05/6I_Geneva.pdf"
     - "Reserve Bank of New Zealand, Review of Insurance Solvency Standards: Structure and IFRS 17 (Nov 2020), p.54, deductions, sha256:94acf3ee44c616100050740303237d1500528053a99729ca93ae16e8a10145c2 — https://www.casact.org/sites/default/files/2021-05/6I_New_Zealand.pdf"
@@ -14,7 +14,7 @@ verification:
   log: .verify/Concepts/Capital Measures.md
 ---
 
-A **Capital Measure** is a figure for how much capital an insurer has, how much it needs, or how the two compare, on a stated basis of valuation and risk. The amount it has is its **available capital**. The amount it needs is its **required capital**.
+A **Capital Measure** is a figure for how much capital an insurer has, how much it needs, or how the two compare, on a stated basis of valuation and risk. The amount it has is its [[Capital Available|**available capital**]]. The amount it needs is its [[Capital Required|**required capital**]].
 
 The two are compared by a ratio and by a margin:
 

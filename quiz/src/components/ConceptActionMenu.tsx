@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { CheckCheck, Network, Play, Plus, TrendingUp } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { filterQuestions } from '@/lib/parser'
 import { useFlashcards } from '@/hooks/useFlashcards'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -30,7 +29,7 @@ import { FACT_CHECK_UI_ENABLED, RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
 import { studyGuideChoices, type StudyGuideChoice } from '@/lib/examMenu'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { ExamLogo } from '@/components/ExamLogo'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadConceptQuestionCount } from '@/lib/parsedQuestions'
 import { conceptGraphHref } from '@/lib/knowledgeGraph'
 
 /**
@@ -217,15 +216,12 @@ export function ConceptActionMenu({
   }, [open, content, fetchedContent, entry.kind, entry.name])
 
   // How many questions are tagged to this concept (the Start Quiz count), from
-  // the bank every surface shares (parsed once per session).
+  // the build's index: no question is downloaded for it.
   useEffect(() => {
     if (!open || more || entry.kind !== 'concept') return
     let cancelled = false
-    loadParsedQuestions()
-      .then(all => {
-        if (cancelled) return
-        setQuestionCount(filterQuestions(all, { concept: entry.name }).length)
-      })
+    loadConceptQuestionCount(entry.name)
+      .then(count => { if (!cancelled) setQuestionCount(count) })
       .catch(() => {})
     return () => { cancelled = true }
   }, [open, more, entry.kind, entry.name])

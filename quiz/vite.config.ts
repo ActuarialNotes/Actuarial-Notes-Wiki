@@ -32,8 +32,9 @@ import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
 import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
 import { filterQuestions, type Question } from './src/lib/parser'
-import { parseAllQuestions } from './src/lib/questionParser'
-import type { SharedList } from './src/lib/sharedQuestions'
+import { parseAllQuestions, parseQuestion } from './src/lib/questionParser'
+import { buildQuestionIndex } from './src/lib/questionIndex'
+import { sourceQuestionId, type SharedList } from './src/lib/sharedQuestions'
 import { contentPathFromVerification } from './src/lib/verification'
 import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
@@ -600,20 +601,27 @@ function resourceTimelinePlugin(): Plugin {
   }
 }
 
-async function collectQuestions(): Promise<string[]> {
-  const rawFiles: string[] = []
+/** Every question file, by its bank's folder under `questions/`. */
+async function collectQuestionBanks(): Promise<{ dir: string; files: string[] }[]> {
+  const banks: { dir: string; files: string[] }[] = []
   const questionsDir = path.join(REPO_ROOT, 'questions')
   const examDirs = await readdir(questionsDir).catch(() => [] as string[])
-  for (const examDir of examDirs) {
-    const examPath = path.join(questionsDir, examDir)
-    const files = await readdir(examPath).catch(() => [] as string[])
-    for (const name of files) {
+  for (const dir of examDirs) {
+    const examPath = path.join(questionsDir, dir)
+    const names = await readdir(examPath).catch(() => [] as string[])
+    const files: string[] = []
+    for (const name of names) {
       if (!name.endsWith('.md')) continue
       const text = await readFile(path.join(examPath, name), 'utf-8').catch(() => null)
-      if (text != null) rawFiles.push(text)
+      if (text != null) files.push(text)
     }
+    if (files.length > 0) banks.push({ dir, files })
   }
-  return rawFiles
+  return banks
+}
+
+async function collectQuestions(): Promise<string[]> {
+  return (await collectQuestionBanks()).flatMap(b => b.files)
 }
 
 // The bank parsed once per build, for the modules below that read it.
@@ -784,16 +792,64 @@ function unaskableConceptsPlugin(): Plugin {
   }
 }
 
-function questionsContentPlugin(): Plugin {
-  const VIRTUAL_ID = 'virtual:questions-content'
-  const RESOLVED_ID = '\0' + VIRTUAL_ID
+// The question files, a chunk per exam (lib/questionBanks.ts). The manifest,
+// `virtual:question-banks`, is the index (lib/questionIndex.ts) and a loader per
+// bank; `virtual:question-bank/<folder>` is a bank's own files, and
+// `virtual:question-borrowed/<folder>` the other exams' files it borrows
+// (scripts/shared_questions.json), so opening an exam never downloads the banks
+// it borrows from.
+async function collectQuestionBankModules() {
+  const banks = await collectQuestionBanks()
+  const parsed = await parseBankOnce()
+  const byId = new Map(parsed.map(q => [q.id, q]))
+  const rawById = new Map<string, string>()
+  const labels = banks.map(({ dir, files }) => {
+    let label: string | undefined
+    for (const raw of files) {
+      const id = parseQuestion(raw)?.id
+      const q = id ? byId.get(id) : undefined
+      if (!q) continue
+      rawById.set(q.id, raw)
+      label ??= q.exam
+      // A bank is found by its exam's label, so a folder holds one exam's questions.
+      if (q.exam !== label) throw new Error(`questions/${dir} holds both ${label} and ${q.exam} (${q.id})`)
+    }
+    return label ?? ''
+  })
+  const twice = labels.find((l, i) => labels.indexOf(l) !== i)
+  if (twice !== undefined) throw new Error(`Two folders of questions/ hold ${twice || 'no'} questions`)
+  const index = buildQuestionIndex(banks.map(({ dir }, i) => ({
+    dir, label: labels[i], questions: parsed.filter(q => q.exam === labels[i]),
+  })))
+  const borrowed = labels.map(label => parsed
+    .filter(q => q.shared_from && q.exam === label)
+    .map(q => rawById.get(sourceQuestionId(q.id))!))
+  return { index, banks: banks.map((b, i) => ({ ...b, borrowed: borrowed[i] })) }
+}
+
+function questionBanksPlugin(): Plugin {
+  const MANIFEST = 'virtual:question-banks'
+  const OWN = 'virtual:question-bank/'
+  const BORROWED = 'virtual:question-borrowed/'
+  let modules: ReturnType<typeof collectQuestionBankModules> | null = null
   return {
-    name: 'questions-content',
-    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
-    load: async (id) => {
-      if (id !== RESOLVED_ID) return
-      const questions = await collectQuestions()
-      return `export default ${JSON.stringify(questions)}`
+    name: 'question-banks',
+    resolveId: (id) => id === MANIFEST || id.startsWith(OWN) || id.startsWith(BORROWED) ? '\0' + id : undefined,
+    load: async (resolved) => {
+      if (!resolved.startsWith('\0virtual:question-b')) return
+      const id = resolved.slice(1)
+      const { index, banks } = await (modules ??= collectQuestionBankModules())
+      if (id === MANIFEST) {
+        const loaders = banks.map(b => {
+          const load = (prefix: string) => `() => import(${JSON.stringify(prefix + b.dir)})`
+          return `{ own: ${load(OWN)}, borrowed: ${b.borrowed.length > 0 ? load(BORROWED) : 'null'} }`
+        })
+        return `export const index = JSON.parse(${JSON.stringify(JSON.stringify(index))})\nexport const loaders = [${loaders.join(',\n')}]`
+      }
+      const own = banks.find(b => id === OWN + b.dir)
+      if (own) return `export default ${JSON.stringify(own.files)}`
+      const lent = banks.find(b => id === BORROWED + b.dir)
+      if (lent) return `export default ${JSON.stringify(lent.borrowed)}`
     },
   }
 }
@@ -1284,7 +1340,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

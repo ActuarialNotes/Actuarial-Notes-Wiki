@@ -1,17 +1,18 @@
 ---
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:060d639287be4824388d55a6901426c833b1e81044a1849718f1d96847859e76
+  content_hash: sha256:5a1e1bc751b9d661c5626449f98bfbc41d84cdf7d876f23d74fca261b75779af
   sources:
     - "26 USC 807, (a)-(f) — https://www.law.cornell.edu/uscode/text/26/807 (sha256 892db7d04130f99d989cc4585743e28a8ff29b4ee3f6299ee1e28f38382a5831)"
     - "26 USC 846, (a)-(d) — https://www.law.cornell.edu/uscode/text/26/846 (sha256 ca05b4423257f80c8f87e7549d336c12cccdf3d6d2554a8e9a5c769a0385cd2a)"
     - "26 USC 816, (b)(1)(B) — https://www.law.cornell.edu/uscode/text/26/816 (sha256 b42eabff72f4591655f941b7783e49c636c226d7389e43f7f4b66d585cdd3331)"
     - "Bill C-32 (44th Parl., 1st Sess.), royal assent, section 80, Income Tax Regulations 1404(3) — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-32/royal-assent (sha256 d690e14607d1639536f9eac63eda3d1c8424fb30a36753861044922309ab75d6)"
     - "Budget 2022, Tax Measures: Supplementary Information, IFRS 17 section — https://budget.canada.ca/2022/report-rapport/tm-mf-en.html (sha256 528a477c86def6f6ccec062db8fe7be0066915d69f167f0ead3eee690c49e961)"
-  open_findings: 1
+    - "Income Tax Regulations (C.R.C., c. 945), ss. 1404(3), 1406 and 1407, Justice Canada consolidation current to November 12, 2026, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Tax Reserve.md
 ---
@@ -74,7 +75,7 @@ For taxation years beginning after 2022, a Canadian life insurer's deductible po
 - $A$ is the liability for remaining coverage.
 - $B$ is the [[Liability for Incurred Claims|liability for incurred claims]].
 - $C$ is the [[Contractual Service Margin|contractual service margin]] (CSM), leaving out segregated fund policies.
-- $D$ is the amount of reinsurance contracts held, and $E$ is the CSM in it.
+- $D$ is the amount of reinsurance contracts held, and $E$ is the CSM in it, also leaving out segregated fund policies.
 
 The effect is that 90% of the CSM, the unearned profit in the liability, isn't deductible. The 2022 federal budget explained that a full deduction would defer tax on profit from underwriting that has already happened. The 10% was allowed for future expenses that aren't attributed to the contracts under IFRS 17, and it comes into income when those expenses are incurred. The CSM on segregated funds is deductible in full.
 

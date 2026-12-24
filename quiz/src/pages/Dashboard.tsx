@@ -36,7 +36,7 @@ import { winConcept } from '@/lib/analyticsInsights'
 import { ANALYTICS_SPAN_KEY, spanFromStored } from '@/lib/todayAnalytics'
 import { useWrittenGrades } from '@/hooks/useWrittenGrades'
 import { hasWrittenFeedback } from '@/lib/writtenGrades'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useExamQuestions } from '@/hooks/useAllQuestions'
 import { useAuth } from '@/hooks/useAuth'
 import { canUseClasses } from '@/lib/classAccess'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
@@ -120,7 +120,6 @@ export default function Dashboard() {
   const { targetDates, progress: examProgress, updateTargetDate, examRows, saveExamRows } = useExamProgress()
   const { records: masteryRecords, loading: masteryLoading, refresh: refreshMastery } = useConceptMastery()
   const { isPro, loading: subscriptionLoading, refresh: refreshSubscription } = useSubscription()
-  const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
   const exam = useExamInFocus()
   const wide = !useIsMobile(1023)
   const openAddExam = useExamSwitcher(st => st.openAdd)
@@ -203,6 +202,7 @@ export default function Dashboard() {
   const activeSyllabus = exam.active
   const activeKey = exam.activeKey
   const examLabel = activeSyllabus ? questionExamLabel(activeSyllabus) : null
+  const { questions: examBank, loading: questionsLoading } = useExamQuestions(examLabel)
   const targetDate = activeKey ? (targetDates[activeKey] ?? null) : null
 
   // A different exam closes the reader: its walk was the other exam's session.
@@ -271,14 +271,14 @@ export default function Dashboard() {
 
   // Analytics (Pro): no one else's answers are read for it. Its Biggest win
   // goes first in the session's Fix mistakes, over the span last chosen there.
-  const { trends, rows: answerRows, loading: answersLoading } = useAccuracyTrend(isPro ? examLabel : null, allQuestions)
+  const { trends, rows: answerRows, loading: answersLoading } = useAccuracyTrend(isPro ? examLabel : null, examBank)
   const focusConcept = useMemo(() => {
     if (!answerRows || !activeSyllabus || !examLabel) return null
     let stored: string | null = null
     try { stored = localStorage.getItem(ANALYTICS_SPAN_KEY) } catch { /* ignore */ }
-    const bank = allQuestions.filter(q => q.exam === examLabel)
+    const bank = examBank.filter(q => q.exam === examLabel)
     return winConcept(answerRows, bank, activeSyllabus, todayISO(), spanFromStored(stored))
-  }, [answerRows, activeSyllabus, examLabel, allQuestions])
+  }, [answerRows, activeSyllabus, examLabel, examBank])
 
   const startOrigin = useRef<DOMRect | null>(null)
   const session = useTodaySession({
@@ -290,7 +290,7 @@ export default function Dashboard() {
     examRecords,
     plan,
     planDone,
-    questions: allQuestions,
+    questions: examBank,
     todayAnsweredIds,
     loading: masteryLoading || questionsLoading || subscriptionLoading || (isPro && (planLoading || answersLoading)),
     focusConcept,
@@ -627,7 +627,7 @@ export default function Dashboard() {
       days={WEEK_SPAN}
       peek={trends && answerRows && examLabel ? (
         <Suspense fallback={<span className="h-10" />}>
-          <AnalyticsTilePeek trends={trends} rows={answerRows} examLabel={examLabel} questions={allQuestions} />
+          <AnalyticsTilePeek trends={trends} rows={answerRows} examLabel={examLabel} questions={examBank} />
         </Suspense>
       ) : undefined}
     />
@@ -775,7 +775,7 @@ export default function Dashboard() {
                           rows={answerRows}
                           examLabel={examLabel}
                           syllabus={activeSyllabus}
-                          questions={allQuestions}
+                          questions={examBank}
                           onConcept={openSyllabusConcept}
                         />
                       </Suspense>
@@ -833,7 +833,7 @@ export default function Dashboard() {
           rows={answerRows}
           examLabel={examLabel}
           examKey={activeKey}
-          questions={allQuestions}
+          questions={examBank}
           onClose={() => setOverlay(null)}
         />
       </Suspense>
@@ -847,7 +847,7 @@ export default function Dashboard() {
           examLabel={examLabel}
           examKey={activeKey}
           syllabus={activeSyllabus}
-          questions={allQuestions}
+          questions={examBank}
           examRecords={examRecords}
           writtenRows={writtenRows}
           onConcept={openSyllabusConcept}

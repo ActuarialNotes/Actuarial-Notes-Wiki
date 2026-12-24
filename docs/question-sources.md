@@ -442,8 +442,11 @@ doesn't hold is listed as a lead (`workbook_gaps`). That diff found the one conv
 Q8(c)'s *Other relevant information* (expenses, profit, ULAE), dropped by `cia_extract.py`.
 `cia_extract.py` now escapes every `$` in the CIA's text (`money`), which the app's markdown
 otherwise read as maths. The ten F1PC questions are recorded: Q3, the CIA's text alone, is
-`verified`; the nine carrying a translation, an error note or a solution stay `in_review` until a
-person has read those.
+`verified`. **Review rule** (maintainer's decision, 24 Dec 2026, replacing "until a person has read
+those"): a question carrying a translation, an error note or a solution may be `verified` once an
+agent that did not write that text has checked it. Its label, "not yet checked by a person", and
+`reviewed: false` stay until a person has read it. F1PC, F2PC and F3PC have had that check
+(24 Dec 2026), and all their CIA questions are `verified`.
 
 **Converted:** F1PC June 2025 (`questions/exam-f1pc`, `cia-f1pc-2025s-q1`…`q10`, 80 points;
 eight parts have no published solution, each answered by Actuarial Notes). The bank is wired into the app as `Exam F1PC`

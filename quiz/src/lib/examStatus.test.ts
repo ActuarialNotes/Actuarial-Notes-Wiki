@@ -42,10 +42,10 @@ describe('examStatus', () => {
 
   it('matches the progress keys the exam pages resolve to', () => {
     // The vault's file names, cleaned the way WikiHome/WikiExam clean them.
-    for (const id of ['6U', 'F1PC', 'F3BNK', 'PC-M1', 'ACIA-M2']) {
+    for (const id of ['6U', 'F1ILA', 'F3BNK', 'PC-M1', 'ACIA-M2']) {
       expect(isExamInDevelopment(wikiExamIdToProgressKey(id), id)).toBe(true)
     }
-    for (const id of ['P-1', 'MAS-II', 'DISC-DA', 'DISC-RM', 'DISC-IA', '5', 'PCPA', '6C', '6I', '7', '8', '9']) {
+    for (const id of ['P-1', 'MAS-II', 'DISC-DA', 'DISC-RM', 'DISC-IA', '5', 'PCPA', '6C', '6I', '7', '8', '9', 'F1PC', 'F2PC', 'F3PC']) {
       expect(isExamInDevelopment(wikiExamIdToProgressKey(id), id)).toBe(false)
     }
   })

@@ -7,10 +7,11 @@ import { parseAllQuestions } from './questionParser'
 import { emptyFacets, matchesFacets } from './questionFilters'
 import { hasQuestionPage } from './seoQuestions'
 import { isSyllabusPage } from './wikiParser'
-import bundled from 'virtual:questions-content'
+import { fetchAllBankFiles } from './questionBanks'
 import { objectiveKey } from './parser'
 import { sharedCopies, sharedId, sourceQuestionId, type SharedList } from './sharedQuestions'
 
+const bundled = (await fetchAllBankFiles()).flat()
 const ROOT = path.resolve(__dirname, '../../..')
 
 const file = (id: string, exam: string, extra = '') => `---

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6c4ad5cf291cb121a845b43c00cc69c06bda803f89448cbf458e2bf4ab36ee68
+  content_hash: sha256:640ddadc44fe7dac7dddc9619c705a8cd816971dad67505e3f72afeb4dfd1ca6
   sources:
     - "Ontario Regulation 909 (General) under the Pension Benefits Act, ss. 3.0.1, 4, 5, 7.0.1-7.1, 8, 11.1, 11.2 and its Table 1, consolidation from July 1, 2026, sha256:7a6dd4efa9d80dc62434382b2f2f5114fff72fc9d8564e9db1ea949be4ff2652 — https://www.ontario.ca/laws/regulation/900909"
     - "Ontario Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 14.0.1, 55, 55.1, 55.2, consolidation from November 30, 2026, sha256:5bb4264054d549d73f8050b322468ddd9ec756541ba4dcdad79bf0da08e2e282 — https://www.ontario.ca/laws/statute/90p08"
@@ -103,7 +103,7 @@ To take the holiday the administrator must also:
 
 An amendment that raises past benefits is void if it would leave the solvency ratio or the going-concern funded ratio below 80%. The employer can avoid this with a lump sum at least equal to the larger of the increases in the two liabilities.
 
-The increase in the going-concern liability that is not paid by a lump sum is paid off over eight years. The [[Plan Amendment|plan amendment]] page gives the filings.
+The increase in the going-concern liability that is not paid by a lump sum is paid off over eight years. The [[Plan Amendment#Notice and registration|plan amendment]] page covers notice and registration.
 
 ## The federal minimum
 

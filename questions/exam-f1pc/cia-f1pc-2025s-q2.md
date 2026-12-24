@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Data+Issues
 points: 7
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:ff0d99e963e535b2ca90f9dde764df57b89d29d13006d29cb5ef4c5db514de17
   sources:
     - "CIA Exam F1PC June 2025 paper, Q2, pp. 4, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"

@@ -635,9 +635,9 @@
   "difficulty": "medium"
  },
  "cp321-2025nov-q6": {
-  "topic": "Asset-Liability Mismatch Risk",
+  "topic": "ALM Risk",
   "concepts": [
-   "Asset-Liability Mismatch Risk",
+   "ALM Risk",
    "Asset-Liability Management",
    "Duration"
   ],
@@ -687,9 +687,9 @@
   "difficulty": "hard"
  },
  "cp321-2026mar-q4": {
-  "topic": "Asset-Liability Mismatch Risk",
+  "topic": "ALM Risk",
   "concepts": [
-   "Asset-Liability Mismatch Risk",
+   "ALM Risk",
    "Asset-Liability Management",
    "Duration"
   ],

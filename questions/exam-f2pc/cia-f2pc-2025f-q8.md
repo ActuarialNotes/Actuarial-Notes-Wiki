@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Cost+of+Capital
 points: 4.5
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:677987404c8749885a10afcc78172095b291a50cf55e79b69f2eaaee31a83fc5
   sources:
     - "CIA Exam F2PC Fall 2025 paper, Q8, pp. 11-13, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"

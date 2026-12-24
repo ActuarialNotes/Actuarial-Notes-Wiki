@@ -13,9 +13,9 @@ points: 8
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:a9eaf19b79fe2d2ed692def0bd4414b0b7f4238ffa8dee1c5c189c230fcf0d57
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:d3275bf181bd5e791376830fd1c680d835fe02cb4a742803ef7a674c3c4de180
   sources:
     - "IAIS, Application Paper on Liquidity Risk Management (June 2020), sections 4 and 5, paragraphs 35-47, sha256:63cd8feb0380cad056562e70503ec1b1206d39c258ee7ca761b0044e82b487b9 — https://iais.org/uploads/2022/01/200629-Application-Paper-on-Liquidity-Risk-Management.pdf"
   open_findings: 0
@@ -23,7 +23,7 @@ verification:
   log: .verify/questions/exam-f3pc/f3pc-an-008.md
 ---
 
-An insurer tests its cash position for the month after a major hailstorm. Amounts are in $\$$ millions.
+An insurer tests its cash position for the month after a major hailstorm. Amounts are in millions of dollars.
 
 | Asset | Market value | Haircut |
 | :--- | ---: | ---: |

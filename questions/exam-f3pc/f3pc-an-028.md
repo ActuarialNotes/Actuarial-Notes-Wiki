@@ -15,9 +15,9 @@ points: 8
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:5a51ce914a201b2ce4972034340eef88097f5b1796aad250b661e5f1ce0de6da
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ac5dbe8470dea69e512223c982f4b538deedfeef4c0675a511d6610b265da3b0
   sources:
     - "IAIS, Holistic Framework for Systemic Risk in the Insurance Sector (Nov 2019), paragraphs 29-32, sha256:ba5872a8bde2a1f4462a489acb87a1033a37e7cd80a38548e35ac6d77851b058 — https://www.iais.org/uploads/2022/01/191114-Holistic-Framework-for-Systemic-Risk.pdf"
     - "OSFI, Minimum Capital Test guideline (2026), supervisory target of 150%, sha256:c9e2f9936a1a923ae85542d3be934bef36fa8f2aa45e80d11f70893d45596093 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2026"
@@ -26,7 +26,7 @@ verification:
   log: .verify/questions/exam-f3pc/f3pc-an-028.md
 ---
 
-A P&C insurer ran three separate stress tests. Amounts are losses in $\$$ millions.
+A P&C insurer ran three separate stress tests. Amounts are losses in millions of dollars.
 
 | Test | Loss |
 | :--- | ---: |

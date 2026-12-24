@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Contractual+Service+Margin
 points: 9.5
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
-  content_hash: sha256:b8269b125d5f9d1d168f215d5d1462f70952f600a5fd8a6d712389868b2fa275
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
+  content_hash: sha256:40f668e23b9fda2707a0e6c0ccc87b10d44cfaf04807c2dc4e663e38a998c0fb
   sources:
     - "CIA Exam F2PC Fall 2025 paper, Q7, pp. 11-12, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"
     - "CIA Exam F2PC Fall 2025 sample solutions, Q7, sha256:b1bc94e17224e3e05e0bde4f43beb214fb3e8d8c6c063578bb640c7932fa4aa0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/Fall%202025%20F2PC%20Exam%20Sample%20Solutions_clean.pdf"
@@ -163,8 +163,7 @@ total lights: 9200000
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - Part (iii): the risk adjustment should be 5.8% × 3,800,000 = 220,400, not 199,909. The liability is then 4,167,112 and the difference from the premium allocation approach -1,832,888. These figures are for premiums already received, not premiums still to come as the answer says.
-> - Part (iv): that difference is about 31% of the 6,000,000 under the premium allocation approach, and the answer gives no reason for its threshold of 2 million. The coverage period is 24 months, so IFRS 17 (paragraph 53) allows the approach only if the company reasonably expects a liability that isn't materially different from the general measurement approach's. A 31% difference doesn't support that.
+> - Part (iii): the risk adjustment should be 5.8% × 3,800,000 = 220,400, not 199,909. The liability is then 4,167,112 and the difference from the premium allocation approach -1,832,888. That is still under the 2,000,000 materiality from part (a), so the conclusion in part (iv) doesn't change. These figures are for premiums already received, not premiums still to come as the answer says.
 
 ## Part e (0.5 points)
 

@@ -16,10 +16,10 @@ wiki_link:
   - Concepts/Neural+Network
 points: 8
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:9509230b63c2baad6b423ff148ea8eb003006162a2b36e456e9eade0ba233f72
   sources:
     - "CIA Exam F1PC June 2025 paper, Q10, pp. 17-18, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"

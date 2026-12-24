@@ -382,7 +382,8 @@ export function parseQuestion(raw: string): Question | null {
 }
 
 /** The bank. With `shared`, the copies served to a second exam are added at the end (lib/sharedQuestions.ts). */
-export function parseAllQuestions(rawFiles: string[], shared?: SharedList): Question[] {
+/** Question files parsed, one question an id. No copies and no `credited` yet. */
+export function parseFiles(rawFiles: readonly string[]): Question[] {
   const seen = new Set<string>()
   const result: Question[] = []
   for (const raw of rawFiles) {
@@ -392,5 +393,10 @@ export function parseAllQuestions(rawFiles: string[], shared?: SharedList): Ques
     seen.add(q.id)
     result.push(q)
   }
+  return result
+}
+
+export function parseAllQuestions(rawFiles: readonly string[], shared?: SharedList): Question[] {
+  const result = parseFiles(rawFiles)
   return withCreditedLinks(shared ? [...result, ...sharedCopies(result, shared)] : result)
 }

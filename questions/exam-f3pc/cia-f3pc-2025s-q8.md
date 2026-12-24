@@ -15,10 +15,10 @@ wiki_link:
   - Concepts/Insurance+Risk
 points: 8.5
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:3bfee44e2bcbba9702fc49a36b8d1cbf6b7ad4fec78ee5184af8c94d55a55d71
   sources:
     - "CIA Exam F3PC April 2025 paper, Q8, pp. 11, 13, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"

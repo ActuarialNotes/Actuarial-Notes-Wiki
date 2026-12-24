@@ -15,10 +15,10 @@ wiki_link:
   - Concepts/Unpaid+Claims
 points: 12.25
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-cia
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:cc4895901bb92fd518869698be0b1e2d95ac4168b68ec0f19b820cf77feac6d8
   sources:
     - "CIA Exam F2PC Fall 2025 paper, Q2, pp. 2-4, sha256:a2172d478d41143fe7f1d606208d775b7b1cc93d3ef17b53da71490f2d6ef068 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=838782&fid=838783#member=226096/F2-2025-1-PC-EQ-EN-FR.pdf"

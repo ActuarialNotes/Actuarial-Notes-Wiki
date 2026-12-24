@@ -6,10 +6,11 @@
 import { describe, expect, it } from 'vitest'
 import questionCounts from 'virtual:question-counts'
 import shared from '../../../scripts/shared_questions.json'
-import bundled from 'virtual:questions-content'
+import { fetchAllBankFiles } from './questionBanks'
 import { filterQuestions } from './parser'
 import { parseAllQuestions } from './questionParser'
 
+const bundled = (await fetchAllBankFiles()).flat()
 const bank = parseAllQuestions(bundled, shared.exams)
 
 describe('virtual:question-counts', () => {

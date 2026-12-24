@@ -7,7 +7,7 @@ import { PaperPopup, PaperResultBar } from '@/components/practice/PaperPopup'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { usePageLabel } from '@/hooks/useBack'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useExamQuestions } from '@/hooks/useAllQuestions'
 import { useExamPassRates } from '@/hooks/useExamPassRates'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
@@ -40,7 +40,7 @@ export default function PastPapers() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { topic } = useQuizExamScreen()
-  const { questions, loading } = useAllQuestions()
+  const { questions, loading } = useExamQuestions(topic)
   const exam = quizExamFor(topic)
   const examLabel = exam?.label ?? topic
   const settings = useQuizBuilderSettings('mock-exam')

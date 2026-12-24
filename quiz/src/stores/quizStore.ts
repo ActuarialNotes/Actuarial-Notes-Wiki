@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { conceptCredits, noteLocalAnswered, practisedConcepts } from '@/lib/masteryCredit'
 import { applyAnswer, decayIfStale, emptyRecord, pointsOf, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
+import { appendLocalHistory } from '@/lib/localHistory'
 import { slugForLink } from '@/lib/conceptMatch'
 import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds, appendTodayResults } from '@/lib/dailyProgressStore'
 import { recordStreakActivity } from '@/lib/streakStore'
@@ -621,6 +622,30 @@ function keepGuestMastery(records: ConceptMasteryRecord[]): void {
   mergeLocalMastery(records.map(r => ({ ...r, user_id: GUEST_MASTERY_ID })))
 }
 
+// Beside it, the answers and level changes an account's database would hold,
+// for Learning Progress to draw while signed out.
+function keepGuestHistory(
+  answered: Question[],
+  responses: Record<string, { chosen: string }>,
+  manualGrades: Record<string, SelfGrade>,
+  transitions: MasteryTransition[],
+): void {
+  const at = new Date()
+  // The answers land just after the level steps they caused (a millisecond
+  // apart each), as they do in the database, so each sits on the level it reached.
+  const answeredAt = new Date(at.getTime() + 20).toISOString()
+  appendLocalHistory(
+    answered.map(q => ({
+      question_id: q.id,
+      exam_id: EXAM_LABEL_TO_ID[q.exam] ?? null,
+      is_correct: effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades),
+      answered_at: answeredAt,
+    })),
+    levelEventRows(GUEST_MASTERY_ID, transitions, EXAM_LABEL_TO_ID[answered[0]?.exam ?? ''] ?? null, at)
+      .map(({ user_id: _user, ...row }) => row),
+  )
+}
+
 export const LAST_SESSION_KEY = 'actuarial_last_session'
 
 /**
@@ -1123,6 +1148,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       // caller-provided priorMasteryRecords (localStorage). Fire the level-up
       // event so TodayCard reflects progress, then return early.
       const mastery = computeMastery(questions, responses, priorMasteryRecords, manualGrades, keepGuestMastery, practised)
+      keepGuestHistory(answered, responses, manualGrades, mastery.transitions)
       const masteryTransitions = collectLevelledConcepts(mastery.transitions)
       const upward = masteryTransitions.filter(
         t => t.to === 'level1' || t.to === 'level2' || t.to === 'level3',
@@ -1433,6 +1459,7 @@ export async function recordReviewAnswers(
     }
   } else {
     masteryTransitions = computeMastery(answered, responses, priorMasteryRecords, manualGrades, keepGuestMastery).transitions
+    keepGuestHistory(answered, responses, manualGrades, masteryTransitions)
   }
   masteryTransitions = collectLevelledConcepts(masteryTransitions)
 

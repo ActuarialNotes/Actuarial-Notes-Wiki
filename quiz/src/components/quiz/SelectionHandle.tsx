@@ -1,7 +1,9 @@
 import { useLayoutEffect, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
 import type { WorkbookInstance } from '@fortune-sheet/react'
 import { sheetSelection, type SheetRange } from '@/lib/sheetSelection'
-import { cellAt, gridStarts } from '@/lib/questionSheet'
+import { cellAt } from '@/lib/questionSheet'
+import { measureGrid } from '@/lib/gridGeometry'
+import { useGridTick } from '@/hooks/useGridTick'
 
 /**
  * **The selection's handle, on a phone.** A finger on the grid scrolls it
@@ -16,46 +18,15 @@ import { cellAt, gridStarts } from '@/lib/questionSheet'
  * FormulaRefBoxes places its outlines.
  */
 
-const MAX_COLUMNS = 60
-
 export default function SelectionHandle({ range, grid, api }: {
   range: SheetRange
   grid: RefObject<HTMLDivElement | null>
   api: RefObject<WorkbookInstance | null>
 }) {
-  const [tick, setTick] = useState(0)
+  const tick = useGridTick(grid)
   const [spot, setSpot] = useState<{ x: number; y: number } | null>(null)
 
-  useLayoutEffect(() => {
-    const el = grid.current
-    if (!el) return
-    const bump = () => setTick(n => n + 1)
-    const bars = el.querySelectorAll('.luckysheet-scrollbars')
-    bars.forEach(bar => bar.addEventListener('scroll', bump, { passive: true }))
-    window.addEventListener('resize', bump)
-    return () => {
-      bars.forEach(bar => bar.removeEventListener('scroll', bump))
-      window.removeEventListener('resize', bump)
-    }
-  }, [grid])
-
-  function measure() {
-    const el = grid.current
-    const sheet = api.current
-    const area = el?.querySelector('.fortune-cell-area')
-    if (!el || !sheet || !area) return null
-    const outer = el.getBoundingClientRect()
-    const inner = area.getBoundingClientRect()
-    const rows = sheet.getSheet().data?.length ?? 0
-    const columns = Math.min(MAX_COLUMNS, sheet.getSheet().data?.[0]?.length ?? 0)
-    return {
-      outer, inner,
-      scrollLeft: el.querySelector('.luckysheet-scrollbar-x')?.scrollLeft ?? 0,
-      scrollTop: el.querySelector('.luckysheet-scrollbar-y')?.scrollTop ?? 0,
-      x: gridStarts(sheet.getColumnWidth(Array.from({ length: columns }, (_, i) => i)), columns - 1),
-      y: gridStarts(sheet.getRowHeight(Array.from({ length: rows }, (_, i) => i)), rows - 1),
-    }
-  }
+  const measure = () => measureGrid(grid, api)
 
   const key = `${range.row.join()}:${range.column.join()}`
   useLayoutEffect(() => {

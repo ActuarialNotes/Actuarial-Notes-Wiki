@@ -13,16 +13,16 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:d65dc9c20b5368dc3c65087c7bfa70e50111797c14f6d3b598b872f40eb19def
   sources:
-    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
-    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
-    - "Justice Canada, Employment Insurance Act, S.C. 1996, c. 23, ss. 6, 7, 14, 152.07, sha256:21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/E-5.6.xml"
-  open_findings: 0
+    - "Employment Insurance Regulations, SOR/96-332, sections 40(6), 61, 63 and 70, sha256:2f9bfdbf74365fedb11de6b871833b0f63cdba09bf99af04cd8d95d681917d26 — https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/"
+    - "Employment Insurance Act, S.C. 1996, c. 23, section 12(3)(c), sha256:21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0 — https://laws-lois.justice.gc.ca/eng/acts/E-5.6/"
+    - "OSFI, 2026 Actuarial Report on the Employment Insurance Premium Rate, 2025 maximum insurable earnings, sha256:e0d6e486ee4374966d7ec9b62707bba254655c380450358db7d220da94cdfae7 — https://www.osfi-bsif.gc.ca/en/oca/actuarial-reports/2026-actuarial-report-employment-insurance-premium-rate"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q9.md
 ---

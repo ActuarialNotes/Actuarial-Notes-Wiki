@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:a1fea003bb9fb2f6e99328bd0dfb9e493303521c7ef1a25d33d7f037b804ed11
@@ -9,7 +9,7 @@ verification:
     - "C.D. Howe Institute, Commentary 690, Friend or Foe? Preferred Pharmacy Networks and the Future of Drug Benefits in Canada (2025), sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
     - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, Part V (ss. 171-223) and Part VII (ss. 290-329), consolidation from 30 November 2026, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
     - "Québec, Act respecting prescription drug insurance (CQLR, c. A-29.01), ss. 15 to 18, 34 to 43, consolidated to 15 October 2026, sha256:bd03498dee9e801d263d1bc5b64838ae7c2b37384d71414562fd5d0e87987ce0 — https://www.legisquebec.gouv.qc.ca/en/document/cs/A-29.01"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Preferred Provider Network.md
 ---

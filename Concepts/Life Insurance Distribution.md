@@ -2,12 +2,16 @@
 aliases:
   - Annuity Distribution
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f885bf0ab1f026a97857e6c54833fad3757b9b5cc90c59daa43bfccca59a983a
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1dbd521649f67c095d86e116f3dfd02450467cf8fd53ba2cf86b9ef26e115102
+  sources:
+    - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, sections 392.2 and 403, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/statute/90i08"
+    - "Ontario, O. Reg. 347/04, Agents, sections 3 to 17, sha256:7f5e0a8635a5836901cbe0d820de9060c99756d2e9d3fce5a39580c93c49a58d — https://www.ontario.ca/laws/regulation/040347"
+    - "Québec, Act respecting the distribution of financial products and services, 1998, chapter 37, sections 3, 4, 12 to 15, 31, 72, 408, 431, 440 and 441, as enacted, sha256:eb6d83b447a756b616120b8f5a7b81562cb082a302e7f4b94b5620666cc1a93f — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/1998/1998C37A.PDF"
+    - "Québec, 2018, chapter 23, sections 506 to 587, amending the distribution act, sha256:c377f8d6bb4812f8c45a6448701213319d67513eb56a2c7ecc8286edf6c68c4c — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2018/2018C23A.PDF"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Life Insurance Distribution.md
@@ -101,7 +105,7 @@ A few people need no certificate. They include an employer or union that enrols 
 
 A representative must ask about the client's situation, offer a product that meets the need if they can, and explain the exclusions that matter to that need. They must also name the insurers whose products they can offer. A person who sells without the certificate can't claim payment for it.
 
-A distributor must tell the client what it is paid if that is more than 30% of the price. If the insurance was sold together with another contract, the client may cancel it within 10 days of signing.
+A distributor must tell the client what it is paid if that is more than 30% of the price. If the insurance was sold together with another contract, the client may cancel it within 10 days of signing, unless the cover ends within those 10 days.
 
 > [!example]- Who may make each of these sales in Québec? {Example}
 > 1. A consultant recommends an insurer for an employer's new group plan and is paid a commission.

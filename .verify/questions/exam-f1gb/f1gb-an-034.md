@@ -25,3 +25,22 @@ created: 2026-12-24
 - status_set: in_review
 - checks_run: Worked without the answer first; the calculations agree and the facts match the Commission's summary. The judgment itself was not opened.
 - sources_checked: Ontario Human Rights Commission, Human rights issues in insurance, case summaries: Brooks v. Canada Safeway Ltd., sha256:bc3c78307fab44f58335e5594ac5d3471b352f2967dc5de0c6414571d03c499e — https://www.ohrc.on.ca/en/discussion-paper-human-rights-issues-insurance/case-summaries
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/4bb0
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The answer now cites the Commission's summary and names no parts of the judgment.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/4bb0
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Every statement about the case is in the Commission's summary. 12 x 4 x 700 = 33,600.
+- sources_checked: Ontario Human Rights Commission, Human rights issues in insurance: case summaries, Brooks v. Canada Safeway Ltd., sha256:bc3c78307fab44f58335e5594ac5d3471b352f2967dc5de0c6414571d03c499e — https://www.ohrc.on.ca/en/discussion-paper-human-rights-issues-insurance/case-summaries

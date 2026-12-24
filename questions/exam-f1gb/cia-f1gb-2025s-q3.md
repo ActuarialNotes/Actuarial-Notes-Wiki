@@ -12,14 +12,14 @@ wiki_link:
   - Concepts/Provincial+Drug+Plan
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:e7c92ab158d1e12ee77a7da297310ce1d3eab4c0510a4f45744659347f1050a1
   sources:
-    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
-    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "Government of British Columbia, Fair PharmaCare plan, registration and income review, sha256:07b02bee06071bb4bf1fe8cf70c0b9c6d4f29ea623a9751f429d9d5fd60ba8cd — https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/fair-pharmacare-plan"
+    - "Government of Ontario, Trillium Drug Program, deductible and re-assessment of income, sha256:cccaf1e3dcbbdb4e0c030f554f01369aa270abe6914e6d3bc2a7dba604c1e428 — https://www.ontario.ca/page/get-help-high-prescription-drug-costs"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q3.md

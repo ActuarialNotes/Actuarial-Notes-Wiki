@@ -58,3 +58,35 @@ created: 2026-10-10
 - confidence: medium
 - checks_run: Added section read against sections 203 and 300 of the Ontario Act and the CCIR and CISRO guidance; dates in the example recomputed. The older text was compared with the version last verified: it was rearranged, and what changed was read against the sources listed.
 - sources_checked: Ontario Insurance Act, ss. 110, 117, 174, 175, 183, 184, 186, 189, 203, 300, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc; CCIR and CISRO, Conduct of Insurance Business and Fair Treatment of Customers (Sept 2018), section 6, sha256:c159de11ed745b075d549149c109df4c0402ca854a4eb30ec621019b4778c2ea — https://www.ccir-ccrra.org/Documents/View/3450; NAIC Unfair Claims Settlement Practices Act 900, s. 4, sha256:ba1d03c3819ae83500abaa0d6f50bba07a896d4be0ba26b84405095c131f6ba2 — https://content.naic.org/sites/default/files/model-law-900.pdf; Thompson, Claim Procedures and the Claim Adjustment Process, pp. 1-6, sha256:5ed85a349071117ddd86bbc495947689c0893f562bc2ada8c6e3db160fd42663 — https://sites.uni.edu/thompsona/Claims%20Settlement.pdf
+
+## [F-002] Advice and a list with no source
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/4bb0
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Group disability claims; Claimants' privacy
+- claim: The insurer should warn the member well before the definition changes. The employer may be told four listed facts.
+- evidence: No source was found for the warning, so it was cut. The list now rests on two of the Privacy Commissioner's cases, 2005-293 and 2006-348. The line on self-insured plans was replaced by what case 2007-383 shows. Read: Privacy Commissioner of Canada, PIPEDA Case Summary 2005-293 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/; Privacy Commissioner of Canada, PIPEDA Case Summary 2006-348 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/; Privacy Commissioner of Canada, PIPEDA Case Summary 2007-383 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/
+- applied: false
+- fingerprint: 483111f4bfed
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/4bb0
+- date: 2026-12-24
+- resolves: F-002
+- status: resolved
+- note: Cut or cited on the page.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/4bb0
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The new sections on group disability claims and privacy were checked; 0.75 x 5,200 = 3,900. The older text is unchanged since it was verified.
+- sources_checked: British Columbia Public Service, Long Term Disability guide and application package, definition of total disability, sha256:df4594d904b77060feff144c6de6f0503248a4f5bf96f546de74c2b15cf76321 — https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf; Privacy Commissioner of Canada, PIPEDA Case Summary 2005-293, sha256:6d6273f56f5216a20245d9b6b80aca80770a3ba7f93e463a1e23af9d9cb85531 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/; Privacy Commissioner of Canada, PIPEDA Case Summary 2006-348, sha256:da065fd7af905008c03287e2728e435b353f03d14ed442640b3116c1bdd129f9 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/; Privacy Commissioner of Canada, PIPEDA Case Summary 2007-383, sha256:189f63c0d13dc6305c4019cf5eb6266321c3812782086eb3f68783885abc1b4a — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/; Québec, 2021, chapter 25, section 102 and following, amending the private-sector privacy act, sha256:d334679d66bc7dc2bc85b0053adba4820410c7de7350ae53335684747518f2e9 — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2021/2021C25A.PDF

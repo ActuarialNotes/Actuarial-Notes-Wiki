@@ -159,6 +159,7 @@ export const TRACKS: Track[] = [
           { id: 'CIA-F1ILA', name: 'Exam F1ILA', color: 'teal' },
           { id: 'CIA-F2ILA', name: 'Exam F2ILA', color: 'teal' },
           { id: 'CIA-F3ILA', name: 'Exam F3ILA', color: 'teal' },
+          { id: 'CIA-F1GB', name: 'Exam F1GB', color: 'green' },
         ],
       },
     ],

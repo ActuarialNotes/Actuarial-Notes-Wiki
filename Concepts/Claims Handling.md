@@ -1,15 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:1003f700ceda6da4b8a0dd3f86ddfbd833c8fea0135a1ae2478867eb9e74ebfa
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0fc837d92360c6107337d518e64e86ca7fd43b426020a409d9977a4099a8c6aa
   sources:
-    - "Ontario Insurance Act, ss. 110, 117, 174, 175, 183, 184, 186, 189, 203, 300, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
-    - "CCIR and CISRO, Conduct of Insurance Business and Fair Treatment of Customers (Sept 2018), section 6, sha256:c159de11ed745b075d549149c109df4c0402ca854a4eb30ec621019b4778c2ea — https://www.ccir-ccrra.org/Documents/View/3450"
-    - "NAIC Unfair Claims Settlement Practices Act 900, s. 4, sha256:ba1d03c3819ae83500abaa0d6f50bba07a896d4be0ba26b84405095c131f6ba2 — https://content.naic.org/sites/default/files/model-law-900.pdf"
-    - "Thompson, Claim Procedures and the Claim Adjustment Process, pp. 1-6, sha256:5ed85a349071117ddd86bbc495947689c0893f562bc2ada8c6e3db160fd42663 — https://sites.uni.edu/thompsona/Claims%20Settlement.pdf"
+    - "British Columbia Public Service, Long Term Disability guide and application package, definition of total disability, sha256:df4594d904b77060feff144c6de6f0503248a4f5bf96f546de74c2b15cf76321 — https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2005-293, sha256:6d6273f56f5216a20245d9b6b80aca80770a3ba7f93e463a1e23af9d9cb85531 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2006-348, sha256:da065fd7af905008c03287e2728e435b353f03d14ed442640b3116c1bdd129f9 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2007-383, sha256:189f63c0d13dc6305c4019cf5eb6266321c3812782086eb3f68783885abc1b4a — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/"
+    - "Québec, 2021, chapter 25, section 102 and following, amending the private-sector privacy act, sha256:d334679d66bc7dc2bc85b0053adba4820410c7de7350ae53335684747518f2e9 — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2021/2021C25A.PDF"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claims Handling.md
@@ -118,7 +119,7 @@ Many long-term plans use two definitions in turn:
 | Own occupation, often the first two years | Can the member do the duties of their own job? | Medical limits against the duties of the job |
 | Any occupation, after that | Can the member do other work that suits their education, training and experience? | Medical limits, a review of other jobs, and what those jobs pay |
 
-A plan may add an earnings test to the second definition. British Columbia's [plan for its public service](https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf) asks whether the member could do a job that pays at least 75% of what their old job pays now. The insurer should tell the member about the change of definition well before it takes effect, and start collecting the evidence for it.
+A plan may add an earnings test to the second definition. British Columbia's [plan for its public service](https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf) asks whether the member could do a job that pays at least 75% of what their old job pays now.
 
 While a claim is open, the adjudicator asks for new medical reports as the condition changes, supports a return to work, and reduces the benefit by income the plan offsets. If the claim is denied or ended, the member is told why and how to appeal.
 
@@ -137,8 +138,8 @@ While a claim is open, the adjudicator asks for new medical reports as the condi
 A disability file holds medical records, which [[Privacy Law|privacy law]] treats as sensitive. The [federal act](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/) and [Québec's private-sector act](https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1) both limit what may be collected to what the purpose needs. In Québec, consent to share sensitive information must be express, given for a specific purpose and requested separately from other information.
 
 - **Collection.** Ask for records about the condition claimed, and not the member's whole medical history.
-- **The employer.** Tell it whether the claim is approved, how long the absence may last, and what the member can and can't do. The diagnosis stays with the insurer unless the member agrees to share it.
-- **Self-insured plans.** The same limits apply, although the employer pays the claims.
+- **The employer.** What it may be told depends on the member's consent. In [a 2005 case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/), the member had agreed that the insurer could share its assessment of the claim, his fitness to work and his functional abilities, and sharing them was allowed. In [a 2006 case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/), an insurer's employee mentioned a diagnosis to the employer's benefits administrator, and the disclosure was found inappropriate.
+- **Benefits administrators.** The federal act also applies to a company that administers claims, as the case below shows.
 - **Keeping records.** Restrict access to the people who work on the claim, and destroy the file when it is no longer needed.
 
 In [one case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/), an administrator's rehabilitation officer sent the employer's health consultant quotations from a specialist's report. The member had signed a consent that didn't allow it. The Privacy Commissioner found the disclosure inappropriate, although it was made to arrange the member's return to work.

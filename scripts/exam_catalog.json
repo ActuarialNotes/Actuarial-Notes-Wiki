@@ -71,7 +71,7 @@
     {"page": "Exam F3ILA (CIA).md", "exam_id": "F3ILA", "wiki_id": "f3ila-1", "progress_key": "CIA-F3ILA", "body": "CIA", "bank": "exam-f3ila", "status": "beta"},
     {"page": "GB-M1 (CIA).md", "exam_id": "GB-M1", "wiki_id": "gb-m1", "progress_key": "CIA-GB-M1", "body": "CIA", "bank": null, "status": "development", "weighted": false},
     {"page": "GB-M2 (CIA).md", "exam_id": "GB-M2", "wiki_id": "gb-m2", "progress_key": "CIA-GB-M2", "body": "CIA", "bank": null, "status": "development", "weighted": false},
-    {"page": "Exam F1GB (CIA).md", "exam_id": "F1GB", "wiki_id": "f1gb-1", "progress_key": "CIA-F1GB", "body": "CIA", "bank": "exam-f1gb", "status": "development"},
+    {"page": "Exam F1GB (CIA).md", "exam_id": "F1GB", "wiki_id": "f1gb-1", "progress_key": "CIA-F1GB", "body": "CIA", "bank": "exam-f1gb", "status": "beta"},
     {"page": "Exam F2GB (CIA).md", "exam_id": "F2GB", "wiki_id": "f2gb-1", "progress_key": "CIA-F2GB", "body": "CIA", "bank": "exam-f2gb", "status": "development"},
     {"page": "Exam F3GB (CIA).md", "exam_id": "F3GB", "wiki_id": "f3gb-1", "progress_key": "CIA-F3GB", "body": "CIA", "bank": "exam-f3gb", "status": "development"},
     {"page": "RET-M1 (CIA).md", "exam_id": "RET-M1", "wiki_id": "ret-m1", "progress_key": "CIA-RET-M1", "body": "CIA", "bank": null, "status": "development", "weighted": false},

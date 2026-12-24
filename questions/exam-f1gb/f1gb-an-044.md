@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Adverse+Selection
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9cc0c7cd0e99632616401bc31e086989110c0567a0c398fc03124ba956f63786
-  sources: []
+  sources:
+    - "NITI Aayog, Health Insurance for India's Missing Middle (2021), pages 27 to 34, sha256:e9aa3407fe96bb60402cf08623b664aed08daa482c485543f23cce86cb276dc1 — https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-044.md

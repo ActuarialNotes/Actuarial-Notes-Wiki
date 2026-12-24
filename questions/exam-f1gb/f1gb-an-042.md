@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Coordination+of+Benefits
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:425716946a2920129fa0cb642d8cd682765c39d121376d83d099461829c6990c
-  sources: []
+  sources:
+    - "Ontario, O. Reg. 34/10, Statutory Accident Benefits Schedule, sections 4, 7 and 47, consolidation from 1 July 2026, sha256:ee40e233fe97336bedf0e8999a8cfd5af69cf0303501ce0c2ba5cd706859b2cf — https://www.ontario.ca/laws/regulation/100034"
+    - "Québec, Automobile Insurance Act, chapter A-25, sections 51, 83.2 and 83.58, as published by the SAAQ in 2020, sha256:4d81244603e612ff5924e8036cfc598c9b95b654b6ec1099ee19c89327b65b6c — https://saaq.gouv.qc.ca/blob/saaq/documents/publications/consultation/act-automobile-insurance-2020.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/f1gb-an-042.md

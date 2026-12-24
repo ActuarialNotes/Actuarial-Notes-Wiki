@@ -88,7 +88,7 @@ test('Analytics leads with one question, and every figure opens what is behind i
   // One question leads, above the figures, which are all still here.
   const focus = overlay.getByTestId('focus-question')
   await expect(focus.getByRole('button', { name: 'Start' })).toBeVisible()
-  await expect(focus.getByRole('img', { name: /missed$/ })).toBeVisible()
+  await expect(focus.getByText(/^You missed .*answers?\.$/)).toBeVisible()
   await expect(overlay.getByTestId('analytics-headline')).toBeVisible()
   await expect(overlay.getByRole('heading', { name: 'Pace' })).toBeVisible()
   await page.screenshot({ path: 'test-results/analytics-focus.png' })

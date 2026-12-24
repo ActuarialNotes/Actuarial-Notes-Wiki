@@ -11,6 +11,7 @@ import {
   conceptCosts,
   focusFirst,
   focusQuestion,
+  focusReason,
   objectiveGroups,
   objectiveStandings,
   practiceFor,
@@ -85,24 +86,36 @@ describe('focusQuestion', () => {
     const more = [...bank, q('t9', ['Loss Trend', 'Credibility'])]
     // t3 is the later miss, but t9 also covers Credibility, which is losing marks too.
     const rows = [row('t9', false), row('t1', false), row('t3', false), row('c1', true)]
-    expect(focusQuestion(rows, more, syllabus)).toEqual({ questionId: 't9', concept: 'Loss Trend', tries: [false] })
+    expect(focusQuestion(rows, more, syllabus)).toEqual({
+      questionId: 't9', concept: 'Loss Trend',
+      standing: { answered: 3, correct: 0 },
+    })
   })
 
   it('takes the latest miss on a tie, and one not tried once every miss is fixed', () => {
     expect(focusQuestion([row('t1', false), row('t3', false), row('c1', true)], bank, syllabus)?.questionId).toBe('t3')
     const fixed = [row('t1', false), row('t3', false), row('t1', true), row('t3', true)]
-    expect(focusQuestion(fixed, bank, syllabus)).toEqual({ questionId: 't2', concept: 'Loss Trend', tries: [] })
+    expect(focusQuestion(fixed, bank, syllabus)).toMatchObject({ questionId: 't2', concept: 'Loss Trend', standing: { answered: 4, correct: 2 } })
   })
 
   it('falls back to the latest question still missed, never one the quiz cannot serve', () => {
     expect(focusQuestion([row('c1', false), row('t5', false)], bank, syllabus))
-      .toEqual({ questionId: 'c1', concept: 'Credibility', tries: [false] })
+      .toMatchObject({ questionId: 'c1', concept: 'Credibility', standing: { answered: 1, correct: 0 } })
     expect(focusQuestion([row('c1', true)], bank, syllabus)).toBeNull()
   })
 
   it('answers for one section when given only that section', () => {
     const rows = [row('t1', false), row('t3', false), row('r1', false)]
     expect(focusQuestion(rows, bank, { topics: [syllabus.topics[1]] })?.questionId).toBe('r1')
+  })
+})
+
+describe('focusReason', () => {
+  it("is one sentence with the reader's misses on the concept", () => {
+    const reason = (answered: number, correct: number) => focusReason({ standing: { answered, correct } })
+    expect(reason(5, 1)).toBe('You missed 4 of your last 5 answers.')
+    expect(reason(3, 0)).toBe('You missed your last 3 answers.')
+    expect(reason(1, 0)).toBe('You missed your last answer.')
   })
 })
 

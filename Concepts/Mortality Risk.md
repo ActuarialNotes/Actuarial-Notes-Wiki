@@ -81,6 +81,26 @@ The volatility requirement for a set of basic death policies is
 > > - Its ratio to expected claims is $2{,}171{,}284/4{,}000{,}000 = 54.3\%$.
 > > - The level shock is $11\% + 20\% \times 54.3\% = 21.9\%$, below the maximum of 25%.
 
+## Pension plans
+
+A pension plan's main mortality risk is the reverse of a life insurer's: its members may live longer than assumed. CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) calls this longevity risk and describes the result for each kind of plan:
+
+- A **defined benefit** plan has experience losses and needs more funding.
+- A **target benefit** plan may have to reduce benefits, which can be unfair between generations.
+- In a **defined contribution** plan, the members may outlive their savings if they don't buy an annuity.
+
+Deaths before retirement can work the other way, when a death benefit or a survivor's pension is worth more than the pension the member had earned.
+
+A plan's experience is weighted by pension amount. Members with large pensions tend to live longer, and they account for most of the liability ([[Longevity Risk]]).
+
+> [!example]- What do fewer deaths cost this plan? {Example}
+> A plan expected 50 of its pensioners to die in the year, and 42 died. The liability for each pensioner of that age is $\$200{,}000$.
+>
+> > [!answer]-
+> > - Eight more pensioners than expected are alive.
+> > - The loss is $8 \times 200{,}000 = \$1.6$ million.
+> > - One year may be chance. A run of such years suggests that the mortality table is wrong, and correcting it raises the liability for every pensioner.
+
 ## Managing mortality risk
 
 [[Underwriting]] keeps actual mortality near the rates assumed, and reinsurance transfers the rest:

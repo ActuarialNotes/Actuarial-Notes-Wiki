@@ -39,7 +39,7 @@ Most plans are funded by the hour, so $C = B$ and the credit is $m + e$.
 
 | Rule | Single-employer defined benefit plan | Specified multi-employer plan |
 | :--- | :--- | :--- |
-| Yearly limit | Each member's PA | Total credits of all members, at most 18% of their total pay |
+| Yearly limit | Each member's PA | Total credits of all members, expected to be at most 18% of their total pay when contribution rates are set |
 | Improvement to past service | Gives a [[Past Service Pension Adjustment\|PSPA]] | None |
 | Leaving with a commuted value | May give a [[Pension Adjustment Reversal\|PAR]] | None, because the credits are treated as nil |
 | Employer contributions | Must be recommended by an actuary and approved | Deemed eligible if made under the negotiated formula |

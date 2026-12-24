@@ -48,3 +48,10 @@ created: 2026-10-31
 - checks_run: whole page against Ch.15; purpose of A/E (p.351); interpolation: quarterly interpolation sufficient for monthly, annual usually not appropriate esp. most immature years (p.352); BF 40/70/85/100 vs uniform 25/50/75/100 (p.352); White's options 1-3 and 'none ... satisfactory without further extensive investigation' (p.353); writer's interpolation example recomputed: 60% + (3/12)(20%) = 65%; Example 1 recomputed with Friedland's formula ((10.0M-6.0M)/0.40 x 0.15 = 1.5M; A/E 1.40; 10.8M)
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.15 Evaluation of Techniques, PDF pp.357-359 (printed 351-353): A/E purpose and expected-claims formula, quarterly/monthly interpolation, Bornhuetter-Ferguson quarterly distribution, Hugh White's three options, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: New material agrees with Friedland Ch.15; the 60%/80% interpolation example is illustrative and arithmetically correct.
+
+## [C-003] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- note: The new group insurance section was checked and is right. 118%, 1.9 and 6.0 agree. Read against: CIA, predictive analytic models for group disability terminations, May 2019 (219060e); CIA, group life waiver of premium study, 2020 (220015e). The page was already stale before that section was added, so the rest still needs its own check.

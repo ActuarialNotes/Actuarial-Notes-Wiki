@@ -1,12 +1,13 @@
 ---
 aliases: ["ROE"]
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:8ef6af61f2f0701eb7dee5490ca8bae66a7c9e7d7a635ad66059651e26699b1d
   sources:
+    - "Smith, pricing in a return-on-equity environment, SOA monograph (1999), pp. 82-88, sha256:41440ace2fac8d5cd2dfbce729ed92a70de189d59a479f4fcb3fe521e7cae87a — https://www.soa.org/globalassets/assets/library/monographs/50th-anniversary/product-development-section/1999/january/m-as99-3-04.pdf"
     - "Smith, ROE monograph, SOA 50th anniversary (1999), Tables 2, 3 and 5, pp. 82-88 — https://www.soa.org/globalassets/assets/library/monographs/50th-anniversary/product-development-section/1999/january/m-as99-3-04.pdf (sha256 41440ace2fac8d5cd2dfbce729ed92a70de189d59a479f4fcb3fe521e7cae87a)"
     - "KPMG handbook, Long-duration contracts (2026), PDF pp. 12 and 160, ASC 944-30-35-3A — https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/long-duration-contracts-targeted-improvements-handbook.pdf (sha256 82d8f0c5557bd580d5b007ad4ccba1355f692b20ddb2953bcc4500dc336b7f6d)"
   open_findings: 0

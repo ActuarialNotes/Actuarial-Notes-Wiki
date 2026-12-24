@@ -1,0 +1,27 @@
+---
+target: questions/exam-f3gb/cia-f3gb-2025s-q1.md
+created: 2026-12-24
+---
+
+## [C-001] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk-f3gb
+- run_id: 2026-12-24T04:30Z/66cb
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: Question, tables and published answer compared with the CIA paper, sample solutions and workbook by code; cash flows, LRC and LIC recomputed; translation read; findings recorded with the note text to add
+- sources_checked: CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427
+
+## [F-001] Published LIC counts two payments already made
+- entry_type: finding
+- author: agent:validate-chk-f3gb
+- run_id: 2026-12-24T04:30Z/66cb
+- date: 2026-12-24
+- severity: major
+- status: open
+- locus: Part b (ii), Explanation
+- claim: LIC of $83,250.25
+- evidence: The published total adds all 24 payments of claim 1. Those of February 14 and March 14, 2025 were made before the March 31, 2025 valuation date, so they are not future cash flows. Leaving them out with the answer's own discount factors gives $79,415. NOTE TEXT for the Errors callout in part b: '- The liability for incurred claims includes two payments of claim 1, on February 14 and March 14, 2025, that were already made by March 31, 2025. Without them it is about $79,400.' Optional second bullet: '- The variable expense of 5% is a mistranslation in the English paper. The French paper says 5% of the monthly insurance benefits.'
+- source_rank: 1
+- applied: false
+- fingerprint: 96edea0dd25f

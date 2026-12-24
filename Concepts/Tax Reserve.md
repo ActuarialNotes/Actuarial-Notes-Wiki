@@ -1,11 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:1168af7a2960865bdac904dce193b8114bb0ba64e935e4758072bae33c878303
   sources:
+    - "Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "26 USC 807, (a)-(f) — https://www.law.cornell.edu/uscode/text/26/807 (sha256 892db7d04130f99d989cc4585743e28a8ff29b4ee3f6299ee1e28f38382a5831)"
     - "26 USC 846, (a)-(d) — https://www.law.cornell.edu/uscode/text/26/846 (sha256 ca05b4423257f80c8f87e7549d336c12cccdf3d6d2554a8e9a5c769a0385cd2a)"
     - "26 USC 816, (b)(1)(B) — https://www.law.cornell.edu/uscode/text/26/816 (sha256 b42eabff72f4591655f941b7783e49c636c226d7389e43f7f4b66d585cdd3331)"

@@ -86,6 +86,25 @@ Risk models bring further problems of their own:
 > > - The capital was overstated by 21%, because of 0.5% of the records.
 > > - A comparison of net benefits with the reinsurance records would have found it.
 
+## Pension plan data
+
+A pension plan keeps records for each member over decades, often through several employers and computer systems. CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) lists inaccurate member data on service, salary, hours worked and beneficiaries among a plan's operational risks, with errors in calculating contributions and benefits.
+
+The actuary's usual checks are:
+
+1. a count of the members that starts from the last valuation, adds the new members and takes off those who left, retired or died
+2. a comparison of contributions and pensions paid with the fund's financial statements
+3. a search for impossible or unlikely values, such as a date of hire before a date of birth
+4. a comparison of each member's birth date, service and salary with the previous file.
+
+> [!example]- What does a default birth date do to this liability? {Example}
+> A plan with liabilities of $\$230$ million has 60 pensioners with no birth date. The system fills in 1 January 1900. Their pensions average $\$6{,}000$ a year, and an annuity of 1 for pensioners like them is worth 11.5.
+>
+> > [!answer]-
+> > - The model treats them as more than 120 years old and values their pensions at close to zero.
+> > - The missing liability is $60 \times 6{,}000 \times 11.5 = \$4.14$ million, or 1.8% of the total.
+> > - A search for one date that appears many times would find it.
+
 ## Data issues in a bootstrap model
 
 Shapland's [[ODP Bootstrap Model|over-dispersed Poisson bootstrap]] models the incremental values of a triangle, and some data issues need their own treatment:

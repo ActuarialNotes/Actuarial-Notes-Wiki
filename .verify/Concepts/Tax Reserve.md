@@ -143,3 +143,13 @@ created: 2026-12-23
 - resolves: F-005
 - status: resolved
 - note: Fixed on the page.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The rest of the page was already checked and hasn't changed; the new section was read against the source and its example recomputed. Regulation 1400(3) gives A + B + 0.95C, less 0.9 of the margin on non-cancellable or guaranteed renewable policies. 13.4 and 0.8 recomputed. The 0.95 leaves out claims under structured settlements, a detail the page doesn't need.
+- sources_checked: Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml; 26 USC 807, (a)-(f) — https://www.law.cornell.edu/uscode/text/26/807 (sha256 892db7d04130f99d989cc4585743e28a8ff29b4ee3f6299ee1e28f38382a5831); 26 USC 846, (a)-(d) — https://www.law.cornell.edu/uscode/text/26/846 (sha256 ca05b4423257f80c8f87e7549d336c12cccdf3d6d2554a8e9a5c769a0385cd2a); 26 USC 816, (b)(1)(B) — https://www.law.cornell.edu/uscode/text/26/816 (sha256 b42eabff72f4591655f941b7783e49c636c226d7389e43f7f4b66d585cdd3331); Bill C-32 (44th Parl., 1st Sess.), royal assent, section 80, Income Tax Regulations 1404(3) — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-32/royal-assent (sha256 d690e14607d1639536f9eac63eda3d1c8424fb30a36753861044922309ab75d6); Budget 2022, Tax Measures: Supplementary Information, IFRS 17 section — https://budget.canada.ca/2022/report-rapport/tm-mf-en.html (sha256 528a477c86def6f6ccec062db8fe7be0066915d69f167f0ead3eee690c49e961); Income Tax Regulations (C.R.C., c. 945), ss. 1404(3), 1406 and 1407, Justice Canada consolidation current to November 12, 2026, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml

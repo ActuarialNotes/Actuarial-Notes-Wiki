@@ -1,0 +1,43 @@
+**Locking-In** is a rule of pension law that stops members from taking their pension money in cash. The money has to provide income for life, whether it stays in the plan or moves somewhere else. It is the price a member pays for [[Vesting|vesting]]: the benefit can't be taken away, and it can't be spent early.
+
+- Under the federal act, benefits are locked in once a person has been a member for two years (section 18).
+- In Ontario, members can't take a refund of required contributions made since 1987, and a pension can't be surrendered or commuted, apart from the exceptions in the act (sections 63 and 67).
+
+> [!example]- What can this member do with his benefit when he leaves? {Example}
+> A member aged 40 leaves an Ontario plan with a commuted value of $\$150{,}000$ and $\$12{,}000$ of voluntary contributions with interest.
+>
+> > [!answer]-
+> > - He can leave a deferred pension in the plan, or move the $\$150{,}000$ to another plan or a locked-in retirement account.
+> > - He can't take the $\$150{,}000$ in cash.
+> > - The voluntary contributions are not locked in. He can take the $\$12{,}000$ as a taxable refund.
+
+## Where locked-in money goes
+
+| Stage | Account | What it allows |
+|:--|:--|:--|
+| Before income starts | Locked-in retirement account (LIRA) | Investment growth, but no regular withdrawals |
+| While income is paid | [[Life Income Fund]] (LIF) | Yearly income between a minimum and a maximum |
+| At any time from retirement age | Life annuity | A fixed income for life |
+
+The receiving institution must agree to keep the money locked in. The rules of the jurisdiction where the pension was earned follow the money.
+
+## Ways to unlock
+
+Ontario allows money out of a locked-in account in these cases:
+
+- The amount is small. From age 55, an owner whose locked-in accounts add up to less than 40% of the YMPE can withdraw everything.
+- An illness or disability is likely to shorten the owner's life to less than two years.
+- The owner has been a non-resident for at least two years.
+- The owner faces hardship, such as medical costs or eviction. Withdrawals are limited to half of the YMPE in each case.
+- Up to half of the money transferred into a newer LIF can be withdrawn once.
+
+> [!example]- Can this owner cash out his account? {Example}
+> An owner aged 60 holds one LIRA of $\$27{,}000$ and one LIF of $\$6{,}000$, both from Ontario pensions. Suppose the YMPE is $\$75{,}000$.
+>
+> > [!answer]-
+> > - The limit is $0.40(75{,}000) = \$30{,}000$.
+> > - All locked-in accounts count, and they total $\$33{,}000$.
+> > - He is over the limit, so the small amount rule doesn't apply, even though each account is under it.
+
+> [!trap] Confusing locking-in with vesting
+> Vesting decides whether the benefit belongs to the member. Locking-in decides how the member can use it.

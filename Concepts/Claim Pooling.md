@@ -1,11 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
   content_hash: sha256:816e287290ee20f2d7f677f14044e01707f1d8872d4a4b12b5c75c93a913fda6
   sources:
+    - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "Victor Group Benefits, Large Claim Pooling information sheet (2021), sha256:2ff26ffedf0c6c6965efeeb04cdbdb4a8f78a9d9e3a914b90b4529b9e479fc04 — https://www.victorinsurance.ca/content/dam/victor/canada/documents/english/highlight-sheets/group-benefits/Victor_InfoSheetLargeClaimPooling_E.pdf"
     - "A Practical Approach to Assigning Credibility for Group Medical Insurance Pricing (Fuhrer, SOA, December 2015), pp. 10-11 — https://www.soa.org/globalassets/assets/files/research/research-2015-practical-approach-assigning-credibility-group-medical.pdf (sha256 b2c41c7aa7f14d066c0a81990dca632d7e87ed8e8895cffd6b56070303ca3e67)"
     - "Large Claim Pooling information sheet (Victor Group Benefits, 2021), p. 1 — https://www.victorinsurance.ca/content/dam/victor/canada/documents/english/highlight-sheets/group-benefits/Victor_InfoSheetLargeClaimPooling_E.pdf (sha256 2ff26ffedf0c6c6965efeeb04cdbdb4a8f78a9d9e3a914b90b4529b9e479fc04)"
     - "Healthcare Pooling Administrative Guidelines (Empire Life, January 2018), p. 2 — https://www.empire.ca/sites/default/files/2018-03/HealthcarePoolingAdminGuidelines-EN-FINAL-JAN2018.pdf (sha256 5952a7733e342bfa026f7bd972eb5816931ffed66489cb2842b6949c0c06bd02)"

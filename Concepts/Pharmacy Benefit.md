@@ -2,12 +2,15 @@
 aliases:
   - Prescription Drug
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:16a24741941fb55edd8e2ddf5b9a018075e13f9fafc3aafc246432d735f4d60c
-  sources: []
+  sources:
+    - "C.D. Howe Institute, Commentary 690, pharmacy benefit managers, sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
+    - "Maryland Department of Health, pharmacy benefit manager report (2018), pharmacy reimbursement terms, sha256:30735ce34a3020bc56cdc97bf6683ac78e920f57de614061327c594973f9dfe3 — https://health.maryland.gov/mmcp/Documents/JCRs/2018/pharmacyPBMJCRfinal12-1.pdf"
+    - "New York State Senate, Pharmacy Benefit Managers in New York, maximum allowable cost, spread pricing, rebates and formularies, sha256:00e1ebbcffe8aba0a05839f4970d73ead88f7ac0a4c974faa3d14c956972c720 — https://www.nysenate.gov/sites/default/files/article/attachment/final_investigatory_report_pharmacy_benefit_managers_in_new_york.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pharmacy Benefit.md

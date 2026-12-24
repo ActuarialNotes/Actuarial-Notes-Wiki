@@ -17,7 +17,7 @@ verification:
 
 ![[Media/Figures/Margin_for_Adverse_Deviations.svg|340]]
 
-A **Margin for Adverse Deviations** (MfAD) is a provision added to a best-estimate assumption to allow for the possibility that experience is worse than expected. Under the pre-[[IFRS 17]] Canadian regime, MfADs were the mechanism by which conservatism entered [[Insurance Contract Liabilities|policy liabilities]], and they have been replaced by the [[Risk Adjustment for Non-Financial Risk|risk adjustment]].
+A **Margin for Adverse Deviations** (MfAD) is an amount added to a best estimate to allow for the possibility that experience is worse than expected. Actuaries use margins for pension plans, where they build a cushion into the funding, and used them for insurers' liabilities. Under the pre-[[IFRS 17]] Canadian regime, MfADs were the mechanism by which conservatism entered [[Insurance Contract Liabilities|policy liabilities]], and they have been replaced by the [[Risk Adjustment for Non-Financial Risk|risk adjustment]].
 
 The old CIA standards set three MfADs, each with a prescribed range within which the actuary selected:
 
@@ -25,11 +25,17 @@ The old CIA standards set three MfADs, each with a prescribed range within which
 2. **Reinsurance recovery**, a load reflecting the risk that ceded amounts are not collected.
 3. **Investment return rate**, a deduction from the discount rate.
 
-With these margins, the policy liability under the old regime is
+With these margins, the gross policy liability under the old regime is
 
-> $$\text{Policy liability}_{\text{old}} = \text{Best estimate} \times (1 + \text{MfADs})$$
+> $$\text{Policy liability}_{\text{old}} = PV_i\,(1 + m) + (PV_{i - d} - PV_i)$$
 
-MfADs remain on the exam as the basis of comparison: candidates are asked to explain what replaced them and why.
+- $PV_i$ is the best estimate of the payments, discounted at the best estimate rate $i$.
+- $m$ is the claims development margin.
+- $d$ is the investment return margin, so the last term is the amount added by discounting at the lower rate.
+
+The reinsurance margin isn't in the gross liability. It is a percentage of the discounted recoveries, and it reduces the reinsurance asset.
+
+MfADs remain on CAS Exam 6-Canada as the basis of comparison: candidates are asked to explain what replaced them and why.
 
 ## MfADs compared with the IFRS 17 risk adjustment
 

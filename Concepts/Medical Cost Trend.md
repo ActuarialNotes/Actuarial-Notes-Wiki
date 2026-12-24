@@ -2,12 +2,15 @@
 aliases:
   - Medical Cost Trend Experience
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7aa7a58d6fe8cdfc9ed9e00f22dede05ece6c1a8e8aafe5b7abbe7782c3763a7
-  sources: []
+  sources:
+    - "CIA, Health Care Trend Rate (212031, May 2012), section 3, sha256:e557a763e0ed2f0908d045517f2a7a7bfb4671cc5629cbd2e07068ff8bfbac14 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37527&fid=33343"
+    - "C.D. Howe Institute, Commentary 690, pharmacy benefit managers, sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
+    - "SOA GH 301 curated solutions, cost per member re-weighted to a fixed membership, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Medical Cost Trend.md

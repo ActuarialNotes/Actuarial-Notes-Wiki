@@ -42,7 +42,7 @@ Returns on very different assets have much the same statistical features, often 
 | Leverage effect | Volatility tends to rise when prices fall | A fall and higher risk come together |
 | Aggregation | Longer-period returns look closer to normal | A model fitted to daily data can mislead at one year |
 
-Recent work on U.S. stocks confirms most of these. Gain and loss asymmetry is among the least clear.
+Not all of these appear in every market. A [study of recent U.S. stock data](https://arxiv.org/abs/2311.07738) found support for most of them, but none for gain and loss asymmetry or for the leverage effect.
 
 ## No autocorrelation, but not independent
 

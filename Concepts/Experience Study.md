@@ -2,12 +2,16 @@
 aliases:
   - Past Experience
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0288ec7a3c540c35cc55103c4ccc3e8472fd8e53808edc01692321a91570381a
-  sources: []
+  sources:
+    - "Atkinson and McGarry, Experience Study Calculations (SOA, October 2016), exposure and force of mortality, sha256:8b190dffb097647a74b1a9eeb4d882002ee0fd7db9339a706ad289f70400eedd — https://www.soa.org/globalassets/assets/Files/Research/2016-10-experience-study-calculations.pdf"
+    - "Insurance Portal, Group insurance sales down 14% in 2024, report on the LIMRA survey, sha256:79040a32a0dda53004f3a2036f8c331ae3583693fb8a80d2f2664c2135972c07 — https://insurance-portal.ca/article/group-insurance-sales-down-14-in-2024/"
+    - "CIA, group long-term disability termination study, 2009-2015 (219012e), sha256:e273f3a86b3f0dd14059d0af138eb02451c4d11543516c8840db8f5dfcd2e0f0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35487&fid=15359"
+    - "CIA, group life waiver of premium study, 2020 (220015e), sha256:781098283391cc8ab20707f8145a9a04ae5aa9da8bf6ecfda23396446908dcf7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35655&fid=15713"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Experience Study.md

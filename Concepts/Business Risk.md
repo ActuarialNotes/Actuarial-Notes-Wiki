@@ -66,6 +66,21 @@ A poor choice also lasts longer than at a P&C insurer. Many life policies have p
 > > - They cover $0.45(28) = \$12.6$ million of fixed cost, a shortfall of $\$5.4$ million.
 > > - Mortality and investments did as expected. The loss comes from depending on one channel.
 
+## Strategic risk of a pension plan
+
+CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) describes external and strategic risks as the plan's sensitivity to outside factors. They come from poor strategic decisions, from carrying out a decision badly, or from being slow to respond to change. Its examples include demographics, competition, technology, political stability, a merger, and a new group of members who differ from the existing ones.
+
+A plan depends on its sponsor, so the sponsor's business risk is also a risk to the plan ([[Plan Sponsor Risk]]). The two are worse together when the plan invests in the sponsor's own industry.
+
+> [!example]- How do the sponsor's risk and the plan's risk combine here? {Example}
+> A mining company earns $\$50$ million a year in cash. Its pension fund holds $\$80$ million of mining shares. Metal prices fall, the cash falls to $\$12$ million, and the shares lose 40%.
+>
+> > [!answer]-
+> > - The fund loses $0.40 \times 80 = \$32$ million.
+> > - If the loss is paid off over 5 years, ignoring interest, the extra contribution is $\$6.4$ million a year.
+> > - It takes 53% of the cash left. In a normal year it would take 13%.
+> > - The shares could be held just as well by an investor who doesn't depend on metal prices.
+
 ## ERM tools and business strategy
 
 Some risks *are* the business. Underwriting risk is what the insurer is paid to take, and ERM's job is to take it efficiently and exploit it. Others are incidental, like most operational risk, and should simply be reduced. ERM's contribution is to see them together, so that strategy is chosen with its risk known.

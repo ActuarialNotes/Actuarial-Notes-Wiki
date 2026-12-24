@@ -44,6 +44,19 @@ The first loss is rarely the only one. The CIA's note suggests looking for effec
 > > - Fixed expenses are spread over fewer policies, so the expense ratio rises.
 > > - The capital strain may lead to assets being sold at a poor time.
 
+## Pension plans
+
+For a pension plan, CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) calls this **legislation risk**. It is the risk that a public policy or political decision affecting the plan isn't anticipated, or makes it harder for the plan to meet its objectives. The guideline lists political stability separately, among the external and strategic risks.
+
+A government can change how fast a deficit must be paid, the benefits a plan has to provide, or the tax on contributions and investment income. The plan can't pass the cost on through its prices as an insurer can. It falls on the sponsor, or on the members where contributions are fixed.
+
+> [!example]- What does a shorter payment period cost this sponsor? {Example}
+> A plan has a deficit of $\$60$ million that may be paid off over 10 years. A new government cuts the period to 5 years. Ignore interest.
+>
+> > [!answer]-
+> > - The yearly payment rises from $60/10 = \$6$ million to $60/5 = \$12$ million.
+> > - The deficit is the same. The change takes cash from the business sooner.
+
 ## Measuring and managing it
 
 There is little data to fit a distribution to, so political risk is usually tested with [[Scenario Analysis|scenarios]]. If a change could plausibly take effect at once, the CIA's note allows it to be modelled from the first partial year of the forecast. Spreading business across provinces and countries helps, because one government's decision then touches less of the book. It is not a cure, since every policy in a province is hit together.

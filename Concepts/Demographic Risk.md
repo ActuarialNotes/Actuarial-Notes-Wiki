@@ -56,6 +56,26 @@ An insurer that sells both products has a natural hedge, because one gains when 
 > > - The insurance needed is $43.3/0.0556 = \$780$ million of face amount.
 > > - This holds only if the same change in mortality reaches both groups.
 
+## Pension plans
+
+A pension plan carries demographic risk through its members and through its sponsor's workforce. CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) describes it in several places:
+
+| Risk in the guideline | How the people differ from what was assumed |
+| --- | --- |
+| Longevity | Members live longer, so a defined benefit plan has losses and needs more funding, and a target benefit plan may have to reduce benefits |
+| Plan sponsor | The workforce shrinks or grows more slowly than the plan's past membership would suggest |
+| Strategic | A new group joins the plan with very different ages, service or benefits |
+
+Members' choices matter as well. If more of them retire early on a subsidized pension than assumed, the plan pays for longer and has less time to earn returns.
+
+> [!example]- What do extra early retirements cost this plan? {Example}
+> A pension from age 60 is worth $\$540{,}000$ today, and the same member's pension from age 65 is worth $\$450{,}000$. The actuary assumed that 20 of 100 members would retire at 60, and 35 did.
+>
+> > [!answer]-
+> > - Each early retirement costs $540{,}000 - 450{,}000 = \$90{,}000$ more.
+> > - The 15 extra retirements cost $15 \times 90{,}000 = \$1.35$ million.
+> > - Changing the assumption for the members still working would add to the liabilities again.
+
 ## Measuring it
 
 OSFI's capital test for life insurers splits each insurance risk into four parts:

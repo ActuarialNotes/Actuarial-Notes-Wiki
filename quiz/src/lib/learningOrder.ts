@@ -53,12 +53,7 @@ export function readObjectives(value: string | null, count: number): number[] {
   return [...picked].sort((a, b) => a - b)
 }
 
-/** One objective ticked or unticked. */
-export function toggleObjective(picked: readonly number[], k: number): number[] {
-  return picked.includes(k) ? picked.filter(p => p !== k) : [...picked, k].sort((a, b) => a - b)
-}
-
-/** The menu's button: its plain name, the one objective picked, or how many. */
+/** The objectives being ordered, as the card names them: the one, or how many. */
 export function objectivesLabel(picked: readonly string[], noun: string): string {
   if (picked.length === 0) return noun
   if (picked.length === 1) return picked[0]

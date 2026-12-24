@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildsOn, learningOrder, missingFirst, nameList, objectivesLabel, orderReason, outLinks,
-  readObjectives, readOrderMetric, readOrderSet, syllabusPositions, toggleObjective,
+  readObjectives, readOrderMetric, readOrderSet, syllabusPositions,
 } from './learningOrder'
 
 // A small syllabus, in order: 0 Probability, 1 Sample Space, 2 Event, 3 Random Variable, 4 Expected Value, 5 Variance, 6 Deductible.
@@ -130,13 +130,11 @@ describe('the address', () => {
     expect(readOrderSet('plan', 0, false)).toBe('exam')
     expect(readOrderSet(null, 1, false)).toBe('objectives')
   })
-  it('reads and toggles the objectives', () => {
+  it('reads the objectives', () => {
     expect(readObjectives('2,0,2,9,x', 3)).toEqual([0, 2])
     expect(readObjectives(null, 3)).toEqual([])
-    expect(toggleObjective([0, 2], 1)).toEqual([0, 1, 2])
-    expect(toggleObjective([0, 2], 2)).toEqual([0])
   })
-  it('labels the menu', () => {
+  it('names the objectives ordered', () => {
     expect(objectivesLabel([], 'Learning objectives')).toBe('Learning objectives')
     expect(objectivesLabel(['General Probability'], 'Learning objectives')).toBe('General Probability')
     expect(objectivesLabel(['A', 'B'], 'Learning objectives')).toBe('2 learning objectives')

@@ -12,6 +12,16 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-practice-counts',
+    date: '2026-12-24',
+    audience: 'existing',
+    title: 'Practice you’ve already done now counts towards today’s session',
+    body: [
+      'Practice an exam and then add it, and what you got right that day counts towards its first session, whichever concepts it was on. If it was as much as the session holds, today is done.',
+      'The same goes for any practice you do before you open Today.',
+    ],
+  },
+  {
     id: '2026-12-partial-points',
     date: '2026-12-24',
     audience: 'existing',

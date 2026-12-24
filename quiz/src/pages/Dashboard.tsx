@@ -290,6 +290,7 @@ export default function Dashboard() {
     examRecords,
     plan,
     planDone,
+    levelUps: completedToday,
     questions: examBank,
     todayAnsweredIds,
     loading: masteryLoading || questionsLoading || subscriptionLoading || (isPro && (planLoading || answersLoading)),
@@ -491,7 +492,7 @@ export default function Dashboard() {
     userId: user?.id ?? null,
     examKey: activeKey,
     examLabel: examLabel ?? null,
-    planDone: planConcepts.length > 0 && planConcepts.every(c => planDone.has(c.toLowerCase())),
+    planDone: planConcepts.length > 0 && (session.planCredited || planConcepts.every(c => planDone.has(c.toLowerCase()))),
     quizzesToday,
   })
 

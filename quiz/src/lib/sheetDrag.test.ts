@@ -153,6 +153,9 @@ describe('sheetStops', () => {
   it('peeks exactly at its head, halves the screen and stops under the title row', () => {
     expect(sheetStops(620, 56, 132)).toEqual({ peek: 132, half: 310, full: 564 })
   })
+  it('takes more of the screen at half when asked to', () => {
+    expect(sheetStops(600, 0, 120, 0.56)).toEqual({ peek: 120, half: 336, full: 600 })
+  })
   it('has no peek with no head to show alone', () => {
     const stops = sheetStops(620, 56, null)
     expect(stops).toEqual({ half: 310, full: 564 })

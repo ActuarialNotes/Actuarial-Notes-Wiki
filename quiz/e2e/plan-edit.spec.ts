@@ -83,7 +83,7 @@ test('Edit plan opens Your plan, and a weekday off every week shows on the week 
   const sunday = page.getByTestId('today-week').locator('[data-day="2026-11-08"]')
   await expect(sunday).toHaveAttribute('data-vacation', '')
   await sunday.click()
-  await expect(page.getByRole('region', { name: 'Sun, Nov 8' })).toContainText('A study vacation day.')
+  await expect(page.getByRole('region', { name: 'Sun, Nov 8' })).toContainText('You have this day off.')
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('actuarial_study_plan_config_v1_P') ?? '{}'))
   expect(saved.restWeekdays).toEqual([0])

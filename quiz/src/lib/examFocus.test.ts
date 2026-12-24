@@ -275,8 +275,8 @@ describe('Add an exam', () => {
 
   it('shows the CIA\'s own requirements under the CIA', () => {
     const sections = addExamSections('CIA', TRACKS, pages, {}, {}, name)
-    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F1PC'])
-    expect(sections.flatMap(s => s.rows)).toEqual([])
+    expect(sections.flatMap(s => s.rows).map(r => r.examId)).toEqual(['F1PC'])
+    expect(sections.flatMap(s => s.development)).toEqual([])
   })
 
   it('opens on the stored body, else the reader\'s track\'s', () => {

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0d0e53e69720f60c0c8b15d62e909eb2de3ae9fd0cbb2eae76147c49f5a69997
+  content_hash: sha256:a09b40ce6847adc73be32f38d8ae12bdd7f25e4f16de38735a08ae4af22791a2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -13,7 +13,7 @@ verification:
 
 ![[Media/Figures/ORSA.svg|340]]
 
-The **Own Risk and Solvency Assessment (ORSA)** is an insurer's own forward-looking assessment of the risks it faces and the capital it needs to support them. [[OSFI]]'s guideline requires every federally regulated insurer to conduct one at least annually, own it at the board level, and use it to set its [[Internal Target Capital Ratio|internal target capital ratio]].
+The **Own Risk and Solvency Assessment (ORSA)** is an insurer's own forward-looking assessment of the risks it faces and the [[Capital Adequacy|capital it needs]] to support them, drawing on the results of its [[Enterprise Risk Management|enterprise risk management]]. [[OSFI]]'s guideline requires every federally regulated insurer to conduct one at least annually, own it at the board level, and use it to set its [[Internal Target Capital Ratio|internal target capital ratio]].
 
 The five elements OSFI expects of an ORSA are:
 

@@ -178,6 +178,10 @@ alone is a table of every in-development exam.
   second exam may use, each read against that exam's objective, since the same concept can be tested
   at another level or under another country's rules. The app serves each as a copy in the second
   exam's bank (`quiz/src/lib/sharedQuestions.ts`), and B3 and B5 count it there.
+  Before an exam is promoted, an agent that didn't choose its borrowed questions reads every one in
+  full, parts and solutions included. No script checks this. Of 51 borrowed for F1GB and 66 for F2ILA,
+  the full reading dropped ten each: property and casualty settings, U.S. rules, or a shared concept
+  name and nothing else.
 - Fact checking every concept page and reading (G4, G5) and answerability (G8) stay requirements
   for leaving beta, not for reaching it.
 

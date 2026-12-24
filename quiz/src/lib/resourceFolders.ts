@@ -79,11 +79,15 @@ export function isResourcePage(path: string, text: string): boolean {
 }
 
 const pathByName = new Map<string, string>()
+// Every name the bundle holds, so a bare link can be told apart (`isResourceName`).
+const resourceNames = new Set<string>()
+const conceptNames = new Set<string>()
+const CONCEPT_PATH = /^Concepts\/(.+)\.md$/
 
 /**
  * Learn where each resource page is from a list of repo paths (the wiki
- * bundle's file names). Only pages outside Books need recording; the rest of
- * the list is ignored. Pass `isPage` to skip files in a shared folder that
+ * bundle's file names), and which names are concept pages. Only pages outside
+ * Books need their path recorded. Pass `isPage` to skip files in a shared folder that
  * aren't resource pages.
  */
 export function registerResourcePaths(
@@ -91,10 +95,23 @@ export function registerResourcePaths(
   isPage: (path: string) => boolean = () => true,
 ): void {
   for (const path of paths) {
+    const concept = CONCEPT_PATH.exec(path)
+    if (concept) conceptNames.add(concept[1]!)
     const split = splitResourcePath(path)
-    if (!split || split.folder === 'Books' || !isPage(path)) continue
+    if (!split || !isPage(path)) continue
+    resourceNames.add(split.name)
+    if (split.folder === 'Books') continue
     if (!pathByName.has(split.name)) pathByName.set(split.name, path)
   }
+}
+
+/**
+ * Whether `name` is a resource page and not a concept page, as far as the
+ * bundle has said; false for every name until it is installed. A name that is
+ * both (`PACICC`) is the concept, as a bare `[[link]]` to it is.
+ */
+export function isResourceName(name: string): boolean {
+  return resourceNames.has(name) && !conceptNames.has(name)
 }
 
 /** The repo path of the resource page called `name` (its filename, without `.md`). */

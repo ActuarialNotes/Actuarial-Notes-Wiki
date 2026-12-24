@@ -517,3 +517,16 @@ test.describe('learn', () => {
     await expect(page.getByRole('complementary', { name: /^Concept: (?!Conditional Probability)/ })).toBeVisible()
   })
 })
+
+// A reading is linked by its bare name (`[[ASOP 23 - Data Quality (ASB - 2016)]]`),
+// which parses as a concept; the reader has to open it as the resource it is.
+test('a reading linked on a concept opens in the reader', async ({ page }) => {
+  await page.route('https://raw.githubusercontent.com/**', route => route.fulfill({ status: 404, body: '' }))
+  await page.goto(`/wiki/exam/${encodeURIComponent('Exam PCPA (CAS)')}?concept=${encodeURIComponent('Data Quality')}`)
+  const reader = page.locator('.concept-popup-aside')
+  await reader.getByRole('link', { name: 'ASOP No. 23' }).first().click()
+  const open = reader.locator('[data-page-open="true"]')
+  await expect(open).toHaveAttribute('aria-label', 'ASOP 23 - Data Quality (ASB - 2016)')
+  await expect(open).toContainText('Actuarial Standards Board')
+  await expect(open).not.toContainText("Couldn't load")
+})

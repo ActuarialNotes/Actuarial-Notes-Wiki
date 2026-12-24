@@ -16,11 +16,11 @@ verification:
   confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:87096518c347d5a07fa1e9ed59759fa6aac5637dfd2868f2b6c4960f5cf2946b
+  content_hash: sha256:1d8878b1abbe03c2dee02574faad976a11e0d8e4c083f677e13bf96c3a1d6bff
   sources:
     - "IFRS 17 Insurance Contracts as adopted by Commission Regulation (EU) 2021/2036, paragraphs 44, 80, 82, 101 and 104, sha256:c3fd00c0bff726d1886fffc0404815217cba23a84d155d681cfbf9fa631ec315 — https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R2036"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 2, section 2.1.1 (contractual service margins added to Tier 1), sha256:df03bcf3ac581595dce86499ca26d62ebb68b9527aeeae915d1eedff72658c41 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-2-available-capital"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-039.md
 ---
@@ -81,13 +81,13 @@ Evaluate the chief executive's statement. Refer to where each figure appears in 
 
 Points to make:
 
-- The insurance service result did rise, by ${}215 - 190 = 25$, or 13%.
+- The insurance service result did rise, by ${}215 - 190 = 25$, or 13%. One earlier year can't show that it is a record.
 - The CSM released, 210, is nearly all of it. That profit comes mostly from contracts sold in earlier years.
 - The estimates got worse by 95. This lowered the CSM, which is a liability shown in the notes, and hardly touched this year's profit.
 - The CSM fell by 100, or 5%, so there is less profit to release later.
 - Equity rose by 80 and the CSM fell by 100. LICAT counts both in Tier 1 capital, so the base of capital is slightly smaller.
 
-**Sample answer.** The first sentence is right and the second isn't supported. The income statement shows an insurance service result of 215, up 13%, and a return on equity of 10.3%. The notes show a weaker year. Of the 215, 210 is CSM released, which was mostly earned by past sales. New contracts added only 160, and estimates of future cash flows worsened by 95. That loss isn't in this year's profit, because it reduced the CSM. It will appear as lower releases in the years to come.
+**Sample answer.** The result did rise, but the figures don't support the rest of the statement. Calling it a record needs the results of more than one earlier year. The income statement shows an insurance service result of 215, up 13%, and a return on equity of 10.3%. The notes show a weaker year. Of the 215, 210 is CSM released, which was mostly earned by past sales. New contracts added only 160, and estimates of future cash flows worsened by 95. That loss isn't in this year's profit, because it reduced the CSM. It will appear as lower releases in the years to come.
 
 The CSM fell from 1,900 to 1,800. Equity plus the CSM went from 3,320 to 3,300, although the insurer earned 150. Under LICAT the CSM counts as Tier 1 capital, so before other adjustments the insurer's capital is slightly lower than a year ago.
 

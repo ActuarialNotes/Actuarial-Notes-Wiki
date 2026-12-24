@@ -4923,13 +4923,6 @@
      "Embedded Value"
     ]
    },
-   "ila101-ilalpm-2024f-q1": {
-    "objective": "Actuarial requirements of product implementation and monitoring",
-    "concepts": [
-     "Policy Illustration",
-     "Non-Guaranteed Element"
-    ]
-   },
    "ila101-ilalpm-2024f-q4": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
@@ -4968,13 +4961,6 @@
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
      "Return on Equity"
-    ]
-   },
-   "ila201i-ilalfmc-2020f-q1": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Securitization",
-     "Regulatory Capital"
     ]
    },
    "ila201i-ilalfmc-2020f-q10": {

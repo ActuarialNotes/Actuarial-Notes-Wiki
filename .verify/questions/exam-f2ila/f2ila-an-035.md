@@ -26,3 +26,22 @@ created: 2026-12-24
 - status_set: in_review
 - checks_run: Independent check by an agent that did not write the item. Solved from the stem before the answer was read; every figure recomputed. Part b holds: a loan adds equal assets and liabilities, LICAT 2.1.1 already adds the contractual service margin to Tier 1, and 10.4.1 gives no credit where payments follow an external indicator. Part a's premise and part c's cost measure conflict with 10.1.2 (see the finding).
 - sources_checked: OSFI, Life Insurance Capital Adequacy Test (2025), chapter 2, section 2.1.1 (contractual service margins added to Tier 1), sha256:df03bcf3ac581595dce86499ca26d62ebb68b9527aeeae915d1eedff72658c41 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-2-available-capital; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 10, sections 10.1.2 and 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f2ila
+- run_id: 2026-12-24T04:18Z/c623
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: Fixed by the author: the stem now treats the vehicle as an unregistered reinsurer, part a computes Eligible Deposits of 45.96, and part c gives 2.7/46 = 5.9%.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f2ila
+- run_id: 2026-12-24T04:18Z/c623
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Re-check by an agent that did not write it. Solved again from the new stem: 720/564 x 36 = 45.96, under the 50 of security, and 765.96/600 = 127.7%; 30 more capital at 9% = 2.7. The limit agrees with 6.8.1, with SB_net standing for both SB1 and SB2, which are equal when this is the only unregistered reinsurance; 6.8.5 applies 6.8.1 to stop-loss cover from an unregistered reinsurer. Part b unchanged in substance.
+- sources_checked: OSFI, Life Insurance Capital Adequacy Test (2025), chapter 2, section 2.1.1 (contractual service margins added to Tier 1), sha256:df03bcf3ac581595dce86499ca26d62ebb68b9527aeeae915d1eedff72658c41 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-2-available-capital; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 1.1.5, 6.8.1 and 6.8.5, sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 10, sections 10.1.2 and 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance

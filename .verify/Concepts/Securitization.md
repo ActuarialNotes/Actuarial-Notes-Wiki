@@ -105,3 +105,22 @@ created: 2026-10-18
 - confidence: medium
 - checks_run: Added section read against the IAIS paper and LICAT sections 1.1.5 and 10.4.1; example recomputed (137.1%). The older text was compared with the version last verified: it was rearranged, and what changed was read against the sources listed.
 - sources_checked: IAIS, Issues paper on life insurance securitisation (2003), pp. 4-12, sha256:c124eaa00ecaa9c1fc5909cd15b68007b797e414ebe92e7b122d8c806ba11248 — https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf; OSFI, LICAT 2025, chapter 6 page (carries sections 1.1.5 and 10.4.1), sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 10, section 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance; 15 U.S.C. 78o-11(c)(1)(B), sha256:0dc5dee11cfd1db3d2a71c99c5d8f082997761cc7856a0784daa945778b86fac — https://www.law.cornell.edu/uscode/text/15/78o-11
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f2ila
+- run_id: 2026-12-24T04:18Z/c623
+- date: 2026-12-24
+- resolves: F-003
+- status: resolved
+- note: Fixed by the author: the page lists four forms, and the funding agreement row agrees with paragraph 46 of the paper.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f2ila
+- run_id: 2026-12-24T04:18Z/c623
+- date: 2026-12-24
+- status_set: verified
+- confidence: medium
+- checks_run: Changes since the version last verified: the fourth form against IAIS paragraphs 43-46, and the capital passage against LICAT 1.1.1, 1.1.5, 6.8.1, 6.8.5, 10.1.2, 10.4.1 and 10.4.2. Example recomputed: 480/350 x 50 = 68.57 and 548.57/400 = 137.1%. The rest is unchanged.
+- sources_checked: IAIS, Issues paper on life insurance securitisation (2003), pp. 4-12, sha256:c124eaa00ecaa9c1fc5909cd15b68007b797e414ebe92e7b122d8c806ba11248 — https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 1.1.5, 6.8.1 and 6.8.5, sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 10, sections 10.1.2 and 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance; 15 U.S.C. 78o-11(c)(1)(B), sha256:0dc5dee11cfd1db3d2a71c99c5d8f082997761cc7856a0784daa945778b86fac — https://www.law.cornell.edu/uscode/text/15/78o-11

@@ -8,16 +8,17 @@ type: multi-part
 bloom: evaluate
 wiki_link:
   - Concepts/Policy+Illustration
+  - Concepts/Non-Guaranteed+Element
   - Concepts/Crediting+Methodology
 points: 7
 verification:
   status: verified
-  confidence: medium
+  confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:d9cb4b63fc05782bb8276c2b9bfd098ee5725a06cb2e0755b6d4d4c5c452e6d4
+  content_hash: sha256:a3a760b5a840b25c0f12b4cacefd7420edc38cd7378c447342a5f25ce3f5f12f
   sources:
-    - "CLHIA, Guideline G6: Illustrations, web page, sha256:cc89eebedc75ece555a1e60267c0930d38a9fbe9c6ddf9c38895615cd2e2c8c9 — https://www.clhia.ca/en-CA/Industry/clhia-guidelines/g06-illustrations"
+    - "CLHIA, Guideline G6: Illustrations, sections 3, 7-9, 11, 13, 14, 16 and 17 (whole document read), sha256:78722ba7f5e72173feb5045df939eb5a9b0497e379619d93018f167122a35a94 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G6.pdf"
     - "Investment Executive, The illustration standard we promised in 1996 — https://www.investmentexecutive.com/inside-track_/the-illustration-standard-we-promised-in-1996/"
     - "SOA ILA 101 curated past exam solutions, PDF pp. 274-278, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
   open_findings: 0

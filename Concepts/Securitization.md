@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:6dcd48c41159b20c5b145b2c68cebfd2e5ec61d938ca59036344a5fcb6b803f7
+  content_hash: sha256:2b6226d77b21b48f01c56d0a16dfb1467aaba2b78a02325483ff96696c24f725
   sources:
     - "IAIS, Issues paper on life insurance securitisation (2003), pp. 4-12, sha256:c124eaa00ecaa9c1fc5909cd15b68007b797e414ebe92e7b122d8c806ba11248 — https://www.iais.org/uploads/2022/01/Life_insurance_securitisation.pdf.pdf"
-    - "OSFI, LICAT 2025, chapter 6 page (carries sections 1.1.5 and 10.4.1), sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
-    - "OSFI, LICAT 2025, chapter 10, section 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 1.1.5, 6.8.1 and 6.8.5, sha256:e41dfd08dce971d8cb540756a5e2099672f2dd601d7cf7dd8a37c3fbcf3ad528 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 10, sections 10.1.2 and 10.4.1, sha256:2143e2546c875a408aaa86302d7ee4f62ada71fb99ddf5a4f1c2ad2c7325e9a6 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-10-credit-reinsurance"
     - "15 U.S.C. 78o-11(c)(1)(B), sha256:0dc5dee11cfd1db3d2a71c99c5d8f082997761cc7856a0784daa945778b86fac — https://www.law.cornell.edu/uscode/text/15/78o-11"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Securitization.md
 ---
@@ -73,21 +73,30 @@ Writing new life business uses up capital, because the first year's expenses are
 
 **Effect on capital**
 
-The effect depends on how much risk leaves the insurer. A loan against future profits mostly brings in cash, and it adds to capital only where the supervisor lets the insurer count those profits. A transfer of insurance risk can lower the [[Regulatory Capital|required capital]].
+The effect depends on how much risk leaves the insurer. A loan against future profits mostly brings in cash, and it adds to capital only where the supervisor lets the insurer count those profits. A transfer of insurance risk can improve the insurer's [[Regulatory Capital|capital ratio]].
 
-In Canada, OSFI's [LICAT guideline](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk) treats any arrangement in which a third party takes on losses from insurance risk as reinsurance, and it names securitization as one (section 1.1.5). To get credit, the insurer has to show that the risk transfer is effective. There is no credit when the arrangement has material [[Basis Risk|basis risk]], for example because it pays on an outside index instead of the insurer's own losses (section 10.4.1).
+In Canada, OSFI's [LICAT guideline](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk) treats any arrangement in which a third party takes on losses from insurance risk as reinsurance, and it names securitization as one (section 1.1.5). To get credit, the insurer has to show that the risk transfer is effective. OSFI considers an SPV that securitizes insurance risk to be an [[Unregistered Reinsurance|unregistered reinsurer]] (section 10.1.2). Its cover doesn't lower the [[Base Solvency Buffer]], as cover from a [[Registered Reinsurance|registered]] reinsurer does. The credit is an **Eligible Deposit**, which is added to the numerator of the [[LICAT]] ratios. It is the smaller of the qualifying collateral and this limit (section 6.8.1), before any deduction for losses that the insurer retains under a coinsurance arrangement (section 10.4.2):
+
+> $$\text{Limit} = \min\left(\frac{AC + SA}{SB_{\text{net}}},\ 1.5\right) \times (SB - SB_{\text{net}})$$
+
+- $AC$ is Available Capital and $SA$ is the Surplus Allowance.
+- $SB$ is the Base Solvency Buffer before the securitization.
+- $SB_{\text{net}}$ is the buffer without the risks that were transferred, if this is the insurer's only unregistered reinsurance.
+
+There is no credit when the arrangement has material [[Basis Risk|basis risk]], for example because it pays on an outside index instead of the insurer's own losses (section 10.4.1).
 
 > [!example]- Which mortality bond helps this Canadian insurer's capital ratio, and by how much? {Example}
-> An insurer has available capital of $\$480$ million and required capital of $\$400$ million, a ratio of 120%. It is offered two fully collateralised mortality bonds, each of which would cover $\$100$ million of losses.
+> An insurer has Available Capital and Surplus Allowance of $\$480$ million, no Eligible Deposits and a Base Solvency Buffer of $\$400$ million, a Total Ratio of 120%. It is offered two mortality bonds, each covering $\$100$ million of losses with collateral that qualifies.
 >
-> - Bond A pays when the insurer's own death claims pass a stated level. The actuary finds that it would cut required capital by $\$50$ million.
+> - Bond A pays when the insurer's own death claims pass a stated level. The actuary finds that the buffer would be $\$350$ million without the risk transferred.
 > - Bond B pays when a national mortality index passes a stated level. The insurer's policyholders are older and wealthier than the population.
 >
 > > [!answer]-
-> > - Bond A transfers the insurer's own losses. If the transfer is effective, the ratio rises to $480/(400 - 50) = 137.1\%$.
-> > - Bond B has material basis risk, because the insurer's deaths could rise without the index moving. It gets no reduction in required capital, so the ratio stays at 120%.
+> > - Bond A transfers the insurer's own losses. If the transfer is effective, the limit on Eligible Deposits is $\frac{480}{350} \times (400 - 350) = \$68.6$ million, which is less than the collateral.
+> > - The buffer stays at $\$400$ million, and the ratio rises to $(480 + 68.6)/400 = 137.1\%$.
+> > - Bond B has material basis risk, because the insurer's deaths could rise without the index moving. It earns no Eligible Deposits, so the ratio stays at 120%.
 > > - Bond B may still be worth buying as protection, but not as a way to raise the capital ratio.
-> > - Bond A's yearly cost should be compared with the cost of reinsurance and of holding another $\$50$ million of capital.
+> > - Bond A's yearly cost should be compared with the cost of reinsurance and of raising another $\$68.6$ million of capital.
 
 > [!trap] Using the reinsurer's ordinary-year default rate
 > A reinsurer is most likely to fail in the catastrophe that triggers the claim. At the ordinary-year rate of 0.5%, the shortfall in the example above would be estimated at $0.01 \times 100 \times 0.005 = \$0.005$ million, 16 times too small. Use the default probability given the catastrophe.

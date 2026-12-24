@@ -1,7 +1,7 @@
 // The one question Analytics asks the reader to do next (`focusQuestion` in
 // lib/analyticsInsights.ts), drawn the same on Today's wide layout and at the
 // top of the Analytics overlay: the concept, why it is the one (`focusReason`,
-// the reader's own answers on it), the time as a clock and reading as a book.
+// the reader's misses on it), the time as a clock and reading as a book.
 
 import { useNavigate } from 'react-router-dom'
 import { BookOpen, Clock } from 'lucide-react'
@@ -14,11 +14,9 @@ import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { formatEstimate } from '@/lib/quizSetup'
 import { timeAllowanceSeconds } from '@/lib/quizTiming'
 
-export function FocusQuestionCard({ focus, question, days, onConcept, onStart, quiet }: {
+export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }: {
   focus: FocusQuestion
   question: Question
-  /** The days of answers the question was picked from. */
-  days: number
   /** Opens a concept in the reader. */
   onConcept?: (name: string) => void
   /** Called as the question opens, before the page changes. */
@@ -51,7 +49,7 @@ export function FocusQuestionCard({ focus, question, days, onConcept, onStart, q
           </span>
         )}
       </div>
-      <p className="text-[17px] leading-normal">{focusReason(focus, days)}</p>
+      <p className="text-[17px] leading-normal">{focusReason(focus)}</p>
       <div className="flex items-center gap-2.5 pt-1">
         <Button variant={quiet ? 'edge' : undefined} size={quiet ? undefined : 'main'} className={quiet ? undefined : 'flex-1'} onClick={start}>
           Start

@@ -87,20 +87,20 @@ describe('focusQuestion', () => {
     // t3 is the later miss, but t9 also covers Credibility, which is losing marks too.
     const rows = [row('t9', false), row('t1', false), row('t3', false), row('c1', true)]
     expect(focusQuestion(rows, more, syllabus)).toEqual({
-      questionId: 't9', concept: 'Loss Trend', why: 'cost',
-      standing: { answered: 3, correct: 0, questions: 3, marks: 37.5, costliest: true },
+      questionId: 't9', concept: 'Loss Trend',
+      standing: { answered: 3, correct: 0 },
     })
   })
 
   it('takes the latest miss on a tie, and one not tried once every miss is fixed', () => {
     expect(focusQuestion([row('t1', false), row('t3', false), row('c1', true)], bank, syllabus)?.questionId).toBe('t3')
     const fixed = [row('t1', false), row('t3', false), row('t1', true), row('t3', true)]
-    expect(focusQuestion(fixed, bank, syllabus)).toMatchObject({ questionId: 't2', concept: 'Loss Trend', standing: { answered: 4, correct: 2, questions: 2 } })
+    expect(focusQuestion(fixed, bank, syllabus)).toMatchObject({ questionId: 't2', concept: 'Loss Trend', standing: { answered: 4, correct: 2 } })
   })
 
   it('falls back to the latest question still missed, never one the quiz cannot serve', () => {
     expect(focusQuestion([row('c1', false), row('t5', false)], bank, syllabus))
-      .toMatchObject({ questionId: 'c1', concept: 'Credibility', why: 'miss', standing: { answered: 1, correct: 0, marks: null } })
+      .toMatchObject({ questionId: 'c1', concept: 'Credibility', standing: { answered: 1, correct: 0 } })
     expect(focusQuestion([row('c1', true)], bank, syllabus)).toBeNull()
   })
 
@@ -111,25 +111,11 @@ describe('focusQuestion', () => {
 })
 
 describe('focusReason', () => {
-  const reason = (rows: AnswerRow[], from = bank) => focusReason(focusQuestion(rows, from, syllabus)!, 30)
-
-  it("gives the reader's answers on the concept and what they cost", () => {
-    expect(reason([row('t1', false), row('t2', false), row('t3', true), row('c1', true)]))
-      .toBe('1 of 3 answers right in the past 30 days. At this rate it costs you 25 marks in 100, more than any other concept.')
-  })
-
-  it('says when every answer was on one question', () => {
-    expect(reason([row('t1', false), row('t1', false), row('t1', true), row('c1', true)]))
-      .toMatch(/^1 of 3 answers right in the past 30 days, all on one question\./)
-  })
-
-  it('claims no lead over a concept costing the same', () => {
-    const both = [q('b1', ['Loss Trend', 'Credibility']), q('b2', ['Loss Trend', 'Credibility'])]
-    expect(reason([row('b1', false), row('b2', false), row('b2', false)], both)).toMatch(/50 marks in 100\.$/)
-  })
-
-  it('says the question was missed when no concept can be weighed yet', () => {
-    expect(reason([row('c1', false)])).toBe('0 of 1 answer right in the past 30 days. You missed this question last time.')
+  it("is one sentence with the reader's misses on the concept", () => {
+    const reason = (answered: number, correct: number) => focusReason({ standing: { answered, correct } })
+    expect(reason(5, 1)).toBe('You missed 4 of your last 5 answers.')
+    expect(reason(3, 0)).toBe('You missed your last 3 answers.')
+    expect(reason(1, 0)).toBe('You missed your last answer.')
   })
 })
 

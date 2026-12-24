@@ -214,9 +214,9 @@ By screen: **Everywhere** 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Lev
 
 - 2026-12-24 · Analytics, the question that leads · "Why is lognormal what I need to focus
   on?" The card named a concept over the question's own words. Asked for a description of how
-  the reader has done on it instead: "1 of 5 answers right in the past 30 days, all on one
-  question. At this rate it costs you 10 marks in 100, more than any other concept." (wording
-  not yet reviewed). → A recommendation says why, in the reader's own figures.
+  the reader has done on it instead. A first draft gave the record, the span and the marks it
+  cost: "too much! Just one simple sentence with one stat". Now "You missed 4 of your last 5
+  answers." → A recommendation says why in one sentence with one figure of the reader's own.
 - 2026-12-24 · About, all five pages · *Not yet reviewed.* Held to rules 14 to 17. Two lines were
   untrue: "In Development means a syllabus outline only, with no practice questions yet" (Exam 6U and
   the CIA's exams have questions) became "isn’t ready to study from… many of its pages and questions
